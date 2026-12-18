@@ -170,7 +170,9 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
         for(var pot:pots)if(pot.ready()&&!pot.needsReplant()){
             var plant=pot.plant();var drops=new ArrayList<>(pot.rollHarvest(sl));
             int used=withTool(pot,plant,drops);
-            if(!deliver(ws,drops))continue;
+            var find=harvestFind(pot,used);
+            if(!deliver(ws,find==null?drops:find.with(drops)))continue;
+            committed(sl,pot,find);
             if(used>=0){tools.setStackInSlot(used,OmniTool.golemUse(tools.getStackInSlot(used),sl,pot.tree()?OmniTool.Function.SHEARING:OmniTool.Function.TILLING,1));toolUses++;}
             pot.harvested();harvests++;
             if(!beltMounted())VillageSchematics.produced(this, "garden", 1);
@@ -208,12 +210,38 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
         if(!tray&&(!pot.ready()||pot.needsReplant()))return List.of();
         var drops=new ArrayList<>(tray?pot.outputs():pot.rollHarvest((ServerLevel)level));
         int tool=tray?-1:withTool(pot,pot.plant(),drops);
+        var find=tray?null:harvestFind(pot,tool);
+        if(find!=null)drops=new ArrayList<>(find.with(drops));
         var staged=table.scratch();for(var item:drops)if(!staged.depositDrawer(-1,item,true).isEmpty())return List.of();else staged.depositDrawer(-1,item,false);
         if(tray)pot.takeOutputs();else{
+            committed((ServerLevel)level,pot,find);
             if(tool>=0){tools.setStackInSlot(tool,OmniTool.golemUse(tools.getStackInSlot(tool),(ServerLevel)level,pot.tree()?OmniTool.Function.SHEARING:OmniTool.Function.TILLING,1));toolUses++;}
             pot.harvested();harvests++;completedWork(pot.tree()?GolemSkills.Discipline.WOODCUTTING:GolemSkills.Discipline.GARDENING,1);
         }
         setChanged();sendData();return drops;
+    }
+    /** A held harvest's find roll, by pot, kept until that harvest is stored. Not saved: a reload rolls again. */
+    private record PendingFind(BlockState state,HarvestSkill.GolemFind find){}
+    private final java.util.Map<BlockPos,PendingFind> pendingFinds=new java.util.HashMap<>();
+    /**
+     * The find this harvest rolls (#259), or null. Only an Omni-Tool doing the harvest rolls one, as a player's pot
+     * harvest earns a find only through an Omni-Tool. A harvest that wasn't stored keeps its roll for its next attempt.
+     */
+    HarvestSkill.GolemFind harvestFind(GardenPotEntity pot,int socket){
+        if(socket<0||!OmniTool.is(tools.getStackInSlot(socket)))return null;
+        var state=pot.harvestState();
+        var held=pendingFinds.get(pot.getBlockPos());
+        if(held!=null&&held.state().equals(state))return held.find();
+        var find=HarvestSkill.golemFind(skills(),level.random,tools.getStackInSlot(socket),state);
+        pendingFinds.put(pot.getBlockPos().immutable(),new PendingFind(state,find));
+        return find;
+    }
+    /** The harvest and its find are stored: move the ledger once and ring for a find. */
+    private void committed(ServerLevel sl,GardenPotEntity pot,HarvestSkill.GolemFind find){
+        pendingFinds.remove(pot.getBlockPos());
+        if(find==null)return;
+        find.commit(skills());
+        if(find.found())Copperline.ring(sl,pot.getBlockPos(),1.25f);
     }
     private static OmniTool.Function function(int slot){return slot==HOE?OmniTool.Function.TILLING:OmniTool.Function.SHEARING;}
     /** Both sockets can drive a head on the same physical tool. Wear and XP go to that actual socket. */

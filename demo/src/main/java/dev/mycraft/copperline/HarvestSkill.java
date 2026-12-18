@@ -206,10 +206,16 @@ public final class HarvestSkill {
     /** Activity restrictions keep cultivation supplies out of shearing and honeycomb out of field or rod finds. */
     static ItemStack discoveryReward(ServerPlayer player,BlockState state,boolean fishing,boolean shearing){
         if(shearing)return ItemStack.EMPTY;
+        int type=SkillTrees.rollDiscovery(player.getRandom(),SkillTrees.activeDiscoveries(player,SkillTrees.Skill.HARVEST)&discoveryActivity(state,fishing));
+        return PassiveSkillEffects.richer(player,discovery(type),PassiveSkillEffects.harvestYield(player,state));
+    }
+    /** The discovery types a find of this kind may add: field finds, overworld timber and rod catches differ. */
+    private static int discoveryActivity(BlockState state,boolean fishing){
         boolean timber=PassiveSkillEffects.timber(state);
         boolean overworldTimber=state.is(BlockTags.LOGS)&&!state.is(BlockTags.CRIMSON_STEMS)&&!state.is(BlockTags.WARPED_STEMS);
-        int activityMask=fishing?0b1001:!timber?0b1011:overworldTimber?0b1100:0;
-        int type=SkillTrees.rollDiscovery(player.getRandom(),SkillTrees.activeDiscoveries(player,SkillTrees.Skill.HARVEST)&activityMask);
+        return fishing?0b1001:!timber?0b1011:overworldTimber?0b1100:0;
+    }
+    private static ItemStack discovery(int type){
         if(type<0)return ItemStack.EMPTY;
         Item item=switch(type){
             case 0->Items.BONE_MEAL;
@@ -217,9 +223,55 @@ public final class HarvestSkill {
             case 2->Items.HONEYCOMB;
             default->Items.MOSS_BLOCK;
         };
-        if(item==Items.AIR)return ItemStack.EMPTY;
-        return PassiveSkillEffects.richer(player,new ItemStack(item,type==0?2:1),PassiveSkillEffects.harvestYield(player,state));
+        return item==Items.AIR?ItemStack.EMPTY:new ItemStack(item,type==0?2:1);
     }
+
+    /** The ledger key of a golem's harvest finds in {@link GolemSkills}. */
+    static final String GOLEM_FINDS="harvest";
+    /** Flax seeds need their owner's garden introduction, which a golem has no record of (#259). */
+    static final int GOLEM_DISCOVERIES=0b1101;
+    /**
+     * One golem harvest's find roll (#259): the gifts, empty without a find, and the ledger to keep once the harvest and
+     * its gifts are stored. A harvest that can't be stored keeps its roll for the same plant's next attempt.
+     */
+    record GolemFind(List<ItemStack> gifts,GolemSkills.Ledger ledger){
+        GolemFind{gifts=List.copyOf(gifts);}
+        boolean found(){return !gifts.isEmpty();}
+        /** The harvest's own drops with the gifts added, as one list to store whole or not at all. */
+        List<ItemStack> with(List<ItemStack> drops){
+            if(gifts.isEmpty())return drops;
+            var all=new ArrayList<>(drops);for(var gift:gifts)all.add(gift.copy());return all;
+        }
+        void commit(GolemSkills skills){skills.record(GOLEM_FINDS,ledger);}
+    }
+    /**
+     * A golem's harvest rolls the find the same harvest would give a player: rank odds from its Harvest practice, the
+     * 10-harvest first-find guarantee and later dry limit with Omni-Tool relief, the player's yield tables, and its own
+     * bought Gleaner, masteries, Timbercraft or Field Bounty, and Harvest Discoveries. Golems earn no Minecraft XP.
+     */
+    static GolemFind golemFind(GolemSkills skills,RandomSource rand,ItemStack tool,BlockState state){
+        long earned=skills.earned(SkillTrees.Skill.HARVEST);
+        int r=rank(earned),manual=TradeRanks.manual(r);
+        var ledger=skills.ledger(GOLEM_FINDS);
+        int dry=ledger.dry()+1;
+        int maxDry=OmniTool.dryLimit(ledger.found()?Math.max(11,21-r):10,tool,state);
+        boolean timber=PassiveSkillEffects.timber(state);
+        boolean find=dry>=maxDry||PassiveSkillEffects.find(rand,ODDS[manual-1],
+            skills.talent("harvest_gleaner")+skills.talent(timber?"harvest_forester_mastery":"harvest_fieldkeeper_mastery"));
+        if(!find)return new GolemFind(List.of(),new GolemSkills.Ledger(ledger.found(),dry));
+        var gifts=new ArrayList<>(yieldFor(state,rand,manual));
+        double yieldBonus=skills.talent("harvest_mastery")+skills.talent(timber?"harvest_fieldwork":"harvest_bounty");
+        for(var gift:gifts)PassiveSkillEffects.richer(rand,gift,yieldBonus);
+        int unlocked=0;
+        var node=SkillTrees.node("harvest_discoveries").orElse(null);
+        if(node!=null)for(var milestone:SkillTrees.rewardMilestones(node,skills.rank(node),earned))
+            if(milestone.unlocked())unlocked|=1<<(milestone.rank()-1);
+        var found=PassiveSkillEffects.richer(rand,discovery(SkillTrees.rollDiscovery(rand,unlocked&GOLEM_DISCOVERIES&discoveryActivity(state,false))),yieldBonus);
+        if(!found.isEmpty())gifts.add(found);
+        return new GolemFind(gifts,new GolemSkills.Ledger(true,0));
+    }
+    /** The base chance of a find at this much harvest practice, before bought talents: 1 in this. */
+    static int findOdds(long marks){return ODDS[TradeRanks.manual(rank(marks))-1];}
 
     private static List<ItemStack> yieldFor(BlockState s,RandomSource rng,int rank){
         int bonus=rank/3;

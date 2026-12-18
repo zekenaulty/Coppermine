@@ -103,9 +103,10 @@ public final class GolemTalentGameTests {
         var artisan = (ArtisanGolemEntity) h.getLevel().getBlockEntity(pos);
         artisan.applyComponentsFromItemStack(plan.assemble(input, regs));
         var heir = artisan.skills();
-        // 300 practice buys ranks 1-4 (240); the donors' ranks 3 and 2 must not simply add up to five.
+        // 300 practice buys Woodland Rhythm 1-4 (240) and Gleaner 1 (24, #259); the donors' Rhythm 3 and 2 must not simply add up to five.
         h.assertTrue(heir.earned(SkillTrees.Skill.HARVEST) == 300 && heir.rank(node("harvest_rhythm")) == 4
-                && heir.spent(SkillTrees.Skill.HARVEST) == 240 && near(artisan.talent("harvest_rhythm"), .20),
+                && heir.rank(node("harvest_gleaner")) == 1
+                && heir.spent(SkillTrees.Skill.HARVEST) == 264 && near(artisan.talent("harvest_rhythm"), .20),
                 "inheritance doubled or lost bought nodes: rank " + heir.rank(node("harvest_rhythm")) + ", spent " + heir.spent(SkillTrees.Skill.HARVEST));
         h.assertTrue(heir.ledger(MiningSkill.GOLEM_POCKETS).equals(GolemSkills.Ledger.NEW), "the heir inherited a donor's pocket ledger");
         h.succeed();
@@ -249,6 +250,61 @@ public final class GolemTalentGameTests {
         copy.load(skills.save());
         h.assertTrue(copy.save().equals(skills.save()) && copy.ledger(MiningSkill.GOLEM_POCKETS).equals(new GolemSkills.Ledger(true, 0)),
                 "a reload changed the pocket ledger");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void golemsBuyTheHarvestFindNodesInOrderAndTheyChangeTheRoll(GameTestHelper h) {
+        // Bought greedily in policy order, as the player's prices, caps, gates and prerequisites allow (#259).
+        var skills = new GolemSkills();
+        skills.award(GARDENING, 5000);
+        h.assertTrue(skills.rank(node("harvest_rhythm")) == 5 && skills.rank(node("harvest_gleaner")) == 5
+                && skills.rank(node("harvest_bounty")) == 3 && skills.rank(node("harvest_fieldwork")) == 3
+                && skills.rank(node("harvest_discoveries")) == 1 && skills.rank(node("harvest_mastery")) == 3
+                && skills.rank(node("harvest_fieldkeeper_mastery")) == 2 && skills.rank(node("harvest_forester_mastery")) == 2
+                && skills.spent(SkillTrees.Skill.HARVEST) == 4816, "the harvest nodes were bought out of order: " + skills.save());
+        h.assertTrue(near(skills.talent("harvest_gleaner"), .10) && near(skills.talent("harvest_bounty"), .60)
+                && near(skills.talent("harvest_fieldwork"), .60) && near(skills.talent("harvest_mastery"), .40 * 3 / 23)
+                && near(skills.talent("harvest_fieldkeeper_mastery"), .20 * 2 / 22), "a harvest node's value differs from the player's");
+        h.assertTrue(GolemTalentPolicy.describe(skills).getLast().equals("Dividend nodes are player-only for now."), "stale summary line");
+
+        // The find chance is the player's: rank odds (1 in 7 at 5,000) plus Gleaner and the activity's mastery. Seeded.
+        h.assertTrue(HarvestSkill.findOdds(0) == 14 && HarvestSkill.findOdds(5000) == 7, "the rank odds moved");
+        var crop = net.minecraft.world.level.block.Blocks.WHEAT.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.CropBlock.AGE, 7);
+        var log = net.minecraft.world.level.block.Blocks.OAK_LOG.defaultBlockState();
+        skills.record(HarvestSkill.GOLEM_FINDS, new GolemSkills.Ledger(true, 0));
+        int rolls = 20000;
+        double expected = 1.0 / 7 + .10 + .20 * 2 / 22;
+        var rand = net.minecraft.util.RandomSource.create(2591);
+        int finds = 0;
+        for (int i = 0; i < rolls; i++) if (HarvestSkill.golemFind(skills, rand, ItemStack.EMPTY, crop).found()) finds++;
+        h.assertTrue(Math.abs(finds / (double) rolls - expected) < .01, "find rate " + finds / (double) rolls + ", expected " + expected);
+
+        // At the dry limit every roll finds. Harvest Discoveries rank 1 opens bone meal on a quarter of field finds, never timber.
+        skills.record(HarvestSkill.GOLEM_FINDS, new GolemSkills.Ledger(false, 9));
+        int meal = 0, timberMeal = 0;
+        for (int i = 0; i < 4000; i++) {
+            var field = HarvestSkill.golemFind(skills, rand, ItemStack.EMPTY, crop);
+            var wood = HarvestSkill.golemFind(skills, rand, ItemStack.EMPTY, log);
+            h.assertTrue(field.found() && wood.found(), "a roll at the dry limit missed");
+            if (field.gifts().stream().anyMatch(g -> g.is(net.minecraft.world.item.Items.BONE_MEAL))) meal++;
+            if (wood.gifts().stream().anyMatch(g -> g.is(net.minecraft.world.item.Items.BONE_MEAL))) timberMeal++;
+        }
+        h.assertTrue(Math.abs(meal / 4000.0 - .25) < .025 && timberMeal == 0, "discovery share " + meal / 4000.0 + ", timber " + timberMeal);
+
+        // Field Bounty 3 adds 60% to a crop find. A golem without it, at the same rank, gets the player's base table.
+        var bounty = bought(java.util.Map.of("harvest_bounty", 3));
+        var plain = new GolemSkills();
+        long[] items = new long[2];
+        for (int pass = 0; pass < 2; pass++) {
+            var who = pass == 0 ? plain : bounty;
+            who.record(HarvestSkill.GOLEM_FINDS, new GolemSkills.Ledger(false, 9));
+            var roll = net.minecraft.util.RandomSource.create(25910);
+            for (int i = 0; i < 4000; i++) for (var gift : HarvestSkill.golemFind(who, roll, ItemStack.EMPTY, crop).gifts()) items[pass] += gift.getCount();
+        }
+        double ratio = items[1] / (double) items[0];
+        h.assertTrue(Math.abs(ratio - 1.60) < .04, "Field Bounty 3 changed find yield by " + ratio + ", expected 1.60");
         h.succeed();
     }
 }

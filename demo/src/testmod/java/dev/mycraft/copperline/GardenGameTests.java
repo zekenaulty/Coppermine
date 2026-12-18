@@ -269,4 +269,59 @@ public class GardenGameTests {
         }
         h.succeed();
     }
+
+    /** A gardener beside its table with one sown wheat pot, its hoe socket holding {@code hoe} and a harvest ledger nine dry. */
+    private static GardenerGolemEntity findFixture(GameTestHelper h,ProjectTableEntity t,ItemStack hoe){
+        var g=GolemReachGameTests.gardener(h,t);
+        var crop=GolemReachGameTests.cropPot(h,g.getBlockPos().east());
+        sow(crop,new ItemStack(Items.WHEAT_SEEDS));for(int i=0;i<4;i++)crop.boneMeal();
+        g.tools.setStackInSlot(GardenerGolemEntity.HOE,hoe);
+        // Nine dry harvests: the tenth is the guaranteed first find (#259).
+        g.skills().record(HarvestSkill.GOLEM_FINDS,new GolemSkills.Ledger(false,9));
+        return g;
+    }
+
+    @GameTest(template="test_room",timeoutTicks=400)
+    public static void aGardenerWithAnOmniToolStoresAHarvestFindWithItsHarvest(GameTestHelper h){
+        var t=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));
+        var g=findFixture(h,t,OmniTool.add(OmniToolGameTests.fresh(),OmniTool.Function.TILLING));
+        h.succeedWhen(()->{
+            h.assertTrue(g.harvests()>=1,"waiting for a harvest · "+g.status());
+            var ledger=g.skills().ledger(HarvestSkill.GOLEM_FINDS);
+            h.assertTrue(ledger.equals(new GolemSkills.Ledger(true,0)),"the guaranteed find was not recorded: "+ledger);
+            // One wheat from the crop, one from the tool, and the rank-one find's one wheat and two seeds.
+            h.assertTrue(t.countItem(Items.WHEAT)==3,"the find did not land with its harvest: "+t.countItem(Items.WHEAT)+" wheat");
+        });
+    }
+
+    @GameTest(template="test_room",timeoutTicks=400)
+    public static void aGardenerWithAPlainHoeRollsNoHarvestFinds(GameTestHelper h){
+        var t=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));
+        var g=findFixture(h,t,new ItemStack(Items.WOODEN_HOE));
+        h.succeedWhen(()->{
+            h.assertTrue(g.harvests()>=1,"waiting for a harvest · "+g.status());
+            // A player's pot harvest earns finds only through an Omni-Tool, so a plain hoe rolls nothing.
+            h.assertTrue(g.skills().ledger(HarvestSkill.GOLEM_FINDS).equals(new GolemSkills.Ledger(false,9))
+                    &&t.countItem(Items.WHEAT)==2,"a plain-hoe harvest rolled a find: "+t.countItem(Items.WHEAT)+" wheat");
+        });
+    }
+
+    @GameTest(template="test_room",timeoutTicks=20)
+    public static void aHeldHarvestKeepsItsFindRollUntilItIsStored(GameTestHelper h){
+        var t=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));
+        var g=findFixture(h,t,OmniTool.add(OmniToolGameTests.fresh(),OmniTool.Function.TILLING));
+        var crop=(GardenPotEntity)h.getLevel().getBlockEntity(g.getBlockPos().east());
+        var roll=g.harvestFind(crop,GardenerGolemEntity.HOE);
+        h.assertTrue(roll!=null&&roll.found()&&g.harvestFind(crop,GardenerGolemEntity.HOE)==roll,
+                "a harvest that was not stored rolled again");
+        h.assertTrue(g.skills().ledger(HarvestSkill.GOLEM_FINDS).equals(new GolemSkills.Ledger(false,9)),"an unstored roll moved the ledger");
+        // Another pot's harvest is another harvest, with its own roll.
+        var carrots=GolemReachGameTests.cropPot(h,g.getBlockPos().west());
+        sow(carrots,new ItemStack(Items.CARROT));
+        var other=g.harvestFind(carrots,GardenerGolemEntity.HOE);
+        h.assertTrue(other!=null&&other!=roll,"another pot reused this harvest's roll");
+        g.tools.setStackInSlot(GardenerGolemEntity.HOE,new ItemStack(Items.WOODEN_HOE));
+        h.assertTrue(g.harvestFind(carrots,GardenerGolemEntity.HOE)==null,"a plain hoe rolled a find");
+        h.succeed();
+    }
 }
