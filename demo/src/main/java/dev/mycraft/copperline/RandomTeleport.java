@@ -26,7 +26,19 @@ public final class RandomTeleport {
 
     @SubscribeEvent static void commands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("copperline")
-            .then(Commands.literal("rtp").executes(c -> travel(c.getSource().getPlayerOrException()))));
+            .then(Commands.literal("rtp").executes(c -> travel(c.getSource().getPlayerOrException()))
+                .then(Commands.literal("cancel").executes(c -> cancel(c.getSource().getPlayerOrException())))));
+    }
+
+    static int cancel(ServerPlayer player) {
+        boolean removed=pending.remove(player.getUUID())!=null;
+        if (loading!=null && loading.search().player()==player && loading.search().attempts()<ATTEMPTS) {
+            var s=loading.search();
+            loading=new Loading(new Search(s.player(),s.level(),s.origin(),s.underground(),ATTEMPTS),loading.column(),loading.future(),loading.started());
+            removed=true;
+        }
+        player.sendSystemMessage(Component.literal(removed?"Random teleport cancelled.":"No random teleport pending."));
+        return removed?1:0;
     }
 
     static boolean supported(ServerLevel level) {
@@ -50,7 +62,7 @@ public final class RandomTeleport {
 
     static BlockPos findColumn(ServerLevel level, int x, int z, int nearY, boolean underground) {
         var column=new BlockPos(x,nearY,z);
-        if (!level.getWorldBorder().isWithinBounds(column) || !level.hasChunkAt(column)) return null;
+        if (!level.getWorldBorder().isWithinBounds(column) || level.getChunkSource().getChunkNow(x>>4,z>>4)==null) return null;
         if (!underground) {
             var feet=new BlockPos(x,level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z),z);
             return safe(level,feet)?feet:null;
@@ -70,7 +82,7 @@ public final class RandomTeleport {
             player.sendSystemMessage(Component.literal("Random teleport is unavailable here or in your current state."));
             return 0;
         }
-        if (pending.containsKey(player.getUUID()) || loading!=null && loading.search().player().getUUID().equals(player.getUUID())) {
+        if (pending.containsKey(player.getUUID()) || loading!=null && loading.search().player().getUUID().equals(player.getUUID()) && loading.search().attempts()<ATTEMPTS) {
             player.sendSystemMessage(Component.literal("Already searching for a random destination."));
             return 0;
         }
@@ -133,10 +145,14 @@ public final class RandomTeleport {
                 var at=site.get();
                 long dx=(long)at.getX()-search.origin().getX(), dz=(long)at.getZ()-search.origin().getZ();
                 if (dx*dx+dz*dz>=MIN_DISTANCE*MIN_DISTANCE && dx*dx+dz*dz<=MAX_DISTANCE*MAX_DISTANCE)
-                    column=at;
+                    column=new BlockPos(at.getX(),search.origin().getY(),at.getZ());
             }
         }
         if (!level.getWorldBorder().isWithinBounds(column)) { retry(search); return; }
+        if (level.getChunkSource().getChunkNow(column.getX()>>4,column.getZ()>>4)!=null) {
+            if (!land(search,column)) retry(search);
+            return;
+        }
         var future=level.getChunkSource().getChunkFuture(column.getX()>>4,column.getZ()>>4,
             net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);
         loading=new Loading(search,column,future,event.getServer().getTickCount());
