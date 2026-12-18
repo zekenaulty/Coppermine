@@ -189,6 +189,39 @@ public final class MiningSkill {
         }
         if(xp>0)p.giveExperiencePoints(xp);
     }
+    /** The ledger key of a golem's mineral pockets in {@link GolemSkills}. */
+    static final String GOLEM_POCKETS="mining";
+    /**
+     * One golem stroke's pocket roll (#259): the gift, empty without a find, and the ledger to keep once the stroke
+     * and its gift are stored. A stroke held for room keeps its roll, so retries never re-roll.
+     */
+    record GolemPocket(ItemStack gift,GolemSkills.Ledger ledger){
+        boolean found(){return !gift.isEmpty();}
+        /** The stroke's own drops with the gift added, as one list to store whole or not at all. */
+        java.util.List<ItemStack> with(java.util.List<ItemStack> cut){
+            if(gift.isEmpty())return cut;
+            var all=new java.util.ArrayList<>(cut);all.add(gift.copy());return all;
+        }
+        void commit(GolemSkills skills){skills.record(GOLEM_POCKETS,ledger);}
+    }
+    /**
+     * A golem's Cobbleforge stroke rolls the pocket a player's stroke rolls there: the same rank odds from its Mining
+     * practice, the same dry-streak guarantee and tool relief, the same supply table, and its own bought Prospector,
+     * Prospecting Mastery and Rich Seams. Golems earn no Minecraft XP, and no specimens (Mineral Discoveries needs Deep Work).
+     */
+    static GolemPocket golemPocket(GolemSkills skills,RandomSource rand,ItemStack tool,BlockState state){
+        int r=rank(skills.experience(GolemSkills.Discipline.MINING)),manual=TradeRanks.manual(r);
+        var ledger=skills.ledger(GOLEM_POCKETS);
+        int dry=ledger.dry()+1;
+        int maxDry=OmniTool.dryLimit(ledger.found()?Math.max(12,22-r):12,tool,state);
+        boolean find=dry>=maxDry||PassiveSkillEffects.find(rand,ODDS[manual-1],
+            skills.talent("mining_prospector")+skills.talent("mining_prospecting_mastery"));
+        if(!find)return new GolemPocket(ItemStack.EMPTY,new GolemSkills.Ledger(ledger.found(),dry));
+        var gift=PassiveSkillEffects.richer(rand,supply(rand,manual),skills.talent("mining_mastery")+skills.talent("mining_rich_seams"));
+        return new GolemPocket(gift,new GolemSkills.Ledger(true,0));
+    }
+    /** The base chance of a pocket at this many marks of practice, before bought talents: 1 in this. */
+    static int pocketOdds(long marks){return ODDS[TradeRanks.manual(rank(marks))-1];}
     private static void showPocket(ServerPlayer player,ItemStack gift,ItemStack specimen,int xp){
         var toast=Component.literal("Mineral pocket · "+gift.getCount()+" ").append(gift.getHoverName());
         if(!specimen.isEmpty())toast.append(" + "+specimen.getCount()+" ").append(specimen.getHoverName());

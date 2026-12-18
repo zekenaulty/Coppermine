@@ -73,6 +73,12 @@ public final class CompanionWorkGameTests {
         return total;
     }
 
+    /** Fix the next stroke's pocket roll as a miss, so a random pocket (#259) can't need room a test doesn't leave. */
+    private static void noPocket(CompanionGolem golem) {
+        var ledger = golem.workshop().skills.ledger(MiningSkill.GOLEM_POCKETS);
+        golem.work().pocket = new MiningSkill.GolemPocket(ItemStack.EMPTY, new GolemSkills.Ledger(ledger.found(), ledger.dry() + 1));
+    }
+
     /** Work ticks until the forge has counted {@code cuts} more cuts, or the budget runs out. */
     private static void cut(GameTestHelper h, CompanionGolem golem, ServerPlayer owner, CobbleforgeEntity forge, int cuts) {
         long goal = forge.xp(FORGING) + cuts;
@@ -184,6 +190,7 @@ public final class CompanionWorkGameTests {
         var kit = golem.workshop();
         for (int slot = 0; slot < kit.cargoSlots(); slot++) kit.cargo.setStackInSlot(slot, new ItemStack(Items.DIRT, 64));
         assign(h, golem, pos);
+        noPocket(golem);
         for (int tick = 0; tick < 300; tick++) { golem.tickCount++; golem.workStep(level, owner); }
         h.assertTrue(forge.xp(FORGING) == 0 && golem.work() != null && golem.work().status == CompanionWork.Status.CARGO_FULL
                 && count(golem, Items.DIRT) == 64 * kit.cargoSlots(), "a full cargo lost, dropped or counted a cut");
@@ -202,6 +209,7 @@ public final class CompanionWorkGameTests {
         golem.workStep(level, owner);
         h.assertTrue(golem.work() != null && golem.work().status == CompanionWork.Status.NO_TOOL, "a missing tool ended or kept the work");
         kit.gear.setStackInSlot(CompanionWorkshop.TOOL, tool);
+        noPocket(golem);
         cut(h, golem, owner, forge, 1);
         h.succeed();
     }
@@ -336,6 +344,7 @@ public final class CompanionWorkGameTests {
         fillGroups(table, java.util.Set.of(Items.GRAVEL, Items.SAND));
         for (int slot = 0; slot < kit.cargoSlots(); slot++) kit.cargo.setStackInSlot(slot, new ItemStack(Items.DIRT, 64));
         assign(h, golem, pos);
+        noPocket(golem);
         for (int tick = 0; tick < 300; tick++) { golem.tickCount++; golem.workStep(level, owner); }
         h.assertTrue(forge.xp(FORGING) == 31 && golem.work().status == CompanionWork.Status.CARGO_FULL
                         && supplies(golem, Items.COBBLESTONE) == 1 && supplies(golem, Items.GRAVEL) == 0 && count(golem, Items.GRAVEL) == 0
@@ -380,6 +389,92 @@ public final class CompanionWorkGameTests {
         kit.tick(level);
         h.assertTrue(kit.tool().getDamageValue() < worn.getDamageValue() && supplies(golem, core) == 1,
                 "the companion did not mend its Omni-Tool from its supplies");
+        h.succeed();
+    }
+
+    /** The rank-one supply table a fresh companion's pocket draws from, with each find's count (MiningSkill.supply). */
+    private static java.util.Map<net.minecraft.world.item.Item, Integer> firstRankPockets() {
+        return java.util.Map.of(Items.COAL, 3, Items.ANDESITE, 3, Items.FLINT, 3, Items.IRON_NUGGET, 4,
+                com.simibubi.create.AllItems.COPPER_NUGGET.get(), 4, com.simibubi.create.AllItems.ZINC_NUGGET.get(), 4);
+    }
+
+    /** Everything in the companion's cargo that a Cobbleforge cut itself does not drop. */
+    private static java.util.List<ItemStack> finds(CompanionGolem golem) {
+        var out = new java.util.ArrayList<ItemStack>();
+        var cargo = golem.workshop().cargo;
+        for (int slot = 0; slot < cargo.getSlots(); slot++) {
+            var stack = cargo.getStackInSlot(slot);
+            if (!stack.isEmpty() && !stack.is(Items.COBBLESTONE) && !stack.is(Items.GRAVEL) && !stack.is(Items.SAND) && !stack.is(Items.DIRT))
+                out.add(stack);
+        }
+        return out;
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void aCompanionsFirstMineralPocketTurnsUpWithinTwelveCutsIntoItsStorage(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = forge(h);
+        var forge = (CobbleforgeEntity) level.getBlockEntity(pos);
+        var owner = owner(h, pos);
+        var golem = companion(h, owner, pos.east(), true, false);
+        var skills = golem.workshop().skills;
+        assign(h, golem, pos);
+        int cuts = 0;
+        while (cuts < 12 && finds(golem).isEmpty()) { cut(h, golem, owner, forge, 1); cuts++; }
+        var found = finds(golem);
+        h.assertTrue(found.size() == 1, "no pocket within twelve cuts, as a player's first is guaranteed: " + found);
+        var gift = found.getFirst();
+        h.assertTrue(firstRankPockets().getOrDefault(gift.getItem(), -1) == gift.getCount(),
+                "the pocket is not from the player's rank-one supply table: " + gift);
+        var ledger = skills.ledger(MiningSkill.GOLEM_POCKETS);
+        h.assertTrue(ledger.found() && ledger.dry() == 0 && golem.work().pocket == null, "the find was not recorded: " + ledger);
+        h.assertTrue(count(golem, Items.COBBLESTONE) == cuts && skills.experience(GolemSkills.Discipline.MINING) == cuts,
+                "a pocket changed the cut or the practice");
+        h.assertTrue(owner.totalExperience == 0 && MiningSkill.marks(owner) == 0, "a golem pocket paid the player");
+
+        // The ledger outlives a reload; the next guarantee is the player's longer one after a first find.
+        var saved = new CompoundTag();
+        golem.saveWithoutId(saved);
+        var copy = CompanionContent.TYPE.get().create(level);
+        copy.load(saved);
+        h.assertTrue(copy.workshop().skills.ledger(MiningSkill.GOLEM_POCKETS).equals(ledger), "a reload lost the pocket ledger");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void aHeldStrokeKeepsItsPocketAndStoresItWholeExactlyOnce(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = forge(h);
+        var forge = (CobbleforgeEntity) level.getBlockEntity(pos);
+        var owner = owner(h, pos);
+        var golem = companion(h, owner, pos.east(), true, false);
+        var kit = golem.workshop();
+        // Eleven dry strokes: the twelfth is the guaranteed first find.
+        kit.skills.record(MiningSkill.GOLEM_POCKETS, new GolemSkills.Ledger(false, 11));
+        for (int slot = 0; slot < kit.cargoSlots(); slot++) kit.cargo.setStackInSlot(slot, new ItemStack(Items.DIRT, 64));
+        assign(h, golem, pos);
+        for (int tick = 0; tick < 300; tick++) { golem.tickCount++; golem.workStep(level, owner); }
+        var held = golem.work().pocket;
+        h.assertTrue(held != null && held.found() && golem.work().status == CompanionWork.Status.CARGO_FULL && forge.xp(FORGING) == 0,
+                "the stroke did not hold its guaranteed pocket");
+        var gift = held.gift().copy();
+
+        // Room for the cobblestone alone: the stroke still waits, with the same roll, and the ledger is untouched.
+        kit.cargo.setStackInSlot(4, ItemStack.EMPTY);
+        for (int tick = 0; tick < 100; tick++) { golem.tickCount++; golem.workStep(level, owner); }
+        h.assertTrue(forge.xp(FORGING) == 0 && golem.work().pocket == held && count(golem, Items.COBBLESTONE) == 0
+                        && kit.skills.ledger(MiningSkill.GOLEM_POCKETS).equals(new GolemSkills.Ledger(false, 11))
+                        && kit.skills.experience(GolemSkills.Discipline.MINING) == 0,
+                "a stroke without room for its pocket stored part of itself, re-rolled or advanced the ledger");
+
+        kit.cargo.setStackInSlot(5, ItemStack.EMPTY);
+        cut(h, golem, owner, forge, 1);
+        var found = finds(golem);
+        h.assertTrue(found.size() == 1 && ItemStack.matches(found.getFirst(), gift) && count(golem, Items.COBBLESTONE) == 1,
+                "the held pocket did not land with its cut: " + found + " for " + gift);
+        h.assertTrue(kit.skills.ledger(MiningSkill.GOLEM_POCKETS).equals(new GolemSkills.Ledger(true, 0)) && golem.work().pocket == null
+                && kit.skills.experience(GolemSkills.Discipline.MINING) == 1, "the stored pocket was not recorded once");
+        h.assertTrue(owner.totalExperience == 0, "a golem pocket paid Minecraft XP");
         h.succeed();
     }
 }

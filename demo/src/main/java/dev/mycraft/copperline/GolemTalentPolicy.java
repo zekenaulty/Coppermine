@@ -9,14 +9,15 @@ import java.util.Map;
  * ({@link SkillTrees}) so the policy can change without touching prices, caps or prerequisites.
  *
  * <p>A node is listed only when golem work has an authoritative path for its effect. Every other node is unavailable
- * to golems and never bought; mineral pockets, harvest finds and workshop dividends are player mechanics golems lack.
+ * to golems and never bought. Companion Cobbleforge strokes roll mineral pockets (#259), so Prospector, Rich Seams and
+ * Prospecting Mastery are listed; harvest finds and workshop dividends have no golem path yet.
  *
  * <p>Spending rule: in priority order, buy one rank of the first node the golem can buy now (cap, lifetime-XP gate,
  * prerequisites and price all pass); repeat until none can be bought. Unspent XP stays for later.
  */
 final class GolemTalentPolicy {
     private static final Map<SkillTrees.Skill, List<String>> ORDER = new EnumMap<>(Map.of(
-        SkillTrees.Skill.MINING, List.of("mining_rhythm"),
+        SkillTrees.Skill.MINING, List.of("mining_rhythm", "mining_prospector", "mining_rich_seams", "mining_prospecting_mastery"),
         SkillTrees.Skill.HARVEST, List.of("harvest_rhythm"),
         SkillTrees.Skill.COMBAT, List.of("combat_guard", "combat_slayer", "combat_execution"),
         SkillTrees.Skill.EXPLORATION, List.of("exploration_stride")));
@@ -69,7 +70,7 @@ final class GolemTalentPolicy {
                         + (why.isEmpty() ? "" : " · " + why));
             }
         }
-        if (!lines.isEmpty()) lines.add("Pocket, find and dividend nodes are player-only.");
+        if (!lines.isEmpty()) lines.add("Harvest-find and dividend nodes are player-only for now.");
         return lines;
     }
 

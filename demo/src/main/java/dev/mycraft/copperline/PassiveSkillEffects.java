@@ -191,16 +191,24 @@ public final class PassiveSkillEffects {
     }
 
     static boolean find(ServerPlayer player, String node, RandomSource random, int odds, String mastery) {
-        double bonus = value(player, node) + value(player, mastery);
+        return find(random, odds, value(player, node) + value(player, mastery));
+    }
+
+    /** The find roll on its own, shared by players and golems (#259): {@code bonus} is the bought chance in points. */
+    static boolean find(RandomSource random, int odds, double bonus) {
         return bonus > 0 ? random.nextDouble() < Math.min(1, 1.0 / odds + bonus) : random.nextInt(odds) == 0;
     }
 
     /** Fractional item gains are rounded stochastically, so one-item finds also receive their advertised average. */
     static ItemStack richer(ServerPlayer player, ItemStack stack, double bonus) {
+        return richer(player.getRandom(), stack, bonus);
+    }
+
+    static ItemStack richer(RandomSource random, ItemStack stack, double bonus) {
         if (stack.isEmpty() || !(bonus > 0)) return stack;
         double extra = stack.getCount() * Math.min(1, bonus);
         int whole = (int) extra;
-        if (player.getRandom().nextDouble() < extra - whole) whole++;
+        if (random.nextDouble() < extra - whole) whole++;
         if (whole > 0) stack.grow(whole);
         return stack;
     }

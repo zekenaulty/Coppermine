@@ -37,9 +37,24 @@ A companion with an installed Project Table, or an installed Refinery with its b
 
 A forge cut lands as a whole or not at all. If the cobblestone fits the drawer but the bonus gravel fits nowhere, nothing is stored and nothing is paid. The companion holds that finished stroke and reports full storage. Once there's room it stores the whole cut, splitting it between the drawer and the cargo if it must. Storage transfers treat a companion the same way: the table's supplies first, then cargo.
 
+### Mineral pockets
+
+Each forge stroke rolls the mineral pocket that the same stroke would give you (#259):
+
+- **The same odds.** The base chance comes from the companion's own Mining practice, at the rank your marks would give: 1 in 16 at first, 1 in 5 at the top.
+- **The same guarantee.** Its first pocket turns up within 12 strokes. Later ones come within 21, falling to 12 as its rank rises, and sooner with a seasoned Omni-Tool.
+- **The same table.** A pocket holds the supplies yours would: coal, andesite, flint, nuggets and, at higher ranks, raw ores, redstone, lapis, quartz, gold nuggets or a diamond.
+- **Its own talents.** Prospector and Prospecting Mastery add to the chance, and Rich Seams adds to the pocket's size. The companion buys them itself with its Mining practice.
+
+A pocket is stored with its stroke, in the same transaction, so both land or neither does. A stroke held for room keeps the pocket it rolled. It doesn't roll again. The forge rings when a pocket is stored.
+
+The companion keeps its own pocket ledger, separate from yours, so mining beside it doesn't change your odds or guarantee. It earns no Minecraft XP from pockets, and you earn none from its work.
+
+Two player rewards don't carry over. Mineral Discoveries specimens need Deep Work, which golems never buy, and a pocket's Minecraft XP has no golem equivalent. These deviations are open for review on #259.
+
 To call it back, crouch-use it with your Omni-Tool. It stays selected, so you can assign another forge straight away. Picking a mode in its controls also calls it back. The controls title shows what it's doing. Packing the companion ends the job; reloading the world keeps it.
 
-[CompanionWorkGameTests](../demo/src/testmod/java/dev/mycraft/copperline/CompanionWorkGameTests.java) covers selection, refusal, assignment, release and the pickup gesture; a companion walking to its forge; cuts beside a player with exact cargo, wear and XP; full cargo and worn or missing tools; reload, forge removal and an unreachable forge; cuts landing in an installed table and then a Refinery past a full old cargo, through a reload; a bonus cut that fits nowhere being refused whole and later split between supplies and cargo; and pickups and tool repairs using the supplies.
+[CompanionWorkGameTests](../demo/src/testmod/java/dev/mycraft/copperline/CompanionWorkGameTests.java) covers selection, refusal, assignment, release and the pickup gesture; a companion walking to its forge; cuts beside a player with exact cargo, wear and XP; full cargo and worn or missing tools; reload, forge removal and an unreachable forge; cuts landing in an installed table and then a Refinery past a full old cargo, through a reload; a bonus cut that fits nowhere being refused whole and later split between supplies and cargo; pickups and tool repairs using the supplies; the first pocket within twelve cuts, from the rank-one table, into storage and through a reload, with no player XP; and a held stroke keeping its pocket, refusing to split it from the cut, and storing both exactly once.
 
 ## Shorelines and travel
 

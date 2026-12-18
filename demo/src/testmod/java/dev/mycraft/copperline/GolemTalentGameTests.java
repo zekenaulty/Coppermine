@@ -32,11 +32,13 @@ public final class GolemTalentGameTests {
         skills.award(MINING, 336);
         h.assertTrue(skills.rank(rhythm) == 5 && skills.available(SkillTrees.Skill.MINING) == 0 && near(skills.talent("mining_rhythm"), .25),
                 "five ranks should cost the player's 360 and give 25%");
+        // Prospector comes next now that companion strokes roll pockets (#259); Deep Work has no golem path.
         skills.award(MINING, 50);
-        h.assertTrue(skills.rank(rhythm) == 5 && skills.available(SkillTrees.Skill.MINING) == 50, "a capped node was overbought or XP lost");
-        h.assertTrue(skills.talent("mining_prospector") == 0 && skills.rank(node("mining_prospector")) == 0
-                && GolemTalentPolicy.reason(skills, node("mining_prospector")).equals("Not available to golems."),
-                "a pocket node was bought or offered");
+        h.assertTrue(skills.rank(rhythm) == 5 && skills.rank(node("mining_prospector")) == 1 && skills.available(SkillTrees.Skill.MINING) == 26
+                && near(skills.talent("mining_prospector"), .02), "a capped node was overbought, or Prospector was not bought next");
+        h.assertTrue(skills.talent("mining_deep_work") == 0 && skills.rank(node("mining_deep_work")) == 0
+                && GolemTalentPolicy.reason(skills, node("mining_deep_work")).equals("Not available to golems."),
+                "an underwater node was bought or offered");
 
         // Guard first, then Slayer; Finishing Blow needs Slayer 2 and 128 lifetime XP, and is bought when Slayer 3 is not affordable.
         var combat = new GolemSkills();
@@ -75,15 +77,17 @@ public final class GolemTalentGameTests {
                 "practice saved before trees did not buy its nodes");
 
         var forged = skills.save();
-        forged.getCompound(GolemSkills.TALENTS).getCompound("Ranks").putInt("mining_prospector", 3);
+        forged.getCompound(GolemSkills.TALENTS).getCompound("Ranks").putInt("mining_deep_work", 3);
         var loaded = new GolemSkills();
         loaded.load(forged);
-        h.assertTrue(loaded.rank(node("mining_prospector")) == 0 && loaded.talent("mining_prospector") == 0, "an unsupported saved node was kept");
+        h.assertTrue(loaded.rank(node("mining_deep_work")) == 0 && loaded.talent("mining_deep_work") == 0, "an unsupported saved node was kept");
 
         // Two trained Artisans merge: practice adds up, bought nodes are bought again from the total, not added.
         var plan = (IntegrationPlan) h.getLevel().getRecipeManager().byKey(Copperline.id("integration/artisan_golem")).orElseThrow().value();
         var parts = plan.getIngredients().stream().map(i -> i.isEmpty() ? ItemStack.EMPTY : i.getItems()[0].copy()).toList();
         var one = new GolemSkills(); one.award(WOODCUTTING, 200);
+        // A donor's pocket ledger (#259) neither blocks the merge nor passes to the heir.
+        one.record(MiningSkill.GOLEM_POCKETS, new GolemSkills.Ledger(true, 3));
         var two = new GolemSkills(); two.award(WOODCUTTING, 100);
         h.assertTrue(one.rank(node("harvest_rhythm")) == 3 && two.rank(node("harvest_rhythm")) == 2, "fixture practice bought unexpected ranks");
         for (int i = 0; i < 2; i++) {
@@ -103,6 +107,7 @@ public final class GolemTalentGameTests {
         h.assertTrue(heir.earned(SkillTrees.Skill.HARVEST) == 300 && heir.rank(node("harvest_rhythm")) == 4
                 && heir.spent(SkillTrees.Skill.HARVEST) == 240 && near(artisan.talent("harvest_rhythm"), .20),
                 "inheritance doubled or lost bought nodes: rank " + heir.rank(node("harvest_rhythm")) + ", spent " + heir.spent(SkillTrees.Skill.HARVEST));
+        h.assertTrue(heir.ledger(MiningSkill.GOLEM_POCKETS).equals(GolemSkills.Ledger.NEW), "the heir inherited a donor's pocket ledger");
         h.succeed();
     }
 
@@ -168,6 +173,82 @@ public final class GolemTalentGameTests {
         var lines = GolemTalentPolicy.describe(fighter.workshop().skills);
         h.assertTrue(lines.stream().anyMatch(l -> l.contains("Battle Guard 5/5")) && lines.stream().anyMatch(l -> l.contains("Auto-buy"))
                 && lines.getLast().contains("player-only"), "the tree summary is missing: " + lines);
+        h.succeed();
+    }
+
+    /** Skills with the given bought ranks and no practice, as a save would hold them. */
+    private static GolemSkills bought(java.util.Map<String, Integer> nodes) {
+        var tag = new CompoundTag();
+        var talents = new CompoundTag();
+        var ranks = new CompoundTag();
+        nodes.forEach(ranks::putInt);
+        talents.put("Spent", new CompoundTag());
+        talents.put("Ranks", ranks);
+        tag.put(GolemSkills.TALENTS, talents);
+        var skills = new GolemSkills();
+        skills.load(tag);
+        return skills;
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void golemsBuyThePocketNodesInOrderAndTheyChangeTheRoll(GameTestHelper h) {
+        // Quarry Rhythm 360, Prospector 360, Rich Seams 64+128+192, then Prospecting Mastery at 1024 lifetime XP: 128, 512, 1152, 2048.
+        var skills = new GolemSkills();
+        skills.award(MINING, 1103);
+        h.assertTrue(skills.rank(node("mining_prospector")) == 5 && skills.rank(node("mining_rich_seams")) == 2
+                && skills.rank(node("mining_prospecting_mastery")) == 0, "the pocket nodes were bought out of order");
+        skills.award(MINING, 1);
+        h.assertTrue(skills.rank(node("mining_rich_seams")) == 3 && skills.available(SkillTrees.Skill.MINING) == 0,
+                "Rich Seams 3 was not bought with the 1104th point");
+        skills.award(MINING, 5000 - 1104);
+        h.assertTrue(skills.rank(node("mining_rhythm")) == 5 && skills.rank(node("mining_prospecting_mastery")) == 4
+                && skills.available(SkillTrees.Skill.MINING) == 56 && skills.rank(node("mining_mastery")) == 0
+                && skills.rank(node("mining_discoveries")) == 0, "Prospecting Mastery or an unsupported node was bought wrongly");
+        h.assertTrue(near(skills.talent("mining_prospector"), .10) && near(skills.talent("mining_rich_seams"), .30)
+                && near(skills.talent("mining_prospecting_mastery"), .20 * 4 / 24), "a pocket node's value differs from the player's");
+        var lines = GolemTalentPolicy.describe(skills);
+        h.assertTrue(lines.stream().anyMatch(l -> l.contains("Prospector 5/5")) && lines.stream().anyMatch(l -> l.contains("Rich Seams 3/3")),
+                "the tree summary does not show the pocket nodes: " + lines);
+
+        // The find chance is the player's: base odds from the golem's rank plus the bought points. Seeded, so exact.
+        h.assertTrue(MiningSkill.pocketOdds(0) == 16 && MiningSkill.pocketOdds(5000) == 8, "the rank odds moved");
+        var state = StartContent.COBBLEFORGE.get().defaultBlockState();
+        int rolls = 20000;
+        double expected = 1.0 / 8 + .10 + .20 * 4 / 24;
+        var rand = net.minecraft.util.RandomSource.create(259);
+        skills.record(MiningSkill.GOLEM_POCKETS, new GolemSkills.Ledger(true, 0));
+        int finds = 0;
+        for (int i = 0; i < rolls; i++) if (MiningSkill.golemPocket(skills, rand, ItemStack.EMPTY, state).found()) finds++;
+        h.assertTrue(Math.abs(finds / (double) rolls - expected) < .01, "pocket rate " + finds / (double) rolls + ", expected " + expected);
+        var untrained = new GolemSkills();
+        untrained.record(MiningSkill.GOLEM_POCKETS, new GolemSkills.Ledger(true, 0));
+        finds = 0;
+        for (int i = 0; i < rolls; i++) if (MiningSkill.golemPocket(untrained, rand, ItemStack.EMPTY, state).found()) finds++;
+        h.assertTrue(Math.abs(finds / (double) rolls - 1.0 / 16) < .01, "untrained pocket rate " + finds / (double) rolls);
+
+        // Rich Seams adds 10% per rank to what a pocket holds. A dry streak at its limit makes every roll a find.
+        var seams = bought(java.util.Map.of("mining_rich_seams", 3));
+        var plain = new GolemSkills();
+        h.assertTrue(near(seams.talent("mining_rich_seams"), .30) && seams.experience(MINING) == 0, "fixture ranks did not load");
+        long[] items = new long[2];
+        for (int pass = 0; pass < 2; pass++) {
+            var who = pass == 0 ? plain : seams;
+            who.record(MiningSkill.GOLEM_POCKETS, new GolemSkills.Ledger(false, 11));
+            var roll = net.minecraft.util.RandomSource.create(2590);
+            for (int i = 0; i < 4000; i++) {
+                var pocket = MiningSkill.golemPocket(who, roll, ItemStack.EMPTY, state);
+                h.assertTrue(pocket.found(), "a roll at the dry limit missed");
+                items[pass] += pocket.gift().getCount();
+            }
+        }
+        double ratio = items[1] / (double) items[0];
+        h.assertTrue(Math.abs(ratio - 1.30) < .03, "Rich Seams 3 changed pocket yield by " + ratio + ", expected 1.30");
+
+        // The ledger round-trips with the rest of the skills.
+        var copy = new GolemSkills();
+        copy.load(skills.save());
+        h.assertTrue(copy.save().equals(skills.save()) && copy.ledger(MiningSkill.GOLEM_POCKETS).equals(new GolemSkills.Ledger(true, 0)),
+                "a reload changed the pocket ledger");
         h.succeed();
     }
 }
