@@ -261,9 +261,17 @@ public final class NearbyWildsHomes {
                 tell("Your team's Wilds home is already registered. Use the gate to visit it.");
                 return true;
             }
-            if (level.getGameTime() > expires || level.getGameTime() > deadline) {
+            if (level.getGameTime() > expires) {
+                reject("Total search timeout");
                 tell("Wilds home preparation timed out safely. Try the gate again; no established home was changed.");
                 return true;
+            }
+            if (level.getGameTime() > deadline) {
+                reject("Phase timeout: " + phase);
+                if (phase == Phase.HOME) return nextHome();
+                phase = Phase.NEXT;
+                deadline = level.getGameTime() + PHASE_TICKS;
+                return false;
             }
             if (!FTBChunksAPI.api().isManagerLoaded()) return false;
             if (level.getGameTime() >= notice) {
@@ -379,17 +387,17 @@ public final class NearbyWildsHomes {
             while (homeIndex < homes.size()) {
                 home = homes.get(homeIndex++);
                 var bounds = boundsFor(home);
-                if (cloneOrigin!=null && !HomeClone.inRange(cloneOrigin,home)) continue;
+                if (cloneOrigin!=null && !HomeClone.inRange(cloneOrigin,home)) { reject("Clearing outside clone range"); continue; }
                 if (avoid.intersects(bounds.minX(), bounds.minZ(), bounds.maxX(), bounds.maxZ())
-                        || !insideBorder(bounds)) continue;
+                        || !insideBorder(bounds)) { reject("Clearing overlaps village or world border"); continue; }
                 var chunks = bounds.intersectingChunks().toList();
-                if (claimed(chunks)) continue;
+                if (claimed(chunks)) { reject("Clearing claimed before loading"); continue; }
                 // A previously loaded chunk without our own fresh-generation snapshot cannot be proven unchanged.
                 if (chunks.stream().anyMatch(pos -> level.getChunkSource().getChunkNow(pos.x, pos.z) != null
-                        && !fresh.containsKey(pos.toLong()))) continue;
+                        && !fresh.containsKey(pos.toLong()))) { reject("Clearing lacks fresh terrain provenance"); continue; }
                 int predicted = level.getChunkSource().getGenerator().getBaseHeight(home.getX(), home.getZ(),
                     Heightmap.Types.OCEAN_FLOOR_WG, level, level.getChunkSource().randomState());
-                if (predicted <= level.getSeaLevel()) continue;
+                if (predicted <= level.getSeaLevel()) { reject("Predicted clearing below sea level"); continue; }
                 var load = new ArrayList<>(villageChunks);
                 load.addAll(chunks);
                 if(cloneOrigin!=null)load.addAll(boundsFor(cloneOrigin).intersectingChunks().toList());
