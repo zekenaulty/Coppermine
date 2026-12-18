@@ -55,7 +55,9 @@ public final class VillageBoardMenu extends AbstractContainerMenu {
         nextRefresh = sp.level().getGameTime() + REFRESH_TICKS;
         if (snapshot.equals(sent)) return;
         sent = snapshot.copy();
-        PacketDistributor.sendToPlayer(sp, new CoordinatorMenu.View(containerId, snapshot));
+        // GameTest actors have no network channel to carry the payload.
+        if (sp.connection != null && sp.connection.getConnection().channel() != null)
+            PacketDistributor.sendToPlayer(sp, new CoordinatorMenu.View(containerId, snapshot));
     }
 
     public void readSnapshot(CompoundTag next) { if (next != null) snapshot = next; }
