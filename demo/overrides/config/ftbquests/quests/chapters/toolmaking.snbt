@@ -531,6 +531,47 @@
       ]
     },
     {
+      "id": "449F81B463DB7691",
+      "x": -7,
+      "y": 5,
+      "icon": {
+        "id": "mycraft:work_belt",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3F90984B592C2FD9",
+          "type": "item",
+          "item": {
+            "id": "mycraft:work_belt",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "149685F98C857A5C",
+      "x": -5,
+      "y": 5,
+      "icon": {
+        "id": "mycraft:barrel_drawer",
+        "count": 1
+      },
+      "dependencies": [
+        "449F81B463DB7691"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2783F47C4C2AD7B7",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
       "id": "46CCF5DA370C1C75",
       "x": -1,
       "y": 5.5,

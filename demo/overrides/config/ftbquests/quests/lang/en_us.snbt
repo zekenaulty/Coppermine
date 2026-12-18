@@ -632,6 +632,11 @@
     "Set a connected face to Products in Sides to export finished drawer stock, completed smelting and crafting results, and completed byproducts waiting behind a full drawer. Refine keeps mineral intermediates for finishing while it is enabled. Storage gives deliberate access to raw drawer stock; Output still means the pinned crafting result. Zinc washing also yields Gunpowder: 1/18 chance per loose fine, or 50% per nine-fines pile, with the existing metal yield preserved."
   ],
   "reward.1E0A3C629F588C7B.title": "Room for the next order",
+  "quest.117A40B5081AAB4F.title": "Weave your first mesh",
+  "quest.117A40B5081AAB4F.quest_desc": [
+    "Use four sticks and four wheat or string to craft a Fiber Mesh. Keep seeds for replanting.",
+    "Next, collect four cobblestone and find flowing water."
+  ],
   "quest.2CD94D5FCAA609A6.title": "Four stones in a stream",
   "quest.2CD94D5FCAA609A6.quest_subtitle": "Recover the minerals for your first moving axle",
   "quest.2CD94D5FCAA609A6.quest_desc": [
@@ -921,6 +926,18 @@
   "quest.68294B9D4B8B1728.quest_desc": [
     "Mix an iron ingot with two carbon flux (coal dust or cinder flour) over a superheated Blaze Burner: feed it a Blaze Cake. Steel is the best iron-tier core, lasting and fast."
   ],
+  "quest.449F81B463DB7691.title": "Carry your workshop",
+  "quest.449F81B463DB7691.quest_desc": [
+    "Craft a Work Belt from two leather, three copper ingots and string. Flax provides renewable string and leather; dried kelp and a furnace complete the leather route.",
+    "Fit a Barrel Drawer before relying on the belt for collection."
+  ],
+  "quest.149685F98C857A5C.title": "Make room for the haul",
+  "quest.149685F98C857A5C.quest_desc": [
+    "Craft a Barrel Drawer from a barrel, one copper ingot and two iron nuggets.",
+    "Hold the Work Belt in your offhand and the Barrel Drawer in your main hand. Sneak-right-click an accessible placed Project Table to install the drawer. Equip the belt, mine with your Omni-Tool, then inspect the belt for collected resources.",
+    "This is a manual practice check: confirm that resources actually entered the belt before marking it complete. Ground-item pickup requires a separate magnet fitting."
+  ],
+  "task.2783F47C4C2AD7B7.title": "I fitted storage and checked collected resources",
   "quest.46CCF5DA370C1C75.title": "The benchhand with a whisk",
   "quest.46CCF5DA370C1C75.quest_subtitle": "Integrated machinery, shared workshop supplies",
   "quest.46CCF5DA370C1C75.quest_desc": [

@@ -365,6 +365,26 @@
       ]
     },
     {
+      "id": "117A40B5081AAB4F",
+      "x": -10,
+      "y": 0,
+      "icon": {
+        "id": "mycraft:fiber_mesh",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5D7C56519C0687E8",
+          "type": "item",
+          "item": {
+            "id": "mycraft:fiber_mesh",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
       "id": "2CD94D5FCAA609A6",
       "x": -7,
       "y": 0,
