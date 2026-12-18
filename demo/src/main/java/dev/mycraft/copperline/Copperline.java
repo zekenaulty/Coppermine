@@ -96,6 +96,7 @@ public class Copperline {
         ConduitContent.register(modBus);
         PowerContent.register(modBus);
         LightingContent.register(modBus);
+        VillageBoardContent.register(modBus);
         GolemContent.register(modBus);
         PrecisionContent.register(modBus);
         ShiftTransmissionContent.register(modBus);

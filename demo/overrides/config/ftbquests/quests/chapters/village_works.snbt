@@ -24,6 +24,23 @@
       ]
     },
     {
+      "id": "62CF0F75203B8376",
+      "x": 2,
+      "y": 0,
+      "icon": {
+        "id": "mycraft:village_noticeboard",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "05124A9A33420584",
+          "type": "advancement",
+          "advancement": "mycraft:village/noticeboard"
+        }
+      ]
+    },
+    {
       "id": "5F9CE1E9F63F761B",
       "x": -3,
       "y": 2,
