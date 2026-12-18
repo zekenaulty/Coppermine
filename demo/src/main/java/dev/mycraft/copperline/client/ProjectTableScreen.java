@@ -214,7 +214,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         if(filtering()){
             var matcher=searching()?new DrawerFindQuery(findText.getValue()):null;
             var view=dev.mycraft.copperline.ItemFilters.visible(drawerStock(),matcher==null?null:matcher::matches,
-                    filters,InventoryFilters.classifier(),PAGE);
+                    filters.rules(),InventoryFilters.classifier(),PAGE);
             matches.addAll(view.matches());shown.addAll(view.shown());hiddenByFilters=view.hidden();
         }
         filteredPage=resetPage?0:Math.clamp(filteredPage,0,viewPages()-1);

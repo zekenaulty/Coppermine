@@ -130,8 +130,9 @@ final class FilterOverlay {
     static final class Toggle extends Button {
         private final ItemFilters.View view;
         private boolean shownActive;
-        Toggle(int x, int y, ItemFilters.View view, OnPress press) {
-            super(x, y, 12, 14, label("button", "Filters"), press, DEFAULT_NARRATION);
+        Toggle(int x, int y, ItemFilters.View view, OnPress press) { this(x, y, 14, view, press); }
+        Toggle(int x, int y, int height, ItemFilters.View view, OnPress press) {
+            super(x, y, 12, height, label("button", "Filters"), press, DEFAULT_NARRATION);
             this.view = view;
             setTooltipDelay(java.time.Duration.ofMillis(550));
             tip();
@@ -151,6 +152,7 @@ final class FilterOverlay {
             g.fill(x + 1, y + 1, x + w - 1, y + h - 1, on ? 0xff166357 : active ? 0xff304e4d : 0xffb6ae98);
             if (active) g.fill(x + 1, y + 1, x + w - 1, y + 2, focus ? StationUi.PAPER_LIGHT : 0xffb98657);
             int ink = active ? StationUi.PANEL_TEXT : StationUi.MUTED;
+            y += (h - 14) / 2; // the funnel stays centred on taller toolbars
             g.fill(x + 2, y + 4, x + 10, y + 5, ink);
             g.fill(x + 3, y + 5, x + 9, y + 6, ink);
             g.fill(x + 4, y + 6, x + 8, y + 7, ink);

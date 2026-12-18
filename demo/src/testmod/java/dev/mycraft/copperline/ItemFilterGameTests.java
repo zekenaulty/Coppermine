@@ -10,6 +10,13 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import io.netty.buffer.Unpooled;
+import io.netty.handler.codec.DecoderException;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.inventory.ClickType;
+import net.neoforged.fml.ModList;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.Item;
@@ -176,7 +183,7 @@ public final class ItemFilterGameTests {
         var sorter = classifier(h);
         var view = store().view("maker", "drawer");
         view.set(Category.SEEDS_CROPS, Mode.HIDE);
-        var visible = ItemFilters.visible(stock, null, view, sorter, ProjectTableEntity.PAGE);
+        var visible = ItemFilters.visible(stock, null, view.rules(), sorter, ProjectTableEntity.PAGE);
         java.util.function.IntPredicate seed = i -> sorter.categories(stock.get(i)).contains(Category.SEEDS_CROPS);
         int seedCells = (int) java.util.stream.IntStream.range(0, cells).filter(seed).count();
         h.assertTrue(seedCells >= 10, "the fixture's seeds and crops were not recognised: " + seedCells);
@@ -224,7 +231,7 @@ public final class ItemFilterGameTests {
         view.set(Category.SEEDS_CROPS, Mode.HIDE);
 
         // Filters alone: the last page is topped up with empty cells so there is somewhere to drop an item.
-        var filtered = ItemFilters.visible(stock, null, view, sorter, ProjectTableEntity.PAGE);
+        var filtered = ItemFilters.visible(stock, null, view.rules(), sorter, ProjectTableEntity.PAGE);
         h.assertTrue(filtered.matches().equals(List.of(1, 2, 3)) && filtered.hidden() == 1, "filters alone: " + filtered);
         // Every empty cell fits on this one page; the hidden seed's cell is the only one not offered.
         h.assertTrue(filtered.shown().size() == menu.drawerSlots() - 1 && filtered.shown().subList(3, filtered.shown().size())
@@ -234,10 +241,10 @@ public final class ItemFilterGameTests {
 
         // Find's text narrows further and does not add empty cells.
         var oak = new DrawerFindQuery("oak");
-        var found = ItemFilters.visible(stock, oak::matches, view, sorter, ProjectTableEntity.PAGE);
+        var found = ItemFilters.visible(stock, oak::matches, view.rules(), sorter, ProjectTableEntity.PAGE);
         h.assertTrue(found.matches().equals(List.of(1, 2)) && found.shown().equals(found.matches()), "Find with filters: " + found);
         var seeds = new DrawerFindQuery("seeds");
-        h.assertTrue(ItemFilters.visible(stock, seeds::matches, view, sorter, ProjectTableEntity.PAGE).matches().isEmpty(),
+        h.assertTrue(ItemFilters.visible(stock, seeds::matches, view.rules(), sorter, ProjectTableEntity.PAGE).matches().isEmpty(),
             "Find showed an item the filters hide");
 
         // Sorting rearranges the drawer; the filtered view follows the items, not the old cells.
@@ -245,7 +252,7 @@ public final class ItemFilterGameTests {
         bench.sync(menu);
         var sorted = new ArrayList<ItemStack>();
         for (int i = 0; i < menu.drawerSlots(); i++) sorted.add(menu.getSlot(ProjectTableMenu.drawerMenuSlot(i)).getItem());
-        var after = ItemFilters.visible(sorted, null, view, sorter, ProjectTableEntity.PAGE);
+        var after = ItemFilters.visible(sorted, null, view.rules(), sorter, ProjectTableEntity.PAGE);
         h.assertTrue(after.matches().size() == 3 && after.matches().stream().noneMatch(i -> sorted.get(i).is(Items.WHEAT_SEEDS)),
             "after sorting the filter showed " + after.matches());
         h.succeed();
@@ -268,6 +275,86 @@ public final class ItemFilterGameTests {
         h.assertTrue(menu.matchingDrawerCount(of(Items.OAK_PLANKS)) == 4, "covering the drawer changed what it holds");
         menu.coverDrawer(false);
         h.assertTrue(drawer.isActive(), "closing the panel did not bring the drawer back");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void filterRulesCrossTheNetworkIntact(GameTestHelper h) {
+        var rules = new ItemFilters.Rules(Map.of(Category.SEEDS_CROPS, Mode.HIDE, Category.FOOD, Mode.ONLY, Category.TOOLS, Mode.ANY),
+            Set.of("create", "minecraft"));
+        h.assertTrue(rules.active() && !rules.modes().containsKey(Category.TOOLS), "Any was kept as a choice");
+        var buf = new FriendlyByteBuf(Unpooled.buffer());
+        ItemFilters.Rules.CODEC.encode(buf, rules);
+        var back = ItemFilters.Rules.CODEC.decode(buf);
+        h.assertTrue(back.equals(rules) && back.mode(Category.FOOD) == Mode.ONLY && back.hiddenMods().contains("create"),
+            "the rules changed on the way: " + back);
+        var none = new FriendlyByteBuf(Unpooled.buffer());
+        ItemFilters.Rules.CODEC.encode(none, ItemFilters.Rules.NONE);
+        h.assertFalse(ItemFilters.Rules.CODEC.decode(none).active(), "no filters arrived as some");
+        var hostile = new FriendlyByteBuf(Unpooled.buffer());
+        hostile.writeVarInt(500);
+        boolean refused = false;
+        try { ItemFilters.Rules.CODEC.decode(hostile); } catch (DecoderException expected) { refused = true; }
+        h.assertTrue(refused, "an oversized filter list was accepted");
+        // A dedicated server sorts with the creative tabs too, like the client does.
+        h.assertTrue(ItemFilters.forServer(h.getLevel().getServer()).categories(of(Items.NAME_TAG)).contains(Category.TOOLS),
+            "the server's categories ignore the creative tabs");
+        h.succeed();
+    }
+
+    /** The Work Belt only syncs one page of supplies, so the server lays out the filtered view itself. */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void theWorkBeltFiltersItsSuppliesOnTheServer(GameTestHelper h) {
+        var p = new ProjectTableGameTests.Bench(h).p;
+        var belt = new ItemStack(BeltContent.BELT.get());
+        BeltContent.identify(belt);
+        var data = BeltContent.read(belt);
+        data.putInt("Pages", 2);
+        BeltContent.write(belt, data);
+        var kinds = List.of(Items.WHEAT_SEEDS, Items.OAK_PLANKS, Items.BEETROOT_SEEDS, Items.IRON_INGOT, Items.CARROT, Items.BREAD,
+            Items.COBBLESTONE, Items.MELON_SEEDS, Items.STICK, Items.OAK_SAPLING, Items.BIRCH_PLANKS, Items.PUMPKIN_SEEDS, Items.STONE,
+            Items.GLASS, Items.POTATO, Items.COPPER_INGOT, Items.WHEAT, Items.GOLD_INGOT, Items.BIRCH_SAPLING, Items.IRON_ORE,
+            Items.COOKED_BEEF, Items.STRING, Items.FURNACE, Items.REDSTONE, Items.SPRUCE_PLANKS, Items.FLINT, Items.CLAY_BALL,
+            Items.BRICK, Items.FEATHER, Items.TORCHFLOWER_SEEDS);
+        data = BeltContent.read(belt);
+        var drawer = BeltContent.storage(data, p.registryAccess());
+        for (int i = 0; i < kinds.size(); i++)
+            if (!BeltContent.insert(drawer, new ItemStack(kinds.get(i), 1 + i)).isEmpty()) throw new IllegalStateException("stock did not fit");
+        BeltContent.saveStorage(belt, data, drawer, p.registryAccess());
+        if (ModList.get().isLoaded("curios")) top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(p).orElseThrow()
+            .getStacksHandler("belt").orElseThrow().getStacks().setStackInSlot(0, belt);
+        else p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, belt);
+        var menu = new BeltMenu(8, p.getInventory(), BeltContent.identify(belt), null, null);
+        p.containerMenu = menu;
+        menu.broadcastChanges();
+        h.assertTrue(menu.pages() == 2 && menu.getSlot(0).getItem().is(Items.WHEAT_SEEDS), "the unfiltered belt is laid out wrong");
+
+        var sorter = ItemFilters.forServer(p.server);
+        int seeds = (int) kinds.stream().filter(k -> sorter.categories(of(k)).contains(Category.SEEDS_CROPS)).count();
+        menu.setViewRules(new ItemFilters.Rules(Map.of(Category.SEEDS_CROPS, Mode.HIDE), Set.of()));
+        h.assertTrue(menu.hiddenByFilters() == seeds && seeds >= 10, "hidden " + menu.hiddenByFilters() + " of " + seeds + " seeds");
+        h.assertTrue(menu.pages() == 1 && menu.pageIndex() == 0, "the filtered supplies fill " + menu.pages() + " pages");
+        var expected = kinds.stream().filter(k -> !sorter.categories(of(k)).contains(Category.SEEDS_CROPS)).toList();
+        for (int i = 0; i < BeltMenu.GROUPS; i++) {
+            var cell = menu.getSlot(i).getItem();
+            if (i < expected.size()) h.assertTrue(cell.is(expected.get(i)) && menu.count(i) == 1 + kinds.indexOf(expected.get(i)),
+                "cell " + i + " shows " + cell + " x" + menu.count(i) + ", expected " + expected.get(i));
+        }
+        h.assertFalse(menu.clickMenuButton(p, BeltMenu.SELECT_PAGE + 1), "a page past the filtered list was accepted");
+
+        // Clicks reach the group the cell shows, not the group that used to sit there.
+        menu.clicked(0, 1, ClickType.PICKUP, p);
+        h.assertTrue(menu.getCarried().is(expected.getFirst()) && menu.getCarried().getCount() == 1,
+            "right-clicking the first filtered cell took " + menu.getCarried());
+        menu.clicked(0, 0, ClickType.PICKUP, p);
+        h.assertTrue(menu.getCarried().isEmpty(), "the item did not go back");
+        var stored = BeltContent.storage(BeltContent.read(belt), p.registryAccess());
+        for (int i = 0; i < kinds.size(); i++)
+            h.assertTrue(stored.exactCount(new ItemStack(kinds.get(i))) == 1 + i, kinds.get(i) + " count changed under the filter");
+
+        menu.setViewRules(ItemFilters.Rules.NONE);
+        h.assertTrue(menu.pages() == 2 && menu.hiddenByFilters() == 0 && menu.getSlot(0).getItem().is(Items.WHEAT_SEEDS),
+            "clearing the filters did not restore every group");
         h.succeed();
     }
 }

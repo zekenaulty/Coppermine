@@ -16,8 +16,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeSet;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
+import io.netty.handler.codec.DecoderException;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -88,7 +94,8 @@ public final class ItemFilters {
     /** Sorts items into categories. Build one per session; tags and creative tabs can change when a server sends its own. */
     public static final class Classifier {
         private final Map<Item, EnumSet<Category>> tabs = new HashMap<>();
-        private final Map<Item, EnumSet<Category>> cache = new HashMap<>();
+        // Read by the integrated server's thread too (see forServer), so the cache must be concurrent.
+        private final Map<Item, EnumSet<Category>> cache = new ConcurrentHashMap<>();
         private Classifier() {}
 
         /** Tags and components only. */
@@ -170,18 +177,9 @@ public final class ItemFilters {
          * Whether a grid shows this item: with any category set to Only it must be in one of them; it must be in no
          * category set to Hide; and its mod must not be hidden. Hide wins over Only.
          */
-        public boolean shows(ItemStack stack, Classifier classifier) {
-            if (stack.isEmpty()) return false;
-            if (!active()) return true;
-            if (hiddenMods.contains(mod(stack))) return false;
-            var in = classifier.categories(stack);
-            boolean only = false, matched = false;
-            for (var entry : modes.entrySet()) {
-                if (entry.getValue() == Mode.HIDE && in.contains(entry.getKey())) return false;
-                if (entry.getValue() == Mode.ONLY) { only = true; matched |= in.contains(entry.getKey()); }
-            }
-            return !only || matched;
-        }
+        public boolean shows(ItemStack stack, Classifier classifier) { return rules().shows(stack, classifier); }
+        /** A snapshot of these choices, which a server can apply to a view it lays out itself. */
+        public Rules rules() { return new Rules(modes, hiddenMods); }
 
         private JsonObject json() {
             var out = new JsonObject();
@@ -206,6 +204,91 @@ public final class ItemFilters {
             // A hidden mod that is no longer installed stays listed, so it is hidden again if it comes back.
             if (in.has("hidden_mods") && in.get("hidden_mods").isJsonArray())
                 for (var mod : in.getAsJsonArray("hidden_mods")) if (mod.isJsonPrimitive()) hiddenMods.add(mod.getAsString());
+        }
+    }
+
+    /** Filter choices as plain data: what a client sends when the server lays out the filtered view. */
+    public record Rules(Map<Category, Mode> modes, Set<String> hiddenMods) {
+        public static final Rules NONE = new Rules(Map.of(), Set.of());
+        private static final int MAX_MODS = 256;
+        public Rules {
+            var kept = new EnumMap<Category, Mode>(Category.class);
+            modes.forEach((category, mode) -> { if (mode != Mode.ANY) kept.put(category, mode); });
+            modes = java.util.Collections.unmodifiableMap(kept);
+            hiddenMods = Set.copyOf(hiddenMods);
+        }
+        public boolean active() { return !modes.isEmpty() || !hiddenMods.isEmpty(); }
+        public Mode mode(Category category) { return modes.getOrDefault(category, Mode.ANY); }
+
+        /**
+         * Whether a grid shows this item: with any category set to Only it must be in one of them; it must be in no
+         * category set to Hide; and its mod must not be hidden. Hide wins over Only.
+         */
+        public boolean shows(ItemStack stack, Classifier classifier) {
+            if (stack.isEmpty()) return false;
+            if (!active()) return true;
+            if (hiddenMods.contains(mod(stack))) return false;
+            var in = classifier.categories(stack);
+            boolean only = false, matched = false;
+            for (var entry : modes.entrySet()) {
+                if (entry.getValue() == Mode.HIDE && in.contains(entry.getKey())) return false;
+                if (entry.getValue() == Mode.ONLY) { only = true; matched |= in.contains(entry.getKey()); }
+            }
+            return !only || matched;
+        }
+
+        public static final StreamCodec<FriendlyByteBuf, Rules> CODEC = StreamCodec.of((buf, rules) -> {
+            buf.writeVarInt(rules.modes.size());
+            rules.modes.forEach((category, mode) -> { buf.writeByte(category.ordinal()); buf.writeByte(mode.ordinal()); });
+            var mods = rules.hiddenMods.stream().sorted().limit(MAX_MODS).toList();
+            buf.writeVarInt(mods.size());
+            for (var mod : mods) buf.writeUtf(mod, 64);
+        }, buf -> {
+            int n = buf.readVarInt();
+            if (n < 0 || n > Category.values().length) throw new DecoderException("Too many filter categories: " + n);
+            var modes = new EnumMap<Category, Mode>(Category.class);
+            for (int i = 0; i < n; i++) {
+                int category = buf.readByte(), mode = buf.readByte();
+                if (category < 0 || category >= Category.values().length || mode < 0 || mode >= Mode.values().length)
+                    throw new DecoderException("Unknown filter choice " + category + "/" + mode);
+                modes.put(Category.values()[category], Mode.values()[mode]);
+            }
+            int m = buf.readVarInt();
+            if (m < 0 || m > MAX_MODS) throw new DecoderException("Too many hidden mods: " + m);
+            var mods = new TreeSet<String>();
+            for (int i = 0; i < m; i++) mods.add(buf.readUtf(64));
+            return new Rules(modes, mods);
+        });
+    }
+
+    private static volatile Classifier shared;
+    private static Classifier dedicated;
+    /** The client publishes its classifier so an integrated server sorts exactly as its screens do. */
+    public static void share(Classifier classifier) { shared = classifier; }
+    /**
+     * The classifier a server uses for views it lays out itself. A dedicated server builds its own from the creative
+     * tabs; an integrated server must not rebuild them under the client's feet, so it borrows the client's, falling
+     * back to tags and components alone until the client has built one.
+     */
+    public static Classifier forServer(MinecraftServer server) {
+        if (!net.neoforged.fml.loading.FMLEnvironment.dist.isDedicatedServer()) {
+            var borrowed = shared;
+            return borrowed != null ? borrowed : Classifier.withoutTabs();
+        }
+        synchronized (ItemFilters.class) {
+            if (dedicated == null)
+                dedicated = Classifier.of(server.getWorldData().enabledFeatures(), false, server.registryAccess());
+            return dedicated;
+        }
+    }
+    /** Tags changed: rebuild on next use. */
+    public static void forgetServer() { synchronized (ItemFilters.class) { dedicated = null; } }
+    @net.neoforged.fml.common.EventBusSubscriber(modid = "mycraft")
+    public static final class ServerRefresh {
+        private ServerRefresh() {}
+        @net.neoforged.bus.api.SubscribeEvent
+        public static void tags(net.neoforged.neoforge.event.TagsUpdatedEvent event) {
+            if (event.getUpdateCause() == net.neoforged.neoforge.event.TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD) forgetServer();
         }
     }
 
@@ -267,14 +350,14 @@ public final class ItemFilters {
      */
     public record Visible(List<Integer> matches, List<Integer> shown, int hidden) {}
 
-    public static Visible visible(List<ItemStack> drawer, Predicate<ItemStack> find, View view, Classifier classifier, int page) {
+    public static Visible visible(List<ItemStack> drawer, Predicate<ItemStack> find, Rules rules, Classifier classifier, int page) {
         var matches = new ArrayList<Integer>();
         var free = new ArrayList<Integer>();
         int hidden = 0;
         for (int i = 0; i < drawer.size(); i++) {
             var item = drawer.get(i);
             if (item.isEmpty()) { free.add(i); continue; }
-            boolean kept = view.shows(item, classifier);
+            boolean kept = rules.shows(item, classifier);
             if (!kept) hidden++;
             if (kept && (find == null || find.test(item))) matches.add(i);
         }

@@ -20,6 +20,8 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.inventory.DataSlot;
+import net.minecraft.nbt.CompoundTag;
 
 public final class BeltMenu extends AbstractContainerMenu implements StorageTransferMenu, StationPlayerMenu, StationNavigationMenu {
     public static final int GROUPS = 27;
@@ -50,6 +52,12 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
     private CustomData shownData;
     private int shownPage=-1;
     private boolean shownFilters;
+    /** Display filters (#243) this viewer sent; with any on, the pages lay out {@link #viewGroups} instead of every group. */
+    private ItemFilters.Rules viewRules=ItemFilters.Rules.NONE, shownRules=ItemFilters.Rules.NONE;
+    private java.util.List<Integer> viewGroups;
+    private final DataSlot hiddenGroups=DataSlot.standalone();
+    /** Client only: the filter panel lies over the supplies, so they neither draw nor take clicks. */
+    private boolean suppliesCovered;
 
     public BeltMenu(int id, Inventory inventory, RegistryFriendlyByteBuf ignored) {
         this(id, inventory, null, null, null);
@@ -69,7 +77,7 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
         openedBelt = beltHand == null ? BeltContent.equipped(owner) : owner.getItemInHand(beltHand);
         for (int i = 0; i < GROUPS; i++) {
             addSlot(new Slot(visible, i, 8 + i % 9 * 18, 38 + i / 9 * 18) {
-                @Override public boolean isActive() { return showingSupplies() || radius()>0; }
+                @Override public boolean isActive() { return (showingSupplies() || radius()>0) && !suppliesCovered; }
                 @Override public boolean mayPickup(Player player) { return false; }
                 @Override public boolean mayPlace(ItemStack stack) { return false; }
             });
@@ -79,6 +87,7 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
         for (int i = 0; i < 9; i++) addSlot(StationPlayerInventory.playerSlot(inventory, i,
             8 + i * 18, 200, this::playerInventory));
         addDataSlots(state);
+        addDataSlot(hiddenGroups);
         transferDock=new TransferDock(this,owner,()->owner instanceof ServerPlayer server&&!belt().isEmpty()
             ?StorageTransfer.belt(server,belt()):null,()->!belt().isEmpty()&&BeltContent.pages(BeltContent.read(belt()))>0,176);
         addSlot(transferDock.slot());addDataSlots(transferDock.data());
@@ -153,6 +162,27 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
     public int water(){return reservoirs.get(0)&0xffff;}
     public int lava(){return reservoirs.get(1)&0xffff;}
     public int pageIndex() { return state.get(0); }
+    /** Groups the display filters hide from the supplies, for the panel's count. */
+    public int hiddenByFilters() { return hiddenGroups.get(); }
+    public void coverSupplies(boolean covered) { suppliesCovered = covered; }
+    /**
+     * Lay the supplies out through these display filters (#243). Only this viewer's layout changes: storage, sorting,
+     * pickup and crafting still see every group. Returns to the first page.
+     */
+    public void setViewRules(ItemFilters.Rules rules) {
+        viewRules = rules == null ? ItemFilters.Rules.NONE : rules;
+        page = 0;
+        broadcastChanges();
+    }
+    /** The storage group shown in supply cell {@code cell}, or -1 for a blank cell past the filtered list. */
+    private int group(int cell) {
+        if (viewGroups == null) return page * GROUPS + cell;
+        int at = page * GROUPS + cell;
+        return at < viewGroups.size() ? viewGroups.get(at) : -1;
+    }
+    private int viewPages(CompoundTag data) {
+        return viewGroups == null ? BeltContent.pages(data) : Math.max(1, Math.ceilDiv(viewGroups.size(), GROUPS));
+    }
     @Override public StationPlayerInventory playerInventory(){return playerInventory;}
     @Override public TransferDock transferDock(){return transferDock;}
     @Override public void slotsChanged(net.minecraft.world.Container changed){
@@ -192,9 +222,9 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
         if (!belt.isEmpty()) {
             // The stock component is immutable. Page and filter changes still redraw immediately.
             var component=belt.get(DataComponents.CUSTOM_DATA);
-            if(component!=shownData||page!=shownPage||filters!=shownFilters){
+            if(component!=shownData||page!=shownPage||filters!=shownFilters||viewRules!=shownRules){
                 refreshPage(belt);
-                shownData=component;shownPage=page;shownFilters=filters;
+                shownData=component;shownPage=page;shownFilters=filters;shownRules=viewRules;
             }
             var table=navigationTable();var plant=table==null?null:table.portableRefinery();
             reservoirs.set(0,plant==null?0:plant.water.getFluidAmount());
@@ -215,9 +245,18 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
         state.set(WORKSHOP,BeltWorkshop.hasRefinery(data)?2:BeltWorkshop.hasTable(data)?1:0);
         state.set(RUNNING,data.getBoolean("BeltRunning")?1:0);
         var drawer=settings?null:BeltContent.storage(data,owner.registryAccess());
+        viewGroups=null;int hidden=0;
+        if(!settings&&viewRules.active()&&BeltContent.pages(data)>0&&owner instanceof ServerPlayer server){
+            var stock=new java.util.ArrayList<ItemStack>();
+            for(int g=0;g<BeltContent.pages(data)*GROUPS;g++)stock.add(drawer.count(g)==0?ItemStack.EMPTY:drawer.preview(g));
+            var view=ItemFilters.visible(stock,null,viewRules,ItemFilters.forServer(server.server),GROUPS);
+            viewGroups=view.shown();hidden=view.hidden();
+            page=Math.clamp(page,0,viewPages(data)-1);state.set(0,page);state.set(1,viewPages(data));
+        }
+        hiddenGroups.set(hidden);
         for (int i = 0; i < GROUPS; i++) {
-            int index = page * GROUPS + i;
-            int n = settings ? 0 : drawer.count(index);
+            int index = group(i);
+            int n = settings || index < 0 ? 0 : drawer.count(index);
             ItemStack shown = ItemStack.EMPTY;
             if (settings && BeltContent.tier(data)>0) {
                 var key = ResourceLocation.tryParse(data.getCompound("Filter").getString(Integer.toString(i)));
@@ -256,11 +295,12 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
             var drawer = BeltContent.storage(data, owner.registryAccess());
             var carried = getCarried();
             // Right-clicking a stored block with a Builder's Wand on the cursor chooses it and leaves the stock alone (#222).
-            if (button == 1 && BuildersWand.choose(player, carried, drawer.preview(page * GROUPS + index))) {
+            int group = group(index);
+            if (button == 1 && group >= 0 && BuildersWand.choose(player, carried, drawer.preview(group))) {
                 broadcastChanges();
                 return;
             }
-            if (carried.isEmpty()) setCarried(drawer.withdraw(page * GROUPS + index, button == 1 ? 1 : 64, false));
+            if (carried.isEmpty()) { if (group >= 0) setCarried(drawer.withdraw(group, button == 1 ? 1 : 64, false)); }
             else setCarried(deposit(drawer, carried));
             BeltContent.saveStorage(belt, data, drawer, owner.registryAccess());
         }
@@ -298,7 +338,8 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
         var drawer = BeltContent.storage(data, owner.registryAccess());
         if (index < GROUPS) {
             if(playerInventory.showingBelt()&&playerInventory.sameAsHost())return ItemStack.EMPTY;
-            int group = page * GROUPS + index;
+            int group = group(index);
+            if (group < 0) return ItemStack.EMPTY;
             var stack = drawer.withdraw(group, 64, true);
             int before = stack.getCount();
             boolean moved=playerInventory.showingBelt()?playerInventory.moveToBelt(stack)
@@ -364,14 +405,14 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
         }
         if (id >= SELECT_PAGE) {
             int wanted = id - SELECT_PAGE;
-            if (!getCarried().isEmpty() || !showingSupplies() || wanted >= BeltContent.pages(data)) return false;
+            if (!getCarried().isEmpty() || !showingSupplies() || wanted >= viewPages(data)) return false;
             page = wanted;
             broadcastChanges();
             return true;
         }
         switch (id) {
             case 0 -> {if(!getCarried().isEmpty())return false;page = Math.max(0, page - 1);}
-            case 1 -> {if(!getCarried().isEmpty())return false;page = Math.min(Math.max(0, BeltContent.pages(data) - 1), page + 1);}
+            case 1 -> {if(!getCarried().isEmpty())return false;page = Math.min(Math.max(0, viewPages(data) - 1), page + 1);}
             case 2 -> { if (BeltContent.tier(data) == 0 || hasWorkbench() || !getCarried().isEmpty()) return false; filters = !filters; }
             case 3 -> { if (!editingFilters() || BeltContent.tier(data)==0) return false; data.putInt("FilterMode", (data.getInt("FilterMode") + 1) % 3); }
             case 4 -> { if (BeltContent.tier(data) == 0) return false; data.putBoolean("Pickup", !data.getBoolean("Pickup")); }
@@ -389,6 +430,22 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
         BeltContent.write(belt, data);
         broadcastChanges();
         return true;
+    }
+
+    /** The display filters (#243) a viewer wants on this menu's supplies. Sent on opening and on every change. */
+    public record ViewPayload(int menuId, ItemFilters.Rules rules) implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
+        public static final Type<ViewPayload> TYPE = new Type<>(Copperline.id("belt_view"));
+        public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.FriendlyByteBuf, ViewPayload> CODEC =
+            net.minecraft.network.codec.StreamCodec.composite(net.minecraft.network.codec.ByteBufCodecs.VAR_INT, ViewPayload::menuId,
+                ItemFilters.Rules.CODEC, ViewPayload::rules, ViewPayload::new);
+        @Override public Type<ViewPayload> type() { return TYPE; }
+        public static void handle(ViewPayload message, net.neoforged.neoforge.network.handling.IPayloadContext context) {
+            context.enqueueWork(() -> {
+                if (context.player() instanceof ServerPlayer player && player.containerMenu instanceof BeltMenu menu
+                        && menu.containerId == message.menuId() && menu.stillValid(player))
+                    menu.setViewRules(message.rules());
+            });
+        }
     }
 
     private void reopen(ServerPlayer player){

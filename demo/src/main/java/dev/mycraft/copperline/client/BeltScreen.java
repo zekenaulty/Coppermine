@@ -29,6 +29,11 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
     private int railX, shownMagnet = -1;
     private double wheelRest;
     private long lastWheel;
+    /** Display filters (#243), shared with the belt workbench's drawer since both show the belt's own storage. */
+    private dev.mycraft.copperline.ItemFilters.View filters;
+    private dev.mycraft.copperline.ItemFilters.Rules sentRules;
+    private FilterOverlay filterPanel;
+    private Button filterButton;
 
     public BeltScreen(BeltMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -59,7 +64,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         sort = addRenderableWidget(StationUi.button(label("sort", "Sort"), ignored -> {
                 if (hasShiftDown()) ProjectTableScreen.cycleSortMode();
                 sortBelt();
-            }).bounds(leftPos + 73, topPos + 18, 32, 16).build());
+            }).bounds(leftPos + 73, topPos + 18, 30, 16).build());
         pickup = button(Component.empty(), 117, 18, 59, 4, Component.empty());
         mode = button(Component.empty(), 8, 18, 59, 3,
             label("filter_mode_help", "Cycle between collecting all items, collecting only listed items, and excluding listed items."));
@@ -70,9 +75,46 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
             .bounds(leftPos + 74, topPos + 108, 102, 16)
             .tooltip(Tooltip.create(label("fluids_help", "Pick up a water or lava bucket on your cursor, then click to fill the refinery. An empty bucket drains a reservoir."))).build());
         shownMagnet = -1;
+        boolean reopen = filterPanel != null && filterPanel.open();
+        filters = InventoryFilters.view("belt_drawer");
+        filterButton = addRenderableWidget(new FilterOverlay.Toggle(leftPos + 105, topPos + 18, 16, filters, ignored -> openFilters()));
+        filterPanel = new FilterOverlay(leftPos + 4, topPos + 20, filters, this::pageStock, this::addRenderableWidget,
+            this::sendRules, menu::hiddenByFilters, () -> menu.coverSupplies(false));
+        menu.coverSupplies(false);
+        sentRules = dev.mycraft.copperline.ItemFilters.Rules.NONE; // what a fresh menu starts with
+        sendRules();
+        if (reopen) openFilters();
         addScrollbar(new PageScrollbar(leftPos + 171, topPos + 37, 54, menu::pages, menu::pageIndex,
-            page -> send(BeltMenu.SELECT_PAGE + page), () -> menu.getCarried().isEmpty(), menu::showingSupplies));
+            page -> send(BeltMenu.SELECT_PAGE + page), () -> menu.getCarried().isEmpty(),
+            () -> menu.showingSupplies() && !filterPanel.open()));
         sync();
+    }
+
+    /** The server lays out filtered supplies, because only one page of the belt is synced here. */
+    private void sendRules() {
+        var rules = filters.rules();
+        if (rules.equals(sentRules)) return;
+        if (rules.active()) InventoryFilters.classifier(); // built and shared before an integrated server needs it
+        sentRules = rules;
+        net.neoforged.neoforge.network.PacketDistributor.sendToServer(new BeltMenu.ViewPayload(menu.containerId, rules));
+    }
+    private void openFilters() {
+        if (!menu.showingSupplies() || filterPanel.open()) return;
+        menu.coverSupplies(true);
+        filterPanel.show();
+    }
+    private List<ItemStack> pageStock() {
+        var stock = new ArrayList<ItemStack>();
+        for (int i = 0; i < BeltMenu.GROUPS; i++) stock.add(menu.getSlot(i).getItem());
+        return stock;
+    }
+    @Override public void removed() {
+        menu.coverSupplies(false);
+        super.removed();
+    }
+    @Override public boolean keyPressed(int key, int scan, int mods) {
+        if (filterPanel.open() && key == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE) { filterPanel.close(); return true; }
+        return super.keyPressed(key, scan, mods);
     }
 
     private void send(int action) {
@@ -97,13 +139,17 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         capabilities.sync();
         boolean editing = !menu.showingSupplies();
         boolean emptyCursor = menu.getCarried().isEmpty();
-        previous.visible = next.visible = sort.visible = !editing;
+        if (editing) filterPanel.close();
+        boolean covered = filterPanel.open();
+        previous.visible = next.visible = sort.visible = !editing && !covered;
+        filterButton.visible = !editing && !covered;
+        filterButton.active = emptyCursor && menu.pages() > 0;
         sort.active = emptyCursor && menu.pages() > 0;
         sort.setTooltip(Tooltip.create(Component.empty().append(ProjectTableScreen.sortModeTooltip())
             .append("\n").append(label("sort_help", "Shift-click to change the order. R over the supplies also sorts."))));
         previous.active = emptyCursor && menu.pageIndex() > 0;
         next.active = emptyCursor && menu.pageIndex() + 1 < menu.pages();
-        pickup.visible=menu.showingSupplies()||menu.radius()>0;
+        pickup.visible=(menu.showingSupplies()||menu.radius()>0)&&!covered;
         pickup.active = menu.radius() > 0;
         StationUi.select(pickup, pickup.active && menu.pickup());
         int magnet = menu.radius() * 2 + (menu.pickup() ? 1 : 0);
@@ -160,7 +206,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
 
     @Override public boolean mouseScrolled(double x, double y, double dx, double dy) {
         boolean over = x >= leftPos + 6 && x < leftPos + 170 && y >= topPos + 18 && y < topPos + 93;
-        if (!over || !menu.showingSupplies() || menu.pages() < 2 || !menu.getCarried().isEmpty()
+        if (!over || filterPanel.open() || !menu.showingSupplies() || menu.pages() < 2 || !menu.getCarried().isEmpty()
                 || hasShiftDown() || hasControlDown() || hasAltDown() || dy == 0 || Math.abs(dx) > Math.abs(dy)) {
             wheelRest = 0;
             return super.mouseScrolled(x, y, dx, dy);
@@ -240,6 +286,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
             StationUi.status(graphics,font,label("magnet_hint","Fit a Belt Magnet in Equipment to collect nearby drops."),
                 leftPos+12,topPos+59,152,3,StationUi.MUTED);
         }
+        if (menu.showingSupplies()) filterPanel.render(graphics, font);
     }
 
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
@@ -253,6 +300,6 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         }
         if(!menu.showingSupplies()&&menu.radius()==0)
             StationUi.line(graphics,font,label("power_fluids","Power and fluids"),10,22,156,StationUi.PANEL_TEXT);
-        if (menu.showingSupplies()) StationUi.pageLabel(graphics, font, menu.pageIndex(), menu.pages(), 37, 22, 25, StationUi.PANEL_TEXT);
+        if (menu.showingSupplies() && !filterPanel.open()) StationUi.pageLabel(graphics, font, menu.pageIndex(), menu.pages(), 37, 22, 25, StationUi.PANEL_TEXT);
     }
 }

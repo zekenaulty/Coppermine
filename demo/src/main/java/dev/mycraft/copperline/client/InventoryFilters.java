@@ -36,6 +36,7 @@ public final class InventoryFilters {
         if (player == null) return ItemFilters.Classifier.withoutTabs();
         classifier = ItemFilters.Classifier.of(player.connection.enabledFeatures(),
             player.canUseGameMasterBlocks() && mc.options.operatorItemsTab().get(), player.level().registryAccess());
+        ItemFilters.share(classifier); // an integrated server sorts belt views with the same categories
         return classifier;
     }
 
@@ -45,8 +46,8 @@ public final class InventoryFilters {
         private Refresh() {}
         @SubscribeEvent public static void tags(TagsUpdatedEvent event) {
             // The integrated server reloads its own tags on another thread; only the client's copy decides categories.
-            if (event.getUpdateCause() == TagsUpdatedEvent.UpdateCause.CLIENT_PACKET_RECEIVED) classifier = null;
+            if (event.getUpdateCause() == TagsUpdatedEvent.UpdateCause.CLIENT_PACKET_RECEIVED) { classifier = null; ItemFilters.share(null); }
         }
-        @SubscribeEvent public static void left(ClientPlayerNetworkEvent.LoggingOut event) { classifier = null; }
+        @SubscribeEvent public static void left(ClientPlayerNetworkEvent.LoggingOut event) { classifier = null; ItemFilters.share(null); }
     }
 }
