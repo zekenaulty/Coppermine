@@ -1,0 +1,7 @@
+{
+  "parent": "mycraft:block/batch_counter",
+  "textures": {
+    "lamp": "minecraft:block/sea_lantern",
+    "glyph": "minecraft:block/oxidized_copper"
+  }
+}

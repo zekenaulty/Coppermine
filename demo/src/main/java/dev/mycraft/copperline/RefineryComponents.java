@@ -64,7 +64,9 @@ public final class RefineryComponents {
         POWERED_LATCH(Category.CONTROLS, false),
         TOGGLE_LATCH(Category.CONTROLS, false),
         PULSE_EXTENDER(Category.CONTROLS, false),
-        PULSE_REPEATER(Category.CONTROLS, false);
+        PULSE_REPEATER(Category.CONTROLS, false),
+        FORMER(Category.CONTROLS, false), GATE(Category.CONTROLS, false), COUNTER(Category.CONTROLS, false),
+        CELL(Category.CONTROLS, false), SEQUENCER(Category.CONTROLS, false);
 
         public final Category category;
         public final boolean refineryOnly;
@@ -244,6 +246,7 @@ public final class RefineryComponents {
             String plural = switch (control) {
                 case LEVER -> "switch"; case BUTTON -> "button"; case TIMER -> "timer"; case LATCH -> "latch";
                 case TOGGLE -> "toggle latch"; case EXTENDER -> "extender"; case REPEATER -> "repeater";
+                case FORMER, GATE, COUNTER, CELL, SEQUENCER -> control.item().getHoverName().getString();
             };
             if (free <= 0)
                 return new InstallCheck(id, false, "All " + StationControls.LIMIT + " " + plural + " sockets are filled.");
@@ -320,7 +323,7 @@ public final class RefineryComponents {
                 int slot = check.id().ordinal() - ComponentId.MESH_0.ordinal();
                 yield plant.meshes.insertItem(slot, stack.copyWithCount(1), false).isEmpty() ? 1 : 0;
             }
-            case CHANNEL_SWITCH, CHANNEL_BUTTON, PULSE_TIMER, POWERED_LATCH, TOGGLE_LATCH, PULSE_EXTENDER, PULSE_REPEATER ->
+            case CHANNEL_SWITCH, CHANNEL_BUTTON, PULSE_TIMER, POWERED_LATCH, TOGGLE_LATCH, PULSE_EXTENDER, PULSE_REPEATER, FORMER, GATE, COUNTER, CELL, SEQUENCER ->
                 table.controls.install(stack, maxOffer);
         };
     }
@@ -509,11 +512,11 @@ public final class RefineryComponents {
                 yield new Row(id, icon, kind.sample().getHoverName().getString(), has ? "1/1" : "0/1",
                     state, has ? 1 : 0, 1, null);
             }
-            case CHANNEL_SWITCH, CHANNEL_BUTTON, PULSE_TIMER, POWERED_LATCH, TOGGLE_LATCH, PULSE_EXTENDER, PULSE_REPEATER -> {
+            case CHANNEL_SWITCH, CHANNEL_BUTTON, PULSE_TIMER, POWERED_LATCH, TOGGLE_LATCH, PULSE_EXTENDER, PULSE_REPEATER, FORMER, GATE, COUNTER, CELL, SEQUENCER -> {
                 var kind = kindOf(id);
                 var controls = table.controls();
                 int count = controls.count(kind);
-                String detail = count == 0 ? "Not fitted · each drives one channel"
+                String detail = count == 0 ? "Not fitted · " + kind.outputs() + " output(s) per part"
                     : controls.bound(kind) + " bound in Channels"
                         + (kind == StationControls.Kind.LEVER || kind == StationControls.Kind.LATCH || kind == StationControls.Kind.TOGGLE
                             ? " · " + controls.lit(kind) + " on" : "")
@@ -522,6 +525,7 @@ public final class RefineryComponents {
                     case LEVER -> "Channel Switches"; case BUTTON -> "Channel Buttons"; case TIMER -> "Pulse Timers";
                     case LATCH -> "Powered Latches"; case TOGGLE -> "Powered Toggle Latches";
                     case EXTENDER -> "Pulse Extenders"; case REPEATER -> "Pulse Repeaters";
+                    case FORMER, GATE, COUNTER, CELL, SEQUENCER -> kind.item().getHoverName().getString();
                 };
                 yield new Row(id, kind.item(), title, count + "/" + StationControls.LIMIT, detail, count, StationControls.LIMIT, null);
             }
@@ -533,6 +537,7 @@ public final class RefineryComponents {
             case LEVER -> ComponentId.CHANNEL_SWITCH; case BUTTON -> ComponentId.CHANNEL_BUTTON; case TIMER -> ComponentId.PULSE_TIMER;
             case LATCH -> ComponentId.POWERED_LATCH; case TOGGLE -> ComponentId.TOGGLE_LATCH;
             case EXTENDER -> ComponentId.PULSE_EXTENDER; case REPEATER -> ComponentId.PULSE_REPEATER;
+            case FORMER, GATE, COUNTER, CELL, SEQUENCER -> ComponentId.valueOf(kind.name());
         };
     }
     static StationControls.Kind kindOf(ComponentId id) {
@@ -574,7 +579,7 @@ public final class RefineryComponents {
                 plant == null ? ItemStack.EMPTY : plant.removeEngine(id.ordinal() - ComponentId.WATER_MILL_0.ordinal());
             case MESH_0, MESH_1, MESH_2, MESH_3, MESH_4, MESH_5 ->
                 plant == null ? ItemStack.EMPTY : plant.meshes.extractItem(id.ordinal() - ComponentId.MESH_0.ordinal(), 1, false);
-            case CHANNEL_SWITCH, CHANNEL_BUTTON, PULSE_TIMER, POWERED_LATCH, TOGGLE_LATCH, PULSE_EXTENDER, PULSE_REPEATER ->
+            case CHANNEL_SWITCH, CHANNEL_BUTTON, PULSE_TIMER, POWERED_LATCH, TOGGLE_LATCH, PULSE_EXTENDER, PULSE_REPEATER, FORMER, GATE, COUNTER, CELL, SEQUENCER ->
                 table.controls.eject(kindOf(id));
         };
     }

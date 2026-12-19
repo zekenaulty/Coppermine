@@ -721,7 +721,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         transfers.save(tag);
         channels.save(tag);
         signals.save(tag);
-        controls.save(tag);
+        controls.save(tag, registries);
         if(!bufferedCraft.isEmpty()) tag.put("TableCraftBuffer",bufferedCraft.save(registries));
         if(legacyMatrixStacks>0)tag.putLong("MatrixStacks",legacyMatrixStacks);
         if(java.util.Arrays.stream(matrixCounts).anyMatch(n->n>0))tag.putIntArray("StorageMatrixCounts",matrixCounts.clone());
@@ -775,7 +775,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         transfers.load(tag);
         channels.load(tag);
         signals.load(tag);
-        controls.load(tag);
+        controls.load(tag, registries);
         bufferedCraft=ItemStack.parseOptional(registries,tag.getCompound("TableCraftBuffer"));
         fittings.clear();
         var savedFittings=tag.contains("BarrelDrawerFittings",Tag.TAG_COMPOUND)

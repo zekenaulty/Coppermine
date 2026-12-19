@@ -1,0 +1,7 @@
+{
+  "parent": "mycraft:block/signal_sequencer",
+  "textures": {
+    "lamp2": "minecraft:block/sea_lantern",
+    "glyph": "minecraft:block/oxidized_copper"
+  }
+}

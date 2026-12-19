@@ -114,15 +114,15 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
     }
     /** A control's name on the panel: its output channel's label, or its kind and number. */
     private Component panelName(StationChannelsMenu.ControlView control) {
-        if (control.endpoint() != StationSignals.UNBOUND) {
-            var label = menu.label(StationChannels.face(control.endpoint()), control.endpoint() & 15);
+        if (control.firstOutput() != StationSignals.UNBOUND) {
+            var label = menu.label(StationChannels.face(control.firstOutput()), control.firstOutput() & 15);
             if (!label.isEmpty()) return Component.literal(label);
         }
         return controlName(control);
     }
     /** Where a control drives, as face and colour, or that it is not on a channel. */
     private Component place(StationChannelsMenu.ControlView control) {
-        int at = control.endpoint();
+        int at = control.firstOutput();
         return at == StationSignals.UNBOUND ? text("panel.unbound")
             : text("panel.at", MachineItemSidePanel.faceName(StationChannels.face(at)), colour(at & 15));
     }
@@ -147,7 +147,7 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         var role = menu.signal(endpoint);
         if (role != null) return role.ordinal();
         var control = menu.control(endpoint);
-        if (control != null) return control.code();
+        if (control != null) return control.outputCode(control.outputPin(endpoint));
         var in = menu.input(endpoint);
         return in == null ? -1 : in.code();
     }
@@ -161,7 +161,7 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
     /** The timed part on the selected endpoint, by its output or an input, or null. */
     private StationChannelsMenu.ControlView timer() {
         var part = part();
-        return part != null && part.timed() ? part : null;
+        return part != null && (part.timed() || part.kind().circuit != null) ? part : null;
     }
     /** Steps the selected part's period: finer below a second, coarser above. Shift steps ten times as far. */
     private void adjustPeriod(int direction) {
@@ -170,9 +170,11 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         int period = timer.period();
         int step = period < 20 || period == 20 && direction < 0 ? 1 : period < 200 || period == 200 && direction < 0 ? 5
             : period < 1200 || period == 1200 && direction < 0 ? 20 : 200;
-        if (hasShiftDown()) step *= 10;
-        int next = Math.clamp(period + direction * step, dev.mycraft.copperline.StationControls.MIN_PERIOD, dev.mycraft.copperline.StationControls.MAX_PERIOD);
-        if (next != period) PacketDistributor.sendToServer(new StationChannelsMenu.Configure(menu.containerId, endpoint(), next));
+        if (timer.kind().circuit != null) step = 1;
+        if (hasShiftDown() && timer.kind().maximumSetting() >= 20) step *= 10;
+        if (hasControlDown() && timer.kind().maximumSetting() >= 100) step *= 100;
+        int next = Math.clamp(period + direction * step, timer.kind().minimumSetting(), timer.kind().maximumSetting());
+        if (next != period) PacketDistributor.sendToServer(new StationChannelsMenu.Configure(menu.containerId, endpoint(), next, timer.id()));
     }
     /** A period as ticks under a second, then seconds, then minutes. */
     static String period(int ticks) {
@@ -186,9 +188,14 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
     private void cycle(int step) {
         var codes = new ArrayList<Integer>();
         codes.add(-1);
-        for (var role : StationSignals.Role.values()) if (menu.offers(role)) codes.add(role.ordinal());
-        for (var control : menu.controls()) codes.add(control.code());
-        for (var control : menu.controls()) for (int slot = 0; slot < control.kind().inputs; slot++) codes.add(control.inputCode(slot));
+        // Cycling through candidates must not silently pull another pin off its wire.
+        java.util.function.IntPredicate available = addr -> addr == StationSignals.UNBOUND || addr == endpoint() || hasShiftDown();
+        for (var role : StationSignals.Role.values()) if (menu.offers(role) && available.test(menu.endpoint(role))) codes.add(role.ordinal());
+        var controls = menu.controls();
+        for (var control : controls) for (int pin = 0; pin < control.kind().outputs(); pin++)
+            if (available.test(control.output(pin))) codes.add(control.outputCode(pin));
+        for (var control : controls) for (int slot = 0; slot < control.kind().inputs; slot++)
+            if (available.test(control.input(slot))) codes.add(control.inputCode(slot));
         int at = codes.indexOf(codeAt(endpoint()));
         PacketDistributor.sendToServer(new StationChannelsMenu.Bind(menu.containerId, endpoint(), codes.get(Math.floorMod(at + step, codes.size()))));
     }
@@ -201,8 +208,15 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         return "control." + switch (in.control().kind()) {
             case TIMER -> "timer_hold";
             case LATCH -> in.slot() == 0 ? "latch_set" : "latch_reset";
-            default -> in.control().kind().key() + "_in";
+            default -> in.control().kind().key() + (in.slot() == 0 ? "_in" : "_b");
         };
+    }
+    private static Component outputName(StationChannelsMenu.ControlView control, int at) {
+        if (control.kind().outputs() == 1) return controlName(control);
+        int pin = control.outputPin(at);
+        String suffix = control.kind() == dev.mycraft.copperline.StationControls.Kind.CELL
+            ? (pin == 0 ? "run" : "done") : String.valueOf((char)('A' + pin));
+        return controlName(control).copy().append(" " + suffix);
     }
     private static Component inputName(StationChannelsMenu.InputView in) {
         return text(inputKey(in), in.control().number());
@@ -212,7 +226,7 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         var role = menu.signal(endpoint);
         if (role != null) return text("role." + role.key());
         var control = menu.control(endpoint);
-        if (control != null) return controlName(control);
+        if (control != null) return outputName(control, endpoint);
         var in = menu.input(endpoint);
         return in == null ? null : inputName(in);
     }
@@ -220,7 +234,7 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         var role = menu.signal(endpoint);
         if (role != null) return text(role.input ? "signal_in" : "signal_out", text("role." + role.key()));
         var control = menu.control(endpoint);
-        if (control != null) return text("signal_control", controlName(control));
+        if (control != null) return text("signal_control", outputName(control, endpoint));
         var in = menu.input(endpoint);
         return in == null ? text("signal_none") : text("signal_in", inputName(in));
     }
@@ -246,8 +260,8 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         var timer = timer();
         periodDown.visible = periodUp.visible = !panel && timer != null;
         if (timer != null) {
-            periodDown.active = timer.period() > dev.mycraft.copperline.StationControls.MIN_PERIOD;
-            periodUp.active = timer.period() < dev.mycraft.copperline.StationControls.MAX_PERIOD;
+            periodDown.active = timer.period() > timer.kind().minimumSetting();
+            periodUp.active = timer.period() < timer.kind().maximumSetting();
         }
         // Keep what the player is typing; follow the selection and the server's label otherwise.
         var label = menu.label(face, channel);
@@ -344,7 +358,7 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
             g.fill(x, y, x + COL_W - 3, y + ROW_H - 1, 0xff142d2b);
             int lamp = control.held() ? StationUi.WARNING : control.on() ? 0xffff4a3a : 0xff3a3a36;
             g.fill(x + 3, y + 4, x + 9, y + 10, lamp);
-            g.renderOutline(x + 2, y + 3, 8, 8, control.endpoint() == StationSignals.UNBOUND ? 0xff4a4a44 : 0xff52776c);
+            g.renderOutline(x + 2, y + 3, 8, 8, control.firstOutput() == StationSignals.UNBOUND ? 0xff4a4a44 : 0xff52776c);
         }
     }
 
@@ -401,10 +415,18 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
             var control = panelControl(i);
             if (control == null) break;
             int x = rowX(i), y = rowY(i);
-            boolean bound = control.endpoint() != StationSignals.UNBOUND;
+            boolean bound = control.firstOutput() != StationSignals.UNBOUND;
             StationUi.line(g, font, panelName(control), x + 12, y + 3, control.kind().operable() ? 50 : 60,
                 bound ? StationUi.PANEL_TEXT : 0xff8fa39a);
-            if (control.timed())
+            if (control.kind().circuit != null) {
+                String value = switch (control.kind()) {
+                    case COUNTER -> control.count() + "/" + control.period();
+                    case SEQUENCER -> control.mask() == 0 ? "Hold" : String.valueOf((char)('A' + Integer.numberOfTrailingZeros(control.mask())));
+                    case CELL -> control.mask() == 2 ? "Done" : control.on() ? "Run" : "Idle";
+                    default -> control.setting();
+                };
+                StationUi.line(g, font, Component.literal(value), x + 74, y + 3, 34, StationUi.PANEL_TEXT);
+            } else if (control.timed())
                 StationUi.line(g, font, control.held() ? text("short_held") : Component.literal(period(control.period())), x + 74, y + 3, 34,
                     control.held() ? StationUi.WARNING : StationUi.PANEL_TEXT);
         }
@@ -429,10 +451,20 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         var timer = timer();
         var control = part();
         if (control != null) {
-            if (timer != null) g.drawCenteredString(font, period(timer.period()), 156, 119, StationUi.PANEL_TEXT);
+            if (timer != null) {
+                String value = timer.kind().circuit == null ? period(timer.period()) : timer.setting();
+                float scale = Math.min(1f, 29f / font.width(value));
+                g.pose().pushPose();
+                g.pose().translate(156, 123, 0);
+                g.pose().scale(scale, scale, 1);
+                g.drawCenteredString(font, value, 0, -4, StationUi.PANEL_TEXT);
+                g.pose().popPose();
+            }
             boolean held = timer != null && timer.held();
-            StationUi.line(g, font, text(held ? "short_held" : control.on() ? "short_on" : "short_off"), 191, 119, 36,
-                held ? StationUi.WARNING : control.on() ? StationUi.SUCCESS : StationUi.PANEL_TEXT);
+            int pin = control.outputPin(endpoint());
+            boolean active = pin < 0 || control.kind().circuit == null ? control.on() : (control.mask() & (1 << pin)) != 0;
+            StationUi.line(g, font, text(held ? "short_held" : active ? "short_on" : "short_off"), 191, 119, 36,
+                held ? StationUi.WARNING : active ? StationUi.SUCCESS : StationUi.PANEL_TEXT);
         } else StationUi.line(g, font, signalState(), 126, 119, 101, StationUi.PANEL_TEXT);
     }
 
@@ -459,8 +491,18 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         } else if (hovered != null) {
             lines.add(panelName(hovered));
             if (!panelName(hovered).getString().equals(controlName(hovered).getString())) lines.add(controlName(hovered));
-            lines.add(place(hovered));
+            if (hovered.kind().outputs() == 1 || hovered.firstOutput() < 0) lines.add(place(hovered));
             lines.add(text("control." + hovered.kind().key() + ".tip"));
+            if (hovered.kind().circuit != null) {
+                lines.add(Component.literal("Setting · " + hovered.setting()));
+                if (hovered.kind() == dev.mycraft.copperline.StationControls.Kind.COUNTER)
+                    lines.add(Component.literal("Count · " + hovered.count()));
+                for (int pin = 0; pin < hovered.kind().outputs() && hovered.kind().outputs() > 1; pin++) {
+                    int at = hovered.output(pin);
+                    if (at >= 0) lines.add(outputName(hovered, at).copy().append(" · ").append(
+                            text("panel.at", MachineItemSidePanel.faceName(StationChannels.face(at)), colour(at & 15))));
+                }
+            }
             if (hovered.timed()) lines.add(text(switch (hovered.kind()) {
                 case EXTENDER -> "period_extend"; case REPEATER -> "period_delay"; default -> "period"; },
                 period(hovered.period()), hovered.period()));
@@ -496,7 +538,10 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
             if (menu.controls().isEmpty()) lines.add(text("controls_hint"));
         } else if (periodDown.visible && (periodDown.isMouseOver(mx, my) || periodUp.isMouseOver(mx, my))) {
             var t = timer();
-            if (t != null) lines.add(text(switch (t.kind()) { case EXTENDER -> "period_extend"; case REPEATER -> "period_delay"; default -> "period"; },
+            if (t != null && t.kind().circuit != null) {
+                lines.add(Component.literal("Setting · " + t.setting()));
+                lines.add(text("control." + t.kind().key() + ".tip"));
+            } else if (t != null) lines.add(text(switch (t.kind()) { case EXTENDER -> "period_extend"; case REPEATER -> "period_delay"; default -> "period"; },
                 period(t.period()), t.period()));
             lines.add(text("period_tip"));
         } else if (saveLabel.isMouseOver(mx, my)) lines.add(text("save_tip"));

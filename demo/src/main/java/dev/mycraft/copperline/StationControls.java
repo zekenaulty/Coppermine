@@ -4,6 +4,7 @@ import com.simibubi.create.AllBlocks;
 import dev.mycraft.copperline.MachineItemSides.Face;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -27,7 +28,7 @@ import net.minecraft.world.item.ItemStack;
  *     input is off again.</li>
  * </ul>
  *
- * <p>A control drives one (face, channel) endpoint once its output is bound (#171). Inputs bind to endpoints of their
+ * <p>Each output drives one (face, channel) endpoint once bound (#171). Inputs bind to endpoints of their
  * own and read only <em>other</em> sources there, as the station's pause does. The station's own outputs never feed
  * its inputs, so it cannot loop on itself. Wiring between parts goes through a network and another station's outputs,
  * or outside logic. Inputs are read once a tick and outputs are published together. After loading or placement,
@@ -48,17 +49,30 @@ public final class StationControls implements StationChannels.Writer {
 
     public enum Kind {
         LEVER("lever", 0, 0), BUTTON("button", 0, 0), TIMER("timer", 1, 20),
-        LATCH("latch", 2, 0), TOGGLE("toggle", 1, 0), EXTENDER("extender", 1, 2), REPEATER("repeater", 1, 2);
+        LATCH("latch", 2, 0), TOGGLE("toggle", 1, 0), EXTENDER("extender", 1, 2), REPEATER("repeater", 1, 2),
+        FORMER(LogicCircuit.Type.FORMER), GATE(LogicCircuit.Type.GATE), COUNTER(LogicCircuit.Type.COUNTER),
+        CELL(LogicCircuit.Type.CELL), SEQUENCER(LogicCircuit.Type.SEQUENCER);
 
         private final String key;
         /** How many inputs it has, and its default period; 0 when it has none. */
         public final int inputs, defaultPeriod;
+        public final LogicCircuit.Type circuit;
+        Kind(LogicCircuit.Type type) {
+            this(type.key, type.inputs, 0, type);
+        }
         Kind(String key, int inputs, int defaultPeriod) {
+            this(key, inputs, defaultPeriod, null);
+        }
+        Kind(String key, int inputs, int defaultPeriod, LogicCircuit.Type circuit) {
+            this.circuit = circuit;
             this.key = key;
             this.inputs = inputs;
             this.defaultPeriod = defaultPeriod;
         }
         public String key() { return key; }
+        public int outputs() { return circuit == null ? 1 : circuit.outputs; }
+        public int minimumSetting() { return circuit == null ? MIN_PERIOD : circuit.minimum(); }
+        public int maximumSetting() { return circuit == null ? MAX_PERIOD : circuit.maximum; }
         public boolean timed() { return defaultPeriod > 0; }
         /** Levers and buttons are operated by hand, as are latches, which a player can flip as on the block. */
         public boolean operable() { return this == LEVER || this == BUTTON || this == LATCH || this == TOGGLE; }
@@ -76,6 +90,7 @@ public final class StationControls implements StationChannels.Writer {
                 case TOGGLE -> AllBlocks.POWERED_TOGGLE_LATCH.asStack();
                 case EXTENDER -> AllBlocks.PULSE_EXTENDER.asStack();
                 case REPEATER -> AllBlocks.PULSE_REPEATER.asStack();
+                case FORMER, GATE, CELL, COUNTER, SEQUENCER -> new ItemStack(LightingContent.logic(circuit));
             };
         }
     }
@@ -92,6 +107,24 @@ public final class StationControls implements StationChannels.Writer {
         /** Input endpoints, and the levels they read on the last tick. */
         final int[] inputs = {StationSignals.UNBOUND, StationSignals.UNBOUND};
         final boolean[] high = new boolean[2];
+        private final int[] extra = {-1, -1, -1};
+        private final LogicCircuit logic;
+        private ItemStack part = ItemStack.EMPTY;
+
+        public int output(int pin) { return pin == 0 ? endpoint : extra[pin - 1]; }
+        private int outputPin(int address) {
+            if (address == StationSignals.UNBOUND) return -1;
+            for (int i = 0; i < kind.outputs(); i++) if (output(i) == address) return i;
+            return -1;
+        }
+        private void setOutput(int pin, int address) {
+            if (pin == 0) endpoint = address;
+            else extra[pin - 1] = address;
+        }
+        private void restLogic() {
+            if (logic != null) { logic.rest(); on = false; }
+        }
+        int mask() { return logic == null ? (on ? 1 : 0) : logic.mask(); }
 
         Control(int id, Kind kind, int channel, boolean on) {
             this.id = id;
@@ -99,12 +132,13 @@ public final class StationControls implements StationChannels.Writer {
             this.channel = channel & 15;
             this.on = on && kind == Kind.LEVER;
             this.period = kind.defaultPeriod;
+            this.logic = kind.circuit == null ? null : new LogicCircuit(kind.circuit);
         }
 
         public int channel() { return channel; }
         public int endpoint() { return endpoint; }
         public boolean on() { return on; }
-        public int period() { return period; }
+        public int period() { return logic == null ? period : logic.setting; }
         public int input(int slot) { return inputs[slot]; }
         public boolean high(int slot) { return high[slot]; }
         /** A timer whose hold is on. */
@@ -132,6 +166,8 @@ public final class StationControls implements StationChannels.Writer {
 
     /** The kind of control an item installs as, or null. */
     public static Kind kind(ItemStack stack) {
+        if (stack.getItem() instanceof net.minecraft.world.item.BlockItem item && item.getBlock() instanceof LogicBlock logic)
+            for (var kind : Kind.values()) if (kind.circuit == logic.type) return kind;
         if (stack.is(LightingContent.SWITCH_ITEM.get())) return Kind.LEVER;
         if (stack.is(LightingContent.BUTTON_ITEM.get())) return Kind.BUTTON;
         if (AllBlocks.PULSE_TIMER.isIn(stack)) return Kind.TIMER;
@@ -157,7 +193,9 @@ public final class StationControls implements StationChannels.Writer {
     }
     public int bound(Kind kind) {
         int n = 0;
-        for (var c : controls) if (c.kind == kind && c.endpoint != StationSignals.UNBOUND) n++;
+        for (var c : controls) if (c.kind == kind) {
+            for (int pin = 0; pin < kind.outputs(); pin++) if (c.output(pin) != StationSignals.UNBOUND) { n++; break; }
+        }
         return n;
     }
     public int lit(Kind kind) {
@@ -171,11 +209,13 @@ public final class StationControls implements StationChannels.Writer {
     }
     /** The control whose output is bound to an endpoint, or null. */
     public Control at(int endpoint) {
-        for (var c : controls) if (c.endpoint == endpoint) return c;
+        if (endpoint == StationSignals.UNBOUND) return null;
+        for (var c : controls) if (c.outputPin(endpoint) >= 0) return c;
         return null;
     }
     /** The control input bound to an endpoint, or null. */
     public Input inputAt(int endpoint) {
+        if (endpoint == StationSignals.UNBOUND) return null;
         for (var c : controls) for (int slot = 0; slot < c.kind.inputs; slot++) if (c.inputs[slot] == endpoint) return new Input(c, slot);
         return null;
     }
@@ -207,7 +247,12 @@ public final class StationControls implements StationChannels.Writer {
         while (used < Math.min(items, stack.getCount()) && count(kind) + panel.count() <= LIMIT) {
             for (int socket = 0; socket < ChannelSwitchEntity.SOCKETS; socket++) {
                 if ((panel.installed() >> socket & 1) == 0) continue;
-                controls.add(new Control(newId(), kind, panel.channel(socket), (panel.on() >> socket & 1) != 0));
+                var c = new Control(newId(), kind, panel.channel(socket), (panel.on() >> socket & 1) != 0);
+                if (c.logic != null) {
+                    c.part = stack.copyWithCount(1);
+                    c.logic.unpack(stack.getOrDefault(LightingContent.LOGIC_SETTING.get(), 0));
+                }
+                controls.add(c);
             }
             used++;
         }
@@ -215,6 +260,10 @@ public final class StationControls implements StationChannels.Writer {
         return used;
     }
 
+    ItemStack previewEject(Kind kind) {
+        for (var c : controls.reversed()) if (c.kind == kind) return item(c);
+        return ItemStack.EMPTY;
+    }
     /** Takes out the last control of a kind as the item it came from, keeping a switch's colour and position. */
     ItemStack eject(Kind kind) {
         for (int i = controls.size() - 1; i >= 0; i--) {
@@ -234,6 +283,11 @@ public final class StationControls implements StationChannels.Writer {
         return out;
     }
     private static ItemStack item(Control c) {
+        if (c.logic != null) {
+            var result = c.part.copyWithCount(1);
+            c.logic.apply(result);
+            return result;
+        }
         var stack = c.kind.item();
         // A broken Create part drops plain too.
         if (c.kind != Kind.LEVER && c.kind != Kind.BUTTON) return stack;
@@ -245,13 +299,15 @@ public final class StationControls implements StationChannels.Writer {
     }
 
     /** Binds a control's output to an endpoint and takes the endpoint's colour. Whatever else was on it is unbound. */
-    boolean bind(int endpoint, Control control) {
+    boolean bind(int endpoint, Control control) { return bindOutput(endpoint, control, 0); }
+
+    boolean bindOutput(int endpoint, Control control, int pin) {
         if (control == null || !controls.contains(control) || endpoint < 0 || endpoint >= StationChannels.ENDPOINTS) return false;
-        if (control.endpoint == endpoint) return false;
+        if (pin < 0 || pin >= control.kind.outputs() || control.output(pin) == endpoint) return false;
         unbindAt(endpoint);
         station.signals.unbindAt(endpoint);
-        control.endpoint = endpoint;
-        control.channel = endpoint & 15;
+        control.setOutput(pin, endpoint);
+        if (pin == 0) control.channel = endpoint & 15;
         station.setChanged();
         return true;
     }
@@ -262,6 +318,7 @@ public final class StationControls implements StationChannels.Writer {
         unbindAt(endpoint);
         station.signals.unbindAt(endpoint);
         control.inputs[slot] = endpoint;
+        control.restLogic();
         station.setChanged();
         return true;
     }
@@ -273,9 +330,11 @@ public final class StationControls implements StationChannels.Writer {
     boolean unbindAt(int endpoint) {
         boolean changed = false;
         for (var c : controls) {
-            if (c.endpoint == endpoint) { c.endpoint = StationSignals.UNBOUND; changed = true; }
+            int pin = c.outputPin(endpoint);
+            if (pin >= 0) { c.setOutput(pin, StationSignals.UNBOUND); changed = true; }
             for (int slot = 0; slot < 2; slot++) if (c.inputs[slot] == endpoint) {
                 c.inputs[slot] = StationSignals.UNBOUND;
+                c.restLogic();
                 changed = true;
             }
         }
@@ -284,7 +343,14 @@ public final class StationControls implements StationChannels.Writer {
     }
     /** Sets a timed part's period, clamped to Create's range. Returns whether it changed. */
     boolean setPeriod(Control control, int ticks) {
-        if (control == null || !control.kind.timed() || !controls.contains(control)) return false;
+        if (control == null || !controls.contains(control)) return false;
+        if (control.logic != null) {
+            if (ticks < control.kind.minimumSetting() || ticks > control.kind.maximumSetting()
+                    || !control.logic.configure(ticks)) return false;
+            station.setChanged();
+            return true;
+        }
+        if (!control.kind.timed()) return false;
         int next = Math.clamp(ticks, MIN_PERIOD, MAX_PERIOD);
         if (next == control.period) return false;
         control.period = next;
@@ -307,10 +373,28 @@ public final class StationControls implements StationChannels.Writer {
 
     /** Reads every input, then steps every part. Runs every tick while the station is placed. */
     void tick(long now) {
+        boolean dirty = false;
         boolean baseline = settle > 0;
         if (baseline) settle--;
         for (var c : controls) {
             boolean a = read(c.inputs[0]), b = read(c.inputs[1]);
+            if (c.logic != null) {
+                boolean missing = false;
+                for (int slot = 0; slot < c.kind.inputs; slot++) {
+                    if (slot == 1 && c.kind == Kind.GATE && c.logic.setting == 7) continue;
+                    int addr = c.inputs[slot];
+                    if (addr == StationSignals.UNBOUND) {
+                        if (c.kind == Kind.GATE || slot == 0 && c.kind != Kind.SEQUENCER) missing = true;
+                    } else if (!station.channels.linked(StationChannels.face(addr))) missing = true;
+                }
+                if (baseline) c.logic.baseline(a);
+                else if (missing) c.restLogic();
+                else dirty |= c.logic.step(a, b);
+                c.on = c.mask() != 0;
+                c.high[0] = a;
+                c.high[1] = b;
+                continue;
+            }
             if (baseline && c.kind != Kind.TIMER && c.kind != Kind.BUTTON) {
                 // An input already on is not a new start: the repeater waits as if it had fired.
                 if (c.kind == Kind.REPEATER && a && c.state <= 0) c.state = c.period + 2;
@@ -330,6 +414,8 @@ public final class StationControls implements StationChannels.Writer {
             c.high[0] = a;
             c.high[1] = b;
         }
+        // Changing the countdown doesn't invalidate a station's crafting caches.
+        if (dirty && station.getLevel() != null) station.getLevel().blockEntityChanged(station.getBlockPos());
     }
     private boolean read(int endpoint) {
         return endpoint != StationSignals.UNBOUND && station.channels.observed(StationChannels.face(endpoint), endpoint & 15) > 0;
@@ -383,6 +469,7 @@ public final class StationControls implements StationChannels.Writer {
     void rest() {
         settle = SETTLE;
         for (var c : controls) {
+            c.restLogic();
             if (c.kind == Kind.BUTTON || c.kind.timed()) c.on = false;
             if (c.kind.timed()) c.state = 0;
             c.high[0] = c.high[1] = false;
@@ -392,17 +479,26 @@ public final class StationControls implements StationChannels.Writer {
     @Override
     public int level(Face face, int channel) {
         int at = StationChannels.index(face, channel);
-        for (var c : controls) if (c.on && c.endpoint == at) return 15;
+        for (var c : controls) if (c.on) {
+            int pin = c.outputPin(at);
+            if (pin >= 0 && (c.mask() & (1 << pin)) != 0) return 15;
+        }
         return 0;
     }
 
-    void save(CompoundTag tag) {
+    void save(CompoundTag tag, HolderLookup.Provider registries) {
         if (controls.isEmpty()) return;
         var list = new ListTag();
         for (var c : controls) {
             var t = new CompoundTag();
             t.putString("Kind", c.kind.key);
             t.putInt("Channel", c.channel);
+            if (c.logic != null) {
+                t.put("Item", c.part.save(registries));
+                c.logic.save(t);
+                for (int pin = 1; pin < c.kind.outputs(); pin++)
+                    if (c.output(pin) != StationSignals.UNBOUND) t.putString("Output" + pin, StationSignals.key(c.output(pin)));
+            }
             if (c.endpoint != StationSignals.UNBOUND) t.putString("Endpoint", StationSignals.key(c.endpoint));
             // Positions and counts are kept, as the blocks keep theirs; a button's pulse never waits in a save.
             if (c.on && c.kind != Kind.BUTTON) t.putBoolean("On", true);
@@ -416,7 +512,7 @@ public final class StationControls implements StationChannels.Writer {
         }
         tag.put("StationControls", list);
     }
-    void load(CompoundTag tag) {
+    void load(CompoundTag tag, HolderLookup.Provider registries) {
         controls.clear();
         nextId = 1;
         settle = SETTLE;
@@ -431,13 +527,24 @@ public final class StationControls implements StationChannels.Writer {
                 c.endpoint = at;
                 c.channel = at & 15;
             }
+            if (c.logic != null) {
+                c.part = ItemStack.parseOptional(registries, t.getCompound("Item"));
+                if (kind(c.part) != kind || c.part.getCount() != 1) continue;
+                c.logic.load(t);
+                c.on = false;
+                for (int pin = 1; pin < kind.outputs(); pin++) {
+                    int addr = StationSignals.endpoint(t.getString("Output" + pin));
+                    if (addr != StationSignals.UNBOUND && c.outputPin(addr) < 0 && at(addr) == null && inputAt(addr) == null)
+                        c.setOutput(pin, addr);
+                }
+            }
             if (kind.timed()) {
                 c.period = Math.clamp(t.contains("Period") ? t.getInt("Period") : kind.defaultPeriod, MIN_PERIOD, MAX_PERIOD);
                 c.state = Math.clamp(t.getInt("State"), 0, switch (kind) { case TIMER -> c.period - 1; case EXTENDER -> c.period; default -> c.period + 2; });
             }
             for (int slot = 0; slot < kind.inputs; slot++) {
                 int in = StationSignals.endpoint(t.getString(slot == 0 ? "Hold" : "Input2"));
-                if (in != StationSignals.UNBOUND && in != c.endpoint && in != c.inputs[0] && at(in) == null && inputAt(in) == null)
+                if (in != StationSignals.UNBOUND && c.outputPin(in) < 0 && in != c.inputs[0] && at(in) == null && inputAt(in) == null)
                     c.inputs[slot] = in;
             }
             controls.add(c);
@@ -455,7 +562,12 @@ public final class StationControls implements StationChannels.Writer {
             t.putInt("Channel", c.channel);
             t.putInt("Endpoint", c.endpoint);
             t.putBoolean("On", c.on);
-            t.putInt("Period", c.period);
+            t.putInt("Period", c.period());
+            if (c.logic != null) {
+                t.putIntArray("Extra", c.extra.clone());
+                t.putInt("Mask", c.mask());
+                if (c.kind == Kind.COUNTER) t.putInt("Count", c.logic.state());
+            }
             t.putIntArray("Inputs", c.inputs.clone());
             t.putBoolean("High0", c.high[0]);
             t.putBoolean("High1", c.high[1]);

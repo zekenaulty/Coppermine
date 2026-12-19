@@ -1,5 +1,7 @@
 # Project Table logic
 
+For the implemented controls and differences from these proposals, see [installed logic](installed-logic.md).
+
 Research and design for #173. All controls and timing below are proposals. No ProjectRed dependency or runtime change is required by this document.
 
 ## What to keep and what to reuse
