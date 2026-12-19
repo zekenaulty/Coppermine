@@ -21,3 +21,9 @@ Candidate trunk: workshop and first worker operation -> independent agriculture,
 - https://github.com/zekenaulty/Coppermine/blob/19127345513cf3b5c28fdb30c48f3b4f92852bb5/demo/src/main/resources/data/mycraft/recipe/mechanical_assembly_golem.json
 - https://github.com/zekenaulty/Coppermine/blob/19127345513cf3b5c28fdb30c48f3b4f92852bb5/demo/src/main/resources/data/mycraft/recipe/companion_golem.json
 No gameplay changes, compiler or runtime tests. Candidate graph only; remaining equipment fitting recipes and worker operation semantics need detailed verification.
+
+## Continuation verification (e7e6dadea586c815123ed720e9dac9e3afc85b73)
+
+ProjectTableEntity supports four leases, retains unloaded workers, reconciles loaded identity/location. Simulated drawer withdrawal and remainder return, container fluid return and all-output deposits commit only on success. Mixer, Press and Artisan require golemwork; ordinary Assembly recipe does not. Artisan consumes all three workers plus crucible and drawer. GolemDockDriveGameTests, GolemCraftingRegressionGameTests and WorkerProductionGameTests cover drive, persistent preparation, shared deficits, stock targets, paid outputs and idle XP. Fabrication is not operation. Candidate Assembly independence requires inherited-fact and owner review.
+
+Runtime job 155551699534: 2026-12-19T00:10:20.7079648Z [00:10:20] [Server thread/INFO] [minecraft/GameTestServer]: All 1208 required tests passed :); 2026-12-19T00:10:24.5984054Z BUILD SUCCESSFUL in 4m 47s; 2026-12-19T00:10:24.9402093Z [00:10:20] [Server thread/INFO] [minecraft/GameTestServer]: All 1208 required tests passed :). Static findings, not measured pacing.
