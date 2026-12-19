@@ -2,11 +2,11 @@
 
 Owner review for [#233](https://github.com/zekenaulty/Coppermine/issues/233), based on [77588aa](https://github.com/zekenaulty/Coppermine/tree/77588aa4de83a607f0c9b416a8b8cec015a6dd25). The proposed views explain a single station. Players can still use a button, place an order or inspect one side directly.
 
-![An example craft plan with three sheets set aside, a press assigned five more and delivery unassigned](plan-preview.png)
+![An example craft plan with three sheets in stock, a press assigned five more and delivery unassigned](plan-preview.png)
 
 **Try the [offline mockup](workbench.html).** Open the file from a checkout in a browser. All data, diagrams and behavior are in that file. GitHub's file viewer shows the source. This sample invents a factory to demonstrate the interactions. It does not connect to a game, send orders, change controls or claim the current game can identify a press assignment.
 
-1. In **Network**, rotate the branch and choose **Up** on the press. Use **Show operation → Fit**. The press supplies five of eight sheets. Three are already set aside. Select **Store output** to see why locating an unassigned destination is disabled. **Back** restores the selected face and camera. Follow **Show operation → Locate press** to focus the actual input face instead.
+1. In **Network**, rotate the branch and choose **Up** on the press. Use **Show operation → Fit**. The target is to keep eight sheets in stock. Three are on hand and the press supplies five more. Select **Store output** to see why locating an unassigned destination is disabled. **Back** restores the selected face and camera. Follow **Show operation → Locate press** to focus the actual input face instead.
 2. In **Controls**, select **Brake → Trace signal → Locate destination**. The workflow explains which output is driven, the physical view shows the clutch's north face. A received 15 cannot prove the machine stopped. **Back → Show control** returns to the lever. **Test clock** has no verified route.
 3. Drag to pan and zoom around the pointer. Use the named buttons below the diagram to select an obscured block. Tab into the diagram and try arrows, **F** and **Home**. Choose **Unknown** at the edge of the branch. Observe how the inspector moves below the diagram as the window narrows.
 

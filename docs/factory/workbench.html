@@ -127,8 +127,8 @@ const cards = [
   [
     ['iron','Iron ingot','5 available','Stock','Five ingots after reserves. No stock is spent by this diagram.'],
     ['stamp','Press × 5','0 / 5 made','Operation','The sample dispatcher confirmed a press assignment for the five missing sheets.'],
-    ['stored','On hand','3 reserved','Stock','Order 42 has three sheets set aside already.'],
-    ['sheets','Iron sheet','3 / 8 secured','Output','Three sheets held in stock plus five still needed from the press.'],
+    ['stored','On hand','3 in stock','Stock','The station has three sheets in stock already.'],
+    ['sheets','Iron sheet','3 / 8 stocked','Output','Three sheets held in stock plus five still needed from the press.'],
     ['buffer','Store output','Unassigned','Delivery','No destination was confirmed. Do not guess from nearby machines.']
   ],
   [
@@ -210,7 +210,7 @@ function refresh(){
    detail=[['Location',id==='boundary'?'Outside snapshot':current[2]+' east · '+current[3]+' south'],
     ['Selected face',id==='boundary'?'Unknown':face],
     ['Evidence',trace?'Red · 15 received':feed?'To press · white · allow iron':'No face detail']];
- }else if(view===1)detail=[['Order','42 · Make once'],['Status',current[2]]];
+ }else if(view===1)detail=[['Order','42 · Keep in stock'],['Status',current[2]]];
  else detail=id==='timer'?[['Output','West · Blue'],['Status',current[2]]]:
    [['Output','East (+X) · Red'],['Driven','15'],['Observed','0 from others']];
  byId('fields').innerHTML=detail.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('');
