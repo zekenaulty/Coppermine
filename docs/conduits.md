@@ -1,12 +1,12 @@
 # Copperline Conduits
 
-One Copperline Conduit carries heat, items, fluids, FE and redstone on the same segments. Items, fluids, FE and redstone have independent settings on each face. Heat shares the open network automatically. Every setting and filter is free: you need no upgrades, filter items or extra conduit types.
+One Copperline Conduit carries heat, items, fluids, FE, redstone and optional Create rotation. See [Running a shaft through a conduit](conduit-shafts.md). Items, fluids, FE and redstone have independent settings on each face. Heat shares the open network automatically. Every setting and filter is free: you need no upgrades, filter items or extra conduit types.
 
 Create boilers accept water and heat and drive steam engines. This pack has no registered steam fluid. Route water to a boiler and take rotation from its engine. A fluid pipe can only move a fluid exposed by a compatible tank.
 
 ## Reading the four corners
 
-Two miniature Create cogwheels sit on each exposed center face. They turn in opposite directions as items pass and stop between deliveries. A narrow brass and teal plate connects the two axles on both casings. Clear casing shows items behind the gears. The full-size center tube carries items. Four smaller pipes run along its corners, with continuous metal edges across block boundaries. They fit both copper and clear casing. Idle pipes stay dim. The glow is part of the model and does not light nearby blocks.
+Two miniature Create cogwheels sit on each exposed center face. They turn in opposite directions as items pass and stop between deliveries. A narrow brass and teal plate connects the two axles on both casings. Clear casing shows items behind the gears. The full-size center tube carries items. Four colored channels form the beveled faces of one copper or glass shaft. Idle channels stay dim. The glow is part of the model and does not light nearby blocks.
 
 | Corner color | Reading |
 | --- | --- |
@@ -15,9 +15,11 @@ Two miniature Create cogwheels sit on each exposed center face. They turn in opp
 | Blue | The fluid texture scrolls toward the receiving tank. A bright glint leads a smaller bubble |
 | Red | Five steady windows show the strongest of the 16 redstone channels. Each window holds three signal levels |
 
+Gold bands mark engaged shaft ends. On a straight run the sleeve, all four channels and the gear mounts turn together at the local Create shaft speed. The casing stops when the drive stops or overloads. The gears still show item traffic. At bends and junctions a stationary housing separates the rotating sleeves from side branches. The port map always uses world directions.
+
 FE and fluid brightness scale with the size of a recent delivery. At a fork the current shows the latest accepted route. A wireless hop has no visible stream between its endpoints. FE and heat describe the connected network. Use the port controls for precise channel settings and rates.
 
-[Copper casing](evidence/conduit-bundle/copper.png) · [Clear casing in use](evidence/conduit-bundle/clear.png) · [Vertical junction](evidence/conduit-bundle/junction.png) · [Powered pipes](evidence/conduit-bundle/powered.png)
+Earlier casing reference · [Copper casing](evidence/conduit-bundle/copper.png) · [Clear casing in use](evidence/conduit-bundle/clear.png) · [Vertical junction](evidence/conduit-bundle/junction.png) · [Powered pipes](evidence/conduit-bundle/powered.png)
 
 ## Linking distant ends
 
@@ -229,7 +231,7 @@ Install **Channel Switches**, **Channel Buttons** and Create's brass redstone pa
 
 ## Clear casing and moving items
 
-Copper rails run continuously along straight sections and frame the ends and bends. Clear casing exposes the moving items through the middle, with a thinner rim on the far side. Transported blocks appear at twice their previous scale. Ordinary items such as ingots keep their original size. Switching casings preserves the conduit dimensions, collision shape and connection fittings.
+The hollow copper sleeve runs continuously along straight sections and meets a bearing at each branch. Clear casing exposes the moving items through the middle, with a thinner rim on the far side. Transported blocks appear at twice their previous scale. Ordinary items such as ingots keep their original size. Switching casings preserves the conduit dimensions, collision shape and connection fittings.
 
 [Before](evidence/conduit-borders/before.png) · [Clear casing](evidence/conduit-borders/after.png) · [Solid copper](evidence/conduit-borders/solid.png) · [Bends and branches](evidence/conduit-borders/bend.png)
 
@@ -241,7 +243,7 @@ The casing choice applies across open conduit-to-conduit connections. A closed f
 
 Item pictures represent **successful, completed transfers**. The actual items still move directly between inventories under the existing transport rules. There is no new in-flight inventory, entity, delay or recipe timing. Ordinary item extraction and precision extraction both supply these visual samples. A sampled stack produces one picture, regardless of stack size. Samples carry the item type only, so a transferred container does not send its stored inventory or other item data for rendering.
 
-The visualization deliberately samples busy networks. The client keeps at most 64 pictures, draws them only within 64 blocks and inside the visible camera area, and expires each within eight seconds. Server budgets cap captures and outgoing samples; only nearby players tracking part of the route receive them. Both casings use the same route samples to drive the gears. Only clear segments display item pictures. A casing change leaves the gears in motion. The corner effects draw directly on the pipes and spawn no particles.
+The visualization deliberately samples busy networks. The client keeps at most 64 pictures, draws them only within 64 blocks and inside the visible camera area, and expires each within eight seconds. Server budgets cap captures and outgoing samples; only nearby players tracking part of the route receive them. Both casings use the same route samples to drive the gears. Only clear segments display item pictures. A casing change leaves the gears in motion. The corner effects draw directly on the shaft’s bevels and spawn no particles.
 
 These limits bound the added work; they are not a promise of identical frame rates on every machine. Copper mode removes the moving-item visuals as the network updates, while using the same item transfer rules.
 
