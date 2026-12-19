@@ -1077,6 +1077,11 @@
     "Crouch-use an adult villager near a meeting bell. Read the quoted rewards, choose a clear plot and stand on its near left corner facing into it. Then select a commission from chat.",
     "The villager presents its blueprint. Use /copperline village plan to recall it and return to the village for inspection. Villagers pay in supplies, XP, trade marks and local reputation."
   ],
+  "quest.62CF0F75203B8376.title": "The village noticeboard",
+  "quest.62CF0F75203B8376.quest_desc": [
+    "Craft a Village Noticeboard from three paper, three planks and two sticks. Place it within 40 blocks of a village's meeting bell and use it to read every job the village offers: who asks for it, what it pays and what still locks it.",
+    "Accept an open job at the board, then stand at your plot's corner and select [Start the plot here] in chat. The resident who asked still inspects the finished work and pays for it."
+  ],
   "quest.5F9CE1E9F63F761B.title": "Footpath lanterns",
   "quest.5F9CE1E9F63F761B.quest_desc": [
     "Build a new lit path from the villager’s plan. Finish it and return to a resident of the village.",
