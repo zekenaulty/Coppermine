@@ -2,6 +2,7 @@ package dev.mycraft.copperline;
 
 import java.util.HashMap;
 import java.util.Map;
+import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
@@ -25,6 +26,32 @@ final class TestChunkHolds {
     static void hold(ServerLevel level, int x, int z) {
         var hold = HOLDS.computeIfAbsent(new Key(level.dimension(), ChunkPos.asLong(x, z)), k -> new Hold());
         if (hold.count++ == 0) hold.ours = level.setChunkForced(x, z, true);
+    }
+
+    /**
+     * Use in thenWaitUntil, once per held chunk. A FULL chunk can tick blocks while the extra
+     * neighbours required for entity ticking are still being promoted. GameTestServer runs
+     * uncapped and can spend the entire tick budget before polling this dimension's chunk queue.
+     * Give that queue a bounded slice on the server thread. Leave entity IO integration to the
+     * next real level tick, never waiting synchronously for areEntitiesLoaded().
+     */
+    static void assertEntitiesReady(GameTestHelper h, ServerLevel level, ChunkPos chunk) {
+        var source = level.getChunkSource();
+        var pos = chunk.getMiddleBlockPosition(level.getMinBuildHeight());
+        long key = chunk.toLong();
+        if (!level.isPositionEntityTicking(pos)) {
+            long start = System.nanoTime();
+            for (int work = 0; work < 64 && System.nanoTime() - start < 2_000_000L; work++) {
+                if (!source.pollTask() || level.isPositionEntityTicking(pos)) break;
+            }
+        }
+        boolean entities = level.areEntitiesLoaded(key);
+        boolean blocks = source.isPositionTicking(key);
+        boolean ticking = level.isPositionEntityTicking(pos);
+        if (!entities || !blocks || !ticking)
+            h.fail("waiting for " + level.dimension().location() + " chunk " + chunk
+                + ": entitiesLoaded=" + entities + ", blocksTicking=" + blocks + ", entitiesTicking=" + ticking
+                + ", forced=" + level.getForcedChunks().contains(key));
     }
 
     static void release(ServerLevel level, int x, int z) {
