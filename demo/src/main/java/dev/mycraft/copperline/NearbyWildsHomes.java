@@ -175,7 +175,8 @@ public final class NearbyWildsHomes {
         return true;
     }
 
-    static boolean requestClone(ServerPlayer player,BlockPos origin,BlockPos min,BlockPos max) {
+    /** A test clone, or with {@code move} the whole base, to a searched Wilds destination. */
+    static boolean requestClone(ServerPlayer player,BlockPos origin,BlockPos min,BlockPos max,boolean move) {
         var owner=owner(player);
         var level=player.serverLevel();
         if(owner.isEmpty() || !FTBChunksAPI.api().isManagerLoaded()
@@ -187,8 +188,9 @@ public final class NearbyWildsHomes {
                 ?"A Wilds search for your team is already running.":FULL);
             return false;
         }
-        job.cloneOrigin=origin;job.cloneMin=min;job.cloneMax=max;
-        job.tell("Searching for a Wilds village for your test clone.");
+        job.cloneOrigin=origin;job.cloneMin=min;job.cloneMax=max;job.move=move;
+        job.tell(move?"Searching for a Wilds village to move your base beside. Stay near your home."
+            :"Searching for a Wilds village for your test clone.");
         return true;
     }
 
@@ -356,6 +358,8 @@ public final class NearbyWildsHomes {
         List<BlockPos> homes = List.of();
         Phase phase = Phase.NEXT;
         BlockPos cloneOrigin,cloneMin,cloneMax;
+        /** Move the whole base rather than paste a test clone. */
+        boolean move;
         int plots;
         final LinkedHashSet<Long> examined = new LinkedHashSet<>();
         final Map<String, Integer> rejections = new java.util.TreeMap<>();
@@ -499,8 +503,19 @@ public final class NearbyWildsHomes {
                 phase = Phase.NEXT;
                 return false;
             }
+            if(cloneOrigin!=null && move){
+                // Same tick as the checks above: the destination is still exactly the terrain that was verified.
+                var failure=HomeRelocation.move(level,owner,cloneOrigin,cloneMin,cloneMax,home,bell);
+                if(failure.isPresent()){
+                    tell("Your base was not moved: "+failure.get()+". Nothing was changed.");
+                    return true;
+                }
+                tell("Your base moved to "+home.toShortString()+", beside the native village at "+bell.toShortString()
+                    +". Its claims, home and respawn moved with it. /copperline rtp home revert moves it back.");
+                HubContent.goHome(player,HubContent.Home.WILDS,false);
+                return true;
+            }
             if(cloneOrigin!=null){
-                var shift=home.subtract(cloneOrigin);
                 HomeClone.cloneBlocks(level,cloneMin,cloneMax,cloneOrigin,home);
                 if(HubContent.safeHome(level,home)){
                     player.teleportTo(level,home.getX()+.5,home.getY(),home.getZ()+.5,player.getYRot(),player.getXRot());
@@ -609,6 +624,9 @@ public final class NearbyWildsHomes {
             var avoid = village.getBoundingBox().inflatedBy(MARGIN);
             while (homeIndex < homes.size()) {
                 home = homes.get(homeIndex++);
+                // A moved base keeps whole chunks under it, so its claims move one for one.
+                if (move) home = cloneOrigin.offset(Math.floorDiv(home.getX() - cloneOrigin.getX(), 16) * 16, 0,
+                    Math.floorDiv(home.getZ() - cloneOrigin.getZ(), 16) * 16).atY(home.getY());
                 var bounds = boundsFor(home);
                 if (cloneOrigin!=null && !HomeClone.inRange(cloneOrigin,home)) { reject("Clearing outside clone range"); continue; }
                 if (avoid.intersects(bounds.minX(), bounds.minZ(), bounds.maxX(), bounds.maxZ())
