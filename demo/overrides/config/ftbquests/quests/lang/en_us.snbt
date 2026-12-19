@@ -547,12 +547,12 @@
     "Worth 64 panels: one holds two receivers at Seething in full sun."
   ],
   "quest.43BA500E154971E8.title": "Skyfire in the basin",
-  "quest.43BA500E154971E8.quest_subtitle": "Focus nine mirrors into a brass-hot receiver",
+  "quest.43BA500E154971E8.quest_subtitle": "Bring a Solar Heat Receiver to Kindled heat",
   "quest.43BA500E154971E8.quest_desc": [
     "Ada circled the empty burner stand in chalk. “No fortress on this route, and brass melts at nine hundred degrees. Bring the sun indoors through one insulated pipe.”",
     "All parts craft before brass: three Glass over two Copper Sheets and a Zinc Ingot over two Andesite Alloy and an Iron Ingot make three Solar Thermal Panels. Four Andesite Alloy and four Copper Sheets around a Copper Ingot make eight Copperline Conduits. Wrap a Stone Crucible or Furnace in Copper Sheets, Iron Ingots, Glass and Smooth Stone or Bricks for a Solar Heat Receiver.",
     "Lay touching Solar Thermal Panels in a flat open-sky array. Touching panels pool their heat laterally—attach a Copperline Conduit to any single edge or underside of the array and route it to your Solar Heat Receiver with no bottleneck. Under clear midday sun, 3+ panels reach Smouldering, 9+ panels (a 3×3 array) reach Kindled heat for Create Brass mixing, Diamond pressing, Steam Boilers and Integrated Kilns, and 24+ panels reach Seething superheat. Empty your hands and right-click any panel or receiver, open a conduit with an Omni Tool, or wear Engineer’s Goggles to read the live wattage.",
-    "When the receiver reaches Kindled heat, empty both hands and inspect a connected panel to learn the solar drawings. Those plans upgrade generators and batteries in The Power Line. You can build the base electrical equipment without this trial."
+    "Stand near a receiver delivering Kindled heat to learn the solar drawings. Its owner also learns them while online. You can check the heat by using a connected panel with both hands empty. These plans upgrade generators and batteries in The Power Line. The base electrical equipment works without this trial."
   ],
   "quest.277467D493660A45.title": "Four fires in one",
   "quest.277467D493660A45.quest_subtitle": "Compress four Solar Hearths",
@@ -571,6 +571,20 @@
   "quest.0D40D423325A2130.quest_desc": [
     "Pack four Radiant Solar Hearths, four diamonds and a lapis block at a Project Table.",
     "640 kW keeps it Seething with heat for 25 more receivers: a whole foundry from one block. A Lava Well built over it melts eight times as fast as over a Solar Hearth."
+  ],
+  "quest.6A222DCE55FA0F70.title": "A light for the landing",
+  "quest.6A222DCE55FA0F70.quest_subtitle": "Recover the luminous fraction for a dock lamp",
+  "quest.6A222DCE55FA0F70.quest_desc": [
+    "A boatman has tied a scrap of cloth to the landing as a night marker. He would like to see the landing before he hits it.",
+    "Upgrade an Iron Mesh with two copper sheets. Rinse four sand in flowing water with that Copper Mesh for two Luminous Grit. Four gravel or four cobblestone yield one instead. For continuous production, fit the mesh to a Quarry Refinery, select Full line and feed cobble. Collect the grit in your inventory.",
+    "Four grit make one glowstone dust. Sixteen grit supply the glowstone block for a redstone lamp. The dock crew sends four ordinary redstone for the lamp recipe. A lever will keep it lit, or wire it to the comparator at your receiving barrel."
+  ],
+  "reward.7ECA69F815DEB3AA.title": "Four redstone for the dock lamp",
+  "quest.142136A99CB3F61D.title": "Blue beneath the cut",
+  "quest.142136A99CB3F61D.quest_subtitle": "Collect Lapis Concentrate with a Brass Mesh",
+  "quest.142136A99CB3F61D.quest_desc": [
+    "Two brass sheets, two Nether Quartz and a Copper Mesh make a Brass Mesh. Rinse four matching cobblestone, sand or gravel by hand, or fit the mesh to a Quarry Refinery on Full line. Each roll adds one Lapis Concentrate with separate chances of another concentrate and an amethyst shard. Collect your sample in your inventory.",
+    "Four concentrates make one lapis lazuli for enchanting or blue dye. Add two gold sheets to the Brass Mesh for guaranteed Gold Fines. Upgrade Gold with four diamonds for a guaranteed amethyst shard. Both meshes keep the earlier bonus rolls. No mesh produces diamonds."
   ],
   "quest.47A54906F4E18420.title": "Heat after sundown",
   "quest.47A54906F4E18420.quest_subtitle": "Bank surplus daylight in an Insulated Thermal Cell",
@@ -596,34 +610,21 @@
     "Pack five Industrial Thermal Cells, two diamonds and two obsidian at a Project Table.",
     "225,000 kJ: enough to carry a foundry through the night."
   ],
-  "quest.6A222DCE55FA0F70.title": "A light for the landing",
-  "quest.6A222DCE55FA0F70.quest_subtitle": "Recover the luminous fraction for a dock lamp",
-  "quest.6A222DCE55FA0F70.quest_desc": [
-    "A boatman has tied a scrap of cloth to the landing as a night marker. He would like to see the landing before he hits it.",
-    "Craft a Copper Mesh from an Iron Mesh and two copper sheets. Fit it to the same refinery, select Full line, feed cobble and collect Luminous Grit. Each batch keeps quartz and tin, adds one luminous grit, and rolls independently for flint, Coal Dust and Gold Fines. A charge already in the final stage finishes with its original weave.",
-    "Four grit make one glowstone dust. Sixteen grit supply the glowstone block for a redstone lamp. The dock crew sends four ordinary redstone for the lamp recipe. A lever will keep it lit, or wire it to the comparator at your receiving barrel."
+  "quest.1226E881BF7773FA.title": "A glint in the ballast",
+  "quest.1226E881BF7773FA.quest_subtitle": "Collect Quartz Chips by hand or from a machine",
+  "quest.1226E881BF7773FA.quest_desc": [
+    "The surveyor marked quartz on a map that shows nothing but sky. Ada has saved a pinch of the white grit from the bottom of the ballast wagon. “Try the wide weave first.”",
+    "Hold a Fiber Mesh in your main hand and four sand or four gravel in your offhand. Use the mesh on flowing water. Sand gives two Quartz Chips and one Clay Dust. Gravel gives one Quartz Chips item and a chance of flint. Four portions of chips craft into one Nether Quartz.",
+    "Collect the chips in your inventory for the sample. If your Work Belt catches them, take some out. For a powered line, fit the mesh on the front of a Quarry Refinery, select Full line and feed cobblestone above. Each gravel charge rolls the gravel recipe.",
+    "The sheet in your reward goes toward the finer screen. Upgrade Fiber to Iron with two iron plates, then Iron to Copper with two copper sheets. Every tier keeps the earlier weave’s products. Use another mesh on the front to swap. Crouch-use the front with both hands empty to take the mesh back. An empty frame makes the original mixed metals and clay."
   ],
-  "reward.7ECA69F815DEB3AA.title": "Four redstone for the dock lamp",
+  "reward.0B9A9DA1B6249F45.title": "A sheet for the fine weave",
   "quest.405487DE926634A7.title": "Leave the gravel whole",
   "quest.405487DE926634A7.quest_subtitle": "Send the right grade down the chute",
   "quest.405487DE926634A7.quest_desc": [
     "At your Project Table assemble three Millstones, two chutes and one andesite casing. Take the finished Milling Column from the table yourself. The external drive stays at the site.",
     "Power either side bearing and feed cobblestone above. Empty both hands and use the upper front or a side to open the controls. Pass 1 or Sand puts only sand below. Pass 2 or Gravel puts only gravel below. The outlet switches immediately. Old products still inside stay available at the rear or the lower front. Anything already in a hopper stays there.",
     "Pass 3 runs the full mill. Only in this mode can you click an inventory sample to select a different bottom product. Other products go to an extracting rear funnel. Choose Clear in Pass 3 for mixed output. Your sample stays in your pocket."
-  ],
-  "quest.1226E881BF7773FA.title": "A glint in the ballast",
-  "quest.1226E881BF7773FA.quest_subtitle": "Catch a quartz sample in a coarse weave",
-  "quest.1226E881BF7773FA.quest_desc": [
-    "The surveyor marked quartz on a map that shows nothing but sky. Ada has saved a pinch of the white grit from the bottom of the ballast wagon. “Try the wide weave first.”",
-    "Craft a Fiber Mesh with four sticks and either four wheat or four string. Use it on the front of a Quarry Refinery and select Full line. Feed ordinary cobblestone above. The same two stones make gravel. The fitted weave catches one Quartz Chips item per gravel and sometimes flint. Collect a sample. Four portions craft into one Nether Quartz.",
-    "The sheet in your reward goes toward the finer screen. Upgrade Fiber to Iron with two iron plates, then Iron to Copper with two copper sheets. Every tier keeps the earlier weave’s products. Use another mesh on the front to swap. Crouch-use the front with both hands empty to take the mesh back. An empty frame makes the original mixed metals and clay."
-  ],
-  "reward.0B9A9DA1B6249F45.title": "A sheet for the fine weave",
-  "quest.142136A99CB3F61D.title": "Blue beneath the cut",
-  "quest.142136A99CB3F61D.quest_subtitle": "Fit the lapidary weave and keep its first sample",
-  "quest.142136A99CB3F61D.quest_desc": [
-    "Two brass sheets, two quartz and a Copper Mesh make a Brass Mesh. Fit it to the refinery and select Full line. The rolls keep every earlier mesh result, guarantee one Lapis Concentrate for every cobblestone, and roll for extra concentrate and an amethyst shard. Upgrade Brass with two gold sheets for a Gold Mesh that also guarantees Gold Fines; upgrade Gold with four earned diamonds for a Diamond Mesh that also guarantees an amethyst shard. The inherited chances of an extra fine or shard remain. No mesh produces diamonds.",
-    "Four concentrate make lapis lazuli. Keep lapis for enchanting or making blue dye. The upgraded frame still catches luminous grit for the light crew, along with quartz and tin."
   ],
   "quest.117A40B5081AAB4F.title": "Weave your first mesh",
   "quest.117A40B5081AAB4F.quest_desc": [
@@ -713,7 +714,7 @@
     "Ada turned over the crucible drawing and penciled three bed plates into the trough. “Once you can press one sample of deep rock in a basin, let the drill cut the rest.”",
     "Make your first Netherrack in a Create Basin under a Mechanical Press—either 4 Cobblestone, 1 Redstone Grit (or Redstone) and 250 mB Lava unheated, or 2 Cobblestone, 1 Redstone Grit and 1 Coal Dust over Kindled heat. Make Obsidian either by pressing 1,000 mB Lava and 1,000 mB Water together in an unheated Basin, or with zero lava spent by pressing 4 Cobblestone and 1 Coal Dust (or Cinder Flour) over Kindled heat into a Magma Block and fan-washing it into Obsidian.",
     "Milling Netherrack yields Cinder Flour alongside Quartz Chips and Gold Fines; crushing Netherrack in Crushing Wheels or a Paired Roll Crusher doubles Quartz Chips and adds whole Nether Quartz and Luminous Grit. Over a Kindled Basin, mixing Sand, Cinder Flour and Coal Dust makes Soul Sand (enough for a Soul Campfire and Create Bulk Haunting), while Cinder Flour also brews into Blaze Powder, Blaze Rods and Nether Wart.",
-    "Craft a Deepslate, Nether or Obsidian Crucible Core and right-click any Cobble Crucible to swap its stone bed (see JEI Crucible Drilling for rates). Crouch-use the front door with empty hands to pull the core back out."
+    "Craft or fit any Deepslate, Nether or Obsidian Crucible Core to earn the core receipt and open Obsidian on the Supply Shelf. Use a core on a Cobble Crucible to change its stone bed. Crouch-use the front door with empty hands to pull the core back out. JEI lists the drilling rates."
   ],
   "quest.54A489B047EAC884.title": "A well that never runs dry",
   "quest.54A489B047EAC884.quest_subtitle": "Seal the drill over a fire that needs no logs",
@@ -1037,7 +1038,7 @@
   "quest.57274591CB4BCBF5.quest_desc": [
     "Ada’s folded map has a ring where the final address should be. In the margin: “An Eye can find the road. Write your home before you follow it.”",
     "Craft a Wild Gate from four Obsidian, four Gold Ingots and a Compass. Place it at home and use it with an empty hand. The first trip builds a paired return gate in the Wilds. Mark that gate on your map before leaving it.",
-    "Need Obsidian? The Supply Shelf sells four for 40 XP once you reach Mining 6 or fit a Crucible Core. If you already live in the Wilds or can use a shared gate, you can go straight to the search. Carrying a Wild Gate earns this supply parcel.",
+    "Need Obsidian? The Supply Shelf sells four for 40 XP once you reach Mining 6, craft a Crucible Core or fit one to a Cobble Crucible. If you already live in the Wilds or can use a shared gate, you can go straight to the search. Carrying a Wild Gate earns this supply parcel.",
     "The Wilds has ordinary terrain, villages, caves and genuine strongholds. Hostile mobs follow the world difficulty there. Sky, Ocean and Stone homes keep their peaceful spawning; waiting at home for an Enderman is not the pearl route.",
     "The supplies here are for the walk: six toasted seedcakes and sixteen torches, once per crew."
   ],

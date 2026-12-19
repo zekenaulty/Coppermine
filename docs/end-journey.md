@@ -13,7 +13,7 @@ Sky Island, Ocean World, Stone Block and the three corresponding Hub homes all u
 
 This provides a use for the factory's gold, cinder, coal and luminous-material lines. It adds no substitute Eye recipe or End ingredient to the gate or powder supply. The Cinder Exchange strongroom also has a chance to yield Ghast Tears.
 
-**Beyond the Last Address** is optional and open independently of Age II. Carry a Wild Gate for six toasted seedcakes and sixteen torches once per crew. In a Wilds home or with access to a shared gate, you can start the search directly. The Supply Shelf sells four Obsidian for 40 XP at Mining 6 or after fitting a Crucible Core.
+**Beyond the Last Address** is optional and open independently of Age II. Carry a Wild Gate for six toasted seedcakes and sixteen torches once per crew. In a Wilds home or with access to a shared gate, you can start the search directly. The Supply Shelf sells four Obsidian for 40 XP at Mining 6 or after crafting or fitting a Crucible Core.
 
 Carry twelve Eyes in one stack for the supply milestone. A partly filled or active portal can take fewer. Entering the End opens the fight, return, gateway and resummoning pages together so a traveller can use an exit another crew opened. Each personal journal entry still requires its own advancement. The field manual also has four short reference pages about the journey.
 

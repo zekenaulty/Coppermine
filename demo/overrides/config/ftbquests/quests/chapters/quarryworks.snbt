@@ -157,6 +157,62 @@
       ]
     },
     {
+      "id": "6A222DCE55FA0F70",
+      "x": -10,
+      "y": -4,
+      "icon": {
+        "id": "mycraft:luminous_grit",
+        "count": 1
+      },
+      "dependencies": [
+        "1226E881BF7773FA"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "rewards": [
+        {
+          "id": "7ECA69F815DEB3AA",
+          "type": "item",
+          "item": {
+            "id": "minecraft:redstone",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "17355F6A07EBACBF",
+          "type": "advancement",
+          "advancement": "mycraft:assay/first_luminous_grit"
+        }
+      ]
+    },
+    {
+      "id": "142136A99CB3F61D",
+      "x": -8,
+      "y": -4,
+      "icon": {
+        "id": "mycraft:lapis_concentrate",
+        "count": 1
+      },
+      "dependencies": [
+        "1226E881BF7773FA"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2B6C21D66F23D4F2",
+          "type": "advancement",
+          "advancement": "mycraft:assay/first_lapis_concentrate"
+        }
+      ]
+    },
+    {
       "id": "47A54906F4E18420",
       "x": -2,
       "y": -4,
@@ -245,74 +301,13 @@
       ]
     },
     {
-      "id": "6A222DCE55FA0F70",
-      "x": 2,
-      "y": -3,
-      "icon": {
-        "id": "mycraft:luminous_grit",
-        "count": 1
-      },
-      "dependencies": [
-        "1226E881BF7773FA"
-      ],
-      "hide_until_deps_complete": true,
-      "hide_details_until_startable": true,
-      "optional": true,
-      "rewards": [
-        {
-          "id": "7ECA69F815DEB3AA",
-          "type": "item",
-          "item": {
-            "id": "minecraft:redstone",
-            "count": 1
-          },
-          "count": 4,
-          "team_reward": true
-        }
-      ],
-      "tasks": [
-        {
-          "id": "17355F6A07EBACBF",
-          "type": "advancement",
-          "advancement": "mycraft:assay/first_luminous_grit"
-        }
-      ]
-    },
-    {
-      "id": "405487DE926634A7",
-      "x": -4,
-      "y": -2,
-      "icon": {
-        "id": "mycraft:milling_column",
-        "count": 1
-      },
-      "dependencies": [
-        "032B10827431FE6A"
-      ],
-      "hide_until_deps_complete": true,
-      "hide_details_until_startable": true,
-      "optional": true,
-      "tasks": [
-        {
-          "id": "01BDA39FA61D1654",
-          "type": "advancement",
-          "advancement": "mycraft:quarry/made_column"
-        }
-      ]
-    },
-    {
       "id": "1226E881BF7773FA",
-      "x": 0,
+      "x": -9,
       "y": -2,
       "icon": {
         "id": "mycraft:quartz_chips",
         "count": 1
       },
-      "dependencies": [
-        "55E912DCCE879893"
-      ],
-      "hide_until_deps_complete": true,
-      "hide_details_until_startable": true,
       "optional": true,
       "rewards": [
         {
@@ -335,24 +330,24 @@
       ]
     },
     {
-      "id": "142136A99CB3F61D",
-      "x": 2,
-      "y": -1,
+      "id": "405487DE926634A7",
+      "x": -4,
+      "y": -2,
       "icon": {
-        "id": "mycraft:lapis_concentrate",
+        "id": "mycraft:milling_column",
         "count": 1
       },
       "dependencies": [
-        "1226E881BF7773FA"
+        "032B10827431FE6A"
       ],
       "hide_until_deps_complete": true,
       "hide_details_until_startable": true,
       "optional": true,
       "tasks": [
         {
-          "id": "2B6C21D66F23D4F2",
+          "id": "01BDA39FA61D1654",
           "type": "advancement",
-          "advancement": "mycraft:assay/first_lapis_concentrate"
+          "advancement": "mycraft:quarry/made_column"
         }
       ]
     },
