@@ -1804,5 +1804,20 @@
       "demo/src/testmod/java/dev/mycraft/copperline/MaterialsShopPlayReview.java",
       "demo/src/testmod/java/dev/mycraft/copperline/MaterialsShopReviewCapture.java"
     ]
+  },
+  "nativeVisualReview": {
+    "inspectedAt": "83bd6c43d8341104fc607535ea921b174ddd449b",
+    "historicalBase": "dcc9f606873950eaba82e8751f712a712a7f6859",
+    "evidence": "docs/evidence/materials-shelf/",
+    "observations": [
+      "Three native screenshots inspected: 22-offer supplied preview, locked chat, bronze purchase detail.",
+      "Six paired raw receipts corroborate acquisition and return at 192 XP, persistent ingot discovery, separate locked sheet, purchase at 184 XP with one delivered ingot and original still in chest.",
+      "Duplicate chat messages do not imply duplicate delivery; final clickable array empty."
+    ],
+    "recommendations": [
+      "Retain distinct material icons and explicit prices; clarify stock completion versus progression.",
+      "Review expanded current shelf at multiple GUI scales and two clients with unequal personal discoveries."
+    ],
+    "limits": "Historical supplied singleplayer fixture, not earned progression or current multiplayer evidence. No new client execution."
   }
 }
