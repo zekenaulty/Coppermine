@@ -1,3 +1,5 @@
+Read [AGENTS.md](AGENTS.md) for current project guidance and [continuity](docs/agents/continuity.md) for recovery. The notes below describe earlier builds.
+
 > Latest implementation: Copperline **0.36.1**, December 10, 2026. Read [Advanced Refinery and benchhands](docs/advanced-refinery.md) and the newest [support-log entry](docs/handoff/support-log.md) before using older build notes below.
 
 > December 12 refinement: [progression audit, shared station UI, clockwork golems and skill progression](docs/audits/copperline-refinement-2026-12-12.md). Its receipt distinguishes the tested source branch from the installed client and preserves the older release notes below as historical evidence.

@@ -8,8 +8,8 @@ Copperline is maintained by several coding agents: Claude Code, Codex (Astra) an
 | --- | --- | --- |
 | `.agents/skills/<name>/SKILL.md` and its `references/` | **Shared, canonical.** Project procedures any agent can follow. | Codex and Antigravity discover these natively. Claude Code reaches them through its entry points. |
 | `.claude/skills/<name>/SKILL.md` | **Generated entry point for Claude Code.** It carries the same frontmatter and a link to the shared file. | Claude Code |
-| [`CLAUDE.md`](../../CLAUDE.md) | **Claude Code entry point.** Orientation, the skill index and interim working rules. | Claude Code |
-| `AGENTS.md` (not yet written) | Shared cross-agent policy, being drafted in #238 (reserved for Astra). | Codex and Antigravity natively; Claude Code once `CLAUDE.md` points to it |
+| [`CLAUDE.md`](../../CLAUDE.md) | **Claude Code entry point.** Orientation, the skill index and the shared instructions import. | Claude Code |
+| `AGENTS.md` | [Shared policy](../../AGENTS.md) and [recovery procedure](continuity.md) | See the discovery audit below |
 | `docs/`, `scripts/`, `demo/` | Project knowledge. Skills link here and don't copy it. | Everyone |
 
 A skill holds the procedure: what to run, in what order, what to check and what to avoid. The feature docs hold the facts. A skill links to a doc instead of restating it, so the two can't drift apart.
@@ -36,10 +36,10 @@ Provider-specific skills, such as a hand-written skill in `.claude/skills/` with
 | Provider | Convention | Evidence |
 | --- | --- | --- |
 | Claude Code | Project skills in `.claude/skills/*/SKILL.md`; `CLAUDE.md` at the root | **Verified December 18, 2026** with Claude Code 2.1.351 in headless mode, from a worktree of this branch. It listed all four `copperline-*` skills with their descriptions. Asked to invoke `copperline-verify`, it followed the entry point to `.agents/skills/copperline-verify/SKILL.md` and quoted the focused-run property `-PgameTests=word,word`. After slice 2 it listed all six, and invoking `copperline-underworks` reached the canonical file and named the script that regenerates the fight halls. |
-| Codex | `.agents/skills/*/SKILL.md` with `name` and `description` frontmatter; optional `agents/openai.yaml` | **Not run.** Codex is on a usage cooldown. The layout follows Codex's installed `skill-creator` guide and the user-scope skills in `~/.agents/skills`. |
+| Codex | `.agents/skills/*/SKILL.md` with `name` and `description` frontmatter; optional `agents/openai.yaml` | **Verified in a disposable Codex prompt fixture.** See [discovery evidence](continuity.md#discovery-audit).
 | Antigravity | Workspace `.agents/skills/*/SKILL.md`, `.agents/rules/*.md`, and `AGENTS.md` or `GEMINI.md` | **Not run.** Antigravity is out of usage. The layout follows its installed built-in guide (`agy-customizations`, docs `skills.md` and `rules.md`). |
 
-Recheck the two unverified rows when those agents return. Ask each to list its `copperline-*` skills from a checkout of `main`.
+Recheck unverified provider behavior when available. Ask each to list its `copperline-*` skills from a checkout of `main`.
 
 ## Provenance
 
