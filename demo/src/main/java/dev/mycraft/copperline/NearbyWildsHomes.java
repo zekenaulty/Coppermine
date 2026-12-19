@@ -153,7 +153,7 @@ public final class NearbyWildsHomes {
             job.release();
             LogUtils.getLogger().info("Wilds search summary: candidates={}, phase={}, elapsedMs={}, rejections={}",
                 job.examined.size(), job.phase, (System.nanoTime() - job.started) / 1_000_000, job.rejections);
-            LogUtils.getLogger().info("Wilds candidate outcomes: dimension={}, owner={}, coordinates={}",
+            LogUtils.getLogger().debug("Wilds candidate outcomes: dimension={}, owner={}, coordinates={}",
                 job.level.dimension().location(), job.owner, job.candidateOutcomes);
             active.remove(job);
         }
@@ -236,6 +236,7 @@ public final class NearbyWildsHomes {
         final Map<Long, Snapshot> fresh = new HashMap<>();
         // Speculative metadata probes only; do not generate block chunks outside the active provenance envelope.
         final Map<Long, Boolean> knownStarts = new HashMap<>();
+        final LinkedHashSet<ChunkPos> deferred = new LinkedHashSet<>();
         final Map<Long, String> candidateOutcomes = new java.util.LinkedHashMap<>();
         List<ChunkPos> candidates = List.of();
         List<ChunkPos> villageChunks = List.of();
@@ -352,7 +353,7 @@ public final class NearbyWildsHomes {
                 tell("Wilds home preparation timed out safely. Try the gate again; no established home was changed.");
                 return true;
             }
-            if (level.getGameTime() > deadline) {
+            if (phase != Phase.NEXT && level.getGameTime() > deadline) {
                 reject("Phase timeout: " + phase);
                 if (phase == Phase.HOME) return nextHome();
                 phase = Phase.NEXT;
@@ -433,6 +434,15 @@ public final class NearbyWildsHomes {
             village = null;
             bell = null;
             while (candidateIndex >= candidates.size()) {
+                var available = deferred.stream().filter(pos -> jobs(level.getServer()).stream().noneMatch(other ->
+                    other != this && other.level == level && pos.equals(other.candidate))).toList();
+                if (!available.isEmpty()) {
+                    deferred.removeAll(available);
+                    candidates = available;
+                    candidateIndex = 0;
+                    break;
+                }
+                if (plots >= PLOTS && !deferred.isEmpty()) return false;
                 if (plots++ >= PLOTS) {
                     tell("No safe Wilds home beside an inhabited village was found in this bounded search. "
                         + lastReason + ". Existing terrain was kept; try the gate again for a new plot.");
@@ -469,6 +479,7 @@ public final class NearbyWildsHomes {
             final ChunkPos selected = candidate;
             if (jobs(level.getServer()).stream().anyMatch(other ->
                     other != this && other.level == level && selected.equals(other.candidate))) {
+                deferred.add(candidate);
                 reject("Village candidate already being evaluated by another job");
                 candidate = null;
                 return false;
