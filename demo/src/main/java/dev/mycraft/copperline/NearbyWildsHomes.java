@@ -46,19 +46,103 @@ public final class NearbyWildsHomes {
     private static final int TOTAL_TICKS = 6000;
     private static final TicketType<ChunkPos> TICKET = TicketType.create("mycraft_wilds_home",
         Comparator.comparingLong(ChunkPos::toLong), 1400);
-    private static final int MAX_JOBS = 6;
     private static final int MAX_OUTSTANDING = 64;
     private static final int TICK_TICKET_BUDGET = 6;
+    static final String FULL = "Every Wilds search slot is busy. Try this gate again shortly.";
     private static final Map<MinecraftServer, List<Job>> JOBS = new WeakHashMap<>();
-    private static List<Job> jobs(MinecraftServer server) {
+    private static final Map<MinecraftServer, SharedTickets> TICKETS = new WeakHashMap<>();
+    private static final Map<ServerLevel, Long> FINGERPRINTS = new WeakHashMap<>();
+
+    static List<Job> jobs(MinecraftServer server) {
         return JOBS.getOrDefault(server, List.of());
     }
-    private static boolean sharedTicket(Job job, ChunkPos pos) {
-        return jobs(job.level.getServer()).stream().anyMatch(other ->
-            other != job && other.level == job.level && other.tickets.contains(pos));
+
+    static SharedTickets tickets(MinecraftServer server) {
+        return TICKETS.computeIfAbsent(server, owner -> new SharedTickets((dimension, pos, add) -> {
+            var level = owner.getLevel(dimension);
+            if (level == null) return;
+            if (add) level.getChunkSource().addRegionTicket(TICKET, pos, 2, pos);
+            else level.getChunkSource().removeRegionTicket(TICKET, pos, 2, pos);
+        }));
     }
-    private static void removeTicket(Job job, ChunkPos pos) {
-        if (!sharedTicket(job, pos)) job.level.getChunkSource().removeRegionTicket(TICKET, pos, 2, pos);
+
+    static boolean ready(ServerLevel level, ChunkPos pos) {
+        return level.getChunkSource().getChunkNow(pos.x, pos.z) != null && level.areEntitiesLoaded(pos.toLong());
+    }
+
+    /**
+     * One native region ticket per chunk however many searches hold it, so the first search to finish never
+     * drops a chunk another still needs. The outstanding count is the shared loading budget for every search.
+     */
+    static final class SharedTickets {
+        interface Native { void apply(ResourceKey<Level> dimension, ChunkPos pos, boolean add); }
+
+        private final Map<ResourceKey<Level>, Map<ChunkPos, Integer>> holds = new HashMap<>();
+        private final Native nativeTickets;
+        /** Held chunks still loading: counted at the start of each tick, raised as fresh tickets are added. */
+        int outstanding;
+
+        SharedTickets(Native nativeTickets) { this.nativeTickets = nativeTickets; }
+
+        void hold(ResourceKey<Level> dimension, ChunkPos pos) {
+            if (holds.computeIfAbsent(dimension, ignored -> new HashMap<>()).merge(pos, 1, Integer::sum) == 1)
+                nativeTickets.apply(dimension, pos, true);
+        }
+
+        void drop(ResourceKey<Level> dimension, ChunkPos pos) {
+            var chunks = holds.get(dimension);
+            if (chunks == null || !chunks.containsKey(pos) || chunks.merge(pos, -1, Integer::sum) > 0) return;
+            chunks.remove(pos);
+            if (chunks.isEmpty()) holds.remove(dimension);
+            nativeTickets.apply(dimension, pos, false);
+        }
+
+        int holders(ResourceKey<Level> dimension, ChunkPos pos) {
+            var chunks = holds.get(dimension);
+            return chunks == null ? 0 : chunks.getOrDefault(pos, 0);
+        }
+
+        int chunks() {
+            int count = 0;
+            for (var chunks : holds.values()) count += chunks.size();
+            return count;
+        }
+
+        /** Adding an existing ticket again only renews its timeout. */
+        void renew() {
+            holds.forEach((dimension, chunks) -> chunks.keySet().forEach(pos -> nativeTickets.apply(dimension, pos, true)));
+        }
+
+        void count(MinecraftServer server) {
+            outstanding = 0;
+            holds.forEach((dimension, chunks) -> {
+                var level = server.getLevel(dimension);
+                for (var pos : chunks.keySet()) if (level == null || !ready(level, pos)) outstanding++;
+            });
+        }
+    }
+
+    enum Admission { ADMITTED, SEARCHING, FULL }
+
+    /** One search per team; at most {@code max} at once across the server. */
+    static Admission admission(List<Job> active, UUID owner, int max) {
+        if (active.stream().anyMatch(job -> job.owner.equals(owner))) return Admission.SEARCHING;
+        return active.size() >= max ? Admission.FULL : Admission.ADMITTED;
+    }
+
+    /** Starts a search for this team, or returns null when the team already has one or every slot is busy. */
+    static Job begin(ServerPlayer player, ServerLevel level, UUID owner) {
+        if (admission(jobs(player.server), owner, CopperlineConfig.wildsMaxSearches()) != Admission.ADMITTED) return null;
+        var job = new Job(player, level, owner);
+        JOBS.computeIfAbsent(player.server, ignored -> new ArrayList<>()).add(job);
+        return job;
+    }
+
+    /** Ends every search and frees its chunks: server shutdown. */
+    static void releaseAll(MinecraftServer server) {
+        var active = JOBS.remove(server);
+        if (active != null) for (var job : List.copyOf(active)) job.release();
+        TICKETS.remove(server);
     }
 
     private NearbyWildsHomes() {}
@@ -81,13 +165,12 @@ public final class NearbyWildsHomes {
             Copperline.say(player, existing.get().message);
             return true;
         }
-        if (jobs(player.server).size() >= MAX_JOBS) {
-            Copperline.say(player, "All six Wilds search slots are busy. Try this gate again shortly.");
+        if (player.isSpectator() || !player.isAlive() || player.isRemoved()) return false;
+        var job = begin(player, level, owner.get());
+        if (job == null) {
+            Copperline.say(player, FULL);
             return false;
         }
-        if (player.isSpectator() || !player.isAlive() || player.isRemoved()) return false;
-        var job = new Job(player, level, owner.get());
-        JOBS.computeIfAbsent(player.server, ignored -> new ArrayList<>()).add(job);
         Copperline.say(player, job.message + ". Stay near this gate; travel follows when the home is ready.");
         return true;
     }
@@ -95,12 +178,16 @@ public final class NearbyWildsHomes {
     static boolean requestClone(ServerPlayer player,BlockPos origin,BlockPos min,BlockPos max) {
         var owner=owner(player);
         var level=player.serverLevel();
-        if(owner.isEmpty() || (jobs(player.server).size() >= MAX_JOBS || jobs(player.server).stream().anyMatch(j -> j.owner.equals(owner.get()))) || !FTBChunksAPI.api().isManagerLoaded()
+        if(owner.isEmpty() || !FTBChunksAPI.api().isManagerLoaded()
             || !(level.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator)
             || !level.structureManager().shouldGenerateStructures()) return false;
-        var job=new Job(player,level,owner.get());
+        var job=begin(player,level,owner.get());
+        if(job==null){
+            Copperline.say(player,jobs(player.server).stream().anyMatch(j->j.owner.equals(owner.get()))
+                ?"A Wilds search for your team is already running.":FULL);
+            return false;
+        }
         job.cloneOrigin=origin;job.cloneMin=min;job.cloneMax=max;
-        JOBS.computeIfAbsent(player.server, ignored -> new ArrayList<>()).add(job);
         job.tell("Searching for a Wilds village for your test clone.");
         return true;
     }
@@ -134,8 +221,15 @@ public final class NearbyWildsHomes {
 
     @SubscribeEvent
     static void tick(ServerTickEvent.Post event) {
-        var active = JOBS.get(event.getServer());
-        if (active == null || active.isEmpty()) return;
+        var server = event.getServer();
+        var active = JOBS.get(server);
+        if (active == null || active.isEmpty()) {
+            if (active != null) JOBS.remove(server);
+            return;
+        }
+        var shared = tickets(server);
+        shared.count(server);
+        if (server.overworld().getGameTime() % 100 == 0) shared.renew();
         // Rotate first service each tick; each job receives at most one ticket when contended.
         java.util.Collections.rotate(active, -1);
         int perJobBudget = Math.max(1, TICK_TICKET_BUDGET / active.size());
@@ -158,27 +252,26 @@ public final class NearbyWildsHomes {
             active.remove(job);
         }
         }
-        if (active.isEmpty()) JOBS.remove(event.getServer());
+        if (active.isEmpty()) {
+            JOBS.remove(server);
+            if (shared.chunks() == 0) TICKETS.remove(server);
+        }
     }
 
     @SubscribeEvent
     static void stopping(ServerStoppingEvent event) {
-        var active = JOBS.get(event.getServer());
-        if (active != null) {
-            for (var job : List.copyOf(active)) { job.release(); active.remove(job); }
-            JOBS.remove(event.getServer());
-        }
+        releaseAll(event.getServer());
     }
 
     // Per-dimension saved data. Only definitive absence of a native start is reusable.
     // Dynamic claims, residents, terrain and timeout failures must be evaluated again.
-    private static final class CandidateLedger extends net.minecraft.world.level.saveddata.SavedData {
+    static final class CandidateLedger extends net.minecraft.world.level.saveddata.SavedData {
         private static final int LIMIT = 16384;
         final LinkedHashSet<Long> absent = new LinkedHashSet<>();
-        long seed;
+        long fingerprint;
         static CandidateLedger load(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider lookup) {
             var ledger = new CandidateLedger();
-            ledger.seed = tag.getLong("Seed");
+            ledger.fingerprint = tag.getLong("Fingerprint");
             for (long pos : tag.getLongArray("Absent")) {
                 if (ledger.absent.size() >= LIMIT) break;
                 ledger.absent.add(pos);
@@ -186,7 +279,7 @@ public final class NearbyWildsHomes {
             return ledger;
         }
         @Override public net.minecraft.nbt.CompoundTag save(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider lookup) {
-            tag.putLong("Seed", seed);
+            tag.putLong("Fingerprint", fingerprint);
             tag.putLongArray("Absent", absent.stream().mapToLong(Long::longValue).toArray());
             return tag;
         }
@@ -196,17 +289,36 @@ public final class NearbyWildsHomes {
                 setDirty();
             }
         }
+        /** Absence is only true for the worldgen it was observed under: forget it when that changes. */
+        void keyTo(long fingerprint) {
+            if (this.fingerprint == fingerprint) return;
+            absent.clear();
+            this.fingerprint = fingerprint;
+            setDirty();
+        }
     }
     private static CandidateLedger ledger(ServerLevel level) {
         var data = level.getDataStorage().computeIfAbsent(
             new net.minecraft.world.level.saveddata.SavedData.Factory<>(CandidateLedger::new, CandidateLedger::load, null),
-            "mycraft_wilds_candidates_v1");
-        if (data.seed != level.getSeed()) {
-            data.absent.clear();
-            data.seed = level.getSeed();
-            data.setDirty();
-        }
+            "mycraft_wilds_candidates_v2");
+        data.keyTo(fingerprint(level));
         return data;
+    }
+
+    /** Whether a chunk starts a village depends on the seed, the village structure set and the loaded mods. */
+    static long fingerprint(ServerLevel level) {
+        return FINGERPRINTS.computeIfAbsent(level, ignored -> {
+            var text = new StringBuilder().append(level.getSeed()).append('|');
+            level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE_SET)
+                .getOptional(net.minecraft.world.level.levelgen.structure.BuiltinStructureSets.VILLAGES)
+                .flatMap(set -> net.minecraft.world.level.levelgen.structure.StructureSet.DIRECT_CODEC.encodeStart(
+                    net.minecraft.resources.RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE,
+                        level.registryAccess()), set).result())
+                .ifPresent(text::append);
+            for (var mod : ModList.get().getMods()) text.append('|').append(mod.getModId()).append(mod.getVersion());
+            return UUID.nameUUIDFromBytes(text.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8))
+                .getMostSignificantBits();
+        });
     }
 
     private enum Phase { NEXT, START, VILLAGE, HOME }
@@ -225,7 +337,7 @@ public final class NearbyWildsHomes {
         }
     }
 
-    private static final class Job {
+    static final class Job {
         final ServerLevel level;
         final UUID owner;
         final UUID playerId;
@@ -299,7 +411,7 @@ public final class NearbyWildsHomes {
             while (iterator.hasNext()) {
                 var pos = iterator.next();
                 if (!next.contains(pos)) {
-                    removeTicket(this, pos);
+                    tickets(level.getServer()).drop(level.dimension(), pos);
                     iterator.remove();
                 }
             }
@@ -309,31 +421,18 @@ public final class NearbyWildsHomes {
         }
 
         boolean loaded() {
-            // Count outstanding unique chunk requests across all jobs, not per team.
-            var outstanding = new java.util.HashSet<String>();
-            for (var job : jobs(level.getServer())) {
-                for (var pos : job.tickets) {
-                    if (job.level.getChunkSource().getChunkNow(pos.x, pos.z) == null
-                            || !job.level.areEntitiesLoaded(pos.toLong()))
-                        outstanding.add(job.level.dimension().location() + ":" + pos.toLong());
-                }
-            }
-
+            // Outstanding loads are counted across every search, not per team.
+            var shared = tickets(level.getServer());
             int budget = ticketBudget;
             for (var pos : wanted) if (!tickets.contains(pos) && budget > 0) {
-                if (outstanding.size() >= MAX_OUTSTANDING && !sharedTicket(this, pos)
-                        && (level.getChunkSource().getChunkNow(pos.x, pos.z) == null
-                            || !level.areEntitiesLoaded(pos.toLong()))) continue;
-                level.getChunkSource().addRegionTicket(TICKET, pos, 2, pos);
+                boolean loading = shared.holders(level.dimension(), pos) == 0 && !ready(level, pos);
+                if (loading && shared.outstanding >= MAX_OUTSTANDING) continue;
+                shared.hold(level.dimension(), pos);
                 tickets.add(pos);
                 budget--;
-                if (level.getChunkSource().getChunkNow(pos.x, pos.z) == null || !level.areEntitiesLoaded(pos.toLong()))
-                    outstanding.add(level.dimension().location() + ":" + pos.toLong());
+                if (loading) shared.outstanding++;
             }
-            if (level.getGameTime() % 100 == 0)
-                for (var pos : tickets) level.getChunkSource().addRegionTicket(TICKET, pos, 2, pos);
-            return tickets.containsAll(wanted) && wanted.stream().allMatch(pos ->
-                level.getChunkSource().getChunkNow(pos.x, pos.z) != null && level.areEntitiesLoaded(pos.toLong()));
+            return tickets.containsAll(wanted) && wanted.stream().allMatch(pos -> ready(level, pos));
         }
 
         boolean step() {
@@ -580,7 +679,8 @@ public final class NearbyWildsHomes {
         }
 
         void release() {
-            for (var pos : tickets) removeTicket(this, pos);
+            var shared = tickets(level.getServer());
+            for (var pos : tickets) shared.drop(level.dimension(), pos);
             tickets.clear();
             wanted = List.of();
         }

@@ -25,6 +25,7 @@ public final class CopperlineConfig {
     static final ModConfigSpec.IntValue TILLING_RANK,SHEARING_RANK,ENGINEERING_RANK,LEVELS_PER_SLOT;
     static final ModConfigSpec.IntValue SPRING_CAPACITY,FLIGHT_COST;
     static final ModConfigSpec.IntValue MOBILE_RANGE;
+    static final ModConfigSpec.IntValue WILDS_MAX_SEARCHES;
     static final ModConfigSpec.DoubleValue WINDING_RATE,FLIGHT_SCALE,GEAR_ARMOR_CAP;
     static{
         var b=new ModConfigSpec.Builder();
@@ -118,8 +119,14 @@ public final class CopperlineConfig {
         WORLD_EDIT_EXPORT_ROOT=b.comment("Absolute resources folder for exports. Empty searches upward from the game directory.")
                 .define("exportRoot","");
         b.pop();
+        b.comment("Wilds home searches: finding a native village and a fresh clearing beside it.").push("wilds");
+        WILDS_MAX_SEARCHES=b.comment("Searches that may run at once, one per team. They share one chunk-loading budget,",
+                "so more searches do not load more terrain per tick; each just gets a smaller share.")
+                .defineInRange("maxConcurrentSearches",6,1,32);
+        b.pop();
         SPEC=b.build();
     }
+    static int wildsMaxSearches(){return SPEC.isLoaded()?WILDS_MAX_SEARCHES.get():WILDS_MAX_SEARCHES.getDefault();}
     static int batchMax(){return SPEC.isLoaded()?BATCH_MAX.get():BATCH_MAX.getDefault();}
     static int mobileRange(){return SPEC.isLoaded()?MOBILE_RANGE.get():MOBILE_RANGE.getDefault();}
     static double golemSkillXpRate(){return get(GOLEM_SKILL_XP_RATE);}
