@@ -124,10 +124,117 @@ public final class NearbyWildsHomes {
 
     enum Admission { ADMITTED, SEARCHING, FULL }
 
-    /** One search per team; at most {@code max} at once across the server. */
+    /** One search per team; at most {@code max} team searches at once. The background reserve search takes no slot. */
     static Admission admission(List<Job> active, UUID owner, int max) {
         if (active.stream().anyMatch(job -> job.owner.equals(owner))) return Admission.SEARCHING;
-        return active.size() >= max ? Admission.FULL : Admission.ADMITTED;
+        return active.stream().filter(job -> !job.reserve).count() >= max ? Admission.FULL : Admission.ADMITTED;
+    }
+
+    private static final UUID RESERVE_OWNER = UUID.nameUUIDFromBytes("copperline:wilds-reserve".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    private static final int RESERVE_REST_TICKS = 6000;
+    private static final Map<MinecraftServer, Integer> RESERVE_RESTS = new WeakHashMap<>();
+
+    /** A clearing found ahead of time beside an inhabited village: its village chunks, and a hash of its blocks when found. */
+    record Prepared(long start, long bell, long home, long hash, long[] village) {}
+
+    /** Prepared clearings for new teams, taken oldest first and checked again before use. */
+    static final class Reserve extends net.minecraft.world.level.saveddata.SavedData {
+        final List<Prepared> entries = new ArrayList<>();
+        long fingerprint;
+        static Reserve load(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider lookup) {
+            var reserve = new Reserve();
+            reserve.fingerprint = tag.getLong("Fingerprint");
+            for (var entry : tag.getList("Prepared", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
+                var compound = (net.minecraft.nbt.CompoundTag) entry;
+                reserve.entries.add(new Prepared(compound.getLong("Start"), compound.getLong("Bell"),
+                    compound.getLong("Home"), compound.getLong("Hash"), compound.getLongArray("Village")));
+            }
+            return reserve;
+        }
+        @Override public net.minecraft.nbt.CompoundTag save(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider lookup) {
+            tag.putLong("Fingerprint", fingerprint);
+            var list = new net.minecraft.nbt.ListTag();
+            for (var entry : entries) {
+                var compound = new net.minecraft.nbt.CompoundTag();
+                compound.putLong("Start", entry.start());
+                compound.putLong("Bell", entry.bell());
+                compound.putLong("Home", entry.home());
+                compound.putLong("Hash", entry.hash());
+                compound.putLongArray("Village", entry.village());
+                list.add(compound);
+            }
+            tag.put("Prepared", list);
+            return tag;
+        }
+        void add(Prepared entry) { entries.add(entry); setDirty(); }
+        Prepared take() {
+            if (entries.isEmpty()) return null;
+            setDirty();
+            return entries.remove(0);
+        }
+        /** A clearing is only known to sit beside a village under the worldgen it was found with. */
+        void keyTo(long fingerprint) {
+            if (this.fingerprint == fingerprint) return;
+            entries.clear();
+            this.fingerprint = fingerprint;
+            setDirty();
+        }
+    }
+
+    static Reserve reserve(ServerLevel level) {
+        var data = level.getDataStorage().computeIfAbsent(
+            new net.minecraft.world.level.saveddata.SavedData.Factory<>(Reserve::new, Reserve::load, null),
+            "mycraft_wilds_reserve_v1");
+        data.keyTo(fingerprint(level));
+        return data;
+    }
+
+    /** The clearing's blocks by name, so a prepared clearing proves it still matches the fresh terrain it was checked against. */
+    static long boundsHash(ServerLevel level, BoundingBox bounds) {
+        var names = new java.util.IdentityHashMap<BlockState, Integer>();
+        long hash = 1125899906842597L;
+        for (var pos : BlockPos.betweenClosed(bounds.minX(), bounds.minY(), bounds.minZ(), bounds.maxX(), bounds.maxY(), bounds.maxZ()))
+            hash = 31 * hash + names.computeIfAbsent(level.getBlockState(pos), state -> state.toString().hashCode());
+        return hash;
+    }
+
+    /** Why a prepared clearing can no longer be used, or empty. Its chunks must be loaded. */
+    static String clearingChanged(ServerLevel level, BlockPos home, long hash) {
+        var bounds = writeBounds(home);
+        var chunks = bounds.intersectingChunks().toList();
+        var api = FTBChunksAPI.api();
+        if (!api.isManagerLoaded()) return "claims are still loading";
+        if (chunks.stream().anyMatch(pos -> api.getManager().getChunk(new ChunkDimPos(level.dimension(), pos)) != null))
+            return "the clearing is claimed";
+        for (var pos : chunks) {
+            var chunk = level.getChunkSource().getChunkNow(pos.x, pos.z);
+            if (chunk == null) return "the clearing is not loaded";
+            if (chunk.getBlockEntitiesPos().stream().anyMatch(bounds::isInside)) return "the clearing contains stored blocks";
+        }
+        if (!level.getEntities((net.minecraft.world.entity.Entity)null, AABB.of(bounds), entity -> !entity.isRemoved()).isEmpty())
+            return "the clearing is occupied";
+        return boundsHash(level, bounds) == hash ? "" : "the clearing has changed";
+    }
+
+    /** The background search that fills the reserve; it holds no team's search slot. Package-private for tests. */
+    static Job reserveJob(ServerLevel level) {
+        var job = new Job(level);
+        JOBS.computeIfAbsent(level.getServer(), ignored -> new ArrayList<>()).add(job);
+        return job;
+    }
+
+    /** While players are online and nobody is searching, prepare one clearing at a time up to the reserve size. */
+    private static void topUpReserve(MinecraftServer server) {
+        int wanted = CopperlineConfig.wildsReserveSize();
+        if (wanted <= 0 || !jobs(server).isEmpty() || server.getPlayerCount() == 0) return;
+        int now = server.getTickCount();
+        if (now < RESERVE_RESTS.getOrDefault(server, 1200)) return;
+        RESERVE_RESTS.put(server, now + RESERVE_REST_TICKS);
+        var level = server.getLevel(WildsContent.WILDS);
+        if (level == null || !FTBChunksAPI.api().isManagerLoaded()
+                || !(level.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator)
+                || !level.structureManager().shouldGenerateStructures() || reserve(level).entries.size() >= wanted) return;
+        reserveJob(level);
     }
 
     /** Starts a search for this team, or returns null when the team already has one or every slot is busy. */
@@ -141,7 +248,10 @@ public final class NearbyWildsHomes {
     /** Ends every search and frees its chunks: server shutdown. */
     static void releaseAll(MinecraftServer server) {
         var active = JOBS.remove(server);
-        if (active != null) for (var job : List.copyOf(active)) job.release();
+        if (active != null) for (var job : List.copyOf(active)) {
+            job.returnPrepared();
+            job.release();
+        }
         TICKETS.remove(server);
     }
 
@@ -171,6 +281,8 @@ public final class NearbyWildsHomes {
             Copperline.say(player, FULL);
             return false;
         }
+        var prepared = reserve(level).take();
+        if (prepared != null) job.openPrepared(prepared);
         Copperline.say(player, job.message + ". Stay near this gate; travel follows when the home is ready.");
         return true;
     }
@@ -224,6 +336,7 @@ public final class NearbyWildsHomes {
     @SubscribeEvent
     static void tick(ServerTickEvent.Post event) {
         var server = event.getServer();
+        topUpReserve(server);
         var active = JOBS.get(server);
         if (active == null || active.isEmpty()) {
             if (active != null) JOBS.remove(server);
@@ -246,6 +359,7 @@ public final class NearbyWildsHomes {
             done = true;
         }
         if (done) {
+            job.returnPrepared();
             job.release();
             LogUtils.getLogger().info("Wilds search summary: candidates={}, phase={}, elapsedMs={}, rejections={}",
                 job.examined.size(), job.phase, (System.nanoTime() - job.started) / 1_000_000, job.rejections);
@@ -323,7 +437,7 @@ public final class NearbyWildsHomes {
         });
     }
 
-    private enum Phase { NEXT, START, VILLAGE, HOME }
+    private enum Phase { NEXT, START, VILLAGE, HOME, RESERVE }
 
     private record Snapshot(int minY, List<PalettedContainer<BlockState>> sections) {
         static Snapshot capture(LevelChunk chunk) {
@@ -342,6 +456,10 @@ public final class NearbyWildsHomes {
     static final class Job {
         final ServerLevel level;
         final UUID owner;
+        /** The background search that prepares clearings: no player, no team, no founding. */
+        final boolean reserve;
+        /** A prepared clearing this search is opening, until it is used or found changed. */
+        Prepared prepared;
         final UUID playerId;
         final ResourceKey<Level> fromDimension;
         final BlockPos from;
@@ -377,9 +495,23 @@ public final class NearbyWildsHomes {
         String message = "Preparing a Wilds home beside a native village";
         String lastReason = "No suitable clearing was found";
 
+        Job(ServerLevel level) {
+            this.level = level;
+            owner = RESERVE_OWNER;
+            reserve = true;
+            playerId = null;
+            fromDimension = level.dimension();
+            from = BlockPos.ZERO;
+            expires = level.getGameTime() + TOTAL_TICKS;
+            deadline = level.getGameTime() + PHASE_TICKS;
+            notice = Long.MAX_VALUE;
+            message = "Preparing a Wilds clearing for a new team";
+        }
+
         Job(ServerPlayer player, ServerLevel level, UUID owner) {
             this.level = level;
             this.owner = owner;
+            reserve = false;
             playerId = player.getUUID();
             fromDimension = player.level().dimension();
             from = player.blockPosition().immutable();
@@ -388,7 +520,40 @@ public final class NearbyWildsHomes {
             notice = level.getGameTime() + 200;
         }
 
-        ServerPlayer player() { return level.getServer().getPlayerList().getPlayer(playerId); }
+        ServerPlayer player() { return playerId == null ? null : level.getServer().getPlayerList().getPlayer(playerId); }
+
+        /** Load a prepared clearing and its village; both are checked again once loaded. */
+        void openPrepared(Prepared entry) {
+            prepared = entry;
+            candidate = new ChunkPos(entry.start());
+            bell = BlockPos.of(entry.bell());
+            home = BlockPos.of(entry.home());
+            villageChunks = java.util.Arrays.stream(entry.village()).mapToObj(ChunkPos::new).toList();
+            var load = new ArrayList<>(villageChunks);
+            load.addAll(writeBounds(home).intersectingChunks().toList());
+            requestChunks(load);
+            phase = Phase.RESERVE;
+            message = "Opening a prepared Wilds clearing beside a native village";
+        }
+
+        /** A prepared clearing that was never checked goes back for the next team. */
+        void returnPrepared() {
+            if (prepared != null && phase == Phase.RESERVE) reserve(level).add(prepared);
+            prepared = null;
+        }
+
+        /** Falls back to an ordinary search. */
+        boolean preparedFailed(String reason) {
+            reject("Prepared clearing: " + reason);
+            prepared = null;
+            candidate = null;
+            village = null;
+            bell = null;
+            home = null;
+            phase = Phase.NEXT;
+            message = "Preparing a Wilds home beside a native village";
+            return false;
+        }
 
         void reject(String reason) {
             lastReason = reason;
@@ -441,13 +606,15 @@ public final class NearbyWildsHomes {
 
         boolean step() {
             var player = player();
-            if (player == null || !player.isAlive() || player.isRemoved() || player.isSpectator()
+            // Players come first: the background search gives way as soon as any team searches.
+            if (reserve && jobs(level.getServer()).stream().anyMatch(job -> !job.reserve)) return true;
+            if (!reserve && (player == null || !player.isAlive() || player.isRemoved() || player.isSpectator()
                     || !owner(player).filter(owner::equals).isPresent()
-                    || player.level().dimension() != fromDimension || player.blockPosition().distSqr(from) > 32 * 32) {
+                    || player.level().dimension() != fromDimension || player.blockPosition().distSqr(from) > 32 * 32)) {
                 tell("Wilds home preparation stopped because you left the gate or your team changed. No home was founded.");
                 return true;
             }
-            if (cloneOrigin==null && HubContent.homeOf(player, HubContent.Home.WILDS) != null) {
+            if (!reserve && cloneOrigin==null && HubContent.homeOf(player, HubContent.Home.WILDS) != null) {
                 tell("Your team's Wilds home is already registered. Use the gate to visit it.");
                 return true;
             }
@@ -459,6 +626,7 @@ public final class NearbyWildsHomes {
             if (phase != Phase.NEXT && level.getGameTime() > deadline) {
                 reject("Phase timeout: " + phase);
                 if (phase == Phase.HOME) return nextHome();
+                if (phase == Phase.RESERVE) returnPrepared(); // Never checked, so still good for the next team.
                 phase = Phase.NEXT;
                 deadline = level.getGameTime() + PHASE_TICKS;
                 return false;
@@ -470,6 +638,20 @@ public final class NearbyWildsHomes {
             }
             if (phase == Phase.NEXT) return nextVillage();
             if (!loaded()) return false;
+            if (phase == Phase.RESERVE) {
+                // Villagers need a moment after their chunks load, as in an ordinary search.
+                if (settled == 0) { settled = level.getGameTime() + 20; return false; }
+                if (level.getGameTime() < settled) return false;
+                village = NearbyVanillaVillages.startAt(level, candidate);
+                if (village == null) return preparedFailed("the village start is gone");
+                if (claimed(villageChunks) || claimed(NearbyVanillaVillages.chunks(village))) return preparedFailed("the village is claimed");
+                if (NearbyVanillaVillages.inhabited(level, village, candidate.getMiddleBlockPosition(64), -1)
+                        .filter(bell::equals).isEmpty()) return preparedFailed("the village has no residents at its bell");
+                var changed = clearingChanged(level, home, prepared.hash());
+                if (!changed.isEmpty()) return preparedFailed(changed);
+                prepared = null;
+                return found(player);
+            }
             if (phase == Phase.START) {
                 village = NearbyVanillaVillages.startAt(level, candidate);
                 if (village == null) { ledger(level).remember(candidate.toLong()); reject("No valid native village start"); phase = Phase.NEXT; return false; }
@@ -503,6 +685,13 @@ public final class NearbyWildsHomes {
                 phase = Phase.NEXT;
                 return false;
             }
+            if (reserve) {
+                // Same tick as the checks above, so the hash is of the fresh terrain that was verified.
+                reserve(level).add(new Prepared(candidate.toLong(), bell.asLong(), home.asLong(),
+                    boundsHash(level, writeBounds(home)), villageChunks.stream().mapToLong(ChunkPos::toLong).toArray()));
+                LogUtils.getLogger().info("Prepared a Wilds clearing at {} beside the village bell at {}", home, bell);
+                return true;
+            }
             if(cloneOrigin!=null && move){
                 // Same tick as the checks above: the destination is still exactly the terrain that was verified.
                 var failure=HomeRelocation.move(level,owner,cloneOrigin,cloneMin,cloneMax,home,bell);
@@ -523,6 +712,11 @@ public final class NearbyWildsHomes {
                 }else tell("Clone pasted, but arrival is obstructed. Original home unchanged.");
                 return true;
             }
+            return found(player);
+        }
+
+        /** Founds the team's home at the verified clearing beside the verified bell, on this tick. */
+        boolean found(ServerPlayer player) {
             var receipt = NearbyVillages.registry(level).get(owner);
             if (receipt != null && !NearbyVillages.within(receipt.anchor, bell)) {
                 tell("Your team's first Wilds arrival already has a different village record. Existing addresses were retained.");
