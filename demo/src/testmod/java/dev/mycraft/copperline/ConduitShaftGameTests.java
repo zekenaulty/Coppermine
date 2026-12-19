@@ -60,6 +60,15 @@ public final class ConduitShaftGameTests {
         }).thenExecute(() -> {
             var nbt = b.saveWithoutMetadata(level.registryAccess());
             var copy = new CopperlineConduitEntity(b.getBlockPos(), b.getBlockState());
+            copy.loadWithComponents(nbt, level.registryAccess());
+            h.assertTrue(copy.shaftOpen(Direction.WEST) && copy.shaftOpen(Direction.EAST)
+                    && copy.getSpeed() == 32 && copy.hasSource() && b.network.equals(copy.network),
+                    "save/load lost the shaft or its native source");
+            var missing = pos.offset(1_000_000, 0, 1_000_000);
+            var block = (CopperlineConduitBlock)b.getBlockState().getBlock();
+            h.assertTrue(!level.hasChunkAt(missing)
+                    && !block.hasShaftTowards(level, missing, b.getBlockState(), Direction.WEST)
+                    && !level.hasChunkAt(missing), "shaft lookup loaded an absent chunk");
             var turned = ConduitTurnProcessor.turn(nbt, Mirror.NONE, Rotation.CLOCKWISE_90);
             copy.loadWithComponents(turned, level.registryAccess());
             h.assertTrue(copy.shaftOpen(Direction.NORTH) && copy.shaftOpen(Direction.SOUTH)
