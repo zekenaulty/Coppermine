@@ -1,4 +1,8 @@
-# Progression trees — owner review (#281)
+# Progression trees — design record (#281)
+
+[Owner decision](https://github.com/zekenaulty/Coppermine/issues/281#issuecomment-7858705770) approves independent branches while retaining fabrication, mastery and operational requirements. See the [implemented graph and remaining validation](quest-281-current-inventory.md) for the current state. The proposal and branch counts below describe the earlier review.
+
+## Original proposal
 
 Working revision a9e7f4c8036f911ca7bce5426e1750185749d229. Proposal, not approved structural changes. Arrows below represent teaching sequence unless explicitly marked as a real gate. Keep existing chapter and quest IDs.
 

@@ -1280,7 +1280,7 @@
   "quest.3A48EAF3BD25018B.quest_subtitle": "Click a parcel to buy it",
   "quest.3A48EAF3BD25018B.quest_desc": [
     "Food, light and a replacement water source for getting back to work.",
-    "Each icon in this section is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. Locked parcels stay off the shelf until you unlock them; chat tells you when one arrives.",
+    "Each icon in this section is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. A teammate can reveal a parcel here. Check the chat shelf for your own unlocks before spending XP.",
     "Prices are experience points: level 5 is 55, level 10 is 160, level 15 is 315, level 20 is 550, level 30 is 1395.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop supplies\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
   ],
@@ -1313,7 +1313,7 @@
   "quest.72922197E0037CE0.quest_subtitle": "Click a parcel to buy it",
   "quest.72922197E0037CE0.quest_desc": [
     "Seeds, a sapling, soil and growing equipment.",
-    "Each icon in this section is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. Locked parcels stay off the shelf until you unlock them; chat tells you when one arrives.",
+    "Each icon in this section is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. A teammate can reveal a parcel here. Check the chat shelf for your own unlocks before spending XP.",
     "Prices are experience points: level 5 is 55, level 10 is 160, level 15 is 315, level 20 is 550, level 30 is 1395.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop growing\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
   ],
@@ -1367,7 +1367,7 @@
   "quest.63FBC26C7F43DA87.quest_subtitle": "Click a parcel to buy it",
   "quest.63FBC26C7F43DA87.quest_desc": [
     "Stone and bulk blocks for construction and processing.",
-    "Each icon in this section is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. Locked parcels stay off the shelf until you unlock them; chat tells you when one arrives.",
+    "Each icon in this section is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. A teammate can reveal a parcel here. Check the chat shelf for your own unlocks before spending XP.",
     "Prices are experience points: level 5 is 55, level 10 is 160, level 15 is 315, level 20 is 550, level 30 is 1395.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop building\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
   ],
@@ -1408,7 +1408,7 @@
   "quest.75A84D4CEB3F8535.quest_subtitle": "Click a parcel to buy it",
   "quest.75A84D4CEB3F8535.quest_desc": [
     "Drive parts, gear trains, pipes, transfer fittings and crucible cores.",
-    "Each icon in this section is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. Locked parcels stay off the shelf until you unlock them; chat tells you when one arrives.",
+    "Each icon in this section is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. A teammate can reveal a parcel here. Check the chat shelf for your own unlocks before spending XP.",
     "Prices are experience points: level 5 is 55, level 10 is 160, level 15 is 315, level 20 is 550, level 30 is 1395.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop parts\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
   ],
@@ -1591,7 +1591,7 @@
   "quest.4465D479007D7740.quest_subtitle": "Click a parcel to buy it",
   "quest.4465D479007D7740.quest_desc": [
     "Field equipment, stock storage and the Work Belt.",
-    "Each icon in this section is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. Locked parcels stay off the shelf until you unlock them; chat tells you when one arrives.",
+    "Each icon in this section is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. A teammate can reveal a parcel here. Check the chat shelf for your own unlocks before spending XP.",
     "Prices are experience points: level 5 is 55, level 10 is 160, level 15 is 315, level 20 is 550, level 30 is 1395.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop tools\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
   ],
@@ -1634,7 +1634,7 @@
   "quest.565DF4D9D1B6F567.quest_subtitle": "Click a parcel to buy it",
   "quest.565DF4D9D1B6F567.quest_desc": [
     "Processing machines, water power, heat and freight equipment.",
-    "Each icon in this section is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. Locked parcels stay off the shelf until you unlock them; chat tells you when one arrives.",
+    "Each icon in this section is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. A teammate can reveal a parcel here. Check the chat shelf for your own unlocks before spending XP.",
     "Prices are experience points: level 5 is 55, level 10 is 160, level 15 is 315, level 20 is 550, level 30 is 1395.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop machines\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
   ],
@@ -1824,7 +1824,7 @@
   "quest.196C5DF243D25864.quest_subtitle": "Click a parcel to buy it",
   "quest.196C5DF243D25864.quest_desc": [
     "Replacement workers after you have earned their existing fabrication lessons.",
-    "Each icon in this section is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. Locked parcels stay off the shelf until you unlock them; chat tells you when one arrives.",
+    "Each icon in this section is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. A teammate can reveal a parcel here. Check the chat shelf for your own unlocks before spending XP.",
     "Prices are experience points: level 5 is 55, level 10 is 160, level 15 is 315, level 20 is 550, level 30 is 1395.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop golems\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
   ],
@@ -1867,7 +1867,7 @@
   "quest.2271158497CB7BF3.quest_subtitle": "Click a parcel to buy it",
   "quest.2271158497CB7BF3.quest_desc": [
     "Each metal form and diamond unlocks on its own first acquisition; emerald is always available.",
-    "Each icon in this section is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. Locked parcels stay off the shelf until you unlock them; chat tells you when one arrives.",
+    "Each icon in this section is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. A teammate can reveal a parcel here. Check the chat shelf for your own unlocks before spending XP.",
     "Prices are experience points: level 5 is 55, level 10 is 160, level 15 is 315, level 20 is 550, level 30 is 1395.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/copperline shop materials\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" shows your balance.\", \"color\": \"gray\"}]"
   ],

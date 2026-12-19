@@ -1,6 +1,7 @@
 package dev.mycraft.copperline;
 
 import com.mojang.authlib.GameProfile;
+import dev.architectury.event.events.common.TickEvent;
 import dev.ftb.mods.ftbteams.api.FTBTeamsAPI;
 import dev.ftb.mods.ftbteams.data.TeamManagerImpl;
 import java.util.Date;
@@ -147,14 +148,23 @@ public final class MaterialsShopGameTests {
     }
 
     // Creating a party syncs FTB data to every player in the level; concurrent fixture players have none.
-    @GameTest(template="test_room",timeoutTicks=20,batch="ftb_party_sharingQuestBookProgressDoesNotGrantAnotherPlayersMaterialPurchase")
+    @GameTest(template="test_room",timeoutTicks=120,batch="ftb_party_sharingQuestBookProgressDoesNotGrantAnotherPlayersMaterialPurchase")
     public static void sharingQuestBookProgressDoesNotGrantAnotherPlayersMaterialPurchase(GameTestHelper h) throws Exception {
         var first=actor(h,"FirstMetal");var second=actor(h,"SecondMetal");login(first);login(second);
         var party=((TeamManagerImpl)FTBTeamsAPI.api().getManager()).createParty(first,"Metal-"+first.getUUID().toString().substring(0,8));party.join(second);
-        acquire(first,"create:brass_ingot");var brass=offer("create:brass_ingot");second.giveExperiencePoints(200);
+        var brass=offer("create:brass_ingot");var card=quest("supply_shelf.offer."+brass.id());
+        var shared=team(first);
+        h.assertTrue(shared==team(second)&&!card.isVisible(shared),"fresh party could already see locked brass");
+        acquire(first,"create:brass_ingot");MiningShop.restock(first);second.giveExperiencePoints(200);
         long before=MiningShop.points(second);
-        h.assertTrue(team(first)==team(second)&&brass.unlocked(first)&&!brass.unlocked(second)
-            &&MiningShop.buy(second,brass)==0&&MiningShop.points(second)==before,"shared book bypassed personal material acquisition");h.succeed();
+        h.onEachTick(()->TickEvent.PLAYER_POST.invoker().tick(first));
+        h.startSequence().thenWaitUntil(()->h.assertTrue(shared.isCompleted(card),"waiting for party brass card"))
+        .thenExecute(()->{
+            h.assertTrue(card.isVisible(team(second))&&brass.unlocked(first)&&!brass.unlocked(second)
+                &&!Copperline.has(second,MiningShop.stockFact(brass))&&MiningShop.buy(second,brass)==0
+                &&MiningShop.points(second)==before&&second.getInventory().countItem(brass.item())==0,
+                "shared book failed to show brass or bypassed personal material acquisition");
+        }).thenSucceed();
     }
 
     @GameTest(template="test_room",timeoutTicks=20)
