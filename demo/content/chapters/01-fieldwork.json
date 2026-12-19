@@ -10,9 +10,9 @@
       "title": "A line with no address",
       "text": [
         "The first page bears a thumbprint in stove black. “They gave me a timetable before they gave me a destination.” Someone has signed beneath it in a smaller hand. Ada Pike, porter.",
-        "Start with wood, a crafting table and somewhere you would like to come home to. Make a Project Table and sign it in “Home platform”. Your signed table can receive freight in its supply drawer.",
+        "On a Copperline homestead, look south for the workshop with a Project Table and a supply barrel. Otherwise, start with wood and a crafting table. Choose a Project Table to sign in “Home platform”. Its supply drawer can receive freight.",
         "Take a pick along. Mining stone, ore and hand-sifting cobble build mining skill; chopping trees, clearing grass and harvesting ripe crops build harvest skill; crafting, Project Table work, building and machine commissions build your builder’s ledger. Ultimine counts too. Check all three with /copperline skills (or /copperline mining, /copperline harvest and /copperline build), and spend ordinary XP points in /copperline shop.",
-        "Open “Your first Project Table” to turn those parts into a bench that remembers recipes. You can also build it from your own supplies. Try pinning a torch recipe and keeping coal and sticks in the drawer.",
+        "Open “Your first Project Table” to try a pinned recipe. Keep coal and sticks in the drawer and make a second batch of torches.",
         "Hungry already? Break grass for wheat seeds. Put two seeds in separate squares of your inventory crafting grid to make a Seed Patty. Eat it as it is, or read “The first supper” to see how to toast it for a better meal.",
         "Prefer to build first? “Four stone for the sill” works in either order with the home station. When four stone reach the chest, claim the parts for a whole Integrated Kiln and assemble it at your Project Table. This opening page is just a bookmark.",
         "Your Copperline journal follows your personal survey. Run /copperline journal if you lose the book, or /copperline status to check what the station knows.",
@@ -72,7 +72,7 @@
       "text": [
         "Ada kept the kettle on the stove and the torch fixings on the bench. She could come home from the mine, reach into the drawer, and go straight back out with a fresh bundle.",
         "Use the Project Table already placed in your starting workshop if available. Otherwise, at a regular crafting table, put a spare crafting table in the center, a copper ingot above it, a barrel below it, and a plank on either side. Keep a loose copper ingot to sign the table as home.",
-        "Place and open the Project Table. Put one coal above one stick in its grid. Choose Pin grid, put spare coal and sticks in the Supply drawer, then take the torches twice. The second batch uses the drawer. Come back with fresh stock and the pattern will still be there. Crafting at a Project Table—especially with a pinned recipe or a Machine Integration drawing—earns extra builder marks, tighter bench dividend odds and +50% dividend XP."
+        "Open the Project Table. Put one coal above one stick in its grid. Choose Pin grid, put spare coal and sticks in the Supply drawer, then take the torches twice. The second batch uses the drawer. Come back with fresh stock and the pattern will still be there. Crafting at a Project Table—especially with a pinned recipe or a Machine Integration drawing—earns extra builder marks, tighter bench dividend odds and +50% dividend XP."
       ],
       "icon": "mycraft:project_table",
       "x": -4,

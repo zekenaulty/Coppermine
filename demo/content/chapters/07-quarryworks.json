@@ -10,8 +10,8 @@
       "title": "A bucket before bedrock",
       "subtitle": "Start with two sticks and cold stone",
       "icon": "minecraft:lava_bucket",
-      "x": -4,
-      "y": -3,
+      "x": -6,
+      "y": 4,
       "optional": true,
       "tasks": [
         {
@@ -34,8 +34,8 @@
       "title": "A spring in a stone pot",
       "subtitle": "Seal the trench, the drill and the barrel into one crucible",
       "icon": "mycraft:cobble_crucible",
-      "x": -1,
-      "y": -3,
+      "x": -4,
+      "y": 4,
       "optional": true,
       "tasks": [
         {
@@ -61,8 +61,8 @@
       "title": "Stone from the under-line",
       "subtitle": "Refit a Cobble Crucible for deepslate, netherrack or obsidian",
       "icon": "mycraft:nether_crucible_core",
-      "x": -1,
-      "y": -5,
+      "x": -4,
+      "y": 6,
       "optional": true,
       "tasks": [
         {
@@ -89,8 +89,8 @@
       "title": "Skyfire in the basin",
       "subtitle": "Focus nine mirrors into a brass-hot receiver",
       "icon": "mycraft:solar_heat_receiver",
-      "x": 2,
-      "y": -3,
+      "x": -4,
+      "y": -6,
       "optional": true,
       "tasks": [
         {
@@ -105,7 +105,8 @@
       "text": [
         "Ada circled the empty burner stand in chalk. “No fortress on this route, and brass melts at nine hundred degrees. Bring the sun indoors through one insulated pipe.”",
         "All parts craft before brass: three Glass over two Copper Sheets and a Zinc Ingot over two Andesite Alloy and an Iron Ingot make three Solar Thermal Panels. Four Andesite Alloy and four Copper Sheets around a Copper Ingot make eight Copperline Conduits. Wrap a Stone Crucible or Furnace in Copper Sheets, Iron Ingots, Glass and Smooth Stone or Bricks for a Solar Heat Receiver.",
-        "Lay touching Solar Thermal Panels in a flat open-sky array. Touching panels pool their heat laterally—attach a Copperline Conduit to any single edge or underside of the array and route it to your Solar Heat Receiver with no bottleneck. Under clear midday sun, 3+ panels reach Smouldering, 9+ panels (a 3×3 array) reach Kindled heat for Create Brass mixing, Diamond pressing, Steam Boilers and Integrated Kilns, and 24+ panels reach Seething superheat. Empty your hands and right-click any panel or receiver, open a conduit with an Omni Tool, or wear Engineer’s Goggles to read the live wattage."
+        "Lay touching Solar Thermal Panels in a flat open-sky array. Touching panels pool their heat laterally—attach a Copperline Conduit to any single edge or underside of the array and route it to your Solar Heat Receiver with no bottleneck. Under clear midday sun, 3+ panels reach Smouldering, 9+ panels (a 3×3 array) reach Kindled heat for Create Brass mixing, Diamond pressing, Steam Boilers and Integrated Kilns, and 24+ panels reach Seething superheat. Empty your hands and right-click any panel or receiver, open a conduit with an Omni Tool, or wear Engineer’s Goggles to read the live wattage.",
+        "When the receiver reaches Kindled heat, empty both hands and inspect a connected panel to learn the solar drawings. Those plans upgrade generators and batteries in The Power Line. You can build the base electrical equipment without this trial."
       ]
     },
     {
@@ -113,8 +114,8 @@
       "title": "Heat after sundown",
       "subtitle": "Bank surplus daylight in an Insulated Thermal Cell",
       "icon": "mycraft:insulated_thermal_cell",
-      "x": 5,
-      "y": -3,
+      "x": -2,
+      "y": -4,
       "optional": true,
       "tasks": [
         {
@@ -139,7 +140,7 @@
       "title": "The gravel measure",
       "subtitle": "File a sample from a working Millstone",
       "icon": "minecraft:gravel",
-      "x": -4,
+      "x": -6,
       "y": 0,
       "optional": true,
       "tasks": [
@@ -167,8 +168,8 @@
       "title": "Leave the gravel whole",
       "subtitle": "Send the right grade down the chute",
       "icon": "mycraft:milling_column",
-      "x": -1,
-      "y": 0,
+      "x": -4,
+      "y": -2,
       "optional": true,
       "tasks": [
         {
@@ -194,7 +195,7 @@
       "title": "The copper streak",
       "subtitle": "Read the axle after a mixed ore batch",
       "icon": "create:crushing_wheel",
-      "x": -4,
+      "x": -6,
       "y": 2,
       "optional": true,
       "tasks": [
@@ -221,7 +222,7 @@
       "title": "Two rolls, one descent",
       "subtitle": "Bring one shaft to the crushing shed",
       "icon": "mycraft:paired_roll_crusher",
-      "x": -1,
+      "x": -4,
       "y": 2,
       "optional": true,
       "tasks": [
@@ -249,8 +250,8 @@
       "title": "The shed that came by rail",
       "subtitle": "Fit a mill and a crushing shed into one crate",
       "icon": "mycraft:quarry_refinery",
-      "x": 2,
-      "y": 1,
+      "x": -2,
+      "y": 0,
       "optional": true,
       "tasks": [
         {
@@ -264,7 +265,7 @@
       "journal": "The crate on the morning train held two millstones and the rolls. By supper the siding had sent back copper, iron, zinc and clay.",
       "text": [
         "“Room for one crate,” says the waybill. Ada has crossed out a list of buildings and written down the parts that did the work.",
-        "File the Millstone and Crushing Wheel drawings. At the Project Table, fit two Create Millstones, one chute, an empty Paired Roll Crusher and one andesite casing. Collect the finished Quarry Refinery yourself. Claim the two hoppers for its inlet and outlet.",
+        "File both the Millstone and Crushing Wheel drawings. Keep two Create Millstones loose for this plan. You can leave the Milling Column for a separate line. At the Project Table, combine the two Millstones with a chute, an empty Paired Roll Crusher and an andesite casing. Collect the Quarry Refinery yourself and claim its two hoppers.",
         "Connect either side shaft and start at 32 RPM with one standard compact water mill. Feed ordinary cobblestone above. Empty both hands and use the upper front or a side. Sand uses one stone and Gravel uses two. Both settings bypass the rolls and any mesh, and keep old mixed stock out of the bottom hopper. Full line runs both stones and then the rolls. A lever pauses the line mid-batch."
       ],
       "requires": [
@@ -280,8 +281,8 @@
       "title": "A glint in the ballast",
       "subtitle": "Catch a quartz sample in a coarse weave",
       "icon": "mycraft:quartz_chips",
-      "x": 5,
-      "y": 0,
+      "x": 0,
+      "y": -2,
       "optional": true,
       "tasks": [
         {
@@ -310,8 +311,8 @@
       "title": "A light for the landing",
       "subtitle": "Recover the luminous fraction for a dock lamp",
       "icon": "mycraft:luminous_grit",
-      "x": 8,
-      "y": 0,
+      "x": 2,
+      "y": -3,
       "optional": true,
       "tasks": [
         {
@@ -340,7 +341,7 @@
       "title": "Four stones in a stream",
       "subtitle": "Recover the minerals for your first moving axle",
       "icon": "mycraft:fiber_mesh",
-      "x": -7,
+      "x": -8,
       "y": 0,
       "optional": true,
       "tasks": [
@@ -366,8 +367,8 @@
       "title": "Blue beneath the cut",
       "subtitle": "Fit the lapidary weave and keep its first sample",
       "icon": "mycraft:lapis_concentrate",
-      "x": 8,
-      "y": 2,
+      "x": 2,
+      "y": -1,
       "optional": true,
       "tasks": [
         {
@@ -392,8 +393,8 @@
       "title": "A stone the quarry never found",
       "subtitle": "Fire a pressed pellet and prepare a diamond charge",
       "icon": "mycraft:fired_carbon_pellet",
-      "x": 5,
-      "y": 3,
+      "x": 0,
+      "y": 0,
       "optional": true,
       "tasks": [
         {
@@ -418,8 +419,8 @@
       "title": "A works beneath one bench",
       "subtitle": "Integrated machinery, shared workshop supplies",
       "icon": "mycraft:advanced_refinery",
-      "x": 7,
-      "y": -2,
+      "x": 0,
+      "y": 3,
       "optional": true,
       "tasks": [
         {
@@ -452,8 +453,8 @@
       "title": "A well that never runs dry",
       "subtitle": "Seal the drill over a fire that needs no logs",
       "icon": "mycraft:lava_well",
-      "x": 2,
-      "y": -5,
+      "x": -2,
+      "y": 6,
       "optional": true,
       "tasks": [
         {
@@ -479,8 +480,8 @@
       "title": "Four fires in one",
       "subtitle": "Compress four Solar Hearths",
       "icon": "mycraft:concentrated_solar_hearth",
-      "x": 5,
-      "y": -5,
+      "x": -2,
+      "y": -6,
       "optional": true,
       "tasks": [
         {
@@ -504,8 +505,8 @@
       "title": "A hearth for a foundry",
       "subtitle": "Compress four Concentrated Solar Hearths",
       "icon": "mycraft:radiant_solar_hearth",
-      "x": 7,
-      "y": -5,
+      "x": 0,
+      "y": -6,
       "optional": true,
       "tasks": [
         {
@@ -529,8 +530,8 @@
       "title": "The sun in a box",
       "subtitle": "Compress four Radiant Solar Hearths",
       "icon": "mycraft:master_solar_hearth",
-      "x": 9,
-      "y": -5,
+      "x": 2,
+      "y": -6,
       "optional": true,
       "tasks": [
         {
@@ -554,8 +555,8 @@
       "title": "Four panels in one",
       "subtitle": "Compress four Solar Thermal Panels",
       "icon": "mycraft:concentrated_solar_panel",
-      "x": 5,
-      "y": -7,
+      "x": -2,
+      "y": -8,
       "optional": true,
       "tasks": [
         {
@@ -579,8 +580,8 @@
       "title": "A field of mirrors",
       "subtitle": "Compress four Concentrated Solar Panels",
       "icon": "mycraft:radiant_solar_panel",
-      "x": 7,
-      "y": -7,
+      "x": 0,
+      "y": -8,
       "optional": true,
       "tasks": [
         {
@@ -604,8 +605,8 @@
       "title": "Noon on demand",
       "subtitle": "Compress four Radiant Solar Panels",
       "icon": "mycraft:master_solar_panel",
-      "x": 9,
-      "y": -7,
+      "x": 2,
+      "y": -8,
       "optional": true,
       "tasks": [
         {
@@ -629,8 +630,8 @@
       "title": "Keep the night warm",
       "subtitle": "Compress five thermal cells",
       "icon": "mycraft:reinforced_thermal_cell",
-      "x": 7,
-      "y": -3,
+      "x": 0,
+      "y": -4,
       "optional": true,
       "tasks": [
         {
@@ -654,8 +655,8 @@
       "title": "A week of cloud",
       "subtitle": "Compress five Reinforced cells",
       "icon": "mycraft:industrial_thermal_cell",
-      "x": 9,
-      "y": -3,
+      "x": 2,
+      "y": -4,
       "optional": true,
       "tasks": [
         {
@@ -679,8 +680,8 @@
       "title": "The heat bank",
       "subtitle": "Compress five Industrial cells",
       "icon": "mycraft:master_thermal_cell",
-      "x": 11,
-      "y": -3,
+      "x": 4,
+      "y": -4,
       "optional": true,
       "tasks": [
         {
@@ -704,7 +705,7 @@
       "title": "Two springs, one works",
       "subtitle": "Fabricate the Twin-source Refinery Works",
       "icon": "mycraft:refinery_works",
-      "x": 2,
+      "x": -2,
       "y": 3,
       "optional": true,
       "tasks": [

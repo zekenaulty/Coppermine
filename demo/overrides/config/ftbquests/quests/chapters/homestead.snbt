@@ -8,29 +8,9 @@
   },
   "quests": [
     {
-      "id": "13AB15477F743BAD",
-      "x": -2,
-      "y": 0,
-      "icon": {
-        "id": "minecraft:oak_sapling",
-        "count": 1
-      },
-      "tasks": [
-        {
-          "id": "7FBA38005777BD04",
-          "type": "item",
-          "item": {
-            "id": "minecraft:oak_log",
-            "count": 1
-          },
-          "count": 32
-        }
-      ]
-    },
-    {
       "id": "51754600DE6D680D",
-      "x": 0,
-      "y": 0,
+      "x": -3,
+      "y": -2,
       "icon": {
         "id": "mycraft:stone_hammer",
         "count": 1
@@ -49,8 +29,8 @@
     },
     {
       "id": "0C9AD686A9B3B6D0",
-      "x": 2,
-      "y": 0,
+      "x": -1,
+      "y": -2,
       "icon": {
         "id": "minecraft:sand",
         "count": 1
@@ -74,15 +54,14 @@
     },
     {
       "id": "4C8A78316C54F109",
-      "x": 4,
-      "y": 1,
+      "x": 1,
+      "y": -2,
       "icon": {
         "id": "minecraft:dirt",
         "count": 1
       },
       "dependencies": [
-        "0C9AD686A9B3B6D0",
-        "248AAFE226863C87"
+        "0C9AD686A9B3B6D0"
       ],
       "hide_until_deps_complete": true,
       "hide_details_until_startable": true,
@@ -100,17 +79,12 @@
     },
     {
       "id": "248AAFE226863C87",
-      "x": 2,
-      "y": 2,
+      "x": 3,
+      "y": -2,
       "icon": {
         "id": "minecraft:composter",
         "count": 1
       },
-      "dependencies": [
-        "51754600DE6D680D"
-      ],
-      "hide_until_deps_complete": true,
-      "hide_details_until_startable": true,
       "tasks": [
         {
           "id": "5F4502DA0DE9D393",
@@ -123,9 +97,106 @@
       ]
     },
     {
+      "id": "1391774370A2B22E",
+      "x": -3,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:wheat",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "1C937604E6D101B4",
+          "type": "item",
+          "item": {
+            "id": "minecraft:wheat",
+            "count": 1
+          },
+          "count": 16
+        }
+      ]
+    },
+    {
+      "id": "36E55723D93B57F6",
+      "x": -1,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:sugar_cane",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "6635294A23704ABE",
+          "type": "item",
+          "item": {
+            "id": "minecraft:sugar_cane",
+            "count": 1
+          },
+          "count": 16
+        }
+      ]
+    },
+    {
+      "id": "13AB15477F743BAD",
+      "x": 1,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:oak_sapling",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "7FBA38005777BD04",
+          "type": "item",
+          "item": {
+            "id": "minecraft:oak_log",
+            "count": 1
+          },
+          "count": 32
+        }
+      ]
+    },
+    {
+      "id": "2CA3D21695FE0059",
+      "x": 3,
+      "y": 0,
+      "icon": {
+        "id": "mycraft:spring",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "093437BEE8399A5B",
+          "type": "item",
+          "item": {
+            "id": "mycraft:spring",
+            "count": 1
+          },
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "6566F24B492E2104",
+      "x": -3,
+      "y": 2,
+      "icon": {
+        "id": "mycraft:companion_golem",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3870696CF1152084",
+          "type": "advancement",
+          "advancement": "mycraft:homestead/companion_lost"
+        }
+      ]
+    },
+    {
       "id": "665BC66E507228A2",
-      "x": -6,
-      "y": 3,
+      "x": -1,
+      "y": 2,
       "icon": {
         "id": "mycraft:companion_golem",
         "count": 1
@@ -145,55 +216,13 @@
       ]
     },
     {
-      "id": "6566F24B492E2104",
-      "x": -4,
-      "y": 3,
-      "icon": {
-        "id": "mycraft:companion_golem",
-        "count": 1
-      },
-      "optional": true,
-      "tasks": [
-        {
-          "id": "3870696CF1152084",
-          "type": "advancement",
-          "advancement": "mycraft:homestead/companion_lost"
-        }
-      ]
-    },
-    {
-      "id": "1391774370A2B22E",
-      "x": 0,
-      "y": 3,
-      "icon": {
-        "id": "minecraft:wheat",
-        "count": 1
-      },
-      "tasks": [
-        {
-          "id": "1C937604E6D101B4",
-          "type": "item",
-          "item": {
-            "id": "minecraft:wheat",
-            "count": 1
-          },
-          "count": 16
-        }
-      ]
-    },
-    {
       "id": "05E3BF85D332779F",
-      "x": 4,
-      "y": 3,
+      "x": 1,
+      "y": 2,
       "icon": {
         "id": "mycraft:crop_pot",
         "count": 1
       },
-      "dependencies": [
-        "4C8A78316C54F109"
-      ],
-      "hide_until_deps_complete": true,
-      "hide_details_until_startable": true,
       "tasks": [
         {
           "id": "164EC0CB6426A0EF",
@@ -215,15 +244,14 @@
     },
     {
       "id": "7E3B440B0754CB0C",
-      "x": 6,
-      "y": 3,
+      "x": 3,
+      "y": 2,
       "icon": {
         "id": "mycraft:gardener_golem",
         "count": 1
       },
       "dependencies": [
-        "05E3BF85D332779F",
-        "13AB15477F743BAD"
+        "05E3BF85D332779F"
       ],
       "hide_until_deps_complete": true,
       "hide_details_until_startable": true,
@@ -235,51 +263,6 @@
             "id": "mycraft:gardener_golem",
             "count": 1
           }
-        }
-      ]
-    },
-    {
-      "id": "36E55723D93B57F6",
-      "x": 0,
-      "y": 5,
-      "icon": {
-        "id": "minecraft:sugar_cane",
-        "count": 1
-      },
-      "tasks": [
-        {
-          "id": "6635294A23704ABE",
-          "type": "item",
-          "item": {
-            "id": "minecraft:sugar_cane",
-            "count": 1
-          },
-          "count": 16
-        }
-      ]
-    },
-    {
-      "id": "2CA3D21695FE0059",
-      "x": 4,
-      "y": 5,
-      "icon": {
-        "id": "mycraft:spring",
-        "count": 1
-      },
-      "dependencies": [
-        "36E55723D93B57F6"
-      ],
-      "hide_until_deps_complete": true,
-      "hide_details_until_startable": true,
-      "tasks": [
-        {
-          "id": "093437BEE8399A5B",
-          "type": "item",
-          "item": {
-            "id": "mycraft:spring",
-            "count": 1
-          },
-          "count": 2
         }
       ]
     }

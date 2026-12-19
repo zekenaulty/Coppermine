@@ -8,25 +8,9 @@
   },
   "quests": [
     {
-      "id": "28D108F07E208851",
-      "x": 0,
-      "y": 0,
-      "icon": {
-        "id": "mycraft:survey_compass",
-        "count": 1
-      },
-      "optional": true,
-      "tasks": [
-        {
-          "id": "1AD57DF2CE3C596A",
-          "type": "checkmark"
-        }
-      ]
-    },
-    {
       "id": "40B8C74EBCD682B8",
       "x": -3,
-      "y": 2,
+      "y": -4,
       "icon": {
         "id": "mycraft:milling_column",
         "count": 1
@@ -48,7 +32,7 @@
     {
       "id": "52C1BA93F362925F",
       "x": -1,
-      "y": 2,
+      "y": -4,
       "icon": {
         "id": "mycraft:paired_roll_crusher",
         "count": 1
@@ -70,7 +54,7 @@
     {
       "id": "7E1C64ED25D2D0B9",
       "x": 1,
-      "y": 2,
+      "y": -4,
       "icon": {
         "id": "mycraft:hydraulic_washing_chamber",
         "count": 1
@@ -92,7 +76,7 @@
     {
       "id": "444B39B18FAD3C2F",
       "x": 3,
-      "y": 2,
+      "y": -4,
       "icon": {
         "id": "mycraft:integrated_kiln",
         "count": 1
@@ -113,8 +97,8 @@
     },
     {
       "id": "5ED5552BAF069197",
-      "x": -3,
-      "y": 4,
+      "x": -5,
+      "y": -2,
       "icon": {
         "id": "mycraft:quarry_refinery",
         "count": 1
@@ -134,31 +118,9 @@
       ]
     },
     {
-      "id": "52652C7E9725A751",
-      "x": -1,
-      "y": 4,
-      "icon": {
-        "id": "mycraft:advanced_refinery",
-        "count": 1
-      },
-      "dependencies": [
-        "28D108F07E208851"
-      ],
-      "hide_until_deps_complete": true,
-      "hide_details_until_startable": true,
-      "optional": true,
-      "tasks": [
-        {
-          "id": "412EB6B50CCD3DF5",
-          "type": "advancement",
-          "advancement": "mycraft:village_industry/refinery_crew"
-        }
-      ]
-    },
-    {
       "id": "4CA00BC1090EDA0D",
-      "x": 1,
-      "y": 4,
+      "x": 5,
+      "y": -2,
       "icon": {
         "id": "mycraft:press_golem",
         "count": 1
@@ -178,9 +140,47 @@
       ]
     },
     {
+      "id": "52652C7E9725A751",
+      "x": -5,
+      "y": 0,
+      "icon": {
+        "id": "mycraft:advanced_refinery",
+        "count": 1
+      },
+      "dependencies": [
+        "28D108F07E208851"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "412EB6B50CCD3DF5",
+          "type": "advancement",
+          "advancement": "mycraft:village_industry/refinery_crew"
+        }
+      ]
+    },
+    {
+      "id": "28D108F07E208851",
+      "x": 0,
+      "y": 0,
+      "icon": {
+        "id": "mycraft:survey_compass",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1AD57DF2CE3C596A",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
       "id": "0E26513B5E78CF5A",
-      "x": 3,
-      "y": 4,
+      "x": 5,
+      "y": 0,
       "icon": {
         "id": "mycraft:mixer_golem",
         "count": 1
@@ -200,9 +200,31 @@
       ]
     },
     {
+      "id": "775FC0B820E165B2",
+      "x": -5,
+      "y": 2,
+      "icon": {
+        "id": "mycraft:dressers_buddle",
+        "count": 1
+      },
+      "dependencies": [
+        "28D108F07E208851"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1FD1A2C1823AEB0C",
+          "type": "advancement",
+          "advancement": "mycraft:village_industry/dressing_works"
+        }
+      ]
+    },
+    {
       "id": "67FA4B5D3DC8DEF6",
-      "x": -3,
-      "y": 6,
+      "x": 5,
+      "y": 2,
       "icon": {
         "id": "mycraft:gardener_golem",
         "count": 1
@@ -222,9 +244,31 @@
       ]
     },
     {
+      "id": "7CF97DA212276CB6",
+      "x": -3,
+      "y": 4,
+      "icon": {
+        "id": "mycraft:sawbench",
+        "count": 1
+      },
+      "dependencies": [
+        "28D108F07E208851"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "333C8134997FE61B",
+          "type": "advancement",
+          "advancement": "mycraft:village_industry/lumber_mill"
+        }
+      ]
+    },
+    {
       "id": "1E33F9822A3C907A",
       "x": -1,
-      "y": 6,
+      "y": 4,
       "icon": {
         "id": "mycraft:workshop_coordinator",
         "count": 1
@@ -246,7 +290,7 @@
     {
       "id": "74C8C1E8689789B6",
       "x": 1,
-      "y": 6,
+      "y": 4,
       "icon": {
         "id": "mycraft:freight_station",
         "count": 1
@@ -268,7 +312,7 @@
     {
       "id": "3DD00F201E8D533E",
       "x": 3,
-      "y": 6,
+      "y": 4,
       "icon": {
         "id": "minecraft:stonecutter",
         "count": 1
@@ -284,50 +328,6 @@
           "id": "7EFDE018D1009CD6",
           "type": "advancement",
           "advancement": "mycraft:village_industry/watch_store"
-        }
-      ]
-    },
-    {
-      "id": "7CF97DA212276CB6",
-      "x": -1,
-      "y": 8,
-      "icon": {
-        "id": "mycraft:sawbench",
-        "count": 1
-      },
-      "dependencies": [
-        "28D108F07E208851"
-      ],
-      "hide_until_deps_complete": true,
-      "hide_details_until_startable": true,
-      "optional": true,
-      "tasks": [
-        {
-          "id": "333C8134997FE61B",
-          "type": "advancement",
-          "advancement": "mycraft:village_industry/lumber_mill"
-        }
-      ]
-    },
-    {
-      "id": "775FC0B820E165B2",
-      "x": 1,
-      "y": 8,
-      "icon": {
-        "id": "mycraft:dressers_buddle",
-        "count": 1
-      },
-      "dependencies": [
-        "28D108F07E208851"
-      ],
-      "hide_until_deps_complete": true,
-      "hide_details_until_startable": true,
-      "optional": true,
-      "tasks": [
-        {
-          "id": "1FD1A2C1823AEB0C",
-          "type": "advancement",
-          "advancement": "mycraft:village_industry/dressing_works"
         }
       ]
     }

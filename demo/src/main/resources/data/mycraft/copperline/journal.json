@@ -430,7 +430,7 @@
       "mycraft:quarry/made_gardener_golem"
     ],
     "title": "A crew for the bench",
-    "text": "My first golem came off the Project Table with a trowel in its hand. Ada says the others are the same idea with heavier tools."
+    "text": "My Gardener came off the Project Table with a trowel in its hand. Ada says the others are the same idea with heavier tools."
   },
   {
     "id": "toolmaking.mixer_golem",
@@ -454,7 +454,7 @@
       "mycraft:quarry/made_assembly_golem"
     ],
     "title": "The benchside clockmaker",
-    "text": "A small brass clockmaker stands behind the Project Table now, turning gold sheets and cogwheels into precision mechanisms without a belt across the room."
+    "text": "I finished a little brass clockmaker. With a powered dock behind the Project Table it can take over the belt’s repeat orders."
   },
   {
     "id": "toolmaking.artisan_golem",
@@ -526,7 +526,7 @@
       "mycraft:journey/eye_supply"
     ],
     "title": "Fuel for a bearing",
-    "text": "Twelve Eyes are packed. The coal and cinder line has become a supply line for an expedition."
+    "text": "Twelve Eyes are packed. I saved a few more spaces in my bag for the long walk."
   },
   {
     "id": "end_journey.entered",
@@ -534,7 +534,7 @@
       "mycraft:journey/entered"
     ],
     "title": "Beyond the last address",
-    "text": "The Eye’s road led through a stronghold and into the End. The factory is behind me; its supplies came with me."
+    "text": "I reached the End. The next address is the one that gets me home."
   },
   {
     "id": "end_journey.dragon",
@@ -726,7 +726,7 @@
       "mycraft:power/first_light"
     ],
     "title": "First light",
-    "text": "Wire from the roof to the lamp, and the yard stayed lit and empty all night."
+    "text": "I checked the lamp while it glowed. Ada could read her timetable by it."
   },
   {
     "id": "power_line.banked",
@@ -734,7 +734,7 @@
       "mycraft:power/stored_charge"
     ],
     "title": "Daylight in a jar",
-    "text": "The battery’s lamp gauge brightened through the afternoon. At dusk the lights drew from it without a flicker."
+    "text": "The gauge showed charge in the battery. We have something in reserve now."
   },
   {
     "id": "power_line.more_cells",
@@ -750,7 +750,7 @@
       "mycraft:power/refinery_plant"
     ],
     "title": "The refinery as a power plant",
-    "text": "The generator went into the refinery’s spare bay. Now the plant lights the yard as well as running its line."
+    "text": "I fitted a generator into the refinery’s spare bay. The yard has a new place to draw current."
   },
   {
     "id": "power_line.concentrated",
@@ -758,7 +758,7 @@
       "mycraft:quarry/made_concentrated_solar_generator"
     ],
     "title": "Concentrated current",
-    "text": "Four panels became one, at four times the output."
+    "text": "Four solar generators became one, with four times the output."
   },
   {
     "id": "power_line.turned_shaft",
@@ -766,7 +766,7 @@
       "mycraft:power/turned_shaft"
     ],
     "title": "Sunlit shaft",
-    "text": "The shaft under the panel turned as soon as the sun came over the ridge, and the generator kept filling the wire."
+    "text": "I checked the running generator. The shaft under it was turning too."
   },
   {
     "id": "power_line.dynamo",
@@ -774,6 +774,6 @@
       "mycraft:power/dynamo_running"
     ],
     "title": "The river’s current",
-    "text": "We swapped the mill’s lid for a brass generator hatch. The shaft kept its speed and the wire filled from the river."
+    "text": "I opened the dynamo and found current on its gauge. The mill can do two jobs at once."
   }
 ]

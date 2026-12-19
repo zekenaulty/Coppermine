@@ -9,6 +9,7 @@ import zipfile
 from pathlib import Path
 
 import quests
+from audit_quest_graph import geometry
 
 
 class Authoring(unittest.TestCase):
@@ -184,6 +185,59 @@ class Authoring(unittest.TestCase):
         self.assertFalse(intro.get("hide_until_deps_complete",False))
         self.assertFalse(intro.get("dependencies",[]))
         self.assertTrue(node("fieldwork.open_ledger")["optional"])
+
+    def test_independent_routes_and_shared_plans_in_the_shipped_book(self):
+        files, pages = quests.compile_book(quests.approved(quests.CHAPTERS))
+        nodes = {q["id"]: q for name, raw in files.items() if name.startswith("chapters/")
+                 for q in json.loads(raw)["quests"]}
+        journal = {p["id"]: p["requires"] for p in pages}
+
+        def check(key, *parents):
+            with self.subTest(card=key):
+                q = nodes[quests.stable_id("quest/" + key)]
+                self.assertCountEqual(q.get("dependencies", []),
+                                      [quests.stable_id("quest/" + p) for p in parents])
+                self.assertEqual(q.get("hide_until_deps_complete", False), bool(parents))
+                self.assertEqual(q.get("hide_details_until_startable", False), bool(parents))
+
+        for key in ("homestead.compost", "homestead.spring", "homestead.pots",
+                    "toolmaking.golemwork", "toolmaking.assembly_golem", "toolmaking.flintlock",
+                    "toolmaking.clockwork_shotgun", "toolmaking.flintlock_ammunition",
+                    "toolmaking.bronze", "toolmaking.steel", "toolmaking.rose_gold", "toolmaking.toolmaking_module",
+                    "power_line.sun_cell", "power_line.red_wire", "power_line.first_light", "power_line.banked",
+                    "power_line.dynamo", "power_line.turned_shaft", "power_line.power_plant",
+                    "end_journey.wild_gate", "end_journey.eye_supply", "end_journey.entered"):
+            check(key)
+        check("homestead.gardener", "homestead.pots")
+        check("toolmaking.treated", "toolmaking.omni_tool")
+        check("toolmaking.engineering", "toolmaking.omni_tool")
+        check("toolmaking.flintlock_barrel", "toolmaking.bronze")
+        check("toolmaking.flintlock_action", "toolmaking.toolmaking_module")
+        check("toolmaking.flintlock_sight", "toolmaking.toolmaking_module", "toolmaking.steel")
+        check("toolmaking.shotgun_double_barrel", "toolmaking.clockwork_shotgun",
+              "toolmaking.toolmaking_module", "toolmaking.bronze")
+        for worker in ("mixer_golem", "press_golem"):
+            check("toolmaking." + worker, "toolmaking.golemwork")
+        check("toolmaking.artisan_golem", "toolmaking.assembly_golem", "toolmaking.mixer_golem", "toolmaking.press_golem")
+        check("quarryworks.made_refinery", "quarryworks.mill_trial", "quarryworks.made_crusher")
+        check("quarryworks.made_crusher", "quarryworks.roll_trial")
+        check("power_line.night_shift", "power_line.sun_cell")
+        check("power_line.concentrated", "power_line.sun_cell", "quarryworks.solar_foundry")
+        check("power_line.more_cells", "quarryworks.solar_foundry")
+        for milestone in ("dragon", "gateway", "returned", "resummoned"):
+            check("end_journey." + milestone, "end_journey.entered")
+            self.assertEqual(journal["end_journey." + milestone], ["mycraft:journey/" + milestone])
+        gate = nodes[quests.stable_id("quest/end_journey.wild_gate")]
+        self.assertEqual(gate["tasks"][0]["advancement"], "mycraft:journey/wild_gate")
+        self.assertEqual({r["item"]["id"]: (r["count"], r["team_reward"]) for r in gate["rewards"]},
+                         {"mycraft:toasted_seedcake": (6, True), "minecraft:torch": (16, True)})
+
+    def test_chapter_lines_clear_other_cards(self):
+        for chapter in quests.approved(quests.CHAPTERS):
+            with self.subTest(chapter=chapter["id"]):
+                nodes = {chapter["id"] + "." + q["id"]: q for q in chapter["quests"]}
+                edges = [(p, k) for k, q in nodes.items() for p in q.get("requires", []) if p in nodes]
+                self.assertEqual(geometry(nodes, edges), {"crossings": [], "through_nodes": []})
 
     def test_ampersands_are_escaped_for_ftb(self):
         self.q["title"] = "Rods & reels"

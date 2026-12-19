@@ -19,7 +19,8 @@
       ],
       "text": [
         "Crouch-use a village specialist near a meeting bell. Compare the village, district and job levels to see what projects are ready.",
-        "Ponder the Survey Compass to examine the buildings. Use /copperline village industry dictionary for the material lists. Quarryworks and Fanworks explain the production machines. The Village Works teaches the first commissions."
+        "Ponder the Survey Compass to examine the buildings. Use /copperline village industry dictionary for the material lists. Quarryworks and Fanworks explain the production machines. The Village Works teaches the first commissions.",
+        "Choose a job that fits your workshop. The ore and washing lines are above this noticeboard, quarry and refinery work to the left, golem sheds to the right and timber and transport below. Each job has its own local requirements."
       ]
     },
     {
@@ -27,7 +28,7 @@
       "title": "A mill on the village payroll",
       "icon": "mycraft:milling_column",
       "x": -3,
-      "y": 2,
+      "y": -4,
       "optional": true,
       "requires": [
         "village_industry.charter"
@@ -53,7 +54,7 @@
       "title": "A pair of working rolls",
       "icon": "mycraft:paired_roll_crusher",
       "x": -1,
-      "y": 2,
+      "y": -4,
       "optional": true,
       "requires": [
         "village_industry.charter"
@@ -79,7 +80,7 @@
       "title": "Clean iron by the barrel",
       "icon": "mycraft:hydraulic_washing_chamber",
       "x": 1,
-      "y": 2,
+      "y": -4,
       "optional": true,
       "requires": [
         "village_industry.charter"
@@ -105,7 +106,7 @@
       "title": "Three metals for the settlement",
       "icon": "mycraft:integrated_kiln",
       "x": 3,
-      "y": 2,
+      "y": -4,
       "optional": true,
       "requires": [
         "village_industry.charter"
@@ -130,8 +131,8 @@
       "id": "quarry_station",
       "title": "Stone through an integrated line",
       "icon": "mycraft:quarry_refinery",
-      "x": -3,
-      "y": 4,
+      "x": -5,
+      "y": -2,
       "optional": true,
       "requires": [
         "village_industry.charter"
@@ -156,8 +157,8 @@
       "id": "refinery_crew",
       "title": "The refinery crew reports in",
       "icon": "mycraft:advanced_refinery",
-      "x": -1,
-      "y": 4,
+      "x": -5,
+      "y": 0,
       "optional": true,
       "requires": [
         "village_industry.charter"
@@ -182,8 +183,8 @@
       "id": "press_shed",
       "title": "A shed for the press crew",
       "icon": "mycraft:press_golem",
-      "x": 1,
-      "y": 4,
+      "x": 5,
+      "y": -2,
       "optional": true,
       "requires": [
         "village_industry.charter"
@@ -208,8 +209,8 @@
       "id": "mixer_shed",
       "title": "Room for the mixing crew",
       "icon": "mycraft:mixer_golem",
-      "x": 3,
-      "y": 4,
+      "x": 5,
+      "y": 0,
       "optional": true,
       "requires": [
         "village_industry.charter"
@@ -234,8 +235,8 @@
       "id": "gardener_yard",
       "title": "The village harvest shift",
       "icon": "mycraft:gardener_golem",
-      "x": -3,
-      "y": 6,
+      "x": 5,
+      "y": 2,
       "optional": true,
       "requires": [
         "village_industry.charter"
@@ -261,7 +262,7 @@
       "title": "Orders at the dispatch post",
       "icon": "mycraft:workshop_coordinator",
       "x": -1,
-      "y": 6,
+      "y": 4,
       "optional": true,
       "requires": [
         "village_industry.charter"
@@ -287,7 +288,7 @@
       "title": "A receiving yard with a customer",
       "icon": "mycraft:freight_station",
       "x": 1,
-      "y": 6,
+      "y": 4,
       "optional": true,
       "requires": [
         "village_industry.charter"
@@ -313,7 +314,7 @@
       "title": "A store for the watch",
       "icon": "minecraft:stonecutter",
       "x": 3,
-      "y": 6,
+      "y": 4,
       "optional": true,
       "requires": [
         "village_industry.charter"
@@ -338,8 +339,8 @@
       "id": "lumber_mill",
       "title": "Timber for the works quarter",
       "icon": "mycraft:sawbench",
-      "x": -1,
-      "y": 8,
+      "x": -3,
+      "y": 4,
       "optional": true,
       "requires": [
         "village_industry.charter"
@@ -364,8 +365,8 @@
       "id": "dressing_works",
       "title": "Ore dressed and washed",
       "icon": "mycraft:dressers_buddle",
-      "x": 1,
-      "y": 8,
+      "x": -5,
+      "y": 2,
       "optional": true,
       "requires": [
         "village_industry.charter"

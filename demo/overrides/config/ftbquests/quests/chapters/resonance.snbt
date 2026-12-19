@@ -234,30 +234,30 @@
       ]
     },
     {
-      "id": "041A172A2AAD8AB8",
-      "x": 4,
-      "y": 1,
+      "id": "71155AB2BC301C28",
+      "x": -2,
+      "y": 2,
       "icon": {
-        "id": "minecraft:writable_book",
+        "id": "create:copper_sheet",
         "count": 1
       },
       "dependencies": [
-        "11D1C4C11A5A2039"
+        "2E58B3EE82F15346"
       ],
       "hide_until_deps_complete": true,
       "hide_details_until_startable": true,
       "optional": true,
       "tasks": [
         {
-          "id": "66E1093ACFF077C7",
+          "id": "6FF61F2FDDFC3BF7",
           "type": "checkmark"
         }
       ]
     },
     {
       "id": "3E1AB2FDDE274ABA",
-      "x": 6,
-      "y": 1,
+      "x": 0,
+      "y": 2,
       "icon": {
         "id": "mycraft:transit_node",
         "count": 1
@@ -278,8 +278,8 @@
     },
     {
       "id": "0E8F0A2F4293FF4A",
-      "x": 1.5,
-      "y": 1.6,
+      "x": 2,
+      "y": 2,
       "icon": {
         "id": "minecraft:redstone",
         "count": 1
@@ -311,22 +311,22 @@
       ]
     },
     {
-      "id": "71155AB2BC301C28",
-      "x": 0,
-      "y": 2.4,
+      "id": "041A172A2AAD8AB8",
+      "x": 4,
+      "y": 2,
       "icon": {
-        "id": "create:copper_sheet",
+        "id": "minecraft:writable_book",
         "count": 1
       },
       "dependencies": [
-        "2E58B3EE82F15346"
+        "11D1C4C11A5A2039"
       ],
       "hide_until_deps_complete": true,
       "hide_details_until_startable": true,
       "optional": true,
       "tasks": [
         {
-          "id": "6FF61F2FDDFC3BF7",
+          "id": "66E1093ACFF077C7",
           "type": "checkmark"
         }
       ]

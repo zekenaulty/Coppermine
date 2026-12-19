@@ -6,14 +6,16 @@ Sky Island, Ocean World, Stone Block and the three corresponding Hub homes all u
 
 1. Craft a Wild Gate from four Obsidian, four Gold Ingots and a Compass. Place it and use it with an empty hand. The first crossing builds its paired return gate. Mark that address on your map before walking away.
 2. Obtain Ender Pearls from Endermen in the Wilds, or barter Gold Ingots with adult Piglins in the Nether. Wear gold armor for bartering. Wilds and Nether creatures follow the world's difficulty. Home-world hostile spawning stays suppressed; a peaceful home is not an Enderman farm. On global Peaceful difficulty, choose a mob-acquisition difficulty before expecting hostile-mob drops.
-3. The existing Kindled Basin recipe makes one Blaze Powder from **two Cinder Flour, one Luminous Grit or Glowstone Dust, and one Coal Dust**. Netherrack processing and the mesh line supply those materials. Suitable solar heat starts this route without an End ingredient or captured Blaze. Native Nether Blazes remain another source. JEI contains the live recipes, including four powder and one flour compressed into a Blaze Rod.
+3. The existing Kindled Basin recipe makes one Blaze Powder from **two Cinder Flour, one Luminous Grit or Glowstone Dust, and one Coal Dust**. Netherrack processing and the mesh line supply those materials. Suitable solar heat starts this route without an End ingredient or captured Blaze. Nether Blazes and the Cinder Exchange strongroom also supply Blaze Rods. JEI contains the live recipes, including four powder and one flour compressed into a Blaze Rod.
 4. Craft one Pearl with one Blaze Powder for each Eye. Pack at least twelve Eyes and spares: bearings can break an Eye, and an unfilled portal needs twelve. Take food, armor, blocks, water and tools. Sleep in a safe bed or choose a usable home arrival before leaving.
 5. Throw Eyes **in the Wilds**. Follow their bearing and recover surviving Eyes. Take another bearing farther along; when the bearing reverses, search underground for the stronghold. Explore its native corridors for the portal room.
 6. Fill the empty inward-facing frames through ordinary Survival use. Each inserted Eye is consumed. The last empty frame activates the portal. Step in when prepared for the normal End.
 
-This provides a use for the factory's gold, cinder, coal and luminous-material lines. It adds no substitute Eye recipe or End ingredient to the gate or powder supply. Pearls and Ghast Tears still involve the inhabited worlds rather than appearing from a passive home generator.
+This provides a use for the factory's gold, cinder, coal and luminous-material lines. It adds no substitute Eye recipe or End ingredient to the gate or powder supply. The Cinder Exchange strongroom also has a chance to yield Ghast Tears.
 
-**Beyond the Last Address** is an optional quest chapter after Age II. It explains the route before asking for the twelve-Eye supply. The gate milestone pays a fixed parcel of six toasted seedcakes and sixteen torches, once per crew. Its personal journal records only witnessed advancements. The field manual also has four short reference pages about the journey.
+**Beyond the Last Address** is optional and open independently of Age II. Carry a Wild Gate for six toasted seedcakes and sixteen torches once per crew. In a Wilds home or with access to a shared gate, you can start the search directly. The Supply Shelf sells four Obsidian for 40 XP at Mining 6 or after fitting a Crucible Core.
+
+Carry twelve Eyes in one stack for the supply milestone. A partly filled or active portal can take fewer. Entering the End opens the fight, return, gateway and resummoning pages together so a traveller can use an exit another crew opened. Each personal journal entry still requires its own advancement. The field manual also has four short reference pages about the journey.
 
 ## Keep an address home
 

@@ -3,19 +3,10 @@
   "chapter.26D27642B22CA7DF.chapter_subtitle": [
     "Make a home from stone and living trees: fell and replant your first oak, harvest the field, hammer gravel and sand into the ingredients for soil, then work toward fired-clay pots."
   ],
-  "quest.13AB15477F743BAD.title": "Timber without a forest",
-  "quest.13AB15477F743BAD.quest_subtitle": "Grow and fell your own trees",
-  "quest.13AB15477F743BAD.quest_desc": [
-    "Fell the oak by the workshop with the barrel's axe. Save saplings and replant; the barrel holds spares.",
-    "In Stone Block, replant in the lit grove and dig more room for taller trees. On Sky and Ocean islands, keep the first oak's canopy clear; another grassy tree pocket waits farther east. A little bone meal can hurry the next oak.",
-    "Natural logs train Harvest; later, your Omni-Tool gains Woodcutting too. Check /copperline harvest. Placed logs do not train either.",
-    "Tree Pots come after fired clay. Until then, grow and cut real trees, and compost spare greens."
-  ],
-  "task.7FBA38005777BD04.title": "Collect 32 oak logs",
   "quest.51754600DE6D680D.title": "Break it down",
   "quest.51754600DE6D680D.quest_subtitle": "Hammer stone into gravel",
   "quest.51754600DE6D680D.quest_desc": [
-    "Everything on this homestead starts as stone. The Stone Hammer in the barrel breaks it down one step at a time: stone or cobblestone into gravel, and gravel into sand.",
+    "On a Copperline homestead, look in the workshop barrel for a Stone Hammer. It breaks stone or cobblestone into gravel, then gravel into sand.",
     "Find the Cobbleforge between the lanterns north of your arrival point. Hold mine with a pick for cobblestone or the Stone Hammer for gravel. The block stays solid between strikes. Crouch-use an Omni-Tool to move it.",
     "Use an empty hand to read its four levels. Forging adds gravel, sand and XP as you mine. Screening adds sand to hammer strikes. Honing helps your Omni-Tool learn Mining. A stationary Mechanical Drill trains the Flywheel for extra cobble. Put a hopper under the block to catch it.",
     "In Stone Block, the surrounding cave walls are a quarry too: dig out useful space while collecting stone or hammering gravel. You can craft another hammer from seven cobblestone and two sticks."
@@ -31,7 +22,7 @@
   "quest.4C8A78316C54F109.title": "Loam",
   "quest.4C8A78316C54F109.quest_subtitle": "Make dirt from gravel, sand and bone meal",
   "quest.4C8A78316C54F109.quest_desc": [
-    "Two gravel, two sand and one bone meal craft four dirt. That's another row of farm, or clay for the pots later.",
+    "Two gravel, two sand and one bone meal craft four dirt. Feed a composter if you are short of bone meal. Dirt dug from the ground or bought on the Supply Shelf counts toward the same stack of 24.",
     "Once you have a Create Mixer, sand, gravel and a clay ball mix into two dirt without bone meal, and a Gardener Golem composts spare greens with gravel into dirt on its own."
   ],
   "task.615B25450937469D.title": "Hold 24 dirt",
@@ -42,29 +33,53 @@
     "Bone meal also hurries crops, saplings and later pots along, and crushing cobbled deepslate sometimes turns some up."
   ],
   "task.5F4502DA0DE9D393.title": "Craft a composter",
-  "quest.665BC66E507228A2.title": "Reclaim your companion",
-  "quest.665BC66E507228A2.quest_desc": [
-    "Make one slot available and run /copperline companion reclaim. If you have several lost companions, /copperline companion lists their names and reclaim commands.",
-    "The same companion returns in packed form with its last recorded workshop, supplies and fitted equipment. Bound companions can be reclaimed by their operator and each loss has one recovery. You can return after a server restart."
+  "quest.1391774370A2B22E.title": "First harvest",
+  "quest.1391774370A2B22E.quest_subtitle": "Bring in the wheat",
+  "quest.1391774370A2B22E.quest_desc": [
+    "On a Copperline homestead, harvest the ripe wheat east of the workshop and replant. Elsewhere, break grass for seeds and sow them on tilled soil beside water. Four wheat and four sticks make your first Fiber Mesh. See “Four stones in a stream” in The Quarry Works.",
+    "Plant flax beside the wheat for your Work Belt. The homestead barrel has two Flax Seeds and two kelp. Grow a patch of kelp before drying your last pieces. For more seeds, use shears on a tree and craft a leaf block with wheat seeds. The Supply Shelf also sells Flax Seeds after the village growing beds commission.",
+    "Replant after each mature harvest. Combine four Flax Fibres with one dried kelp, then smelt the uncured leather. Do that twice and spin two more fibres into string. Add three copper ingots to the two leather and one string for a Work Belt. See “Carry your workshop” in The Toolmaker’s Bench."
   ],
-  "task.21B7344F4391BB22.title": "Reclaim one lost companion",
+  "task.1C937604E6D101B4.title": "Collect 16 wheat",
+  "quest.36E55723D93B57F6.title": "Along the channel",
+  "quest.36E55723D93B57F6.quest_subtitle": "Grow sugar cane",
+  "quest.36E55723D93B57F6.quest_desc": [
+    "On a Copperline homestead, sugar cane west of spawn grows on sand beside a water channel. Cut it above the bottom block and it grows back.",
+    "Paper comes from cane, and so do the first maps and books. Cane also grows in a Crop Pot, once you can fire one."
+  ],
+  "task.6635294A23704ABE.title": "Collect 16 sugar cane",
+  "quest.13AB15477F743BAD.title": "Timber without a forest",
+  "quest.13AB15477F743BAD.quest_subtitle": "Grow and fell your own trees",
+  "quest.13AB15477F743BAD.quest_desc": [
+    "On a Copperline homestead, fell the oak by the workshop with the axe from the barrel. Save saplings and replant. The barrel holds spares.",
+    "In Stone Block, replant in the lit grove and dig more room for taller trees. On Sky and Ocean islands, keep the first oak's canopy clear; another grassy tree pocket waits farther east. A little bone meal can hurry the next oak.",
+    "Natural logs train Harvest; later, your Omni-Tool gains Woodcutting too. Check /copperline harvest. Placed logs do not train either.",
+    "Tree Pots come after fired clay. Until then, grow and cut real trees, and compost spare greens."
+  ],
+  "task.7FBA38005777BD04.title": "Collect 32 oak logs",
+  "quest.2CA3D21695FE0059.title": "A second well",
+  "quest.2CA3D21695FE0059.quest_subtitle": "Craft another Spring",
+  "quest.2CA3D21695FE0059.quest_desc": [
+    "The springs by the farms never run dry. Buckets, bottles and Create pipes can draw from them forever.",
+    "If you have a homestead barrel, keep its spare Spring. Craft another from four stone bricks, four cobblestone and a water bucket. Hold two Springs together before placing them. On Sky and Ocean starts, try the northwest workyard for a water wheel."
+  ],
+  "task.093437BEE8399A5B.title": "Hold 2 Springs",
   "quest.6566F24B492E2104.title": "A companion's bond",
   "quest.6566F24B492E2104.quest_desc": [
     "Place your companion to bind it to you. Sneak and use an empty hand to pack it. A fitted rotor lets it catch itself if a fall carries it over an edge.",
     "A destroyed companion normally drops its packed body. If that packed body is destroyed or falls into the void, its bond opens a recovery entry in The Homestead. A companion resting in storage or in an unloaded chunk can still be found where it was left."
   ],
   "task.3870696CF1152084.title": "A soulbound companion was lost",
-  "quest.1391774370A2B22E.title": "First harvest",
-  "quest.1391774370A2B22E.quest_subtitle": "Bring in the wheat",
-  "quest.1391774370A2B22E.quest_desc": [
-    "The open field east of the spawn is already sown and watered. Harvest the ripe wheat and replant the seeds.",
-    "Till more grass with the hoe or an Omni-Tool and sow the spare seeds beside water. Sky and Ocean starts leave a broad grassy patch farther east for your own garden. Crop Pots come later from fired clay."
+  "quest.665BC66E507228A2.title": "Reclaim your companion",
+  "quest.665BC66E507228A2.quest_desc": [
+    "Make one slot available and run /copperline companion reclaim. If you have several lost companions, /copperline companion lists their names and reclaim commands.",
+    "The same companion returns in packed form with its last recorded workshop, supplies and fitted equipment. Bound companions can be reclaimed by their operator and each loss has one recovery. You can return after a server restart."
   ],
-  "task.1C937604E6D101B4.title": "Collect 16 wheat",
+  "task.21B7344F4391BB22.title": "Reclaim one lost companion",
   "quest.05E3BF85D332779F.title": "Fired pots",
   "quest.05E3BF85D332779F.quest_subtitle": "Clay from dirt, terracotta from the furnace",
   "quest.05E3BF85D332779F.quest_desc": [
-    "Pots grow crops and trees anywhere, with no field and no room for a tree. They are fired clay, so they wait until you can make clay.",
+    "Pots grow crops and trees where a field or a full tree will not fit. You need just three dirt for the two pots if you already have the fired clay. After the village growing beds commission you can also buy both pots on the Supply Shelf.",
     "Run dirt through a Create Millstone for Clay Dust: each dirt gives two, with a chance of a wheat seed. Four dust make a clay ball. Later, Crushing Wheels turn sand straight into clay balls.",
     "Four clay balls make a clay block, and a furnace fires it into terracotta. A Crop Pot takes three terracotta, a flower pot and one dirt. A Tree Pot takes six terracotta and two dirt."
   ],
@@ -73,24 +88,10 @@
   "quest.7E3B440B0754CB0C.title": "Green hands",
   "quest.7E3B440B0754CB0C.quest_subtitle": "Let a golem tend the pots",
   "quest.7E3B440B0754CB0C.quest_desc": [
-    "A Gardener Golem tends every pot in the blocks around it, for the Project Table or refinery it faces. Choose a plant in each pot's Grow slot and stock matching seeds in the drawer. The same golem can tend wheat beside carrots and oak. It harvests into the drawer, uses bone meal, and composts spare greens with gravel into dirt.",
-    "Fabricate it at a Project Table from a Crop Pot, a Tree Pot, an andesite casing, two shafts and a cogwheel. It needs the first kiln lesson from Fieldwork. Your first one also teaches golemwork, which opens the other golems in The Toolmaker’s Bench."
+    "Learn the kiln lesson in Fieldwork, then take a Crop Pot, a Tree Pot, an andesite casing, two shafts and a cogwheel to a Project Table. Taking the finished Gardener teaches you the Mixer, Press and Artisan plans. Mechanical Assembly has its own crafting recipe.",
+    "Face the Gardener toward a Project Table or Advanced Refinery and power its dock with rotation. Keep each pot within one block of the golem on every axis. Pick a plant in each Grow slot, stock the matching seeds or saplings and leave room in the drawer for harvests. The Gardener can also use bone meal and turn surplus greens and gravel into dirt."
   ],
   "task.76064C38FA311529.title": "Fabricate a Gardener Golem",
-  "quest.36E55723D93B57F6.title": "Along the channel",
-  "quest.36E55723D93B57F6.quest_subtitle": "Grow sugar cane",
-  "quest.36E55723D93B57F6.quest_desc": [
-    "West of the spawn, sugar cane grows on sand beside a water channel. Cut it above the bottom block and it grows back.",
-    "Paper comes from cane, and so do the first maps and books. Cane also grows in a Crop Pot, once you can fire one."
-  ],
-  "task.6635294A23704ABE.title": "Collect 16 sugar cane",
-  "quest.2CA3D21695FE0059.title": "A second well",
-  "quest.2CA3D21695FE0059.quest_subtitle": "Craft another Spring",
-  "quest.2CA3D21695FE0059.quest_desc": [
-    "The springs by the farms never run dry. Buckets, bottles and Create pipes can draw from them forever.",
-    "Craft another from four stone bricks, four cobblestone and a water bucket, and put water wherever the homestead grows next. On Sky and Ocean starts, the northwest workyard has room for your first water wheels and their gearing."
-  ],
-  "task.093437BEE8399A5B.title": "Hold 2 Springs",
   "chapter.4264BFB10D45104A.title": "I · Fieldwork",
   "chapter.4264BFB10D45104A.chapter_subtitle": [
     "Ada Pike’s freight ledger has two blank spaces on its map. Pick the places that belong in them."
@@ -146,9 +147,9 @@
   "quest.7CF9592B3EDA9917.title": "A line with no address",
   "quest.7CF9592B3EDA9917.quest_desc": [
     "The first page bears a thumbprint in stove black. “They gave me a timetable before they gave me a destination.” Someone has signed beneath it in a smaller hand. Ada Pike, porter.",
-    "Start with wood, a crafting table and somewhere you would like to come home to. Make a Project Table and sign it in “Home platform”. Your signed table can receive freight in its supply drawer.",
+    "On a Copperline homestead, look south for the workshop with a Project Table and a supply barrel. Otherwise, start with wood and a crafting table. Choose a Project Table to sign in “Home platform”. Its supply drawer can receive freight.",
     "Take a pick along. Mining stone, ore and hand-sifting cobble build mining skill; chopping trees, clearing grass and harvesting ripe crops build harvest skill; crafting, Project Table work, building and machine commissions build your builder’s ledger. Ultimine counts too. Check all three with /copperline skills (or /copperline mining, /copperline harvest and /copperline build), and spend ordinary XP points in /copperline shop.",
-    "Open “Your first Project Table” to turn those parts into a bench that remembers recipes. You can also build it from your own supplies. Try pinning a torch recipe and keeping coal and sticks in the drawer.",
+    "Open “Your first Project Table” to try a pinned recipe. Keep coal and sticks in the drawer and make a second batch of torches.",
     "Hungry already? Break grass for wheat seeds. Put two seeds in separate squares of your inventory crafting grid to make a Seed Patty. Eat it as it is, or read “The first supper” to see how to toast it for a better meal.",
     "Prefer to build first? “Four stone for the sill” works in either order with the home station. When four stone reach the chest, claim the parts for a whole Integrated Kiln and assemble it at your Project Table. This opening page is just a bookmark.",
     "Your Copperline journal follows your personal survey. Run /copperline journal if you lose the book, or /copperline status to check what the station knows.",
@@ -176,7 +177,7 @@
   "quest.73CF20AE9CC85EE5.quest_desc": [
     "Ada kept the kettle on the stove and the torch fixings on the bench. She could come home from the mine, reach into the drawer, and go straight back out with a fresh bundle.",
     "Use the Project Table already placed in your starting workshop if available. Otherwise, at a regular crafting table, put a spare crafting table in the center, a copper ingot above it, a barrel below it, and a plank on either side. Keep a loose copper ingot to sign the table as home.",
-    "Place and open the Project Table. Put one coal above one stick in its grid. Choose Pin grid, put spare coal and sticks in the Supply drawer, then take the torches twice. The second batch uses the drawer. Come back with fresh stock and the pattern will still be there. Crafting at a Project Table—especially with a pinned recipe or a Machine Integration drawing—earns extra builder marks, tighter bench dividend odds and +50% dividend XP."
+    "Open the Project Table. Put one coal above one stick in its grid. Choose Pin grid, put spare coal and sticks in the Supply drawer, then take the torches twice. The second batch uses the drawer. Come back with fresh stock and the pattern will still be there. Crafting at a Project Table—especially with a pinned recipe or a Machine Integration drawing—earns extra builder marks, tighter bench dividend odds and +50% dividend XP."
   ],
   "quest.47CA889AE61C0E95.title": "A drawer for the next job",
   "quest.47CA889AE61C0E95.quest_desc": [
@@ -284,12 +285,11 @@
     "Hint 1. Start with empty station barrels and one unmistakable stack. Use dust on the barrel at the sending end, while crouching.",
     "Hint 2. In the FTB Chunks claims screen, click a square to claim it, then Shift-left-click the claimed square to load it. Shift-right-click releases its ticket. A waypoint alone cannot keep a station awake."
   ],
-  "quest.041A172A2AAD8AB8.title": "The second entry",
-  "quest.041A172A2AAD8AB8.quest_desc": [
-    "The first entry in the old freight book is a complaint. The second is a drawing of a doorstep, with a crate waiting on it. There is no third entry in Ada’s hand.",
-    "Leave your own entry at either station. What arrived? Who, or what workshop, needed it? If sending it felt like more work than carrying it, try naming the cargo that would make this line worth keeping.",
-    "To write your own line in the folio, stand beside either of your signed stations after the first delivery and use /copperline entry <words>. You can also leave this reflection unwritten.",
-    "You can leave the book here and keep using the kiln, press and stations. The optional passenger ticket opens after Return freight. Release spare chunk tickets when you close up shop."
+  "quest.71155AB2BC301C28.title": "Two marks on the ticket",
+  "quest.71155AB2BC301C28.quest_desc": [
+    "Ada made two marks on a spare ticket. One was a thumbnail dent. The other went clean through the copper. “I only meant to find out which way the machine turned.”",
+    "Try a second input from a real pressing recipe and decide where you would collect it in a permanent shop. If the output is in an awkward place, move the drive or add a marked collection spot. File the entry yourself.",
+    "The useful result is a press with room to work around it. It remains yours after the freight line opens."
   ],
   "quest.3E1AB2FDDE274ABA.title": "Freight across worlds",
   "quest.3E1AB2FDDE274ABA.quest_desc": [
@@ -306,11 +306,12 @@
   ],
   "reward.75C5A182DC612631.title": "Two pinches of postage",
   "task.034155FF2D5A81DF.title": "Hear the tuned line answer",
-  "quest.71155AB2BC301C28.title": "Two marks on the ticket",
-  "quest.71155AB2BC301C28.quest_desc": [
-    "Ada made two marks on a spare ticket. One was a thumbnail dent. The other went clean through the copper. “I only meant to find out which way the machine turned.”",
-    "Try a second input from a real pressing recipe and decide where you would collect it in a permanent shop. If the output is in an awkward place, move the drive or add a marked collection spot. File the entry yourself.",
-    "The useful result is a press with room to work around it. It remains yours after the freight line opens."
+  "quest.041A172A2AAD8AB8.title": "The second entry",
+  "quest.041A172A2AAD8AB8.quest_desc": [
+    "The first entry in the old freight book is a complaint. The second is a drawing of a doorstep, with a crate waiting on it. There is no third entry in Ada’s hand.",
+    "Leave your own entry at either station. What arrived? Who, or what workshop, needed it? If sending it felt like more work than carrying it, try naming the cargo that would make this line worth keeping.",
+    "To write your own line in the folio, stand beside either of your signed stations after the first delivery and use /copperline entry <words>. You can also leave this reflection unwritten.",
+    "You can leave the book here and keep using the kiln, press and stations. The optional passenger ticket opens after Return freight. Release spare chunk tickets when you close up shop."
   ],
   "chapter.2200FEC6C3F6CCA7.title": "The Lost Postmark",
   "chapter.2200FEC6C3F6CCA7.chapter_subtitle": [
@@ -545,20 +546,13 @@
     "Pack four Radiant Solar Panels, four diamonds and a lapis block at a Project Table.",
     "Worth 64 panels: one holds two receivers at Seething in full sun."
   ],
-  "quest.0E1F65190A7C713F.title": "Stone from the under-line",
-  "quest.0E1F65190A7C713F.quest_subtitle": "Refit a Cobble Crucible for deepslate, netherrack or obsidian",
-  "quest.0E1F65190A7C713F.quest_desc": [
-    "Ada turned over the crucible drawing and penciled three bed plates into the trough. “Once you can press one sample of deep rock in a basin, let the drill cut the rest.”",
-    "Make your first Netherrack in a Create Basin under a Mechanical Press—either 4 Cobblestone, 1 Redstone Grit (or Redstone) and 250 mB Lava unheated, or 2 Cobblestone, 1 Redstone Grit and 1 Coal Dust over Kindled heat. Make Obsidian either by pressing 1,000 mB Lava and 1,000 mB Water together in an unheated Basin, or with zero lava spent by pressing 4 Cobblestone and 1 Coal Dust (or Cinder Flour) over Kindled heat into a Magma Block and fan-washing it into Obsidian.",
-    "Milling Netherrack yields Cinder Flour alongside Quartz Chips and Gold Fines; crushing Netherrack in Crushing Wheels or a Paired Roll Crusher doubles Quartz Chips and adds whole Nether Quartz and Luminous Grit. Over a Kindled Basin, mixing Sand, Cinder Flour and Coal Dust makes Soul Sand (enough for a Soul Campfire and Create Bulk Haunting), while Cinder Flour also brews into Blaze Powder, Blaze Rods and Nether Wart.",
-    "Craft a Deepslate, Nether or Obsidian Crucible Core and right-click any Cobble Crucible to swap its stone bed (see JEI Crucible Drilling for rates). Crouch-use the front door with empty hands to pull the core back out."
-  ],
-  "quest.54A489B047EAC884.title": "A well that never runs dry",
-  "quest.54A489B047EAC884.quest_subtitle": "Seal the drill over a fire that needs no logs",
-  "quest.54A489B047EAC884.quest_desc": [
-    "Ada’s note is pinned to the stone crucible: “Sixty seconds and four logs a bucket. Put the spring under the fire and let the shaft do both.”",
-    "At a Project Table, put a Create Fluid Tank at top center, a Cobble Crucible in the middle with a Fluid Pipe either side, and a heat source at bottom center: a Blaze Burner or any Solar Hearth. Bricks fill the four corners. The plan needs your kiln lesson. Empty the crucible’s barrel first; a fitted crucible core moves into the well.",
-    "Connect a shaft to the left, right or bottom bearing. The drill makes stone at the crucible’s pace. Higher RPM and hotter hearths increase the melt rate (Concentrated ×2, Radiant ×4, Master ×8). A Nether core melts fastest. Draw lava with a bucket or pipe, or drive from the side and let the well fill a tank underneath. At 64 RPM over a Solar Hearth it gives a bucket every 25.6 seconds."
+  "quest.43BA500E154971E8.title": "Skyfire in the basin",
+  "quest.43BA500E154971E8.quest_subtitle": "Focus nine mirrors into a brass-hot receiver",
+  "quest.43BA500E154971E8.quest_desc": [
+    "Ada circled the empty burner stand in chalk. “No fortress on this route, and brass melts at nine hundred degrees. Bring the sun indoors through one insulated pipe.”",
+    "All parts craft before brass: three Glass over two Copper Sheets and a Zinc Ingot over two Andesite Alloy and an Iron Ingot make three Solar Thermal Panels. Four Andesite Alloy and four Copper Sheets around a Copper Ingot make eight Copperline Conduits. Wrap a Stone Crucible or Furnace in Copper Sheets, Iron Ingots, Glass and Smooth Stone or Bricks for a Solar Heat Receiver.",
+    "Lay touching Solar Thermal Panels in a flat open-sky array. Touching panels pool their heat laterally—attach a Copperline Conduit to any single edge or underside of the array and route it to your Solar Heat Receiver with no bottleneck. Under clear midday sun, 3+ panels reach Smouldering, 9+ panels (a 3×3 array) reach Kindled heat for Create Brass mixing, Diamond pressing, Steam Boilers and Integrated Kilns, and 24+ panels reach Seething superheat. Empty your hands and right-click any panel or receiver, open a conduit with an Omni Tool, or wear Engineer’s Goggles to read the live wattage.",
+    "When the receiver reaches Kindled heat, empty both hands and inspect a connected panel to learn the solar drawings. Those plans upgrade generators and batteries in The Power Line. You can build the base electrical equipment without this trial."
   ],
   "quest.277467D493660A45.title": "Four fires in one",
   "quest.277467D493660A45.quest_subtitle": "Compress four Solar Hearths",
@@ -577,27 +571,6 @@
   "quest.0D40D423325A2130.quest_desc": [
     "Pack four Radiant Solar Hearths, four diamonds and a lapis block at a Project Table.",
     "640 kW keeps it Seething with heat for 25 more receivers: a whole foundry from one block. A Lava Well built over it melts eight times as fast as over a Solar Hearth."
-  ],
-  "quest.66D13AE968DD638D.title": "A bucket before bedrock",
-  "quest.66D13AE968DD638D.quest_subtitle": "Start with two sticks and cold stone",
-  "quest.66D13AE968DD638D.quest_desc": [
-    "There is a line through the lava survey on Ada’s map. In the margin someone has written, “Could not find a pool. Made enough for one wheelwright instead.”",
-    "Craft two sticks together for a Fire Starter. Surround a furnace with eight cobblestone in a crafting table to make a Stone Crucible. Place it, then use eight more ordinary cobblestone and four logs on it. Use the Fire Starter on the charged crucible. It lights only the crucible.",
-    "Leave it loaded for one minute. Check the charge with an empty hand and use an empty iron bucket when the lava is ready. Collecting the bucket signs your folio. The crucible is reusable. Make another Cobbleforge with a Water Bucket, Hopper or Chute, and Lava Bucket in a row above a centered Barrel. Both buckets come back empty. Add a Mechanical Drill above the center when crafting to make a powered Cobble Crucible instead. This job requires no previous quest."
-  ],
-  "quest.006D9ECD24452ED8.title": "A spring in a stone pot",
-  "quest.006D9ECD24452ED8.quest_subtitle": "Seal the trench, the drill and the barrel into one crucible",
-  "quest.006D9ECD24452ED8.quest_desc": [
-    "Ada sketched a four-block water-and-lava trench on the back of an invoice, then crossed out the splash guards. “Too wide for the platform. Put the pot, the bit and the barrel in one stone shell.”",
-    "At a crafting table or Project Table, place a Mechanical Drill at top center, a Water Bucket, either a Hopper or a Chute, and a Lava Bucket across the middle row, and a Barrel at bottom center. Your two empty iron buckets stay behind while the fluids seal inside the Cobble Crucible.",
-    "Couple a shaft to either side collar (4 SU per RPM, 128 SU at 32 RPM). Open it like a barrel to draw from its 27 cobblestone slots, or set it directly on top of a Barrel, Milling Column, Quarry Refinery or Integrated Kiln so its internal chute feeds stone downward automatically. A redstone signal pauses both the drill and the drop."
-  ],
-  "quest.43BA500E154971E8.title": "Skyfire in the basin",
-  "quest.43BA500E154971E8.quest_subtitle": "Focus nine mirrors into a brass-hot receiver",
-  "quest.43BA500E154971E8.quest_desc": [
-    "Ada circled the empty burner stand in chalk. “No fortress on this route, and brass melts at nine hundred degrees. Bring the sun indoors through one insulated pipe.”",
-    "All parts craft before brass: three Glass over two Copper Sheets and a Zinc Ingot over two Andesite Alloy and an Iron Ingot make three Solar Thermal Panels. Four Andesite Alloy and four Copper Sheets around a Copper Ingot make eight Copperline Conduits. Wrap a Stone Crucible or Furnace in Copper Sheets, Iron Ingots, Glass and Smooth Stone or Bricks for a Solar Heat Receiver.",
-    "Lay touching Solar Thermal Panels in a flat open-sky array. Touching panels pool their heat laterally—attach a Copperline Conduit to any single edge or underside of the array and route it to your Solar Heat Receiver with no bottleneck. Under clear midday sun, 3+ panels reach Smouldering, 9+ panels (a 3×3 array) reach Kindled heat for Create Brass mixing, Diamond pressing, Steam Boilers and Integrated Kilns, and 24+ panels reach Seething superheat. Empty your hands and right-click any panel or receiver, open a conduit with an Omni Tool, or wear Engineer’s Goggles to read the live wattage."
   ],
   "quest.47A54906F4E18420.title": "Heat after sundown",
   "quest.47A54906F4E18420.quest_subtitle": "Bank surplus daylight in an Insulated Thermal Cell",
@@ -623,15 +596,35 @@
     "Pack five Industrial Thermal Cells, two diamonds and two obsidian at a Project Table.",
     "225,000 kJ: enough to carry a foundry through the night."
   ],
-  "quest.3385D580B3540820.title": "A works beneath one bench",
-  "quest.3385D580B3540820.quest_subtitle": "Integrated machinery, shared workshop supplies",
-  "quest.3385D580B3540820.quest_desc": [
-    "Fabricate Twin-source Refinery Works in the Project Table from two empty Cobble Crucibles, a Deepslate Crucible Core, a Gearbox, a Paired Roll Crusher and a Quarry Refinery. Combine the works with a Project Table, Integrated Kiln, Thermal Exchanger and Hydraulic Washing Chamber. The milling, crushing, kiln, water-fan and lava-fan lessons open the constituent drawings; brass and lapis are not required. JEI lists both fabrication plans. A packed table or kiln carries its items into the new drawer; empty the other parts before combining them.",
-    "Fill the new block with one water bucket and one lava bucket. Connect shaft power at either side. These are retained operating media. Fit any of the Fiber, Iron, Copper, Brass, Gold and Diamond Meshes in their six labeled Plant slots. Gravel crush is the default cobblestone route: it keeps the base metal outputs and uses the highest-tier fitted mesh with a matching recipe on every charge. That mesh retains every earlier tier’s products; older fitted meshes do not dilute its yield. The screen shows the active mesh. Refine also offers Gravel wash, Sand crush and Sand wash; only Gravel crush uses the fitted meshes. Washing turns each packed metal-fines pile into two washed piles, then the fan kiln produces ingots. Redstone grit, luminous grit, quartz chips and lapis concentrate consolidate automatically in the shared drawer.",
-    "Ordinary use opens the Project Table grid and counted drawer. Plant opens the machine controls; crouch-use also opens Plant. Crouch-use a Barrel Drawer to expand the same storage. Higher RPM accelerates this advanced fan stage. Four golems can share this workbench. A redstone signal pauses the refinery. Mining it packs inventories, meshes, fluids, pinned recipes and pending output. Claim an extra packed drawer here for the new production line.",
-    "Set a connected face to Products in Sides to export finished drawer stock, completed smelting and crafting results, and completed byproducts waiting behind a full drawer. Refine keeps mineral intermediates for finishing while it is enabled. Storage gives deliberate access to raw drawer stock; Output still means the pinned crafting result. Zinc washing also yields Gunpowder: 1/18 chance per loose fine, or 50% per nine-fines pile, with the existing metal yield preserved."
+  "quest.6A222DCE55FA0F70.title": "A light for the landing",
+  "quest.6A222DCE55FA0F70.quest_subtitle": "Recover the luminous fraction for a dock lamp",
+  "quest.6A222DCE55FA0F70.quest_desc": [
+    "A boatman has tied a scrap of cloth to the landing as a night marker. He would like to see the landing before he hits it.",
+    "Craft a Copper Mesh from an Iron Mesh and two copper sheets. Fit it to the same refinery, select Full line, feed cobble and collect Luminous Grit. Each batch keeps quartz and tin, adds one luminous grit, and rolls independently for flint, Coal Dust and Gold Fines. A charge already in the final stage finishes with its original weave.",
+    "Four grit make one glowstone dust. Sixteen grit supply the glowstone block for a redstone lamp. The dock crew sends four ordinary redstone for the lamp recipe. A lever will keep it lit, or wire it to the comparator at your receiving barrel."
   ],
-  "reward.1E0A3C629F588C7B.title": "Room for the next order",
+  "reward.7ECA69F815DEB3AA.title": "Four redstone for the dock lamp",
+  "quest.405487DE926634A7.title": "Leave the gravel whole",
+  "quest.405487DE926634A7.quest_subtitle": "Send the right grade down the chute",
+  "quest.405487DE926634A7.quest_desc": [
+    "At your Project Table assemble three Millstones, two chutes and one andesite casing. Take the finished Milling Column from the table yourself. The external drive stays at the site.",
+    "Power either side bearing and feed cobblestone above. Empty both hands and use the upper front or a side to open the controls. Pass 1 or Sand puts only sand below. Pass 2 or Gravel puts only gravel below. The outlet switches immediately. Old products still inside stay available at the rear or the lower front. Anything already in a hopper stays there.",
+    "Pass 3 runs the full mill. Only in this mode can you click an inventory sample to select a different bottom product. Other products go to an extracting rear funnel. Choose Clear in Pass 3 for mixed output. Your sample stays in your pocket."
+  ],
+  "quest.1226E881BF7773FA.title": "A glint in the ballast",
+  "quest.1226E881BF7773FA.quest_subtitle": "Catch a quartz sample in a coarse weave",
+  "quest.1226E881BF7773FA.quest_desc": [
+    "The surveyor marked quartz on a map that shows nothing but sky. Ada has saved a pinch of the white grit from the bottom of the ballast wagon. “Try the wide weave first.”",
+    "Craft a Fiber Mesh with four sticks and either four wheat or four string. Use it on the front of a Quarry Refinery and select Full line. Feed ordinary cobblestone above. The same two stones make gravel. The fitted weave catches one Quartz Chips item per gravel and sometimes flint. Collect a sample. Four portions craft into one Nether Quartz.",
+    "The sheet in your reward goes toward the finer screen. Upgrade Fiber to Iron with two iron plates, then Iron to Copper with two copper sheets. Every tier keeps the earlier weave’s products. Use another mesh on the front to swap. Crouch-use the front with both hands empty to take the mesh back. An empty frame makes the original mixed metals and clay."
+  ],
+  "reward.0B9A9DA1B6249F45.title": "A sheet for the fine weave",
+  "quest.142136A99CB3F61D.title": "Blue beneath the cut",
+  "quest.142136A99CB3F61D.quest_subtitle": "Fit the lapidary weave and keep its first sample",
+  "quest.142136A99CB3F61D.quest_desc": [
+    "Two brass sheets, two quartz and a Copper Mesh make a Brass Mesh. Fit it to the refinery and select Full line. The rolls keep every earlier mesh result, guarantee one Lapis Concentrate for every cobblestone, and roll for extra concentrate and an amethyst shard. Upgrade Brass with two gold sheets for a Gold Mesh that also guarantees Gold Fines; upgrade Gold with four earned diamonds for a Diamond Mesh that also guarantees an amethyst shard. The inherited chances of an extra fine or shard remain. No mesh produces diamonds.",
+    "Four concentrate make lapis lazuli. Keep lapis for enchanting or making blue dye. The upgraded frame still catches luminous grit for the light crew, along with quartz and tin."
+  ],
   "quest.117A40B5081AAB4F.title": "Weave your first mesh",
   "quest.117A40B5081AAB4F.quest_desc": [
     "Use four sticks and four wheat or string to craft a Fiber Mesh. Keep seeds for replanting.",
@@ -655,37 +648,20 @@
     "Mill gravel for guaranteed flint and iron fines. Two charcoal and one flint make one Gunpowder in the small shaped crafting recipe shown in JEI; an unheated Mechanical Mixer makes two from the same ingredients. Charcoal is used directly, so this powder route leaves the Coal Dust carbon chain intact."
   ],
   "reward.2309B5AB762E61A9.title": "Two delivery chutes",
-  "quest.405487DE926634A7.title": "Leave the gravel whole",
-  "quest.405487DE926634A7.quest_subtitle": "Send the right grade down the chute",
-  "quest.405487DE926634A7.quest_desc": [
-    "At your Project Table assemble three Millstones, two chutes and one andesite casing. Take the finished Milling Column from the table yourself. The external drive stays at the site.",
-    "Power either side bearing and feed cobblestone above. Empty both hands and use the upper front or a side to open the controls. Pass 1 or Sand puts only sand below. Pass 2 or Gravel puts only gravel below. The outlet switches immediately. Old products still inside stay available at the rear or the lower front. Anything already in a hopper stays there.",
-    "Pass 3 runs the full mill. Only in this mode can you click an inventory sample to select a different bottom product. Other products go to an extracting rear funnel. Choose Clear in Pass 3 for mixed output. Your sample stays in your pocket."
-  ],
-  "quest.1226E881BF7773FA.title": "A glint in the ballast",
-  "quest.1226E881BF7773FA.quest_subtitle": "Catch a quartz sample in a coarse weave",
-  "quest.1226E881BF7773FA.quest_desc": [
-    "The surveyor marked quartz on a map that shows nothing but sky. Ada has saved a pinch of the white grit from the bottom of the ballast wagon. “Try the wide weave first.”",
-    "Craft a Fiber Mesh with four sticks and either four wheat or four string. Use it on the front of a Quarry Refinery and select Full line. Feed ordinary cobblestone above. The same two stones make gravel. The fitted weave catches one Quartz Chips item per gravel and sometimes flint. Collect a sample. Four portions craft into one Nether Quartz.",
-    "The sheet in your reward goes toward the finer screen. Upgrade Fiber to Iron with two iron plates, then Iron to Copper with two copper sheets. Every tier keeps the earlier weave’s products. Use another mesh on the front to swap. Crouch-use the front with both hands empty to take the mesh back. An empty frame makes the original mixed metals and clay."
-  ],
-  "reward.0B9A9DA1B6249F45.title": "A sheet for the fine weave",
-  "quest.6A222DCE55FA0F70.title": "A light for the landing",
-  "quest.6A222DCE55FA0F70.quest_subtitle": "Recover the luminous fraction for a dock lamp",
-  "quest.6A222DCE55FA0F70.quest_desc": [
-    "A boatman has tied a scrap of cloth to the landing as a night marker. He would like to see the landing before he hits it.",
-    "Craft a Copper Mesh from an Iron Mesh and two copper sheets. Fit it to the same refinery, select Full line, feed cobble and collect Luminous Grit. Each batch keeps quartz and tin, adds one luminous grit, and rolls independently for flint, Coal Dust and Gold Fines. A charge already in the final stage finishes with its original weave.",
-    "Four grit make one glowstone dust. Sixteen grit supply the glowstone block for a redstone lamp. The dock crew sends four ordinary redstone for the lamp recipe. A lever will keep it lit, or wire it to the comparator at your receiving barrel."
-  ],
-  "reward.7ECA69F815DEB3AA.title": "Four redstone for the dock lamp",
   "quest.55E912DCCE879893.title": "The shed that came by rail",
   "quest.55E912DCCE879893.quest_subtitle": "Fit a mill and a crushing shed into one crate",
   "quest.55E912DCCE879893.quest_desc": [
     "“Room for one crate,” says the waybill. Ada has crossed out a list of buildings and written down the parts that did the work.",
-    "File the Millstone and Crushing Wheel drawings. At the Project Table, fit two Create Millstones, one chute, an empty Paired Roll Crusher and one andesite casing. Collect the finished Quarry Refinery yourself. Claim the two hoppers for its inlet and outlet.",
+    "File both the Millstone and Crushing Wheel drawings. Keep two Create Millstones loose for this plan. You can leave the Milling Column for a separate line. At the Project Table, combine the two Millstones with a chute, an empty Paired Roll Crusher and an andesite casing. Collect the Quarry Refinery yourself and claim its two hoppers.",
     "Connect either side shaft and start at 32 RPM with one standard compact water mill. Feed ordinary cobblestone above. Empty both hands and use the upper front or a side. Sand uses one stone and Gravel uses two. Both settings bypass the rolls and any mesh, and keep old mixed stock out of the bottom hopper. Full line runs both stones and then the rolls. A lever pauses the line mid-batch."
   ],
   "reward.18FFA728A76CD025.title": "Hoppers for the new siding",
+  "quest.06C55C232E71B4FD.title": "A stone the quarry never found",
+  "quest.06C55C232E71B4FD.quest_subtitle": "Fire a pressed pellet and prepare a diamond charge",
+  "quest.06C55C232E71B4FD.quest_desc": [
+    "Run the bare refinery on Full line for coal dust, or take dust from an ordinary gravel mill or roll pair. In an unheated Create Basin press eight coal dust with one flint for a Carbon Pellet. Fire it in the kiln or furnace.",
+    "Collect a fired pellet for the assay. For one diamond, use eight fired pellets and one quartz under a Mechanical Press, in a Basin heated by a fueled Blaze Burner or a Kindled Solar Heat Receiver. The press consumes the charge. A complete run spends 64 Coal Dust, 8 flint, furnace heat and one quartz. No diamond is needed to start the process."
+  ],
   "quest.35CACCA8DFA659DF.title": "The copper streak",
   "quest.35CACCA8DFA659DF.quest_subtitle": "Read the axle after a mixed ore batch",
   "quest.35CACCA8DFA659DF.quest_desc": [
@@ -702,83 +678,75 @@
     "Try a Milling Column on two passes above the crusher for a mixed-metal line. An older, already placed two-block crusher keeps its two outside drives. Leave it working, or mine it with both heads loaded and place the recovered kit to use the single housing.",
     "Sand has a separate crushing route: one clay ball is guaranteed, with a 15% chance of Gold Fines. For an earlier washing branch, fan-wash sand for its existing clay chance plus a 10% Gold Fines chance, or gravel for its existing flint and iron-nugget chances plus a 25% Tin Fines chance. Each branch consumes its feed."
   ],
-  "quest.142136A99CB3F61D.title": "Blue beneath the cut",
-  "quest.142136A99CB3F61D.quest_subtitle": "Fit the lapidary weave and keep its first sample",
-  "quest.142136A99CB3F61D.quest_desc": [
-    "Two brass sheets, two quartz and a Copper Mesh make a Brass Mesh. Fit it to the refinery and select Full line. The rolls keep every earlier mesh result, guarantee one Lapis Concentrate for every cobblestone, and roll for extra concentrate and an amethyst shard. Upgrade Brass with two gold sheets for a Gold Mesh that also guarantees Gold Fines; upgrade Gold with four earned diamonds for a Diamond Mesh that also guarantees an amethyst shard. The inherited chances of an extra fine or shard remain. No mesh produces diamonds.",
-    "Four concentrate make lapis lazuli. Keep lapis for enchanting or making blue dye. The upgraded frame still catches luminous grit for the light crew, along with quartz and tin."
-  ],
   "quest.25019665CA1C9047.title": "Two springs, one works",
   "quest.25019665CA1C9047.quest_subtitle": "Fabricate the Twin-source Refinery Works",
   "quest.25019665CA1C9047.quest_desc": [
     "At a Project Table, fabricate the Twin-source Refinery Works from two empty Cobble Crucibles, a Deepslate Crucible Core, a Gearbox, a Paired Roll Crusher and a Quarry Refinery. It needs the milling and crushing lessons.",
     "It is the heart of the Advanced Refinery: combine it with a Project Table, an Integrated Kiln, a Thermal Exchanger and a Hydraulic Washing Chamber in the next plan."
   ],
-  "quest.06C55C232E71B4FD.title": "A stone the quarry never found",
-  "quest.06C55C232E71B4FD.quest_subtitle": "Fire a pressed pellet and prepare a diamond charge",
-  "quest.06C55C232E71B4FD.quest_desc": [
-    "Run the bare refinery on Full line for coal dust, or take dust from an ordinary gravel mill or roll pair. In an unheated Create Basin press eight coal dust with one flint for a Carbon Pellet. Fire it in the kiln or furnace.",
-    "Collect a fired pellet for the assay. For one diamond, use eight fired pellets and one quartz under a Mechanical Press, in a Basin heated by a fueled Blaze Burner or a Kindled Solar Heat Receiver. The press consumes the charge. A complete run spends 64 Coal Dust, 8 flint, furnace heat and one quartz. No diamond is needed to start the process."
+  "quest.3385D580B3540820.title": "A works beneath one bench",
+  "quest.3385D580B3540820.quest_subtitle": "Integrated machinery, shared workshop supplies",
+  "quest.3385D580B3540820.quest_desc": [
+    "Fabricate Twin-source Refinery Works in the Project Table from two empty Cobble Crucibles, a Deepslate Crucible Core, a Gearbox, a Paired Roll Crusher and a Quarry Refinery. Combine the works with a Project Table, Integrated Kiln, Thermal Exchanger and Hydraulic Washing Chamber. The milling, crushing, kiln, water-fan and lava-fan lessons open the constituent drawings; brass and lapis are not required. JEI lists both fabrication plans. A packed table or kiln carries its items into the new drawer; empty the other parts before combining them.",
+    "Fill the new block with one water bucket and one lava bucket. Connect shaft power at either side. These are retained operating media. Fit any of the Fiber, Iron, Copper, Brass, Gold and Diamond Meshes in their six labeled Plant slots. Gravel crush is the default cobblestone route: it keeps the base metal outputs and uses the highest-tier fitted mesh with a matching recipe on every charge. That mesh retains every earlier tier’s products; older fitted meshes do not dilute its yield. The screen shows the active mesh. Refine also offers Gravel wash, Sand crush and Sand wash; only Gravel crush uses the fitted meshes. Washing turns each packed metal-fines pile into two washed piles, then the fan kiln produces ingots. Redstone grit, luminous grit, quartz chips and lapis concentrate consolidate automatically in the shared drawer.",
+    "Ordinary use opens the Project Table grid and counted drawer. Plant opens the machine controls; crouch-use also opens Plant. Crouch-use a Barrel Drawer to expand the same storage. Higher RPM accelerates this advanced fan stage. Four golems can share this workbench. A redstone signal pauses the refinery. Mining it packs inventories, meshes, fluids, pinned recipes and pending output. Claim an extra packed drawer here for the new production line.",
+    "Set a connected face to Products in Sides to export finished drawer stock, completed smelting and crafting results, and completed byproducts waiting behind a full drawer. Refine keeps mineral intermediates for finishing while it is enabled. Storage gives deliberate access to raw drawer stock; Output still means the pinned crafting result. Zinc washing also yields Gunpowder: 1/18 chance per loose fine, or 50% per nine-fines pile, with the existing metal yield preserved."
+  ],
+  "reward.1E0A3C629F588C7B.title": "Room for the next order",
+  "quest.66D13AE968DD638D.title": "A bucket before bedrock",
+  "quest.66D13AE968DD638D.quest_subtitle": "Start with two sticks and cold stone",
+  "quest.66D13AE968DD638D.quest_desc": [
+    "There is a line through the lava survey on Ada’s map. In the margin someone has written, “Could not find a pool. Made enough for one wheelwright instead.”",
+    "Craft two sticks together for a Fire Starter. Surround a furnace with eight cobblestone in a crafting table to make a Stone Crucible. Place it, then use eight more ordinary cobblestone and four logs on it. Use the Fire Starter on the charged crucible. It lights only the crucible.",
+    "Leave it loaded for one minute. Check the charge with an empty hand and use an empty iron bucket when the lava is ready. Collecting the bucket signs your folio. The crucible is reusable. Make another Cobbleforge with a Water Bucket, Hopper or Chute, and Lava Bucket in a row above a centered Barrel. Both buckets come back empty. Add a Mechanical Drill above the center when crafting to make a powered Cobble Crucible instead. This job requires no previous quest."
+  ],
+  "quest.006D9ECD24452ED8.title": "A spring in a stone pot",
+  "quest.006D9ECD24452ED8.quest_subtitle": "Seal the trench, the drill and the barrel into one crucible",
+  "quest.006D9ECD24452ED8.quest_desc": [
+    "Ada sketched a four-block water-and-lava trench on the back of an invoice, then crossed out the splash guards. “Too wide for the platform. Put the pot, the bit and the barrel in one stone shell.”",
+    "At a crafting table or Project Table, place a Mechanical Drill at top center, a Water Bucket, either a Hopper or a Chute, and a Lava Bucket across the middle row, and a Barrel at bottom center. Your two empty iron buckets stay behind while the fluids seal inside the Cobble Crucible.",
+    "Couple a shaft to either side collar (4 SU per RPM, 128 SU at 32 RPM). Open it like a barrel to draw from its 27 cobblestone slots, or set it directly on top of a Barrel, Milling Column, Quarry Refinery or Integrated Kiln so its internal chute feeds stone downward automatically. A redstone signal pauses both the drill and the drop."
+  ],
+  "quest.0E1F65190A7C713F.title": "Stone from the under-line",
+  "quest.0E1F65190A7C713F.quest_subtitle": "Refit a Cobble Crucible for deepslate, netherrack or obsidian",
+  "quest.0E1F65190A7C713F.quest_desc": [
+    "Ada turned over the crucible drawing and penciled three bed plates into the trough. “Once you can press one sample of deep rock in a basin, let the drill cut the rest.”",
+    "Make your first Netherrack in a Create Basin under a Mechanical Press—either 4 Cobblestone, 1 Redstone Grit (or Redstone) and 250 mB Lava unheated, or 2 Cobblestone, 1 Redstone Grit and 1 Coal Dust over Kindled heat. Make Obsidian either by pressing 1,000 mB Lava and 1,000 mB Water together in an unheated Basin, or with zero lava spent by pressing 4 Cobblestone and 1 Coal Dust (or Cinder Flour) over Kindled heat into a Magma Block and fan-washing it into Obsidian.",
+    "Milling Netherrack yields Cinder Flour alongside Quartz Chips and Gold Fines; crushing Netherrack in Crushing Wheels or a Paired Roll Crusher doubles Quartz Chips and adds whole Nether Quartz and Luminous Grit. Over a Kindled Basin, mixing Sand, Cinder Flour and Coal Dust makes Soul Sand (enough for a Soul Campfire and Create Bulk Haunting), while Cinder Flour also brews into Blaze Powder, Blaze Rods and Nether Wart.",
+    "Craft a Deepslate, Nether or Obsidian Crucible Core and right-click any Cobble Crucible to swap its stone bed (see JEI Crucible Drilling for rates). Crouch-use the front door with empty hands to pull the core back out."
+  ],
+  "quest.54A489B047EAC884.title": "A well that never runs dry",
+  "quest.54A489B047EAC884.quest_subtitle": "Seal the drill over a fire that needs no logs",
+  "quest.54A489B047EAC884.quest_desc": [
+    "Ada’s note is pinned to the stone crucible: “Sixty seconds and four logs a bucket. Put the spring under the fire and let the shaft do both.”",
+    "At a Project Table, put a Create Fluid Tank at top center, a Cobble Crucible in the middle with a Fluid Pipe either side, and a heat source at bottom center: a Blaze Burner or any Solar Hearth. Bricks fill the four corners. The plan needs your kiln lesson. Empty the crucible’s barrel first; a fitted crucible core moves into the well.",
+    "Connect a shaft to the left, right or bottom bearing. The drill makes stone at the crucible’s pace. Higher RPM and hotter hearths increase the melt rate (Concentrated ×2, Radiant ×4, Master ×8). A Nether core melts fastest. Draw lava with a bucket or pipe, or drive from the side and let the well fill a tank underneath. At 64 RPM over a Solar Hearth it gives a bucket every 25.6 seconds."
   ],
   "chapter.5F979F844EEC2705.title": "The Toolmaker’s Bench",
   "chapter.5F979F844EEC2705.chapter_subtitle": [
-    "One tool for the whole journey: make it, turn the line with it, then alloy, invest and treat it. Your first golem starts a crew for the bench."
+    "Choose a project at the bench. Develop your Omni-Tool on the left, equip a belt below it or follow the alloy and fitting plans on the right. The lower row leads to a workshop crew."
   ],
-  "quest.78849D90FC305A16.title": "Two barrels",
-  "quest.78849D90FC305A16.quest_subtitle": "Seat two rounds and fire them together",
-  "quest.78849D90FC305A16.quest_desc": [
-    "Four iron ingots, two bronze ingots and a cogwheel make the Double Barrel. At shotgun rank 4, fit it in Equipment at a table with the Toolmaking Module. It takes one fitting slot.",
-    "The shotgun then seats two rounds. Click to fire one barrel. Crouch and hold use to top up the second, then crouch-click with both loaded to fire them together: both volleys land as one heavier hit, and two Blast rounds burst as one larger blast.",
-    "The Clockwork Magazine and Solar Focus are for the pistol only; the Double Barrel is the shotgun's alone."
+  "quest.1367F8AFFEC36B45.title": "Clockwork Flintlock field notes",
+  "quest.1367F8AFFEC36B45.quest_subtitle": "Seven fittings and three treatments",
+  "quest.1367F8AFFEC36B45.quest_desc": [
+    "Confirmed hostile hits earn 4 practice. Rank r needs 16 × r², up to 10. Each rank adds 12 durability and 0.20 damage and saves 1 reload tick. The first core has 512 durability.",
+    "Repair with the active core material. Copper restores 128 per item. Tiers 1, 2 and 3 restore 256, 384 and 512. You have 16 stat investments. You can still pay toward better cores after that. Paid cores activate at rank. Tool traits stay on the Omni-Tool.",
+    "Iron, bronze and steel improve the core in that order within tier 1. Each new tier adds 1 fitting slot and 2 treatment slots. Start with 1 fitting and 2 treatments. Every 3 ranks also earn a fitting slot, for up to 7 fittings and 8 treatment levels.",
+    "Each fitting takes one slot, once. Rank 2 opens Reinforced Barrel and Field Repair Kit at any table. With the module, fit Clockwork Action at 4, Auto-Loader at 5, Precision Sight at 6, Solar Focus at 6 with a tier 2+ core, and Clockwork Magazine at 7.",
+    "Haste cuts reload time by 8% per level, down to 10 ticks. Reinforced saves 10% wear and Honed adds 0.5 damage per level. Each takes 1 treatment slot per level, up to 5 each.",
+    "Use Project Table → Equipment. Shift-click the result or Apply for all affordable upgrades. Blocks pay their item value and return change. Each metal starts at 1, 2, 2 and 3 items per unit. Each repeat gives 80% of the previous bonus. Hold Shift on an ingredient for its source and effects.",
+    "Core requirements with the Toolmaking Module",
+    "Iron • 4 units for 8 items • Rank 2",
+    "Bronze • 4 units for 8 items • Rank 3",
+    "Steel • 4 units for 8 items • Rank 4",
+    "Diamond • 3 units for 5 items • Rank 5",
+    "Netherite • 1 units for 1 items • Rank 7",
+    "Cost per treatment level",
+    "Haste • 16 × redstone",
+    "Haste • 2 × redstone block",
+    "Reinforced • 4 × powdered obsidian",
+    "Honed • 2 × polished rose quartz"
   ],
-  "task.365477A8976E9F67.title": "Craft a Double Barrel",
-  "quest.1821F20AF4578AB3.title": "A reinforced barrel",
-  "quest.1821F20AF4578AB3.quest_subtitle": "First fitting: harder hits and a longer service life",
-  "quest.1821F20AF4578AB3.quest_desc": [
-    "Craft the Reinforced Barrel shown in JEI. Once the same pistol reaches rank 2, put it on the left of any Project Table Equipment bench and the fitting beside it. The preview shows the result and the taking step spends the fitting.",
-    "The barrel adds 2 damage and 180 durability. You start with one fitting slot and earn another every three ranks and each core tier. Each fitting can be installed once.",
-    "One copper ingot repairs 128 wear on a copper core. Choose Invest for a permanent upgrade. Each material has a separate price. Its first four units cost 1, 2, 2 and 3 items."
-  ],
-  "task.47B52AF105662BD9.title": "Craft a Reinforced Barrel",
-  "quest.2A7280C563C4F536.title": "A quicker clockwork action",
-  "quest.2A7280C563C4F536.quest_subtitle": "Keep the deliberate shot; shorten the reload",
-  "quest.2A7280C563C4F536.quest_desc": [
-    "At pistol rank 4, fit the Clockwork Action in Equipment at a table with the Toolmaking Module. It shortens loading by eight ticks, or four tenths of a second.",
-    "Hostile hits train the pistol. At rank 5 you can add an Auto-Loader. At rank 7 a Clockwork Magazine raises chamber capacity to three rounds."
-  ],
-  "task.787643187A8D212B.title": "Craft a Clockwork Action",
-  "quest.26479C0FDC91C14B.title": "Make the shot count",
-  "quest.26479C0FDC91C14B.quest_subtitle": "A steel sight for a seasoned sidearm",
-  "quest.26479C0FDC91C14B.quest_desc": [
-    "At rank 6, a Precision Sight cuts spread by 40%. Fit it in Equipment at a Project Table with a Toolmaking Module.",
-    "At rank 6 with a diamond or netherite core you can also fit Solar Focus. It stores 400 kJ and uses 20 kJ per beam. The glowstone core charges it at 1 kW, plus 4 kW in full sun.",
-    "At rank 7 you can fit a Clockwork Magazine. Its three chambers keep their paid rounds through repairs and upgrades."
-  ],
-  "task.2EB18B1E84F9FAAD.title": "Craft a Precision Sight",
-  "quest.24ECD18BDCECE998.title": "A shotgun for close work",
-  "quest.24ECD18BDCECE998.quest_subtitle": "Six pellets, or a blast just past the muzzle",
-  "quest.24ECD18BDCECE998.quest_desc": [
-    "Three iron ingots, a copper ingot, flint, a cogwheel and two wooden planks make the Clockwork Shotgun. JEI shows the arrangement. It loads, ranks up and takes cores, treatments and fittings exactly like the pistol, and uses the same cartridges from your belt.",
-    "Each shot scatters six pellets in a tight cone out to 24 blocks. Pellets that hit the same creature count as one hit, so up close all six land: almost twice a pistol shot. Farther out only the centre pellet reaches. It reloads 40% slower than the pistol.",
-    "A Blast Cartridge bursts on the first thing within 4 blocks of the muzzle, or 4 blocks out. Blasts never hurt you, your allies or pets, dropped loot or the terrain. Piercing and Shock rounds fire as single slugs."
-  ],
-  "task.4C051B047F9B26A4.title": "Craft a Clockwork Shotgun",
-  "quest.599424D04450AA2F.title": "A sidearm for the journey",
-  "quest.599424D04450AA2F.quest_subtitle": "Make one pistol and keep developing it",
-  "quest.599424D04450AA2F.quest_desc": [
-    "Two iron ingots, a copper ingot, flint, a cogwheel and a wooden plank make the Clockwork Flintlock. JEI shows the arrangement. It starts as a strong single-shot sidearm and keeps its own identity as you repair and improve it.",
-    "Hold use to load an empty pistol. When its loading cue finishes, release to seat one cartridge, then click again to fire. Releasing early spends nothing. Each shot needs a fresh deliberate load; holding use does not make it automatic.",
-    "A new pistol deals 12 damage before armor and takes 2.5 seconds to load. Copper repairs it in a crafting grid or the Project Table Equipment tab. At its wear limit it stops firing instead of breaking, keeping its history and any loaded round. Ordinary death and item loss still apply."
-  ],
-  "task.5EF7C68771D46896.title": "Craft a Clockwork Flintlock",
-  "quest.65FEAF804DBDCCEA.title": "Keep the belt supplied",
-  "quest.65FEAF804DBDCCEA.quest_subtitle": "Four cartridges from a nugget and powder",
-  "quest.65FEAF804DBDCCEA.quest_desc": [
-    "One iron nugget and one gunpowder craft four Flintlock Cartridges. For early powder, put two charcoal beside each other and flint below the left charcoal; this makes one gunpowder. An unheated mixer makes two powder from those same ingredients. Zinc washing also has a powder byproduct.",
-    "The pistol draws a cartridge from the equipped Work Belt first, then carried ammunition. It pays only when you finish and release a load. A loaded round travels with the pistol through storage, repair and upgrades. Shooting into empty space spends ammunition but earns no pistol experience.",
-    "The pistol does not spend your XP currency. It earns its own equipment ranks from confirmed hits on hostile creatures, and also trains your shared Marksmanship skill. Marksmanship carries over between bows, crossbow arrows and the pistol. Check /copperline marksmanship or /copperline skills."
-  ],
-  "task.180851B88D34126C.title": "Hold 8 Flintlock Cartridges",
   "quest.5D631918D363426E.title": "Learn the range",
   "quest.5D631918D363426E.quest_subtitle": "A steady hand carries between weapons",
   "quest.5D631918D363426E.quest_desc": [
@@ -787,11 +755,20 @@
     "Use /copperline marksmanship or /copperline skills to check your progress. A bow user brings that skill to a new pistol. The pistol also keeps its own equipment rank and fitted parts, so developing it still matters. Crossbow fireworks and tridents are outside this skill for now."
   ],
   "task.41AA78E818B7ECFE.title": "Have a bow ready",
-  "quest.410D1A6F0E5A013D.title": "Seasoned",
-  "quest.410D1A6F0E5A013D.quest_subtitle": "Reach level 5 in one kind of work",
-  "quest.410D1A6F0E5A013D.quest_desc": [
-    "At level 5 in a function the tool is seasoned in it, and its skill’s finds come due three strokes sooner: Mining pockets for mining, Harvest finds for woodcutting, tilling and shearing. Digging lets natural soil turn up Mining pockets. At level 10 it is mastered, sooner still."
+  "quest.68916A8DE4FB1398.title": "Bronze for the bench",
+  "quest.68916A8DE4FB1398.quest_subtitle": "Mix copper and tin in a heated Basin",
+  "quest.68916A8DE4FB1398.quest_desc": [
+    "Tin comes from an Iron Mesh or from washing gravel. Mix three copper ingots and a tin ingot in a heated Basin for four bronze ingots, and press bronze into sheets.",
+    "Bronze is an iron-tier core that lasts, and four invested units make a tool Enduring."
   ],
+  "quest.1821F20AF4578AB3.title": "A reinforced barrel",
+  "quest.1821F20AF4578AB3.quest_subtitle": "First fitting: harder hits and a longer service life",
+  "quest.1821F20AF4578AB3.quest_desc": [
+    "Craft the Reinforced Barrel from four bronze ingots and one iron ingot. At rank 2, put your pistol or shotgun on the left of any Project Table Equipment bench and the fitting beside it. Check the preview and take the result to spend the fitting.",
+    "The barrel adds 2 damage and 180 durability. You start with one fitting slot and earn another every three ranks and each core tier. Each fitting can be installed once.",
+    "One copper ingot repairs 128 wear on a copper core. Choose Invest for a permanent upgrade. Each material has a separate price. Its first four units cost 1, 2, 2 and 3 items."
+  ],
+  "task.47B52AF105662BD9.title": "Craft a Reinforced Barrel",
   "quest.2F9008003AEBB0AD.title": "Omni-Tool field notes",
   "quest.2F9008003AEBB0AD.quest_subtitle": "Core metals, blade damage and treatments",
   "quest.2F9008003AEBB0AD.quest_desc": [
@@ -821,6 +798,62 @@
     "Clockwork Blade • 1 × clockwork blade",
     "Saw Arbor • 1 × saw arbor"
   ],
+  "quest.410D1A6F0E5A013D.title": "Seasoned",
+  "quest.410D1A6F0E5A013D.quest_subtitle": "Reach level 5 in one kind of work",
+  "quest.410D1A6F0E5A013D.quest_desc": [
+    "At level 5 in a function the tool is seasoned in it, and its skill’s finds come due three strokes sooner: Mining pockets for mining, Harvest finds for woodcutting, tilling and shearing. Digging lets natural soil turn up Mining pockets. At level 10 it is mastered, sooner still."
+  ],
+  "quest.599424D04450AA2F.title": "A sidearm for the journey",
+  "quest.599424D04450AA2F.quest_subtitle": "Make one pistol and keep developing it",
+  "quest.599424D04450AA2F.quest_desc": [
+    "Two iron ingots, a copper ingot, flint, a cogwheel and a wooden plank make the Clockwork Flintlock. JEI shows the arrangement. It starts as a strong single-shot sidearm and keeps its own identity as you repair and improve it.",
+    "Hold use to load an empty pistol. When its loading cue finishes, release to seat one cartridge, then click again to fire. Releasing early spends nothing. Each shot needs a fresh deliberate load; holding use does not make it automatic.",
+    "A new pistol deals 12 damage before armor and takes 2.5 seconds to load. Copper repairs it in a crafting grid or the Project Table Equipment tab. At its wear limit it stops firing instead of breaking, keeping its history and any loaded round. Ordinary death and item loss still apply."
+  ],
+  "task.5EF7C68771D46896.title": "Craft a Clockwork Flintlock",
+  "quest.65FEAF804DBDCCEA.title": "Keep the belt supplied",
+  "quest.65FEAF804DBDCCEA.quest_subtitle": "Four cartridges from a nugget and powder",
+  "quest.65FEAF804DBDCCEA.quest_desc": [
+    "One iron nugget and one gunpowder craft four Flintlock Cartridges. Make two batches for a stack of eight. For early powder, put two charcoal beside each other and flint below the left charcoal; this makes one gunpowder. An unheated mixer makes two powder from those same ingredients. Zinc washing also has a powder byproduct.",
+    "The Clockwork Flintlock and Clockwork Shotgun share these cartridges. Both draw from an equipped Work Belt first, then carried stock. Hold use on the empty gun, wait for the loading cue, then release to pay for one round. Click again to fire.",
+    "A loaded round stays with the gun through storage, repair and upgrades. Confirmed hostile hits train the gun and your shared Marksmanship skill. Check /copperline marksmanship or /copperline skills."
+  ],
+  "task.180851B88D34126C.title": "Hold 8 Flintlock Cartridges",
+  "quest.24ECD18BDCECE998.title": "A shotgun for close work",
+  "quest.24ECD18BDCECE998.quest_subtitle": "Six pellets, or a blast just past the muzzle",
+  "quest.24ECD18BDCECE998.quest_desc": [
+    "You can start with the shotgun. A pistol reveals this recipe in the recipe book, but the crafting grid takes only three iron ingots, a copper ingot, flint, a cogwheel and two wooden planks. JEI shows the pattern.",
+    "Carry Flintlock Cartridges in your belt or inventory. Hold use to load, release after the cue and click again to fire. A Double Barrel is the shotgun’s own upgrade. The pistol’s Magazine and Solar Focus will not fit.",
+    "Each shot scatters six pellets in a tight cone out to 24 blocks. Pellets that hit the same creature count as one hit, so up close all six land: almost twice a pistol shot. Farther out only the centre pellet reaches. It reloads 40% slower than the pistol.",
+    "A Blast Cartridge bursts on the first thing within 4 blocks of the muzzle, or 4 blocks out. Blasts never hurt you, your allies or pets, dropped loot or the terrain. Piercing and Shock rounds fire as single slugs."
+  ],
+  "task.4C051B047F9B26A4.title": "Craft a Clockwork Shotgun",
+  "quest.78849D90FC305A16.title": "Two barrels",
+  "quest.78849D90FC305A16.quest_subtitle": "Seat two rounds and fire them together",
+  "quest.78849D90FC305A16.quest_desc": [
+    "Four iron ingots, two bronze ingots and a cogwheel make the Double Barrel. At shotgun rank 4, fit it in Equipment at a table with the Toolmaking Module. It takes one fitting slot.",
+    "The shotgun then seats two rounds. Click to fire one barrel. Crouch and hold use to top up the second, then crouch-click with both loaded to fire them together: both volleys land as one heavier hit, and two Blast rounds burst as one larger blast.",
+    "The Clockwork Magazine and Solar Focus are for the pistol only; the Double Barrel is the shotgun's alone."
+  ],
+  "task.365477A8976E9F67.title": "Craft a Double Barrel",
+  "quest.75AB160CE5946B58.title": "Righty-tighty",
+  "quest.75AB160CE5946B58.quest_subtitle": "Turn a block with the Omni-Tool",
+  "quest.75AB160CE5946B58.quest_desc": [
+    "Right-click stairs, stripped logs, pistons or observers with the Omni-Tool to turn them a quarter, or crouch-use to step through every facing. On chests, furnaces, hoppers or unstripped logs, hold Ctrl + right-click (or Ctrl + Shift + right-click) to force-wrench without opening inventories or stripping bark.",
+    "Halves of things (doors, beds, double chests, extended pistons) do not turn alone, and nothing turns into a spot it cannot stand in. Create’s machines need Engineering first."
+  ],
+  "quest.0D2461E2FEB4CAF5.title": "It remembers the work",
+  "quest.0D2461E2FEB4CAF5.quest_subtitle": "Raise the tool to Uncommon",
+  "quest.0D2461E2FEB4CAF5.quest_desc": [
+    "Each function earns its own levels. Levels 1–10 give 8% speed per level at that job. Later levels give 2% each.",
+    "Only the first 10 levels of each function count toward grade and slots. Five combined levels earn Uncommon. You start with one treatment slot and earn another every three qualifying levels."
+  ],
+  "quest.4C52F300F1C37106.title": "Invest in it",
+  "quest.4C52F300F1C37106.quest_subtitle": "Work a material into the tool",
+  "quest.4C52F300F1C37106.quest_desc": [
+    "In Equipment at a Project Table, start with copper for durability or tin for durability and enchantability. When a worn tool’s core material could either repair or improve it, choose Invest to make a permanent improvement. Each further unit of one material adds a little less and costs a little more.",
+    "Fit the Toolmaking Module to invest advanced materials: iron for speed, bronze for durability, gold and rose gold for enchantability. Four units of a material with a trait bring its trait. Invest enough of a better core material and the bench reforges the tool around it, once its Mining level is high enough."
+  ],
   "quest.7037DA2933A3EBEF.title": "Clockwork Armor field notes",
   "quest.7037DA2933A3EBEF.quest_subtitle": "Training, fittings and repair",
   "quest.7037DA2933A3EBEF.quest_desc": [
@@ -837,44 +870,25 @@
     "Diamond • 3 units for 5 items • Rank 4",
     "Netherite • 1 units for 1 items • Rank 6"
   ],
-  "quest.1367F8AFFEC36B45.title": "Clockwork Flintlock field notes",
-  "quest.1367F8AFFEC36B45.quest_subtitle": "Seven fittings and three treatments",
-  "quest.1367F8AFFEC36B45.quest_desc": [
-    "Confirmed hostile hits earn 4 practice. Rank r needs 16 × r², up to 10. Each rank adds 12 durability and 0.20 damage and saves 1 reload tick. The first core has 512 durability.",
-    "Repair with the active core material. Copper restores 128 per item. Tiers 1, 2 and 3 restore 256, 384 and 512. You have 16 stat investments. You can still pay toward better cores after that. Paid cores activate at rank. Tool traits stay on the Omni-Tool.",
-    "Iron, bronze and steel improve the core in that order within tier 1. Each new tier adds 1 fitting slot and 2 treatment slots. Start with 1 fitting and 2 treatments. Every 3 ranks also earn a fitting slot, for up to 7 fittings and 8 treatment levels.",
-    "Each fitting takes one slot, once. Rank 2 opens Reinforced Barrel and Field Repair Kit at any table. With the module, fit Clockwork Action at 4, Auto-Loader at 5, Precision Sight at 6, Solar Focus at 6 with a tier 2+ core, and Clockwork Magazine at 7.",
-    "Haste cuts reload time by 8% per level, down to 10 ticks. Reinforced saves 10% wear and Honed adds 0.5 damage per level. Each takes 1 treatment slot per level, up to 5 each.",
-    "Use Project Table → Equipment. Shift-click the result or Apply for all affordable upgrades. Blocks pay their item value and return change. Each metal starts at 1, 2, 2 and 3 items per unit. Each repeat gives 80% of the previous bonus. Hold Shift on an ingredient for its source and effects.",
-    "Core requirements with the Toolmaking Module",
-    "Iron • 4 units for 8 items • Rank 2",
-    "Bronze • 4 units for 8 items • Rank 3",
-    "Steel • 4 units for 8 items • Rank 4",
-    "Diamond • 3 units for 5 items • Rank 5",
-    "Netherite • 1 units for 1 items • Rank 7",
-    "Cost per treatment level",
-    "Haste • 16 × redstone",
-    "Haste • 2 × redstone block",
-    "Reinforced • 4 × powdered obsidian",
-    "Honed • 2 × polished rose quartz"
+  "quest.201430831CBBDC1B.title": "The Toolmaking Module",
+  "quest.201430831CBBDC1B.quest_subtitle": "Add advanced metallurgy and precision work",
+  "quest.201430831CBBDC1B.quest_desc": [
+    "Craft it from two iron sheets, a grindstone, two iron ingots, a smithing table and an andesite casing. Crouch-use it on a Project Table or Advanced Refinery to fit it.",
+    "Bring a pistol or shotgun to Equipment. The Field Repair Kit and Reinforced Barrel fit at rank 2 on a plain bench. With this module you can fit the Clockwork Action at rank 4, Auto-Loader at 5 and Precision Sight at 6. Leave a slot for each fitting.",
+    "At rank 4 a shotgun can take a Double Barrel. Only the pistol takes a Solar Focus at rank 6 with a diamond or netherite core, or a Clockwork Magazine at rank 7."
   ],
-  "quest.0D2461E2FEB4CAF5.title": "It remembers the work",
-  "quest.0D2461E2FEB4CAF5.quest_subtitle": "Raise the tool to Uncommon",
-  "quest.0D2461E2FEB4CAF5.quest_desc": [
-    "Each function earns its own levels. Levels 1–10 give 8% speed per level at that job. Later levels give 2% each.",
-    "Only the first 10 levels of each function count toward grade and slots. Five combined levels earn Uncommon. You start with one treatment slot and earn another every three qualifying levels."
+  "quest.2A7280C563C4F536.title": "A quicker clockwork action",
+  "quest.2A7280C563C4F536.quest_subtitle": "Keep the deliberate shot; shorten the reload",
+  "quest.2A7280C563C4F536.quest_desc": [
+    "At rank 4, fit the Clockwork Action to either gun in Equipment at a table with the Toolmaking Module. It cuts eight ticks from base loading time before Haste and the shotgun’s reload multiplier.",
+    "Hostile hits train the gun. At rank 5 either gun can take an Auto-Loader. At rank 7 a pistol can take a Clockwork Magazine for three rounds."
   ],
-  "quest.75AB160CE5946B58.title": "Righty-tighty",
-  "quest.75AB160CE5946B58.quest_subtitle": "Turn a block with the Omni-Tool",
-  "quest.75AB160CE5946B58.quest_desc": [
-    "Right-click stairs, stripped logs, pistons or observers with the Omni-Tool to turn them a quarter, or crouch-use to step through every facing. On chests, furnaces, hoppers or unstripped logs, hold Ctrl + right-click (or Ctrl + Shift + right-click) to force-wrench without opening inventories or stripping bark.",
-    "Halves of things (doors, beds, double chests, extended pistons) do not turn alone, and nothing turns into a spot it cannot stand in. Create’s machines need Engineering first."
-  ],
-  "quest.23C7BF46C4296B75.title": "A proper wrench",
-  "quest.23C7BF46C4296B75.quest_subtitle": "Work a Create Wrench into the tool",
-  "quest.23C7BF46C4296B75.quest_desc": [
-    "Open Equipment at any Project Table and put a Create Wrench beside the tool to add Engineering. You need Building rank 2.",
-    "Once fitted, right-clicking Create’s machines turns them automatically while keeping their shafts connected, and crouch-use picks them up (or Ctrl + Shift + right-click on workstations and inspection blocks). Each wrench action earns engineering experience toward the tool’s grade and treatment slots."
+  "task.787643187A8D212B.title": "Craft a Clockwork Action",
+  "quest.4617E8A9D13BEE4A.title": "New tricks",
+  "quest.4617E8A9D13BEE4A.quest_subtitle": "Fit a garden function or utility item",
+  "quest.4617E8A9D13BEE4A.quest_desc": [
+    "In Equipment at any Project Table, a hoe adds tilling at Harvest rank 2 and shears add shearing at Harvest rank 3. Both work automatically on right-click: Shift + right-click soil to till (plain right-click makes paths), and right-click sheep, full hives or pumpkins to shear. Each has its own level, and a Gardener Golem can use the tool for it.",
+    "The same bench can fit a Belt Terminal, Survey Cord or Survey Compass. These utility fittings keep the original item’s saved settings and use no treatment slot. Your Omni uses your equipped Work Belt automatically. The terminal provides separate belt access, and the cord and compass add Measure and Survey Compass actions."
   ],
   "quest.188E535478B42B96.title": "One tool for the journey",
   "quest.188E535478B42B96.quest_subtitle": "Copper, flint and two sticks",
@@ -883,31 +897,6 @@
     "Check your starting supply barrel for an Omni-Tool before crafting another. If needed, craft one with two copper ingots either side of a flint across the top and two sticks down the middle. It mines as a pickaxe, axe and shovel at once: the block decides.",
     "Right-click acts smartly by target: it strips logs, flattens soil into paths (or tills soil when holding Shift once a hoe is fitted), auto-shears targets once shears are fitted, and turns blocks without their own menus. Hold Ctrl + right-click to force-rotate any container or workstation without opening it, or Ctrl + Shift + right-click for absolute sneak-wrenching. Open Omni Functions (Shift + middle-click) for automatic Work Belt collection, maintenance and fitted survey instruments. Crouch-use it where the line asks for copper or paper to register stations, arm kilns, check presses and read trial marks.",
     "Open Equipment at any Project Table for repairs and basic fittings. Put the tool on the left and its repair material beside it; taking the preview pays the displayed cost. A copper-core tool serviced here regains half its maximum durability per copper ingot. Ordinary crafting-grid repair and portable maintenance restore a quarter per full core-material unit, as do later cores at the table."
-  ],
-  "quest.4617E8A9D13BEE4A.title": "New tricks",
-  "quest.4617E8A9D13BEE4A.quest_subtitle": "Fit a garden function or utility item",
-  "quest.4617E8A9D13BEE4A.quest_desc": [
-    "In Equipment at any Project Table, a hoe adds tilling at Harvest rank 2 and shears add shearing at Harvest rank 3. Both work automatically on right-click: Shift + right-click soil to till (plain right-click makes paths), and right-click sheep, full hives or pumpkins to shear. Each has its own level, and a Gardener Golem can use the tool for it.",
-    "The same bench can fit a Belt Terminal, Survey Cord or Survey Compass. These utility fittings keep the original item’s saved settings and use no treatment slot. Your Omni uses your equipped Work Belt automatically. The terminal provides separate belt access, and the cord and compass add Measure and Survey Compass actions."
-  ],
-  "quest.68916A8DE4FB1398.title": "Bronze for the bench",
-  "quest.68916A8DE4FB1398.quest_subtitle": "Mix copper and tin in a heated Basin",
-  "quest.68916A8DE4FB1398.quest_desc": [
-    "Tin comes from an Iron Mesh or from washing gravel. Mix three copper ingots and a tin ingot in a heated Basin for four bronze ingots, and press bronze into sheets.",
-    "Bronze is an iron-tier core that lasts, and four invested units make a tool Enduring."
-  ],
-  "quest.201430831CBBDC1B.title": "The Toolmaking Module",
-  "quest.201430831CBBDC1B.quest_subtitle": "Add advanced metallurgy and precision work",
-  "quest.201430831CBBDC1B.quest_desc": [
-    "Craft it from two iron sheets, a grindstone, two iron ingots, a smithing table and an andesite casing. Crouch-use it on a Project Table or Advanced Refinery to fit it.",
-    "Seven fittings are available for the Clockwork Flintlock. The Field Repair Kit and Reinforced Barrel need rank 2. The Action, Auto-Loader, Precision Sight, Solar Focus and Clockwork Magazine also need the module.",
-    "The flintlock also grows here. Its Reinforced Barrel fits at any Equipment bench once the pistol reaches rank 2. The Clockwork Action and Precision Sight need this module and pistol ranks 4 and 6."
-  ],
-  "quest.4C52F300F1C37106.title": "Invest in it",
-  "quest.4C52F300F1C37106.quest_subtitle": "Work a material into the tool",
-  "quest.4C52F300F1C37106.quest_desc": [
-    "In Equipment at a Project Table, start with copper for durability or tin for durability and enchantability. When a worn tool’s core material could either repair or improve it, choose Invest to make a permanent improvement. Each further unit of one material adds a little less and costs a little more.",
-    "Fit the Toolmaking Module to invest advanced materials: iron for speed, bronze for durability, gold and rose gold for enchantability. Four units of a material with a trait bring its trait. Invest enough of a better core material and the bench reforges the tool around it, once its Mining level is high enough."
   ],
   "quest.10AB1AE01A809F80.title": "Work done to it",
   "quest.10AB1AE01A809F80.quest_subtitle": "Apply a treatment or fit maintenance",
@@ -926,6 +915,41 @@
   "quest.68294B9D4B8B1728.quest_desc": [
     "Mix an iron ingot with two carbon flux (coal dust or cinder flour) over a superheated Blaze Burner: feed it a Blaze Cake. Steel is the best iron-tier core, lasting and fast."
   ],
+  "quest.26479C0FDC91C14B.title": "Make the shot count",
+  "quest.26479C0FDC91C14B.quest_subtitle": "A steel sight for a seasoned sidearm",
+  "quest.26479C0FDC91C14B.quest_desc": [
+    "At rank 6, a Precision Sight cuts spread by 40% on a pistol or shotgun. Fit it in Equipment at a Project Table with a Toolmaking Module.",
+    "The pistol has two more options. At rank 6 with a diamond or netherite core, Solar Focus stores 400 kJ and uses 20 kJ per beam. The glowstone core charges it at 1 kW, plus 4 kW in full sun.",
+    "At pistol rank 7 a Clockwork Magazine gives you three chambers. They keep their paid rounds through repairs and upgrades."
+  ],
+  "task.2EB18B1E84F9FAAD.title": "Craft a Precision Sight",
+  "quest.23C7BF46C4296B75.title": "A proper wrench",
+  "quest.23C7BF46C4296B75.quest_subtitle": "Work a Create Wrench into the tool",
+  "quest.23C7BF46C4296B75.quest_desc": [
+    "Open Equipment at any Project Table and put a Create Wrench beside the tool to add Engineering. You need Building rank 2.",
+    "Once fitted, right-clicking Create’s machines turns them automatically while keeping their shafts connected, and crouch-use picks them up (or Ctrl + Shift + right-click on workstations and inspection blocks). Each wrench action earns engineering experience toward the tool’s grade and treatment slots."
+  ],
+  "quest.46CCF5DA370C1C75.title": "The benchhand with a whisk",
+  "quest.46CCF5DA370C1C75.quest_subtitle": "Integrated machinery, shared workshop supplies",
+  "quest.46CCF5DA370C1C75.quest_desc": [
+    "Fabricate a Mixer Golem at the Project Table. Its recipe includes a real Mechanical Mixer and Basin. Place it facing a Project Table or an Advanced Refinery and supply at least 32 RPM to its dock. A shaft under the worker can continue through the top to another machine.",
+    "Open the golem and drag an output from JEI into the target square, or place an inventory sample on the cursor and click the square. The sample is never consumed. Choose recipe variants with the arrows. Supplies come from the shared drawer. A complete ingredient batch is paid together, then finished items return to that drawer.",
+    "The internal basin holds 2,000 mB of one fluid. Fill or drain it with buckets or Create pipes. Heat recipes still need their native heat level: place a Blaze Burner or Solar Heat Receiver beneath the golem or workbench. A Project Table and an Advanced Refinery each have room for four active workers."
+  ],
+  "quest.59A21F158C09AC37.title": "A crew for the bench",
+  "quest.59A21F158C09AC37.quest_subtitle": "Learn golemwork from a Gardener",
+  "quest.59A21F158C09AC37.quest_desc": [
+    "Ada kept her Omni-Tool and her golems in the same drawer. “One tool that learns every job, and hands that do the job while I’m away.”",
+    "Complete the kiln lesson in Fieldwork. At the Project Table, combine a Crop Pot, a Tree Pot, an andesite casing, two shafts and a cogwheel. Take the finished Gardener yourself to learn golemwork. “Green hands” in The Homestead shows how to put it to work.",
+    "Golemwork opens the Mixer Golem, Press Golem and Artisan Golem plans at your Project Table. The Mechanical Assembly Golem is an ordinary crafting recipe once you have brass parts. Hold Ctrl + right-click with an engineered Omni-Tool to turn any golem to face its bench, or press Golem Link (R) while looking at a golem to pair routes."
+  ],
+  "task.18B2ED971E35E1B6.title": "Take a Gardener Golem from your Project Table",
+  "quest.60339D98D9565D9F.title": "Every trade in one pair of hands",
+  "quest.60339D98D9565D9F.quest_subtitle": "Fold three golems into one",
+  "quest.60339D98D9565D9F.quest_desc": [
+    "At a Project Table, combine a Mechanical Assembly Golem, a Mixer Golem, a Press Golem, a Stone Crucible and a Barrel Drawer. The plan needs golemwork from your first Gardener Golem.",
+    "The Artisan mixes, presses, compacts, crafts and runs whole sequenced assemblies, and strips logs with an axe, saw or Omni-Tool. Drag a target from JEI as with the other golems; Mode switches between Process, Crafting and Assembly."
+  ],
   "quest.449F81B463DB7691.title": "Carry your workshop",
   "quest.449F81B463DB7691.quest_desc": [
     "Craft a Work Belt from two leather, three copper ingots and string. Flax provides renewable string and leather; dried kelp and a furnace complete the leather route.",
@@ -938,21 +962,6 @@
     "This is a manual practice check: confirm that resources actually entered the belt before marking it complete. Ground-item pickup requires a separate magnet fitting."
   ],
   "task.2783F47C4C2AD7B7.title": "I fitted storage and checked collected resources",
-  "quest.46CCF5DA370C1C75.title": "The benchhand with a whisk",
-  "quest.46CCF5DA370C1C75.quest_subtitle": "Integrated machinery, shared workshop supplies",
-  "quest.46CCF5DA370C1C75.quest_desc": [
-    "Fabricate a Mixer Golem at the Project Table. Its recipe includes a real Mechanical Mixer and Basin. Place it facing a Project Table or an Advanced Refinery and supply at least 32 RPM to its dock. A shaft under the worker can continue through the top to another machine.",
-    "Open the golem and drag an output from JEI into the target square, or place an inventory sample on the cursor and click the square. The sample is never consumed. Choose recipe variants with the arrows. Supplies come from the shared drawer. A complete ingredient batch is paid together, then finished items return to that drawer.",
-    "The internal basin holds 2,000 mB of one fluid. Fill or drain it with buckets or Create pipes. Heat recipes still need their native heat level: place a Blaze Burner or Solar Heat Receiver beneath the golem or workbench. The ordinary Project Table admits one golem, while an Advanced Refinery admits four."
-  ],
-  "quest.59A21F158C09AC37.title": "A crew for the bench",
-  "quest.59A21F158C09AC37.quest_subtitle": "Fabricate your first Gardener Golem",
-  "quest.59A21F158C09AC37.quest_desc": [
-    "Ada kept her Omni-Tool and her golems in the same drawer. “One tool that learns every job, and hands that do the job while I’m away.”",
-    "Fabricate a Gardener Golem at a Project Table from a Crop Pot, a Tree Pot, an andesite casing, two shafts and a cogwheel (Green hands in The Homestead). The first one you take teaches you golemwork.",
-    "Golemwork opens the Mixer Golem, Press Golem and Artisan Golem plans at your Project Table. The Mechanical Assembly Golem is an ordinary crafting recipe once you have brass parts. Hold Ctrl + right-click with an engineered Omni-Tool to turn any golem to face its bench, or press Golem Link (R) while looking at a golem to pair routes."
-  ],
-  "task.18B2ED971E35E1B6.title": "Take a Gardener Golem from your Project Table",
   "quest.65ECEF8B0D873A21.title": "One charge, one answer",
   "quest.65ECEF8B0D873A21.quest_subtitle": "Integrated machinery, shared workshop supplies",
   "quest.65ECEF8B0D873A21.quest_desc": [
@@ -960,17 +969,11 @@
     "Drag the desired output from JEI into its target square and choose the recipe variant. An eight-coal-dust, one-flint order waits until all nine ingredients exist. It takes exactly that order, retains paid work through power loss or relocation, and holds finished products when the drawer fills. It never extracts a surplus stream of flint.",
     "Keep a heat source under the workbench or golem for heated compacting. A Kindled source is still needed for the diamond charge. Connect the dock at the rear, top or bottom. Mine the dock to move its selected recipe, fluid reservoir and paid work."
   ],
-  "quest.60339D98D9565D9F.title": "Every trade in one pair of hands",
-  "quest.60339D98D9565D9F.quest_subtitle": "Fold three golems into one",
-  "quest.60339D98D9565D9F.quest_desc": [
-    "At a Project Table, combine a Mechanical Assembly Golem, a Mixer Golem, a Press Golem, a Stone Crucible and a Barrel Drawer. The plan needs golemwork from your first Gardener Golem.",
-    "The Artisan mixes, presses, compacts, crafts and runs whole sequenced assemblies, and strips logs with an axe, saw or Omni-Tool. Drag a target from JEI as with the other golems; Mode switches between Process, Crafting and Assembly."
-  ],
   "quest.1ACD998848FAB29D.title": "The benchside clockmaker",
-  "quest.1ACD998848FAB29D.quest_subtitle": "Station a Mechanical Assembly Golem behind your Project Table",
+  "quest.1ACD998848FAB29D.quest_subtitle": "Craft a Mechanical Assembly Golem",
   "quest.1ACD998848FAB29D.quest_desc": [
     "Ada measured the three-deployer belt line, sighed, and drew a little brass craftsman standing on a powered pedestal behind a Project Table. “Once you have built one Mechanical Arm the long way, let a benchhand take the repeat orders.”",
-    "After producing your first Precision Mechanism and Mechanical Arm, craft a Mechanical Assembly Golem from two Brass Sheets, an Electron Tube, two Cogwheels, a Mechanical Arm, a Deployer, a Brass Casing and a Shaft.",
+    "Use a regular crafting grid to combine two Brass Sheets, an Electron Tube, two Cogwheels, a Mechanical Arm, a Deployer, a Brass Casing and a Shaft. You can start here before learning golemwork from the Gardener.",
     "Place the golem one block behind a Project Table (either on the same floor or on a one-block drive pedestal overlooking the table) and connect the dock at the rear, top or bottom (12 SU per RPM). Right-click the golem and drag any Sequenced Assembly product straight from JEI into its brass ghost slot—no physical sample required. Load raw supplies (or Lava Buckets for Sturdy Sheets) into the Project Table’s supply drawer; the golem draws parts atomically, preserves Create’s exact assembly sequences and yield chances, pauses safely if stock runs dry or the drawer fills, and deposits finished mechanisms and salvage right back into the table."
   ],
   "chapter.527B6A75E6EE1DD0.title": "The Underworks",
@@ -1023,49 +1026,50 @@
   ],
   "chapter.059743515A52EBD6.title": "Beyond the Last Address",
   "chapter.059743515A52EBD6.chapter_subtitle": [
-    "Supply an expedition, follow an Eye through the Wilds and bring the story home."
-  ],
-  "quest.57274591CB4BCBF5.title": "A road off the charter",
-  "quest.57274591CB4BCBF5.quest_desc": [
-    "Ada’s folded map has a ring where the final address should be. In the margin: “An Eye can find the road. Write your home before you follow it.”",
-    "Craft a Wild Gate from four Obsidian, four Gold Ingots and a Compass. Place it at home and use it with an empty hand. The first trip builds a paired return gate in the Wilds. Mark that gate on your map before leaving it.",
-    "The Wilds has ordinary terrain, villages, caves and genuine strongholds. Hostile mobs follow the world difficulty there. Sky, Ocean and Stone homes keep their peaceful spawning; waiting at home for an Enderman is not the pearl route.",
-    "The supplies here are for the walk: six toasted seedcakes and sixteen torches, once per crew."
-  ],
-  "reward.328131344C976F16.title": "Six cakes for the road",
-  "reward.0AB6AE35A3BF2919.title": "A string of lights",
-  "quest.61C03F0D7D5361D9.title": "Fuel for a bearing",
-  "quest.61C03F0D7D5361D9.quest_desc": [
-    "Your factory has a reason to send gold out the door. Hunt Endermen in the Wilds at night, or barter Gold Ingots with adult Piglins in the Nether. Wear a piece of gold armor for bartering. Home worlds do not provide naturally spawning hostile mobs.",
-    "For industrial Blaze Powder, mix two Cinder Flour, one Luminous Grit or Glowstone Dust, and one Coal Dust in a Kindled Basin. A suitable solar heat source can start this route without capturing a Blaze. Milling Netherrack supplies Cinder Flour; the mesh and refinery line supplies the other ingredients. JEI shows the live recipes.",
-    "Craft one Pearl with one Blaze Powder for each Eye of Ender. Gather at least twelve Eyes and bring spares for bearings: thrown Eyes can break. A stronghold may already contain filled frames, but plan for all twelve.",
-    "Sleep in a safe bed before travelling. Home gates preserve a chosen bed or respawn anchor. Without one, the home selected for this journey supplies the fallback. Check that its arrival has solid footing and two blocks of headroom."
-  ],
-  "quest.1C53A54D7060F3E0.title": "Beyond the last address",
-  "quest.1C53A54D7060F3E0.quest_desc": [
-    "In the Wilds, use an Eye in the air and follow its bearing. Recover surviving Eyes. Take another bearing farther along; when the direction reverses, the stronghold is nearby. Dig carefully and explore its corridors for the portal room.",
-    "Place Eyes into the twelve inward-facing frames. The final empty frame activates the normal End portal and consumes its Eye. Carry food, armor, blocks, water and a spare tool before stepping in. Protect the Wild Gate return address you left behind.",
-    "The Last Siding archive has a separate authored dormant ring. Ordinary Sky, Ocean, Stone and Hub starts use the Wilds route; they do not receive that archive ring at spawn."
+    "Choose a route to a stronghold and pack Eyes for its empty frames. Once you reach the End, plan your fight, your passage onward or your way home."
   ],
   "quest.58A2D17DC0204F85.title": "A sky without a roof",
   "quest.58A2D17DC0204F85.quest_desc": [
     "The normal dragon fight remains. Destroy the healing crystals, watch the towers and keep a route back onto solid ground. Your chopper or harness is equipment, not a promise that an empty battery will forgive the void.",
     "A bottle used on dragon breath collects Dragon’s Breath. The central exit opens after the fight. The egg, experience and onward gateway are the world’s rewards; this page adds no random parcel."
   ],
+  "quest.57274591CB4BCBF5.title": "A road off the charter",
+  "quest.57274591CB4BCBF5.quest_desc": [
+    "Ada’s folded map has a ring where the final address should be. In the margin: “An Eye can find the road. Write your home before you follow it.”",
+    "Craft a Wild Gate from four Obsidian, four Gold Ingots and a Compass. Place it at home and use it with an empty hand. The first trip builds a paired return gate in the Wilds. Mark that gate on your map before leaving it.",
+    "Need Obsidian? The Supply Shelf sells four for 40 XP once you reach Mining 6 or fit a Crucible Core. If you already live in the Wilds or can use a shared gate, you can go straight to the search. Carrying a Wild Gate earns this supply parcel.",
+    "The Wilds has ordinary terrain, villages, caves and genuine strongholds. Hostile mobs follow the world difficulty there. Sky, Ocean and Stone homes keep their peaceful spawning; waiting at home for an Enderman is not the pearl route.",
+    "The supplies here are for the walk: six toasted seedcakes and sixteen torches, once per crew."
+  ],
+  "reward.328131344C976F16.title": "Six cakes for the road",
+  "reward.0AB6AE35A3BF2919.title": "A string of lights",
   "quest.5BC5A22DC4C69416.title": "The address held",
   "quest.5BC5A22DC4C69416.quest_desc": [
-    "Use the central End exit. The first completion keeps Minecraft’s credits; later exits return directly. A valid bed or respawn anchor keeps priority. A missing or obstructed point falls back near your own home arrival, at its floor height.",
+    "The central exit opens after the dragon falls. If another crew already opened it, you can use it too. The first completion keeps Minecraft’s credits. Later exits return directly. A valid bed or respawn anchor takes priority. A missing or obstructed point falls back near your own home arrival, at its floor height.",
     "Each traveller keeps a return record. Another member choosing a different home while you are in the End does not redirect that record to their last selection. A fallback reports where you arrived. Keep at least one home arrival usable.",
     "If all home landings and the shared arrival are uninhabitable, an End traveller waits on the normal End platform instead of being placed over void, in water or on the Stone roof. Restore a landing before trying again."
   ],
+  "quest.1C53A54D7060F3E0.title": "Beyond the last address",
+  "quest.1C53A54D7060F3E0.quest_desc": [
+    "In the Wilds, use an Eye in the air and follow its bearing. Recover surviving Eyes. Take another bearing farther along; when the direction reverses, the stronghold is nearby. Dig carefully and explore its corridors for the portal room.",
+    "Fill only the empty frames. Each takes one Eye and the last activates the portal. You can also step through an active portal left by another crew. Take food, armor, blocks, water and a spare tool. Mark your way home before crossing.",
+    "The Last Siding archive has a separate authored dormant ring. Ordinary Sky, Ocean, Stone and Hub starts use the Wilds route; they do not receive that archive ring at spawn."
+  ],
+  "quest.61C03F0D7D5361D9.title": "Fuel for a bearing",
+  "quest.61C03F0D7D5361D9.quest_desc": [
+    "Hunt Endermen at night in the Wilds or barter Gold Ingots with adult Piglins in the Nether. Wear a piece of gold armor when bartering. Check the world difficulty before counting on hostile mob drops. For Blaze Powder you can break down Blaze Rods from Nether Blazes or the Cinder Exchange strongroom.",
+    "For industrial Blaze Powder, mix two Cinder Flour, one Luminous Grit or Glowstone Dust, and one Coal Dust in a Kindled Basin. A suitable solar heat source can start this route without capturing a Blaze. Milling Netherrack supplies Cinder Flour; the mesh and refinery line supplies the other ingredients. JEI shows the live recipes.",
+    "Craft one Pearl with one Blaze Powder per Eye of Ender. Hold twelve Eyes together in one stack for this supply milestone. Bring spares for bearings because thrown Eyes can break. An existing portal may need fewer Eyes or none at all.",
+    "Sleep in a safe bed before travelling. Home gates preserve a chosen bed or respawn anchor. Without one, the home selected for this journey supplies the fallback. Check that its arrival has solid footing and two blocks of headroom."
+  ],
   "quest.4BEB33B44157AD51.title": "Beyond the first island",
   "quest.4BEB33B44157AD51.quest_desc": [
-    "The small gateway leads to the outer islands. Use its ordinary Minecraft entry method, or travel there with suitably prepared flight equipment. End cities, Chorus and Shulker supplies give the workshop new work.",
+    "Look for a small gateway after the dragon falls. An Ender Pearl can take you through the opening. For this page, your character must enter the gateway block. Flight can also take you to End cities, Chorus and Shulkers without earning the gateway entry.",
     "The main exit and your home record remain useful after exploring, saving and returning. Leave a marked route to a gateway and bring enough power for the trip."
   ],
   "quest.61B682EC2A14B4A0.title": "Leave a way to repeat it",
   "quest.61B682EC2A14B4A0.quest_desc": [
-    "Four End Crystals placed at the sides of the central exit start Minecraft’s normal dragon respawn. JEI shows their Glass, Eye and Ghast Tear ingredients. Ghast Tears come from the Nether; budget Eyes for another expedition.",
+    "Once the dragon is dead, place four End Crystals around the central exit to summon it again. You can stay in the End for the whole job. JEI shows the Glass, Eye and Ghast Tear ingredients. Hunt Ghasts in the Nether or look for a chance of tears in the Cinder Exchange strongroom.",
     "The restored fight, later gateways and outer-island journey use the ordinary End lifecycle. This is a renewable expedition, rather than a final expensive machine to leave in a chest."
   ],
   "chapter.37614413C1700DDD.title": "The Village Works",
@@ -1106,11 +1110,6 @@
   "chapter.1F1536E0DFE5C9E6.chapter_subtitle": [
     "Develop village industry, train its specialist residents, and send real work to a mobile crew."
   ],
-  "quest.28D108F07E208851.title": "The specialist’s noticeboard",
-  "quest.28D108F07E208851.quest_desc": [
-    "Crouch-use a village specialist near a meeting bell. Compare the village, district and job levels to see what projects are ready.",
-    "Ponder the Survey Compass to examine the buildings. Use /copperline village industry dictionary for the material lists. Quarryworks and Fanworks explain the production machines. The Village Works teaches the first commissions."
-  ],
   "quest.40B8C74EBCD682B8.title": "A mill on the village payroll",
   "quest.40B8C74EBCD682B8.quest_desc": [
     "Ask the village Line Fitter about this commission.",
@@ -1141,17 +1140,23 @@
     "Install and power a Quarry Refinery and finish a real roll batch.",
     "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
   ],
+  "quest.4CA00BC1090EDA0D.title": "A shed for the press crew",
+  "quest.4CA00BC1090EDA0D.quest_desc": [
+    "Ask the village Armorer about this commission.",
+    "Install a working Press Golem, configure its order and deliver a real batch into the workshop.",
+    "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+  ],
   "quest.52652C7E9725A751.title": "The refinery crew reports in",
   "quest.52652C7E9725A751.quest_desc": [
     "Ask the village Toolsmith about this commission.",
     "Couple an Artisan to the Advanced Refinery and finish a paid job with retained output.",
     "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
   ],
-  "quest.4CA00BC1090EDA0D.title": "A shed for the press crew",
-  "quest.4CA00BC1090EDA0D.quest_desc": [
-    "Ask the village Armorer about this commission.",
-    "Install a working Press Golem, configure its order and deliver a real batch into the workshop.",
-    "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+  "quest.28D108F07E208851.title": "The specialist’s noticeboard",
+  "quest.28D108F07E208851.quest_desc": [
+    "Crouch-use a village specialist near a meeting bell. Compare the village, district and job levels to see what projects are ready.",
+    "Ponder the Survey Compass to examine the buildings. Use /copperline village industry dictionary for the material lists. Quarryworks and Fanworks explain the production machines. The Village Works teaches the first commissions.",
+    "Choose a job that fits your workshop. The ore and washing lines are above this noticeboard, quarry and refinery work to the left, golem sheds to the right and timber and transport below. Each job has its own local requirements."
   ],
   "quest.0E26513B5E78CF5A.title": "Room for the mixing crew",
   "quest.0E26513B5E78CF5A.quest_desc": [
@@ -1159,10 +1164,22 @@
     "Install and power a Mixer Golem and complete a real supplied recipe.",
     "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
   ],
+  "quest.775FC0B820E165B2.title": "Ore dressed and washed",
+  "quest.775FC0B820E165B2.quest_desc": [
+    "Ask a village Ore Dresser about this commission. Find one in the ore dressing works on a works street.",
+    "Build the works: a mill tower grinds its own cobblestone to iron fines, and a fan washes them on a depot. Its first ground and washed batches earn credit.",
+    "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+  ],
   "quest.67FA4B5D3DC8DEF6.title": "The village harvest shift",
   "quest.67FA4B5D3DC8DEF6.quest_desc": [
     "Ask the village Farmer about this commission.",
     "Fit crop pots and a Gardener to the village workshop. Its first retained harvest earns credit.",
+    "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
+  ],
+  "quest.7CF97DA212276CB6.title": "Timber for the works quarter",
+  "quest.7CF97DA212276CB6.quest_desc": [
+    "Ask a village Sawyer about this commission. Find one in the lumber mill on a works street.",
+    "Build the mill: a tree pot feeds a barker and a plank saw, and a ceiling conduit carries bone meal back to the pot. Its first sawn planks earn credit, and a mobile golem delivers eight bone meal to the barrel by the door.",
     "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
   ],
   "quest.1E33F9822A3C907A.title": "Orders at the dispatch post",
@@ -1183,86 +1200,77 @@
     "Build an accessible storeroom to the mason’s supplied schematic.",
     "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
   ],
-  "quest.7CF97DA212276CB6.title": "Timber for the works quarter",
-  "quest.7CF97DA212276CB6.quest_desc": [
-    "Ask a village Sawyer about this commission. Find one in the lumber mill on a works street.",
-    "Build the mill: a tree pot feeds a barker and a plank saw, and a ceiling conduit carries bone meal back to the pot. Its first sawn planks earn credit, and a mobile golem delivers eight bone meal to the barrel by the door.",
-    "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
-  ],
-  "quest.775FC0B820E165B2.title": "Ore dressed and washed",
-  "quest.775FC0B820E165B2.quest_desc": [
-    "Ask a village Ore Dresser about this commission. Find one in the ore dressing works on a works street.",
-    "Build the works: a mill tower grinds its own cobblestone to iron fines, and a fan washes them on a depot. Its first ground and washed batches earn credit.",
-    "The specialist inspects the work and issues the listed item, XP, skill marks, and local credit."
-  ],
   "chapter.3258EEA0D00B67AE.title": "The Power Line",
   "chapter.3258EEA0D00B67AE.chapter_subtitle": [
-    "Wire the solar line for FE: generators, batteries, red alloy wire, electric lights, turning shafts and water dynamos."
+    "Start with sun or moving water. Try a lamp beside the source, then carry current across the yard or store it for a night shift. The solar foundry teaches the higher tiers."
   ],
-  "quest.5D34CDF22651A1C3.title": "A deeper reserve",
-  "quest.5D34CDF22651A1C3.quest_subtitle": "Compress five Batteries into a Reinforced Battery",
-  "quest.5D34CDF22651A1C3.quest_desc": [
-    "At a Project Table, five Batteries, two Redstone and two Quartz make a Reinforced Battery that stores 1M FE. Compressing charged batteries keeps their combined charge."
+  "quest.19A0C07D2FDDC6E7.title": "Concentrated current",
+  "quest.19A0C07D2FDDC6E7.quest_subtitle": "Compress four Solar Generators",
+  "quest.19A0C07D2FDDC6E7.quest_desc": [
+    "Learn the solar drawing in “Skyfire in the basin” in The Quarry Works. With both hands empty, inspect a connected panel once its receiver delivers Kindled heat.",
+    "At a Project Table, combine four Solar Generators, two Quartz, two Redstone and a Lapis Block for a Concentrated Solar Generator rated at 80 FE/t in full sun. For the glowstone version, use four Glowstone Core Generators and replace the Quartz with two Glowstone Cores."
   ],
-  "quest.74915D2E19B8056C.title": "Daylight in a jar",
-  "quest.74915D2E19B8056C.quest_subtitle": "Charge a Battery and inspect it",
-  "quest.74915D2E19B8056C.quest_desc": [
-    "Rewire an Insulated Thermal Cell with four Copper Sheets and four Redstone into a Battery. It stores 200,000 FE and keeps its charge when mined.",
-    "Generators feed lights and machines first and send what is left to batteries. Batteries feed lights and machines, never other batteries.",
-    "Connect a battery to a working generator. Once it holds some charge, empty your hands and use it."
-  ],
-  "quest.354FE6301BFF6AB8.title": "The night shift",
-  "quest.354FE6301BFF6AB8.quest_subtitle": "Build a Glowstone Core Generator",
-  "quest.354FE6301BFF6AB8.quest_desc": [
-    "Four Solar Generators, a Glowstone Core, two Electron Tubes, a Battery and a Redstone Block make a Glowstone Core Generator.",
-    "It lights its sealed cells from inside and makes 60 FE/t day and night, under a roof or deep underground."
-  ],
-  "task.0911E3CCCE371933.title": "Craft a Glowstone Core Generator",
-  "quest.2EE1E94D3DE957CC.title": "The refinery as a power plant",
-  "quest.2EE1E94D3DE957CC.quest_subtitle": "Fit a generator to the Advanced Refinery",
-  "quest.2EE1E94D3DE957CC.quest_desc": [
-    "Use any generator on the Advanced Refinery to install it. The refinery then sends FE out of its four sides and its bottom, whether or not it is working.",
-    "A glowstone core generator works anywhere. A solar generator in the refinery still needs open sky above the refinery. A fitted generator makes FE only, not rotation."
-  ],
-  "quest.77FE11A8418498D6.title": "A panel that makes current",
-  "quest.77FE11A8418498D6.quest_subtitle": "Craft a Solar Generator",
-  "quest.77FE11A8418498D6.quest_desc": [
-    "Ada tapped the mirror array with a pencil. “Heat is fine for a basin. A lamp wants current.”",
-    "Craft a Solar Generator from a Solar Thermal Panel, two Copper Sheets, an Electron Tube, two Andesite Alloy and a Redstone. Like a thermal panel, it needs open sky above it. It makes 20 FE/t in full sun, less in rain and none at night.",
-    "A generator pushes FE into any battery, light or Copperline Conduit it touches. Empty your hands and use it to read its output."
-  ],
-  "task.0F6247A82AD8C5F7.title": "Craft a Solar Generator",
   "quest.43F2C9928B10415F.title": "Red alloy",
   "quest.43F2C9928B10415F.quest_subtitle": "Make a run of Red Alloy Wire",
   "quest.43F2C9928B10415F.quest_desc": [
-    "A Copper Ingot between two Redstone makes eight wire. Wire lies flat on floors, walls and ceilings. Use more wire on a block that already holds wire to give it another face.",
+    "A Copper Ingot between two Redstone makes eight wire. Make two batches for this run of sixteen. Lay it on a floor, wall or ceiling. Use more wire on the same block to give it another face.",
     "Neighboring wires join when they lie in the same plane. To climb a wall, put wire on both the floor and the wall in the block at its foot. Wire also joins conduits and anything with an FE port beside it."
   ],
   "task.1E233A10D9DD7833.title": "Collect 16 Red Alloy Wire",
   "quest.0596CD7855EE1226.title": "First light",
   "quest.0596CD7855EE1226.quest_subtitle": "Power an electric light and inspect it",
   "quest.0596CD7855EE1226.quest_desc": [
-    "Craft an Electric Torch (glowstone dust over one wire), a Simple Lamp, an Electric Lantern or an Electric Lamp. Run wire from your generator or battery to it.",
-    "A powered light fills its whole radius with invisible light, so nothing spawns there. The Electric Lamp covers 16 blocks around for 8 FE/t. A redstone signal switches a light off.",
+    "Stack glass over glowstone dust over a copper sheet for two Simple Lamps. Put one against an FE output on a running generator, water dynamo or charged battery. For a longer run, use Red Alloy Wire or a Copperline Conduit.",
+    "The Simple Lamp lights an eight-block radius for 2 FE/t. The Electric Lamp reaches sixteen blocks for 8 FE/t. A redstone signal switches a light off.",
     "When it glows, empty your hands and use the light to sign the page."
   ],
-  "quest.19A0C07D2FDDC6E7.title": "Concentrated current",
-  "quest.19A0C07D2FDDC6E7.quest_subtitle": "Compress four Solar Generators",
-  "quest.19A0C07D2FDDC6E7.quest_desc": [
-    "At a Project Table, four Solar Generators, two Quartz, two Redstone and a Lapis Block make a Concentrated Solar Generator (80 FE/t). Glowstone core generators compress the same way, with Glowstone Cores."
+  "quest.77FE11A8418498D6.title": "A panel that makes current",
+  "quest.77FE11A8418498D6.quest_subtitle": "Craft a Solar Generator",
+  "quest.77FE11A8418498D6.quest_desc": [
+    "Ada tapped the mirror array with a pencil. “Heat is fine for a basin. A lamp wants current.”",
+    "Craft a Solar Generator from a Solar Thermal Panel, two Copper Sheets, an Electron Tube, two Andesite Alloy and a Redstone. Like a thermal panel, it needs open sky above it. It makes 20 FE/t in full sun, less in rain and none at night.",
+    "Place a light, battery or Copperline Conduit against a horizontal side to receive FE. Save the underside for a shaft. Empty your hands and use the generator to read its output."
   ],
-  "quest.2871730AEFEB1CE5.title": "Sunlit shaft",
-  "quest.2871730AEFEB1CE5.quest_subtitle": "Turn a shaft with a generator",
-  "quest.2871730AEFEB1CE5.quest_desc": [
-    "Every generator also turns a Create shaft placed directly below it. The shaft turns at 32 RPM with 32 SU of capacity for every FE/t, and the generator still makes its full FE.",
-    "A solar generator's shaft follows the sun and stops at night. A glowstone core generator turns all day and all night.",
-    "While the shaft turns, empty your hands and use the generator."
+  "task.0F6247A82AD8C5F7.title": "Craft a Solar Generator",
+  "quest.354FE6301BFF6AB8.title": "The night shift",
+  "quest.354FE6301BFF6AB8.quest_subtitle": "Build a Glowstone Core Generator",
+  "quest.354FE6301BFF6AB8.quest_desc": [
+    "Four Solar Generators, a Glowstone Core, two Electron Tubes, a Battery and a Redstone Block make a Glowstone Core Generator. The Battery can be empty.",
+    "It lights its sealed cells from inside and makes 60 FE/t day and night, under a roof or deep underground."
+  ],
+  "task.0911E3CCCE371933.title": "Craft a Glowstone Core Generator",
+  "quest.74915D2E19B8056C.title": "Daylight in a jar",
+  "quest.74915D2E19B8056C.quest_subtitle": "Charge a Battery and inspect it",
+  "quest.74915D2E19B8056C.quest_desc": [
+    "Rewire an Insulated Thermal Cell with four Copper Sheets and four Redstone into a Battery. It stores 200,000 FE and keeps its charge when mined.",
+    "Generators feed lights and machines first and send what is left to batteries. Batteries feed lights and machines, never other batteries.",
+    "Place a battery against an FE output on a running water dynamo, solar or glowstone generator. Leave some output free for charging. Once the gauge rises, empty your hands and use the battery."
+  ],
+  "quest.5D34CDF22651A1C3.title": "A deeper reserve",
+  "quest.5D34CDF22651A1C3.quest_subtitle": "Compress five Batteries into a Reinforced Battery",
+  "quest.5D34CDF22651A1C3.quest_desc": [
+    "For the solar drawing, inspect a panel with both hands empty while its receiver delivers Kindled heat. See “Skyfire in the basin” in The Quarry Works.",
+    "At a Project Table, combine five Batteries, two Redstone and two Quartz for a Reinforced Battery that holds 1M FE. Empty batteries work too. Charged ones keep their combined charge."
   ],
   "quest.040A093E8ACE4927.title": "The river’s current",
   "quest.040A093E8ACE4927.quest_subtitle": "Run a water dynamo",
   "quest.040A093E8ACE4927.quest_desc": [
-    "Craft any water mill with an Electron Tube and two Red Alloy Wire to make its water dynamo. It turns its shaft exactly as the mill does and also makes one FE/t for every 32 SU of rated capacity: 32 FE/t for a Compact Water Dynamo, up to 1,024 FE/t for an Industrial Heavy Water Dynamo.",
-    "FE leaves through its top and the two sides beside the shaft. While it turns, empty your hands and open it."
+    "Craft a water mill of any tier with an Electron Tube and two Red Alloy Wire. You keep the mill’s shaft drive and gain an FE output. See The Millwright’s Ledger for the mill drawings.",
+    "For a Compact or Heavy Water Dynamo, run water directly below it, flowing straight along the shaft axis. A still source or sideways current will leave it idle. Advanced and Industrial tiers carry their own water.",
+    "Take FE from the top or either side clear of the shaft. Output follows rated capacity at one FE/t per 32 SU. Empty your hands and open the dynamo while it is generating."
+  ],
+  "quest.2871730AEFEB1CE5.title": "Sunlit shaft",
+  "quest.2871730AEFEB1CE5.quest_subtitle": "Turn a shaft with a generator",
+  "quest.2871730AEFEB1CE5.quest_desc": [
+    "Set a Solar Generator or Glowstone Core Generator directly on top of a Create shaft. The generator still supplies FE while driving the shaft at 32 RPM. A base Solar Generator at full sun provides 640 SU.",
+    "A solar generator's shaft follows the sun and stops at night. A glowstone core generator turns all day and all night.",
+    "While the shaft turns, empty your hands and use the generator."
+  ],
+  "quest.2EE1E94D3DE957CC.title": "The refinery as a power plant",
+  "quest.2EE1E94D3DE957CC.quest_subtitle": "Fit a generator to the Advanced Refinery",
+  "quest.2EE1E94D3DE957CC.quest_desc": [
+    "Use a Solar Generator or Glowstone Core Generator on a placed Advanced Refinery. Mix any tiers in the rack, up to sixteen generators. Water dynamos belong outside. A belt-mounted refinery cannot earn this entry.",
+    "FE leaves through the four sides and bottom even when the processing line is idle. Leave open sky above the refinery for solar power. Glowstone cores work under a roof. The rack supplies FE only, so keep the refinery’s shaft drive."
   ],
   "chapter.506C88919EC7E25B.title": "Ada’s Supply Shelf",
   "chapter.506C88919EC7E25B.chapter_subtitle": [
