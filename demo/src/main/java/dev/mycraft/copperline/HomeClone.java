@@ -26,14 +26,17 @@ final class HomeClone {
     private static final TicketType<ChunkPos> TICKET=TicketType.create("mycraft_home_clone",Comparator.comparingLong(ChunkPos::toLong),1400);
     private static Job job;
     @SubscribeEvent static void commands(RegisterCommandsEvent e) {
-        var preview=Commands.literal("preview").executes(ctx->start(ctx.getSource().getPlayerOrException(),24,24));
-        var up=Commands.argument("up",IntegerArgumentType.integer(12,128))
-            .executes(ctx->start(ctx.getSource().getPlayerOrException(),IntegerArgumentType.getInteger(ctx,"down"),IntegerArgumentType.getInteger(ctx,"up")));
-        preview.then(Commands.argument("down",IntegerArgumentType.integer(19,127)).then(up));
-        var home=Commands.literal("home").requires(s->s.hasPermission(2)).then(preview);
+        var home=Commands.literal("home").requires(s->s.hasPermission(2));
+        for(boolean move:new boolean[]{false,true}){
+            var literal=Commands.literal(move?"move":"preview").executes(ctx->start(ctx.getSource().getPlayerOrException(),24,24,move));
+            var up=Commands.argument("up",IntegerArgumentType.integer(12,128))
+                .executes(ctx->start(ctx.getSource().getPlayerOrException(),IntegerArgumentType.getInteger(ctx,"down"),IntegerArgumentType.getInteger(ctx,"up"),move));
+            home.then(literal.then(Commands.argument("down",IntegerArgumentType.integer(19,127)).then(up)));
+        }
+        home.then(Commands.literal("revert").executes(ctx->HomeRelocation.startRevert(ctx.getSource().getPlayerOrException())));
         e.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("rtp").then(home)));
     }
-    private static int start(ServerPlayer p,int down,int up) {
+    private static int start(ServerPlayer p,int down,int up,boolean move) {
         var level=p.serverLevel();
         var kind=HubContent.Home.of(level.dimension());
         var home=kind==null?null:HubContent.homeOf(p,kind);
@@ -48,7 +51,8 @@ final class HomeClone {
         var max=origin.offset(radius-1,up,radius-1);
         if(min.getY()<level.getMinBuildHeight() || max.getY()>=level.getMaxBuildHeight()
             || 4L*radius*radius*(down+up+1)>1048576L) {Copperline.say(p,"Clone volume exceeds limits.");return 0;}
-        if(kind==HubContent.Home.WILDS)return NearbyWildsHomes.requestClone(p,origin,min,max)?1:0;
+        if(kind==HubContent.Home.WILDS)return NearbyWildsHomes.requestClone(p,origin,min,max,move)?1:0;
+        if(move){Copperline.say(p,"Moving a whole base is available for Wilds homes.");return 0;}
         job=new Job(p,origin,min,max);
         Copperline.say(p,"Preparing a test clone. Original home and claims will remain unchanged.");
         return 1;
