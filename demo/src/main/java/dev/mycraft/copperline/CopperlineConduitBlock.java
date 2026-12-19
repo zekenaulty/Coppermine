@@ -2,6 +2,8 @@ package dev.mycraft.copperline;
 
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
+import com.simibubi.create.content.kinetics.base.IRotate;
+import net.minecraft.world.level.LevelReader;
 import java.util.Map;
 import java.util.List;
 import net.minecraft.world.InteractionHand;
@@ -43,7 +45,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
  * Use an Omni Tool on a face to open its ports. Shift-use the hub to switch network casing; a shifted
  * arm or a plain Create Wrench still opens or closes its face.
  */
-public final class CopperlineConduitBlock extends BaseEntityBlock implements ConduitConnectable, IWrenchable {
+public final class CopperlineConduitBlock extends BaseEntityBlock implements ConduitConnectable, IRotate {
     /**
      * What a face shows: nothing, a smooth conduit-to-conduit span, an external machine/energy/heat coupling node,
      * or an active brass port (a cog extracts, a flange inserts).
@@ -160,7 +162,20 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
 
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, SolarThermalContent.CONDUIT_ENTITY.get(), CopperlineConduitEntity::serverTick);
+        return createTickerHelper(type, SolarThermalContent.CONDUIT_ENTITY.get(), (world, pos, block, entity) -> entity.tick());
+    }
+
+    @Override public boolean hasShaftTowards(LevelReader level, BlockPos pos, BlockState state, Direction face) {
+        return level.hasChunkAt(pos) && level.getBlockEntity(pos) instanceof CopperlineConduitEntity c && c.shaftOpen(face);
+    }
+
+    /** Create's state-only preview has no access to face configuration. The actual shaft test above
+     * and the renderer always use the block entity, including at a crossing with several arm pairs. */
+    @Override public Direction.Axis getRotationAxis(BlockState state) {
+        for (Direction d : Direction.values())
+            if (connected(state, d) && connected(state, d.getOpposite())) return d.getAxis();
+        for (Direction d : Direction.values()) if (connected(state, d)) return d.getAxis();
+        return Direction.Axis.Y;
     }
 
     @Override
@@ -204,6 +219,9 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
                 }
                 if (extract) link = Link.EXTRACT;
                 else if (insert) link = Link.INSERT;
+                else if (!conduit && self != null && self.shaftOpen(dir) && level instanceof LevelReader world
+                        && otherState.getBlock() instanceof IRotate shaft
+                        && shaft.hasShaftTowards(world, otherPos, otherState, dir.getOpposite())) link = Link.ENDPOINT;
                 // Precision outlets push into this face directly, without exposing an item capability.
                 else if (otherState.getBlock() instanceof PrecisionExtractorBlock
                         && otherState.getValue(PrecisionExtractorBlock.FACING) == dir.getOpposite()) link = Link.ENDPOINT;

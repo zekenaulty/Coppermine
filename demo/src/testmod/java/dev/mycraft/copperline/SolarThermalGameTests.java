@@ -73,9 +73,9 @@ public class SolarThermalGameTests {
 
         // 2. Copperline Conduit (8x)
         var conduitGrid = CraftingInput.of(3, 3, List.of(
-                new ItemStack(alloy), new ItemStack(copperSheet), new ItemStack(alloy),
-                new ItemStack(copperSheet), new ItemStack(Items.COPPER_INGOT), new ItemStack(copperSheet),
-                new ItemStack(alloy), new ItemStack(copperSheet), new ItemStack(alloy)
+                new ItemStack(copperSheet), new ItemStack(alloy), new ItemStack(copperSheet),
+                new ItemStack(Items.REDSTONE), AllBlocks.SHAFT.asStack(), AllBlocks.FLUID_PIPE.asStack(),
+                new ItemStack(copperSheet), new ItemStack(alloy), new ItemStack(copperSheet)
         ));
         var conduitMatches = level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, conduitGrid, level);
         h.assertTrue(conduitMatches.size() == 1 && conduitMatches.getFirst().id().equals(Copperline.id("copperline_conduit")),

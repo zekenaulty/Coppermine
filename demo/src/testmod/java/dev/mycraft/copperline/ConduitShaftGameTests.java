@@ -1,0 +1,125 @@
+package dev.mycraft.copperline;
+
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.api.stress.BlockStressValues;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.content.kinetics.crusher.CrushingWheelControllerBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder("mycraft")
+@PrefixGameTestTemplate(false)
+public final class ConduitShaftGameTests {
+    private static CopperlineConduitEntity segment(ServerLevel level, BlockPos pos) {
+        level.setBlockAndUpdate(pos, SolarThermalContent.CONDUIT.get().defaultBlockState());
+        return (CopperlineConduitEntity)level.getBlockEntity(pos);
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 120)
+    public static void coupledConduitIsolatesTheOtherArmsAndSurvivesCoverChanges(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = h.absolutePos(new BlockPos(3, 3, 3));
+        var a = segment(level, pos);
+        var b = segment(level, pos.east());
+        var shaft = AllBlocks.SHAFT.getDefaultState();
+        level.setBlockAndUpdate(pos.east(2), shaft.setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+        level.setBlockAndUpdate(pos.north(), shaft.setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
+        var end = (KineticBlockEntity)level.getBlockEntity(pos.east(2));
+        var branch = (KineticBlockEntity)level.getBlockEntity(pos.north());
+        RollCrusherGameTests.motor(level, pos.west(), Direction.EAST, 32);
+        level.setBlockAndUpdate(pos.above(), Blocks.BARREL.defaultBlockState());
+        level.setBlockAndUpdate(pos.east().above(), Blocks.BARREL.defaultBlockState());
+        var from = (Container)level.getBlockEntity(pos.above());
+        var to = (Container)level.getBlockEntity(pos.east().above());
+        h.startSequence().thenIdle(5).thenExecute(() -> {
+            h.assertTrue(a.shaftAxis() == null && end.getSpeed() == 0, "unconfigured run engaged");
+            h.assertTrue(a.toggleShaft(Direction.WEST, true) && b.toggleShaft(Direction.EAST, true), "cannot fit X shafts");
+            h.assertTrue(!a.toggleShaft(Direction.NORTH, false), "side branch became a free gearbox");
+            b.setFacade(Blocks.STONE_BRICKS.defaultBlockState());
+            from.setItem(0, new ItemStack(Items.APPLE, 4));
+            a.port(ConduitDomain.ITEM, Direction.UP).extract = true;
+            b.port(ConduitDomain.ITEM, Direction.UP).insert = true;
+            a.portsChanged();
+            b.portsChanged();
+        }).thenWaitUntil(() -> {
+            h.assertTrue(to.countItem(Items.APPLE) == 4 && from.isEmpty(), "shaft stopped item transport");
+            h.assertTrue(end.getSpeed() == 32 && branch.getSpeed() == 0, "incorrect straight/side speed");
+        }).thenExecute(() -> {
+            var nbt = b.saveWithoutMetadata(level.registryAccess());
+            var copy = new CopperlineConduitEntity(b.getBlockPos(), b.getBlockState());
+            var turned = ConduitTurnProcessor.turn(nbt, Mirror.NONE, Rotation.CLOCKWISE_90);
+            copy.loadWithComponents(turned, level.registryAccess());
+            h.assertTrue(copy.shaftOpen(Direction.NORTH) && copy.shaftOpen(Direction.SOUTH)
+                    && !copy.hasSource() && copy.getSpeed() == 0 && copy.facade() != null, "incorrect rotated copy");
+            b.toggleShaft(Direction.WEST, false);
+        }).thenIdle(6).thenExecute(() -> {
+            h.assertTrue(end.getSpeed() == 0 && a.getSpeed() == 32 && !b.isSideClosed(Direction.WEST), "stale split network");
+            b.toggleShaft(Direction.WEST, false);
+        }).thenIdle(6).thenExecute(() -> {
+            h.assertTrue(end.getSpeed() == 32, "shaft failed to restart");
+            a.setSideClosed(Direction.EAST, true);
+        }).thenIdle(6).thenExecute(() -> {
+            h.assertTrue(end.getSpeed() == 0, "closed arm still transmits");
+            a.setSideClosed(Direction.EAST, false);
+        }).thenIdle(6).thenExecute(() -> {
+            h.assertTrue(end.getSpeed() == 32, "reopening lost the shaft");
+            level.removeBlock(pos, false);
+        }).thenIdle(6).thenExecute(() -> h.assertTrue(end.getSpeed() == 0, "broken run kept powering")).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 540)
+    public static void oneIndustrialMillDrivesOpposedConduitCrushersDownward(GameTestHelper h) {
+        var level = h.getLevel();
+        var mid = h.absolutePos(new BlockPos(3, 4, 2));
+        var left = mid.west();
+        var right = mid.east();
+        var wheel = AllBlocks.CRUSHING_WHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z);
+        level.setBlockAndUpdate(left, wheel);
+        level.setBlockAndUpdate(right, wheel);
+        var a = segment(level, left.south());
+        var b = segment(level, right.south());
+        for (var line : new CopperlineConduitEntity[]{a, b, segment(level, left.south(2))})
+            h.assertTrue(line.toggleShaft(Direction.NORTH, true), "could not configure shaft");
+        // The central cog reverses both branches. Only the powered native gearshift reverses the east line again.
+        var shift = right.south(2);
+        level.setBlockAndUpdate(shift.below(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+        level.setBlockAndUpdate(shift, AllBlocks.GEARSHIFT.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z)
+                .setValue(BlockStateProperties.POWERED, true));
+        for (var p : new BlockPos[]{left, mid, right})
+            level.setBlockAndUpdate(p.south(3), AllBlocks.COGWHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
+        var power = mid.south(4);
+        level.setBlockAndUpdate(power, WaterMillContent.INDUSTRIAL_HEAVY.get().defaultBlockState());
+        var mill = (CompactWaterMillEntity)level.getBlockEntity(power);
+        mill.setSelectedRpm(64);
+        level.setBlockAndUpdate(mid.below(2), Blocks.BARREL.defaultBlockState());
+        level.setBlockAndUpdate(mid.below(), Blocks.HOPPER.defaultBlockState());
+        level.setBlockAndUpdate(mid.above(), Blocks.HOPPER.defaultBlockState());
+        var feed = (Container)level.getBlockEntity(mid.above());
+        var output = (Container)level.getBlockEntity(mid.below(2));
+        var grit = BuiltInRegistries.ITEM.get(Copperline.id("redstone_grit"));
+        h.startSequence().thenWaitUntil(() -> {
+            var state = level.getBlockState(mid);
+            h.assertTrue(AllBlocks.CRUSHING_WHEEL_CONTROLLER.has(state) && state.getValue(CrushingWheelControllerBlock.VALID)
+                    && state.getValue(CrushingWheelControllerBlock.FACING) == Direction.DOWN, "crusher not pulling down");
+            h.assertTrue(a.getSpeed() == -64 && b.getSpeed() == 64 && a.network.equals(b.network), "wrong signed RPM or split network");
+            h.assertTrue(mill.networkBudget() == mill.availableBudget()
+                    && mill.networkDemand() == 2 * 64 * BlockStressValues.getImpact(AllBlocks.CRUSHING_WHEEL.get()),
+                    "expected exactly one mill and two crusher loads");
+        }).thenExecute(() -> feed.setItem(0, new ItemStack(Items.COBBLED_DEEPSLATE)))
+          .thenWaitUntil(() -> h.assertTrue(feed.isEmpty() && output.countItem(grit) >= 1 && output.countItem(Items.GRAVEL) == 1,
+                  "real crushing output did not reach the lower barrel")).thenSucceed();
+    }
+}
