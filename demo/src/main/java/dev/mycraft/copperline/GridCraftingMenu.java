@@ -58,7 +58,8 @@ public final class GridCraftingMenu extends AbstractContainerMenu implements Sta
     }
     @Override public StationNavigationState navigation(){return navigation;}
     @Override public StationPlayerInventory playerInventory(){return playerInventory;}
-    @Override public void broadcastChanges(){playerInventory.refresh();super.broadcastChanges();}
+    @Override public void broadcastChanges(){playerInventory.refresh();super.broadcastChanges();playerInventory.sendCounts(false);}
+    @Override public void sendAllDataToRemote(){super.sendAllDataToRemote();playerInventory.sendCounts(true);}
     public int size(){return data.get(0);}
     public int crafters(){return data.get(1);}
     public int progress(){return data.get(2);}

@@ -37,16 +37,18 @@ final class HomeClone {
         var level=p.serverLevel();
         var kind=HubContent.Home.of(level.dimension());
         var home=kind==null?null:HubContent.homeOf(p,kind);
-        if(job!=null || home==null || !p.blockPosition().closerThan(home.pos(),32) || !(level.getChunkSource().getGenerator() instanceof FlatLevelSource)
+        if(job!=null || home==null || !p.blockPosition().closerThan(home.pos(),32) || (kind!=HubContent.Home.WILDS && !(level.getChunkSource().getGenerator() instanceof FlatLevelSource))
             || !FTBChunksAPI.api().isManagerLoaded()) {
             Copperline.say(p,"Clone preview requires an existing flat-world home, claim manager and idle clone worker.");return 0;
         }
         var origin=home.pos();
         // Prototype only: centered on registered arrival, not a persisted territory.
-        var min=origin.offset(-32,-down,-32);
-        var max=origin.offset(31,up,31);
+        int radius=kind==HubContent.Home.SKY || kind==HubContent.Home.OCEAN?64:kind==HubContent.Home.STONE?24:24;
+        var min=origin.offset(-radius,-down,-radius);
+        var max=origin.offset(radius-1,up,radius-1);
         if(min.getY()<level.getMinBuildHeight() || max.getY()>=level.getMaxBuildHeight()
-            || 4096L*(down+up+1)>1048576L) {Copperline.say(p,"Clone volume exceeds limits.");return 0;}
+            || 4L*radius*radius*(down+up+1)>1048576L) {Copperline.say(p,"Clone volume exceeds limits.");return 0;}
+        if(kind==HubContent.Home.WILDS)return NearbyWildsHomes.requestClone(p,origin,min,max)?1:0;
         job=new Job(p,origin,min,max);
         Copperline.say(p,"Preparing a test clone. Original home and claims will remain unchanged.");
         return 1;
@@ -77,7 +79,7 @@ final class HomeClone {
             if(target==null){
                 attempts++;
                 double angle=level.random.nextDouble()*Math.PI*2;
-                double radius=Math.sqrt(256.0*256+level.random.nextDouble()*(2048.0*2048-256.0*256));
+                double radius=Math.sqrt(3000.0*3000+level.random.nextDouble()*(10000.0*10000-3000.0*3000));
                 var sample=origin.offset((int)Math.round(Math.cos(angle)*radius),0,(int)Math.round(Math.sin(angle)*radius));
                 var site=ExplorationSites.nearest(level,sample,ExplorationSites.Type.VILLAGE);
                 // Search near the predicted village, not over its existing structures.
@@ -86,7 +88,7 @@ final class HomeClone {
                 target=origin.offset((delta.getX()>>4)<<4,0,(delta.getZ()>>4)<<4);
                 var shift=target.subtract(origin);
                 var a=min.offset(shift);var b=max.offset(shift);
-                if(Math.max(Math.abs(shift.getX()),Math.abs(shift.getZ()))<128
+                if(!inRange(origin,target)
                     || !level.getWorldBorder().isWithinBounds(a) || !level.getWorldBorder().isWithinBounds(b)){target=null;return false;}
                 addChunks(a,b);
                 for(var pos:tickets)if(FTBChunksAPI.api().getManager().getChunk(new ChunkDimPos(level,pos.getMiddleBlockPosition(origin.getY())))!=null){release();return false;}
@@ -97,7 +99,7 @@ final class HomeClone {
             if(requested<tickets.size())return false;
             for(var pos:tickets)if(level.getChunkSource().getChunkNow(pos.x,pos.z)==null || !level.areEntitiesLoaded(pos.toLong()))return false;
             var shift=target.subtract(origin);var a=min.offset(shift);var b=max.offset(shift);
-            if(!pristine(a,b)){release();return false;}
+            if(!isolated(level,target,player) || !pristine(a,b)){release();return false;}
             cloneBlocks(level,min,max,origin,target);
             if(!HubContent.safeHome(level,target)){Copperline.say(player,"Clone pasted but arrival is obstructed. Original home unchanged.");return true;}
             player.teleportTo(level,target.getX()+.5,target.getY(),target.getZ()+.5,player.getYRot(),player.getXRot());
@@ -123,6 +125,14 @@ final class HomeClone {
             for(var pos:BlockPos.betweenClosed(a,b))if(!level.getBlockState(pos).equals(baseline[pos.getY()-level.getMinBuildHeight()]))return false;
             return true;
         }
+    }
+    static boolean inRange(BlockPos origin,BlockPos target){
+        long dx=(long)target.getX()-origin.getX(),dz=(long)target.getZ()-origin.getZ();
+        return dx*dx+dz*dz>=3000L*3000 && dx*dx+dz*dz<=10000L*10000;
+    }
+    static boolean isolated(ServerLevel level,BlockPos target,ServerPlayer requester){
+        for(var p:level.players())if(p!=requester && p.blockPosition().closerThan(target,512))return false;
+        return HubContent.Registry.of(level.getServer()).homeClearance(HubContent.Home.of(level.dimension()),target,512);
     }
     static void cloneBlocks(ServerLevel level,BlockPos min,BlockPos max,BlockPos origin,BlockPos target){
         var selection=new SelectionState();selection.getCuboid().setPos1(min);selection.getCuboid().setPos2(max);

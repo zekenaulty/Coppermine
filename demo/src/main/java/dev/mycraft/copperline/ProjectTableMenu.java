@@ -27,7 +27,7 @@ import dev.mycraft.copperline.ProjectTableEntity.PortMode;
 public final class ProjectTableMenu extends AbstractContainerMenu implements StorageTransferMenu, StationPlayerMenu, StationNavigationMenu {
     private static final int DRAWER = 10, PLAYER = 37, END_PLAYER = 73;
     private static final int EXTRA_DRAWER = 82, PAGE = ProjectTableEntity.PAGE;
-    private static final int MAX_DRAWER = PAGE * ProjectTableEntity.maxPages();
+    static final int MAX_DRAWER = PAGE * ProjectTableEntity.maxPages();
     /** Stable read-only network mirror address, independent of later appended controls. */
     public static final int BUFFER_MIRROR=EXTRA_DRAWER+MAX_DRAWER-PAGE;
     public static final int STORE_PLAYER_SLOT=128;
@@ -69,7 +69,17 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     private final DataSlot facing;
     private final DataSlot[] ports=new DataSlot[FACES.length];
     private final DataSlot products;
-    private final Wide[] drawerCounts=new Wide[MAX_DRAWER];
+    /**
+     * Exact drawer counts (#250). On the client, the latest known or predicted count of each cell; on the server,
+     * the count last sent. They used to be two data slots per possible cell, about ten thousand, and vanilla resends
+     * every data slot as its own packet whenever a click arrives after an unseen change. Now one payload carries the
+     * installed cells that changed.
+     */
+    private final int[] counts=new int[MAX_DRAWER];
+    private int sentCells;
+    private boolean countsHeld;
+    /** Where count updates go; tests read them here, a player's connection otherwise. */
+    java.util.function.Consumer<DrawerCountsPayload> countSink;
     private int[] filteredCells;
     /** Client only: the filter panel (#243) lies over the drawer rows, so its slots neither draw nor take clicks. */
     private boolean drawerCovered;
@@ -165,7 +175,6 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         addDataSlot(capacity); addDataSlot(selectedPage);addDataSlot(sidePanel);
         facing=readout(()->table.front().get2DDataValue());
         for(var face:FACES)ports[face.ordinal()]=readout(()->table.sideMode(face).ordinal());
-        for(int i=0;i<MAX_DRAWER;i++){final int slot=ProjectTableEntity.GRID+i; drawerCounts[i]=new Wide(()->!table.isRemoved()&&slot<table.getContainerSize()?table.drawerCount(slot):0);}
         stacks=new Wide(()->(int)Math.min(Integer.MAX_VALUE,table.stacksPerSlot()));
         addDataSlot(portable);
         addDataSlot(plant);
@@ -291,7 +300,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     /** Exact count for an installed zero-based ordinal; representatives, cursors and recipe slots remain physical stacks. */
     public int drawerTotal(int ordinal){
         if(ordinal<0||ordinal>=drawerSlots())return 0;
-        return table!=null?(!table.isRemoved()?table.drawerCount(ProjectTableEntity.GRID+ordinal):0):Math.max(0,drawerCounts[ordinal].get());
+        return table!=null?(!table.isRemoved()?table.drawerCount(ProjectTableEntity.GRID+ordinal):0):Math.max(0,counts[ordinal]);
     }
     public static int storedCount(Slot s){return s instanceof DrawerSlot d?d.total():0;}
     /** Stacks one drawer slot holds: the base plus every fed Storage Matrix. */
@@ -306,7 +315,7 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
         return -1;
     }
     private void predict(int ord,ItemStack key,int n){
-        drawerCounts[ord].set(n);physical.setItem(ProjectTableEntity.GRID+ord,n==0?ItemStack.EMPTY:key.copyWithCount(Math.min(n,key.getMaxStackSize())));
+        counts[ord]=n;physical.setItem(ProjectTableEntity.GRID+ord,n==0?ItemStack.EMPTY:key.copyWithCount(Math.min(n,key.getMaxStackSize())));
     }
     private ItemStack deposit(int ordinal,ItemStack stack){
         if(stack.isEmpty()||ordinal<0||ordinal>=drawerSlots())return stack;
@@ -423,7 +432,34 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     /** Server-only navigation provenance; the client never supplies an address to reopen. */
     ProjectTableEntity inventoryReturnTarget(){return table;}
     @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
-    @Override public void broadcastChanges() { if (!crafting) { refresh(); transferDock.refresh(); playerInventory.refresh(); playerInventory.syncSlots(super::broadcastChanges); } }
+    @Override public void broadcastChanges() { if (!crafting) { refresh(); transferDock.refresh(); playerInventory.refresh(); playerInventory.syncSlots(super::broadcastChanges); syncCounts(false); playerInventory.sendCounts(false); } }
+    @Override public void sendAllDataToRemote() { super.sendAllDataToRemote(); syncCounts(true); playerInventory.sendCounts(true); }
+    // While vanilla applies a click it holds every update until the click's result is known; counts wait with it.
+    @Override public void suppressRemoteUpdates() { super.suppressRemoteUpdates(); countsHeld = true; }
+    @Override public void resumeRemoteUpdates() { super.resumeRemoteUpdates(); countsHeld = false; }
+    /** Sends the installed cells whose count changed since the last send, or all of them. */
+    private void syncCounts(boolean all) {
+        if (table == null || countsHeld || !(owner instanceof ServerPlayer sp)) return;
+        int cells = table.isRemoved() ? 0 : Math.min(drawerSlots(), table.getContainerSize() - ProjectTableEntity.GRID);
+        var ordinals = new it.unimi.dsi.fastutil.ints.IntArrayList();
+        var values = new it.unimi.dsi.fastutil.ints.IntArrayList();
+        for (int i = 0; i < Math.max(cells, sentCells); i++) {
+            int n = i < cells ? table.drawerCount(ProjectTableEntity.GRID + i) : 0;
+            if (!all && n == counts[i]) continue;
+            counts[i] = n; ordinals.add(i); values.add(n);
+        }
+        sentCells = cells;
+        if (ordinals.isEmpty()) return;
+        var update = new DrawerCountsPayload(containerId, false, ordinals.toIntArray(), values.toIntArray());
+        if (countSink != null) countSink.accept(update);
+        else if (sp.connection != null && sp.connection.getConnection().channel() != null)
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(sp, update);
+    }
+    /** The client side of {@link #syncCounts}. */
+    void readCounts(int[] ordinals, int[] values) {
+        for (int i = 0; i < Math.min(ordinals.length, values.length); i++)
+            if (ordinals[i] >= 0 && ordinals[i] < MAX_DRAWER) counts[ordinals[i]] = values[i];
+    }
     @Override public boolean stillValid(Player p) {
         if (p != owner) return false;
         if (table == null) return p.level().isClientSide;

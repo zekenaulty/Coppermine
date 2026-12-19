@@ -33,7 +33,7 @@ Install a Workshop Coordinator in a Project Table or Advanced Refinery coupled t
 
 The worker reserves only the remaining required quantity, walks to the designated barrel and credits only the amount the barrel accepted. An unavailable or canceled order returns undelivered cargo to the dock. Ordinary golem orders resume afterward. Talk to the Cartographer again to settle the commission. For crossings between dimensions, build a Transit Node freight service first and dispatch the worker from the receiving dimension.
 
-A village has a shared level and separate Industry, Agriculture, Logistics and Civic skills. Residents train in their current profession independently of their merchant level. You can see all three requirements for a locked job on its specialist's noticeboard. The early open jobs help settlements qualify for the larger production lines. More than one player can contribute to the settlement. Each commissioned footprint has one claim.
+A village has a shared level and separate Industry, Agriculture, Logistics and Civic skills. Residents train in their current profession independently of their merchant level. A [Village Noticeboard](village-works.md#the-village-noticeboard) shows every contract in the village, including locked ones with all three requirements and the specialist who would issue each. The early open jobs help settlements qualify for the larger production lines. More than one player can contribute to the settlement. Each commissioned footprint has one claim.
 
 ## Using the schematic dictionary
 

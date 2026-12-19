@@ -154,7 +154,8 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
     @Override public StationNavigationState navigation(){return navigation;}
     @Override public TransferDock transferDock(){return transferDock;}
     @Override public StationPlayerInventory playerInventory(){return playerInventory;}
-    @Override public void broadcastChanges(){transferDock.refresh();playerInventory.refresh();super.broadcastChanges();
+    @Override public void sendAllDataToRemote(){super.sendAllDataToRemote();playerInventory.sendCounts(true);}
+    @Override public void broadcastChanges(){transferDock.refresh();playerInventory.refresh();super.broadcastChanges();playerInventory.sendCounts(false);
         if(plant!=null&&owner instanceof ServerPlayer sp&&sp.containerMenu==this)
             overflow.update(sp,containerId,plant.overflowView());
     }

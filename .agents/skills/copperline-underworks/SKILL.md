@@ -24,7 +24,7 @@ description: Builds or changes Underworks dungeon content. Covers the dungeon di
 
 1. **Edit in the Proving Ground.** Use `/copperline qa dungeons` to reach the wing, then edit with the Schematic Table and ledger beside the court. Follow [Review an Underworks court](../../../docs/proving-ground.md#review-an-underworks-court).
 2. **Port the edit to its generator.** Each export's `owner` names it: `dungeon_arenas.py` or `dungeon_puzzle.py`. Port both the block edits and any moved encounter anchors in `demo/content/dungeons/`. Rotating the structure rotates every anchor with it.
-3. **Regenerate.** Run `python scripts/expedition_templates.py`, then `python scripts/structure_loot.py`. This script also rewrites the village pools. Keep only the court files you meant to change, and restore the rest. See the drift warning in [copperline-villages](../copperline-villages/SKILL.md).
+3. **Regenerate.** Run `python scripts/expedition_templates.py`, then `python scripts/expedition_templates.py --check`. It rebuilds every expedition template and pool, but writes only the files whose content changed, so only your court should show in `git status`.
 
 ## Add a room through the studio
 

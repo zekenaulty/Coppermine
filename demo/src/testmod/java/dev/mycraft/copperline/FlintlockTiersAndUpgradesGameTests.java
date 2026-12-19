@@ -562,23 +562,31 @@ public final class FlintlockTiersAndUpgradesGameTests {
             "choices missing steel or solar: " + choices);
         PistolProgression.select(diamond, FlintlockRound.SOLAR);
 
-        long chargeBefore = PistolProgression.charge(diamond);
+        // The reload's player ticks all fall in one game tick, and on every twentieth one each of them trickles solar
+        // charge before the round is seated and paid for. A full focus can't take more, so fill it first and the reload
+        // leaves exactly the beam's cost to measure (#275).
+        long full = PistolProgression.CHARGE_CAPACITY;
+        PistolProgression.addCharge(diamond, full);
         reloadAndFire(h, player, diamond);
         var beam = h.getLevel().getEntitiesOfClass(FlintlockShot.class, player.getBoundingBox().inflate(20), s -> s.getOwner() == player).getFirst();
+        long afterBeam = PistolProgression.charge(diamond);
         h.assertTrue(beam.round() == FlintlockRound.SOLAR && beam.getGravity() == 0
-                && PistolProgression.charge(diamond) == chargeBefore - PistolProgression.BEAM_COST,
-            "solar beam did not fire as a zero-gravity beam or did not spend BEAM_COST");
+                && afterBeam == full - PistolProgression.BEAM_COST,
+            "solar beam did not fire as a zero-gravity beam or did not spend BEAM_COST: fired " + beam.round()
+                + " with gravity " + beam.getGravity() + ", charge " + full + " -> " + afterBeam);
         beam.discard();
 
         // Switching back to STEEL fires a physical cartridge without spending more heat.
         FlintlockPistol.cycleRound(player, -1);
         h.assertTrue(PistolProgression.selected(diamond) == FlintlockRound.STEEL,
             "cycling back from SOLAR did not pick STEEL");
+        PistolProgression.addCharge(diamond, full);
         reloadAndFire(h, player, diamond);
         var physical = h.getLevel().getEntitiesOfClass(FlintlockShot.class, player.getBoundingBox().inflate(20), s -> s.getOwner() == player).getFirst();
-        h.assertTrue(physical.round() == FlintlockRound.STEEL
-                && PistolProgression.charge(diamond) == chargeBefore - PistolProgression.BEAM_COST,
-            "steel shot failed after solar beam or drained solar charge");
+        long afterSteel = PistolProgression.charge(diamond);
+        h.assertTrue(physical.round() == FlintlockRound.STEEL && afterSteel == full,
+            "steel shot failed after solar beam or drained solar charge: fired " + physical.round()
+                + ", charge " + full + " -> " + afterSteel);
         physical.discard();
         h.succeed();
     }

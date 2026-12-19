@@ -84,6 +84,9 @@ public final class CompanionGolem extends MobileGolem {
 
     CompanionWorkshop workshop(){return workshop;}
     public ItemStack renderedTool(){return entityData.get(HELD_TOOL);}
+    /** A full hammer blow (#288): raised, struck at {@link #IMPACT_TICKS}, and recovered. Combat strikes use it too. */
+    public static final int SWING_TICKS = 10, IMPACT_TICKS = 6;
+    @Override public int getCurrentSwingDuration(){return SWING_TICKS;}
     void syncTool(ItemStack stack){entityData.set(HELD_TOOL,stack.copy());}
     boolean canUseWorkshop(Player player){
         return isAlive()&&player.isAlive()&&!player.isSpectator()&&player.level()==level()

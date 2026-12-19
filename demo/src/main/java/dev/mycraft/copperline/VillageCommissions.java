@@ -42,9 +42,9 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /** Commissions use ordinary villagers and their meeting-place POI in any dimension. */
 final class VillageCommissions {
-    private static final int REACH = 40;
+    static final int REACH = 40;
     private static final String RESIDENT = "CopperlineSettlement";
-    private static final String PROJECT = "ActiveProject";
+    static final String PROJECT = "ActiveProject";
 
     private VillageCommissions() {}
 
@@ -222,6 +222,18 @@ final class VillageCommissions {
         return id;
     }
 
+    /**
+     * The settlement a place belongs to, as a resident standing there would find it: the survey village whose land it
+     * is on, or else the village of the nearest meeting bell within reach. Empty without either.
+     */
+    static String settlementAt(ServerLevel level, BlockPos pos) {
+        var registry = Villages.in(level);
+        var island = registry.islandAt(level, pos);
+        if (!island.isEmpty()) return island;
+        var square = bell(level, pos);
+        return square == null ? "" : registry.register(level, square);
+    }
+
     private static void interact(PlayerInteractEvent.EntityInteract event) {
         if (event.getHand() != InteractionHand.MAIN_HAND || !(event.getEntity() instanceof ServerPlayer player)
                 || !(event.getTarget() instanceof Villager villager) || villager.isBaby() || !eligible(player)) return;
@@ -354,6 +366,7 @@ final class VillageCommissions {
                 + " · " + plan.reward.get().getHoverName().getString() + "]", plan.name().toLowerCase(Locale.ROOT));
         }
         Copperline.say(player, "Before selecting a commission, stand at the near left corner of a plot and face into it.");
+        Copperline.say(player, "A village noticeboard lists every job here, with what each needs and pays.");
         if (town.getBoolean("Terraces")) action(player, "[Find the founding plots]", "");
         VillageIndustry.offerBoard(player, villager, id);
     }
@@ -363,7 +376,7 @@ final class VillageCommissions {
             .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/copperline village" + (action.isEmpty() ? "" : " " + action)))));
     }
 
-    private static boolean paid(CompoundTag data, String village, VillageBlueprint plan) {
+    static boolean paid(CompoundTag data, String village, VillageBlueprint plan) {
         return data.getCompound("Paid").getCompound(village).getBoolean(plan.name());
     }
 
@@ -381,7 +394,7 @@ final class VillageCommissions {
         return !id.isEmpty() && id.equals(registry.islandAt(level, villager.blockPosition())) ? villager : null;
     }
 
-    private static int accept(ServerPlayer player, VillageBlueprint plan) {
+    static int accept(ServerPlayer player, VillageBlueprint plan) {
         var data = ledger(player);
         var villager = contact(player, data, REACH);
         if (!mayBuild(player) || villager == null || data.contains(PROJECT) || VillageIndustry.active(player)) {
@@ -603,6 +616,7 @@ final class VillageCommissions {
         }));
         village.then(Commands.literal("recruit").executes(ctx -> recruit(ctx.getSource().getPlayerOrException())));
         village.then(VillageIndustry.commands());
+        village.then(VillageBoard.commands());
         event.getDispatcher().register(Commands.literal("copperline").then(village));
     }
 }

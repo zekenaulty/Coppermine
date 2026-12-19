@@ -391,6 +391,34 @@ A golem's craft rolls the bench dividend your own craft at a Project Table rolls
 
 A golem earns no Minecraft XP from dividends. Its Building practice comes from all its Building disciplines, including mixing and pressing, so its rank can rise faster than yours would from the same crafts. The server setting `golems.craftDividends`, in the world's `serverconfig/mycraft-server.toml`, turns golem dividends off. These deviations are open for review on #259.
 
+### Player rewards golems don't earn
+
+A golem earns a material reward only for work it actually does that would earn you the same reward (#259). Here is
+every player reward, and whether golems earn it:
+
+| Player reward | Golems | Why |
+| --- | --- | --- |
+| Mineral pockets from pickaxe strokes | Companion Cobbleforge strokes | See [mineral pockets](companion.md#mineral-pockets) |
+| Ore samples from mining ore | None | No golem mines ore; the Cobbleforge makes stone |
+| Mineral discoveries (specimens) | None | They need Deep Work, an underwater-mining node a golem never buys |
+| Hand-sifting: its materials, stream flecks, pockets and Streamcraft Mastery | None | No golem hand-sifts. Refinery and quarry sifting is machine work, which pays only its recipe, to you as well |
+| Crop, forage and timber finds from garden pots | Gardener Golem pot harvests with an Omni-Tool, tree pots included | See [harvest finds](garden.md#gardener-golem) |
+| Flax seeds as a harvest discovery | None | They need their owner's garden introduction |
+| Timber finds from felling trees in the world | None | No golem fells trees. The Artisan's woodcutting strips logs, which earns you no find either |
+| Shearing and fishing finds | None | No golem shears or fishes |
+| Crafting dividends | Golem crafts | See [golem bench dividends](#golem-bench-dividends) |
+| Placement dividends (Builder's Eye) | None | Golems don't place blocks |
+| Workshop upgrade dividends (fitting a Project Table, Cobble Crucible, Integrated Kiln or refinery module) | None | Golems don't fit upgrades |
+| Hand-crank practice and its dividends | None | Golems don't turn hand cranks |
+| Milestone dividends | None | Golems earn no advancements |
+| Village commissions and job rewards | None | A village pays the player who did the job |
+| Minecraft XP from pockets, finds and dividends | None | A golem's practice is its own skill XP; it never earns Minecraft XP |
+
+Work that pays you nothing pays a golem nothing too: Toolmaking repairs and upgrades, mixing, pressing, cutting,
+smelting, assembly, a companion's guarding, scouting and item pickup, and a Gardener's planting, watering, bone meal and compost.
+That work still earns the golem practice, and all of it except item pickup funds one of its trees. Combat and Exploration have no material rewards, for you or a
+golem.
+
 ## Design research
 
 These are design influences, not a claim that Copperline duplicates another game's balance:

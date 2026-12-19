@@ -24,7 +24,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("mycraft")
 @PrefixGameTestTemplate(false)
 public class VillageIndustryGameTests {
-    private static void place(GameTestHelper helper, VillageSchematics.Plan plan, BlockPos origin, Rotation rotation) {
+    static void place(GameTestHelper helper, VillageSchematics.Plan plan, BlockPos origin, Rotation rotation) {
         var level = helper.getLevel();
         var template = level.getStructureManager().get(plan.template()).orElseThrow();
         helper.assertTrue(template.getSize().equals(plan.size()), "schematic and dictionary disagree on size");
