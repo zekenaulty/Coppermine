@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copperline · Station views</title>
+<style>
+* { box-sizing:border-box }
+:root { color-scheme:dark; --ink:#102d31; --panel:#1c4244; --cream:#fff1ce; --mint:#8fe5bc; --gold:#ffba6b; --rust:#bf6243; }
+body { margin:0; padding:clamp(4px,2.5vw,36px); color:var(--cream); background:#0a1b20; font:15px/1.45 system-ui,sans-serif }
+main { max-width:1136px; margin:auto; border:2px solid #bc7754; background:var(--ink); box-shadow:0 5px 0 #573b33 }
+header,nav,.toolbar,.bar,.actions,.group {display:flex; align-items:center; flex-wrap:wrap; gap:6px}
+header {padding:19px; justify-content:space-between; background:linear-gradient(110deg,#153336 30%,#325356); border-bottom:1px solid #64817a}
+h1,h2,p {margin:0}
+h1,h2 {font:bold 24px/1.3 Georgia,serif}
+h1 {display:flex;align-items:center;gap:10px}
+h1::before {content:"";width:21px;height:21px;border:4px double #ffc988; box-shadow:inset 0 0 0 4px #9f533a; transform:rotate(45deg); margin-right:6px}
+small, dt, .stat {font: bold 12px/1.5 ui-monospace,monospace; text-transform:uppercase;letter-spacing:.08em;color:var(--mint)}
+nav {padding:10px 14px 0; gap:4px}
+button,select {font:inherit;font-weight:600; cursor:pointer;color:inherit;border:1px solid #64817a;background:#234c4e;padding:7px 11px;min-height:36px;border-radius:3px}
+button:hover,select:hover {border-color:var(--gold)}
+button:focus-visible,select:focus-visible,#viewport:focus-visible {outline:3px solid white;outline-offset:2px}
+button[aria-pressed=true] {background:#307260; border-color:var(--mint);box-shadow:inset 0 -3px var(--gold)}
+button:disabled {opacity:.55;cursor:default}
+nav button {flex:auto}
+.toolbar {justify-content:space-between;padding:10px 14px}
+.toolbar button {min-width:37px}
+.work {display:grid;grid-template-columns:minmax(0,1fr) 292px; background:#0c222a; border-block:1px solid #658382}
+.scene {min-width:0;display:flex;flex-direction:column}
+.bar {padding:10px 14px;justify-content:space-between}
+#drawing {display:block;width:100%;height:clamp(300px,35vw,424px);background:radial-gradient(#315157 1px,transparent 1.4px) 0 0/18px 18px; touch-action:none;user-select:none}
+#viewport:focus {outline-offset:-4px}
+svg text {font-family:system-ui,sans-serif;fill:var(--cream);font-size:15px;pointer-events:none}
+svg .main {font-size:17px;font-weight:bold}
+svg .minor {font-size:14px;fill:var(--mint)}
+[data-node] {cursor:pointer}
+[data-node]:hover .outline {stroke:white}
+.marker {fill:none;stroke:var(--gold);stroke-width:3}
+.basic {fill:#183d42;stroke:#718c83;stroke-width:1.5}
+#strip {display:flex;gap:5px;justify-content:center;flex-wrap:wrap;padding:10px}
+#strip button {font-size:13px}
+aside {min-width:0;color:#193232;background:#f6e6bf;padding:18px;box-shadow:inset 0 0 0 4px #d7bc91}
+aside small,dt {color:#39665e}
+aside p {margin:14px 0}
+aside h2 {margin:4px 0 8px}
+aside button {color:var(--cream);width:100%}
+#faces {display:grid;grid-template-columns:repeat(3,1fr)}
+#faces button{padding:6px}
+aside button[aria-pressed=true] {border-color:#143737}
+dd {margin:2px 0 10px;border-bottom:1px solid #c2ae82;padding-bottom:8px}
+dl {margin:14px 0}
+.actions {gap:8px}
+footer {padding:13px 17px;color:#c0d6ca;font-size:13px}
+#source {color:var(--gold)}
+[hidden]{display:none!important}
+@media(max-width:820px) {
+  .work {grid-template-columns:1fr}
+  aside{padding:14px}
+  dl {display:grid;grid-template-columns:1fr 1.8fr;gap:6px}
+  dd {margin:0}
+  .actions button {width:auto; flex:1 0 120px}
+  #drawing {height:clamp(234px,55vw,385px)}
+}
+@media(max-width:560px){
+  body{font-size:13px}
+  header{padding:12px}
+  h1{font-size:19px}
+  h1::before{width:15px;height:15px}
+  nav{display:grid;grid-template-columns:1fr 1fr;padding:8px}
+  .toolbar,.bar{padding:6px 8px}
+  button,select{padding:5px 7px}
+  .toolbar button{min-width:32px}
+  #strip{padding:5px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>East foundry · Mill 02</h1><small id="source">Design study · Sample data</small></header>
+<nav aria-label="Station views"></nav>
+<div class="toolbar">
+<div class="group">
+<button id="back" aria-label="Back" title="Restore the previous view and selection">← Back</button>
+<select id="layer" aria-label="Transport layer">
+<option>Items</option><option>Fluids</option><option>FE</option><option>Heat</option><option>Signal</option><option>Rotation</option>
+</select>
+</div>
+<div class="group" id="tools">
+<button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button>
+<button id="left" aria-label="Rotate left">↶</button><button id="right" aria-label="Rotate right">↷</button>
+<button id="focus">Focus</button><button id="fit">Fit</button>
+</div>
+</div>
+<div class="work">
+<section class="scene">
+<div class="bar"><small id="heading"></small><span class="stat" id="counter"></span></div>
+<div id="viewport" tabindex="0" aria-label="Diagram. Use arrow keys to pan and F to focus. Choose a named item below.">
+<svg id="drawing" role="img" aria-labelledby="heading"></svg>
+</div>
+<div id="strip" role="group" aria-label="Select an element"></div>
+</section>
+<aside aria-live="polite">
+<small id="type"></small><h2 id="name"></h2>
+<div id="faces" class="group" role="group" aria-label="World face"></div>
+<p id="description"></p><dl id="fields"></dl>
+<div class="actions"></div>
+</aside>
+</div>
+<footer>Offline interaction study · No connection to Minecraft. Choose an element to inspect it. Drag to pan, scroll to zoom or use the buttons. F focuses and Home fits. On a narrow screen the inspector follows the diagram.</footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const svg = byId('drawing');
+const names = ['Network','Craft plan','Workflow','Controls'];
+const headings = ['Branch · East (+X)','Order 42 · Iron sheets','Installed logic · Read only','Panel · Named controls'];
+const samples = ['No recent item sample', 'No fluid data', 'No FE data', 'No heat data', 'East · Red · 15', 'No kinetic data'];
+const network = [
+  ['station','Refinery',0,0,'Station','Conduit attached to the east.','East'],
+  ['junction','Conduit',1,0,'Branch','This segment serves the press and the clutch.','East'],
+  ['press','Press',2,0,'Assigned machine','A confirmed assignment is needed before this link appears.','West'],
+  ['relay','Relay',1,1,'Conduit','A red output targets the clutch.','South'],
+  ['clutch','Clutch',1,2,'Destination','Red reaches this face. A high level does not prove the machine is moving.','North'],
+  ['boundary','Unknown',3,0,'Unloaded','No information beyond this edge.','West']
+];
+const cards = [
+  network,
+  [
+    ['iron','Iron ingot','5 available','Stock','Five ingots after reserves. No stock is spent by this diagram.'],
+    ['stamp','Press × 5','0 / 5 made','Operation','The sample dispatcher confirmed a press assignment for the five missing sheets.'],
+    ['stored','On hand','3 reserved','Stock','Order 42 has three sheets set aside already.'],
+    ['sheets','Iron sheet','3 / 8 secured','Output','Three sheets held in stock plus five still needed from the press.'],
+    ['buffer','Store output','Unassigned','Delivery','No destination was confirmed. Do not guess from nearby machines.']
+  ],
+  [
+    ['switch','Brake lever','Installed · On','Source','One physical lever in the refinery drives a station endpoint.'],
+    ['pin','East · Red','Driven 15','Signal','The strongest other source is zero. This face shares no link with West.'],
+    ['stop','Clutch input','High · 15','Destination','A verified binding exposes this target. A sample is never an acknowledgement.']
+  ],
+  [
+    ['brake','Brake','On','Lever · Preview','This sample control is read-only. In game the server validates each operation.'],
+    ['timer','Test clock','Every 40 ticks','Timer · Preview','Controls stay usable without opening a graph. This timer has a separate output.']
+  ]
+];
+const defaults=['press','stamp','pin','brake'];
+const links={
+  press:[['Show operation',1,'stamp']], stamp:[['Locate press',0,'press',0]],
+  buffer:[['No assigned machine']], boundary:[['Location unavailable']],
+  clutch:[['Trace signal',2,'pin']],relay:[['Trace signal',2,'pin']],
+  pin:[['Locate destination',0,'clutch',4],['Show control',3,'brake']],
+  stop:[['Locate clutch',0,'clutch',4]], switch:[['Show control',3,'brake']],
+  brake:[['Trace signal',2,'pin'],['Locate clutch',0,'clutch',4]],
+  timer:[['No verified route']]
+};
+let state={view:0,id:'press',x:0,y:0,zoom:1,turn:0,layer:0,face:'West'};
+const stack=[], saved=[];
+let centers={}, width=0,height=0,baseScale=1;
+const worlds=['North','East','South','West','Up','Down'];
+function button(parent,label,action,active){
+ const el=document.createElement('button');
+ el.textContent=label;el.disabled=!action;
+ if(active!==undefined)el.setAttribute('aria-pressed',active);
+ el.onclick=action;parent.append(el);
+}
+function visit(view,id,layer){
+ stack.push({...state}); if(stack.length>12)stack.shift();
+ saved[state.view]={...state};
+ state={view,id:defaults[view],x:0,y:0,zoom:1,turn:0,layer:0,...saved[view]};
+ if(id){state.id=id;state.face=network.find(n=>n[0]===id)?.[6];}
+ if(layer!==undefined)state.layer=layer;
+ refresh();
+ if(id)focusNode();
+}
+byId('back').onclick=()=>{if(stack.length){state=stack.pop();refresh();}};
+function choose(id,face){
+ state.id=id;state.face=face||network.find(n=>n[0]===id)?.[6];refresh();
+}
+function refresh(){
+ const {view,id,face,layer}=state;
+ const current=cards[view].find(n=>n[0]===id);
+ byId('heading').textContent=headings[view];
+ byId('counter').textContent=[samples[layer],'5 remaining','Sample tick 860','2 installed'][view];
+ byId('back').disabled=!stack.length;
+ byId('tools').hidden=view===3;
+ byId('layer').hidden=view!==0;
+ byId('layer').selectedIndex=layer;
+ byId('left').hidden=byId('right').hidden=view!==0;
+ const nav=document.querySelector('nav');
+ if(!nav.childElementCount)names.forEach((n,i)=>button(nav,n,()=>visit(i)));
+ [...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',view===i));
+ const strip=byId('strip');
+ if(strip.dataset.view!==String(view)){
+   strip.dataset.view=view;strip.replaceChildren();
+   for(const node of cards[view])button(strip,node[1],()=>{
+     choose(node[0]);
+     const [x,y]=centers[node[0]],scale=baseScale*state.zoom;
+     if(Math.abs(x*scale+state.x)>width/2-60||Math.abs(y*scale+state.y)>height/2-55)focusNode();
+   });
+ }
+ [...strip.children].forEach((b,i)=>b.setAttribute('aria-pressed',cards[view][i][0]===id));
+ byId('type').textContent=current.at(view===0?4:3);
+ byId('name').textContent=current[1];
+ byId('description').textContent=current.at(view===0?5:4);
+ const faces=byId('faces');faces.hidden=view!==0||id==='boundary';
+ if(!faces.childElementCount)for(const f of worlds)button(faces,f,()=>choose(state.id,f));
+ [...faces.children].forEach((b,i)=>b.setAttribute('aria-pressed',face===worlds[i]));
+ let detail=[];
+ if(!view){
+   const trace = id==='clutch'&&face==='North'&&layer===4;
+   const feed = id==='press'&&face==='West'&&layer===0;
+   detail=[['Location',id==='boundary'?'Outside snapshot':current[2]+' east · '+current[3]+' south'],
+    ['Selected face',id==='boundary'?'Unknown':face],
+    ['Evidence',trace?'Red · 15 received':feed?'To press · white · allow iron':'No face detail']];
+ }else if(view===1)detail=[['Order','42 · Make once'],['Status',current[2]]];
+ else detail=id==='timer'?[['Output','West · Blue'],['Status',current[2]]]:
+   [['Output','East (+X) · Red'],['Driven','15'],['Observed','0 from others']];
+ byId('fields').innerHTML=detail.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('');
+ const actions=document.querySelector('.actions');actions.replaceChildren();
+ for(const [label,v,d,l] of links[id]||[])button(actions,label,v===undefined?null:()=>visit(v,d,l));
+ draw();
+}
+function cube(node){
+ const [id,label]=node;
+ const [x,y]=centers[id];
+ const tiny=['junction','relay'].includes(id), missing=id==='boundary', chosen=id===state.id;
+ const r=tiny?36:53,h=missing?0:tiny?36:60;
+ const sides=['South','East','North','West'];
+ const left=sides[state.turn],right=sides[(1+state.turn)%4];
+ function poly(face,pts,fill){
+   const outline=chosen&&face===state.face;
+   return '<polygon data-face="'+face+'" points="'+pts+'" fill="'+fill+'" stroke="'+(outline?'#ffca74':'#123038')+'" stroke-width="'+(outline?4:2)+'"/>';
+ }
+ const top='0,-'+(r/2+h)+' '+r+',-'+h+' 0,'+(r/2-h)+' -'+r+',-'+h;
+ const l='-'+r+',-'+h+' 0,'+(r/2-h)+' 0,'+r/2+' -'+r+',0';
+ const rt=r+',-'+h+' 0,'+(r/2-h)+' 0,'+r/2+' '+r+',0';
+ let body=missing?'<polygon points="'+top+'" fill="#20373c" stroke="#aec3bd" stroke-dasharray="6 4"/>':
+   poly('Up',top,tiny?'#db8852':'#90b6a9')+poly(left,l,tiny?'#a65436':'#397065')+poly(right,rt,tiny?'#693b31':'#234b50');
+ return '<g data-node="'+id+'" transform="translate('+x+' '+y+')">'+
+   (chosen?'<path class="marker" d="M-58 2l58 31 58-31"/>':'')+body+
+   '<rect class="outline" x="-42" y="34" width="84" height="23" rx="3" fill="#112d30" stroke="'+(chosen?'#ffca74':'#64817a')+'"/>'+
+   '<text text-anchor="middle" y="51">'+label+'</text></g>';
+}
+function diagram(){
+ const v=state.view,nodes=cards[v];
+ if(!v){
+   const a=state.turn*Math.PI/2;
+   for(const [id,,east,south] of nodes){
+     let x=east-1.4,z=south-.8;
+     let u=x*Math.cos(a)-z*Math.sin(a), w=z*Math.cos(a)+x*Math.sin(a);
+     centers[id]=[(u-w)*106,(u+w)*55+24];
+   }
+   const segments=[[0,1],[1,2],[1,3],[3,4],[2,5]];
+   const paths=segments.map(([i,j])=>{
+     const signal=state.layer===4&&(i===0||j===3||j===4);
+     const items=state.layer===0&&j<=2;
+     return '<path d="M'+centers[nodes[i][0]]+' L'+centers[nodes[j][0]]+'" stroke="'+(signal?'#ff8665':items?'#ffca74':'#71928f')+'" stroke-width="'+(signal||items?9:5)+'" '+(j===5?'stroke-dasharray="5 7"':'')+'/>';
+   }).join('');
+   return paths+[...nodes].sort((a,b)=>centers[a[0]][1]-centers[b[0]][1]).map(cube).join('');
+ }
+ const compact=width<510;
+ const positions=v===1
+   ? (compact?[[0,-155],[0,-52],[174,-52],[87,51],[87,154]]:[[-282,-67],[-94,-67],[-94,67],[94,0],[282,0]])
+   : nodes.map((_,i)=>{const col=i-(nodes.length-1)/2;return compact?[0,col*103]:[col*188,0];});
+ if(v===1&&compact)for(const pos of positions)pos[0]-=87;
+ const edges=[[],[[0,1],[1,3],[2,3],[3,4]],[[0,1],[1,2]],[]][v];
+ let boxes='';
+ const paths=edges.map(([i,j])=>{
+   const [x,y]=positions[i],[u,w]=positions[j];
+   const d=compact
+     ? 'M'+x+' '+(y+37)+' v14 H'+u+' V'+(w-40)
+     : 'M'+(x+81)+' '+y+' h13 V'+w+' H'+(u-84);
+   return '<path d="'+d+'" fill="none" stroke="#8fe5bc" stroke-width="2" marker-end="url(#arrow)"/>';
+ }).join('');
+ nodes.forEach(([id,name,note],i)=>{
+   const [x,y]=positions[i];centers[id]=[x,y];
+   boxes+='<g data-node="'+id+'" transform="translate('+x+' '+y+')"><rect class="outline '+(id===state.id?'marker':'basic')+'" style="fill:'+(state.id===id?'#285d52':'#163e41')+'" x="-81" y="-37" width="162" height="74" rx="4"/><text class="main" text-anchor="middle" y="-6">'+name+'</text><text class="minor" text-anchor="middle" y="18">'+note+'</text></g>';
+ });
+ return paths+boxes;
+}
+function draw(){
+ width=svg.clientWidth;height=svg.clientHeight;
+ if(state.view===0)baseScale=Math.min(width/640,height/438);
+ else if(state.view===1)baseScale=width<510?Math.min(width/360,height/412):Math.min(1.25,width/752,height/228);
+ else baseScale=width<510?Math.min(width/230,height/(cards[state.view].length*103)):Math.min(1.25,width/(cards[state.view].length*188));
+ svg.innerHTML='<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse" markerWidth="5" markerHeight="5"><path d="M0 0L10 5L0 10Z" fill="#8fe5bc"/></marker></defs><g transform="translate('+(width/2+state.x)+' '+(height/2+state.y)+') scale('+(baseScale*state.zoom)+')">'+diagram()+'</g>';
+}
+function focusNode(){
+ if(state.view===3)return;
+ const [x,y]=centers[state.id];
+ state.zoom=Math.min(3,Math.max(1,1.3/baseScale));
+ state.x=-x*state.zoom*baseScale;state.y=-y*state.zoom*baseScale;draw();
+}
+function zoom(amount,x=0,y=0){
+ if(state.view===3)return;
+ const old=state.zoom;
+ state.zoom=Math.min(4,Math.max(.55,old*amount));
+ state.x=x+(state.x-x)*state.zoom/old;state.y=y+(state.y-y)*state.zoom/old;draw();
+}
+byId('layer').onchange=e=>{state.layer=e.target.selectedIndex;refresh();};
+byId('focus').onclick=focusNode;
+byId('fit').onclick=()=>{state.x=state.y=0;state.zoom=1;draw();};
+byId('in').onclick=()=>zoom(1.25);
+byId('out').onclick=()=>zoom(.8);
+byId('left').onclick=()=>{state.turn=(state.turn+3)%4;state.x=state.y=0;draw();};
+byId('right').onclick=()=>{state.turn=(state.turn+1)%4;state.x=state.y=0;draw();};
+byId('viewport').onkeydown=e=>{
+ if(state.view===3)return;
+ if(e.key==='Home')byId('fit').click();
+ else if(e.key==='f'||e.key==='F')focusNode();
+ else if(e.key.startsWith('Arrow')){
+  state.x+=e.key==='ArrowLeft'?32:e.key==='ArrowRight'?-32:0;
+  state.y+=e.key==='ArrowUp'?32:e.key==='ArrowDown'?-32:0;draw();
+ }else return;
+ e.preventDefault();
+};
+svg.onwheel=e=>{
+ if(state.view===3)return;
+ e.preventDefault();
+ const b=svg.getBoundingClientRect();
+ zoom(e.deltaY<0?1.16:1/1.16,e.clientX-b.left-width/2,e.clientY-b.top-height/2);
+};
+let drag;
+svg.onpointerdown=e=>{
+ const node=e.target.closest('[data-node]')?.dataset.node;
+ drag={x:e.clientX,y:e.clientY,dx:state.x,dy:state.y,node,face:e.target.dataset.face};
+ svg.setPointerCapture(e.pointerId);
+};
+svg.onpointermove=e=>{
+ if(!drag||state.view===3)return;
+ if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>4)drag.moved=true;
+ if(drag.moved){state.x=drag.dx+e.clientX-drag.x;state.y=drag.dy+e.clientY-drag.y;draw();}
+};
+svg.onpointerup=()=>{if(drag?.node&&!drag.moved)choose(drag.node,drag.face);drag=null;};
+svg.onpointercancel=()=>{drag=null;};
+new ResizeObserver(draw).observe(svg);
+refresh();
+</script>
+</body>
+</html>
