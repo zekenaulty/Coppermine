@@ -80,6 +80,71 @@ public final class ConduitShaftGameTests {
         }).thenIdle(6).thenExecute(() -> h.assertTrue(end.getSpeed() == 0, "broken run kept powering")).thenSucceed();
     }
 
+    @GameTest(template = "test_room", timeoutTicks = 180)
+    public static void conduitSharesOverloadAndFollowsNativeClutch(GameTestHelper h) {
+        var level = h.getLevel();
+        var power = SealedWaterMillGameTests.place(h, new BlockPos(2, 3, 3), WaterMillTier.ADVANCED_HEAVY);
+        var mill = (CompactWaterMillEntity)level.getBlockEntity(power);
+        var clutch = power.east();
+        level.setBlockAndUpdate(clutch, AllBlocks.CLUTCH.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+        var shaft = segment(level, clutch.east());
+        shaft.toggleShaft(Direction.WEST, true);
+        level.setBlockAndUpdate(clutch.east(2), AdvancedWorksContent.REFINERY.get().defaultBlockState());
+        var plant = (AdvancedRefineryEntity)level.getBlockEntity(clutch.east(2));
+        float impact = plant.calculateStressApplied();
+        h.startSequence().thenWaitUntil(() -> {
+            h.assertTrue(plant.isOverStressed() && shaft.isOverStressed() && shaft.getSpeed() == 0,
+                    "one advanced heavy mill should stall at 256 RPM");
+            h.assertTrue(mill.networkDemand() == 256 * impact && mill.networkBudget() == mill.availableBudget(),
+                    "conduit changed the load or capacity");
+        }).thenExecute(() -> mill.setSelectedRpm(64))
+          .thenWaitUntil(() -> h.assertTrue(plant.getSpeed() == 64 && shaft.getSpeed() == 64 && mill.networkDemand() == 64 * impact,
+                  "reducing speed did not clear the overload"))
+          .thenExecute(() -> level.setBlockAndUpdate(clutch.below(), Blocks.REDSTONE_BLOCK.defaultBlockState()))
+          .thenWaitUntil(() -> h.assertTrue(plant.getSpeed() == 0 && shaft.getSpeed() == 0 && mill.getSpeed() == 64,
+                  "powered clutch failed to isolate the load"))
+          .thenExecute(() -> level.removeBlock(clutch.below(), false))
+          .thenWaitUntil(() -> h.assertTrue(plant.getSpeed() == 64 && mill.networkDemand() == 64 * impact,
+                  "clutch failed to reconnect")).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 120)
+    public static void parallelConduitLoopCannotPowerItself(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = h.absolutePos(new BlockPos(3, 3, 3));
+        var lower = segment(level, pos);
+        var upper = segment(level, pos.above());
+        lower.toggleShaft(Direction.WEST, true);
+        upper.toggleShaft(Direction.WEST, true);
+        for (var at : new BlockPos[]{pos.west(), pos.east(), pos.west().above(), pos.east().above()})
+            level.setBlockAndUpdate(at, AllBlocks.COGWHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+        RollCrusherGameTests.motor(level, pos.west(2), Direction.EAST, 32);
+        h.startSequence().thenWaitUntil(() -> {
+            h.assertTrue(lower.getSpeed() == 32 && upper.getSpeed() == -32 && lower.network.equals(upper.network),
+                    "loop should have one network with opposite parallel runs");
+            h.assertTrue(lower.getOrCreateNetwork().sources.size() == 1, "loop created an extra source");
+        }).thenExecute(() -> level.removeBlock(pos.west(2), false))
+          .thenIdle(10).thenExecute(() -> h.assertTrue(lower.getSpeed() == 0 && upper.getSpeed() == 0,
+                  "loop kept turning without its motor")).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 120)
+    public static void openingBetweenOpposedSourcesPreservesCreatesBreakage(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = h.absolutePos(new BlockPos(3, 3, 3));
+        var shaft = segment(level, pos);
+        shaft.toggleShaft(Direction.WEST, true);
+        CopperlineConduitBlock.toggleFace(level, pos, Direction.EAST);
+        RollCrusherGameTests.motor(level, pos.west(), Direction.EAST, 32);
+        RollCrusherGameTests.motor(level, pos.east(), Direction.WEST, -32);
+        var other = (KineticBlockEntity)level.getBlockEntity(pos.east());
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(shaft.getSpeed() == 32 && other.getSpeed() == -32,
+                "opposed drives should start independently"))
+          .thenExecute(() -> CopperlineConduitBlock.toggleFace(level, pos, Direction.EAST))
+          .thenWaitUntil(() -> h.assertTrue(level.isEmptyBlock(pos) || level.isEmptyBlock(pos.west()) || level.isEmptyBlock(pos.east()),
+                  "opposing live drives did not break the conflicting path")).thenSucceed();
+    }
+
     @GameTest(template = "test_room", timeoutTicks = 540)
     public static void oneIndustrialMillDrivesOpposedConduitCrushersDownward(GameTestHelper h) {
         var level = h.getLevel();

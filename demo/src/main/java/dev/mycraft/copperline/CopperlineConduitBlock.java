@@ -336,7 +336,9 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
                 level.setBlock(neighborPos, nBlock.computeArms(level, neighborPos, ns), Block.UPDATE_ALL);
             }
         }
-        level.setBlock(pos, block.computeArms(level, pos, level.getBlockState(pos)), Block.UPDATE_ALL);
+        // Opening the last end between incompatible live drives can break this block synchronously.
+        BlockState current = level.getBlockState(pos);
+        if (current.is(block)) level.setBlock(pos, block.computeArms(level, pos, current), Block.UPDATE_ALL);
         SolarThermalNetwork.markDirty(level, pos);
         return nowClosed;
     }
