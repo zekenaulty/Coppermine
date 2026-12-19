@@ -29,6 +29,7 @@ final class ConduitRails {
     // The swept radius is 4.206 px, inside the original 4.25 px collision envelope.
     static final float RADIUS = 3.68f / 16, SHOULDER = 2.04f / 16, HUB_RADIUS = CopperlineConduitBlock.BUNDLE_RADIUS / 16f;
     private static final float STOP = CopperlineConduitBlock.ITEM_RADIUS / 16f;
+    private static final float STRAP = .5f / 16f;
     private static final float DIAGONAL = .70710678f;
     private static final Direction[] SIDES = Direction.values();
 
@@ -89,7 +90,10 @@ final class ConduitRails {
                 pose.mulPose(Axis.XP.rotationDegrees(-90));
                 var hub = new Span(pose.last(), out, 0, HUB_RADIUS, light, overlay, white);
                 if (CopperlineConduitBlock.connected(state, side)) hub.bearing(rim);
-                else hub.cap(face, HUB_RADIUS, 1, HUB_RADIUS);
+                else {
+                    hub.cap(face, HUB_RADIUS, 1, HUB_RADIUS);
+                    if (clear) hub.lip(rim, HUB_RADIUS + .001f, 1, 0, STRAP, HUB_RADIUS, STRAP, -HUB_RADIUS);
+                }
                 pose.popPose();
             }
         }
@@ -111,6 +115,8 @@ final class ConduitRails {
                 float end = junction && sign < 0 ? -HUB_RADIUS : positive ? .5f : STOP;
                 var span = new Span(pose.last(), out, start, end, light, overlay, white);
                 span.sleeve(body, 0, start, end, 0xffffffff);
+                // Tie the axle plates to the bevels across the clear pane. Leave the bore open.
+                if (clear && !junction) span.sleeve(rim, .001f, -STRAP, STRAP, 0xffffffff);
                 span.channel(1, 1, energy, be.energyLight());
                 span.channel(-1, 1, signal, be.signalLight());
                 span.channel(1, -1, fluid, be.fluidLight());
