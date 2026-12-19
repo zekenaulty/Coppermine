@@ -8,6 +8,9 @@ import java.util.Objects;
 
 import javax.annotation.Nullable;
 
+import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -21,6 +24,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * before replacement so nothing spills; block entities are captured for undo and restored from data.
  * Copies (paste, move, stack, undo) place without shape updates so attached blocks survive intermediate
  * states; pattern fills keep shape updates so fences and panes connect. Neighbours are notified last.
+ * Create kinetic blocks keep their own data but not their old network: their saved network id and source
+ * point at the place they were copied from, so they rejoin by propagation as Create's schematics do, and
+ * generators re-derive their own speed (a wheel against its neighbours pops, as when a player places it).
  */
 public final class EditSession {
     private final ServerLevel level;
@@ -82,7 +88,14 @@ public final class EditSession {
             if (afterData != null) {
                 BlockEntity placed = level.getBlockEntity(pos);
                 if (placed != null) {
+                    if (placed instanceof KineticBlockEntity kinetic) {
+                        kinetic.warnOfMovement();
+                    }
                     placed.loadWithComponents(withPosition(afterData, pos), level.registryAccess());
+                    if (placed instanceof GeneratingKineticBlockEntity generator) {
+                        // A water wheel keeps its flow score, so its flow check sees no change: restart it here.
+                        generator.reActivateSource = true;
+                    }
                     placed.setChanged();
                     level.sendBlockUpdated(pos, target.state(), target.state(), Block.UPDATE_CLIENTS);
                 } else {
