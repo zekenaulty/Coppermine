@@ -2,7 +2,7 @@
 
 The [approved rule](https://github.com/zekenaulty/Coppermine/issues/281#issuecomment-7858705770) lets a player start a specialization without completing its siblings. A visible card can describe a route before the player has the materials or skills to take it.
 
-The comparison uses the [synchronized starting tree](https://github.com/zekenaulty/Coppermine/commit/66700ed83bf1c95aed9e179860c8ec3e1163b194) and [implementation](https://github.com/zekenaulty/Coppermine/commit/eb972072c6c7dca5dc808ef4437ee2aa137ba870). The follow-up explains party visibility on eight shelf signs and adds server tests. It leaves the graph unchanged.
+The comparison uses the [synchronized starting tree](https://github.com/zekenaulty/Coppermine/commit/66700ed83bf1c95aed9e179860c8ec3e1163b194) and [implementation](https://github.com/zekenaulty/Coppermine/commit/1abdce0414838a13233530b7b18742fe6bcb98f0). This includes the three opening cards, which were already present in the starting tree. Compared to main at `77588aa4de83a607f0c9b416a8b8cec015a6dd25`, they are the only additions.
 
 | Chapter | Cards |
 |---|---:|
@@ -26,8 +26,8 @@ Across 14 authored chapters there are 169 quests, 138 optional. The generated ch
 
 | Authored graph | Before | After |
 |---|---:|---:|
-| Direct links | 156 | 130 |
-| Roots | 32 | 54 |
+| Direct links | 156 | 129 |
+| Roots | 32 | 55 |
 | Leaves | 85 | 101 |
 | Maximum prerequisite depth | 8 | 7 |
 | Links across chapters | 9 | 9 |
@@ -40,19 +40,20 @@ Use a checkout containing the two commits. The audit reads committed files direc
 
 ```sh
 python scripts/audit_quest_graph.py --ref 66700ed83bf1c95aed9e179860c8ec3e1163b194 > before.json
-python scripts/audit_quest_graph.py --ref eb972072c6c7dca5dc808ef4437ee2aa137ba870 > after.json
+python scripts/audit_quest_graph.py --ref 1abdce0414838a13233530b7b18742fe6bcb98f0 --preserve-from 66700ed83bf1c95aed9e179860c8ec3e1163b194 > after.json
 python scripts/quests.py check
 python scripts/quests_test.py
 python scripts/quest_context_test.py
 ```
 
-Join nodes by qualified source key and verify generated identity. The inventory includes direct prerequisites, reverse links, coordinates, tasks, rewards, personal journal conditions and shop stock. Roots have depth zero. Crossings use straight segments between centers within a chapter. The metric excludes client routing, zoom, hover text and hidden cards.
+Join nodes by qualified source key and verify generated identity. The inventory includes direct prerequisites, reverse links, coordinates, tasks, rewards, personal journal conditions and shop stock. The comparison checks saved identity, task and reward definitions, journal requirements and new prerequisites across the full chain. It lists additions, moved cards and every prerequisite change. Roots have depth zero. Crossings use straight segments between centers within a chapter. The metric excludes client routing, zoom, hover text and hidden cards.
 
-35 cards changed prerequisites and 102 moved. Each card's new transitive prerequisites are a subset of its previous ones. All chapter and card IDs, task and reward definitions, optional flags, journal membership and required facts match. All 107 generated shelf nodes match, including IDs and stock conditions.
+36 cards changed prerequisites and 102 moved. Each card's new transitive prerequisites are a subset of its previous ones. All chapter and card IDs, task and reward definitions, optional flags, journal membership and required facts match. All 107 generated shelf nodes match, including IDs and stock conditions.
 
 ## What the player can do
 
-* **Homestead and Fieldwork.** Start compost, spring water or pots with available supplies. Hammering through sand to loam remains a taught production line. The gardener follows the pot lesson and still costs a kiln. Starter flax seeds and kelp support the belt route.
+* **Homestead and Fieldwork.** Start compost, spring water or pots with available supplies. Hammering through sand to loam remains a taught production line. The gardener follows the pot lesson and requires kiln mastery at the Project Table. Starter flax seeds and kelp support the belt route.
+* **Samples.** [Hand sifting](../../demo/src/main/java/dev/mycraft/copperline/HandSifting.java) uses the same [recipes](../../demo/src/main/resources/data/mycraft/recipe/sifting) as installed meshes. Four sand yield two chips by hand, four gravel yield one. [Quartz credit](../../demo/src/main/resources/data/mycraft/advancement/assay/first_quartz_chips.json) checks inventory. That opens the grit and lapis lessons independently. The copper sheet and subsequent redstone can now be claimed earlier. Each keeps its original team limit, item count and required sample. A belt payout may need moving to the main inventory.
 * **Quarry and workers.** Keep both milling and crushing trials before the refinery. Taking the gardener opens press and mixer work. Assembly has its own crafting route. Artisan still requires all three specialist golems.
 * **Tools and firearms.** Tool practice, grades, investment and treatments share the tool. Shotgun ownership works independently of pistol ownership. Shared fittings follow their materials, and the Double Barrel keeps its shotgun, bronze and module prerequisites.
 * **Power.** Water, storage, wiring and the solar line each have an entry. Reinforced batteries require foundry mastery. Concentrated solar requires both that mastery and the base generator.

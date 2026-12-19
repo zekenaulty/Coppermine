@@ -1,6 +1,8 @@
 """Print a commit-pinned quest inventory as JSON. No build, network or game needed.
 
 python scripts/audit_quest_graph.py --ref HEAD > quest-graph.json
+Add --preserve-from BASE to reject lost identities, altered tasks, reward or
+journal conditions, and new direct or indirect gates on existing cards.
 Requires/opens describe quest links only. Geometry uses straight segments between
 icon centers in each chapter, independent of zoom, hidden cards and client routing.
 """
@@ -127,10 +129,50 @@ def audit(ref):
     return {"commit": commit, "stats": stats, "chapters": chapters, "nodes": nodes}
 
 
+def compare(before, after):
+    """Check the compatibility contract for opening routes, allowing new cards."""
+    def journal_conditions(page):
+        return page["requires"] if page is not None else None
+
+    def ancestors(nodes):
+        result = {}
+        for key in sorted(nodes, key=lambda k: nodes[k]["depth"]):
+            parents = nodes[key]["requires"]
+            result[key] = set(parents).union(*(result[p] for p in parents))
+        return result
+
+    for cid, chapter in before["chapters"].items():
+        need(after["chapters"].get(cid, {}).get("id") == chapter["id"], f"Lost chapter identity: {cid}")
+    old, new = before["nodes"], after["nodes"]
+    prior, current = ancestors(old), ancestors(new)
+    changed, moved = [], []
+    for key, card in old.items():
+        need(key in new, f"Removed card: {key}")
+        other = new[key]
+        for field in ("id", "chapter", "tasks", "rewards", "reward_keys", "optional", "invisible",
+                      "stock", "facts"):
+            need(card.get(field) == other.get(field), f"{key}: changed {field}")
+        need(journal_conditions(card["journal"]) == journal_conditions(other["journal"]),
+             f"{key}: journal conditions changed")
+        extra = current[key] - prior[key]
+        need(not extra, f"{key}: added prerequisites {sorted(extra)}")
+        if card["requires"] != other["requires"]:
+            changed.append({"card": key, "before": card["requires"], "after": other["requires"]})
+        if (card["x"], card["y"]) != (other["x"], other["y"]):
+            moved.append(key)
+    return {"base": before["commit"], "preserved": len(old), "added": sorted(new.keys() - old.keys()),
+            "prerequisite_changes": changed, "moved": moved}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ref", default="HEAD")
+    parser.add_argument("--preserve-from", metavar="BASE", help="check compatibility with a prior revision")
+    args = parser.parse_args()
     try:
-        sys.stdout.buffer.write(dump(audit(parser.parse_args().ref)))
+        report = audit(args.ref)
+        if args.preserve_from:
+            report["comparison"] = compare(audit(args.preserve_from), report)
+        sys.stdout.buffer.write(dump(report))
     except (ValueError, subprocess.CalledProcessError) as error:
         raise SystemExit(str(error)) from error

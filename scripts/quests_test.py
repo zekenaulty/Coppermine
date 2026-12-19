@@ -9,7 +9,7 @@ import zipfile
 from pathlib import Path
 
 import quests
-from audit_quest_graph import geometry
+from audit_quest_graph import compare, geometry
 
 
 class Authoring(unittest.TestCase):
@@ -241,6 +241,26 @@ class Authoring(unittest.TestCase):
                 nodes = {chapter["id"] + "." + q["id"]: q for q in chapter["quests"]}
                 edges = [(p, k) for k, q in nodes.items() for p in q.get("requires", []) if p in nodes]
                 self.assertEqual(geometry(nodes, edges), {"crossings": [], "through_nodes": []})
+
+    def test_route_comparison_allows_shortcuts_but_protects_existing_players(self):
+        def card(key, depth, *parents):
+            return dict(id=key, depth=depth, requires=list(parents), x=depth, y=0, journal=None,
+                        tasks=[{"id": key + ".task"}])
+
+        before = dict(commit="old", chapters={"foo": {"id": "foo"}},
+                      nodes={"a": card("a", 0), "b": card("b", 1, "a"), "c": card("c", 2, "b")})
+        after = copy.deepcopy(before)
+        after["nodes"]["c"] = card("c", 1, "a")
+        after["nodes"]["d"] = card("d", 0)
+        result = compare(before, after)
+        self.assertEqual(result["added"], ["d"])
+        self.assertEqual(result["moved"], ["c"])
+        for edit in ({"id": "renamed"}, {"tasks": []}, {"rewards": [{"id": "bonus"}]},
+                     {"journal": {"requires": []}}, {"requires": ["d"]}):
+            with self.subTest(edit=edit), self.assertRaises(quests.Invalid):
+                bad = copy.deepcopy(after)
+                bad["nodes"]["c"].update(edit)
+                compare(before, bad)
 
     def test_ampersands_are_escaped_for_ftb(self):
         self.q["title"] = "Rods & reels"
