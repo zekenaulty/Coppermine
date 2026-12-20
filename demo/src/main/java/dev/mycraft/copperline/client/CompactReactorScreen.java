@@ -60,7 +60,7 @@ public final class CompactReactorScreen extends StationScreen<CompactReactorMenu
                 leftPos + 10, topPos + 59, 156, color);
         StationUi.line(g, font, text("output", String.format(Locale.ROOT, "%.2f", menu.outputKw()), menu.capacityKw()),
                 leftPos + 10, topPos + 70, 156, StationUi.PANEL_TEXT);
-        double output = menu.outputKw() / Math.max(1, menu.capacityKw());
+        double output = Math.min(1.0, menu.outputKw() / Math.max(1, menu.capacityKw()));
         StationUi.progress(g, leftPos + 10, topPos + 80, 156, 3, output, StationUi.COPPER);
         if (output > 0) {
             int x = leftPos + 10 + (int)(net.minecraft.Util.getMillis() / 35 % Math.max(1, (int)(156 * output)));

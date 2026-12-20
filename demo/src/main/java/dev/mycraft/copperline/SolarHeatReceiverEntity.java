@@ -48,7 +48,7 @@ public final class SolarHeatReceiverEntity extends BlockEntity implements KilnHe
     }
 
     public boolean isPaused() {
-        return level != null && level.hasNeighborSignal(worldPosition);
+        return level != null && SolarThermalNetwork.redstoneHold(level, worldPosition);
     }
 
     @Override public HeatLevel heatCap() { return cap; }

@@ -149,6 +149,12 @@ public final class SolarThermalNetwork {
                 && b.canConnectConduit(level, bPos, bState, dir.getOpposite(), ConduitDomain.HEAT);
     }
 
+    /** A powered solid neighbor can read another block two positions away. Never load it for a signal. */
+    static boolean redstoneHold(Level level, BlockPos pos) {
+        int x = pos.getX(), z = pos.getZ();
+        return !level.hasChunksAt(x - 2, z - 2, x + 2, z + 2) || level.hasNeighborSignal(pos);
+    }
+
     public static void markDirty(Level level, BlockPos pos) {
         if (level instanceof ServerLevel server) {
             // Heat topology is sampled anew on every paid step. Never grant fresh heat between steps.
@@ -289,18 +295,15 @@ public final class SolarThermalNetwork {
 
         List<ThermalStore> unlockedCells = new ArrayList<>(cells.size());
         long availableDischargeJoules = 0L;
-        int maxCellDischargeWatts = 0;
         for (ThermalStore c : cells) {
             if (!c.isHoldingReserve() && c.storedJoules() > 0) {
                 unlockedCells.add(c);
-                long stepCapJoules = (c.maxDischargeWatts() * STEP_TICKS) / 20L;
-                long usable = Math.min(c.storedJoules(), stepCapJoules);
-                availableDischargeJoules += usable;
-                maxCellDischargeWatts += (int) ((usable * 20L) / STEP_TICKS);
+                availableDischargeJoules += dischargeLimit(c);
             }
         }
 
-        int totalAvailableWatts = solarWatts + maxCellDischargeWatts;
+        // Full refinery racks can exceed a signed 32-bit bus rating within the node limit.
+        long totalAvailableWatts = solarWatts + availableDischargeJoules * 20L / STEP_TICKS;
         // Every active receiver runs at the same level, except that none is given more than its own cap.
         HeatLevel chosenLevel = HeatLevel.NONE;
         int demandWatts = 0;
@@ -335,8 +338,8 @@ public final class SolarThermalNetwork {
                 }
             } else if (demandWatts > solarWatts && !unlockedCells.isEmpty()) {
                 int deficitWatts = demandWatts - solarWatts;
-                long joulesNeeded = Math.min(availableDischargeJoules, (deficitWatts * (long) STEP_TICKS) / 20L);
-                long drainedTotal = distributeDrain(unlockedCells, joulesNeeded);
+                long joulesNeeded = Math.ceilDiv((long) deficitWatts * STEP_TICKS, 20L);
+                long drainedTotal = distributeDrain(unlockedCells, joulesNeeded, availableDischargeJoules);
                 netCellWatts = -(int) ((drainedTotal * 20L) / STEP_TICKS);
             } else {
                 // Standby ambient dissipation on unlocked hot cells when completely idle.
@@ -413,21 +416,20 @@ public final class SolarThermalNetwork {
         return joules - remaining;
     }
 
-    private static long distributeDrain(List<ThermalStore> cells, long joules) {
+    private static long dischargeLimit(ThermalStore cell) {
+        return Math.min(cell.storedJoules(), cell.maxDischargeWatts() * STEP_TICKS / 20L);
+    }
+
+    private static long distributeDrain(List<ThermalStore> cells, long joules, long available) {
         long remaining = joules;
-        int n = cells.size();
-        for (int i = 0; i < n && remaining > 0; i++) {
-            long maxPerCell = (cells.get(i).maxDischargeWatts() * STEP_TICKS) / 20L;
-            long share = Math.min(maxPerCell, remaining / (n - i));
-            if (share <= 0) share = Math.min(maxPerCell, remaining);
-            long taken = cells.get(i).extractJoules(share);
-            remaining -= taken;
-        }
-        if (remaining > 0) {
-            for (ThermalStore cell : cells) {
-                if (remaining <= 0) break;
-                remaining -= cell.extractJoules(Math.min(remaining, (cell.maxDischargeWatts() * STEP_TICKS) / 20L));
-            }
+        for (int i = 0; i < cells.size() && remaining > 0; i++) {
+            ThermalStore cell = cells.get(i);
+            long limit = dischargeLimit(cell);
+            available -= limit;
+            // Keep the shares even, except when later cells cannot cover their share.
+            // Debit each cell once so a nearly empty tail cannot cause a second full-rate draw.
+            long share = Math.max(Math.ceilDiv(remaining, cells.size() - i), remaining - available);
+            remaining -= cell.extractJoules(Math.min(limit, share));
         }
         return joules - remaining;
     }

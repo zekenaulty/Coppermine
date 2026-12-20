@@ -91,7 +91,7 @@ public final class CompactReactorEntity extends BlockEntity {
                 && rack.getStackInSlot(SPENT).getCount() < rack.getSlotLimit(SPENT)
                 && (!returnFleck() || rack.getStackInSlot(BONUS).getCount() < rack.getSlotLimit(BONUS));
     }
-    private boolean paused() { return level == null || isRemoved() || level.hasNeighborSignal(worldPosition); }
+    private boolean paused() { return level == null || isRemoved() || SolarThermalNetwork.redstoneHold(level, worldPosition); }
 
     Status status() {
         if (!enabled) return Status.DISABLED;

@@ -69,6 +69,30 @@ public class SolarReceiverControlGameTests {
                 .thenSucceed();
     }
 
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void unevenReserveNeverExceedsOneStepPerCell(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at, SolarThermalContent.SOLAR_RECEIVER.get());
+        var receiver = (SolarHeatReceiverEntity)h.getBlockEntity(at);
+        var cells = new InsulatedThermalCellEntity[3];
+        for (int i = 0; i < cells.length; i++) {
+            var pos = at.east(i + 1);
+            h.setBlock(pos, SolarThermalContent.THERMAL_CELL.get());
+            cells[i] = (InsulatedThermalCellEntity)h.getBlockEntity(pos);
+            cells[i].setStoredJoules(i == 2 ? 1 : 20_000);
+        }
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(receiver.heatLevel() == HeatLevel.SEETHING,
+                        "two full-rate cells should sustain Seething heat"))
+                .thenExecute(() -> {
+                    h.assertTrue(cells[0].storedJoules() >= 14_000 && cells[1].storedJoules() >= 14_000,
+                            "a base cell supplied more than 6 kJ in one step");
+                    h.assertTrue(cells[0].storedJoules() + cells[1].storedJoules() + cells[2].storedJoules() == 28_001,
+                            "the first Seething step must cost exactly 12 kJ");
+                })
+                .thenSucceed();
+    }
+
     @GameTest(template = "test_room", timeoutTicks = 60)
     public static void wrenchLimitSurvivesSurvivalPickupAndPlacement(GameTestHelper h) {
         var level = h.getLevel();
