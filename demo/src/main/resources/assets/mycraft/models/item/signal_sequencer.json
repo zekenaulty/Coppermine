@@ -1,0 +1,22 @@
+{
+  "parent": "mycraft:block/signal_sequencer",
+  "display": {
+    "gui": {
+      "rotation": [
+        55,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.82,
+        0.82,
+        0.82
+      ]
+    }
+  }
+}

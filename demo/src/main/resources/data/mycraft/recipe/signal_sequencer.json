@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "WBW",
+    "GQ ",
+    "W W"
+  ],
+  "key": {
+    "G": {
+      "item": "create:cogwheel"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "Q": {
+      "item": "create:pulse_timer"
+    },
+    "W": {
+      "item": "mycraft:red_alloy_wire"
+    }
+  },
+  "result": {
+    "id": "mycraft:signal_sequencer",
+    "count": 1
+  }
+}

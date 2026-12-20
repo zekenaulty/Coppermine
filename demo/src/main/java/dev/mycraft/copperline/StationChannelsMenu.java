@@ -92,10 +92,22 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
      * {@link Bind} codes: an installed control's output, its first input (a timer's hold, a latch's set) and its second
      * (a latch's reset). All follow the built-in signals.
      */
-    public static final int CONTROL = 1000, HOLD = 2000, INPUT_B = 3000, CODES_END = 4000;
+    public static final int CONTROL = 1000, HOLD = 2000, INPUT_B = 3000, EXTRA = 4000, CODES_END = 7000;
     /** An installed control as the view shows it, with its period if it is timed and its inputs if it has any. */
     public record ControlView(int id, StationControls.Kind kind, int number, int channel, int endpoint, boolean on,
-                              int period, int input0, int input1, boolean high0, boolean high1) {
+                              int period, int input0, int input1, boolean high0, boolean high1, int[] extra, int mask, int count) {
+        public int output(int pin) { return pin == 0 ? endpoint : pin <= extra.length ? extra[pin - 1] : StationSignals.UNBOUND; }
+        public int outputCode(int pin) { return pin == 0 ? code() : EXTRA + (pin - 1) * CONTROL + id; }
+        public int outputPin(int at) {
+            if (at == StationSignals.UNBOUND) return -1;
+            for (int pin = 0; pin < kind.outputs(); pin++) if (output(pin) == at) return pin;
+            return -1;
+        }
+        public int firstOutput() {
+            for (int pin = 0; pin < kind.outputs(); pin++) if (output(pin) != StationSignals.UNBOUND) return output(pin);
+            return StationSignals.UNBOUND;
+        }
+        public String setting() { return kind.circuit.setting(period); }
         public int code() { return CONTROL + id; }
         public int inputCode(int slot) { return (slot == 0 ? HOLD : INPUT_B) + id; }
         public int holdCode() { return inputCode(0); }
@@ -121,13 +133,14 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
             int a = kind.inputs > 0 && inputs.length > 0 ? inputs[0] : StationSignals.UNBOUND;
             int b = kind.inputs > 1 && inputs.length > 1 ? inputs[1] : StationSignals.UNBOUND;
             out.add(new ControlView(t.getInt("Id"), kind, t.getInt("Number"), t.getInt("Channel"), t.getInt("Endpoint"), t.getBoolean("On"),
-                t.getInt("Period"), a, b, t.getBoolean("High0"), t.getBoolean("High1")));
+                t.getInt("Period"), a, b, t.getBoolean("High0"), t.getBoolean("High1"),
+                t.getIntArray("Extra"), t.getInt("Mask"), t.getInt("Count")));
         }
         return out;
     }
     /** The installed control whose output is bound to an endpoint, or null. */
     public ControlView control(int endpoint) {
-        for (var c : controls()) if (c.endpoint() == endpoint) return c;
+        for (var c : controls()) if (c.outputPin(endpoint) >= 0) return c;
         return null;
     }
     /** The control input bound to an endpoint, or null. */
@@ -180,9 +193,11 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
      */
     boolean bind(ServerPlayer sp, int endpoint, int code) {
         var signal = code >= 0 && code < CONTROL ? StationSignals.Role.byId(code) : null;
-        int slot = code >= INPUT_B ? 1 : code >= HOLD ? 0 : -1;
+        int slot = code >= EXTRA ? -1 : code >= INPUT_B ? 1 : code >= HOLD ? 0 : -1;
+        int output = code >= EXTRA ? (code - EXTRA) / CONTROL + 1 : 0;
         var control = code >= CONTROL && code < CODES_END && table != null
-            ? table.controls.byId(code - (slot == 1 ? INPUT_B : slot == 0 ? HOLD : CONTROL)) : null;
+            ? table.controls.byId(code % CONTROL) : null;
+        if (control != null && output >= control.kind.outputs()) control = null;
         if (slot >= 0 && control != null && slot >= control.kind.inputs) control = null;
         boolean known = code == -1 || signal != null && table != null && table.signals.offers(signal) || control != null;
         if (table == null || endpoint < 0 || endpoint >= StationChannels.ENDPOINTS || !known || !canModify(sp)) {
@@ -191,7 +206,7 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
             return false;
         }
         boolean changed = code == -1 ? table.signals.unbindAt(endpoint) | table.controls.unbindAt(endpoint)
-            : control != null ? slot >= 0 ? table.controls.bindInput(endpoint, control, slot) : table.controls.bind(endpoint, control)
+            : control != null ? slot >= 0 ? table.controls.bindInput(endpoint, control, slot) : table.controls.bindOutput(endpoint, control, output)
             : table.signals.bind(endpoint, signal);
         if (!changed) return false;
         broadcastChanges();
@@ -200,16 +215,21 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
 
     /** Sets the period of the timed part on an endpoint, by its output or an input, for a player who may edit the station. */
     boolean configure(ServerPlayer sp, int endpoint, int period) {
+        return configure(sp, endpoint, period, -1);
+    }
+    private boolean configure(ServerPlayer sp, int endpoint, int period, int expected) {
+        if (endpoint < 0 || endpoint >= StationChannels.ENDPOINTS) return false;
         var timer = table == null ? null : table.controls.at(endpoint);
-        if (timer == null || !timer.kind.timed()) {
+        if (timer == null || !timer.kind.timed() && timer.kind.circuit == null) {
             var in = table == null ? null : table.controls.inputAt(endpoint);
-            timer = in == null || !in.control().kind.timed() ? null : in.control();
+            timer = in == null || !in.control().kind.timed() && in.control().kind.circuit == null ? null : in.control();
         }
         if (timer == null || !canModify(sp)) {
             if (table != null && sp.containerMenu == this && stillValid(sp))
                 sp.displayClientMessage(Component.translatable("gui.mycraft.project_table.no_edit"), true);
             return false;
         }
+        if (expected != -1 && expected != timer.id) return false;
         if (!table.controls.setPeriod(timer, period)) return false;
         broadcastChanges();
         return true;
@@ -300,32 +320,66 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
         super.broadcastChanges();
     }
 
+    /** What is on an endpoint as a {@link Bind} code: a signal's id, a control's or an input's code, or -1. */
+    public int codeAt(int endpoint) {
+        var role = signal(endpoint);
+        if (role != null) return role.ordinal();
+        var control = control(endpoint);
+        if (control != null) return control.outputCode(control.outputPin(endpoint));
+        var in = input(endpoint);
+        return in == null ? -1 : in.code();
+    }
+
+    /** Compare both places the user saw. A concurrent edit must not silently move someone else's pin. */
+    public Bind pendingBinding(int endpoint, int code) {
+        int source = StationSignals.UNBOUND;
+        var role = StationSignals.Role.byId(code);
+        if (role != null) source = endpoint(role);
+        else if (code >= CONTROL) {
+            for (var control : controls()) {
+                for (int pin = 0; pin < control.kind().outputs(); pin++)
+                    if (code == control.outputCode(pin)) source = control.output(pin);
+                for (int slot = 0; slot < control.kind().inputs; slot++)
+                    if (code == control.inputCode(slot)) source = control.input(slot);
+            }
+        }
+        return new Bind(containerId, endpoint, code, codeAt(endpoint), source);
+    }
+
+    boolean applyBinding(ServerPlayer player, Bind edit) {
+        if (edit.menu != containerId || edit.endpoint < 0 || edit.endpoint >= StationChannels.ENDPOINTS
+                || table == null || !canModify(player)) return false;
+        refreshSnapshot();
+        return edit.equals(pendingBinding(edit.endpoint, edit.role)) && bind(player, edit.endpoint, edit.role);
+    }
+
     /** A built-in signal put on, or with role -1 taken off, one endpoint in the Channels view. */
-    public record Bind(int menu, int endpoint, int role) implements CustomPacketPayload {
+    public record Bind(int menu, int endpoint, int role, int previous, int source) implements CustomPacketPayload {
         public static final Type<Bind> TYPE = new Type<>(Copperline.id("station_signal_bind"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Bind> CODEC = StreamCodec.of(
-            (b, p) -> { b.writeVarInt(p.menu); b.writeVarInt(p.endpoint); b.writeVarInt(p.role); },
-            b -> new Bind(b.readVarInt(), b.readVarInt(), b.readVarInt()));
+            (b, p) -> { b.writeVarInt(p.menu); b.writeVarInt(p.endpoint); b.writeVarInt(p.role);
+                b.writeVarInt(p.previous); b.writeVarInt(p.source); },
+            b -> new Bind(b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt()));
         @Override public Type<Bind> type() { return TYPE; }
         public static void handle(Bind p, IPayloadContext ctx) {
             ctx.enqueueWork(() -> {
                 if (ctx.player() instanceof ServerPlayer sp && sp.containerMenu instanceof StationChannelsMenu menu
-                        && menu.containerId == p.menu) menu.bind(sp, p.endpoint, p.role);
+                        && menu.containerId == p.menu) menu.applyBinding(sp, p);
             });
         }
     }
 
     /** A timer's new period, set from the Channels view. */
-    public record Configure(int menu, int endpoint, int period) implements CustomPacketPayload {
+    public record Configure(int menu, int endpoint, int period, int id) implements CustomPacketPayload {
         public static final Type<Configure> TYPE = new Type<>(Copperline.id("station_control_configure"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Configure> CODEC = StreamCodec.of(
-            (b, p) -> { b.writeVarInt(p.menu); b.writeVarInt(p.endpoint); b.writeVarInt(p.period); },
-            b -> new Configure(b.readVarInt(), b.readVarInt(), b.readVarInt()));
+            (b, p) -> { b.writeVarInt(p.menu); b.writeVarInt(p.endpoint); b.writeVarInt(p.period); b.writeVarInt(p.id); },
+            b -> new Configure(b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt()));
         @Override public Type<Configure> type() { return TYPE; }
         public static void handle(Configure p, IPayloadContext ctx) {
             ctx.enqueueWork(() -> {
                 if (ctx.player() instanceof ServerPlayer sp && sp.containerMenu instanceof StationChannelsMenu menu
-                        && menu.containerId == p.menu) menu.configure(sp, p.endpoint, p.period);
+                        && menu.containerId == p.menu && p.id > 0) menu.configure(sp, p.endpoint, p.period, p.id);
             });
         }
     }

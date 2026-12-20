@@ -1,0 +1,84 @@
+{
+  "variants": {
+    "facing=north,output=0": {
+      "model": "mycraft:block/batch_counter",
+      "y": 0
+    },
+    "facing=north,output=1": {
+      "model": "mycraft:block/batch_counter_on",
+      "y": 0
+    },
+    "facing=north,output=2": {
+      "model": "mycraft:block/batch_counter",
+      "y": 0
+    },
+    "facing=north,output=3": {
+      "model": "mycraft:block/batch_counter",
+      "y": 0
+    },
+    "facing=north,output=4": {
+      "model": "mycraft:block/batch_counter",
+      "y": 0
+    },
+    "facing=east,output=0": {
+      "model": "mycraft:block/batch_counter",
+      "y": 90
+    },
+    "facing=east,output=1": {
+      "model": "mycraft:block/batch_counter_on",
+      "y": 90
+    },
+    "facing=east,output=2": {
+      "model": "mycraft:block/batch_counter",
+      "y": 90
+    },
+    "facing=east,output=3": {
+      "model": "mycraft:block/batch_counter",
+      "y": 90
+    },
+    "facing=east,output=4": {
+      "model": "mycraft:block/batch_counter",
+      "y": 90
+    },
+    "facing=south,output=0": {
+      "model": "mycraft:block/batch_counter",
+      "y": 180
+    },
+    "facing=south,output=1": {
+      "model": "mycraft:block/batch_counter_on",
+      "y": 180
+    },
+    "facing=south,output=2": {
+      "model": "mycraft:block/batch_counter",
+      "y": 180
+    },
+    "facing=south,output=3": {
+      "model": "mycraft:block/batch_counter",
+      "y": 180
+    },
+    "facing=south,output=4": {
+      "model": "mycraft:block/batch_counter",
+      "y": 180
+    },
+    "facing=west,output=0": {
+      "model": "mycraft:block/batch_counter",
+      "y": 270
+    },
+    "facing=west,output=1": {
+      "model": "mycraft:block/batch_counter_on",
+      "y": 270
+    },
+    "facing=west,output=2": {
+      "model": "mycraft:block/batch_counter",
+      "y": 270
+    },
+    "facing=west,output=3": {
+      "model": "mycraft:block/batch_counter",
+      "y": 270
+    },
+    "facing=west,output=4": {
+      "model": "mycraft:block/batch_counter",
+      "y": 270
+    }
+  }
+}

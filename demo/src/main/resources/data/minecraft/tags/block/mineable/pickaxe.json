@@ -1,6 +1,11 @@
 {
   "replace": false,
   "values": [
+    "mycraft:pulse_former",
+    "mycraft:logic_gate",
+    "mycraft:batch_counter",
+    "mycraft:state_cell",
+    "mycraft:signal_sequencer",
     "mycraft:integrated_kiln",
     "mycraft:freight_station",
     "mycraft:compact_water_mill",

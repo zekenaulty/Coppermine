@@ -42,6 +42,33 @@ public final class LightingContent {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ChannelSwitchEntity.Panel>> SWITCH_PANEL =
             COMPONENTS.register("switch_panel", () -> DataComponentType.<ChannelSwitchEntity.Panel>builder()
                     .persistent(ChannelSwitchEntity.Panel.CODEC).networkSynchronized(ChannelSwitchEntity.Panel.STREAM_CODEC).build());
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> LOGIC_SETTING =
+            COMPONENTS.register("logic_setting", () -> DataComponentType.<Integer>builder()
+                    .persistent(com.mojang.serialization.Codec.intRange(0, Integer.MAX_VALUE))
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_INT).build());
+    private static final java.util.Map<LogicCircuit.Type, DeferredHolder<Block, LogicBlock>> LOGIC =
+            new java.util.EnumMap<>(LogicCircuit.Type.class);
+    static {
+        for (var type : LogicCircuit.Type.values()) {
+            var holder = BLOCKS.register(type.key, () -> new LogicBlock(BlockBehaviour.Properties.of()
+                    .strength(1f).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.BLOCK), type));
+            LOGIC.put(type, holder);
+            ITEMS.register(type.key, () -> new BlockItem(holder.get(), new Item.Properties()) {
+                @Override public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
+                    super.appendHoverText(stack, ctx, lines, flag);
+                    var logic = new LogicCircuit(type);
+                    logic.unpack(stack.getOrDefault(LOGIC_SETTING.get(), 0));
+                    lines.add(Component.translatable(getDescriptionId() + ".hint").withStyle(ChatFormatting.GRAY));
+                    lines.add(Component.translatable("item.mycraft.logic.setting", type.setting(logic.setting)).withStyle(ChatFormatting.GOLD));
+                }
+            });
+        }
+    }
+    public static LogicBlock logic(LogicCircuit.Type type) { return LOGIC.get(type).get(); }
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LogicBlockEntity>> LOGIC_ENTITY =
+            ENTITIES.register("logic_circuit", () -> BlockEntityType.Builder.of(LogicBlockEntity::new,
+                    LOGIC.values().stream().map(DeferredHolder::get).toArray(Block[]::new)).build(null));
+
     /** Maintained switches and momentary buttons share one panel entity, renderer and item component. */
     public static final DeferredHolder<Block, ChannelSwitchBlock> SWITCH = panel("channel_switch", false),
             BUTTON = panel("channel_button", true);
@@ -130,6 +157,7 @@ public final class LightingContent {
             if (e.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) {
                 e.accept(SWITCH_ITEM.get());
                 e.accept(BUTTON_ITEM.get());
+                for (var part : LOGIC.values()) e.accept(part.get());
             }
         });
     }

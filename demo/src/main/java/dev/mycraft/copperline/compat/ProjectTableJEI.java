@@ -10,6 +10,7 @@ import dev.mycraft.copperline.BeltMenu;
 import dev.mycraft.copperline.BeltContent;
 import dev.mycraft.copperline.client.ProjectTableScreen;
 import dev.mycraft.copperline.client.DrawerReserveScreen;
+import dev.mycraft.copperline.client.StationChannelsScreen;
 import dev.mycraft.copperline.client.StationComponentsScreen;
 import dev.mycraft.copperline.client.AdvancedWorksClient;
 import dev.mycraft.copperline.client.ToolmakingClient;
@@ -54,6 +55,11 @@ public final class ProjectTableJEI implements IModPlugin {
         });
         registration.addGuiContainerHandler(DrawerReserveScreen.class,new IGuiContainerHandler<DrawerReserveScreen>() {
             @Override public List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(DrawerReserveScreen screen) {
+                return screen.capabilityAreas();
+            }
+        });
+        registration.addGuiContainerHandler(StationChannelsScreen.class,new IGuiContainerHandler<StationChannelsScreen>() {
+            @Override public List<Rect2i> getGuiExtraAreas(StationChannelsScreen screen) {
                 return screen.capabilityAreas();
             }
         });
