@@ -118,4 +118,41 @@ public final class HomeMoveGameTests {
         h.assertTrue(failure.isPresent() && failure.get().contains("chunk"), "a move off the chunk grid was allowed");
         h.succeed();
     }
+
+    @GameTest(template = "test_room")
+    public static void changingArrivalKeepsTheBuildCenteredAcrossMoveReloadAndRevert(GameTestHelper h) {
+        var level = h.getLevel();
+        var owner = UUID.randomUUID();
+        var registry = HubContent.Registry.of(level.getServer());
+        var wilds = HubContent.Home.WILDS;
+        var origin = h.absolutePos(new BlockPos(3, 2, 3));
+        var arrival = origin.east(2);
+        var min = origin.offset(-2, -1, -2);
+        var max = origin.offset(2, 2, 2);
+        var target = origin.above(10);
+        registry.register(owner, wilds, origin);
+        registry.setArrival(owner, wilds, arrival);
+        var address = registry.get(owner, wilds);
+        h.assertTrue(address.origin().equals(origin) && address.arrivalInside(min,max)
+            && !address.arrivalInside(min,max.west()) && !address.arrivalInside(min.above(),max)
+            && !address.arrivalInside(min,max.below(2)), "an unsafe arrival was accepted or the base shifted");
+        h.assertTrue(!registry.homeClearance(wilds, origin, 1) && !registry.homeClearance(wilds, arrival, 1),
+            "moving the arrival opened the original site to another team");
+        level.setBlockAndUpdate(origin.west(2), Blocks.COPPER_BLOCK.defaultBlockState());
+        level.setBlockAndUpdate(arrival.below(), Blocks.STONE.defaultBlockState());
+        h.assertTrue(HomeRelocation.move(level,owner,arrival,min,max,target,null).isPresent(),
+            "the custom arrival became a valid relocation origin");
+        var result = HomeRelocation.move(level,owner,origin,min,max,target,null);
+        h.assertTrue(result.isEmpty(), "move failed " + result);
+        var restored = HubContent.Registry.load(registry.save(new CompoundTag(), level.registryAccess()),level.registryAccess());
+        var moved = restored.get(owner, wilds);
+        h.assertTrue(moved.origin().equals(target) && moved.pos().equals(target.east(2))
+            && HubContent.safeHome(level, moved.pos()) && level.getBlockState(target.west(2)).is(Blocks.COPPER_BLOCK),
+            "arrival offset, support or opposite wall lost on move");
+        registry.setArrival(owner, wilds, target.north());
+        h.assertTrue(HomeRelocation.revert(level,owner).isEmpty() && registry.get(owner,wilds).equals(address)
+            && level.getBlockState(origin.west(2)).is(Blocks.COPPER_BLOCK) && HubContent.safeHome(level,arrival),
+            "revert lost the original center or arrival");
+        h.succeed();
+    }
 }

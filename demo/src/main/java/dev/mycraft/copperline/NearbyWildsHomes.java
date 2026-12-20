@@ -306,7 +306,7 @@ public final class NearbyWildsHomes {
     }
 
     /** A test clone, or with {@code move} the whole base, to a searched Wilds destination. */
-    static boolean requestClone(ServerPlayer player,BlockPos origin,BlockPos min,BlockPos max,boolean move) {
+    static boolean requestClone(ServerPlayer player,HubContent.Homestead address,BlockPos min,BlockPos max,boolean move) {
         var owner=owner(player);
         var level=player.serverLevel();
         if(owner.isEmpty() || !FTBChunksAPI.api().isManagerLoaded()
@@ -321,7 +321,7 @@ public final class NearbyWildsHomes {
                 ?"A Wilds search for your team is already running.":FULL);
             return false;
         }
-        job.cloneOrigin=origin;job.cloneMin=min;job.cloneMax=max;job.move=move;
+        job.cloneAddress=address;job.cloneOrigin=address.origin();job.cloneMin=min;job.cloneMax=max;job.move=move;
         job.tell(move?"Searching for a Wilds village to move your base beside. Stay near your home."
             :"Searching for a Wilds village for your test clone.");
         return true;
@@ -499,6 +499,7 @@ public final class NearbyWildsHomes {
         final LinkedHashSet<ChunkPos> deferred = new LinkedHashSet<>();
         final Map<Long, String> candidateOutcomes = new java.util.LinkedHashMap<>();
         List<ChunkPos> candidates = List.of();
+        HubContent.Homestead cloneAddress;
         BlockPos cloneOrigin, cloneMin, cloneMax;
         boolean move;
         int plots;
@@ -866,9 +867,9 @@ public final class NearbyWildsHomes {
                     return "Reserve filled";
                 }
                 if (cloneOrigin != null) {
-                    var address = HubContent.homeOf(player, HubContent.Home.WILDS);
+                    var address = HubContent.Registry.of(player.server).get(owner, HubContent.Home.WILDS);
                     if (!player.hasPermissions(2) || owner(player).filter(owner::equals).isEmpty()
-                            || address == null || !address.pos().equals(cloneOrigin)) {
+                            || address == null || !address.equals(cloneAddress)) {
                         tell("Wilds placement cancelled. Permission, team or home address changed.");
                         return "Authorisation changed";
                     }
@@ -887,8 +888,9 @@ public final class NearbyWildsHomes {
                 }
                 if (cloneOrigin != null) {
                     HomeClone.cloneBlocks(level, cloneMin, cloneMax, cloneOrigin, home);
-                    if (HubContent.safeHome(level, home)) {
-                        player.teleportTo(level, home.getX() + .5, home.getY(), home.getZ() + .5, player.getYRot(), player.getXRot());
+                    var arrival = cloneAddress.arrivalAt(home);
+                    if (HubContent.safeHome(level, arrival)) {
+                        player.teleportTo(level, arrival.getX() + .5, arrival.getY(), arrival.getZ() + .5, player.getYRot(), player.getXRot());
                         tell("Wilds test clone created. Original home unchanged.");
                     } else tell("Clone pasted, but arrival is obstructed. Original home unchanged.");
                     return "Preview pasted";

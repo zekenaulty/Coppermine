@@ -20,7 +20,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 
-/** Operator-only, non-destructive home relocation experiment. Never publishes a new home. */
+/** Operator home previews and Wilds relocation commands. */
 @EventBusSubscriber(modid="mycraft")
 final class HomeClone {
     private static final TicketType<ChunkPos> TICKET=TicketType.create("mycraft_home_clone",Comparator.comparingLong(ChunkPos::toLong),1400);
@@ -39,37 +39,44 @@ final class HomeClone {
     private static int start(ServerPlayer p,int down,int up,boolean move) {
         var level=p.serverLevel();
         var kind=HubContent.Home.of(level.dimension());
-        var home=kind==null?null:HubContent.homeOf(p,kind);
-        if(job!=null || home==null || !p.blockPosition().closerThan(home.pos(),32) || (kind!=HubContent.Home.WILDS && !(level.getChunkSource().getGenerator() instanceof FlatLevelSource))
+        var home=kind==null?null:HubContent.Registry.of(p.server).get(HubContent.owner(p),kind);
+        if(job!=null || home==null || !p.blockPosition().closerThan(home.origin(),32) || (kind!=HubContent.Home.WILDS && !(level.getChunkSource().getGenerator() instanceof FlatLevelSource))
             || !FTBChunksAPI.api().isManagerLoaded()) {
-            Copperline.say(p,"Clone preview requires an existing flat-world home, claim manager and idle clone worker.");return 0;
+            Copperline.say(p,home==null ? "Your team needs a home in this world first."
+                : "Stand within 32 blocks of your base at "+home.origin().toShortString()+" with claims ready and no other preview running.");return 0;
         }
         if(kind==HubContent.Home.WILDS && HomeRelocation.reverting(p.server,HubContent.owner(p))){
             Copperline.say(p,"Wait for your base to finish moving back first.");return 0;
         }
-        var origin=home.pos();
-        // Prototype only: centered on registered arrival, not a persisted territory.
-        int radius=kind==HubContent.Home.SKY || kind==HubContent.Home.OCEAN?64:kind==HubContent.Home.STONE?24:24;
+        var origin=home.origin();
+        int radius=kind==HubContent.Home.SKY || kind==HubContent.Home.OCEAN?64:24;
         var min=origin.offset(-radius,-down,-radius);
         var max=origin.offset(radius-1,up,radius-1);
         if(min.getY()<level.getMinBuildHeight() || max.getY()>=level.getMaxBuildHeight()
             || 4L*radius*radius*(down+up+1)>1048576L) {Copperline.say(p,"Clone volume exceeds limits.");return 0;}
-        if(kind==HubContent.Home.WILDS)return NearbyWildsHomes.requestClone(p,origin,min,max,move)?1:0;
+        if(!home.arrivalInside(min,max)){
+            Copperline.say(p,"Use /copperline home set inside the base first. The arrival, floor and headroom must fit within "
+                +min.toShortString()+" through "+max.toShortString()+".");return 0;
+        }
+        if(kind==HubContent.Home.WILDS)return NearbyWildsHomes.requestClone(p,home,min,max,move)?1:0;
         if(move){Copperline.say(p,"Moving a whole base is available for Wilds homes.");return 0;}
-        job=new Job(p,origin,min,max);
+        job=new Job(p,home,min,max);
         Copperline.say(p,"Preparing a test clone. Original home and claims will remain unchanged.");
         return 1;
     }
     private static final class Job {
         final ServerPlayer player;
         final ServerLevel level;
+        final HubContent.Homestead address;
+        final UUID owner;
         final BlockPos origin,min,max;
         final long deadline;
         final List<ChunkPos> tickets=new ArrayList<>();
         BlockPos target;
         int requested,attempts;
-        Job(ServerPlayer p,BlockPos origin,BlockPos min,BlockPos max) {
-            player=p;level=p.serverLevel();this.origin=origin;this.min=min;this.max=max;deadline=level.getGameTime()+1200;
+        Job(ServerPlayer p,HubContent.Homestead address,BlockPos min,BlockPos max) {
+            this.address=address;owner=HubContent.owner(p);
+            player=p;level=p.serverLevel();this.origin=address.origin();this.min=min;this.max=max;deadline=level.getGameTime()+1200;
         }
         void addChunks(BlockPos a,BlockPos b) {
             for(int z=a.getZ()>>4;z<=b.getZ()>>4;z++)for(int x=a.getX()>>4;x<=b.getX()>>4;x++){
@@ -82,6 +89,10 @@ final class HomeClone {
         }
         boolean advance() {
             if(level.getServer().getPlayerList().getPlayer(player.getUUID())!=player || player.serverLevel()!=level || !player.isAlive())return true;
+            if(!player.hasPermissions(2) || player.isSpectator() || !owner.equals(HubContent.owner(player))
+                    || !address.equals(HubContent.Registry.of(player.server).get(owner,address.home()))){
+                Copperline.say(player,"Preview cancelled because permission, team or home address changed.");return true;
+            }
             if(level.getGameTime()>deadline || (target==null && attempts>=24)){Copperline.say(player,"No safe clone destination found.");return true;}
             if(target==null){
                 attempts++;
@@ -108,8 +119,9 @@ final class HomeClone {
             var shift=target.subtract(origin);var a=min.offset(shift);var b=max.offset(shift);
             if(!isolated(level,target,player) || !pristine(a,b)){release();return false;}
             cloneBlocks(level,min,max,origin,target);
-            if(!HubContent.safeHome(level,target)){Copperline.say(player,"Clone pasted but arrival is obstructed. Original home unchanged.");return true;}
-            player.teleportTo(level,target.getX()+.5,target.getY(),target.getZ()+.5,player.getYRot(),player.getXRot());
+            var arrival=address.arrivalAt(target);
+            if(!HubContent.safeHome(level,arrival)){Copperline.say(player,"Clone pasted but arrival is obstructed. Original home unchanged.");return true;}
+            player.teleportTo(level,arrival.getX()+.5,arrival.getY(),arrival.getZ()+.5,player.getYRot(),player.getXRot());
             Copperline.say(player,"Test clone created. Your original home and respawn are unchanged.");return true;
         }
         boolean pristine(BlockPos a,BlockPos b){

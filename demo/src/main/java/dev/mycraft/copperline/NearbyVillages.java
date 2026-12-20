@@ -205,7 +205,7 @@ public final class NearbyVillages {
         var home = HubContent.Home.of(player.level().dimension());
         if (home != null) {
             var registered = HubContent.homeOf(player, home);
-            return registered == null ? null : registered.pos();
+            return registered == null ? null : registered.origin();
         }
         return player.level().dimension() == Level.OVERWORLD ? player.serverLevel().getSharedSpawnPos() : null;
     }
