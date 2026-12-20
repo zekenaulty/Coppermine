@@ -196,6 +196,19 @@ Fixed layouts are counted separately as `native`. This includes existing station
 
 Pass an individual tier ZIP to `texture_progress.py` to check that archive, its effective tiers and metadata. The CSV groups remaining work into review batches of at most six. It distinguishes paintings, variants, registered treatments and inherited paths. A changed hash proves a byte change only. The shulker block sprite, for example, supplies particles while the placed box uses an entity skin. Run the Chromium gallery regression with `CHROME_BIN` set to a local Chromium executable.
 
+### Fit currents, reading screens and finds
+
+The layered exporter recognizes 15 book and menu surfaces, 12 Lootr container states and 28 pottery atlases on the locked build. Verify the book with editable text and both page arrows. Check a scrolling advancement graph, its title and the transparent opening. For Lootr, compare opened, unopened and trapped variants side by side. The renderer uses separate legacy materials. A matching silhouette alone cannot distinguish those states. Keep the narrow outlines of the pottery designs and the broken edges of opened pots.
+
+Add `--liquids "$out/liquids"` to the layered export command to register an original transparent **accent sheet** over seven still and seven flowing surfaces. Without this argument the existing game and mod resources supply those surfaces. The solid water overlay carries tint and stays outside this layer. Keep the sheet and the selection private, next to the art library. The importer reads two files.
+
+- `sheet.png` is the original transparent sheet. The nine cells are square, at least 128 pixels across. Inspect each cut for low-alpha marks, clipped strokes and detached flecks. Keep a clear margin on every side.
+- `selection.json` holds the original `prompt`, the sheet’s lowercase `sha256`, a `boxes` object and a `sources` object. Each box is a measured [left, top, right, bottom] rectangle with exclusive right and bottom edges. Key them by `water`, `lava`, `potion`, `milk`, `chocolate`, `honey`, `tea`, `water_run` and `lava_run`. Every key in `art.fluid_materials.PROFILES` maps to a pair of SHA-256 digests in `sources`, first the PNG and then its untouched animation sidecar. Use JSON null for static honey. Recheck the renderer and frame order before accepting changed inputs.
+
+A full-height falling side uses just the first half of each UV axis of the flowing texture. Inspect **a repeated quarter** as well as the whole atlas and the slanted top face. The first 07 trial passed a full-atlas check but broke the wall period. In 07a the detail repeats every block, with one source texel of downstream travel per animation frame. The six repeating source liquids retain four identical quarters. Water retains the differences among its four quarters. Lava flow wraps after 16 frames. Still lava uses 20 frames in a 38-step forward and reverse sequence. Use the original alpha at every size and leave water and potion neutral for runtime tinting.
+
+From the repository root, set `PYTHONPATH` to `scripts` and run `python -m unittest fluid_materials_test reading_materials_test pottery_materials_test furniture_materials_test`. For the locked assets supply the local client and Lootr JARs as described by the tests. Use the [repeat review](texture-repeat-evidence.md) alongside the in-game moving surfaces. The layer receipt gives the names and hashes of fitted textures. It does not count these as independently painted full frames.
+
 ### Bring original paintings into the gallery
 
 Add `--gallery "$out/gallery"` to the layered preview command. Give each selected sheet its own subfolder with a full-resolution `sheet.png` and a `selection.json`. Keep rejected experiments elsewhere. The gallery reads the sheets offline and makes no requests. Use a new output directory when a selection changes.

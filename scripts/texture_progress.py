@@ -167,6 +167,15 @@ def layers(source, pack, targets, actual):
         raise ValueError("Painting tier and layer methods disagree")
 
     result = {}
+    fluids = {key: entries[name] for key, name in names.items() if entries[name]["method"] == "fitted fluid"}
+    if fluids:
+        from art import fluid_materials
+
+        pairs = {(record["sheet"], record["selection"]) for record in fluids.values()}
+        if fluids.keys() != fluid_materials.PROFILES.keys() or len(pairs) != 1:
+            raise ValueError("Incomplete or inconsistent ripple sheet receipts")
+        if not all(re.fullmatch("[0-9a-f]{64}", h) for h in next(iter(pairs))):
+            raise ValueError("Invalid ripple receipt")
     for key, name in names.items():
         record = entries[name]
         method = record["method"]
@@ -215,6 +224,12 @@ def layers(source, pack, targets, actual):
             ns, _, path = parent.partition(":")
             if ns != "minecraft" or f"assets/minecraft/textures/block/{path}.png" not in dedicated:
                 raise ValueError(f"Missing variant painting: {name}")
+        if method == "fitted fluid":
+            width, frames = fluid_materials.layout(key)
+            side = width * effective // 16
+            if (dimensions != (side, side * frames) or animated != (frames > 1)
+                    or (int(targets[key]["Width"]), int(targets[key]["Height"])) != (width, width*frames)):
+                raise ValueError(f"Invalid fluid strip: {name}")
         if method.startswith("restored workshop "):
             verify_workshop(name, entries)
         if method == "fitted entity" and record["material"] != receipt["materials"]:
