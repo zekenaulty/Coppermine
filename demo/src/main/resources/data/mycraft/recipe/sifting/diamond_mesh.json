@@ -40,6 +40,10 @@
     },
     {
       "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "mycraft:uranium_fleck",
+      "chance_percent": 2
     }
   ]
 }

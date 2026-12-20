@@ -7,7 +7,6 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
@@ -127,8 +126,7 @@ public final class SolarHearthBlock extends BaseEntityBlock implements ConduitCo
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.getMainHandItem().isEmpty() || !player.getOffhandItem().isEmpty()) return InteractionResult.PASS;
         if (level.isClientSide) return InteractionResult.SUCCESS;
-        if (player instanceof ServerPlayer sp && level instanceof ServerLevel sl && level.getBlockEntity(pos) instanceof SolarHearthEntity be) {
-            SolarThermalNetwork.inspect(sl, pos);
+        if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof SolarHearthEntity be) {
             be.witnessIfKindled(sp);
             sp.displayClientMessage(be.status(), true);
             return InteractionResult.CONSUME;

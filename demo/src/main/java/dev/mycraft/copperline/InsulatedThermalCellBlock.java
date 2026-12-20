@@ -5,7 +5,6 @@ import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -141,9 +140,8 @@ public final class InsulatedThermalCellBlock extends BaseEntityBlock implements 
             return InteractionResult.PASS;
         }
         if (level.isClientSide) return InteractionResult.SUCCESS;
-        if (player instanceof ServerPlayer sp && level instanceof ServerLevel sl
+        if (player instanceof ServerPlayer sp
                 && level.getBlockEntity(pos) instanceof InsulatedThermalCellEntity be) {
-            SolarThermalNetwork.inspect(sl, pos);
             sp.displayClientMessage(be.status(), true);
             return InteractionResult.CONSUME;
         }

@@ -128,6 +128,10 @@ public final class MiningSkill {
         if(clearPlaced(e.getLevel(),e.getPos()) || !(e.getBreaker() instanceof ServerPlayer p) || p instanceof FakePlayer
            ||p.isCreative()||p.isSpectator()||!e.getTool().is(ItemTags.PICKAXES)
            ||(e.getState().requiresCorrectToolForDrops()&&!e.getTool().isCorrectToolForDrops(e.getState())))return;
+        // The placement ledger above rejects re-mining. A silk-touched ore never yields a second product.
+        if((e.getState().is(Blocks.EMERALD_ORE)||e.getState().is(Blocks.DEEPSLATE_EMERALD_ORE))
+                &&e.getDrops().stream().anyMatch(drop->drop.getItem().is(Items.EMERALD)))
+            RewardDelivery.give(p,new ItemStack(CompactReactorContent.FLECK.get(),e.getState().is(Blocks.EMERALD_ORE)?1:4));
         var d=data(p);long old=marks(p),next=TradeRanks.add(d,v+BeltContent.useBonus(p,e.getTool(),v));
         int r=rank(next);
         if(old==0)Copperline.say(p,"Mining ledger opened. Your first pocket turns up within 12 mining strokes. /copperline mining shows your rank. Spend XP with /copperline shop.");

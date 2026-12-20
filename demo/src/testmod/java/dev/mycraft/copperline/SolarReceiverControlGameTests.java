@@ -35,6 +35,7 @@ public class SolarReceiverControlGameTests {
             cells.add(cell);
         }
         receiver.setCap(HeatLevel.KINDLED);
+        var secondAt = at.south();
         long[] start = {0};
         h.startSequence()
                 .thenWaitUntil(() -> h.assertTrue(receiver.heatLevel() == HeatLevel.KINDLED,
@@ -48,10 +49,14 @@ public class SolarReceiverControlGameTests {
                     var summary = SolarThermalNetwork.inspect(level, at);
                     h.assertTrue(summary.deliveredLevel() == HeatLevel.KINDLED && summary.receiverWatts() == 9_000,
                             "Network inspection must describe the actual capped output and draw");
-                    var secondAt = at.south();
                     level.setBlockAndUpdate(secondAt, SolarThermalContent.SOLAR_RECEIVER.get().defaultBlockState());
                     var second = (SolarHeatReceiverEntity) level.getBlockEntity(secondAt);
                     second.setCap(HeatLevel.SMOULDERING);
+                    var pending = SolarThermalNetwork.inspect(level, at);
+                    h.assertTrue(second.heatLevel() == HeatLevel.NONE && pending.receiverWatts() == 9_000,
+                            "The new receiver must wait for a paid step");
+                })
+                .thenWaitUntil(() -> {
                     var mixed = SolarThermalNetwork.inspect(level, at);
                     h.assertTrue(mixed.deliveredLevel() == HeatLevel.KINDLED
                                     && mixed.lowestDeliveredLevel() == HeatLevel.SMOULDERING && mixed.receiverWatts() == 12_000,
@@ -61,6 +66,30 @@ public class SolarReceiverControlGameTests {
                 .thenExecute(() -> receiver.setCap(HeatLevel.SEETHING))
                 .thenWaitUntil(() -> h.assertTrue(receiver.heatLevel() == HeatLevel.SEETHING,
                         "Changing the cap back must still permit superheated recipes"))
+                .thenSucceed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void unevenReserveNeverExceedsOneStepPerCell(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 2, 2);
+        h.setBlock(at, SolarThermalContent.SOLAR_RECEIVER.get());
+        var receiver = (SolarHeatReceiverEntity)h.getBlockEntity(at);
+        var cells = new InsulatedThermalCellEntity[3];
+        for (int i = 0; i < cells.length; i++) {
+            var pos = at.east(i + 1);
+            h.setBlock(pos, SolarThermalContent.THERMAL_CELL.get());
+            cells[i] = (InsulatedThermalCellEntity)h.getBlockEntity(pos);
+            cells[i].setStoredJoules(i == 2 ? 1 : 20_000);
+        }
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(receiver.heatLevel() == HeatLevel.SEETHING,
+                        "two full-rate cells should sustain Seething heat"))
+                .thenExecute(() -> {
+                    h.assertTrue(cells[0].storedJoules() >= 14_000 && cells[1].storedJoules() >= 14_000,
+                            "a base cell supplied more than 6 kJ in one step");
+                    h.assertTrue(cells[0].storedJoules() + cells[1].storedJoules() + cells[2].storedJoules() == 28_001,
+                            "the first Seething step must cost exactly 12 kJ");
+                })
                 .thenSucceed();
     }
 
