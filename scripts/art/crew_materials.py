@@ -30,7 +30,7 @@ _VANILLA = {
     "type/snow": "a41f77f00f4fd5a2", "type/swamp": "f33e843fdc100302", "type/taiga": "c6832c0f785fa4af",
 }
 _TRADES = {
-    "crusher": "aef4558423a1f45b", "line_fitter": "5c4adacc5d27824e", "miller": "870a07a5e405df97",
+    "crusher": "aef4558423a1f45b", "line_fitter": "dbb6039c802c7c6a", "miller": "870a07a5e405df97",
     "ore_dresser": "cd28f8caf8bdf77c", "presswright": "f33259d17e71aaa5",
     "sawyer": "8c53a88dd8774294", "smelter": "1507307ff17bdb7c", "washer": "0167f310ce5aa585",
 }

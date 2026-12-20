@@ -49,6 +49,17 @@ class CrewTests(unittest.TestCase):
             self.assertEqual(len(set(output.values())), 1)
         return output
 
+    def test_line_fitter_apron_is_on_the_visible_robe(self):
+        for entity in ("villager", "zombie_villager"):
+            data = (ROOT / f"entity/{entity}/profession/line_fitter.png").read_bytes()
+            art = pixels(data)
+            self.assertEqual((64, 64, 4), art.shape)
+            self.assertFalse(art[:44, :, 3].any())
+            self.assertTrue((art[52:54, :28, 3] == 255).all())
+            self.assertTrue((art[54:59, 6:14, 3] == 255).all())
+            self.assertEqual(tuple(art[52, 9, :3]), (227, 171, 113))
+            self.assertEqual(tuple(art[55, 12, :3]), (195, 208, 206))
+
     def test_all_remaining_copperline_layers(self):
         needed = {f.relative_to(ROOT).as_posix()[:-4] for family in ("entity", "models/armor")
                   for f in (ROOT / family).rglob("*.png")}

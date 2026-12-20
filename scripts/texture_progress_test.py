@@ -166,6 +166,45 @@ class ProgressTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Native material"):
                 progress.checklist(self.csv, archive)
 
+    def test_gallery_dimensions_are_per_block(self):
+        archive, receipt = self.preview()
+        name = "assets/minecraft/textures/painting/sea.png"
+        record = receipt["entries"].pop("assets/minecraft/textures/gui/slot.png")
+        receipt["entries"][name] = record
+        receipt["counts"]["original wall art"] = receipt["counts"].pop("workshop-widget")
+        record.update(method="original wall art", sheet="1" * 64, selection="2" * 64,
+                      box=[0, 0, 640, 320], blocks=[2, 1], pixels=320)
+        with ZipFile(archive) as pack:
+            files = {k: pack.read(k) for k in pack.namelist() if not k.endswith("/gui/slot.png")}
+        files[name] = png(Image.new("RGB", (128, 64), "navy"))
+        with ZipFile(archive, "w") as pack:
+            for k, data in files.items():
+                pack.writestr(k, data)
+        record["output"]["64"] = digest(files[name])
+        receipt["tiers"]["64"]["sha256"] = digest(archive.read_bytes())
+        with self.csv.open(newline="") as handle:
+            rows = list(csv.reader(handle))
+        row = next(r for r in rows if r[2] == "gui/slot")
+        row[1:5] = ["painting", "painting/sea", "32", "16"]
+        with self.csv.open("w", newline="") as handle:
+            csv.writer(handle).writerows(rows)
+        receipt["inventory"] = digest(self.csv.read_bytes())
+        manifest = self.root / "layer-manifest.json"
+        manifest.write_text(json.dumps(receipt))
+        rows, _ = progress.checklist(self.csv, archive)
+        scene = next(r for r in rows if r["Texture"] == "painting/sea")
+        self.assertEqual((64, "Review in-world painting"), (scene["EffectiveTier"], scene["NextStep"]))
+        for malformed in ([0, 0, 32000, 320], [0, 0, 640.0, 320], [True, 0, 641, 320], [0, 0, 640]):
+            record["box"] = malformed
+            manifest.write_text(json.dumps(receipt))
+            with self.subTest(box=malformed), self.assertRaises(ValueError):
+                progress.checklist(self.csv, archive)
+        record["box"] = [0, 0, 640, 320]
+        record["pixels"] = 640
+        manifest.write_text(json.dumps(receipt))
+        with self.assertRaisesRegex(ValueError, "gallery receipt"):
+            progress.checklist(self.csv, archive)
+
     def test_verified_workshop_pairs(self):
         fixed = "assets/mycraft/textures/item/widget_fixed.png"
         mask = "assets/mycraft/textures/item/widget_metal.png"

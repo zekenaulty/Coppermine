@@ -47,6 +47,16 @@ class FinishTests(unittest.TestCase):
         for meta in (b'{"animation":{"width":4}}', b'{"custom":true}'):
             self.assertIsNone(pack_finishes.render(row, data, meta, self.swatches)[0])
 
+    def test_light_colored_items_are_not_debug_light_levels(self):
+        swatch = sample("icons/color_blank")[0] | {"Namespace": "ftblibrary"}
+        self.assertEqual(pack_finishes.role(swatch), "runtime color swatch")
+        for level in range(16):
+            self.assertEqual(pack_finishes.role(sample(f"item/light_{level:02}")[0]),
+                             "renderer mask or technical icon")
+        for dye in ("blue", "gray"):
+            for item in ("dye", "candle"):
+                self.assertIsNone(pack_finishes.role(sample(f"item/light_{dye}_{item}")[0]))
+
     def test_animated_mask_and_neutral_pixels(self):
         row, data, meta = sample(animation=True)
         output, kind = pack_finishes.render(row, data, meta, self.swatches)
@@ -93,6 +103,15 @@ class FinishTests(unittest.TestCase):
             (args.original / tiers.PRIMARY).write_bytes(tiers.zip_bytes(files))
             tiers.export(args.original, args.painted)
             rows = [sample(), sample("item/clock", animation=True), sample("font/test")]
+            args.gallery = root / "gallery"
+            folder = args.gallery / "postcards"
+            folder.mkdir(parents=True)
+            wall = png(Image.new("RGBA", (320, 160), "gold"))
+            (folder / "sheet.png").write_bytes(wall)
+            (folder / "selection.json").write_text(json.dumps(dict(
+                images={"sea": [0, 0, 320, 160]}, sha256=digest(wall), prompt="A ship")))
+            row, data, meta = sample("painting/sea")
+            rows.append((row | dict(Width="32", Height="16"), data, meta))
             with (patch.object(collection, "verified_sources", return_value=rows),
                   patch.object(collection.wood_species, "build", return_value={}),
                   patch.object(collection.entity_materials, "materials", return_value=(self.swatches, "sig")),
@@ -102,12 +121,14 @@ class FinishTests(unittest.TestCase):
                 receipt = json.loads((args.out / "layer-manifest.json").read_bytes())
                 self.assertEqual(receipt["entries"], result)
                 self.assertEqual(receipt["counts"], {"dedicated painting": 1, "registered animation": 1,
-                                                     "inherited": 1})
-                self.assertIn("1 dedicated paintings", (args.out / "index.html").read_text(encoding="utf8"))
+                                                     "inherited": 1, "original wall art": 1})
+                self.assertIn("1 painted sprites and 1 gallery textures", (args.out / "index.html").read_text(encoding="utf8"))
                 for size in tiers.CORE:
                     pack = args.out / f"Copperline-Original-{size}x.zip"
                     self.assertEqual(receipt["tiers"][str(size)]["sha256"], digest(pack.read_bytes()))
                     with ZipFile(pack) as archive:
+                        scene = archive.read("assets/minecraft/textures/painting/sea.png")
+                        self.assertEqual(Image.open(BytesIO(scene)).size, (2*size, size))
                         path = "assets/minecraft/textures/item/clock.png"
                         self.assertEqual(archive.read(path + ".mcmeta"), rows[1][2])
                         self.assertEqual(digest(archive.read(path)), result[path]["output"][str(size)])

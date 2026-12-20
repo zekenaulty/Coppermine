@@ -11,6 +11,7 @@ from zipfile import BadZipFile, ZipFile
 from PIL import Image
 
 from art.mod_sources import resource
+from art import wall_art
 from art.texture_sheets import digest
 from art.workshop_paintings import paintings
 from texture_inventory import HEADER
@@ -190,6 +191,19 @@ def layers(source, pack, targets, actual):
             result[key] = (method, size, "native", "", "")
             continue
         effective = painted["sizes"].get(name, min(size, 64))
+        if method == "original wall art":
+            w, h = (int(targets[key][k]) for k in ("Width", "Height"))
+            cols, rows = w // 16, h // 16
+            l, t, r, b = wall_art.measured_box(record["box"])
+            if (not name.startswith("assets/minecraft/textures/painting/") or metadata is not None
+                    or w not in (16, 32, 48, 64) or h not in (16, 32, 48, 64)
+                    or record["blocks"] != [cols, rows]
+                    or record["pixels"] != wall_art.detail_limit(r-l, b-t, cols, rows)
+                    or not all(re.fullmatch("[0-9a-f]{64}", record[k]) for k in ("sheet", "selection"))):
+                raise ValueError(f"Invalid gallery receipt: {name}")
+            effective = size if record["pixels"] >= size else 64
+            if dimensions != (cols*effective, rows*effective):
+                raise ValueError(f"Changed wall painting dimensions: {name}")
         if effective not in {size, min(size, 64)} or (name in dedicated and dimensions[0] != effective):
             raise ValueError(f"Invalid effective tier: {name}")
         # The manifest gives individual PNG hashes only for the core three sizes.
@@ -219,6 +233,8 @@ def layers(source, pack, targets, actual):
 def next_step(status, mismatch, method, layered):
     if mismatch:
         return "Review animation metadata"
+    if layered and method == "original wall art":
+        return "Review in-world painting"
     if layered and method.startswith("native "):
         return "Check native renderer"
     if layered and method.startswith("restored workshop "):

@@ -9,8 +9,10 @@ from zipfile import BadZipFile, ZipFile
 
 from PIL import Image
 
-from art import (crew_materials, dyed_materials, entity_materials, interface_materials,
-                 livestock_materials, pack_finishes, station_surfaces, wheel_materials, wood_species)
+from art import (armor_materials, create_surfaces, crew_materials, dyed_materials,
+                 entity_materials, furniture_materials, interface_materials,
+                 livestock_materials, pack_finishes, station_surfaces, wall_art,
+                 wheel_materials, wood_species)
 from art.texture_sheets import digest, png
 from art.texture_sources import verified_sources
 from block_textures import encode, read, save_import
@@ -105,7 +107,10 @@ def build(args):
     entity, layers = entity_materials.build(args.minecraft_jar, args.workshop_sources, args.uv_csv)
     variants = wood_species.build(args.original)
     legacy = workshop_layers(getattr(args, "workshop_library", None), getattr(args, "workshop", None))
-    pending = set(painted["sources"]) | set(layers) | set(variants) | set(legacy)
+    gallery = wall_art.load(getattr(args, "gallery", None))
+    if gallery.keys() & painted["sources"].keys():
+        raise ValueError("Conflicting original art sources")
+    pending = set(gallery) | set(painted["sources"]) | set(layers) | set(variants) | set(legacy)
     entries = {}
     counts = Counter()
     for row, data, meta in verified_sources(args.inventory, args.minecraft_jar, args.mod_cache):
@@ -120,6 +125,12 @@ def build(args):
             for pack in packs.values():
                 if pack.get(entry + ".mcmeta") != meta:
                     raise ValueError(f"Painting metadata changed for {entry}")
+        elif entry in gallery:
+            outputs, details = wall_art.render(gallery[entry], row, meta, packs)
+            for size, pack in packs.items():
+                pack[entry] = outputs[size]
+            record.update(details)
+            method = "original wall art"
         elif entry in legacy:
             outputs, details = restore(entry, legacy[entry], data, meta)
             merge_registered(packs, entry, outputs, meta)
@@ -150,6 +161,12 @@ def build(args):
                 renderer = station_surfaces
             elif (ns, name) in crew_materials.SUPPORTED:
                 renderer = crew_materials
+            elif (ns, name) in armor_materials.SUPPORTED:
+                renderer = armor_materials
+            elif (ns, name) in furniture_materials.SUPPORTED:
+                renderer = furniture_materials
+            elif (ns, name) in create_surfaces.SUPPORTED:
+                renderer = create_surfaces
             elif row["Category"] == "gui":
                 renderer = interface_materials
             elif ns == "create" and name.startswith("block/") and name[6:] in wheel_materials.SUPPORTED:
@@ -172,7 +189,7 @@ def build(args):
                     with Image.open(BytesIO(outputs[64])) as asset:
                         if asset.size != dimensions:
                             raise ValueError(f"Changed native layout for {entry}")
-                    record["native"] = dimensions
+                    record["native"] = list(dimensions)
                 merge_registered(packs, entry, outputs, meta)
             else:
                 record["reason"] = method
@@ -193,7 +210,8 @@ def build(args):
             "description": f"Copperline | Workshop preview | {size}x"}})
         archive = zip_bytes(pack)
         files[root / filename] = archive
-        at_target = (painted["tiers"][str(size)]["at_target"] if size > 64
+        large_works = sum(entries[k]["pixels"] >= size for k in gallery)
+        at_target = (painted["tiers"][str(size)]["at_target"] + large_works if size > 64
                      else len(entries) - counts["inherited"] - native)
         fallback = len(entries) - counts["inherited"] - at_target - native
         tiers[str(size)] = dict(sha256=digest(archive), at_target=at_target, fallback_64=fallback,
@@ -201,12 +219,14 @@ def build(args):
         print(f"{filename}: {at_target} at target, {fallback} at 64x fallback, {native} native layouts")
     files[root / "layer-manifest.json"] = encode(dict(counts=dict(counts), tiers=tiers, entries=entries,
         materials=swatch_hash, painting_tiers=painted["tiers"], inventory=digest(args.inventory.read_bytes())))
-    previews = {k: [b64encode(packs[s][k]).decode("ascii") for s in CORE] for k in sorted(painted["sources"])}
+    previews = {k: [b64encode(packs[s][k]).decode("ascii") for s in CORE]
+                for k in sorted(painted["sources"].keys() | gallery.keys())}
     summary = {s: [t["at_target"], t["fallback_64"], t["native"]] for s, t in tiers.items()}
     template = Path(__file__).with_name("art").joinpath("tier_preview.html").read_text(encoding="utf-8")
     page = template.replace("__TIERS__", json.dumps(summary)).replace("__PREVIEWS__", json.dumps(previews))
     restored = sum(n for method, n in counts.items() if method.startswith("restored workshop "))
-    note = (f"Showing {len(previews):,} dedicated paintings. The private ZIPs below also contain "
+    note = (f"Showing {len(painted['sources']):,} painted sprites and {len(gallery)} gallery textures. "
+            "The private ZIPs below also contain "
             f"{restored:,} verified Workshop sprites and "
             f"{len(entries) - len(previews) - counts['inherited'] - restored - native:,} variants and fitted finishes. "
             f"{native:,} layers use fixed native dimensions. "
@@ -222,6 +242,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ("inventory", "minecraft-jar", "mod-cache", "workshop-sources", "uv-csv", "original", "painted", "out"):
         parser.add_argument("--" + flag, required=True, type=Path)
+    parser.add_argument("--gallery", type=Path, help="Original paintings with measured sheet selections")
     parser.add_argument("--workshop-library", type=Path, help="Optional private Copperline 64x job library")
     parser.add_argument("--workshop", type=Path, help="Matching dated Copperline-64x.zip export")
     build(parser.parse_args())
