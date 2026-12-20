@@ -140,6 +140,22 @@ class ProgressTests(unittest.TestCase):
         (self.root / "layer-manifest.json").write_text(json.dumps(receipt))
         return archive, receipt
 
+    def test_verified_workshop_pairs(self):
+        fixed = "assets/mycraft/textures/item/widget_fixed.png"
+        mask = "assets/mycraft/textures/item/widget_metal.png"
+        shared = dict(source="abc", output={"16": "abc"}, cell=0, sheet="ink",
+                      material="silver", revision="123", request="456")
+        entries = {fixed: dict(shared, pair=mask, method="restored workshop item"),
+                   mask: dict(shared, pair=fixed, method="restored workshop tint")}
+        for name in entries:
+            progress.verify_workshop(name, entries)
+        entries[mask]["cell"] = 1
+        with self.assertRaisesRegex(ValueError, "tint pair"):
+            progress.verify_workshop(fixed, entries)
+        del entries[fixed]
+        with self.assertRaisesRegex(ValueError, "tint pair"):
+            progress.verify_workshop(mask, entries)
+
     def test_layers_keep_original_art_queue_and_64x_fallbacks(self):
         for size in (64, 256):
             archive, receipt = self.preview(size)

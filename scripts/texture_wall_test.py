@@ -73,6 +73,17 @@ class WallTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Keeping existing"):
                 wall.review(source, plan, ["a"], out, "join", edited)
 
+    def test_grain_pass_repairs_only_center_of_stacked_join(self):
+        src = Image.new("RGB", (257, 257), "red")
+        src.putpixel((145, 150), (10, 122, 10))
+        guide = wall.wrap(src, vertical=True)
+        self.assertEqual(guide.getpixel((145, 21)), (10, 122, 10))
+        result = wall.interior(src, Image.new("RGB", src.size, "blue"), grain=True)
+        self.assertEqual(result.getpixel((128, 0)), (0, 0, 255))
+        self.assertEqual(result.getpixel((128, 256)), (0, 0, 255))
+        for box in ((0, 0, 56, 257), (201, 0, 257, 257), (0, 65, 257, 192)):
+            self.assertEqual(result.crop(box).tobytes(), src.crop(box).tobytes())
+
     def test_no_transparent_or_tiny_replacements(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)

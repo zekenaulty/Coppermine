@@ -54,6 +54,46 @@ def merge_registered(packs, entry, outputs, meta):
             pack[entry + ".mcmeta"] = meta
 
 
+def workshop_layers(library, workshop):
+    """Opt in to local authoring jobs. A dated compatibility ZIP alone has insufficient evidence."""
+    if library is None and workshop is None:
+        return {}
+    if library is None or workshop is None:
+        raise ValueError("Provide both the Workshop job library and the dated Workshop archive")
+    from art import legacy_items, legacy_workshop
+
+    blocks = legacy_workshop.build(library, workshop)
+    items = legacy_items.build(library, workshop)
+    if blocks.keys() & items.keys():
+        raise ValueError("Duplicate restored Workshop sprites")
+    return {**blocks, **items}
+
+
+def restore(entry, layer, data, meta):
+    """Refuse drift in the shipped defaults, frame timings or renderer masks."""
+    outputs, sidecar, details = layer
+    if (not entry.startswith("assets/mycraft/textures/") or not details["method"].startswith("restored workshop ")
+            or {"source", "metadata", "output", "reason"}.intersection(details)):
+        raise ValueError(f"Unexpected restored layer {entry}")
+    if (sidecar is None) != (meta is None) or (sidecar and
+            sidecar.replace(b"\r\n", b"\n") != meta.replace(b"\r\n", b"\n")):
+        raise ValueError(f"Workshop timing changed for {entry}")
+    with Image.open(BytesIO(data), formats=["PNG"]) as source:
+        original = source.convert("RGBA")
+    for size in CORE:
+        with Image.open(BytesIO(outputs[size]), formats=["PNG"]) as sprite:
+            if sprite.is_animated or sprite.size != (size, original.height * size // 16):
+                raise ValueError(f"Workshop frame layout changed for {entry}")
+            rgba = sprite.convert("RGBA")
+            if size == 16 and rgba.tobytes() != original.tobytes():
+                raise ValueError(f"Workshop no longer matches the default for {entry}")
+            if "/block/" in entry:
+                mask = original.getchannel("A").resize(rgba.size, Image.Resampling.NEAREST)
+                if mask.tobytes() != rgba.getchannel("A").tobytes():
+                    raise ValueError(f"Workshop block mask changed for {entry}")
+    return outputs, details
+
+
 def build(args):
     root = args.out.resolve()
     if root.is_relative_to(args.painted.resolve()):
@@ -64,7 +104,8 @@ def build(args):
     swatches, swatch_hash = entity_materials.materials(args.workshop_sources)
     entity, layers = entity_materials.build(args.minecraft_jar, args.workshop_sources, args.uv_csv)
     variants = wood_species.build(args.original)
-    pending = set(painted["sources"]) | set(layers) | set(variants)
+    legacy = workshop_layers(getattr(args, "workshop_library", None), getattr(args, "workshop", None))
+    pending = set(painted["sources"]) | set(layers) | set(variants) | set(legacy)
     entries = {}
     counts = Counter()
     for row, data, meta in verified_sources(args.inventory, args.minecraft_jar, args.mod_cache):
@@ -79,6 +120,11 @@ def build(args):
             for pack in packs.values():
                 if pack.get(entry + ".mcmeta") != meta:
                     raise ValueError(f"Painting metadata changed for {entry}")
+        elif entry in legacy:
+            outputs, details = restore(entry, legacy[entry], data, meta)
+            merge_registered(packs, entry, outputs, meta)
+            record.update(details)
+            method = record["method"]
         elif entry in variants:
             master, parent = variants[entry]
             source_key = "assets/minecraft/textures/block/" + parent.split(":")[1] + ".png"
@@ -145,8 +191,10 @@ def build(args):
     summary = {s: [t["at_target"], t["fallback_64"]] for s, t in tiers.items()}
     template = Path(__file__).with_name("art").joinpath("tier_preview.html").read_text(encoding="utf-8")
     page = template.replace("__TIERS__", json.dumps(summary)).replace("__PREVIEWS__", json.dumps(previews))
+    restored = sum(n for method, n in counts.items() if method.startswith("restored workshop "))
     note = (f"Showing {len(previews):,} dedicated paintings. The private ZIPs below also contain "
-            f"{len(entries) - len(previews) - counts['inherited']:,} variants and fitted finishes. "
+            f"{restored:,} verified Workshop sprites and "
+            f"{len(entries) - len(previews) - counts['inherited'] - restored:,} variants and fitted finishes. "
             f"{counts['inherited']:,} paths inherit game or mod art. See the "
             '<a href="layer-manifest.json">layer manifest</a> for every path.')
     files[root / "index.html"] = page.replace("<!-- collection -->", "<p>" + note + "</p>").encode("utf-8")
@@ -159,6 +207,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ("inventory", "minecraft-jar", "mod-cache", "workshop-sources", "uv-csv", "original", "painted", "out"):
         parser.add_argument("--" + flag, required=True, type=Path)
+    parser.add_argument("--workshop-library", type=Path, help="Optional private Copperline 64x job library")
+    parser.add_argument("--workshop", type=Path, help="Matching dated Copperline-64x.zip export")
     build(parser.parse_args())
 
 
