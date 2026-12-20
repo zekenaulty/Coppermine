@@ -29,7 +29,7 @@ public final class ConduitMenu extends AbstractContainerMenu {
             PRIORITY_DOWN = 26, PRIORITY_UP = 27, ROUND_ROBIN = 30, SELF_FEED = 31, SPEED = 32, INVERT = 33, STRONG = 34,
             FILTER_SIDE = 35, DENY = 36, COMPONENTS = 37, LIMIT = 38, CLEAR = 39, LESS = 40, MORE = 41, MUCH_LESS = 42,
             MUCH_MORE = 43, FACE = 44, INSERT_CHANNEL_BACK = 45, EXTRACT_CHANNEL_BACK = 46, SIGNAL_BACK = 47,
-            NETWORK_VIEW = 48, CONFIGURE = 49, TARGET = 50, NEXT_RULE = 56, PREVIOUS_RULE = 57,
+            NETWORK_VIEW = 48, CONFIGURE = 49, TARGET = 50, NEXT_RULE = 56, PREVIOUS_RULE = 57, SHAFT = 58, SHAFT_PAIR = 59,
             /** Copy with a {@link ConduitClipboard.Scope} (60-63), and paste (64) (#231). */
             COPY = 60, PASTE = 64;
 
@@ -225,6 +225,8 @@ public final class ConduitMenu extends AbstractContainerMenu {
         if (id >= 110 && id < 110 + ConduitFilter.SIZE) return setGhost(id - 110, ItemStack.EMPTY, FluidStack.EMPTY);
         if (id == FILTER_SIDE) { filterSide = 1 - filterSide; return true; }
         if (id == NETWORK_VIEW) return ConduitVisualization.toggle((ServerPlayer)p, pos);
+        if (id == SHAFT || id == SHAFT_PAIR)
+            return blockFace < 0 && conduit.toggleShaft(side(), id == SHAFT_PAIR);
         if (id == FACE) {
             CopperlineConduitBlock.toggleFace(p.level(), pos, side());
             return true;
