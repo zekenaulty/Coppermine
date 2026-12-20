@@ -113,8 +113,9 @@ def recover(work, root):
     pending.unlink()
 
 
-def execute(work, tiles, args, colors):
-    params, guide = prepare(tiles, colors, args.brief, args.model, args.quality)
+def execute(work, tiles, args, colors, namespace):
+    params, guide = prepare(tiles, colors, args.brief, args.model, args.quality,
+                            use_guide=namespace != "minecraft")
     spec = dict(params=params, guide=digest(guide) if guide else None,
                 tiles=[dict(name=t.name, source=t.fingerprint) for t in tiles])
     job = digest(encode(spec))
@@ -170,12 +171,17 @@ class Library:
 
 def inventory(args, work, packs, consumers):
     jars = mod_jars(args.client) if args.client else {}
+    if args.mode == "original" and args.minecraft_jar:
+        jars["minecraft"] = args.minecraft_jar
     libraries = {}
     # Collect consumers first. A texture can be used exclusively by a different mod.
     sources = {}
     with ExitStack() as stack:
         for ns, jar in [("mycraft", None), *sorted(jars.items())]:
             z = stack.enter_context(zipfile.ZipFile(jar)) if jar else None
+            if ns == "minecraft" and ("version.json" not in z.namelist()
+                                      or json.loads(z.read("version.json")).get("id") != "1.21.1"):
+                raise ValueError("Expected a Minecraft 1.21.1 client JAR")
             sources[ns] = load_sources(args.assets, ns, z, packs, consumers)
         for ns, (models, blocks, root, covered) in sources.items():
             folder = work if ns == "mycraft" else work / "mods" / resource(ns)
@@ -185,6 +191,15 @@ def inventory(args, work, packs, consumers):
             names = set().union(*models.values())
             prefix = ns + ":block/"
             names.update(resource(ref[len(prefix):]) for ref in consumers if ref.startswith(prefix))
+            if ns == "minecraft":
+                # Destruction stages and fluids can be drawn directly by the game.
+                # Inventory these without guessing their layout from a model.
+                directory = "assets/minecraft/textures/block/"
+                for path in root.root.namelist():
+                    if path.startswith(directory) and path.endswith(".png"):
+                        name = resource(path[len(directory):-4])
+                        if name not in names:
+                            review[name] = "No block model reference. Review renderer or atlas usage."
             covered = {name: p for name, p in covered.items() if name in names}
             for name in sorted(names - covered.keys()):
                 try:
@@ -215,7 +230,8 @@ def collection_files(work, library):
             raise ValueError(f"Collection asset changed: {path}")
         return data
 
-    yield "pack.png", checked(directory / "pack.png", info["icon"])
+    if "icon" in info:
+        yield "pack.png", checked(directory / "pack.png", info["icon"])
     for key, record in info["textures"].items():
         name = resource(key)
         if name.startswith("block/"):
@@ -244,7 +260,7 @@ def package(work, libraries, filename, install):
             archive.writestr(zipfile.ZipInfo(name), data, compress_type=zipfile.ZIP_DEFLATED)
 
         description = "Copperline original collection" if "Original" in filename else "Copperline patch"
-        if (work / "collection/manifest.json").exists():
+        if filename == PACK and (work / "collection/manifest.json").exists():
             description = "Copperline | Clockwork & copper"
         write("pack.mcmeta", encode({"pack": {"pack_format": 34, "description": description + " | 64x"}}))
         for entry, data in collection_files(work, libraries["mycraft"]):
@@ -267,10 +283,14 @@ def package(work, libraries, filename, install):
         print("No finished textures to package.")
         return
     data = stream.getvalue()
-    if not install and (work / filename).exists() and len(libraries) == 1:
+    # Repacking without one of the input archives must not silently drop a namespace.
+    if (work / filename).exists():
         with zipfile.ZipFile(work / filename) as previous:
-            if any(n.startswith("assets/") and not n.startswith("assets/mycraft/") for n in previous.namelist()):
-                raise ValueError("The existing pack includes other mods. Pass --client to retain them.")
+            missing = {n.split("/")[1] for n in previous.namelist() if n.startswith("assets/")} - libraries.keys()
+            if missing:
+                option = "--minecraft-jar" if "minecraft" in missing else "--client"
+                raise ValueError(f"The existing pack includes other mods or vanilla {sorted(missing)}. "
+                                 f"Pass {option} to retain them.")
     if install:
         target = install / "resourcepacks" / filename
         # Never silently replace another library or a pack with additional artwork.
@@ -302,6 +322,93 @@ def art_direction(args, packs):
     return palette(style) + " " + palette(create, machinery=True)
 
 
+def import_sheet(args, work, libraries):
+    """Describe or import a hand-authored sheet across namespaces. Never calls an API."""
+    recipe = read(args.sheet_plan)
+    if not isinstance(recipe, dict):
+        raise ValueError("Expected a JSON material sheet recipe")
+    names, brief = recipe.get("textures"), recipe.get("brief")
+    if (not isinstance(names, list) or not 1 <= len(names) <= 6
+            or not all(isinstance(n, str) for n in names) or len(set(names)) != len(names)
+            or not isinstance(brief, str) or not brief.strip()):
+        raise ValueError("Expected a brief and one to six unique namespace:texture names")
+    targets = []
+    for name in names:
+        ns, _, path = name.partition(":")
+        lib = libraries.get(ns)
+        tile = lib.tiles.get(path) if lib else None
+        if (not tile or not tile.source or tile.metadata or tile.frames != 1
+                or tile.alpha().getextrema() != (255, 255)):
+            raise ValueError(f"Expected an opaque, static block texture: {name}")
+        if lib.status(path) == "Changed" or (lib.work / "pending.json").exists():
+            raise ValueError(f"Resolve changed artwork or pending requests for {name} first")
+        targets.append((lib.target(path), tile))
+    tiles = [t for _, t in targets]
+    params, _ = prepare(tiles, art_direction(args, []), brief, args.model, args.quality, use_guide=False)
+    print(f"{params['size']} PNG in reading order: {', '.join(names)}")
+    print(params["prompt"])
+    if args.action == "plan":
+        return
+    raw = args.sheet_art.read_bytes()
+    with Image.open(io.BytesIO(raw), formats=["PNG"]) as image:
+        expected = tuple(map(int, params["size"].split("x")))
+        if image.size != expected or image.is_animated:
+            raise ValueError(f"Expected a static {params['size']} PNG sheet")
+        if image.convert("RGBA").getchannel("A").getextrema() != (255, 255):
+            raise ValueError("Expected an opaque texture sheet")
+    spec = dict(recipe=recipe, prompt=params["prompt"], raw=digest(raw),
+                sources={name: tile.fingerprint for name, tile in zip(names, tiles)})
+    job = digest(encode(spec))
+    folder = work / "sheets" / job
+    files = {folder / "recipe.json": encode(spec), folder / "raw.png": raw}
+    for (target, _), (tile, data) in zip(targets, split(raw, tiles), strict=True):
+        validate(tile, data)
+        files[target] = data
+        files[target.with_suffix(".json")] = encode(dict(source=tile.fingerprint, sheet=job,
+                                                        output=digest(data)))
+    save_import(files)
+
+
+def save_import(files):
+    # Check the entire batch first, including receipts. Repeating the same import is safe.
+    for path, data in files.items():
+        if path.exists() and path.read_bytes() != data:
+            raise ValueError(f"Keeping existing {path}. Choose a new --out for this import.")
+    for path, data in files.items():
+        if not path.exists():
+            save(path, data)
+
+
+def import_workshop(args, work, library):
+    from art.workshop_paintings import paintings
+
+    originals = paintings(args.workshop)
+    files, items = {}, {}
+    for key, data in sorted(originals.items()):
+        kind, name = key.split("/", 1)
+        if kind == "item":
+            base = args.assets / "textures" / (key + ".png")
+            if not base.is_file() or base.with_suffix(".png.mcmeta").exists():
+                raise ValueError(f"Expected a static Copperline item: {key}")
+            items[key] = dict(source=digest(base.read_bytes()), output=digest(data))
+            files[work / "collection/textures" / (key + ".png")] = data
+        else:
+            tile = library.tiles.get(name)
+            if not tile or not tile.source or tile.metadata or library.status(name) == "Changed":
+                raise ValueError(f"Expected a current static Copperline block: {key}")
+            validate(tile, data)
+            target = library.target(name)
+            files[target] = data
+            files[target.with_suffix(".json")] = encode(dict(source=tile.fingerprint, painting=key,
+                                                            output=digest(data)))
+    if items:
+        files[work / "collection/manifest.json"] = encode(dict(textures=items))
+    if (work / "pending.json").exists():
+        raise ValueError("Resolve the pending Copperline request before importing paintings")
+    save_import(files)
+    print(f"Reused {len(originals)} Workshop paintings including {len(items)} items.")
+
+
 def plan(args, libraries):
     jobs = []
     for ns, lib in libraries.items():
@@ -327,7 +434,7 @@ def plan(args, libraries):
         for tiles in sheets:
             jobs.append((lib, tiles))
             if args.action == "plan":
-                mode = "edit" if tiles[0].source else "generate"
+                mode = "edit" if ns != "minecraft" and tiles[0].source else "generate"
                 print(f"  {mode}  " + ", ".join(t.name for t in tiles))
     return jobs
 
@@ -336,6 +443,9 @@ def gallery(args, libraries, consumers, work):
     from art.texture_report import report
 
     report(libraries, consumers, args, work)
+    if args.minecraft_jar:
+        # Do not replace the separate compatibility gallery during an original-only scan.
+        return
     other = copy(args)
     other.mode = "original" if args.mode == "gaps" else "gaps"
     other.action = "scan"
@@ -357,6 +467,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", nargs="?", default="plan", choices=["plan", "build", "pack", "scan"])
     parser.add_argument("--client", type=Path, help="Client directory with resourcepacks and mods")
+    parser.add_argument("--minecraft-jar", type=Path,
+                        help="Include the Minecraft 1.21.1 client JAR in the original collection")
+    parser.add_argument("--workshop", type=Path, help="Seed an original pack from verified Workshop paintings")
+    parser.add_argument("--sheet-plan", type=Path, help="Original material sheet recipe for plan or pack")
+    parser.add_argument("--sheet-art", type=Path, help="Local finished sheet to import with pack")
     parser.add_argument("--install", action="store_true", help="Copy/update this overlay in --client")
     parser.add_argument("--namespace", default="mycraft", help="Mod from scan, or all for a shared budget")
     parser.add_argument("--mode", choices=["gaps", "original"], default="gaps",
@@ -371,6 +486,14 @@ def main(argv=None):
     parser.add_argument("--out", type=Path, default=WORK, help="Local results, receipts and zip")
     parser.add_argument("--style-pack", type=Path, help="Local PureBDcraft 64x archive")
     args = parser.parse_args(argv)
+    if args.workshop and (args.mode != "original" or args.action != "pack" or args.sheet_plan):
+        parser.error("Use --workshop separately with pack --mode original")
+    if args.sheet_plan or args.sheet_art:
+        if (args.mode != "original" or not args.sheet_plan or args.action not in ("plan", "pack")
+                or bool(args.sheet_art) != (args.action == "pack") or args.block or args.texture):
+            parser.error("Use --mode original with plan --sheet-plan or pack --sheet-plan --sheet-art")
+    if args.minecraft_jar and args.mode != "original":
+        parser.error("--minecraft-jar requires --mode original")
     if args.max_requests < 0 or (args.max_requests and args.action != "build"):
         parser.error("Use a nonnegative --max-requests with build only")
     assets, work = args.assets.resolve(), args.out.resolve()
@@ -378,7 +501,7 @@ def main(argv=None):
         raise ValueError("Choose a separate output folder outside the source assets")
     if args.install and (not args.client or args.action not in ("build", "pack")):
         parser.error("--install requires --client and build or pack")
-    if (args.action == "scan" or args.namespace != "mycraft") and not args.client:
+    if (args.action == "scan" or args.namespace != "mycraft") and not args.client and not args.minecraft_jar:
         parser.error("Use --client to locate mods and resource packs")
     if args.namespace == "all" and (args.block or args.texture):
         parser.error("Select one namespace when filtering by block or texture")
@@ -390,6 +513,12 @@ def main(argv=None):
     libraries = inventory(args, work, packs, consumers)
     if args.namespace not in libraries and args.namespace != "all":
         raise ValueError(f"No installed block models for {args.namespace!r}. Use scan to list mods.")
+    if args.sheet_plan:
+        import_sheet(args, work, libraries)
+        if args.action == "plan":
+            return
+    if args.workshop:
+        import_workshop(args, work, libraries["mycraft"])
     if args.action == "scan":
         gallery(args, libraries, consumers, work)
         return
@@ -403,10 +532,10 @@ def main(argv=None):
             for lib, tiles in jobs:
                 if count >= args.max_requests:
                     break
-                count += execute(lib.work, tiles, args, colors)
+                count += execute(lib.work, tiles, args, colors, lib.namespace)
         print(f"New image requests: {count}/{args.max_requests}")
     package(work, libraries, filename, args.client if args.install else None)
-    if args.action == "build" and args.client:
+    if args.action == "build" and (args.client or args.minecraft_jar):
         gallery(args, libraries, consumers, work)
 
 
