@@ -429,10 +429,7 @@ public final class SurveyTrialGameTests {
             h.assertTrue(covered.size()<=64,"trial fixture exceeded its bounded remote chunk budget");
         }
         void ready() {
-            for(var chunk:covered) {
-                boolean entities=level.areEntitiesLoaded(chunk.toLong()),ticking=level.getChunkSource().isPositionTicking(chunk.toLong());
-                h.assertTrue(entities&&ticking,"waiting for trial chunk "+chunk+": entitiesLoaded="+entities+", ticking="+ticking);
-            }
+            for(var chunk:covered) TestChunkHolds.assertEntitiesReady(h,level,chunk);
         }
         ServerPlayer actor(String name,boolean registered) {
             var player=CopperlineGameTests.actor(level,new GameProfile(UUID.randomUUID(),name));
