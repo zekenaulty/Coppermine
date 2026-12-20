@@ -88,7 +88,10 @@ public final class ConduitTrafficClient {
 
     @SubscribeEvent
     public static void render(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES || TRACES.isEmpty()) return;
+        // Draw committed cargo before block entities. The junction's translucent
+        // shell writes depth, so drawing an item after that pass hides it inside
+        // the sphere. Opaque housings, socket rims and gears still occlude it.
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || TRACES.isEmpty()) return;
         var level = syncLevel();
         if (level == null || TRACES.isEmpty()) return;
         var mc = Minecraft.getInstance();

@@ -13,6 +13,8 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
 
 /** One spherical union, in six patches with the local socket along +Z. Geometry is
  * cached in model pixels, independently of the block-state bake and texture reloads. */
@@ -69,6 +71,30 @@ final class ConduitJunction {
             }
         }
 
+        void glass(PoseStack.Pose pose, VertexConsumer out, TextureAtlasSprite sprite, int light,
+                   int overlay, Vector3f eye, Vector3f sky) {
+            for (int i = 0; i < faces.size(); i++) {
+                Face q = faces.get(i);
+                for (int j = 0; j < 4; j++) {
+                    Point p = switch (j) { case 0 -> q.a; case 1 -> q.b; case 2 -> q.c; default -> q.d; };
+                    // Radial normals keep the rim continuous across the six patch boundaries.
+                    float x = eye.x - p.x, y = eye.y - p.y, z = eye.z - p.z;
+                    float inv = 1 / (float)Math.sqrt(Math.max(.001f, x*x + y*y + z*z));
+                    float facing = (x*p.x + y*p.y + z*p.z) * inv / RADIUS;
+                    float rim = 1 - Math.min(1, Math.abs(facing));
+                    float up = (p.x*sky.x + p.y*sky.y + p.z*sky.z) / RADIUS;
+                    // A cool reflection on the upper, camera-facing shoulder. The back
+                    // surface is dimmer, keeping the cargo and far side distinguishable.
+                    float shine = Math.max(0, .78f*facing + .62f*up);
+                    shine *= shine;
+                    shine *= shine;
+                    int alpha = facing > 0 ? (int)(28 + 76*rim*rim + 30*Math.min(1,shine*shine)) : 27;
+                    int color = alpha << 24 | (facing <= 0 ? 0x377c87 : shine > .52f ? 0xe3ffff : 0x96d8e8);
+                    p.emit(pose,out,sprite,.5f,.5f,q.normal,color,light,overlay);
+                }
+            }
+        }
+
         // A ring can be an annulus, a cylindrical sleeve or a conical bevel.
         void ring(float r1, float z1, float r2, float z2, int color) {
             for (int i=0; i<N; i++)
@@ -77,7 +103,7 @@ final class ConduitJunction {
     }
 
     private static final Mesh SHELL = new Mesh(), DOME = new Mesh(), RIBS = new Mesh(),
-            MOUTH = new Mesh(), CAP = new Mesh(), SMALL = crown(2.56f,BRASS),
+            MOUTH = new Mesh(), CAP = new Mesh(), SEAT = new Mesh(), SMALL = crown(2.56f,BRASS),
             LARGE = crown(3.48f,COPPER), KEYS = new Mesh(), OUTER_KEYS = new Mesh();
 
     // Neighboring patches share the normalized edge of a cube. A socket replaces only
@@ -105,7 +131,16 @@ final class ConduitJunction {
         DOME.ring(0,RADIUS,1.82f,5.24f,-1);
         CAP.ring(1.58f,5.36f,1.92f,5.28f,PATINA);
         CAP.ring(1.89f,5.3f,2.02f,5.23f,BRASS);
+        // A raised bezel, dark recessed wall and narrow brass lip give the joint
+        // depth. Only the two actual cargo-gear mounts have seats on the glass.
+        SEAT.ring(1.41f,5.45f,1.41f,5.21f,STEEL);
+        SEAT.ring(1.41f,5.45f,1.73f,5.45f,PATINA);
+        SEAT.ring(1.73f,5.45f,1.86f,5.38f,GOLD);
+        SEAT.ring(1.86f,5.38f,1.86f,5.17f,COPPER);
         MOUTH.ring(2.89f,4.61f,3.48f,4.61f,PATINA);
+        MOUTH.ring(2.89f,4.31f,2.89f,4.61f,STEEL);
+        MOUTH.ring(3.48f,4.33f,2.89f,4.31f,PATINA);
+        MOUTH.ring(2.89f,4.31f,3.04f,4.29f,BRASS);
         MOUTH.ring(3.48f,4.61f,3.48f,4.33f,COPPER);
         MOUTH.ring(3.39f,4.62f,3.49f,4.62f,GOLD);
         MOUTH.ring(2.88f,4.62f,3.01f,4.62f,BRASS);
@@ -147,25 +182,35 @@ final class ConduitJunction {
 
     static void draw(CopperlineConduitEntity be, PoseStack pose, MultiBufferSource buffers,
                      TextureAtlasSprite copper, TextureAtlasSprite white, int light, int overlay,
-                     float angle, boolean clear, boolean nearby) {
+                     float angle, boolean clear, boolean nearby, Direction mount) {
         BlockState state = be.getBlockState();
         var out = buffers.getBuffer(RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS));
         boolean two = be.doubleCrown();
-        boolean hasX = be.shaftOpen(Direction.EAST) || be.shaftOpen(Direction.WEST);
+        int engaged = 0;
+        for (var face : FACES) {
+            if (be.shaftOpen(face) && CopperlineConduitBlock.connected(state, face))
+                engaged |= 1 << face.getAxis().ordinal();
+        }
+        boolean hasX = (engaged & (1 << Direction.Axis.X.ordinal())) != 0;
+        boolean hasY = (engaged & (1 << Direction.Axis.Y.ordinal())) != 0;
+        boolean hasZ = (engaged & (1 << Direction.Axis.Z.ordinal())) != 0;
         for (var side : FACES) {
             orient(pose, side);
             boolean arm = CopperlineConduitBlock.connected(state,side);
             if (!clear) {
                 SHELL.draw(pose.last(),out,copper,light,overlay,-1);
                 if (!arm) DOME.draw(pose.last(),out,copper,light,overlay,-1);
+                RIBS.draw(pose.last(),out,white,light,overlay,-1);
+                if (!arm) CAP.draw(pose.last(),out,white,light,overlay,-1);
+            } else if (!arm && side == mount) {
+                SEAT.draw(pose.last(),out,white,light,overlay,-1);
             }
-            RIBS.draw(pose.last(),out,white,light,overlay,-1);
-            (arm ? MOUTH : CAP).draw(pose.last(),out,white,light,overlay,-1);
-            if (arm && clear && nearby && be.shaftOpen(side) && be.bevelJoint()) {
+            if (arm) MOUTH.draw(pose.last(),out,white,light,overlay,-1);
+            if (arm && clear && nearby && be.shaftOpen(side) && Integer.bitCount(engaged) > 1) {
                 // The renderer and Create share one sign convention. Local +Z points outward.
                 pose.mulPose(Axis.ZP.rotation(angle * side.getAxisDirection().getStep() * be.getRotationSpeedModifier(side)));
-                boolean small = !two || side.getAxis() != Direction.Axis.Y;
-                boolean large = two && side.getAxis() != Direction.Axis.Z;
+                boolean small = !two || hasZ && side.getAxis() != Direction.Axis.Y;
+                boolean large = two && hasY && side.getAxis() != Direction.Axis.Z;
                 if (small) KEYS.draw(pose.last(),out,white,light,overlay,-1);
                 if (large) OUTER_KEYS.draw(pose.last(),out,white,light,overlay,-1);
                 if (side.getAxis() != (two || hasX ? Direction.Axis.X : Direction.Axis.Z))
@@ -175,14 +220,69 @@ final class ConduitJunction {
             }
             pose.popPose();
         }
-        if (!clear) return;
+    }
+
+    static void glass(CopperlineConduitEntity be, PoseStack pose, MultiBufferSource buffers,
+                      TextureAtlasSprite white, int light, int overlay, Vec3 camera, Direction mount, boolean nearby) {
         var glass = buffers.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS));
+        var center = Vec3.atCenterOf(be.getBlockPos());
+        var view = camera == null ? pose.last().normal().getRow(2, new Vector3f()).normalize().mul(64)
+                : camera.subtract(center).scale(16).toVector3f();
+        var eye = new Vector3f();
+        var sky = new Vector3f();
         for (var side : FACES) {
             orient(pose,side);
-            SHELL.draw(pose.last(),glass,white,light,overlay,0x289bddd3);
-            if (!CopperlineConduitBlock.connected(state,side))
-                DOME.draw(pose.last(),glass,white,light,overlay,0x289bddd3);
+            var inverse = side.getRotation().rotateX(-(float)Math.PI / 2).conjugate();
+            inverse.transform(eye.set(view));
+            inverse.transform(sky.set(0,1,0));
+            SHELL.glass(pose.last(),glass,white,light,overlay,eye,sky);
+            if (!CopperlineConduitBlock.connected(be.getBlockState(),side))
+                DOME.glass(pose.last(),glass,white,light,overlay,eye,sky);
             pose.popPose();
+        }
+        if (nearby && view.lengthSquared() > RADIUS * RADIUS) {
+            pose.pushPose();
+            pose.translate(.5, .5, .5);
+            glints(be.getBlockState(), mount, view, pose.last(), glass, white, overlay);
+            pose.popPose();
+        }
+    }
+
+    // Two short reflected strips on the near hemisphere. Clip them against
+    // occupied sockets and the cargo dial instead of drawing through metal.
+    private static void glints(BlockState state, Direction mount, Vector3f view, PoseStack.Pose pose,
+                               VertexConsumer out, TextureAtlasSprite white, int overlay) {
+        float horizon = (float)Math.acos(RADIUS / view.length());
+        view.normalize();
+        var right = new Vector3f(0, 1, 0).cross(view);
+        if (right.lengthSquared() < .001f) right.set(1, 0, 0);
+        right.normalize();
+        var up = new Vector3f(view).cross(right);
+        var radial = new Vector3f();
+        var vertex = new Vector3f();
+        for (int strip = 0; strip < 2; strip++) {
+            float angle = horizon * (strip == 0 ? .71f : .81f);
+            int steps = strip == 0 ? 7 : 3;
+            for (int i = 0; i < steps; i++) {
+                float start = 1.96f + i*.105f;
+                radial.set(up).mul((float)Math.sin(start)).fma((float)Math.cos(start), right);
+                vertex.set(view).mul((float)Math.cos(angle)).fma((float)Math.sin(angle), radial);
+                Direction face = Direction.getNearest(vertex.x, vertex.y, vertex.z);
+                double depth = Math.abs(face.getAxis().choose(vertex.x, vertex.y, vertex.z)) * RADIUS;
+                if ((depth > SOCKET - .25f && CopperlineConduitBlock.connected(state,face))
+                        || (face == mount && depth > 5.08f)) continue;
+                int color = strip == 0 ? 0xa6edffff : 0x75c6f6ff;
+                for (int j = 0; j < 4; j++) {
+                    float a = start + (j == 1 || j == 2 ? .0525f : -.0525f);
+                    float t = angle + (j >= 2 ? .016f : -.016f);
+                    radial.set(up).mul((float)Math.sin(a)).fma((float)Math.cos(a), right);
+                    vertex.set(view).mul((float)Math.cos(t)).fma((float)Math.sin(t), radial);
+                    float r = (RADIUS + .022f) / 16;
+                    out.addVertex(pose, vertex.x*r, vertex.y*r, vertex.z*r).setColor(color)
+                            .setUv(white.getU(.5f),white.getV(.5f)).setOverlay(overlay)
+                            .setLight(0xf000f0).setNormal(pose,vertex.x,vertex.y,vertex.z);
+                }
+            }
         }
     }
 }

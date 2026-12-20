@@ -14,6 +14,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 
 /** Fixed corner channels around a hollow Create-sized rotor. Dimensions are in blocks. */
@@ -58,7 +59,7 @@ final class ConduitRails {
     }
 
     static void draw(CopperlineConduitEntity be, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay,
-                     boolean junction, float angle, boolean nearby) {
+                     boolean junction, float angle, boolean nearby, Direction mount, Vec3 camera) {
         var state = be.getBlockState();
         var atlas = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
         var energy = atlas.apply(ENERGY);
@@ -82,7 +83,7 @@ final class ConduitRails {
         boolean bare = true;
         for (var side : SIDES) if (CopperlineConduitBlock.connected(state, side)) bare = false;
         if (junction) {
-            ConduitJunction.draw(be, pose, buffers, body, white, light, overlay, angle, clear, nearby);
+            ConduitJunction.draw(be, pose, buffers, body, white, light, overlay, angle, clear, nearby, mount);
             out = buffers.getBuffer(RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS));
         }
         for (var axis : AXES) {
@@ -94,7 +95,9 @@ final class ConduitRails {
             if (axis == Direction.EAST) pose.mulPose(Axis.YP.rotationDegrees(90));
             if (axis == Direction.UP) pose.mulPose(Axis.XP.rotationDegrees(-90));
             boolean drive = be.shaftOpen(axis) || be.shaftOpen(axis.getOpposite());
-            if (junction && clear && drive && !be.bevelJoint() && positive && negative) {
+            boolean through = junction && clear && !be.bevelJoint() && positive && negative
+                    && be.shaftOpen(axis) && be.shaftOpen(axis.getOpposite());
+            if (through) {
                 // A straight axle may cross a non-mechanical branch without coupling it.
                 pose.pushPose();
                 pose.mulPose(Axis.ZP.rotation(angle));
@@ -129,8 +132,11 @@ final class ConduitRails {
                     pose.mulPose(Axis.ZP.rotation(angle * (junction ? be.getRotationSpeedModifier(arm) : 1)));
                 var rotor = new Span(pose.last(), out, start, end, light, overlay, white);
                 rotor.tube(body, clear);
-                if (!negative && !junction) rotor.socket(rim, -1);
-                if (!positive && !junction) rotor.socket(rim, 1);
+                // A short hollow bushing seats the square rotor against the round mouth.
+                // Only a real through-shaft or a fitted bevel continues past this shoulder.
+                if (junction && clear && !through) rotor.socket(rim, sign, HUB_RADIUS);
+                if (!negative && !junction) rotor.socket(rim, -1, STOP);
+                if (!positive && !junction) rotor.socket(rim, 1, STOP);
                 pose.popPose();
                 if (!junction) {
                     if (!negative) span.endRim(rim, -1);
@@ -151,6 +157,7 @@ final class ConduitRails {
             }
             pose.popPose();
         }
+        if (junction && clear) ConduitJunction.glass(be, pose, buffers, white, light, overlay, camera, mount, nearby);
     }
 
     private record Span(PoseStack.Pose pose, VertexConsumer out, float start, float end,
@@ -319,8 +326,8 @@ final class ConduitRails {
         // radial overlap covers the scalloped gap at every rotation angle.
         private static final float SIN_22 = .38268343f, COS_22 = .92387953f;
 
-        private void socket(TextureAtlasSprite rim, int sign) {
-            float z = sign * STOP, r = 2.95f / 16, inner = CORE - EDGE;
+        private void socket(TextureAtlasSprite rim, int sign, float distance) {
+            float z = sign * distance, r = 2.95f / 16, inner = CORE - EDGE;
             for (int i = 0; i < 4; i++) {
                 for (int side = -1; side <= 1; side += 2) {
                     point(rim,z,sign,i,0,r,0,0);
