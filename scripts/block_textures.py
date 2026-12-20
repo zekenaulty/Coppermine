@@ -16,6 +16,7 @@ import zipfile
 
 from PIL import Image
 from art.mod_sources import load_sources, mod_jars, resource
+from art import door_sheets
 from art.texture_sheets import Tile, digest, palette, prepare, request_image, split
 
 
@@ -345,6 +346,10 @@ def import_sheet(args, work, libraries):
         targets.append((lib.target(path), tile))
     tiles = [t for _, t in targets]
     params, _ = prepare(tiles, art_direction(args, []), brief, args.model, args.quality, use_guide=False)
+    if "doors" in recipe:
+        leaves = door_sheets.pair_names(names)
+        params["prompt"] = (brief + "\nPaint two whole 1:2 leaves, left to right: " + ", ".join(leaves)
+                            + ". Continue the design across the waist. No horizontal divider.")
     print(f"{params['size']} PNG in reading order: {', '.join(names)}")
     print(params["prompt"])
     if args.action == "plan":
@@ -358,7 +363,8 @@ def import_sheet(args, work, libraries):
     job = digest(encode(spec))
     folder = work / "sheets" / job
     files = {folder / "recipe.json": encode(spec), folder / "raw.png": raw}
-    paintings = split(raw, tiles, native_grid=True, cuts=recipe.get("cuts"))
+    paintings = (door_sheets.split(raw, recipe, tiles) if "doors" in recipe
+                 else split(raw, tiles, native_grid=True, cuts=recipe.get("cuts")))
     for (target, _), (tile, data) in zip(targets, paintings, strict=True):
         validate(tile, data)
         files[target] = data

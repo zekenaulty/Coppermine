@@ -10,6 +10,7 @@ from zipfile import BadZipFile, ZipFile, ZipInfo, ZIP_DEFLATED
 
 from PIL import Image
 
+from art import door_sheets
 from art.bake_collection import bake
 from art.mod_sources import resource
 from art.texture_sheets import cell_boxes, digest, grid_cells, layout, png
@@ -69,6 +70,9 @@ def load_masters(original, workshop_sources, reference):
         for key in keys:
             ns, name = key.split(":", 1)
             names.append(f"assets/{resource(ns)}/textures/block/{resource(name)}.png")
+        if "doors" in spec["recipe"]:
+            door_sheets.verify(raw, spec["recipe"], names, reference, masters, provenance)
+            continue
         checked_cells(raw, layout(len(keys))[:2], names, reference, masters, provenance,
                       spec["recipe"].get("cuts"))
     return masters, provenance
@@ -147,7 +151,7 @@ def export(original, out, workshop_sources=None):
     masters, provenance = load_masters(original, workshop_sources, images)
     outputs, coverage, previews = {}, {}, {}
     for size in CORE + EXTRA:
-        if size > 64 and not any(im.width >= size for im in masters.values()):
+        if size > 64 and not any(r["pixels"] >= size for r in provenance.values()):
             continue
         tier = files.copy()
         tier["pack.mcmeta"] = encode(dict(pack=dict(pack_format=34,
@@ -155,10 +159,14 @@ def export(original, out, workshop_sources=None):
         actual = {}
         for name, image in sorted(images.items()):
             master = masters.get(name, image)
-            effective = size if master.width >= size else 64
+            details = provenance.get(name, {})
+            effective = size if details.get("pixels", master.width) >= size else 64
             actual[name] = effective
             if effective != 64:
-                tier[name] = png(render(master, effective))
+                if details.get("extraction") == "joined-door-v1":
+                    tier[name] = png(door_sheets.slice_leaf(master, effective, details["half"]))
+                else:
+                    tier[name] = png(render(master, effective))
             if size in CORE:
                 previews.setdefault(name, []).append(b64encode(tier[name]).decode("ascii"))
         archive = primary if size == 64 else zip_bytes(tier)

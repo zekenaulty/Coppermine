@@ -30,16 +30,16 @@ a:hover{background:#344750}a span{display:block;font-size:12px;color:#b5c6c6}
 <nav><select aria-label="Texture" id="choice"></select><button aria-pressed="true">Single</button><button aria-pressed="false">3 × 3 repeat</button></nav>
 <section aria-label="Core resolution comparison"></section>
 <p><code></code></p>
-<p>Each panel uses the pixels from its own ZIP at the same display size. Animated strips show the first frame. Check motion and model fit in Minecraft.</p>
+<p>Each panel uses the pixels from its own ZIP at the same display size. Doors show both halves together. Animated strips show the first frame. Check motion and model fit in Minecraft.</p>
 <!-- collection -->
 <footer aria-label="Pack downloads"></footer>
 <script>
 const tiers=__TIERS__;
-for(const [n,[full,lower]] of Object.entries(tiers)){
+for(const [n,[full,lower,native]] of Object.entries(tiers)){
   const link=document.createElement('a'), description=document.createElement('span');
   link.href='Copperline-Original-'+n+'x.zip';link.download='';
   link.textContent=n+'× ZIP';
-  description.textContent=full+' at '+n+'×'+(lower?' · '+lower+' at 64×':'');
+  description.textContent=full+' at '+n+'×'+(lower?' · '+lower+' at 64×':'')+(native?' · '+native+' native':'');
   link.append(description);document.querySelector('footer').append(link);
 }
 const previews=__PREVIEWS__;
@@ -47,19 +47,24 @@ const names=Object.keys(previews);
 const select=document.querySelector('select');
 document.querySelector('#total').textContent=names.length+' textures';
 for(const name of names){
-  const label=name.split('/').pop().slice(0,-4).replaceAll('_',' ').replace(/^./,c=>c.toUpperCase());
+  if(name.endsWith('_door_bottom.png') && Object.hasOwn(previews,name.replace(/_bottom\.png$/,'_top.png'))) continue;
+  const whole=name.endsWith('_door_top.png') && Object.hasOwn(previews,name.replace(/_top\.png$/,'_bottom.png'));
+  const label=(whole?name.replace(/_top\.png$/,'.png'):name).split('/').pop().slice(0,-4).replaceAll('_',' ').replace(/^./,c=>c.toUpperCase());
   select.add(new Option(label+'  ·  '+name.split('/')[1],name));
 }
-select.value=names.find(k=>k.endsWith('/project_table_front.png'))||names[0];
+select.value=names.find(k=>k.endsWith('/project_table_front.png'))||select.options[0].value;
 const buttons=document.querySelectorAll('button');
 let repeat=false;
 function draw(){
   const name=select.value, grid=document.querySelector('section');
-  const copies=repeat?3:1;
+  const stem=name.replace(/_door_(top|bottom)\.png$/,'_door');
+  const whole=[stem+'_top.png',stem+'_bottom.png'];
+  const joined=name!==stem && whole.every(k=>Object.hasOwn(previews,k));
+  const layers=joined?whole:[name], copies=repeat?3:1;
   grid.replaceChildren();
-  document.querySelector('code').textContent=name;
+  document.querySelector('code').textContent=layers.join(' + ');
   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(repeat))));
-  previews[name].forEach((src,i)=>{
+  previews[name].forEach((_,i)=>{
     const figure=document.createElement('figure');
     const title=document.createElement('figcaption');
     const size=document.createElement('strong');
@@ -67,18 +72,27 @@ function draw(){
     title.append(size,['Base','Performance','Primary'][i]);
     const bed=document.createElement('div'), tile=document.createElement('canvas');
     bed.className='checker';tile.className='tile';bed.append(tile);
-    const img=new Image();
-    img.onload=()=>{
-      // Copy the first frame at integer offsets. Only the complete mosaic scales to the panel.
-      const side=img.naturalWidth;
-      tile.width=tile.height=side*copies;
-      const ctx=tile.getContext('2d');
-      ctx.imageSmoothingEnabled=false;
-      for(let y=0;y<copies;y++) for(let x=0;x<copies;x++){
-        ctx.drawImage(img,0,0,side,side,x*side,y*side,side,side);
-      }
-    };
-    img.src='data:image/png;base64,'+src;
+    tile.style.aspectRatio='1 / '+layers.length;
+    let loaded=0;
+    const frames=layers.map(key=>{
+      const img=new Image();
+      img.onload=()=>{
+        if(++loaded!==layers.length) return;
+        // Join door halves at native resolution before scaling the completed mosaic.
+        const side=frames[0].naturalWidth;
+        tile.width=side*copies;
+        tile.height=tile.width*frames.length;
+        const ctx=tile.getContext('2d');
+        ctx.imageSmoothingEnabled=false;
+        frames.forEach((frame,j)=>{
+          for(let y=0;y<copies;y++) for(let x=0;x<copies;x++){
+            ctx.drawImage(frame,0,0,side,side,x*side,(y*frames.length+j)*side,side,side);
+          }
+        });
+      };
+      img.src='data:image/png;base64,'+previews[key][i];
+      return img;
+    });
     figure.append(title,bed);grid.append(figure);
   });
 }
