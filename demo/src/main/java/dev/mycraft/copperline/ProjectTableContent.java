@@ -75,6 +75,8 @@ public final class ProjectTableContent {
     static void register(IEventBus bus) {
         bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event)->
             event.registrar("1").playToServer(DrawerViewPayload.TYPE,DrawerViewPayload.CODEC,DrawerViewPayload::handle)
+                .playToServer(StationExplorer.Request.TYPE,StationExplorer.Request.CODEC,StationExplorer.Request::handle)
+                .playToClient(StationExplorer.Snapshot.TYPE,StationExplorer.Snapshot.CODEC,StationExplorer.Snapshot::handle)
                 .playToClient(DrawerCountsPayload.TYPE,DrawerCountsPayload.CODEC,DrawerCountsPayload::handle)
                 .playToServer(DrawerReserveViewPayload.TYPE,DrawerReserveViewPayload.CODEC,DrawerReserveViewPayload::handle)
                 .playToServer(DrawerReservePayload.TYPE,DrawerReservePayload.CODEC,DrawerReservePayload::handle)
