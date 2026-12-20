@@ -21,7 +21,7 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
     public static final int GEAR=CompanionWorkshop.EQUIPMENT_SLOTS, FITTINGS=GEAR+CompanionWorkshop.PROFESSIONS;
     public static final int CARGO=CompanionWorkshop.MAX_CARGO, MAX_LINKS=CompanionGolem.MAX_LINKS;
     public static final int HEAT_CAPACITY=CompanionWorkshop.HEAT_CAPACITY;
-    public static final int WIDTH=252, FITTINGS_Y=65,CARGO_Y=95,PLAYER_Y=162,HOTBAR_Y=219;
+    public static final int WIDTH=252, FITTINGS_Y=66,CARGO_Y=94,PLAYER_Y=164,HOTBAR_Y=219;
     private static final int PLAYER=FITTINGS+CARGO, DATA=24, UNLINK=20;
     // Each linked site gets a stable button for the lifetime of this menu. A delayed second click on a removed
     // row must never unlink the next site. The block position uses four words for vanilla short-sized data slots.

@@ -3,6 +3,7 @@ package dev.mycraft.copperline.client;
 import dev.mycraft.copperline.CompanionMenu;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.renderer.RenderType;
@@ -30,7 +31,7 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
     private final List<ItemStack> guides=CompanionMenu.fittingGuides();
     private final Button[] modes=new Button[MODES.length],remove=new Button[ROWS];
     private Button table,refine,run,production,garden,mine,compress,route,link,prev,next,clear,confirm,cancel;
-    private int shownDriveState=-1, page, pending=-1;
+    private int shownDriveState=-1, page, pending=-1, headerX;
     private String question="";
     private boolean routes;
     private List<CompanionMenu.Link> sites=List.of();
@@ -48,12 +49,12 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
         initTransferDock();
         for(int i=0;i<MODES.length;i++){
             int id=i==3?CompanionMenu.FOLLOW:i;
-            modes[i]=button(7+(i%2)*82,17+(i/2)*18,80,MODES[i],
+            modes[i]=button(7+(i%2)*82,15+(i/2)*17,80,MODES[i],
                     MODE_TIPS[i]+" A mode change recalls your companion and clears its links.",
                     ()->recall(id));
         }
-        cancel=button(7,35,80,"Cancel","Keep the route.",this::cancelPrompt);
-        confirm=button(89,35,80,"Unlink","Confirm removing the link or links shown above.",()->{
+        cancel=button(7,32,80,"Cancel","Keep the route.",this::cancelPrompt);
+        confirm=button(89,32,80,"Unlink","Confirm removing the link or links shown above.",()->{
             if(pending>=0&&menu.getCarried().isEmpty()){stationButton(pending);cancelPrompt();}
         });
         route=button(SIDE,17,CARD,"Links","Manage linked work sites. Tend pots in batches, mine between jobs and unload at a table when space runs low.",()->{
@@ -80,6 +81,7 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
         next=button(SIDE+CARD-19,173,19,">","Next sites.",()->{page++;cancelPrompt();});
         clear=button(SIDE,194,CARD,"Unlink all","Call your companion back and clear every linked site.",()->recall(CompanionMenu.CLEAR_LINKS));
         shownDriveState=-1;
+        headerX=-1;
         updateButtons();
     }
     private Button button(int x,int y,int w,String caption,String tip,Runnable action){
@@ -94,7 +96,7 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
     private void recall(int id){
         if(!menu.getCarried().isEmpty())return;
         if(menu.links().isEmpty())stationButton(id);
-        else prompt(id,"Recall and unlink "+sites.size()+" "+(sites.size()==1?"site":"sites")+"?");
+        else prompt(id,"Unlink all "+sites.size()+" "+(sites.size()==1?"site":"sites")+"?");
     }
     private void prompt(int id,String text){
         pending=id;
@@ -185,9 +187,9 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
         int ink=StationUi.INK;
         String work=menu.workLabel();
         int statusWidth=work==null?0:font.width(work)+5;
-        StationUi.line(g,font,title,8,6,imageWidth-16-statusWidth,ink);
+        StationUi.line(g,font,title,headerX+1,6,imageWidth-headerX-9-statusWidth,ink);
         if(work!=null)g.drawString(font,work,imageWidth-3-statusWidth,6,StationUi.MUTED,false);
-        if(pending>=0)StationUi.line(g,font,Component.literal(question),8,21,160,ink);
+        if(pending>=0)StationUi.line(g,font,Component.literal(question),headerX+1,19,168-headerX,ink);
         g.drawString(font,"Equipment",8,54,ink,false);
         g.drawString(font,"Professions",80,54,ink,false);
         String drive=menu.charge()<0?"No spring":"Spring "+menu.charge()+"%";
@@ -195,7 +197,7 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
         String skills="Salvage "+menu.skill(0)+" Guard "+menu.skill(1)+" Scout "+menu.skill(2)+" Mend "+menu.skill(3)+" Mine "+menu.mining();
         g.pose().pushPose();
         g.pose().translate(8,150,0);
-        g.pose().scale(Math.min(1f,160f/font.width(skills)),1,1);
+        g.pose().scale(Math.min(1f,144f/font.width(skills)),1,1);
         g.drawString(font,skills,0,0,ink,false);
         g.pose().popPose();
         if(routes)renderSites(g);
@@ -226,11 +228,34 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
         }
         if(prev.visible)StationUi.pageLabel(g,font,page,(sites.size()+ROWS-1)/ROWS,SIDE+CARD/2,177,CARD-40,StationUi.INK);
     }
+    // InvTweaks anchors beside the first slot it finds (sometimes the transfer dock).
+    // Keep both sorters above their own slots, and make room for the FTB sidebar at small GUI sizes.
+    private void fitOverlays(){
+        int start=7;
+        for(var child:children()){
+            if(!(child instanceof AbstractWidget widget)||!widget.visible)continue;
+            if(widget instanceof invtweaks.gui.InvTweaksButton){
+                widget.setPosition(leftPos+154,topPos+(widget.getY()<topPos+CompanionMenu.CARGO_Y?49:147));
+            }else if(child.getClass().getName().equals("dev.ftb.mods.ftblibrary.sidebar.SidebarGroupGuiButton")
+                    &&widget.getX()<leftPos+70&&widget.getY()<topPos+49&&widget.getY()+widget.getHeight()>topPos){
+                start=Math.max(start,Math.min(72,widget.getX()+widget.getWidth()+3-leftPos));
+            }
+        }
+        if(start==headerX)return;
+        headerX=start;
+        int width=(169-start-2)/2;
+        for(int i=0;i<modes.length+2;i++){
+            var button=i<modes.length?modes[i]:i==modes.length?cancel:confirm;
+            button.setX(leftPos+start+(i%2)*(width+2));
+            button.setWidth(width);
+        }
+    }
     @Override public void render(GuiGraphics graphics,int mouseX,int mouseY,float partialTick){
+        fitOverlays();
         super.render(graphics,mouseX,mouseY,partialTick);
         renderTooltip(graphics,mouseX,mouseY);
         if(!menu.getCarried().isEmpty())return;
-        if(isHovering(8,149,160,11,mouseX,mouseY))graphics.renderComponentTooltip(font,talents(),mouseX,mouseY);
+        if(isHovering(8,149,144,11,mouseX,mouseY))graphics.renderComponentTooltip(font,talents(),mouseX,mouseY);
         for(int i=0;i<CompanionMenu.FITTINGS;i++){
             var slot=menu.getSlot(i);
             if(slot.hasItem()||!isHovering(slot.x,slot.y,16,16,mouseX,mouseY))continue;
