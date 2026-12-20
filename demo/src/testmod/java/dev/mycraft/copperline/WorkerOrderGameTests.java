@@ -100,6 +100,56 @@ public final class WorkerOrderGameTests {
     }
 
     @GameTest(template="test_room")
+    public static void companionPacksBeforeUnpackingAndHonorsPinnedRecipes(GameTestHelper h){
+        var level=h.getLevel();
+        var owner=IntegratedKilnGameTests.actor(h,h.absolutePos(new BlockPos(3,2,3)));
+        var golem=CompanionContent.TYPE.get().create(level);
+        golem.deploy(owner,new ItemStack(CompanionContent.COMPANION.get()));
+        var kit=golem.workshop();
+        var cell=new ItemStack(EquipmentContent.CELL_MATRIX.get());
+        DriveBattery.set(cell,DriveBattery.capacity(cell));
+        kit.fit(cell,false);
+        var raw=new ItemStack(Items.DIRT);
+        var target=ResourceCompression.compress(raw);
+        var larger=ResourceCompression.compress(target);
+        kit.stow(raw.copyWithCount(18),false);
+        kit.stow(larger.copyWithCount(2),false);
+        var pack=Copperline.id("compression/pack/compressed_dirt_1");
+        var unpack=Copperline.id("compression/unpack/compressed_dirt_2");
+        var order=kit.production;
+        order.configure(ProductionSettings.NEW_ORDER);
+        order.select(owner,target,null);
+        h.assertTrue(order.protectedForWork(raw)&&order.recipes(level).getFirst().equals(pack)
+                &&WorkshopCoordinator.variants(level,target).getFirst().equals(pack),"automatic order did not reserve dirt");
+        runOrder(h,kit,100);
+        var stock=kit.stock().view();
+        h.assertTrue(pack.equals(order.selectedRecipe())&&stock.countItem(Items.DIRT)==9
+                &&stock.countItem(larger.getItem())==2&&order.physical()==1,"unpacked instead of packing: "+order.status());
+
+        order.select(owner,target,unpack);
+        h.assertTrue(order.recipePinned()&&order.protectedForWork(larger),"pin ignored the larger block");
+        runOrder(h,kit,100);
+        stock=kit.stock().view();
+        h.assertTrue(unpack.equals(order.selectedRecipe())&&stock.countItem(Items.DIRT)==9
+                &&stock.countItem(larger.getItem())==1&&order.physical()==10,"pinned unpack lost its recipe or yield");
+
+        order.configure(new ProductionSettings(ProductionPolicy.UNTIL_DEPLETED,1));
+        order.select(owner,target,null);
+        runOrder(h,kit,250);
+        stock=kit.stock().view();
+        h.assertTrue(order.target().isEmpty()&&stock.countItem(Items.DIRT)==0&&stock.countItem(larger.getItem())==0
+                &&stock.countItem(target.getItem())==20,"did not fall back to unpacking and clear: "+order.status());
+        h.succeed();
+    }
+
+    private static void runOrder(GameTestHelper h,CompanionWorkshop kit,int ticks){
+        for(int i=0;i<ticks;i++){
+            kit.tick(h.getLevel());
+            kit.golem().tickCount++;
+        }
+    }
+
+    @GameTest(template="test_room")
     public static void oldWorkersAndStockOrdersKeepTheirPolicy(GameTestHelper h){
         var table=WorkshopPlanningGameTests.table(h,new BlockPos(3,3,3));
         var press=AdvancedWorksGameTests.golem(h,table,false,Direction.NORTH);

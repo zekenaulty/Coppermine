@@ -33,7 +33,11 @@ public record WorkshopRecipePolicy(List<ResourceLocation> recipes, List<Resource
         var holder=level.getRecipeManager().byKey(id).orElse(null);
         var type=holder==null?null:BuiltInRegistries.RECIPE_TYPE.getKey(holder.value().getType());
         int rank=type==null?-1:policy.types.indexOf(type);
-        return policy.recipes.size()+(rank<0?policy.types.size():rank);
+        if(rank>=0)return policy.recipes.size()+rank;
+        // A one-slot unpack otherwise wins the planner's "fewest inputs" tie-break for every compressed tier.
+        // Prefer making the requested item from raw supplies. Keep unpacking as a payable fallback or manual choice.
+        boolean unpack=id.getNamespace().equals("mycraft")&&id.getPath().startsWith("compression/unpack/");
+        return policy.recipes.size()+policy.types.size()+(unpack?1:0);
     }
     static boolean consumesGoal(WorkshopPlanner.Producer producer,ItemStack goal) {
         return !goal.isEmpty() && producer.inputs().stream().anyMatch(in->in.test(goal));
