@@ -381,7 +381,10 @@
       "journal": "The geologist polished one piece blue. We put it aside for the enchanting desk.",
       "text": [
         "Two brass sheets, two quartz and a Copper Mesh make a Brass Mesh. Fit it to the refinery and select Full line. The rolls keep every earlier mesh result, guarantee one Lapis Concentrate for every cobblestone, and roll for extra concentrate and an amethyst shard. Upgrade Brass with two gold sheets for a Gold Mesh that also guarantees Gold Fines; upgrade Gold with four earned diamonds for a Diamond Mesh that also guarantees an amethyst shard. The inherited chances of an extra fine or shard remain. No mesh produces diamonds.",
-        "Four concentrate make lapis lazuli. Keep lapis for enchanting or making blue dye. The upgraded frame still catches luminous grit for the light crew, along with quartz and tin."
+        "Four concentrate make lapis lazuli. Keep lapis for enchanting or making blue dye. The upgraded frame still catches luminous grit for the light crew, along with quartz and tin.",
+        "A Diamond Mesh also has a 2% chance to catch a Uranium Fleck from gravel. Mine natural emerald ore without Silk Touch for one fleck, or its deepslate variant for four.",
+        "For heat underground, build a Compact Reactor and load a Verdant Cartridge. Enable it beside a Solar Heat Receiver or connect a thermal cell by conduit. It spends fuel only on demand. Redstone pauses it.",
+        "Look up Verdant Cartridge in JEI. Reuse a spent shell with two flecks and an amethyst shard. After four cartridges, the reactor begins returning bonus flecks. Fit a Cog Core for more output."
       ],
       "requires": [
         "quarryworks.coarse_sample"

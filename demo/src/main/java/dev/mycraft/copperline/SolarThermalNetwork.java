@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Graph-pooled, zero-bottleneck thermal solver for contiguous Solar Thermal Panel arrays,
- * Copperline Conduits, Insulated Thermal Cells, Solar Heat Receivers, and Solar Hearths (which are all three at once).
+ * Copperline Conduits, Thermal Cells, Heat Receivers, Solar Hearths and dispatchable Compact Reactors.
  */
 public final class SolarThermalNetwork {
     public static final int WATTS_PER_PANEL = 1000;
@@ -54,7 +54,7 @@ public final class SolarThermalNetwork {
         public Component formatLine(String prefix) {
             String kw = String.format(java.util.Locale.ROOT, "%.1f kW", solarWatts / 1000.0);
             StringBuilder sb = new StringBuilder(prefix)
-                    .append(" • ").append(clearPanels).append('/').append(totalPanels).append(" sun panels (").append(kw).append(')');
+                    .append(" • ").append(clearPanels).append('/').append(totalPanels).append(" sun panels • ").append(kw).append(" generated");
             if (totalReceivers > 0) {
                 sb.append(" • ").append(activeReceivers).append('/').append(totalReceivers)
                         .append(" receiver").append(totalReceivers == 1 ? "" : "s")
@@ -181,20 +181,21 @@ public final class SolarThermalNetwork {
         if (!(startState.getBlock() instanceof ConduitConnectable)) return Summary.EMPTY;
 
         LongArrayFIFOQueue queue = new LongArrayFIFOQueue();
-        LongOpenHashSet localVisited = new LongOpenHashSet();
+        int visitedNodes = 1;
         List<BlockPos> panels = new ArrayList<>();
         List<CopperlineConduitEntity> conduits = new ArrayList<>();
         List<ThermalReceiver> receivers = new ArrayList<>();
         List<ThermalStore> cells = new ArrayList<>();
         List<BlockPos> hearths = new ArrayList<>();
+        List<CompactReactorEntity> reactors = new ArrayList<>();
         int conduitBlocks = 0, installedWatts = 0;
 
         long startKey = startPos.asLong();
-        localVisited.add(startKey);
         globalVisited.add(startKey);
         queue.enqueue(startKey);
 
-        while (!queue.isEmpty() && localVisited.size() < MAX_GRAPH_NODES) {
+        // Drain every node we claim. Adjacent scans in this window must never claim a paid source twice.
+        while (!queue.isEmpty()) {
             BlockPos curPos = BlockPos.of(queue.dequeueLong());
             if (!level.hasChunkAt(curPos)) continue;
             BlockState curState = level.getBlockState(curPos);
@@ -208,11 +209,13 @@ public final class SolarThermalNetwork {
                 if (level.getBlockEntity(curPos) instanceof CopperlineConduitEntity ce) {
                     conduits.add(ce);
                     var remote = RemotePair.peer(ce);
-                    if (remote != null && localVisited.add(remote.asLong())) {
-                        globalVisited.add(remote.asLong());
+                    if (remote != null && visitedNodes < MAX_GRAPH_NODES && globalVisited.add(remote.asLong())) {
+                        visitedNodes++;
                         queue.enqueue(remote.asLong());
                     }
                 }
+            } else if (curBlock instanceof CompactReactorBlock) {
+                if (level.getBlockEntity(curPos) instanceof CompactReactorEntity reactor) reactors.add(reactor);
             } else if (curBlock instanceof SolarHeatReceiverBlock) {
                 if (level.getBlockEntity(curPos) instanceof SolarHeatReceiverEntity re) receivers.add(re);
             } else if (curBlock instanceof InsulatedThermalCellBlock) {
@@ -229,14 +232,15 @@ public final class SolarThermalNetwork {
             }
 
             for (Direction dir : Direction.values()) {
+                if (visitedNodes >= MAX_GRAPH_NODES) break;
                 BlockPos nextPos = curPos.relative(dir);
                 long nextKey = nextPos.asLong();
-                if (localVisited.contains(nextKey) || level.isOutsideBuildHeight(nextPos) || !level.hasChunkAt(nextPos)) {
+                if (globalVisited.contains(nextKey) || level.isOutsideBuildHeight(nextPos) || !level.hasChunkAt(nextPos)) {
                     continue;
                 }
                 BlockState nextState = level.getBlockState(nextPos);
                 if (!thermallyLinked(level, curPos, curState, dir, nextPos, nextState)) continue;
-                localVisited.add(nextKey);
+                visitedNodes++;
                 globalVisited.add(nextKey);
                 queue.enqueue(nextKey);
             }
@@ -262,6 +266,15 @@ public final class SolarThermalNetwork {
         // A hearth's glowstone core lights its own panels: steady output, with no sky, day or weather to it.
         for (BlockPos hPos : hearths) {
             if (level.getBlockState(hPos).getBlock() instanceof SolarHearthBlock h) solarWatts += h.kilowatts * 1000;
+        }
+
+        // Quote each controller once. Inspections can only see its most recent paid delivery.
+        int renewableWatts = solarWatts;
+        int[] offers = new int[reactors.size()];
+        for (int i = 0; i < offers.length; i++) {
+            var reactor = reactors.get(i);
+            offers[i] = integrateEnergy ? reactor.offerWatts() : reactor.lastWatts();
+            solarWatts += offers[i];
         }
 
         List<ThermalReceiver> activeReceivers = new ArrayList<>(receivers.size());
@@ -301,7 +314,7 @@ public final class SolarThermalNetwork {
 
         if (integrateEnergy && !cells.isEmpty()) {
             if (solarWatts > demandWatts) {
-                // Surplus solar power charges all connected non-full cells (even ones holding reserve).
+                // Surplus generation charges all connected non-full cells (even ones holding reserve).
                 int surplusWatts = solarWatts - demandWatts;
                 List<ThermalStore> chargeable = new ArrayList<>();
                 for (ThermalStore c : cells) {
@@ -325,6 +338,19 @@ public final class SolarThermalNetwork {
                 for (ThermalStore c : unlockedCells) {
                     c.extractJoules(c.standbyLossJoules());
                 }
+            }
+        }
+
+        // Dispatch renewable generation first. Charge fuel only for heat delivered to receivers
+        // and for joules actually accepted by storage, including partial or rate-limited cells.
+        if (integrateEnergy && !reactors.isEmpty()) {
+            int needed = Math.max(0, demandWatts + netCellWatts - renewableWatts);
+            solarWatts = renewableWatts;
+            for (int i = 0; i < offers.length; i++) {
+                int watts = Math.min(needed, offers[i]);
+                reactors.get(i).deliver(watts);
+                solarWatts += watts;
+                needed -= watts;
             }
         }
 

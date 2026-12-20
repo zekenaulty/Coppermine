@@ -136,7 +136,7 @@ public final class SolarHeatReceiverEntity extends BlockEntity implements KilnHe
         String kw = String.format(java.util.Locale.ROOT, "%.1f kW", lastSolarWatts / 1000.0);
         String cellText = lastCellPct >= 0 ? " • Cell reserve " + lastCellPct + "%" : "";
         return Component.literal("Solar Heat Receiver • " + stateLabel + " • "
-                + lastClearPanels + "/" + lastTotalPanels + " sun panels (" + kw + ")" + cellText
+                + lastClearPanels + "/" + lastTotalPanels + " sun panels • network " + kw + cellText
                 + " • limit " + SolarThermalNetwork.heatLabel(cap));
     }
 
@@ -152,7 +152,7 @@ public final class SolarHeatReceiverEntity extends BlockEntity implements KilnHe
         tooltip.add(Component.literal("    Heat limit: " + SolarThermalNetwork.heatLabel(cap)).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("    Wrench to change the heat limit").withStyle(ChatFormatting.DARK_GRAY));
         tooltip.add(Component.literal(String.format(java.util.Locale.ROOT,
-                "    Array: %d/%d sun panels (%.1f kW)", lastClearPanels, lastTotalPanels, lastSolarWatts / 1000.0))
+                "    Network %.1f kW • %d/%d sun panels", lastSolarWatts / 1000.0, lastClearPanels, lastTotalPanels))
                 .withStyle(ChatFormatting.GRAY));
         if (lastCellPct >= 0) {
             tooltip.add(Component.literal("    Thermal Reserve: " + lastCellPct + "%").withStyle(ChatFormatting.YELLOW));

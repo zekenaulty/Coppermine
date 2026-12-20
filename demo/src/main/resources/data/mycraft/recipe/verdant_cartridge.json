@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "FAF",
+    "FBF"
+  ],
+  "key": {
+    "F": {
+      "item": "mycraft:uranium_fleck"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "result": {
+    "id": "mycraft:verdant_cartridge",
+    "count": 1
+  }
+}
