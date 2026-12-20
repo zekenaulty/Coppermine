@@ -2,8 +2,11 @@
 from base64 import b64decode
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import re
+import shutil
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
@@ -18,6 +21,7 @@ import texture_repeat as review
 from art.texture_sheets import png
 
 
+CHROME = os.getenv("CHROME_BIN") or shutil.which("chromium") or shutil.which("google-chrome") or shutil.which("chrome")
 NAME = "minecraft:oak_planks"
 
 
@@ -49,6 +53,35 @@ class RepeatTests(unittest.TestCase):
                     side = (tier, 3*tier, 72)[i % 3]
                     self.assertEqual(image.size, (side, side))
                     self.assertEqual(image.convert("RGBA").getcolors(), [(side*side, color)])
+
+    @unittest.skipUnless(CHROME, "Set CHROME_BIN for native zoom checks")
+    def test_centered_joins_and_fields_toggle_native_size(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            image = Image.new("RGB", (512, 512), "navy")
+            metrics = review.signals(np.asarray(image), mirror_u=True)
+            panel = review.panel("Proof", image, metrics, 1, offsets=True)
+            page = root / "proof.html"
+            page.write_text(review._PAGE + panel + """
+<script>window.addEventListener('load',()=>{
+ document.querySelectorAll('details').forEach(d=>d.open=true);
+ const widths=Array.from(document.querySelectorAll('.art img,.offsets img'),img=>{
+  const start=img.clientWidth;
+  img.click();
+  const width=img.clientWidth;
+  img.click();
+  return start===img.clientWidth && width!==start ? width : -1;
+ });
+ document.body.dataset.widths=widths.join(',');
+})</script>""", encoding="utf-8")
+            result = subprocess.run([
+                CHROME, "--headless", "--disable-background-networking", "--disable-component-update",
+                "--host-resolver-rules=MAP * ~NOTFOUND", "--no-first-run", "--disable-gpu",
+                f"--user-data-dir={root / 'profile'}", "--dump-dom", page.as_uri(),
+            ], capture_output=True, check=True, timeout=30)
+            widths = re.search(rb'data-widths="([^"]+)"', result.stdout)
+            self.assertIsNotNone(widths, result.stderr)
+            self.assertEqual(widths[1], b"512,1536,512,512,512,512,1536")
 
     def test_direction_and_lossless_boundaries(self):
         y, x = np.indices((64, 64))

@@ -200,12 +200,13 @@ th{text-align:right;color:#a8cecb}svg{width:100%;height:55px;display:block}
 .art img{width:128px;cursor:zoom-out}.art img+img{width:384px}
 @media(max-width:1740px){.art img{width:64px}.art img+img{width:192px}}
 .offsets{display:flex;gap:4px}.offsets figure{margin:0;text-align:center;flex:1}
-.offsets img{width:100%;max-width:128px;margin:auto}
+.offsets img{width:100%;max-width:128px;margin:auto;cursor:zoom-in}
+.art img.native,.offsets img.native{width:auto;max-width:none;flex:none;cursor:zoom-out}
 details{margin:12px 0;color:#a8cecb;cursor:pointer}
 </style>
 <h1>Block face repeats</h1>
 <p>Each single and 3 × 3 field uses the same scale and orientation. The filter check resizes
-the complete mosaic once. Click a native image to view it at its own resolution.</p>
+the complete mosaic once. Click a tile, field or centered join to toggle native resolution.</p>
 <p>X compares columns, Y compares rows. Edge is the RGB RMS jump across the join.
 Max is the worst channel jump. Near 1 and 2 sample interior gradients within one base texel
 of each boundary. Inside is the median interior step. Band is the range of smoothed mean brightness
@@ -218,8 +219,7 @@ Alternating reflections are a stress test. World placement varies.</p>
 Use the joins as evidence alongside the repeats. Intentional joints and metal rims may score high.
 <a href="report.json">Measurements</a></p>
 <script>document.addEventListener('click',e=>{
- if(e.target.closest('.art')&&e.target.tagName==='IMG')e.target.style.width=
- e.target.style.width?'':e.target.naturalWidth+'px'
+ if(e.target.matches('.art img,.offsets img'))e.target.classList.toggle('native')
 })</script>"""
 
 
