@@ -143,13 +143,16 @@ def generate(manifest, out):
             write(data / "loot_table/blocks" / name, {"type": "minecraft:block", "pools": [{
                 "rolls": 1, "entries": [{"type": "minecraft:item", "name": block}],
                 "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
-            write(data / "recipe/compression/pack" / name, {
+            # Create checks this ID suffix before turning a 3x3 craft into a basin press job.
+            # Loose dust, flint and other process inputs must stay available to the actual production line.
+            pack_name = name + "_manual_only"
+            write(data / "recipe/compression/pack" / pack_name, {
                 "type": "minecraft:crafting_shaped", "category": "building", "pattern": ["###"]*3,
                 "key": {"#": plain(previous)}, "result": {"id": block}})
             write(data / "recipe/compression/unpack" / name, {
                 "type": "minecraft:crafting_shapeless", "category": "misc",
                 "ingredients": [plain(block)], "result": {"id": previous, "count": 9}})
-            recipes += ["mycraft:compression/pack/" + name, "mycraft:compression/unpack/" + name]
+            recipes += ["mycraft:compression/pack/" + pack_name, "mycraft:compression/unpack/" + name]
             previous = block
         write(data / "advancement/recipes/compression" / stem, {
             "parent": "minecraft:recipes/root",

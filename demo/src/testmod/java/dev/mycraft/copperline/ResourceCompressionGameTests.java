@@ -31,7 +31,11 @@ public final class ResourceCompressionGameTests {
         var matches = level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, input, level);
         h.assertTrue(matches.size() == 1, "Expected one route from " + input.getItem(0) + " to " + expected
                 + ", got " + matches.stream().map(RecipeHolder::id).toList());
-        var recipe = matches.getFirst().value();
+        var holder = matches.getFirst();
+        if (holder.id().getPath().startsWith("compression/pack/"))
+            h.assertTrue(!com.simibubi.create.AllRecipeTypes.CAN_BE_AUTOMATED.test(holder),
+                    "Create can consume process inputs for " + holder.id());
+        var recipe = holder.value();
         h.assertTrue(ItemStack.matches(recipe.assemble(input, level.registryAccess()), expected)
                 && recipe.getRemainingItems(input).stream().allMatch(ItemStack::isEmpty),
                 "Wrong quantity or extra remainder making " + expected);

@@ -28,7 +28,7 @@ Each face shows the original material, a coloured rim and a numbered corner plat
 - Amethyst shards and glowstone dust have their own paths. Four still make the ordinary block. Nine pack into a tier 1 block that gives all nine back. Ordinary amethyst and glowstone blocks also compress separately.
 - You can store Ender Pearls and Eyes of Ender separately, as well as crop harvests, seeds, Create experience, gunpowder, refinery dusts, fines piles and washed grain piles.
 
-The new recipes accept plain stacks only. Renamed goods and component-bearing stacks stay separate. Original Minecraft and mod recipes keep their own matching rules.
+Use a crafting grid or enable companion compression. Create presses leave these materials available for their production recipes, including carbon pellets. The new recipes accept plain stacks only. Renamed goods and component-bearing stacks stay separate. Original Minecraft and mod recipes keep their own matching rules.
 
 ## Adding a material
 
