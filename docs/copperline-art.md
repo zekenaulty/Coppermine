@@ -27,6 +27,8 @@ The normal rebuild preserves the finished sprites. The Python script's optional 
 
 The shaft surface is a 64 × 64 tile downsampled from an original ImageGen painting of drawn copper with gold longitudinal inlays. The inventory models and renderer use a 4-pixel square rotor, fixed bevel channels and a 6.25-pixel frame. The check verifies the eighth-pixel edges, swept clearance and both inventory models.
 
+The clear junction uses a shorter baked arm so the edge stops at the socket. A center strip is only valid on a straight span. The renderer supplies the recessed bearings and any engaged bevel keys. When changing this geometry, check an idle elbow and a tee from behind as well as a powered cross. Send a real item from one barrel to another. Look for the item at the center of the glass, behind the near rim and in front of the far rim. A copper or covered junction should hide the same sample. The client draws committed item samples before the block-entity glass pass because that glass writes depth.
+
 Verify both copper and clear runs from an angle in Minecraft. Check the open bore on both inventory icons, the maker’s mark and the paired item gears. Compare an idle shaft with both rotation directions. On a tee, compare each coupled sleeve with the shaft at that face. An item-only branch stays still. Inspect the two staggered crowns through a clear six-way union. Cover and uncover a running section, then check item visibility through the glass. Repeat with the overlay disabled and enabled.
 
 ## Preview a partial set of paintings
