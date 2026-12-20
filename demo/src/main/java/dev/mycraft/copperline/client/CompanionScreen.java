@@ -1,59 +1,144 @@
 package dev.mycraft.copperline.client;
 
 import dev.mycraft.copperline.CompanionMenu;
+import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
 
+/** The right-hand panel switches between orders and linked sites without moving a single inventory slot. */
 public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
-    private static final String[] MODES={"Assist","Defend","Explore"};
-    private static final String[] FITTINGS={"Tool","Spring","Drive","Solar"};
+    private static final String[] MODES={"Assist","Defend","Explore","Follow"};
+    private static final String[] MODE_TIPS={
+            "Gather marked drops when your pockets are full.","Stay near you and guard against hostiles.",
+            "Scout nearby terrain and record discoveries.","Stay with you while producing and defending."};
     private static final String[] TIPS={
-            "Fit an Omni-Tool to improve defense and to work a Cobbleforge. Repair it with its core material.",
-            "Spring Cells store drive work for the refinery. Higher tiers hold more charge.",
-            "An Advanced or Industrial Water Mill charges the drive. Crouch-use a mill to fit it to the refinery rack.",
-            "A thermal panel recharges in open daylight and can feed an installed Solar Hearth."};
-    private final Button[] modes=new Button[MODES.length];
-    private Button table,refine,run;
-    private int shownDriveState=-1;
-    private Boolean shownWorking;
+            "Fit an Omni-Tool for defense, mining and work links. Mend it with its core material.",
+            "Spring Cells store drive work for production and refining. Higher tiers hold more charge.",
+            "An Advanced or Industrial Water Mill winds the drive. Crouch-use one for the refinery rack.",
+            "A thermal panel recharges in open daylight and can feed an installed Solar Hearth.",
+            "An Artisan Golem adds processing, cutting, smelting and fabrication.",
+            "An Assembly Golem adds sequenced assembly, including tools and fluids.",
+            "A Mixer Golem adds mixing and fabrication.",
+            "A Press Golem adds pressing and compacting.",
+            "A Gardener Golem tends linked pots. Turn on Garden for nearby crops and pots too."};
+    private static final int SIDE=173, CARD=72, ROWS=4, FIRST=55, PITCH=29;
+    private final List<ItemStack> guides=CompanionMenu.fittingGuides();
+    private final Button[] modes=new Button[MODES.length],remove=new Button[ROWS];
+    private Button table,refine,run,production,garden,mine,compress,route,link,prev,next,clear,confirm,cancel;
+    private int shownDriveState=-1, page, pending=-1;
+    private String question="";
+    private boolean routes;
+    private List<CompanionMenu.Link> sites=List.of();
+    private CompanionMenu.Link current;
 
     CompanionScreen(CompanionMenu menu,Inventory inventory,Component title){
         super(menu,inventory,title);
-        imageWidth=176;
-        imageHeight=233;
+        imageWidth=CompanionMenu.WIDTH;
+        imageHeight=240;
     }
     @Override protected void init(){
         super.init();
+        // Reserve the real transfer slot even at Minecraft's smallest GUI width.
+        leftPos=Math.min(leftPos,Math.max(2,width-imageWidth-TransferDockUi.MIN_WIDTH-6));
         initTransferDock();
-        for(int i=0;i<MODES.length;i++)modes[i]=button(i,7+i*55,17,52,MODES[i]);
-        table=button(CompanionMenu.WORKBENCH,7,35,61,"Workbench");
-        refine=button(CompanionMenu.REFINERY,70,35,52,"Refinery");
-        run=button(CompanionMenu.TOGGLE,124,35,45,"Start");
+        for(int i=0;i<MODES.length;i++){
+            int id=i==3?CompanionMenu.FOLLOW:i;
+            modes[i]=button(7+(i%2)*82,17+(i/2)*18,80,MODES[i],
+                    MODE_TIPS[i]+" A mode change recalls your companion and clears its links.",
+                    ()->recall(id));
+        }
+        cancel=button(7,35,80,"Cancel","Keep the route.",this::cancelPrompt);
+        confirm=button(89,35,80,"Unlink","Confirm removing the link or links shown above.",()->{
+            if(pending>=0&&menu.getCarried().isEmpty()){stationButton(pending);cancelPrompt();}
+        });
+        route=button(SIDE,17,CARD,"Links","Manage linked work sites. Tend pots in batches, mine between jobs and unload at a table when space runs low.",()->{
+            routes=!routes;
+            page=Math.max(0,sites.indexOf(current))/ROWS;
+            cancelPrompt();
+        });
+        link=command(CompanionMenu.LINK,35,"Link site","Fit an Omni-Tool here. Then click Link site and crouch-use your own Omni-Tool on a pot, Cobbleforge, Project Table or Advanced Refinery.");
+        production=command(CompanionMenu.PRODUCTION,55,"Production","Assign a recipe to craft while travelling or working.");
+        table=command(CompanionMenu.WORKBENCH,73,"Workbench","Use a Project Table on your companion to fit the workshop.");
+        refine=command(CompanionMenu.REFINERY,91,"Refinery","Fit an Advanced Refinery. Use water and lava buckets on the companion to fill it.");
+        run=command(CompanionMenu.TOGGLE,109,"Start","Start the refinery.");
+        garden=command(CompanionMenu.GARDEN,129,"Garden","With a Gardener fitted, tend nearby pots and replant ripe crops. Linked pots stay on the route either way.");
+        mine=command(CompanionMenu.MINE,147,"Mine","Spend heat to mine the block you look at within eight blocks. Requires a suitable Omni-Tool and a clear view.");
+        compress=command(CompanionMenu.COMPRESS,218,"Compress","Pack nine matching resources into one block to free space. Craft a block back into nine at any time. Protected reserves stay put.");
+        for(int i=0;i<ROWS;i++){
+            int row=i;
+            remove[i]=button(SIDE+CARD-18,FIRST+PITCH*i+12,16,"×","Unlink this work site.",()->{
+                var site=at(row);
+                if(site!=null)prompt(site.removeButton(),"Unlink "+site.site()+"?");
+            });
+        }
+        prev=button(SIDE,173,19,"<","Previous sites.",()->{page--;cancelPrompt();});
+        next=button(SIDE+CARD-19,173,19,">","Next sites.",()->{page++;cancelPrompt();});
+        clear=button(SIDE,194,CARD,"Unlink all","Call your companion back and clear every linked site.",()->recall(CompanionMenu.CLEAR_LINKS));
         shownDriveState=-1;
-        shownWorking=null;
-        table.setTooltip(Tooltip.create(Component.literal("Use a Project Table on your companion to fit the workshop.")));
-        refine.setTooltip(Tooltip.create(Component.literal("Fit an Advanced Refinery. Use water and lava buckets on the companion to fill it.")));
         updateButtons();
     }
-    private Button button(int id,int x,int y,int w,String caption){
-        return addRenderableWidget(StationUi.button(Component.literal(caption),b->{
-            if(minecraft!=null&&minecraft.gameMode!=null&&menu.getCarried().isEmpty())
-                minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);
-        }).bounds(leftPos+x,topPos+y,w,16).build());
+    private Button button(int x,int y,int w,String caption,String tip,Runnable action){
+        return addRenderableWidget(StationUi.button(Component.literal(caption),b->action.run())
+                .tooltip(Tooltip.create(Component.literal(tip))).bounds(leftPos+x,topPos+y,w,16).build());
+    }
+    private Button command(int id,int y,String caption,String tip){
+        return button(SIDE,y,CARD,caption,tip,()->{
+            if(menu.getCarried().isEmpty()){cancelPrompt();stationButton(id);}
+        });
+    }
+    private void recall(int id){
+        if(!menu.getCarried().isEmpty())return;
+        if(menu.links().isEmpty())stationButton(id);
+        else prompt(id,"Recall and unlink "+sites.size()+" "+(sites.size()==1?"site":"sites")+"?");
+    }
+    private void prompt(int id,String text){
+        pending=id;
+        question=text;
+        confirm.setMessage(Component.literal(id==CompanionMenu.FOLLOW?"Follow":id>=0&&id<3?MODES[id]:"Unlink"));
+        updateButtons();
+    }
+    private void cancelPrompt(){prompt(-1,"");}
+    private CompanionMenu.Link at(int row){
+        int index=page*ROWS+row;
+        return index<sites.size()?sites.get(index):null;
+    }
+    private static void toggle(Button button,String name,boolean on){
+        StationUi.select(button,on);
+        button.setMessage(Component.literal(name+(on?" on":" off")));
     }
     private void updateButtons(){
-        for(int i=0;i<modes.length;i++)StationUi.select(modes[i],menu.mode()==i);
-        boolean working=menu.workLabel()!=null;
-        if(!Boolean.valueOf(working).equals(shownWorking)){
-            shownWorking=working;
-            for(var mode:modes)mode.setTooltip(working?Tooltip.create(Component.literal("Pick a mode to call your companion back from its work.")):null);
+        sites=menu.links();
+        current=sites.stream().filter(CompanionMenu.Link::active).findFirst().orElse(null);
+        page=Math.clamp(page,0,Math.max(0,sites.size()-1)/ROWS);
+        confirm.visible=cancel.visible=pending>=0;
+        for(int i=0;i<modes.length;i++){
+            modes[i].visible=pending<0;
+            StationUi.select(modes[i],sites.isEmpty()&&menu.mode()==i);
         }
+        route.setMessage(Component.literal(routes?"< Controls":"Links "+sites.size()+"/"+CompanionMenu.MAX_LINKS));
+        StationUi.select(route,routes);
+        link.setMessage(Component.literal(menu.linking()?"Cancel link":"Link site"));
+        link.active=menu.linking()||sites.size()<CompanionMenu.MAX_LINKS&&menu.getSlot(0).hasItem();
+        for(int i=0;i<ROWS;i++)remove[i].visible=routes&&at(i)!=null;
+        prev.visible=next.visible=routes&&sites.size()>ROWS;
+        prev.active=page>0;
+        next.active=(page+1)*ROWS<sites.size();
+        clear.visible=routes;
+        clear.active=!sites.isEmpty();
+        production.visible=garden.visible=mine.visible=table.visible=refine.visible=run.visible=!routes;
+        toggle(garden,"Garden",menu.gardening());
+        toggle(mine,"Mine",menu.laserMining());
+        toggle(compress,"Compress",menu.compressing());
+        garden.active=menu.gardening()||menu.getSlot(CompanionMenu.FITTINGS-1).hasItem();
+        mine.active=menu.laserMining()||menu.getSlot(0).hasItem();
         table.active=menu.workshopTier()>0;
         refine.active=run.active=menu.workshopTier()>1;
-        run.setMessage(Component.literal(menu.running()?"Pause":"Start"));
+        run.setMessage(Component.literal(menu.running()?"Pause plant":"Start plant"));
         if(shownDriveState!=menu.driveState()){
             shownDriveState=menu.driveState();
             String status=switch(shownDriveState){
@@ -68,7 +153,7 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
         }
     }
     /** Practice also buys player skill-tree nodes, automatically and in a fixed order. */
-    private java.util.List<Component> talents(){
+    private List<Component> talents(){
         var lines=new java.util.ArrayList<Component>();
         lines.add(Component.literal("Skill trees · bought automatically from practice"));
         for(int i=0;i<CompanionMenu.TALENTS.length;i++){
@@ -78,44 +163,89 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
             lines.add(Component.literal(node.name()+" "+rank+"/"+node.maxRank()+(rank>0?" · "+node.formattedValue(rank):""))
                     .withStyle(rank>0?net.minecraft.ChatFormatting.GOLD:net.minecraft.ChatFormatting.GRAY));
         }
-        lines.add(Component.literal("Mining buys Quarry Rhythm; Guarding buys Battle Guard, Monster Slayer and Finishing Blow;"
-                +" Scouting buys Trail Stride.").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+        lines.add(Component.literal("Mining buys Quarry Rhythm. Guarding buys combat skills.").withStyle(net.minecraft.ChatFormatting.GRAY));
+        lines.add(Component.literal("Scouting buys Trail Stride.").withStyle(net.minecraft.ChatFormatting.GRAY));
         return lines;
     }
     @Override protected void containerTick(){super.containerTick();updateButtons();}
     @Override protected void renderBg(GuiGraphics graphics,float partialTick,int mouseX,int mouseY){
-        stationFrame(graphics, StationArt.ASSEMBLY);
+        stationFrame(graphics,StationArt.ASSEMBLY);
         renderTransferDock(graphics);
         for(var slot:menu.slots){
             if(slot.index==menu.transferDock().slotIndex())continue;
             int x=leftPos+slot.x,y=topPos+slot.y;
             StationUi.slot(graphics,x,y,slot.isActive());
+            if(slot.index<CompanionMenu.FITTINGS&&!slot.hasItem()){
+                graphics.renderFakeItem(guides.get(slot.index),x,y);
+                graphics.fill(RenderType.guiGhostRecipeOverlay(),x,y,x+16,y+16,0xa1c6baa2);
+            }
         }
     }
-    @Override protected void renderLabels(GuiGraphics graphics,int mouseX,int mouseY){
+    @Override protected void renderLabels(GuiGraphics g,int mouseX,int mouseY){
         int ink=StationUi.INK;
-        var work=menu.workLabel();
-        StationUi.line(graphics,font,work==null?title:title.copy().append(" · "+work),8,6,160,ink);
-        for(int i=0;i<FITTINGS.length;i++)graphics.drawString(font,FITTINGS[i],31+38*i-font.width(FITTINGS[i])/2,53,ink,false);
+        String work=menu.workLabel();
+        int statusWidth=work==null?0:font.width(work)+5;
+        StationUi.line(g,font,title,8,6,imageWidth-16-statusWidth,ink);
+        if(work!=null)g.drawString(font,work,imageWidth-3-statusWidth,6,StationUi.MUTED,false);
+        if(pending>=0)StationUi.line(g,font,Component.literal(question),8,21,160,ink);
+        g.drawString(font,"Equipment",8,54,ink,false);
+        g.drawString(font,"Professions",80,54,ink,false);
         String drive=menu.charge()<0?"No spring":"Spring "+menu.charge()+"%";
-        if(menu.workshopTier()==2)drive+=" · "+menu.rpm()+" RPM";
-        StationUi.line(graphics,font,Component.literal("Cargo "+menu.cargoSlots()+"  |  "+drive),8,83,160,ink);
+        StationUi.line(g,font,Component.literal("Cargo "+menu.cargoSlots()+"  |  "+drive),8,84,160,ink);
         String skills="Salvage "+menu.skill(0)+" Guard "+menu.skill(1)+" Scout "+menu.skill(2)+" Mend "+menu.skill(3)+" Mine "+menu.mining();
-        graphics.pose().pushPose();
-        graphics.pose().translate(8,148,0);
-        graphics.pose().scale(Math.min(1f,160f/font.width(skills)),1,1);
-        graphics.drawString(font,skills,0,0,ink,false);
-        graphics.pose().popPose();
+        g.pose().pushPose();
+        g.pose().translate(8,150,0);
+        g.pose().scale(Math.min(1f,160f/font.width(skills)),1,1);
+        g.drawString(font,skills,0,0,ink,false);
+        g.pose().popPose();
+        if(routes)renderSites(g);
+        else{
+            StationUi.panel(g,SIDE,166,CARD,48);
+            line(g,current!=null?current.site():"No links",170,StationUi.WARNING);
+            line(g,menu.workshopTier()==2?menu.rpm()+" RPM":"No refinery",182,StationUi.PANEL_TEXT);
+            line(g,"Heat "+menu.heat(),194,StationUi.PANEL_TEXT);
+            StationUi.progress(g,SIDE+3,205,CARD-6,4,(double)menu.heat()/CompanionMenu.HEAT_CAPACITY,StationUi.COPPER);
+        }
+    }
+    private void line(GuiGraphics g,String text,int y,int color){
+        StationUi.line(g,font,Component.literal(text),SIDE+3,y,CARD-6,color);
+    }
+    private void renderSites(GuiGraphics g){
+        if(sites.isEmpty()){
+            StationUi.panel(g,SIDE,FIRST,CARD,114);
+            StationUi.status(g,font,Component.literal("Fit an Omni-Tool, choose Link site, then crouch-use your own Omni-Tool on a block."),SIDE+4,FIRST+5,CARD-8,10,StationUi.PANEL_TEXT);
+        }
+        for(int row=0;row<ROWS;row++){
+            var site=at(row);
+            if(site==null)break;
+            int y=FIRST+PITCH*row;
+            StationUi.panel(g,SIDE,y,CARD,PITCH-1);
+            if(site.active())g.fill(SIDE,y,SIDE+2,y+PITCH-1,StationUi.WARNING);
+            line(g,site.site(),y+3,site.active()?StationUi.WARNING:StationUi.PANEL_TEXT);
+            StationUi.line(g,font,Component.literal(site.pos().toShortString()),SIDE+3,y+15,CARD-22,StationUi.PANEL_TEXT);
+        }
+        if(prev.visible)StationUi.pageLabel(g,font,page,(sites.size()+ROWS-1)/ROWS,SIDE+CARD/2,177,CARD-40,StationUi.INK);
     }
     @Override public void render(GuiGraphics graphics,int mouseX,int mouseY,float partialTick){
         super.render(graphics,mouseX,mouseY,partialTick);
         renderTooltip(graphics,mouseX,mouseY);
-        if(isHovering(8,146,160,11,mouseX,mouseY))graphics.renderComponentTooltip(font,talents(),mouseX,mouseY);
-        for(int i=0;i<FITTINGS.length;i++){
-            if(menu.getSlot(i).hasItem()||!isHovering(23+38*i,CompanionMenu.FITTINGS_Y,16,16,mouseX,mouseY))continue;
-            String help=TIPS[i];
-            if(i==3&&menu.hearth())help+=" A Solar Hearth is fitted.";
-            graphics.renderTooltip(font,Component.literal(help),mouseX,mouseY);
+        if(!menu.getCarried().isEmpty())return;
+        if(isHovering(8,149,160,11,mouseX,mouseY))graphics.renderComponentTooltip(font,talents(),mouseX,mouseY);
+        for(int i=0;i<CompanionMenu.FITTINGS;i++){
+            var slot=menu.getSlot(i);
+            if(slot.hasItem()||!isHovering(slot.x,slot.y,16,16,mouseX,mouseY))continue;
+            var help=guides.get(i).getHoverName().copy().append("\n"+TIPS[i]);
+            if(i==3&&menu.hearth())help.append(" A Solar Hearth is fitted.");
+            graphics.renderTooltip(font,font.split(help,Math.min(width-28,210)),mouseX,mouseY);
+        }
+        if(menu.cargoSlots()>0&&menu.cargoSlots()<CompanionMenu.CARGO
+                &&isHovering(8,CompanionMenu.CARGO_Y+menu.cargoSlots()*2,160,2*(CompanionMenu.CARGO-menu.cargoSlots()),mouseX,mouseY))
+            graphics.renderTooltip(font,Component.literal("Use a Companion Cargo Rack for nine more slots."),mouseX,mouseY);
+        if(routes)for(int i=0;i<ROWS;i++){
+            var site=at(i);
+            if(site!=null&&!remove[i].isHovered()&&isHovering(SIDE,FIRST+PITCH*i,CARD,PITCH-1,mouseX,mouseY))
+                graphics.renderComponentTooltip(font,List.of(Component.literal((site.active()?"Current · ":"")+site.site()),
+                        Component.literal(site.pos().toShortString()),Component.literal(site.task())),mouseX,mouseY);
         }
     }
 }
