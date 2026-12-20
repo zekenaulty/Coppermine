@@ -1,5 +1,8 @@
 package dev.mycraft.copperline;
 
+import java.util.LinkedHashMap;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -9,20 +12,68 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /** Bounded, same-world random travel. Never constructs a landing site. */
 @EventBusSubscriber(modid="mycraft")
 public final class RandomTeleport {
     private RandomTeleport() {}
     static final int MIN_DISTANCE=256, MAX_DISTANCE=2048, ATTEMPTS=24, COOLDOWN=20*5;
-    private static final java.util.Map<java.util.UUID, Search> pending=new java.util.LinkedHashMap<>();
-    private static Loading loading;
-    private record Loading(Search search, BlockPos column, java.util.concurrent.CompletableFuture<?> future, long started) {}
-    private record Search(ServerPlayer player, ServerLevel level, BlockPos origin, boolean underground, int attempts) {}
+    static final int TIMEOUT = 20 * 60;
+    private static final Requests requests = new Requests();
+
+    record Search(ServerPlayer player, ServerLevel level, BlockPos origin, boolean underground,
+                  int attempts, int started) {}
+    record Loading(Search search, BlockPos column, CompletableFuture<?> future) {}
+
+    /** One player per queue entry, including the player waiting for terrain. */
+    static final class Requests {
+        private final LinkedHashMap<UUID, Search> pending = new LinkedHashMap<>();
+        private Loading loading;
+
+        boolean add(Search search) {
+            return pending.putIfAbsent(search.player().getUUID(), search) == null;
+        }
+
+        boolean remove(ServerPlayer player) {
+            var search = pending.get(player.getUUID());
+            if (search == null || search.player() != player) return false;
+            pending.remove(player.getUUID());
+            // Keep the vanilla future as the generation limit, without retaining the player
+            // or delivering a stale destination to a new request from the same UUID.
+            if (loading != null && loading.search() == search)
+                loading = new Loading(null, null, loading.future());
+            return true;
+        }
+
+        void expire(int now) {
+            // A stalled chunk must not leave later players queued indefinitely.
+            for (var search : java.util.List.copyOf(pending.values())) {
+                if (now - search.started() < TIMEOUT) continue;
+                remove(search.player());
+                search.player().sendSystemMessage(Component.literal("Random teleport search timed out."));
+            }
+        }
+
+        void await(Search search, BlockPos column, CompletableFuture<?> future) {
+            loading = new Loading(search, column, future);
+        }
+
+        Loading completed() {
+            if (loading == null || !loading.future().isDone()) return null;
+            var done = loading;
+            loading = null;
+            if (done.search() == null) return null;
+            pending.remove(done.search().player().getUUID());
+            return done;
+        }
+    }
 
     @SubscribeEvent static void commands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("copperline")
@@ -31,14 +82,22 @@ public final class RandomTeleport {
     }
 
     static int cancel(ServerPlayer player) {
-        boolean removed=pending.remove(player.getUUID())!=null;
-        if (loading!=null && loading.search().player()==player && loading.search().attempts()<ATTEMPTS) {
-            var s=loading.search();
-            loading=new Loading(new Search(s.player(),s.level(),s.origin(),s.underground(),ATTEMPTS),loading.column(),loading.future(),loading.started());
-            removed=true;
-        }
+        boolean removed = requests.remove(player);
         player.sendSystemMessage(Component.literal(removed?"Random teleport cancelled.":"No random teleport pending."));
         return removed?1:0;
+    }
+
+    @SubscribeEvent static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) requests.remove(player);
+    }
+
+    @SubscribeEvent static void changedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && requests.remove(player))
+            player.sendSystemMessage(Component.literal("Random teleport cancelled after changing worlds."));
+    }
+
+    @SubscribeEvent static void replaced(PlayerEvent.Clone event) {
+        if (event.getOriginal() instanceof ServerPlayer player) requests.remove(player);
     }
 
     static boolean supported(ServerLevel level) {
@@ -46,9 +105,21 @@ public final class RandomTeleport {
             (level.dimension()==Level.OVERWORLD || HubContent.Home.of(level.dimension())!=null);
     }
 
+    // WorldBorder.isWithinBounds(BlockPos) also accepts a block that only overlaps the border.
+    static boolean inside(WorldBorder border, BlockPos column) {
+        return column.getX() >= border.getMinX() && column.getX() + 1.0 <= border.getMaxX()
+            && column.getZ() >= border.getMinZ() && column.getZ() + 1.0 <= border.getMaxZ();
+    }
+
+    static boolean inRange(BlockPos origin, int x, int z) {
+        long dx = (long) x - origin.getX(), dz = (long) z - origin.getZ();
+        long distance = dx * dx + dz * dz;
+        return distance >= MIN_DISTANCE * MIN_DISTANCE && distance <= MAX_DISTANCE * MAX_DISTANCE;
+    }
+
     static boolean safe(ServerLevel level, BlockPos feet) {
         if (feet.getY()<=level.getMinBuildHeight() || feet.getY()>=level.getMaxBuildHeight()-1
-            || !level.getWorldBorder().isWithinBounds(feet)) return false;
+            || !inside(level.getWorldBorder(), feet)) return false;
         var floor=feet.below();
         var state=level.getBlockState(floor);
         if (!state.isFaceSturdy(level,floor,Direction.UP) || !state.getFluidState().isEmpty()
@@ -62,7 +133,7 @@ public final class RandomTeleport {
 
     static BlockPos findColumn(ServerLevel level, int x, int z, int nearY, boolean underground) {
         var column=new BlockPos(x,nearY,z);
-        if (!level.getWorldBorder().isWithinBounds(column) || level.getChunkSource().getChunkNow(x>>4,z>>4)==null) return null;
+        if (!inside(level.getWorldBorder(), column) || level.getChunkSource().getChunkNow(x>>4,z>>4)==null) return null;
         if (!underground) {
             var feet=new BlockPos(x,level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z),z);
             return safe(level,feet)?feet:null;
@@ -78,11 +149,11 @@ public final class RandomTeleport {
 
     static int travel(ServerPlayer player) {
         var level=player.serverLevel();
-        if (!supported(level) || player.isSpectator() || player.isPassenger() || player.isSleeping()) {
+        if (!supported(level) || !player.isAlive() || !player.mayBuild() || player.isSpectator() || player.isPassenger() || player.isSleeping()) {
             player.sendSystemMessage(Component.literal("Random teleport is unavailable here or in your current state."));
             return 0;
         }
-        if (pending.containsKey(player.getUUID()) || loading!=null && loading.search().player().getUUID().equals(player.getUUID()) && loading.search().attempts()<ATTEMPTS) {
+        if (requests.pending.containsKey(player.getUUID())) {
             player.sendSystemMessage(Component.literal("Already searching for a random destination."));
             return 0;
         }
@@ -97,38 +168,34 @@ public final class RandomTeleport {
         var origin=player.blockPosition();
         boolean underground=HubContent.Home.of(level.dimension())==HubContent.Home.STONE
             || WorldStarts.kindOf(level)==WorldStarts.Kind.STONE;
-        pending.put(player.getUUID(),new Search(player,level,origin,underground,0));
-        player.sendSystemMessage(Component.literal("Searching for a safe random destination..."));
+        requests.add(new Search(player,level,origin,underground,0,level.getServer().getTickCount()));
+        player.sendSystemMessage(Component.literal("Searching for a safe destination. Use /copperline rtp cancel to stop."));
         return 1;
     }
 
     // One outstanding vanilla chunk future globally. Never join or block the server tick.
-    @SubscribeEvent static void tick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
-        if (loading!=null) {
-            if (!loading.future().isDone()) {
-                // Do not launch another generation while the vanilla request is still outstanding.
-                // Expire the player's request without cancelling a shared vanilla chunk future.
-                if (event.getServer().getTickCount()-loading.started()>20*60 && loading.search().attempts()<ATTEMPTS && valid(event,loading.search())) {
-                    var player=loading.search().player();
-                    player.sendSystemMessage(Component.literal("Random teleport terrain search timed out."));
-                    loading=new Loading(new Search(player,loading.search().level(),loading.search().origin(),loading.search().underground(),ATTEMPTS),loading.column(),loading.future(),loading.started());
-                }
+    @SubscribeEvent static void tick(ServerTickEvent.Post event) {
+        int now = event.getServer().getTickCount();
+        if (now % 20 == 0 && !requests.pending.isEmpty()) requests.expire(now);
+        if (requests.loading != null) {
+            var completed = requests.completed();
+            if (completed == null) return;
+            var search = completed.search();
+            if (!valid(event, search)) return;
+            if (now - search.started() >= TIMEOUT) {
+                search.player().sendSystemMessage(Component.literal("Random teleport search timed out."));
                 return;
             }
-            var completed=loading;
-            loading=null;
-            var search=completed.search();
-            if (!valid(event,search) || search.attempts()>=ATTEMPTS) return;
-            if (!completed.future().isCompletedExceptionally() && !completed.future().isCancelled()
-                && land(search,completed.column())) return;
+            if (!completed.future().isCompletedExceptionally() && land(search,completed.column())) return;
             retry(search);
             return;
         }
-        if (event.getServer().getTickCount()%20!=0 || pending.isEmpty()) return;
-        var iterator=pending.entrySet().iterator();
-        var search=iterator.next().getValue();
-        iterator.remove();
-        if (!valid(event,search)) return;
+        if (now % 20 != 0 || requests.pending.isEmpty()) return;
+        var search = requests.pending.firstEntry().getValue();
+        if (!valid(event,search)) {
+            requests.remove(search.player());
+            return;
+        }
         var level=search.level();
         double angle=level.random.nextDouble()*Math.PI*2;
         double radius=Math.sqrt(MIN_DISTANCE*(double)MIN_DISTANCE+
@@ -143,25 +210,29 @@ public final class RandomTeleport {
             var site=ExplorationSites.nearest(level,column,ExplorationSites.Type.LANDFORM);
             if (site.isPresent()) {
                 var at=site.get();
-                long dx=(long)at.getX()-search.origin().getX(), dz=(long)at.getZ()-search.origin().getZ();
-                if (dx*dx+dz*dz>=MIN_DISTANCE*MIN_DISTANCE && dx*dx+dz*dz<=MAX_DISTANCE*MAX_DISTANCE)
+                if (inRange(search.origin(), at.getX(), at.getZ()))
                     column=new BlockPos(at.getX(),search.origin().getY(),at.getZ());
             }
         }
-        if (!level.getWorldBorder().isWithinBounds(column)) { retry(search); return; }
+        if (!inRange(search.origin(), column.getX(), column.getZ()) || !inside(level.getWorldBorder(), column)) {
+            requests.remove(search.player());
+            retry(search);
+            return;
+        }
         if (level.getChunkSource().getChunkNow(column.getX()>>4,column.getZ()>>4)!=null) {
+            requests.remove(search.player());
             if (!land(search,column)) retry(search);
             return;
         }
         var future=level.getChunkSource().getChunkFuture(column.getX()>>4,column.getZ()>>4,
             net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);
-        loading=new Loading(search,column,future,event.getServer().getTickCount());
+        requests.await(search,column,future);
     }
 
-    private static boolean valid(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event, Search search) {
+    private static boolean valid(ServerTickEvent.Post event, Search search) {
         var player=search.player();
         return event.getServer().getPlayerList().getPlayer(player.getUUID())==player
-            && player.serverLevel()==search.level() && player.isAlive() && !player.isSpectator()
+            && player.serverLevel()==search.level() && player.isAlive() && player.mayBuild() && !player.isSpectator()
             && !player.isPassenger() && !player.isSleeping();
     }
 
@@ -172,8 +243,7 @@ public final class RandomTeleport {
         for (int i=0;i<16;i++) {
             int x=i==0?column.getX():(column.getX()&~15)+level.random.nextInt(16);
             int z=i==0?column.getZ():(column.getZ()&~15)+level.random.nextInt(16);
-            long dx=(long)x-search.origin().getX(),dz=(long)z-search.origin().getZ();
-            if(dx*dx+dz*dz<MIN_DISTANCE*MIN_DISTANCE || dx*dx+dz*dz>MAX_DISTANCE*MAX_DISTANCE) continue;
+            if (!inRange(search.origin(), x, z)) continue;
             var feet=findColumn(level,x,z,column.getY(),search.underground());
             if (feet==null || !IntegrationContent.mayModify(player,feet,InteractionHand.MAIN_HAND) || !safe(level,feet)) continue;
             player.teleportTo(level,feet.getX()+.5,feet.getY(),feet.getZ()+.5,player.getYRot(),player.getXRot());
@@ -187,7 +257,7 @@ public final class RandomTeleport {
 
     private static void retry(Search search) {
         var player=search.player();
-        if (search.attempts()+1<ATTEMPTS) pending.put(player.getUUID(),new Search(player,search.level(),search.origin(),search.underground(),search.attempts()+1));
+        if (search.attempts()+1<ATTEMPTS) requests.add(new Search(player,search.level(),search.origin(),search.underground(),search.attempts()+1, search.started()));
         else {
             Copperline.data(player).putLong("RandomTeleportAttempt",search.level().getGameTime());
             player.sendSystemMessage(Component.literal("No safe random destination found. Try again after 5 seconds."));
@@ -195,7 +265,7 @@ public final class RandomTeleport {
     }
 
     @SubscribeEvent static void stop(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
-        pending.clear();
-        loading=null;
+        requests.pending.clear();
+        requests.loading=null;
     }
 }
