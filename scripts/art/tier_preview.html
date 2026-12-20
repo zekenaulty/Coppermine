@@ -18,10 +18,11 @@ figure:last-child{border-color:#de995d}
 figcaption{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;font-size:14px;color:#b9cbc9;gap:8px;flex-wrap:wrap}
 strong{font:normal 30px Georgia,serif;color:#ffdfa9}
 .checker{background:repeating-conic-gradient(#233a3c 0 25%,#182529 0 50%) 0 0/20px 20px}
-.tile{width:100%;aspect-ratio:1;image-rendering:pixelated}
+.tile{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated}
 p{font-size:14px;color:#b5c6c6}code{color:#f4b87d;overflow-wrap:anywhere}
 footer{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
 a{color:#ffdda2;background:#203139;padding:8px 14px;border-radius:6px;text-decoration:none}
+p a{white-space:nowrap;padding:0;background:none;text-decoration:underline}
 a:hover{background:#344750}a span{display:block;font-size:12px;color:#b5c6c6}
 @media(max-width:650px){section{grid-template-columns:1fr}nav{gap:6px}select{flex-basis:100%}}
 </style>
@@ -30,6 +31,7 @@ a:hover{background:#344750}a span{display:block;font-size:12px;color:#b5c6c6}
 <section aria-label="Core resolution comparison"></section>
 <p><code></code></p>
 <p>Each panel uses the pixels from its own ZIP at the same display size. Animated strips show the first frame. Check motion and model fit in Minecraft.</p>
+<!-- collection -->
 <footer aria-label="Pack downloads"></footer>
 <script>
 const tiers=__TIERS__;
@@ -53,6 +55,7 @@ const buttons=document.querySelectorAll('button');
 let repeat=false;
 function draw(){
   const name=select.value, grid=document.querySelector('section');
+  const copies=repeat?3:1;
   grid.replaceChildren();
   document.querySelector('code').textContent=name;
   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(repeat))));
@@ -62,20 +65,18 @@ function draw(){
     const size=document.createElement('strong');
     size.textContent=[16,32,64][i]+'×';
     title.append(size,['Base','Performance','Primary'][i]);
-    const bed=document.createElement('div'), tile=document.createElement('div');
+    const bed=document.createElement('div'), tile=document.createElement('canvas');
     bed.className='checker';tile.className='tile';bed.append(tile);
     const img=new Image();
     img.onload=()=>{
-      const frames=img.naturalHeight/img.naturalWidth;
-      if(frames===1){
-        tile.style.backgroundImage='url('+img.src+')';
-      }else{
-        const canvas=document.createElement('canvas');
-        canvas.width=canvas.height=img.naturalWidth;
-        canvas.getContext('2d').drawImage(img,0,0);
-        tile.style.backgroundImage='url('+canvas.toDataURL()+')';
+      // Copy the first frame at integer offsets. Only the complete mosaic scales to the panel.
+      const side=img.naturalWidth;
+      tile.width=tile.height=side*copies;
+      const ctx=tile.getContext('2d');
+      ctx.imageSmoothingEnabled=false;
+      for(let y=0;y<copies;y++) for(let x=0;x<copies;x++){
+        ctx.drawImage(img,0,0,side,side,x*side,y*side,side,side);
       }
-      tile.style.backgroundSize=repeat?'33.333333% 33.333333%':'100% 100%';
     };
     img.src='data:image/png;base64,'+src;
     figure.append(title,bed);grid.append(figure);

@@ -328,10 +328,10 @@ def import_sheet(args, work, libraries):
     if not isinstance(recipe, dict):
         raise ValueError("Expected a JSON material sheet recipe")
     names, brief = recipe.get("textures"), recipe.get("brief")
-    if (not isinstance(names, list) or not 1 <= len(names) <= 6
+    if (not isinstance(names, list) or len(names) not in (1, 2, 3, 4, 5, 6, 9, 16)
             or not all(isinstance(n, str) for n in names) or len(set(names)) != len(names)
             or not isinstance(brief, str) or not brief.strip()):
-        raise ValueError("Expected a brief and one to six unique namespace:texture names")
+        raise ValueError("Expected a brief and 1-6, 9 or 16 unique namespace:texture names")
     targets = []
     for name in names:
         ns, _, path = name.partition(":")
@@ -351,9 +351,6 @@ def import_sheet(args, work, libraries):
         return
     raw = args.sheet_art.read_bytes()
     with Image.open(io.BytesIO(raw), formats=["PNG"]) as image:
-        expected = tuple(map(int, params["size"].split("x")))
-        if image.size != expected or image.is_animated:
-            raise ValueError(f"Expected a static {params['size']} PNG sheet")
         if image.convert("RGBA").getchannel("A").getextrema() != (255, 255):
             raise ValueError("Expected an opaque texture sheet")
     spec = dict(recipe=recipe, prompt=params["prompt"], raw=digest(raw),
@@ -361,7 +358,8 @@ def import_sheet(args, work, libraries):
     job = digest(encode(spec))
     folder = work / "sheets" / job
     files = {folder / "recipe.json": encode(spec), folder / "raw.png": raw}
-    for (target, _), (tile, data) in zip(targets, split(raw, tiles), strict=True):
+    paintings = split(raw, tiles, native_grid=True, cuts=recipe.get("cuts"))
+    for (target, _), (tile, data) in zip(targets, paintings, strict=True):
         validate(tile, data)
         files[target] = data
         files[target.with_suffix(".json")] = encode(dict(source=tile.fingerprint, sheet=job,

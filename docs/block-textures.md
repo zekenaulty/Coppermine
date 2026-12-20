@@ -112,7 +112,7 @@ python scripts/block_textures.py pack @inputs --sheet-plan $recipe --sheet-art "
 python scripts/block_textures.py scan @inputs
 ```
 
-The plan prints the brief and grid. The first sheet pairs stone bricks and oak planks with Minecraft copper and Create brass. A recipe lists one to six unique opaque static block textures in row order, each written as `namespace:path` relative to `textures/block`. Import checks the entire sheet before saving 64× sprites. It retains the raw PNG, recipe, source hashes and output receipts locally. An identical import can run again. Conflicting artwork or a pending request stops the import.
+The plan prints the brief and grid. The first sheet pairs stone bricks and oak planks with Minecraft copper and Create brass. A recipe lists one to six, nine or sixteen unique opaque static block textures in row order, each written as `namespace:path` relative to `textures/block`. Import checks the entire sheet before saving 64× sprites. It retains the raw PNG, recipe, source hashes and output receipts locally. An identical import can run again. Conflicting artwork or a pending request stops the import.
 
 Check the four materials as a floor and repeating wall, on a Create water wheel and beside a Copperline Project Table. Inspect both near and far in a separate client with compatibility packs disabled before expanding. The gallery cannot verify a moving wheel, biome tint, occlusion or seams on the real model.
 
@@ -140,6 +140,44 @@ Open `tiers/index.html` for 16×, 32× and 64× comparisons, 3×3 repeats and li
 The 64× ZIP is copied exactly. Smaller tiers use the existing frame-aware baker. For opaque sheet cells the exporter verifies that the raw sheet, grid and per-cell rendering reproduce the 64× pixels before using extra detail. A 256× or 512× archive is created only if at least one verified cell reaches that size. Other textures in that archive keep their exact 64× PNGs. The first Workshop pilot has eight eligible cells and seven fallbacks in both larger archives.
 
 Use this exporter for square block and item sprites and ordinary vertical animations. It refuses unknown layouts, explicit animation frame dimensions, entity skins and GUIs until they have dedicated mapping rules. Keep the complete original library and choose a fresh tier directory for changed art. Check poses, repeated surfaces, moving parts, frame time and reload cost in a comparable game scene before selecting a default.
+
+### Compare a repeat and edit a join
+
+Use the mill brief as the starting point. Specify the courses and grain to continue on the opposite edge of **each individual material**. Keep a plate rim, door hardware and end grain bounded. Treat the animation, mask and entity UV paths separately.
+
+Use the printed layout for a provider request. For an offline import, the actual sheet can have a different native pixel size. The default grid requires equal square cells. For measured boundaries add an optional `cuts` object to the sheet recipe. Use `{"x":[418,836],"y":[418,836],"inset":2}` for a regular 3×3 with confirmed edge contamination. For row-specific drift use `{"boxes":[[0,0,516,512],[516,0,1024,512],[0,512,512,1024],[512,512,1024,1024]]}`. List one rectangle per grid position, including unused cells, in reading order. Right and bottom coordinates are exclusive. Measure native pixels before resizing. A clean sheet needs no inset. The importer and exporter use the same crop before filtering. The coverage file records the nominal and actual bounds.
+
+First inspect the original cell, the delivered sprite and its model. This command reads two sets of core tier archives. Omit either side to check just one version.
+
+```powershell
+python scripts/texture_repeat.py --before "$out/baseline" --after "$out/tiers" --names minecraft:oak_log minecraft:oak_planks minecraft:stone_bricks --out "$out/repeat-review"
+```
+
+Review the singles, whole 3×3 fields, difference view and edge measurements. Inspect shadows, repeating motifs and the first inner rows as well as the boundary. The gallery scales one lossless mosaic. Try the real rotated and mirrored placements in Minecraft. A copy can repeat perfectly in the browser and form chevrons on the ground.
+
+For broken grain, use the Tile Lab technique of editing a region with surrounding context. Move the real joins to the center of each cell in an edit guide. Inspect that guide before sending any artwork to an approved image tool. Describe which interrupted shapes should connect. Keep the materials and the panel boundaries distinct. Both commands below are offline.
+
+```powershell
+$join = @('--sheet', "$out/timber.png", '--plan', "$out/timber.json", '--out', "$out/joins", '--names', 'minecraft:oak_log', 'minecraft:spruce_log', 'minecraft:stripped_oak_log', 'minecraft:stripped_spruce_log')
+python scripts/texture_wall.py @join
+# After saving the edit of joins/guide.png and measuring its cell boundaries
+python scripts/texture_wall.py @join --response "$out/edit.png" --cuts '{"x":[627],"y":[627],"inset":4}'
+```
+
+The default pass retains a guard of original pixels around the shifted selection and restores the original phase. `--mode replace` instead exchanges whole named materials. Use it on both calls when a directional pattern needs a repaint. The tool keeps the old sheet, builds a new candidate with the same untouched neighbors and saves the guide and selection hashes. Archive the raw response and exact prompt with the review. Compare `review.png` at native scale. Import the accepted `candidate.json` and `candidate.png` through the existing `block_textures.py pack` workflow in a new library. An equal edge score alone cannot certify a good join.
+
+### Build a private layered preview
+
+Keep the original library, its tier exports and the fitted preview in different folders. Use the corresponding inventory and model trace above. Pillow and NumPy are required.
+
+```powershell
+python scripts/texture_collection.py --original "$out/original" --painted "$out/tiers" --inventory "$out/inventory.csv" --minecraft-jar $jar --mod-cache .local/mod-cache/demo --workshop-sources art-and-assets/2026-12-19/Copperline-art-sources.zip --uv-csv "$out/model-uv.csv" --out "$out/preview"
+python scripts/texture_progress.py --inventory "$out/inventory.csv" --original "$out/preview" --out "$out/queue.csv"
+```
+
+The preview adds wood and dye variants, fitted entity, livestock, mechanism and GUI artwork, and registered material and animation finishes using local game and mod sources. Keep these archives private. A 64× layer on a UV atlas is four times its source dimensions along each axis. A dedicated square block face is 64 pixels wide. The preview gallery highlights only the dedicated paintings. Its downloads contain the whole layered build. Other resources still inherit from lower packs. Keep the layer manifest beside the ZIPs.
+
+Pass an individual tier ZIP to `texture_progress.py` to check that archive, its effective tiers and metadata. The CSV groups remaining work into review batches of at most six. It distinguishes paintings, variants, registered treatments and inherited paths. A changed hash proves a byte change only. The shulker block sprite, for example, supplies particles while the placed box uses an entity skin. Run the Chromium gallery regression with `CHROME_BIN` set to a local Chromium executable.
 
 ## Review and install
 

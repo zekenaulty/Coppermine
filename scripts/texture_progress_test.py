@@ -1,0 +1,196 @@
+"""Fixture-only coverage checks. No game client or image generation."""
+from collections import Counter
+from contextlib import redirect_stdout
+import csv
+from io import StringIO
+import json
+from pathlib import Path
+import tempfile
+import unittest
+import warnings
+from zipfile import ZipFile
+
+try:
+    from PIL import Image
+except ModuleNotFoundError:
+    raise unittest.SkipTest("The optional texture tools require Pillow") from None
+
+from art.texture_sheets import digest, png
+import texture_progress as progress
+
+
+class ProgressTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.csv = self.root / "inventory.csv"
+        self.archive = self.root / progress.PRIMARY
+        self.image = png(Image.new("RGB", (64, 64), "blue"))
+        self.output = digest(self.image)
+        self.files = {"pack.mcmeta": b'{"pack":{"pack_format":34}}'}
+
+    def prepare(self, names, packed, animated=()):
+        with self.csv.open("w", newline="") as file:
+            writer = csv.writer(file)
+            writer.writerow(progress.HEADER)
+            for key in names:
+                ns, path = key.split(":")
+                writer.writerow((ns, path.split("/")[0], path, 64, 64, key in animated, "Check UV layout",
+                                 "fixture", self.output if key == "minecraft:block/dirt" else "a" * 64))
+        with ZipFile(self.archive, "w") as archive:
+            for name, value in self.files.items():
+                archive.writestr(name, value)
+            for key in packed:
+                ns, path = key.split(":")
+                archive.writestr(f"assets/{ns}/textures/{path}.png", self.image)
+
+    def test_paths_identity_and_shared_pngs(self):
+        keys = ["minecraft:block/dirt", "mycraft:block/dirt", "mycraft:entity/bench_golem"]
+        self.prepare(keys, (keys[0], keys[2], "mod:block/dirt"), [keys[2]])
+        rows, extras = progress.checklist(self.csv, self.archive)
+        found = {r["Resource"]: r for r in rows}
+        self.assertEqual(["mod:block/dirt"], extras)
+        self.assertEqual(["Identical", "Missing", "Different"], [found[k]["Status"] for k in keys])
+        self.assertEqual([2, 0, 2], [found[k]["PackCopies"] for k in keys])
+        self.assertEqual(2, found[keys[1]]["SourceCopies"])
+        self.assertEqual("Check UV layout", found[keys[2]]["Review"])
+        self.assertEqual("Mismatch", found[keys[2]]["AnimationCheck"])
+        self.assertTrue(all(r["Batch"] for r in rows))
+
+    def test_output_bound_receipts_and_optional_workshop(self):
+        keys = ["mycraft:block/tin", "minecraft:block/stone", "create:block/shaft", "mycraft:block/bad", "mycraft:item/wire"]
+        self.prepare(keys, keys)
+        for file, marker in (("textures/tin", {"painting": "block/tin"}),
+                             ("mods/minecraft/textures/stone", {"sheet": "xyz"}),
+                             ("mods/create/textures/shaft", {"job": "abc"}),
+                             ("textures/bad", {"job": "old", "output": "b" * 64})):
+            target = self.root / (file + ".json")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps({"output": self.output, **marker}))
+        manifest = {"textures": {"item/wire": {"output": self.output}}}
+        (self.root / "collection").mkdir()
+        (self.root / "collection/manifest.json").write_text(json.dumps(manifest))
+        rows, _ = progress.checklist(self.csv, self.root)
+        hints = {r["Resource"]: r["Provenance"] for r in rows}
+        self.assertEqual(["Workshop painting", "Imported sheet", "Generated", "Unknown", "Inherited/other"],
+                         [hints[key] for key in keys])
+        self.assertFalse(any(row["Batch"] for row in rows))
+        workshop = self.root / "external.zip"
+        manifest["textures"]["item/wire"]["method"] = "painting"
+        with ZipFile(workshop, "w") as z:
+            z.writestr("copperline-overlay.json", json.dumps(dict(manifest, paintings=["item/wire"])))
+            z.writestr("assets/mycraft/textures/item/wire.png", self.image)
+        verified, _ = progress.checklist(self.csv, self.root, workshop)
+        self.assertEqual(2, sum(r["Provenance"] == "Workshop painting" for r in verified))
+
+    def test_order_bounded_batches_and_no_clobber(self):
+        names = ["minecraft:block/oak_log", "minecraft:block/wheat_stage0", "minecraft:block/stone_bricks",
+                 "minecraft:block/deepslate_iron_ore", "create:block/cogwheel", "minecraft:item/ore"]
+        names.extend(f"minecraft:block/dirt_{i}" for i in range(8))
+        self.prepare(names, ["other:block/ore"])
+        rows, _ = progress.checklist(self.csv, self.root)
+        self.assertEqual(6, max(Counter(r["Batch"] for r in rows).values()))
+        self.assertEqual(["Terrain", "Timber", "Masonry", "Metals", "Agriculture", "Create", "Items"],
+                         list(dict.fromkeys(r["Family"] for r in rows)))
+        self.prepare(reversed(names), ["other:block/ore"])
+        self.assertEqual(rows, progress.checklist(self.csv, self.root)[0])
+        target = self.root / "queue.csv"
+        args = ["--inventory", str(self.csv), "--original", str(self.root), "--out", str(target)]
+        with redirect_stdout(StringIO()) as output:
+            progress.main(args)
+        self.assertIn("0/14 exact paths", output.getvalue())
+        with self.assertRaises(FileExistsError):
+            progress.main(args)
+
+    def preview(self, size=64):
+        styles = {"block/oak_planks": "dedicated painting", "block/birch_planks": "painted wood variant",
+                  "entity/creeper": "fitted entity", "block/stone": "registered material",
+                  "block/fire": "registered animation", "gui/slot": "workshop-widget", "font/ascii": "inherited"}
+        names = ["minecraft:" + path for path in styles]
+        prefix = "assets/minecraft/textures/"
+        meta = b'{"animation":{}}'
+        self.files[prefix + "block/fire.png.mcmeta"] = meta
+        self.prepare(names, names[:-1], ["minecraft:block/fire"])
+        archive = self.root / progress.PRIMARY.replace("64x", f"{size}x")
+        painting = prefix + "block/oak_planks.png"
+        if size > 64:
+            with ZipFile(self.archive) as original, ZipFile(archive, "w") as high:
+                for key in original.namelist():
+                    data = png(Image.new("RGB", (size, size), "green")) if key == painting else original.read(key)
+                    high.writestr(key, data)
+        entries = {}
+        for path, method in styles.items():
+            record = entries[prefix + path + ".png"] = dict(method=method, source="a" * 64)
+            if method == "inherited":
+                record["reason"] = "font"
+            else:
+                record["output"] = {"64": self.output}
+            if path == "block/birch_planks":
+                record["parent"] = "minecraft:oak_planks"
+            if path == "block/fire":
+                record["metadata"] = digest(meta)
+            if path == "entity/creeper":
+                record["material"] = "e" * 64
+        n = 1 if size > 64 else 6
+        tier = dict(sha256=digest(archive.read_bytes()), at_target=n, fallback_64=6-n)
+        painted = dict(sizes={painting: size}, at_target=1, fallback=0)
+        receipt = dict(inventory=digest(self.csv.read_bytes()), counts=Counter(styles.values()), entries=entries,
+                       tiers={str(size): tier}, painting_tiers={str(size): painted}, materials="e" * 64)
+        (self.root / "layer-manifest.json").write_text(json.dumps(receipt))
+        return archive, receipt
+
+    def test_layers_keep_original_art_queue_and_64x_fallbacks(self):
+        for size in (64, 256):
+            archive, receipt = self.preview(size)
+            rows, extras = progress.checklist(self.csv, archive)
+            self.assertFalse(extras)
+            self.assertEqual(receipt["counts"], Counter(r["Provenance"] for r in rows))
+            layers = {r["Provenance"]: r for r in rows}
+            self.assertEqual("", layers["dedicated painting"]["Batch"])
+            self.assertEqual(6, sum(bool(row["Batch"]) for row in rows))
+            self.assertEqual("minecraft:oak_planks", layers["painted wood variant"]["Parent"])
+            self.assertEqual("font", layers["inherited"]["Reason"])
+            self.assertEqual(size, layers["dedicated painting"]["EffectiveTier"])
+            self.assertEqual(64, layers["registered material"]["EffectiveTier"])
+            self.assertEqual("", layers["inherited"]["EffectiveTier"])
+
+    def test_stale_or_mixed_receipts_are_rejected(self):
+        manifest = self.root / "layer-manifest.json"
+        for key, value in (("inventory", "bad"), ("tiers.64.sha256", "bad"), ("tiers.64.at_target", 7),
+                           ("counts.inherited", 2), ("source", "bad"), ("output.64", "bad"),
+                           ("metadata", "bad"), ("parent", "other:oak_planks"), ("materials", "bad")):
+            archive, receipt = self.preview()
+            node = receipt
+            if key.split(".")[0] in {"metadata", "output", "source", "parent"}:
+                texture = "birch_planks" if key == "parent" else "fire"
+                node = node["entries"][f"assets/minecraft/textures/block/{texture}.png"]
+            *parts, field = key.split(".")
+            for part in parts:
+                node = node[part]
+            node[field] = value
+            manifest.write_text(json.dumps(receipt))
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                progress.checklist(self.csv, archive)
+        archive, _ = self.preview(256)
+        self.archive.write_bytes(archive.read_bytes())
+        with self.assertRaisesRegex(ValueError, "tier"):
+            progress.checklist(self.csv, self.archive)
+
+    def test_reject_duplicate_paths_and_traversal(self):
+        key = "minecraft:block/dirt"
+        self.prepare([key, key], [key])
+        with self.assertRaisesRegex(ValueError, "Duplicate inventory"):
+            progress.checklist(self.csv, self.root)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", UserWarning)
+            self.prepare([key], [key, key])
+        with self.assertRaisesRegex(ValueError, "Duplicate ZIP"):
+            progress.checklist(self.csv, self.root)
+        self.prepare(["mycraft:block/../x"], [key])
+        with self.assertRaisesRegex(ValueError, "Invalid block resource"):
+            progress.checklist(self.csv, self.root)
+
+
+if __name__ == "__main__":
+    unittest.main()

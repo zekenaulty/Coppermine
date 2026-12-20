@@ -140,6 +140,22 @@ class TextureTests(unittest.TestCase):
         self.assertEqual(path.read_bytes(), first)
         self.request.assert_not_called()
 
+    def test_native_grid_retains_larger_cells_without_weakening_request_checks(self):
+        tiles = [Tile(str(i), None, None, "test") for i in range(4)]
+        sheet = Image.new("RGB", (1254, 1254), "navy")
+        sheet.paste("gold", (627, 0, 1254, 627))
+        raw = png(sheet)
+        with self.assertRaisesRegex(ValueError, "Unexpected image sheet"):
+            list(split(raw, tiles))
+        cells = list(split(raw, tiles, native_grid=True))
+        self.assertEqual(len(cells), 4)
+        for (_, data), color in zip(cells, ["navy", "gold", "navy", "navy"]):
+            with Image.open(io.BytesIO(data)) as image:
+                self.assertEqual(image.tobytes(), Image.new("RGBA", (64, 64), color).tobytes())
+        for size in [(1253, 1253), (1254, 1256), (100, 100)]:
+            with self.assertRaisesRegex(ValueError, "Unexpected image sheet"):
+                list(split(png(Image.new("RGB", size)), tiles, native_grid=True))
+
     def test_sheet_rejects_duplicates_and_transparency_before_publishing(self):
         source = self.client / "sheet.png"
         recipe = self.client / "sheet.json"

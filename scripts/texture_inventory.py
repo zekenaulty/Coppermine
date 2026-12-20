@@ -29,22 +29,29 @@ def review(category, width, height, animated):
     return "Check in context"
 
 
-def inventory(minecraft_jar, mod_cache, assets, version, mods):
+def source_records(minecraft_jar, mod_cache, assets, version, mods):
+    """Read each PNG once. Keep original compressed bytes and sidecars with the checked row."""
     rows = {}
 
     def add(namespace, name, origin, data, metadata):
         key = f"{namespace}:{resource(name)}"
         if key in rows:
-            raise ValueError(f"Duplicate texture {key} in {origin} and {rows[key][-2]}")
+            raise ValueError(f"Duplicate texture {key} in {origin} and {rows[key][0][-2]}")
         category = name.split("/", 1)[0]
-        animated = metadata is not None and "animation" in json.loads(metadata)
+        info = json.loads(metadata) if metadata is not None else {}
+        if not isinstance(info, dict) or not isinstance(info.get("animation", {}), dict):
+            raise ValueError(f"Invalid texture metadata for {key}")
+        animated = "animation" in info
         with Image.open(BytesIO(data), formats=["PNG"]) as image:
             width, height = image.size
             image.verify()
-        rows[key] = (namespace, category, name, width, height, animated,
-                     review(category, width, height, animated), origin, digest(data))
+        row = (namespace, category, name, width, height, animated,
+               review(category, width, height, animated), origin, digest(data))
+        rows[key] = row, data, metadata
 
     def scan(jar, origin):
+        if len(jar.infolist()) != len(jar.NameToInfo):
+            raise ValueError(f"Duplicate archive member in {origin}")
         for entry in jar.infolist():
             match = re.fullmatch(r"assets/([a-z0-9_.-]+)/textures/(.+)\.png", entry.filename)
             if match:
@@ -55,7 +62,7 @@ def inventory(minecraft_jar, mod_cache, assets, version, mods):
         if "version.json" not in jar.NameToInfo or json.loads(jar.read("version.json")).get("id") != version:
             raise ValueError(f"Expected the Minecraft {version} client JAR")
         scan(jar, minecraft_jar.name)
-        if not any(row[0] == "minecraft" for row in rows.values()):
+        if not any(key.startswith("minecraft:") for key in rows):
             raise ValueError(f"No Minecraft client textures in {minecraft_jar}")
 
     # Never enumerate every cached JAR. Old releases and local overrides are not pack inputs.
@@ -74,6 +81,10 @@ def inventory(minecraft_jar, mod_cache, assets, version, mods):
         name = path.relative_to(assets).with_suffix("").as_posix()
         add("mycraft", name, "Coppermine source", path.read_bytes(), sidecar.read_bytes() if sidecar.exists() else None)
     return [rows[key] for key in sorted(rows)]
+
+
+def inventory(minecraft_jar, mod_cache, assets, version, mods):
+    return [row for row, _, _ in source_records(minecraft_jar, mod_cache, assets, version, mods)]
 
 
 def main(argv=None):
