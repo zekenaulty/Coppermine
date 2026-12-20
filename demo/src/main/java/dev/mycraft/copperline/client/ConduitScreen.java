@@ -39,7 +39,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     private final IconButton[] tabs = new IconButton[4];
     private IconButton insert, insertChannel, faceOpen, extract, extractChannel, speed, control, signal,
         priorityDown, priorityUp, roundRobin, selfFeed, invert, strong, filterSide, deny, components,
-        limit, clear, less, more, networkView;
+        limit, clear, less, more, networkView, shaft;
     private InfoBadge heatInfo, paletteInfo;
     private String neighbor = "";
     private boolean compactHeader, wide, compactScene = true;
@@ -72,6 +72,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
 
     private IconButton button(int x, int y, int width, int action, ConduitIcons.Icon icon) {
         return addRenderableWidget(new IconButton(leftPos+x,topPos+y,width,18,icon,ignored->send(
+            action==ConduitMenu.SHAFT&&Screen.hasShiftDown()?ConduitMenu.SHAFT_PAIR:
             action==ConduitMenu.LESS&&Screen.hasShiftDown()?ConduitMenu.MUCH_LESS:
             action==ConduitMenu.MORE&&Screen.hasShiftDown()?ConduitMenu.MUCH_MORE:action)));
     }
@@ -128,7 +129,8 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         more=button(246,GHOST_Y,16,ConduitMenu.MORE,ConduitIcons.Icon.PLUS);
         clear=button(274,GHOST_Y,18,ConduitMenu.CLEAR,ConduitIcons.Icon.CLEAR);
         paletteInfo=addRenderableWidget(new InfoBadge(leftPos+8,topPos+161,53,47,ConduitIcons.Icon.HELP,"Samples","Copy only"));
-        heatInfo=addRenderableWidget(new InfoBadge(leftPos+240,topPos+161,52,49,ConduitIcons.Icon.HEAT,"Heat","Shared"));
+        heatInfo=addRenderableWidget(new InfoBadge(leftPos+240,topPos+161,52,27,ConduitIcons.Icon.HEAT,"Heat","Shared"));
+        shaft=button(240,191,52,ConduitMenu.SHAFT,null);
         refresh();
     }
 
@@ -350,6 +352,16 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
                 "Select a sample to edit its amount. Right-click a sample to remove it.":
                 "Your inventory is shown for reference. Items and fluids use it as a copy-only filter palette.");
         paletteInfo.caption=flow?"Copy only":"Read only";
+        var axis=menu.conduit.shaftAxis();
+        boolean aligned=axis==null||axis==menu.side().getAxis();
+        boolean coupled=menu.conduit.shaftOpen(menu.side());
+        shaft.visible=!editing;
+        shaft.active=!closed&&aligned;
+        String speedLabel=menu.conduit.isOverStressed()?"Overstressed":menu.conduit.getSpeed()+" RPM";
+        shaft.state(coupled?"Shaft on":"Shaft off","Shaft · "+FACES[menu.face]+" · "+speedLabel,
+                closed?"Reopen this arm to change its shaft.":
+                !aligned?"Disconnect both shaft ends on "+axis.getName().toUpperCase(java.util.Locale.ROOT)+" before changing axis.":
+                "Click to toggle this shaft end. Shift-click for both ends. Use a gearbox for turns or a gearshift for reverse. Conflicting drives can break blocks.",coupled);
         heatInfo.detail("Heat: shared automatically","Heat flows automatically across open connected faces. It has no separate insert or extract switches.\n"+
             "Closing a whole face also disconnects heat."+(menu.conduit.telemetry().isEmpty()?"":"\n\n"+menu.conduit.telemetry()));
     }
@@ -530,6 +542,8 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
             background(graphics);
             ConduitIcons.face(graphics,Direction.values()[face],getX()+2,getY()+2,closed?StationUi.ERROR:StationUi.PANEL_TEXT);
             graphics.drawString(font,FACES[face].substring(0,1),getX()+14,getY()+10,StationUi.PANEL_TEXT,false);
+            if(menu.blockFace<0&&menu.conduit.shaftOpen(Direction.values()[face]))
+                graphics.fill(getX()+2,getY()+16,getX()+11,getY()+18,StationUi.WARNING);
             if(closed)graphics.fill(getX()+16,getY()+3,getX()+20,getY()+5,StationUi.ERROR);
             else if(connected)graphics.fill(getX()+17,getY()+2,getX()+20,getY()+5,StationUi.SUCCESS);
         }
@@ -548,6 +562,11 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         }
         @Override protected void renderWidget(GuiGraphics graphics,int mouseX,int mouseY,float partial){
             var font=Minecraft.getInstance().font;
+            if(getHeight()<32){
+                ConduitIcons.draw(graphics,icon,getX()+2,getY()+5,StationUi.COPPER);
+                graphics.drawString(font,title,getX()+22,getY()+9,StationUi.INK,false);
+                return;
+            }
             ConduitIcons.draw(graphics,icon,getX()+getWidth()/2-8,getY()+3,icon==ConduitIcons.Icon.HEAT?StationUi.COPPER:StationUi.MUTED);
             graphics.drawString(font,title,getX()+(getWidth()-font.width(title))/2,getY()+23,StationUi.INK,false);
             graphics.drawString(font,caption,getX()+(getWidth()-font.width(caption))/2,getY()+35,StationUi.MUTED,false);

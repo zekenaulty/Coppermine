@@ -125,8 +125,8 @@ public final class DungeonCompassGameTests {
 
     private static void ready(GameTestHelper h, ChunkPos chunk) {
         var level = h.getLevel();
-        h.assertTrue(level.getChunkSource().getChunkNow(chunk.x, chunk.z) != null
-            && level.areEntitiesLoaded(chunk.toLong()) && level.getChunkSource().isPositionTicking(chunk.toLong()),
+        TestChunkHolds.assertEntitiesReady(h, level, chunk);
+        h.assertTrue(level.getChunkSource().getChunkNow(chunk.x, chunk.z) != null,
             "waiting for remote compass fixture chunk " + chunk);
     }
 }
