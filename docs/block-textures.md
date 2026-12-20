@@ -156,6 +156,8 @@ Use this exporter for square block and item sprites and ordinary vertical animat
 
 ### Compare a repeat and edit a join
 
+For a five-tier comparison with exact X, Y and XY shifts, reflected deepslate, corner errors, gradient changes and repeated motifs, see the [repeat review and measured exceptions](texture-repeat-evidence.md). These options read existing ZIPs and write a separate report.
+
 Use the mill brief as the starting point. Specify the courses and grain to continue on the opposite edge of **each individual material**. Keep a plate rim, door hardware and end grain bounded. Treat the animation, mask and entity UV paths separately.
 
 Use the printed layout for a provider request. For an offline import, the actual sheet can have a different native pixel size. The default grid requires equal square cells. For measured boundaries add an optional `cuts` object to the sheet recipe. Use `{"x":[418,836],"y":[418,836],"inset":2}` for a regular 3×3 with confirmed edge contamination. For row-specific drift use `{"boxes":[[0,0,516,512],[516,0,1024,512],[0,512,512,1024],[512,512,1024,1024]]}`. List one rectangle per grid position, including unused cells, in reading order. Right and bottom coordinates are exclusive. Measure native pixels before resizing. A clean sheet needs no inset. The importer and exporter use the same crop before filtering. The coverage file records the nominal and actual bounds.
