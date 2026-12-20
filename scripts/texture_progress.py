@@ -168,7 +168,7 @@ def layers(source, pack, targets, actual):
         if effective <= 64 and record["output"][str(effective)] != output:
             raise ValueError(f"Layer output mismatch: {name}")
         parent = record.get("parent", "")
-        if method == "painted wood variant":
+        if method in {"painted wood variant", "painted dye variant"}:
             ns, _, path = parent.partition(":")
             if ns != "minecraft" or f"assets/minecraft/textures/block/{path}.png" not in dedicated:
                 raise ValueError(f"Missing variant painting: {name}")
@@ -192,7 +192,7 @@ def next_step(status, mismatch, method, layered):
         return "Review inherited resource" if layered else "Plan artwork"
     if not layered or method == "dedicated painting":
         return ""
-    if method == "painted wood variant":
+    if method in {"painted wood variant", "painted dye variant"}:
         return "Review painted variant"
     if method.startswith(("fitted ", "workshop-")):
         return "Review fitted artwork"

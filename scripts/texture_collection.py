@@ -1,0 +1,169 @@
+"""Build private cross-mod previews, keeping dedicated paintings separate from fitted finishes."""
+import argparse
+from base64 import b64encode
+from collections import Counter
+from io import BytesIO
+import json
+from pathlib import Path
+from zipfile import BadZipFile, ZipFile
+
+from PIL import Image
+
+from art import (dyed_materials, entity_materials, interface_materials, livestock_materials,
+                 pack_finishes, wheel_materials, wood_species)
+from art.texture_sheets import digest, png
+from art.texture_sources import verified_sources
+from block_textures import encode, read, save_import
+from texture_tiers import CORE, EXTRA, PRIMARY, render, zip_bytes
+
+
+def load_tiers(folder):
+    """Load all tiers from one checked export. Never combine unrelated releases."""
+    coverage = read(folder / "coverage.json")
+    packs = {}
+    for key, receipt in coverage["tiers"].items():
+        if key not in {str(s) for s in CORE + EXTRA}:
+            raise ValueError("Unrecognized painting tier")
+        size = int(key)
+        data = (folder / PRIMARY.replace("64x", key + "x")).read_bytes()
+        if digest(data) != receipt["sha256"]:
+            raise ValueError(f"Changed {size}x painting archive")
+        with ZipFile(BytesIO(data)) as pack:
+            if len(pack.namelist()) != len(pack.NameToInfo):
+                raise ValueError("Duplicate painted entries")
+            packs[size] = {name: pack.read(name) for name in pack.namelist()}
+        names = {name for name in packs[size] if name.startswith("assets/") and name.endswith(".png")}
+        if names != coverage["sources"].keys() or names != receipt["sizes"].keys():
+            raise ValueError(f"Unmatched paintings in {size}x export")
+        if any(k not in ("pack.mcmeta", "pack.png") and k not in names
+               and not (k.endswith(".mcmeta") and k[:-7] in names) for k in packs[size]):
+            raise ValueError("Unexpected painting archive entry")
+    if not set(CORE).issubset(packs):
+        raise ValueError("Missing core painting tier")
+    if any(digest(packs[64][key]) != expected for key, expected in coverage["sources"].items()):
+        raise ValueError("Primary painting digest mismatch")
+    return packs, coverage
+
+
+def merge_registered(packs, entry, outputs, meta):
+    if entry in packs[64] or outputs.keys() != set(CORE):
+        raise ValueError(f"Duplicate or incomplete material layer: {entry}")
+    for size, pack in packs.items():
+        pack[entry] = outputs[min(64, size)]
+        if meta is not None:
+            pack[entry + ".mcmeta"] = meta
+
+
+def build(args):
+    root = args.out.resolve()
+    if root.is_relative_to(args.painted.resolve()):
+        raise ValueError("Choose a separate output folder for fitted artwork")
+    packs, painted = load_tiers(args.painted)
+    if digest((args.original / PRIMARY).read_bytes()) != painted["tiers"]["64"]["sha256"]:
+        raise ValueError("Painting export belongs to a different original library")
+    swatches, swatch_hash = entity_materials.materials(args.workshop_sources)
+    entity, layers = entity_materials.build(args.minecraft_jar, args.workshop_sources, args.uv_csv)
+    variants = wood_species.build(args.original)
+    pending = set(painted["sources"]) | set(layers) | set(variants)
+    entries = {}
+    counts = Counter()
+    for row, data, meta in verified_sources(args.inventory, args.minecraft_jar, args.mod_cache):
+        name, ns = row["Texture"], row["Namespace"]
+        entry = f"assets/{ns}/textures/{name}.png"
+        pending.discard(entry)
+        record = {"source": row["SHA-256"]}
+        if meta is not None:
+            record["metadata"] = digest(meta)
+        if entry in painted["sources"]:
+            method = "dedicated painting"
+            for pack in packs.values():
+                if pack.get(entry + ".mcmeta") != meta:
+                    raise ValueError(f"Painting metadata changed for {entry}")
+        elif entry in variants:
+            master, parent = variants[entry]
+            source_key = "assets/minecraft/textures/block/" + parent.split(":")[1] + ".png"
+            if (meta or source_key not in packs[64] or
+                    digest(packs[64][source_key]) != digest((args.original / "mods/minecraft/textures" /
+                                                         (parent.split(":")[1] + ".png")).read_bytes())):
+                raise ValueError(f"Wood variant input mismatch for {entry}")
+            with Image.open(BytesIO(master)) as image:
+                art = image.convert("RGBA")
+                outputs = {s: png(render(art, s)) for s in CORE}
+            merge_registered(packs, entry, outputs, meta)
+            record["parent"] = parent
+            method = "painted wood variant"
+        elif entry in layers:
+            record.update(layers[entry])
+            if record["source"] != row["SHA-256"] or entity[64].get(entry + ".mcmeta") != meta:
+                raise ValueError(f"Entity input changed for {entry}")
+            merge_registered(packs, entry, {s: entity[s][entry] for s in CORE}, meta)
+            method = "fitted entity"
+        else:
+            renderer = pack_finishes
+            if row["Category"] == "gui":
+                renderer = interface_materials
+            elif ns == "create" and name.startswith("block/") and name[6:] in wheel_materials.SUPPORTED:
+                renderer = wheel_materials
+            elif ns == "minecraft" and name in livestock_materials.SUPPORTED:
+                renderer = livestock_materials
+            outputs = None
+            if ns == "minecraft" and name in dyed_materials.SUPPORTED:
+                outputs, parent = dyed_materials.render(row, data, meta, packs[64])
+                if outputs:
+                    method = "painted dye variant"
+                    record["parent"] = parent
+            if outputs is None:
+                outputs, method = renderer.render(row, data, meta, swatches)
+            if outputs:
+                merge_registered(packs, entry, outputs, meta)
+            else:
+                record["reason"] = method
+                method = "inherited"
+        record["method"] = method
+        entries[entry] = record
+        counts[method] += 1
+    if pending:
+        raise ValueError(f"Artwork outside current inventory: {sorted(pending)[:3]}")
+    for entry, record in entries.items():
+        if record["method"] != "inherited":
+            record["output"] = {str(s): digest(packs[s][entry]) for s in CORE}
+    files, tiers = {}, {}
+    for size, pack in sorted(packs.items()):
+        filename = PRIMARY.replace("64x", f"{size}x")
+        pack["pack.mcmeta"] = encode({"pack": {"pack_format": 34,
+            "description": f"Copperline | Workshop preview | {size}x"}})
+        archive = zip_bytes(pack)
+        files[root / filename] = archive
+        at_target = (painted["tiers"][str(size)]["at_target"] if size > 64
+                     else len(entries) - counts["inherited"])
+        fallback = len(entries) - counts["inherited"] - at_target
+        tiers[str(size)] = dict(sha256=digest(archive), at_target=at_target, fallback_64=fallback)
+        print(f"{filename}: {at_target} at target, {fallback} at 64x fallback")
+    files[root / "layer-manifest.json"] = encode(dict(counts=dict(counts), tiers=tiers, entries=entries,
+        materials=swatch_hash, painting_tiers=painted["tiers"], inventory=digest(args.inventory.read_bytes())))
+    previews = {k: [b64encode(packs[s][k]).decode("ascii") for s in CORE] for k in sorted(painted["sources"])}
+    summary = {s: [t["at_target"], t["fallback_64"]] for s, t in tiers.items()}
+    template = Path(__file__).with_name("art").joinpath("tier_preview.html").read_text(encoding="utf-8")
+    page = template.replace("__TIERS__", json.dumps(summary)).replace("__PREVIEWS__", json.dumps(previews))
+    note = (f"Showing {len(previews):,} dedicated paintings. The private ZIPs below also contain "
+            f"{len(entries) - len(previews) - counts['inherited']:,} variants and fitted finishes. "
+            f"{counts['inherited']:,} paths inherit game or mod art. See the "
+            '<a href="layer-manifest.json">layer manifest</a> for every path.')
+    files[root / "index.html"] = page.replace("<!-- collection -->", "<p>" + note + "</p>").encode("utf-8")
+    save_import(files)
+    print(f"Source paths: {len(entries)}. {dict(counts)}")
+    return entries
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for flag in ("inventory", "minecraft-jar", "mod-cache", "workshop-sources", "uv-csv", "original", "painted", "out"):
+        parser.add_argument("--" + flag, required=True, type=Path)
+    build(parser.parse_args())
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (BadZipFile, KeyError, OSError, ValueError) as exc:
+        raise SystemExit(str(exc)) from None

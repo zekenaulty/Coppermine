@@ -12,7 +12,7 @@ from PIL import Image
 
 from art.bake_collection import bake
 from art.mod_sources import resource
-from art.texture_sheets import digest, layout, png
+from art.texture_sheets import cell_boxes, digest, grid_cells, layout, png
 from block_textures import encode, read, save_import
 
 CORE = (16, 32, 64)
@@ -20,27 +20,31 @@ EXTRA = (256, 512)
 PRIMARY = "Copperline-Original-64x.zip"
 
 
-def checked_cells(raw, grid, names, reference, masters, provenance):
+def checked_cells(raw, grid, names, reference, masters, provenance, cuts=None):
     """Require an exact 64x pixel match for each larger cell before it can replace a master."""
     columns, rows = grid
     with Image.open(BytesIO(raw), formats=["PNG"]) as sheet:
-        if (min(columns, rows) < 1 or sheet.width % columns or sheet.width * rows != sheet.height * columns
-                or len(names) > columns * rows or len(set(names)) != len(names) or sheet.is_animated):
+        if (min(columns, rows) < 1 or len(names) > columns * rows
+                or len(set(names)) != len(names) or sheet.is_animated):
             raise ValueError("Unexpected material sheet layout")
-        side = sheet.width // columns
+        boxes = cell_boxes(sheet.size, grid, cuts)
+        cells = grid_cells(sheet.convert("RGBA"), grid, cuts)
         for i, name in enumerate(names):
+            cell = next(cells)
+            side = cell.width
             if name not in reference:
                 continue
             if name in masters:
                 raise ValueError(f"Multiple masters for {name}")
-            x, y = i % columns * side, i // columns * side
-            cell = sheet.crop((x, y, x + side, y + side)).convert("RGBA")
             art = cell.resize((64, 64), Image.Resampling.LANCZOS)
             if (side < 64 or cell.getchannel("A").getextrema() != (255, 255)
                     or art.tobytes() != reference[name].tobytes()):
                 raise ValueError(f"Master does not reproduce the original painting: {name}")
             masters[name] = cell
-            provenance[name] = dict(sheet=digest(raw), grid=grid, cell=i, pixels=side)
+            provenance[name] = dict(sheet=digest(raw), grid=grid, cell=i, pixels=side,
+                                    extraction="cell-v1", filter="lanczos", box=boxes[i],
+                                    nominal=[sheet.width*(i % columns)//columns, sheet.height*(i//columns)//rows,
+                                             sheet.width*(i % columns+1)//columns, sheet.height*(i//columns+1)//rows])
 
 
 def load_masters(original, workshop_sources, reference):
@@ -65,7 +69,8 @@ def load_masters(original, workshop_sources, reference):
         for key in keys:
             ns, name = key.split(":", 1)
             names.append(f"assets/{resource(ns)}/textures/block/{resource(name)}.png")
-        checked_cells(raw, layout(len(keys))[:2], names, reference, masters, provenance)
+        checked_cells(raw, layout(len(keys))[:2], names, reference, masters, provenance,
+                      spec["recipe"].get("cuts"))
     return masters, provenance
 
 

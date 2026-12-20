@@ -175,19 +175,67 @@ def request_image(params, guide, key):
     return base64.b64decode(body["data"][0]["b64_json"], validate=True), receipt
 
 
-def split(raw, tiles):
+def cell_boxes(size, grid, cuts=None):
+    """Half-open rectangles in reading order. Explicit boxes allow gutters and row-specific drift."""
+    columns, rows = grid
+    width, height = size
+    if cuts is None:
+        side = width // columns
+        if side < 64 or size != (columns * side, rows * side):
+            raise ValueError(f"Unexpected image sheet {size} for {grid} cells")
+        return [(x*side, y*side, (x+1)*side, (y+1)*side)
+                for y in range(rows) for x in range(columns)]
+    if not isinstance(cuts, dict):
+        raise ValueError("Expected material sheet cuts")
+    if set(cuts) == {"boxes"}:
+        boxes = cuts["boxes"]
+        if (not isinstance(boxes, list) or len(boxes) != columns * rows
+                or any(not isinstance(b, list) or len(b) != 4 or any(type(v) is not int for v in b)
+                       for b in boxes)):
+            raise ValueError("Expected four integer coordinates per material cell")
+    else:
+        if (set(cuts) - {"x", "y", "inset"} or not isinstance(cuts.get("x"), list)
+                or not isinstance(cuts.get("y"), list)
+                or len(cuts["x"]) != columns - 1 or len(cuts["y"]) != rows - 1):
+            raise ValueError("Expected one x and y cut per interior grid line")
+        xs, ys = [0, *cuts["x"], width], [0, *cuts["y"], height]
+        inset = cuts.get("inset", 0)
+        if any(type(v) is not int for v in [*xs, *ys, inset]) or inset < 0:
+            raise ValueError("Invalid material sheet cuts")
+        boxes = [(l+inset, t+inset, r-inset, b-inset)
+                 for t, b in zip(ys, ys[1:]) for l, r in zip(xs, xs[1:])]
+    for i, (left, top, right, bottom) in enumerate(boxes):
+        w, h = right - left, bottom - top
+        if (left < 0 or top < 0 or right > width or bottom > height or min(w, h) < 64
+                or max(w, h) > 1.15 * min(w, h)
+                or (i % columns and left < boxes[i-1][2])
+                or (i >= columns and top < boxes[i-columns][3])
+                or any(left < r and right > l and top < b and bottom > t for l, t, r, b in boxes[:i])):
+            raise ValueError(f"Invalid, overlapping or out-of-order material cell {i}")
+    return boxes
+
+
+def grid_cells(sheet, grid, cuts=None):
+    """Never let the downsampling filter see a neighboring face or a gutter."""
+    for box in cell_boxes(sheet.size, grid, cuts):
+        cell = sheet.crop(box)
+        side = min(cell.size)
+        if cell.width != cell.height:
+            cell = cell.resize((side, side), Image.Resampling.LANCZOS)
+        yield cell
+
+
+def split(raw, tiles, *, native_grid=False, cuts=None):
     columns, rows, side = layout(sum(t.frames for t in tiles))
     sheet = Image.open(io.BytesIO(raw))
-    if sheet.format != "PNG" or sheet.size != (columns * side, rows * side):
+    if (sheet.format != "PNG" or sheet.is_animated
+            or (not native_grid and sheet.size != (columns * side, rows * side))):
         raise ValueError(f"Unexpected image sheet {sheet.format} {sheet.size}, retained for review")
-    sheet = sheet.convert("RGB")
-    index = 0
+    cells = grid_cells(sheet.convert("RGB"), (columns, rows), cuts)
     for tile in tiles:
         strip = Image.new("RGB", (64, tile.frames * 64))
         for frame in range(tile.frames):
-            x, y = index % columns * side, index // columns * side
-            cell = sheet.crop((x, y, x + side, y + side))
+            cell = next(cells)
             strip.paste(cell.resize((64, 64), Image.Resampling.LANCZOS), (0, 64 * frame))
-            index += 1
         strip.putalpha(tile.alpha())
         yield tile, png(strip)
