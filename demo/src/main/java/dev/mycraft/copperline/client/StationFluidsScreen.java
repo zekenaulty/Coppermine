@@ -135,27 +135,28 @@ public final class StationFluidsScreen extends StationInventoryScreen<StationFlu
 
     @Override
     protected void renderLabels(GuiGraphics g, int mx, int my) {
-        StationUi.line(g, font, Component.literal("Fluids"), 7, 6, 60, StationUi.INK);
         var data = menu.snapshot;
-        StationUi.line(g, font, Component.literal(String.format(Locale.ROOT, "Tanks %d/%d · %,d/%,d mB · %d/%d types",
-            data.getInt("FluidTanks"), RefineryFluidPool.MAX_TANKS, data.getInt("PoolUsed"), data.getInt("PoolCapacity"),
-            data.getInt("TypesUsed"), data.getInt("MaxTypes"))), 10, 22, 182, StationUi.PANEL_TEXT);
+        StationUi.line(g, font, Component.literal(data.getInt("FluidTanks") + "/" + RefineryFluidPool.MAX_TANKS
+            + " tanks"), 7, 6, 61, StationUi.INK);
+        StationUi.line(g, font, Component.literal(String.format(Locale.ROOT, "%,d/%,d mB · %d/%d types",
+            data.getInt("PoolUsed"), data.getInt("PoolCapacity"), data.getInt("TypesUsed"), data.getInt("MaxTypes"))),
+            10, 22, 182, StationUi.PANEL_TEXT);
         var rows = rows();
         if (rows.isEmpty())
-            StationUi.line(g, font, Component.literal("Empty · pour in a bucket or connect a fluid conduit"), 10, LIST_Y + 4, 216, StationUi.MUTED);
+            StationUi.line(g, font, Component.literal("Empty · use a bucket or fluid conduit"), 10, LIST_Y + 4, 216, StationUi.PANEL_TEXT);
         for (int i = 0; i < rows.size(); i++) {
             var fluid = rows.get(i);
             int y = LIST_Y + i * ROW_H + 4;
             String amount = String.format(Locale.ROOT, "%,d mB", fluid.getAmount());
             int w = font.width(amount);
             StationUi.line(g, font, fluid.getHoverName(), LIST_X + 22, y, 190 - w - 26, StationUi.PANEL_TEXT);
-            g.drawString(font, amount, LIST_X + 216 - w, y, StationUi.SUCCESS, false);
+            g.drawString(font, amount, LIST_X + 216 - w, y, StationUi.PANEL_TEXT, false);
         }
         String hint = !menu.getCarried().isEmpty() ? data.getString("Hint")
             : data.contains("TankEjectBlock", Tag.TAG_STRING) ? data.getString("TankEjectBlock")
-            : "Click a fluid to choose what containers draw";
+            : "Select a fluid to fill containers";
         boolean warn = !menu.getCarried().isEmpty() && !data.getBoolean("CanInstall") && !data.getBoolean("CanExchange");
-        StationUi.line(g, font, Component.literal(hint), 8, 123, 220, warn ? StationUi.WARNING : StationUi.MUTED);
+        StationUi.line(g, font, Component.literal(hint), 8, 123, 220, warn ? StationUi.INK : StationUi.MUTED);
     }
 
     @Override

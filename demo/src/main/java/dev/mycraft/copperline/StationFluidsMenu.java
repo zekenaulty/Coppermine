@@ -32,6 +32,7 @@ public final class StationFluidsMenu extends StationInventoryMenu implements Sta
     private final StationNavigationState navigation;
     private final StationPlayerInventory personal;
     private int page, selected;
+    private boolean snapshotSent;
     public CompoundTag snapshot = new CompoundTag();
 
     public static boolean open(ServerPlayer player, ProjectTableEntity table) {
@@ -274,12 +275,14 @@ public final class StationFluidsMenu extends StationInventoryMenu implements Sta
                 : canExchange() ? "Fill/Empty moves fluid between this container and the pool"
                 : "Hold a bucket, fluid container or empty Copper Fluid Tank");
         }
-        if (!next.equals(snapshot)) {
-            snapshot = next;
-            if (owner instanceof ServerPlayer sp && sp.connection != null && sp.connection.getConnection().channel() != null
-                    && sp.containerMenu == this) {
-                PacketDistributor.sendToPlayer(sp, new CoordinatorMenu.View(containerId, next));
-            }
+        // Construction computes a view before the player owns this menu. Send it on the first live tick.
+        if (snapshotSent && next.equals(snapshot)) return;
+        snapshot = next;
+        snapshotSent = false;
+        if (owner instanceof ServerPlayer sp && sp.connection != null && sp.connection.getConnection().channel() != null
+                && sp.containerMenu == this) {
+            PacketDistributor.sendToPlayer(sp, new CoordinatorMenu.View(containerId, next));
+            snapshotSent = true;
         }
     }
 
