@@ -141,6 +141,14 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     private BlockPos at=BlockPos.ZERO;
     /** Where the station stands, so the Item sides view can show its neighbours (#159). */
     public BlockPos pos(){return table!=null?table.getBlockPos():at;}
+    public final StationExplorer explorer = new StationExplorer();
+    boolean canExplore(ServerPlayer player) {
+        return player.containerMenu == this && player.isAlive() && !player.isSpectator()
+                && table != null && !table.portable() && table.getLevel() == player.serverLevel()
+                && !crafting && showingSides() && getCarried().isEmpty()
+                && player.serverLevel().hasChunkAt(pos()) && ProjectTableEntity.at(player.level(), pos()) == table
+                && stillValid(player);
+    }
     private static Container clientMirror(BlockPos pos) {
         // Consume the opening address. Only subsequent server slot updates supply inventory contents.
         return new SimpleContainer(ProjectTableEntity.GRID + MAX_DRAWER);

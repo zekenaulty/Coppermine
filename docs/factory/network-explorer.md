@@ -1,6 +1,19 @@
 # Exploring the network from a station
 
-Design gate for [#232](https://github.com/zekenaulty/Coppermine/issues/232). This is a proposal for review, with **no live network access or remote editing shipped here**. Source references below are relative to [77588aa](https://github.com/zekenaulty/Coppermine/tree/77588aa4de83a607f0c9b416a8b8cec015a6dd25).
+## First native view for [#232](https://github.com/zekenaulty/Coppermine/issues/232)
+
+From **Station → Item sides** on a placed table or refinery, select the tile for a conduit with an open arm connected to the station. Choose **Explore** with an empty cursor. **Back** or Esc returns to the same open menu. Belts and companions have no explorer.
+
+- Drag to pan, right-drag to turn, scroll to zoom at the pointer. Double-click a block or press F to focus. Fit or Home restores the original view.
+- Pick a block face or use the six world directions, including faces hidden behind other blocks. Gold strips mark physical connections. Use the block arrows or bracket keys to reach an obscured block. The copper outline marks the station exit.
+- On a conduit-to-machine link, cycle the configured rules. **To** and **From** describe flow relative to the machine. The target face can differ from the physical contact. Color and filter summaries describe settings only. A configured rule can be idle or incompatible with the attached block. A plus sign warns that some rules were omitted.
+- Each snapshot follows one physical branch, stops at machines and keeps covers visible. Blocks that need a block entity renderer appear as gray placeholders with their actual block names. Only loaded, player-tracked and permitted positions are eligible. An inaccessible boundary reveals no block details.
+- The viewer requests a refresh every 20 ticks, expires stale data after 60 ticks and keeps one request outstanding. The server revalidates station access on each scan and allows one scan per menu per 10 ticks, four scans per server tick, 32 blocks including the host and up to 24 configured rules per conduit. Each complete packet is under 7 KiB. A partial branch is labeled.
+- This stage has no remote writes, wireless hops, flow telemetry, heat or shaft diagnostics, or third-party adapters. Broader visibility, higher budgets, additional domains and editing remain separate decisions. Native client checks and profiling below remain outstanding.
+
+## Original design and API review
+
+The sections below describe the proposed stages. Source references are relative to [77588aa](https://github.com/zekenaulty/Coppermine/tree/77588aa4de83a607f0c9b416a8b8cec015a6dd25).
 
 **First useful release.** Open **Station → Item sides** on a placed Project Table or Advanced Refinery. Selecting a connected neighbor enables **Explore**. The station stays pinned, an arrow shows its selected world face, and the first segment is selected. The explorer opens read-only on that branch. Inspecting a different resource keeps the camera and selection. If the selected machine has no such port, explain that in place. **Back** restores the station task, face and page. A belt or companion gets no world view. An unrelated adjacent inventory stays in the existing local inspector.
 
@@ -82,4 +95,4 @@ Opening the explorer cannot grant arbitrary remote block menus. Keep the existin
 | Loaded network and overlays | GameTests with split loops, closed arms, remote peers, mixed domains, aliased station channels and unloaded boundaries. Assert visited sets, no new tickets, bounded work, partial status, privacy and samples only after committed transfers. Profile 1, 96, 256 and 2,048 segments and multiple viewers. Record p95 server time, client frame time and bytes per viewer. |
 | Edit prototype after explicit approval | Two players edit one rule. Exactly one commit wins. Reuse stale IDs after replacement, change team rights, rotate, close a mid-path arm, remove a peer, unload, pack the host and disconnect during paste. Compare all ports and inventories before/after. Test rejected oversized packets before allocation. Verify local editing still requires proximity. |
 
-No Minecraft acceptance checks above have run for this design. The binary audit establishes only API and license facts.
+The binary audit establishes only API and license facts. [StationExplorerGameTests](../../demo/src/testmod/java/dev/mycraft/copperline/StationExplorerGameTests.java) covers the first view’s server and camera behavior. The full acceptance sequence also requires a dedicated server and client.

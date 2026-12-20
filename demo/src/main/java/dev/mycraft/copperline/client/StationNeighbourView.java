@@ -1,5 +1,6 @@
 package dev.mycraft.copperline.client;
 
+import dev.mycraft.copperline.CopperlineConduitBlock;
 import dev.mycraft.copperline.MachineItemSides.Face;
 import dev.mycraft.copperline.ProjectTableEntity.PortMode;
 import dev.mycraft.copperline.ProjectTableMenu;
@@ -35,7 +36,7 @@ final class StationNeighbourView {
     private final ProjectTableMenu menu;
     private final MachineItemSidePanel<PortMode> panel;
     private final ToIntFunction<PortMode> roleColour;
-    private final Button toBlock, fromBlock;
+    private final Button toBlock, fromBlock, explore;
     private final int x, y;
     private boolean visible;
     private int shownTips = -1;
@@ -45,6 +46,10 @@ final class StationNeighbourView {
         this.x = x; this.y = y; this.menu = menu; this.panel = panel; this.roleColour = roleColour;
         toBlock = StationUi.button(text("to_block"), b -> toggle(send, TO)).bounds(x, y + 41, 52, 14).build();
         fromBlock = StationUi.button(text("from_block"), b -> toggle(send, FROM)).bounds(x + 54, y + 41, 52, 14).build();
+        explore = StationUi.button(text("explore"), b -> Minecraft.getInstance()
+                .pushGuiLayer(new StationExplorerScreen(menu, panel.selected().toWorld(menu.front()))))
+                .bounds(x + 108, y + 41, 52, 14).tooltip(Tooltip.create(text("explore_tip"))).build();
+        add.accept(explore);
         add.accept(toBlock);
         add.accept(fromBlock);
         sync(false, false);
@@ -59,6 +64,10 @@ final class StationNeighbourView {
         visible = show;
         var face = panel.selected();
         int allowed = ProjectTableMenu.allowedFlows(menu.mode(face)), flow = menu.transferFlow(face);
+        var side = face.toWorld(menu.front());
+        var state = show && !menu.portable() ? neighbour(side) : null;
+        explore.visible = state != null && state.getBlock() instanceof CopperlineConduitBlock;
+        explore.active = explore.visible && editable && CopperlineConduitBlock.connected(state, side.getOpposite());
         toBlock.visible = fromBlock.visible = show;
         toBlock.active = show && editable && (allowed & TO) != 0;
         fromBlock.active = show && editable && (allowed & FROM) != 0;
@@ -132,6 +141,7 @@ final class StationNeighbourView {
             if (face == selected) brackets(g, tx, ty, GOLD);
             g.pose().popPose();
         }
+        if (explore.visible) return;
         var face = selected;
         int flow = menu.transferFlow(face);
         boolean items = menu.neighbourHasItems(face.toWorld(front));
