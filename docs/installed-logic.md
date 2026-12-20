@@ -29,3 +29,7 @@ The small Wiring cells use short pin labels. S1 B means sequencer 1, output B. C
 ## Verification
 
 `LogicCircuitGameTests` covers tick traces, held and simultaneous inputs, reload, physical gate direction, station isolation and packing, permission checks and independent settings. For a client check, place the boards, exercise their pads, wire multiple outputs on the station, name them and compare the Panel with Wiring. Confirm a carried station stays inactive and that a configured part returns intact on ejection.
+
+## In Minecraft
+
+These captures come from a disposable NeoForge 1.21.1 world with all five boards installed. See the [physical boards](evidence/logic/boards.png), [named Panel](evidence/logic/panel.png) and [Wiring pin labels](evidence/logic/wiring.png). The client changed a period from 20 to 21 ticks and observed the sequence advancing one output at a time. The two menu captures hide JEI to show the side tray. JEI can overlap the Worn Gear tray at 1280 × 800.
