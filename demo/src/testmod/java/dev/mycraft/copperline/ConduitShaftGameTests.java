@@ -28,21 +28,93 @@ public final class ConduitShaftGameTests {
         return (CopperlineConduitEntity)level.getBlockEntity(pos);
     }
 
+    private static KineticBlockEntity output(ServerLevel level, BlockPos p, Direction face) {
+        var pos = p.relative(face);
+        level.setBlockAndUpdate(pos, AllBlocks.SHAFT.getDefaultState().setValue(BlockStateProperties.AXIS, face.getAxis()));
+        return (KineticBlockEntity)level.getBlockEntity(pos);
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 160)
+    public static void bevelJunctionTracksEachOutputAndKeepsItsCrownWhenClosed(GameTestHelper h) {
+        var l = h.getLevel();
+        var p = h.absolutePos(new BlockPos(4, 4, 4));
+        var joint = segment(l, p);
+        for (var face : Direction.values()) joint.toggleShaft(face, false);
+        var east = output(l, p, Direction.EAST);
+        var west = output(l, p, Direction.WEST);
+        var south = output(l, p, Direction.SOUTH);
+        var north = output(l, p, Direction.NORTH);
+        var down = output(l, p, Direction.DOWN);
+        RollCrusherGameTests.motor(l, p.above(), Direction.DOWN, 64);
+        h.startSequence().thenWaitUntil(() -> {
+            h.assertTrue(east.getSpeed() == -64 && west.getSpeed() == 64 && south.getSpeed() == 64
+                    && north.getSpeed() == -64 && down.getSpeed() == -64, "incorrect staggered crown speeds");
+            h.assertTrue(joint.shaftSpeed(Direction.EAST) == -64 && joint.shaftSpeed(Direction.UP) == 64,
+                    "port map should report world-axis speed");
+        }).thenExecute(() -> {
+            joint.setSideClosed(Direction.WEST, true);
+            joint.setSideClosed(Direction.EAST, true);
+        }).thenIdle(6).thenExecute(() -> {
+            h.assertTrue(east.getSpeed() == 0 && west.getSpeed() == 0 && north.getSpeed() == -64,
+                    "closed outputs changed another port's ratio");
+            var copy = new CopperlineConduitEntity(p, joint.getBlockState());
+            copy.loadWithComponents(joint.saveWithoutMetadata(l.registryAccess()), l.registryAccess());
+            h.assertTrue(copy.doubleCrown() && !copy.shaftOpen(Direction.WEST)
+                    && copy.shaftSpeed(Direction.NORTH) == -64, "lost junction on reload");
+            joint.setSideClosed(Direction.EAST, false);
+        }).thenWaitUntil(() -> h.assertTrue(east.getSpeed() == -64, "reopened shaft did not reconnect"))
+          .thenExecute(() -> l.removeBlock(p.above(), false))
+          .thenIdle(6).thenExecute(() -> {
+            h.assertTrue(east.getSpeed() == 0 && north.getSpeed() == 0 && down.getSpeed() == 0, "stale torque");
+            l.removeBlock(p.south(), false);
+            RollCrusherGameTests.motor(l, p.south(), Direction.NORTH, -32);
+          }).thenWaitUntil(() -> h.assertTrue(east.getSpeed() == 32 && down.getSpeed() == 32
+                    && north.getSpeed() == 32 && west.getSpeed() == 0, "new source or reversal ignored")).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 160)
+    public static void automaticElbowGrowsIntoACrossAndBackToStraight(GameTestHelper h) {
+        var l = h.getLevel();
+        var p = h.absolutePos(new BlockPos(4, 3, 4));
+        var joint = segment(l, p);
+        var branch = segment(l, p.north());
+        joint.awaitShaft();
+        branch.awaitShaft();
+        var end = output(l, p.north(), Direction.NORTH);
+        RollCrusherGameTests.motor(l, p.west(), Direction.EAST, 32);
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(end.getSpeed() == -32
+                && joint.bevelJoint() && !joint.shaftOpen(Direction.EAST), "no turn into adjacent conduit"))
+          .thenExecute(() -> {
+              output(l, p, Direction.EAST);
+              output(l, p, Direction.SOUTH);
+          }).thenWaitUntil(() -> {
+              h.assertTrue(((KineticBlockEntity)l.getBlockEntity(p.east())).getSpeed() == -32
+                      && ((KineticBlockEntity)l.getBlockEntity(p.south())).getSpeed() == 32
+                      && end.getSpeed() == -32, "cross should follow Create gearbox direction");
+          }).thenExecute(() -> {
+              l.removeBlock(p.north(), false);
+              l.removeBlock(p.south(), false);
+          }).thenWaitUntil(() -> h.assertTrue(!joint.bevelJoint() && end.getSpeed() == 0
+                  && ((KineticBlockEntity)l.getBlockEntity(p.east())).getSpeed() == 32, "straight did not recover"))
+            .thenSucceed();
+    }
+
     @GameTest(template = "test_room", timeoutTicks = 120)
-    public static void placedConduitsInheritOneShaftAndKeepManualOff(GameTestHelper h) {
+    public static void placedConduitsFitPhysicalShaftsAndKeepManualOff(GameTestHelper h) {
         var level = h.getLevel();
         var start = h.absolutePos(new BlockPos(3, 3, 3));
         var a = segment(level, start);
         var b = segment(level, start.east());
         var c = segment(level, start.east(2));
-        var ambiguous = segment(level, start.south(3));
+        var elbow = segment(level, start.south(3));
         var shaft = AllBlocks.SHAFT.getDefaultState();
-        for (var segment : java.util.List.of(a, b, c, ambiguous)) segment.awaitShaft();
+        for (var segment : java.util.List.of(a, b, c, elbow)) segment.awaitShaft();
         level.setBlockAndUpdate(start.south(3).west(), shaft.setValue(BlockStateProperties.AXIS, Direction.Axis.X));
         level.setBlockAndUpdate(start.south(4), shaft.setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
         h.startSequence().thenIdle(5).thenExecute(() -> {
             h.assertTrue(a.shaftAxis() == null && b.shaftAxis() == null, "idle run selected an axis");
-            h.assertTrue(ambiguous.shaftAxis() == null, "crossing silently selected a drive");
+            h.assertTrue(elbow.shaftOpen(Direction.WEST) && elbow.shaftOpen(Direction.SOUTH)
+                    && !elbow.shaftOpen(Direction.EAST) && elbow.getSpeed() == 0, "idle elbow fitted incorrectly");
             level.setBlockAndUpdate(start.west(), shaft.setValue(BlockStateProperties.AXIS, Direction.Axis.X));
             RollCrusherGameTests.motor(level, start.west(2), Direction.EAST, 64);
         }).thenWaitUntil(() -> {
@@ -78,7 +150,7 @@ public final class ConduitShaftGameTests {
         h.startSequence().thenIdle(5).thenExecute(() -> {
             h.assertTrue(a.shaftAxis() == null && end.getSpeed() == 0, "unconfigured run engaged");
             h.assertTrue(a.toggleShaft(Direction.WEST, true) && b.toggleShaft(Direction.EAST, true), "cannot fit X shafts");
-            h.assertTrue(!a.toggleShaft(Direction.NORTH, false), "side branch became a free gearbox");
+            h.assertTrue(!a.shaftOpen(Direction.NORTH), "manual straight selection powered a side branch");
             b.setFacade(Blocks.STONE_BRICKS.defaultBlockState());
             from.setItem(0, new ItemStack(Items.APPLE, 4));
             a.port(ConduitDomain.ITEM, Direction.UP).extract = true;

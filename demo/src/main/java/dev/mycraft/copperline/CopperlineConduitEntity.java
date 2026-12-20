@@ -2,7 +2,7 @@ package dev.mycraft.copperline;
 
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.kinetics.base.IRotate;
-import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.content.kinetics.transmission.SplitShaftBlockEntity;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.EnumSet;
@@ -28,7 +28,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * A Copperline Conduit segment. Heat pools across the bus. Every face has a port for items, fluids, energy and
  * redstone ({@link ConduitPort}), set with the Omni Tool, and a wrench mask that closes the face to everything.
  */
-public final class CopperlineConduitEntity extends KineticBlockEntity implements IHaveGoggleInformation, CableCover {
+public final class CopperlineConduitEntity extends SplitShaftBlockEntity implements IHaveGoggleInformation, CableCover {
     // The band labels a trunk. Only the individual wire taps select a signal color.
     private DyeColor cover;
 
@@ -68,7 +68,7 @@ public final class CopperlineConduitEntity extends KineticBlockEntity implements
             ConduitDomain.FLUID, ConduitDomain.REDSTONE);
     private final EnumMap<ConduitDomain, List<List<ConduitPort>>> ports = new EnumMap<>(ConduitDomain.class);
     private int closedMask;
-    // New player placements may inherit one axis. Old saves and explicit choices stay manual.
+    // New player placements may follow adjacent shafts. Old saves and explicit choices stay manual.
     private boolean awaitingShaft;
     private int shaftMask;
 
@@ -94,25 +94,65 @@ public final class CopperlineConduitEntity extends KineticBlockEntity implements
 
     boolean awaitingShaft() { return awaitingShaft; }
 
-    /** Advance by one loaded block per tick. Never make an axis choice at a crossing. */
-    void fitAdjacentShaft(ServerLevel sl) {
-        if (!awaitingShaft || shaftMask != 0) return;
-        Direction candidate = null;
-        for (var side : Direction.values()) {
-            var pos = worldPosition.relative(side);
-            if (isSideClosed(side) || !sl.hasChunkAt(pos)) continue;
-            var neighbor = sl.getBlockState(pos);
-            if (!(neighbor.getBlock() instanceof IRotate drive)
-                    || !drive.hasShaftTowards(sl, pos, neighbor, side.getOpposite())) continue;
-            if (candidate != null && candidate.getAxis() != side.getAxis()) return;
-            candidate = side;
-        }
-        if (candidate != null) toggleShaft(candidate, true);
+    public boolean bevelJoint() {
+        // Direction ordinals group each negative/positive pair into two bits.
+        return Integer.bitCount((shaftMask | (shaftMask >> 1)) & 0b010101) > 1;
     }
 
-    private void notifyShaftNeighbors(ServerLevel sl, Direction.Axis axis) {
+    public boolean doubleCrown() {
+        return ((shaftMask | (shaftMask >> 1)) & 0b010101) == 0b010101;
+    }
+
+    /** In outward coordinates every bevel mesh reverses. X carries both crowns at a
+     * three-axis junction, so Y to Z crosses two meshes. The source face always returns +1.
+     * Closing an arm masks the output without rebuilding the remaining gears. */
+    @Override public float getRotationSpeedModifier(Direction side) {
+        if (!hasSource() || !bevelJoint()) return 1;
+        Direction input = getSourceFacing();
+        boolean mesh = input.getAxis() != side.getAxis()
+                && (!doubleCrown() || input.getAxis() == Direction.Axis.X || side.getAxis() == Direction.Axis.X);
+        return (input.getAxisDirection() == side.getAxisDirection()) == mesh ? -1 : 1;
+    }
+
+    public float shaftSpeed(Direction side) {
+        return shaftOpen(side) && getSpeed() != 0 ? getSpeed() * getRotationSpeedModifier(side) : 0;
+    }
+
+    /** A physical shaft seeds the run. Pending neighbors can extend it one loaded hop
+     * at a time but two empty conduits cannot start each other. Never probe remote peers. */
+    void fitAdjacentShaft(ServerLevel sl) {
+        if (!awaitingShaft) return;
+        int ends = 0;
+        boolean seeded = shaftMask != 0;
         for (var side : Direction.values()) {
-            if (side.getAxis() != axis) continue;
+            var pos = worldPosition.relative(side);
+            int bit = 1 << side.ordinal();
+            if (isSideClosed(side) || !sl.hasChunkAt(pos)) {
+                ends |= shaftMask & bit;
+                continue;
+            }
+            var neighbor = sl.getBlockState(pos);
+            if (!(neighbor.getBlock() instanceof IRotate drive)) continue;
+            if (drive.hasShaftTowards(sl, pos, neighbor, side.getOpposite())) {
+                seeded = true;
+                ends |= bit;
+            } else if (sl.getBlockEntity(pos) instanceof CopperlineConduitEntity other) {
+                if (other.isSideClosed(side.getOpposite())) ends |= shaftMask & bit;
+                else if (other.awaitingShaft) ends |= bit;
+            }
+        }
+        if (!seeded || ends == 0) return;
+        // Expose the spare end of a straight shaft for the next placement.
+        if (Integer.bitCount(ends) == 1) {
+            Direction end = Direction.values()[Integer.numberOfTrailingZeros(ends)];
+            if (!isSideClosed(end.getOpposite())) ends = axisBits(end);
+        }
+        if (ends != shaftMask) setShaftEnds(sl, ends);
+    }
+
+    private void notifyShaftNeighbors(ServerLevel sl, int changed) {
+        for (var side : Direction.values()) {
+            if ((changed & (1 << side.ordinal())) == 0) continue;
             var next = worldPosition.relative(side);
             if (sl.hasChunkAt(next) && sl.getBlockEntity(next) instanceof CopperlineConduitEntity conduit
                     && conduit.awaitingShaft)
@@ -120,20 +160,24 @@ public final class CopperlineConduitEntity extends KineticBlockEntity implements
         }
     }
 
-    /** A whole-arm closure masks the fitting temporarily. Turning off both ends frees the axis. */
+    /** A manual selection pins the whole fitting, including explicit off. */
     boolean toggleShaft(Direction dir, boolean pair) {
         if (!(level instanceof ServerLevel sl) || isRemoved() || isSideClosed(dir)
-                || pair && isSideClosed(dir.getOpposite()) || (shaftMask & ~axisBits(dir)) != 0) return false;
+                || pair && isSideClosed(dir.getOpposite())) return false;
         int bits = pair ? axisBits(dir) : 1 << dir.ordinal();
-        int next = (shaftMask & bits) == bits ? shaftMask & ~bits : shaftMask | bits;
-        disconnectShaft();
         awaitingShaft = false;
+        setShaftEnds(sl, (shaftMask & bits) == bits ? shaftMask & ~bits : shaftMask | bits);
+        return true;
+    }
+
+    private void setShaftEnds(ServerLevel sl, int next) {
+        int changed = shaftMask ^ next;
+        disconnectShaft();
         shaftMask = next;
         setChanged();
         sl.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
         reconnectShaft();
-        notifyShaftNeighbors(sl, dir.getAxis());
-        return true;
+        notifyShaftNeighbors(sl, changed);
     }
 
     private void disconnectShaft() {
@@ -495,7 +539,7 @@ public final class CopperlineConduitEntity extends KineticBlockEntity implements
                 ConduitRedstone.invalidate(sl);
                 if (closed) { setEmit(side, 0, false); signals.prune(sl, this); }
                 if (awaitingShaft) sl.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
-                if (!closed && mechanical) notifyShaftNeighbors(sl, side.getAxis());
+                if (!closed && mechanical) notifyShaftNeighbors(sl, bit);
                 ConduitVisualization.changed(sl, worldPosition);
             }
         }
@@ -615,7 +659,7 @@ public final class CopperlineConduitEntity extends KineticBlockEntity implements
         tooltip.add(Component.literal("    Shift-use hub with wrench or Omni Tool to switch casing")
                 .withStyle(ChatFormatting.GRAY));
         if (shaftAxis() != null)
-            tooltip.add(Component.literal("    Shaft " + shaftAxis().getName().toUpperCase(Locale.ROOT) + " · "
+            tooltip.add(Component.literal((bevelJoint() ? "    Bevel junction · input " : "    Shaft " + shaftAxis().getName().toUpperCase(Locale.ROOT) + " · ")
                     + (isOverStressed() ? "Overstressed" : getSpeed() + " RPM")).withStyle(ChatFormatting.AQUA));
         for (var line : portSummary()) tooltip.add(Component.literal("    " + line).withStyle(ChatFormatting.GRAY));
         if (!syncedTelemetry.isEmpty()) {
@@ -678,9 +722,7 @@ public final class CopperlineConduitEntity extends KineticBlockEntity implements
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean packet) {
         int previousMask = shaftMask;
         shaftMask = tag.getInt("ShaftEnds") & 63;
-        awaitingShaft = shaftMask == 0 && tag.getBoolean("AwaitingShaft");
-        if (shaftMask != 0 && (shaftMask & ~axisBits(Direction.values()[Integer.numberOfTrailingZeros(shaftMask)])) != 0)
-            shaftMask = 0;
+        awaitingShaft = tag.getBoolean("AwaitingShaft");
         super.read(tag, registries, packet);
         cover = DyeColor.byName(tag.getString("Cover"), null);
         var previousFacade = facade;

@@ -93,6 +93,7 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
     }
 
     private static final MapCodec<CopperlineConduitBlock> CODEC = simpleCodec(CopperlineConduitBlock::new);
+    public static final float JUNCTION_RADIUS = 5.55f;
     public static final float BUNDLE_RADIUS = 4.25f;
     private static final double LOW = 8 - BUNDLE_RADIUS, HIGH = 8 + BUNDLE_RADIUS;
     public static final float ITEM_RADIUS = 2.4f;
@@ -115,6 +116,12 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
                     case Y -> Block.box(LOW, start, LOW, HIGH, end, HIGH);
                     case Z -> Block.box(LOW, LOW, start, HIGH, HIGH, end);
                 });
+            }
+            if (axes > 1) {
+                // Round shoulders extend past the straight hit box on unoccupied faces.
+                double a = 8 - JUNCTION_RADIUS, b = 8 + JUNCTION_RADIUS;
+                shape = Shapes.or(shape, Block.box(a, 5.5, 5.5, b, 10.5, 10.5),
+                        Block.box(5.5, a, 5.5, 10.5, b, 10.5), Block.box(5.5, 5.5, a, 10.5, 10.5, b));
             }
             out[mask] = shape;
         }
@@ -314,8 +321,11 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         return clickedFace;
     }
 
-    private static boolean centralHub(BlockPos pos, Vec3 hit) {
-        double low = LOW / 16.0 - 1e-7, high = HIGH / 16.0 + 1e-7;
+    private static boolean centralHub(BlockState state, BlockPos pos, Vec3 hit) {
+        int axes = 0;
+        for (var side : Direction.values()) if (connected(state, side)) axes |= 1 << side.getAxis().ordinal();
+        double radius = Integer.bitCount(axes) > 1 ? JUNCTION_RADIUS : BUNDLE_RADIUS;
+        double low = (8 - radius) / 16 - 1e-7, high = (8 + radius) / 16 + 1e-7;
         double x = hit.x - pos.getX(), y = hit.y - pos.getY(), z = hit.z - pos.getZ();
         return x >= low && x <= high && y >= low && y <= high && z >= low && z <= high;
     }
@@ -364,7 +374,7 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         }
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (context.getPlayer() instanceof ServerPlayer sp && sp.isShiftKeyDown()
-                && centralHub(pos, context.getClickLocation())) {
+                && centralHub(level.getBlockState(pos), pos, context.getClickLocation())) {
             if (!ConduitVisualization.toggle(sp, pos, context.getHand())) return InteractionResult.FAIL;
             IWrenchable.playRotateSound(level, pos);
             return InteractionResult.SUCCESS;
@@ -397,7 +407,7 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         if (!Copperline.canUse(sp, pos, ctx.getHand())) return InteractionResult.FAIL;
         Direction side = resolveWrenchedSide(pos, ctx.getClickLocation(), ctx.getClickedFace());
         if (sp.isShiftKeyDown()) {
-            if (centralHub(pos, ctx.getClickLocation())) {
+            if (centralHub(level.getBlockState(pos), pos, ctx.getClickLocation())) {
                 if (!ConduitVisualization.toggle(sp, pos, ctx.getHand())) return InteractionResult.FAIL;
                 IWrenchable.playRotateSound(level, pos);
                 return InteractionResult.SUCCESS;

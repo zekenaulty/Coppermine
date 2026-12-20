@@ -27,7 +27,7 @@ The normal rebuild preserves the finished sprites. The Python script's optional 
 
 The shaft surface is a 64 × 64 tile downsampled from an original ImageGen painting of drawn copper with gold longitudinal inlays. The inventory models and renderer use a 4-pixel square rotor, fixed bevel channels and a 6.25-pixel frame. The check verifies the eighth-pixel edges, swept clearance and both inventory models.
 
-Verify both copper and clear runs from an angle in Minecraft. Check the open bore on both inventory icons, the maker’s mark and the paired item gears. Compare an idle shaft with both rotation directions. On a tee, only the connected mechanical axis should spin. Cover and uncover a running section, then check item visibility through the glass. Repeat with the overlay disabled and enabled.
+Verify both copper and clear runs from an angle in Minecraft. Check the open bore on both inventory icons, the maker’s mark and the paired item gears. Compare an idle shaft with both rotation directions. On a tee, compare each coupled sleeve with the shaft at that face. An item-only branch stays still. Inspect the two staggered crowns through a clear six-way union. Cover and uncover a running section, then check item visibility through the glass. Repeat with the overlay disabled and enabled.
 
 ## Preview a partial set of paintings
 

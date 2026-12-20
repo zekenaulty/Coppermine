@@ -70,19 +70,28 @@ final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitE
         }
         var sleeve = ConduitRails.sleeveAxis(conduit);
         float rotation = ConduitRails.rotation(conduit);
-        ConduitRails.draw(conduit, partial, pose, buffers, light, overlay, sleeve == null, rotation);
+        ConduitRails.draw(conduit, partial, pose, buffers, light, overlay, sleeve == null, rotation,
+                camera == null || camera.distanceToSqr(Vec3.atCenterOf(conduit.getBlockPos())) < 24 * 24);
         // The drive lives inside the frame. Only a side-mounted pair reports cargo.
-        if (sleeve == null) return;
-        var mount = sleeve == Direction.Axis.Z ? Direction.Axis.X : Direction.Axis.Z;
+        Direction.Axis mount = sleeve == Direction.Axis.Z ? Direction.Axis.X : Direction.Axis.Z;
+        if (sleeve == null) {
+            mount = null;
+            for (var axis : Direction.Axis.values()) {
+                var face = Direction.fromAxisAndDirection(axis, Direction.AxisDirection.POSITIVE);
+                if (!CopperlineConduitBlock.connected(state, face) && !CopperlineConduitBlock.connected(state, face.getOpposite()))
+                    mount = axis;
+            }
+            if (mount == null) return; // No free cheeks on a three-axis junction.
+        }
         float angle = conduit.itemGearAngle(partial);
         var mc = Minecraft.getInstance();
         var renderer = mc.getBlockRenderer().getModelRenderer();
         for (var side : SIDES) {
             if (side.getAxis() != mount) continue;
             var pos = conduit.getBlockPos();
-            var n = new Vector3f(side.getStepX(), 0, side.getStepZ());
+            var n = new Vector3f(side.getStepX(), side.getStepY(), side.getStepZ());
             double facing = camera == null ? pose.last().normal().transform(n).z
-                    : (camera.x - pos.getX() - .5) * n.x + (camera.z - pos.getZ() - .5) * n.z;
+                    : (camera.x - pos.getX() - .5) * n.x + (camera.y - pos.getY() - .5) * n.y + (camera.z - pos.getZ() - .5) * n.z;
             if (facing <= 0) continue;
             pose.pushPose();
             pose.translate(.5, .5, .5);
@@ -93,7 +102,7 @@ final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitE
                 case UP -> pose.mulPose(Axis.XP.rotationDegrees(90));
                 case DOWN -> pose.mulPose(Axis.XP.rotationDegrees(-90));
             }
-            pose.translate(0, 0, -ConduitRails.RADIUS);
+            pose.translate(0, 0, sleeve == null ? -ConduitJunction.RADIUS / 16 : -ConduitRails.RADIUS);
             pose.scale(.8f, .8f, .8f);
             pose.translate(0, 0, CopperlineConduitBlock.ITEM_RADIUS / 16);
             if (sleeve == Direction.Axis.Y) pose.mulPose(Axis.ZP.rotationDegrees(90));
