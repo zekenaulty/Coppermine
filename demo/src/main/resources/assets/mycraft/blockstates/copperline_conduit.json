@@ -7,7 +7,8 @@
         "up_link": "none",
         "down_link": "none",
         "east_link": "!none",
-        "west_link": "!none"
+        "west_link": "!none",
+        "south_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_horizontal"
@@ -20,7 +21,8 @@
         "east_link": "none",
         "west_link": "none",
         "up_link": "!none",
-        "down_link": "!none"
+        "down_link": "!none",
+        "south_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_vertical"
@@ -46,6 +48,9 @@
               },
               {
                 "west_link": "none"
+              },
+              {
+                "south_link": "!none"
               }
             ]
           },
@@ -62,6 +67,9 @@
               },
               {
                 "down_link": "none"
+              },
+              {
+                "south_link": "!none"
               }
             ]
           }
@@ -87,7 +95,8 @@
         "up_link": "none",
         "down_link": "none",
         "north_link": "!none",
-        "south_link": "!none"
+        "south_link": "!none",
+        "west_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_horizontal",
@@ -101,7 +110,8 @@
         "north_link": "none",
         "south_link": "none",
         "up_link": "!none",
-        "down_link": "!none"
+        "down_link": "!none",
+        "west_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_vertical",
@@ -128,6 +138,9 @@
               },
               {
                 "south_link": "none"
+              },
+              {
+                "west_link": "!none"
               }
             ]
           },
@@ -144,6 +157,9 @@
               },
               {
                 "down_link": "none"
+              },
+              {
+                "west_link": "!none"
               }
             ]
           }
@@ -171,7 +187,8 @@
         "up_link": "none",
         "down_link": "none",
         "east_link": "!none",
-        "west_link": "!none"
+        "west_link": "!none",
+        "north_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_horizontal",
@@ -185,7 +202,8 @@
         "east_link": "none",
         "west_link": "none",
         "up_link": "!none",
-        "down_link": "!none"
+        "down_link": "!none",
+        "north_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_vertical",
@@ -212,6 +230,9 @@
               },
               {
                 "west_link": "none"
+              },
+              {
+                "north_link": "!none"
               }
             ]
           },
@@ -228,6 +249,9 @@
               },
               {
                 "down_link": "none"
+              },
+              {
+                "north_link": "!none"
               }
             ]
           }
@@ -255,7 +279,8 @@
         "up_link": "none",
         "down_link": "none",
         "north_link": "!none",
-        "south_link": "!none"
+        "south_link": "!none",
+        "east_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_horizontal",
@@ -269,7 +294,8 @@
         "north_link": "none",
         "south_link": "none",
         "up_link": "!none",
-        "down_link": "!none"
+        "down_link": "!none",
+        "east_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_vertical",
@@ -296,6 +322,9 @@
               },
               {
                 "south_link": "none"
+              },
+              {
+                "east_link": "!none"
               }
             ]
           },
@@ -312,6 +341,9 @@
               },
               {
                 "down_link": "none"
+              },
+              {
+                "east_link": "!none"
               }
             ]
           }
@@ -339,7 +371,8 @@
         "north_link": "none",
         "south_link": "none",
         "east_link": "!none",
-        "west_link": "!none"
+        "west_link": "!none",
+        "down_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_horizontal",
@@ -353,7 +386,8 @@
         "east_link": "none",
         "west_link": "none",
         "north_link": "!none",
-        "south_link": "!none"
+        "south_link": "!none",
+        "down_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_vertical",
@@ -380,6 +414,9 @@
               },
               {
                 "west_link": "none"
+              },
+              {
+                "down_link": "!none"
               }
             ]
           },
@@ -396,6 +433,9 @@
               },
               {
                 "south_link": "none"
+              },
+              {
+                "down_link": "!none"
               }
             ]
           }
@@ -423,7 +463,8 @@
         "north_link": "none",
         "south_link": "none",
         "east_link": "!none",
-        "west_link": "!none"
+        "west_link": "!none",
+        "up_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_horizontal",
@@ -437,7 +478,8 @@
         "east_link": "none",
         "west_link": "none",
         "north_link": "!none",
-        "south_link": "!none"
+        "south_link": "!none",
+        "up_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_vertical",
@@ -464,6 +506,9 @@
               },
               {
                 "west_link": "none"
+              },
+              {
+                "up_link": "!none"
               }
             ]
           },
@@ -480,6 +525,9 @@
               },
               {
                 "south_link": "none"
+              },
+              {
+                "up_link": "!none"
               }
             ]
           }
@@ -507,7 +555,8 @@
         "up_link": "none",
         "down_link": "none",
         "east_link": "!none",
-        "west_link": "!none"
+        "west_link": "!none",
+        "south_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_horizontal_window"
@@ -520,7 +569,8 @@
         "east_link": "none",
         "west_link": "none",
         "up_link": "!none",
-        "down_link": "!none"
+        "down_link": "!none",
+        "south_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_vertical_window"
@@ -546,6 +596,9 @@
               },
               {
                 "west_link": "none"
+              },
+              {
+                "south_link": "!none"
               }
             ]
           },
@@ -562,6 +615,9 @@
               },
               {
                 "down_link": "none"
+              },
+              {
+                "south_link": "!none"
               }
             ]
           }
@@ -587,7 +643,8 @@
         "up_link": "none",
         "down_link": "none",
         "north_link": "!none",
-        "south_link": "!none"
+        "south_link": "!none",
+        "west_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_horizontal_window",
@@ -601,7 +658,8 @@
         "north_link": "none",
         "south_link": "none",
         "up_link": "!none",
-        "down_link": "!none"
+        "down_link": "!none",
+        "west_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_vertical_window",
@@ -628,6 +686,9 @@
               },
               {
                 "south_link": "none"
+              },
+              {
+                "west_link": "!none"
               }
             ]
           },
@@ -644,6 +705,9 @@
               },
               {
                 "down_link": "none"
+              },
+              {
+                "west_link": "!none"
               }
             ]
           }
@@ -671,7 +735,8 @@
         "up_link": "none",
         "down_link": "none",
         "east_link": "!none",
-        "west_link": "!none"
+        "west_link": "!none",
+        "north_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_horizontal_window",
@@ -685,7 +750,8 @@
         "east_link": "none",
         "west_link": "none",
         "up_link": "!none",
-        "down_link": "!none"
+        "down_link": "!none",
+        "north_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_vertical_window",
@@ -712,6 +778,9 @@
               },
               {
                 "west_link": "none"
+              },
+              {
+                "north_link": "!none"
               }
             ]
           },
@@ -728,6 +797,9 @@
               },
               {
                 "down_link": "none"
+              },
+              {
+                "north_link": "!none"
               }
             ]
           }
@@ -755,7 +827,8 @@
         "up_link": "none",
         "down_link": "none",
         "north_link": "!none",
-        "south_link": "!none"
+        "south_link": "!none",
+        "east_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_horizontal_window",
@@ -769,7 +842,8 @@
         "north_link": "none",
         "south_link": "none",
         "up_link": "!none",
-        "down_link": "!none"
+        "down_link": "!none",
+        "east_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_vertical_window",
@@ -796,6 +870,9 @@
               },
               {
                 "south_link": "none"
+              },
+              {
+                "east_link": "!none"
               }
             ]
           },
@@ -812,6 +889,9 @@
               },
               {
                 "down_link": "none"
+              },
+              {
+                "east_link": "!none"
               }
             ]
           }
@@ -839,7 +919,8 @@
         "north_link": "none",
         "south_link": "none",
         "east_link": "!none",
-        "west_link": "!none"
+        "west_link": "!none",
+        "down_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_horizontal_window",
@@ -853,7 +934,8 @@
         "east_link": "none",
         "west_link": "none",
         "north_link": "!none",
-        "south_link": "!none"
+        "south_link": "!none",
+        "down_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_vertical_window",
@@ -880,6 +962,9 @@
               },
               {
                 "west_link": "none"
+              },
+              {
+                "down_link": "!none"
               }
             ]
           },
@@ -896,6 +981,9 @@
               },
               {
                 "south_link": "none"
+              },
+              {
+                "down_link": "!none"
               }
             ]
           }
@@ -923,7 +1011,8 @@
         "north_link": "none",
         "south_link": "none",
         "east_link": "!none",
-        "west_link": "!none"
+        "west_link": "!none",
+        "up_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_horizontal_window",
@@ -937,7 +1026,8 @@
         "east_link": "none",
         "west_link": "none",
         "north_link": "!none",
-        "south_link": "!none"
+        "south_link": "!none",
+        "up_link": "none"
       },
       "apply": {
         "model": "mycraft:block/copperline_conduit_vertical_window",
@@ -964,6 +1054,9 @@
               },
               {
                 "west_link": "none"
+              },
+              {
+                "up_link": "!none"
               }
             ]
           },
@@ -980,6 +1073,9 @@
               },
               {
                 "south_link": "none"
+              },
+              {
+                "up_link": "!none"
               }
             ]
           }

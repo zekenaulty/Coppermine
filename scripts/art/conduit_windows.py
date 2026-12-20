@@ -119,7 +119,9 @@ def conduit_models():
                 for low, high in ((6.625, 6.875), (9.125, 9.375)):
                     start, end = [5.6]*3, [10.4]*3
                     if name == "arm":
-                        start[2], end[2] = 0, 5.6
+                        # The dynamic frame bridges the rest of a straight run.
+                        # Stop at the collar (8 - 4.62) instead of crossing the glass.
+                        start[2], end[2] = 0, 3.38 if suffix else 5.6
                     start[normal] = end[normal] = 8 + sign * 3.125
                     start[lateral], end[lateral] = low, high
                     elements.append({"from": start, "to": end, "faces": {
@@ -172,6 +174,12 @@ def center_conditions(side):
         "horizontal": {**pair(vertical, "none"), **pair(horizontal, CONNECTED)},
         "vertical": {**pair(horizontal, "none"), **pair(vertical, CONNECTED)},
     }
+    # The back of a tee is not a straight span, even though two tangent
+    # arms line up. End the baked strips when the opposite socket exists.
+    opposite = {"east": "west", "west": "east", "north": "south", "south": "north",
+                "up": "down", "down": "up"}
+    for span in spans.values():
+        span[f"{opposite[side]}_link"] = "none"
     yield from spans.items()
     # The rim is visible precisely when neither of the two straight spans applies.
     # Negate each conjunction with De Morgan's law. Keep the common face and
@@ -208,6 +216,8 @@ def check_casing(pieces):
                         matches.append(apply["model"])
                 assert len(matches) == 1, (side, state, matches)
                 assert ("_arm" in matches[0]) == (state[f"{side}_link"] != "none")
+                if sum(state[f"{d}_link"] != "none" for d, _ in SIDES) >= 3:
+                    assert "_arm" in matches[0] or "_core" in matches[0]
                 assert matches[0].endswith("_window") == (clear == "true")
 
 

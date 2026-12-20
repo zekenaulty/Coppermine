@@ -70,8 +70,6 @@ final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitE
         }
         var sleeve = ConduitRails.sleeveAxis(conduit);
         float rotation = ConduitRails.rotation(conduit);
-        ConduitRails.draw(conduit, partial, pose, buffers, light, overlay, sleeve == null, rotation,
-                camera == null || camera.distanceToSqr(Vec3.atCenterOf(conduit.getBlockPos())) < 24 * 24);
         // The drive lives inside the frame. Only a side-mounted pair reports cargo.
         Direction.Axis mount = sleeve == Direction.Axis.Z ? Direction.Axis.X : Direction.Axis.Z;
         if (sleeve == null) {
@@ -81,42 +79,46 @@ final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitE
                 if (!CopperlineConduitBlock.connected(state, face) && !CopperlineConduitBlock.connected(state, face.getOpposite()))
                     mount = axis;
             }
-            if (mount == null) return; // No free cheeks on a three-axis junction.
         }
+        // Pass the exact visible mounting face to the glass renderer. An axis
+        // alone would also leave an empty brass seat on the back of the glass.
+        Direction visible = null;
+        if (mount != null) {
+            var positive = Direction.fromAxisAndDirection(mount, Direction.AxisDirection.POSITIVE);
+            var n = new Vector3f(positive.getStepX(), positive.getStepY(), positive.getStepZ());
+            double facing = camera == null ? pose.last().normal().transform(n).z
+                    : camera.subtract(Vec3.atCenterOf(conduit.getBlockPos())).get(mount);
+            if (facing != 0) visible = facing > 0 ? positive : positive.getOpposite();
+        }
+        ConduitRails.draw(conduit, partial, pose, buffers, light, overlay, sleeve == null, rotation,
+                camera == null || camera.distanceToSqr(Vec3.atCenterOf(conduit.getBlockPos())) < 24 * 24, visible, camera);
+        if (visible == null) return;
         float angle = conduit.itemGearAngle(partial);
         var mc = Minecraft.getInstance();
         var renderer = mc.getBlockRenderer().getModelRenderer();
-        for (var side : SIDES) {
-            if (side.getAxis() != mount) continue;
-            var pos = conduit.getBlockPos();
-            var n = new Vector3f(side.getStepX(), side.getStepY(), side.getStepZ());
-            double facing = camera == null ? pose.last().normal().transform(n).z
-                    : (camera.x - pos.getX() - .5) * n.x + (camera.y - pos.getY() - .5) * n.y + (camera.z - pos.getZ() - .5) * n.z;
-            if (facing <= 0) continue;
-            pose.pushPose();
-            pose.translate(.5, .5, .5);
-            switch (side) {
-                case EAST -> pose.mulPose(Axis.YP.rotationDegrees(-90));
-                case WEST -> pose.mulPose(Axis.YP.rotationDegrees(90));
-                case SOUTH -> pose.mulPose(Axis.YP.rotationDegrees(180));
-                case UP -> pose.mulPose(Axis.XP.rotationDegrees(90));
-                case DOWN -> pose.mulPose(Axis.XP.rotationDegrees(-90));
-            }
-            pose.translate(0, 0, sleeve == null ? -ConduitJunction.RADIUS / 16 : -ConduitRails.RADIUS);
-            pose.scale(.8f, .8f, .8f);
-            pose.translate(0, 0, CopperlineConduitBlock.ITEM_RADIUS / 16);
-            if (sleeve == Direction.Axis.Y) pose.mulPose(Axis.ZP.rotationDegrees(90));
-            pose.pushPose();
-            pose.translate(-.5, -.5, -.5);
-            renderer.renderModel(pose.last(), buffers.getBuffer(RenderType.solid()), state,
-                    mc.getModelManager().getModel(AXLE_PLATE), 1, 1, 1, light, overlay);
-            pose.popPose();
-            // Eight teeth, 1.84 pixels between axles, second wheel half a tooth out of phase.
-            for (int sign = -1; sign <= 1; sign += 2) {
-                MachineDetailClient.cog(pose, buffers, light, sign * .92, 0, -3.15,
-                        .115f, sign * angle + (sign > 0 ? 22.5f : 0), Direction.Axis.Z);
-            }
-            pose.popPose();
+        pose.pushPose();
+        pose.translate(.5, .5, .5);
+        switch (visible) {
+            case EAST -> pose.mulPose(Axis.YP.rotationDegrees(-90));
+            case WEST -> pose.mulPose(Axis.YP.rotationDegrees(90));
+            case SOUTH -> pose.mulPose(Axis.YP.rotationDegrees(180));
+            case UP -> pose.mulPose(Axis.XP.rotationDegrees(90));
+            case DOWN -> pose.mulPose(Axis.XP.rotationDegrees(-90));
         }
+        pose.translate(0, 0, sleeve == null ? -ConduitJunction.RADIUS / 16 : -ConduitRails.RADIUS);
+        pose.scale(.8f, .8f, .8f);
+        pose.translate(0, 0, CopperlineConduitBlock.ITEM_RADIUS / 16);
+        if (sleeve == Direction.Axis.Y) pose.mulPose(Axis.ZP.rotationDegrees(90));
+        pose.pushPose();
+        pose.translate(-.5, -.5, -.5);
+        renderer.renderModel(pose.last(), buffers.getBuffer(RenderType.solid()), state,
+                mc.getModelManager().getModel(AXLE_PLATE), 1, 1, 1, light, overlay);
+        pose.popPose();
+        // Eight teeth, 1.84 pixels between axles, second wheel half a tooth out of phase.
+        for (int sign = -1; sign <= 1; sign += 2) {
+            MachineDetailClient.cog(pose, buffers, light, sign * .92, 0, -3.15,
+                    .115f, sign * angle + (sign > 0 ? 22.5f : 0), Direction.Axis.Z);
+        }
+        pose.popPose();
     }
 }
