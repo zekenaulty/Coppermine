@@ -381,9 +381,12 @@ final class CompanionWork {
         golem.addEffect(new MobEffectInstance(MobEffects.GLOWING, SELECTION_TICKS, 0, false, false));
     }
 
-    private static void forget(ServerPlayer owner, CompanionGolem golem) {
-        SELECTED.remove(owner.getUUID());
-        golem.removeEffect(MobEffects.GLOWING);
+    static void cancelSelection(CompanionGolem golem) {
+        var selection = SELECTED.get(golem.operator());
+        if (selection != null && selection.golem().get() == golem) {
+            SELECTED.remove(golem.operator());
+            golem.removeEffect(MobEffects.GLOWING);
+        }
     }
 
     /** Shift-use with an Omni-Tool on the owner's own companion: select it for another link, or cancel. */
@@ -391,7 +394,7 @@ final class CompanionWork {
         var name = golem.getDisplayName().getString();
         if (!owner.getUUID().equals(golem.operator()) || !golem.canUseWorkshop(owner)) return;
         if (selected(owner) == golem) {
-            forget(owner, golem);
+            cancelSelection(golem);
             Copperline.say(owner, name + " is no longer selected.");
         } else if (!OmniTool.is(golem.workshop().tool())) {
             Copperline.say(owner, name + " has no Omni-Tool fitted. Use one on it without Shift to fit it, then Shift-use"
@@ -425,7 +428,7 @@ final class CompanionWork {
         } else if (site == TABLE && !CompanionLogistics.accepts(destination(level, pos))) {
             Copperline.say(owner, "Choose an unlocked, placed table or refinery.");
         } else if (golem.links().stream().anyMatch(job -> job.pos.equals(pos))) {
-            forget(owner, golem);
+            cancelSelection(golem);
             Copperline.say(owner, "Already linked. Remove links in " + name + "’s controls.");
         } else if (golem.links().size() >= CompanionGolem.MAX_LINKS) {
             Copperline.say(owner, "All " + CompanionGolem.MAX_LINKS + " links are in use. Remove one in " + name + "’s controls.");
@@ -434,7 +437,7 @@ final class CompanionWork {
         } else if (golem.rotorFlying()) {
             Copperline.say(owner, "Land " + name + " before giving it work.");
         } else {
-            forget(owner, golem);
+            cancelSelection(golem);
             var job = new CompanionWork(site, level.dimension(), pos);
             golem.assign(job);
             level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + .5, pos.getY() + 1.1, pos.getZ() + .5, 6, .3, .1, .3, 0);

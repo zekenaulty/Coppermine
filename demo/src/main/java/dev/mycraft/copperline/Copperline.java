@@ -248,6 +248,9 @@ public class Copperline {
         if (e.getHand()!=InteractionHand.MAIN_HAND || !e.getEntity().isShiftKeyDown()
                 || (OmniTool.is(e.getItemStack()) && OmniWrench.ctrlDown(e.getEntity()))
                 || e.getUseBlock()==TriState.FALSE || e.getUseItem()==TriState.FALSE || !relevant(e.getLevel(),e.getPos(),e.getItemStack())) return;
+        // A selected companion owns the next Omni-Tool assignment. Do not register the table as a station first.
+        if (e.getEntity() instanceof ServerPlayer selecting && OmniTool.is(e.getItemStack())
+                && CompanionWork.selected(selecting) != null) return;
         if (e.getEntity() instanceof ServerPlayer p) inspect(p,e.getPos(),e.getHand());
         e.setCancellationResult(InteractionResult.sidedSuccess(e.getLevel().isClientSide));
         e.setCanceled(true);

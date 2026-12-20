@@ -110,9 +110,9 @@ public final class CompanionGolem extends MobileGolem {
         mode=Mode.values()[index];
         scoutTarget=null;
         // Picking a mode is an explicit call back from assigned work.
-        if(work()!=null&&level() instanceof ServerLevel server){
+        if(level() instanceof ServerLevel server){
             var user=owner==null?null:server.getServer().getPlayerList().getPlayer(owner);
-            if(user!=null)Copperline.say(user,getDisplayName().getString()+" is following you again. Cleared all work links.");
+            if(user!=null&&work()!=null)Copperline.say(user,getDisplayName().getString()+" is following you again. Cleared all work links.");
             release(server);
         }
         getNavigation().stop();
@@ -125,7 +125,10 @@ public final class CompanionGolem extends MobileGolem {
         rounds.add(job);
     }
     boolean unlink(int index) { return rounds.unlink(index); }
-    void release(ServerLevel level) { rounds.clear(level); }
+    void release(ServerLevel level) {
+        CompanionWork.cancelSelection(this);
+        rounds.clear(level);
+    }
     void workStep(ServerLevel level, ServerPlayer player) { rounds.tick(level, player); }
 
     private void workshopStep(ServerLevel level) {

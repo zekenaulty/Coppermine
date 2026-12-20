@@ -20,6 +20,8 @@ The portable workshop follows the companion between worlds. Refining requires th
 
 ## Work assignments
 
+[See Controls and Links in Minecraft](evidence/companion-rounds/README.md)
+
 Give one companion a work round. For a small farm, set a Crop Pot, a Cobbleforge and a Project Table a few blocks apart with a clear walking path. Fit an Omni-Tool on the companion and put a Gardener Golem in the last profession socket.
 
 1. Crouch-use your own Omni-Tool on the companion or press **Link site** in its controls. It glows for 30 seconds while selected. Crouch-use it again to cancel.

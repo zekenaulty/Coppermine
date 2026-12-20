@@ -123,8 +123,10 @@ public final class CompanionWorkGameTests {
         shiftUse(owner, pos);
         h.assertTrue(golem.links().size() == 1 && golem.work() == job && CompanionWork.selected(owner) == null,
                 "a second click duplicated or replaced a live job");
+        golem.mobInteract(owner, InteractionHand.MAIN_HAND);
         golem.selectMode(CompanionGolem.Mode.DEFEND.ordinal());
-        h.assertTrue(golem.work() == null, "picking a mode did not call the companion back");
+        h.assertTrue(golem.work() == null && CompanionWork.selected(owner) == null && !golem.hasEffect(MobEffects.GLOWING),
+                "picking a mode did not recall the companion and clear pending selection");
         golem.mobInteract(owner, InteractionHand.MAIN_HAND);
         golem.mobInteract(owner, InteractionHand.MAIN_HAND);
         h.assertTrue(CompanionWork.selected(owner) == null && !golem.hasEffect(MobEffects.GLOWING), "a second Shift-use did not clear the selection");
@@ -554,7 +556,11 @@ public final class CompanionWorkGameTests {
         owner.setShiftKeyDown(true);
         for (var at : java.util.List.of(site, pos, table.getBlockPos())) {
             golem.mobInteract(owner, InteractionHand.MAIN_HAND);
+            h.assertTrue(CompanionWork.selected(owner) == golem, "could not select golem for " + at);
             shiftUse(owner, at);
+            h.assertTrue(golem.links().stream().anyMatch(link -> link.pos.equals(at)),
+                    "could not link " + level.getBlockState(at) + " at " + at + " with " + owner.getMainHandItem()
+                    + ", selection still active " + (CompanionWork.selected(owner) != null));
         }
         h.assertTrue(golem.links().size() == 3 && !kit.gardening && !golem.compressing(),
                 "could not link all three sites without ambient work");
@@ -581,6 +587,27 @@ public final class CompanionWorkGameTests {
         cut(h, golem, owner, forge, 1);
         h.assertTrue(golem.links().size() == 2 && golem.work().site == CompanionWork.COBBLEFORGE,
                 "a missing pot dropped the rest of the round");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void twoLinkedForgesTakeTurnsInFourCutBatches(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = forge(h);
+        var second = pos.east(2);
+        level.setBlockAndUpdate(second, StartContent.COBBLEFORGE.get().defaultBlockState());
+        var owner = owner(h, pos);
+        var golem = companion(h, owner, pos.east(), true, false);
+        assign(h, golem, pos);
+        assign(h, golem, second);
+        var a = (CobbleforgeEntity) level.getBlockEntity(pos);
+        var b = (CobbleforgeEntity) level.getBlockEntity(second);
+        cut(h, golem, owner, a, 4);
+        h.assertTrue(b.xp(FORGING) == 0, "moved to the next forge before finishing a batch");
+        cut(h, golem, owner, b, 4);
+        h.assertTrue(a.xp(FORGING) == 4, "a busy first forge monopolized work");
+        cut(h, golem, owner, a, 1);
+        h.assertTrue(b.xp(FORGING) == 4, "did not cycle back to the first forge");
         h.succeed();
     }
 
