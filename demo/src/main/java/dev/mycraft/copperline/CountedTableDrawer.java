@@ -165,6 +165,8 @@ final class CountedTableDrawer {
         var result=type[i].copyWithCount(n);if(!simulate)write(i,type[i],quantity[i]-n);return result;
     }
     boolean empty(){flush();return occupied.isEmpty();}
+    /** Skip empty pages when a portable worker visits a bounded number of supply groups. */
+    int nextOccupied(int from){flush();return occupied.nextSetBit(from);}
     int occupiedGroups(){flush();return occupied.cardinality();}
     /** Shrinks the drawer only when all occupied groups fit; compacts high-index groups into free lower slots without loss. */
     CountedTableDrawer shrinkLossless(int newSlots){
