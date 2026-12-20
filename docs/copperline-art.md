@@ -20,8 +20,26 @@ Run these from the repository root in order. The first command builds the axle p
 ```powershell
 python scripts/art/conduit_windows.py
 node scripts/art/conduit_rails.mjs --models-only
+node scripts/art/conduit_rails.mjs --check
 ```
 
-The normal rebuild preserves the finished sprites. The Python script's optional `--fallback` switch overwrites them with the original procedural casing and emblem. Omit `--models-only` only when regenerating the four rail profiles with ImageMagick.
+The normal rebuild preserves the finished sprites. The Python script's optional `--fallback` switch overwrites them with the original procedural casing and emblem. Omit `--models-only` only when regenerating the four bevel profiles with ImageMagick.
 
-Verify both copper and clear runs from an angle in Minecraft. Look for continuous rails, an open inspection window and two counter-rotating gears on each exposed center face in both modes. Confirm they stop with the line and the brass C stays legible on the inventory icon. Check with the overlay disabled as well as enabled.
+The shaft surface is a 64 × 64 tile downsampled from an original ImageGen painting of drawn copper with gold longitudinal inlays. The generated models and the renderer use the same octagonal cross-section. The check validates all eight shared edges, the swept radius and both inventory models.
+
+Verify both copper and clear runs from an angle in Minecraft. Check the open bore on both inventory icons, the maker’s mark and the paired item gears. Compare an idle shaft with both rotation directions. On a tee, only the connected mechanical axis should spin. Cover and uncover a running section, then check item visibility through the glass. Repeat with the overlay disabled and enabled.
+
+## Preview a partial set of paintings
+
+Use this path for new ImageGen artwork when you have the materials sheet and only some of the new paintings. Put the selected 64 × 64 originals into a separate directory under `block/` and `item/` with their in-game names. The materials job must retain its 3 × 3 layout, request and SHA-256 receipt. The preview uses only Copperline assets. It adds surface detail to the existing color and alpha maps for every other sprite. These registered finishes are for the optional overlay only.
+
+```powershell
+python scripts/material_overlay.py .local/copperline-64x/collection/jobs D:/Art/paintings D:/Art/workshop-preview.zip
+python scripts/art/bake_collection.py D:/Art/workshop-preview.zip
+```
+
+Choose a new ZIP name for each build. Check the dry-run count against the selected paintings before using `--write`. The baker reads the embedded list of original paintings and leaves the material passes out of the defaults. It preserves native sprite widths, including fitted 32-pixel layers and the 64-pixel shaft. A full original collection without a preview manifest still bakes every block and item.
+
+Place the ZIP above **Mod Resources** in the resource pack list. The Project Table should show a wood-grain front with two aligned copper handles. The pack uses the model installed by the mod.
+
+[Default workbench](evidence/workshop/bench.png) and [four alloys](evidence/workshop/metals.png) in a disposable Minecraft 1.21.1 client. Set resource pack priority before entering a world. Reloading the full set of models while playing exhausted the test client's heap even with 7 GiB allocated.

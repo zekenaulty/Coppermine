@@ -58,7 +58,7 @@ public final class InsulatedThermalCellEntity extends BlockEntity implements IHa
     }
 
     public boolean isHoldingReserve() {
-        return level != null && level.hasNeighborSignal(worldPosition);
+        return level != null && SolarThermalNetwork.redstoneHold(level, worldPosition);
     }
 
     public long insertJoules(long amount) {

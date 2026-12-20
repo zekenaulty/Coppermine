@@ -1,6 +1,11 @@
 {
   "replace": false,
   "values": [
+    "mycraft:pulse_former",
+    "mycraft:logic_gate",
+    "mycraft:batch_counter",
+    "mycraft:state_cell",
+    "mycraft:signal_sequencer",
     "mycraft:integrated_kiln",
     "mycraft:freight_station",
     "mycraft:compact_water_mill",
@@ -22,6 +27,7 @@
     "mycraft:ender_drive",
     "mycraft:solar_heat_receiver",
     "mycraft:insulated_thermal_cell",
+    "mycraft:compact_reactor",
     "mycraft:milling_column",
     "mycraft:paired_roll_crusher",
     "mycraft:quarry_refinery",

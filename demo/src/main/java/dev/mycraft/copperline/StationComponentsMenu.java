@@ -151,6 +151,12 @@ public final class StationComponentsMenu extends AbstractContainerMenu implement
                 sp.displayClientMessage(Component.literal(blocked), true);
                 return false;
             }
+            var kind = RefineryComponents.kindOf(id);
+            if (kind != null && kind.circuit != null && sp.getInventory().getFreeSlot() < 0
+                    && sp.getInventory().getSlotWithRemainingSpace(table.controls.previewEject(kind)) < 0) {
+                sp.displayClientMessage(Component.literal("Make room for the circuit first."), true);
+                return false;
+            }
             var removed = RefineryComponents.eject(table, sp, id);
             if (removed.isEmpty()) return false;
             sp.getInventory().placeItemBackInInventory(removed);

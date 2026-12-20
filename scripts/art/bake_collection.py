@@ -1,4 +1,5 @@
 """Bake the private Copperline collection into the mod. No other pack namespaces are read."""
+import json
 from argparse import ArgumentParser
 from io import BytesIO
 from pathlib import Path
@@ -40,6 +41,11 @@ def main():
     args = parser.parse_args()
     changes = {}
     with ZipFile(args.collection) as archive:
+        # Registration uses the installed UVs and colors. Never feed that detail pass
+        # back into the defaults. Only original paintings may replace them.
+        paintings = None
+        if "copperline-overlay.json" in archive.namelist():
+            paintings = set(json.loads(archive.read("copperline-overlay.json"))["paintings"])
         for path in sorted(ROOT.rglob("*.png")):
             rel = path.relative_to(ROOT)
             if rel.parts[0] not in ("block", "item"):
@@ -53,7 +59,7 @@ def main():
                 if path.with_suffix(".png.mcmeta").exists():
                     if archive.read(name + ".mcmeta") != path.with_suffix(".png.mcmeta").read_bytes():
                         raise ValueError(f"Changed animation timing for {rel}")
-                sprite = bake(image.convert("RGBA"), (16, 16*h//w))
+                sprite = bake(image.convert("RGBA"), (w, h))
                 if path.with_suffix(".png.mcmeta").exists():
                     def frames(im):
                         return {im.crop((0, y, im.width, y+im.width)).tobytes()
@@ -62,11 +68,13 @@ def main():
                         raise ValueError(f"Animation lost a frame in {rel}")
                 if image.getbbox() and not sprite.getbbox():
                     raise ValueError(f"Lost all pixels in {rel}")
+                if paintings is not None and rel.with_suffix("").as_posix() not in paintings:
+                    continue
                 stream = BytesIO()
                 sprite.save(stream, format="PNG", optimize=True)
                 if stream.getvalue() != path.read_bytes():
                     changes[path] = stream.getvalue()
-    print(f"{len(changes)} changes to 16x block and item textures")
+    print(f"{len(changes)} changes to native block and item textures")
     if args.write:
         for path, data in changes.items():
             path.write_bytes(data)

@@ -88,7 +88,7 @@ public final class SolarHearthEntity extends BlockEntity implements ThermalStore
     public int percent() { return (int) Math.round(100.0 * storedJoules / capacity()); }
 
     // ---------------- emitter ----------------
-    @Override public boolean isPaused() { return level != null && level.hasNeighborSignal(worldPosition); }
+    @Override public boolean isPaused() { return level != null && SolarThermalNetwork.redstoneHold(level, worldPosition); }
     @Override public HeatLevel heatCap() { return cap; }
     public void setCap(HeatLevel c) { cap = c; setChanged(); sync(true); }
     void cycleCap() {
