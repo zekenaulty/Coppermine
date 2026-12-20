@@ -3,11 +3,8 @@ package dev.mycraft.copperline;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -45,7 +42,7 @@ public final class CompactReactorBlock extends BaseEntityBlock implements Condui
         return level.isClientSide ? null : createTickerHelper(type, CompactReactorContent.ENTITY.get(), CompactReactorEntity::tick);
     }
     @Override public boolean canConnectConduit(BlockGetter level, BlockPos pos, BlockState state, Direction side, ConduitDomain domain) {
-        return domain == ConduitDomain.HEAT;
+        return domain == ConduitDomain.HEAT || domain == ConduitDomain.REDSTONE;
     }
 
     @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
@@ -72,11 +69,8 @@ public final class CompactReactorBlock extends BaseEntityBlock implements Condui
     }
 
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof CompactReactorEntity reactor
-                && IntegrationContent.mayModify(sp, pos, InteractionHand.MAIN_HAND)) {
-            sp.openMenu(new SimpleMenuProvider((id, inv, user) -> new CompactReactorMenu(id, inv, reactor),
-                    Component.translatable("block.mycraft.compact_reactor")), pos);
-        }
+        if (player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof CompactReactorEntity reactor)
+            CompactReactorMenu.open(sp, reactor);
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 }

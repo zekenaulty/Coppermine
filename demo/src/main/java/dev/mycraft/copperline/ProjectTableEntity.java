@@ -33,7 +33,7 @@ import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 import dev.mycraft.copperline.MachineItemSides.Face;
 
 /** Native grid slots 0..8; expanded drawer positions 9..251 hold exact counted groups. */
-public class ProjectTableEntity extends BaseContainerBlockEntity implements WorldlyContainer, PackedWorkshop.Machine, GolemWorkstation {
+public class ProjectTableEntity extends BaseContainerBlockEntity implements WorldlyContainer, PackedWorkshop.Machine, GolemWorkstation, StationSignalHost {
     /** A workshop may own this same drawer/grid implementation inside its kinetic block entity. */
     /** A detached table whose drawer holds both drawers' stock, for planning only. Never placed or saved. */
     static ProjectTableEntity mergedView(ProjectTableEntity a,ProjectTableEntity b){
@@ -292,9 +292,11 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
     final StationControls controls=new StationControls(this);
     {channels.addWriter(signals);channels.addWriter(controls);}
     public StationSignals signals(){return signals;}
+    @Override public boolean offersSignal(StationSignals.Role role){return !role.refineryOnly || owningRefinery()!=null;}
+    @Override public boolean canViewChannels(Player player){return !isRemoved() && stillValid(player) && canOpen(player);}
     public StationControls controls(){return controls;}
     /** Every drawer group holds an item, so a new kind of item has nowhere to go. */
-    boolean drawerFull(){return drawer.occupiedGroups()>=drawer.size();}
+    @Override public boolean drawerFull(){return drawer.occupiedGroups()>=drawer.size();}
     /** A new station joins the conduit networks beside it. One that leaves drops out at their next refresh. */
     @Override public void onLoad(){super.onLoad();if(level instanceof ServerLevel sl)ConduitRedstone.invalidate(sl);}
     public PortMode sideMode(Face face) { return ports.getOrDefault(face,PortMode.STORAGE); }
@@ -621,7 +623,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         return beltWorkshop!=null?beltWorkshop.accessible(player)&&beltWorkshop.table()==this
             :carrier!=null&&carrier.canUseWorkshop(player)&&carrier.workshop().table()==this;
     }
-    boolean portable(){return carrier!=null||beltWorkshop!=null||dockedArtisan()!=null;}
+    @Override public boolean portable(){return carrier!=null||beltWorkshop!=null||dockedArtisan()!=null;}
     int portableKind(){return beltWorkshop!=null?2:carrier!=null?1:dockedArtisan()!=null?3:0;}
     AdvancedRefineryEntity portableRefinery(){return beltWorkshop!=null?beltWorkshop.refinery():carrier!=null?carrier.workshop().refinery():null;}
     void openPortableControls(ServerPlayer player){if(beltWorkshop!=null)beltWorkshop.openControls(player);else if(carrier!=null)carrier.openControls(player);}

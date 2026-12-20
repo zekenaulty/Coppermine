@@ -10,7 +10,8 @@ import net.minecraft.server.level.ServerLevel;
  * (#171). These come with the station, unlike control modules, which are installed (#212).
  *
  * <p><b>Pause.</b> An unbound pause reads block redstone, as stations always have: any signal into the block pauses it.
- * Bound to an endpoint, it reads that endpoint instead and ignores block redstone. A table's pause holds its face item
+ * Bound to an endpoint, tables and refineries read that endpoint instead. A reactor retains its independent
+ * block stop and requires a live link to its configured pause face. A table's pause holds its face item
  * transfers. A refinery's pause also holds the plant, its crafting grid, its kiln for golems and its installed hearth.
  *
  * <p><b>Outputs</b> drive their endpoint at 15 while their condition holds and 0 otherwise. The pause reads only
@@ -52,24 +53,23 @@ public final class StationSignals implements StationChannels.Writer {
     }
 
     public static final int UNBOUND = -1;
-    /** The refinery's own outputs, which only its plant tick sets. */
+    /** Status outputs supplied by a machine. */
     static final int PLANT = Role.RUNNING.bit() | Role.OUTPUT_HELD.bit() | Role.NEEDS_FLUIDS.bit() | Role.NO_DRIVE.bit()
             | Role.KILN_COLD.bit();
     private static final Role[] ROLES = Role.values();
 
-    private final ProjectTableEntity station;
+    private final StationSignalHost station;
     private final int[] binding = new int[ROLES.length];
     /** Lit outputs, one bit per role. */
     private int lit, plant;
     private boolean paused;
 
-    StationSignals(ProjectTableEntity station) {
+    StationSignals(StationSignalHost station) {
         this.station = station;
         Arrays.fill(binding, UNBOUND);
     }
 
-    /** Whether this station has the signal: the refinery's plant outputs need a refinery. */
-    public boolean offers(Role role) { return role != null && (!role.refineryOnly || station.owningRefinery() != null); }
+    public boolean offers(Role role) { return role != null && station.offersSignal(role); }
 
     /** The endpoint a signal is bound to, or {@link #UNBOUND}. */
     public int endpoint(Role role) { return binding[role.ordinal()]; }
@@ -93,7 +93,7 @@ public final class StationSignals implements StationChannels.Writer {
         if (current == role) return false;
         if (current != null) binding[current.ordinal()] = UNBOUND;
         if (role != null) {
-            station.controls.unbindAt(endpoint); // one source per endpoint
+            if (station.controls() != null) station.controls().unbindAt(endpoint); // one source per endpoint
             binding[role.ordinal()] = endpoint;
         }
         station.setChanged();
@@ -123,14 +123,12 @@ public final class StationSignals implements StationChannels.Writer {
         return binding[Role.PAUSE.ordinal()] == UNBOUND && !station.portable() && level.hasNeighborSignal(station.getBlockPos());
     }
     /** Reads the pause input now, from block redstone or from its endpoint's other sources. */
-    private boolean readPause(ServerLevel level) {
+    boolean readPause(ServerLevel level) {
         if (station.portable() || station.isRemoved()) return false;
-        int at = binding[Role.PAUSE.ordinal()];
-        if (at == UNBOUND) return level.hasNeighborSignal(station.getBlockPos());
-        return station.channels.observed(StationChannels.face(at), at & 15) > 0;
+        return station.pauseRequested(level, binding[Role.PAUSE.ordinal()]);
     }
 
-    /** The plant's lit outputs, set by the refinery each tick. */
+    /** Status supplied by the machine, limited to supported roles through its bindings. */
     void plant(int bits) { plant = bits & PLANT; }
 
     /** Runs before the station's channels each tick: reads the pause and settles what the outputs show. */
@@ -166,13 +164,15 @@ public final class StationSignals implements StationChannels.Writer {
         tag.put("StationSignals", t);
     }
     void load(CompoundTag tag) {
+        lit = plant = 0;
+        paused = false;
         Arrays.fill(binding, UNBOUND);
         var t = tag.getCompound("StationSignals");
         for (var key : t.getAllKeys()) {
             var role = Role.byKey(key);
             int at = endpoint(t.getString(key));
             // A later binding to the same endpoint would leave two signals on it: keep the first.
-            if (role != null && at != UNBOUND && at(at) == null) binding[role.ordinal()] = at;
+            if (offers(role) && at != UNBOUND && at(at) == null) binding[role.ordinal()] = at;
         }
     }
     /** An endpoint as saved: face key, a dot, channel. */

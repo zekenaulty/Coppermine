@@ -1,8 +1,8 @@
 package dev.mycraft.copperline;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -13,9 +13,17 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 public final class CompactReactorMenu extends AbstractContainerMenu {
+    public static final int CHANNELS = StationNavigationState.Destination.CHANNELS.action();
     private final CompactReactorEntity reactor;
     private final ContainerData data;
     private static final int FIELDS = 7;
+
+    static boolean open(ServerPlayer player, CompactReactorEntity reactor) {
+        if (!reactor.canViewChannels(player) || !player.containerMenu.getCarried().isEmpty()
+                || !player.inventoryMenu.getCarried().isEmpty()) return false;
+        return player.openMenu(new StationMenuProvider((id, inv, user) -> new CompactReactorMenu(id, inv, reactor),
+                Component.translatable("block.mycraft.compact_reactor")), reactor.getBlockPos()).isPresent();
+    }
 
     public CompactReactorMenu(int id, Inventory inventory, RegistryFriendlyByteBuf buffer) {
         this(id, inventory, (CompactReactorEntity)null);
@@ -65,14 +73,14 @@ public final class CompactReactorMenu extends AbstractContainerMenu {
 
     @Override public boolean stillValid(Player player) {
         if (reactor == null) return player.level().isClientSide;
-        return player instanceof ServerPlayer server && !reactor.isRemoved() && player.level() == reactor.getLevel()
-                && player.level().getBlockEntity(reactor.getBlockPos()) == reactor
-                && player.canInteractWithBlock(reactor.getBlockPos(), 4)
-                && IntegrationContent.mayModify(server, reactor.getBlockPos(), InteractionHand.MAIN_HAND);
+        return reactor.canViewChannels(player);
     }
     @Override public boolean clickMenuButton(Player player, int button) {
         if (reactor == null || player.containerMenu != this || !stillValid(player)
-                || !getCarried().isEmpty() || (button != 0 && button != 1)) return false;
+                || !getCarried().isEmpty()) return false;
+        if (button == CHANNELS && player instanceof ServerPlayer server)
+            return StationChannelsMenu.open(server, reactor);
+        if (button != 0 && button != 1) return false;
         reactor.setEnabled(button == 1);
         return true;
     }

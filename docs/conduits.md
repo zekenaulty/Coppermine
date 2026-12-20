@@ -169,7 +169,7 @@ A press drives the button's channel for 20 ticks, as long as a stone button, the
 
 ## Station channels
 
-A placed **Project Table** or **Advanced Refinery** connects to channels directly. Each of its six faces has its own 16 channels, so a station has 96 channel endpoints, one for each face and channel.
+A placed **Project Table**, **Advanced Refinery** or **Compact Reactor** connects to channels directly. Each of its six faces has its own 16 channels, so a station has 96 channel endpoints, one for each face and channel.
 
 - **Linking.** A face links to the network of the conduit beside it, as long as that conduit's side toward the station is open. No port setting is needed. A **To block** setting on that side still sends ordinary redstone into the station, which pauses it while its pause is unbound (see [built-in signals](#built-in-signals)).
 - **No bridging.** Faces on different networks stay separate. Orange on the left face and orange on the right face are different channels unless both faces reach the same network. The station never connects two networks itself; only installed logic may route a signal between faces.
@@ -178,7 +178,9 @@ A placed **Project Table** or **Advanced Refinery** connects to channels directl
 - **What drives a station's channels.** Its [built-in signals](#built-in-signals) and [installed controls](#installed-controls) drive them, and only on endpoints they are bound to. A fresh station drives nothing.
 - **Placed stations only.** A packed table, a Work Belt workshop or a companion station neither drives nor reads channels. It keeps its labels.
 
-Open the **Channels** view from the station's rail, under **More…**. It has two modes; the button at the top right switches between them (#213).
+For reactors, open **Channels** next to Mastery. See [reactor wiring](compact-reactor.md#wiring-a-remote-stop) for its four signals and independent block stop.
+
+On tables and refineries, open the **Channels** view from the station's rail, under **More…**. It has two modes; the button at the top right switches between them (#213).
 
 **Panel** operates the station. It lists the [installed controls](#installed-controls) by kind, 14 to a page, each under its output channel's label (for example *Start press*) or as **Lever 1**, **Timer 2** and so on. A lamp lights while a control drives and turns gold while a timer is held. Levers, buttons and latches have a button: **Turn on**, **Turn off**, **Press** or **Flip**. Timers, extenders and repeaters show their timing and run by themselves. Hover a row for where it drives. A control that is not on a channel is greyed. Panel opens first once a station has controls.
 
@@ -198,6 +200,8 @@ A station reads each linked face's network once a tick and never loads chunks. A
 
 Each station comes with a pause input and some status outputs. Put each on any face and channel from the Channels view. An endpoint carries one signal, and each signal has one endpoint. Choosing a signal that is already elsewhere moves it. Bindings are saved with the station, kept when it is packed or carried on a belt, and cleared by a machine reset.
 
+The table below covers the Project Table and Advanced Refinery.
+
 | Signal | Station | Meaning |
 | --- | --- | --- |
 | **Pause** (input) | Both | Holds the station while its channel is on from another source. A table holds its [face transfers](station-item-sides.md). A refinery also holds its plant, crafting grid, kiln and installed hearth. |
@@ -211,7 +215,7 @@ Each station comes with a pause input and some status outputs. Put each on any f
 
 Outputs drive their channel at 15 or 0, and update once a tick.
 
-**The pause moves when you bind it.** Unbound, the pause reads block redstone as stations always have: any signal into the block pauses it, including a conduit side set to **To block**. Bound to a channel, it reads only that channel, and block redstone beside the station no longer pauses it. Clear the binding to go back to block redstone.
+**On tables and refineries the pause moves when you bind it.** Unbound, the pause reads block redstone as stations always have: any signal into the block pauses it, including a conduit side set to **To block**. Bound to a channel, it reads only that channel, and block redstone beside the station no longer pauses it. Clear the binding to go back to block redstone.
 
 **No self-pause.** The pause reads only *other* sources on its channel, so a station's own outputs never pause it, even when an output and the pause share one network. A loop through other machines, or back into the station as block redstone while the pause is unbound, is up to the builder. These signals come with the station. Installed controls such as levers and buttons are separate; see [installed controls](#installed-controls).
 

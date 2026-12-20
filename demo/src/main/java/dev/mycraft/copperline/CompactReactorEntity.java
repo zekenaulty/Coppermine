@@ -1,11 +1,16 @@
 package dev.mycraft.copperline;
 
+import dev.mycraft.copperline.StationSignals.Role;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
@@ -17,12 +22,12 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /** The thermal graph alone commits heat. Never consume a cartridge just because the block ticked. */
-public final class CompactReactorEntity extends BlockEntity {
+public final class CompactReactorEntity extends BlockEntity implements StationSignalHost {
     static final int FUEL = 0, CORE = 1, SPENT = 2, BONUS = 3;
     static final int MAX_XP = 16;
     private static final int BASE_JOULES = 12_000_000;
     private static final int STEPS_PER_SECOND = 20 / SolarThermalNetwork.STEP_TICKS;
-    public enum Status { DISABLED, PAUSED, EMPTY, BLOCKED, READY, HEATING }
+    public enum Status { DISABLED, PAUSED, EMPTY, BLOCKED, READY, HEATING, UNLINKED }
 
     private boolean enabled, restoring;
     private int remaining, xp, cycle, lastWatts;
@@ -61,10 +66,55 @@ public final class CompactReactorEntity extends BlockEntity {
         }
     };
 
-    CompactReactorEntity(BlockPos pos, BlockState state) { super(CompactReactorContent.ENTITY.get(), pos, state); }
+    private final StationChannels channels = new StationChannels(this);
+    private final StationSignals signals = new StationSignals(this);
+
+    CompactReactorEntity(BlockPos pos, BlockState state) {
+        super(CompactReactorContent.ENTITY.get(), pos, state);
+        channels.addWriter(signals);
+    }
+
+    @Override public StationChannels channels() { return channels; }
+    @Override public StationSignals signals() { return signals; }
+    @Override public Direction front() { return getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING); }
+    @Override public boolean offersSignal(Role role) {
+        return role == Role.PAUSE || role == Role.PAUSED || role == Role.RUNNING || role == Role.OUTPUT_HELD;
+    }
+    @Override public boolean canViewChannels(Player player) {
+        return player instanceof ServerPlayer server && player.isAlive() && !player.isSpectator()
+                && !isRemoved() && player.level() == level && level.hasChunkAt(worldPosition)
+                && player.canInteractWithBlock(worldPosition, 4) && level.getBlockEntity(worldPosition) == this
+                && IntegrationContent.mayModify(server, worldPosition, InteractionHand.MAIN_HAND);
+    }
+
+    @Override public void onLoad() {
+        super.onLoad();
+        if (level instanceof ServerLevel server) ConduitRedstone.invalidate(server);
+    }
+
+    /** A channel may add a stop, never override the local safety interlock or arm a packed reactor. */
+    @Override public boolean pauseRequested(ServerLevel server, int endpoint) {
+        if (SolarThermalNetwork.redstoneHold(server, worldPosition)) return true;
+        if (endpoint == StationSignals.UNBOUND) return false;
+        return missingStopLink(endpoint) || StationSignalHost.super.pauseRequested(server, endpoint);
+    }
+
+    private boolean missingStopLink(int endpoint) {
+        if (endpoint == StationSignals.UNBOUND) return false;
+        var face = StationChannels.face(endpoint);
+        return !channels.linked(face) || !channels.connectedNow(face);
+    }
 
     static void tick(Level level, BlockPos pos, BlockState state, CompactReactorEntity reactor) {
-        if (level instanceof ServerLevel server) SolarThermalNetwork.tickEndpoint(server, pos);
+        if (!(level instanceof ServerLevel server)) return;
+        SolarThermalNetwork.tickEndpoint(server, pos);
+        reactor.signals.plant(switch (reactor.status()) {
+            case HEATING -> Role.RUNNING.bit();
+            case BLOCKED -> Role.OUTPUT_HELD.bit();
+            default -> 0;
+        });
+        reactor.signals.tick(server);
+        reactor.channels.tick(server);
     }
 
     boolean enabled() { return enabled; }
@@ -91,17 +141,23 @@ public final class CompactReactorEntity extends BlockEntity {
                 && rack.getStackInSlot(SPENT).getCount() < rack.getSlotLimit(SPENT)
                 && (!returnFleck() || rack.getStackInSlot(BONUS).getCount() < rack.getSlotLimit(BONUS));
     }
-    private boolean paused() { return level == null || isRemoved() || SolarThermalNetwork.redstoneHold(level, worldPosition); }
+    private boolean paused() {
+        return !(level instanceof ServerLevel server) || isRemoved() || signals.readPause(server);
+    }
 
     Status status() {
         if (!enabled) return Status.DISABLED;
-        if (paused()) return Status.PAUSED;
+        if (paused()) return missingStopLink(signals.endpoint(Role.PAUSE)) ? Status.UNLINKED : Status.PAUSED;
         if (remaining == 0 && !canOpen()) return rack.getStackInSlot(FUEL).isEmpty() ? Status.EMPTY : Status.BLOCKED;
         return lastWatts > 0 ? Status.HEATING : Status.READY;
     }
 
     int offerWatts() {
-        if (!enabled || paused()) return 0;
+        if (!enabled || !(level instanceof ServerLevel server) || isRemoved()) return 0;
+        // Another thermal endpoint may quote this reactor before its own ticker, even on the first tick after load.
+        int endpoint = signals.endpoint(Role.PAUSE);
+        if (endpoint != StationSignals.UNBOUND) channels.sample(server, StationChannels.face(endpoint));
+        if (paused()) return 0;
         return canOpen() ? ratedWatts() : Math.min(ratedWatts(), remaining * STEPS_PER_SECOND);
     }
 
@@ -142,6 +198,8 @@ public final class CompactReactorEntity extends BlockEntity {
 
     private CompoundTag payload(HolderLookup.Provider registries) {
         var tag = new CompoundTag();
+        channels.save(tag);
+        signals.save(tag);
         if (xp > 0) tag.putInt("Completed", xp);
         if (cycle > 0) tag.putInt("Cycle", cycle);
         if (remaining > 0) tag.putInt("Credit", remaining);
@@ -153,6 +211,8 @@ public final class CompactReactorEntity extends BlockEntity {
     }
 
     private void restore(CompoundTag tag, HolderLookup.Provider registries) {
+        channels.load(tag);
+        signals.load(tag);
         xp = Mth.clamp(tag.getInt("Completed"), 0, MAX_XP);
         cycle = Mth.clamp(tag.getInt("Cycle"), 0, 3);
         remaining = Mth.clamp(tag.getInt("Credit"), 0, fuelJoules());
