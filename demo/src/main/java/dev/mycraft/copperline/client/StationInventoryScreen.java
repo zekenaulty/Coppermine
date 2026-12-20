@@ -13,6 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -23,6 +24,7 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 /** Shared player controls and panel gestures. Settings-only views reuse rail protection without a personal panel. */
 public abstract class StationInventoryScreen<T extends AbstractContainerMenu> extends StationScreen<T> {
     private StationPlayerInventoryUi personalUi;
+    private final StationClickTrace trace;
     private int stationMouseButton = -1;
     /** Page scrollbars beside this screen's inventory grids (#242), rebuilt with the widgets. */
     private final List<PageScrollbar> scrollbars = new ArrayList<>();
@@ -31,7 +33,22 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
     /** How long item tooltips stay hidden after the grid scrolls under the pointer. */
     private static final long QUIET_MS = 600;
 
-    protected StationInventoryScreen(T menu, Inventory inventory, Component title) { super(menu, inventory, title); }
+    protected StationInventoryScreen(T menu, Inventory inventory, Component title) {
+        super(menu, inventory, title);
+        trace = menu instanceof StationPlayerMenu && Boolean.getBoolean("copperline.traceInventory")
+            ? new StationClickTrace(menu) : null;
+    }
+
+    @Override protected void slotClicked(Slot slot, int index, int button, ClickType type) {
+        if (trace != null) trace.begin(type + " button=" + button, index);
+        super.slotClicked(slot, index, button, type);
+    }
+
+    protected final void stationButton(int action) {
+        if (minecraft == null || minecraft.gameMode == null) return;
+        if (trace != null) trace.begin("action=" + action, -1);
+        minecraft.gameMode.handleInventoryButtonClick(menu.containerId, action);
+    }
 
     protected final StationPlayerInventory personalInventory() {
         return menu instanceof StationPlayerMenu station ? station.playerInventory() : null;
@@ -54,10 +71,7 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
         var personal = personalInventory();
         personalUi = personal == null ? null : new StationPlayerInventoryUi(menu, personal, leftPos, topPos,
             Math.clamp(width - leftPos - imageWidth - 4, StationPlayerInventoryUi.MIN_WIDTH, StationPlayerInventoryUi.WIDTH),
-            this::addRenderableWidget, action -> {
-                if (minecraft != null && minecraft.gameMode != null)
-                    minecraft.gameMode.handleInventoryButtonClick(menu.containerId, action);
-            }, () -> {
+            this::addRenderableWidget, this::stationButton, () -> {
                 if (menu.getCarried().isEmpty() && invtweaks.config.InvTweaksConfig.isSortEnabled(true))
                     dev.mycraft.copperline.mixin.client.RefoxedSortAccess.copperline$sort(true, getClass().getName());
             });
@@ -196,6 +210,7 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
         if (personalUi != null) personalUi.renderTooltip(graphics, font, hoveredSlot, x, y);
     }
     @Override public void removed() {
+        if (trace != null) trace.report("screen closed");
         BeltInventoryKey.stationClosed(menu.containerId);
         super.removed();
     }
@@ -206,6 +221,7 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
         this.mouseX = mouseX; this.mouseY = mouseY;
         if (personalUi != null) personalUi.sync();
         super.render(graphics, mouseX, mouseY, partialTick);
+        if (trace != null) trace.frame();
     }
 
     @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT)

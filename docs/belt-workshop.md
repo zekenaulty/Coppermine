@@ -186,3 +186,11 @@ Maintenance settings retain the existing protected XP floor, finite allowance an
 In the Work Belt’s integrated Project Table or refinery workbench, Shift-click moves items between the hotbar and main inventory. A full destination leaves the remainder in place. Ctrl+Shift-click sends player items to supplies. From supplies either gesture extracts to the player inventory. Placed stations keep their usual shortcuts.
 
 In both kinds of station, **Alt-click** an ingredient to put it into the crafting grid, and **Ctrl+Shift-click** a grid square to send it to the other inventory than Shift would (#243). The full table is in [PLAY.md](../demo/PLAY.md).
+
+### Diagnosing slow inventory clicks
+
+To capture a short trace for [#250](https://github.com/zekenaulty/Coppermine/issues/250), add `-Dcopperline.traceInventory=true` to the client's JVM arguments for one launch. Compare a quiet table with one being stocked by a hopper. Try a drawer pickup, a result click, a Belt cell, a page change and an Alt-click. Repeat with Find active. Let one change appear before the next click, then try rapid clicks.
+
+Search `logs/latest.log` for `INVENTORY INPUT`. Each line identifies the menu, integrated or remote server, click or button, slot, state numbers and time until a rendered change. A predicted change can appear before the server reply. An unrelated inventory update can also arrive first. Overlapping inputs and screen changes end a sample. A timeout means the watched values stayed unchanged for two seconds. Share the lines around the pause with the action you tried.
+
+The same JVM flag on the server logs `INVENTORY FULL` with the duration of each full inventory resync. A late click can trigger one. Match the menu and state numbers in a controlled session. Remove the flag after collecting the trace. It is off by default and sends no additional network messages.

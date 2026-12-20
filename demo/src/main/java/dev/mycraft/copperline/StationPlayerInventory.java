@@ -57,7 +57,7 @@ public final class StationPlayerInventory {
     private static final int HOST_PRESENT=COUNTS;
     /** The worn belt's group counts (#250). On the server, sent holds what this viewer was last told. */
     private final int[] counts=new int[GROUPS],sent=new int[GROUPS];
-    private boolean countsChanged;
+    private int changedThrough;
     /** Where count updates go; tests read them here, the player's connection otherwise. */
     java.util.function.Consumer<DrawerCountsPayload> countSink;
     private final ContainerData state=new SimpleContainerData(HOST_PRESENT+1);
@@ -136,17 +136,23 @@ public final class StationPlayerInventory {
     public boolean isBeltSlot(Slot slot){return slot instanceof BeltSlot belt&&belt.panel()==this;}
     public int beltCount(Slot slot){return isBeltSlot(slot)?count(((BeltSlot)slot).ordinal):0;}
     private int count(int ordinal){return counts[ordinal];}
-    private void count(int ordinal,int count){if(counts[ordinal]!=count){counts[ordinal]=count;countsChanged=true;}}
+    private void count(int ordinal,int count){
+        if(counts[ordinal]==count)return;
+        counts[ordinal]=count;
+        changedThrough=Math.max(changedThrough,ordinal+1);
+    }
     /**
      * Tells this viewer which belt groups' counts changed, in one payload; with all, every group that holds anything.
      * Its menu calls this after each broadcast and when it resends its state. The client never predicts these counts.
      */
     public void sendCounts(boolean all){
-        if(!(owner instanceof ServerPlayer sp)||!all&&!countsChanged)return;
-        countsChanged=false;
+        if(!(owner instanceof ServerPlayer sp)||!all&&changedThrough==0)return;
+        // A recently removed page can still owe the viewer a zero for an old group.
+        int limit=all?Math.max(beltSlots(),changedThrough):changedThrough;
+        changedThrough=0;
         var ordinals=new it.unimi.dsi.fastutil.ints.IntArrayList();
         var values=new it.unimi.dsi.fastutil.ints.IntArrayList();
-        for(int i=0;i<GROUPS;i++)
+        for(int i=0;i<limit;i++)
             if(counts[i]!=sent[i]||all&&counts[i]!=0){sent[i]=counts[i];ordinals.add(i);values.add(counts[i]);}
         if(ordinals.isEmpty())return;
         var update=new DrawerCountsPayload(menu.containerId,true,ordinals.toIntArray(),values.toIntArray());
@@ -269,7 +275,9 @@ public final class StationPlayerInventory {
         if(swapped){state.set(MODE,0);state.set(SELECTED,0);observedBelt=belt;}
         var component=belt.get(DataComponents.CUSTOM_DATA);
         boolean changed=swapped||component!=observedData;
-        int pages=changed?BeltContent.pages(BeltContent.read(belt)):beltPages();
+        int previousSlots=beltSlots();
+        var drawer=changed?transferStock(belt):null;
+        int pages=changed?(drawer==null?0:drawer.size()/PAGE):beltPages();
         state.set(PRESENT,belt.isEmpty()?0:1);state.set(PAGES,pages);
         state.set(SELECTED,Math.clamp(beltPage(),0,Math.max(0,pages-1)));
         // An Artisan buffer is a separate drawer, even when the worn belt hosts its menu.
@@ -287,8 +295,8 @@ public final class StationPlayerInventory {
         state.set(LOCKED_GEAR,locks);state.set(LOCKED_PLAYER,playerLock);
         if(!changed)return;
         observedData=component;
-        var drawer=transferStock(belt);
-        for(int i=0;i<GROUPS;i++){
+        int limit=Math.max(previousSlots,beltSlots());
+        for(int i=0;i<limit;i++){
             int count=drawer==null?0:drawer.count(i);var shown=count==0?ItemStack.EMPTY:drawer.preview(i).copyWithCount(1);
             if(!ItemStack.matches(shown,visible.getItem(i)))visible.setItem(i,shown);
             count(i,count);
@@ -298,6 +306,8 @@ public final class StationPlayerInventory {
     // A broadcast reads thousands of slots. Use the mirror refreshed once at its start.
     // Direct JEI operations still revalidate the live belt before each transfer.
     void syncSlots(Runnable broadcast){
+        if(syncing){broadcast.run();return;} // Full state sends its initial contents in a nested pass.
+        refresh();
         syncing=true;
         try{broadcast.run();}finally{syncing=false;}
     }

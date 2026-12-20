@@ -329,8 +329,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     }
 
     private void sendAction(int id) {
-        if (minecraft != null && minecraft.gameMode != null)
-            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id);
+        stationButton(id);
     }
 
     static boolean isDrawer(Slot slot) {
