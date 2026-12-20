@@ -6,6 +6,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -29,6 +30,45 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class StationFluidsGameTests {
     private static Fluid fluid(String id) {
         return BuiltInRegistries.FLUID.get(ResourceLocation.parse(id));
+    }
+
+    private static java.util.List<CoordinatorMenu.View> views(BeltCursorTransitionGameTests.Viewer player) {
+        return player.sent.stream()
+            .filter(packet -> packet instanceof ClientboundCustomPayloadPacket custom
+                && custom.payload() instanceof CoordinatorMenu.View)
+            .map(packet -> (CoordinatorMenu.View) ((ClientboundCustomPayloadPacket) packet).payload()).toList();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 60)
+    public static void stationFluidOpeningSendsTheExistingPoolOnceBeforeAnyChanges(GameTestHelper h) {
+        var bench = new ProjectTableGameTests.Bench(h);
+        var player = new BeltCursorTransitionGameTests.Viewer(h);
+        player.setPos(bench.at.getX() + .5, bench.at.getY(), bench.at.getZ() + 1.5);
+        var pool = bench.table.fluids;
+        bench.table.installModule(new ItemStack(ToolmakingContent.MODULE.get()));
+        h.assertTrue(pool.installTanks(AllBlocks.FLUID_TANK.asStack(), 1) == 1
+            && pool.fill(new FluidStack(Fluids.WATER, 1000), FluidAction.EXECUTE) == 1000,
+            "could not prepare the filled tank");
+
+        var menu = new StationFluidsMenu(37, player.getInventory(), bench.table);
+        h.assertTrue(views(player).isEmpty(), "sent a view before the player opened the menu");
+        player.containerMenu = menu;
+        menu.broadcastChanges();
+        menu.broadcastChanges();
+        var opening = views(player);
+        h.assertTrue(opening.size() == 1 && opening.getFirst().menu() == menu.containerId
+            && opening.getFirst().data().getInt("PoolUsed") == 1000
+            && opening.getFirst().data().getInt("TypesUsed") == 1,
+            "expected one filled view on open and no duplicate on the idle tick");
+
+        pool.drain(1000, FluidAction.EXECUTE);
+        menu.broadcastChanges();
+        menu.broadcastChanges();
+        var updated = views(player);
+        h.assertTrue(updated.size() == 2 && updated.getLast().data().getInt("PoolUsed") == 0
+            && updated.getLast().data().getInt("FluidTanks") == 1,
+            "the changed tank view should be delivered once");
+        h.succeed();
     }
 
     @GameTest(template = "test_room", timeoutTicks = 60)
