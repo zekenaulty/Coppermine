@@ -114,7 +114,7 @@ public final class WorkerOrderGameTests {
         var larger=ResourceCompression.compress(target);
         kit.stow(raw.copyWithCount(18),false);
         kit.stow(larger.copyWithCount(2),false);
-        var pack=Copperline.id("compression/pack/compressed_dirt_1");
+        var pack=Copperline.id("compression/pack/compressed_dirt_1_manual_only");
         var unpack=Copperline.id("compression/unpack/compressed_dirt_2");
         var order=kit.production;
         order.configure(ProductionSettings.NEW_ORDER);
