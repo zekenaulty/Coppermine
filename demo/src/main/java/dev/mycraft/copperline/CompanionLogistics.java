@@ -62,16 +62,22 @@ final class CompanionLogistics {
             return false;
         }
 
-        long available(ItemStack item, CompanionWorkshop kit) {
+        long available(ItemStack item, CompanionWorkshop kit, boolean compressing) {
             var other = source == drawer ? travel : drawer;
             long n = (long) source.automationCount(slot) + (other == null ? 0 : other.availableSupply(item));
             if (kit.production.protectedForWork(item)) {
                 var order = kit.production.settings();
-                if (order.policy() != ProductionPolicy.KEEP_STOCK || !kit.production.target().is(item.getItem())) return 0;
-                // Count both staged inventories so a split transfer cannot spend the stock floor twice.
-                long have = travel.physicalSupplyType(item.getItem())
-                        + (drawer == null ? 0 : drawer.physicalSupplyType(item.getItem()));
-                n = Math.min(n, have - order.quantity());
+                if (compressing) return 0;
+                if (order.policy() == ProductionPolicy.KEEP_STOCK && kit.production.target().is(item.getItem())) {
+                    // Count staged inventories so a split transfer cannot spend the stock floor twice.
+                    long have = travel.physicalSupplyType(item.getItem())
+                            + (drawer == null ? 0 : drawer.physicalSupplyType(item.getItem()));
+                    n = Math.min(n, have - order.quantity());
+                } else {
+                    // Leave working ingredients but allow surplus to leave. Otherwise a load of logs
+                    // can strand a paid plank batch with nowhere to go.
+                    n -= item.getMaxStackSize();
+                }
             }
             // Keep one full repair of each material the tool can use automatically. Oversized blocks
             // are never spent automatically, so let them compress with the other metal blocks.
@@ -80,20 +86,44 @@ final class CompanionLogistics {
                 int points = OmniTool.repairPoints(kit.tool(), repair);
                 if (points < kit.tool().getMaxDamage()) n -= Math.ceilDiv(kit.tool().getMaxDamage(), points);
             }
-            if (kit.hasProfession(CompanionWorkshop.GARDENER) && (item.is(Items.BONE_MEAL) || item.is(Items.WATER_BUCKET)))
-                n -= item.getMaxStackSize();
-            return Math.max(0, n);
+            return Math.max(0, n - gardenSupplies(kit, item));
         }
+    }
+
+    /** A loaded pot needs a seed and soil only until planted. Its produce can then leave freely. */
+    private static int gardenSupplies(CompanionWorkshop kit, ItemStack item) {
+        if (!kit.hasProfession(CompanionWorkshop.GARDENER) || !item.getComponentsPatch().isEmpty()) return 0;
+        if (item.is(Items.BONE_MEAL) || item.is(Items.WATER_BUCKET)) return item.getMaxStackSize();
+        var soil = GardenPotEntity.soilOf(item);
+        boolean seed = GardenPotEntity.cropPlant(item) || GardenPotEntity.treePlant(item);
+        if (kit.golem().work() == null) return kit.gardening && (seed || soil != null || item.is(Items.GRAVEL)) ? 1 : 0;
+        if (!seed && soil == null) return 0;
+        int needed = 0;
+        var level = kit.golem().level();
+        for (var job : kit.golem().links()) {
+            if (job.site != CompanionWork.POT || !job.dimension.equals(level.dimension()) || !level.isLoaded(job.pos)
+                    || !(level.getBlockEntity(job.pos) instanceof GardenPotEntity pot)) continue;
+            var plant = pot.intendedPlant();
+            if (plant.isEmpty()) continue;
+            if (!pot.planted() && plant.is(item.getItem())) needed++;
+            var soils = GardenPotEntity.needs(plant).soils();
+            if (soil != null && soils.contains(soil) && !soils.contains(GardenPotEntity.soilOf(pot.soil()))) needed++;
+        }
+        return needed;
     }
 
     /** Up to one output stack per turn. Pay for every group of nine before publishing either inventory. */
     static boolean compress(CompanionWorkshop kit) {
         var scan = new Scan(kit.cargoStock(), kit.table(), kit.logistics.compressionCursor);
+        var order = kit.production;
+        // Never repack a product a running order could immediately unpack again.
+        var target = order.settings().policy() == ProductionPolicy.CRAFT_COUNT && order.remaining() == 0
+                ? ItemStack.EMPTY : order.target();
         while (scan.next()) {
             var item = scan.source.drawerPreview(scan.slot);
             var next = ResourceCompression.compress(item);
-            if (next.isEmpty()) continue;
-            int groups = (int) Math.min(next.getMaxStackSize(), scan.available(item, kit) / 9);
+            if (next.isEmpty() || target.is(item.getItem())) continue;
+            int groups = (int) Math.min(next.getMaxStackSize(), scan.available(item, kit, true) / 9);
             if (groups == 0) continue;
             kit.logistics.compressionCursor = scan.offset;
             return kit.transact(stores -> {
@@ -133,7 +163,7 @@ final class CompanionLogistics {
             while (batches < UNLOAD_STACKS && scan.next()) {
                 var item = scan.source.drawerPreview(scan.slot);
                 if (!StorageTransfer.transferable(item)) continue;
-                long available = Math.min(scan.source.automationCount(scan.slot), scan.available(item, kit));
+                long available = Math.min(scan.source.automationCount(scan.slot), scan.available(item, kit, false));
                 while (available > 0 && batches < UNLOAD_STACKS) {
                     int offered = (int) Math.min(available, item.getMaxStackSize());
                     int accepted = offered - staged.depositDrawer(-1, item.copyWithCount(offered), false).getCount();

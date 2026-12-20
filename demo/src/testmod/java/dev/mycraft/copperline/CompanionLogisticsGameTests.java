@@ -5,6 +5,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.LockCode;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -147,6 +148,46 @@ public final class CompanionLogisticsGameTests {
         h.assertTrue(CompanionLogistics.unload(kit, plant.table()) && !CompanionLogistics.unload(kit, plant.table())
                         && kit.production.physical() == 12 && plant.table().physicalSupply(dirt) == 8,
                 "the refinery should receive the surplus once while 12 dirt stay onboard");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void aCompanionReservesUnplantedPotSuppliesThenLetsTheHarvestLeave(GameTestHelper h) {
+        var kit = kit(h);
+        kit.fit(new ItemStack(GardenContent.GARDENER_ITEM.get()), false);
+        var dest = new ProjectTableGameTests.Bench(h).table;
+        var at = h.absolutePos(new BlockPos(1, 2, 1));
+        h.getLevel().setBlockAndUpdate(at, GardenContent.CROP_POT.get().defaultBlockState());
+        var pot = (GardenPotEntity) h.getLevel().getBlockEntity(at);
+        pot.setLock(new ItemStack(Items.WHEAT_SEEDS));
+        kit.golem().assign(new CompanionWork(CompanionWork.POT, h.getLevel().dimension(), at));
+        kit.cargo.setStackInSlot(0, new ItemStack(Items.DIRT, 9));
+        kit.cargo.setStackInSlot(1, new ItemStack(Items.WHEAT_SEEDS, 4));
+        h.assertTrue(!CompanionLogistics.compress(kit) && CompanionLogistics.unload(kit, dest)
+                        && dest.physicalSupplyType(Items.DIRT) == 8 && dest.physicalSupplyType(Items.WHEAT_SEEDS) == 3,
+                "the linked pot lost its last loose soil or seed");
+        h.assertTrue(pot.setSoil(kit.cargo.extractItem(0, 1, false)) && pot.plant(kit.cargo.extractItem(1, 1, false)),
+                "the reserved dirt and wheat seed were not available to plant");
+        kit.cargo.setStackInSlot(0, new ItemStack(Items.WHEAT_SEEDS, 4));
+        h.assertTrue(CompanionLogistics.unload(kit, dest) && dest.physicalSupplyType(Items.WHEAT_SEEDS) == 7,
+                "a planted pot kept reserving its own harvest");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void anOrderKeepsWorkingInputsButDoesNotBlockAFullLoadOfLogs(GameTestHelper h) {
+        var kit = kit(h);
+        var bench = new ProjectTableGameTests.Bench(h);
+        kit.production.select(bench.p, new ItemStack(Items.OAK_PLANKS), ResourceLocation.withDefaultNamespace("oak_planks"));
+        kit.cargo.setStackInSlot(0, new ItemStack(Items.OAK_LOG, 64));
+        kit.cargo.setStackInSlot(1, new ItemStack(Items.OAK_LOG, 64));
+        h.assertTrue(CompanionLogistics.unload(kit, bench.table) && !CompanionLogistics.unload(kit, bench.table)
+                        && kit.cargoStock().physicalSupplyType(Items.OAK_LOG) == 64
+                        && bench.table.physicalSupplyType(Items.OAK_LOG) == 64,
+                "an active recipe should keep one stack of logs and release the surplus");
+        kit.production.select(bench.p, new ItemStack(Items.DIRT), null);
+        kit.cargo.setStackInSlot(1, new ItemStack(Items.DIRT, 9));
+        h.assertTrue(!CompanionLogistics.compress(kit), "a continuous dirt order was allowed to repack its own output");
         h.succeed();
     }
 }
