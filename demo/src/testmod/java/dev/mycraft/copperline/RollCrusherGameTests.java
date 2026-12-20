@@ -15,6 +15,7 @@ import net.minecraft.server.level.*;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.*;
@@ -130,23 +131,48 @@ public class RollCrusherGameTests{
                 &&l.getBlockState(r.left()).isAir()&&l.getBlockState(r.right()).isAir(),"one mined head must return exactly one kit; found "+entities);
         var kit=entities.getFirst().getItem();entities.getFirst().discard();return kit;
     }
-    @GameTest(template="test_room",timeoutTicks=850)public static void crossChunkPackingRetainsOneBatchAndFrozenChanceProducts(GameTestHelper h){
-        var l=h.getLevel();var home=h.absolutePos(new BlockPos(4,4,4));
-        // Work at this structure's own height, across the seam and away from the other fixtures.
-        var at=new BlockPos((home.getX()>>4)<<4,home.getY()+12,home.getZ());int z=at.getZ()>>4;
-        var forced=l.getForcedChunks();int ax=at.getX()>>4,bx=ax-1;
-        boolean first=forced.contains(net.minecraft.world.level.ChunkPos.asLong(ax,z)),second=forced.contains(net.minecraft.world.level.ChunkPos.asLong(bx,z));
-        if(!first)l.setChunkForced(ax,z,true);if(!second)l.setChunkForced(bx,z,true);l.getChunk(ax,z);l.getChunk(bx,z);
+    @GameTest(template="works_lot",timeoutTicks=850)public static void crossChunkPackingRetainsOneBatchAndFrozenChanceProducts(GameTestHelper h){
+        var l=h.getLevel();
+        // Round to the nearest X seam. In the 24-wide lot, both heads and motors (x-2..x+1)
+        // stay inside this test's plot for every alignment, including negative coordinates.
+        var center=h.absolutePos(new BlockPos(12,4,14));
+        var at=new BlockPos((center.getX()+8)&~15,center.getY(),center.getZ());
+        var leftChunk=new ChunkPos(at);
+        var rightChunk=new ChunkPos(at.west());
+        h.assertTrue(leftChunk.x==rightChunk.x+1,"crusher must straddle a chunk boundary at "+at);
+        TestChunkHolds.hold(l,leftChunk.x,leftChunk.z);
+        TestChunkHolds.hold(l,rightChunk.x,rightChunk.z);
+        h.testInfo.addListener(new GameTestListener(){
+            private boolean released;
+            private void release(){
+                if(released)return;
+                released=true;
+                TestChunkHolds.release(l,leftChunk.x,leftChunk.z);
+                TestChunkHolds.release(l,rightChunk.x,rightChunk.z);
+            }
+            @Override public void testStructureLoaded(GameTestInfo info){}
+            @Override public void testPassed(GameTestInfo info,GameTestRunner runner){release();}
+            @Override public void testFailed(GameTestInfo info,GameTestRunner runner){release();}
+            @Override public void testAddedForRerun(GameTestInfo previous,GameTestInfo next,GameTestRunner runner){release();}
+        });
         var r=legacy(h,at,Direction.NORTH);r.inward(64);var oldIn=r.in();var oldOut=r.out();var stock=new ItemStack(Items.GRAVEL,32);
         var frozen=new net.minecraft.nbt.CompoundTag[1];
-        h.startSequence().thenWaitUntil(()->h.assertTrue(r.in().insertItem(0,stock,false).isEmpty(),"waiting for active crossed seam"))
+        h.startSequence().thenWaitUntil(()->{
+             TestChunkHolds.assertEntitiesReady(h,l,leftChunk);
+             TestChunkHolds.assertEntitiesReady(h,l,rightChunk);
+             h.assertTrue(r.in().insertItem(0,stock,false).isEmpty(),"waiting for active crossed seam");
+         })
          .thenIdle(22).thenExecute(()->{
              var save=r.a().saveWithoutMetadata(l.registryAccess()).getCompound("RollStock").copy();
              h.assertTrue(save.contains("Batch")&&save.getFloat("Work")>20&&save.getFloat("Work")<250,"fixture not in progress");
              var kit=pack(h,r,r.right());h.assertTrue(kit.has(FanModuleContent.CARGO.get())&&kit.getMaxStackSize()==1&&kit.get(FanModuleContent.CARGO.get()).copyTag().equals(save),"right-head survival drop failed to recover actual in-progress left stock");
              r.p().setItemInHand(InteractionHand.MAIN_HAND,kit);place(r.p(),at,Direction.NORTH);
-             h.assertTrue(r.a()!=null&&oldIn.insertItem(0,stock,true).getCount()==32&&oldOut.extractItem(0,64,false).isEmpty()&&r.a().saveWithoutMetadata(l.registryAccess()).getCompound("RollStock").equals(save),"reattachment revived stale ports or altered job");
-         }).thenWaitUntil(()->h.assertTrue(!r.out().getStackInSlot(0).isEmpty(),"waiting for frozen multi-output gravel batch"))
+             h.assertTrue(r.a()!=null&&r.a().integrated(),"first unpack failed at "+at+": "+l.getBlockState(at));
+             h.assertTrue(oldIn.insertItem(0,stock,true).getCount()==32&&oldOut.extractItem(0,64,false).isEmpty()&&r.a().saveWithoutMetadata(l.registryAccess()).getCompound("RollStock").equals(save),"reattachment revived stale ports or altered job");
+         }).thenWaitUntil(()->{
+             h.assertTrue(r.a()!=null&&r.a().integrated(),"unpacked crusher disappeared at "+at+": "+l.getBlockState(at));
+             h.assertTrue(!r.out().getStackInSlot(0).isEmpty(),"waiting for frozen multi-output gravel batch");
+         })
          .thenExecute(()->{
              frozen[0]=r.a().saveWithoutMetadata(l.registryAccess()).getCompound("RollStock").copy();
              var clone=r.a().saveWithFullMetadata(l.registryAccess());r.a().loadWithComponents(clone,l.registryAccess());
@@ -156,12 +182,12 @@ public class RollCrusherGameTests{
          }).thenIdle(40).thenExecute(()->{
              var kit=pack(h,r,r.left());h.assertTrue(kit.get(FanModuleContent.CARGO.get()).copyTag().equals(frozen[0]),"left break changed paid products");
              r.p().setItemInHand(InteractionHand.MAIN_HAND,kit);place(r.p(),at,Direction.NORTH);
+             h.assertTrue(r.a()!=null&&r.a().integrated(),"second unpack failed at "+at+": "+l.getBlockState(at));
              int iron=0,copper=0,zinc=0,clay=0,total=0;for(int i=0;i<24;i++){var out=r.out().extractItem(0,64,false);total+=out.getCount();
                  if(!out.isEmpty())switch(BuiltInRegistries.ITEM.getKey(out.getItem()).toString()){case "mycraft:iron_fines"->iron+=out.getCount();case "mycraft:copper_fines"->copper+=out.getCount();case "mycraft:zinc_fines"->zinc+=out.getCount();case "mycraft:clay_dust"->clay+=out.getCount();}}
              int paid=0;for(var raw:frozen[0].getList("Products",net.minecraft.nbt.Tag.TAG_COMPOUND))paid+=ItemStack.parseOptional(l.registryAccess(),(net.minecraft.nbt.CompoundTag)raw).getCount();
              h.assertTrue(total==paid&&iron==32&&copper==32&&zinc==32&&clay==32&&r.out().getStackInSlot(0).isEmpty(),"paid lot rerolled, duplicated or lost across unpacking");
              l.removeBlock(at,false);l.removeBlock(at.east(),false);l.removeBlock(at.west(2),false);l.removeBlock(at.below(),false);
-             if(!first)l.setChunkForced(ax,z,false);if(!second)l.setChunkForced(bx,z,false);
          }).thenSucceed();
     }
 
