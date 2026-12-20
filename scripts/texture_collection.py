@@ -10,9 +10,10 @@ from zipfile import BadZipFile, ZipFile
 from PIL import Image
 
 from art import (armor_materials, create_surfaces, crew_materials, dyed_materials,
-                 entity_materials, fluid_materials, furniture_materials, interface_materials,
-                 livestock_materials, pack_finishes, pottery_materials, reading_materials,
-                 station_surfaces, wall_art, wheel_materials, wood_species)
+                 entity_materials, fish_materials, fluid_materials, furniture_materials,
+                 interface_materials, livestock_materials, pack_finishes, pottery_materials,
+                 reading_materials, station_surfaces, status_materials, wall_art,
+                 wheel_materials, wildlife_materials, wood_species)
 from art.texture_sheets import digest, png
 from art.texture_sources import verified_sources
 from block_textures import encode, read, save_import
@@ -177,6 +178,12 @@ def build(args):
                 renderer = reading_materials
             elif (ns, name) in create_surfaces.SUPPORTED:
                 renderer = create_surfaces
+            elif (ns, name) in wildlife_materials.SUPPORTED:
+                renderer = wildlife_materials
+            elif (ns, name) in fish_materials.SUPPORTED:
+                renderer = fish_materials
+            elif (ns, name) in status_materials.SUPPORTED:
+                renderer = status_materials
             elif row["Category"] == "gui":
                 renderer = interface_materials
             elif ns == "create" and name.startswith("block/") and name[6:] in wheel_materials.SUPPORTED:

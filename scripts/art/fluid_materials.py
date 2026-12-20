@@ -18,6 +18,10 @@ PROFILES = {prefix + liquid + "_" + state: (liquid, state == "flow")
 CELLS = {v[0] for v in PROFILES.values()} | {"water_run", "lava_run"}
 
 
+def _falling_glaze(liquid, flow):
+    return flow and liquid in {"lava", "chocolate", "honey"}
+
+
 def layout(name):
     liquid, flow = PROFILES[name]
     if liquid == "lava":
@@ -72,6 +76,12 @@ def _marks(cells, liquid, flow):
     positions = [(liquid, .27, .24, 44, 37), (alternate, .78, .70, 32, 24)]
     if flow:
         positions = [(alternate, .16, .55, 41, 27), (liquid, .67, .11, 43, 32)]
+    if _falling_glaze(liquid, flow):
+        # A single long dark stroke prints a regular ladder on broad falls.
+        # Scatter smaller chips across the wall sample, alternating their sizes.
+        positions = [(alternate, .11, .42, 18, 13), (liquid, .41, .12, 13, 12),
+                     (liquid, .74, .33, 26, 17), (alternate, .51, .68, 21, 19),
+                     (liquid, .94, .81, 16, 11)]
     canvas = Image.new("RGBA", (width, height))
     for name, x, y, w, h in positions:
         stamp = cells[name].resize((w, h), Image.Resampling.LANCZOS)
@@ -110,8 +120,12 @@ def _surface(base, marks, i, frames, liquid, flow):
     # Repeat only the new detail every block. Retain all four water quadrants,
     # which have small differences in the source luminance.
     u, v = (x % 64)*math.tau/64, (y % 64)*math.tau/64
-    wave = np.sin(u + 2*v + phase) + .6*np.cos(2*u - v - phase)
     drift = 4*i if flow else 0
+    if _falling_glaze(liquid, flow):
+        # Advect the low-contrast carrier with the small chips. A wave fixed
+        # to the wall would overpower their downward motion on flat faces.
+        v = ((y-drift) % 64)*math.tau/64
+    wave = np.sin(u + 2*v + phase) + .6*np.cos(2*u - v - phase)
     layer = _sample(marks, (x % 64) + 2.3*wave, (y % 64) - drift + 1.4*np.sin(3*u - v + phase) + relief)
     # Keep sharp, illustrated bands on the underlying moving field. Foam catches
     # light on the upper lip of a wave. Dark crust collects in the cooler troughs.
@@ -124,6 +138,11 @@ def _surface(base, marks, i, frames, liquid, flow):
     else:
         rgb += shade[..., None]
     gleam = .61 + .25*wave + (.16 if liquid != "lava" else -.23)*relief
+    if _falling_glaze(liquid, flow):
+        # Glaze catches on ridges, cooling lava collects in the troughs.
+        # Keep the brushwork inside the moving wave instead of crossing it.
+        crest = -relief if liquid == "lava" else relief
+        gleam *= np.clip(.42 + .24*crest + .13*wave, .08, .82)
     gain = np.clip(gleam, .06, .94)[..., None]
     return rgb * (1 - layer[:, :, 3:] * gain) + layer[:, :, :3] * (255*gain)
 
