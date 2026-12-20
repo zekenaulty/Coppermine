@@ -1,6 +1,7 @@
 package dev.mycraft.copperline;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
@@ -26,6 +27,17 @@ final class TestChunkHolds {
     static void hold(ServerLevel level, int x, int z) {
         var hold = HOLDS.computeIfAbsent(new Key(level.dimension(), ChunkPos.asLong(x, z)), k -> new Hold());
         if (hold.count++ == 0) hold.ours = level.setChunkForced(x, z, true);
+    }
+
+    /**
+     * ChunkMap.prepareEntityTickingChunk needs a full radius-two square of terrain.
+     * Resolve only those dependencies during setup, before an uncapped test spends
+     * its tick budget. The outer ring gets no force flags. Entity IO still needs real ticks.
+     */
+    static void prepareEntityTerrain(ServerLevel level, Iterable<ChunkPos> held) {
+        var terrain = new HashSet<ChunkPos>();
+        for (var chunk : held) ChunkPos.rangeClosed(chunk, 2).forEach(terrain::add);
+        for (var chunk : terrain) level.getChunk(chunk.x, chunk.z);
     }
 
     /**
