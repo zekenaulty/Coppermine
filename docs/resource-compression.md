@@ -16,6 +16,10 @@ Each face shows the original material, a coloured rim and a numbered corner plat
 | 8 | 43,046,721 |
 | 9 | 387,420,489 |
 
+![Nine tiers of compressed copper, dirt and cobblestone](evidence/resource-compression/wall.png)
+
+[See the same tiers for Ender Pearls, flint and amethyst shards](evidence/resource-compression/items.png). These are unedited screenshots from the Minecraft 1.21.1 client in a disposable display world. Each row uses the same source sprite across all nine tiers.
+
 ## What packs together
 
 - Cobbleforge, quarry and terrain materials include dirt, both sands, gravel, stone, cobblestone, andesite, diorite, granite, deepslate, netherrack, soul sand, flint, obsidian and End stone.
