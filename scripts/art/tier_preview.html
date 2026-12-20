@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copperline · Material proofs</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1170px;background:#111c21;color:#f0e4cd;font:16px/1.55 system-ui;padding:36px 5vw}
+header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid #3f5052;padding-bottom:22px}
+small{letter-spacing:3px;font-weight:700;color:#e7a66c}
+h1{font:normal clamp(32px,4.9vw,56px)/1.2 Georgia,serif;margin:10px 0 0}
+nav{margin:26px 0}select,button{font:inherit;border:1px solid #617274;color:inherit;background:#1c3036;border-radius:6px;padding:10px 14px;cursor:pointer}
+select{max-width:100%;flex:1}button[aria-pressed=true]{color:#142024;background:#f1ba79;border-color:#f1ba79}
+section{display:grid;grid-template-columns:repeat(3,1fr)}
+figure{margin:0;padding:12px;background:#213238;border:1px solid #37484b;border-radius:10px;min-width:0}
+figure:last-child{border-color:#de995d}
+figcaption{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;font-size:14px;color:#b9cbc9;gap:8px;flex-wrap:wrap}
+strong{font:normal 30px Georgia,serif;color:#ffdfa9}
+.checker{background:repeating-conic-gradient(#233a3c 0 25%,#182529 0 50%) 0 0/20px 20px}
+.tile{width:100%;aspect-ratio:1;image-rendering:pixelated}
+p{font-size:14px;color:#b5c6c6}code{color:#f4b87d;overflow-wrap:anywhere}
+footer{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+a{color:#ffdda2;background:#203139;padding:8px 14px;border-radius:6px;text-decoration:none}
+a:hover{background:#344750}a span{display:block;font-size:12px;color:#b5c6c6}
+@media(max-width:650px){section{grid-template-columns:1fr}nav{gap:6px}select{flex-basis:100%}}
+</style>
+<header><div><small>COPPERLINE &nbsp; / &nbsp; ORIGINAL COLLECTION</small><h1>Material proofs</h1></div><span id="total"></span></header>
+<nav><select aria-label="Texture" id="choice"></select><button aria-pressed="true">Single</button><button aria-pressed="false">3 × 3 repeat</button></nav>
+<section aria-label="Core resolution comparison"></section>
+<p><code></code></p>
+<p>Each panel uses the pixels from its own ZIP at the same display size. Animated strips show the first frame. Check motion and model fit in Minecraft.</p>
+<footer aria-label="Pack downloads"></footer>
+<script>
+const tiers=__TIERS__;
+for(const [n,[full,lower]] of Object.entries(tiers)){
+  const link=document.createElement('a'), description=document.createElement('span');
+  link.href='Copperline-Original-'+n+'x.zip';link.download='';
+  link.textContent=n+'× ZIP';
+  description.textContent=full+' at '+n+'×'+(lower?' · '+lower+' at 64×':'');
+  link.append(description);document.querySelector('footer').append(link);
+}
+const previews=__PREVIEWS__;
+const names=Object.keys(previews);
+const select=document.querySelector('select');
+document.querySelector('#total').textContent=names.length+' textures';
+for(const name of names){
+  const label=name.split('/').pop().slice(0,-4).replaceAll('_',' ').replace(/^./,c=>c.toUpperCase());
+  select.add(new Option(label+'  ·  '+name.split('/')[1],name));
+}
+select.value=names.find(k=>k.endsWith('/project_table_front.png'))||names[0];
+const buttons=document.querySelectorAll('button');
+let repeat=false;
+function draw(){
+  const name=select.value, grid=document.querySelector('section');
+  grid.replaceChildren();
+  document.querySelector('code').textContent=name;
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(repeat))));
+  previews[name].forEach((src,i)=>{
+    const figure=document.createElement('figure');
+    const title=document.createElement('figcaption');
+    const size=document.createElement('strong');
+    size.textContent=[16,32,64][i]+'×';
+    title.append(size,['Base','Performance','Primary'][i]);
+    const bed=document.createElement('div'), tile=document.createElement('div');
+    bed.className='checker';tile.className='tile';bed.append(tile);
+    const img=new Image();
+    img.onload=()=>{
+      const frames=img.naturalHeight/img.naturalWidth;
+      if(frames===1){
+        tile.style.backgroundImage='url('+img.src+')';
+      }else{
+        const canvas=document.createElement('canvas');
+        canvas.width=canvas.height=img.naturalWidth;
+        canvas.getContext('2d').drawImage(img,0,0);
+        tile.style.backgroundImage='url('+canvas.toDataURL()+')';
+      }
+      tile.style.backgroundSize=repeat?'33.333333% 33.333333%':'100% 100%';
+    };
+    img.src='data:image/png;base64,'+src;
+    figure.append(title,bed);grid.append(figure);
+  });
+}
+buttons.forEach((b,i)=>b.onclick=()=>{repeat=!!i;draw()});
+select.onchange=draw;draw();
+</script>
+</html>

@@ -11,7 +11,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
@@ -24,7 +23,7 @@ import dev.mycraft.copperline.MachineItemSides.Face;
 import dev.mycraft.copperline.ProjectTableEntity.PortMode;
 
 /** Physical storage belongs to the block. Each viewer has a private preview, cursor and synced pattern mirror. */
-public final class ProjectTableMenu extends AbstractContainerMenu implements StorageTransferMenu, StationPlayerMenu, StationNavigationMenu {
+public final class ProjectTableMenu extends StationInventoryMenu implements StorageTransferMenu, StationNavigationMenu {
     private static final int DRAWER = 10, PLAYER = 37, END_PLAYER = 73;
     private static final int EXTRA_DRAWER = 82, PAGE = ProjectTableEntity.PAGE;
     static final int MAX_DRAWER = PAGE * ProjectTableEntity.maxPages();
@@ -77,7 +76,6 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
      */
     private final int[] counts=new int[MAX_DRAWER];
     private int sentCells;
-    private boolean countsHeld;
     /** Where count updates go; tests read them here, a player's connection otherwise. */
     java.util.function.Consumer<DrawerCountsPayload> countSink;
     private int[] filteredCells;
@@ -141,6 +139,14 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     private BlockPos at=BlockPos.ZERO;
     /** Where the station stands, so the Item sides view can show its neighbours (#159). */
     public BlockPos pos(){return table!=null?table.getBlockPos():at;}
+    public final StationExplorer explorer = new StationExplorer();
+    boolean canExplore(ServerPlayer player) {
+        return player.containerMenu == this && player.isAlive() && !player.isSpectator()
+                && table != null && !table.portable() && table.getLevel() == player.serverLevel()
+                && !crafting && showingSides() && getCarried().isEmpty()
+                && player.serverLevel().hasChunkAt(pos()) && ProjectTableEntity.at(player.level(), pos()) == table
+                && stillValid(player);
+    }
     private static Container clientMirror(BlockPos pos) {
         // Consume the opening address. Only subsequent server slot updates supply inventory contents.
         return new SimpleContainer(ProjectTableEntity.GRID + MAX_DRAWER);
@@ -432,14 +438,20 @@ public final class ProjectTableMenu extends AbstractContainerMenu implements Sto
     /** Server-only navigation provenance; the client never supplies an address to reopen. */
     ProjectTableEntity inventoryReturnTarget(){return table;}
     @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
-    @Override public void broadcastChanges() { if (!crafting) { refresh(); transferDock.refresh(); playerInventory.refresh(); playerInventory.syncSlots(super::broadcastChanges); syncCounts(false); playerInventory.sendCounts(false); } }
-    @Override public void sendAllDataToRemote() { super.sendAllDataToRemote(); syncCounts(true); playerInventory.sendCounts(true); }
-    // While vanilla applies a click it holds every update until the click's result is known; counts wait with it.
-    @Override public void suppressRemoteUpdates() { super.suppressRemoteUpdates(); countsHeld = true; }
-    @Override public void resumeRemoteUpdates() { super.resumeRemoteUpdates(); countsHeld = false; }
+    @Override public void broadcastChanges() {
+        if (crafting) return;
+        refresh();
+        transferDock.refresh();
+        super.broadcastChanges();
+        syncCounts(false);
+    }
+    @Override public void sendAllDataToRemote() {
+        super.sendAllDataToRemote();
+        syncCounts(true);
+    }
     /** Sends the installed cells whose count changed since the last send, or all of them. */
     private void syncCounts(boolean all) {
-        if (table == null || countsHeld || !(owner instanceof ServerPlayer sp)) return;
+        if (table == null || countsHeld() || !(owner instanceof ServerPlayer sp)) return;
         int cells = table.isRemoved() ? 0 : Math.min(drawerSlots(), table.getContainerSize() - ProjectTableEntity.GRID);
         var ordinals = new it.unimi.dsi.fastutil.ints.IntArrayList();
         var values = new it.unimi.dsi.fastutil.ints.IntArrayList();

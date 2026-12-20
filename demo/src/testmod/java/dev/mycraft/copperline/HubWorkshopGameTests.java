@@ -119,13 +119,14 @@ public final class HubWorkshopGameTests {
         entry.putUUID("Owner",owner);entry.putString("Home","STONE");entry.putLong("Pos",HubContent.plot(7).asLong());
         var list=new ListTag();list.add(entry);legacy.put("Homes",list);legacy.putIntArray("Next",new int[]{2,8,3});
         var data=HubContent.Registry.load(legacy,regs);
-        h.assertTrue(data.get(owner).pos().equals(HubContent.plot(7)),"legacy home moved");
+        h.assertTrue(data.get(owner).pos().equals(HubContent.plot(7)) && data.get(owner).origin().equals(HubContent.plot(7)),"legacy home moved");
         var sky=data.claim(owner,HubContent.Home.SKY);var ocean=data.claim(owner,HubContent.Home.OCEAN);
         h.assertTrue(sky.pos().equals(HubContent.plot(2))&&ocean.pos().equals(HubContent.plot(3)),"per-world plot allocation changed");
         h.assertTrue(data.claim(owner,HubContent.Home.SKY)==sky&&data.founded(HubContent.Home.SKY)==3,"repeat visit allocated another plot");
-        data.move(owner,HubContent.Home.OCEAN,ocean.pos().east(40));data.visit(owner,HubContent.Home.STONE);
+        data.setArrival(owner,HubContent.Home.OCEAN,ocean.pos().east(40));data.visit(owner,HubContent.Home.STONE);
         var restored=HubContent.Registry.load(data.save(new CompoundTag(),regs),regs);
         h.assertTrue(restored.get(owner,HubContent.Home.STONE).pos().equals(HubContent.plot(7))&&restored.get(owner,HubContent.Home.SKY).equals(sky)
+            &&restored.get(owner,HubContent.Home.OCEAN).origin().equals(ocean.pos())
             &&restored.get(owner,HubContent.Home.OCEAN).pos().equals(ocean.pos().east(40))&&restored.get(owner).home()==HubContent.Home.STONE,"multi-home save or active return address lost");
         h.succeed();
     }

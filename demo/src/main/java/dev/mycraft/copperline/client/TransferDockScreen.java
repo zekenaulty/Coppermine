@@ -22,10 +22,7 @@ public abstract class TransferDockScreen<T extends AbstractContainerMenu & Stora
         int x = leftPos + imageWidth + 4;
         int cardWidth = Math.clamp(width - x - 2, TransferDockUi.MIN_WIDTH, TransferDockUi.WIDTH);
         transferUi = new TransferDockUi(x, topPos, cardWidth, menu.transferDock(),
-            () -> menu.getCarried().isEmpty(), this::addRenderableWidget, action -> {
-                if (minecraft != null && minecraft.gameMode != null)
-                    minecraft.gameMode.handleInventoryButtonClick(menu.containerId, action);
-            });
+            () -> menu.getCarried().isEmpty(), this::addRenderableWidget, this::stationButton);
     }
 
     protected final void renderTransferDock(GuiGraphics graphics) {

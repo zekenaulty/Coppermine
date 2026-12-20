@@ -33,7 +33,7 @@ def report(libraries, consumers, args, work):
                 tile = lib.tiles.get(name)
                 source = thumb(tile.source) if tile else None
                 image = source
-                info = "Mod artwork" if source else "No base artwork"
+                info = "Base artwork" if source else "No base artwork"
                 if status == "Patch":
                     pack = lib.covered[name]
                     entry = f"assets/{ns}/textures/block/{name}.png"
@@ -48,6 +48,13 @@ def report(libraries, consumers, args, work):
                 elif status in ("Ready", "Changed"):
                     image = thumb(Image.open(lib.target(name)))
                     info = "Local 64x artwork" if status == "Ready" else "Base artwork changed"
+                    receipt = lib.target(name).with_suffix(".json")
+                    if status == "Ready" and receipt.exists():
+                        provenance = json.loads(receipt.read_bytes())
+                        if "painting" in provenance:
+                            info = "Reused Workshop painting"
+                        elif "sheet" in provenance:
+                            info = "Imported material sheet"
                 elif status == "Review":
                     info = lib.review[name]
                 if tile and tile.frames > 1:
@@ -63,8 +70,12 @@ def report(libraries, consumers, args, work):
 
     script = Path(__file__).resolve().parents[1] / "block_textures.py"
     config = dict(mode=args.mode, rows=rows, command="python " + quote(script),
-                  options=f" --client {quote(args.client)} --out {quote(args.out)}"
-                          f" --assets {quote(args.assets)} --mode {args.mode}")
+                  options=f" --out {quote(args.out)} --assets {quote(args.assets)} --mode {args.mode}")
+    if args.client:
+        config["options"] += " --client " + quote(args.client)
+    if args.minecraft_jar:
+        config["originalOnly"] = True
+        config["options"] += " --minecraft-jar " + quote(args.minecraft_jar)
     template = Path(__file__).with_name("texture_report.html").read_text(encoding="utf-8")
     work.mkdir(parents=True, exist_ok=True)
     path = work / "index.html"

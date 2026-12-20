@@ -53,7 +53,7 @@ class Tile:
             if any(animation.get(k, source.width) != source.width for k in ("width", "height")):
                 raise ValueError(f"{name} has a custom frame layout")
         elif source.height != source.width:
-            raise ValueError(f"{name} needs a .png.mcmeta animation")
+            raise ValueError(f"{name} is non-square without animation metadata. Check static UV layout")
         return cls(name, source, metadata, digest(data + (metadata or b"")))
 
     def alpha(self):
@@ -101,8 +101,8 @@ def layout(count):
     return columns, rows, side
 
 
-def prepare(tiles, colors, brief, model, quality):
-    editing = tiles[0].source is not None
+def prepare(tiles, colors, brief, model, quality, *, use_guide=True):
+    editing = use_guide and tiles[0].source is not None
     count = sum(t.frames for t in tiles)
     columns, rows, side = layout(count)
     sheet = Image.new("RGB", (columns * side, rows * side), "#737373")
@@ -120,6 +120,10 @@ def prepare(tiles, colors, brief, model, quality):
                 sprite = sprite.resize((side, side), Image.Resampling.NEAREST)
                 sheet.paste(sprite, (i % columns * side, i // columns * side), sprite)
     instructions = [STYLE, colors, brief]
+    if not use_guide:
+        instructions.append("Design original, edge-matching materials from the names alone. "
+                            "Keep surfaces seamless on a repeating wall or floor. Use neutral "
+                            "values for biome-tinted grass and leaves. No presentation frames.")
     if editing:
         instructions.append(
             "Redraw the supplied low resolution guide with smooth crisp illustrated shapes. "

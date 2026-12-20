@@ -109,7 +109,25 @@ public final class HubContent {
     }
 
     // ---------------- homes ----------------
-    public record Homestead(Home home,BlockPos pos){}
+    /** The building site stays put when the team changes its preferred arrival with /home set. */
+    public record Homestead(Home home,BlockPos pos,BlockPos origin){
+        public Homestead(Home home, BlockPos pos) { this(home, pos, pos); }
+
+        public Homestead {
+            pos = pos.immutable();
+            origin = origin.immutable();
+        }
+
+        BlockPos arrivalAt(BlockPos destination) {
+            return destination.offset(pos.subtract(origin));
+        }
+
+        boolean arrivalInside(BlockPos min, BlockPos max) {
+            return pos.getX() >= min.getX() && pos.getX() <= max.getX()
+                && pos.getZ() >= min.getZ() && pos.getZ() <= max.getZ()
+                && pos.getY() > min.getY() && pos.getY() < max.getY();
+        }
+    }
     /** Which homes exist and how many plots each home world has handed out. Kept with the Overworld's data. */
     public static final class Registry extends SavedData {
         private final Map<UUID,EnumMap<Home,Homestead>> homes=new LinkedHashMap<>();
@@ -124,10 +142,13 @@ public final class HubContent {
             for(var all:homes.values()){
                 var h=all.get(home);
                 if(h==null)continue;
-                long dx=(long)h.pos().getX()-target.getX(),dz=(long)h.pos().getZ()-target.getZ();
-                if(dx*dx+dz*dz<(long)radius*radius)return false;
+                if(near(h.origin(),target,radius) || near(h.pos(),target,radius))return false;
             }
             return true;
+        }
+        private static boolean near(BlockPos at, BlockPos target, int radius) {
+            long dx=(long)at.getX()-target.getX(),dz=(long)at.getZ()-target.getZ();
+            return dx*dx+dz*dz<(long)radius*radius;
         }
         public int founded(Home home){return next[home.ordinal()];}
         /** Idempotent per team and world type; legacy single-home entries retain their exact plot. */
@@ -143,14 +164,19 @@ public final class HubContent {
             active.put(owner,home);setDirty();return h;
         }
         void visit(UUID owner,Home home){if(get(owner,home)!=null){active.put(owner,home);setDirty();}}
-        void move(UUID owner,Home home,BlockPos pos){
+        void setArrival(UUID owner,Home home,BlockPos pos){
+            var current=get(owner,home);
+            if(current!=null)relocate(owner,home,current.origin(),pos);
+        }
+        void relocate(UUID owner,Home home,BlockPos origin,BlockPos arrival){
             if(get(owner,home)==null)return;
-            homes.get(owner).put(home,new Homestead(home,pos.immutable()));setDirty();
+            homes.get(owner).put(home,new Homestead(home,arrival,origin));setDirty();
         }
         @Override public CompoundTag save(CompoundTag t,HolderLookup.Provider r){
             var list=new ListTag();
             homes.forEach((id,all)->all.forEach((kind,h)->{
                 var e=new CompoundTag();e.putUUID("Owner",id);e.putString("Home",kind.name());e.putLong("Pos",h.pos().asLong());
+                e.putLong("Origin",h.origin().asLong());
                 e.putBoolean("Active",active.get(id)==kind);list.add(e);
             }));
             t.put("Homes",list);t.putIntArray("Next",next.clone());return t;
@@ -161,7 +187,10 @@ public final class HubContent {
                 var e=(CompoundTag)tag;
                 try{
                     var id=e.getUUID("Owner");var kind=Home.valueOf(e.getString("Home"));
-                    reg.homes.computeIfAbsent(id,k->new EnumMap<>(Home.class)).put(kind,new Homestead(kind,BlockPos.of(e.getLong("Pos"))));
+                    var arrival=BlockPos.of(e.getLong("Pos"));
+                    // Old saves stored only the arrival. Never guess an older site from the plot counter.
+                    var origin=e.contains("Origin",net.minecraft.nbt.Tag.TAG_LONG)?BlockPos.of(e.getLong("Origin")):arrival;
+                    reg.homes.computeIfAbsent(id,k->new EnumMap<>(Home.class)).put(kind,new Homestead(kind,arrival,origin));
                     if(e.getBoolean("Active")||!reg.active.containsKey(id))reg.active.put(id,kind);
                 }catch(IllegalArgumentException ignored){}
             }
@@ -245,7 +274,7 @@ public final class HubContent {
             if(kind==null||Registry.of(p.server).get(owner(p),kind)==null||!safeHome(p.serverLevel(),arrival)||!IntegrationContent.mayModify(p,arrival,net.minecraft.world.InteractionHand.MAIN_HAND)){
                 c.getSource().sendFailure(Component.translatable("message.mycraft.home_gate.set_failed"));return 0;
             }
-            Registry.of(p.server).move(owner(p),kind,arrival);
+            Registry.of(p.server).setArrival(owner(p),kind,arrival);
             p.setRespawnPosition(kind.dimension,arrival,p.getYRot(),true,false);
             c.getSource().sendSuccess(()->Component.translatable("message.mycraft.home_gate.set"),false);return 1;
         }));

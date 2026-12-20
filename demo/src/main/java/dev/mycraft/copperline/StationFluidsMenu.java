@@ -8,7 +8,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -23,7 +22,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * own Fluids tab; a plain table, Work Belt table or companion table uses this one. Hold a bucket or any fluid
  * container and press Fill/Empty: a full container empties into the pool, an empty one draws the selected fluid.
  */
-public final class StationFluidsMenu extends AbstractContainerMenu implements StationNavigationMenu, StationPlayerMenu {
+public final class StationFluidsMenu extends StationInventoryMenu implements StationNavigationMenu {
     public static final int ROWS = 5, PLAYER_FIRST = 0, PLAYER_END = PLAYER_FIRST + 36;
     public static final int INSTALL_ONE = 1, INSTALL_BULK = 2, EJECT_TANK = 3, EXCHANGE = 4,
             PREVIOUS_PAGE = 5, NEXT_PAGE = 6, SELECT_ROW_BASE = 10;
@@ -286,7 +285,6 @@ public final class StationFluidsMenu extends AbstractContainerMenu implements St
 
     @Override
     public void broadcastChanges() {
-        personal.refresh();
         if (table != null && !owner.level().isClientSide && stillValid(owner)) refreshSnapshot();
         super.broadcastChanges();
     }

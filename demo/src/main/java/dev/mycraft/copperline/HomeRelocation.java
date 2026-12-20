@@ -1,8 +1,6 @@
 package dev.mycraft.copperline;
 
 import com.mojang.logging.LogUtils;
-import dev.ftb.mods.ftbchunks.api.FTBChunksAPI;
-import dev.ftb.mods.ftblibrary.math.ChunkDimPos;
 import dev.ftb.mods.ftbteams.api.FTBTeamsAPI;
 import dev.mycraft.copperline.worldedit.server.undo.EditSession;
 import java.io.IOException;
@@ -148,7 +146,7 @@ final class HomeRelocation {
         Region source, target;
         List<CompoundTag> sourceEntities = List.of(), targetEntities = List.of();
         long[] claims = new long[0];
-        @Nullable BlockPos home;
+        @Nullable BlockPos home, origin;
         @Nullable BlockPos villageAnchor, village;
         boolean villageGenerated, villageReady;
 
@@ -168,6 +166,7 @@ final class HomeRelocation {
             tag.put("TargetEntities", list(targetEntities));
             tag.put("Claims", new LongArrayTag(claims));
             if (home != null) tag.putLong("Home", home.asLong());
+            if (origin != null) tag.putLong("Origin", origin.asLong());
             if (villageAnchor != null) {
                 tag.putLong("VillageAnchor", villageAnchor.asLong());
                 if (village != null) tag.putLong("Village", village.asLong());
@@ -190,6 +189,7 @@ final class HomeRelocation {
             record.targetEntities = compounds(tag.getList("TargetEntities", Tag.TAG_COMPOUND));
             record.claims = tag.getLongArray("Claims");
             if (tag.contains("Home")) record.home = BlockPos.of(tag.getLong("Home"));
+            if (tag.contains("Origin", Tag.TAG_LONG)) record.origin = BlockPos.of(tag.getLong("Origin"));
             if (tag.contains("VillageAnchor")) {
                 record.villageAnchor = BlockPos.of(tag.getLong("VillageAnchor"));
                 if (tag.contains("Village")) record.village = BlockPos.of(tag.getLong("Village"));
@@ -228,12 +228,23 @@ final class HomeRelocation {
             BlockPos target, @Nullable BlockPos village) {
         var shift = target.subtract(origin);
         if ((shift.getX() & 15) != 0 || (shift.getZ() & 15) != 0) return Optional.of("the destination is not chunk-aligned");
+        if (reverting(level.getServer(), owner)) return Optional.of("your base is already moving back");
+        if (box(min, max).intersects(box(min.offset(shift), max.offset(shift))))
+            return Optional.of("the two sites overlap");
+        var homes = HubContent.Registry.of(level.getServer());
+        var homestead = homes.get(owner, HubContent.Home.WILDS);
+        if (homestead == null || !homestead.origin().equals(origin))
+            return Optional.of("the registered home has changed since the search started");
+        if (!box(min, max).contains(homestead.pos().getCenter()))
+            return Optional.of("the arrival point is outside the base");
         var record = new Record();
+        record.origin = origin.immutable();
         record.owner = owner;
         record.dimension = level.dimension();
         record.min = min.immutable();
         record.max = max.immutable();
         record.shift = shift.immutable();
+        if (!loaded(level, record)) return Optional.of("both sites must be loaded");
         var refusal = refusal(level, owner, box(record.min, record.max), box(record.targetMin(), record.targetMax()));
         if (refusal.isPresent()) return refusal;
 
@@ -241,10 +252,7 @@ final class HomeRelocation {
         record.target = Region.capture(level, record.targetMin(), record.targetMax());
         record.sourceEntities = save(level, box(record.min, record.max));
         record.targetEntities = save(level, box(record.targetMin(), record.targetMax()));
-        record.claims = ownedClaims(level, owner, chunks(record.min, record.max));
-        var homes = HubContent.Registry.of(level.getServer());
-        var homestead = homes.get(owner, HubContent.Home.WILDS);
-        record.home = homestead == null ? null : homestead.pos();
+        record.home = homestead.pos();
         var nearby = NearbyVillages.registry(level);
         var entry = nearby.get(owner);
         if (entry != null) {
@@ -253,33 +261,40 @@ final class HomeRelocation {
             record.villageGenerated = entry.generated;
             record.villageReady = entry.status == NearbyVillages.Status.READY;
         }
-        try {
-            write(level.getServer(), record);
-        } catch (IOException failure) {
-            LogUtils.getLogger().error("Could not save a home move for revert", failure);
-            return Optional.of("the move could not be saved for revert, so nothing was changed");
-        }
-
-        try {
-            // Entities leave before the blocks change, so nothing hanging drops mid-swap.
-            discard(level, box(record.min, record.max));
-            discard(level, box(record.targetMin(), record.targetMax()));
-            record.source.place(level, record.targetMin());
-            record.target.place(level, record.min);
-            spawn(level, record.sourceEntities, shift);
-            spawn(level, record.targetEntities, BlockPos.ZERO.subtract(shift));
-            moveClaims(level, owner, record.claims, shift.getX() >> 4, shift.getZ() >> 4);
-            if (record.home != null) homes.move(owner, HubContent.Home.WILDS, record.home.offset(shift));
-            if (village != null && record.home != null) {
-                nearby.entries.put(owner, new NearbyVillages.Entry(owner, record.home.offset(shift)));
-                nearby.complete(owner, village, false);
+        var respawns = OfflineHomeRespawns.prepare(level.getServer(), record, false);
+        if (respawns.isEmpty()) return Optional.of("the team's offline respawns could not be checked");
+        try (var claims = new HomeClaimTransfer(level)) {
+            var denied = claims.apply(record, false);
+            if (denied.isPresent()) return denied;
+            try {
+                write(level.getServer(), record);
+            } catch (IOException failure) {
+                LogUtils.getLogger().error("Could not save a home move for revert", failure);
+                return Optional.of("the move could not be saved for revert, so nothing was changed");
             }
-            carryPlayers(level, owner, box(record.min, record.max), shift);
-        } catch (RuntimeException failure) {
-            LogUtils.getLogger().error("A home move failed part way; restoring both sites", failure);
-            restore(level, record);
-            delete(level.getServer(), owner);
-            return Optional.of("the move failed part way and both sites were restored");
+
+            try {
+                // Entities leave before the blocks change, so nothing hanging drops mid-swap.
+                discard(level, box(record.min, record.max));
+                discard(level, box(record.targetMin(), record.targetMax()));
+                record.source.place(level, record.targetMin());
+                record.target.place(level, record.min);
+                spawn(level, record.sourceEntities, shift);
+                spawn(level, record.targetEntities, BlockPos.ZERO.subtract(shift));
+                homes.relocate(owner, HubContent.Home.WILDS, target, homestead.arrivalAt(target));
+                if (village != null) {
+                    nearby.entries.put(owner, new NearbyVillages.Entry(owner, target));
+                    nearby.complete(owner, village, false);
+                }
+                carryPlayers(level, owner, box(record.min, record.max), shift);
+            } catch (RuntimeException failure) {
+                LogUtils.getLogger().error("A home move failed part way; restoring both sites", failure);
+                restore(level, record);
+                delete(level.getServer(), owner);
+                return Optional.of("the move failed part way and both sites were restored");
+            }
+            claims.commit();
+            respawns.get().commit();
         }
         return Optional.empty();
     }
@@ -295,11 +310,33 @@ final class HomeRelocation {
         }
         if (record == null) return Optional.of("there is no move to revert");
         if (!record.dimension.equals(level.dimension())) return Optional.of("the move was made in another world");
-        var golems = golems(level, box(record.min, record.max), box(record.targetMin(), record.targetMax()));
-        if (golems.isPresent()) return golems;
-        restore(level, record);
+        if (!record.owner.equals(owner)) return Optional.of("the saved move belongs to a different team");
+        if (!loaded(level, record)) return Optional.of("both sites must be loaded");
+        var home = HubContent.Registry.of(level.getServer()).get(owner, HubContent.Home.WILDS);
+        // Before separate origins, a team could change the arrival after moving. Its migrated
+        // center may be anywhere inside the moved box. New snapshots have an exact address.
+        if (home == null || record.home == null || (record.origin == null
+                ? !box(record.targetMin(), record.targetMax()).contains(home.origin().getCenter())
+                : !record.origin.offset(record.shift).equals(home.origin())))
+            return Optional.of("your registered home is no longer at the moved site");
+        var refusal = refusal(level, owner, box(record.targetMin(), record.targetMax()), box(record.min, record.max));
+        if (refusal.isPresent()) return refusal;
+        var respawns = OfflineHomeRespawns.prepare(level.getServer(), record, true);
+        if (respawns.isEmpty()) return Optional.of("the team's offline respawns could not be checked");
+        try (var claims = new HomeClaimTransfer(level)) {
+            var denied = claims.apply(record, true);
+            if (denied.isPresent()) return denied;
+            restore(level, record);
+            claims.commit();
+            respawns.get().commit();
+        }
         delete(level.getServer(), owner);
         return Optional.empty();
+    }
+
+    private static boolean loaded(ServerLevel level, Record record) {
+        return chunks(record.min, record.max).stream().allMatch(pos -> level.hasChunk(pos.x, pos.z))
+            && chunks(record.targetMin(), record.targetMax()).stream().allMatch(pos -> level.hasChunk(pos.x, pos.z));
     }
 
     private static void restore(ServerLevel level, Record record) {
@@ -310,13 +347,9 @@ final class HomeRelocation {
         record.target.place(level, record.targetMin());
         spawn(level, record.sourceEntities, BlockPos.ZERO);
         spawn(level, record.targetEntities, BlockPos.ZERO);
-        var moved = new long[record.claims.length];
-        for (int i = 0; i < moved.length; i++) {
-            var pos = new ChunkPos(record.claims[i]);
-            moved[i] = ChunkPos.asLong(pos.x + (record.shift.getX() >> 4), pos.z + (record.shift.getZ() >> 4));
-        }
-        moveClaims(level, record.owner, moved, back.getX() >> 4, back.getZ() >> 4);
-        if (record.home != null) HubContent.Registry.of(level.getServer()).move(record.owner, HubContent.Home.WILDS, record.home);
+        if (record.home != null)
+            HubContent.Registry.of(level.getServer()).relocate(record.owner, HubContent.Home.WILDS,
+                record.origin == null ? record.home : record.origin, record.home);
         var nearby = NearbyVillages.registry(level);
         if (record.villageAnchor != null) {
             nearby.entries.put(record.owner, new NearbyVillages.Entry(record.owner, record.villageAnchor));
@@ -330,17 +363,8 @@ final class HomeRelocation {
         var golems = golems(level, source, target);
         if (golems.isPresent()) return golems;
         for (var player : level.players())
-            if (source.contains(player.position()) && !HubContent.owner(player).equals(owner))
-                return Optional.of("another team's player is inside the base");
-        if (FTBChunksAPI.api().isManagerLoaded()) {
-            var manager = FTBChunksAPI.api().getManager();
-            for (var pos : chunks(BlockPos.containing(source.minX, source.minY, source.minZ),
-                    BlockPos.containing(source.maxX - 1, source.maxY - 1, source.maxZ - 1))) {
-                var claim = manager.getChunk(new ChunkDimPos(level.dimension(), pos));
-                if (claim != null && !claim.getTeamData().getTeam().getId().equals(owner))
-                    return Optional.of("another team's claim overlaps the base");
-            }
-        }
+            if ((source.contains(player.position()) || target.contains(player.position())) && !HubContent.owner(player).equals(owner))
+                return Optional.of("another team's player is inside one of the sites");
         return Optional.empty();
     }
 
@@ -413,43 +437,11 @@ final class HomeRelocation {
         return tag;
     }
 
-    private static long[] ownedClaims(ServerLevel level, UUID owner, List<ChunkPos> chunks) {
-        if (!FTBChunksAPI.api().isManagerLoaded()) return new long[0];
-        var manager = FTBChunksAPI.api().getManager();
-        return chunks.stream().filter(pos -> {
-            var claim = manager.getChunk(new ChunkDimPos(level.dimension(), pos));
-            return claim != null && claim.getTeamData().getTeam().getId().equals(owner);
-        }).mapToLong(ChunkPos::toLong).toArray();
-    }
-
-    /** Unclaims the team's chunks among these and claims the chunks {@code dx, dz} away for the same team. */
-    private static void moveClaims(ServerLevel level, UUID owner, long[] chunks, int dx, int dz) {
-        if (chunks.length == 0 || !FTBChunksAPI.api().isManagerLoaded()) return;
-        var team = FTBTeamsAPI.api().getManager().getTeamByID(owner);
-        if (team.isEmpty()) return;
-        var manager = FTBChunksAPI.api().getManager();
-        var source = level.getServer().createCommandSourceStack().withLevel(level).withSuppressedOutput();
-        var moved = new ArrayList<ChunkPos>();
-        for (long packed : chunks) {
-            var pos = new ChunkPos(packed);
-            var claim = manager.getChunk(new ChunkDimPos(level.dimension(), pos));
-            if (claim == null || !claim.getTeamData().getTeam().getId().equals(owner)) continue;
-            claim.unclaim(source, true);
-            moved.add(pos);
-        }
-        var data = manager.getOrCreateData(team.get());
-        for (var pos : moved) {
-            var to = new ChunkPos(pos.x + dx, pos.z + dz);
-            var result = data.claim(source, new ChunkDimPos(level.dimension(), to), false);
-            if (!result.isSuccess()) LogUtils.getLogger().warn("Could not move the claim at {} to {}: {}", pos, to, result);
-        }
-    }
-
     /** The team's players inside the site go with it, and respawn points inside it follow. */
     private static void carryPlayers(ServerLevel level, UUID owner, AABB site, BlockPos shift) {
-        for (var player : List.copyOf(level.players())) {
+        for (var player : List.copyOf(level.getServer().getPlayerList().getPlayers())) {
             if (!HubContent.owner(player).equals(owner)) continue;
-            if (site.contains(player.position()))
+            if (player.serverLevel() == level && site.contains(player.position()))
                 player.teleportTo(level, player.getX() + shift.getX(), player.getY() + shift.getY(),
                     player.getZ() + shift.getZ(), player.getYRot(), player.getXRot());
             var respawn = player.getRespawnPosition();
@@ -482,12 +474,20 @@ final class HomeRelocation {
         }
     }
 
+    static boolean reverting(MinecraftServer server, UUID owner) {
+        return REVERTS.getOrDefault(server, List.of()).stream().anyMatch(job -> job.owner.equals(owner));
+    }
+
     /** Loads both sites of the team's last move, then reverts it. */
     static int startRevert(ServerPlayer player) {
         var owner = HubContent.owner(player);
         var level = player.server.getLevel(WildsContent.WILDS);
         if (level == null || !hasRecord(player.server, owner)) {
             Copperline.say(player, "Your team has no base move to revert.");
+            return 0;
+        }
+        if (NearbyWildsHomes.status(player).isPresent()) {
+            Copperline.say(player, "Wait for the current Wilds search to finish before reverting.");
             return 0;
         }
         var active = REVERTS.computeIfAbsent(player.server, ignored -> new ArrayList<>());
@@ -503,7 +503,7 @@ final class HomeRelocation {
             Copperline.say(player, "The saved move could not be read.");
             return 0;
         }
-        if (record == null) return 0;
+        if (record == null || !record.owner.equals(owner) || !record.dimension.equals(level.dimension())) return 0;
         var wanted = new ArrayList<>(chunks(record.min, record.max));
         wanted.addAll(chunks(record.targetMin(), record.targetMax()));
         active.add(new Revert(level, owner, player.getUUID(), wanted, level.getGameTime() + REVERT_TICKS));
@@ -533,6 +533,12 @@ final class HomeRelocation {
         }
 
         boolean step() {
+            var player = level.getServer().getPlayerList().getPlayer(playerId);
+            if (player == null || !player.hasPermissions(2) || !FTBTeamsAPI.api().isManagerLoaded()
+                    || FTBTeamsAPI.api().getManager().getTeamForPlayer(player).filter(team -> owner.equals(team.getId())).isEmpty()) {
+                tell("The revert stopped because your team or permissions changed.");
+                return true;
+            }
             if (level.getGameTime() > deadline) {
                 tell("Both sites did not load in time; your base was not moved back. Try again.");
                 return true;
@@ -545,10 +551,7 @@ final class HomeRelocation {
             var failure = revert(level, owner);
             tell(failure.map(reason -> "Your base was not moved back: " + reason + ".")
                 .orElse("Your base is back where it was. The other site is as it was before the move."));
-            if (failure.isEmpty()) {
-                var player = level.getServer().getPlayerList().getPlayer(playerId);
-                if (player != null) HubContent.goHome(player, HubContent.Home.WILDS, false);
-            }
+            if (failure.isEmpty()) HubContent.goHome(player, HubContent.Home.WILDS, false);
             return true;
         }
 

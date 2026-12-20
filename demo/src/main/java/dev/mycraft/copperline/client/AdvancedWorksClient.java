@@ -37,7 +37,7 @@ public final class AdvancedWorksClient {
             super(menu, inventory, title); imageWidth=186; imageHeight=224; inventoryLabelY=130;
         }
         private void send(int action) {
-            if (minecraft!=null && minecraft.gameMode!=null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action);
+            stationButton(action);
         }
         private void tab(int view){
             send(AdvancedRefineryMenu.OPEN_TAB+view);
