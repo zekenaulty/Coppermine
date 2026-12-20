@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "#mycraft:compressed_resources",
     "mycraft:pulse_former",
     "mycraft:logic_gate",
     "mycraft:batch_counter",

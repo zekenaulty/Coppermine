@@ -1,4 +1,9 @@
 {
+  "itemGroup.mycraft.compressed_resources": "Compressed Resources",
+  "block.mycraft.compression.name": "%1$s× Compressed %2$s",
+  "block.mycraft.compression.contents": "Contains %1$s × %2$s",
+  "block.mycraft.compression.unpack": "Craft alone for 9 × %s",
+  "block.mycraft.compression.more": "Fill a 3 × 3 grid to compress again.",
   "block.mycraft.compact_reactor": "Compact Reactor",
   "item.mycraft.uranium_fleck": "Uranium Fleck",
   "item.mycraft.verdant_cartridge": "Verdant Cartridge",

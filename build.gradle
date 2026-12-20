@@ -35,6 +35,15 @@ if (demo) {
     if (playDigest == null) {
         sourceSets.main.java.srcDir('demo/src/main/java')
         sourceSets.main.resources.srcDir('demo/src/main/resources')
+        def compression = tasks.register('generateCopperlineCompression', Exec) {
+            def output = layout.buildDirectory.dir('generated/compression')
+            inputs.files('scripts/resource_compression.py', 'demo/content/compression.json')
+            outputs.dir(output)
+            doFirst { delete output.get().asFile }
+            def python = System.getProperty('os.name').startsWith('Windows') ? ['py', '-3'] : ['python3']
+            commandLine(python + ['scripts/resource_compression.py', output.get().asFile.absolutePath])
+        }
+        sourceSets.main.resources.srcDir(compression)
     } else {
         def runtimeJar = file(".local/play-runtime/${playDigest}/mycraft-copperline-${version}.jar")
         if (!runtimeJar.isFile()) throw new GradleException("Missing play build: ${runtimeJar}")

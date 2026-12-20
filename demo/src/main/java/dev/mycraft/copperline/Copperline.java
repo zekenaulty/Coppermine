@@ -74,6 +74,7 @@ public class Copperline {
         IntegrationContent.register(modBus);
         AssayContent.register(modBus);
         MetallurgyContent.register(modBus);
+        ResourceCompression.register(modBus);
         ToolmakingContent.register(modBus);
         OmniAttachments.register(modBus);
         OmniMaintenance.register(modBus);
