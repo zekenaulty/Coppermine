@@ -19,6 +19,13 @@ public final class LogicBlockEntity extends BlockEntity {
         logic = new LogicCircuit(((LogicBlock)state.getBlock()).type);
     }
 
+    // A conductive neighbor can in turn ask for direct power from each of its neighbors.
+    private static boolean available(Level level, BlockPos input) {
+        if (!level.hasChunkAt(input)) return false;
+        for (var side : Direction.Plane.HORIZONTAL) if (!level.hasChunkAt(input.relative(side))) return false;
+        return true;
+    }
+
     void step(Level level, BlockPos pos, BlockState state) {
         var front = state.getValue(LogicBlock.FACING);
         var rear = logic.type == LogicCircuit.Type.SEQUENCER ? Direction.UP : front.getOpposite();
@@ -27,16 +34,13 @@ public final class LogicBlockEntity extends BlockEntity {
             case COUNTER -> front.getClockWise();
             default -> front.getCounterClockWise();
         };
-        boolean loaded = level.hasChunkAt(pos.relative(rear))
-                && (logic.type.inputs < 2 || level.hasChunkAt(pos.relative(second)));
+        boolean loaded = available(level, pos.relative(rear))
+                && (!logic.usesSecondInput() || available(level, pos.relative(second)));
         if (!loaded) {
-            if (lastFront != null || logic.state() != 0) {
-                logic.rest();
-                level.blockEntityChanged(pos);
-            }
+            if (logic.rest()) level.blockEntityChanged(pos);
         } else {
             boolean a = level.getSignal(pos.relative(rear), rear) > 0;
-            boolean b = logic.type.inputs > 1 && level.getSignal(pos.relative(second), second) > 0;
+            boolean b = logic.usesSecondInput() && level.getSignal(pos.relative(second), second) > 0;
             if (lastFront != front) logic.baseline(a);
             if (logic.step(a, b)) level.blockEntityChanged(pos);
         }
@@ -70,6 +74,7 @@ public final class LogicBlockEntity extends BlockEntity {
     @Override public void removeComponentsFromTag(CompoundTag tag) {
         super.removeComponentsFromTag(tag);
         tag.remove("Logic");
+        tag.remove("Drive");
         tag.remove("Remaining");
     }
 }

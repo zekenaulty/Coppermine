@@ -110,6 +110,18 @@ public final class StationChannels {
         return true;
     }
 
+    private static boolean connects(net.minecraft.world.level.Level level, BlockPos conduit, Direction side) {
+        return level.isLoaded(conduit) && level.getBlockEntity(conduit) instanceof CopperlineConduitEntity c
+            && c.supportsDomain(ConduitDomain.REDSTONE) && !c.isSideClosed(side.getOpposite());
+    }
+
+    /** At startup the first previous-frame link mask is empty. Check the loaded neighbor directly. */
+    boolean connectedNow(Face face) {
+        var side = face.toWorld(station.front());
+        var level = station.getLevel();
+        return level != null && connects(level, pos().relative(side), side);
+    }
+
     /** Runs every server tick for a placed station: writers drive, then each face reads its network. */
     void tick(ServerLevel level) {
         if (station.isRemoved() || station.portable()) { rest(); return; }
@@ -129,8 +141,7 @@ public final class StationChannels {
             var side = face.toWorld(front);
             var conduit = at.relative(side);
             int base = face.ordinal() * CHANNELS;
-            if (level.isLoaded(conduit) && level.getBlockEntity(conduit) instanceof CopperlineConduitEntity c
-                    && c.supportsDomain(ConduitDomain.REDSTONE) && !c.isSideClosed(side.getOpposite())) {
+            if (connects(level, conduit, side)) {
                 links |= 1 << face.ordinal();
                 ConduitRedstone.observe(level, conduit, at, drives(face), observed, base);
             } else Arrays.fill(observed, base, base + CHANNELS, (byte) 0);

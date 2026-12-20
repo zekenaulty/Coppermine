@@ -226,9 +226,31 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         var role = menu.signal(endpoint);
         if (role != null) return text("role." + role.key());
         var control = menu.control(endpoint);
-        if (control != null) return outputName(control, endpoint);
+        if (control != null) {
+            // Leave room for the pin in the 36-pixel grid, even with sixteen parts installed.
+            int n = control.number();
+            int pin = control.outputPin(endpoint);
+            return switch (control.kind()) {
+                case SEQUENCER -> Component.literal("S" + n + " " + (char) ('A' + pin));
+                case CELL -> Component.literal("C" + n + (pin == 0 ? " Go" : " OK"));
+                case GATE -> Component.literal("Gate" + n);
+                case FORMER -> Component.literal("Edge" + n);
+                case COUNTER -> Component.literal("Cnt" + n);
+                default -> outputName(control, endpoint);
+            };
+        }
         var in = menu.input(endpoint);
-        return in == null ? null : inputName(in);
+        if (in == null) return null;
+        int n = in.control().number();
+        boolean first = in.slot() == 0;
+        return switch (in.control().kind()) {
+            case SEQUENCER -> Component.literal("S" + n + (first ? " H" : " R"));
+            case CELL -> Component.literal("C" + n + (first ? " In" : " R"));
+            case GATE -> Component.literal("G" + n + (first ? " A" : " B"));
+            case FORMER -> Component.literal("E" + n + " In");
+            case COUNTER -> Component.literal("#" + n + (first ? " In" : " R"));
+            default -> inputName(in);
+        };
     }
     private Component signalName(int endpoint) {
         var role = menu.signal(endpoint);

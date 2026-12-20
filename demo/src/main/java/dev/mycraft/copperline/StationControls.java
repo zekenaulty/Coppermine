@@ -44,8 +44,8 @@ public final class StationControls implements StationChannels.Writer {
     public static final int LIMIT = 16;
     /** Create's brass diode range, in ticks. */
     public static final int MIN_PERIOD = 2, MAX_PERIOD = 72000, DEFAULT_PERIOD = 20;
-    /** Ticks after loading or placement during which inputs are only sampled. */
-    private static final int SETTLE = 2;
+    /** A bus may refresh before its source ticks. Allow one more observation for the circuit baseline. */
+    private static final int SETTLE = 3;
 
     public enum Kind {
         LEVER("lever", 0, 0), BUTTON("button", 0, 0), TIMER("timer", 1, 20),
@@ -121,8 +121,10 @@ public final class StationControls implements StationChannels.Writer {
             if (pin == 0) endpoint = address;
             else extra[pin - 1] = address;
         }
-        private void restLogic() {
-            if (logic != null) { logic.rest(); on = false; }
+        private boolean restLogic() {
+            if (logic == null) return false;
+            on = false;
+            return logic.rest();
         }
         int mask() { return logic == null ? (on ? 1 : 0) : logic.mask(); }
 
@@ -374,21 +376,25 @@ public final class StationControls implements StationChannels.Writer {
     /** Reads every input, then steps every part. Runs every tick while the station is placed. */
     void tick(long now) {
         boolean dirty = false;
-        boolean baseline = settle > 0;
-        if (baseline) settle--;
+        boolean baseline = settle > 1; // existing Create controls sample twice
+        boolean circuitBaseline = settle > 0;
+        if (circuitBaseline) settle--;
         for (var c : controls) {
             boolean a = read(c.inputs[0]), b = read(c.inputs[1]);
             if (c.logic != null) {
                 boolean missing = false;
                 for (int slot = 0; slot < c.kind.inputs; slot++) {
-                    if (slot == 1 && c.kind == Kind.GATE && c.logic.setting == 7) continue;
+                    if (slot == 1 && !c.logic.usesSecondInput()) continue;
                     int addr = c.inputs[slot];
                     if (addr == StationSignals.UNBOUND) {
                         if (c.kind == Kind.GATE || slot == 0 && c.kind != Kind.SEQUENCER) missing = true;
-                    } else if (!station.channels.linked(StationChannels.face(addr))) missing = true;
+                    } else {
+                        var face = StationChannels.face(addr);
+                        if (!(circuitBaseline ? station.channels.connectedNow(face) : station.channels.linked(face))) missing = true;
+                    }
                 }
-                if (baseline) c.logic.baseline(a);
-                else if (missing) c.restLogic();
+                if (missing) dirty |= c.restLogic();
+                else if (circuitBaseline) c.logic.baseline(a);
                 else dirty |= c.logic.step(a, b);
                 c.on = c.mask() != 0;
                 c.high[0] = a;
@@ -531,7 +537,7 @@ public final class StationControls implements StationChannels.Writer {
                 c.part = ItemStack.parseOptional(registries, t.getCompound("Item"));
                 if (kind(c.part) != kind || c.part.getCount() != 1) continue;
                 c.logic.load(t);
-                c.on = false;
+                c.on = c.mask() != 0;
                 for (int pin = 1; pin < kind.outputs(); pin++) {
                     int addr = StationSignals.endpoint(t.getString("Output" + pin));
                     if (addr != StationSignals.UNBOUND && c.outputPin(addr) < 0 && at(addr) == null && inputAt(addr) == null)

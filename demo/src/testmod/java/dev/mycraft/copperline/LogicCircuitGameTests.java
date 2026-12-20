@@ -41,6 +41,11 @@ public final class LogicCircuitGameTests {
         cell.save(tag);
         cell = new LogicCircuit(Type.CELL);
         cell.load(tag);
+        h.assertTrue(cell.mask() == 1, "running cell lost its output during reload");
+        var detached = new LogicCircuit(Type.CELL);
+        detached.load(tag);
+        h.assertTrue(detached.rest(), "disconnect did not mark the run dirty");
+        for (int i = 0; i < 6; i++) step(h, detached, true, false, 0);
         step(h, cell, true, false, 1);
         step(h, cell, true, false, 2);
         step(h, cell, true, false, 2);
@@ -108,6 +113,57 @@ public final class LogicCircuitGameTests {
             h.assertTrue(controls.install(result, 1) == 1, "cannot reinstall counted part");
             h.assertTrue(controls.all().getFirst().period() == 1, "lost limit on eject");
             h.assertTrue(controls.level(Face.LEFT, 1) == 0, "reinstalled part retained old bindings");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 70)
+    public static void aHeldGateDoesNotCountTwiceWhenBothStationsReload(GameTestHelper h) {
+        var bus = new BlockPos(3, 2, 3);
+        StationChannelGameTests.conduit(h, bus);
+        // An extracting port makes the bus refresh even before the first station ticks.
+        var switchPart = StationChannelGameTests.switchOn(h, bus, Direction.NORTH, 1);
+        switchPart.toggle(0);
+        var source = StationChannelGameTests.table(h, bus.west()).controls();
+        var sink = StationChannelGameTests.table(h, bus.east()).controls();
+        source.install(Kind.GATE.item(), 1);
+        var gate = source.all().getFirst();
+        source.setPeriod(gate, 2); // OR
+        source.bindInput(StationChannels.index(Face.RIGHT, 1), gate, 0);
+        source.bindInput(StationChannels.index(Face.RIGHT, 2), gate, 1);
+        source.bind(StationChannels.index(Face.RIGHT, 3), gate);
+        sink.install(Kind.COUNTER.item(), 1);
+        var count = sink.all().getFirst();
+        sink.setPeriod(count, 2);
+        sink.bindInput(StationChannels.index(Face.LEFT, 3), count, 0);
+        sink.bind(StationChannels.index(Face.LEFT, 4), count);
+        h.runAfterDelay(6, () -> switchPart.toggle(0));
+        for (int tick : new int[]{15, 26}) h.runAfterDelay(tick, () -> {
+            var registries = h.getLevel().registryAccess();
+            var a = (ProjectTableEntity) h.getBlockEntity(bus.west());
+            var b = (ProjectTableEntity) h.getBlockEntity(bus.east());
+            h.assertTrue(a.channels().driven(Face.RIGHT, 3) == 15 && b.channels().observed(Face.LEFT, 3) == 15,
+                "held gate level did not propagate");
+            var producer = a.saveWithoutMetadata(registries);
+            var consumer = b.saveWithoutMetadata(registries);
+            h.setBlock(bus.west(), Blocks.AIR);
+            h.setBlock(bus.east(), Blocks.AIR);
+            // Fresh entities with empty observation buffers, in opposite tick orders.
+            for (boolean first : new boolean[]{tick == 15, tick != 15})
+                StationChannelGameTests.table(h, first ? bus.west() : bus.east())
+                    .loadWithComponents(first ? producer : consumer, registries);
+            var restored = (ProjectTableEntity) h.getBlockEntity(bus.west());
+            h.assertTrue(restored.controls().level(Face.RIGHT, 3) == 15, "reload dropped the held gate");
+        });
+        h.runAfterDelay(36, () -> {
+            var b = (ProjectTableEntity) h.getBlockEntity(bus.east());
+            h.assertTrue(b.channels().driven(Face.LEFT, 4) == 0, "a reload counted a held level again");
+            switchPart.toggle(0);
+        });
+        h.runAfterDelay(42, () -> switchPart.toggle(0));
+        h.runAfterDelay(51, () -> {
+            var b = (ProjectTableEntity) h.getBlockEntity(bus.east());
+            h.assertTrue(b.channels().driven(Face.LEFT, 4) == 15, "lost the first count or ignored a fresh rising edge");
             h.succeed();
         });
     }

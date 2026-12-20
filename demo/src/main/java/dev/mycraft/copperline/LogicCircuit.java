@@ -62,10 +62,16 @@ public final class LogicCircuit {
     }
 
     /** Detaching, rewiring and packing drop transient work but retain progress and phase. */
-    void rest() {
+    boolean rest() {
+        boolean changed = mask != 0 || type != Type.COUNTER && state != 0;
         ready = false;
         mask = 0;
         if (type != Type.COUNTER) state = 0;
+        return changed;
+    }
+
+    boolean usesSecondInput() {
+        return type.inputs == 2 && !(type == Type.GATE && setting == 7);
     }
 
     /** Baseline high inputs after load without consuming any remaining loaded ticks. */
@@ -77,7 +83,7 @@ public final class LogicCircuit {
     boolean step(boolean a, boolean b) {
         boolean rising = ready && a && !last, falling = ready && !a && last;
         baseline(a);
-        int before = state, old = mask;
+        int before = state, old = mask, oldPhase = phase;
         switch (type) {
             case FORMER -> {
                 if (state > 0) state--;
@@ -114,7 +120,7 @@ public final class LogicCircuit {
                 }
             }
         }
-        return before != state || old != mask;
+        return before != state || old != mask || oldPhase != phase;
     }
 
     /** Items carry only a bounded setting plus durable progress, with the default omitted for stacking. */
@@ -138,6 +144,7 @@ public final class LogicCircuit {
 
     void save(CompoundTag tag) {
         tag.putInt("Logic", packed());
+        if (mask != 0) tag.putInt("Drive", mask);
         if (type == Type.CELL || type == Type.FORMER || type == Type.SEQUENCER) tag.putInt("Remaining", state);
     }
 
@@ -146,5 +153,8 @@ public final class LogicCircuit {
         if (type == Type.CELL) state = Math.clamp(tag.getInt("Remaining"), -2, type.maximum);
         if (type == Type.SEQUENCER) state = Math.clamp(tag.getInt("Remaining"), 0, type.maximum);
         if (type == Type.FORMER) state = Math.clamp(tag.getInt("Remaining"), 0, 2);
+        // Keep a held level steady while the station resamples its networks. Never load overlapping pins.
+        int drive = tag.getInt("Drive");
+        if (drive > 0 && drive < (1 << type.outputs) && Integer.bitCount(drive) == 1) mask = drive;
     }
 }
