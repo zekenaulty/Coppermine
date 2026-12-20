@@ -32,4 +32,4 @@ The small Wiring cells use short pin labels. S1 B means sequencer 1, output B. C
 
 ## In Minecraft
 
-These captures come from a disposable NeoForge 1.21.1 world with all five boards installed. See the [physical boards](evidence/logic/boards.png), [named Panel](evidence/logic/panel.png) and [Wiring pin labels](evidence/logic/wiring.png). The client changed a period from 20 to 21 ticks and observed the sequence advancing one output at a time. The two menu captures hide JEI to show the side tray. JEI can overlap the Worn Gear tray at 1280 × 800.
+These captures come from a disposable NeoForge 1.21.1 world with all five boards installed. See the [physical boards](evidence/logic/boards.png), [named Panel](evidence/logic/panel.png) and [Wiring pin labels](evidence/logic/wiring.png). The client changed a period from 20 to 21 ticks and observed the sequence advancing one output at a time. The two menu captures hide JEI to show the side tray. An overlap with Worn Gear at 1280 × 800 prompted a follow-up to reserve that area in JEI.
