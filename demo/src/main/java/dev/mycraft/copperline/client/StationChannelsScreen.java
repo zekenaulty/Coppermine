@@ -142,15 +142,6 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         setFocused(null);
     }
 
-    /** What is on an endpoint as a {@link StationChannelsMenu.Bind} code: a signal's id, a control's or an input's code, or -1. */
-    private int codeAt(int endpoint) {
-        var role = menu.signal(endpoint);
-        if (role != null) return role.ordinal();
-        var control = menu.control(endpoint);
-        if (control != null) return control.outputCode(control.outputPin(endpoint));
-        var in = menu.input(endpoint);
-        return in == null ? -1 : in.code();
-    }
     /** The control on the selected endpoint, by its output or one of its inputs, or null. */
     private StationChannelsMenu.ControlView part() {
         var control = menu.control(endpoint());
@@ -196,8 +187,8 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
             if (available.test(control.output(pin))) codes.add(control.outputCode(pin));
         for (var control : controls) for (int slot = 0; slot < control.kind().inputs; slot++)
             if (available.test(control.input(slot))) codes.add(control.inputCode(slot));
-        int at = codes.indexOf(codeAt(endpoint()));
-        PacketDistributor.sendToServer(new StationChannelsMenu.Bind(menu.containerId, endpoint(), codes.get(Math.floorMod(at + step, codes.size()))));
+        int at = codes.indexOf(menu.codeAt(endpoint()));
+        PacketDistributor.sendToServer(menu.pendingBinding(endpoint(), codes.get(Math.floorMod(at + step, codes.size()))));
     }
 
     private static Component controlName(StationChannelsMenu.ControlView control) {
@@ -539,7 +530,7 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
             var label = menu.label(face, cell);
             lines.add(label.isEmpty() ? colour(cell) : Component.literal(label).append(" · ").append(colour(cell)));
             int at = StationChannels.index(face, cell);
-            if (codeAt(at) != -1) lines.add(text("cell_signal", signalName(at)));
+            if (menu.codeAt(at) != -1) lines.add(text("cell_signal", signalName(at)));
             if (!menu.linked(face)) lines.add(text("unlinked", MachineItemSidePanel.faceName(face)));
             else {
                 int driven = menu.driven(face, cell), seen = menu.observed(face, cell);

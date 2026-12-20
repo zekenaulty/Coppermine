@@ -183,11 +183,15 @@ public final class LogicCircuitGameTests {
         var c = t.controls().all().getFirst();
         h.assertFalse(menu.bind(p, 0, StationChannelsMenu.CONTROL + c.id), "closed menu changed wiring");
         p.containerMenu = menu;
+        var staleMove = menu.pendingBinding(StationChannels.index(Face.BACK, 7), StationChannelsMenu.EXTRA + c.id);
+        var staleClear = menu.pendingBinding(StationChannels.index(Face.FRONT, 1), -1);
         for (int pin = 0; pin < 4; pin++) {
             int addr = StationChannels.index(Face.FRONT, pin);
             int code = (pin == 0 ? StationChannelsMenu.CONTROL : StationChannelsMenu.EXTRA + 1000 * (pin - 1)) + c.id;
-            h.assertTrue(menu.bind(p, addr, code) && menu.control(addr).outputPin(addr) == pin, "lost pin " + pin);
+            h.assertTrue(menu.applyBinding(p, menu.pendingBinding(addr, code)) && menu.control(addr).outputPin(addr) == pin, "lost pin " + pin);
         }
+        h.assertFalse(menu.applyBinding(p, staleMove), "stale edit stole a newly bound pin");
+        h.assertFalse(menu.applyBinding(p, staleClear), "stale clear disconnected a new binding");
         h.assertTrue(menu.configure(p, StationChannels.index(Face.FRONT, 2), 5) && c.period() == 5
                 && t.controls().all().get(1).period() == 20, "settings crossed between parts");
         h.assertFalse(menu.configure(p, StationChannels.index(Face.FRONT, 1), 1201), "oversized interval accepted");

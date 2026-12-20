@@ -79,11 +79,13 @@ public final class ProjectTableContent {
                 .playToServer(DrawerReserveViewPayload.TYPE,DrawerReserveViewPayload.CODEC,DrawerReserveViewPayload::handle)
                 .playToServer(DrawerReservePayload.TYPE,DrawerReservePayload.CODEC,DrawerReservePayload::handle)
                 .playToServer(StationChannelsMenu.Label.TYPE,StationChannelsMenu.Label.CODEC,StationChannelsMenu.Label::handle)
-                .playToServer(StationChannelsMenu.Bind.TYPE,StationChannelsMenu.Bind.CODEC,StationChannelsMenu.Bind::handle)
                 .playToServer(StationChannelsMenu.Operate.TYPE,StationChannelsMenu.Operate.CODEC,StationChannelsMenu.Operate::handle)
-                .playToServer(StationChannelsMenu.Configure.TYPE,StationChannelsMenu.Configure.CODEC,StationChannelsMenu.Configure::handle)
                 .playToServer(ProjectTableReturnPayload.TYPE,ProjectTableReturnPayload.CODEC,ProjectTableReturnPayload::handle)
                 .playToClient(ProjectTableReturnClosedPayload.TYPE,ProjectTableReturnClosedPayload.CODEC,ProjectTableReturnClosedPayload::handle));
+        bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event) ->
+            event.registrar("2")
+                .playToServer(StationChannelsMenu.Bind.TYPE,StationChannelsMenu.Bind.CODEC,StationChannelsMenu.Bind::handle)
+                .playToServer(StationChannelsMenu.Configure.TYPE,StationChannelsMenu.Configure.CODEC,StationChannelsMenu.Configure::handle));
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);

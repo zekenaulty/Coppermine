@@ -320,17 +320,51 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
         super.broadcastChanges();
     }
 
+    /** What is on an endpoint as a {@link Bind} code: a signal's id, a control's or an input's code, or -1. */
+    public int codeAt(int endpoint) {
+        var role = signal(endpoint);
+        if (role != null) return role.ordinal();
+        var control = control(endpoint);
+        if (control != null) return control.outputCode(control.outputPin(endpoint));
+        var in = input(endpoint);
+        return in == null ? -1 : in.code();
+    }
+
+    /** Compare both places the user saw. A concurrent edit must not silently move someone else's pin. */
+    public Bind pendingBinding(int endpoint, int code) {
+        int source = StationSignals.UNBOUND;
+        var role = StationSignals.Role.byId(code);
+        if (role != null) source = endpoint(role);
+        else if (code >= CONTROL) {
+            for (var control : controls()) {
+                for (int pin = 0; pin < control.kind().outputs(); pin++)
+                    if (code == control.outputCode(pin)) source = control.output(pin);
+                for (int slot = 0; slot < control.kind().inputs; slot++)
+                    if (code == control.inputCode(slot)) source = control.input(slot);
+            }
+        }
+        return new Bind(containerId, endpoint, code, codeAt(endpoint), source);
+    }
+
+    boolean applyBinding(ServerPlayer player, Bind edit) {
+        if (edit.menu != containerId || edit.endpoint < 0 || edit.endpoint >= StationChannels.ENDPOINTS
+                || table == null || !canModify(player)) return false;
+        refreshSnapshot();
+        return edit.equals(pendingBinding(edit.endpoint, edit.role)) && bind(player, edit.endpoint, edit.role);
+    }
+
     /** A built-in signal put on, or with role -1 taken off, one endpoint in the Channels view. */
-    public record Bind(int menu, int endpoint, int role) implements CustomPacketPayload {
+    public record Bind(int menu, int endpoint, int role, int previous, int source) implements CustomPacketPayload {
         public static final Type<Bind> TYPE = new Type<>(Copperline.id("station_signal_bind"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Bind> CODEC = StreamCodec.of(
-            (b, p) -> { b.writeVarInt(p.menu); b.writeVarInt(p.endpoint); b.writeVarInt(p.role); },
-            b -> new Bind(b.readVarInt(), b.readVarInt(), b.readVarInt()));
+            (b, p) -> { b.writeVarInt(p.menu); b.writeVarInt(p.endpoint); b.writeVarInt(p.role);
+                b.writeVarInt(p.previous); b.writeVarInt(p.source); },
+            b -> new Bind(b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt()));
         @Override public Type<Bind> type() { return TYPE; }
         public static void handle(Bind p, IPayloadContext ctx) {
             ctx.enqueueWork(() -> {
                 if (ctx.player() instanceof ServerPlayer sp && sp.containerMenu instanceof StationChannelsMenu menu
-                        && menu.containerId == p.menu) menu.bind(sp, p.endpoint, p.role);
+                        && menu.containerId == p.menu) menu.applyBinding(sp, p);
             });
         }
     }
