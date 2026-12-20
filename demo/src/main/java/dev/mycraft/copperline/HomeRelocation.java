@@ -256,6 +256,8 @@ final class HomeRelocation {
             record.villageGenerated = entry.generated;
             record.villageReady = entry.status == NearbyVillages.Status.READY;
         }
+        var respawns = OfflineHomeRespawns.prepare(level.getServer(), record, false);
+        if (respawns.isEmpty()) return Optional.of("the team's offline respawns could not be checked");
         try (var claims = new HomeClaimTransfer(level)) {
             var denied = claims.apply(record, false);
             if (denied.isPresent()) return denied;
@@ -280,7 +282,6 @@ final class HomeRelocation {
                     nearby.complete(owner, village, false);
                 }
                 carryPlayers(level, owner, box(record.min, record.max), shift);
-                OfflineHomeRespawns.moved(level.getServer(), record, false);
             } catch (RuntimeException failure) {
                 LogUtils.getLogger().error("A home move failed part way; restoring both sites", failure);
                 restore(level, record);
@@ -288,6 +289,7 @@ final class HomeRelocation {
                 return Optional.of("the move failed part way and both sites were restored");
             }
             claims.commit();
+            respawns.get().commit();
         }
         return Optional.empty();
     }
@@ -310,12 +312,14 @@ final class HomeRelocation {
             return Optional.of("your registered home is no longer at the moved site");
         var refusal = refusal(level, owner, box(record.targetMin(), record.targetMax()), box(record.min, record.max));
         if (refusal.isPresent()) return refusal;
+        var respawns = OfflineHomeRespawns.prepare(level.getServer(), record, true);
+        if (respawns.isEmpty()) return Optional.of("the team's offline respawns could not be checked");
         try (var claims = new HomeClaimTransfer(level)) {
             var denied = claims.apply(record, true);
             if (denied.isPresent()) return denied;
             restore(level, record);
-            OfflineHomeRespawns.moved(level.getServer(), record, true);
             claims.commit();
+            respawns.get().commit();
         }
         delete(level.getServer(), owner);
         return Optional.empty();

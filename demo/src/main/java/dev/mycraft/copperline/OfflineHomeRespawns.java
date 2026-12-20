@@ -1,11 +1,13 @@
 package dev.mycraft.copperline;
 
+import com.mojang.logging.LogUtils;
 import dev.ftb.mods.ftbteams.api.FTBTeamsAPI;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -52,41 +54,67 @@ final class OfflineHomeRespawns extends SavedData {
             new Factory<>(OfflineHomeRespawns::new, OfflineHomeRespawns::load, null), "mycraft_offline_home_respawns");
     }
 
-    static void moved(MinecraftServer server, HomeRelocation.Record record, boolean reverse) {
-        var manager = FTBTeamsAPI.api().getManager();
-        var team = manager.getTeamByID(record.owner);
-        if (team.isEmpty()) return;
-        var shift = new Shift(record.dimension, record.min, record.max, record.shift);
-        var data = of(server);
-        // Finish all external lookups before modifying saved state. Online players with
-        // a deferred or vetoed spawn change can still have a previous move to undo.
-        var members = team.get().getMembers().stream()
-            .filter(id -> server.getPlayerList().getPlayer(id) == null || data.pending.containsKey(id))
-            .filter(id -> manager.getTeamForPlayerID(id).filter(t -> t.getId().equals(record.owner)).isPresent())
-            .toList();
-        for (var id : members) data.queue(id, record.owner, reverse ? shift.inverse() : shift);
+    /** No team lookups, external callbacks or saved data loads after either site changes. */
+    static Optional<Batch> prepare(MinecraftServer server, HomeRelocation.Record record, boolean reverse) {
+        try {
+            var api = FTBTeamsAPI.api();
+            if (!api.isManagerLoaded() || api.getManager().getServer() != server) return Optional.empty();
+            var manager = api.getManager();
+            var data = of(server);
+            var members = new HashSet<UUID>();
+            manager.getTeamByID(record.owner).ifPresent(team -> {
+                for (var id : team.getMembers()) {
+                    // A deferred or vetoed login change can still have a move to undo.
+                    if (server.getPlayerList().getPlayer(id) != null && !data.pending.containsKey(id)) continue;
+                    if (manager.getTeamForPlayerID(id).filter(t -> t.getId().equals(record.owner)).isPresent())
+                        members.add(id);
+                }
+            });
+            var shift = new Shift(record.dimension, record.min, record.max, record.shift);
+            return Optional.of(data.stage(members, record.owner, reverse ? shift.inverse() : shift));
+        } catch (RuntimeException failure) {
+            LogUtils.getLogger().error("Could not prepare offline home respawns for {}", record.owner, failure);
+            return Optional.empty();
+        }
     }
 
-    void queue(UUID id, UUID owner, Shift shift) {
-        var trail = pending.get(id);
-        if (trail == null || !trail.owner().equals(owner)) {
-            pending.put(id, new Trail(owner, new ArrayList<>(List.of(shift))));
-        } else {
-            var steps = trail.steps();
-            if (steps.isEmpty()) return; // Overflow marker. Never apply a truncated route.
+    record Batch(OfflineHomeRespawns data, Map<UUID, Optional<Trail>> changes) {
+        void commit() {
+            changes.forEach((id, result) -> {
+                if (result.isPresent()) data.pending.put(id, result.get());
+                else {
+                    data.pending.remove(id);
+                    data.waitingForTeam.remove(id);
+                }
+            });
+            if (!changes.isEmpty()) data.setDirty();
+        }
+    }
+
+    Batch stage(Set<UUID> members, UUID owner, Shift shift) {
+        var changes = new HashMap<UUID, Optional<Trail>>();
+        for (var id : members) {
+            var trail = pending.get(id);
+            if (trail == null || !trail.owner().equals(owner)) {
+                changes.put(id, Optional.of(new Trail(owner, List.of(shift))));
+                continue;
+            }
+            var steps = new ArrayList<>(trail.steps());
+            if (steps.isEmpty()) continue; // Overflow marker. Never apply a truncated route.
             if (steps.getLast().equals(shift.inverse())) {
                 steps.removeLast();
                 if (steps.isEmpty()) {
-                    pending.remove(id);
-                    waitingForTeam.remove(id);
+                    changes.put(id, Optional.empty());
+                    continue;
                 }
             } else if (steps.size() == LIMIT) {
                 steps.clear();
             } else {
                 steps.add(shift);
             }
+            changes.put(id, Optional.of(new Trail(owner, List.copyOf(steps))));
         }
-        setDirty();
+        return new Batch(this, Map.copyOf(changes));
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -132,7 +160,7 @@ final class OfflineHomeRespawns extends SavedData {
                 if (!target.equals(player.getRespawnPosition()) || !dimension.equals(player.getRespawnDimension())) {
                     // A veto may be temporary. Retry only that exact binding next login.
                     var retry = new Shift(dimension, spawn, spawn, target.subtract(spawn));
-                    pending.put(id, new Trail(owner, new ArrayList<>(List.of(retry))));
+                    pending.put(id, new Trail(owner, List.of(retry)));
                     setDirty();
                     player.sendSystemMessage(Component.literal("Your respawn change was blocked. Check your bed before travelling."));
                     return;
@@ -184,7 +212,7 @@ final class OfflineHomeRespawns extends SavedData {
                 steps.add(new Shift(ResourceKey.create(Registries.DIMENSION, key), BlockPos.of(move.getLong("Min")),
                     BlockPos.of(move.getLong("Max")), BlockPos.of(move.getLong("Offset"))));
             }
-            data.pending.put(saved.getUUID("Player"), new Trail(saved.getUUID("Owner"), steps));
+            data.pending.put(saved.getUUID("Player"), new Trail(saved.getUUID("Owner"), List.copyOf(steps)));
         }
         return data;
     }
