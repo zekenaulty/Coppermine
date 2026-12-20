@@ -24,7 +24,7 @@ Image requests are paid. They are `copperline_pack.py paint`, `block_textures.py
 ## Rules
 
 - **Use the right interpreter.** On the owner's workstation, `python` has Pillow and `py -3` may not. Install NumPy too for full overlay renders.
-- **Never repaint from the 16× output.** The painted originals, masks and 64× archive live outside the repo (the client's `resourcepacks/`, `.local/copperline-64x`). Keep the whole `.local/copperline-64x` folder, including its manifest and receipts.
+- **Never repaint from the 16× output.** Keep the private collection outside Git, including the client's `resourcepacks/` and the entire `.local/copperline-64x` folder with its manifest and receipts. Save approved, first-party Workshop exports in [art and assets](../../../art-and-assets/README.md) with checksums so the Windows copy tool can pick them up.
 - **A new item gets its own sheet.** Sheets that were already requested keep their cells. `update` renders only new sprites and keeps published ones.
 - **Painted art replaces procedural output.** Once the painted collection has replaced a procedural script's output, that script's `--check` reports the replaced files as "outdated". `flintlock.py --check` does this on main. Compare with main before calling it a regression. Don't rerun the script without `--check` over painted art.
 - **Third-party packs stay local.** PureBDcraft and the Create community patch are read on your machine for palette and layout only. Never copy their files into the repo or the shipped pack.
