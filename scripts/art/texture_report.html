@@ -76,6 +76,7 @@ const rows=config.rows.sort((a,b)=>priority[a.status]-priority[b.status] || a.na
 const mods=[...new Set(rows.map(t=>t.ns))].sort();
 for(const ns of mods)$('mod').add(new Option(ns==='mycraft'?'Copperline':ns,ns));
 text('heading',(config.mode==='gaps'?'Patch alignment':'Original collection')+'   /   64×   /   Local snapshot');
+$('switch').hidden=!!config.originalOnly;
 $('switch').href=config.mode==='gaps'?'original/index.html':'../index.html';
 text('switch',config.mode==='gaps'?'View originals ↗':'View patch coverage ↗');
 let active=rows.find(t=>t.name==='integrated_kiln_front_lit' && t.status==='Ready') || rows[0];
@@ -95,7 +96,7 @@ function inspect(){
   paint($('hero'),view==='source'?t.source:t.image,view==='repeat'?4:1);
   $('source').hidden=!t.source;$('views').hidden=!t.image;
   for(const id of ['single','repeat','source'])$(id).classList.toggle('active',view===id);
-  text('note',view==='source'?'Original mod artwork':t.info);
+  text('note',view==='source'?'Base artwork':t.info);
   text('usage',t.users.length+' model reference'+(t.users.length===1?'':'s'));
   text('users',t.users.join(' · '));
   const gap=t.status==='Gap',patch=t.status==='Patch';
