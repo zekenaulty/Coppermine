@@ -196,6 +196,18 @@ Fixed layouts are counted separately as `native`. This includes existing station
 
 Pass an individual tier ZIP to `texture_progress.py` to check that archive, its effective tiers and metadata. The CSV groups remaining work into review batches of at most six. It distinguishes paintings, variants, registered treatments and inherited paths. A changed hash proves a byte change only. The shulker block sprite, for example, supplies particles while the placed box uses an entity skin. Run the Chromium gallery regression with `CHROME_BIN` set to a local Chromium executable.
 
+### Fit the drafting desk and village fittings
+
+The collection fits the enchanting book, armor stand, minecart, bell, Create train and logistics hats, and minecart coupling from their locked models. Compare turning and resting pages. Check the stand from the rear, the bell in motion, and both cart ends. The hats share geometry, but the logistics visor uses a different paint mask. The coupling connector stretches a narrow piece of the atlas. Inspect the joint on rails.
+
+For the private drafting layer add `--drafting "$out/drafting"` to the layered export command. Keep two opaque square PNG masters and a UTF-8 `selection.json` in that folder. Use `sheet.png` for the cobalt board with small copper corner bindings and `vellum.png` for a quiet dark repeat. Give the JSON object two keys, `sheet` and `vellum`. Each value records the retained `prompt` and the lowercase `sha256` of that original PNG. Omitting the option keeps all four paths inherited.
+
+- The small, medium and large Create blueprint faces cover one, two and three blocks per side. Their source sheets are 16, 32 and 64 pixels wide. Only the first 48 × 48 pixels of the large sheet are visible. Register the binding inside that region. Inspect the one-pixel sides and the small sheet’s rotated crop on the track station assembly flag.
+- For the 1,254-pixel board, the available detail per block is 1,254, 627 and 418 pixels respectively. The large board falls back to 64× in the 512× pack. Count these as three fitted faces sharing one painting.
+- FTB Quests tiles the fixed 256-pixel paper at 64 logical pixels behind both the quest tree and the key reference. Compare a full screen of repeated tiles under labels, lines and icons. Check the join against ordinary grid lines in the interior. The native sheet retains its size in every archive.
+
+With the locked demo JARs available, set `PYTHONPATH` to `scripts` and run `python -m unittest drafting_test create_plates_test village_fixtures_test`. The private proof and masters stay outside Git.
+
 ### Fit wildlife, fish and status sprites
 
 The layered build recognizes 28 wildlife skins, 17 fish layers and 104 interface sprites on the locked Minecraft client. These are fitted finishes. Compare the same animal across states. Preserve the placement of sleeping fox eyes, angry bee eyes and nectar, panda expressions and the translucent fin texels. View both sides of the salmon and all three pufferfish inflations. Tropical fish need twelve colored combinations on the two rigs. A pattern can extend beyond its base mask, so test each tint pass independently and then composite them in game.
