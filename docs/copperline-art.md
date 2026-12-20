@@ -11,7 +11,7 @@ python scripts/art/bake_collection.py "D:\Copperline\client\resourcepacks\Copper
 python scripts/art/bake_collection.py "D:\Copperline\client\resourcepacks\Copperline-64x.zip" --write
 ```
 
-Keep the original painted sheets, source masks and high-resolution archive outside the repository. Repeatedly painting from the smaller output can lose detail. The four 16 × 96 corner pipes are static profiles. Only treat a strip as animated when it has animation metadata.
+Keep the private collection's original painted sheets, source masks and high-resolution archive outside the repository. The [Workshop snapshot](../art-and-assets/README.md) contains its own new paintings and a separate preview pack. Repeatedly painting from the smaller output can lose detail. The four 16 × 96 corner pipes are static profiles. Only treat a strip as animated when it has animation metadata.
 
 ## Rebuild conduit models
 
