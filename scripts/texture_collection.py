@@ -9,10 +9,10 @@ from zipfile import BadZipFile, ZipFile
 
 from PIL import Image
 
-from art import (armor_materials, create_surfaces, crew_materials, dyed_materials,
-                 entity_materials, fish_materials, fluid_materials, furniture_materials,
+from art import (armor_materials, create_plates, create_surfaces, crew_materials, drafting,
+                 dyed_materials, entity_materials, fish_materials, fluid_materials, furniture_materials,
                  interface_materials, livestock_materials, pack_finishes, pottery_materials,
-                 reading_materials, station_surfaces, status_materials, wall_art,
+                 reading_materials, station_surfaces, status_materials, village_fixtures, wall_art,
                  wheel_materials, wildlife_materials, wood_species)
 from art.texture_sheets import digest, png
 from art.texture_sources import verified_sources
@@ -112,7 +112,8 @@ def build(args):
     if gallery.keys() & painted["sources"].keys():
         raise ValueError("Conflicting original art sources")
     liquids = fluid_materials.load(getattr(args, "liquids", None))
-    pending = set(gallery) | set(painted["sources"]) | set(layers) | set(variants) | set(legacy)
+    papers = drafting.load(getattr(args, "drafting", None))
+    pending = set(gallery) | set(painted["sources"]) | set(layers) | set(variants) | set(legacy) | set(papers)
     entries = {}
     counts = Counter()
     for row, data, meta in verified_sources(args.inventory, args.minecraft_jar, args.mod_cache):
@@ -127,6 +128,12 @@ def build(args):
             for pack in packs.values():
                 if pack.get(entry + ".mcmeta") != meta:
                     raise ValueError(f"Painting metadata changed for {entry}")
+        elif entry in papers:
+            outputs, details = drafting.render(papers[entry], entry, row, data, meta, packs)
+            for size, pack in packs.items():
+                pack[entry] = outputs[size]
+            record.update(details)
+            method = details["method"]
         elif entry in gallery:
             outputs, details = wall_art.render(gallery[entry], row, meta, packs)
             for size, pack in packs.items():
@@ -172,6 +179,10 @@ def build(args):
                 renderer = armor_materials
             elif (ns, name) in furniture_materials.SUPPORTED:
                 renderer = furniture_materials
+            elif (ns, name) in village_fixtures.SUPPORTED:
+                renderer = village_fixtures
+            elif (ns, name) in create_plates.SUPPORTED:
+                renderer = create_plates
             elif (ns, name) in pottery_materials.SUPPORTED:
                 renderer = pottery_materials
             elif (ns, name) in reading_materials.SUPPORTED:
@@ -214,6 +225,8 @@ def build(args):
         record["method"] = method
         entries[entry] = record
         counts[method] += 1
+    if papers:
+        drafting.verify(entries)
     if liquids:
         raise ValueError(f"Unmatched fluid surfaces: {sorted(liquids)}")
     if pending:
@@ -230,6 +243,7 @@ def build(args):
         archive = zip_bytes(pack)
         files[root / filename] = archive
         large_works = sum(entries[k]["pixels"] >= size for k in gallery)
+        large_works += sum(entries[k]["pixels"] >= size for k in papers if k in drafting.BOARDS)
         at_target = (painted["tiers"][str(size)]["at_target"] + large_works if size > 64
                      else len(entries) - counts["inherited"] - native)
         fallback = len(entries) - counts["inherited"] - at_target - native
@@ -261,6 +275,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ("inventory", "minecraft-jar", "mod-cache", "workshop-sources", "uv-csv", "original", "painted", "out"):
         parser.add_argument("--" + flag, required=True, type=Path)
+    parser.add_argument("--drafting", type=Path, help="Original Create blueprint and tiled quest paper masters")
     parser.add_argument("--liquids", type=Path, help="Measured ripple sheet with source and playback hashes")
     parser.add_argument("--gallery", type=Path, help="Original paintings with measured sheet selections")
     parser.add_argument("--workshop-library", type=Path, help="Optional private Copperline 64x job library")

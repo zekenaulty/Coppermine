@@ -166,6 +166,9 @@ def layers(source, pack, targets, actual):
     if painted["sizes"].keys() != dedicated:
         raise ValueError("Painting tier and layer methods disagree")
 
+    from art import drafting
+    drafting.verify(entries)
+
     result = {}
     fluids = {key: entries[name] for key, name in names.items() if entries[name]["method"] == "fitted fluid"}
     if fluids:
@@ -200,6 +203,11 @@ def layers(source, pack, targets, actual):
             result[key] = (method, size, "native", "", "")
             continue
         effective = painted["sizes"].get(name, min(size, 64))
+        if method == drafting.BOARD_METHOD:
+            effective = size if record["pixels"] >= size else 64
+            side = drafting.BOARDS[name][0] * effective // 16
+            if dimensions != (side, side):
+                raise ValueError(f"Changed blueprint UV sheet: {name}")
         if method == "original wall art":
             w, h = (int(targets[key][k]) for k in ("Width", "Height"))
             cols, rows = w // 16, h // 16
