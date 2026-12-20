@@ -189,7 +189,7 @@ final class HomeRelocation {
             record.targetEntities = compounds(tag.getList("TargetEntities", Tag.TAG_COMPOUND));
             record.claims = tag.getLongArray("Claims");
             if (tag.contains("Home")) record.home = BlockPos.of(tag.getLong("Home"));
-            record.origin = tag.contains("Origin", Tag.TAG_LONG) ? BlockPos.of(tag.getLong("Origin")) : record.home;
+            if (tag.contains("Origin", Tag.TAG_LONG)) record.origin = BlockPos.of(tag.getLong("Origin"));
             if (tag.contains("VillageAnchor")) {
                 record.villageAnchor = BlockPos.of(tag.getLong("VillageAnchor"));
                 if (tag.contains("Village")) record.village = BlockPos.of(tag.getLong("Village"));
@@ -310,7 +310,11 @@ final class HomeRelocation {
         if (!record.owner.equals(owner)) return Optional.of("the saved move belongs to a different team");
         if (!loaded(level, record)) return Optional.of("both sites must be loaded");
         var home = HubContent.Registry.of(level.getServer()).get(owner, HubContent.Home.WILDS);
-        if (home == null || record.origin == null || !record.origin.offset(record.shift).equals(home.origin()))
+        // Before separate origins, a team could change the arrival after moving. Its migrated
+        // center may be anywhere inside the moved box. New snapshots have an exact address.
+        if (home == null || record.home == null || (record.origin == null
+                ? !box(record.targetMin(), record.targetMax()).contains(home.origin().getCenter())
+                : !record.origin.offset(record.shift).equals(home.origin())))
             return Optional.of("your registered home is no longer at the moved site");
         var refusal = refusal(level, owner, box(record.targetMin(), record.targetMax()), box(record.min, record.max));
         if (refusal.isPresent()) return refusal;
@@ -337,8 +341,9 @@ final class HomeRelocation {
         record.target.place(level, record.targetMin());
         spawn(level, record.sourceEntities, BlockPos.ZERO);
         spawn(level, record.targetEntities, BlockPos.ZERO);
-        if (record.home != null && record.origin != null)
-            HubContent.Registry.of(level.getServer()).relocate(record.owner, HubContent.Home.WILDS, record.origin, record.home);
+        if (record.home != null)
+            HubContent.Registry.of(level.getServer()).relocate(record.owner, HubContent.Home.WILDS,
+                record.origin == null ? record.home : record.origin, record.home);
         var nearby = NearbyVillages.registry(level);
         if (record.villageAnchor != null) {
             nearby.entries.put(record.owner, new NearbyVillages.Entry(record.owner, record.villageAnchor));

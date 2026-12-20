@@ -2,6 +2,7 @@ package dev.mycraft.copperline;
 
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -9,6 +10,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Sheep;
@@ -153,6 +156,34 @@ public final class HomeMoveGameTests {
         h.assertTrue(HomeRelocation.revert(level,owner).isEmpty() && registry.get(owner,wilds).equals(address)
             && level.getBlockState(origin.west(2)).is(Blocks.COPPER_BLOCK) && HubContent.safeHome(level,arrival),
             "revert lost the original center or arrival");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void legacyMoveCanRevertAfterChangingArrivalWithinItsNewSite(GameTestHelper h) throws IOException {
+        var level = h.getLevel();
+        var server = level.getServer();
+        var owner = UUID.randomUUID();
+        var registry = HubContent.Registry.of(server);
+        var wilds = HubContent.Home.WILDS;
+        var origin = h.absolutePos(new BlockPos(3, 2, 3));
+        var target = origin.above(10);
+        var original = registry.register(owner, wilds, origin);
+        level.setBlockAndUpdate(origin, Blocks.COPPER_BLOCK.defaultBlockState());
+        h.assertTrue(HomeRelocation.move(level,owner,origin,origin.west(),origin.east(),target,null).isEmpty(),
+            "could not set up migration");
+        var file = HomeRelocation.file(server, owner);
+        var saved = NbtIo.readCompressed(file, NbtAccounter.unlimitedHeap());
+        registry.register(owner, wilds, target.east());
+        h.assertTrue(HomeRelocation.revert(level,owner).isPresent(), "exact center check ignored on modern record");
+        saved.remove("Origin");
+        NbtIo.writeCompressed(saved, file);
+        registry.register(owner, wilds, target.east(2));
+        h.assertTrue(HomeRelocation.revert(level,owner).isPresent() && HomeRelocation.hasRecord(server,owner),
+            "legacy snapshot allowed revert from a different site");
+        registry.register(owner, wilds, target.east());
+        h.assertTrue(HomeRelocation.revert(level,owner).isEmpty() && registry.get(owner,wilds).equals(original)
+            && level.getBlockState(origin).is(Blocks.COPPER_BLOCK), "legacy offset made the old move impossible to undo");
         h.succeed();
     }
 }
