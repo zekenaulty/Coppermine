@@ -112,9 +112,34 @@ python scripts/block_textures.py pack @inputs --sheet-plan $recipe --sheet-art "
 python scripts/block_textures.py scan @inputs
 ```
 
-The plan prints the brief and grid. The first sheet pairs stone bricks and oak planks with Minecraft copper and Create brass. A recipe lists one to six unique opaque static block textures in row order, each written as `namespace:path` relative to `textures/block`. Import checks the entire sheet before saving 64� sprites. It retains the raw PNG, recipe, source hashes and output receipts locally. An identical import can run again. Conflicting artwork or a pending request stops the import.
+The plan prints the brief and grid. The first sheet pairs stone bricks and oak planks with Minecraft copper and Create brass. A recipe lists one to six unique opaque static block textures in row order, each written as `namespace:path` relative to `textures/block`. Import checks the entire sheet before saving 64× sprites. It retains the raw PNG, recipe, source hashes and output receipts locally. An identical import can run again. Conflicting artwork or a pending request stops the import.
 
 Check the four materials as a floor and repeating wall, on a Create water wheel and beside a Copperline Project Table. Inspect both near and far in a separate client with compatibility packs disabled before expanding. The gallery cannot verify a moving wheel, biome tint, occlusion or seams on the real model.
+
+### Audit entity layers and export resolution previews
+
+After the inventory and first 64× pack exist, use the same `$out` to create the review CSV and a fresh export folder.
+
+```powershell
+python scripts/entity_textures.py --inventory "$out/inventory.csv" --out "$out/entity-review.csv"
+python scripts/texture_tiers.py --original "$out/original" --out "$out/tiers" --workshop-sources art-and-assets/2026-12-19/Copperline-art-sources.zip
+```
+
+The entity report groups identical PNGs and adds known renderer, layer and variant names to entity and worn armor rows. These mappings are review leads for Minecraft 1.21.1 and Copperline. A common hash can still have two meanings. Check villager biome, profession and badge layers together, the charged creeper swirl separately from its skin, and the bench and mobile golem with the rotor harness. Unknown consumers and older declarations still need investigation. This audit does not certify UV fit.
+
+To measure the actual pilot meshes, run from the repository root with JDK 21 and the usual demo compile cache. This optional Gradle init script compiles the probe outside the game source set and does not start Minecraft.
+
+```powershell
+.\gradlew.bat -I scripts/art/texture_uv.gradle --offline --project-cache-dir .gradle/copper-tests -Pdemo -PcopperTests "-PtextureCsv=$out/model-uv.csv" textureUV
+```
+
+The CSV records four ordered corners per baked face, with normalized UVs, positions and normals. Keep the winding when converting to pixel coordinates. Check the source aspect ratio for each layer. Distinct faces can share or overlap texture regions, especially on the golem chassis. The trace covers a villager, a creeper, its inflated charged shell and the shared clockwork golem rig in their initial pose. A trace includes fittings that can be hidden at runtime. It cannot show a moving energy effect or certify that a profession overlay looks right.
+
+Open `tiers/index.html` for 16×, 32× and 64× comparisons, 3×3 repeats and links to the ZIPs. Each archive covers the finished artwork in the primary 64× pack. Missing artwork still inherits the active game resources. Compare the full inventory with `tiers/coverage.json` for omissions. The report includes each exported sprite's effective resolution, master grid and cell when available, source digests and ZIP hashes.
+
+The 64× ZIP is copied exactly. Smaller tiers use the existing frame-aware baker. For opaque sheet cells the exporter verifies that the raw sheet, grid and per-cell rendering reproduce the 64× pixels before using extra detail. A 256× or 512× archive is created only if at least one verified cell reaches that size. Other textures in that archive keep their exact 64× PNGs. The first Workshop pilot has eight eligible cells and seven fallbacks in both larger archives.
+
+Use this exporter for square block and item sprites and ordinary vertical animations. It refuses unknown layouts, explicit animation frame dimensions, entity skins and GUIs until they have dedicated mapping rules. Keep the complete original library and choose a fresh tier directory for changed art. Check poses, repeated surfaces, moving parts, frame time and reload cost in a comparable game scene before selecting a default.
 
 ## Review and install
 

@@ -1,0 +1,19 @@
+// Optional init script. The probe is compiled separately and never enters a game JAR.
+rootProject { project ->
+    project.pluginManager.withPlugin('java') {
+        def main = project.sourceSets.main
+        def probe = project.tasks.register('compileTextureProbe', JavaCompile) {
+            dependsOn project.tasks.named('compileJava')
+            source project.file('scripts/art/TextureProbe.java')
+            classpath = main.output.classesDirs + main.compileClasspath
+            destinationDirectory = project.layout.buildDirectory.dir('texture-probe')
+            options.compilerArgs.add('-proc:none')
+        }
+        project.tasks.register('textureUV', JavaExec) {
+            dependsOn probe
+            classpath = project.files(probe.flatMap { it.destinationDirectory }) + main.output.classesDirs + main.compileClasspath
+            mainClass = 'dev.mycraft.copperline.client.TextureProbe'
+            args project.file(project.findProperty('textureCsv') ?: '.local/pilot-uv.csv').absolutePath
+        }
+    }
+}
