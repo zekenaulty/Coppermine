@@ -138,10 +138,15 @@ public class CompactReactorGameTests {
         h.setBlock(AT.east(3), Blocks.REDSTONE_BLOCK);
         var cell = (InsulatedThermalCellEntity)h.getBlockEntity(AT.east(2));
         reactor.port.insertItem(0, fuel(1), false);
-        reactor.setEnabled(true);
         var receiverAt = AT.south();
         var panelAt = AT.south(2);
+        // panelSeesSky samples the air one block above the panel. Shade that air and
+        // wait for the native skylight update before starting the first paid step.
+        h.setBlock(panelAt.above(2), Blocks.STONE);
         h.startSequence()
+                .thenWaitUntil(() -> h.assertFalse(SolarThermalNetwork.panelSeesSky(level, h.absolutePos(panelAt)),
+                        "waiting for the canopy to shade the panel"))
+                .thenExecute(() -> reactor.setEnabled(true))
                 .thenWaitUntil(() -> h.assertTrue(level.getGameTime() % SolarThermalNetwork.STEP_TICKS == 1
                         && reactor.lastWatts() == 24_000, "waiting for a settled cell charge"))
                 .thenExecute(() -> {
@@ -149,13 +154,12 @@ public class CompactReactorGameTests {
                     h.setBlock(receiverAt, SolarThermalContent.SOLAR_RECEIVER.get());
                     var receiver = (SolarHeatReceiverEntity)h.getBlockEntity(receiverAt);
                     // Force an out-of-date panel appearance. Only the paid step should update it.
-                    h.setBlock(panelAt.above(), Blocks.STONE);
                     h.setBlock(panelAt, SolarThermalContent.SOLAR_PANEL.get().defaultBlockState()
                             .setValue(SolarThermalPanelBlock.LIT, true));
                     var seen = SolarThermalNetwork.inspect(level, receiver.getBlockPos());
                     h.assertTrue(seen.totalReceivers() == 1 && seen.totalPanels() == 1 && seen.clearPanels() == 0
                             && seen.receiverWatts() == 0 && seen.deliveredLevel() == HeatLevel.NONE,
-                            "inspection reported unearned heat to Skyfire");
+                            "inspection reported unearned heat to Skyfire: " + seen);
                     SolarThermalNetwork.markDirty(level, receiver.getBlockPos());
                     SolarThermalNetwork.tickEndpoint(level, receiver.getBlockPos());
                     h.assertTrue(receiver.heatLevel() == HeatLevel.NONE && reactor.remaining() == 11_988_000
