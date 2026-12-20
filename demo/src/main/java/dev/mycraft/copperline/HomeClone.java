@@ -44,6 +44,9 @@ final class HomeClone {
             || !FTBChunksAPI.api().isManagerLoaded()) {
             Copperline.say(p,"Clone preview requires an existing flat-world home, claim manager and idle clone worker.");return 0;
         }
+        if(kind==HubContent.Home.WILDS && HomeRelocation.reverting(p.server,HubContent.owner(p))){
+            Copperline.say(p,"Wait for your base to finish moving back first.");return 0;
+        }
         var origin=home.pos();
         // Prototype only: centered on registered arrival, not a persisted territory.
         int radius=kind==HubContent.Home.SKY || kind==HubContent.Home.OCEAN?64:kind==HubContent.Home.STONE?24:24;
