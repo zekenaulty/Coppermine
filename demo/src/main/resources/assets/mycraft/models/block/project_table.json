@@ -214,14 +214,15 @@
       }
     },
     {
+      "name": "upper drawer left post",
       "from": [
         5,
-        8.5,
+        10.25,
         0.5
       ],
       "to": [
         6,
-        10,
+        11.75,
         1
       ],
       "faces": {
@@ -282,14 +283,15 @@
       }
     },
     {
+      "name": "upper drawer right post",
       "from": [
         10,
-        8.5,
+        10.25,
         0.5
       ],
       "to": [
         11,
-        10,
+        11.75,
         1
       ],
       "faces": {
@@ -350,14 +352,223 @@
       }
     },
     {
+      "name": "upper drawer pull",
       "from": [
         5,
-        9,
+        10.75,
         0
       ],
       "to": [
         11,
+        11.75,
+        0.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "lower drawer left post",
+      "from": [
+        5,
+        4,
+        0.5
+      ],
+      "to": [
+        6,
+        5.5,
+        1
+      ],
+      "faces": {
+        "down": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "lower drawer right post",
+      "from": [
         10,
+        4,
+        0.5
+      ],
+      "to": [
+        11,
+        5.5,
+        1
+      ],
+      "faces": {
+        "down": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#copper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "lower drawer pull",
+      "from": [
+        5,
+        4.5,
+        0
+      ],
+      "to": [
+        11,
+        5.5,
         0.5
       ],
       "faces": {
