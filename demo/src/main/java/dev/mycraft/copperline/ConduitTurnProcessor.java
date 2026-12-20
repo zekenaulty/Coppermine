@@ -28,7 +28,7 @@ public final class ConduitTurnProcessor extends StructureProcessor {
     public @Nullable StructureBlockInfo processBlock(LevelReader level, BlockPos offset, BlockPos pos, StructureBlockInfo original,
                                                      @Nullable StructureBlockInfo current, StructurePlaceSettings settings) {
         if (current == null || current.nbt() == null || !(current.state().getBlock() instanceof CopperlineConduitBlock)) return current;
-        if (settings.getRotation() == Rotation.NONE && settings.getMirror() == Mirror.NONE) return current;
+        if (settings.getRotation() == Rotation.NONE && settings.getMirror() == Mirror.NONE && !current.nbt().contains("ShaftEnds")) return current;
         return new StructureBlockInfo(current.pos(), current.state(), turn(current.nbt(), settings.getMirror(), settings.getRotation()));
     }
 
@@ -39,6 +39,11 @@ public final class ConduitTurnProcessor extends StructureProcessor {
     /** The conduit's saved data with every face-keyed entry moved to the face it now looks along. */
     static CompoundTag turn(CompoundTag tag, Mirror mirror, Rotation rotation) {
         var out = tag.copy();
+        if (tag.contains("ShaftEnds")) {
+            // Never carry a source position or a stress-network identifier into a template copy.
+            for (var key : new String[]{"Source", "Network", "Speed", "Sequence"}) out.remove(key);
+            out.putBoolean("NeedsSpeedUpdate", true);
+        }
         var rules = out.getList("BlockFaces", net.minecraft.nbt.Tag.TAG_COMPOUND);
         for (int i = 0; i < rules.size(); i++) {
             var rule = rules.getCompound(i);
@@ -62,7 +67,7 @@ public final class ConduitTurnProcessor extends StructureProcessor {
             }
             out.put("Ports", turned);
         }
-        for (var key : new String[]{"ClosedSides", "ItemOutlets"})
+        for (var key : new String[]{"ClosedSides", "ItemOutlets", "ShaftEnds"})
             if (tag.contains(key)) out.putInt(key, bits(tag.getInt(key), 1, mirror, rotation));
         if (tag.contains("ItemModes")) out.putInt("ItemModes", bits(tag.getInt("ItemModes"), 2, mirror, rotation));
         return out;
