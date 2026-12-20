@@ -215,7 +215,8 @@
       "text": [
         "Set a Solar Generator or Glowstone Core Generator directly on top of a Create shaft. The generator still supplies FE while driving the shaft at 32 RPM. A base Solar Generator at full sun provides 640 SU.",
         "A solar generator's shaft follows the sun and stops at night. A glowstone core generator turns all day and all night.",
-        "While the shaft turns, empty your hands and use the generator."
+        "While the shaft turns, empty your hands and use the generator.",
+        "To extend a straight drive through Copperline Conduits, stop the drive first. Open each segment with an Omni-Tool, select the arm facing the drive and Shift-click Shaft to engage both ends. Check the direction before restarting. Use a gearbox to turn a corner. The conduit adds no stress capacity."
       ]
     },
     {

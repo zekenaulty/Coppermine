@@ -550,7 +550,8 @@
   "quest.43BA500E154971E8.quest_subtitle": "Bring a Solar Heat Receiver to Kindled heat",
   "quest.43BA500E154971E8.quest_desc": [
     "Ada circled the empty burner stand in chalk. “No fortress on this route, and brass melts at nine hundred degrees. Bring the sun indoors through one insulated pipe.”",
-    "All parts craft before brass: three Glass over two Copper Sheets and a Zinc Ingot over two Andesite Alloy and an Iron Ingot make three Solar Thermal Panels. Four Andesite Alloy and four Copper Sheets around a Copper Ingot make eight Copperline Conduits. Wrap a Stone Crucible or Furnace in Copper Sheets, Iron Ingots, Glass and Smooth Stone or Bricks for a Solar Heat Receiver.",
+    "For three Solar Thermal Panels, lay three Glass across the top, a Zinc Ingot between two Copper Sheets in the middle and an Iron Ingot between two Andesite Alloy below. For a Solar Heat Receiver, wrap a Stone Crucible or Furnace in Copper Sheets, Iron Ingots, Glass and Smooth Stone or Bricks.",
+    "For eight Copperline Conduits, put an Andesite Alloy between two Copper Sheets in both the top and bottom rows. Across the middle, place Redstone Dust, a Shaft and a Fluid Pipe in that order. Use mined dust, or crush Cobbled Deepslate and craft four Redstone Grit into one dust. Leave Shaft off for a heat line.",
     "Lay touching Solar Thermal Panels in a flat open-sky array. Touching panels pool their heat laterally—attach a Copperline Conduit to any single edge or underside of the array and route it to your Solar Heat Receiver with no bottleneck. Under clear midday sun, 3+ panels reach Smouldering, 9+ panels (a 3×3 array) reach Kindled heat for Create Brass mixing, Diamond pressing, Steam Boilers and Integrated Kilns, and 24+ panels reach Seething superheat. Empty your hands and right-click any panel or receiver, open a conduit with an Omni Tool, or wear Engineer’s Goggles to read the live wattage.",
     "Stand near a receiver delivering Kindled heat to learn the solar drawings. Its owner also learns them while online. You can check the heat by using a connected panel with both hands empty. These plans upgrade generators and batteries in The Power Line. The base electrical equipment works without this trial."
   ],
@@ -1265,7 +1266,8 @@
   "quest.2871730AEFEB1CE5.quest_desc": [
     "Set a Solar Generator or Glowstone Core Generator directly on top of a Create shaft. The generator still supplies FE while driving the shaft at 32 RPM. A base Solar Generator at full sun provides 640 SU.",
     "A solar generator's shaft follows the sun and stops at night. A glowstone core generator turns all day and all night.",
-    "While the shaft turns, empty your hands and use the generator."
+    "While the shaft turns, empty your hands and use the generator.",
+    "To extend a straight drive through Copperline Conduits, stop the drive first. Open each segment with an Omni-Tool, select the arm facing the drive and Shift-click Shaft to engage both ends. Check the direction before restarting. Use a gearbox to turn a corner. The conduit adds no stress capacity."
   ],
   "quest.2EE1E94D3DE957CC.title": "The refinery as a power plant",
   "quest.2EE1E94D3DE957CC.quest_subtitle": "Fit a generator to the Advanced Refinery",
