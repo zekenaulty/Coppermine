@@ -118,10 +118,17 @@ final class BenchhandFrame {
         fixed(engine,"brass",alloy().addBox(-1.25f,-.36f,3.03f,2.5f,.9f,.16f));
         gear(engine,"engine_wheel",0,.08f,3.22f,.52f,6,.24f,0);
 
-        // The blade plane sits one world block (16 units at the renderer's 0.72 scale) above the brow, the golem's
+        var cannon=part(torso,"companion_cannon",steel().addBox(-.65f,-.65f,-3.4f,1.3f,1.3f,3.8f),3,-4.1f,.2f);
+        fixed(cannon,"brass",alloy().addBox(-.82f,-.82f,-2.3f,1.64f,1.64f,.4f)
+                .addBox(-.82f,-.82f,-1.3f,1.64f,1.64f,.4f));
+        fixed(cannon,"eye",glass().addBox(-.45f,-.45f,-3.55f,.9f,.9f,.2f));
+        var bank=part(cannon,"heat_bank",steel().addBox(-.7f,-.7f,.4f,1.4f,1.4f,2.2f),0,0,0);
+        for(int fin=0;fin<4;fin++)fixed(bank,"cooling_"+fin,alloy().addBox(-.9f,-.9f,.55f+fin*.5f,1.8f,1.8f,.2f));
+
+        // The blade plane sits one world block (16 units at the renderer's 0.64 companion scale) above the brow, the golem's
         // highest point, so raised arms and the head never reach it. The mast is jointed in short sections so each
         // samples the same patch of the texture.
-        float hub = BROW_TOP - 16 / .72f, base = -2.5f;
+        float hub = BROW_TOP - 16 / .64f, base = -2.5f;
         int sections = 5;
         float length = (base - hub - .3f) / sections;
         var mast = steel().addBox(-1.05f,-2.9f,1.6f,2.1f,2.35f,1.35f);

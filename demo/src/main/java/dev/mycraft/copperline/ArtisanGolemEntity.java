@@ -662,7 +662,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         if(!pay(stock,order.items(),order.fluids(),List.of(),false)){idle(stockShortage(ws,stock,order.items()));return;}
         committedToolId=null;committedToolUses=0;
         if(producer!=null)wearTool(producer,true);
-        long deficit=stationJob()!=null&&stationJob().once()?stationJob().quantity():productionSettings().deficit(ws,level,stockTarget());
+        long deficit=stationJob()!=null&&stationJob().once()?stationJob().quantity():productionDeficit(ws);
         products.addAll(made);
         // As many more as the stock allows, up to a stack of the product: each run paid whole, one at a time.
         int runs=1,cap=CopperlineConfig.batchMax();

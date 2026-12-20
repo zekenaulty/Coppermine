@@ -11,6 +11,8 @@ public final class GardenerGolemScreen extends StationScreen<GardenerGolemMenu> 
     @Override protected StationProgress progress(){return StationProgress.worker(menu.golem());}
     public GardenerGolemScreen(GardenerGolemMenu m,Inventory inv,Component title){super(m,inv,title);imageWidth=186;imageHeight=220;inventoryLabelY=125;}
     @Override protected void init(){super.init();
+        addRenderableWidget(StationUi.button(Component.literal("Order"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,WorkerProductionMenu.OPEN))
+                .bounds(leftPos+11,topPos+112,68,13).build());
         if(menu.mounted()){
             addRenderableWidget(StationUi.button(Component.literal("Golems"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,DockedWorkerMenu.BACK))
                 .bounds(leftPos+119,topPos+1,60,14).build());

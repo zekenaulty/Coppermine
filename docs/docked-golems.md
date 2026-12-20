@@ -18,11 +18,20 @@ The unpainted finishes are brass for Assembly, steel for the Mixer, gunmetal for
 
 ![An unpainted Press Golem in its dock, with the other workers along the same aisle](evidence/docked-golems/unpainted-press.webp)
 
-## Set a stock target
+## Set a production order
 
-Choose an output on the Artisan, Assembly, Mixer or Press screen. Open **Stock**, select **Keep in stock**, enter a number of individual items, and click **Apply**. A new player-selected order starts at 64 units. An existing order keeps running continuously until you change its policy. Choose **Continuous** for a belt-fed line that should always run.
+Choose an output on the Artisan, Assembly, Mixer or Press screen, then open **Order**. Artisan, Assembly, Mixer and Press workers default to **Craft 1**. Choose a mode and click **Apply**.
 
-The counter adds up that item type across the linked station’s supply drawer. The player’s crafting grid, the Artisan’s private buffer, reachable chests and basin fluid have their own inventories. The Stock screen shows paid output from every attached worker under **Work in flight**. For example, if two Press Golems keep one iron sheet in the same refinery, the first pays for a sheet and the second waits. Removing the delivered sheet opens one more job.
+- **Craft** makes the requested number of new output items, regardless of existing stock, then stops. The worker can pick up queued station work while your recipe stays selected. Click **Apply** again for another run.
+- **Continuous** keeps the order and resumes when supplies arrive.
+- **Maintain stock** replaces items removed from the shared drawer.
+- **Until depleted & clear** finishes payable work, then clears its recipe when available ingredients run out. Power, equipment and heat blockers keep the order waiting.
+
+The Gardener and companion default to **Continuous**, so they keep working when supplies or ripe crops become available. Both also offer the finite and stock modes. The Gardener has the same **Order** control. Choose a crop from JEI or a hotbar sample to count its output items. With no crop selected, Craft counts complete harvest or tray-collection actions. A depleted harvest order stays cleared until you apply another order. Packed work and remaining quantities survive relocation. Older continuous orders keep their saved behavior.
+
+For a companion, drop a target from JEI or click its slot with a hotbar sample. **Prev recipe** and **Next recipe** pin a specific recipe. Hover over the target for its full recipe ID. **Auto** lets the companion choose from available supplies again. Choose the recipe before setting a quantity.
+
+The counter adds up that item type across the linked station’s supply drawer. The player’s crafting grid, the Artisan’s private buffer, reachable chests and basin fluid have their own inventories. The Order screen shows paid output from every attached worker under **Work in flight**. For example, if two Press Golems keep one iron sheet in the same refinery, the first pays for a sheet and the second waits. Removing the delivered sheet opens one more job.
 
 Workers finish whole recipes. A target of seven oak planks takes two logs in Crafting mode and delivers eight planks. When a stock order needs kiln preparation, the refinery heats one recipe’s worth of ingredients at a time. One diamond takes eight carbon pellets, leaving the other raw pellets in the drawer. Each chance output still rolls normally. A sequenced assembly claims its primary yield while its workpiece is on the bench. An unsuccessful roll releases the claim and lets the station try again. Fluid outputs use their native basin rules. A full drawer holds a stock order’s paid output in the worker until there is room. Changing the policy applies to its next batch. The stock target and paid goods travel with a packed golem.
 

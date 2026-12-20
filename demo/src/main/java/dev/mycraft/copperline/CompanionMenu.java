@@ -1,5 +1,8 @@
 package dev.mycraft.copperline;
 
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
@@ -14,9 +17,17 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 
 public final class CompanionMenu extends AbstractContainerMenu implements StorageTransferMenu {
     public static final int WORKBENCH=3, REFINERY=4, TOGGLE=5;
-    public static final int FITTINGS=CompanionWorkshop.EQUIPMENT_SLOTS, CARGO=CompanionWorkshop.MAX_CARGO;
-    public static final int FITTINGS_Y=64,CARGO_Y=93,PLAYER_Y=157,HOTBAR_Y=213;
-    private static final int PLAYER=FITTINGS+CARGO, DATA=19;
+    public static final int PRODUCTION=6, GARDEN=7, MINE=8, FOLLOW=9, COMPRESS=10, LINK=11, CLEAR_LINKS=12;
+    public static final int GEAR=CompanionWorkshop.EQUIPMENT_SLOTS, FITTINGS=GEAR+CompanionWorkshop.PROFESSIONS;
+    public static final int CARGO=CompanionWorkshop.MAX_CARGO, MAX_LINKS=CompanionGolem.MAX_LINKS;
+    public static final int HEAT_CAPACITY=CompanionWorkshop.HEAT_CAPACITY;
+    public static final int WIDTH=252, FITTINGS_Y=66,CARGO_Y=94,PLAYER_Y=164,HOTBAR_Y=219;
+    private static final int PLAYER=FITTINGS+CARGO, DATA=24, UNLINK=20;
+    // Each linked site gets a stable button for the lifetime of this menu. A delayed second click on a removed
+    // row must never unlink the next site. The block position uses four words for vanilla short-sized data slots.
+    private static final int WORDS=5, ACTIVE=0x4000;
+    private final List<CompanionWork> openedLinks;
+    private final ContainerData route=new SimpleContainerData(MAX_LINKS*WORDS);
     private final CompanionGolem golem;
     private final TransferDock transferDock;
     private final ContainerData data;
@@ -26,7 +37,9 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
         super(CompanionContent.MENU.get(),id);
         this.golem=golem;
         var workshop=golem==null?null:golem.workshop();
-        var gear=workshop==null?new ItemStackHandler(FITTINGS):workshop.gear;
+        openedLinks=golem==null?List.of():List.copyOf(golem.links());
+        var gear=workshop==null?new ItemStackHandler(GEAR):workshop.gear;
+        var professions=workshop==null?new ItemStackHandler(CompanionWorkshop.PROFESSIONS):workshop.professions;
         var cargo=workshop==null?new ItemStackHandler(CARGO):workshop.cargo;
         data=workshop==null?new SimpleContainerData(DATA):new ContainerData(){
             @Override public int get(int index){
@@ -47,6 +60,11 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
                     case 12->workshop.skills.level(GolemSkills.Discipline.MINING);
                     case 13->golem.workState();
                     case 14,15,16,17,18->workshop.skills.rank(SkillTrees.node(TALENTS[index-14]).orElse(null));
+                    case 19->workshop.gardening?1:0;
+                    case 20->workshop.heat();
+                    case 21->golem.mining()?1:0;
+                    case 22->golem.compressing()?1:0;
+                    case 23->inventory.player instanceof ServerPlayer owner && CompanionWork.selected(owner)==golem?1:0;
                     default->0;
                 };
             }
@@ -54,9 +72,12 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
             @Override public int getCount(){return DATA;}
         };
         for(int i=0;i<FITTINGS;i++){
-            final int slot=i;
-            addSlot(new SlotItemHandler(gear,i,23+38*i,FITTINGS_Y){
-                @Override public boolean mayPlace(ItemStack stack){return CompanionWorkshop.accepts(slot,stack);}
+            boolean fitting=i<GEAR;
+            int socket=fitting?i:i-GEAR;
+            addSlot(new SlotItemHandler(fitting?gear:professions,socket,8+18*i,FITTINGS_Y){
+                @Override public boolean mayPlace(ItemStack stack){
+                    return fitting?CompanionWorkshop.accepts(socket,stack):CompanionWorkshop.profession(stack)==socket;
+                }
                 @Override public int getMaxStackSize(){return 1;}
                 @Override public int getMaxStackSize(ItemStack stack){return 1;}
             });
@@ -72,8 +93,14 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
         for(int i=0;i<27;i++)addSlot(new Slot(inventory,9+i,8+18*(i%9),PLAYER_Y+18*(i/9)));
         for(int i=0;i<9;i++)addSlot(new Slot(inventory,i,8+18*i,HOTBAR_Y));
         addDataSlots(data);
+        for(int i=0;i<openedLinks.size();i++){
+            long pos=openedLinks.get(i).pos.asLong();
+            for(int word=0;word<4;word++)route.set(i*WORDS+1+word,(int)(pos>>>(16*word))&0xffff);
+        }
+        refreshRoute();
+        addDataSlots(route);
         transferDock=new TransferDock(this,inventory.player,()->golem==null?null:StorageTransfer.companion(golem),
-            ()->golem!=null&&golem.isAlive(),176);
+            ()->golem!=null&&golem.isAlive(),WIDTH);
         addSlot(transferDock.slot());addDataSlots(transferDock.data());
     }
 
@@ -87,6 +114,45 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
     public int rpm(){return data.get(10);}
     public int driveState(){return data.get(11);}
     public int mining(){return data.get(12);}
+    public boolean gardening(){return data.get(19)!=0;}
+    public int heat(){return data.get(20);}
+    public boolean laserMining(){return data.get(21)!=0;}
+    public boolean compressing(){return data.get(22)!=0;}
+    public boolean linking(){return data.get(23)!=0;}
+
+    private void refreshRoute(){
+        if(golem==null)return;
+        var current=golem.links();
+        for(int i=0;i<openedLinks.size();i++){
+            var site=openedLinks.get(i);
+            int type=current.contains(site)?CompanionWork.SITES.indexOf(site.site)+1:0;
+            route.set(i*WORDS,type|(site==golem.work()?ACTIVE:0));
+        }
+    }
+    public record Link(int removeButton,String site,String task,BlockPos pos,boolean active){}
+    public List<Link> links(){
+        var sites=new ArrayList<Link>();
+        for(int i=0;i<MAX_LINKS;i++){
+            int entry=route.get(i*WORDS),type=(entry&~ACTIVE)-1;
+            if(type<0||type>=CompanionWork.SITES.size())continue;
+            long pos=0;
+            for(int word=0;word<4;word++)pos|=(long)(route.get(i*WORDS+1+word)&0xffff)<<(16*word);
+            var site=CompanionWork.SITES.get(type);
+            String task=site==CompanionWork.TABLE?"Unload here when storage is tight."
+                    :site==CompanionWork.POT?"Fit a Gardener to tend this pot."
+                    :"Mine between other jobs.";
+            sites.add(new Link(UNLINK+i,site.label(),task,BlockPos.of(pos),(entry&ACTIVE)!=0));
+        }
+        return sites;
+    }
+    /** Empty sockets show tinted examples. These never enter an item handler or the cursor. */
+    public static List<ItemStack> fittingGuides(){
+        return List.of(new ItemStack(ToolmakingContent.OMNI_TOOL.get()),new ItemStack(EquipmentContent.CELL.get()),
+                new ItemStack(WaterMillContent.ADVANCED_COMPACT.get()),new ItemStack(SolarThermalContent.SOLAR_PANEL.get()),
+                new ItemStack(ArtisanGolemContent.ITEM.get()),new ItemStack(GolemContent.ASSEMBLY_GOLEM_ITEM.get()),
+                new ItemStack(ProcessGolemContent.MIXER_ITEM.get()),new ItemStack(ProcessGolemContent.PRESS_ITEM.get()),
+                new ItemStack(GardenContent.GARDENER_ITEM.get()));
+    }
     /** The player-tree nodes a companion can buy, shown with their ranks. */
     public static final String[] TALENTS={"mining_rhythm","combat_guard","combat_slayer","combat_execution","exploration_stride"};
     public int talentRank(int index){return data.get(14+index);}
@@ -106,14 +172,26 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
     }
     @Override public boolean stillValid(Player p){return golem==null?p.level().isClientSide:golem.canUseWorkshop(p);}
     @Override public TransferDock transferDock(){return transferDock;}
-    @Override public void broadcastChanges(){transferDock.refresh();super.broadcastChanges();}
+    @Override public void broadcastChanges(){refreshRoute();transferDock.refresh();super.broadcastChanges();}
     @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
 
     @Override public boolean clickMenuButton(Player player,int button){
         if(TransferDock.handles(button))return transferDock.click(player,button);
         if(!(player instanceof ServerPlayer server)||!stillValid(player)||player.containerMenu!=this||!getCarried().isEmpty())return false;
         if(button>=0&&button<3)golem.selectMode(button);
-        else if(button==WORKBENCH&&golem.workshop().table()!=null)golem.openWorkbench(server);
+        else if(button==FOLLOW)golem.selectMode(3);
+        else if(button==PRODUCTION)WorkerProductionMenu.open(server,golem);
+        else if(button==GARDEN)golem.workshop().gardening=!golem.workshop().gardening;
+        else if(button==MINE)golem.toggleMining();
+        else if(button==COMPRESS)golem.toggleCompression();
+        else if(button==LINK){
+            CompanionWork.select(server,golem);
+            if(CompanionWork.selected(server)==golem){server.closeContainer();return true;}
+        }else if(button==CLEAR_LINKS)golem.release(server.serverLevel());
+        else if(button>=UNLINK&&button<UNLINK+openedLinks.size()){
+            int index=golem.links().indexOf(openedLinks.get(button-UNLINK));
+            if(index<0||!golem.unlink(index))return false;
+        }else if(button==WORKBENCH&&golem.workshop().table()!=null)golem.openWorkbench(server);
         else if(button==REFINERY&&golem.workshop().refinery()!=null)AdvancedWorksContent.openPlant(server,golem.workshop().refinery());
         else if(button==TOGGLE&&golem.workshop().refinery()!=null)golem.workshop().toggleRefinery();
         else return false;

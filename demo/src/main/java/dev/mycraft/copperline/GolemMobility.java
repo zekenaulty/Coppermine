@@ -162,11 +162,11 @@ public final class GolemMobility {
         boolean civicTrip = villageOrder != null;
         Mode operation = civicTrip ? Mode.DELIVER : mode;
         if(!enabled && !civicTrip){state("Mobility off");return;}
-        if(dock.dispatchPaid()){state("Finish paid work before departure");return;}
         if(dock.isPausedByRedstone()){state("Redstone paused");return;}
         var table=table();
         if(table==null||!permitted(table.getBlockPos())){state("Connect an accessible workstation");return;}
         if(!cargo.isEmpty()||!fluid.isEmpty()||!harvestCargo.isEmpty()){unload();return;}
+        if(dock.dispatchPaid()){state("Finish paid work before departure");return;}
         var destinations = civicTrip ? List.of(villageOrder.port()) : ports;
         if(destinations.isEmpty()){state("Register storage or fluid ports with Omni-Tool Link mode");return;}
         if(!civicTrip&&!portDimension.equals(level().dimension().location().toString())){state("Registered ports belong to another dimension · clear and register here");return;}
@@ -205,6 +205,7 @@ public final class GolemMobility {
                 }
                 if(!found)continue;
             }else if(operation==Mode.GARDEN){
+                if(dock instanceof GardenerGolemEntity gardener&&!gardener.canTravelForHarvest(table)){state("Harvest order satisfied or cleared");return;}
                 if(!(level().getBlockEntity(port.pos()) instanceof GardenPotEntity pot)||!(pot.hasOutputs()||pot.ready()&&!pot.needsReplant()))continue;
             }else{
                 if(!level().getBlockState(port.pos()).is(GolemReach.FLUID_SOURCES)||fluidLoad(port).isEmpty())continue;
@@ -288,7 +289,7 @@ public final class GolemMobility {
             var table=table();
             if(dock instanceof GardenerGolemEntity gardener&&table!=null&&charge()>=80&&level().getBlockEntity(destination.pos()) instanceof GardenPotEntity pot){
                 var items=gardener.collectRemote(pot,table);
-                if(!items.isEmpty()){DriveBattery.spend(fittings.getStackInSlot(0),80);harvestCargo.addAll(items);}
+                if(!items.isEmpty()){DriveBattery.spend(fittings.getStackInSlot(0),80);harvestCargo.addAll(items);dock.beginStockCharge(table);}
             }
         }else if(operation==Mode.FLUID){
             var candidate=fluidLoad(destination);
@@ -342,17 +343,25 @@ public final class GolemMobility {
         var tank=basin();if(!fluid.isEmpty()&&tank!=null){int filled=tank.fill(fluid,IFluidHandler.FluidAction.EXECUTE);fluid.shrink(filled);touch();}
         if(table!=null&&!harvestCargo.isEmpty()){
             var remainder = new ArrayList<ItemStack>();
+            var delivered=new ArrayList<ItemStack>();
             int retained = 0;
             for (var item : harvestCargo) {
                 var left = table.depositDrawer(-1, item, false);
                 retained += item.getCount() - left.getCount();
+                if(item.getCount()>left.getCount())delivered.add(item.copyWithCount(item.getCount()-left.getCount()));
                 if (!left.isEmpty()) remainder.add(left);
             }
             VillageSchematics.produced(dock, "garden", retained);
-            harvestCargo.clear();harvestCargo.addAll(remainder);touch();
+            harvestCargo.clear();harvestCargo.addAll(remainder);
+            if(retained>0){
+                if(dock instanceof GardenerGolemEntity gardener)gardener.harvestDelivered(delivered,harvestCargo.isEmpty());
+                dock.publishPaid(table);touch();
+            }
         }
         return cargo.isEmpty()&&fluid.isEmpty()&&harvestCargo.isEmpty();
     }
+    boolean hasHarvest(){return !harvestCargo.isEmpty();}
+    List<ItemStack> harvestOutputs(){return harvestCargo.stream().map(ItemStack::copy).toList();}
     /** Packing revokes the old walking projection. Cargo and equipment remain with this one worker item. */
     void relocated(){phase=Phase.DOCKED;mobileId=null;trip=null;destination=null;villageOrder=null;nextCheck=0;enabled=false;status="Relocated · confirm ports before enabling";}
     void write(CompoundTag tag,HolderLookup.Provider regs){

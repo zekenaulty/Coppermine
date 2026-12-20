@@ -73,7 +73,7 @@ public final class AssemblyGolemScreen extends StationScreen<AssemblyGolemMenu> 
             addRenderableWidget(StationUi.button(Component.literal("Golems"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,DockedWorkerMenu.BACK))
                 .bounds(leftPos+183,topPos+120,58,14).build());
         }
-        addRenderableWidget(StationUi.button(Component.literal("Stock"),b->clickButton(dev.mycraft.copperline.WorkerProductionMenu.OPEN))
+        addRenderableWidget(StationUi.button(Component.literal("Order"),b->clickButton(dev.mycraft.copperline.WorkerProductionMenu.OPEN))
                 .bounds(leftPos+5,topPos+120,36,14).build());
         prevRecipeBtn = addRenderableWidget(StationUi.button(Component.literal("<"), b -> clickButton(AssemblyGolemMenu.BTN_PREV_RECIPE))
                 .bounds(leftPos + 168, topPos + 25, 16, 18)

@@ -36,6 +36,7 @@ public final class GolemLearningGameTests {
         golem.tool.setStackInSlot(0, tool);
         table.depositDrawer(-1, new ItemStack(Items.OAK_LOG, 4), false);
         golem.select(new ItemStack(Items.STRIPPED_OAK_LOG), Copperline.id("strip/minecraft/stripped_oak_log"));
+        golem.configureProduction(ProductionSettings.CONTINUOUS);
         h.startSequence()
             .thenWaitUntil(() -> h.assertTrue(golem.toolSlotLocked(), "waiting for committed work"))
             .thenExecute(() -> {
@@ -98,6 +99,7 @@ public final class GolemLearningGameTests {
         table.depositDrawer(-1, new ItemStack(Items.OAK_LOG,4), false);
         while (golem.mode()!=ArtisanGolemEntity.Mode.CRAFTING) golem.nextMode();
         golem.select(new ItemStack(Items.CHEST), null);
+        golem.configureProduction(ProductionSettings.CONTINUOUS);
         h.succeedWhen(() -> {
             h.assertTrue(table.countItem(Items.CHEST)==2, "waiting for two chests: " + golem.status());
             h.assertTrue(golem.subCrafts()==4 && golem.lastBatch()==2, "unexpected material plan");

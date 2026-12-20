@@ -37,6 +37,7 @@ public final class RequestedSmeltingGameTests {
     @GameTest(template="test_room",timeoutTicks=600)
     public static void brassDemandKeepsWashingDoublingInsteadOfCookingDryFines(GameTestHelper h){
         var e=refinery(h);var t=e.table();var g=AdvancedWorksGameTests.golem(h,t,true,Direction.NORTH);g.select(new ItemStack(item("create:brass_ingot")),null);
+        g.configureProduction(ProductionSettings.CONTINUOUS);
         var state=AllBlocks.BLAZE_BURNER.getDefaultState().setValue(BlazeBurnerBlock.HEAT_LEVEL,HeatLevel.SMOULDERING);h.getLevel().setBlockAndUpdate(e.getBlockPos().below(),state);BlazeBurnerBlock.tryInsert(state,h.getLevel(),e.getBlockPos().below(),new ItemStack(Items.LAVA_BUCKET),false,false,false);
         put(t,item("mycraft:copper_fines_pile"),1);put(t,item("mycraft:zinc_fines_pile"),1);
         h.succeedWhen(()->h.assertTrue(t.countItem(item("create:brass_ingot"))==4,"ingredient preparation bypassed washing or lost doubling"));
@@ -69,6 +70,7 @@ public final class RequestedSmeltingGameTests {
         var e=refinery(h);var t=e.table();put(t,Items.RAW_IRON,64);
         var g=AdvancedWorksGameTests.golem(h,t,true,Direction.NORTH);
         g.select(new ItemStack(Items.IRON_BLOCK),net.minecraft.resources.ResourceLocation.withDefaultNamespace("iron_block"));
+        g.configureProduction(ProductionSettings.CONTINUOUS);
         // One batch (well under 200 ticks at this speed) fires 63, seven blocks worth; the odd one waits for a later batch.
         h.runAfterDelay(200,()->h.assertTrue(t.countItem(Items.RAW_IRON)<=1,"kiln did not fire the order's whole stock at once · raw "+t.countItem(Items.RAW_IRON)));
         h.succeedWhen(()->{
@@ -96,6 +98,7 @@ public final class RequestedSmeltingGameTests {
     public static void differentSmeltsForOneOrderShareTheBatchAndStopAtWhatTheOrderCanUse(GameTestHelper h){
         var e=refinery(h);var t=e.table();put(t,Items.SAND,16);put(t,Items.RAW_IRON,40);
         var g=AdvancedWorksGameTests.golem(h,t,false,Direction.NORTH);g.select(new ItemStack(Items.LANTERN),Copperline.id("test/glass_and_iron"));
+        g.configureProduction(ProductionSettings.CONTINUOUS);
         // Sand and iron go in together; iron stops at the sixteen the sand can pair with.
         h.runAfterDelay(200,()->h.assertTrue(t.countItem(Items.SAND)==0&&t.countItem(Items.RAW_IRON)==24,"mixed order was not fired as one sized batch · sand "+t.countItem(Items.SAND)+" raw iron "+t.countItem(Items.RAW_IRON)));
         h.succeedWhen(()->{

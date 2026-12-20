@@ -26,11 +26,12 @@ public final class MobileGolemRenderer<T extends MobileGolem> extends EntityRend
         boolean powered=golem instanceof CompanionGolem;
         model.animate(role,0,Mth.sin(time*.3f),Mth.cos(time*.3f),time,0,moving||powered?time*.25f:0);
         if(golem instanceof CompanionGolem)model.companionSwing(golem.getAttackAnim(partial));
+        model.companion(powered);
         model.power((golem.powerBits()&3)>0,(golem.powerBits()&4)>0);
         model.rotor(golem instanceof CompanionGolem companion && companion.rotorFitted(), flying, time);
         model.travel(-Mth.lerp(partial,golem.walkDistO,golem.walkDist)/.6f*16/.72f);
         pose.pushPose();pose.mulPose(Axis.YP.rotationDegrees(180-Mth.rotLerp(partial,golem.yBodyRotO,golem.yBodyRot)));
-        pose.scale(-.72f,-.72f,.72f);pose.translate(0,5f/16,0);
+        pose.scale(-.72f, powered ? -.64f : -.72f, .72f);pose.translate(0,5f/16,0);
         geometry.draw(pose,buffers.getBuffer(BenchGolemRenderer.METAL),role.finish(golem.paint()),light,OverlayTexture.NO_OVERLAY,moving||powered);
         if(golem instanceof CompanionGolem companion&&!companion.renderedTool().isEmpty()){
             pose.pushPose();

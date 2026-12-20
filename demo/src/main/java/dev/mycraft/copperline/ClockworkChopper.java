@@ -120,5 +120,5 @@ public final class ClockworkChopper extends VehicleEntity {
     @Override public double lerpTargetZ(){return lerpSteps>0?targetZ:getZ();}
     @Override public float lerpTargetYRot(){return lerpSteps>0?targetYaw:getYRot();}
     @Override public float lerpTargetXRot(){return lerpSteps>0?targetPitch:getXRot();}
-    @Override public AABB getBoundingBoxForCulling(){return getBoundingBox().inflate(1.9,.6,1.9);}
+    @Override public AABB getBoundingBoxForCulling(){return getBoundingBox().inflate(1.9,1,1.9);}
 }

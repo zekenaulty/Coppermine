@@ -69,9 +69,26 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
         return fittedTool(currentDiscipline()==GolemSkills.Discipline.WOODCUTTING?OmniTool.Function.SHEARING:OmniTool.Function.TILLING);
     }
     /** Working now: linked to a workstation, turning, not paused. Pots in reach leave their harvest to it. */
-    public boolean tending(){return hasLinkedWorkstation()&&workRpm()!=0&&!isOverStressed()&&!isPausedByRedstone();}
+    public boolean tending(){return harvesting&&(personalProduction().policy()!=ProductionPolicy.CRAFT_COUNT||remainingCrafts()>0)
+            &&hasLinkedWorkstation()&&workRpm()!=0&&!isOverStressed()&&!isPausedByRedstone();}
     private String state="Place a Project Table or Advanced Refinery in front";
     private long harvests,plantings,boosts,dirtMade,waterings;
+    private ItemStack harvestTarget=ItemStack.EMPTY;
+    private boolean harvesting=true;
+    @Override protected ProductionSettings defaultProduction(){return ProductionSettings.ALWAYS_WORK;}
+    @Override protected ItemStack productionTarget(){return harvestTarget;}
+    @Override protected void productionConfigured(){harvesting=true;}
+    void selectHarvest(ItemStack sample){
+        selectPlayerPolicy(sample);harvestTarget=sample.copyWithCount(1);harvesting=!sample.isEmpty();setChanged();sendData();
+    }
+    private boolean requestedHarvest(List<ItemStack> outputs){return harvestTarget.isEmpty()||outputs.stream().anyMatch(s->s.is(harvestTarget.getItem()));}
+    boolean canTravelForHarvest(GolemWorkstation ws){return harvesting&&stockWait(ws).isEmpty()
+            &&(personalProduction().policy()!=ProductionPolicy.KEEP_STOCK||!harvestTarget.isEmpty());}
+    void harvestDelivered(List<ItemStack> outputs,boolean complete){
+        finishCountedDelivery(outputs,complete);
+    }
+    @Override protected List<ItemStack> paidOutputs(){return mobility.harvestOutputs();}
+    @Override protected boolean dispatchPaid(){return mobility.hasHarvest();}
 
     public GardenerGolemEntity(BlockPos p,BlockState s){super(GardenContent.GARDENER_ENTITY.get(),p,s);}
     @Override public String workerRole(){return "gardening";}
@@ -120,6 +137,10 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
         if(isPausedByRedstone()){idle("Paused by redstone");return;}
         float rpm=Math.abs(workRpm());if(rpm==0||isOverStressed()){idle(isOverStressed()?"Dock overstressed · reduce load or add power":"Connect a working shaft");return;}
         var table=ws.drawer(level);if(table==null){idle("No drawer to work from");return;}
+        if(dispatchPaid()){idle("Make room for the returning harvest");return;}
+        if(!harvesting){idle("Harvest order cleared");return;}
+        if(personalProduction().policy()==ProductionPolicy.KEEP_STOCK&&harvestTarget.isEmpty()){idle("Choose a harvest target in Order");return;}
+        var waiting=stockWait(ws);if(!waiting.isEmpty()){idle(waiting);return;}
         mend(ws);
         var tooling=toolUp(ws,table,rpm);
         if(tooling!=null){if(!tooling.equals(state)){state=tooling;sendData();}showPreparation(tooling);setChanged();return;}
@@ -128,7 +149,11 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
         if(work<ACTION_WORK)return;
         var done=act((ServerLevel)level,ws,table);
         if(done!=null){work=0;state=done;setActiveBlockState(true);setChanged();sendData();}
-        else idle(waiting());
+        else {
+            if(personalProduction().policy()==ProductionPolicy.UNTIL_DEPLETED&&pots().stream().noneMatch(p->p.hasOutputs()||p.ready())){
+                selectHarvest(ItemStack.EMPTY);idle("Depleted · harvest order cleared");
+            }else idle(waiting());
+        }
     }
     private GolemSkills.Discipline nextGardenDiscipline(){
         var nearby=pots();
@@ -164,14 +189,17 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
         var pots=pots();
         fetchFromReach(ws,supplies(pots));
         for(var pot:pots)if(pot.hasOutputs()){
+            if(!requestedHarvest(pot.outputs()))continue;
             if(!deliver(ws,pot.outputs()))continue;
-            pot.takeOutputs();return "Emptied a pot's tray";
+            countPersonalOutput(pot.takeOutputs(),true);return "Emptied a pot's tray";
         }
         for(var pot:pots)if(pot.ready()&&!pot.needsReplant()){
             var plant=pot.plant();var drops=new ArrayList<>(pot.rollHarvest(sl));
             int used=withTool(pot,plant,drops);
+            if(!requestedHarvest(drops))continue;
             var find=harvestFind(pot,used);
             if(!deliver(ws,find==null?drops:find.with(drops)))continue;
+            countPersonalOutput(drops,true);
             committed(sl,pot,find);
             if(used>=0){tools.setStackInSlot(used,OmniTool.golemUse(tools.getStackInSlot(used),sl,pot.tree()?OmniTool.Function.SHEARING:OmniTool.Function.TILLING,1));toolUses++;}
             pot.harvested();harvests++;
@@ -210,6 +238,7 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
         if(!tray&&(!pot.ready()||pot.needsReplant()))return List.of();
         var drops=new ArrayList<>(tray?pot.outputs():pot.rollHarvest((ServerLevel)level));
         int tool=tray?-1:withTool(pot,pot.plant(),drops);
+        if(!canTravelForHarvest(table)||!requestedHarvest(drops))return List.of();
         var find=tray?null:harvestFind(pot,tool);
         if(find!=null)drops=new ArrayList<>(find.with(drops));
         var staged=table.scratch();for(var item:drops)if(!staged.depositDrawer(-1,item,true).isEmpty())return List.of();else staged.depositDrawer(-1,item,false);
@@ -449,10 +478,11 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
     }
 
     @Override protected boolean hasPackedCargo(){
-        return harvestRank>1||harvests>0||plantings>0||boosts>0||dirtMade>0||waterings>0||toolUses>0||toolRepairs>0
+        return !harvestTarget.isEmpty()||!harvesting||harvestRank>1||harvests>0||plantings>0||boosts>0||dirtMade>0||waterings>0||toolUses>0||toolRepairs>0
             ||!tools.getStackInSlot(HOE).isEmpty()||!tools.getStackInSlot(SHEARS).isEmpty();
     }
     @Override protected void writeCargo(CompoundTag t,HolderLookup.Provider r){
+        if(!harvestTarget.isEmpty())t.put("HarvestTarget",harvestTarget.save(r));t.putBoolean("Harvesting",harvesting);
         if(work>0)t.putFloat("GardenWork",work);t.putString("GardenState",state);
         t.putLong("Harvests",harvests);t.putLong("Plantings",plantings);t.putLong("Boosts",boosts);t.putLong("DirtMade",dirtMade);t.putLong("Waterings",waterings);
         if(!tools.getStackInSlot(HOE).isEmpty()||!tools.getStackInSlot(SHEARS).isEmpty())t.put("Tools",tools.serializeNBT(r));
@@ -462,6 +492,7 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
         if(mealCursor>0)t.putInt("MealCursor",mealCursor);
     }
     @Override protected void readCargo(CompoundTag t,HolderLookup.Provider r){
+        harvestTarget=ItemStack.parseOptional(r,t.getCompound("HarvestTarget"));harvesting=!t.contains("Harvesting")||t.getBoolean("Harvesting");
         work=Math.max(0,t.getFloat("GardenWork"));if(t.contains("GardenState"))state=t.getString("GardenState");
         harvests=t.getLong("Harvests");plantings=t.getLong("Plantings");boosts=t.getLong("Boosts");dirtMade=t.getLong("DirtMade");waterings=t.getLong("Waterings");
         tools.setStackInSlot(HOE,ItemStack.EMPTY);tools.setStackInSlot(SHEARS,ItemStack.EMPTY);

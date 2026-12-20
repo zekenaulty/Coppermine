@@ -47,6 +47,17 @@ final class CountedTableDrawer {
         }
         return copy;
     }
+    /** Dense planning-only stock. A companion may carry thousands of mostly empty drawer addresses. */
+    CountedTableDrawer compactAvailableCopy(java.util.function.ToIntFunction<ItemStack> protectedUnits) {
+        flush();
+        var copy = new CountedTableDrawer(Math.min(size(), occupied.cardinality() + ProjectTableEntity.PAGE)).limit(capacity);
+        int next = 0;
+        for (int i = occupied.nextSetBit(0); i >= 0; i = occupied.nextSetBit(i + 1)) {
+            int free = quantity[i] - protectedUnits.applyAsInt(type[i]);
+            if (free > 0) copy.write(next++, type[i], free);
+        }
+        return copy;
+    }
     int size(){return type.length;}
     /** A read-only planning copy holding both drawers' groups side by side. */
     static CountedTableDrawer concat(CountedTableDrawer a,CountedTableDrawer b){
@@ -165,6 +176,8 @@ final class CountedTableDrawer {
         var result=type[i].copyWithCount(n);if(!simulate)write(i,type[i],quantity[i]-n);return result;
     }
     boolean empty(){flush();return occupied.isEmpty();}
+    /** Skip empty pages when a portable worker visits a bounded number of supply groups. */
+    int nextOccupied(int from){flush();return occupied.nextSetBit(from);}
     int occupiedGroups(){flush();return occupied.cardinality();}
     /** Shrinks the drawer only when all occupied groups fit; compacts high-index groups into free lower slots without loss. */
     CountedTableDrawer shrinkLossless(int newSlots){

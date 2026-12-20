@@ -43,8 +43,8 @@ final class RequestedIngredientSmelting {
                 if(g.dispatchPaid()||!table.coordinator().valid(g.stationJob()))return true;
                 bounded.add(g.workerId());
             }
-            if(settings.policy()==ProductionPolicy.KEEP_STOCK){
-                if(!g.dispatchPaid()&&settings.deficit(host,level,g.stockTarget())==0)return true;
+            if(settings.policy().counted()){
+                if(!g.dispatchPaid()&&g.productionDeficit(host)==0)return true;
                 bounded.add(g.workerId());
             }
             return false;
