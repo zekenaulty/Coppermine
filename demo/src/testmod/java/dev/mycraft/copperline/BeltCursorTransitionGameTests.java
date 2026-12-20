@@ -41,7 +41,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /** Native pickup packets and the deferred transition that retains a removed belt on the inventory cursor. */
 @GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
 public final class BeltCursorTransitionGameTests {
-    private static final class Viewer extends ServerPlayer {
+    static final class Viewer extends ServerPlayer {
         final List<Packet<?>> sent=new ArrayList<>();
         Viewer(GameTestHelper h) {
             super(h.getLevel().getServer(),h.getLevel(),new GameProfile(UUID.randomUUID(),"BeltCursorQA"),ClientInformation.createDefault());
@@ -90,7 +90,7 @@ public final class BeltCursorTransitionGameTests {
         return menu.slots.stream().filter(slot->slot.container==player.getInventory()&&slot.getContainerSlot()==index)
             .findFirst().orElseThrow().index;
     }
-    private static ItemStack stockedBelt(Viewer player) {
+    static ItemStack stockedBelt(Viewer player) {
         var belt=new ItemStack(BeltContent.BELT.get());BeltContent.identify(belt);
         belt.set(DataComponents.CUSTOM_NAME,Component.literal("Cursor conservation belt"));
         var data=BeltContent.read(belt);data.putInt("Pages",2);data.putInt("Depth",2048);data.putInt("Magnet",3);

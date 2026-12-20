@@ -116,6 +116,92 @@ public class InventorySyncGameTests {
         for (var update : sent) client.readCounts(update.ordinals(), update.counts());
     }
 
+    /** The same paid click in each menu, deliberately sent one slot update late. */
+    private static void measure(GameTestHelper h, BeltCursorTransitionGameTests.Viewer player, AbstractContainerMenu menu) {
+        String name = menu.getClass().getSimpleName();
+        player.containerMenu = menu;
+        var panel = ((StationPlayerMenu) menu).playerInventory();
+        var wire = new Wire();
+        var batches = new ArrayList<DrawerCountsPayload>();
+        panel.countSink = batches::add;
+        if (menu instanceof ProjectTableMenu table) table.countSink = batches::add;
+        player.sent.clear();
+        menu.setSynchronizer(wire);
+        int open = wire.total() + batches.size();
+        int openBelt = (int) batches.stream().filter(DrawerCountsPayload::belt).count();
+        menu.broadcastChanges();
+        boolean host = panel.hostSuppliesVisible();
+        if (!host) h.assertTrue(menu.clickMenuButton(player, StationPlayerInventory.BELT), name + " refused the belt");
+        int slot = !host ? panel.beltSlot(0).index : menu instanceof BeltMenu ? 0 : ProjectTableMenu.drawerMenuSlot(0);
+        h.assertTrue(menu.getSlot(slot).getItem().is(Items.IRON_INGOT), name + " lost the first group");
+
+        wire.reset();
+        batches.clear();
+        player.sent.clear();
+        menu.broadcastChanges();
+        int idle = wire.total() + batches.size();
+        int seen = menu.getStateId();
+        player.getInventory().setItem(2, new ItemStack(Items.STICK, menu.containerId));
+        menu.broadcastChanges();
+        h.assertTrue(menu.getStateId() != seen, name + " did not send a changed hotbar slot");
+        wire.reset();
+        batches.clear();
+        long start = System.nanoTime();
+        click(player, menu, seen, slot, ItemStack.EMPTY);
+        long micros = (System.nanoTime() - start) / 1000;
+        int stale = wire.total() + batches.size();
+        int staleBelt = (int) batches.stream().filter(DrawerCountsPayload::belt).count();
+        LOG.info("INVENTORY SYNC (#250): {} open={} belt={} idle={} stale={} belt={} full={} in {} us",
+            name, open, openBelt, idle, stale, staleBelt, wire.contents, micros);
+        h.assertTrue(wire.contents == 1 && menu.getCarried().is(Items.IRON_INGOT)
+            && menu.getCarried().getCount() == 37 && panel.beltCount(panel.beltSlot(0)) == 0,
+            name + " failed to take 37 iron during a stale click");
+        click(player, menu, menu.getStateId(), slot, menu.getCarried().copy());
+        h.assertTrue(menu.getCarried().isEmpty() && panel.beltCount(panel.beltSlot(0)) == 37,
+            name + " failed to return the iron");
+        player.containerMenu = player.inventoryMenu;
+    }
+
+    @GameTest(template = "test_room")
+    public static void stationMenusKeepBeltClicksWithinTheSyncBudget(GameTestHelper h) {
+        var b = new ProjectTableGameTests.Bench(h);
+        var player = new BeltCursorTransitionGameTests.Viewer(h);
+        player.setPos(b.at.getX() + .5, b.at.getY(), b.at.getZ() + 1.5);
+        var belt = BeltCursorTransitionGameTests.stockedBelt(player);
+        var inv = player.getInventory();
+        // Count actual access checks instead of making the test depend on wall time.
+        class Table extends ProjectTableEntity {
+            int checks;
+            Table() { super(b.at, b.table.getBlockState()); setLevel(h.getLevel()); }
+            @Override public boolean stillValid(net.minecraft.world.entity.player.Player p) {
+                checks++;
+                return b.table.stillValid(p);
+            }
+        }
+        var table = new Table();
+        measure(h, player, new ProjectTableMenu(1, inv, table));
+        LOG.info("INVENTORY SYNC (#250): {} table validity checks for {} possible belt groups", table.checks, ProjectTableMenu.MAX_DRAWER);
+        measure(h, player, new ToolmakingMenu(2, inv, b.table));
+        measure(h, player, new StationComponentsMenu(3, inv, b.table));
+        measure(h, player, new StationChannelsMenu(4, inv, b.table));
+        measure(h, player, new StationFluidsMenu(5, inv, b.table));
+        measure(h, player, new BeltMenu(6, inv, BeltContent.identify(belt), null, null));
+
+        h.assertTrue(BeltWorkshop.fit(belt, new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()), player) == 1,
+            "the portable refinery did not fit");
+        var work = BeltWorkshop.live(player, belt);
+        var plant = work.refinery();
+        h.assertTrue(work.table().installModule(new ItemStack(GridCraftingContent.MODULE.get()))
+            && plant.installEngine(new ItemStack(WaterMillContent.INDUSTRIAL_HEAVY.get())), "missing portable fixtures");
+        measure(h, player, new ProjectTableMenu(7, inv, work.table()));
+        measure(h, player, new AdvancedRefineryMenu(8, inv, plant));
+        measure(h, player, new GridCraftingMenu(9, inv, plant));
+        measure(h, player, new BeltDockMenu(10, inv, work.docks, -1));
+        measure(h, player, new WorkshopRequestMenu(11, inv, work.table(), ItemStack.EMPTY));
+        BeltWorkshop.forget(player);
+        h.succeed();
+    }
+
     /** Drawer counts reach a viewer as one payload of changed cells, held while a click is applied (#250). */
     @GameTest(template = "test_room")
     public static void drawerCountsReachAViewerAsChangesOnly(GameTestHelper h) {
