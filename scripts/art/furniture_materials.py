@@ -14,6 +14,7 @@ _COLORS = ("white orange magenta light_blue yellow lime pink gray light_gray "
 _BOATS = "acacia birch cherry dark_oak jungle mangrove oak spruce bamboo".split()
 _SIGNS = _BOATS + ["crimson", "warped"]
 _LAYOUT = {
+    "entity/banner_base": ((64, 64), "ef3c8c4b0300"),
     **{f"entity/shulker/shulker{suffix}": ((64, 64), "05a7ac5c732f")
        for suffix in [""] + ["_" + c for c in _COLORS]},
     **{f"entity/bed/{c}": ((64, 64), "efe966315cd5" if c == "red" else "f8320e54a661") for c in _COLORS},
@@ -203,6 +204,24 @@ def _boat(canvas, name, swatches):
         _chest(canvas, name, swatches, cargo=True)
 
 
+def _standard(canvas, swatches):
+    # BannerRenderer puts the 20x40 flag at (0,0). The pattern layers and
+    # base color multiply against this white cloth. Fit only the two timbers.
+    for rect, vertical in [((44, 2, 8, 42), True), ((0, 44, 44, 2), False), ((2, 42, 40, 2), False)]:
+        part = _patch(canvas, *rect)
+        x, y = _coords(part)
+        if vertical:
+            position = y
+        else:
+            position = np.minimum(x % 22, 22-x % 22)
+        band = np.minimum(abs(position-2), abs(position-39))
+        shade = _grain(part, swatches[4], .85)
+        _shade(part, shade)
+        part[band < 1] = (72, 40, 23)
+        part[band < .75] = (172, 100, 49)
+        part[band < .4] = (234, 171, 80)
+
+
 def _lootr(canvas, name, swatches):
     # LootrChestBlockRenderer extends ChestRenderer. LootrShulkerBlockRenderer
     # bakes ModelLayers.SHULKER. Keep every state-bearing texel off the brush,
@@ -240,6 +259,8 @@ def render(row, data, meta, swatches):
     canvas = np.array(guide.convert("RGB"), dtype=float)
     if lootr:
         _lootr(canvas, name, swatches)
+    elif name == "entity/banner_base":
+        _standard(canvas, swatches)
     elif name.startswith(("entity/signs/", "gui/hanging_signs/")):
         _sign(canvas, name, swatches)
     elif name.startswith("entity/bed/"):

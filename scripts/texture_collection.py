@@ -10,10 +10,11 @@ from zipfile import BadZipFile, ZipFile
 from PIL import Image
 
 from art import (armor_materials, chart_materials, coast_materials, create_plates, create_surfaces, crew_materials, drafting,
-                 dyed_materials, entity_materials, fish_materials, fluid_materials, furniture_materials,
+                 dyed_materials, entity_materials, expedition_materials, fish_materials, fluid_materials, furniture_materials,
                  interface_materials, livestock_materials, map_markers, navigation_materials,
                  nether_materials, overland_materials, pack_finishes, pottery_materials, raider_materials, reading_materials,
-                 sky_materials, slot_materials, station_surfaces, status_materials, tidal_materials, village_fixtures,
+                 signal_materials, sky_materials, slot_materials, spectator_materials, station_surfaces,
+                 status_materials, tidal_materials, twilight_materials, village_fixtures,
                  wall_art, wheel_materials, wildlife_materials, wood_species)
 from art.texture_sheets import digest, png
 from art.texture_sources import verified_sources
@@ -33,10 +34,10 @@ def material_routes(modules):
 
 
 ROUTES = material_routes((
-    armor_materials, coast_materials, create_plates, create_surfaces, crew_materials, fish_materials,
+    armor_materials, coast_materials, create_plates, create_surfaces, crew_materials, expedition_materials, fish_materials,
     furniture_materials, map_markers, navigation_materials, nether_materials, overland_materials, pottery_materials,
-    raider_materials, reading_materials, slot_materials, station_surfaces, status_materials,
-    village_fixtures, wildlife_materials,
+    raider_materials, reading_materials, signal_materials, slot_materials, spectator_materials,
+    station_surfaces, status_materials, twilight_materials, village_fixtures, wildlife_materials,
 ))
 
 

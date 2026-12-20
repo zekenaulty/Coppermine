@@ -196,6 +196,14 @@ Fixed layouts are counted separately as `native`. This includes existing station
 
 Pass an individual tier ZIP to `texture_progress.py` to check that archive, its effective tiers and metadata. The CSV groups remaining work into review batches of at most six. It distinguishes paintings, variants, registered treatments and inherited paths. A changed hash proves a byte change only. The shulker block sprite, for example, supplies particles while the placed box uses an entity skin. Run the Chromium gallery regression with `CHROME_BIN` set to a local Chromium executable.
 
+### Check equipment, creatures and spectator controls
+
+The Twilight group uses exact model registrations and the existing Workshop swatches. Test the Wither in both body states, the dragon with the eye pass, the Warden with pulse and heart overlays, and the phantom and Enderman with their original eyes. Keep the End crystal’s glass and beam separate. Check a patterned shield against a blank one, a resting and open elytra, the scrolling wind charge and an experience orb with vertex color applied. Compare ordinary and tipped arrows under the same lighting.
+
+BannerRenderer maps the flag at UV (0, 0), the 2 × 42 × 2 pole at (44, 0) and the 20 × 2 × 2 crossbar at (0, 42). Fit the metal bands to the wood. The cloth and all dye passes must remain untouched. In the map item, the base paper sits under a 26-texel color mask. The held map has separate paper and decorations.
+
+Inspect the spectator menu at full and quarter brightness. The game mode switcher still draws a 125 × 75 crop of a 128 × 128 background under separate slot sprites. Keep the tray’s translucency and the portraits on the teleport icons. The equipment, body, projectile and menu tests are `expedition_materials_test`, `twilight_materials_test`, `signal_materials_test`, `furniture_materials_test` and `spectator_materials_test`.
+
 ### Fit the nautilus and wildlife
 
 Use `--tidal "$out/tidal"` with the optional sky, charts, drafting and liquid sheets. This adds the underwater **Minecraft** conduit. Copperline transport conduits are separate. Supply an opaque static `sheet.png` and UTF-8 `selection.json` with `prompt`, lowercase `sha256` for the original PNG and four measured `boxes` named `base`, `cage`, `closed_eye` and `open_eye`. As for the sky, each cut is a non-overlapping square of at least 256 pixels. Omit the option to inherit these five layers.

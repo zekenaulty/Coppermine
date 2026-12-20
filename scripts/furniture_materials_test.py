@@ -51,7 +51,7 @@ class FurnitureTests(unittest.TestCase):
         output, method = self.render(name, data)
         self.assertEqual(method, "fitted furniture")
         self.assertEqual(output, self.render(name, data)[0])
-        self.assertEqual(len(furniture.SUPPORTED), 106)
+        self.assertEqual(len(furniture.SUPPORTED), 107)
         self.assertNotIn(("minecraft", "entity/shulker/spark"), furniture.SUPPORTED)
         for change in ({"Animated": "True"}, {"Namespace": "mycraft"}, {"Texture": "entity/chest/normal_left"}):
             self.assertIsNone(self.render(name, data, **change)[0])
@@ -77,7 +77,7 @@ class FurnitureTests(unittest.TestCase):
 
     @unittest.skipUnless(CLIENT.is_file(), "No cached 1.21.1 Minecraft client")
     def test_registered_vanilla_layers_and_shared_views(self):
-        folders = ("entity/bed/", "entity/shulker/", "entity/chest/", "entity/signs/",
+        folders = ("entity/banner_base.png", "entity/bed/", "entity/shulker/", "entity/chest/", "entity/signs/",
                    "entity/boat/", "entity/chest_boat/", "gui/hanging_signs/")
         with ZipFile(CLIENT) as jar:
             names = {n[len(PREFIX):-4] for n in jar.NameToInfo if n.startswith(PREFIX)
@@ -101,6 +101,9 @@ class FurnitureTests(unittest.TestCase):
                         np.testing.assert_array_equal(art[..., 3], guide[..., 3])
                         mask = guide[..., 3] > 0
                         self.assertTrue(np.any(art[mask, :3] != guide[mask, :3]))
+                        if name == "entity/banner_base":
+                            flag = np.s_[:41*scale, :42*scale]
+                            np.testing.assert_array_equal(art[flag][mask[flag]], guide[flag][mask[flag]])
                         if name.startswith(("entity/chest/", "entity/chest_boat/")):
                             y = 59 if "/chest_boat/" in name else 0
                             lock = np.s_[y*scale:(y+5)*scale, :6*scale]
