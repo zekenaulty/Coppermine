@@ -45,7 +45,7 @@ final class CompanionWork {
         TRAVELLING("Walking to work"), WORKING("Working"), UNLOADED("Waiting for the area to load"),
         NO_TOOL("Needs an Omni-Tool"), WORN_TOOL("Omni-Tool worn out"), CARGO_FULL("Storage full"), PAUSED("Paused"),
         WAITING("Waiting for work"), DELIVERING("Unloading supplies"), NEEDS_GARDENER("Needs a Gardener"),
-        TABLE_FULL("No room at table"), TENDING("Tending pot"), OWNER_AWAY("Waiting for owner’s return"),
+        TABLE_FULL("Cannot unload"), TENDING("Tending pot"), OWNER_AWAY("Waiting for owner’s return"),
         GONE(null), UNREACHABLE(null), FORBIDDEN(null), ELSEWHERE(null);
         final String label;
         Status(String label) { this.label = label; }
@@ -220,7 +220,7 @@ final class CompanionWork {
         else if (owner == null || !owner.getUUID().equals(golem.operator())) next = Status.FORBIDDEN;
         // The claim API takes its world from the player. Never authorize a delivery against another dimension.
         else if (site != COBBLEFORGE && owner.level() != level) next = Status.OWNER_AWAY;
-        else if (owner.level() == level && (site != COBBLEFORGE || golem.tickCount % 100 == 0 || progress >= 1)
+        else if (owner.level() == level && (site != COBBLEFORGE || golem.tickCount % 100 == 0)
                 && !IntegrationContent.mayModify(owner, pos, InteractionHand.MAIN_HAND)) next = Status.FORBIDDEN;
         else if (inReach(golem, level)) {
             golem.getNavigation().stop();

@@ -106,7 +106,10 @@ final class CompanionRounds {
         if (status == TENDING && job.batch < BATCH) return;
         if (status == CARGO_FULL) {
             blocked = true;
-            if (golem.compressing() && job.recovery % 20 == 0 && CompanionLogistics.compress(golem.workshop())) {
+            // While we visit other sites, retryAt replaces the single forge's per-tick recovery countdown.
+            boolean justBlocked = job.site == POT || job.recovery == 20;
+            if (links.size() > 1) job.recovery = 0;
+            if (justBlocked && golem.compressing() && CompanionLogistics.compress(golem.workshop())) {
                 blocked = false;
                 job.recovery = 0;
             }

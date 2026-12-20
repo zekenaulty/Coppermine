@@ -548,6 +548,8 @@ public final class CompanionWorkGameTests {
         level.setBlockAndUpdate(site, GardenContent.CROP_POT.get().defaultBlockState());
         var pot = (GardenPotEntity) level.getBlockEntity(site);
         var table = WorkshopPlanningGameTests.table(h, new BlockPos(5, 2, 3));
+        h.assertTrue(table.feedMatrices(new ItemStack(ProjectTableContent.STORAGE_MATRIX.get(), 2)) == 2,
+                "fixture could not add room for a full delivery");
         owner.setItemInHand(InteractionHand.MAIN_HAND, OmniToolGameTests.fresh());
         owner.setShiftKeyDown(true);
         for (var at : java.util.List.of(site, pos, table.getBlockPos())) {
@@ -639,7 +641,9 @@ public final class CompanionWorkGameTests {
         h.assertTrue(copy.links().size() == 2 && copy.work().pocket != null && copy.work().pocket.gift().getCount() == 2,
                 "reload rerolled or forgot the held stroke");
         cut(h, copy, owner, forge, 1);
-        h.assertTrue(table.availableSupply(new ItemStack(Items.STONE)) == 576 && count(copy, Items.DIAMOND) == 2
+        // A base table accepts four stacks of stone. Keep the rest on board through the return trip.
+        h.assertTrue(table.availableSupply(new ItemStack(Items.STONE)) == 256 && count(copy, Items.STONE) == 320
+                && count(copy, Items.DIAMOND) == 2
                 && count(copy, Items.COBBLESTONE) == 1 && copy.work().pocket == null, "failed to resume exactly once");
         h.succeed();
     }

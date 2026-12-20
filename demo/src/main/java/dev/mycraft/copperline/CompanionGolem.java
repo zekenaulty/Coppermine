@@ -202,7 +202,8 @@ public final class CompanionGolem extends MobileGolem {
             workshopStep(level);
             boolean near = player.level() == level;
             if (!near || player.containerMenu == player.inventoryMenu || distanceToSqr(player) >= 36) tendingWorkshop = false;
-            if (tendingWorkshop) { work.idle(level, this); getNavigation().stop(); }
+            // Keep the last live reason visible in the menu even though walking and work are paused.
+            if (tendingWorkshop) { work.crack(level, this, -1); getNavigation().stop(); }
             else workStep(level, player);
             if (near) report(level, player, distanceToSqr(player));
             return true;
