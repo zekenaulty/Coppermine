@@ -1,6 +1,7 @@
 package dev.mycraft.copperline;
 
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.EnumSet;
@@ -10,27 +11,23 @@ import java.util.stream.Collectors;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * A Copperline Conduit segment. Heat pools across the bus. Every face has a port for items, fluids, energy and
  * redstone ({@link ConduitPort}), set with the Omni Tool, and a wrench mask that closes the face to everything.
  */
-public final class CopperlineConduitEntity extends BlockEntity implements IHaveGoggleInformation, CableCover {
+public final class CopperlineConduitEntity extends KineticBlockEntity implements IHaveGoggleInformation, CableCover {
     // The band labels a trunk. Only the individual wire taps select a signal color.
     private DyeColor cover;
 
@@ -70,6 +67,51 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
             ConduitDomain.FLUID, ConduitDomain.REDSTONE);
     private final EnumMap<ConduitDomain, List<List<ConduitPort>>> ports = new EnumMap<>(ConduitDomain.class);
     private int closedMask;
+    // An opt-in, single physical shaft per segment. No routing channels, bends or remote kinetic hops.
+    private int shaftMask;
+
+    private static int axisBits(Direction dir) {
+        return (1 << dir.ordinal()) | (1 << dir.getOpposite().ordinal());
+    }
+
+    public Direction.Axis shaftAxis() {
+        return shaftMask == 0 ? null : Direction.values()[Integer.numberOfTrailingZeros(shaftMask)].getAxis();
+    }
+
+    public boolean shaftOpen(Direction dir) {
+        return (shaftMask & (1 << dir.ordinal())) != 0 && !isSideClosed(dir);
+    }
+
+    /** A whole-arm closure masks the fitting temporarily. Turning off both ends frees the axis. */
+    boolean toggleShaft(Direction dir, boolean pair) {
+        if (!(level instanceof ServerLevel sl) || isRemoved() || isSideClosed(dir)
+                || pair && isSideClosed(dir.getOpposite()) || (shaftMask & ~axisBits(dir)) != 0) return false;
+        int bits = pair ? axisBits(dir) : 1 << dir.ordinal();
+        int next = (shaftMask & bits) == bits ? shaftMask & ~bits : shaftMask | bits;
+        disconnectShaft();
+        shaftMask = next;
+        setChanged();
+        sl.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
+        reconnectShaft();
+        return true;
+    }
+
+    private void disconnectShaft() {
+        if (shaftMask == 0) return;
+        // Propagate removal along the OLD edges before changing the enabled faces.
+        detachKinetics();
+        removeSource();
+    }
+
+    private void reconnectShaft() {
+        if (shaftMask != 0) attachKinetics();
+        if (!isRemoved()) syncClient();
+    }
+
+    @Override public void tick() {
+        if (shaftMask != 0) super.tick();
+        if (!isRemoved() && level != null && !level.isClientSide) serverTick(level, worldPosition, getBlockState(), this);
+    }
     /** Bits: 1 an item face extracts, 2 a fluid face extracts, 4 an energy face extracts, 8 a redstone face is on. */
     private int work;
     private final byte[] emit = new byte[6];
@@ -402,9 +444,12 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
         int bit = 1 << side.ordinal();
         int next = closed ? (closedMask | bit) : (closedMask & ~bit);
         if (next != closedMask) {
+            boolean mechanical = level instanceof ServerLevel && (shaftMask & bit) != 0;
+            if (mechanical) disconnectShaft();
             closedMask = next;
             setChanged();
-            syncClient();
+            if (mechanical) reconnectShaft();
+            else syncClient();
             if (level instanceof ServerLevel sl) {
                 FeNetwork.invalidate(sl);
                 ConduitRedstone.invalidate(sl);
@@ -454,13 +499,13 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
 
     BlockPos peer;
 
-    @Override public void setRemoved() {
+    @Override public void invalidate() {
         if (level instanceof ServerLevel sl) {
             FeNetwork.invalidate(sl);
             ConduitRedstone.invalidate(sl);
         }
         if (level instanceof ServerLevel sl) signals.clear(sl, this);
-        super.setRemoved();
+        super.invalidate();
     }
 
     void syncClient() {
@@ -527,6 +572,9 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
                 .withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("    Shift-use hub with wrench or Omni Tool to switch casing")
                 .withStyle(ChatFormatting.GRAY));
+        if (shaftAxis() != null)
+            tooltip.add(Component.literal("    Shaft " + shaftAxis().getName().toUpperCase(Locale.ROOT) + " · "
+                    + (isOverStressed() ? "Overstressed" : getSpeed() + " RPM")).withStyle(ChatFormatting.AQUA));
         for (var line : portSummary()) tooltip.add(Component.literal("    " + line).withStyle(ChatFormatting.GRAY));
         if (!syncedTelemetry.isEmpty()) {
             tooltip.add(Component.literal("    " + syncedTelemetry).withStyle(ChatFormatting.GRAY));
@@ -535,8 +583,13 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean packet) {
+        super.write(tag, registries, packet);
+        if (shaftMask != 0) tag.putInt("ShaftEnds", shaftMask);
+        if (packet) {
+            tag.putInt("Lights", heatLight | energyLight << 4 | fluidLight << 8 | signalLight << 12 | currentArms << 16);
+            if (fluidLight > 0) tag.putString("MovingFluid", net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(fluid).toString());
+        }
         if (cover != null) tag.putString("Cover", cover.getName());
         if (facade != null) tag.put("Facade", net.minecraft.nbt.NbtUtils.writeBlockState(facade));
         if (peer != null) tag.putLong("RemotePeer", peer.asLong());
@@ -579,15 +632,19 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean packet) {
+        int previousMask = shaftMask;
+        shaftMask = tag.getInt("ShaftEnds") & 63;
+        if (shaftMask != 0 && (shaftMask & ~axisBits(Direction.values()[Integer.numberOfTrailingZeros(shaftMask)])) != 0)
+            shaftMask = 0;
+        super.read(tag, registries, packet);
         cover = DyeColor.byName(tag.getString("Cover"), null);
         var previousFacade = facade;
         facade = tag.contains("Facade") ? net.minecraft.nbt.NbtUtils.readBlockState(
                 registries.lookupOrThrow(net.minecraft.core.registries.Registries.BLOCK), tag.getCompound("Facade")) : null;
         // A cover from a removed mod reads as air. Keep the conduit and forget the cover.
         if (facade != null && facade.isAir()) facade = null;
-        if (facade != previousFacade && level != null && level.isClientSide) {
+        if ((facade != previousFacade || previousMask != shaftMask) && level != null && level.isClientSide) {
             requestModelDataUpdate();
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_IMMEDIATE);
         }
@@ -654,18 +711,5 @@ public final class CopperlineConduitEntity extends BlockEntity implements IHaveG
         syncedTelemetry = tag.getString("Telemetry");
         updateWork();
         if (level instanceof ServerLevel sl) ConduitVisualization.loaded(sl, this);
-    }
-
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        var tag = saveWithoutMetadata(registries);
-        tag.putInt("Lights", heatLight | energyLight << 4 | fluidLight << 8 | signalLight << 12 | currentArms << 16);
-        if (fluidLight > 0) tag.putString("MovingFluid", net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(fluid).toString());
-        return tag;
-    }
-
-    @Override
-    public Packet<ClientGamePacketListener> getUpdatePacket() {
-        return ClientboundBlockEntityDataPacket.create(this);
     }
 }
