@@ -1,6 +1,18 @@
 """Give each omission a review action without implying it shipped or is approved."""
 
 
+# No matching consumer in the locked demo or its nested JARs. External
+# configs can still select them. Revisit this list when changing the lock.
+_UNREFERENCED = {
+    "create": {"entity/super_glue/slime", "ponder/chapter/basic_kinetics", "ponder/tag/item_transfer"},
+    "curios": {"entity/amulet", "entity/crown", "entity/knuckles"},
+    "ftbchunks": {"waypoint_death_old", "waypoint_home", "waypoint_spawn", "waystone"},
+    "ftblibrary": {"gui/entity"},
+    "ftbquests": {"gui/burger", "gui/chest", "gui/jei/quest", "gui/search"},
+    "ftbteams": {"accept", "add", "cancel", "chat", "members", "settings"},
+}
+
+
 def inherited_step(namespace, name, reason):
     """Only called for missing paths in a verified layered export.
 
@@ -9,6 +21,8 @@ def inherited_step(namespace, name, reason):
     """
     if reason == "invisible placeholder":
         return "Keep transparent placeholder"
+    if name in _UNREFERENCED.get(namespace, ()):
+        return "Keep unreferenced in locked demo"
     if namespace == "mycraft" and name == "block/conduit_shaft" and reason == "native 64x mechanism":
         return "Keep shipped 64x artwork"
     if namespace in {"minecraft", "create"} and name.startswith("trims/"):
@@ -47,6 +61,20 @@ def inherited_step(namespace, name, reason):
             return "Keep service indicators"
         if name in {"map/decorations/player_off_map", "map/decorations/player_off_limits"}:
             return "Keep map distance dots"
+        if name in {"gui/tab_header_background", "gui/sprites/container/loom/error"}:
+            return "Keep transparent placeholder"
+        if name in {"gui/demo_background", "gui/presets/isles", "gui/sprites/icon/new_realm",
+                    "gui/sprites/icon/trial_available"}:
+            return "Keep demo and Realms artwork"
+        if name in {"misc/unknown_pack", "misc/unknown_server"}:
+            return "Keep neutral fallback icons"
+        if name in {"misc/enchanted_glint_entity", "misc/enchanted_glint_item"}:
+            return "Keep animated glint inputs"
+        if name in {"misc/vignette", "misc/credits_vignette", "misc/nausea", "misc/powder_snow_outline",
+                    "misc/pumpkinblur", "misc/underwater", "misc/forcefield", "misc/shadow"}:
+            return "Keep lighting and visibility effects"
+        if name in {"environment/rain", "environment/snow", "environment/clouds", "environment/end_sky"}:
+            return "Keep weather and dimension inputs"
         if name.startswith("environment/"):
             return "Review sky and weather"
         if name.startswith("misc/"):
@@ -62,12 +90,14 @@ def inherited_step(namespace, name, reason):
             return "Keep branding and panorama"
         if name.startswith("special/"):
             return "Keep selection masks"
-        if name in {"entity/super_glue/slime", "misc/package_blur"}:
-            return "Check translucent effect in motion"
+        if name == "misc/package_blur":
+            return "Keep cardboard disguise effect"
+        if name in {"particle/steam_jet_1", "particle/steam_jet_2"}:
+            return "Keep steam particle seeds"
         if name.startswith("particle/"):
             return "Review particle neighbors and alpha"
         if name in {"gui/icons", "gui/trainmap_sprite_sheet"}:
-            return "Trace state atlas and runtime tints"
+            return "Keep tinted icon and train atlases"
         if name.startswith("ponder/"):
             return "Confirm active Ponder consumer"
     if namespace in {"create", "minecraft"} and name.startswith("map/"):
@@ -78,25 +108,21 @@ def inherited_step(namespace, name, reason):
             return "Keep quest theme tint masks"
         if name == "gui/dependency":
             return "Keep quest dependency line"
-        if name in {"gui/burger", "gui/chest", "gui/jei/quest", "gui/search"}:
-            return "Confirm active model or icon consumer"
         if name.startswith("shapes/"):
             return "Keep quest shape masks"
         if name in {"block/barrier_open", "block/barrier_open_ctm"}:
-            return "Review connected pair together"
+            return "Keep connected barrier animation"
     if namespace == "ftbchunks":
         if name.endswith(("_palette", "_mask", "_border")) or name in {"waypoint_beam", "checkered", "force_loaded"}:
             return "Keep map renderer inputs"
         if name in {"waypoint_default", "waypoint_default_outside", "waypoint_death"}:
             return "Keep waypoint tint masks"
-        if name in {"waypoint_death_old", "waypoint_home", "waypoint_spawn", "waystone"}:
-            return "Confirm active model or icon consumer"
         return "Check minimap tint and visibility"
     if namespace == "ftblibrary" and name in {"icons/color_blank", "gui/rgbcolorwheel"}:
         return "Keep color picker inputs"
     if namespace == "ftblibrary" and name in {"gui/background", "gui/missing_image"}:
         return "Keep sliced background or fallback"
-    if namespace in {"curios", "ftbteams"} or (namespace, name) == ("ftblibrary", "gui/entity"):
+    if namespace in {"curios", "ftbteams"}:
         return "Confirm active model or icon consumer"
     if namespace == "lootr" and name == "logo":
         return "Keep branding and panorama"

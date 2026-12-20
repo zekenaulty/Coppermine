@@ -167,7 +167,8 @@ def layers(source, pack, targets, actual):
     if painted["sizes"].keys() != dedicated:
         raise ValueError("Painting tier and layer methods disagree")
 
-    from art import chart_materials, drafting, sky_materials, tidal_materials
+    from art import chart_materials, drafting, optics_materials, sky_materials, tidal_materials
+    optics_materials.verify(entries)
     tidal_materials.verify(entries)
     sky_materials.verify(entries)
     chart_materials.verify(entries)
@@ -207,6 +208,11 @@ def layers(source, pack, targets, actual):
             result[key] = (method, size, "native", "", "")
             continue
         effective = painted["sizes"].get(name, min(size, 64))
+        if method == optics_materials.METHOD and dimensions != (16*effective,)*2:
+            raise ValueError(f"Changed spyglass dimensions: {name}")
+        if method in (sky_materials.METHOD, tidal_materials.METHOD, chart_materials.METHOD):
+            # Archives before measured face support always use 64x on the two high tiers.
+            effective = size if record.get("pixels", 64) >= size else 64
         if method in (sky_materials.METHOD, tidal_materials.METHOD):
             material = sky_materials if method == sky_materials.METHOD else tidal_materials
             expected = tuple(n * effective // 16 for n in material.SOURCES[name][0])

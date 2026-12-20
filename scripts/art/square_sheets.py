@@ -5,7 +5,7 @@ import re
 
 from PIL import Image
 
-from .texture_sheets import digest
+from .texture_sheets import digest, png
 from .wall_art import measured_box
 
 
@@ -46,7 +46,28 @@ def load(folder, names):
                 for key, name in names.items()}
 
 
-def verify(entries, method, sources, names):
+def _pixels(box, side):
+    # A face occupies only part of a 16-unit texture. Measure the cut,
+    # not the atlas or the number of times that face is stamped into it.
+    return (box[2] - box[0]) * 16 // side
+
+
+def render(work, side, tiers, register):
+    master, info = work
+    left, top, right, bottom = measured_box(info["box"])
+    if master.size != (right-left, bottom-top) or master.width != master.height or master.width < 256:
+        raise ValueError("Painting dimensions differ from the measured square")
+    pixels = _pixels(info["box"], side)
+    sizes = {}
+    for tier in tiers:
+        if type(tier) is not int or tier < 16 or tier % 16:
+            raise ValueError("A registered tier must scale whole UV pixels")
+        sizes[tier] = tier if tier <= pixels else 64
+    sprites = {n: png(register(master, n)) for n in set(sizes.values())}
+    return {s: sprites[n] for s, n in sizes.items()}, dict(info, pixels=pixels)
+
+
+def verify(entries, method, sources, names, sides):
     group = {k: rec for k, rec in entries.items() if rec["method"] == method}
     if not group:
         return
@@ -64,3 +85,8 @@ def verify(entries, method, sources, names):
         if boxes.setdefault(names[key], rec["box"]) != rec["box"]:
             raise ValueError("Conflicting selections for one shared painting")
     _validate(boxes, dims, names.values())
+    for key, rec in group.items():
+        # Pre-high-tier receipts contain only the measured box.
+        if "pixels" in rec and (type(rec["pixels"]) is not int
+                                or rec["pixels"] != _pixels(rec["box"], sides[key])):
+            raise ValueError(f"Invalid {method} pixels for {key}")

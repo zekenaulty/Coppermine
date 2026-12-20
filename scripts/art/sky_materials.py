@@ -3,7 +3,7 @@ from io import BytesIO
 
 from PIL import Image, ImageChops
 
-from .texture_sheets import digest, png
+from .texture_sheets import digest
 from . import square_sheets
 
 PREFIX = "assets/minecraft/textures/environment/"
@@ -14,6 +14,7 @@ SOURCES = {
 }
 METHOD = "fitted sky"
 NAMES = {SUN: "sun", MOON: "moon_phases"}
+_SIDES = dict.fromkeys(NAMES, 8)
 
 
 def load(folder):
@@ -21,7 +22,7 @@ def load(folder):
 
 
 def verify(entries):
-    square_sheets.verify(entries, METHOD, SOURCES, NAMES)
+    square_sheets.verify(entries, METHOD, SOURCES, NAMES, _SIDES)
 
 
 def _solar_light(face):
@@ -61,12 +62,12 @@ def _register(master, source, moon, size):
     return output
 
 
-def render(work, key, row, data, meta):
-    master, info = work
+def render(work, key, row, data, meta, tiers=(16, 32, 64)):
     dims, sha = SOURCES[key]
     if (row["SHA-256"] != sha or digest(data) != sha or row["Animated"] != "False"
             or meta is not None or (int(row["Width"]), int(row["Height"])) != dims):
         raise ValueError(f"Changed sky geometry or light masks for {key}")
     with Image.open(BytesIO(data), formats=["PNG"]) as im:
         source = im.convert("RGB")
-    return {n: png(_register(master, source, key == MOON, n)) for n in (16, 32, 64)}, info
+    return square_sheets.render(work, _SIDES[key], tiers,
+                                lambda master, n: _register(master, source, key == MOON, n))

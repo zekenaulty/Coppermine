@@ -196,6 +196,29 @@ Fixed layouts are counted separately as `native`. This includes existing station
 
 Pass an individual tier ZIP to `texture_progress.py` to check that archive, its effective tiers and metadata. The CSV groups remaining work into review batches of at most six. It distinguishes paintings, variants, registered treatments and inherited paths. A changed hash proves a byte change only. The shulker block sprite, for example, supplies particles while the placed box uses an entity skin. Run the Chromium gallery regression with `CHROME_BIN` set to a local Chromium executable.
 
+### Fit the spyglass and check measured detail
+
+Add `--optics "$out/optics"` to the layered export to register an original spyglass rim. Place an opaque, square, static painting in `sheet.png`. Its UTF-8 `selection.json` stores the original `prompt`, the PNG’s lowercase `sha256` and `aperture` as [left, top, right, bottom] in source pixels with exclusive right and bottom edges. Measure the four inner edges individually. The top and bottom can have different thicknesses. Allow at least 64 pixels for each edge and 896 for each inner span.
+
+Only the four corners and four rails become art. Filter each region independently. Gui renders the center as a tinted lens. Preserve the entire original inner 224 × 224 region, including the reflection and almost opaque first row. Compare the field of view against the base game at the same zoom. For an overlay or light source, inspect the actual blend over the scene. A correct sprite preview can still produce a solid white sun.
+
+For the optional 256× and 512× exports, measure the usable painting width for a single mapped face. Multiply that width by 16 and divide by the face’s UV width. The shell base and its matching fragments each use six units. Other conduit and celestial surfaces use eight. Plain and checked map papers cover the same view at 64 and 128 units respectively. Test each separately. An unsupported tier reuses the 64× PNG byte for byte. Earlier receipts with no measured capacity retain their 64× ceiling.
+
+Run `python -m unittest optics_materials_test sky_materials_test tidal_materials_test chart_materials_test texture_progress_test` with `PYTHONPATH` set to `scripts`. Rebuild the five archives, validate each via `texture_progress.py` and compare the manifests and individual archive hashes on a second run. Keep high-tier offline checks separate from in-game results.
+
+### Audit inherited textures
+
+The verified ledger leaves absent files marked `Missing` with `inherited` provenance. The NextStep column recommends what to keep or investigate. A keep decision never adds coverage. Repeat the scan when a JAR or model changes. These decisions refer to the locked demo.
+
+| Group | Evidence and review rule |
+| --- | --- |
+| Create icons and trains | AllIcons uses a tinted grid of 16-pixel cells. TrainMapManager and StationScreen share a 512 × 256 sheet with 16 color banks, eight headings and four slice rows. Keep the joins, livery and black and white cues registered. |
+| Create overlays and particles | CardboardArmorStealthOverlay uses the blur as a visibility effect. The first two SteamJetParticle sprites carry one and two white pixels in a 23-sprite sequence. |
+| FTB barriers | Keep the open barrier and its translucent connected companion together. Each holds 16 interpolated frames at two ticks per frame. The CTM path is conditional. |
+| No matching consumer in the demo | SuperGlueRenderer suppresses the slime mesh. The selection tool uses the special glue sprite. Current Ponder tags use items. The four older Chunks waypoint icons, four Quests icons, the Library entity icon, six Teams icons and three Curios meshes have no matching consumer in the locked code or demo configuration. A third-party configuration can still select them. |
+| Screen effects | Keep the shadow, glint, vignette, world border, visibility effects and precipitation sources. The End sky also participates in portal rendering. The two unknown pack and server icons are neutral fallback art. |
+| Service interfaces | The loom error and tab header are transparent in this client. The demo intro and Realms assets belong to their respective service screens. |
+
 ### Check equipment, creatures and spectator controls
 
 The Twilight group uses exact model registrations and the existing Workshop swatches. Test the Wither in both body states, the dragon with the eye pass, the Warden with pulse and heart overlays, and the phantom and Enderman with their original eyes. Keep the End crystal’s glass and beam separate. Check a patterned shield against a blank one, a resting and open elytra, the scrolling wind charge and an experience orb with vertex color applied. Compare ordinary and tipped arrows under the same lighting.
