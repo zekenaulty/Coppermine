@@ -9,15 +9,33 @@ from zipfile import BadZipFile, ZipFile
 
 from PIL import Image
 
-from art import (armor_materials, create_plates, create_surfaces, crew_materials, drafting,
+from art import (armor_materials, chart_materials, create_plates, create_surfaces, crew_materials, drafting,
                  dyed_materials, entity_materials, fish_materials, fluid_materials, furniture_materials,
-                 interface_materials, livestock_materials, pack_finishes, pottery_materials,
-                 reading_materials, station_surfaces, status_materials, village_fixtures, wall_art,
-                 wheel_materials, wildlife_materials, wood_species)
+                 interface_materials, livestock_materials, map_markers, pack_finishes, pottery_materials,
+                 raider_materials, reading_materials, slot_materials, station_surfaces, status_materials,
+                 village_fixtures, wall_art, wheel_materials, wildlife_materials, wood_species)
 from art.texture_sheets import digest, png
 from art.texture_sources import verified_sources
 from block_textures import encode, read, save_import
 from texture_tiers import CORE, EXTRA, PRIMARY, render, zip_bytes
+
+
+def material_routes(modules):
+    """Exact registrations precede the general GUI, block and item treatments."""
+    routes = {}
+    for module in modules:
+        for key in module.SUPPORTED:
+            if key in routes:
+                raise ValueError(f"Multiple material renderers claim {key}")
+            routes[key] = module
+    return routes
+
+
+ROUTES = material_routes((
+    armor_materials, create_plates, create_surfaces, crew_materials, fish_materials,
+    furniture_materials, map_markers, pottery_materials, raider_materials, reading_materials,
+    slot_materials, station_surfaces, status_materials, village_fixtures, wildlife_materials,
+))
 
 
 def load_tiers(folder):
@@ -113,7 +131,9 @@ def build(args):
         raise ValueError("Conflicting original art sources")
     liquids = fluid_materials.load(getattr(args, "liquids", None))
     papers = drafting.load(getattr(args, "drafting", None))
+    charts = chart_materials.load(getattr(args, "charts", None))
     pending = set(gallery) | set(painted["sources"]) | set(layers) | set(variants) | set(legacy) | set(papers)
+    pending.update(charts)
     entries = {}
     counts = Counter()
     for row, data, meta in verified_sources(args.inventory, args.minecraft_jar, args.mod_cache):
@@ -128,6 +148,11 @@ def build(args):
             for pack in packs.values():
                 if pack.get(entry + ".mcmeta") != meta:
                     raise ValueError(f"Painting metadata changed for {entry}")
+        elif entry in charts:
+            outputs, details = chart_materials.render(charts[entry], entry, row, data, meta)
+            merge_registered(packs, entry, outputs, meta)
+            record.update(details)
+            method = chart_materials.METHOD
         elif entry in papers:
             outputs, details = drafting.render(papers[entry], entry, row, data, meta, packs)
             for size, pack in packs.items():
@@ -170,37 +195,16 @@ def build(args):
             merge_registered(packs, entry, {s: entity[s][entry] for s in CORE}, meta)
             method = "fitted entity"
         else:
-            renderer = pack_finishes
-            if (ns, name) in station_surfaces.SUPPORTED:
-                renderer = station_surfaces
-            elif (ns, name) in crew_materials.SUPPORTED:
-                renderer = crew_materials
-            elif (ns, name) in armor_materials.SUPPORTED:
-                renderer = armor_materials
-            elif (ns, name) in furniture_materials.SUPPORTED:
-                renderer = furniture_materials
-            elif (ns, name) in village_fixtures.SUPPORTED:
-                renderer = village_fixtures
-            elif (ns, name) in create_plates.SUPPORTED:
-                renderer = create_plates
-            elif (ns, name) in pottery_materials.SUPPORTED:
-                renderer = pottery_materials
-            elif (ns, name) in reading_materials.SUPPORTED:
-                renderer = reading_materials
-            elif (ns, name) in create_surfaces.SUPPORTED:
-                renderer = create_surfaces
-            elif (ns, name) in wildlife_materials.SUPPORTED:
-                renderer = wildlife_materials
-            elif (ns, name) in fish_materials.SUPPORTED:
-                renderer = fish_materials
-            elif (ns, name) in status_materials.SUPPORTED:
-                renderer = status_materials
-            elif row["Category"] == "gui":
-                renderer = interface_materials
-            elif ns == "create" and name.startswith("block/") and name[6:] in wheel_materials.SUPPORTED:
-                renderer = wheel_materials
-            elif ns == "minecraft" and name in livestock_materials.SUPPORTED:
-                renderer = livestock_materials
+            renderer = ROUTES.get((ns, name))
+            if renderer is None:
+                if row["Category"] == "gui":
+                    renderer = interface_materials
+                elif ns == "create" and name.startswith("block/") and name[6:] in wheel_materials.SUPPORTED:
+                    renderer = wheel_materials
+                elif ns == "minecraft" and name in livestock_materials.SUPPORTED:
+                    renderer = livestock_materials
+                else:
+                    renderer = pack_finishes
             outputs = None
             if ns == "minecraft" and name in dyed_materials.SUPPORTED:
                 outputs, parent = dyed_materials.render(row, data, meta, packs[64])
@@ -225,6 +229,8 @@ def build(args):
         record["method"] = method
         entries[entry] = record
         counts[method] += 1
+    if charts:
+        chart_materials.verify(entries)
     if papers:
         drafting.verify(entries)
     if liquids:
@@ -275,6 +281,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ("inventory", "minecraft-jar", "mod-cache", "workshop-sources", "uv-csv", "original", "painted", "out"):
         parser.add_argument("--" + flag, required=True, type=Path)
+    parser.add_argument("--charts", type=Path, help="Original survey paper and selection for both map states")
     parser.add_argument("--drafting", type=Path, help="Original Create blueprint and tiled quest paper masters")
     parser.add_argument("--liquids", type=Path, help="Measured ripple sheet with source and playback hashes")
     parser.add_argument("--gallery", type=Path, help="Original paintings with measured sheet selections")

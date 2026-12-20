@@ -45,6 +45,18 @@ class ProgressTests(unittest.TestCase):
                 ns, path = key.split(":")
                 archive.writestr(f"assets/{ns}/textures/{path}.png", self.image)
 
+    def test_actions_are_path_scoped_and_do_not_claim_coverage(self):
+        action = progress.inherited_step
+        self.assertEqual("Keep transparent placeholder", action("mycraft", "item/omni/saw_metal", "invisible placeholder"))
+        self.assertEqual("Keep shipped 64x artwork", action("mycraft", "block/conduit_shaft", "native 64x mechanism"))
+        self.assertEqual("Review inherited resource", action("mycraft", "block/conduit_shaft", "new mask"))
+        self.assertEqual("Keep dye masks", action("minecraft", "entity/banner/flower", "entity"))
+        self.assertEqual("Trace model or effect layers", action("minecraft", "entity/banner_base", "entity"))
+        self.assertEqual("Review inherited resource", action("example", "entity/banner/flower", "entity"))
+        self.assertEqual("Review map scale and orientation", action("create", "map/decorations/station", "map"))
+        self.assertEqual("Keep map renderer inputs", action("ftbchunks", "circle_mask", "mask"))
+        self.assertEqual("Check minimap tint and visibility", action("ftbchunks", "waypoint_home", "icon"))
+
     def test_paths_identity_and_shared_pngs(self):
         keys = ["minecraft:block/dirt", "mycraft:block/dirt", "mycraft:entity/bench_golem"]
         self.prepare(keys, (keys[0], keys[2], "mod:block/dirt"), [keys[2]])
@@ -232,6 +244,9 @@ class ProgressTests(unittest.TestCase):
             self.assertEqual(6, sum(bool(row["Batch"]) for row in rows))
             self.assertEqual("minecraft:oak_planks", layers["painted wood variant"]["Parent"])
             self.assertEqual("font", layers["inherited"]["Reason"])
+            self.assertEqual("Keep player, font or title assets", layers["inherited"]["NextStep"])
+            self.assertEqual("Missing", layers["inherited"]["Status"])
+            self.assertTrue(layers["inherited"]["Batch"])
             self.assertEqual(size, layers["dedicated painting"]["EffectiveTier"])
             self.assertEqual(64, layers["registered material"]["EffectiveTier"])
             self.assertEqual("", layers["inherited"]["EffectiveTier"])

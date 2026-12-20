@@ -143,6 +143,39 @@ def _hardware(rgb, alpha, name, scale):
     return art.astype(np.uint8)
 
 
+def _enchantment(colors, name, scale):
+    # EnchantmentScreen paints its own text. Brown runes turn yellow on
+    # hover, while unavailable offers use dark brown and half-bright green.
+    # Keep the existing bevel, with a quieter grain inside the writing area.
+    disabled = name.endswith("_disabled")
+    if disabled:
+        paper, price, trim = (177, 181, 169), (252, 250, 242), (104, 106, 96)
+    elif name.endswith("_highlighted"):
+        paper, price, trim = (22, 72, 70), (13, 41, 44), (118, 237, 198)
+    else:
+        paper, price, trim = (253, 234, 191), (23, 47, 49), (170, 103, 46)
+    y, x = np.indices(colors.shape[:2]) // scale
+    body = (x > 0) & (x < 107) & (y > 0) & (y < 18)
+    grain = colors[..., 1].astype(float)
+    grain = np.clip((grain - np.median(grain[body]))*.55, -6, 6)
+    paint = colors.copy()
+    # The level sprite starts at (1,1) and occupies 16x16. Make room for
+    # the dark disabled level art even when there is no cost to display.
+    if disabled:
+        paint[body] = (172, 174, 157) + grain[body, None]
+    paint[body & (x == 18)] = trim
+    sheet = body & (x >= 19)
+    paint[sheet] = np.clip(paper + grain[sheet, None], 0, 255)
+    # EnchantmentNames trims the first line to 86 minus the price width.
+    # The runes occupy y=2..8. Reserve only the lower-right corner for
+    # right-aligned levels ending at x=106, including the digit shadows.
+    edge = 90 + np.maximum(0, 12-y)
+    pocket = sheet & (y >= 9) & (x >= edge)
+    paint[pocket] = price + .4*grain[pocket, None]
+    paint[sheet & (y >= 9) & (x == edge-1)] = trim
+    return paint
+
+
 def _enamel(rgb, alpha, bar):
     # Retain the state colors (poison, frost, absorption, cooldown, boss hue) and
     # give the existing silhouettes a lit upper edge. Never expand half-heart fills.
@@ -221,6 +254,8 @@ def render(row, data, meta, swatches):
                 return None, "Unrecognized GUI inks"
             grain = materialize(Image.fromarray(colors).convert("RGBA"), size, swatches, atlas=True, ui=True)
             colors = np.asarray(grain)[:, :, :3]
+            if name.startswith("container/enchanting_table/enchantment_slot"):
+                colors = _enchantment(colors, name, scale)
         rgb[mask] = colors[mask]
         result[tier] = png(Image.fromarray(out))
     return result, "workshop-widget"

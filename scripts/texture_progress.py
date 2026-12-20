@@ -12,6 +12,7 @@ from PIL import Image
 
 from art.mod_sources import resource
 from art import wall_art
+from art.inherited_materials import inherited_step
 from art.texture_sheets import digest
 from art.workshop_paintings import paintings
 from texture_inventory import HEADER
@@ -166,7 +167,8 @@ def layers(source, pack, targets, actual):
     if painted["sizes"].keys() != dedicated:
         raise ValueError("Painting tier and layer methods disagree")
 
-    from art import drafting
+    from art import chart_materials, drafting
+    chart_materials.verify(entries)
     drafting.verify(entries)
 
     result = {}
@@ -203,6 +205,10 @@ def layers(source, pack, targets, actual):
             result[key] = (method, size, "native", "", "")
             continue
         effective = painted["sizes"].get(name, min(size, 64))
+        if method == chart_materials.METHOD:
+            side = chart_materials.SOURCES[name][0] * effective // 16
+            if dimensions != (side, side):
+                raise ValueError(f"Changed map dimensions: {name}")
         if method == drafting.BOARD_METHOD:
             effective = size if record["pixels"] >= size else 64
             side = drafting.BOARDS[name][0] * effective // 16
@@ -321,9 +327,12 @@ def checklist(source, original, workshop=None):
             tier = effective = parent = reason = ""
             origin = provenance(root, key, output, collection, originals) if output else ""
         check = "Mismatch" if output and str(animated) != row["Animated"] else ""
+        step = next_step(status, check, origin, bool(records))
+        if records and status == "Missing" and origin == "inherited":
+            step = inherited_step(row["Namespace"], row["Texture"], reason)
         rows.append(dict(row, Resource=key, Family=group, Series=series, Status=status, Provenance=origin,
                          Tier=tier, EffectiveTier=effective, Parent=parent, Reason=reason,
-                         NextStep=next_step(status, check, origin, bool(records)),
+                         NextStep=step,
                          SourceCopies=sources[row["SHA-256"]], PackCopies=outputs[output],
                          PackAnimated=animated, AnimationCheck=check, **{"PackSHA-256": output}))
 
@@ -364,6 +373,9 @@ def summary(rows, extras):
               f"{fallbacks} at 64x fallback, {native} native layouts")
         for method, n in sorted(Counter(r["Provenance"] for r in rows).items()):
             print(f"Layer: {method} {n}")
+        inheritance = Counter(r["NextStep"] for r in rows if r["Provenance"] == "inherited")
+        for step, n in sorted(inheritance.items()):
+            print(f"Inherited action: {step} {n}")
     else:
         for method, n in sorted(Counter(r["Provenance"] for r in matched).items()):
             print(f"Receipt hint: {method} {n}")
