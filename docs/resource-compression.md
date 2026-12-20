@@ -1,0 +1,51 @@
+# Compressed resources
+
+Fill a crafting table or Project Table with nine matching materials. Take the compressed block and repeat up to tier 9. Craft a compressed block by itself to get nine of the previous grade, even in the small inventory grid. Set blocks down for storage and pick them back up with a pickaxe. Sand stays put and packed redstone doesn't power machinery.
+
+Each face shows the original material, a coloured rim and a numbered corner plate. The tooltip shows the total in base units and what the next unpacking step gives you. The **Compressed Resources** Creative tab has a search field. Acquiring a material unlocks the whole family in the recipe book. JEI shows both directions.
+
+| Tier | Dirt in one block |
+| --- | ---: |
+| 1 | 9 |
+| 2 | 81 |
+| 3 | 729 |
+| 4 | 6,561 |
+| 5 | 59,049 |
+| 6 | 531,441 |
+| 7 | 4,782,969 |
+| 8 | 43,046,721 |
+| 9 | 387,420,489 |
+
+![Nine tiers of compressed copper, dirt and cobblestone](evidence/resource-compression/wall.png)
+
+[See the same tiers for Ender Pearls, flint and amethyst shards](evidence/resource-compression/items.png). These are unedited screenshots from the Minecraft 1.21.1 client in a disposable display world. Each row uses the same source sprite across all nine tiers.
+
+## What packs together
+
+- Cobbleforge, quarry and terrain materials include dirt, both sands, gravel, stone, cobblestone, andesite, diorite, granite, deepslate, netherrack, soul sand, flint, obsidian and End stone.
+- Metal storage includes raw ore blocks, all ten ingot metals, andesite alloy, industrial and weathered iron, and each copper patina with its own waxed version.
+- Gems, coal, redstone and lapis use existing nine-to-one storage blocks as their base wherever those are reversible. Nine coal still make one coal block. Nine coal blocks make one tier 1 compressed coal block.
+- Amethyst shards and glowstone dust have their own paths. Four still make the ordinary block. Nine pack into a tier 1 block that gives all nine back. Ordinary amethyst and glowstone blocks also compress separately.
+- You can store Ender Pearls and Eyes of Ender separately, as well as crop harvests, seeds, Create experience, gunpowder, refinery dusts, fines piles and washed grain piles.
+
+Use a crafting grid or enable companion compression. Create presses leave these materials available for their production recipes, including carbon pellets. The new recipes accept plain stacks only. Renamed goods and component-bearing stacks stay separate. Original Minecraft and mod recipes keep their own matching rules.
+
+## Adding a material
+
+Edit [the registry](../demo/content/compression.json) and rebuild the demo. A block such as basalt with a nonstandard face can supply its sprite explicitly.
+
+```json
+{
+  "minecraft:calcite": {},
+  "minecraft:basalt": {"texture": "minecraft:block/basalt_side"},
+  "minecraft:feather": {"item": true}
+}
+```
+
+The default texture for `namespace:id` is `namespace:block/id`. Item mode draws `namespace:item/id` on polished deepslate. Both resolve through the current resource pack. Use `texture` for another atlas sprite and `name` to disambiguate equal paths from two namespaces. Keep the assigned names stable once a world uses them.
+
+Use `from` only for **existing**, exactly reversible nine-to-one steps. For instance, the iron block lists iron nuggets and ingots, smallest first. This tells companion storage about the native paths and leaves the original recipes in charge. Check the material has a normal stack size of at least nine and no container remainder. Avoid tools, machines and other items that store state.
+
+[The resource generator](../scripts/resource_compression.py) creates the registration data, recipes, recipe-book unlocks, loot tables, mining tag and models during Gradle resource processing. Run `bash gradlew -Pdemo processResources` to inspect the files in `build/generated/compression`. Only the nine shared frames are generated textures. No vanilla or pack pixels are copied. Change the manifest and rebuild both client and server to add registry entries. A resource-pack reload is enough to change an existing face.
+
+[GameTests](../demo/src/testmod/java/dev/mycraft/copperline/ResourceCompressionGameTests.java) check both directions of every registered step against the live recipes, block loot, tool tags and component safety. For a visual check place tiers 1, 5 and 9 of dirt and Ender Pearls in a wall, compare them in the Creative tab and reload the active resource pack. Check the numerals, material faces, held models and particle sprites.

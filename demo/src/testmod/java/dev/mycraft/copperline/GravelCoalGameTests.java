@@ -51,8 +51,14 @@ public class GravelCoalGameTests {
             h.assertTrue(ItemStack.matches(out,new ItemStack(Items.COAL))&&recipe.getRemainingItems(input).stream().allMatch(ItemStack::isEmpty),
                     "eight dust must make one ordinary coal and no remainders");
         }
-        for(var wrong:List.of(grid(dust,0,1),grid(dust,-1,-1),CraftingInput.of(1,1,List.of(new ItemStack(dust,8)))))
-            h.assertTrue(manager.getRecipesFor(RecipeType.CRAFTING,wrong,level).isEmpty(),"short, overfilled, or one-cell dust grid matched a recipe");
+        for(var wrong:List.of(grid(dust,0,1),CraftingInput.of(1,1,List.of(new ItemStack(dust,8)))))
+            h.assertTrue(manager.getRecipesFor(RecipeType.CRAFTING,wrong,level).isEmpty(),"short or one-cell dust grid matched a recipe");
+        // A full grid stores all nine dust. Only the eight-cell recipe may make ordinary coal.
+        var full=grid(dust,-1,-1);
+        var packed=manager.getRecipesFor(RecipeType.CRAFTING,full,level);
+        h.assertTrue(packed.size()==1&&packed.getFirst().id().equals(Copperline.id("compression/pack/compressed_coal_dust_1_manual_only"))
+                &&ItemStack.matches(packed.getFirst().value().assemble(full,level.registryAccess()),
+                    ResourceCompression.compress(new ItemStack(dust))),"nine dust must only make a storage block");
         h.assertTrue(!new ItemStack(dust).is(ItemTags.COALS),"dust satisfies vanilla's coals tag");
         var torch=CraftingInput.of(1,2,List.of(new ItemStack(dust),new ItemStack(Items.STICK)));
         h.assertTrue(manager.getRecipesFor(RecipeType.CRAFTING,torch,level).isEmpty(),"one dust and a stick bypassed coal assembly");
