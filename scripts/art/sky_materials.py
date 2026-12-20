@@ -54,6 +54,18 @@ def load(folder):
                 for key, box in zip((SUN, MOON), boxes, strict=True)}
 
 
+def _solar_light(face):
+    # SRC_ALPHA, ONE adds our RGB to a sky around (129, 171, 255) at noon.
+    # The painting's red is nearly constant. Map its gold-to-ivory relief
+    # into emitted light before the addition clips even the darkest rays.
+    value = face.convert("L")
+    def channel(floor, ceiling, start, end):
+        return value.point([round(floor + (ceiling-floor) * min(1, max(0, (v-start)/(end-start))))
+                            for v in range(256)])
+    return Image.merge("RGB", (channel(68, 233, 142, 252), channel(8, 114, 145, 252),
+                               channel(0, 63, 191, 252)))
+
+
 def _register(master, source, moon, size):
     # LevelRenderer draws one 32px sun or one of eight 32px phases in a 4x2 atlas.
     # Only the inner 8px square emits the painted face. The remaining pixels
@@ -65,7 +77,7 @@ def _register(master, source, moon, size):
     for i in range(8 if moon else 1):
         x, y = 12 + (i % 4)*32, 12 + (i // 4)*32
         if not moon:
-            output.paste(face, (x*k, y*k))
+            output.paste(_solar_light(face), (x*k, y*k))
             continue
         values = source.crop((x, y, x+8, y+8)).convert("L")
         # The two dark lunar values (18 and 47) are the earthshine and

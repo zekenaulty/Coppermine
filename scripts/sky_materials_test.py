@@ -70,6 +70,18 @@ class SkyTests(unittest.TestCase):
             self.assertNotEqual(out.getpixel((x+48, y+48)), (200, 200, 200))
             self.assertEqual(out.getpixel((x+47, y+48)), (1, 2, 3))
 
+    def test_noon_blend_keeps_golden_rays_and_white_core(self):
+        gold = Image.new("RGB", (3, 1))
+        gold.putdata([(253, 150, 0), (253, 205, 32), (254, 255, 245)])
+        light = sky._solar_light(gold)
+        noon = (129, 171, 255)
+        dark, middle, core = [tuple(min(255, c + bg) for c, bg in zip(light.getpixel((i, 0)), noon))
+                              for i in range(3)]
+        self.assertLess(dark[0], middle[0])
+        self.assertLess(dark[1], middle[1])
+        self.assertLess(middle[1], core[1])
+        self.assertEqual(core, (255, 255, 255))
+
     def test_locked_light_and_eight_phase_masks(self):
         jar = Path.home() / ".gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar"
         if not jar.is_file():
