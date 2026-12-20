@@ -325,6 +325,37 @@ public final class CompanionWorkGameTests {
         h.succeed();
     }
 
+    @GameTest(template = "works_lot", timeoutTicks = 80)
+    public static void roundCrossesTheFullLinkDistanceAfterAChunkWait(GameTestHelper h) {
+        var level = h.getLevel();
+        var near = h.absolutePos(new BlockPos(10, 2, 2));
+        var far = near.south(23);
+        for (int z = 1; z <= 26; z++) for (int x = 9; x <= 11; x++)
+            level.setBlockAndUpdate(h.absolutePos(new BlockPos(x, 1, z)), Blocks.STONE.defaultBlockState());
+        for (var pos : java.util.List.of(near, far))
+            level.setBlockAndUpdate(pos, StartContent.COBBLEFORGE.get().defaultBlockState());
+        var owner = owner(h, near);
+        var golem = companion(h, owner, near.north(), true, false);
+        golem.setOnGround(true);
+        assign(h, golem, near);
+        assign(h, golem, far);
+        cut(h, golem, owner, (CobbleforgeEntity) level.getBlockEntity(near), 4);
+        var next = golem.links().get(1);
+        next.status = CompanionWork.Status.UNLOADED;
+        golem.tickCount |= 1;
+        golem.workStep(level, owner);
+        h.assertTrue(next.status == CompanionWork.Status.TRAVELLING, "loaded destination kept its unloaded status");
+        var forge = (CobbleforgeEntity) level.getBlockEntity(far);
+        for (int tick = 0; tick < 800 && forge.xp(FORGING) == 0; tick++) {
+            golem.tickCount++;
+            golem.workStep(level, owner);
+            golem.aiStep();
+        }
+        h.assertTrue(forge.xp(FORGING) == 1 && golem.links().size() == 2,
+                "lost a valid far link, ended at " + golem.blockPosition() + " with " + golem.links().size() + " sites");
+        h.succeed();
+    }
+
     /** Every unit of {@code item} in the companion's installed supplies drawer. */
     private static long supplies(CompanionGolem golem, net.minecraft.world.item.Item item) {
         var table = golem.workshop().table();

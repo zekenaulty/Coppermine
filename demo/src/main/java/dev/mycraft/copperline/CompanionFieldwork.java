@@ -262,8 +262,13 @@ final class CompanionFieldwork {
         return canWater(pot) || pot.canGrow() && available(Items.BONE_MEAL);
     }
 
+    private int spareWater() {
+        return kit.refinery() == null ? 0
+                : Math.max(0, kit.refinery().water.getFluidAmount() - AdvancedRefineryEntity.OPERATING);
+    }
+
     private boolean canWater(GardenPotEntity pot) {
-        return pot.usesWater() && pot.waterRoom() > 0 && (kit.refinery() != null && kit.refinery().water.getFluidAmount() > 0
+        return pot.usesWater() && pot.waterRoom() > 0 && (spareWater() > 0
                 || kit.basin.getFluid().is(Fluids.WATER)
                 || pot.waterRoom() == GardenPotEntity.WATER_CAPACITY && available(Items.WATER_BUCKET));
     }
@@ -300,9 +305,10 @@ final class CompanionFieldwork {
                 && stock.transform(List.of(Ingredient.of(plant.getItem())), List.of(), false))
             return pot.plant(new ItemStack(plant.getItem()));
         if (canWater(pot)) {
-            var tank = kit.refinery() != null && kit.refinery().water.getFluidAmount() > 0 ? kit.refinery().water : kit.basin;
+            int spare = spareWater();
+            var tank = spare > 0 ? kit.refinery().water : kit.basin;
             if (tank.getFluid().is(Fluids.WATER)) {
-                int amount = pot.pour(tank.getFluidAmount());
+                int amount = pot.pour(spare > 0 ? spare : tank.getFluidAmount());
                 tank.drain(amount, IFluidHandler.FluidAction.EXECUTE);
                 return amount > 0;
             }

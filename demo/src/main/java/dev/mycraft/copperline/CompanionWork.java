@@ -30,7 +30,7 @@ import net.minecraft.world.phys.Vec3;
  * target, never loads a chunk, and stores nothing it cannot fit.
  */
 final class CompanionWork {
-    /** Assignment and travel distance, inside the companion's 25-block navigation guard. */
+    /** Maximum distance between linked blocks at assignment. */
     static final int RANGE = 24;
     static final int SELECTION_TICKS = 600;
     /** A companion works at half a player's pace with the same tool, before its tool level and Mining practice. */
@@ -237,7 +237,7 @@ final class CompanionWork {
     }
 
     private Status travel(CompanionGolem golem, ServerLevel level) {
-        if (golem.tickCount % 10 != 0) return status == Status.UNLOADED ? Status.UNLOADED : Status.TRAVELLING;
+        if (golem.tickCount % 10 != 0) return Status.TRAVELLING;
         var here = golem.blockPosition();
         if (!level.hasChunksAt(here.offset(-25, -1, -25), here.offset(25, 1, 25))) {
             golem.getNavigation().stop();
@@ -245,12 +245,17 @@ final class CompanionWork {
         }
         double distance = golem.position().distanceToSqr(Vec3.atCenterOf(pos));
         if (distance < best - .0625) { best = distance; stuck = 0; } else stuck++;
-        var target = pos.closerThan(here, RANGE) ? stand(level, golem) : null;
+        // A golem can finish the previous site on its far side, up to REACH beyond that link.
+        var target = golem.getEyePosition().distanceToSqr(Vec3.atCenterOf(pos)) <= (RANGE + REACH) * (RANGE + REACH)
+                ? stand(level, golem) : null;
         if (target == null) stuck += 2;
         else if (!target.equals(cell) || golem.getNavigation().isDone()) {
             cell = target;
             var path = golem.getNavigation().createPath(target, 0);
-            if (path == null || !path.canReach()) stuck += 2;
+            // The native search spans 16 blocks. Follow a partial path only when it advances us,
+            // then search again from there without widening the loaded-chunk guard.
+            if (path == null || !path.canReach() && (path.getEndNode() == null
+                    || path.getEndNode().asBlockPos().distSqr(target) >= here.distSqr(target))) stuck += 2;
             else golem.getNavigation().moveTo(path, 1.15);
         }
         return stuck >= GIVE_UP ? Status.UNREACHABLE : Status.TRAVELLING;

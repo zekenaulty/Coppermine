@@ -13,7 +13,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -207,6 +210,28 @@ public final class CompanionFieldworkGameTests {
         h.assertTrue(!field.potNeedsWork(chosen) && !field.workPot(c.owner, level, chosen)
                 && chosen.water() == 200 && c.kit.stock().view().countItem(Items.WATER_BUCKET) == 1,
                 "A partial tank wasted a bucket");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void linkedPotUsesOnlySurplusRefineryWaterThenBasin(GameTestHelper h) {
+        var c = crew(h);
+        var chosen = pot(h, c.golem.blockPosition().east());
+        chosen.setSoil(new ItemStack(Items.DIRT));
+        h.assertTrue(chosen.plant(new ItemStack(Items.WHEAT_SEEDS)), "could not plant the test pot");
+        c.kit.fit(new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()), false);
+        c.kit.fit(new ItemStack(GardenContent.GARDENER_ITEM.get()), false);
+        c.kit.fit(new ItemStack(ToolmakingContent.MODULE.get()), false);
+        c.kit.fit(com.simibubi.create.AllBlocks.FLUID_TANK.asStack(), false);
+        var water = c.kit.refinery().water;
+        int reserve = AdvancedRefineryEntity.OPERATING;
+        water.fill(new FluidStack(Fluids.WATER, reserve + 250), FluidAction.EXECUTE);
+        c.kit.basin.fill(new FluidStack(Fluids.WATER, 100), FluidAction.EXECUTE);
+        var field = c.golem.field;
+        h.assertTrue(field.workPot(c.owner, h.getLevel(), chosen) && chosen.water() == 250
+                && water.getFluidAmount() == reserve, "irrigation consumed the refinery operating charge");
+        h.assertTrue(field.workPot(c.owner, h.getLevel(), chosen) && chosen.water() == 350
+                && water.getFluidAmount() == reserve && !field.potNeedsWork(chosen), "basin fallback did not stop at the reserve");
         h.succeed();
     }
 
