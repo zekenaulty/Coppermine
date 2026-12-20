@@ -190,7 +190,9 @@ def conduit_models():
     # The bundled inventory model and corner profiles are built together by conduit_rails.mjs.
 
 
-CONNECTED = "conduit|endpoint|insert|extract"
+# Minecraft's KeyValueCondition compiles one predicate per alternative per block
+# state. Negating the one disconnected value keeps all four live link modes.
+CONNECTED = "!none"
 
 
 def center_conditions(side):
@@ -202,15 +204,32 @@ def center_conditions(side):
     def pair(sides, value):
         return {f"{d}_link": value for d in sides}
 
-    yield "horizontal", [{**pair(vertical, "none"), **pair(horizontal, CONNECTED)}]
-    yield "vertical", [{**pair(horizontal, "none"), **pair(vertical, CONNECTED)}]
-    # All other cases share either an open or a closed side across the two axes.
-    yield "core", [pair((h, v), value) for h in horizontal for v in vertical for value in ("none", CONNECTED)]
+    spans = {
+        "horizontal": {**pair(vertical, "none"), **pair(horizontal, CONNECTED)},
+        "vertical": {**pair(horizontal, "none"), **pair(vertical, CONNECTED)},
+    }
+    yield from spans.items()
+    # The rim is visible precisely when neither of the two straight spans applies.
+    # Negate each conjunction with De Morgan's law. Keep the common face and
+    # transparency conditions outside the two alternatives.
+    yield "core", {"AND": [
+        {"OR": [{key: "none" if value == CONNECTED else CONNECTED} for key, value in span.items()]}
+        for span in spans.values()
+    ]}
+
+
+def matches_state(state, when):
+    if "OR" in when:
+        return any(matches_state(state, child) for child in when["OR"])
+    if "AND" in when:
+        return all(matches_state(state, child) for child in when["AND"])
+    return all((state[key] == value.removeprefix("!")) != value.startswith("!")
+               for key, value in when.items())
 
 
 def check_casing(pieces):
     # Each direction must contribute one arm or one exposed center face, never both.
-    for clear, link in product(("true", "false"), CONNECTED.split("|")):
+    for clear, link in product(("true", "false"), ("conduit", "endpoint", "insert", "extract")):
         for links in product(("none", link), repeat=6):
             state = {f"{side}_link": value for (side, _), value in zip(SIDES, links)}
             state["transparent"] = clear
@@ -221,8 +240,7 @@ def check_casing(pieces):
                     if any(apply.get(axis, 0) != rotation.get(axis, 0) for axis in ("x", "y")):
                         continue
                     when = piece["when"]
-                    if any(all(state[k] in v.split("|") for k, v in case.items())
-                           for case in when.get("OR", [when])):
+                    if matches_state(state, when):
                         matches.append(apply["model"])
                 assert len(matches) == 1, (side, state, matches)
                 assert ("_arm" in matches[0]) == (state[f"{side}_link"] != "none")
@@ -235,9 +253,10 @@ def blockstate():
         name = "_window" if clear else ""
         flag = str(clear).lower()
         for side, rotation in SIDES:
-            for model, cases in center_conditions(side):
-                when = [{"transparent": flag, f"{side}_link": "none", **case} for case in cases]
-                pieces.append({"when": when[0] if len(when) == 1 else {"OR": when},
+            for model, condition in center_conditions(side):
+                face = {"transparent": flag, f"{side}_link": "none"}
+                when = {"AND": [face, *condition["AND"]]} if "AND" in condition else {**face, **condition}
+                pieces.append({"when": when,
                                "apply": {"model": f"mycraft:block/copperline_conduit_{model}{name}", **rotation}})
             pieces.append({"when": {"transparent": flag, f"{side}_link": CONNECTED},
                            "apply": {"model": f"mycraft:block/copperline_conduit_arm{name}", **rotation}})
