@@ -26,6 +26,7 @@ public final class PrecisionExtractorEntity extends BlockEntity implements MenuP
     public PrecisionExtractorEntity(BlockPos p,BlockState s){super(PrecisionContent.ENTITY.get(),p,s);}
     public Direction output(){return getBlockState().getValue(PrecisionExtractorBlock.FACING);}
     public String status(){return status;}
+    BlockPos batchTarget(){return lockedTarget;}
     public void releaseRoute(){lockedTarget=null;changed();}
     public int buffered(){return buffer.stream().mapToInt(ItemStack::getCount).sum();}
     public void changed(){setChanged();if(level!=null&&!level.isClientSide)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);}

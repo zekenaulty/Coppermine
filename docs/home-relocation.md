@@ -1,6 +1,6 @@
 # Moving a Wilds base
 
-Use a test save or make a backup first. The move swaps two areas. Reverting replaces **all later edits at both sites**, including inventory changes, with the last saved snapshot. Only the latest move is kept. Recovery after a process crash and links to absolute block positions remain unverified.
+Use a test save or make a backup first. The move swaps two areas. Reverting replaces **all later edits at both sites**, including inventory changes, with the last saved snapshot. Only the latest move is kept. Recovery after a process crash and links stored by other mods remain unverified.
 
 1. As an operator with permission level 2, stand within 32 blocks of your registered Wilds home. Dock or collect mobile golems. Keep players from other teams out of both areas.
 2. Check the FTB map. Turn off force loading on claims in the moving area. Leave one free claim slot for every claim moving. The server secures the entire new footprint before releasing the old claims. An unclaimed column stays unclaimed. The destination must be clear even of claims your own team made.
@@ -17,3 +17,10 @@ The location recorded when your team founds a base stays at its center. Running 
 Start a preview or move within 32 blocks of the **base center**. If you set the arrival outside the area, move it back inside before starting. Its floor and both blocks of standing space have to fit. A permission, team or address change during a search cancels placement.
 
 Older saves have just one address. On upgrade, that address becomes both center and arrival. If you changed it before upgrading, check the bounds on a backup first. An older save has no record of where the base originally stood.
+
+## Moving links and partial deliveries
+
+- Include both ends of each remote conduit, remote cog or Ender Drive. A preview links its copies only to each other. A Wilds move translates each end by the same distance and leaves the original coordinates in the undo file.
+- A precision funnel or chute with a partially delivered batch keeps the remaining items and its chosen recipient. Include that recipient in the area or finish or release the route before moving.
+- A split or broken remote pair stops the operation before either site changes. Unlink it with the Omni Tool first. A new link across the edge of either site also prevents revert until disconnected. Retry with the same snapshot.
+- Check other mods' links separately. Only these known Copperline addresses are translated.

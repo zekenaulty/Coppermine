@@ -85,11 +85,15 @@ final class HomeRelocation {
         /** Writes these contents with their lowest corner at {@code at}, the way a WorldEdit paste does. */
         void place(ServerLevel level, BlockPos at) {
             var session = EditSession.copy(level);
+            var offset = at.subtract(min);
             int i = 0;
             for (int y = 0; y <= max.getY() - min.getY(); y++)
                 for (int z = 0; z <= max.getZ() - min.getZ(); z++)
-                    for (int x = 0; x <= max.getX() - min.getX(); x++, i++)
-                        session.set(at.offset(x, y, z), states[i], data.get(i));
+                    for (int x = 0; x <= max.getX() - min.getX(); x++, i++) {
+                        var tag = data.get(i);
+                        session.set(at.offset(x, y, z), states[i],
+                            tag == null ? null : HomeLinks.forPaste(states[i], tag, offset));
+                    }
             session.commit();
         }
 
@@ -245,7 +249,7 @@ final class HomeRelocation {
         record.max = max.immutable();
         record.shift = shift.immutable();
         if (!loaded(level, record)) return Optional.of("both sites must be loaded");
-        var refusal = refusal(level, owner, box(record.min, record.max), box(record.targetMin(), record.targetMax()));
+        var refusal = refusal(level, record);
         if (refusal.isPresent()) return refusal;
 
         record.source = Region.capture(level, record.min, record.max);
@@ -316,7 +320,7 @@ final class HomeRelocation {
                 ? !box(record.targetMin(), record.targetMax()).contains(home.origin().getCenter())
                 : !record.origin.offset(record.shift).equals(home.origin())))
             return Optional.of("your registered home is no longer at the moved site");
-        var refusal = refusal(level, owner, box(record.targetMin(), record.targetMax()), box(record.min, record.max));
+        var refusal = refusal(level, record);
         if (refusal.isPresent()) return refusal;
         try (var claims = new HomeClaimTransfer(level)) {
             var denied = claims.apply(record, true);
@@ -353,13 +357,17 @@ final class HomeRelocation {
         carryPlayers(level, record.owner, box(record.targetMin(), record.targetMax()), back);
     }
 
-    private static Optional<String> refusal(ServerLevel level, UUID owner, AABB source, AABB target) {
+    private static Optional<String> refusal(ServerLevel level, Record record) {
+        var owner = record.owner;
+        var source = box(record.min, record.max);
+        var target = box(record.targetMin(), record.targetMax());
         var golems = golems(level, source, target);
         if (golems.isPresent()) return golems;
         for (var player : level.players())
             if ((source.contains(player.position()) || target.contains(player.position())) && !HubContent.owner(player).equals(owner))
                 return Optional.of("another team's player is inside one of the sites");
-        return Optional.empty();
+        return HomeLinks.refusal(level, record.min, record.max)
+            .or(() -> HomeLinks.refusal(level, record.targetMin(), record.targetMax()));
     }
 
     private static Optional<String> golems(ServerLevel level, AABB... boxes) {

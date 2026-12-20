@@ -3,8 +3,6 @@ package dev.mycraft.copperline;
 import java.util.*;
 import dev.ftb.mods.ftbchunks.api.FTBChunksAPI;
 import dev.ftb.mods.ftblibrary.math.ChunkDimPos;
-import dev.mycraft.copperline.worldedit.common.selection.SelectionState;
-import dev.mycraft.copperline.worldedit.server.clipboard.WorldEditClipboardOps;
 import net.minecraft.commands.Commands;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.minecraft.core.BlockPos;
@@ -118,7 +116,8 @@ final class HomeClone {
             for(var pos:tickets)if(level.getChunkSource().getChunkNow(pos.x,pos.z)==null || !level.areEntitiesLoaded(pos.toLong()))return false;
             var shift=target.subtract(origin);var a=min.offset(shift);var b=max.offset(shift);
             if(!isolated(level,target,player) || !pristine(a,b)){release();return false;}
-            cloneBlocks(level,min,max,origin,target);
+            var refusal=cloneBlocks(level,min,max,origin,target);
+            if(refusal.isPresent()){Copperline.say(player,"Preview stopped. "+refusal.get());return true;}
             var arrival=address.arrivalAt(target);
             if(!HubContent.safeHome(level,arrival)){Copperline.say(player,"Clone pasted but arrival is obstructed. Original home unchanged.");return true;}
             player.teleportTo(level,arrival.getX()+.5,arrival.getY(),arrival.getZ()+.5,player.getYRot(),player.getXRot());
@@ -153,10 +152,12 @@ final class HomeClone {
         for(var p:level.players())if(p!=requester && p.blockPosition().closerThan(target,512))return false;
         return HubContent.Registry.of(level.getServer()).homeClearance(HubContent.Home.of(level.dimension()),target,512);
     }
-    static void cloneBlocks(ServerLevel level,BlockPos min,BlockPos max,BlockPos origin,BlockPos target){
-        var selection=new SelectionState();selection.getCuboid().setPos1(min);selection.getCuboid().setPos2(max);
-        var clipboard=WorldEditClipboardOps.copy(level,selection,origin.subtract(min));
-        WorldEditClipboardOps.paste(level,clipboard,target);
+    static Optional<String> cloneBlocks(ServerLevel level,BlockPos min,BlockPos max,BlockPos origin,BlockPos target){
+        var refusal=HomeLinks.refusal(level,min,max);
+        if(refusal.isPresent())return refusal;
+        // Use the same cuboid, address translation and WorldEdit copy session as the eventual move.
+        HomeRelocation.Region.capture(level,min,max).place(level,min.offset(target.subtract(origin)));
+        return Optional.empty();
     }
     @SubscribeEvent static void tick(ServerTickEvent.Post e){
         if(job==null)return;
