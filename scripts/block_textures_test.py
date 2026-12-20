@@ -52,6 +52,131 @@ class TextureTests(unittest.TestCase):
                      "--client", str(self.client)])
         return buffer.getvalue()
 
+    def minecraft(self, version="1.21.1"):
+        path = self.client / "vanilla client.jar"
+        with zipfile.ZipFile(path, "w") as jar:
+            def model(name, value):
+                jar.writestr("assets/minecraft/models/block/" + name + ".json", json.dumps(value))
+            jar.writestr("version.json", json.dumps({"id": version}))
+            model("base", {"textures": {"top": "block/stone", "end": "minecraft:block/planks"}})
+            model("steps", {"parent": "block/base", "textures": {"end": "block/end"}})
+            jar.writestr("assets/minecraft/blockstates/steps.json",
+                         json.dumps({"variants": {"": {"model": "block/steps"}}}))
+            for name in ("stone", "planks", "end", "render_only", "shared"):
+                jar.writestr("assets/minecraft/textures/block/" + name + ".png",
+                             png(Image.new("RGB", (16, 16), "red")))
+        self.model("wheel", {"textures": {"all": "block/shared"}})
+        return str(path)
+
+    def test_original_vanilla_selection_and_gallery(self):
+        flags = ["--mode", "original", "--minecraft-jar", self.minecraft()]
+        summary = self.run_tool("plan", *flags, "--namespace", "minecraft", "--block", "steps")
+        self.assertIn("2 selected", summary)
+        self.assertIn("generate  end, stone", summary)
+        self.assertNotIn("planks", summary)
+        self.run_tool("scan", *flags)
+        page = (self.work / "original/index.html").read_text(encoding="utf-8")
+        self.assertIn("--minecraft-jar", page)
+        self.assertIn("mycraft:wheel", page)
+        self.assertIn("minecraft:steps", page)
+        self.assertIn("No block model reference", page)
+        self.assertFalse((self.work / "index.html").exists())
+        self.request.assert_not_called()
+
+    def test_original_vanilla_export_and_missing_input_protection(self):
+        flags = ["--mode", "original", "--minecraft-jar", self.minecraft()]
+        self.run_tool("build", *flags, "--namespace", "minecraft", "--texture", "shared",
+                      "--max-requests", "1")
+        self.assertIsNone(self.request.call_args.args[1], "vanilla PNG must stay local")
+        self.run_tool("build", *flags, "--max-requests", "1")
+        output = self.work / "original/Copperline-Original-64x.zip"
+        snapshot = output.read_bytes()
+        with zipfile.ZipFile(output) as pack:
+            self.assertEqual(set(pack.namelist()), {"pack.mcmeta", "assets/mycraft/textures/block/plate.png",
+                                                    "assets/minecraft/textures/block/shared.png"})
+        with self.assertRaisesRegex(ValueError, "--minecraft-jar"):
+            self.run_tool("pack", "--mode", "original")
+        self.assertEqual(output.read_bytes(), snapshot)
+        self.run_tool("build", *flags, "--namespace", "minecraft", "--texture", "shared",
+                      "--max-requests", "1")
+        self.assertEqual(self.request.call_count, 2)
+
+    def test_offline_shared_sheet_keeps_order_and_resumes_without_requests(self):
+        self.add_mod()
+        recipe = self.client / "materials.json"
+        names = ["minecraft:stone", "minecraft:end", "mycraft:plate", "factory:pump/plate"]
+        recipe.write_bytes(bt.encode(dict(textures=names, brief="A working mill.")))
+        flags = ["--mode", "original", "--minecraft-jar", self.minecraft(), "--sheet-plan", str(recipe)]
+        summary = self.run_tool("plan", *flags)
+        self.assertIn("1024x1024", summary)
+        self.assertIn(", ".join(names), summary)
+        self.assertFalse(self.work.exists())
+        sheet = Image.new("RGB", (1024, 1024))
+        colors = [(30, 20, 10), (64, 77, 92), (10, 200, 33), (210, 190, 40)]
+        for i, color in enumerate(colors):
+            x, y = i % 2 * 512, i // 2 * 512
+            sheet.paste(color, (x, y, x+512, y+512))
+        source = self.client / "sheet.png"
+        sheet.save(source)
+        flags.extend(["--sheet-art", str(source)])
+        self.run_tool("pack", *flags)
+        path = self.work / "original/Copperline-Original-64x.zip"
+        first = path.read_bytes()
+        with zipfile.ZipFile(path) as pack:
+            self.assertEqual(len(pack.namelist()), 5)
+            for name, color in zip(names, colors):
+                ns, block = name.split(":")
+                data = pack.read(f"assets/{ns}/textures/block/{block}.png")
+                with Image.open(io.BytesIO(data)) as image:
+                    self.assertEqual(image.size, (64, 64))
+                    self.assertEqual(image.convert("RGB").getpixel((0, 0)), color)
+        self.run_tool("pack", *flags)
+        self.assertEqual(path.read_bytes(), first)
+        sheet.paste("white", (0, 0, 1024, 1024))
+        sheet.save(source)
+        with self.assertRaisesRegex(ValueError, "Keeping existing"):
+            self.run_tool("pack", *flags)
+        self.assertEqual(len(list((self.work / "original/sheets").iterdir())), 1)
+        self.assertEqual(path.read_bytes(), first)
+        self.request.assert_not_called()
+
+    def test_sheet_rejects_duplicates_and_transparency_before_publishing(self):
+        source = self.client / "sheet.png"
+        recipe = self.client / "sheet.json"
+        flags = ["--mode", "original", "--sheet-plan", str(recipe)]
+        recipe.write_bytes(bt.encode(dict(textures=["mycraft:plate"] * 2, brief="Iron")))
+        with self.assertRaisesRegex(ValueError, "unique"):
+            self.run_tool("plan", *flags)
+        recipe.write_bytes(bt.encode(dict(textures=["mycraft:plate"], brief="Iron")))
+        Image.new("RGBA", (1024, 1024)).save(source)
+        with self.assertRaisesRegex(ValueError, "opaque"):
+            self.run_tool("pack", *flags, "--sheet-art", str(source))
+        self.assertFalse(self.work.exists())
+        self.request.assert_not_called()
+
+    def test_workshop_pack_retains_original_items_and_blocks_without_archive(self):
+        block = png(Image.new("RGB", (64, 64), "red"))
+        item = png(Image.new("RGBA", (64, 64), (10, 20, 50, 128)))
+        bt.save(self.assets / "textures/item/key.png", png(Image.new("RGB", (16, 16))))
+        with patch("art.workshop_paintings.paintings", return_value={"block/plate": block, "item/key": item}):
+            self.run_tool("pack", "--mode", "original", "--workshop", "Workshop.zip")
+        path = self.work / "original/Copperline-Original-64x.zip"
+        first = path.read_bytes()
+        self.run_tool("pack", "--mode", "original")
+        self.assertEqual(path.read_bytes(), first)
+        with zipfile.ZipFile(path) as pack:
+            self.assertEqual(pack.read("assets/mycraft/textures/item/key.png"), item)
+            self.assertEqual(pack.read("assets/mycraft/textures/block/plate.png"), block)
+            self.assertEqual(len(pack.namelist()), 3)
+        self.request.assert_not_called()
+
+    def test_wrong_vanilla_version_fails_before_work(self):
+        with self.assertRaisesRegex(ValueError, "1.21.1"):
+            self.run_tool("build", "--mode", "original", "--minecraft-jar", self.minecraft("1.20"),
+                          "--namespace", "all", "--max-requests", "1")
+        self.request.assert_not_called()
+        self.assertFalse(self.work.exists())
+
     def add_mod(self):
         with zipfile.ZipFile(self.client / "mods/factory.jar", "w") as jar:
             jar.writestr("assets/factory/models/block/pump.json",

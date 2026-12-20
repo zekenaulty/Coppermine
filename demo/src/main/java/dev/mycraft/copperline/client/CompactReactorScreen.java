@@ -20,7 +20,7 @@ public final class CompactReactorScreen extends StationScreen<CompactReactorMenu
         event.register(CompactReactorContent.MENU.get(), CompactReactorScreen::new);
     }
 
-    private Button power;
+    private Button power, channels;
     private static final String[] INPUTS = { "fuel", "core", "spent", "bonus" };
 
     public CompactReactorScreen(CompactReactorMenu menu, Inventory inventory, Component title) {
@@ -38,10 +38,15 @@ public final class CompactReactorScreen extends StationScreen<CompactReactorMenu
             if (minecraft != null && minecraft.gameMode != null && menu.getCarried().isEmpty())
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, menu.enabled() ? 0 : 1);
         }).bounds(leftPos + 113, topPos + 5, 55, 15).tooltip(Tooltip.create(text("help"))).build());
+        channels = addRenderableWidget(StationUi.button(text("channels"), button -> {
+            if (minecraft != null && minecraft.gameMode != null && menu.getCarried().isEmpty())
+                minecraft.gameMode.handleInventoryButtonClick(menu.containerId, CompactReactorMenu.CHANNELS);
+        }).bounds(leftPos + 113, topPos + 103, 55, 13).tooltip(Tooltip.create(text("channels.help"))).build());
         syncPower();
     }
 
     private void syncPower() {
+        channels.active = power.active = menu.getCarried().isEmpty();
         power.setMessage(text(menu.enabled() ? "stop" : "start"));
         StationUi.select(power, menu.enabled());
     }
@@ -78,7 +83,7 @@ public final class CompactReactorScreen extends StationScreen<CompactReactorMenu
             Component label = text(INPUTS[i]);
             g.drawString(font, label, menu.getSlot(i).x + 8 - font.width(label) / 2, 23, StationUi.INK, false);
         }
-        StationUi.line(g, font, text("mastery", menu.xp() / 4, menu.xp()), 8, 106, 160, StationUi.INK);
+        StationUi.line(g, font, text("mastery", menu.xp() / 4, menu.xp()), 8, 106, 103, StationUi.INK);
     }
 
     @Override public void render(GuiGraphics g, int mx, int my, float delta) {
@@ -87,7 +92,7 @@ public final class CompactReactorScreen extends StationScreen<CompactReactorMenu
         if (!menu.getCarried().isEmpty()) return;
         if (hoveredSlot != null && !hoveredSlot.hasItem() && hoveredSlot.index < INPUTS.length)
             g.renderTooltip(font, text(INPUTS[hoveredSlot.index] + ".help"), mx, my);
-        if (mx >= leftPos + 8 && mx < leftPos + 168 && my >= topPos + 105 && my < topPos + 116)
+        if (mx >= leftPos + 8 && mx < leftPos + 112 && my >= topPos + 105 && my < topPos + 116)
             g.renderTooltip(font, text("mastery.help"), mx, my);
     }
 }

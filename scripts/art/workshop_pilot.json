@@ -1,0 +1,9 @@
+{
+  "textures": [
+    "minecraft:stone_bricks",
+    "minecraft:oak_planks",
+    "minecraft:copper_block",
+    "create:brass_block"
+  ],
+  "brief": "A canalside mill workshop. Four different surfaces, meeting precisely at the canvas center. Upper left: warm grey ashlar, two offset courses of large stone bricks, thin cool mortar, gently chipped corners. Upper right: four horizontal honey oak boards, sweeping angular grain, staggered end joints. Wood and masonry repeat beyond each edge with no decorative border. Lower left: one burnished orange copper plate with a shallow clipped rim, restrained teal patina around tiny fasteners. Lower right: one pale golden brass panel, double engraved pinstripe, small diamond studs, satin diagonal glints. Keep the centers quiet. No gears or emblems."
+}

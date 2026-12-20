@@ -81,13 +81,48 @@ Use `--namespace all` on a build for one shared request cap across the modpack. 
 
 The tool groups up to six static sprites in one edit. Each vertical animation gets a separate sheet of up to 16 frames. It crops before resizing, restores source alpha, and keeps the original frame sequence and timing metadata. Preview animated results in motion before accepting them. The gallery shows the first frame.
 
+## Start an original pack across Minecraft and mods
+
+Use Python 3.11+ for the full inventory. Supply a local Minecraft Java 1.21.1 **client** JAR and the cache containing the exact demo lockfile versions. These commands run offline and leave the client untouched.
+
+```powershell
+$jar = "$HOME/.gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar"
+$client = 'D:\Copperline\client'
+$out = '.local/original-pilot'
+$inputs = @('--mode','original','--out',$out,'--client',$client,'--minecraft-jar',$jar)
+python scripts/texture_inventory.py --minecraft-jar $jar --mod-cache D:\Copperline\source\.local\mod-cache\demo --out "$out/inventory.csv"
+python scripts/block_textures.py pack @inputs --workshop art-and-assets/2026-12-19/Copperline-64x.zip
+python scripts/block_textures.py plan @inputs --namespace all
+python scripts/block_textures.py scan @inputs
+```
+
+The CSV includes every source PNG under the texture directories, with dimensions, animation flags, review hints and hashes. It checks the pinned mod hashes and refuses to overwrite an earlier snapshot. Choose a new CSV name to recount. Identical PNGs may have different uses or timing. Count the generation work separately.
+
+The optional Workshop step verifies the manifest and reuses only its listed original paintings. This snapshot contributes 12 blocks and 3 items. The registered material and animation finishes stay out of the original collection. The next pack can reuse those paintings without the archive. Use a separate output root for each experiment and keep the same client and JAR inputs on later runs.
+
+Open `original/index.html` under the output folder for model consumers and repeat previews. Minecraft references without a namespace belong to Minecraft, including those in mod models. With the JAR present the planner also lists vanilla block textures used outside ordinary models for review. Review long animations, non-square static layouts and runtime sprites manually. Vanilla generation uses text alone. The local game artwork provides dimensions, masks and timing.
+
+### Try the mill workshop materials
+
+```powershell
+$recipe = 'scripts/art/workshop_pilot.json'
+python scripts/block_textures.py plan @inputs --sheet-plan $recipe
+# Once the art is available, supply the finished, opaque PNG at the printed dimensions.
+python scripts/block_textures.py pack @inputs --sheet-plan $recipe --sheet-art "$out/mill.png"
+python scripts/block_textures.py scan @inputs
+```
+
+The plan prints the brief and grid. The first sheet pairs stone bricks and oak planks with Minecraft copper and Create brass. A recipe lists one to six unique opaque static block textures in row order, each written as `namespace:path` relative to `textures/block`. Import checks the entire sheet before saving 64× sprites. It retains the raw PNG, recipe, source hashes and output receipts locally. An identical import can run again. Conflicting artwork or a pending request stops the import.
+
+Check the four materials as a floor and repeating wall, on a Create water wheel and beside a Copperline Project Table. Inspect both near and far in a separate client with compatibility packs disabled before expanding. The gallery cannot verify a moving wheel, biome tint, occlusion or seams on the real model.
+
 ## Review and install
 
 The default workspace is `.local/copperline-64x`. The original collection lives in its `original` subdirectory. The two ZIP names are `Copperline-64x.zip` and `Copperline-Original-64x.zip`. Each ZIP contains pack metadata, finished block art across the scanned namespaces, and applicable animation metadata. Reference packs, gallery previews, prompts and source sheets stay outside the ZIP. Reuse the same `--client` and `--out` for subsequent builds.
 
 `--install` copies the selected ZIP to the client. Enable packs in **Options â†’ Resource Packs**. For patch alignment place Copperline above Create 6, then PureBDcraft. Preserve the existing local compatibility pack. No client settings, mod JARs, game saves or source textures are rewritten. The scanner counts packs present on disk, even when disabled. Overlapping packs are read in filename order. This is an inventory, not a simulation of Minecraft's live resource stack.
 
-The scan covers explicit block texture references in the repository's Copperline models, ordinary client mod JARs and the launcher's locked demo JAR cache. It excludes vanilla generation, items, entities, GUIs and arbitrary runtime renderers. A missing third-party sprite may be a dynamic binding. It is marked for review. Custom atlases and connected textures need visual checking. The tool does not assert redistribution rights.
+The scan covers explicit block texture references in the repository's Copperline models, ordinary client mod JARs and the launcher's locked demo JAR cache. Vanilla block planning requires `--mode original --minecraft-jar <path>`. Items, entities, GUIs and arbitrary runtime renderers fall outside the block planner. A missing third-party sprite may be a dynamic binding. It is marked for review. Custom atlases and connected textures need visual checking. The tool does not assert redistribution rights.
 
 ## Recovery
 

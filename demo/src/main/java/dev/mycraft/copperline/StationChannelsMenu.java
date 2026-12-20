@@ -17,34 +17,46 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
- * Channels view of a placed Project Table or Advanced Refinery (#171): which faces reach a conduit network, the sixteen
+ * Channels view of a station or Compact Reactor (#171, #148): which faces reach a conduit network, the sixteen
  * channels on each, what this station drives and what the rest of the network drives, and a label per endpoint.
  * It also binds the station's built-in signals to endpoints (#162). The view never drives a channel itself.
  */
 public final class StationChannelsMenu extends StationInventoryMenu implements StationNavigationMenu {
     public static final int PLAYER_FIRST = 0, PLAYER_END = PLAYER_FIRST + 36;
 
-    private final ProjectTableEntity table;
+    public static final int RETURN_TO_REACTOR = 1;
+    private final StationSignalHost station;
+    private final StationControls modules;
+    private boolean reactor, snapshotSent;
     private final Player owner;
     private final StationNavigationState navigation;
     private final StationPlayerInventory personal;
     public CompoundTag snapshot = new CompoundTag();
 
-    public static boolean open(ServerPlayer player, ProjectTableEntity table) {
-        if (table == null || table.isRemoved() || !table.stillValid(player) || !table.canOpen(player)
-                || !player.containerMenu.getCarried().isEmpty()) return false;
-        return player.openMenu(new StationMenuProvider((id, inv, p) -> new StationChannelsMenu(id, inv, table),
-            Component.translatable("gui.mycraft.station_channels.title")), buf -> buf.writeBlockPos(table.getBlockPos())).isPresent();
+    public static boolean open(ServerPlayer player, StationSignalHost station) {
+        if (station == null || !station.canViewChannels(player)
+                || !player.containerMenu.getCarried().isEmpty() || !player.inventoryMenu.getCarried().isEmpty()) return false;
+        return player.openMenu(new StationMenuProvider((id, inv, p) -> new StationChannelsMenu(id, inv, station),
+            Component.translatable("gui.mycraft.station_channels.title")), buf -> {
+                buf.writeBlockPos(station.getBlockPos());
+                if (station instanceof CompactReactorEntity) buf.writeBoolean(true);
+            }).isPresent();
     }
 
     public StationChannelsMenu(int id, Inventory inv, RegistryFriendlyByteBuf buf) {
-        this(id, inv, (ProjectTableEntity) null);
+        this(id, inv, (StationSignalHost) null);
         buf.readBlockPos();
+        reactor = buf.isReadable() && buf.readBoolean();
     }
 
-    public StationChannelsMenu(int id, Inventory inv, ProjectTableEntity host) {
+    public boolean reactor() { return reactor; }
+
+    public StationChannelsMenu(int id, Inventory inv, StationSignalHost host) {
         super(ProjectTableContent.CHANNELS_MENU.get(), id);
-        table = host;
+        station = host;
+        modules = host == null ? null : host.controls();
+        reactor = host instanceof CompactReactorEntity;
+        var table = host instanceof ProjectTableEntity t ? t : null;
         owner = inv.player;
         for (int i = 0; i < 36; i++) {
             addSlot(StationPlayerInventory.playerSlot(inv, (i + 9) % 36, 38 + 18 * (i % 9),
@@ -52,14 +64,14 @@ public final class StationChannelsMenu extends StationInventoryMenu implements S
         }
         personal = new StationPlayerInventory(this, inv, PLAYER_FIRST,
             new StationPlayerInventory.Layout(236, 38, 164, 222, 94),
-            () -> host == null ? ItemStack.EMPTY : host.portableBelt(), stack -> false);
+            () -> table == null ? ItemStack.EMPTY : table.portableBelt(), stack -> false);
         for (var slot : personal.slots()) addSlot(slot);
         addDataSlots(personal.data());
-        navigation = StationNavigationState.forTable(this, owner, () -> this.table,
+        navigation = StationNavigationState.forTable(this, owner, () -> table,
             () -> StationNavigationState.Destination.CHANNELS,
             destination -> destination == StationNavigationState.Destination.CHANNELS);
         addDataSlots(navigation.data());
-        if (table != null && !owner.level().isClientSide) refreshSnapshot();
+        if (station != null && !owner.level().isClientSide) refreshSnapshot();
     }
 
     @Override public StationNavigationState navigation() { return navigation; }
@@ -162,8 +174,7 @@ public final class StationChannelsMenu extends StationInventoryMenu implements S
 
     @Override
     public boolean stillValid(Player player) {
-        return player == owner && (table == null ? player.level().isClientSide
-            : !table.isRemoved() && table.stillValid(player) && table.canOpen(player));
+        return player == owner && (station == null ? player.level().isClientSide : station.canViewChannels(player));
     }
 
     /** A station on a belt or a companion: set up here, but nothing drives and nothing is operated (#213). */
@@ -171,17 +182,17 @@ public final class StationChannelsMenu extends StationInventoryMenu implements S
 
     private boolean canModify(ServerPlayer sp) {
         return stillValid(sp) && sp.containerMenu == this && sp.isAlive() && !sp.isSpectator()
-            && (table.portable() || IntegrationContent.mayModify(sp, table.getBlockPos(), InteractionHand.MAIN_HAND));
+            && (station.portable() || IntegrationContent.mayModify(sp, station.getBlockPos(), InteractionHand.MAIN_HAND));
     }
 
     /** Sets or clears one endpoint's label for a player who may edit the station. */
     boolean rename(ServerPlayer sp, int endpoint, String text) {
-        if (table == null || endpoint < 0 || endpoint >= StationChannels.ENDPOINTS || !canModify(sp)) {
-            if (table != null && sp.containerMenu == this && stillValid(sp))
+        if (station == null || endpoint < 0 || endpoint >= StationChannels.ENDPOINTS || !canModify(sp)) {
+            if (station != null && sp.containerMenu == this && stillValid(sp))
                 sp.displayClientMessage(Component.translatable("gui.mycraft.project_table.no_edit"), true);
             return false;
         }
-        if (!table.channels.setLabel(StationChannels.face(endpoint), endpoint & 15, text)) return false;
+        if (!station.channels().setLabel(StationChannels.face(endpoint), endpoint & 15, text)) return false;
         broadcastChanges();
         return true;
     }
@@ -194,19 +205,19 @@ public final class StationChannelsMenu extends StationInventoryMenu implements S
         var signal = code >= 0 && code < CONTROL ? StationSignals.Role.byId(code) : null;
         int slot = code >= EXTRA ? -1 : code >= INPUT_B ? 1 : code >= HOLD ? 0 : -1;
         int output = code >= EXTRA ? (code - EXTRA) / CONTROL + 1 : 0;
-        var control = code >= CONTROL && code < CODES_END && table != null
-            ? table.controls.byId(code % CONTROL) : null;
+        var control = code >= CONTROL && code < CODES_END && modules != null
+            ? modules.byId(code % CONTROL) : null;
         if (control != null && output >= control.kind.outputs()) control = null;
         if (slot >= 0 && control != null && slot >= control.kind.inputs) control = null;
-        boolean known = code == -1 || signal != null && table != null && table.signals.offers(signal) || control != null;
-        if (table == null || endpoint < 0 || endpoint >= StationChannels.ENDPOINTS || !known || !canModify(sp)) {
-            if (table != null && sp.containerMenu == this && stillValid(sp))
+        boolean known = code == -1 || signal != null && station != null && station.signals().offers(signal) || control != null;
+        if (station == null || endpoint < 0 || endpoint >= StationChannels.ENDPOINTS || !known || !canModify(sp)) {
+            if (station != null && sp.containerMenu == this && stillValid(sp))
                 sp.displayClientMessage(Component.translatable("gui.mycraft.project_table.no_edit"), true);
             return false;
         }
-        boolean changed = code == -1 ? table.signals.unbindAt(endpoint) | table.controls.unbindAt(endpoint)
-            : control != null ? slot >= 0 ? table.controls.bindInput(endpoint, control, slot) : table.controls.bindOutput(endpoint, control, output)
-            : table.signals.bind(endpoint, signal);
+        boolean changed = code == -1 ? station.signals().unbindAt(endpoint) | (modules != null && modules.unbindAt(endpoint))
+            : control != null ? slot >= 0 ? modules.bindInput(endpoint, control, slot) : modules.bindOutput(endpoint, control, output)
+            : station.signals().bind(endpoint, signal);
         if (!changed) return false;
         broadcastChanges();
         return true;
@@ -218,18 +229,18 @@ public final class StationChannelsMenu extends StationInventoryMenu implements S
     }
     private boolean configure(ServerPlayer sp, int endpoint, int period, int expected) {
         if (endpoint < 0 || endpoint >= StationChannels.ENDPOINTS) return false;
-        var timer = table == null ? null : table.controls.at(endpoint);
+        var timer = modules == null ? null : modules.at(endpoint);
         if (timer == null || !timer.kind.timed() && timer.kind.circuit == null) {
-            var in = table == null ? null : table.controls.inputAt(endpoint);
+            var in = modules == null ? null : modules.inputAt(endpoint);
             timer = in == null || !in.control().kind.timed() && in.control().kind.circuit == null ? null : in.control();
         }
         if (timer == null || !canModify(sp)) {
-            if (table != null && sp.containerMenu == this && stillValid(sp))
+            if (station != null && sp.containerMenu == this && stillValid(sp))
                 sp.displayClientMessage(Component.translatable("gui.mycraft.project_table.no_edit"), true);
             return false;
         }
         if (expected != -1 && expected != timer.id) return false;
-        if (!table.controls.setPeriod(timer, period)) return false;
+        if (!modules.setPeriod(timer, period)) return false;
         broadcastChanges();
         return true;
     }
@@ -239,14 +250,14 @@ public final class StationChannelsMenu extends StationInventoryMenu implements S
      * operate its controls, as anyone may use a lever. Changing bindings needs edit rights.
      */
     boolean operate(ServerPlayer sp, int id) {
-        if (table == null || !stillValid(sp) || sp.containerMenu != this || !sp.isAlive() || sp.isSpectator()) return false;
-        if (table.portable()) {
+        if (modules == null || !stillValid(sp) || sp.containerMenu != this || !sp.isAlive() || sp.isSpectator()) return false;
+        if (station.portable()) {
             sp.displayClientMessage(Component.translatable("gui.mycraft.station_channels.portable_refused"), true);
             return false;
         }
-        var control = table.controls.byId(id);
-        if (control == null || !table.controls.operate(control, sp.level().getGameTime())) return false;
-        var pos = table.getBlockPos();
+        var control = modules.byId(id);
+        if (control == null || !modules.operate(control, sp.level().getGameTime())) return false;
+        var pos = station.getBlockPos();
         sp.level().playSound(null, pos, control.kind != StationControls.Kind.BUTTON
                 ? net.minecraft.sounds.SoundEvents.LEVER_CLICK : net.minecraft.sounds.SoundEvents.STONE_BUTTON_CLICK_ON,
             net.minecraft.sounds.SoundSource.BLOCKS, .3f, control.on() ? .6f : .5f);
@@ -258,6 +269,8 @@ public final class StationChannelsMenu extends StationInventoryMenu implements S
     public boolean clickMenuButton(Player p, int action) {
         if (!stillValid(p) || p.containerMenu != this || !(p instanceof ServerPlayer sp)
                 || !sp.isAlive() || sp.isSpectator()) return false;
+        if (action == RETURN_TO_REACTOR && station instanceof CompactReactorEntity core)
+            return CompactReactorMenu.open(sp, core);
         if (StationNavigationState.handles(action)) return navigation.click(p, action);
         if (StationPlayerInventory.handlesAction(action)) return personal.click(p, action);
         return false;
@@ -281,7 +294,7 @@ public final class StationChannelsMenu extends StationInventoryMenu implements S
 
     @Override
     public ItemStack quickMoveStack(Player p, int index) {
-        if (table == null || !(p instanceof ServerPlayer) || p.containerMenu != this || !stillValid(p)
+        if (station == null || !(p instanceof ServerPlayer) || p.containerMenu != this || !stillValid(p)
                 || index < 0 || index >= slots.size() || !getSlot(index).isActive()) return ItemStack.EMPTY;
         if (personal.handlesQuickMove(index)) {
             var moved = personal.quickMove(p, index, s -> moveItemStackTo(s, PLAYER_FIRST, PLAYER_END, true));
@@ -300,21 +313,22 @@ public final class StationChannelsMenu extends StationInventoryMenu implements S
     }
 
     private void refreshSnapshot() {
-        var next = table.channels.view();
-        table.signals.view(next);
-        table.controls.view(next);
-        if (table.portable()) next.putBoolean("Portable", true);
-        if (next.equals(snapshot)) return;
+        var next = station.channels().view();
+        station.signals().view(next);
+        if (modules != null) modules.view(next);
+        if (station.portable()) next.putBoolean("Portable", true);
+        if (snapshotSent && next.equals(snapshot)) return;
         snapshot = next;
         if (owner instanceof ServerPlayer sp && sp.connection != null && sp.connection.getConnection().channel() != null
                 && sp.containerMenu == this) {
             PacketDistributor.sendToPlayer(sp, new CoordinatorMenu.View(containerId, next));
+            snapshotSent = true;
         }
     }
 
     @Override
     public void broadcastChanges() {
-        if (table != null && !owner.level().isClientSide && stillValid(owner)) refreshSnapshot();
+        if (station != null && !owner.level().isClientSide && stillValid(owner)) refreshSnapshot();
         super.broadcastChanges();
     }
 
@@ -346,7 +360,7 @@ public final class StationChannelsMenu extends StationInventoryMenu implements S
 
     boolean applyBinding(ServerPlayer player, Bind edit) {
         if (edit.menu != containerId || edit.endpoint < 0 || edit.endpoint >= StationChannels.ENDPOINTS
-                || table == null || !canModify(player)) return false;
+                || station == null || !canModify(player)) return false;
         refreshSnapshot();
         return edit.equals(pendingBinding(edit.endpoint, edit.role)) && bind(player, edit.endpoint, edit.role);
     }

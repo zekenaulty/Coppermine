@@ -3,6 +3,7 @@ package dev.mycraft.copperline;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.logging.LogUtils;
 import dev.ftb.mods.ftbchunks.FTBChunksWorldConfig;
+import dev.ftb.mods.ftbchunks.api.ClaimedChunk;
 import dev.ftb.mods.ftbchunks.api.ClaimedChunkManager;
 import dev.ftb.mods.ftbchunks.api.FTBChunksAPI;
 import dev.ftb.mods.ftbchunks.api.FTBChunksProperties;
@@ -119,23 +120,29 @@ public final class ServerClaims {
         for (var at : attempted) {
             var claim = manager.getChunk(at);
             if (claim == null || !managed(claim.getTeamData().getTeam())) continue;
-            try {
-                claim.unclaim(source, true);
-            } catch (RuntimeException exception) {
-                // Native removal precedes AFTER_UNCLAIM, but its cache/save/map updates follow that callback.
-                if (manager.getChunk(at) == null && claim.getTeamData() instanceof ChunkTeamDataImpl nativeData) {
-                    nativeData.clearClaimCaches(); nativeData.markDirty();
-                    try {
-                        new SendChunkPacket(at.dimension(), Util.NIL_UUID,
-                            ChunkSyncInfo.create(System.currentTimeMillis(), at.x(), at.z(), null))
-                            .sendToAll(source.getServer(), nativeData);
-                    } catch (RuntimeException syncFailure) {
-                        LogUtils.getLogger().warn("Copperline site rollback map update failed at {}", at, syncFailure);
-                    }
+            undoNewClaim(source, claim);
+        }
+    }
+
+    static void undoNewClaim(CommandSourceStack source, ClaimedChunk claim) {
+        var manager = claim.getTeamData().getManager();
+        var at = claim.getPos();
+        try {
+            claim.unclaim(source, true);
+        } catch (RuntimeException exception) {
+            // Native removal precedes AFTER_UNCLAIM, but its cache/save/map updates follow that callback.
+            if (manager.getChunk(at) == null && claim.getTeamData() instanceof ChunkTeamDataImpl nativeData) {
+                nativeData.clearClaimCaches(); nativeData.markDirty();
+                try {
+                    new SendChunkPacket(at.dimension(), Util.NIL_UUID,
+                        ChunkSyncInfo.create(System.currentTimeMillis(), at.x(), at.z(), null))
+                        .sendToAll(source.getServer(), nativeData);
+                } catch (RuntimeException syncFailure) {
+                    LogUtils.getLogger().warn("Copperline site rollback map update failed at {}", at, syncFailure);
                 }
-                // Continue so one failing callback cannot strand the remaining newly claimed chunks.
-                LogUtils.getLogger().warn("Copperline site rollback callback failed at {}", at, exception);
             }
+            // Continue so one failing callback cannot strand the remaining newly claimed chunks.
+            LogUtils.getLogger().warn("Copperline site rollback callback failed at {}", at, exception);
         }
     }
 
