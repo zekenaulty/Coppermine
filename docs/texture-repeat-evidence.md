@@ -1,0 +1,61 @@
+# Reviewing the original Copperline collection
+
+Use the [authoring commands](block-textures.md) and [issue 337](https://github.com/zekenaulty/Coppermine/issues/337) together. The numbers here describe the December 2026 mill runs. Keep the images, comparison ZIPs, selected rectangles, model trace, receipts and unselected responses in the private asset library. Git contains the tools, tests, and first-party apron correction.
+
+## Start with the actual failure
+
+1. Check that the **raw sheet** contains the right subject inside each measured rectangle. A 512-pixel divider displaced by even one pixel in one row can contaminate another material. The wrong cut can replay exactly. Never resize the entire sheet before slicing. A clean background gutter can be a hint for icons. Opaque grain has no such gutter.
+2. Compare **one repeat, a 3×3 field at native resolution and a filtered field**. Scale the assembled mosaic once. A constant field must stay constant. Follow several identifiable furrows over the join, then check the opposite sides of any restored patch. A dark stripe inside the tile can be more visible than the boundary itself.
+3. Check the **model**. The locked client’s `blockstates/deepslate.json` selects columns including `deepslate_mirrored`. Its parent chain ends in `cube_mirrored` with reversed U. Constant translation cannot expose a reflected chevron. Alternating U is a stress case. Actual block selection and rotation still need a client. Inspect X/Y/Z beam sides, ends and undersides.
+4. If a structural join breaks, use the [guarded edit](block-textures.md#compare-a-repeat-and-edit-a-join). Include the shifted source image. Ask for a continuation of specific interrupted features in the same direction, width, contrast and lighting. Keep corners, motifs, unrelated cells and the raw response. Invert the shift before registration. A second vertical-only pass is appropriate when stacked vertical grain is still interrupted. For deepslate the original motif itself caused the chevron, so the chosen solution replaced that cell. A roll alone moves the break.
+5. Preserve bounded edges such as iron straps and plate rims. For a door filter the whole leaf, split and then reassemble the exported halves for comparison. For an atlas use the baked face coordinates and retain intentional transparency, tint and motion. In preview 05 the fitter apron was on the hidden torso. The visible front of each robe spans `[6,14) × [44,64)` in both 64² models. [The generator fix](../scripts/expedition_templates.py) moves the belt below folded arms. Only two source PNGs changed. Check the actual model again after a game update.
+
+## Replay checks
+
+From the checkout, point `$raw` and `$selected` at the 02 and 06b layered preview folders. Each contains the five ZIPs and its own layer manifest. Use a fresh output folder.
+
+```powershell
+$env:PYTHONPATH = "scripts"
+python -m unittest texture_repeat_test texture_wall_test door_sheets_test
+python scripts/texture_repeat.py --before $raw --after $selected --names minecraft:oak_log minecraft:spruce_log minecraft:stripped_oak_log minecraft:stripped_spruce_log minecraft:deepslate minecraft:deepslate_top minecraft:copper_block create:brass_block --mirror-u minecraft:deepslate minecraft:deepslate_top --tiers 16 32 64 256 512 --offsets --out $proof
+```
+
+The three core tiers remain the default. Larger tiers require a manifest and report the effective pixel count, including a possible 64× fallback. When native sizes differ the viewer omits the pixel subtraction. It never resizes one candidate to make a diff possible. The 16 focused tests include the displaced divider at 0, 1, 2, 3, 4 and 8 pixels, flat swatches, directional marks, equal-edge bands, repeated grain, mirrored seams and fallback handling.
+
+In the report, X compares columns and Y compares rows. The first and last interior steps catch smoothing missed by multi-pixel averages. Tangent is the RMS change in the signed edge gap along the join. Bend compares the crossing step with slopes immediately before and after it. Corners sample the endpoints. JSON also records opposite diagonal corners. Offset correlation finds the strongest cyclic recurrence in a quarter-to-half tile after removing each line's constant component along the tested axis. Flat axes have no score. A high score can describe intentional brick courses. None of these measurements approves or repaints a texture.
+
+### Offline comparison at 64×
+
+The values are RGB RMS in 8-bit units, rounded to one decimal place. Read down the grain for logs and across the horizontal join for deepslate. Compare columns on the metal controls. The last column is an **unshipped** sampler experiment.
+
+| Face | Raw edge | Selected edge | Raw → selected bend | Selected edge with wrapped sampling |
+|---|---:|---:|---:|---:|
+| Oak log | 32.4 | 8.9 | 33.9 → 9.9 | 8.9 |
+| Spruce log | 21.4 | 5.0 | 22.2 → 4.9 | 5.2 |
+| Deepslate | 39.3 | 20.9 | 44.0 → 31.0 | 17.7 |
+| Deepslate top | 53.2 | 14.6 | 58.3 → 19.5 | 12.0 |
+| Copper plate | 27.5 | 27.5 | 35.6 → 35.6 | 24.6 |
+| Create brass plate | 34.6 | 34.6 | 43.4 → 43.4 | 35.4 |
+
+For the sampler experiment, replay each measured crop at the verified effective size. Compare normal filtering with the center of a 3×3 repetition of the **same** master filtered to three times the requested dimensions. Use the current inventory baker for 16× and 32×, including its sharpening. Use the original Lanczos path for the 64× and larger sprites. All 60 normal replays matched the archived pixels across six faces, two selections and five ZIPs. Some higher-tier entries use the same fallback. Wrapping increased the selected oak edge by 1.36 at 16× and 1.53 at 32×. It changed 586 pixels on the 64× brass plate and worsened both the edge and bend. Keep it out of automatic export.
+
+The reflected Y join for deepslate top decreased from 53.9 to 14.3. The translated tangent value increased from 5.9 to 12.4. This is an irregular stone face with new structure. Inspect the placed examples before interpreting a lower or higher metric. Guarded timber edits left 71,632 and then 519,696 protected pixels intact in the two timber passes. Ten unrelated cells and four control sprites survived the archive checks.
+
+### Evidence boundaries
+
+- [#351](https://github.com/zekenaulty/Coppermine/pull/351) and [#352](https://github.com/zekenaulty/Coppermine/pull/352) covered repeats, fitted surfaces and recovery of 309 registered sprites from 36 Workshop jobs. Verify each source, paired mask, current 16× output and frame timing before reusing a job. Quarantine only incompatible output. Preserve unchanged jobs and earlier unsuccessful experiments.
+- [#353](https://github.com/zekenaulty/Coppermine/pull/353) covered six full-height doors. Their exported halves reassembled exactly in 30 comparisons. The three core tiers had 36/36 valid door placements each. The earlier timber proof matched 264 orientation samples and improved 23/24 join ratios. Stacked oak at 16× was effectively unchanged.
+- [#354](https://github.com/zekenaulty/Coppermine/pull/354) covered the robe, furniture, wearables, controls and gallery. All 50 paintings matched their intended orientation at 64×. Nine sizes also matched at 16× and 32×. The Package Filter header rose from 2.47 to 6.00 median contrast. Non-glowing white text on spruce remains weak. 06b changed only the header sprite. The viewer retains both sets of hashes.
+- In the 06b client the 16/32/64× reloads took 13.36/13.70/14.35 seconds. The earlier 06 six-second samples at a 120 FPS cap had frame-time p95 of 10.69/10.77/12.09 ms. A prior 4 GiB JVM ran out of memory during reload. The checks used 6,656 MiB and a shared JVM, so they do not establish a minimum heap or a causal comparison. High tiers were verified offline only.
+- 06b includes 4,531 of 5,367 paths. Separate the 94 dedicated sprites, 51 gallery resources, 309 restored sprites, 4,044 variants and fitted finishes, and 33 fixed layouts. Twenty station paintings are unchanged. 836 paths inherit, including technical resources and artwork still to review. Passing server tests does not certify client art.
+
+## External techniques checked for this pass
+
+The [research note](https://github.com/zekenaulty/Coppermine/issues/337#issuecomment-7880456410) prompted source review. No external code, training data, images or weights were imported.
+
+- [ComfyUI extension](https://github.com/spinagon/ComfyUI-seamless-tiling/blob/9225ed5d2293c8cad25a11385ffe681e9b349f14/SeamlessTile.py#L28-L168) (GPL-3.0) wraps PyTorch convolutions by axis with separate model and VAE controls. Its image offset is a roll. [A1111 extension](https://github.com/tjm35/asymmetric-tiling-sd-webui/blob/b4470ddc388a94fe4c2384606fa9810eb7aa7529/scripts/asymmetric_tiling.py#L27-L93) (CC0) bounds the patch by sampling steps. Neither pinned tree supplied a test suite. Hosted ImageGen exposes neither convolution nor decoder hooks. The local Windows machine has AMD Radeon graphics. No local model stack or hardware compatibility was qualified.
+- [TileGen](https://arxiv.org/html/2206.05649v2) conditions periodic structure and shifts inputs during training. Its [CUDA implementation](https://github.com/xilongzhou/TileGen/commit/669391f607a1dfc3bd45747a160f7c7d7d4cfbdf) wraps resampling too. The demo code has separate noncommercial Adobe and NVIDIA terms. [SeamlessGAN](https://carlosrodriguezpardo.es/projects/SeamlessGAN/) decodes repeated latent context and screens central seams. An author implementation and software license were not verified. Neither paper demonstrates that extending already painted edges will reconstruct missing grain.
+- [mc-asset metrics](https://github.com/smile-minecraft/mc-asset/blob/ba7912ba7c97dd16825e86c52d861bc82c488da4/src/core/tile.ts#L73-L205) and [tests](https://github.com/smile-minecraft/mc-asset/blob/ba7912ba7c97dd16825e86c52d861bc82c488da4/tests/core/seamless-cases.ts#L95-L136) (MIT) compare opposite edges, corners, periodic shifts and interior neighbors. Copying an edge can hide a doubled stripe. Copperline separately reports slopes, corner jumps and motif recurrence. Treat isolated sprite components as review hints because a disconnected detail may be intentional.
+- [Picasso](https://github.com/jacklenzotti/picasso/blob/297e41aaa09ab747db91944bfc2bb4c0f3af89ef/picasso/slice.py) detects full background runs along each axis. It cannot recover row-specific cuts in full-bleed art. No license or tests were found at the inspected pin. [mcsmi](https://github.com/TAYOTOoO/mcsmi/blob/2f8119bfeba9a589508cc93549efc1294905bb5c/ruoyi-system/src/main/java/com/ruoyi/mc/service/impl/McImageProcessServiceImpl.java#L225-L296) resizes a whole sheet before splitting. Its [component extraction](https://github.com/TAYOTOoO/mcsmi/blob/2f8119bfeba9a589508cc93549efc1294905bb5c/mc-user-web/src/views/Result.vue#L1815-L2049) can drop tiny marks. The authors specify GPL-3.0 code and CC BY-NC-SA imagery. No relevant automated tests were found in the inspected modules.
+- [PixelGen](https://github.com/yuuki14202028/pixelgen/blob/3a5718c5e9b4fc09e1c30b4873355813b3f57249/space/app.py#L39-L68) averages aligned cells and removes near-magenta. That is unsafe for real magenta or pre-registered tint masks. The [model card](https://github.com/yuuki14202028/pixelgen/blob/3a5718c5e9b4fc09e1c30b4873355813b3f57249/release/README.md#L120-L142) describes mixed-license scraped mod inputs. MIT source and OpenRAIL-M weights do not establish training-image provenance. [AIPackGenerator](https://github.com/DWF967/AIPackGenerator/blob/a94ee3840f714ac73a11a216e15dec8e3c456ae8/AIPackGenerator.py#L25-L87) uses filename prompts and random candidate choice. No license was found for that revision. Neither tool supplied a verified regression suite for these checks.
+- [Midjourney's tile guide](https://docs.midjourney.com/hc/en-us/articles/32197978340109-Tile) warns that upscaling may disrupt joins. [AI-Realism](https://www.curseforge.com/minecraft/texture-packs/ncmasters-realistic-texturepack) and [GPTexture](https://modrinth.com/mod/gptexture) describe AI-assisted art. Their listings give no controlled seam result. The [Wildborne listing](https://modrinth.com/resourcepack/wildborne-photorealistic-vanilla-resource-pack) and an inaccessible video provided no additional verified technique.
