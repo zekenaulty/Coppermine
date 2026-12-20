@@ -88,6 +88,16 @@ class TierTests(unittest.TestCase):
                 self.assertEqual(small.getpixel((9, 15)), (255, 0, 0, 255))
                 self.assertEqual(small.getpixel((9, 16)), (0, 0, 255, 255))
 
+    def test_partial_opacity_survives_each_frame_at_both_smaller_sizes(self):
+        strip = Image.new("RGBA", (64, 192))
+        for i, alpha in enumerate([96, 128, 208]):
+            strip.paste((20, 60, 90, alpha), (0, i*64, 64, (i+1)*64))
+        for size in [16, 32]:
+            result = tiers.render(strip, size)
+            for i, alpha in enumerate([96, 128, 208]):
+                mask = result.crop((0, i*size, size, (i+1)*size)).getchannel("A")
+                self.assertEqual(mask.getextrema(), (alpha, alpha))
+
     def test_refuses_unknown_uv_layouts_or_lost_cutouts_before_writing(self):
         for name in ("assets/mycraft/textures/entity/test.png", "assets/minecraft/textures/gui/test.png"):
             with self.subTest(name=name):

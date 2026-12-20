@@ -107,10 +107,15 @@ def render(image, size):
         return image.resize((size, size), Image.Resampling.LANCZOS)
     result = bake(image, (size, frames * size))
     for i in range(frames):
-        def visible(sprite):
-            s = sprite.width
-            return sprite.crop((0, i*s, s, (i+1)*s)).getchannel("A").getbbox() is not None
-        if visible(image) != visible(result):
+        side = image.width
+        alpha = image.crop((0, i*side, side, (i+1)*side)).getchannel("A")
+        # The native baker thresholds masks for binary cutouts. Translucent frames
+        # and antialiased edges need their actual opacity, averaged per frame.
+        frame = result.crop((0, i*size, size, (i+1)*size))
+        if any(alpha.histogram()[1:-1]):
+            frame.putalpha(alpha.resize((size, size), Image.Resampling.BOX))
+            result.paste(frame, (0, i*size))
+        if bool(alpha.getbbox()) != bool(frame.getchannel("A").getbbox()):
             raise ValueError(f"Lost cutout coverage in frame {i} at {size}x")
     return result
 
