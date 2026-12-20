@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image, ImageColor
 
 from art.collection_render import materialize
-from art.texture_sheets import png
+from art.texture_sheets import digest, png
 
 # Outer dimensions of the drawn panel, not the surrounding transparent UV padding.
 PANELS = dict.fromkeys((
@@ -26,6 +26,96 @@ PROJECT = {"b6ad98": "466565", "ae9e83": "375657", "b4b29b": "4f7070", "ada58f":
            "716c5e": "1a3538", "675c4b": "152c32", "686657": "183338", "454e42": "10292d",
            "eee0bd": "ffdc8d", "e9d4ad": "e6aa61", "ebdbb8": "ffdc8d", "d2ccb0": "ebad63",
            "d5c6a6": "e5c795", "d1bfa0": "e2bf89", "455d52": "214749", "526b5c": "305e5b"}
+
+
+# These are the two reviewed portraits with a strip of neighboring artwork. A replacement
+# illustration must not silently inherit the old crop.
+PORTRAITS = {
+    "gui/station/drawer": ("b17a02ea07f98837113900d11b4e14264adebd4c503af5249de68edf176923f2", 170),
+    "gui/station/table": ("1a2e0c9876b177d90b2041ccd7019b28d97cf640aa2ccc7af5220fb0f387c11c", 181),
+}
+
+# The button outlines in JEI and recipe controls are not interchangeable. Keep active,
+# unavailable and highlighted states distinct, and leave status reds and icon art alone.
+CONTROLS = {**PLATE, "8892c9": "35918e", "444964": "155357", "afb6da": "88e6cb",
+            "343e75": "1b4a50", "00073e": "073234", "00031e": "0d3035", "5f647f": "406d71",
+            "218756": "14665b", "936b6b": "845153", "8d7e99": "aa7873", "6a6a6a": "4c4c48",
+            "cccccc": "eab473", "808bbc": "217874", "bac4ff": "f6d797", "57619d": "17494d",
+            "717171": "456966", "aaaaaa": "e4a468", "535353": "36312e"}
+GLYPHS = {"ffffff": "fff2ca", "383838": "1e2728", "3e3e3e": "202a2b", "313131": "422d27",
+          "717171": "c68649", "959595": "ffe19a", "818181": "d69752", "aaaaaa": "ffe497",
+          "3a3a3a": "73422a", "8b8b8b": "375859", "686868": "794128"}
+NOTICES = {"212121": "193033", "303030": "203a3c", "222222": "192e32", "555555": "ab6738",
+           "dedede": "f1dcad", "aaaaaa": "a86137", "c6c6c6": "ecc987", "808080": "ba854f",
+           "373737": "1f3b3d", "ffffff": "ffdd9a"}
+SLICED = {"advancements/title_box", "social_interactions/background", "popup/background",
+          "completion_overlay_background", "interactive_ingredient_tooltip_background",
+          "container/bundle/background", "recipe_book/overlay_recipe"}
+
+
+def _controls(ns, name, size):
+    sprite = name.removeprefix("gui/sprites/")
+    if ns == "mycraft" and name in ("gui/station/parchment", "gui/station/table", "gui/station/drawer"):
+        return "station" if size == (192, 192) else None
+    if ns == "invtweaks" and name == "gui/button_sprites" and size == (256, 256):
+        return "plate"
+    if ns == "curios":
+        if name == "gui/curios/inventory" and size == (256, 256):
+            return "plate"
+        if re.fullmatch(r"gui/curios/(button(_small)?|cosmetic_(on|off))(_highlighted)?", name):
+            return "control"
+    if ns == "minecraft" and name == "gui/recipe_book" and size == (256, 256):
+        return "plate"
+    if not name.startswith("gui/sprites/"):
+        return None
+    if ns == "jei":
+        if sprite == "completion_overlay_background":
+            return "notice"
+        if sprite == "brewing_stand_background_v2" and size == (64, 60):
+            return "plate"
+        if re.fullmatch(r"icons/(arrow_(next|previous)_v2|(history|bookmark)_button_(enabled|disabled)|"
+                        r"config_button|recipe_(transfer|bookmark)|list_badge|tag_badge|shapeless_icon_v2)"
+                        r"|recipe_arrow(_filled)?|recipe_plus_sign", sprite):
+            return "glyph"
+    if ns == "minecraft":
+        if sprite in {"advancements/title_box", "social_interactions/background", "popup/background",
+                      "toast/advancement", "toast/recipe", "toast/tutorial"}:
+            return "notice"
+        if re.fullmatch(r"advancements/tab_((above|below)_(left|middle|right)|(left|right)_(top|middle|bottom))"
+                        r"(_selected)?", sprite):
+            return "plate"
+        if re.fullmatch(r"recipe_book/(button|(furnace_)?filter_(enabled|disabled)|"
+                        r"(furnace|crafting)_overlay(_disabled)?|page_(forward|backward)|"
+                        r"slot_(many_)?(un)?craftable|tab(_selected)?)(_highlighted)?", sprite):
+            return "control"
+        if re.fullmatch(r"widget/(cross_button|checkbox(_selected)?)(_highlighted)?", sprite):
+            return "check" if "checkbox" in sprite else "control"
+        if re.fullmatch(r"widget/tab(_selected)?(_highlighted)?", sprite):
+            return "tab"
+    return None
+
+
+def _station(inks, name):
+    # StationUi overlays parchment at 51% before adding its own label wash. Buttons and
+    # slots are Java primitives. Keep the paper quiet and leave the portrait artwork alone.
+    if name.endswith("/parchment"):
+        light = np.asarray(Image.fromarray(inks).convert("L")).astype(float)
+        inks[:] = np.clip((241, 221, 179) + (light[:, :, None] - 215)*.55, 0, 255)
+        return
+    # These two portraits include the top edge of the following illustration. Cover only
+    # that strip with a matching enamel footer, below the tool or chest silhouette.
+    top = PORTRAITS[name][1]
+    footer = inks[top:]
+    h, w = footer.shape[:2]
+    y, x = np.ogrid[:h, :w]
+    footer[:] = _rgb("16373b")
+    for row, color in ((0, "241e19"), (1, "e9a356"), (2, "8f4a2e"), (-2, "875233"), (-1, "2a1f19")):
+        footer[row] = _rgb(color)
+    edge = np.minimum(x, w-1-x)
+    footer[(y == h//2) & (edge > 12)] = _rgb("a96a3a")
+    pin = abs(y-h//2) + np.minimum(abs(edge-7), abs(edge-95))
+    for radius, color in ((4, "63361f"), (3, "eeb564"), (2, "234044"), (1, "66ccaf")):
+        footer[pin <= radius] = _rgb(color)
 
 
 def _style(ns, name, size, bounds):
@@ -61,7 +151,7 @@ def _style(ns, name, size, bounds):
                         r"(recipe_options_tab|catalyst_tab|scrollbar_marker)_v2|interactive_ingredient_tooltip_background|"
                         r"(output_)?slot|tab_(un)?selected)", name):
             return "plate"
-    return None
+    return _controls(ns, name, size)
 
 
 def _borders(meta, size):
@@ -140,21 +230,33 @@ def render(row, data, meta, swatches):
             return None, "Unverified GUI dimensions"
         source = image.convert("RGBA")
     box = source.getbbox()
-    if not box or box[:2] != (0, 0):
+    if not box:
         return None, "Empty or unregistered GUI bounds"
     style = _style(ns, name, source.size, box[2:])
-    if not style:
+    if not style or (style in ("panel", "project") and box[:2] != (0, 0)):
         return None, "GUI artwork or dynamic control outside registered layouts"
     borders = _borders(meta, source.size)
-    needs_slices = (name.startswith("gui/sprites/widget/") or name.endswith("_v2")
-                    or name in ("gui/sprites/container/bundle/background", "gui/sprites/recipe_book/overlay_recipe",
-                                "gui/sprites/interactive_ingredient_tooltip_background"))
+    sprite = name.removeprefix("gui/sprites/")
+    needs_slices = (style in ("scroller", "tab") or (style == "button" and ns != "ftblibrary")
+                    or (style == "plate" and name.endswith("_v2") and sprite != "brewing_stand_background_v2")
+                    or sprite in SLICED)
     if borders is None or bool(borders) != needs_slices:
         return None, "Unverified GUI scaling or metadata"
-    original = np.asarray(source if borders else source.crop(box))
-    palette = PROJECT if style == "project" else PLATE
+    original = np.asarray(source.crop(box) if style in ("panel", "project") else source)
+    palette = {"project": PROJECT, "glyph": GLYPHS, "control": CONTROLS, "notice": NOTICES,
+               "tab": {"000000": "132b30", "ffffff": "ffda91"}}.get(style, PLATE)
     inks = original[:, :, :3].copy()
-    if style == "scroller":
+    if style == "station":
+        if name in PORTRAITS and digest(data) != PORTRAITS[name][0]:
+            return None, "Changed portrait needs a new crop review"
+        if source.getchannel("A").getextrema() != (255, 255):
+            return None, "Unverified station overlay"
+        _station(inks, name)
+    elif style == "check":
+        inks[:] = _button(original, name)
+        # The check mark itself is a white cutout against a dark field.
+        inks[1:-1, 1:-1][original[1:-1, 1:-1, 0] > 200] = _rgb("fff4d4")
+    elif style == "scroller":
         inks[:] = _rgb("152f34") if name.endswith("background") else _rgb("d99951")
         inks[original[:, :, 0] == 128] = _rgb("884527")
     elif style == "button":
@@ -162,7 +264,9 @@ def render(row, data, meta, swatches):
     else:
         for old, new in palette.items():
             inks[(original[:, :, :3] == _rgb(old)).all(axis=2)] = _rgb(new)
-    selected = (inks != original[:, :, :3]).any(axis=2) & (original[:, :, 3] == 255)
+    # The tab sprites use translucent frame ink. Preserve its exact opacity and empty centre.
+    opacity = original[:, :, 3]
+    selected = (inks != original[:, :, :3]).any(axis=2) & (opacity > 0 if style == "tab" else opacity == 255)
     if not selected.any():
         return None, "Unrecognized panel inks"
     result = {}
@@ -197,4 +301,4 @@ def render(row, data, meta, swatches):
         colors[grain] = np.asarray(art)[grain, :3]
         output[:h, :w, :3][mask] = colors[mask]
         result[tier] = png(Image.fromarray(output))
-    return result, "workshop-panel" if style in ("panel", "project") else "workshop-widget"
+    return result, "workshop-panel" if style in ("panel", "project", "station") else "workshop-widget"

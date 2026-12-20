@@ -74,6 +74,40 @@ class InterfaceTests(unittest.TestCase):
         self.assertEqual((32, 80), Image.open(BytesIO(tiers[64])).size)
         self.assertEqual(3, json.loads(meta)["gui"]["scaling"]["border"]["bottom"])
 
+    def test_offset_jei_glyph_retains_registration_and_warning_state_is_inherited(self):
+        glyph = Image.new("RGBA", (9, 7), (255, 255, 255, 0))
+        ImageDraw.Draw(glyph).polygon([(3, 0), (7, 3), (3, 6)], fill="white")
+        layers, _ = self.paint("sprites/icons/arrow_next_v2", glyph, ns="jei")
+        for tier, data in layers.items():
+            out = Image.open(BytesIO(data))
+            self.assertEqual((9*tier//16, 7*tier//16), out.size)
+            self.assertEqual(glyph.getchannel("A").resize(out.size, Image.Resampling.NEAREST).tobytes(),
+                             out.getchannel("A").tobytes())
+            self.assertGreater(min(out.getpixel((4*tier//16, 3*tier//16))[:3]), 180)
+        self.assertIsNone(self.paint("sprites/icons/config_button_cheat", glyph, ns="jei")[0])
+
+    def test_translucent_tab_keeps_alpha_and_unavailable_recipe_keeps_warning(self):
+        tab = Image.new("RGBA", (130, 24))
+        ImageDraw.Draw(tab).rectangle((0, 4, 129, 23), outline=(0, 0, 0, 191))
+        meta = sliced(tab.size, {"left": 2, "right": 2, "top": 2, "bottom": 0})
+        layers, _ = self.paint("sprites/widget/tab_selected", tab, meta)
+        result = Image.open(BytesIO(layers[16]))
+        self.assertEqual(tab.getchannel("A").tobytes(), result.getchannel("A").tobytes())
+        self.assertNotEqual(result.getpixel((0, 4)), tab.getpixel((0, 4)))
+        slot = Image.new("RGBA", (25, 25), "#6a6a6a")
+        ImageDraw.Draw(slot).rectangle((0, 0, 24, 24), outline="#8a2222")
+        layers, _ = self.paint("sprites/recipe_book/slot_uncraftable", slot)
+        self.assertEqual(slot.getpixel((0, 4)), Image.open(BytesIO(layers[16])).getpixel((0, 4)))
+
+    def test_station_paper_contrast_and_unreviewed_portrait(self):
+        tile = Image.new("RGBA", (192, 192), "#f8d397")
+        paper, method = self.paint("station/parchment", tile, ns="mycraft")
+        self.assertEqual("workshop-panel", method)
+        self.assertGreater(min(Image.open(BytesIO(paper[16])).getpixel((64, 64))[:3]), 150)
+        self.assertIsNone(self.paint("station/drawer", tile, ns="mycraft")[0])
+        tile.putpixel((12, 12), (200, 140, 92, 125))
+        self.assertIsNone(self.paint("station/parchment", tile, ns="mycraft")[0])
+
     def test_inherit_unsupported_metadata_paths_and_geometry(self):
         button = "sprites/widget/button"
         for meta in (None, b'{"animation":{}}', b'{"gui":{"scaling":{"type":"tile"}}}',
