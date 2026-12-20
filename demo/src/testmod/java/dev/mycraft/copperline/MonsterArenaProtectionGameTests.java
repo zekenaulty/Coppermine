@@ -505,9 +505,11 @@ public final class MonsterArenaProtectionGameTests {
                 var chunk = new net.minecraft.world.level.ChunkPos(at);
                 if (forced.add(chunk)) TestChunkHolds.hold(arena, chunk.x, chunk.z);
             }
-            h.startSequence().thenWaitUntil(() -> h.assertTrue(arena.isPositionEntityTicking(player.blockPosition())
-                    && arena.isPositionEntityTicking(player.blockPosition().north(4)), "Waiting for native arena entity chunks"))
-                    .thenExecute(action).thenSucceed();
+            h.startSequence().thenWaitUntil(() -> {
+                var feet = player.blockPosition();
+                TestChunkHolds.assertEntitiesReady(h, arena, new net.minecraft.world.level.ChunkPos(feet));
+                TestChunkHolds.assertEntitiesReady(h, arena, new net.minecraft.world.level.ChunkPos(feet.north(4)));
+            }).thenExecute(action).thenSucceed();
         }
 
         void close() {
