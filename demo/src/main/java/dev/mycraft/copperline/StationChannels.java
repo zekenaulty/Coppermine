@@ -37,21 +37,22 @@ public final class StationChannels {
         int level(Face face, int channel);
     }
 
-    private final ProjectTableEntity station;
+    private final StationSignalHost station;
     private final List<Writer> writers = new ArrayList<>();
     private final byte[] driven = new byte[ENDPOINTS], observed = new byte[ENDPOINTS];
     private final String[] labels = new String[ENDPOINTS];
     private int linked, drivingFaces;
 
-    StationChannels(ProjectTableEntity station) { this.station = station; }
+    StationChannels(StationSignalHost station) { this.station = station; }
 
     public static int index(Face face, int channel) { return face.ordinal() * CHANNELS + (channel & 15); }
     public static Face face(int index) { return ALL[Math.floorDiv(index, CHANNELS) % FACES]; }
 
     /** The channels of the placed station at this block entity, or null. A refinery's live in its workbench. */
     public static StationChannels of(BlockEntity be) {
-        var table = be instanceof AdvancedRefineryEntity refinery ? refinery.table() : be instanceof ProjectTableEntity t ? t : null;
-        return table == null || table.isRemoved() || table.portable() ? null : table.channels;
+        StationSignalHost host = be instanceof AdvancedRefineryEntity refinery ? refinery.table()
+                : be instanceof StationSignalHost station ? station : null;
+        return host == null || host.isRemoved() || host.portable() ? null : host.channels();
     }
 
     public BlockPos pos() { return station.getBlockPos(); }
@@ -134,19 +135,21 @@ public final class StationChannels {
             if (v > 0) driving |= 1 << i / CHANNELS;
         }
         drivingFaces = driving;
-        int links = 0;
-        var front = station.front();
-        var at = station.getBlockPos();
-        for (var face : ALL) {
-            var side = face.toWorld(front);
-            var conduit = at.relative(side);
-            int base = face.ordinal() * CHANNELS;
-            if (connects(level, conduit, side)) {
-                links |= 1 << face.ordinal();
-                ConduitRedstone.observe(level, conduit, at, drives(face), observed, base);
-            } else Arrays.fill(observed, base, base + CHANNELS, (byte) 0);
+        for (var face : ALL) sample(level, face);
+    }
+
+    /** A demand-driven consumer may need its input before its own block ticker has run this tick. */
+    void sample(ServerLevel level, Face face) {
+        var side = face.toWorld(station.front());
+        var conduit = pos().relative(side);
+        int base = face.ordinal() * CHANNELS;
+        if (connects(level, conduit, side)) {
+            linked |= 1 << face.ordinal();
+            ConduitRedstone.observe(level, conduit, pos(), drives(face), observed, base);
+        } else {
+            linked &= ~(1 << face.ordinal());
+            Arrays.fill(observed, base, base + CHANNELS, (byte) 0);
         }
-        linked = links;
     }
 
     /** An inert or removed station drives and sees nothing. */
@@ -163,6 +166,7 @@ public final class StationChannels {
         tag.put("StationChannelLabels", t);
     }
     void load(CompoundTag tag) {
+        rest();
         Arrays.fill(labels, null);
         var t = tag.getCompound("StationChannelLabels");
         for (int i = 0; i < ENDPOINTS; i++) labels[i] = clean(t.getString(face(i).key() + "." + (i & 15)));

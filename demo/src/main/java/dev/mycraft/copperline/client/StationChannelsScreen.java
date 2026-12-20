@@ -66,10 +66,14 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         super.init();
         positionStationInventory();
         initStationInventory();
-        rail = StationNavigation.forStation(leftPos - StationNavigation.WIDTH - StationNavigation.GAP, topPos,
+        rail = menu.reactor() ? null : StationNavigation.forStation(leftPos - StationNavigation.WIDTH - StationNavigation.GAP, topPos,
             this::addRenderableWidget, () -> menu.getCarried().isEmpty(), menu.navigation(), this::send);
         signalButton = addRenderableWidget(StationUi.button(text("signal_none"), b -> cycle(1)).bounds(leftPos + 9, topPos + 116, 112, 14).build());
         modeButton = addRenderableWidget(StationUi.button(text("mode.wiring"), b -> {
+            if (menu.reactor()) {
+                send(StationChannelsMenu.RETURN_TO_REACTOR);
+                return;
+            }
             panelChoice = !panel();
             labelBox.setFocused(false);
             setFocused(null);
@@ -96,7 +100,7 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
 
     private int endpoint() { return StationChannels.index(face, channel); }
 
-    private boolean panel() { return panelChoice != null ? panelChoice : !menu.controls().isEmpty(); }
+    private boolean panel() { return !menu.reactor() && (panelChoice != null ? panelChoice : !menu.controls().isEmpty()); }
     private static int rowX(int i) { return 9 + i / ROWS * COL_W; }
     private static int rowY(int i) { return ROW_Y + i % ROWS * ROW_H; }
     /** The installed controls in panel order: by kind, then by number. */
@@ -253,9 +257,10 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
     }
 
     private void sync() {
-        rail.sync();
+        if (rail != null) rail.sync();
         boolean panel = panel();
-        modeButton.setMessage(text(panel ? "mode.wiring" : "mode.panel"));
+        modeButton.setMessage(text(menu.reactor() ? "reactor.back" : panel ? "mode.wiring" : "mode.panel"));
+        modeButton.active = !menu.reactor() || menu.getCarried().isEmpty();
         page = Math.clamp(page, 0, pages() - 1);
         pagePrev.visible = pageNext.visible = panel && pages() > 1;
         pagePrev.active = page > 0;
@@ -350,7 +355,7 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
     protected void renderBg(GuiGraphics g, float dt, int mx, int my) {
         sync();
         stationFrame(g, StationArt.PORTS);
-        rail.render(g, font);
+        if (rail != null) rail.render(g, font);
         StationUi.panel(g, leftPos + 5, topPos + 19, 226, 130);
         if (panel()) {
             renderPanelBg(g);
@@ -408,7 +413,7 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
 
     @Override
     protected void renderLabels(GuiGraphics g, int mx, int my) {
-        StationUi.line(g, font, text("heading"), 7, 6, 60, StationUi.INK);
+        StationUi.line(g, font, menu.reactor() ? text("reactor.heading") : text("heading"), 7, 6, 155, StationUi.INK);
         if (panel()) renderPanelLabels(g);
         else renderWiringLabels(g);
     }
@@ -499,8 +504,11 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         int tab = panel() ? -1 : tabAt(mx, my), cell = panel() ? -1 : cellAt(mx, my), row = panel() ? rowAt(mx, my) : -1;
         var hovered = row >= 0 ? panelControl(row) : null;
         if (modeButton.isMouseOver(mx, my)) {
-            lines.add(text(panel() ? "mode.wiring" : "mode.panel"));
-            lines.add(text(panel() ? "mode.wiring_tip" : "mode.panel_tip"));
+            if (menu.reactor()) lines.add(text("reactor.back_tip"));
+            else {
+                lines.add(text(panel() ? "mode.wiring" : "mode.panel"));
+                lines.add(text(panel() ? "mode.wiring_tip" : "mode.panel_tip"));
+            }
         } else if (hovered != null) {
             lines.add(panelName(hovered));
             if (!panelName(hovered).getString().equals(controlName(hovered).getString())) lines.add(controlName(hovered));
@@ -544,11 +552,12 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
             var control = menu.control(endpoint());
             var in = menu.input(endpoint());
             lines.add(signalName(endpoint()));
-            lines.add(signal != null ? text("role." + signal.key() + ".tip")
+            lines.add(signal != null ? text((menu.reactor() ? "reactor." : "role.") + signal.key() + ".tip")
                 : control != null ? text("control." + control.kind().key() + ".tip")
                 : in != null ? text(inputKey(in) + ".tip", in.control().number()) : text("signal_tip"));
             lines.add(text("signal_cycle"));
-            if (menu.controls().isEmpty()) lines.add(text("controls_hint"));
+            if (menu.reactor()) lines.add(text("reactor.block_stop"));
+            else if (menu.controls().isEmpty()) lines.add(text("controls_hint"));
         } else if (periodDown.visible && (periodDown.isMouseOver(mx, my) || periodUp.isMouseOver(mx, my))) {
             var t = timer();
             if (t != null && t.kind().circuit != null) {
