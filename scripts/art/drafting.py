@@ -7,6 +7,10 @@ from PIL import Image
 
 from .texture_sheets import digest, png
 
+# FTB merges theme files in resource-stack order. Only override the blue
+# task heading, which otherwise has poor contrast over the dark paper.
+QUEST_THEME = "assets/ftbquests/ftb_quests_theme.txt"
+TASK_LABEL = b"[*]\ntasks_text_color: #78CFFF\n"
 PAPER = "assets/ftblibrary/textures/gui/background_squares.png"
 # Source edge, visible blocks, locked source hash. The large model uses only UV 0..12.
 BOARDS = {

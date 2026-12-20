@@ -167,7 +167,8 @@ def layers(source, pack, targets, actual):
     if painted["sizes"].keys() != dedicated:
         raise ValueError("Painting tier and layer methods disagree")
 
-    from art import chart_materials, drafting
+    from art import chart_materials, drafting, sky_materials
+    sky_materials.verify(entries)
     chart_materials.verify(entries)
     drafting.verify(entries)
 
@@ -205,6 +206,10 @@ def layers(source, pack, targets, actual):
             result[key] = (method, size, "native", "", "")
             continue
         effective = painted["sizes"].get(name, min(size, 64))
+        if method == sky_materials.METHOD:
+            expected = tuple(n * effective // 16 for n in sky_materials.SOURCES[name][0])
+            if dimensions != expected:
+                raise ValueError(f"Changed sky dimensions: {name}")
         if method == chart_materials.METHOD:
             side = chart_materials.SOURCES[name][0] * effective // 16
             if dimensions != (side, side):

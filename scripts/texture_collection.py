@@ -11,9 +11,10 @@ from PIL import Image
 
 from art import (armor_materials, chart_materials, create_plates, create_surfaces, crew_materials, drafting,
                  dyed_materials, entity_materials, fish_materials, fluid_materials, furniture_materials,
-                 interface_materials, livestock_materials, map_markers, pack_finishes, pottery_materials,
-                 raider_materials, reading_materials, slot_materials, station_surfaces, status_materials,
-                 village_fixtures, wall_art, wheel_materials, wildlife_materials, wood_species)
+                 interface_materials, livestock_materials, map_markers, navigation_materials,
+                 nether_materials, pack_finishes, pottery_materials, raider_materials, reading_materials,
+                 sky_materials, slot_materials, station_surfaces, status_materials, village_fixtures,
+                 wall_art, wheel_materials, wildlife_materials, wood_species)
 from art.texture_sheets import digest, png
 from art.texture_sources import verified_sources
 from block_textures import encode, read, save_import
@@ -33,8 +34,9 @@ def material_routes(modules):
 
 ROUTES = material_routes((
     armor_materials, create_plates, create_surfaces, crew_materials, fish_materials,
-    furniture_materials, map_markers, pottery_materials, raider_materials, reading_materials,
-    slot_materials, station_surfaces, status_materials, village_fixtures, wildlife_materials,
+    furniture_materials, map_markers, navigation_materials, nether_materials, pottery_materials,
+    raider_materials, reading_materials, slot_materials, station_surfaces, status_materials,
+    village_fixtures, wildlife_materials,
 ))
 
 
@@ -133,7 +135,9 @@ def build(args):
     papers = drafting.load(getattr(args, "drafting", None))
     charts = chart_materials.load(getattr(args, "charts", None))
     pending = set(gallery) | set(painted["sources"]) | set(layers) | set(variants) | set(legacy) | set(papers)
+    sky = sky_materials.load(getattr(args, "sky", None))
     pending.update(charts)
+    pending.update(sky)
     entries = {}
     counts = Counter()
     for row, data, meta in verified_sources(args.inventory, args.minecraft_jar, args.mod_cache):
@@ -148,6 +152,11 @@ def build(args):
             for pack in packs.values():
                 if pack.get(entry + ".mcmeta") != meta:
                     raise ValueError(f"Painting metadata changed for {entry}")
+        elif entry in sky:
+            outputs, details = sky_materials.render(sky[entry], entry, row, data, meta)
+            merge_registered(packs, entry, outputs, meta)
+            record.update(details)
+            method = sky_materials.METHOD
         elif entry in charts:
             outputs, details = chart_materials.render(charts[entry], entry, row, data, meta)
             merge_registered(packs, entry, outputs, meta)
@@ -229,10 +238,14 @@ def build(args):
         record["method"] = method
         entries[entry] = record
         counts[method] += 1
+    if sky:
+        sky_materials.verify(entries)
     if charts:
         chart_materials.verify(entries)
     if papers:
         drafting.verify(entries)
+        for pack in packs.values():
+            pack[drafting.QUEST_THEME] = drafting.TASK_LABEL
     if liquids:
         raise ValueError(f"Unmatched fluid surfaces: {sorted(liquids)}")
     if pending:
@@ -281,6 +294,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ("inventory", "minecraft-jar", "mod-cache", "workshop-sources", "uv-csv", "original", "painted", "out"):
         parser.add_argument("--" + flag, required=True, type=Path)
+    parser.add_argument("--sky", type=Path, help="Solar and lunar face sheet with two measured selections")
     parser.add_argument("--charts", type=Path, help="Original survey paper and selection for both map states")
     parser.add_argument("--drafting", type=Path, help="Original Create blueprint and tiled quest paper masters")
     parser.add_argument("--liquids", type=Path, help="Measured ripple sheet with source and playback hashes")
