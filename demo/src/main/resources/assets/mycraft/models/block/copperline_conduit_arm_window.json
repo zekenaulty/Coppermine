@@ -1,145 +1,191 @@
 {
   "parent": "minecraft:block/block",
-  "render_type": "minecraft:cutout",
   "textures": {
     "particle": "mycraft:block/project_table_copper",
-    "surface": "mycraft:block/conduit_window_span",
-    "inner": "mycraft:block/conduit_inner_span"
+    "edge": "mycraft:block/conduit_forged"
   },
   "elements": [
     {
       "from": [
-        5.6,
-        10.4,
+        6.625,
+        11.125,
         0
       ],
       "to": [
-        10.4,
-        10.4,
+        6.875,
+        11.125,
         5.6
       ],
       "faces": {
         "up": {
-          "texture": "#surface",
+          "texture": "#edge",
           "uv": [
             0,
             0,
-            16,
+            2,
             16
-          ],
-          "rotation": 0
-        },
-        "down": {
-          "texture": "#inner",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "rotation": 0
+          ]
         }
       }
     },
     {
       "from": [
-        5.6,
-        5.6,
+        9.125,
+        11.125,
         0
       ],
       "to": [
-        10.4,
-        5.6,
+        9.375,
+        11.125,
         5.6
       ],
       "faces": {
-        "down": {
-          "texture": "#surface",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "rotation": 0
-        },
         "up": {
-          "texture": "#inner",
+          "texture": "#edge",
           "uv": [
             0,
             0,
-            16,
+            2,
             16
-          ],
-          "rotation": 0
+          ]
         }
       }
     },
     {
       "from": [
-        10.4,
-        5.6,
+        6.625,
+        4.875,
         0
       ],
       "to": [
-        10.4,
-        10.4,
+        6.875,
+        4.875,
         5.6
       ],
       "faces": {
-        "east": {
-          "texture": "#surface",
+        "down": {
+          "texture": "#edge",
           "uv": [
             0,
             0,
-            16,
+            2,
             16
-          ],
-          "rotation": 90
-        },
-        "west": {
-          "texture": "#inner",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "rotation": 90
+          ]
         }
       }
     },
     {
       "from": [
-        5.6,
-        5.6,
+        9.125,
+        4.875,
         0
       ],
       "to": [
-        5.6,
-        10.4,
+        9.375,
+        4.875,
+        5.6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#edge",
+          "uv": [
+            0,
+            0,
+            2,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.125,
+        6.625,
+        0
+      ],
+      "to": [
+        11.125,
+        6.875,
+        5.6
+      ],
+      "faces": {
+        "east": {
+          "texture": "#edge",
+          "uv": [
+            0,
+            0,
+            2,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.125,
+        9.125,
+        0
+      ],
+      "to": [
+        11.125,
+        9.375,
+        5.6
+      ],
+      "faces": {
+        "east": {
+          "texture": "#edge",
+          "uv": [
+            0,
+            0,
+            2,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.875,
+        6.625,
+        0
+      ],
+      "to": [
+        4.875,
+        6.875,
         5.6
       ],
       "faces": {
         "west": {
-          "texture": "#surface",
+          "texture": "#edge",
           "uv": [
             0,
             0,
-            16,
+            2,
             16
-          ],
-          "rotation": 90
-        },
-        "east": {
-          "texture": "#inner",
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4.875,
+        9.125,
+        0
+      ],
+      "to": [
+        4.875,
+        9.375,
+        5.6
+      ],
+      "faces": {
+        "west": {
+          "texture": "#edge",
           "uv": [
             0,
             0,
-            16,
+            2,
             16
-          ],
-          "rotation": 90
+          ]
         }
       }
     }

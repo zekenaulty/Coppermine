@@ -31,9 +31,9 @@ for (const [name, profile] of Object.entries(profiles)) {
         'PNG32:'+root+'/textures/block/conduit_'+name+'.png'],{input:raster});
 }
 
-// Same octagonal section as ConduitRails. Four copper walls enclose a 4.8 px item bore.
-// The four diagonal walls share their outside edges with the copper walls.
-const radius = 3.68, shoulder = 2.04, bore = 2.4;
+// The in-world rotor is a square. In the icon, view its four faces
+// through the four stationary windows and keep both sockets open.
+const radius = 3.125, shoulder = 1.375, bore = 1.875, shaft = 2;
 const rounded = value => +value.toFixed(5);
 const axes = [['west','east'],['down','up'],['north','south']];
 const elements = [];
@@ -41,8 +41,9 @@ function facet(axis, sign, name, outer, width, angle=0) {
     // Stagger overlapping end grains to keep the rim free of coplanar faces.
     const lip = angle ? .02 : 0;
     const from = [lip, 8-width, 8-width], to = [16-lip, 8+width, 8+width];
-    from[axis] = sign ? 8+bore : 8-outer;
-    to[axis] = sign ? 8+outer : 8-bore;
+    const insideR = angle ? outer-.18 : bore;
+    from[axis] = sign ? 8+insideR : 8-outer;
+    to[axis] = sign ? 8+outer : 8-insideR;
     const outside = axes[axis][sign], inside = axes[axis][1-sign];
     const faces = {
         [outside]: {texture:'#'+name, uv:[0,0,16,16], rotation:90},
@@ -56,14 +57,15 @@ function facet(axis, sign, name, outer, width, angle=0) {
 const diagonal = (radius+shoulder)/Math.SQRT2;
 const halfWidth = (radius-shoulder)/Math.SQRT2;
 for (const axis of [1,2]) for (const sign of [0,1]) {
-    facet(axis, sign, 'copper', radius, shoulder);
+    facet(axis, sign, 'copper', shaft, shaft);
     const channel = axis===1 ? (sign ? 'signal':'fluid') : (sign ? 'heat':'energy');
     facet(axis, sign, channel, diagonal, halfWidth, 45);
 }
 // Inventory icons carry the full maker's mark in place of the rotating gear pairs.
 Object.assign(textures, {mark:'mycraft:block/conduit_hallmark',edge:'mycraft:block/conduit_forged'});
 for (const axis of [1,2]) for (const sign of [0,1]) {
-    const from = Array(3).fill(6.1), to = Array(3).fill(9.9);
+    if (axis !== 2) continue;
+    const from = Array(3).fill(6.45), to = Array(3).fill(9.55);
     from[axis] = rounded(sign ? 8+radius : 8-radius-.28);
     to[axis] = rounded(sign ? 8+radius+.28 : 8-radius);
     const side = axes[axis][sign];
@@ -71,24 +73,19 @@ for (const axis of [1,2]) for (const sign of [0,1]) {
     for (const edge of axes.flat()) if (!axes[axis].includes(edge)) faces[edge]={texture:'#edge',uv:[0,0,16,2]};
     elements.push({from,to,faces});
 }
-// Validate the generated section independently of Minecraft. Each full-length edge must
-// join exactly two outside faces. All corners stay inside the 4.25-pixel swept radius.
-const corners = new Map();
-for (const part of elements.slice(0,8)) {
-    const angle = (part.rotation?.angle ?? 0) * Math.PI / 180;
-    const side = Object.keys(part.faces)[0];
-    const vertical = axes[1].includes(side);
-    const plane = (['up','south'].includes(side) ? part.to : part.from)[vertical ? 1 : 2] - 8;
-    for (const end of [part.from, part.to]) {
-        const u = vertical ? plane : end[1]-8, v = vertical ? end[2]-8 : plane;
-        assert(Math.hypot(u, v) <= 4.25 && Math.abs(plane) > bore);
-        const corner = [u*Math.cos(angle)-v*Math.sin(angle),v*Math.cos(angle)+u*Math.sin(angle)]
-            .map(n=>n.toFixed(3)).join(',');
-        corners.set(corner, (corners.get(corner)??0)+1);
-    }
+// Brass bands tie the corners together without plugging either socket.
+for (const x of [0,15.5]) for (const axis of [1,2]) for (const sign of [0,1]) {
+    const from=[x,8-radius,8-radius], to=[x+.5,8+radius,8+radius];
+    from[axis]=sign ? 8+radius-.2 : 8-radius;
+    to[axis]=sign ? 8+radius : 8-radius+.2;
+    if (axis===2) {from[1]+=.2;to[1]-=.2;}
+    const faces=Object.fromEntries(axes.flat().map(side=>[side,{texture:'#edge',uv:[0,0,16,4]}]));
+    elements.push({from,to,faces});
 }
-assert.equal(corners.size,8);
-for (const count of corners.values()) assert.equal(count,2);
+assert.equal(shaft*2,4);
+assert.equal(shaft-bore,.125);
+assert(shaft*Math.SQRT2 < Math.min(diagonal-.18,radius-.2));
+assert.equal(elements.filter(p=>p.rotation).length,4);
 function publish(file, body) {
     if (check) assert.equal(readFileSync(file,'utf8'), body, 'Stale conduit icon: '+file);
     else writeFileSync(file,body);

@@ -2,7 +2,9 @@
 
 Use an Omni Tool to open the port map. Pick the physical arm on the conduit and click **Shaft** to engage just that end. Shift-click **Shaft** to engage both ends of that axis together, or disengage both if already paired. The gold line on a face button marks an engaged end. Hover **Shaft** for signed RPM or an overload warning. Close the entire arm to pause all its domains and reopen it to restore the configured shaft end. Clear both shaft ends before choosing another axis.
 
-Each segment starts disengaged, including segments in old saves. Use an external gearbox to turn a corner, a gearshift to reverse, cogs for ratios and a clutch to disconnect under redstone control. Ordinary T junctions, crosses and loops still distribute the other resources. They carry torque only along the selected straight path. A device must present a real Create shaft at the point of contact. Neither remote face controls nor the clipboard can create a shaft on a hidden face. Ender Conduits have local shafts only. For a powered wireless jump use the existing Ender Cog and Ender Drive.
+New player-placed conduits wait for a real shaft connection. A facing Create shaft or a fitted conduit extends the same axis along a loaded run, one block per tick. A drive is still required for motion. Multiple candidate axes leave the choice to you. Setting either end manually ends automatic fitting for that block, including when you switch both ends off. Previously saved shafts keep their settings.
+
+Use an external gearbox to turn a corner, a gearshift to reverse, cogs for ratios and a clutch to disconnect under redstone control. Ordinary T junctions, crosses and loops still distribute the other resources. They carry torque only along the selected straight path. A device must present a real Create shaft at the point of contact. Neither remote face controls nor the clipboard can create a shaft on a hidden face. Ender Conduits have local shafts only. For a powered wireless jump use the existing Ender Cog and Ender Drive.
 
 ## One mill and two crushers
 

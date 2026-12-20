@@ -6,7 +6,7 @@ Create boilers accept water and heat and drive steam engines. This pack has no r
 
 ## Reading the four corners
 
-Two miniature Create cogwheels sit on each exposed center face. They turn in opposite directions as items pass and stop between deliveries. A narrow brass and teal plate connects the two axles on both casings. Clear casing shows items behind the gears. The full-size center tube carries items. Four colored channels form the beveled faces of one copper or glass shaft. Idle channels stay dim. The glow is part of the model and does not light nearby blocks.
+Two miniature Create cogwheels on the side of a straight conduit show item movement. The gears turn in opposite directions and stop between deliveries. A slim brass and teal mount stays fixed in both casing modes. The end socket stays open. Four colored channels run along fixed corners around a hollow, square 4 × 4 shaft. Clear mode keeps a ⅛-pixel copper edge on each corner of the moving glass. Idle channels stay dim. The glow is part of the model and does not light nearby blocks.
 
 | Corner color | Reading |
 | --- | --- |
@@ -15,7 +15,7 @@ Two miniature Create cogwheels sit on each exposed center face. They turn in opp
 | Blue | The fluid texture scrolls toward the receiving tank. A bright glint leads a smaller bubble |
 | Red | Five steady windows show the strongest of the 16 redstone channels. Each window holds three signal levels |
 
-Gold bands mark engaged shaft ends. On a straight run the sleeve, all four channels and the gear mounts turn together at the local Create shaft speed. The casing stops when the drive stops or overloads. The gears still show item traffic. At bends and junctions a stationary housing separates the rotating sleeves from side branches. The port map always uses world directions.
+Gold bands mark engaged shaft ends. Only the inner tube rotates at the local Create shaft speed. It stops when the drive stops or overloads. The gears still show item traffic. At bends and junctions a stationary housing separates the rotating sleeves from side branches. The port map always uses world directions.
 
 FE and fluid brightness scale with the size of a recent delivery. At a fork the current shows the latest accepted route. A wireless hop has no visible stream between its endpoints. FE and heat describe the connected network. Use the port controls for precise channel settings and rates.
 

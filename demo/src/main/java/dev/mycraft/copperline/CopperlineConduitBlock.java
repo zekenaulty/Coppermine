@@ -247,9 +247,18 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
     }
 
     @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, net.minecraft.world.entity.LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (placer instanceof Player && !level.isClientSide && level.getBlockEntity(pos) instanceof CopperlineConduitEntity conduit)
+            conduit.awaitShaft();
+    }
+
+    @Override
     protected BlockState updateShape(BlockState state, Direction dir, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (!level.isClientSide() && level instanceof Level realLevel) {
             SolarThermalNetwork.markDirty(realLevel, pos);
+            if (realLevel.getBlockEntity(pos) instanceof CopperlineConduitEntity conduit && conduit.awaitingShaft())
+                realLevel.scheduleTick(pos, this, 1);
         }
         return computeArms(level, pos, state);
     }
@@ -267,6 +276,9 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (level.getBlockEntity(pos) instanceof CopperlineConduitEntity conduit) conduit.fitAdjacentShaft(level);
+        state = level.getBlockState(pos);
+        if (!state.is(this)) return;
         BlockState updated = computeArms(level, pos, state);
         if (updated != state) {
             level.setBlock(pos, updated, Block.UPDATE_ALL);

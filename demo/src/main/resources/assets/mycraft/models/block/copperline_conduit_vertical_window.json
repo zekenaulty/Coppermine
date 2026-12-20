@@ -1,43 +1,53 @@
 {
   "parent": "minecraft:block/block",
-  "render_type": "minecraft:cutout",
   "textures": {
     "particle": "mycraft:block/project_table_copper",
-    "surface": "mycraft:block/conduit_window_span",
-    "inner": "mycraft:block/conduit_inner_span"
+    "edge": "mycraft:block/conduit_forged"
   },
   "elements": [
     {
       "from": [
+        6.625,
         5.6,
-        5.6,
-        5.6
+        4.875
       ],
       "to": [
+        6.875,
         10.4,
-        10.4,
-        5.6
+        4.875
       ],
       "faces": {
         "north": {
-          "texture": "#surface",
+          "texture": "#edge",
           "uv": [
             0,
             0,
-            16,
+            2,
             16
-          ],
-          "rotation": 0
-        },
-        "south": {
-          "texture": "#inner",
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9.125,
+        5.6,
+        4.875
+      ],
+      "to": [
+        9.375,
+        10.4,
+        4.875
+      ],
+      "faces": {
+        "north": {
+          "texture": "#edge",
           "uv": [
             0,
             0,
-            16,
+            2,
             16
-          ],
-          "rotation": 0
+          ]
         }
       }
     }

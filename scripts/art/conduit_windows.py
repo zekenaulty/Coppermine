@@ -110,83 +110,47 @@ def axle_plate():
 
 def conduit_models():
     axle_plate()
-    # All six directions rotate the same north-facing pieces. Each exposed center face
-    # uses one full texture, so its rails meet the spans without a second coplanar layer.
-    for clear in (False, True):
-        suffix = "_window" if clear else ""
-        material = "window" if clear else "copper"
-        base = {"parent": "minecraft:block/block"}
-        if clear:
-            base["render_type"] = "minecraft:cutout"
+    # Bake just the stationary longitudinal edges. An opaque or glass box here
+    # would cut through the rotating square, especially at 45 degrees.
+    for suffix in ("", "_window"):
+        def piece(name, sides):
+            elements = []
+            for side, normal, lateral, sign in sides:
+                for low, high in ((6.625, 6.875), (9.125, 9.375)):
+                    start, end = [5.6]*3, [10.4]*3
+                    if name == "arm":
+                        start[2], end[2] = 0, 5.6
+                    start[normal] = end[normal] = 8 + sign * 3.125
+                    start[lateral], end[lateral] = low, high
+                    elements.append({"from": start, "to": end, "faces": {
+                        side: {"texture": "#edge", "uv": [0, 0, 2, 16]}}})
+            json_file(f"models/block/copperline_conduit_{name}{suffix}.json", {
+                "parent": "minecraft:block/block",
+                "textures": {"particle": "mycraft:block/project_table_copper",
+                             "edge": "mycraft:block/conduit_forged"},
+                "elements": elements})
 
-        def piece(name, texture, rotations):
-            textures = {"particle": "mycraft:block/project_table_copper",
-                        "surface": f"mycraft:block/conduit_{material}{texture}"}
-            start, end = [5.6]*3, [10.4]*3
-            if name == "arm":
-                start[2], end[2] = 0, 5.6
-            faces = {side: {"texture": "#surface", "uv": [0, 0, 16, 16], "rotation": angle}
-                     for side, angle in rotations.items()}
-            elements = [{"from": start, "to": end, "faces": faces}]
-            if clear:
-                # Opposite windings on a plane are visible from opposite sides. Do not
-                # close the bore at a connection or draw another outward-facing layer.
-                textures["inner"] = f"mycraft:block/conduit_inner{texture}"
-                elements = []
-                for side, face in faces.items():
-                    low, high = start.copy(), end.copy()
-                    axis, opposite = {"west": (0, "east"), "east": (0, "west"), "up": (1, "down"),
-                                      "down": (1, "up"), "north": (2, "south")}[side]
-                    if side in ("west", "down", "north"):
-                        high[axis] = low[axis]
-                    else:
-                        low[axis] = high[axis]
-                    elements.append({"from": low, "to": high,
-                                     "faces": {side: face, opposite: {**face, "texture": "#inner"}}})
-            json_file(f"models/block/copperline_conduit_{name}{suffix}.json",
-                      {**base, "textures": textures, "elements": elements})
+        # The renderer supplies the exposed end bearing and junction faces.
+        piece("core", [])
+        piece("vertical", [("north", 2, 0, -1)])
+        piece("horizontal", [("north", 2, 1, -1)])
+        piece("arm", [("up", 1, 0, 1), ("down", 1, 0, -1),
+                      ("east", 0, 1, 1), ("west", 0, 1, -1)])
 
-        piece("core", "", {"north": 0})
-        piece("vertical", "_span", {"north": 0})
-        piece("horizontal", "_span", {"north": 90})
-        piece("arm", "_span", {"up": 0, "down": 0, "east": 90, "west": 90})
-
-    # Coupling node shown ONLY where a conduit meets a heat, energy, wire or precision endpoint.
+    # Four narrow stationary pieces leave a real opening around an attached shaft.
+    collar = []
+    for axis in (0, 1):
+        for low, high in ((4.75, 5.0625), (10.9375, 11.25)):
+            start, end = [4.75, 4.75, 0], [11.25, 11.25, .5]
+            if axis:
+                start[0], end[0] = 5.0625, 10.9375
+            start[axis], end[axis] = low, high
+            collar.append({"from": start, "to": end, "faces": {
+                face: {"texture": "#edge"} for face, _ in SIDES}})
     json_file("models/block/copperline_conduit_endpoint_port.json", {
         "parent": "minecraft:block/block",
-        "textures": {
-            "particle": "mycraft:block/conduit_forged",
-            "shell": "mycraft:block/quarry_band",
-            "copper": "mycraft:block/conduit_forged",
-        },
-        "elements": [
-            {
-                "name": "endpoint coupling collar",
-                "from": [4.6, 4.6, 0.0],
-                "to": [11.4, 11.4, 1.2],
-                "faces": {
-                    "north": {"texture": "#copper"},
-                    "south": {"texture": "#shell"},
-                    "east": {"texture": "#shell"},
-                    "west": {"texture": "#shell"},
-                    "up": {"texture": "#shell"},
-                    "down": {"texture": "#shell"},
-                },
-            },
-            {
-                "name": "endpoint copper neck",
-                "from": [5.1, 5.1, 1.2],
-                "to": [10.9, 10.9, 2.0],
-                "faces": {
-                    "south": {"texture": "#copper"},
-                    "east": {"texture": "#copper"},
-                    "west": {"texture": "#copper"},
-                    "up": {"texture": "#copper"},
-                    "down": {"texture": "#copper"},
-                },
-            },
-        ],
-    })
+        "textures": {"particle": "mycraft:block/conduit_forged", "edge": "mycraft:block/conduit_forged"},
+        "elements": collar})
     # The bundled inventory model and corner profiles are built together by conduit_rails.mjs.
 
 
