@@ -505,15 +505,7 @@ public final class MonsterArenaProtectionGameTests {
                 var chunk = new net.minecraft.world.level.ChunkPos(at);
                 if (forced.add(chunk)) TestChunkHolds.hold(arena, chunk.x, chunk.z);
             }
-            // ChunkMap.prepareEntityTickingChunk needs the full radius-two square at FULL.
-            // In an uncapped GameTestServer 160 ticks can elapse while worldgen workers still
-            // prepare the outer ring. Finish only those terrain dependencies during setup.
-            // Neighbours get no additional forced flags. Entity IO still runs on normal ticks.
-            var terrain = new HashSet<net.minecraft.world.level.ChunkPos>();
-            for (var chunk : forced) {
-                net.minecraft.world.level.ChunkPos.rangeClosed(chunk, 2).forEach(terrain::add);
-            }
-            for (var chunk : terrain) arena.getChunk(chunk.x, chunk.z);
+            TestChunkHolds.prepareEntityTerrain(arena, forced);
             h.startSequence().thenWaitUntil(() -> {
                 var feet = player.blockPosition();
                 TestChunkHolds.assertEntitiesReady(h, arena, new net.minecraft.world.level.ChunkPos(feet));

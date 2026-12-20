@@ -13,8 +13,11 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("mycraft")
 @PrefixGameTestTemplate(false)
 public final class DungeonPeacefulArenaGameTests {
+    private static final int SETUP_TICKS = 600;
+    private static final int WITNESS_WAIT = 110;
+
     // The difficulty is server-wide. This batch must run apart from the hostile trials.
-    @GameTest(template="test_room",batch="peaceful_arena",timeoutTicks=600)
+    @GameTest(template="test_room",batch="peaceful_arena",timeoutTicks=SETUP_TICKS + WITNESS_WAIT)
     public static void silentContestRequiresLeverAndWitnessBeforeItPaysTheCrew(GameTestHelper h) {
         var server = h.getLevel().getServer();
         var before = h.getLevel().getDifficulty();
@@ -28,6 +31,7 @@ public final class DungeonPeacefulArenaGameTests {
         var scope = new SurveyTrialGameTests.Scope(h, 589824);
         var room = new SurveyTrialGameTests.Room(scope, "cinder_exchange", scope.origin, Rotation.NONE);
         room.cover();
+        TestChunkHolds.prepareEntityTerrain(scope.level, scope.covered);
         var caller = scope.actor("SilentCaller", true);
         var second = scope.actor("SilentSecond", true);
         var hostId = DungeonArena.hostId(scope.level, room.seal);
@@ -56,7 +60,9 @@ public final class DungeonPeacefulArenaGameTests {
               h.assertTrue(!room.flag("Won"), "compass bypassed the lever");
               room.useInput(caller, "call");
           }).thenWaitUntil(() -> h.assertTrue(room.flag("Solved"), "silent lever failed to latch"))
-          .thenIdle(110).thenExecute(() -> {
+          .thenExecute(() -> h.assertTrue(h.getTick() <= SETUP_TICKS,
+              "silent lever latched too late for the full witness wait at tick " + h.getTick()))
+          .thenIdle(WITNESS_WAIT).thenExecute(() -> {
               h.assertTrue(room.record().issued == 0 && !room.flag("Won"), "silent ring fought or paid before the witness");
               for (int i=0; i<room.definition().guards(); i++) h.assertTrue(room.guard(i) == null, "Peaceful issued a guard");
               var host = (Villager)scope.level.getEntity(hostId);
