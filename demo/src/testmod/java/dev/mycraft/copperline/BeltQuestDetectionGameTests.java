@@ -62,7 +62,8 @@ public final class BeltQuestDetectionGameTests {
         var tasks=ServerQuestFile.INSTANCE.collect(ItemTask.class);
         // Six optional flintlock/Marksmanship ownership cards extend the nineteen existing item tasks,
         // and the Clockwork Shotgun and its Double Barrel add two more.
-        h.assertTrue(tasks.size()==27&&tasks.stream().noneMatch(t->t.consumesResources()||t.isOnlyFromCrafting()||t.isTaskScreenOnly()),
+        // The opening Fiber Mesh and Work Belt acquisition cards add two ownership tasks.
+        h.assertTrue(tasks.size()==29&&tasks.stream().noneMatch(t->t.consumesResources()||t.isOnlyFromCrafting()||t.isTaskScreenOnly()),
                 "authored item-task ownership defaults changed; review belt detection scope (count="+tasks.size()+")");
         var gravel=(ItemTask)quest("homestead.hammer").getTasks().iterator().next();
         var wheat=(ItemTask)quest("homestead.wheat").getTasks().iterator().next();

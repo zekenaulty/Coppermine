@@ -1,0 +1,126 @@
+{
+  "status": "research prototype, not compiler input as a whole",
+  "baseline": "7720c02608b16797528ef460521b6bada1fc9a3e",
+  "notes": [
+    "Coordinates for toolmaking provisional; check collisions before promotion.",
+    "No hard prerequisite on first_hand_sift: existing players and higher meshes remain valid.",
+    "Checkmark is self-report only; replace with observed advancement if available.",
+    "No rewards or unlocks added; no generated files modified.",
+    "Main has 11 commits not on branch; reconcile before promotion."
+  ],
+  "drafts": [
+    {
+      "status": "draft",
+      "author": "Lumina",
+      "chapter": "quarryworks",
+      "quest": {
+        "id": "fiber_mesh",
+        "title": "Weave your first mesh",
+        "text": [
+          "Use four sticks and four wheat or string to craft a Fiber Mesh. Keep seeds for replanting.",
+          "Next, collect four cobblestone and find flowing water."
+        ],
+        "icon": "mycraft:fiber_mesh",
+        "x": -10,
+        "y": 0,
+        "optional": true,
+        "tasks": [
+          {
+            "type": "item",
+            "value": "mycraft:fiber_mesh"
+          }
+        ]
+      }
+    },
+    {
+      "status": "draft",
+      "author": "Lumina",
+      "chapter": "toolmaking",
+      "quest": {
+        "id": "work_belt",
+        "title": "Carry your workshop",
+        "text": [
+          "Craft a Work Belt from two leather, three copper ingots and string. Flax provides renewable string and leather; dried kelp and a furnace complete the leather route.",
+          "Fit a Barrel Drawer before relying on the belt for collection."
+        ],
+        "icon": "mycraft:work_belt",
+        "x": -7,
+        "y": 5,
+        "optional": true,
+        "tasks": [
+          {
+            "type": "item",
+            "value": "mycraft:work_belt"
+          }
+        ]
+      }
+    },
+    {
+      "status": "draft",
+      "author": "Lumina",
+      "chapter": "toolmaking",
+      "quest": {
+        "id": "belt_drawer",
+        "title": "Make room for the haul",
+        "text": [
+          "Craft a Barrel Drawer from a barrel, one copper ingot and two iron nuggets.",
+          "Hold the Work Belt in your offhand and the Barrel Drawer in your main hand. Sneak-right-click an accessible placed Project Table to install the drawer. Equip the belt, mine with your Omni-Tool, then inspect the belt for collected resources.",
+          "This is a manual practice check: confirm that resources actually entered the belt before marking it complete. Ground-item pickup requires a separate magnet fitting."
+        ],
+        "icon": "mycraft:barrel_drawer",
+        "x": -5,
+        "y": 5,
+        "optional": true,
+        "requires": [
+          "toolmaking.work_belt"
+        ],
+        "tasks": [
+          {
+            "type": "checkmark",
+            "title": "I fitted storage and checked collected resources"
+          }
+        ]
+      }
+    }
+  ],
+  "existing_card_proposals": [
+    {
+      "id": "quarryworks.first_hand_sift",
+      "preserve": [
+        "id",
+        "tasks",
+        "facts",
+        "journal",
+        "optional",
+        "rewards"
+      ],
+      "text": [
+        "Hold a mesh in your main hand and four cobblestone in your offhand. Aim at flowing water and use the mesh.",
+        "A Fiber Mesh returns andesite and iron nuggets. Mining practice can yield additional minerals. Repeat as needed; keep spare stone for building.",
+        "Later meshes and sand or gravel offer different materials. An equipped Work Belt can supply feed."
+      ]
+    },
+    {
+      "id": "toolmaking.omni_tool",
+      "preserve": [
+        "id",
+        "tasks",
+        "facts",
+        "journal",
+        "rewards"
+      ],
+      "note": "Lead with supplied tool where available; retain crafting alternative and move advanced controls into reference card."
+    },
+    {
+      "id": "fieldwork.project_table",
+      "preserve": [
+        "id",
+        "tasks",
+        "facts",
+        "journal",
+        "rewards"
+      ],
+      "note": "Lead with existing table or craft one; preserve pinned recipe demonstration."
+    }
+  ]
+}

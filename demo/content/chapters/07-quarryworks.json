@@ -10,8 +10,8 @@
       "title": "A bucket before bedrock",
       "subtitle": "Start with two sticks and cold stone",
       "icon": "minecraft:lava_bucket",
-      "x": -4,
-      "y": -3,
+      "x": -6,
+      "y": 4,
       "optional": true,
       "tasks": [
         {
@@ -34,8 +34,8 @@
       "title": "A spring in a stone pot",
       "subtitle": "Seal the trench, the drill and the barrel into one crucible",
       "icon": "mycraft:cobble_crucible",
-      "x": -1,
-      "y": -3,
+      "x": -4,
+      "y": 4,
       "optional": true,
       "tasks": [
         {
@@ -61,8 +61,8 @@
       "title": "Stone from the under-line",
       "subtitle": "Refit a Cobble Crucible for deepslate, netherrack or obsidian",
       "icon": "mycraft:nether_crucible_core",
-      "x": -1,
-      "y": -5,
+      "x": -4,
+      "y": 6,
       "optional": true,
       "tasks": [
         {
@@ -73,12 +73,12 @@
       "facts": [
         "mycraft:quarry/fitted_crucible_core"
       ],
-      "journal": "A fresh bed core turned the cobble crucible red with netherrack. Now the mill has its own cinder flour, quartz chips and soul sand without ever leaving the platform.",
+      "journal": "I have a new bed core for the Cobble Crucible. Ada’s drawing shows how to change the stone under the drill.",
       "text": [
         "Ada turned over the crucible drawing and penciled three bed plates into the trough. “Once you can press one sample of deep rock in a basin, let the drill cut the rest.”",
         "Make your first Netherrack in a Create Basin under a Mechanical Press—either 4 Cobblestone, 1 Redstone Grit (or Redstone) and 250 mB Lava unheated, or 2 Cobblestone, 1 Redstone Grit and 1 Coal Dust over Kindled heat. Make Obsidian either by pressing 1,000 mB Lava and 1,000 mB Water together in an unheated Basin, or with zero lava spent by pressing 4 Cobblestone and 1 Coal Dust (or Cinder Flour) over Kindled heat into a Magma Block and fan-washing it into Obsidian.",
         "Milling Netherrack yields Cinder Flour alongside Quartz Chips and Gold Fines; crushing Netherrack in Crushing Wheels or a Paired Roll Crusher doubles Quartz Chips and adds whole Nether Quartz and Luminous Grit. Over a Kindled Basin, mixing Sand, Cinder Flour and Coal Dust makes Soul Sand (enough for a Soul Campfire and Create Bulk Haunting), while Cinder Flour also brews into Blaze Powder, Blaze Rods and Nether Wart.",
-        "Craft a Deepslate, Nether or Obsidian Crucible Core and right-click any Cobble Crucible to swap its stone bed (see JEI Crucible Drilling for rates). Crouch-use the front door with empty hands to pull the core back out."
+        "Craft or fit any Deepslate, Nether or Obsidian Crucible Core to earn the core receipt and open Obsidian on the Supply Shelf. Use a core on a Cobble Crucible to change its stone bed. Crouch-use the front door with empty hands to pull the core back out. JEI lists the drilling rates."
       ],
       "requires": [
         "quarryworks.made_cobble_crucible"
@@ -87,10 +87,10 @@
     {
       "id": "solar_foundry",
       "title": "Skyfire in the basin",
-      "subtitle": "Focus nine mirrors into a brass-hot receiver",
+      "subtitle": "Bring a Solar Heat Receiver to Kindled heat",
       "icon": "mycraft:solar_heat_receiver",
-      "x": 2,
-      "y": -3,
+      "x": -4,
+      "y": -6,
       "optional": true,
       "tasks": [
         {
@@ -101,11 +101,13 @@
       "facts": [
         "mycraft:quarry/solar_kindled"
       ],
-      "journal": "Nine silvered troughs on the roof brought the receiver to brass heat without a blaze in sight. One copper conduit carried the whole array down to the basin.",
+      "journal": "The receiver reached brass heat. Ada has opened the drawings for the next set of solar upgrades.",
       "text": [
         "Ada circled the empty burner stand in chalk. “No fortress on this route, and brass melts at nine hundred degrees. Bring the sun indoors through one insulated pipe.”",
-        "All parts craft before brass: three Glass over two Copper Sheets and a Zinc Ingot over two Andesite Alloy and an Iron Ingot make three Solar Thermal Panels. Four Andesite Alloy and four Copper Sheets around a Copper Ingot make eight Copperline Conduits. Wrap a Stone Crucible or Furnace in Copper Sheets, Iron Ingots, Glass and Smooth Stone or Bricks for a Solar Heat Receiver.",
-        "Lay touching Solar Thermal Panels in a flat open-sky array. Touching panels pool their heat laterally—attach a Copperline Conduit to any single edge or underside of the array and route it to your Solar Heat Receiver with no bottleneck. Under clear midday sun, 3+ panels reach Smouldering, 9+ panels (a 3×3 array) reach Kindled heat for Create Brass mixing, Diamond pressing, Steam Boilers and Integrated Kilns, and 24+ panels reach Seething superheat. Empty your hands and right-click any panel or receiver, open a conduit with an Omni Tool, or wear Engineer’s Goggles to read the live wattage."
+        "For three Solar Thermal Panels, lay three Glass across the top, a Zinc Ingot between two Copper Sheets in the middle and an Iron Ingot between two Andesite Alloy below. For a Solar Heat Receiver, wrap a Stone Crucible or Furnace in Copper Sheets, Iron Ingots, Glass and Smooth Stone or Bricks.",
+        "For eight Copperline Conduits, put an Andesite Alloy between two Copper Sheets in both the top and bottom rows. Across the middle, place Redstone Dust, a Shaft and a Fluid Pipe in that order. Use mined dust, or crush Cobbled Deepslate and craft four Redstone Grit into one dust. Leave Shaft off for a heat line.",
+        "Lay touching Solar Thermal Panels in a flat open-sky array. Touching panels pool their heat laterally—attach a Copperline Conduit to any single edge or underside of the array and route it to your Solar Heat Receiver with no bottleneck. Under clear midday sun, 3+ panels reach Smouldering, 9+ panels (a 3×3 array) reach Kindled heat for Create Brass mixing, Diamond pressing, Steam Boilers and Integrated Kilns, and 24+ panels reach Seething superheat. Empty your hands and right-click any panel or receiver, open a conduit with an Omni Tool, or wear Engineer’s Goggles to read the live wattage.",
+        "Stand near a receiver delivering Kindled heat to learn the solar drawings. Its owner also learns them while online. You can check the heat by using a connected panel with both hands empty. These plans upgrade generators and batteries in The Power Line. The base electrical equipment works without this trial."
       ]
     },
     {
@@ -113,8 +115,8 @@
       "title": "Heat after sundown",
       "subtitle": "Bank surplus daylight in an Insulated Thermal Cell",
       "icon": "mycraft:insulated_thermal_cell",
-      "x": 5,
-      "y": -3,
+      "x": -2,
+      "y": -4,
       "optional": true,
       "tasks": [
         {
@@ -139,7 +141,7 @@
       "title": "The gravel measure",
       "subtitle": "File a sample from a working Millstone",
       "icon": "minecraft:gravel",
-      "x": -4,
+      "x": -6,
       "y": 0,
       "optional": true,
       "tasks": [
@@ -167,8 +169,8 @@
       "title": "Leave the gravel whole",
       "subtitle": "Send the right grade down the chute",
       "icon": "mycraft:milling_column",
-      "x": -1,
-      "y": 0,
+      "x": -4,
+      "y": -2,
       "optional": true,
       "tasks": [
         {
@@ -194,7 +196,7 @@
       "title": "The copper streak",
       "subtitle": "Read the axle after a mixed ore batch",
       "icon": "create:crushing_wheel",
-      "x": -4,
+      "x": -6,
       "y": 2,
       "optional": true,
       "tasks": [
@@ -221,7 +223,7 @@
       "title": "Two rolls, one descent",
       "subtitle": "Bring one shaft to the crushing shed",
       "icon": "mycraft:paired_roll_crusher",
-      "x": -1,
+      "x": -4,
       "y": 2,
       "optional": true,
       "tasks": [
@@ -249,8 +251,8 @@
       "title": "The shed that came by rail",
       "subtitle": "Fit a mill and a crushing shed into one crate",
       "icon": "mycraft:quarry_refinery",
-      "x": 2,
-      "y": 1,
+      "x": -2,
+      "y": 0,
       "optional": true,
       "tasks": [
         {
@@ -264,7 +266,7 @@
       "journal": "The crate on the morning train held two millstones and the rolls. By supper the siding had sent back copper, iron, zinc and clay.",
       "text": [
         "“Room for one crate,” says the waybill. Ada has crossed out a list of buildings and written down the parts that did the work.",
-        "File the Millstone and Crushing Wheel drawings. At the Project Table, fit two Create Millstones, one chute, an empty Paired Roll Crusher and one andesite casing. Collect the finished Quarry Refinery yourself. Claim the two hoppers for its inlet and outlet.",
+        "File both the Millstone and Crushing Wheel drawings. Keep two Create Millstones loose for this plan. You can leave the Milling Column for a separate line. At the Project Table, combine the two Millstones with a chute, an empty Paired Roll Crusher and an andesite casing. Collect the Quarry Refinery yourself and claim its two hoppers.",
         "Connect either side shaft and start at 32 RPM with one standard compact water mill. Feed ordinary cobblestone above. Empty both hands and use the upper front or a side. Sand uses one stone and Gravel uses two. Both settings bypass the rolls and any mesh, and keep old mixed stock out of the bottom hopper. Full line runs both stones and then the rolls. A lever pauses the line mid-batch."
       ],
       "requires": [
@@ -278,10 +280,10 @@
     {
       "id": "coarse_sample",
       "title": "A glint in the ballast",
-      "subtitle": "Catch a quartz sample in a coarse weave",
+      "subtitle": "Collect Quartz Chips by hand or from a machine",
       "icon": "mycraft:quartz_chips",
-      "x": 5,
-      "y": 0,
+      "x": -9,
+      "y": -2,
       "optional": true,
       "tasks": [
         {
@@ -292,14 +294,12 @@
       "facts": [
         "mycraft:assay/first_quartz_chips"
       ],
-      "journal": "What looked like white paint in the ballast was quartz. The coarse frame held the chips. Ada tucked a copper sheet into the sample case.",
+      "journal": "I collected the first Quartz Chips. Four portions will make one Nether Quartz.",
       "text": [
         "The surveyor marked quartz on a map that shows nothing but sky. Ada has saved a pinch of the white grit from the bottom of the ballast wagon. “Try the wide weave first.”",
-        "Craft a Fiber Mesh with four sticks and either four wheat or four string. Use it on the front of a Quarry Refinery and select Full line. Feed ordinary cobblestone above. The same two stones make gravel. The fitted weave catches one Quartz Chips item per gravel and sometimes flint. Collect a sample. Four portions craft into one Nether Quartz.",
+        "Hold a Fiber Mesh in your main hand and four sand or four gravel in your offhand. Use the mesh on flowing water. Sand gives two Quartz Chips and one Clay Dust. Gravel gives one Quartz Chips item and a chance of flint. Four portions of chips craft into one Nether Quartz.",
+        "Collect the chips in your inventory for the sample. If your Work Belt catches them, take some out. For a powered line, fit the mesh on the front of a Quarry Refinery, select Full line and feed cobblestone above. Each gravel charge rolls the gravel recipe.",
         "The sheet in your reward goes toward the finer screen. Upgrade Fiber to Iron with two iron plates, then Iron to Copper with two copper sheets. Every tier keeps the earlier weave’s products. Use another mesh on the front to swap. Crouch-use the front with both hands empty to take the mesh back. An empty frame makes the original mixed metals and clay."
-      ],
-      "requires": [
-        "quarryworks.made_refinery"
       ],
       "rewards": [
         "quarry_sieve_sheet"
@@ -310,8 +310,8 @@
       "title": "A light for the landing",
       "subtitle": "Recover the luminous fraction for a dock lamp",
       "icon": "mycraft:luminous_grit",
-      "x": 8,
-      "y": 0,
+      "x": -10,
+      "y": -4,
       "optional": true,
       "tasks": [
         {
@@ -322,10 +322,10 @@
       "facts": [
         "mycraft:assay/first_luminous_grit"
       ],
-      "journal": "The fine copper weave caught something the white chips had hidden. I set aside the first grains to light the landing.",
+      "journal": "I set aside the first grains of Luminous Grit to light the landing.",
       "text": [
         "A boatman has tied a scrap of cloth to the landing as a night marker. He would like to see the landing before he hits it.",
-        "Craft a Copper Mesh from an Iron Mesh and two copper sheets. Fit it to the same refinery, select Full line, feed cobble and collect Luminous Grit. Each batch keeps quartz and tin, adds one luminous grit, and rolls independently for flint, Coal Dust and Gold Fines. A charge already in the final stage finishes with its original weave.",
+        "Upgrade an Iron Mesh with two copper sheets. Rinse four sand in flowing water with that Copper Mesh for two Luminous Grit. Four gravel or four cobblestone yield one instead. For continuous production, fit the mesh to a Quarry Refinery, select Full line and feed cobble. Collect the grit in your inventory.",
         "Four grit make one glowstone dust. Sixteen grit supply the glowstone block for a redstone lamp. The dock crew sends four ordinary redstone for the lamp recipe. A lever will keep it lit, or wire it to the comparator at your receiving barrel."
       ],
       "requires": [
@@ -340,7 +340,7 @@
       "title": "Four stones in a stream",
       "subtitle": "Recover the minerals for your first moving axle",
       "icon": "mycraft:fiber_mesh",
-      "x": -7,
+      "x": -8,
       "y": 0,
       "optional": true,
       "tasks": [
@@ -352,9 +352,9 @@
       "facts": [
         "mycraft:quarry/first_hand_sift"
       ],
-      "journal": "The quarry began with four stones and a bit of woven straw. I felt the weight of the first iron grain before I saw it.",
+      "journal": "The water carried off the dust. My first handful left a sample in the mesh.",
       "text": [
-        "The first crate contains no machine. Four sticks and four wheat or string make a Fiber Mesh. Keep some seeds to replant. Put the mesh in your main hand, and at least four ordinary cobblestone in your offhand.",
+        "Four sticks and four wheat or string make a Fiber Mesh. Keep seeds to replant. Collect at least four cobblestone, hold the mesh in your main hand and the stone in your offhand. Use the mesh while aiming at flowing water.",
         "Your first successful rinse pays 4 XP. Hand-sifting four cobble in flowing water also advances your mining skill (+2 marks per rinse), can trigger mineral pockets, and from Rank 2 onward pans bonus copper nuggets, zinc nuggets, flint or coal dust alongside your guaranteed andesite and iron nugget. Type /copperline skills to check your mining, harvest and builder ledgers, or /copperline shop to spend spare XP without losing rank.",
         "Stand at the channel and use the mesh while aiming directly at moving water. Each handful leaves at least one andesite and one iron nugget; Quarry Mastery can add materials. The mesh can be reused after two seconds. Eight handfuls supply the minerals for four andesite alloy. Logs and planks supply the casing, cog and crank.",
         "Keep spare stone and a sapling. The same screen later fits the quarry rolls. When the Millstone is running, The Assay Office shows how to earn the first pair of Crushing Wheels.",
@@ -364,10 +364,10 @@
     {
       "id": "blue_sample",
       "title": "Blue beneath the cut",
-      "subtitle": "Fit the lapidary weave and keep its first sample",
+      "subtitle": "Collect Lapis Concentrate with a Brass Mesh",
       "icon": "mycraft:lapis_concentrate",
-      "x": 8,
-      "y": 2,
+      "x": -8,
+      "y": -4,
       "optional": true,
       "tasks": [
         {
@@ -380,8 +380,8 @@
       ],
       "journal": "The geologist polished one piece blue. We put it aside for the enchanting desk.",
       "text": [
-        "Two brass sheets, two quartz and a Copper Mesh make a Brass Mesh. Fit it to the refinery and select Full line. The rolls keep every earlier mesh result, guarantee one Lapis Concentrate for every cobblestone, and roll for extra concentrate and an amethyst shard. Upgrade Brass with two gold sheets for a Gold Mesh that also guarantees Gold Fines; upgrade Gold with four earned diamonds for a Diamond Mesh that also guarantees an amethyst shard. The inherited chances of an extra fine or shard remain. No mesh produces diamonds.",
-        "Four concentrate make lapis lazuli. Keep lapis for enchanting or making blue dye. The upgraded frame still catches luminous grit for the light crew, along with quartz and tin.",
+        "Two brass sheets, two Nether Quartz and a Copper Mesh make a Brass Mesh. Rinse four matching cobblestone, sand or gravel by hand, or fit the mesh to a Quarry Refinery on Full line. Each roll adds one Lapis Concentrate with separate chances of another concentrate and an amethyst shard. Collect your sample in your inventory.",
+        "Four concentrates make one lapis lazuli for enchanting or blue dye. Add two gold sheets to the Brass Mesh for guaranteed Gold Fines. Upgrade Gold with four diamonds for a guaranteed amethyst shard. Both meshes keep the earlier bonus rolls. No mesh produces diamonds.",
         "A Diamond Mesh also has a 2% chance to catch a Uranium Fleck from gravel. Mine natural emerald ore without Silk Touch for one fleck, or its deepslate variant for four.",
         "For heat underground, build a Compact Reactor and load a Verdant Cartridge. Enable it beside a Solar Heat Receiver or connect a thermal cell by conduit. It spends fuel only on demand. Redstone pauses it.",
         "Look up Verdant Cartridge in JEI. Reuse a spent shell with two flecks and an amethyst shard. After four cartridges, the reactor begins returning bonus flecks. Fit a Cog Core for more output."
@@ -395,8 +395,8 @@
       "title": "A stone the quarry never found",
       "subtitle": "Fire a pressed pellet and prepare a diamond charge",
       "icon": "mycraft:fired_carbon_pellet",
-      "x": 5,
-      "y": 3,
+      "x": 0,
+      "y": 0,
       "optional": true,
       "tasks": [
         {
@@ -421,8 +421,8 @@
       "title": "A works beneath one bench",
       "subtitle": "Integrated machinery, shared workshop supplies",
       "icon": "mycraft:advanced_refinery",
-      "x": 7,
-      "y": -2,
+      "x": 0,
+      "y": 3,
       "optional": true,
       "tasks": [
         {
@@ -455,8 +455,8 @@
       "title": "A well that never runs dry",
       "subtitle": "Seal the drill over a fire that needs no logs",
       "icon": "mycraft:lava_well",
-      "x": 2,
-      "y": -5,
+      "x": -2,
+      "y": 6,
       "optional": true,
       "tasks": [
         {
@@ -482,8 +482,8 @@
       "title": "Four fires in one",
       "subtitle": "Compress four Solar Hearths",
       "icon": "mycraft:concentrated_solar_hearth",
-      "x": 5,
-      "y": -5,
+      "x": -2,
+      "y": -6,
       "optional": true,
       "tasks": [
         {
@@ -507,8 +507,8 @@
       "title": "A hearth for a foundry",
       "subtitle": "Compress four Concentrated Solar Hearths",
       "icon": "mycraft:radiant_solar_hearth",
-      "x": 7,
-      "y": -5,
+      "x": 0,
+      "y": -6,
       "optional": true,
       "tasks": [
         {
@@ -532,8 +532,8 @@
       "title": "The sun in a box",
       "subtitle": "Compress four Radiant Solar Hearths",
       "icon": "mycraft:master_solar_hearth",
-      "x": 9,
-      "y": -5,
+      "x": 2,
+      "y": -6,
       "optional": true,
       "tasks": [
         {
@@ -557,8 +557,8 @@
       "title": "Four panels in one",
       "subtitle": "Compress four Solar Thermal Panels",
       "icon": "mycraft:concentrated_solar_panel",
-      "x": 5,
-      "y": -7,
+      "x": -2,
+      "y": -8,
       "optional": true,
       "tasks": [
         {
@@ -582,8 +582,8 @@
       "title": "A field of mirrors",
       "subtitle": "Compress four Concentrated Solar Panels",
       "icon": "mycraft:radiant_solar_panel",
-      "x": 7,
-      "y": -7,
+      "x": 0,
+      "y": -8,
       "optional": true,
       "tasks": [
         {
@@ -607,8 +607,8 @@
       "title": "Noon on demand",
       "subtitle": "Compress four Radiant Solar Panels",
       "icon": "mycraft:master_solar_panel",
-      "x": 9,
-      "y": -7,
+      "x": 2,
+      "y": -8,
       "optional": true,
       "tasks": [
         {
@@ -632,8 +632,8 @@
       "title": "Keep the night warm",
       "subtitle": "Compress five thermal cells",
       "icon": "mycraft:reinforced_thermal_cell",
-      "x": 7,
-      "y": -3,
+      "x": 0,
+      "y": -4,
       "optional": true,
       "tasks": [
         {
@@ -657,8 +657,8 @@
       "title": "A week of cloud",
       "subtitle": "Compress five Reinforced cells",
       "icon": "mycraft:industrial_thermal_cell",
-      "x": 9,
-      "y": -3,
+      "x": 2,
+      "y": -4,
       "optional": true,
       "tasks": [
         {
@@ -682,8 +682,8 @@
       "title": "The heat bank",
       "subtitle": "Compress five Industrial cells",
       "icon": "mycraft:master_thermal_cell",
-      "x": 11,
-      "y": -3,
+      "x": 4,
+      "y": -4,
       "optional": true,
       "tasks": [
         {
@@ -707,7 +707,7 @@
       "title": "Two springs, one works",
       "subtitle": "Fabricate the Twin-source Refinery Works",
       "icon": "mycraft:refinery_works",
-      "x": 2,
+      "x": -2,
       "y": 3,
       "optional": true,
       "tasks": [
@@ -726,6 +726,24 @@
       "requires": [
         "quarryworks.made_refinery",
         "quarryworks.made_cobble_crucible"
+      ]
+    },
+    {
+      "id": "fiber_mesh",
+      "title": "Weave your first mesh",
+      "text": [
+        "Use four sticks and four wheat or string to craft a Fiber Mesh. Keep seeds for replanting.",
+        "Next, collect four cobblestone and find flowing water."
+      ],
+      "icon": "mycraft:fiber_mesh",
+      "x": -10,
+      "y": 0,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "item",
+          "value": "mycraft:fiber_mesh"
+        }
       ]
     }
   ]

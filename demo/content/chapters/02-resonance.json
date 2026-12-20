@@ -90,8 +90,8 @@
         "The useful result is a press with room to work around it. It remains yours after the freight line opens."
       ],
       "icon": "create:copper_sheet",
-      "x": 0,
-      "y": 2.4,
+      "x": -2,
+      "y": 2,
       "requires": [
         "resonance.pressed"
       ],
@@ -175,7 +175,7 @@
         "A successful shipment in each direction opens passenger service on your line. Bring your own paper. One sheet pays for one successful ride. For later freight, mine or make your own redstone. Ada’s quarry postage needs its own stamped dust."
       ],
       "icon": "minecraft:redstone",
-      "x": 1.5, "y": 1.6,
+      "x": 2, "y": 2,
       "optional": true,
       "requires": ["resonance.tuned"],
       "tasks": [{"type": "advancement", "value": "mycraft:resonance/tuned", "title": "Hear the tuned line answer"}],
@@ -244,7 +244,7 @@
       ],
       "icon": "minecraft:writable_book",
       "x": 4,
-      "y": 1,
+      "y": 2,
       "requires": [
         "resonance.delivery"
       ],
@@ -285,8 +285,8 @@
         "Crouch-use redstone dust at either address to send up to eight items. A workshop sends from and receives into its supply drawer. The Transit Node fits without using a machine face."
       ],
       "icon": "mycraft:transit_node",
-      "x": 6,
-      "y": 1,
+      "x": 0,
+      "y": 2,
       "optional": true,
       "requires": ["resonance.tuned"],
       "tasks": [{"type": "advancement", "value": "mycraft:resonance/interworld_freight"}],

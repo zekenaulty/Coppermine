@@ -1,0 +1,174 @@
+{
+  "baseline": "e6400fb0ace034bab6522d5d20e1d32bb3105b8e",
+  "reviewedCompiler": "39eb178fa1fc1386ed18f4305049de802054da7d",
+  "baselineErrors": [],
+  "changes": [
+    {
+      "id": "homestead.compost",
+      "requires": [
+        "homestead.hammer"
+      ],
+      "facts": [],
+      "status": "review",
+      "removalFactErrors": []
+    },
+    {
+      "id": "homestead.spring",
+      "requires": [
+        "homestead.cane"
+      ],
+      "facts": [],
+      "status": "review",
+      "removalFactErrors": []
+    },
+    {
+      "id": "homestead.gardener",
+      "requires": [
+        "homestead.pots",
+        "homestead.timber"
+      ],
+      "facts": [],
+      "status": "review",
+      "removalFactErrors": []
+    },
+    {
+      "id": "toolmaking.assembly_golem",
+      "requires": [
+        "toolmaking.golemwork"
+      ],
+      "facts": [
+        "mycraft:quarry/made_assembly_golem"
+      ],
+      "status": "review",
+      "removalFactErrors": []
+    },
+    {
+      "id": "toolmaking.clockwork_shotgun",
+      "requires": [
+        "toolmaking.flintlock"
+      ],
+      "facts": [],
+      "status": "review",
+      "removalFactErrors": []
+    },
+    {
+      "id": "power_line.dynamo",
+      "requires": [
+        "power_line.turned_shaft"
+      ],
+      "facts": [
+        "mycraft:power/dynamo_running"
+      ],
+      "status": "review",
+      "removalFactErrors": []
+    },
+    {
+      "id": "power_line.red_wire",
+      "requires": [
+        "power_line.sun_cell"
+      ],
+      "facts": [],
+      "status": "review",
+      "removalFactErrors": []
+    },
+    {
+      "id": "power_line.banked",
+      "requires": [
+        "power_line.sun_cell"
+      ],
+      "facts": [
+        "mycraft:power/stored_charge"
+      ],
+      "status": "review",
+      "removalFactErrors": []
+    },
+    {
+      "id": "power_line.concentrated",
+      "requires": [
+        "power_line.first_light"
+      ],
+      "facts": [
+        "mycraft:quarry/made_concentrated_solar_generator"
+      ],
+      "status": "review",
+      "removalFactErrors": []
+    },
+    {
+      "id": "power_line.power_plant",
+      "requires": [
+        "power_line.night_shift"
+      ],
+      "facts": [
+        "mycraft:power/refinery_plant"
+      ],
+      "status": "review",
+      "removalFactErrors": []
+    },
+    {
+      "id": "end_journey.wild_gate",
+      "requires": [
+        "fieldwork.age_two"
+      ],
+      "facts": [
+        "mycraft:journey/wild_gate"
+      ],
+      "status": "review",
+      "removalFactErrors": []
+    }
+  ],
+  "priority": [
+    {
+      "batch": "A",
+      "scope": "Factual text corrections; preserve tasks, facts, rewards and IDs",
+      "cards": [
+        "quarryworks.first_hand_sift",
+        "toolmaking.omni_tool",
+        "fieldwork.project_table",
+        "postmarks.return_address"
+      ]
+    },
+    {
+      "batch": "B",
+      "scope": "Opening new optional cards; validate schema and current coordinates",
+      "cards": [
+        "quarryworks.fiber_mesh",
+        "toolmaking.work_belt",
+        "toolmaking.belt_drawer"
+      ]
+    },
+    {
+      "batch": "C",
+      "scope": "Dependency and layout redesign; owner review required by issue 281",
+      "cards": [
+        "homestead.compost",
+        "homestead.spring",
+        "homestead.gardener",
+        "toolmaking.assembly_golem",
+        "toolmaking.clockwork_shotgun",
+        "power_line.dynamo",
+        "power_line.red_wire",
+        "power_line.banked",
+        "power_line.concentrated",
+        "power_line.power_plant",
+        "end_journey.wild_gate"
+      ]
+    },
+    {
+      "batch": "D",
+      "scope": "Operation witnesses, rewards, manuals, visual assets and runtime tests"
+    }
+  ],
+  "rules": [
+    "No chapter or quest slug changes",
+    "Task identity includes explicit id or kind/value; reward identity includes token",
+    "Dependency removal must preserve transitive advancement facts",
+    "Compiler emits hide_until_deps_complete and hide_details_until_startable",
+    "Do not hand edit generated artifacts",
+    "Broad redesign requires owner review per issue 281"
+  ],
+  "limits": [
+    "JS fact simulation is not compiler execution",
+    "Current main reconciliation pending",
+    "No live source changes"
+  ]
+}

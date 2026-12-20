@@ -180,7 +180,7 @@ It makes missing parts the same careful way as the other golems, and keeps those
 
 Fabricate both at a Project Table. The **Mixer Golem** includes a real Mechanical Mixer and Basin. The **Press Golem** includes a Mechanical Press, Depot and Basin. Their plans also require brass sheets, cogwheels, a shaft and an electron tube. Both plans, and the Artisan Golem's, open with golemwork, which you learn by fabricating your first Gardener Golem. The golem quests are in The Toolmaker's Bench.
 
-Place a golem facing the workshop, at the same height or one block above/below it. Connect a shaft to the rear, bottom or top of its personal dock. A drive underneath can power another machine directly above the worker. A Mixer Golem needs at least 32 RPM. An ordinary Project Table admits one golem; an Advanced Refinery admits four.
+Place a golem facing the workshop, at the same height or one block above/below it. Connect a shaft to the rear, bottom or top of its personal dock. A drive underneath can power another machine directly above the worker. A Mixer Golem needs at least 32 RPM. A Project Table and an Advanced Refinery can each serve four active workers.
 
 **The refinery is a gearbox.** Rotation goes in or out of the four sides and the bottom (never the top, which catches dropped items), so one drive powers the plant and everything around it. For four golems, put a gearbox under the refinery and a vertical gearbox under each golem. The refinery feeds the gearbox below it, that gearbox feeds the four beneath the golems, and each of those turns its golem from underneath. Power the refinery from any side or from below. As with any Create gearbox, two drives at different speeds will break.
 

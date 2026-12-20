@@ -1,7 +1,9 @@
 package dev.mycraft.copperline;
 
+import dev.architectury.event.events.common.TickEvent;
 import java.util.List;
 import java.util.function.Consumer;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -37,9 +39,13 @@ public final class CumulativeHandSiftingGameTests {
         p.setPos(stream.getX()+.5,stream.getY()+1.05,stream.getZ()+.5);p.setXRot(90);p.setYRot(0);
         return p;
     }
-    private static void river(GameTestHelper h,Consumer<BlockPos> work){
+    private static BlockPos makeRiver(GameTestHelper h){
         var source=h.absolutePos(new BlockPos(2,15,3));var stream=source.east();
         HydraulicRigGameTests.flume(h.getLevel(),source,Direction.EAST,1,4);
+        return stream;
+    }
+    private static void river(GameTestHelper h,Consumer<BlockPos> work){
+        var stream=makeRiver(h);
         h.startSequence().thenWaitUntil(()->h.assertTrue(h.getLevel().getFluidState(stream).getFlow(h.getLevel(),stream)
                 .horizontalDistanceSqr()>.01,"waiting for real horizontal flow"))
                 .thenExecute(()->work.accept(stream)).thenSucceed();
@@ -106,6 +112,37 @@ public final class CumulativeHandSiftingGameTests {
         guaranteed(h,recipe(h,Items.SAND,RefineryMesh.FIBER),item("clay_dust"),1);
         guaranteed(h,recipe(h,Items.GRAVEL,RefineryMesh.FIBER),item("quartz_chips"),1);
         h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=220)
+    public static void aHandfulOfSandEarnsTheSampleSheetWithoutARefinery(GameTestHelper h){
+        var stream=makeRiver(h);var p=actor(h,stream);
+        CommissionRewardGameTests.login(p);
+        var team=CommissionRewardGameTests.team(p);
+        var card=CommissionRewardGameTests.quest("quarryworks.coarse_sample");
+        var refinery=CommissionRewardGameTests.quest("quarryworks.made_refinery");
+        h.assertTrue(card.isVisible(team)&&team.canStartTasks(card)&&!team.isCompleted(card),
+                "fresh hand sifter must see an unearned sample");
+        h.onEachTick(()->TickEvent.PLAYER_POST.invoker().tick(p));
+        h.startSequence().thenWaitUntil(()->h.assertTrue(h.getLevel().getFluidState(stream).getFlow(h.getLevel(),stream)
+                .horizontalDistanceSqr()>.01,"waiting for real horizontal flow"))
+        .thenExecute(()->{
+            p.setItemInHand(MAIN,RefineryMesh.FIBER.sample());
+            p.setItemInHand(OFF,new ItemStack(Items.SAND,4));
+            use(p);
+            var chips=item("quartz_chips");
+            h.assertTrue(p.getOffhandItem().isEmpty()&&p.getInventory().countItem(chips)>=2,"sand rinse did not pay chips");
+            // Deliver the inventory notification for the actual payout on the synthetic player's connection.
+            int slot=p.getInventory().findSlotMatchingItem(new ItemStack(chips));
+            h.assertTrue(slot>=0,"missing sample stack");
+            CriteriaTriggers.INVENTORY_CHANGED.trigger(p,p.getInventory(),p.getInventory().getItem(slot));
+        }).thenWaitUntil(()->h.assertTrue(team.isCompleted(card),"waiting for the FTB quartz sample"))
+        .thenExecute(()->{
+            h.assertTrue(!team.isCompleted(refinery)&&Copperline.has(p,"assay/first_quartz_chips")
+                    &&Copperline.has(p,"quarry/first_hand_sift"),"hand route lost its facts or credited the refinery");
+            CommissionRewardGameTests.claimOnce(h,p,new CommissionRewardGameTests.Supply(
+                    "quarryworks.coarse_sample","quarry_sieve_sheet",CopperlineGameTests.sheet(),1));
+        }).thenSucceed();
     }
 
     @GameTest(template="test_room",timeoutTicks=220)

@@ -33,7 +33,7 @@
     {
       "id": "return_address",
       "title": "The return address",
-      "text": ["Bring the compass back to either of your own signed station barrels. Crouch and use it to ask the other end how many receiving slots are empty. This works as soon as you have both marks and a registered pair, even before the freight line is tuned.", "The compass reads a live receiver. An unloaded destination gives no answer. You can keep exploring without waking that chunk, spending dust or moving any cargo."],
+      "text": ["Both mineral rubbings unlock the compass signal reading and complete this entry. To try the capability, bring the compass to either of your own signed station barrels. Crouch-use it to ask how many receiving slots are empty at the other end. A registered pair is enough; tuning is not required.", "The compass reads a live receiver. An unloaded destination gives no answer. You can keep exploring without waking that chunk, spending dust or moving any cargo."],
       "icon": "minecraft:compass", "x": 3, "y": 0, "optional": true,
       "requires": ["postmarks.green_fleck", "postmarks.purple_seam"],
       "tasks": [{"type": "advancement", "value": "mycraft:postmark/signal"}],

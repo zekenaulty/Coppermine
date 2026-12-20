@@ -1,0 +1,1823 @@
+{
+  "baseline": "183173f9f42eadbefbeb4eda796adb3b7cd9626e",
+  "source": "demo/src/main/resources/data/mycraft/copperline/shop.json",
+  "generated": "demo/overrides/config/ftbquests/quests/chapters/supply_shelf.snbt",
+  "stats": {
+    "offers": 99,
+    "headers": 8,
+    "generatedCards": 107,
+    "unconditional": 9,
+    "gated": 90,
+    "obtained": 25
+  },
+  "shelves": [
+    {
+      "id": "supplies",
+      "label": "Essentials & Recovery",
+      "description": "Food, light and a replacement water source for getting back to work."
+    },
+    {
+      "id": "growing",
+      "label": "Growing & Forestry",
+      "description": "Seeds, a sapling, soil and growing equipment."
+    },
+    {
+      "id": "building",
+      "label": "Building & Bulk",
+      "description": "Stone and bulk blocks for construction and processing."
+    },
+    {
+      "id": "parts",
+      "label": "Parts & Kinetics",
+      "description": "Drive parts, gear trains, pipes, transfer fittings and crucible cores."
+    },
+    {
+      "id": "tools",
+      "label": "Equipment & Storage",
+      "description": "Field equipment, stock storage and the Work Belt."
+    },
+    {
+      "id": "machines",
+      "label": "Machines & Power",
+      "description": "Processing machines, water power, heat and freight equipment."
+    },
+    {
+      "id": "golems",
+      "label": "Golems & Automation",
+      "description": "Replacement workers after you have earned their existing fabrication lessons."
+    },
+    {
+      "id": "materials",
+      "label": "Metals & Gems",
+      "description": "Each metal form and diamond unlocks on its own first acquisition; emerald is always available."
+    }
+  ],
+  "offers": [
+    {
+      "id": "supper",
+      "shelf": "supplies",
+      "item": "minecraft:bread",
+      "name": "Bread",
+      "count": 2,
+      "cost": 4,
+      "gateAlternatives": [],
+      "stockFact": "mycraft:shop/open"
+    },
+    {
+      "id": "torches",
+      "shelf": "supplies",
+      "item": "minecraft:torch",
+      "name": "Torch",
+      "count": 8,
+      "cost": 6,
+      "gateAlternatives": [],
+      "stockFact": "mycraft:shop/open"
+    },
+    {
+      "id": "water_bucket",
+      "shelf": "supplies",
+      "item": "minecraft:water_bucket",
+      "name": "Water Bucket",
+      "count": 1,
+      "cost": 32,
+      "gateAlternatives": [],
+      "stockFact": "mycraft:shop/open"
+    },
+    {
+      "shelf": "supplies",
+      "id": "mess_tin",
+      "item": "mycraft:mess_tin",
+      "name": "Mess Tin",
+      "count": 1,
+      "cost": 16,
+      "unlock": [
+        "fact:field/first_supper"
+      ],
+      "requirement": "Prepare the first supper",
+      "gateAlternatives": [
+        [
+          "fact:field/first_supper"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/mess_tin"
+    },
+    {
+      "id": "oak_sapling",
+      "shelf": "growing",
+      "item": "minecraft:oak_sapling",
+      "name": "Oak Sapling",
+      "count": 1,
+      "cost": 4,
+      "gateAlternatives": [],
+      "stockFact": "mycraft:shop/open"
+    },
+    {
+      "id": "wheat_seeds",
+      "shelf": "growing",
+      "item": "minecraft:wheat_seeds",
+      "name": "Wheat Seeds",
+      "count": 1,
+      "cost": 2,
+      "gateAlternatives": [],
+      "stockFact": "mycraft:shop/open"
+    },
+    {
+      "id": "dirt",
+      "shelf": "growing",
+      "item": "minecraft:dirt",
+      "name": "Dirt",
+      "count": 1,
+      "cost": 2,
+      "gateAlternatives": [],
+      "stockFact": "mycraft:shop/open"
+    },
+    {
+      "id": "bone_meal",
+      "shelf": "growing",
+      "item": "minecraft:bone_meal",
+      "name": "Bone Meal",
+      "count": 8,
+      "cost": 16,
+      "unlock": [
+        "harvest:2"
+      ],
+      "requirement": "Reach Harvest 2 · Woodcutter",
+      "gateAlternatives": [
+        [
+          "harvest:2"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/bone_meal"
+    },
+    {
+      "shelf": "growing",
+      "id": "flax_seeds",
+      "item": "mycraft:flax_seeds",
+      "name": "Flax Seeds",
+      "count": 4,
+      "cost": 8,
+      "unlock": [
+        "fact:village/garden"
+      ],
+      "requirement": "Complete the village growing beds",
+      "gateAlternatives": [
+        [
+          "fact:village/garden"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/flax_seeds"
+    },
+    {
+      "shelf": "growing",
+      "id": "crop_pot",
+      "item": "mycraft:crop_pot",
+      "name": "Crop Pot",
+      "count": 1,
+      "cost": 40,
+      "unlock": [
+        "fact:village/garden"
+      ],
+      "requirement": "Complete the village growing beds",
+      "gateAlternatives": [
+        [
+          "fact:village/garden"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/crop_pot"
+    },
+    {
+      "shelf": "growing",
+      "id": "tree_pot",
+      "item": "mycraft:tree_pot",
+      "name": "Tree Pot",
+      "count": 1,
+      "cost": 48,
+      "unlock": [
+        "fact:village/garden"
+      ],
+      "requirement": "Complete the village growing beds",
+      "gateAlternatives": [
+        [
+          "fact:village/garden"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/tree_pot"
+    },
+    {
+      "id": "cobble",
+      "shelf": "building",
+      "item": "minecraft:cobblestone",
+      "name": "Cobblestone",
+      "count": 16,
+      "cost": 24,
+      "gateAlternatives": [],
+      "stockFact": "mycraft:shop/open"
+    },
+    {
+      "id": "andesite",
+      "shelf": "building",
+      "item": "minecraft:andesite",
+      "name": "Andesite",
+      "count": 4,
+      "cost": 12,
+      "gateAlternatives": [],
+      "stockFact": "mycraft:shop/open"
+    },
+    {
+      "id": "deepslate",
+      "shelf": "building",
+      "item": "minecraft:cobbled_deepslate",
+      "name": "Cobbled Deepslate",
+      "count": 8,
+      "cost": 16,
+      "unlock": [
+        "mining:3"
+      ],
+      "requirement": "Reach Mining 3 · Quarry Hand",
+      "gateAlternatives": [
+        [
+          "mining:3"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/deepslate"
+    },
+    {
+      "id": "netherrack",
+      "shelf": "building",
+      "item": "minecraft:netherrack",
+      "name": "Netherrack",
+      "count": 8,
+      "cost": 16,
+      "unlock": [
+        "mining:4",
+        "fact:quarry/fitted_crucible_core"
+      ],
+      "requirement": "Reach Mining 4 · Assayer or fit a Crucible Core",
+      "gateAlternatives": [
+        [
+          "mining:4"
+        ],
+        [
+          "fact:quarry/fitted_crucible_core"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/netherrack"
+    },
+    {
+      "id": "obsidian",
+      "shelf": "building",
+      "item": "minecraft:obsidian",
+      "name": "Obsidian",
+      "count": 4,
+      "cost": 40,
+      "unlock": [
+        "mining:6",
+        "fact:quarry/fitted_crucible_core"
+      ],
+      "requirement": "Reach Mining 6 · Seam Cutter or fit a Crucible Core",
+      "gateAlternatives": [
+        [
+          "mining:6"
+        ],
+        [
+          "fact:quarry/fitted_crucible_core"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/obsidian"
+    },
+    {
+      "id": "shaft",
+      "shelf": "parts",
+      "item": "create:shaft",
+      "name": "Shaft",
+      "count": 8,
+      "cost": 12,
+      "unlock": [
+        "building:2"
+      ],
+      "requirement": "Reach Building 2 · Joiner",
+      "gateAlternatives": [
+        [
+          "building:2"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/shaft"
+    },
+    {
+      "id": "cogwheel",
+      "shelf": "parts",
+      "item": "create:cogwheel",
+      "name": "Cogwheel",
+      "count": 4,
+      "cost": 12,
+      "unlock": [
+        "building:2"
+      ],
+      "requirement": "Reach Building 2 · Joiner",
+      "gateAlternatives": [
+        [
+          "building:2"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/cogwheel"
+    },
+    {
+      "id": "large_cogwheel",
+      "shelf": "parts",
+      "item": "create:large_cogwheel",
+      "name": "Large Cogwheel",
+      "count": 4,
+      "cost": 16,
+      "unlock": [
+        "building:2"
+      ],
+      "requirement": "Reach Building 2 · Joiner",
+      "gateAlternatives": [
+        [
+          "building:2"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/large_cogwheel"
+    },
+    {
+      "id": "casing",
+      "shelf": "parts",
+      "item": "create:andesite_casing",
+      "name": "Andesite Casing",
+      "count": 2,
+      "cost": 18,
+      "unlock": [
+        "building:3"
+      ],
+      "requirement": "Reach Building 3 · Mason",
+      "gateAlternatives": [
+        [
+          "building:3"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/casing"
+    },
+    {
+      "id": "alloy",
+      "shelf": "parts",
+      "item": "create:andesite_alloy",
+      "name": "Andesite Alloy",
+      "count": 4,
+      "cost": 20,
+      "unlock": [
+        "building:3"
+      ],
+      "requirement": "Reach Building 3 · Mason",
+      "gateAlternatives": [
+        [
+          "building:3"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/alloy"
+    },
+    {
+      "shelf": "parts",
+      "id": "gearbox",
+      "item": "create:gearbox",
+      "name": "Gearbox",
+      "count": 1,
+      "cost": 24,
+      "unlock": [
+        "fact:hydraulics/geared_line"
+      ],
+      "requirement": "Measure a geared waterwheel line",
+      "gateAlternatives": [
+        [
+          "fact:hydraulics/geared_line"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/gearbox"
+    },
+    {
+      "id": "compound_gearbox",
+      "shelf": "parts",
+      "item": "mycraft:compound_gearbox",
+      "name": "Compound Gearbox (2×)",
+      "count": 1,
+      "cost": 19,
+      "unlock": [
+        "building:3"
+      ],
+      "requirement": "Reach Building 3 · Mason",
+      "gateAlternatives": [
+        [
+          "building:3"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/compound_gearbox"
+    },
+    {
+      "id": "compound_gearbox_2",
+      "shelf": "parts",
+      "item": "mycraft:compound_gearbox_2",
+      "name": "Compound Gearbox (4×)",
+      "count": 2,
+      "cost": 55,
+      "unlock": [
+        "building:3"
+      ],
+      "requirement": "Reach Building 3 · Mason",
+      "gateAlternatives": [
+        [
+          "building:3"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/compound_gearbox_2"
+    },
+    {
+      "id": "compound_gearbox_3",
+      "shelf": "parts",
+      "item": "mycraft:compound_gearbox_3",
+      "name": "Compound Gearbox (8×)",
+      "count": 1,
+      "cost": 36,
+      "unlock": [
+        "building:3"
+      ],
+      "requirement": "Reach Building 3 · Mason",
+      "gateAlternatives": [
+        [
+          "building:3"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/compound_gearbox_3"
+    },
+    {
+      "id": "compound_gearbox_4",
+      "shelf": "parts",
+      "item": "mycraft:compound_gearbox_4",
+      "name": "Compound Gearbox (16×)",
+      "count": 2,
+      "cost": 89,
+      "unlock": [
+        "building:3"
+      ],
+      "requirement": "Reach Building 3 · Mason",
+      "gateAlternatives": [
+        [
+          "building:3"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/compound_gearbox_4"
+    },
+    {
+      "id": "compound_gearbox_5",
+      "shelf": "parts",
+      "item": "mycraft:compound_gearbox_5",
+      "name": "Compound Gearbox (32×)",
+      "count": 1,
+      "cost": 53,
+      "unlock": [
+        "building:3"
+      ],
+      "requirement": "Reach Building 3 · Mason",
+      "gateAlternatives": [
+        [
+          "building:3"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/compound_gearbox_5"
+    },
+    {
+      "id": "compound_gearbox_6",
+      "shelf": "parts",
+      "item": "mycraft:compound_gearbox_6",
+      "name": "Compound Gearbox (64×)",
+      "count": 2,
+      "cost": 123,
+      "unlock": [
+        "building:3"
+      ],
+      "requirement": "Reach Building 3 · Mason",
+      "gateAlternatives": [
+        [
+          "building:3"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/compound_gearbox_6"
+    },
+    {
+      "id": "omni_gearbox",
+      "shelf": "parts",
+      "item": "mycraft:omni_gearbox",
+      "name": "Omni Shaft Gearbox",
+      "count": 1,
+      "cost": 48,
+      "unlock": [
+        "fact:hydraulics/geared_line"
+      ],
+      "requirement": "Measure a geared waterwheel line",
+      "gateAlternatives": [
+        [
+          "fact:hydraulics/geared_line"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/omni_gearbox"
+    },
+    {
+      "id": "mill_gear_stage",
+      "shelf": "parts",
+      "item": "mycraft:mill_gear_stage",
+      "name": "Mill Gear Stage",
+      "count": 2,
+      "cost": 17,
+      "unlock": [
+        "building:2"
+      ],
+      "requirement": "Reach Building 2 · Joiner",
+      "gateAlternatives": [
+        [
+          "building:2"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/mill_gear_stage"
+    },
+    {
+      "id": "five_stage_gear_train",
+      "shelf": "parts",
+      "item": "mycraft:five_stage_gear_train",
+      "name": "Five-Stage Gear Train",
+      "count": 2,
+      "cost": 85,
+      "unlock": [
+        "building:2"
+      ],
+      "requirement": "Reach Building 2 · Joiner",
+      "gateAlternatives": [
+        [
+          "building:2"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/five_stage_gear_train"
+    },
+    {
+      "id": "six_stage_gear_train",
+      "shelf": "parts",
+      "item": "mycraft:six_stage_gear_train",
+      "name": "Six-Stage Gear Train",
+      "count": 1,
+      "cost": 51,
+      "unlock": [
+        "building:2"
+      ],
+      "requirement": "Reach Building 2 · Joiner",
+      "gateAlternatives": [
+        [
+          "building:2"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/six_stage_gear_train"
+    },
+    {
+      "id": "fluid_pipe",
+      "shelf": "parts",
+      "item": "create:fluid_pipe",
+      "name": "Fluid Pipe",
+      "count": 8,
+      "cost": 24,
+      "unlock": [
+        "fact:quarry/made_lava_well"
+      ],
+      "requirement": "Build a Lava Well",
+      "gateAlternatives": [
+        [
+          "fact:quarry/made_lava_well"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/fluid_pipe"
+    },
+    {
+      "id": "conduit",
+      "shelf": "parts",
+      "item": "mycraft:copperline_conduit",
+      "name": "Copperline Conduit",
+      "count": 8,
+      "cost": 28,
+      "unlock": [
+        "fact:quarry/solar_kindled"
+      ],
+      "requirement": "Focus a Kindled Solar Heat Receiver",
+      "gateAlternatives": [
+        [
+          "fact:quarry/solar_kindled"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/conduit"
+    },
+    {
+      "shelf": "parts",
+      "id": "chute",
+      "item": "create:chute",
+      "name": "Chute",
+      "count": 8,
+      "cost": 16,
+      "unlock": [
+        "fact:quarry/mill_trial"
+      ],
+      "requirement": "File the gravel measure",
+      "gateAlternatives": [
+        [
+          "fact:quarry/mill_trial"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/chute"
+    },
+    {
+      "shelf": "parts",
+      "id": "andesite_funnel",
+      "item": "create:andesite_funnel",
+      "name": "Andesite Funnel",
+      "count": 4,
+      "cost": 20,
+      "unlock": [
+        "building:3"
+      ],
+      "requirement": "Reach Building rank 3",
+      "gateAlternatives": [
+        [
+          "building:3"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/andesite_funnel"
+    },
+    {
+      "shelf": "parts",
+      "id": "basin",
+      "item": "create:basin",
+      "name": "Basin",
+      "count": 1,
+      "cost": 40,
+      "unlock": [
+        "fact:resonance/pressed"
+      ],
+      "requirement": "Commission the first press",
+      "gateAlternatives": [
+        [
+          "fact:resonance/pressed"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/basin"
+    },
+    {
+      "shelf": "parts",
+      "id": "depot",
+      "item": "create:depot",
+      "name": "Depot",
+      "count": 1,
+      "cost": 16,
+      "unlock": [
+        "fact:resonance/pressed"
+      ],
+      "requirement": "Commission the first press",
+      "gateAlternatives": [
+        [
+          "fact:resonance/pressed"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/depot"
+    },
+    {
+      "id": "deepslate_core",
+      "shelf": "parts",
+      "item": "mycraft:deepslate_crucible_core",
+      "name": "Deepslate Crucible Core",
+      "count": 1,
+      "cost": 72,
+      "unlock": [
+        "fact:quarry/fitted_crucible_core"
+      ],
+      "requirement": "Craft or fit a Crucible Core",
+      "gateAlternatives": [
+        [
+          "fact:quarry/fitted_crucible_core"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/deepslate_core"
+    },
+    {
+      "id": "nether_core",
+      "shelf": "parts",
+      "item": "mycraft:nether_crucible_core",
+      "name": "Nether Crucible Core",
+      "count": 1,
+      "cost": 88,
+      "unlock": [
+        "fact:quarry/fitted_crucible_core"
+      ],
+      "requirement": "Craft or fit a Crucible Core",
+      "gateAlternatives": [
+        [
+          "fact:quarry/fitted_crucible_core"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/nether_core"
+    },
+    {
+      "id": "obsidian_core",
+      "shelf": "parts",
+      "item": "mycraft:obsidian_crucible_core",
+      "name": "Obsidian Crucible Core",
+      "count": 1,
+      "cost": 144,
+      "unlock": [
+        "fact:quarry/fitted_crucible_core+fact:assay/first_fired_carbon"
+      ],
+      "requirement": "Fit a Crucible Core and fire a Carbon Pellet",
+      "gateAlternatives": [
+        [
+          "fact:quarry/fitted_crucible_core",
+          "fact:assay/first_fired_carbon"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/obsidian_core"
+    },
+    {
+      "shelf": "tools",
+      "id": "survey_cord",
+      "item": "mycraft:survey_cord",
+      "name": "Survey Cord",
+      "count": 1,
+      "cost": 12,
+      "unlock": [
+        "fact:field/origin"
+      ],
+      "requirement": "Record a home address",
+      "gateAlternatives": [
+        [
+          "fact:field/origin"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/survey_cord"
+    },
+    {
+      "shelf": "tools",
+      "id": "fiber_mesh",
+      "item": "mycraft:fiber_mesh",
+      "name": "Fiber Mesh",
+      "count": 1,
+      "cost": 16,
+      "unlock": [
+        "fact:quarry/first_hand_sift"
+      ],
+      "requirement": "Complete a hand sift",
+      "gateAlternatives": [
+        [
+          "fact:quarry/first_hand_sift"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/fiber_mesh"
+    },
+    {
+      "id": "drawer",
+      "shelf": "tools",
+      "item": "mycraft:barrel_drawer",
+      "name": "Barrel Drawer",
+      "count": 1,
+      "cost": 24,
+      "unlock": [
+        "building:4"
+      ],
+      "requirement": "Reach Building 4 · Tinker",
+      "gateAlternatives": [
+        [
+          "building:4"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/drawer"
+    },
+    {
+      "shelf": "tools",
+      "id": "work_belt",
+      "item": "mycraft:work_belt",
+      "name": "Work Belt",
+      "count": 1,
+      "cost": 48,
+      "unlock": [
+        "fact:village/canopy"
+      ],
+      "requirement": "Complete the village meeting canopy",
+      "gateAlternatives": [
+        [
+          "fact:village/canopy"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/work_belt"
+    },
+    {
+      "shelf": "tools",
+      "id": "belt_terminal",
+      "item": "mycraft:belt_terminal",
+      "name": "Belt Terminal",
+      "count": 1,
+      "cost": 64,
+      "unlock": [
+        "fact:village/canopy"
+      ],
+      "requirement": "Complete the village meeting canopy",
+      "gateAlternatives": [
+        [
+          "fact:village/canopy"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/belt_terminal"
+    },
+    {
+      "id": "water_wheel",
+      "shelf": "machines",
+      "item": "create:water_wheel",
+      "name": "Water Wheel",
+      "count": 1,
+      "cost": 20,
+      "unlock": [
+        "fact:hydraulics/first_turn"
+      ],
+      "requirement": "Inspect a turning Water Wheel (Chalk on the rim)",
+      "gateAlternatives": [
+        [
+          "fact:hydraulics/first_turn"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/water_wheel"
+    },
+    {
+      "id": "large_water_wheel",
+      "shelf": "machines",
+      "item": "create:large_water_wheel",
+      "name": "Large Water Wheel",
+      "count": 1,
+      "cost": 32,
+      "unlock": [
+        "fact:hydraulics/first_turn"
+      ],
+      "requirement": "Inspect a turning Water Wheel (Chalk on the rim)",
+      "gateAlternatives": [
+        [
+          "fact:hydraulics/first_turn"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/large_water_wheel"
+    },
+    {
+      "id": "compact_mill",
+      "shelf": "machines",
+      "item": "mycraft:compact_water_mill",
+      "name": "Compact Water Mill",
+      "count": 1,
+      "cost": 144,
+      "unlock": [
+        "fact:hydraulics/compact_mill"
+      ],
+      "requirement": "Fabricate a Compact Water Mill at your Project Table",
+      "gateAlternatives": [
+        [
+          "fact:hydraulics/compact_mill"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/compact_mill"
+    },
+    {
+      "id": "heavy_mill",
+      "shelf": "machines",
+      "item": "mycraft:heavy_water_mill",
+      "name": "Heavy Water Mill",
+      "count": 1,
+      "cost": 200,
+      "unlock": [
+        "fact:hydraulics/heavy_mill"
+      ],
+      "requirement": "Fabricate a Heavy Water Mill at your Project Table",
+      "gateAlternatives": [
+        [
+          "fact:hydraulics/heavy_mill"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/heavy_mill"
+    },
+    {
+      "id": "advanced_compact_water_mill",
+      "shelf": "machines",
+      "item": "mycraft:advanced_compact_water_mill",
+      "name": "Advanced Compact Water Mill",
+      "count": 1,
+      "cost": 680,
+      "unlock": [
+        "obtained:mycraft:advanced_compact_water_mill"
+      ],
+      "requirement": "Obtain your first Advanced Compact Water Mill",
+      "gateAlternatives": [
+        [
+          "obtained:mycraft:advanced_compact_water_mill"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/advanced_compact_water_mill"
+    },
+    {
+      "id": "advanced_heavy_water_mill",
+      "shelf": "machines",
+      "item": "mycraft:advanced_heavy_water_mill",
+      "name": "Advanced Heavy Water Mill",
+      "count": 1,
+      "cost": 872,
+      "unlock": [
+        "obtained:mycraft:advanced_heavy_water_mill"
+      ],
+      "requirement": "Obtain your first Advanced Heavy Water Mill",
+      "gateAlternatives": [
+        [
+          "obtained:mycraft:advanced_heavy_water_mill"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/advanced_heavy_water_mill"
+    },
+    {
+      "id": "industrial_compact_water_mill",
+      "shelf": "machines",
+      "item": "mycraft:industrial_compact_water_mill",
+      "name": "Industrial Compact Water Mill",
+      "count": 1,
+      "cost": 2824,
+      "unlock": [
+        "obtained:mycraft:industrial_compact_water_mill"
+      ],
+      "requirement": "Obtain your first Industrial Compact Water Mill",
+      "gateAlternatives": [
+        [
+          "obtained:mycraft:industrial_compact_water_mill"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/industrial_compact_water_mill"
+    },
+    {
+      "id": "industrial_heavy_water_mill",
+      "shelf": "machines",
+      "item": "mycraft:industrial_heavy_water_mill",
+      "name": "Industrial Heavy Water Mill",
+      "count": 1,
+      "cost": 3560,
+      "unlock": [
+        "obtained:mycraft:industrial_heavy_water_mill"
+      ],
+      "requirement": "Obtain your first Industrial Heavy Water Mill",
+      "gateAlternatives": [
+        [
+          "obtained:mycraft:industrial_heavy_water_mill"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/industrial_heavy_water_mill"
+    },
+    {
+      "id": "crucible",
+      "shelf": "machines",
+      "item": "mycraft:stone_crucible",
+      "name": "Stone Crucible",
+      "count": 1,
+      "cost": 28,
+      "unlock": [
+        "fact:field/first_lava"
+      ],
+      "requirement": "Draw lava from a Stone Crucible",
+      "gateAlternatives": [
+        [
+          "fact:field/first_lava"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/crucible"
+    },
+    {
+      "id": "cobble_crucible",
+      "shelf": "machines",
+      "item": "mycraft:cobble_crucible",
+      "name": "Cobble Crucible",
+      "count": 1,
+      "cost": 96,
+      "unlock": [
+        "fact:quarry/made_cobble_crucible"
+      ],
+      "requirement": "Craft a Cobble Crucible",
+      "gateAlternatives": [
+        [
+          "fact:quarry/made_cobble_crucible"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/cobble_crucible"
+    },
+    {
+      "id": "lava_well",
+      "shelf": "machines",
+      "item": "mycraft:lava_well",
+      "name": "Lava Well",
+      "count": 1,
+      "cost": 224,
+      "unlock": [
+        "fact:quarry/made_lava_well"
+      ],
+      "requirement": "Fabricate a Lava Well at your Project Table",
+      "gateAlternatives": [
+        [
+          "fact:quarry/made_lava_well"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/lava_well"
+    },
+    {
+      "id": "drill",
+      "shelf": "machines",
+      "item": "create:mechanical_drill",
+      "name": "Mechanical Drill",
+      "count": 1,
+      "cost": 48,
+      "unlock": [
+        "fact:quarry/mill_trial"
+      ],
+      "requirement": "File the open Millstone trial",
+      "gateAlternatives": [
+        [
+          "fact:quarry/mill_trial"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/drill"
+    },
+    {
+      "id": "saw",
+      "shelf": "machines",
+      "item": "create:mechanical_saw",
+      "name": "Mechanical Saw",
+      "count": 1,
+      "cost": 48,
+      "unlock": [
+        "harvest:3",
+        "building:4"
+      ],
+      "requirement": "Reach Harvest 3 · Crofter or Building 4 · Tinker",
+      "gateAlternatives": [
+        [
+          "harvest:3"
+        ],
+        [
+          "building:4"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/saw"
+    },
+    {
+      "id": "crushing_wheels",
+      "shelf": "machines",
+      "item": "create:crushing_wheel",
+      "name": "Crushing Wheel",
+      "count": 2,
+      "cost": 160,
+      "unlock": [
+        "fact:quarry/roll_trial"
+      ],
+      "requirement": "File the open Crushing Wheel trial",
+      "gateAlternatives": [
+        [
+          "fact:quarry/roll_trial"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/crushing_wheels"
+    },
+    {
+      "id": "kiln",
+      "shelf": "machines",
+      "item": "mycraft:integrated_kiln",
+      "name": "Integrated Kiln",
+      "count": 1,
+      "cost": 128,
+      "unlock": [
+        "fact:integration/made_kiln"
+      ],
+      "requirement": "Fabricate an Integrated Kiln at your Project Table",
+      "gateAlternatives": [
+        [
+          "fact:integration/made_kiln"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/kiln"
+    },
+    {
+      "id": "milling_column",
+      "shelf": "machines",
+      "item": "mycraft:milling_column",
+      "name": "Milling Column",
+      "count": 1,
+      "cost": 136,
+      "unlock": [
+        "fact:quarry/made_column"
+      ],
+      "requirement": "Fabricate a Milling Column at your Project Table",
+      "gateAlternatives": [
+        [
+          "fact:quarry/made_column"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/milling_column"
+    },
+    {
+      "id": "washing_chamber",
+      "shelf": "machines",
+      "item": "mycraft:hydraulic_washing_chamber",
+      "name": "Hydraulic Washing Chamber",
+      "count": 1,
+      "cost": 160,
+      "unlock": [
+        "fact:fanworks/made_chamber"
+      ],
+      "requirement": "Fabricate a Hydraulic Washing Chamber at your Project Table",
+      "gateAlternatives": [
+        [
+          "fact:fanworks/made_chamber"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/washing_chamber"
+    },
+    {
+      "id": "roll_crusher",
+      "shelf": "machines",
+      "item": "mycraft:paired_roll_crusher",
+      "name": "Paired Roll Crusher",
+      "count": 1,
+      "cost": 192,
+      "unlock": [
+        "fact:quarry/made_crusher"
+      ],
+      "requirement": "Fabricate a Paired Roll Crusher at your Project Table",
+      "gateAlternatives": [
+        [
+          "fact:quarry/made_crusher"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/roll_crusher"
+    },
+    {
+      "id": "quarry_refinery",
+      "shelf": "machines",
+      "item": "mycraft:quarry_refinery",
+      "name": "Quarry Refinery",
+      "count": 1,
+      "cost": 256,
+      "unlock": [
+        "fact:quarry/made_refinery"
+      ],
+      "requirement": "Fabricate a Quarry Refinery at your Project Table",
+      "gateAlternatives": [
+        [
+          "fact:quarry/made_refinery"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/quarry_refinery"
+    },
+    {
+      "shelf": "machines",
+      "id": "advanced_refinery",
+      "item": "mycraft:advanced_refinery",
+      "name": "Advanced Refinery",
+      "count": 1,
+      "cost": 896,
+      "unlock": [
+        "fact:quarry/made_advanced_refinery"
+      ],
+      "requirement": "Personally fabricate an Advanced Refinery",
+      "gateAlternatives": [
+        [
+          "fact:quarry/made_advanced_refinery"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/advanced_refinery"
+    },
+    {
+      "shelf": "machines",
+      "id": "refinery_works",
+      "item": "mycraft:refinery_works",
+      "name": "Refinery Works",
+      "count": 1,
+      "cost": 384,
+      "unlock": [
+        "fact:quarry/made_refinery_works"
+      ],
+      "requirement": "Personally fabricate Refinery Works",
+      "gateAlternatives": [
+        [
+          "fact:quarry/made_refinery_works"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/refinery_works"
+    },
+    {
+      "id": "solar_panel",
+      "shelf": "machines",
+      "item": "mycraft:solar_thermal_panel",
+      "name": "Solar Thermal Panel",
+      "count": 3,
+      "cost": 64,
+      "unlock": [
+        "fact:quarry/solar_kindled"
+      ],
+      "requirement": "Focus a Kindled Solar Heat Receiver",
+      "gateAlternatives": [
+        [
+          "fact:quarry/solar_kindled"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/solar_panel"
+    },
+    {
+      "id": "solar_receiver",
+      "shelf": "machines",
+      "item": "mycraft:solar_heat_receiver",
+      "name": "Solar Heat Receiver",
+      "count": 1,
+      "cost": 96,
+      "unlock": [
+        "fact:quarry/solar_kindled"
+      ],
+      "requirement": "Focus a Kindled Solar Heat Receiver",
+      "gateAlternatives": [
+        [
+          "fact:quarry/solar_kindled"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/solar_receiver"
+    },
+    {
+      "id": "thermal_cell",
+      "shelf": "machines",
+      "item": "mycraft:insulated_thermal_cell",
+      "name": "Insulated Thermal Cell",
+      "count": 1,
+      "cost": 112,
+      "unlock": [
+        "fact:quarry/made_thermal_cell"
+      ],
+      "requirement": "Craft an Insulated Thermal Cell",
+      "gateAlternatives": [
+        [
+          "fact:quarry/made_thermal_cell"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/thermal_cell"
+    },
+    {
+      "id": "thermal_exchanger",
+      "shelf": "machines",
+      "item": "mycraft:thermal_exchanger",
+      "name": "Thermal Exchanger",
+      "count": 1,
+      "cost": 120,
+      "unlock": [
+        "fact:fanworks/made_exchanger"
+      ],
+      "requirement": "Fabricate a Thermal Exchanger at your Project Table",
+      "gateAlternatives": [
+        [
+          "fact:fanworks/made_exchanger"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/thermal_exchanger"
+    },
+    {
+      "id": "freight_station",
+      "shelf": "machines",
+      "item": "mycraft:freight_station",
+      "name": "Freight Station",
+      "count": 1,
+      "cost": 64,
+      "unlock": [
+        "fact:integration/made_station"
+      ],
+      "requirement": "Fabricate a Freight Station at your Project Table",
+      "gateAlternatives": [
+        [
+          "fact:integration/made_station"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/freight_station"
+    },
+    {
+      "id": "assembly_golem",
+      "shelf": "golems",
+      "item": "mycraft:mechanical_assembly_golem",
+      "name": "Mechanical Assembly Golem",
+      "count": 1,
+      "cost": 240,
+      "unlock": [
+        "fact:quarry/made_assembly_golem"
+      ],
+      "requirement": "Craft a Mechanical Assembly Golem",
+      "gateAlternatives": [
+        [
+          "fact:quarry/made_assembly_golem"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/assembly_golem"
+    },
+    {
+      "shelf": "golems",
+      "id": "gardener_golem",
+      "item": "mycraft:gardener_golem",
+      "name": "Gardener Golem",
+      "count": 1,
+      "cost": 240,
+      "unlock": [
+        "fact:quarry/made_gardener_golem"
+      ],
+      "requirement": "Personally fabricate a Gardener Golem",
+      "gateAlternatives": [
+        [
+          "fact:quarry/made_gardener_golem"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/gardener_golem"
+    },
+    {
+      "shelf": "golems",
+      "id": "mixer_golem",
+      "item": "mycraft:mixer_golem",
+      "name": "Mixer Golem",
+      "count": 1,
+      "cost": 320,
+      "unlock": [
+        "fact:quarry/made_mixer_golem"
+      ],
+      "requirement": "Personally fabricate a Mixer Golem",
+      "gateAlternatives": [
+        [
+          "fact:quarry/made_mixer_golem"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/mixer_golem"
+    },
+    {
+      "shelf": "golems",
+      "id": "press_golem",
+      "item": "mycraft:press_golem",
+      "name": "Press Golem",
+      "count": 1,
+      "cost": 320,
+      "unlock": [
+        "fact:quarry/made_press_golem"
+      ],
+      "requirement": "Personally fabricate a Press Golem",
+      "gateAlternatives": [
+        [
+          "fact:quarry/made_press_golem"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/press_golem"
+    },
+    {
+      "shelf": "golems",
+      "id": "artisan_golem",
+      "item": "mycraft:artisan_golem",
+      "name": "Artisan Golem",
+      "count": 1,
+      "cost": 768,
+      "unlock": [
+        "fact:quarry/made_artisan_golem"
+      ],
+      "requirement": "Personally fabricate an Artisan Golem",
+      "gateAlternatives": [
+        [
+          "fact:quarry/made_artisan_golem"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/artisan_golem"
+    },
+    {
+      "id": "emerald",
+      "shelf": "materials",
+      "item": "minecraft:emerald",
+      "name": "Emerald",
+      "count": 1,
+      "cost": 64,
+      "gateAlternatives": [],
+      "stockFact": "mycraft:shop/open"
+    },
+    {
+      "id": "copper_ingot",
+      "shelf": "materials",
+      "item": "minecraft:copper_ingot",
+      "name": "Copper Ingot",
+      "count": 1,
+      "cost": 6,
+      "unlock": [
+        "obtained:minecraft:copper_ingot"
+      ],
+      "requirement": "Obtain your first Copper Ingot",
+      "gateAlternatives": [
+        [
+          "obtained:minecraft:copper_ingot"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/copper_ingot"
+    },
+    {
+      "id": "copper_sheet",
+      "shelf": "materials",
+      "item": "create:copper_sheet",
+      "name": "Copper Sheet",
+      "count": 1,
+      "cost": 8,
+      "unlock": [
+        "obtained:create:copper_sheet"
+      ],
+      "requirement": "Obtain your first Copper Sheet",
+      "gateAlternatives": [
+        [
+          "obtained:create:copper_sheet"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/copper_sheet"
+    },
+    {
+      "id": "iron_ingot",
+      "shelf": "materials",
+      "item": "minecraft:iron_ingot",
+      "name": "Iron Ingot",
+      "count": 1,
+      "cost": 8,
+      "unlock": [
+        "obtained:minecraft:iron_ingot"
+      ],
+      "requirement": "Obtain your first Iron Ingot",
+      "gateAlternatives": [
+        [
+          "obtained:minecraft:iron_ingot"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/iron_ingot"
+    },
+    {
+      "id": "iron_sheet",
+      "shelf": "materials",
+      "item": "create:iron_sheet",
+      "name": "Iron Sheet",
+      "count": 1,
+      "cost": 10,
+      "unlock": [
+        "obtained:create:iron_sheet"
+      ],
+      "requirement": "Obtain your first Iron Sheet",
+      "gateAlternatives": [
+        [
+          "obtained:create:iron_sheet"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/iron_sheet"
+    },
+    {
+      "id": "zinc_ingot",
+      "shelf": "materials",
+      "item": "create:zinc_ingot",
+      "name": "Zinc Ingot",
+      "count": 1,
+      "cost": 6,
+      "unlock": [
+        "obtained:create:zinc_ingot"
+      ],
+      "requirement": "Obtain your first Zinc Ingot",
+      "gateAlternatives": [
+        [
+          "obtained:create:zinc_ingot"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/zinc_ingot"
+    },
+    {
+      "id": "zinc_sheet",
+      "shelf": "materials",
+      "item": "mycraft:zinc_sheet",
+      "name": "Zinc Sheet",
+      "count": 1,
+      "cost": 8,
+      "unlock": [
+        "obtained:mycraft:zinc_sheet"
+      ],
+      "requirement": "Obtain your first Zinc Sheet",
+      "gateAlternatives": [
+        [
+          "obtained:mycraft:zinc_sheet"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/zinc_sheet"
+    },
+    {
+      "id": "tin_ingot",
+      "shelf": "materials",
+      "item": "mycraft:tin_ingot",
+      "name": "Tin Ingot",
+      "count": 1,
+      "cost": 8,
+      "unlock": [
+        "obtained:mycraft:tin_ingot"
+      ],
+      "requirement": "Obtain your first Tin Ingot",
+      "gateAlternatives": [
+        [
+          "obtained:mycraft:tin_ingot"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/tin_ingot"
+    },
+    {
+      "id": "tin_sheet",
+      "shelf": "materials",
+      "item": "mycraft:tin_sheet",
+      "name": "Tin Sheet",
+      "count": 1,
+      "cost": 10,
+      "unlock": [
+        "obtained:mycraft:tin_sheet"
+      ],
+      "requirement": "Obtain your first Tin Sheet",
+      "gateAlternatives": [
+        [
+          "obtained:mycraft:tin_sheet"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/tin_sheet"
+    },
+    {
+      "id": "bronze_ingot",
+      "shelf": "materials",
+      "item": "mycraft:bronze_ingot",
+      "name": "Bronze Ingot",
+      "count": 1,
+      "cost": 8,
+      "unlock": [
+        "obtained:mycraft:bronze_ingot"
+      ],
+      "requirement": "Obtain your first Bronze Ingot",
+      "gateAlternatives": [
+        [
+          "obtained:mycraft:bronze_ingot"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/bronze_ingot"
+    },
+    {
+      "id": "bronze_sheet",
+      "shelf": "materials",
+      "item": "mycraft:bronze_sheet",
+      "name": "Bronze Sheet",
+      "count": 1,
+      "cost": 10,
+      "unlock": [
+        "obtained:mycraft:bronze_sheet"
+      ],
+      "requirement": "Obtain your first Bronze Sheet",
+      "gateAlternatives": [
+        [
+          "obtained:mycraft:bronze_sheet"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/bronze_sheet"
+    },
+    {
+      "id": "brass_ingot",
+      "shelf": "materials",
+      "item": "create:brass_ingot",
+      "name": "Brass Ingot",
+      "count": 1,
+      "cost": 8,
+      "unlock": [
+        "obtained:create:brass_ingot"
+      ],
+      "requirement": "Obtain your first Brass Ingot",
+      "gateAlternatives": [
+        [
+          "obtained:create:brass_ingot"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/brass_ingot"
+    },
+    {
+      "id": "brass_sheet",
+      "shelf": "materials",
+      "item": "create:brass_sheet",
+      "name": "Brass Sheet",
+      "count": 1,
+      "cost": 10,
+      "unlock": [
+        "obtained:create:brass_sheet"
+      ],
+      "requirement": "Obtain your first Brass Sheet",
+      "gateAlternatives": [
+        [
+          "obtained:create:brass_sheet"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/brass_sheet"
+    },
+    {
+      "id": "gold_ingot",
+      "shelf": "materials",
+      "item": "minecraft:gold_ingot",
+      "name": "Gold Ingot",
+      "count": 1,
+      "cost": 24,
+      "unlock": [
+        "obtained:minecraft:gold_ingot"
+      ],
+      "requirement": "Obtain your first Gold Ingot",
+      "gateAlternatives": [
+        [
+          "obtained:minecraft:gold_ingot"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/gold_ingot"
+    },
+    {
+      "id": "gold_sheet",
+      "shelf": "materials",
+      "item": "create:golden_sheet",
+      "name": "Golden Sheet",
+      "count": 1,
+      "cost": 30,
+      "unlock": [
+        "obtained:create:golden_sheet"
+      ],
+      "requirement": "Obtain your first Golden Sheet",
+      "gateAlternatives": [
+        [
+          "obtained:create:golden_sheet"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/gold_sheet"
+    },
+    {
+      "id": "rose_gold_ingot",
+      "shelf": "materials",
+      "item": "mycraft:rose_gold_ingot",
+      "name": "Rose Gold Ingot",
+      "count": 1,
+      "cost": 22,
+      "unlock": [
+        "obtained:mycraft:rose_gold_ingot"
+      ],
+      "requirement": "Obtain your first Rose Gold Ingot",
+      "gateAlternatives": [
+        [
+          "obtained:mycraft:rose_gold_ingot"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/rose_gold_ingot"
+    },
+    {
+      "id": "rose_gold_sheet",
+      "shelf": "materials",
+      "item": "mycraft:rose_gold_sheet",
+      "name": "Rose Gold Sheet",
+      "count": 1,
+      "cost": 28,
+      "unlock": [
+        "obtained:mycraft:rose_gold_sheet"
+      ],
+      "requirement": "Obtain your first Rose Gold Sheet",
+      "gateAlternatives": [
+        [
+          "obtained:mycraft:rose_gold_sheet"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/rose_gold_sheet"
+    },
+    {
+      "id": "steel_ingot",
+      "shelf": "materials",
+      "item": "mycraft:steel_ingot",
+      "name": "Steel Ingot",
+      "count": 1,
+      "cost": 24,
+      "unlock": [
+        "obtained:mycraft:steel_ingot"
+      ],
+      "requirement": "Obtain your first Steel Ingot",
+      "gateAlternatives": [
+        [
+          "obtained:mycraft:steel_ingot"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/steel_ingot"
+    },
+    {
+      "id": "steel_sheet",
+      "shelf": "materials",
+      "item": "mycraft:steel_sheet",
+      "name": "Steel Sheet",
+      "count": 1,
+      "cost": 30,
+      "unlock": [
+        "obtained:mycraft:steel_sheet"
+      ],
+      "requirement": "Obtain your first Steel Sheet",
+      "gateAlternatives": [
+        [
+          "obtained:mycraft:steel_sheet"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/steel_sheet"
+    },
+    {
+      "id": "netherite_ingot",
+      "shelf": "materials",
+      "item": "minecraft:netherite_ingot",
+      "name": "Netherite Ingot",
+      "count": 1,
+      "cost": 120,
+      "unlock": [
+        "obtained:minecraft:netherite_ingot"
+      ],
+      "requirement": "Obtain your first Netherite Ingot",
+      "gateAlternatives": [
+        [
+          "obtained:minecraft:netherite_ingot"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/netherite_ingot"
+    },
+    {
+      "id": "netherite_sheet",
+      "shelf": "materials",
+      "item": "mycraft:netherite_sheet",
+      "name": "Netherite Sheet",
+      "count": 1,
+      "cost": 150,
+      "unlock": [
+        "obtained:mycraft:netherite_sheet"
+      ],
+      "requirement": "Obtain your first Netherite Sheet",
+      "gateAlternatives": [
+        [
+          "obtained:mycraft:netherite_sheet"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/netherite_sheet"
+    },
+    {
+      "id": "diamond",
+      "shelf": "materials",
+      "item": "minecraft:diamond",
+      "name": "Diamond",
+      "count": 1,
+      "cost": 48,
+      "unlock": [
+        "obtained:minecraft:diamond"
+      ],
+      "requirement": "Obtain your first Diamond",
+      "gateAlternatives": [
+        [
+          "obtained:minecraft:diamond"
+        ]
+      ],
+      "stockFact": "mycraft:shop/offer/diamond"
+    }
+  ],
+  "findings": [
+    "Shop gates are OR alternatives of AND conditions; purchase checks actual personal conditions, spendable XP and inventory room.",
+    "Generated cards are optional stock visibility, not acquisition or purchase completion. No authored quest prerequisite should depend on a shop card.",
+    "First acquisition gates preserve material discovery; village-gated belt/flax offers are purchase alternatives, not crafting requirements.",
+    "Recovery stock should remain accessible; no price or gate changes proposed.",
+    "Foldstone future compression offers must be coordinated with issue 270 to avoid bypassing actual fitting requirements."
+  ],
+  "limitations": [
+    "Static inventory and source inspection; no runtime tests.",
+    "Generated advancement counts verified, individual stable IDs and multiplayer FTB visibility still require validation.",
+    "Pinned branch baseline, not current main."
+  ],
+  "continuationVerification": {
+    "revision": "0a6ed652e8e3ade4dcd4a973f079bf393d210094",
+    "generatedBlob": "aaffdb17fd4562e5a20ef37371a31535ad955340",
+    "historicalGeneratedIdentical": true,
+    "currentOffers": 99,
+    "currentShelves": 8,
+    "generatedCards": 107,
+    "visibility": "Gated cards use invisible=true and advancement tasks. Personal purchase isolation is tested; unequal per-client visibility in a shared party remains unverified. Existing MaterialsShop review harness is restricted to integrated singleplayer owner.",
+    "sources": [
+      "scripts/quests.py",
+      "demo/src/main/java/dev/mycraft/copperline/ShopDiscovery.java",
+      "demo/src/testmod/java/dev/mycraft/copperline/MaterialsShopGameTests.java",
+      "demo/src/testmod/java/dev/mycraft/copperline/MaterialsShopPlayReview.java",
+      "demo/src/testmod/java/dev/mycraft/copperline/MaterialsShopReviewCapture.java"
+    ]
+  },
+  "nativeVisualReview": {
+    "inspectedAt": "83bd6c43d8341104fc607535ea921b174ddd449b",
+    "historicalBase": "dcc9f606873950eaba82e8751f712a712a7f6859",
+    "evidence": "docs/evidence/materials-shelf/",
+    "observations": [
+      "Three native screenshots inspected: 22-offer supplied preview, locked chat, bronze purchase detail.",
+      "Six paired raw receipts corroborate acquisition and return at 192 XP, persistent ingot discovery, separate locked sheet, purchase at 184 XP with one delivered ingot and original still in chest.",
+      "Duplicate chat messages do not imply duplicate delivery; final clickable array empty."
+    ],
+    "recommendations": [
+      "Retain distinct material icons and explicit prices; clarify stock completion versus progression.",
+      "Review expanded current shelf at multiple GUI scales and two clients with unequal personal discoveries."
+    ],
+    "limits": "Historical supplied singleplayer fixture, not earned progression or current multiplayer evidence. No new client execution."
+  }
+}

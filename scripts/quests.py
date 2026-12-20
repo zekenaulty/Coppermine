@@ -180,8 +180,8 @@ def shop_advancements(shop):
 def shelf_chapter(shop, ident, lang):
     """Ada's supply shelf as a quest-book chapter: a row of parcel icons per shelf, each opening to a [Buy] link.
 
-    A locked parcel's quest is invisible until its stock advancement is earned, so the shelf shows only what the
-    player can buy and grows as they progress. The links run /copperline shop buy, the same server command as the
+    A gated parcel appears when the team completes its stock task. Purchase eligibility is personal.
+    The links run /copperline shop buy, the same server command as the
     chat shelf, which checks the unlock, the price and inventory room on every click. The book cannot know a
     player's balance, so each page links the chat shelf, which shows it.
     """
@@ -206,7 +206,7 @@ def shelf_chapter(shop, ident, lang):
         lang[f"quest.{q_id}.quest_desc"] = [
             shelf.get("description", "Spend experience points on this section's supplies."),
             "Each icon in this section is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. "
-            "Locked parcels stay off the shelf until you unlock them; chat tells you when one arrives.",
+            "A teammate can reveal a parcel here. Check the chat shelf for your own unlocks before spending XP.",
             f"Prices are experience points: {levels}.",
             line(chat, {"text": " shows your balance.", "color": "gray"}),
         ]

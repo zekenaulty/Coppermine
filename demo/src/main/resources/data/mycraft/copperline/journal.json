@@ -278,7 +278,7 @@
       "mycraft:quarry/fitted_crucible_core"
     ],
     "title": "Stone from the under-line",
-    "text": "A fresh bed core turned the cobble crucible red with netherrack. Now the mill has its own cinder flour, quartz chips and soul sand without ever leaving the platform."
+    "text": "I have a new bed core for the Cobble Crucible. Ada’s drawing shows how to change the stone under the drill."
   },
   {
     "id": "quarryworks.solar_foundry",
@@ -286,7 +286,7 @@
       "mycraft:quarry/solar_kindled"
     ],
     "title": "Skyfire in the basin",
-    "text": "Nine silvered troughs on the roof brought the receiver to brass heat without a blaze in sight. One copper conduit carried the whole array down to the basin."
+    "text": "The receiver reached brass heat. Ada has opened the drawings for the next set of solar upgrades."
   },
   {
     "id": "quarryworks.solar_reserve",
@@ -342,7 +342,7 @@
       "mycraft:assay/first_quartz_chips"
     ],
     "title": "A glint in the ballast",
-    "text": "What looked like white paint in the ballast was quartz. The coarse frame held the chips. Ada tucked a copper sheet into the sample case."
+    "text": "I collected the first Quartz Chips. Four portions will make one Nether Quartz."
   },
   {
     "id": "quarryworks.lamp_sample",
@@ -350,7 +350,7 @@
       "mycraft:assay/first_luminous_grit"
     ],
     "title": "A light for the landing",
-    "text": "The fine copper weave caught something the white chips had hidden. I set aside the first grains to light the landing."
+    "text": "I set aside the first grains of Luminous Grit to light the landing."
   },
   {
     "id": "quarryworks.first_hand_sift",
@@ -358,7 +358,7 @@
       "mycraft:quarry/first_hand_sift"
     ],
     "title": "Four stones in a stream",
-    "text": "The quarry began with four stones and a bit of woven straw. I felt the weight of the first iron grain before I saw it."
+    "text": "The water carried off the dust. My first handful left a sample in the mesh."
   },
   {
     "id": "quarryworks.blue_sample",
@@ -430,7 +430,7 @@
       "mycraft:quarry/made_gardener_golem"
     ],
     "title": "A crew for the bench",
-    "text": "My first golem came off the Project Table with a trowel in its hand. Ada says the others are the same idea with heavier tools."
+    "text": "My Gardener came off the Project Table with a trowel in its hand. Ada says the others are the same idea with heavier tools."
   },
   {
     "id": "toolmaking.mixer_golem",
@@ -454,7 +454,7 @@
       "mycraft:quarry/made_assembly_golem"
     ],
     "title": "The benchside clockmaker",
-    "text": "A small brass clockmaker stands behind the Project Table now, turning gold sheets and cogwheels into precision mechanisms without a belt across the room."
+    "text": "I finished a little brass clockmaker. With a powered dock behind the Project Table it can take over the belt’s repeat orders."
   },
   {
     "id": "toolmaking.artisan_golem",
@@ -526,7 +526,7 @@
       "mycraft:journey/eye_supply"
     ],
     "title": "Fuel for a bearing",
-    "text": "Twelve Eyes are packed. The coal and cinder line has become a supply line for an expedition."
+    "text": "Twelve Eyes are packed. I saved a few more spaces in my bag for the long walk."
   },
   {
     "id": "end_journey.entered",
@@ -534,7 +534,7 @@
       "mycraft:journey/entered"
     ],
     "title": "Beyond the last address",
-    "text": "The Eye’s road led through a stronghold and into the End. The factory is behind me; its supplies came with me."
+    "text": "I reached the End. The next address is the one that gets me home."
   },
   {
     "id": "end_journey.dragon",
@@ -726,7 +726,7 @@
       "mycraft:power/first_light"
     ],
     "title": "First light",
-    "text": "Wire from the roof to the lamp, and the yard stayed lit and empty all night."
+    "text": "I checked the lamp while it glowed. Ada could read her timetable by it."
   },
   {
     "id": "power_line.banked",
@@ -734,7 +734,7 @@
       "mycraft:power/stored_charge"
     ],
     "title": "Daylight in a jar",
-    "text": "The battery’s lamp gauge brightened through the afternoon. At dusk the lights drew from it without a flicker."
+    "text": "The gauge showed charge in the battery. We have something in reserve now."
   },
   {
     "id": "power_line.more_cells",
@@ -750,7 +750,7 @@
       "mycraft:power/refinery_plant"
     ],
     "title": "The refinery as a power plant",
-    "text": "The generator went into the refinery’s spare bay. Now the plant lights the yard as well as running its line."
+    "text": "I fitted a generator into the refinery’s spare bay. The yard has a new place to draw current."
   },
   {
     "id": "power_line.concentrated",
@@ -758,7 +758,7 @@
       "mycraft:quarry/made_concentrated_solar_generator"
     ],
     "title": "Concentrated current",
-    "text": "Four panels became one, at four times the output."
+    "text": "Four solar generators became one, with four times the output."
   },
   {
     "id": "power_line.turned_shaft",
@@ -766,7 +766,7 @@
       "mycraft:power/turned_shaft"
     ],
     "title": "Sunlit shaft",
-    "text": "The shaft under the panel turned as soon as the sun came over the ridge, and the generator kept filling the wire."
+    "text": "I checked the running generator. The shaft under it was turning too."
   },
   {
     "id": "power_line.dynamo",
@@ -774,6 +774,6 @@
       "mycraft:power/dynamo_running"
     ],
     "title": "The river’s current",
-    "text": "We swapped the mill’s lid for a brass generator hatch. The shaft kept its speed and the wire filled from the river."
+    "text": "I opened the dynamo and found current on its gauge. The mill can do two jobs at once."
   }
 ]

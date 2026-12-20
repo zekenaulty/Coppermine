@@ -8,18 +8,35 @@
   },
   "quests": [
     {
+      "id": "58A2D17DC0204F85",
+      "x": 2,
+      "y": -3,
+      "icon": {
+        "id": "minecraft:dragon_head",
+        "count": 1
+      },
+      "dependencies": [
+        "1C53A54D7060F3E0"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2012EB0CB91E3CC9",
+          "type": "advancement",
+          "advancement": "mycraft:journey/dragon"
+        }
+      ]
+    },
+    {
       "id": "57274591CB4BCBF5",
-      "x": -6,
-      "y": 0,
+      "x": -4,
+      "y": -1,
       "icon": {
         "id": "mycraft:wild_gate",
         "count": 1
       },
-      "dependencies": [
-        "2B7622FE2C028996"
-      ],
-      "hide_until_deps_complete": true,
-      "hide_details_until_startable": true,
       "optional": true,
       "rewards": [
         {
@@ -52,81 +69,15 @@
       ]
     },
     {
-      "id": "61C03F0D7D5361D9",
-      "x": -3,
-      "y": 0,
-      "icon": {
-        "id": "minecraft:ender_eye",
-        "count": 1
-      },
-      "dependencies": [
-        "57274591CB4BCBF5"
-      ],
-      "hide_until_deps_complete": true,
-      "hide_details_until_startable": true,
-      "optional": true,
-      "tasks": [
-        {
-          "id": "772E705E834BA38C",
-          "type": "advancement",
-          "advancement": "mycraft:journey/eye_supply"
-        }
-      ]
-    },
-    {
-      "id": "1C53A54D7060F3E0",
-      "x": 0,
-      "y": 0,
-      "icon": {
-        "id": "minecraft:end_portal_frame",
-        "count": 1
-      },
-      "dependencies": [
-        "61C03F0D7D5361D9"
-      ],
-      "hide_until_deps_complete": true,
-      "hide_details_until_startable": true,
-      "optional": true,
-      "tasks": [
-        {
-          "id": "629F864772843447",
-          "type": "advancement",
-          "advancement": "mycraft:journey/entered"
-        }
-      ]
-    },
-    {
-      "id": "58A2D17DC0204F85",
-      "x": 3,
-      "y": 0,
-      "icon": {
-        "id": "minecraft:dragon_head",
-        "count": 1
-      },
-      "dependencies": [
-        "1C53A54D7060F3E0"
-      ],
-      "hide_until_deps_complete": true,
-      "hide_details_until_startable": true,
-      "optional": true,
-      "tasks": [
-        {
-          "id": "2012EB0CB91E3CC9",
-          "type": "advancement",
-          "advancement": "mycraft:journey/dragon"
-        }
-      ]
-    },
-    {
       "id": "5BC5A22DC4C69416",
-      "x": 6,
-      "y": 0,
+      "x": 2,
+      "y": -1,
       "icon": {
         "id": "minecraft:red_bed",
         "count": 1
       },
       "dependencies": [
-        "58A2D17DC0204F85"
+        "1C53A54D7060F3E0"
       ],
       "hide_until_deps_complete": true,
       "hide_details_until_startable": true,
@@ -140,15 +91,49 @@
       ]
     },
     {
+      "id": "1C53A54D7060F3E0",
+      "x": -1,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:end_portal_frame",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "629F864772843447",
+          "type": "advancement",
+          "advancement": "mycraft:journey/entered"
+        }
+      ]
+    },
+    {
+      "id": "61C03F0D7D5361D9",
+      "x": -4,
+      "y": 1,
+      "icon": {
+        "id": "minecraft:ender_eye",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "772E705E834BA38C",
+          "type": "advancement",
+          "advancement": "mycraft:journey/eye_supply"
+        }
+      ]
+    },
+    {
       "id": "4BEB33B44157AD51",
-      "x": 3,
-      "y": 3,
+      "x": 2,
+      "y": 1,
       "icon": {
         "id": "minecraft:chorus_flower",
         "count": 1
       },
       "dependencies": [
-        "58A2D17DC0204F85"
+        "1C53A54D7060F3E0"
       ],
       "hide_until_deps_complete": true,
       "hide_details_until_startable": true,
@@ -163,14 +148,14 @@
     },
     {
       "id": "61B682EC2A14B4A0",
-      "x": 6,
+      "x": 2,
       "y": 3,
       "icon": {
         "id": "minecraft:end_crystal",
         "count": 1
       },
       "dependencies": [
-        "5BC5A22DC4C69416"
+        "1C53A54D7060F3E0"
       ],
       "hide_until_deps_complete": true,
       "hide_details_until_startable": true,

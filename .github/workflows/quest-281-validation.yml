@@ -1,0 +1,51 @@
+name: Quest authoring validation (281)
+on:
+  push:
+    branches: [lumina/281-quest-progression]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compiler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile and verify
+        run: |
+          python scripts/quests.py build
+          python scripts/quests.py check
+          git diff --binary > quest-generated.patch
+      - name: Retain generated patch
+        uses: actions/upload-artifact@v4
+        with:
+          name: quest-generated-patch
+          path: quest-generated.patch
+      - name: Validate combined opening prototype
+        run: |
+          python - <<'PY'
+          import sys, copy, json
+          sys.path.insert(0, "scripts")
+          import quests
+          chapters = copy.deepcopy(quests.approved(quests.CHAPTERS))
+          drafts = json.load(open("docs/audits/quest-281-opening-prototype.json"))["drafts"]
+          for draft in drafts:
+              chapter = next(c for c in chapters if c["id"] == draft["chapter"])
+              existing = next((q for q in chapter["quests"] if q["id"] == draft["quest"]["id"]), None)
+              if existing is None:
+                  quests.review_draft(chapters, draft)
+                  chapter["quests"].append(draft["quest"])
+              else:
+                  assert existing == draft["quest"], "Promoted card differs from reviewed draft"
+          quests.compile_book(chapters)
+          print("Combined opening prototype validated:", len(drafts))
+          PY
+      - name: Assert committed generated output is clean
+        run: test ! -s quest-generated.patch
+      - name: Authoring tests
+        run: |
+          python scripts/quests_test.py
+          python scripts/quest_context_test.py
