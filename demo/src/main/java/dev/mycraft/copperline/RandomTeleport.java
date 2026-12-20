@@ -105,7 +105,7 @@ public final class RandomTeleport {
             (level.dimension()==Level.OVERWORLD || HubContent.Home.of(level.dimension())!=null);
     }
 
-    // WorldBorder.isWithinBounds(BlockPos) also accepts a block that only overlaps the border.
+    // WorldBorder.isWithinBounds(BlockPos) checks only the minimum X/Z corner.
     static boolean inside(WorldBorder border, BlockPos column) {
         return column.getX() >= border.getMinX() && column.getX() + 1.0 <= border.getMaxX()
             && column.getZ() >= border.getMinZ() && column.getZ() + 1.0 <= border.getMaxZ();

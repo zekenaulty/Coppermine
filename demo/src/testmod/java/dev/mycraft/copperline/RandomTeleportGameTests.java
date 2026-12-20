@@ -57,9 +57,12 @@ public final class RandomTeleportGameTests {
         border.setCenter(0, 0);
         border.setSize(9.5);
         h.assertTrue(RandomTeleport.inside(border, new BlockPos(3, 64, -4)), "interior column rejected");
-        for (var edge : new BlockPos[]{new BlockPos(4,64,0), new BlockPos(0,64,-5)}) {
-            h.assertTrue(border.isWithinBounds(edge) && !RandomTeleport.inside(border, edge),
-                "a fractional border cut through the landing column");
+        var east = new BlockPos(4, 64, 0);
+        var north = new BlockPos(0, 64, -5);
+        h.assertTrue(border.isWithinBounds(east) && !border.isWithinBounds(north),
+            "expected vanilla to test the minimum corner of each column");
+        for (var edge : new BlockPos[]{east, north, new BlockPos(-5, 64, 0), new BlockPos(0, 64, 4)}) {
+            h.assertTrue(!RandomTeleport.inside(border, edge), "partial column accepted at " + edge);
         }
         var origin = new BlockPos(-23000, 200, 14000);
         h.assertTrue(RandomTeleport.inRange(origin,-23000,14256)
