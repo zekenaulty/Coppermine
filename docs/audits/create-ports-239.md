@@ -8,13 +8,13 @@
 | --- | --- | --- |
 | Chute, smart chute | All faces. ChuteItemHandler exposes the current packet, accepts only when empty and splits on extraction. SmartChuteBlockEntity also checks activation and its filter. Its registered default is powered and rejects all insertion. | Send into the top. Leave native descent clear. A chest above also works. |
 | Depot | All faces. DepotItemHandler inserts into slot 0 subject to merge and output occupancy. Its other slots expose processing returns. | Place the fan across the top. Filter the return so it cannot withdraw untreated stock. |
-| Belt | BeltBlockEntity initializes its handler only for a transportable segment with a valid controller. A vertical drive or missing segment cannot stand in for a carrying lane. | Use a stationary funnel and buffer at the handoff if segment timing interferes. |
+| Belt | BeltBlockEntity initializes its handler only for a transportable segment with a valid controller. A vertical drive or missing segment cannot stand in for a carrying lane. | Send to a horizontal segment. A queued packet blocks another insertion at the same point even before the next tick exposes the stack. |
 | Basin | All faces expose both combined item and fluid capabilities. Input and output compartments have separate insert/extract constraints. | Meter ingredients into the basin. Respect recipe, heat, outlet and tank capacity. |
-| Crusher | CrushingWheelControllerBlockEntity exposes the gap inventory, not the two wheel axles. ProcessingInventory accepts only an empty input slot 0 and refuses extraction. | Feed a chute above a real powered inward pair. Catch normal results below in a belt or hopper. Never manufacture a controller. |
+| Crusher | CrushingWheelControllerBlockEntity exposes the gap inventory, not the two wheel axles. ProcessingInventory accepts only an empty input slot 0 and refuses extraction. | Use a real powered inward pair. Feed the gap from above or use a chute. A depot immediately below keeps results inside inventory even when full. Filter the input to valid recipes. |
 | Millstone | All faces. MillstoneInventoryHandler accepts only processable input and extracts only output. | Feed wheat and collect flour, including secondary results. Stock waits without torque. |
 | Mechanical crafter | All queries delegate to ConnectedInput.getItemHandler for the configured group. | Feed the actual connected inputs. Route the physical product to a separate receiver. |
-| Deployer | All queries resolve DeployerItemHandler. Held tool, installed filter and overflow determine extractability. | Supply the requested tool or ingredient. Verify overflow clearance during cycles. |
-| Funnel | FunnelBlockEntity has no registered standalone inventory. Its job is moving stock across the attached boundary. | Target its backing storage or let the funnel feed the belt. |
+| Deployer | All queries resolve DeployerItemHandler. Held tool, installed filter and overflow determine extractability. | Supply the requested tool or ingredient. A matching filter protects held stock. Changing it on a powered deployer moves displaced stock into extractable overflow. |
+| Funnel | FunnelBlockEntity has no registered standalone inventory. Its job is moving stock across the attached boundary. | Target its backing storage. A pulling funnel facing against belt travel can hold a packet when the filter rejects it or storage fills. |
 | Mechanical saw | Item handler on every face except down. ProcessingInventory disallows extracting the active input. | Use its normal output path and a catcher. |
 | Packager | All faces. PackagerItemHandler deals in boxes and checks pending work and unpack simulation. | Route packages or use the attached inventory for ordinary stock. |
 | Item drain, spout | Drain items horizontally and access fluid except from above. Spout fluid on every face except down. | Leave the working surface clear. Probe fill/drain separately. |
@@ -26,7 +26,22 @@
 
 [Route discovery](../../demo/src/main/java/dev/mycraft/copperline/ConduitRoutes.java) skips unloaded destinations. [Transfer](../../demo/src/main/java/dev/mycraft/copperline/ConduitTransfer.java) queries current handlers, simulates available space, pays and returns changed-mind remainders. Its last-resort item refund can drop an item if even the source refuses the return. That exceptional fallback is distinct from full receivers, which never authorize extraction. Do not generalize it into an outlet.
 
-Before adding any adapter, repeat with a full destination, competing extraction, changed filter, facing change and save/reload mid-cycle. Unload the receiving chunk while keeping the source loaded. Check that no ticket is created, that the source stays paid only for delivered amounts and that reopening resolves a fresh handler. Verify actual throughput separately for moving belts, connected crafters, deployer overflow, saw exit, packages and the paired crusher. Include filtered smart chutes and claim-denied access. These remain live verification work.
+### Powered lines and reloads
+
+[Line tests](../../demo/src/testmod/java/dev/mycraft/copperline/CreateConduitLineGameTests.java) exercise the real item handlers with a four-item transfer limit. The lines use native Create tickers and disposable test worlds.
+
+| Setup | Required outcome |
+| --- | --- |
+| Barrel → conduit → moving belt → brass funnel → barrel | Of six named ingots, four enter the belt. A second pulse at the occupied entry costs nothing. The packet stops for a rejecting filter, waits for space after the filter opens, then enters the single free slot with its name intact. |
+| Barrel → conduit → powered deployer above a depot | A plank filter rejects stone and protects four planks against withdrawal. One shaft and one plank become a cogwheel. A second conduit withdraws the cog before the next cycle. Changing the filter makes the other three planks recoverable once. |
+| Barrel → conduit → powered wheel gap → blocked depot | The controller accepts four of seven sand and protects its input. A save and load of the controller must preserve the four clay balls and the exact number of gold fines rolled before discharge. |
+| Barrel → paired conduits → distant depot | After four of seven named ingots arrive, let the remote chunk unload. Retry while absent and wait through an automatic extraction interval. The test reloads the chunk, withdraws the first packet from the new handler and sends the last three. |
+
+Remove a finished cogwheel promptly if you want a small one. Create can deploy a second plank onto that cogwheel to produce a large cogwheel. An input filter on the deployer does not control what the depot offers for processing.
+
+The crusher accepts items even without a recipe. Create clears those inputs during processing. Its ProcessingInventory can call its insertion callback during simulation, so a timer alone does not prove a payment. Check both inventories. Place a compatible catcher directly below the controller before starting. Without one, Create can discharge loose items itself.
+
+The remote test covers a receiver unloading between paid batches. It does not interrupt a synchronous server transaction. Additional cases for investigation include competing extractors, live facing changes, denied claims, connected crafter products and powered saw output. None of these fixtures adds an adapter.
 
 ## Proposal requiring owner approval
 
