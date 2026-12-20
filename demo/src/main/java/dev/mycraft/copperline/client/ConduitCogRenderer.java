@@ -16,6 +16,8 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 /** Render the original north-facing gear about its axle, in the world and in the port map. */
 final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitEntity> {
@@ -69,7 +71,16 @@ final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitE
             var shell = SolarThermalContent.CONDUIT.get().withPropertiesOf(state);
             Minecraft.getInstance().getBlockRenderer().renderSingleBlock(shell, pose, buffers, light, overlay);
         }
-        ConduitRails.draw(conduit, partial, pose, buffers, light, overlay);
+        var sleeve = ConduitRails.sleeveAxis(conduit);
+        float rotation = ConduitRails.rotation(conduit);
+        ConduitRails.draw(conduit, partial, pose, buffers, light, overlay, sleeve == null, rotation);
+        // Only the straight sleeve carries the small item gears. Junction covers and the
+        // large endpoint extraction cogs are attached to fixed world-facing sockets.
+        Quaternionf spin = rotation == 0 || sleeve != conduit.shaftAxis() ? null : switch (sleeve) {
+            case X -> Axis.XP.rotation(rotation);
+            case Y -> Axis.YP.rotation(rotation);
+            case Z -> Axis.ZP.rotation(rotation);
+        };
         float angle = conduit.itemGearAngle(partial);
         var mc = Minecraft.getInstance();
         var renderer = mc.getBlockRenderer().getModelRenderer();
@@ -80,16 +91,17 @@ final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitE
             // The port map uses an orthographic projection instead of the world camera.
             if (link == CopperlineConduitBlock.Link.NONE) {
                 var pos = conduit.getBlockPos();
-                var normal = pose.last().normal();
-                double facing = camera == null
-                        ? normal.m02() * side.getStepX() + normal.m12() * side.getStepY() + normal.m22() * side.getStepZ()
-                        : (camera.x - pos.getX() - .5) * side.getStepX()
-                        + (camera.y - pos.getY() - .5) * side.getStepY()
-                        + (camera.z - pos.getZ() - .5) * side.getStepZ();
+                var n = new Vector3f(side.getStepX(), side.getStepY(), side.getStepZ());
+                if (spin != null) n.rotate(spin);
+                double facing = camera == null ? pose.last().normal().transform(n).z
+                        : (camera.x - pos.getX() - .5) * n.x
+                        + (camera.y - pos.getY() - .5) * n.y
+                        + (camera.z - pos.getZ() - .5) * n.z;
                 if (facing <= 0) continue;
             }
             pose.pushPose();
             pose.translate(.5, .5, .5);
+            if (link == CopperlineConduitBlock.Link.NONE && spin != null) pose.mulPose(spin);
             switch (side) {
                 case EAST -> pose.mulPose(Axis.YP.rotationDegrees(-90));
                 case WEST -> pose.mulPose(Axis.YP.rotationDegrees(90));
@@ -98,7 +110,12 @@ final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitE
                 case DOWN -> pose.mulPose(Axis.XP.rotationDegrees(-90));
             }
             if (link == CopperlineConduitBlock.Link.NONE) {
+                float radius = sleeve == null ? ConduitRails.HUB_RADIUS :
+                        sleeve == side.getAxis() ? CopperlineConduitBlock.ITEM_RADIUS / 16 : ConduitRails.RADIUS;
                 // Mount and gears share the same local axis and visibility in either casing.
+                pose.translate(0, 0, -radius);
+                pose.scale(.8f, .8f, .8f);
+                pose.translate(0, 0, CopperlineConduitBlock.ITEM_RADIUS / 16);
                 pose.mulPose(Axis.ZP.rotationDegrees(30));
                 pose.pushPose();
                 pose.translate(-.5, -.5, -.5);

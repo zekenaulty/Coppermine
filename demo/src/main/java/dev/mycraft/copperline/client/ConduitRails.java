@@ -3,6 +3,7 @@ package dev.mycraft.copperline.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
 import dev.mycraft.copperline.CopperlineConduitBlock;
 import dev.mycraft.copperline.CopperlineConduitEntity;
 import net.minecraft.client.Minecraft;
@@ -15,21 +16,48 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 
-/** Four square pipes straddle the edges of the original 4.8-pixel item casing. */
+/** One chamfered hollow sleeve around the baked 4.8-pixel item liner. Each diagonal facet IS
+ * a channel. The static liner keeps the cargo aperture and the distant block model intact. */
 final class ConduitRails {
     private static final ResourceLocation ENERGY = pipe("energy"), SIGNAL = pipe("signal"),
             HEAT = pipe("heat"), FLUID = pipe("fluid");
     private static final ResourceLocation WHITE = ResourceLocation.withDefaultNamespace("block/white_concrete");
     private static final ResourceLocation MAGMA = ResourceLocation.withDefaultNamespace("block/magma");
     private static final Direction[] AXES = {Direction.SOUTH, Direction.EAST, Direction.UP};
-    private static final float OUTER = CopperlineConduitBlock.BUNDLE_RADIUS / 16f;
-    private static final float INNER = 2f / 16f;
+    private static final ResourceLocation SHAFT = pipe("shaft"), WINDOW = pipe("inner_span"),
+            RIM = pipe("forged"), HUB = pipe("copper"), CLEAR_HUB = pipe("window");
+    // The swept radius is 4.206 px, inside the original 4.25 px collision envelope.
+    static final float RADIUS = 3.68f / 16, SHOULDER = 2.04f / 16, HUB_RADIUS = CopperlineConduitBlock.BUNDLE_RADIUS / 16f;
+    private static final float STOP = CopperlineConduitBlock.ITEM_RADIUS / 16f;
+    private static final float STRAP = .5f / 16f;
+    private static final float DIAGONAL = .70710678f;
+    private static final Direction[] SIDES = Direction.values();
+
+    /** Bare blocks use the inventory orientation. A multi-axis junction has no single sleeve. */
+    static Direction.Axis sleeveAxis(CopperlineConduitEntity be) {
+        Direction.Axis sleeve = null;
+        var state = be.getBlockState();
+        for (var axis : AXES) {
+            if (!CopperlineConduitBlock.connected(state, axis)
+                    && !CopperlineConduitBlock.connected(state, axis.getOpposite())) continue;
+            if (sleeve != null) return null;
+            sleeve = axis.getAxis();
+        }
+        return sleeve == null ? Direction.Axis.X : sleeve;
+    }
+
+    static float rotation(CopperlineConduitEntity be) {
+        var axis = be.shaftAxis();
+        return axis == null || be.getSpeed() == 0 ? 0
+                : KineticBlockEntityRenderer.getAngleForBe(be, be.getBlockPos(), axis);
+    }
 
     private static ResourceLocation pipe(String name) {
         return ResourceLocation.fromNamespaceAndPath("mycraft", "block/conduit_" + name);
     }
 
-    static void draw(CopperlineConduitEntity be, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+    static void draw(CopperlineConduitEntity be, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay,
+                     boolean junction, float angle) {
         var state = be.getBlockState();
         var atlas = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
         var energy = atlas.apply(ENERGY);
@@ -44,75 +72,102 @@ final class ConduitRails {
             tint = ext.getTintColor();
         }
         var white = atlas.apply(WHITE);
+        boolean clear = state.getValue(CopperlineConduitBlock.TRANSPARENT);
+        var body = atlas.apply(clear ? WINDOW : SHAFT);
+        var rim = atlas.apply(RIM);
         // A bounded, shared clock keeps neighboring sections in phase, even far into a save.
         float time = be.getLevel() == null ? 0 : (be.getLevel().getGameTime() % 2400) + partial;
         var out = buffers.getBuffer(RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS));
-        int axes = 0;
-        for (var axis : AXES) {
-            if (CopperlineConduitBlock.connected(state, axis)
-                    || CopperlineConduitBlock.connected(state, axis.getOpposite())) axes++;
+        boolean bare = true;
+        for (var side : SIDES) if (CopperlineConduitBlock.connected(state, side)) bare = false;
+        // A fixed bearing at a bend or tee separates the moving axis from stationary side taps.
+        if (junction) {
+            var face = atlas.apply(clear ? CLEAR_HUB : HUB);
+            for (var side : SIDES) {
+                pose.pushPose();
+                pose.translate(.5, .5, .5);
+                pose.mulPose(side.getRotation());
+                pose.mulPose(Axis.XP.rotationDegrees(-90));
+                var hub = new Span(pose.last(), out, 0, HUB_RADIUS, light, overlay, white);
+                if (CopperlineConduitBlock.connected(state, side)) hub.bearing(rim);
+                else {
+                    hub.cap(face, HUB_RADIUS, 1, HUB_RADIUS);
+                    if (clear) hub.lip(rim, HUB_RADIUS + .001f, 1, 0, STRAP, HUB_RADIUS, STRAP, -HUB_RADIUS);
+                }
+                pose.popPose();
+            }
         }
-        // Stop flush with the original casing at dead ends. At bends, meet the perpendicular pipes.
-        float stop = axes > 1 ? OUTER - .004f : CopperlineConduitBlock.ITEM_RADIUS / 16f + .0005f;
         for (var axis : AXES) {
             boolean positive = CopperlineConduitBlock.connected(state, axis);
             boolean negative = CopperlineConduitBlock.connected(state, axis.getOpposite());
-            if (!positive && !negative && !(axes == 0 && axis == Direction.EAST)) continue;
+            if (!positive && !negative && !(bare && axis == Direction.EAST)) continue;
             pose.pushPose();
             pose.translate(.5, .5, .5);
             if (axis == Direction.EAST) pose.mulPose(Axis.YP.rotationDegrees(90));
             if (axis == Direction.UP) pose.mulPose(Axis.XP.rotationDegrees(-90));
-            // Opposite arms are a single extrusion. Offset perpendicular surfaces at bends.
-            float inset = axis.getAxis().ordinal() * .00125f;
-            float start = negative ? -.5f : -stop;
-            float end = positive ? .5f : stop;
-            var span = new Span(pose.last(), out, start, end, inset, light, overlay, white);
-            span.pipe(1, 1, energy, be.energyLight());
-            span.pipe(-1, 1, signal, be.signalLight());
-            span.pipe(1, -1, fluid, be.fluidLight());
-            span.pipe(-1, -1, heat, be.heatLight());
-            // Opaque depth writes keep the narrow highlights in front of their longer backing strips.
-            if (be.energyLight() > 0) span.charge(time, be.energyLight());
-            if (be.signalLight() > 0) span.meter(be.signalLight());
-            if (be.heatLight() > 0) span.embers(time, be.heatLight(), atlas.apply(MAGMA));
-            if (liquid != null) {
-                if (negative) span.current(liquid, tint, start, 0, -be.fluidDirection(axis.getOpposite()), time);
-                if (positive) span.current(liquid, tint, 0, end, be.fluidDirection(axis), time);
-            }
-            if (be.cover() != null) {
-                int color = be.cover().getTextureDiffuseColor() | 0xff000000;
-                if (positive) span.collar(.32f, color);
-                if (negative) span.collar(-.32f, color);
-                if (axes == 0) span.collar(0, color);
+            boolean drive = be.shaftAxis() == axis.getAxis();
+            if (drive && angle != 0) pose.mulPose(Axis.ZP.rotation(angle));
+            // On a straight run the two halves share a continuous UV and a single set of faces.
+            for (int sign = -1; sign <= 1; sign += 2) {
+                if (!junction && sign > 0) break;
+                if (junction && !(sign < 0 ? negative : positive)) continue;
+                float start = junction && sign > 0 ? HUB_RADIUS : negative ? -.5f : -STOP;
+                float end = junction && sign < 0 ? -HUB_RADIUS : positive ? .5f : STOP;
+                var span = new Span(pose.last(), out, start, end, light, overlay, white);
+                span.sleeve(body, 0, start, end, 0xffffffff);
+                // Tie the axle plates to the bevels across the clear pane. Leave the bore open.
+                if (clear && !junction) span.sleeve(rim, .001f, -STRAP, STRAP, 0xffffffff);
+                span.channel(1, 1, energy, be.energyLight());
+                span.channel(-1, 1, signal, be.signalLight());
+                span.channel(1, -1, fluid, be.fluidLight());
+                span.channel(-1, -1, heat, be.heatLight());
+                if (be.energyLight() > 0) span.charge(time, be.energyLight());
+                if (be.signalLight() > 0) span.meter(be.signalLight());
+                if (be.heatLight() > 0) span.embers(time, be.heatLight(), atlas.apply(MAGMA));
+                if (liquid != null) {
+                    if (start < 0 && negative) span.current(liquid, tint, start, Math.min(0, end), -be.fluidDirection(axis.getOpposite()), time);
+                    if (end > 0 && positive) span.current(liquid, tint, Math.max(0, start), end, be.fluidDirection(axis), time);
+                }
+                if (!junction) {
+                    if (!negative) span.endRim(rim, -1);
+                    if (!positive) span.endRim(rim, 1);
+                }
+                if (drive) {
+                    if (end > 0 && positive && be.shaftOpen(axis)) span.collar(.451f, .016f, 0xffffbd5b);
+                    if (start < 0 && negative && be.shaftOpen(axis.getOpposite())) span.collar(-.451f, .016f, 0xffffbd5b);
+                }
+                if (be.cover() != null) {
+                    int color = be.cover().getTextureDiffuseColor() | 0xff000000;
+                    if (positive && end > 0) span.collar(.32f, .041f, color);
+                    if (negative && start < 0) span.collar(-.32f, .041f, color);
+                    if (bare) span.collar(0, .041f, color);
+                }
             }
             pose.popPose();
         }
     }
 
     private record Span(PoseStack.Pose pose, VertexConsumer out, float start, float end,
-                        float inset, int light, int overlay, TextureAtlasSprite white) {
-        // A short wrap at the shoulder keeps the gears, port tips and animated rails visible.
-        void collar(float center, int color) {
-            float r = OUTER + .006f;
-            float a = center - .041f, b = center + .041f;
-            quad(white, -r, r, r, r, 0, 1, color, light, a, b, 0, 1);
-            quad(white, r, -r, -r, -r, 0, -1, color, light, a, b, 0, 1);
-            quad(white, r, r, r, -r, 1, 0, color, light, a, b, 0, 1);
-            quad(white, -r, -r, -r, r, -1, 0, color, light, a, b, 0, 1);
+                        int light, int overlay, TextureAtlasSprite white) {
+        private void sleeve(TextureAtlasSprite sprite, float lift, float a, float b, int color) {
+            float r = RADIUS + lift;
+            quad(sprite, -SHOULDER, r, SHOULDER, r, 0, 1, color, light, a, b, a+.5f, b+.5f);
+            quad(sprite, r, SHOULDER, r, -SHOULDER, 1, 0, color, light, a, b, a+.5f, b+.5f);
+            quad(sprite, SHOULDER, -r, -SHOULDER, -r, 0, -1, color, light, a, b, a+.5f, b+.5f);
+            quad(sprite, -r, -SHOULDER, -r, SHOULDER, -1, 0, color, light, a, b, a+.5f, b+.5f);
         }
 
-        void pipe(int sx, int sy, TextureAtlasSprite sprite, int power) {
-            float x0 = sx * (INNER + inset), x1 = sx * (OUTER - inset);
-            float y0 = sy * (INNER + inset), y1 = sy * (OUTER - inset);
+        private void collar(float center, float radius, int color) {
+            float a = center - radius, b = center + radius;
+            sleeve(white, .005f, a, b, color);
+            for (int sx = -1; sx <= 1; sx += 2) for (int sy = -1; sy <= 1; sy += 2)
+                strip(sx, sy, white, a, b, 0, 0, 1, color, light, .005f);
+        }
+
+        private void channel(int sx, int sy, TextureAtlasSprite sprite, int power) {
             int glow = Math.max(light & 255, power * 16) | (light & 0xffff0000);
             int shade = power == 0 ? 201 : 216 + power * 39 / 15;
-            int color = 0xff000000 | shade * 0x010101;
-            side(sprite, x0, y1, x1, y1, 0, sy, color, glow);
-            side(sprite, x1, y1, x1, y0, sx, 0, color, glow);
-            side(sprite, x1, y0, x0, y0, 0, -sy, color, glow);
-            side(sprite, x0, y0, x0, y1, -sx, 0, color, glow);
-            if (start > -.5f) cap(sprite, x0, y0, x1, y1, start, -1);
-            if (end < .5f) cap(sprite, x0, y0, x1, y1, end, 1);
+            strip(sx, sy, sprite, start, end, 0, start + .5f, end + .5f, 0xff000000 | shade * 0x010101, glow, 0);
         }
 
         // Slide the actual fluid sprite. Split at the UV seam so it never samples a neighboring tile.
@@ -180,21 +235,15 @@ final class ConduitRails {
             strip(sx, sy, white, a, b, margin, 0, 1, color, 0xf000f0, .002f + margin * .02f);
         }
 
-        // Two outward faces, recessed between the existing metal edges.
+        // An inset on the single bevel face, with a sub-pixel depth offset for live readings.
         private void strip(int sx, int sy, TextureAtlasSprite sprite, float a, float b, float margin,
                            float v0, float v1, int color, int glow, float lift) {
-            float lo = INNER + margin, hi = OUTER - margin, outer = OUTER - inset + lift;
-            quad(sprite, lo*sx, outer*sy, hi*sx, outer*sy, 0, sy, color, glow, a, b, v0, v1);
-            quad(sprite, outer*sx, lo*sy, outer*sx, hi*sy, sx, 0, color, glow, a, b, v0, v1);
-        }
-
-        private void side(TextureAtlasSprite sprite, float x, float y, float u, float v,
-                          int nx, int ny, int color, int glow) {
-            quad(sprite, x, y, u, v, nx, ny, color, glow, start, end, start + .5f, end + .5f);
+            float lo = SHOULDER + margin * DIAGONAL, hi = RADIUS + lift - margin * DIAGONAL;
+            quad(sprite, lo*sx, hi*sy, hi*sx, lo*sy, DIAGONAL*sx, DIAGONAL*sy, color, glow, a, b, v0, v1);
         }
 
         private void quad(TextureAtlasSprite sprite, float x, float y, float u, float v,
-                          int nx, int ny, int color, int glow, float a, float b, float v0, float v1) {
+                          float nx, float ny, int color, int glow, float a, float b, float v0, float v1) {
             float top = sprite.getV(v0), bottom = sprite.getV(v1);
             vertex(x,y,a, sprite.getU0(),top, nx,ny,0, color,glow);
             vertex(u,v,a, sprite.getU1(),top, nx,ny,0, color,glow);
@@ -202,15 +251,44 @@ final class ConduitRails {
             vertex(x,y,b, sprite.getU0(),bottom, nx,ny,0, color,glow);
         }
 
-        private void cap(TextureAtlasSprite sprite, float x, float y, float u, float v, float z, int nz) {
-            int color = 0xff898f9b;
-            vertex(x,y,z, sprite.getU0(),sprite.getV0(), 0,0,nz, color,light);
-            vertex(u,y,z, sprite.getU1(),sprite.getV0(), 0,0,nz, color,light);
-            vertex(u,v,z, sprite.getU1(),sprite.getV1(), 0,0,nz, color,light);
-            vertex(x,v,z, sprite.getU0(),sprite.getV1(), 0,0,nz, color,light);
+        // A square lip leaves the bore open and covers the swept outline of the rotating sleeve.
+        private void bearing(TextureAtlasSprite rim) {
+            for (int i = 0; i < 4; i++)
+                lip(rim, HUB_RADIUS, 1, i, HUB_RADIUS, HUB_RADIUS, STOP, STOP);
         }
 
-        private void vertex(float x, float y, float z, float u, float v, int nx, int ny, int nz, int color, int glow) {
+        private void endRim(TextureAtlasSprite rim, int sign) {
+            // Offset the lip from the square glass liner to avoid fighting at intermediate angles.
+            float z = sign * (STOP + .00075f);
+            float bore = STOP * DIAGONAL;
+            for (int i = 0; i < 4; i++) {
+                lip(rim, z, sign, i, SHOULDER, RADIUS, bore, bore);
+                // Fill the diagonal corner between the two rectangular shoulders.
+                point(rim, z, sign, i, SHOULDER, RADIUS, 0, 0);
+                point(rim, z, sign, i, RADIUS, SHOULDER, 1, 0);
+                point(rim, z, sign, i, bore, bore, 1, 1);
+                point(rim, z, sign, i, bore, bore, 0, 1);
+            }
+        }
+
+        private void lip(TextureAtlasSprite sprite, float z, int sign, int i, float width, float height, float x, float y) {
+            point(sprite, z, sign, i, -width, height, 0, 0);
+            point(sprite, z, sign, i, width, height, 1, 0);
+            point(sprite, z, sign, i, x, y, 1, 1);
+            point(sprite, z, sign, i, -x, y, 0, 1);
+        }
+
+        private void point(TextureAtlasSprite sprite, float z, int sign, int i, float x, float y, float u, float v) {
+            float px = switch(i) { case 0 -> x; case 1 -> y; case 2 -> -x; default -> -y; };
+            float py = switch(i) { case 0 -> y; case 1 -> -x; case 2 -> -y; default -> x; };
+            vertex(px, py, z, sprite.getU(u), sprite.getV(v), 0, 0, sign, 0xffffffff, light);
+        }
+
+        private void cap(TextureAtlasSprite sprite, float z, int nz, float r) {
+            lip(sprite, z, nz, 0, r, r, r, -r);
+        }
+
+        private void vertex(float x, float y, float z, float u, float v, float nx, float ny, float nz, int color, int glow) {
             out.addVertex(pose, x, y, z).setColor(color).setUv(u, v).setOverlay(overlay)
                     .setLight(glow).setNormal(pose, nx, ny, nz);
         }
