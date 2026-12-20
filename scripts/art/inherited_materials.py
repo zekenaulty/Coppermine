@@ -14,6 +14,8 @@ def inherited_step(namespace, name, reason):
     if namespace in {"minecraft", "create"} and name.startswith("trims/"):
         return "Keep trim masks and palettes"
     if namespace == "minecraft":
+        if name in {"entity/conduit/wind", "entity/conduit/wind_vertical"}:
+            return "Keep fixed-height wind masks"
         if name.startswith(("entity/banner/", "entity/shield/")):
             return "Keep dye masks"
         if name.startswith(("colormap/", "effect/")) or name == "misc/white":
