@@ -41,6 +41,28 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         view.drawer=CountedTableDrawer.concat(a.availableForPlanning(),b.availableForPlanning());
         return view;
     }
+    /** Detached payment ledger for ordinary cargo slots. Physical slot capacity is checked on repacking. */
+    static ProjectTableEntity cargoView(net.neoforged.neoforge.items.IItemHandler cargo, int slots) {
+        var view = new ProjectTableEntity(BlockPos.ZERO, ProjectTableContent.BLOCK.get().defaultBlockState());
+        view.drawer = new CountedTableDrawer(slots);
+        for (int slot = 0; slot < slots; slot++) view.drawer.migrate(slot, cargo.getStackInSlot(slot));
+        return view;
+    }
+    /** Detached planning view for routine crafting and gardening. Don't advertise named or configured items. */
+    static ProjectTableEntity companionInputs(ProjectTableEntity travel, ProjectTableEntity table) {
+        travel.drawer = travel.drawer.compactAvailableCopy(item -> item.isComponentsPatchEmpty() ? 0 : Integer.MAX_VALUE);
+        if (table != null) {
+            var usable = table.drawer.compactAvailableCopy(item ->
+                    item.isComponentsPatchEmpty() ? table.protectedUnits(item) : Integer.MAX_VALUE);
+            travel.drawer = CountedTableDrawer.concat(travel.drawer, usable);
+        }
+        return travel;
+    }
+    /** First occupied drawer address at or beyond from, or -1 if there is none. */
+    int nextSupplySlot(int from) {
+        int next = drawer.nextOccupied(Math.max(0, from - GRID));
+        return next < 0 ? -1 : next + GRID;
+    }
     private CountedTableDrawer availableForPlanning(){
         if(reserves.empty())return drawer;
         return drawer.availableCopy(this::protectedUnits);

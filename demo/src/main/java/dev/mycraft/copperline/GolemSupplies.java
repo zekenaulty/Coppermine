@@ -24,15 +24,21 @@ final class GolemSupplies {
     }
 
     static GolemSupplies reserve(List<ProjectTableEntity> stores, List<Ingredient> order) {
+        return reserve(stores, order, false);
+    }
+    static GolemSupplies reservePlain(List<ProjectTableEntity> stores, List<Ingredient> order) {
+        return reserve(stores, order, true);
+    }
+    private static GolemSupplies reserve(List<ProjectTableEntity> stores, List<Ingredient> order, boolean plain) {
         var needs = order.stream().filter(i -> !i.isEmpty()).toList();
         if (needs.size() > ProjectTableEntity.MAX_ORDER || stores.isEmpty()) return null;
         var groups = new ArrayList<Group>();
         for (int n = 0; n < stores.size(); n++) {
             var store = stores.get(n);
             if (store.isRemoved()) return null;
-            for (int slot = ProjectTableEntity.GRID; slot < ProjectTableEntity.GRID + store.drawerSlots(); slot++) {
+            for (int slot = store.nextSupplySlot(ProjectTableEntity.GRID); slot >= 0; slot = store.nextSupplySlot(slot + 1)) {
                 var sample = store.drawerPreview(slot);
-                if (!sample.isEmpty()) groups.add(new Group(n, slot, sample.copyWithCount(1), store.automationCount(slot)));
+                if (!sample.isEmpty() && (!plain || sample.isComponentsPatchEmpty())) groups.add(new Group(n, slot, sample.copyWithCount(1), store.automationCount(slot)));
             }
         }
         // Spend ordinary stock before a player's configured machines. Ties keep buffer-first order.
@@ -59,13 +65,16 @@ final class GolemSupplies {
         for (int i = 0; i < staged.size(); i++) stores.get(i).applySupply(staged.get(i));
         return true;
     }
+    boolean returnContainers() {
+        for (int i = 0; i < payment.size(); i++) {
+            var paid = paid(i);
+            if (paid.hasCraftingRemainingItem() && !refund(i, paid.getCraftingRemainingItem())) return false;
+        }
+        return true;
+    }
     static boolean transform(List<ProjectTableEntity> stores, List<Ingredient> ingredients, List<ItemStack> outs, boolean simulate) {
         var tx = reserve(stores, ingredients);
-        if (tx == null) return false;
-        for (int i = 0; i < tx.payment.size(); i++) {
-            var paid = tx.paid(i);
-            if (paid.hasCraftingRemainingItem() && !tx.refund(i, paid.getCraftingRemainingItem())) return false;
-        }
+        if (tx == null || !tx.returnContainers()) return false;
         for (var result : outs) if (!tx.put(0, result)) return false;
         return simulate || tx.commit();
     }

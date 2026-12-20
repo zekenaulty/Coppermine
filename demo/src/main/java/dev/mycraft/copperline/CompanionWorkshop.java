@@ -1,5 +1,7 @@
 package dev.mycraft.copperline;
 
+import java.util.List;
+import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -8,6 +10,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -22,7 +28,18 @@ final class CompanionWorkshop {
     private ItemStack hearth=ItemStack.EMPTY;
     private boolean running;
     private int cargoPages=1;
+    static final int ARTISAN=0, ASSEMBLY=1, MIXER=2, PRESS=3, GARDENER=4, PROFESSIONS=5;
+    static final int HEAT_CAPACITY=20000;
+    private int heat;
+    boolean gardening;
+    final CompanionLogistics logistics=new CompanionLogistics();
+    final CompanionProduction production=new CompanionProduction(this);
+    final ItemStackHandler professions=new ItemStackHandler(PROFESSIONS){
+        @Override public int getSlotLimit(int slot){return 1;}
+        @Override public boolean isItemValid(int slot,ItemStack stack){return profession(stack)==slot;}
+    };
     final GolemSkills skills=new GolemSkills();
+    final FluidTank basin=new FluidTank(4000);
     final ItemStackHandler gear=new ItemStackHandler(EQUIPMENT_SLOTS){
         @Override public int getSlotLimit(int slot){return 1;}
         @Override public boolean isItemValid(int slot,ItemStack item){return accepts(slot,item);}
@@ -41,6 +58,137 @@ final class CompanionWorkshop {
     ItemStack tool(){return gear.getStackInSlot(TOOL);}
     ItemStack battery(){return gear.getStackInSlot(SPRING);}
     boolean hearthFitted(){return !hearth.isEmpty()||refinery!=null&&!refinery.hearth.empty();}
+    boolean hasProfession(int slot){return !professions.getStackInSlot(slot).isEmpty();}
+    static int profession(ItemStack stack){
+        if(stack.is(ArtisanGolemContent.ITEM.get()))return ARTISAN;
+        if(stack.is(GolemContent.ASSEMBLY_GOLEM_ITEM.get()))return ASSEMBLY;
+        if(stack.is(ProcessGolemContent.MIXER_ITEM.get()))return MIXER;
+        if(stack.is(ProcessGolemContent.PRESS_ITEM.get()))return PRESS;
+        if(stack.is(GardenContent.GARDENER_ITEM.get()))return GARDENER;
+        return -1;
+    }
+    CompanionGolem golem(){return golem;}
+    int heat(){return heat;}
+    // Burn at most one plain fuel item, and only on a successful action needing it. In particular,
+    // never consume a Cobbleforge coal find simply because the companion has an empty heat bank.
+    private static int fuelHeat(ItemStack stack) {
+        if (stack.isEmpty() || !stack.isComponentsPatchEmpty()
+                || !(stack.is(Items.COAL) || stack.is(Items.CHARCOAL) || stack.is(Items.COAL_BLOCK))) return 0;
+        return Math.clamp(stack.getBurnTime(RecipeType.SMELTING), 0, HEAT_CAPACITY);
+    }
+    boolean canSpendHeat(int amount) { return payHeat(amount, true); }
+    boolean spendHeat(int amount) { return payHeat(amount, false); }
+    private boolean payHeat(int amount, boolean simulate) {
+        if (amount < 0 || amount > HEAT_CAPACITY) return false;
+        if (heat < amount) {
+            for (int i = 0; i < cargoSlots(); i++) {
+                int burn = fuelHeat(cargo.getStackInSlot(i));
+                if (burn < amount - heat) continue;
+                if (simulate) return true;
+                cargo.extractItem(i, 1, false);
+                heat = Math.min(HEAT_CAPACITY, heat + burn);
+                break;
+            }
+        }
+        if (heat < amount) return false;
+        if (!simulate) heat -= amount;
+        return true;
+    }
+    boolean hasDrive(){
+        return !battery().isEmpty()?DriveBattery.charge(battery())>=2
+                :RefineryEngines.tier(gear.getStackInSlot(ENGINE))>=0||golem.level() instanceof ServerLevel sl&&solarWatts(sl)>0;
+    }
+    boolean drive(){return battery().isEmpty()?hasDrive():DriveBattery.spend(battery(),2);}
+    ProjectTableEntity cargoStock() {
+        return ProjectTableEntity.cargoView(cargo, cargoSlots());
+    }
+    WorkshopPlanner.Stock stock() {
+        return new WorkshopPlanner.Stock() {
+            public ProjectTableEntity view() { return ProjectTableEntity.companionInputs(cargoStock(), table); }
+            public boolean transform(List<Ingredient> inputs, List<ItemStack> outputs, boolean simulate) {
+                return process(inputs, outputs, 0, simulate);
+            }
+        };
+    }
+
+    /** Reserve the fuel from cargo *after* the materials, so it cannot also pay for an ingredient. */
+    boolean process(List<Ingredient> inputs, List<ItemStack> outputs, int cost, boolean simulate) {
+        if (cost < 0 || cost > HEAT_CAPACITY) return false;
+        int[] bank = {heat};
+        boolean ok = transact(stores -> {
+            var tx = GolemSupplies.reservePlain(stores, inputs);
+            if (tx == null || !tx.returnContainers() || !tx.commit()) return false;
+            if (bank[0] < cost) {
+                var travel = stores.getLast();
+                for (int slot = ProjectTableEntity.GRID; slot < travel.getContainerSize(); slot++) {
+                    int burn = fuelHeat(travel.drawerPreview(slot));
+                    if (burn < cost - bank[0]) continue;
+                    if (travel.withdrawAutomated(slot, 1, false).isEmpty()) return false;
+                    bank[0] = Math.min(HEAT_CAPACITY, bank[0] + burn);
+                    break;
+                }
+            }
+            return bank[0] >= cost && putOutputs(stores, outputs);
+        }, simulate);
+        if (ok && !simulate) heat = bank[0] - cost;
+        return ok;
+    }
+
+    private static boolean putOutputs(List<ProjectTableEntity> stores, List<ItemStack> outputs) {
+        for (var stack : outputs) {
+            if (stack.isEmpty()) continue;
+            if (!storable(stack)) return false;
+            var rest = stack;
+            for (var store : stores) {
+                rest = supply(store, rest);
+                if (rest.isEmpty()) break;
+            }
+            if (!rest.isEmpty()) return false;
+        }
+        return true;
+    }
+
+    /** Stage both inventories, including reserves and bucket returns, before publishing either. */
+    boolean transact(Function<List<ProjectTableEntity>, Boolean> action, boolean simulate) {
+        var travel = cargoStock();
+        var drawer = table == null ? null : table.scratch();
+        var stores = drawer == null ? List.of(travel) : List.of(drawer, travel);
+        if (!action.apply(stores)) return false;
+        var packed = new ItemStackHandler(cargoSlots());
+        // Leave unrelated cargo where it was. A counted group may cover several independent physical stacks.
+        for (int slot = 0; slot < cargoSlots(); slot++) {
+            var old = cargo.getStackInSlot(slot);
+            if (old.isEmpty()) continue;
+            for (int i = ProjectTableEntity.GRID; i < travel.getContainerSize(); i++) {
+                if (!ItemStack.isSameItemSameComponents(old, travel.drawerPreview(i))) continue;
+                packed.setStackInSlot(slot, travel.withdrawDrawer(i, old.getCount(), false));
+                break;
+            }
+        }
+        for (int i = ProjectTableEntity.GRID; i < travel.getContainerSize(); i++) {
+            while (travel.drawerCount(i) > 0) {
+                var stack = travel.withdrawDrawer(i, Integer.MAX_VALUE, false);
+                if (!storable(stack) || !ItemHandlerHelper.insertItemStacked(packed, stack, false).isEmpty()) return false;
+            }
+        }
+        if (!simulate) {
+            if (table != null) table.applySupply(drawer);
+            applyCargo(packed);
+        }
+        return true;
+    }
+
+    /** Move the exact soil paid from stock into a pot, making room for its previous soil first. */
+    ItemStack exchangeSoil(Ingredient wanted, ItemStack previous) {
+        var taken = new ItemStack[]{ItemStack.EMPTY};
+        boolean committed = transact(stores -> {
+            var payment = GolemSupplies.reservePlain(stores, List.of(wanted));
+            if (payment == null) return false;
+            taken[0] = payment.paid(0);
+            return payment.commit() && putOutputs(stores, List.of(previous));
+        }, false);
+        return committed ? taken[0] : ItemStack.EMPTY;
+    }
     private void refreshEquipment(){
         golem.syncTool(tool());
         golem.showPower((battery().isEmpty()?0:DriveBattery.tier(battery()))|(gear.getStackInSlot(ENGINE).isEmpty()?0:4));
@@ -57,6 +205,7 @@ final class CompanionWorkshop {
     }
 
     static boolean fitting(ItemStack item){
+        if(profession(item)>=0)return true;
         var module=StationModule.of(item);
         if(module==StationModule.TOOLMAKING||module==StationModule.MECHANICAL_CRAFTING||module==StationModule.SURVEY_RECEIVER
                 ||com.simibubi.create.AllBlocks.FLUID_TANK.isIn(item)
@@ -84,6 +233,11 @@ final class CompanionWorkshop {
     /** Return the number of paid items installed, or zero when the fitting cannot be made. */
     int fit(ItemStack item,boolean secondary){
         if(item.isEmpty())return 0;
+        int profession=profession(item);
+        if(profession>=0){
+            if(hasProfession(profession))return 0;
+            professions.setStackInSlot(profession,item.copyWithCount(1));return 1;
+        }
         if(item.is(CompanionContent.CARGO_RACK.get())){
             if(cargoSlots()==MAX_CARGO)return 0;
             cargoPages++;
@@ -150,8 +304,9 @@ final class CompanionWorkshop {
     }
 
     boolean transferFluid(ServerPlayer player,InteractionHand hand){
-        if(refinery!=null)return FluidUtil.interactWithFluidHandler(player,hand,refinery.portableFluidPort());
-        return table!=null&&table.fluids.expanded()&&FluidUtil.interactWithFluidHandler(player,hand,table.fluids);
+        var pool = table == null ? null : table.fluidPool();
+        return pool != null && FluidUtil.interactWithFluidHandler(player, hand, pool)
+                || FluidUtil.interactWithFluidHandler(player, hand, basin);
     }
 
     /*
@@ -181,7 +336,8 @@ final class CompanionWorkshop {
      * Store every stack or none. One trial on copies of the supplies drawer and the open cargo slots decides for the
      * whole list, including bonus outputs; only a complete trial is published.
      */
-    boolean store(java.util.List<ItemStack> stacks){
+    boolean store(List<ItemStack> stacks){return deposit(stacks,false);}
+    boolean deposit(List<ItemStack> stacks,boolean simulate){
         var supplies=table==null?null:table.scratch();
         var trial=new ItemStackHandler(cargoSlots()){
             @Override public boolean isItemValid(int slot,ItemStack stack){return storable(stack);}
@@ -193,10 +349,15 @@ final class CompanionWorkshop {
             var rest=supplies==null?stack.copy():supply(supplies,stack);
             if(!rest.isEmpty()&&!ItemHandlerHelper.insertItemStacked(trial,rest,false).isEmpty())return false;
         }
-        if(supplies!=null)table.applySupply(supplies);
+        if(!simulate){
+            if(supplies!=null)table.applySupply(supplies);
+            applyCargo(trial);
+        }
+        return true;
+    }
+    private void applyCargo(ItemStackHandler trial){
         for(int slot=0;slot<cargoSlots();slot++)
             if(!ItemStack.matches(cargo.getStackInSlot(slot),trial.getStackInSlot(slot)))cargo.setStackInSlot(slot,trial.getStackInSlot(slot));
-        return true;
     }
 
     /** Deposit legal-sized slices into a detached supplies copy; return what it could not hold. */
@@ -234,7 +395,7 @@ final class CompanionWorkshop {
             selected=slot;
         }
         // Cargo wins ties. Protected reserves in the drawer are never spent on repairs.
-        if(table!=null)for(int slot=ProjectTableEntity.GRID;slot<table.getContainerSize();slot++){
+        if(table!=null)for(int slot=table.nextSupplySlot(ProjectTableEntity.GRID);slot>=0;slot=table.nextSupplySlot(slot+1)){
             if(table.automationCount(slot)<=0)continue;
             int value=OmniTool.repairValue(tool,table.drawerPreview(slot));
             if(value<=0||value<=best||OmniTool.repairPoints(tool,value)>tool.getDamageValue())continue;
@@ -254,15 +415,19 @@ final class CompanionWorkshop {
 
     void tick(ServerLevel level){
         if(HubContent.isHub(level)){
+            production.pause("Production pauses in the public Exchange");
             if(refinery!=null)refinery.portableTick(0);
             return;
         }
         int engine=RefineryEngines.tier(gear.getStackInSlot(ENGINE));
         int solar=solarWatts(level);
+        int thermal=solar+(refinery==null?0:refinery.hearth.watts());
+        heat=Math.min(HEAT_CAPACITY,heat+thermal/20);
         int supply=(engine<0?0:8*(engine+1))+(solar+99)/100;
         var cell=battery();
         if(!cell.isEmpty())DriveBattery.receive(cell,supply);
         if(golem.tickCount%20==0)mendFromCargo();
+        production.tick(level);
         if(refinery==null)return;
         refinery.hearth.portableTick(solar);
         if(!running){refinery.portableTick(0);return;}
@@ -286,6 +451,10 @@ final class CompanionWorkshop {
         data.put("Cargo",cargo.serializeNBT(regs));
         data.put("Gear",gear.serializeNBT(regs));
         data.put("Skills",skills.save());
+        data.put("Basin",basin.writeToNBT(regs,new CompoundTag()));
+        data.put("Professions",professions.serializeNBT(regs));
+        data.put("Production",production.save());
+        data.putInt("Heat",heat);data.putBoolean("Gardening",gardening);
         if(!hearth.isEmpty())data.put("Hearth",hearth.save(regs));
         if(refinery!=null){
             var plant=new CompoundTag();
@@ -303,6 +472,10 @@ final class CompanionWorkshop {
         if(data.getCompound("Gear").getInt("Size")==EQUIPMENT_SLOTS)gear.deserializeNBT(regs,data.getCompound("Gear"));
         refreshEquipment();
         skills.load(data.getCompound("Skills"));
+        basin.readFromNBT(regs,data.getCompound("Basin"));
+        if(data.getCompound("Professions").getInt("Size")==PROFESSIONS)professions.deserializeNBT(regs,data.getCompound("Professions"));
+        heat=Math.clamp(data.getInt("Heat"),0,HEAT_CAPACITY);gardening=data.getBoolean("Gardening");
+        production.load(data.getCompound("Production"));
         hearth=ItemStack.parseOptional(regs,data.getCompound("Hearth"));
         refinery=null;
         table=null;

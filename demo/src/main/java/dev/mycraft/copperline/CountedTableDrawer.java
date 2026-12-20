@@ -47,6 +47,17 @@ final class CountedTableDrawer {
         }
         return copy;
     }
+    /** Dense planning-only stock. A companion may carry thousands of mostly empty drawer addresses. */
+    CountedTableDrawer compactAvailableCopy(java.util.function.ToIntFunction<ItemStack> protectedUnits) {
+        flush();
+        var copy = new CountedTableDrawer(Math.min(size(), occupied.cardinality() + ProjectTableEntity.PAGE)).limit(capacity);
+        int next = 0;
+        for (int i = occupied.nextSetBit(0); i >= 0; i = occupied.nextSetBit(i + 1)) {
+            int free = quantity[i] - protectedUnits.applyAsInt(type[i]);
+            if (free > 0) copy.write(next++, type[i], free);
+        }
+        return copy;
+    }
     int size(){return type.length;}
     /** A read-only planning copy holding both drawers' groups side by side. */
     static CountedTableDrawer concat(CountedTableDrawer a,CountedTableDrawer b){
