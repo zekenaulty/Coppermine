@@ -6,7 +6,7 @@
 
 | Endpoint | Native exposure and constraints | Recommended line |
 | --- | --- | --- |
-| Chute, smart chute | All faces. ChuteItemHandler exposes the current packet, accepts only when empty and splits on extraction. SmartChuteBlockEntity also checks activation and its filter. | Send into the top. Leave native descent clear. A chest above also works. |
+| Chute, smart chute | All faces. ChuteItemHandler exposes the current packet, accepts only when empty and splits on extraction. SmartChuteBlockEntity also checks activation and its filter. Its registered default is powered and rejects all insertion. | Send into the top. Leave native descent clear. A chest above also works. |
 | Depot | All faces. DepotItemHandler inserts into slot 0 subject to merge and output occupancy. Its other slots expose processing returns. | Place the fan across the top. Filter the return so it cannot withdraw untreated stock. |
 | Belt | BeltBlockEntity initializes its handler only for a transportable segment with a valid controller. A vertical drive or missing segment cannot stand in for a carrying lane. | Use a stationary funnel and buffer at the handoff if segment timing interferes. |
 | Basin | All faces expose both combined item and fluid capabilities. Input and output compartments have separate insert/extract constraints. | Meter ingredients into the basin. Respect recipe, heat, outlet and tank capacity. |

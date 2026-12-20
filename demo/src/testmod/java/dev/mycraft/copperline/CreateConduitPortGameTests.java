@@ -1,6 +1,9 @@
 package dev.mycraft.copperline;
 
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.logistics.chute.SmartChuteBlock;
+import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -70,6 +73,21 @@ public class CreateConduitPortGameTests {
             ConduitTransfer.items(level, conduit, Direction.WEST, in);
             h.assertTrue(barrel.countItem(Items.IRON_INGOT) == 10, "filter bypass");
             out.insertFilter.clear();
+            if (block == AllBlocks.SMART_CHUTE) {
+                // The registered default is powered. Check that native redstone and filter gates
+                // both apply even when the conduit itself would allow the full transfer.
+                ConduitTransfer.items(level, conduit, Direction.WEST, in);
+                h.assertTrue(barrel.countItem(Items.IRON_INGOT) == 10 && cap.getStackInSlot(0).isEmpty(),
+                        "powered smart chute accepted items");
+                level.setBlockAndUpdate(at.east(), block.getDefaultState().setValue(SmartChuteBlock.POWERED, false));
+                cap = level.getCapability(Capabilities.ItemHandler.BLOCK, at.east(), Direction.UP);
+                var filter = BlockEntityBehaviour.get(level, at.east(), FilteringBehaviour.TYPE);
+                filter.setFilter(new ItemStack(Items.GOLD_INGOT));
+                ConduitTransfer.items(level, conduit, Direction.WEST, in);
+                h.assertTrue(barrel.countItem(Items.IRON_INGOT) == 10 && cap.getStackInSlot(0).isEmpty(),
+                        "bypassed native smart chute filter");
+                filter.setFilter(ItemStack.EMPTY);
+            }
             ConduitTransfer.items(level, conduit, Direction.WEST, in);
             h.assertTrue(cap.getStackInSlot(0).getCount() == 4 && barrel.countItem(Items.IRON_INGOT) == 6,
                     "partial transfer into " + block.getId());
