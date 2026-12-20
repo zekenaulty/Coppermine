@@ -57,9 +57,8 @@ public final class RefineryDriveGameTests {
             h.succeed();
         });
     }
-    @GameTest(template="test_room",timeoutTicks=1300)
-    public static void fullDriveOnBrassDeliversEightRareShardsPerSecondOnAverage(GameTestHelper h){
-        var p=AdvancedWorksGameTests.plant(h,new BlockPos(3,3,3),256);
+    private static AdvancedRefineryEntity fullBrass(GameTestHelper h,BlockPos at){
+        var p=AdvancedWorksGameTests.plant(h,at,256);
         p.deepslateEnabled=false;
         StorageMatrixGameTests.room(p.table(),new ItemStack(Items.IRON_INGOT),10000);
         p.meshes.insertItem(RefineryMesh.BRASS.ordinal()-1,RefineryMesh.BRASS.sample(),false);
@@ -67,8 +66,62 @@ public final class RefineryDriveGameTests {
         for(int credits:new int[]{1,2,4,8,8,8})h.assertTrue(p.fitCogCore(credits),"wanted real socket "+credits);
         h.assertTrue(p.driveMultiplier()==32&&p.calculateStressApplied()==32*base,"cores must carry the extra stress");
         for(int credits:new int[]{0,1,2,4,8,16})h.assertTrue(!p.fitCogCore(credits),"overfilled drive");
+        return p;
+    }
+
+    private static final class BrassTrace {
+        final AdvancedRefineryEntity p;
+        final long[] count=new long[5];
+        final java.util.ArrayDeque<String> history=new java.util.ArrayDeque<>();
+        int high,holds;
+        long first,base;
+        BrassTrace(AdvancedRefineryEntity p){this.p=p;}
+        void observe(GameTestHelper h){
+            long tick=h.getTick();
+            if(tick<100)return;
+            if(tick==100)base=p.sourceCharges();
+            int slot=(int)(tick%5);
+            long five=p.sourceCharges()-count[slot];
+            count[slot]=p.sourceCharges();
+            int groups=p.table().occupiedDrawerGroups();
+            high=Math.max(high,groups);
+            boolean held=p.status().startsWith("Output held");
+            if(held)holds++;
+            if(first==0){
+                String blocked="";
+                if(held){
+                    var data=new CompoundTag();p.writeModule(data,h.getLevel().registryAccess());
+                    blocked=" pending="+data.getList("CobbleProducts",10)+" blocked="+p.overflowView().getList("Blocked",10);
+                }
+                history.add(tick+" charges="+p.sourceCharges()+" rpm="+p.getSpeed()+" stress="+p.networkLoad()+"/"+p.networkBudget()
+                    +" overstressed="+p.isOverStressed()+" paused="+p.redstonePaused()+" groups="+groups+" state="+p.status()
+                    +" ticking="+h.getLevel().getChunkSource().isPositionTicking(new net.minecraft.world.level.ChunkPos(p.getBlockPos()).toLong())+blocked);
+                if(history.size()>6)history.removeFirst();
+                if(tick>=105&&five!=8){
+                    first=tick;
+                    LogUtils.getLogger().warn("BRASS_GAP at={} delta={} history={}",p.getBlockPos(),five,history);
+                    var data=new CompoundTag();p.writeModule(data,h.getLevel().registryAccess());
+                    LogUtils.getLogger().warn("BRASS_STATE {}",data);
+                }
+            }
+            if(tick==1200)LogUtils.getLogger().info("BRASS_TRACE at={} groups={}/{} holds={} first={} charges={} drops={}",p.getBlockPos(),
+                high,p.table().drawerSlots(),holds,first,p.sourceCharges()-base,p.caughtDrops());
+        }
+    }
+
+    @GameTest(template="test_room",timeoutTicks=1300)
+    public static void fullDriveOnBrassDeliversEightRareShardsPerSecondOnAverage(GameTestHelper h){
+        var p=fullBrass(h,new BlockPos(3,3,3));
+        var probes=new java.util.ArrayList<BrassTrace>();
+        probes.add(new BrassTrace(p));
+        for(int x:new int[]{3,6})for(int z:new int[]{1,3,5}){
+            if(x==3&&z==3)continue;
+            var other=fullBrass(h,new BlockPos(x,3,z));
+            probes.add(new BrassTrace(other));
+        }
         long[] start={0},warmShards={0},warmIron={0};
         h.onEachTick(()->{
+            probes.forEach(v->v.observe(h));
             if(h.getTick()==100){start[0]=p.sourceCharges();warmShards[0]=p.table().countItem(Items.AMETHYST_SHARD);warmIron[0]=p.table().countItem(Items.IRON_INGOT);}
             if(h.getTick()!=1200)return;
             long charges=p.sourceCharges()-start[0],rare=p.table().countItem(Items.AMETHYST_SHARD)-warmShards[0];
