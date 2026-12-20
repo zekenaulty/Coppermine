@@ -4,10 +4,11 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 try:
-    from PIL import Image
+    from PIL import Image, ImageChops
     from art import sky_materials as sky
     from art.texture_sheets import digest, png
 except ImportError as error:
@@ -53,6 +54,33 @@ class SkyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "inconsistent"):
             sky.verify(records)
 
+    def test_native_face_limit_and_fallback(self):
+        jobs = sky.load(self.root)
+        records = {k: dict(info, source=sky.SOURCES[k][1], method=sky.METHOD, pixels=512)
+                   for k, (_, info) in jobs.items()}
+        sky.verify(records)
+        for bogus in (256, 513, 512.0, "512", None):
+            records[sky.MOON]["pixels"] = bogus
+            with self.assertRaisesRegex(ValueError, "pixels"):
+                sky.verify(records)
+        # A single pixel in the master must survive the exact-fit tier.
+        master, info = jobs[sky.SUN]
+        master.putpixel((31, 126), (10, 20, 30))
+        tiers = dict.fromkeys((256, 512, 1024))
+        raw = png(Image.new("RGB", (32, 32)))
+        row = dict(Width=32, Height=32, Animated="False", **{"SHA-256": digest(raw)})
+        with patch.dict(sky.SOURCES, {sky.SUN: ((32, 32), digest(raw))}):
+            outputs, details = sky.render((master, info), sky.SUN, row, raw, None, tiers)
+            with self.assertRaisesRegex(ValueError, "measured square"):
+                smaller = master.crop((0, 0, 240, 240))
+                sky.render((smaller, info), sky.SUN, row, raw, None, tiers)
+        self.assertEqual(details["pixels"], 512)
+        self.assertNotIn("pixels", info)
+        self.assertEqual(outputs.keys(), tiers.keys())
+        face = Image.open(BytesIO(outputs[512])).crop((384, 384, 640, 640))
+        self.assertEqual(face.tobytes(), sky._solar_light(master).tobytes())
+        self.assertEqual(Image.open(BytesIO(outputs[1024])).size, (128, 128))
+
     def test_face_location_and_shared_lunar_coordinates(self):
         jobs = sky.load(self.root)
         ground = Image.new("RGB", (128, 64), "#010203")
@@ -93,9 +121,15 @@ class SkyTests(unittest.TestCase):
                 row = dict(Width=dims[0], Height=dims[1], Animated="False", **{"SHA-256": sha})
                 with self.assertRaisesRegex(ValueError, "light masks"):
                     sky.render(jobs[key], key, row, data, b"{}")
-                outputs, _ = sky.render(jobs[key], key, row, data, None)
+                outputs, info = sky.render(jobs[key], key, row, data, None)
+                self.assertEqual(set(outputs), {16, 32, 64})
+                self.assertEqual(info["pixels"], 512)
+                extra, high = sky.render(jobs[key], key, row, data, None, {256: {}, 512: {}, 1024: {}})
+                self.assertEqual(set(extra), {256, 512, 1024})
+                self.assertEqual(extra.pop(1024), outputs[64])
+                self.assertEqual(info, high)
                 raw = Image.open(BytesIO(data)).convert("RGB")
-                for size, blob in outputs.items():
+                for size, blob in (outputs | extra).items():
                     k = size // 16
                     actual = Image.open(BytesIO(blob)).convert("RGB")
                     self.assertEqual(actual.size, (dims[0]*k, dims[1]*k))
@@ -105,8 +139,10 @@ class SkyTests(unittest.TestCase):
                     for i, n in enumerate(expected):
                         x, y = (i%4)*32*k, (i//4)*32*k
                         box = (x, y, x+32*k, y+32*k)
-                        a, b = actual.crop(box).tobytes(), base.crop(box).tobytes()
-                        changes = sum(a[p:p+3] != b[p:p+3] for p in range(0, len(a), 3))
+                        diff = ImageChops.difference(actual.crop(box), base.crop(box))
+                        red, green, blue = diff.split()
+                        same = ImageChops.lighter(red, ImageChops.lighter(green, blue)).histogram()[0]
+                        changes = (32*k)**2 - same
                         self.assertEqual(changes, n*k*k, (i, size))
 
 

@@ -46,6 +46,24 @@ class ChartTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "inconsistent"):
             charts.verify(records)
 
+    def test_choose_detail_per_paper_density(self):
+        recs = {}
+        for key, (width, _) in charts.SOURCES.items():
+            master = Image.new("RGB", (1024, 1024), "tan")
+            original = png(Image.new("RGBA", (width, width), "#d6d6d6"))
+            row = {"Width": width, "Height": width, "Animated": "False", "SHA-256": digest(original)}
+            with patch.dict(charts.SOURCES, {key: (width, digest(original))}):
+                outputs, details = charts.render((master, self.pages[key][1]), key, row, original, None,
+                                                  (64, 256, 512))
+            self.assertEqual(outputs[512], outputs[64])
+            self.assertEqual(outputs[256] == outputs[64], key == charts.CHECKED)
+            self.assertEqual(details["pixels"], 256 if key == charts.PLAIN else 128)
+            recs[key] = dict(details, source=charts.SOURCES[key][1], method=charts.METHOD)
+        charts.verify(recs)
+        recs[charts.CHECKED]["pixels"] = 256
+        with self.assertRaisesRegex(ValueError, "resolution"):
+            charts.verify(recs)
+
     def test_original_grid_pitch_and_torn_edge(self):
         key = charts.CHECKED
         im = Image.new("RGBA", (128, 128), (214, 190, 150, 255))

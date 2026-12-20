@@ -41,7 +41,7 @@ def load(folder):
     return dict.fromkeys(SOURCES, (master, dict(sheet=digest(art), selection=digest(selection))))
 
 
-def render(work, key, row, data, meta):
+def render(work, key, row, data, meta, tiers=(16, 32, 64)):
     master, receipt = work
     width, sha = SOURCES[key]
     if (row["SHA-256"] != sha or digest(data) != sha or row["Animated"] != "False"
@@ -53,7 +53,11 @@ def render(work, key, row, data, meta):
     # and the renderer's checker values into the printed master.
     shading = source.getchannel("R").point([min(255, round(i * 255 / 214)) for i in range(256)])
     outputs = {}
-    for size in (16, 32, 64):
+    # Both sheets cover the same physical map. The checker sheet has
+    # twice the pixel pitch and therefore needs twice as much source art.
+    pixels = master.width * 16 // width
+    sizes = {tier: tier if tier <= pixels else 64 for tier in tiers}
+    for size in set(sizes.values()):
         side = width * size // 16
         dims = (side, side)
         ink = shading.resize(dims, Image.Resampling.NEAREST).convert("RGB")
@@ -66,7 +70,7 @@ def render(work, key, row, data, meta):
         page = ImageChops.multiply(lined, ink)
         page.putalpha(source.getchannel("A").resize(dims, Image.Resampling.NEAREST))
         outputs[size] = png(page)
-    return outputs, receipt
+    return {tier: outputs[n] for tier, n in sizes.items()}, dict(receipt, master=master.width, pixels=pixels)
 
 
 def verify(entries):
@@ -78,3 +82,10 @@ def verify(entries):
                    or not all(re.fullmatch("[a-f0-9]{64}", rec[f]) for f in ("sheet", "selection"))
                    for k, rec in pages.items())):
         raise ValueError("Incomplete or inconsistent survey paper")
+    if any("pixels" in rec or "master" in rec for rec in pages.values()):
+        master = pages[PLAIN].get("master")
+        if (type(master) is not int or master < 512
+                or any(type(rec.get("master")) is not int or rec["master"] != master
+                       or type(rec.get("pixels")) is not int or rec["pixels"] != master * 16 // SOURCES[k][0]
+                       for k, rec in pages.items())):
+            raise ValueError("Invalid survey paper resolution")

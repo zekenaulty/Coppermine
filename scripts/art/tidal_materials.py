@@ -4,7 +4,7 @@ from io import BytesIO
 from PIL import Image
 
 from . import square_sheets
-from .texture_sheets import digest, png
+from .texture_sheets import digest
 
 PREFIX = "assets/minecraft/textures/entity/conduit/"
 BASE, CHIPS, CAGE, CLOSED, OPEN = (PREFIX + n + ".png" for n in (
@@ -17,6 +17,7 @@ SOURCES = {
     OPEN: ((16, 16), "ac7202ae34958f1e2d6e22ff91705e49d85f2adbbbd9f93028abd818aaf75842"),
 }
 NAMES = {BASE: "base", CHIPS: "base", CAGE: "cage", CLOSED: "closed_eye", OPEN: "open_eye"}
+_SIDES = {BASE: 6, CHIPS: 6, CAGE: 8, CLOSED: 8, OPEN: 8}
 METHOD = "fitted tidal"
 
 
@@ -25,13 +26,13 @@ def load(folder):
 
 
 def verify(entries):
-    square_sheets.verify(entries, METHOD, SOURCES, NAMES)
+    square_sheets.verify(entries, METHOD, SOURCES, NAMES, _SIDES)
 
 
 def _register(master, source, key, size):
     k = size // 16
     output = source.resize((source.width*k, source.height*k), Image.Resampling.NEAREST)
-    n = 6 if key in (BASE, CHIPS) else 8
+    n = _SIDES[key]
     face = master.resize((n*k, n*k), Image.Resampling.LANCZOS)
     if key == CHIPS:
         # The particle's four squares are the middle two columns of the base UV.
@@ -46,12 +47,12 @@ def _register(master, source, key, size):
     return output
 
 
-def render(work, key, row, data, meta):
-    master, info = work
+def render(work, key, row, data, meta, tiers=(16, 32, 64)):
     dims, sha = SOURCES[key]
     if (row["SHA-256"] != sha or digest(data) != sha or row["Animated"] != "False"
             or meta is not None or (int(row["Width"]), int(row["Height"])) != dims):
         raise ValueError(f"Changed conduit geometry or cutout for {key}")
     with Image.open(BytesIO(data), formats=["PNG"]) as im:
         source = im.convert("RGBA")
-    return {n: png(_register(master, source, key, n)) for n in (16, 32, 64)}, info
+    return square_sheets.render(work, _SIDES[key], tiers,
+                                lambda master, n: _register(master, source, key, n))

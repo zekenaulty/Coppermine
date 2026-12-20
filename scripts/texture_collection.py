@@ -12,7 +12,7 @@ from PIL import Image
 from art import (armor_materials, chart_materials, coast_materials, create_plates, create_surfaces, crew_materials, drafting,
                  dyed_materials, entity_materials, expedition_materials, fish_materials, fluid_materials, furniture_materials,
                  interface_materials, livestock_materials, map_markers, navigation_materials,
-                 nether_materials, overland_materials, pack_finishes, pottery_materials, raider_materials, reading_materials,
+                 nether_materials, optics_materials, overland_materials, pack_finishes, pottery_materials, raider_materials, reading_materials,
                  signal_materials, sky_materials, slot_materials, spectator_materials, station_surfaces,
                  status_materials, tidal_materials, twilight_materials, village_fixtures,
                  wall_art, wheel_materials, wildlife_materials, wood_species)
@@ -138,9 +138,14 @@ def build(args):
     pending = set(gallery) | set(painted["sources"]) | set(layers) | set(variants) | set(legacy) | set(papers)
     sky = sky_materials.load(getattr(args, "sky", None))
     tidal = tidal_materials.load(getattr(args, "tidal", None))
-    pending.update(tidal)
-    pending.update(charts)
-    pending.update(sky)
+    optics = optics_materials.load(getattr(args, "optics", None))
+    pending.update(optics)
+    faces = {key: (module, work)
+             for module, jobs in ((sky_materials, sky), (tidal_materials, tidal), (chart_materials, charts))
+             for key, work in jobs.items()}
+    if len(faces) != len(sky) + len(tidal) + len(charts):
+        raise ValueError("Competing measured face registrations")
+    pending.update(faces)
     entries = {}
     counts = Counter()
     for row, data, meta in verified_sources(args.inventory, args.minecraft_jar, args.mod_cache):
@@ -155,17 +160,20 @@ def build(args):
             for pack in packs.values():
                 if pack.get(entry + ".mcmeta") != meta:
                     raise ValueError(f"Painting metadata changed for {entry}")
-        elif entry in sky or entry in tidal:
-            material, jobs = (sky_materials, sky) if entry in sky else (tidal_materials, tidal)
-            outputs, details = material.render(jobs[entry], entry, row, data, meta)
+        elif entry in optics:
+            outputs, details = optics_materials.render(optics[entry], row, data, meta)
             merge_registered(packs, entry, outputs, meta)
+            record.update(details)
+            method = optics_materials.METHOD
+        elif entry in faces:
+            material, work = faces[entry]
+            outputs, details = material.render(work, entry, row, data, meta, packs)
+            if entry in packs[64] or outputs.keys() != packs.keys():
+                raise ValueError(f"Duplicate or incomplete face registration: {entry}")
+            for size, pack in packs.items():
+                pack[entry] = outputs[size]
             record.update(details)
             method = material.METHOD
-        elif entry in charts:
-            outputs, details = chart_materials.render(charts[entry], entry, row, data, meta)
-            merge_registered(packs, entry, outputs, meta)
-            record.update(details)
-            method = chart_materials.METHOD
         elif entry in papers:
             outputs, details = drafting.render(papers[entry], entry, row, data, meta, packs)
             for size, pack in packs.items():
@@ -242,6 +250,8 @@ def build(args):
         record["method"] = method
         entries[entry] = record
         counts[method] += 1
+    if optics:
+        optics_materials.verify(entries)
     if tidal:
         tidal_materials.verify(entries)
     if sky:
@@ -268,6 +278,7 @@ def build(args):
         archive = zip_bytes(pack)
         files[root / filename] = archive
         large_works = sum(entries[k]["pixels"] >= size for k in gallery)
+        large_works += sum(entries[k]["pixels"] >= size for k in faces)
         large_works += sum(entries[k]["pixels"] >= size for k in papers if k in drafting.BOARDS)
         at_target = (painted["tiers"][str(size)]["at_target"] + large_works if size > 64
                      else len(entries) - counts["inherited"] - native)
@@ -300,6 +311,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ("inventory", "minecraft-jar", "mod-cache", "workshop-sources", "uv-csv", "original", "painted", "out"):
         parser.add_argument("--" + flag, required=True, type=Path)
+    parser.add_argument("--optics", type=Path, help="Spyglass bezel and measured lens opening")
     parser.add_argument("--tidal", type=Path, help="Four paintings for the underwater Minecraft conduit")
     parser.add_argument("--sky", type=Path, help="Solar and lunar face sheet with two measured selections")
     parser.add_argument("--charts", type=Path, help="Original survey paper and selection for both map states")
