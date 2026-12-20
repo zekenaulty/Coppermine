@@ -1,0 +1,11 @@
+# Moving a Wilds base
+
+Use a test save or make a backup first. The move swaps two areas. Reverting replaces **all later edits at both sites**, including inventory changes, with the last saved snapshot. Only the latest move is kept. Recovery after a process crash and links to absolute block positions remain unverified.
+
+1. As an operator with permission level 2, stand within 32 blocks of your registered Wilds home. Dock or collect mobile golems. Keep players from other teams out of both areas.
+2. Check the FTB map. Turn off force loading on claims in the moving area. Leave one free claim slot for every claim moving. The server secures the entire new footprint before releasing the old claims. An unclaimed column stays unclaimed. The destination must be clear even of claims your own team made.
+3. Run `/copperline rtp home move` and stay near home. The default area is 48 × 48 blocks, from 24 below the home through 24 above it. For a taller or deeper build use `/copperline rtp home move <down> <up>` with 19–127 below and 12–128 above, within world height. Claims always cover whole columns.
+4. Check the claims, home, respawn, stored items and machinery. Online teammates inside the base travel with it. Online teammates who set a respawn there keep it even while visiting another dimension. Check offline players' beds separately.
+5. To undo the swap run `/copperline rtp home revert`. Keep the new site's claim pattern as it was after the move and the old site unclaimed. If the claim check fails, the snapshot remains available. Check the map and resolve the conflict before retrying.
+
+For a multiplayer check, compare both players' maps before and after the move and revert. Try claiming one old column before reverting. The revert should refuse, keep the moved base intact and succeed after the claim is removed. Check again after reconnecting.
