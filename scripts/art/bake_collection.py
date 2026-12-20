@@ -57,7 +57,10 @@ def main():
                 if image.width != 64 or image.height * w != image.width * h:
                     raise ValueError(f"Wrong scale or frame count for {rel}")
                 if path.with_suffix(".png.mcmeta").exists():
-                    if archive.read(name + ".mcmeta") != path.with_suffix(".png.mcmeta").read_bytes():
+                    # Git can check out the same sidecar with CRLF on Windows and LF in CI.
+                    packed = archive.read(name + ".mcmeta").replace(b"\r\n", b"\n")
+                    local = path.with_suffix(".png.mcmeta").read_bytes().replace(b"\r\n", b"\n")
+                    if packed != local:
                         raise ValueError(f"Changed animation timing for {rel}")
                 sprite = bake(image.convert("RGBA"), (w, h))
                 if path.with_suffix(".png.mcmeta").exists():
