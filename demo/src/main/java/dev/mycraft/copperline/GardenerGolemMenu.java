@@ -30,6 +30,9 @@ public final class GardenerGolemMenu extends DockedWorkerMenu {
     public GardenerGolemEntity golem(){return golem;}
     @Override public boolean stillValid(Player p){if(mounted())return validDock(p);return golem!=null&&!golem.isRemoved()&&p.canInteractWithBlock(pos,4);}
     @Override public boolean clickMenuButton(Player p,int button){
+        if(button==WorkerProductionMenu.OPEN&&p instanceof net.minecraft.server.level.ServerPlayer sp&&stillValid(p)
+                &&p.containerMenu==this&&getCarried().isEmpty()&&(mounted()||IntegrationContent.mayModify(sp,pos,net.minecraft.world.InteractionHand.MAIN_HAND)))
+            return WorkerProductionMenu.open(sp,golem);
         if(mounted())return super.clickMenuButton(p,button);
         return button==GolemMobilityMenu.OPEN&&p instanceof net.minecraft.server.level.ServerPlayer sp&&stillValid(p)&&IntegrationContent.mayModify(sp,pos,net.minecraft.world.InteractionHand.MAIN_HAND)&&GolemMobilityMenu.open(sp,golem);
     }

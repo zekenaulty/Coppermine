@@ -58,6 +58,11 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     public final WorkshopCoordinator.Job stationJob(){return stationJob;}
     protected boolean dispatchPaid(){return false;}
     protected boolean hasPersonalOrder(){return true;}
+    /** Keep the recipe visible for a repeat order, but release this worker to the coordinator when done. */
+    private boolean reservedForPersonalOrder(){
+        return hasPersonalOrder()&&!(personalProduction().policy()==ProductionPolicy.CRAFT_COUNT
+                &&remainingCrafts==0&&!productionTarget().isEmpty());
+    }
     String dispatchAvailability() {
         if(mobility.away())return mobility.status();
         if(dispatchPaid() || stationJob!=null)return "Working";
@@ -65,7 +70,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     }
     /** A specialist with an unpaid assignment can still reserve that operation while its ingredients arrive. */
     String dispatchReadiness() {
-        if(hasPersonalOrder())return "Personal order";
+        if(reservedForPersonalOrder())return "Personal order";
         if(isPausedByRedstone())return "Redstone paused";
         if(isOverStressed())return "Overstressed";
         if(workRpm()==0)return beltMounted()?"Start the belt and check Engines":"No shaft power";
@@ -84,12 +89,12 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             observedReadiness=readiness;
             if(readiness.equals("Ready"))activity(WorkshopActivityEvent.Kind.READY,"Ready for shared work");
         }
-        if(coordinator!=null && (dispatchPaid() || !hasPersonalOrder()))coordinator.cancelSupply(workerId());
+        if(coordinator!=null && (dispatchPaid() || !reservedForPersonalOrder()))coordinator.cancelSupply(workerId());
         if(dispatchPaid())return;
         // Revalidate against the station that issued it. A worker that loads before its station's chunk keeps the job
         // until the station can answer; dropping it then would also throw away a saved, unpaid preparation. A station
         // that is gone or refuses the lease, with its chunk loaded, ends the job.
-        if(stationJob!=null && (hasPersonalOrder() || (ws!=null || stationAreaLoaded()) && (coordinator==null || !coordinator.valid(stationJob)))) {
+        if(stationJob!=null && (reservedForPersonalOrder() || (ws!=null || stationAreaLoaded()) && (coordinator==null || !coordinator.valid(stationJob)))) {
             stationJob=null;clearIngredientPreparation();setChanged();
         }
         // Give newly loaded neighbours one server tick to acquire their leases before selecting a specialist.
@@ -102,7 +107,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             if(prepRecipe!=null)return;
             stationJob=null;setChanged();
         }
-        if(coordinator!=null && !hasPersonalOrder()){
+        if(coordinator!=null && !reservedForPersonalOrder()){
             stationJob=coordinator.claim(this,ws,sl);
             if(stationJob!=null && (previousJob==null || previousJob.orderId()!=stationJob.orderId()
                     || !previousJob.recipe().equals(stationJob.recipe())))
@@ -113,6 +118,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         if(stationJob!=null&&stationJob.once())ws.drawer(level).coordinator().delivered(stationJob,outputs);
         if(!beltMounted())VillageSchematics.produced(this, "workshop", 1);
         activity(WorkshopActivityEvent.Kind.COMPLETED,"Paid outputs delivered");
+        finishCountedDelivery(outputs,true);
         if(stationJob!=null){stationJob=null;nextDispatch=0;setChanged();}
     }
 
@@ -182,21 +188,60 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     public abstract String workerRole();
 
     private ProductionSettings personalProduction;
+    private long remainingCrafts=1;
+    // Only the order active at payment owns this delivery. Replacing it detaches paid work without losing the goods.
+    private boolean countedBatch;
+    protected final void finishCountedDelivery(java.util.List<ItemStack> outputs,boolean complete){
+        if(!countedBatch)return;
+        countPersonalOutput(outputs,complete);
+        if(complete)countedBatch=false;
+    }
+    protected final void countPersonalOutput(java.util.List<ItemStack> outputs,boolean complete){
+        if(personalProduction().policy()!=ProductionPolicy.CRAFT_COUNT)return;
+        var target=productionTarget();
+        // An unfiltered Gardener order counts entire collections, even if a pannier takes several trips to unload.
+        long units=target.isEmpty()?(complete?1:0)
+                :outputs.stream().filter(s->s.is(target.getItem())).mapToLong(ItemStack::getCount).sum();
+        remainingCrafts=Math.max(0,remainingCrafts-units);
+    }
     private boolean drawerDelivery;
     private long stockRecheck;
     private String stockWait="";
-    public final ProductionSettings personalProduction(){return personalProduction==null?ProductionSettings.CONTINUOUS:personalProduction;}
+    protected ProductionSettings defaultProduction(){return ProductionSettings.NEW_ORDER;}
+    public final ProductionSettings personalProduction(){return personalProduction==null?defaultProduction():personalProduction;}
+    public final long remainingCrafts(){return remainingCrafts;}
+    protected final long productionDeficit(GolemWorkstation ws){
+        return stationJob==null&&personalProduction().policy()==ProductionPolicy.CRAFT_COUNT?remainingCrafts
+                :productionSettings().deficit(ws,level,stockTarget());
+    }
     public final ProductionSettings productionSettings(){
         var job=stationJob();
         if(job==null)return personalProduction();
         return new ProductionSettings(job.keepStock()?ProductionPolicy.KEEP_STOCK:ProductionPolicy.CONTINUOUS,job.quantity());
     }
     public final void configureProduction(ProductionSettings settings){
-        personalProduction=settings;stockRecheck=0;clearIngredientPreparation();setChanged();sendData();
+        personalProduction=settings;
+        remainingCrafts=settings.quantity();
+        countedBatch=false;
+        clearIngredientPreparation();
+        productionConfigured();
+        setChanged();sendData();
     }
+    protected void productionConfigured(){}
     final void selectPlayerPolicy(ItemStack selection){
-        if(personalProduction==null&&!selection.isEmpty())
-            configureProduction(productionTarget().isEmpty()?ProductionSettings.NEW_ORDER:ProductionSettings.CONTINUOUS);
+        if(!selection.isEmpty())
+            configureProduction(personalProduction());
+    }
+    private void clearPersonalTarget(){
+        if(this instanceof ArtisanGolemEntity artisan)artisan.select(ItemStack.EMPTY,null);
+        else if(this instanceof ProcessGolemEntity process)process.select(ItemStack.EMPTY,null);
+        else if(this instanceof AssemblyGolemEntity assembly)assembly.applyPlayerTargetSelection(null,ItemStack.EMPTY,null);
+    }
+    protected final boolean clearDepletedOrder(GolemWorkstation ws, java.util.List<net.minecraft.world.item.crafting.Ingredient> needs){
+        if(stationJob!=null || personalProduction().policy()!=ProductionPolicy.UNTIL_DEPLETED || dispatchPaid()||!preparationBlocker.isEmpty())return false;
+        var supplies=stock(ws);
+        if(supplies==null || supplies.view().missingIngredients(needs).isEmpty())return false;
+        clearPersonalTarget();return true;
     }
     protected ItemStack productionTarget(){return ItemStack.EMPTY;}
     public final ItemStack stockTarget(){return stationJob()==null?productionTarget():stationJob().target();}
@@ -217,8 +262,9 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     }
     protected final void beginStockCharge(GolemWorkstation station){
         mobility.request(java.util.List.of());
+        countedBatch=productionSettings().policy()==ProductionPolicy.CRAFT_COUNT;
         // A paid one-time batch no longer needs kiln inputs, even during the demand renewal grace period.
-        if(stationJob!=null&&stationJob.once())station.requestIngredientSmelting(workerId(),java.util.List.of());
+        if(countedBatch||stationJob!=null&&stationJob.once())station.requestIngredientSmelting(workerId(),java.util.List.of());
         drawerDelivery=productionSettings().policy()==ProductionPolicy.KEEP_STOCK||stationJob!=null&&stationJob.once();
         observedReadiness="Working";
         publishPaid(station);
@@ -227,7 +273,9 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     /** Paid work finishes first. Unpaid preparations are dispensable once the promised stock exists. */
     protected final String stockWait(GolemWorkstation station){
         var settings=productionSettings();
-        if(settings.policy()==ProductionPolicy.CONTINUOUS||stockTarget().isEmpty())return "";
+        if(settings.policy()==ProductionPolicy.CRAFT_COUNT)
+            return remainingCrafts<=0?"Craft complete · "+settings.quantity()+" requested":"";
+        if(settings.policy()!=ProductionPolicy.KEEP_STOCK||stockTarget().isEmpty())return "";
         long now=level.getGameTime();
         if(now<stockRecheck)return stockWait;
         var sample=stockTarget();
@@ -251,6 +299,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     private String shortage = "";
     protected final String stockShortage(GolemWorkstation ws, WorkshopPlanner.Stock stock,
             java.util.List<net.minecraft.world.item.crafting.Ingredient> needs) {
+        if(clearDepletedOrder(ws,needs))return "Depleted · order cleared";
         if(!preparationBlocker.isEmpty())return preparationBlocker;
         long revision = ws.supplyRevision() + stockRevision();
         if (revision != shortageRevision || !needs.equals(shortageOrder)) {
@@ -834,7 +883,11 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     private void writePreparation(CompoundTag tag, HolderLookup.Provider registries, boolean durable) {
         // An unpaid station job is kept with its preparation so the step pays against the same order after loading.
         if(stationJob!=null && (dispatchPaid() || prepRecipe!=null))tag.put("StationJob",stationJob.save(registries));
-        if(personalProduction!=null)personalProduction.write(tag);
+        if(personalProduction!=null||!productionTarget().isEmpty())personalProduction().write(tag);
+        if(personalProduction().policy()==ProductionPolicy.CRAFT_COUNT){
+            tag.putLong("CraftRemaining",remainingCrafts);
+            if(countedBatch)tag.putBoolean("CountedBatch",true);
+        }
         if(drawerDelivery&&dispatchPaid())tag.putBoolean("DrawerDelivery",true);
         if (prepRecipe != null) {
             tag.putString("PrepRecipe", prepRecipe.toString());
@@ -885,6 +938,11 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     private void readPreparation(CompoundTag tag, HolderLookup.Provider registries) {
         stationJob=WorkshopCoordinator.Job.read(tag.getCompound("StationJob"),registries);
         personalProduction=tag.contains("StockQuantity")?ProductionSettings.read(tag):null;
+        // Unconfigured targets from older saves were continuous. Fresh workers have no target yet.
+        if(personalProduction==null && (tag.contains("ArtisanTarget")||tag.contains("ProcessTarget")||tag.contains("TargetProduct")))
+            personalProduction=ProductionSettings.CONTINUOUS;
+        remainingCrafts=tag.contains("CraftRemaining")?Math.max(0,tag.getLong("CraftRemaining")):personalProduction().quantity();
+        countedBatch=tag.getBoolean("CountedBatch");
         drawerDelivery=tag.getBoolean("DrawerDelivery");
         prepRecipe = net.minecraft.resources.ResourceLocation.tryParse(tag.getString("PrepRecipe"));
         if (tag.getString("PrepRecipe").isEmpty()) prepRecipe = null;

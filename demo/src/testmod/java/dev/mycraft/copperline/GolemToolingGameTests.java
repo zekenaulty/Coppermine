@@ -24,6 +24,7 @@ public final class GolemToolingGameTests {
         var t=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));var g=ArtisanGolemGameTests.artisan(h,t,Direction.NORTH);
         put(t,Items.OAK_PLANKS,3);put(t,Items.STICK,2);put(t,Items.OAK_LOG,4);
         g.select(new ItemStack(Items.STRIPPED_OAK_LOG),Copperline.id("strip/minecraft/stripped_oak_log")); // not Create's saw cutting
+        g.configureProduction(ProductionSettings.CONTINUOUS);
         h.succeedWhen(()->{
             h.assertTrue(t.countItem(Items.STRIPPED_OAK_LOG)==4,"waiting for stripped logs · "+g.status());
             h.assertTrue(g.fittedTool().is(Items.WOODEN_AXE)&&g.fittedTool().getDamageValue()==4,"the crafted axe should be fitted and worn by four logs: "+g.fittedTool());
@@ -37,6 +38,7 @@ public final class GolemToolingGameTests {
         g.tool.setStackInSlot(0,new ItemStack(Items.IRON_AXE));
         put(t,item("create:andesite_alloy"),2);t.depositDrawer(-1,AllBlocks.MECHANICAL_SAW.asStack(),false);
         g.select(new ItemStack(item("create:shaft")),ResourceLocation.fromNamespaceAndPath("create","cutting/andesite_alloy"));
+        g.configureProduction(ProductionSettings.CONTINUOUS);
         h.succeedWhen(()->{
             h.assertTrue(t.countItem(item("create:shaft"))==12,"waiting for shafts · "+g.status()+" · mode "+g.mode()+" · "+g.selected());
             h.assertTrue(ArtisanGolemEntity.isSaw(g.fittedTool())&&g.toolChanges()==1,"the saw should be fitted once: "+g.fittedTool());
@@ -65,6 +67,7 @@ public final class GolemToolingGameTests {
         var shaft=item("create:shaft");var alloy=item("create:andesite_alloy");
         put(t,alloy,2);
         g.select(new ItemStack(shaft),ALLOY_CUTTING);
+        g.configureProduction(ProductionSettings.CONTINUOUS);
         h.startSequence().thenIdle(35).thenExecute(()->{
             h.assertTrue(t.countItem(shaft)==0&&t.countItem(alloy)==2&&g.batches()==0,"plain Omni-Tool cut stock");
             chest.setItem(1,arbor.copy());
@@ -105,6 +108,7 @@ public final class GolemToolingGameTests {
         var t=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));var g=ArtisanGolemGameTests.artisan(h,t,Direction.NORTH);
         put(t,Items.OAK_LOG,16);
         crafting(g,Items.OAK_PLANKS,ResourceLocation.withDefaultNamespace("oak_planks"));
+        g.configureProduction(ProductionSettings.CONTINUOUS);
         h.succeedWhen(()->{
             h.assertTrue(g.batches()>=1,"waiting for a batch · "+g.status());
             h.assertTrue(g.batches()==1&&g.lastBatch()==16&&t.countItem(Items.OAK_PLANKS)==64&&t.countItem(Items.OAK_LOG)==0,
@@ -117,6 +121,7 @@ public final class GolemToolingGameTests {
         var t=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));var g=ArtisanGolemGameTests.artisan(h,t,Direction.NORTH);
         put(t,Items.OAK_LOG,4);
         crafting(g,Items.CHEST,null);
+        g.configureProduction(ProductionSettings.CONTINUOUS);
         h.succeedWhen(()->{
             h.assertTrue(t.countItem(Items.CHEST)==2,"waiting for two chests · "+g.status());
             h.assertTrue(t.countItem(Items.OAK_LOG)==0&&t.countItem(Items.OAK_PLANKS)==0,"wrong material balance");

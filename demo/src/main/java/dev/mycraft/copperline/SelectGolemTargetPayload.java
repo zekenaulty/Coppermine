@@ -53,6 +53,10 @@ public record SelectGolemTargetPayload(
     public static void handle(SelectGolemTargetPayload msg, IPayloadContext ctx) {
         ctx.enqueueWork(() -> {
             if (!(ctx.player() instanceof ServerPlayer sp) || sp.containerMenu.containerId != msg.containerId()) return;
+            if(sp.containerMenu instanceof WorkerProductionMenu menu){
+                if(menu.pos.equals(msg.pos()))menu.selectTarget(sp,msg.target(),msg.recipeId().orElse(null));
+                return;
+            }
             if(sp.containerMenu instanceof DockedWorkerMenu menu&&menu.mounted()){
                 if(!menu.validDock(sp)||!menu.subject().getBlockPos().equals(msg.pos()))return;
                 var target=msg.target().isEmpty()?ItemStack.EMPTY:msg.target().getItem().getDefaultInstance();
