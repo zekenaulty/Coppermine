@@ -9,8 +9,8 @@ from zipfile import BadZipFile, ZipFile
 
 from PIL import Image
 
-from art import (dyed_materials, entity_materials, interface_materials, livestock_materials,
-                 pack_finishes, wheel_materials, wood_species)
+from art import (crew_materials, dyed_materials, entity_materials, interface_materials,
+                 livestock_materials, pack_finishes, station_surfaces, wheel_materials, wood_species)
 from art.texture_sheets import digest, png
 from art.texture_sources import verified_sources
 from block_textures import encode, read, save_import
@@ -146,7 +146,11 @@ def build(args):
             method = "fitted entity"
         else:
             renderer = pack_finishes
-            if row["Category"] == "gui":
+            if (ns, name) in station_surfaces.SUPPORTED:
+                renderer = station_surfaces
+            elif (ns, name) in crew_materials.SUPPORTED:
+                renderer = crew_materials
+            elif row["Category"] == "gui":
                 renderer = interface_materials
             elif ns == "create" and name.startswith("block/") and name[6:] in wheel_materials.SUPPORTED:
                 renderer = wheel_materials
@@ -161,6 +165,14 @@ def build(args):
             if outputs is None:
                 outputs, method = renderer.render(row, data, meta, swatches)
             if outputs:
+                if method.startswith("native "):
+                    dimensions = (int(row["Width"]), int(row["Height"]))
+                    if len(set(outputs.values())) != 1:
+                        raise ValueError(f"Inconsistent native layers for {entry}")
+                    with Image.open(BytesIO(outputs[64])) as asset:
+                        if asset.size != dimensions:
+                            raise ValueError(f"Changed native layout for {entry}")
+                    record["native"] = dimensions
                 merge_registered(packs, entry, outputs, meta)
             else:
                 record["reason"] = method
@@ -173,6 +185,7 @@ def build(args):
     for entry, record in entries.items():
         if record["method"] != "inherited":
             record["output"] = {str(s): digest(packs[s][entry]) for s in CORE}
+    native = sum(count for method, count in counts.items() if method.startswith("native "))
     files, tiers = {}, {}
     for size, pack in sorted(packs.items()):
         filename = PRIMARY.replace("64x", f"{size}x")
@@ -181,20 +194,22 @@ def build(args):
         archive = zip_bytes(pack)
         files[root / filename] = archive
         at_target = (painted["tiers"][str(size)]["at_target"] if size > 64
-                     else len(entries) - counts["inherited"])
-        fallback = len(entries) - counts["inherited"] - at_target
-        tiers[str(size)] = dict(sha256=digest(archive), at_target=at_target, fallback_64=fallback)
-        print(f"{filename}: {at_target} at target, {fallback} at 64x fallback")
+                     else len(entries) - counts["inherited"] - native)
+        fallback = len(entries) - counts["inherited"] - at_target - native
+        tiers[str(size)] = dict(sha256=digest(archive), at_target=at_target, fallback_64=fallback,
+                                native=native)
+        print(f"{filename}: {at_target} at target, {fallback} at 64x fallback, {native} native layouts")
     files[root / "layer-manifest.json"] = encode(dict(counts=dict(counts), tiers=tiers, entries=entries,
         materials=swatch_hash, painting_tiers=painted["tiers"], inventory=digest(args.inventory.read_bytes())))
     previews = {k: [b64encode(packs[s][k]).decode("ascii") for s in CORE] for k in sorted(painted["sources"])}
-    summary = {s: [t["at_target"], t["fallback_64"]] for s, t in tiers.items()}
+    summary = {s: [t["at_target"], t["fallback_64"], t["native"]] for s, t in tiers.items()}
     template = Path(__file__).with_name("art").joinpath("tier_preview.html").read_text(encoding="utf-8")
     page = template.replace("__TIERS__", json.dumps(summary)).replace("__PREVIEWS__", json.dumps(previews))
     restored = sum(n for method, n in counts.items() if method.startswith("restored workshop "))
     note = (f"Showing {len(previews):,} dedicated paintings. The private ZIPs below also contain "
             f"{restored:,} verified Workshop sprites and "
-            f"{len(entries) - len(previews) - counts['inherited'] - restored:,} variants and fitted finishes. "
+            f"{len(entries) - len(previews) - counts['inherited'] - restored - native:,} variants and fitted finishes. "
+            f"{native:,} layers use fixed native dimensions. "
             f"{counts['inherited']:,} paths inherit game or mod art. See the "
             '<a href="layer-manifest.json">layer manifest</a> for every path.')
     files[root / "index.html"] = page.replace("<!-- collection -->", "<p>" + note + "</p>").encode("utf-8")

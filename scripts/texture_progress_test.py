@@ -140,6 +140,32 @@ class ProgressTests(unittest.TestCase):
         (self.root / "layer-manifest.json").write_text(json.dumps(receipt))
         return archive, receipt
 
+    def test_native_layout_counts_and_hashes(self):
+        for size in (64, 256):
+            archive, receipt = self.preview(size)
+            entry = receipt["entries"]["assets/minecraft/textures/gui/slot.png"]
+            entry.update(method="native station repair", native=[64, 64],
+                         output={str(s): self.output for s in (16, 32, 64)})
+            counts = receipt["counts"]
+            counts["native station repair"] = counts.pop("workshop-widget")
+            tier = receipt["tiers"][str(size)]
+            tier["native"] = 1
+            tier["at_target" if size == 64 else "fallback_64"] -= 1
+            manifest = self.root / "layer-manifest.json"
+            manifest.write_text(json.dumps(receipt))
+            rows, _ = progress.checklist(self.csv, archive)
+            slot = next(r for r in rows if r["Texture"] == "gui/slot")
+            self.assertEqual(("native", "Check native renderer"), (slot["EffectiveTier"], slot["NextStep"]))
+            entry["output"]["16"] = "bad"
+            manifest.write_text(json.dumps(receipt))
+            with self.assertRaisesRegex(ValueError, "Native material"):
+                progress.checklist(self.csv, archive)
+            entry["output"]["16"] = self.output
+            entry["native"] = [64, 63]
+            manifest.write_text(json.dumps(receipt))
+            with self.assertRaisesRegex(ValueError, "Native material"):
+                progress.checklist(self.csv, archive)
+
     def test_verified_workshop_pairs(self):
         fixed = "assets/mycraft/textures/item/widget_fixed.png"
         mask = "assets/mycraft/textures/item/widget_metal.png"

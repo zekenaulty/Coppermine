@@ -21,10 +21,16 @@ TEMPLATE = Path(__file__).with_name("art") / "tier_preview.html"
 
 @unittest.skipUnless(CHROME, "Set CHROME_BIN to a local Chromium executable to check the gallery")
 class GalleryTests(unittest.TestCase):
-    def check_gallery(self, sprite, copies):
+    def check_gallery(self, sprite, copies, door=False):
         data = BytesIO()
         sprite.save(data, "PNG")
         previews = {"assets/minecraft/textures/block/proof.png": [b64encode(data.getvalue()).decode()] * 3}
+        if door:
+            previews = {}
+            for part, y in (("bottom", 64), ("top", 0)):
+                data = BytesIO()
+                sprite.crop((0, y, 64, y+64)).save(data, "PNG")
+                previews[f"assets/minecraft/textures/block/spruce_door_{part}.png"] = [b64encode(data.getvalue()).decode()] * 3
         page = TEMPLATE.read_text(encoding="utf-8")
         self.assertIn("<!-- collection -->", page)
         page = page.replace("__TIERS__", '{"64":[1,0]}').replace("__PREVIEWS__", json.dumps(previews))
@@ -57,22 +63,32 @@ window.addEventListener('load',()=>{
             self.assertIsNotNone(frames, result.stderr)
             screenshot = Image.open(capture).convert("RGB")
 
-        first = sprite.crop((0, 0, 64, 64)).convert("RGBA")
-        native = Image.new("RGBA", (64 * copies,) * 2)
+        height = 128 if door else 64
+        first = sprite.crop((0, 0, 64, height)).convert("RGBA")
+        native = Image.new("RGBA", (64 * copies, height * copies))
         for x in range(copies):
             for y in range(copies):
-                native.paste(first, (64 * x, 64 * y))
+                native.paste(first, (64 * x, height * y))
         offset = 0
         for encoded, width in zip(frames[1].split(), (72, 192, 288), strict=True):
             with self.subTest(width=width):
                 canvas = Image.open(BytesIO(b64decode(encoded))).convert("RGBA")
                 self.assertEqual(native.size, canvas.size)
                 self.assertEqual(native.tobytes(), canvas.tobytes(), "Changed native mosaic pixels or alpha")
-                scaled = native.convert("RGB").resize((width, width), Image.Resampling.NEAREST)
-                panel = screenshot.crop((offset, 0, offset + width, width))
+                h = width * height // 64
+                scaled = native.convert("RGB").resize((width, h), Image.Resampling.NEAREST)
+                panel = screenshot.crop((offset, 0, offset + width, h))
                 error = ImageChops.difference(panel, scaled)
                 self.assertLessEqual(max(hi for lo, hi in error.getextrema()), 1)
             offset += width
+
+    def test_joined_door_pixels(self):
+        leaf = Image.new("RGB", (64, 128), "maroon")
+        # Keep edges off half-pixel sampling ties at all three zooms.
+        leaf.paste("gold", (24, 56, 48, 88))
+        leaf.paste("tan", (0, 120, 64, 128))
+        for copies in (1, 3):
+            self.check_gallery(leaf, copies, door=True)
 
     def test_no_false_grid_on_flat_swatch(self):
         self.check_gallery(Image.new("RGB", (64, 64), (211, 205, 196)), 3)

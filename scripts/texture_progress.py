@@ -103,7 +103,7 @@ def packed(path):
             sidecar = pack.read(meta) if meta in pack.NameToInfo else None
             animated = sidecar is not None and "animation" in json.loads(sidecar)
             meta_hash = digest(sidecar) if sidecar is not None else None
-            textures[f"{ns}:{name}"] = digest(data), animated, meta_hash, image.width
+            textures[f"{ns}:{name}"] = digest(data), animated, meta_hash, image.size
     if not textures:
         raise ValueError("No texture PNGs in pack")
     return textures
@@ -178,11 +178,19 @@ def layers(source, pack, targets, actual):
             continue
         if key not in actual:
             raise ValueError(f"Missing packed layer: {name}")
-        output, animated, metadata, width = actual[key]
+        output, animated, metadata, dimensions = actual[key]
         if record.get("metadata") != metadata or str(animated) != targets[key]["Animated"]:
             raise ValueError(f"Layer metadata mismatch: {name}")
+        if method.startswith("native "):
+            dims = [int(targets[key][k]) for k in ("Width", "Height")]
+            if (record.get("native") != dims or list(dimensions) != dims or
+                    any(record["output"][str(s)] != output for s in (16, 32, 64)) or
+                    (method == "native station painting" and output != record["source"])):
+                raise ValueError(f"Native material mismatch: {name}")
+            result[key] = (method, size, "native", "", "")
+            continue
         effective = painted["sizes"].get(name, min(size, 64))
-        if effective not in {size, min(size, 64)} or (name in dedicated and width != effective):
+        if effective not in {size, min(size, 64)} or (name in dedicated and dimensions[0] != effective):
             raise ValueError(f"Invalid effective tier: {name}")
         # The manifest gives individual PNG hashes only for the core three sizes.
         # Native high-resolution paintings are bound by the entire archive digest above.
@@ -200,7 +208,9 @@ def layers(source, pack, targets, actual):
         result[key] = (method, size, effective, parent, "")
     at_target = sum(row[2] == size for row in result.values())
     masters = sum(n == size for n in painted["sizes"].values())
-    if ((at_target, len(actual) - at_target) != (tier["at_target"], tier["fallback_64"])
+    native = sum(row[2] == "native" for row in result.values())
+    if (native != tier.get("native", 0)
+            or (at_target, len(actual) - at_target - native) != (tier["at_target"], tier["fallback_64"])
             or (masters, len(dedicated) - masters) != (painted["at_target"], painted["fallback"])):
         raise ValueError("Layer tier totals do not match effective sizes")
     return result
@@ -209,6 +219,8 @@ def layers(source, pack, targets, actual):
 def next_step(status, mismatch, method, layered):
     if mismatch:
         return "Review animation metadata"
+    if layered and method.startswith("native "):
+        return "Check native renderer"
     if layered and method.startswith("restored workshop "):
         return "Review restored Workshop sprite"
     if status == "Identical":
@@ -307,8 +319,10 @@ def summary(rows, extras):
         print(f"{label}: {len(counts)} distinct PNG hashes, {sum(n > 1 for n in counts.values())} shared groups")
     if rows[0]["Tier"]:
         tier = rows[0]["Tier"]
-        fallbacks = sum(r["EffectiveTier"] != tier for r in matched)
-        print(f"Verified {tier}x archive: {len(matched)-fallbacks} at target, {fallbacks} at 64x fallback")
+        native = sum(r["EffectiveTier"] == "native" for r in matched)
+        fallbacks = sum(r["EffectiveTier"] != tier for r in matched) - native
+        print(f"Verified {tier}x archive: {len(matched)-fallbacks-native} at target, "
+              f"{fallbacks} at 64x fallback, {native} native layouts")
         for method, n in sorted(Counter(r["Provenance"] for r in rows).items()):
             print(f"Layer: {method} {n}")
     else:

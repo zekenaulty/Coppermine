@@ -114,6 +114,19 @@ python scripts/block_textures.py scan @inputs
 
 The plan prints the brief and grid. The first sheet pairs stone bricks and oak planks with Minecraft copper and Create brass. A recipe lists one to six, nine or sixteen unique opaque static block textures in row order, each written as `namespace:path` relative to `textures/block`. Import checks the entire sheet before saving 64× sprites. It retains the raw PNG, recipe, source hashes and output receipts locally. An identical import can run again. Conflicting artwork or a pending request stops the import.
 
+For opaque two-block doors, paint two complete 1∶2 leaves side by side on one square sheet. List both tops, then their matching bottoms in the same order. Supply two measured left, top, right, bottom rectangles with exclusive right and bottom edges. For example, this recipe fits a 1024×1024 sheet with an exact center cut.
+
+```json
+{
+  "textures": ["minecraft:spruce_door_top", "minecraft:dark_oak_door_top",
+               "minecraft:spruce_door_bottom", "minecraft:dark_oak_door_bottom"],
+  "brief": "Paint a strapped spruce mill door and a panelled oak door. Keep hardware aligned across the waist.",
+  "doors": [[0, 0, 512, 1024], [512, 0, 1024, 1024]]
+}
+```
+
+Use the same sheet import commands. Omit `cuts` for this layout. Each export filters the whole leaf before splitting it. Both width and half the height must support the target resolution. The gallery rejoins the actual packed halves for review. Check opened and closed pairs with left and right hinges in the client. Keep windowed designs in the cutout workflow.
+
 Check the four materials as a floor and repeating wall, on a Create water wheel and beside a Copperline Project Table. Inspect both near and far in a separate client with compatibility packs disabled before expanding. The gallery cannot verify a moving wheel, biome tint, occlusion or seams on the real model.
 
 ### Audit entity layers and export resolution previews
@@ -176,6 +189,8 @@ python scripts/texture_progress.py --inventory "$out/inventory.csv" --original "
 ```
 
 The preview adds wood and dye variants, fitted entity, livestock, mechanism and GUI artwork, and registered material and animation finishes using local game and mod sources. Keep these archives private. A 64× layer on a UV atlas is four times its source dimensions along each axis. A dedicated square block face is 64 pixels wide. The preview gallery highlights only the dedicated paintings. Its downloads contain the whole layered build. Other resources still inherit from lower packs. Keep the layer manifest beside the ZIPs.
+
+Fixed layouts are counted separately as `native`. This includes existing station paintings, four corrected station footers and crew atlases with fixed model coordinates. A 192×192 station plate stays 192×192 in every ZIP. The inventory verifier checks both dimensions and the same per-file digest across the core tiers. Unchanged paintings also have to match their source hash. Check HUD meters in empty, partial and full states, plus crew badges, masks and equipment in motion.
 
 Pass an individual tier ZIP to `texture_progress.py` to check that archive, its effective tiers and metadata. The CSV groups remaining work into review batches of at most six. It distinguishes paintings, variants, registered treatments and inherited paths. A changed hash proves a byte change only. The shulker block sprite, for example, supplies particles while the placed box uses an entity skin. Run the Chromium gallery regression with `CHROME_BIN` set to a local Chromium executable.
 
