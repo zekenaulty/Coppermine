@@ -1,5 +1,6 @@
 """Offline furniture registration, including the local 1.21.1 client when present."""
 from io import BytesIO
+import json
 import os
 from pathlib import Path
 import unittest
@@ -9,14 +10,18 @@ try:
     import numpy as np
     from PIL import Image
     from art import entity_materials, furniture_materials as furniture
-    from art.texture_sheets import png
+    from art.texture_sheets import digest, png
 except ModuleNotFoundError as error:
     if error.name not in ("PIL", "numpy"):
         raise
     raise unittest.SkipTest("Furniture materials need Pillow and NumPy") from None
 
 
-ARCHIVE = Path(__file__).resolve().parents[1] / "art-and-assets/2026-12-19/Copperline-art-sources.zip"
+ROOT = Path(__file__).resolve().parents[1]
+ARCHIVE = ROOT / "art-and-assets/2026-12-19/Copperline-art-sources.zip"
+LOOTR = next(m for m in json.loads((ROOT / "demo/mods.lock.json").read_text(encoding="utf-8"))["mods"]
+             if m["id"] == "lootr")
+LOOTR_JAR = Path(os.environ.get("LOOTR_JAR", ROOT / ".local/mod-cache/demo" / LOOTR["filename"]))
 CLIENT = Path(os.environ.get("GRADLE_USER_HOME", Path.home() / ".gradle")) / (
     "caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar")
 PREFIX = "assets/minecraft/textures/"
@@ -46,7 +51,7 @@ class FurnitureTests(unittest.TestCase):
         output, method = self.render(name, data)
         self.assertEqual(method, "fitted furniture")
         self.assertEqual(output, self.render(name, data)[0])
-        self.assertEqual(len(furniture.SUPPORTED), 94)
+        self.assertEqual(len(furniture.SUPPORTED), 106)
         self.assertNotIn(("minecraft", "entity/shulker/spark"), furniture.SUPPORTED)
         for change in ({"Animated": "True"}, {"Namespace": "mycraft"}, {"Texture": "entity/chest/normal_left"}):
             self.assertIsNone(self.render(name, data, **change)[0])
@@ -54,6 +59,7 @@ class FurnitureTests(unittest.TestCase):
         self.assertIsNone(self.render(name, output[64])[0])
         chest.putpixel((1, 1), (140, 86, 41, 254))
         self.assertIsNone(self.render(name, png(chest))[0])
+        self.assertIsNone(self.render("chest", data, Namespace="lootr")[0])
 
     def test_double_chest_field_reverses_at_the_back(self):
         # Flat source makes the added grain and pair of studs observable.
@@ -76,7 +82,7 @@ class FurnitureTests(unittest.TestCase):
         with ZipFile(CLIENT) as jar:
             names = {n[len(PREFIX):-4] for n in jar.NameToInfo if n.startswith(PREFIX)
                      and n.endswith(".png") and n[len(PREFIX):].startswith(folders)} - {"entity/shulker/spark"}
-            self.assertEqual(furniture.SUPPORTED, {("minecraft", n) for n in names})
+            self.assertEqual({n for ns, n in furniture.SUPPORTED if ns == "minecraft"}, names)
             outputs = {}
             for name in sorted(names):
                 with self.subTest(name=name):
@@ -118,6 +124,39 @@ class FurnitureTests(unittest.TestCase):
                             shared = (hull[..., 3] > 0) & (art[:52*scale, :, 3] > 0)
                             np.testing.assert_array_equal(hull[shared], art[:52*scale][shared])
 
+    @unittest.skipUnless(LOOTR_JAR.is_file(), "Set LOOTR_JAR to the locked Lootr archive")
+    def test_lootr_state_markers_and_masks(self):
+        self.assertEqual(digest(LOOTR_JAR.read_bytes()), LOOTR["sha256"])
+        prefix = "assets/lootr/textures/"
+        with ZipFile(LOOTR_JAR) as jar:
+            data = {k[len(prefix):-4]: jar.read(k) for k in jar.NameToInfo
+                    if k.startswith(prefix) and k.endswith(".png") and "/" not in k[len(prefix):]}
+            names = {n for n, d in data.items() if pixels(d).shape == (64, 64, 4)}
+            self.assertEqual(names, {n for ns, n in furniture.SUPPORTED if ns == "lootr"})
+            for name in names:
+                self.assertNotIn(prefix + name + ".png.mcmeta", jar.NameToInfo)
+        # Identical alpha maps cannot disambiguate a switched opened or trapped skin.
+        for other in ("chest_opened", "chest_trapped"):
+            self.assertIsNone(self.render("chest", data[other], Namespace="lootr")[0])
+        for family in ("chest", "old_chest", "shulker", "old_shulker"):
+            group = {n: pixels(data[n]) for n in names if n.removesuffix("_opened").removesuffix("_trapped") == family}
+            # Protect the union of all state changes, including the legacy opaque apron.
+            cues = np.logical_or.reduce([np.any(src != group[family], axis=2) for src in group.values()])
+            self.assertTrue(cues.any())
+            for name, src in group.items():
+                with self.subTest(name=name):
+                    output, method = self.render(name, data[name], Namespace="lootr")
+                    self.assertEqual(method, "fitted furniture")
+                    self.assertEqual(set(output), {16, 32, 64})
+                    for tier, encoded in output.items():
+                        s = tier//16
+                        art = pixels(encoded)
+                        guide = src.repeat(s, 0).repeat(s, 1)
+                        np.testing.assert_array_equal(art[..., 3], guide[..., 3])
+                        visible = guide[..., 3] > 0
+                        protected = cues.repeat(s, 0).repeat(s, 1) & visible
+                        np.testing.assert_array_equal(art[protected], guide[protected])
+                        self.assertTrue(np.any(art[visible] != guide[visible]))
 
 if __name__ == "__main__":
     unittest.main()

@@ -30,7 +30,18 @@ _LAYOUT = {
     **{f"entity/chest_boat/{w}": ((128, 128), "6fd3ddc96136" if w == "bamboo" else "d351d762b6f7")
        for w in _BOATS},
 }
-SUPPORTED = frozenset(("minecraft", name) for name in _LAYOUT)
+
+# Lootr 1.21.1-1.11.38.127 uses the same model UVs but several states have
+# identical alpha. Pin the decoded RGBA, including the opaque old_chest apron.
+_LOOTR = {
+    "chest": "108475a9a042d904", "chest_opened": "4c02ef16e5217d59",
+    "chest_trapped": "4b1f7e4faf6199aa", "chest_trapped_opened": "0f30073b006d92cf",
+    "old_chest": "72dc33e64422ad70", "old_chest_opened": "ea2b38bf4d30a8c3",
+    "old_chest_trapped": "007f76c276d5cb7a", "old_chest_trapped_opened": "62ed113042c6eecc",
+    "shulker": "9c5445e22a6fe86d", "shulker_opened": "7d8bf5b69df054fb",
+    "old_shulker": "2fd9d86b97dbb6a6", "old_shulker_opened": "665de45b881da724",
+}
+SUPPORTED = frozenset(("minecraft", name) for name in _LAYOUT) | frozenset(("lootr", name) for name in _LOOTR)
 
 
 def _patch(canvas, x, y, w, h):
@@ -192,24 +203,44 @@ def _boat(canvas, name, swatches):
         _chest(canvas, name, swatches, cargo=True)
 
 
+def _lootr(canvas, name, swatches):
+    # LootrChestBlockRenderer extends ChestRenderer. LootrShulkerBlockRenderer
+    # bakes ModelLayers.SHULKER. Keep every state-bearing texel off the brush,
+    # including the center gem footprint even on the unopened, empty socket.
+    original = canvas.copy()
+    red, green, blue = original.transpose(2, 0, 1)
+    if "shulker" in name:
+        _shell(canvas, swatches)
+        material = (red == blue) & (green < red)  # Purple shell between metal strips
+        _patch(material, 22, 6, 4, 4)[:] = False
+    else:
+        _chest(canvas, name, swatches)
+        material = (red < 100) & (red > green) & (green > blue) & (blue < 30)  # Dark walnut
+        _patch(material, 33, 5, 4, 4)[:] = False
+    canvas[~material] = original[~material]
+
+
 def render(row, data, meta, swatches):
     """Render only known static surfaces, preserving each original atlas cutout."""
     name = row["Texture"]
     if ((row["Namespace"], name) not in SUPPORTED or meta is not None
             or row.get("Animated", "False") != "False"):
         return None, "unreviewed furniture layer"
-    size, signature = _LAYOUT[name]
+    lootr = row["Namespace"] == "lootr"
+    size, signature = ((64, 64), _LOOTR[name]) if lootr else _LAYOUT[name]
     with Image.open(BytesIO(data), formats=["PNG"]) as image:
         if image.size != size or image.is_animated:
             return None, "changed furniture layout"
         source = image.convert("RGBA")
     alpha = source.getchannel("A")
-    if not digest(alpha.tobytes()).startswith(signature):
+    if not digest((source if lootr else alpha).tobytes()).startswith(signature):
         return None, "changed furniture mask"
     w, h = size
     guide = source.resize((w*4, h*4), Image.Resampling.NEAREST)
     canvas = np.array(guide.convert("RGB"), dtype=float)
-    if name.startswith(("entity/signs/", "gui/hanging_signs/")):
+    if lootr:
+        _lootr(canvas, name, swatches)
+    elif name.startswith(("entity/signs/", "gui/hanging_signs/")):
         _sign(canvas, name, swatches)
     elif name.startswith("entity/bed/"):
         _bed(canvas, swatches)

@@ -10,9 +10,9 @@ from zipfile import BadZipFile, ZipFile
 from PIL import Image
 
 from art import (armor_materials, create_surfaces, crew_materials, dyed_materials,
-                 entity_materials, furniture_materials, interface_materials,
-                 livestock_materials, pack_finishes, station_surfaces, wall_art,
-                 wheel_materials, wood_species)
+                 entity_materials, fluid_materials, furniture_materials, interface_materials,
+                 livestock_materials, pack_finishes, pottery_materials, reading_materials,
+                 station_surfaces, wall_art, wheel_materials, wood_species)
 from art.texture_sheets import digest, png
 from art.texture_sources import verified_sources
 from block_textures import encode, read, save_import
@@ -110,6 +110,7 @@ def build(args):
     gallery = wall_art.load(getattr(args, "gallery", None))
     if gallery.keys() & painted["sources"].keys():
         raise ValueError("Conflicting original art sources")
+    liquids = fluid_materials.load(getattr(args, "liquids", None))
     pending = set(gallery) | set(painted["sources"]) | set(layers) | set(variants) | set(legacy)
     entries = {}
     counts = Counter()
@@ -136,6 +137,11 @@ def build(args):
             merge_registered(packs, entry, outputs, meta)
             record.update(details)
             method = record["method"]
+        elif ns + ":" + name in liquids:
+            outputs, details = fluid_materials.render(liquids.pop(ns + ":" + name), row, data, meta)
+            merge_registered(packs, entry, outputs, meta)
+            record.update(details)
+            method = "fitted fluid"
         elif entry in variants:
             master, parent = variants[entry]
             source_key = "assets/minecraft/textures/block/" + parent.split(":")[1] + ".png"
@@ -165,6 +171,10 @@ def build(args):
                 renderer = armor_materials
             elif (ns, name) in furniture_materials.SUPPORTED:
                 renderer = furniture_materials
+            elif (ns, name) in pottery_materials.SUPPORTED:
+                renderer = pottery_materials
+            elif (ns, name) in reading_materials.SUPPORTED:
+                renderer = reading_materials
             elif (ns, name) in create_surfaces.SUPPORTED:
                 renderer = create_surfaces
             elif row["Category"] == "gui":
@@ -197,6 +207,8 @@ def build(args):
         record["method"] = method
         entries[entry] = record
         counts[method] += 1
+    if liquids:
+        raise ValueError(f"Unmatched fluid surfaces: {sorted(liquids)}")
     if pending:
         raise ValueError(f"Artwork outside current inventory: {sorted(pending)[:3]}")
     for entry, record in entries.items():
@@ -242,6 +254,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ("inventory", "minecraft-jar", "mod-cache", "workshop-sources", "uv-csv", "original", "painted", "out"):
         parser.add_argument("--" + flag, required=True, type=Path)
+    parser.add_argument("--liquids", type=Path, help="Measured ripple sheet with source and playback hashes")
     parser.add_argument("--gallery", type=Path, help="Original paintings with measured sheet selections")
     parser.add_argument("--workshop-library", type=Path, help="Optional private Copperline 64x job library")
     parser.add_argument("--workshop", type=Path, help="Matching dated Copperline-64x.zip export")
