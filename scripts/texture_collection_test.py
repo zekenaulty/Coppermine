@@ -60,6 +60,25 @@ class FinishTests(unittest.TestCase):
                     self.assertEqual(len(set(im.getpixel((0, 0))[:3])), 1)
                     self.assertNotEqual(im.getpixel((5, 5)), im.getpixel((5, 5+n)))
 
+    def test_restored_layer_preserves_shipped_pixels_masks_and_timing(self):
+        path = "assets/mycraft/textures/block/mill.png"
+        row, data, meta = sample(animation=True)
+        with Image.open(BytesIO(data)) as source:
+            outputs = {n: png(source.resize((n, 2*n), Image.Resampling.NEAREST)) for n in tiers.CORE}
+        record = {"method": "restored workshop animation"}
+        incoming = (outputs, meta, record)
+        self.assertEqual(collection.restore(path, incoming, data, meta), (outputs, record))
+        with self.assertRaisesRegex(ValueError, "timing"):
+            collection.restore(path, incoming, data, None)
+        with self.assertRaisesRegex(ValueError, "default"):
+            collection.restore(path, incoming, sample(color=(255, 0, 0, 255), animation=True)[1], meta)
+        outputs[64] = png(Image.new("RGBA", (64, 128)))
+        with self.assertRaisesRegex(ValueError, "block mask"):
+            collection.restore(path, incoming, data, meta)
+        self.assertFalse(collection.workshop_layers(None, None))
+        with self.assertRaisesRegex(ValueError, "both"):
+            collection.workshop_layers(Path("missing"), None)
+
     def test_layer_export_and_replay(self):
         with tempfile.TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
             root = Path(tmp)

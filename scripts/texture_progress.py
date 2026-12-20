@@ -116,6 +116,27 @@ def _unique(pairs):
     return obj
 
 
+def verify_workshop(name, entries):
+    record = entries[name]
+    method = record["method"]
+    if method in {"restored workshop block", "restored workshop animation"}:
+        if (not name.startswith("assets/mycraft/textures/block/")
+                or record["legacy_output"] != record["output"]["64"]
+                or ("metadata" in record) != (method == "restored workshop animation")):
+            raise ValueError(f"Workshop block receipt mismatch: {name}")
+        return
+    if (not name.startswith("assets/mycraft/textures/item/")
+            or method not in {"restored workshop item", "restored workshop tint"}
+            or record["output"]["16"] != record["source"] or "metadata" in record):
+        raise ValueError(f"Workshop item receipt mismatch: {name}")
+    if method == "restored workshop tint" or "pair" in record:
+        other = entries.get(record.get("pair"), {})
+        if (other.get("pair") != name or {method, other.get("method")} !=
+                {"restored workshop tint", "restored workshop item"} or
+                any(record[key] != other[key] for key in ("cell", "sheet", "material", "revision", "request"))):
+            raise ValueError(f"Broken Workshop tint pair: {name}")
+
+
 def layers(source, pack, targets, actual):
     """Bind classifications to the selected preview ZIP. Larger tiers can contain 64x fallbacks."""
     manifest = pack.parent / "layer-manifest.json"
@@ -172,6 +193,8 @@ def layers(source, pack, targets, actual):
             ns, _, path = parent.partition(":")
             if ns != "minecraft" or f"assets/minecraft/textures/block/{path}.png" not in dedicated:
                 raise ValueError(f"Missing variant painting: {name}")
+        if method.startswith("restored workshop "):
+            verify_workshop(name, entries)
         if method == "fitted entity" and record["material"] != receipt["materials"]:
             raise ValueError(f"Fitted material mismatch: {name}")
         result[key] = (method, size, effective, parent, "")
@@ -186,6 +209,8 @@ def layers(source, pack, targets, actual):
 def next_step(status, mismatch, method, layered):
     if mismatch:
         return "Review animation metadata"
+    if layered and method.startswith("restored workshop "):
+        return "Review restored Workshop sprite"
     if status == "Identical":
         return "Review unchanged source"
     if status == "Missing":

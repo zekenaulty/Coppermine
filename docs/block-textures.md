@@ -164,7 +164,7 @@ python scripts/texture_wall.py @join
 python scripts/texture_wall.py @join --response "$out/edit.png" --cuts '{"x":[627],"y":[627],"inset":4}'
 ```
 
-The default pass retains a guard of original pixels around the shifted selection and restores the original phase. `--mode replace` instead exchanges whole named materials. Use it on both calls when a directional pattern needs a repaint. The tool keeps the old sheet, builds a new candidate with the same untouched neighbors and saves the guide and selection hashes. Archive the raw response and exact prompt with the review. Compare `review.png` at native scale. Import the accepted `candidate.json` and `candidate.png` through the existing `block_textures.py pack` workflow in a new library. An equal edge score alone cannot certify a good join.
+The default pass retains a guard of original pixels around the shifted selection and restores the original phase. If that guard preserved a short cut in the middle of the stacked join, use the accepted candidate as input to a second pass with `--mode grain` in a fresh folder. That pass shifts vertically only. It admits paint around the remaining interruption and protects the corners and outer grain. Use it only on faces whose grain runs vertically in texture space. `--mode replace` instead exchanges whole named materials. Use it on both calls when a directional pattern needs a repaint. The tool keeps the old sheet, builds a new candidate with the same untouched neighbors and saves the guide and selection hashes. Archive the raw response and exact prompt with the review. Compare `review.png` at native scale. Import the accepted `candidate.json` and `candidate.png` through the existing `block_textures.py pack` workflow in a new library. An equal edge score alone cannot certify a good join.
 
 ### Build a private layered preview
 
@@ -178,6 +178,18 @@ python scripts/texture_progress.py --inventory "$out/inventory.csv" --original "
 The preview adds wood and dye variants, fitted entity, livestock, mechanism and GUI artwork, and registered material and animation finishes using local game and mod sources. Keep these archives private. A 64× layer on a UV atlas is four times its source dimensions along each axis. A dedicated square block face is 64 pixels wide. The preview gallery highlights only the dedicated paintings. Its downloads contain the whole layered build. Other resources still inherit from lower packs. Keep the layer manifest beside the ZIPs.
 
 Pass an individual tier ZIP to `texture_progress.py` to check that archive, its effective tiers and metadata. The CSV groups remaining work into review batches of at most six. It distinguishes paintings, variants, registered treatments and inherited paths. A changed hash proves a byte change only. The shulker block sprite, for example, supplies particles while the placed box uses an entity skin. Run the Chromium gallery regression with `CHROME_BIN` set to a local Chromium executable.
+
+### Recover earlier Workshop paintings
+
+If you have the original private job library, add both of the following arguments to `texture_collection.py` when making a new preview.
+
+```powershell
+--workshop-library "<private checkout>/.local/copperline-64x" --workshop art-and-assets/2026-12-19/Copperline-64x.zip
+```
+
+The optional path checks the archived jobs, sheets, masks and outputs before using them. The item replay also reads the local Git tree at `6c35fc094d4a11af1838fe3bead96669162aa009` for the pre-bake masks. A shallow checkout may lack that object. The tool never switches revisions or fetches missing objects. Preserve `collection`, `jobs`, `textures` and `Copperline-64x.zip` together in a private snapshot.
+
+The audited set includes 119 static block outputs, six animations, 158 item paintings and 26 paired neutral masks. Some block faces share a cell or derive motion from it. The 16× result must match the current sprite pixel for pixel. The original 64× item silhouettes retain artist antialiasing. Fixed and tint layers keep reciprocal records and the same source cell. The Order Ledger differs from its earlier bake, so its old painting stays excluded. A new sheet or changed default needs a new comparison before reuse. Keep the ordinary export available on workers without the private library.
 
 ## Review and install
 

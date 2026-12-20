@@ -28,9 +28,9 @@ def assemble(cells, count):
     return sheet
 
 
-def wrap(cell):
+def wrap(cell, vertical=False):
     # Move the actual join to the middle. The outside edges are now neighbors in the original.
-    return ImageChops.offset(cell, cell.width//2, cell.height//2)
+    return ImageChops.offset(cell, 0 if vertical else cell.width//2, cell.height//2)
 
 
 def prepare(sheet, plan, names, out, mode="join"):
@@ -41,8 +41,8 @@ def prepare(sheet, plan, names, out, mode="join"):
         raise ValueError("Select 1, 4, 9 or 16 distinct existing painted materials")
     cells = grid(sheet, len(textures), recipe.get("cuts"))
     chosen = [cells[textures.index(name)] for name in names]
-    if mode == "join":
-        chosen = [wrap(c) for c in chosen]
+    if mode != "replace":
+        chosen = [wrap(c, mode == "grain") for c in chosen]
     guide = png(assemble(chosen, len(names)))
     record = dict(source=digest(sheet.read_bytes()), recipe=digest(plan.read_bytes()),
                   names=names, guide=digest(guide), mode=mode)
@@ -50,16 +50,22 @@ def prepare(sheet, plan, names, out, mode="join"):
     return record, recipe, cells
 
 
-def interior(cell, edit):
+def interior(cell, edit, grain=False):
     """Keep same-phase context outside the selected area, including the original neighboring pixels."""
     size = cell.width
     coords = np.minimum(np.arange(size), np.arange(size)[::-1]) / size
     # Only admit paint inside the selection. Preserve a narrow, byte-exact outer guard.
     dist = np.minimum.outer(coords, coords)
     mask = np.clip((dist - .025) / .135, 0, 1)
+    if grain:
+        # A second pass moves only the stacked join. Let the model bridge the gap the
+        # first pass deliberately left at the middle of each side, preserving its corners.
+        along = np.clip((coords - .26) / .15, 0, 1)
+        across = np.clip((coords - .23) / .16, 0, 1)
+        mask = np.minimum.outer(along, across)
     mask = Image.fromarray(np.rint(255 * mask * mask * (3 - 2 * mask)).astype(np.uint8))
-    chosen = Image.composite(edit, wrap(cell), mask)
-    return ImageChops.offset(chosen, -(size // 2), -(size // 2))
+    chosen = Image.composite(edit, wrap(cell, grain), mask)
+    return ImageChops.offset(chosen, 0 if grain else -(size // 2), -(size // 2))
 
 
 def review(sheet, plan, names, out, mode, response, cuts=None):
@@ -73,10 +79,10 @@ def review(sheet, plan, names, out, mode, response, cuts=None):
             raise ValueError("Edit needs at least 256 native pixels per cell")
         side = min(art.width, cells[i].width)
         art = art.resize((side, side), Image.Resampling.LANCZOS)
-        if mode == "join":
+        if mode != "replace":
             if art.size != cells[i].size:
                 raise ValueError("Use an edit at least as large as the source for a registered join")
-            art = interior(cells[i], art)
+            art = interior(cells[i], art, mode == "grain")
         cells[i] = art
     # Preserve the exact original cells in a regular packed sheet. Uneven grids are handled
     # by updating only the named rectangles inside the existing source image.
@@ -112,7 +118,7 @@ def main():
     for name in ("sheet", "plan", "out"):
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--names", nargs="+", required=True)
-    p.add_argument("--mode", choices=("join", "replace"), default="join")
+    p.add_argument("--mode", choices=("join", "grain", "replace"), default="join")
     p.add_argument("--response", type=Path, help="Saved image edit. Omit to prepare the guide only.")
     p.add_argument("--cuts", type=json.loads, help="Measured cuts in the returned atlas, including inset")
     args = p.parse_args()
