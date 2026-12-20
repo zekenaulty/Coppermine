@@ -1,6 +1,6 @@
 # The Companion Golem
 
-Place the packed golem to deploy it. Right-click with an empty hand to choose Assist, Defend or Explore, manage its cargo, and open any installed workshop. Crouch-right-click with an empty hand to pack it, including all contents. A name tag and dye personalize it. Fit a Companion Rotor to bring it along on a Chopper flight.
+Place the packed golem to deploy it. Right-click with an empty hand to choose Assist, Defend, Explore or Follow, manage its cargo, and open any installed workshop. Crouch-right-click with an empty hand to pack it, including all contents. A name tag and dye personalize it. Fit a Companion Rotor to bring it along on a Chopper flight.
 
 You can also put your packed companion in the Project Table's **Equipment** view to fit workshop parts. Refinery installation there requires a Toolmaking Module. The result keeps the same companion, cargo, ownership and recovery ticket. Refinery meshes can be fitted by right-clicking the deployed companion as well as through the workshop. See [portable workshop fitting](belt-workshop.md#fit-a-companion).
 
@@ -20,20 +20,33 @@ The portable workshop follows the companion between worlds. Refining requires th
 
 ## Work assignments
 
-A companion with an Omni-Tool in its Tool socket can mine a Cobbleforge for you.
+Give one companion a work round. For a small farm, set a Crop Pot, a Cobbleforge and a Project Table a few blocks apart with a clear walking path. Fit an Omni-Tool on the companion and put a Gardener Golem in its green profession socket.
 
-1. Crouch-use your own Omni-Tool on the companion. It glows for 30 seconds while selected. Crouch-use it again to cancel.
-2. Crouch-use the Cobbleforge within 24 blocks of the companion. While a companion is selected, this assigns the forge instead of picking it up. Other blocks are refused and the selection stays.
+1. Crouch-use your own Omni-Tool on the companion or press **Link site** in its controls. It glows for 30 seconds while selected. Crouch-use it again to cancel.
+2. Crouch-use the tool on a site. Repeat those two steps for each additional site. Each successful link clears the selection. Repeating a site leaves its place in the queue unchanged.
+3. Open **Links** to see the active site and each set of coordinates. Remove one site with **×**. Choose **Unlink all** or confirm a follow mode to call the companion back.
+4. Turn on **Compress** if you want it to combine spare materials automatically. This is off for new and existing companions. See [compressed resources](resource-compression.md) for reversible recipes.
+
+One companion remembers up to 16 sites. Keep them within 24 blocks of the companion and one another. Placed Crop Pots and Tree Pots need a Gardener fitting. A linked pot works even with nearby **Garden** switched off. The Cobbleforge needs a usable fitted Omni-Tool. A placed Project Table or Advanced Refinery receives supplies. The golem walks up to each site and checks access before it works.
+
+**How the round runs**
+
+- A ready pot comes first. The companion collects, harvests or tends it for up to four actions, then checks the next site. With no ready pots it works a Cobbleforge for up to four cuts before checking again. Multiple forges take turns.
+- When cargo and installed supplies are short of space, or a batch is blocked, the companion walks to a linked table. It transfers up to four stacks at a time into the supplies drawer. It leaves upgrades, protected reserves, repair supplies, working ingredients and maintained stock on board. A locked table cannot accept deliveries. A full one gets a retry later. No linked storage is required for mining.
+- Compression pays nine matching plain items for each block and can continue up the tiers. It leaves named stacks, protected reserves and the active recipe alone. You can unpack a block one tier at a time in your own crafting grid.
+- Jobs survive a save and reload. Old single-forge assignments become one-stop rounds. Packing or recovering the companion ends the round, keeping its inventory, fittings, production and compression setting.
+
+### Cobbleforge work
 
 The companion walks to a free spot beside or on top of the forge and mines it at half a player's pace with its fitted tool. The tool's Mining level and the companion's own Mining level speed it up. Every cut is stored whole: the cobblestone plus the forge's gravel and sand bonuses. See [where its finds go](#where-its-finds-go). You and other companions can mine the same forge at the same time.
 
 Its cuts train the forge's Forging and Honing tracks, the fitted tool's Mining (one point per cut, plus the Honing payout) and the companion's Mining level. The tool wears as it would in your hand. Companion cuts never pay the forge's spendable XP or your Mining marks.
 
-It keeps working while you're online and its area is loaded, wherever you go. It doesn't follow you, fly after you or change worlds while it has a job. It pauses while you're offline or have its menu open. It waits, and tells you once, when its storage is full, its tool is worn out or missing, or the forge's area isn't loaded. It never loads chunks. Leave the tool's core material in its cargo or workshop supplies and it mends the tool itself. It gives up and returns to you if the forge is removed, it can't get within reach for 15 seconds, or you no longer have permission to work there.
+Linked companions stay at work while you are online and the area is loaded. Mining continues if you change dimensions. Pot care and table deliveries wait for your return to the same dimension so your permissions can be checked. Closing the controls resumes the round. An unloaded site waits without loading chunks. A removed, inaccessible or unreachable site drops out of the round without taking the remaining links with it.
 
 ### Where its finds go
 
-A companion with an installed Project Table, or an installed Refinery with its built-in table, stores what it mines and picks up in that table's supplies drawer first. Each item joins its existing group or takes a free group, within the drawer's normal capacity. Anything the drawer can't hold goes to the cargo slots. Without an installed workshop, everything goes to cargo as before. Nothing already in cargo is moved, and you can still take it out from the companion's menu.
+A companion with an installed Project Table, or an installed Refinery with its built-in table, stores what it mines and picks up in that table's supplies drawer first. Each item joins its existing group or takes a free group, within the drawer's normal capacity. Anything the drawer can't hold goes to the cargo slots. Without an installed workshop, everything goes to cargo as before. Ordinary pickups leave existing cargo alone. You can still take items out through the companion’s menu.
 
 A forge cut lands as a whole or not at all. If the cobblestone fits the drawer but the bonus gravel fits nowhere, nothing is stored and nothing is paid. The companion holds that finished stroke and reports full storage. Once there's room it stores the whole cut, splitting it between the drawer and the cargo if it must. Storage transfers treat a companion the same way: the table's supplies first, then cargo.
 
@@ -52,9 +65,28 @@ The companion keeps its own pocket ledger, separate from yours, so mining beside
 
 Two player rewards don't carry over. Mineral Discoveries specimens need Deep Work, which golems never buy, and a pocket's Minecraft XP has no golem equivalent. These deviations are open for review on #259.
 
-To call it back, crouch-use it with your Omni-Tool. It stays selected, so you can assign another forge straight away. Picking a mode in its controls also calls it back. The controls title shows what it's doing. Packing the companion ends the job; reloading the world keeps it.
+## Production on the move
 
-[CompanionWorkGameTests](../demo/src/testmod/java/dev/mycraft/copperline/CompanionWorkGameTests.java) covers selection, refusal, assignment, release and the pickup gesture; a companion walking to its forge; cuts beside a player with exact cargo, wear and XP; full cargo and worn or missing tools; reload, forge removal and an unreachable forge; cuts landing in an installed table and then a Refinery past a full old cargo, through a reload; a bonus cut that fits nowhere being refused whole and later split between supplies and cargo; pickups and tool repairs using the supplies; the first pocket within twelve cuts, from the rank-one table, into storage and through a reload, with no player XP; and a held stroke keeping its pocket, refusing to split it from the cut, and storing both exactly once.
+Open **Production**, then drag a JEI sample onto the target or click with a hotbar sample. Right-click clears it. Use the recipe arrows to choose an alternative. Materials come from travel cargo and the fitted workshop. A linked table is a delivery point, so put ingredients on the companion itself. Give it a charged Spring Cell or drive. Manufacturing continues while the companion travels or works its round.
+
+| Order | What happens |
+| --- | --- |
+| Continuous | Keep the recipe and resume when supplies arrive. This is the companion and Gardener default. |
+| Craft | Make the requested number of new items in complete batches. Craft 7 planks uses two logs and returns eight planks. Other newly fitted manufacturing workers default to Craft 1. |
+| Maintain stock | Count the chosen item in storage and replace withdrawals up to the requested amount, rounding to a complete recipe. |
+| Until depleted & clear | Work until usable materials run out and clear the target. |
+
+A paid batch stays with the companion if you change recipes, fill its storage or pack it. The old products finish without satisfying the new count. The onboard basin holds 4,000 mB. Water and lava left over from buckets stay available for later recipes.
+
+The five sockets keep the packed golems you put in them. Artisan adds processing, cutting, stripping, smelting and fabrication. Assembly runs sequenced assemblies. Mixer adds mixing and fabrication. Press adds pressing and compacting. Gardener tends pots and fields. The corresponding tools, materials, heat, learned plans and mechanical crafting grid still matter.
+
+## Nearby tasks and defense
+
+**Garden** lets a fitted Gardener work nearby pots and mature field crops while following you. It reserves a seed for replanting, waters pots, supplies soil and composts excess plants with gravel. Keep this off to restrict pot work to your round.
+
+**Mine** follows your aim within eight blocks. Each successful break costs 100 heat and wears a suitable fitted Omni-Tool. It skips block entities and unbreakable blocks and respects protected areas. Turn it off when you finish.
+
+In each follow mode the companion defends you with its fitted Omni-Tool. Against visible skeletons and creepers the shoulder laser uses 200 heat per shot. The heat bank holds 20,000 heat. The companion can use a thermal panel, a refinery hearth or plain coal, charcoal or coal blocks in cargo as needed.
 
 ## Shorelines and travel
 
