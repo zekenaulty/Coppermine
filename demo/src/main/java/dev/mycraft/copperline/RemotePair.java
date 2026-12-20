@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 final class RemotePair {
     private static final String SELECT = "CopperlinePairStart";
 
-    private static BlockPos target(BlockEntity be) {
+    static BlockPos target(BlockEntity be) {
         if (be instanceof RemoteCogEntity cog) return cog.peer;
         if (be instanceof CopperlineConduitEntity c && c.getBlockState().is(SolarThermalContent.REMOTE.get())) return c.peer;
         return null;

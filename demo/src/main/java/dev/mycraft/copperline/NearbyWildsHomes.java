@@ -887,7 +887,11 @@ public final class NearbyWildsHomes {
                     return "Moved";
                 }
                 if (cloneOrigin != null) {
-                    HomeClone.cloneBlocks(level, cloneMin, cloneMax, cloneOrigin, home);
+                    var failure = HomeClone.cloneBlocks(level, cloneMin, cloneMax, cloneOrigin, home);
+                    if (failure.isPresent()) {
+                        tell("Wilds preview stopped. " + failure.get());
+                        return "Preview refused";
+                    }
                     var arrival = cloneAddress.arrivalAt(home);
                     if (HubContent.safeHome(level, arrival)) {
                         player.teleportTo(level, arrival.getX() + .5, arrival.getY(), arrival.getZ() + .5, player.getYRot(), player.getXRot());
