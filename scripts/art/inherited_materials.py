@@ -14,6 +14,21 @@ def inherited_step(namespace, name, reason):
     if namespace in {"minecraft", "create"} and name.startswith("trims/"):
         return "Keep trim masks and palettes"
     if namespace == "minecraft":
+        if name == "item/filled_map_markings":
+            return "Keep live map color mask"
+        if name in {"entity/bee/bee_stinger", "entity/fishing_hook"}:
+            return "Keep small visibility cues"
+        if name in {"entity/enderman/enderman_eyes", "entity/enderdragon/dragon_eyes",
+                    "entity/breeze/breeze_eyes", "entity/phantom_eyes", "entity/spider_eyes",
+                    "entity/warden/warden_bioluminescent_layer", "entity/warden/warden_heart",
+                    "entity/warden/warden_pulsating_spots_1", "entity/warden/warden_pulsating_spots_2"}:
+            return "Keep emissive body passes"
+        if name in {"entity/enderdragon/dragon_exploding", "entity/wither/wither_armor",
+                    "entity/breeze/breeze_wind", "entity/trident_riptide"}:
+            return "Keep moving effect masks"
+        if name in {"entity/end_gateway_beam", "entity/beacon_beam", "entity/end_crystal/end_crystal_beam",
+                    "entity/guardian_beam", "entity/end_portal"}:
+            return "Keep beam and portal passes"
         if name in {"entity/conduit/wind", "entity/conduit/wind_vertical"}:
             return "Keep fixed-height wind masks"
         if name.startswith(("entity/banner/", "entity/shield/")):

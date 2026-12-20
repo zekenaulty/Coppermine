@@ -52,6 +52,12 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual("Review inherited resource", action("mycraft", "block/conduit_shaft", "new mask"))
         for wind in ("entity/conduit/wind", "entity/conduit/wind_vertical"):
             self.assertEqual("Keep fixed-height wind masks", action("minecraft", wind, "entity"))
+        self.assertEqual("Keep emissive body passes", action("minecraft", "entity/spider_eyes", "entity"))
+        self.assertEqual("Keep moving effect masks", action("minecraft", "entity/breeze/breeze_wind", "entity"))
+        self.assertEqual("Keep beam and portal passes", action("minecraft", "entity/guardian_beam", "entity"))
+        self.assertEqual("Keep live map color mask", action("minecraft", "item/filled_map_markings", "item"))
+        self.assertEqual("Trace model or effect layers",
+                         action("minecraft", "entity/guardian", "entity"))
         self.assertEqual("Keep dye masks", action("minecraft", "entity/banner/flower", "entity"))
         self.assertEqual("Trace model or effect layers", action("minecraft", "entity/banner_base", "entity"))
         self.assertEqual("Review inherited resource", action("example", "entity/banner/flower", "entity"))
