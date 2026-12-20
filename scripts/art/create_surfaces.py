@@ -95,6 +95,13 @@ def _panel(image, name):
         if key in inks:
             ink[:] = list(bytes.fromhex(inks[key]))
     colors[region] = palette[index.ravel()]
+    if name == "filters_2":
+        # Package Filter renders a fixed dark title over this 210x15 header.
+        # The same blue ink appears elsewhere in the sheet, including the pin.
+        header = colors[:15, :210]
+        ink = rgb[:15, :210]
+        for old, new in (((104, 132, 159), (140, 205, 187)), ((168, 196, 223), (186, 239, 217))):
+            header[region[:15, :210] & (ink == old).all(axis=2)] = new
     if name == "widgets":
         # The 90,0 disabled variant shares its center ink with the normal button.
         disabled = colors[:18, 90:108]

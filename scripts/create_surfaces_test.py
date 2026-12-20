@@ -65,6 +65,23 @@ class CreateSurfaceTests(unittest.TestCase):
             for x, y in ((72, 0), (0, 18), (52, 51), (219, 4), (0, 185), (0, 209)):
                 self.assertEqual((139, 139, 139), out.getpixel((x*k, y*k))[:3])
 
+    def test_package_filter_fixed_title_ink_is_readable(self):
+        source = Image.new("RGBA", (256, 256), "#68849f")
+        outputs, _ = panel("filters_2", source)
+
+        def luminance(rgb):
+            value = np.asarray(rgb, dtype=float) / 255
+            return np.where(value <= .04045, value/12.92, ((value+.055)/1.055)**2.4) @ [.2126, .7152, .0722]
+
+        for tier, data in outputs.items():
+            k = tier // 16
+            rgb = np.asarray(Image.open(BytesIO(data)))[:, :, :3]
+            text = luminance([60, 59, 71])
+            field = luminance(rgb[2*k:13*k, 12*k:207*k])
+            self.assertGreaterEqual((field.min()+.05)/(text+.05), 4.5)
+            self.assertLess(rgb[23*k, 100*k, 1], 150)
+            self.assertEqual(tuple(rgb[7*k, 7*k]), (99, 222, 188))
+
     def test_single_controls_keep_signals_and_tier_masks(self):
         for ns, key in (("jei", "gui/sprites/icons/config_button_cheat"), ("ftbteams", "teams"),
                         ("ftbquests", "gui/alert"), ("jade", "gui/sprites/energy")):
