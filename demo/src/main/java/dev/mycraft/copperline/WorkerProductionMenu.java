@@ -17,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 
 /** One editor for a placed worker, a Work Belt dock or a companion. Each total spans four vanilla short slots. */
 public final class WorkerProductionMenu extends AbstractContainerMenu {
-    public static final int OPEN=8, BACK=0, PREVIOUS=1, NEXT=2, CLEAR=3;
+    public static final int OPEN=8, BACK=0, PREVIOUS=1, NEXT=2, CLEAR=3, AUTO=4;
     private final AbstractMechanicalGolemEntity worker;
     private final CompanionGolem companion;
     private final ContainerData counts;
@@ -25,6 +25,17 @@ public final class WorkerProductionMenu extends AbstractContainerMenu {
     private final String initialStatus;
     public final ProductionSettings initialSettings;
     public final ItemStack target;
+    public final RecipeChoice recipe;
+    /** The server refreshes the editor on each target or recipe change. Automatic choices can change each batch. */
+    public record RecipeChoice(int total,int index,ResourceLocation pinned){
+        static RecipeChoice of(ServerPlayer player,CompanionGolem companion){
+            if(companion==null)return new RecipeChoice(0,-1,null);
+            var order=companion.workshop().production;
+            var choices=order.recipes(player.serverLevel());
+            var pinned=order.recipePinned()?order.selectedRecipe():null;
+            return new RecipeChoice(choices.size(),pinned==null?-1:choices.indexOf(pinned),pinned);
+        }
+    }
     public final BlockPos pos;
     public final boolean onBelt,selectsTarget;
 
@@ -39,7 +50,8 @@ public final class WorkerProductionMenu extends AbstractContainerMenu {
     private static boolean open(ServerPlayer player,AbstractMechanicalGolemEntity worker,CompanionGolem companion,
                                 ProductionSettings settings,ItemStack sample){
         var title=Component.literal(companion==null?"Production order":"Companion production");
-        return player.openMenu(new SimpleMenuProvider((id,inv,p)->new WorkerProductionMenu(id,inv,worker,companion,settings,sample),title),buf->{
+        var recipe=RecipeChoice.of(player,companion);
+        return player.openMenu(new SimpleMenuProvider((id,inv,p)->new WorkerProductionMenu(id,inv,worker,companion,settings,sample,recipe),title),buf->{
             buf.writeBlockPos(worker==null?BlockPos.ZERO:worker.getBlockPos());
             buf.writeInt(companion==null?-1:companion.getId());
             buf.writeBoolean(worker!=null&&worker.beltMounted());
@@ -47,6 +59,8 @@ public final class WorkerProductionMenu extends AbstractContainerMenu {
             buf.writeUtf(companion==null?worker.reportAction():companion.workshop().production.status());
             buf.writeEnum(settings.policy());buf.writeVarInt(settings.quantity());
             ItemStack.OPTIONAL_STREAM_CODEC.encode(buf,sample);
+            buf.writeVarInt(recipe.total());buf.writeVarInt(recipe.index()+1);
+            buf.writeNullable(recipe.pinned(),(b,value)->b.writeResourceLocation(value));
         }).isPresent();
     }
     public WorkerProductionMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){
@@ -56,11 +70,13 @@ public final class WorkerProductionMenu extends AbstractContainerMenu {
         selectsTarget=buf.readBoolean();initialStatus=buf.readUtf();
         initialSettings=new ProductionSettings(buf.readEnum(ProductionPolicy.class),buf.readVarInt());
         target=ItemStack.OPTIONAL_STREAM_CODEC.decode(buf);
+        recipe=new RecipeChoice(buf.readVarInt(),buf.readVarInt()-1,buf.readNullable(b->b.readResourceLocation()));
         counts=new SimpleContainerData(12);addDataSlots(counts);
     }
     private WorkerProductionMenu(int id,Inventory inv,AbstractMechanicalGolemEntity golem,CompanionGolem mobile,
-                                 ProductionSettings settings,ItemStack sample){
+                                 ProductionSettings settings,ItemStack sample,RecipeChoice recipe){
         super(GolemContent.PRODUCTION_MENU.get(),id);
+        this.recipe=recipe;
         worker=golem;companion=mobile;initialSettings=settings;target=sample;
         pos=golem==null?BlockPos.ZERO:golem.getBlockPos();companionId=mobile==null?-1:mobile.getId();
         onBelt=golem!=null&&golem.beltMounted();selectsTarget=mobile!=null||golem instanceof GardenerGolemEntity;
@@ -138,6 +154,8 @@ public final class WorkerProductionMenu extends AbstractContainerMenu {
         if(!(player instanceof ServerPlayer sp)||!editable(sp))return false;
         if(button==BACK)reopenWorker(sp);
         else if(button==CLEAR&&selectsTarget)selectTarget(sp,ItemStack.EMPTY,null);
+        else if(button==AUTO&&companion!=null&&companion.workshop().production.recipePinned())
+            selectTarget(sp,companion.workshop().production.target(),null);
         else if(companion!=null&&(button==PREVIOUS||button==NEXT)){
             companion.workshop().production.cycle(sp.serverLevel(),button==PREVIOUS?-1:1);
             open(sp,companion);

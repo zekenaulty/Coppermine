@@ -40,10 +40,14 @@ public final class WorkerProductionScreen extends StationScreen<WorkerProduction
         }).bounds(leftPos+126,topPos+145,72,18).primary().build());
         quantity.setResponder(s->refresh());refresh();
         if(menu.companion()){
+            var auto=addRenderableWidget(StationUi.button(Component.literal("Auto"),b->click(WorkerProductionMenu.AUTO))
+                    .bounds(leftPos+82,topPos+145,42,18).build());
+            auto.active=menu.recipe.pinned()!=null;
+            auto.setTooltip(Tooltip.create(Component.literal("Unpin the recipe and choose automatically from available supplies.")));
             addRenderableWidget(StationUi.button(Component.literal("Prev recipe"),b->click(WorkerProductionMenu.PREVIOUS))
-                    .bounds(leftPos+10,topPos+168,66,18).build()).active=!menu.target.isEmpty();
+                    .bounds(leftPos+10,topPos+168,66,18).build()).active=menu.recipe.total()>1;
             addRenderableWidget(StationUi.button(Component.literal("Next recipe"),b->click(WorkerProductionMenu.NEXT))
-                    .bounds(leftPos+78,topPos+168,66,18).build()).active=!menu.target.isEmpty();
+                    .bounds(leftPos+78,topPos+168,66,18).build()).active=menu.recipe.total()>1;
             addRenderableWidget(StationUi.button(Component.literal("Clear"),b->click(WorkerProductionMenu.CLEAR))
                     .bounds(leftPos+146,topPos+168,52,18).build()).active=!menu.target.isEmpty();
         }else if(!menu.onBelt){
@@ -65,6 +69,16 @@ public final class WorkerProductionScreen extends StationScreen<WorkerProduction
         quantity.setEditable(selected.counted());quantity.visible=selected.counted();
         apply.active=(!selected.counted()||number()>0)&&!(allHarvests()&&selected==ProductionPolicy.KEEP_STOCK);
     }
+    private String recipeLabel(){
+        var recipe=menu.recipe;
+        if(recipe.pinned()==null)return switch(recipe.total()){
+            case 0 -> "No matching recipe";
+            case 1 -> "Auto · 1 recipe";
+            default -> "Auto · "+recipe.total()+" recipes";
+        };
+        String prefix=recipe.index()<0?"Missing":(recipe.index()+1)+"/"+recipe.total();
+        return prefix+" · "+recipe.pinned().getPath().replace('_',' ');
+    }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         stationFrame(g,selected.counted()?StationArt.ORDERS:StationArt.WATCH);
         StationUi.panel(g,leftPos+6,topPos+20,196,120);
@@ -72,8 +86,11 @@ public final class WorkerProductionScreen extends StationScreen<WorkerProduction
         if(!menu.target.isEmpty())g.renderItem(menu.target,leftPos+12,topPos+24);
         String hint=!menu.selectsTarget?"Choose a target on the worker":allHarvests()&&selected!=ProductionPolicy.KEEP_STOCK
                 ?"Any harvest · drop to filter":"Drop a JEI item here";
+        boolean showRecipe=menu.companion()&&!menu.target.isEmpty();
         StationUi.line(g,font,menu.target.isEmpty()?Component.literal(hint):menu.target.getHoverName(),
-            leftPos+34,topPos+28,160,StationUi.PANEL_TEXT);
+            leftPos+34,topPos+(showRecipe?23:28),160,StationUi.PANEL_TEXT);
+        if(showRecipe)StationUi.line(g,font,Component.literal(recipeLabel()),leftPos+34,topPos+33,160,
+                menu.recipe.total()==0||menu.recipe.pinned()!=null&&menu.recipe.index()<0?StationUi.WARNING:StationUi.SUCCESS);
         String label=switch(selected){
             case CRAFT_COUNT -> allHarvests()?"Harvests":"Items to make";
             case KEEP_STOCK -> "Items to keep";
@@ -112,6 +129,10 @@ public final class WorkerProductionScreen extends StationScreen<WorkerProduction
         if(isHovering(6,20,196,22,mx,my)||isHovering(6,123,196,16,mx,my)){
             var lines=new ArrayList<Component>();
             if(!menu.target.isEmpty())lines.add(menu.target.getHoverName());
+            if(menu.companion()&&!menu.target.isEmpty()){
+                lines.add(Component.literal(menu.recipe.pinned()==null?recipeLabel():"Pinned · "+menu.recipe.pinned()));
+                if(menu.recipe.total()>1)lines.add(Component.literal("Prev and Next pin a recipe. Auto releases it."));
+            }
             lines.add(Component.literal(menu.status(minecraft.player)));
             if(menu.selectsTarget){
                 lines.add(Component.literal("Drop a JEI item or click with a hotbar sample."));
