@@ -1,7 +1,9 @@
 package dev.mycraft.copperline;
 
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.logistics.box.PackageItem;
 import com.simibubi.create.content.logistics.chute.SmartChuteBlock;
+import com.simibubi.create.content.logistics.packager.PackagerBlock;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
 import net.minecraft.core.BlockPos;
@@ -124,5 +126,90 @@ public class CreateConduitPortGameTests {
         }
         h.assertTrue(ItemStack.matches(wheat, mill.getStackInSlot(0)), "unpowered input lost");
         h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void sawCrafterAndBasinKeepTheirNativeInputRules(GameTestHelper h) {
+        var level = h.getLevel();
+        var at = h.absolutePos(new BlockPos(3, 3, 3));
+        level.setBlockAndUpdate(at.west(), Blocks.BARREL.defaultBlockState());
+        level.setBlockAndUpdate(at, SolarThermalContent.CONDUIT.get().defaultBlockState());
+        var conduit = (CopperlineConduitEntity)level.getBlockEntity(at);
+        var barrel = (Container)level.getBlockEntity(at.west());
+        var stock = conduit.port(ConduitDomain.ITEM, Direction.WEST);
+        var input = conduit.rule(ConduitDomain.ITEM, Direction.EAST, Direction.UP, 0);
+        stock.speed = 1;
+        for (var block : java.util.List.of(AllBlocks.MECHANICAL_SAW, AllBlocks.MECHANICAL_CRAFTER, AllBlocks.BASIN)) {
+            level.setBlockAndUpdate(at.east(), block.getDefaultState());
+            var cap = level.getCapability(Capabilities.ItemHandler.BLOCK, at.east(), Direction.UP);
+            int quantity = block == AllBlocks.MECHANICAL_CRAFTER ? 1 : Math.min(4, cap.getSlotLimit(0));
+            barrel.setItem(0, new ItemStack(Items.OAK_LOG, 6));
+            stock.extract = input.insert = true;
+            stock.insert = input.extract = false;
+            conduit.portsChanged();
+            ConduitTransfer.items(level, conduit, Direction.WEST, stock);
+            var accepted = new ItemStack(Items.OAK_LOG, quantity);
+            h.assertTrue(ItemStack.matches(cap.getStackInSlot(0), accepted) && barrel.countItem(Items.OAK_LOG) == 6 - quantity,
+                    "incorrect input payment at " + block.getId());
+
+            // No powered processing in this fixture. A saw/crafter locks raw ingredients, a basin does not.
+            stock.insert = input.extract = true;
+            stock.extract = input.insert = false;
+            conduit.portsChanged();
+            ConduitTransfer.items(level, conduit, Direction.EAST, input);
+            if (block == AllBlocks.BASIN)
+                h.assertTrue(cap.getStackInSlot(0).isEmpty() && barrel.countItem(Items.OAK_LOG) == 6, "basin lost stock");
+            else
+                h.assertTrue(ItemStack.matches(cap.getStackInSlot(0), accepted)
+                        && barrel.countItem(Items.OAK_LOG) == 6 - quantity, "raw input exposed at " + block.getId());
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void packagerOnlyConsumesDeliverableBoxes(GameTestHelper h) {
+        var level = h.getLevel();
+        var at = h.absolutePos(new BlockPos(3, 3, 3));
+        level.setBlockAndUpdate(at.east(), Blocks.BARREL.defaultBlockState());
+        level.setBlockAndUpdate(at, AllBlocks.PACKAGER.getDefaultState().setValue(PackagerBlock.FACING, Direction.WEST));
+        var target = (Container)level.getBlockEntity(at.east());
+        var port = level.getCapability(Capabilities.ItemHandler.BLOCK, at, Direction.WEST);
+        var goods = new ItemStack(Items.IRON_INGOT, 7);
+        var box = PackageItem.containing(java.util.List.of(goods.copy()));
+        h.assertTrue(ItemStack.matches(port.insertItem(0, goods.copy(), false), goods) && target.isEmpty(),
+                "packager accepted loose goods");
+        for (int i = 0; i < target.getContainerSize(); i++) target.setItem(i, new ItemStack(Items.STONE, 64));
+        h.assertTrue(ItemStack.matches(port.insertItem(0, box.copy(), false), box)
+                && target.countItem(Items.IRON_INGOT) == 0, "full target consumed a box");
+        target.clearContent();
+        h.assertTrue(port.insertItem(0, box.copy(), true).isEmpty() && target.isEmpty(), "simulation unpacked goods");
+        h.assertTrue(port.insertItem(0, box.copy(), false).isEmpty() && target.countItem(Items.IRON_INGOT) == 7
+                && port.extractItem(0, 1, false).isEmpty(), "box was lost or paid twice");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room", timeoutTicks=100)
+    public static void itemDrainEmptiesOneBucketAndPaysOnlyOnce(GameTestHelper h) {
+        var level = h.getLevel();
+        var at = h.absolutePos(new BlockPos(3, 3, 3));
+        level.setBlockAndUpdate(at, AllBlocks.ITEM_DRAIN.getDefaultState());
+        var input = level.getCapability(Capabilities.ItemHandler.BLOCK, at, Direction.WEST);
+        var tank = level.getCapability(Capabilities.FluidHandler.BLOCK, at, Direction.DOWN);
+        var water = new FluidStack(Fluids.WATER, 1000);
+        var bucket = new ItemStack(Items.WATER_BUCKET);
+        h.assertTrue(tank.fill(water.copy(), FluidAction.EXECUTE) == 0
+                && input.insertItem(0, bucket.copy(), true).isEmpty() && input.getStackInSlot(0).isEmpty(),
+                "drain accepted piped input or simulated a real insertion");
+        h.assertTrue(input.insertItem(0, bucket.copy(), false).isEmpty()
+                && ItemStack.matches(input.insertItem(0, bucket.copy(), false), bucket), "occupied drain admitted a second bucket");
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(tank.drain(water, FluidAction.SIMULATE).getAmount() == 1000,
+                "native drain did not empty the bucket"))
+          .thenExecute(() -> {
+              h.assertTrue(ItemStack.matches(input.extractItem(0, 1, false), new ItemStack(Items.BUCKET)),
+                      "missing empty bucket");
+              h.assertTrue(tank.drain(water, FluidAction.EXECUTE).getAmount() == 1000
+                      && tank.drain(1000, FluidAction.EXECUTE).isEmpty() && input.getStackInSlot(0).isEmpty(),
+                      "bucket contents paid incorrectly");
+          }).thenSucceed();
     }
 }
