@@ -29,6 +29,106 @@ public final class WildsSearchGameTests {
         return players;
     }
 
+    private static NearbyWildsHomes.Job.Candidate load(NearbyWildsHomes.Job job, ChunkPos first, ChunkPos... others) {
+        var candidate = job.new Candidate(first);
+        job.active.add(candidate);
+        var chunks = new ArrayList<>(List.of(first));
+        chunks.addAll(List.of(others));
+        candidate.requestChunks(NearbyWildsHomes.Phase.START, chunks);
+        job.ticketBudget = 1;
+        candidate.loaded();
+        return candidate;
+    }
+
+    @GameTest(template = "test_room", batch = "wilds_search_first_valid")
+    public static void firstValidCandidateWinsPastAStalledStartAndReleasesEveryLoser(GameTestHelper h) {
+        var level = h.getLevel();
+        var server = level.getServer();
+        var player = teams(h, 1, "WildsRace").getFirst();
+        var job = NearbyWildsHomes.begin(player, level, player.getUUID());
+        var shared = NearbyWildsHomes.tickets(server);
+        var here = new ChunkPos(h.absolutePos(BlockPos.ZERO));
+        try {
+            // The first still needs a second ticket. All four share one loaded fixture chunk.
+            var stalled = load(job, here, new ChunkPos(here.x + 1, here.z));
+            var refused = load(job, here);
+            var winner = load(job, here);
+            var late = load(job, here);
+            h.assertTrue(shared.holders(level.dimension(), here) == 4, "the four candidates did not share their chunk");
+            h.assertTrue(job.progress().contains("4 active") && job.progress().contains("chunks ready"),
+                "no progress for a search stuck on a chunk");
+            var visited = new ArrayList<NearbyWildsHomes.Job.Candidate>();
+            var result = job.poll(slot -> {
+                visited.add(slot);
+                return slot != refused || slot.failed("Village claimed");
+            });
+            h.assertTrue(result == winner && visited.equals(List.of(refused, winner)),
+                "a stalled start blocked later work or a second destination was validated");
+            h.assertTrue(job.active.equals(List.of(winner)) && stalled.tickets.isEmpty()
+                    && refused.tickets.isEmpty() && late.tickets.isEmpty() && shared.holders(level.dimension(), here) == 1,
+                "one of the losing search candidates kept a ticket or dropped the winner's");
+            h.assertTrue(job.progress().contains("Village claimed"), "candidate rejection was silent");
+        } finally {
+            NearbyWildsHomes.releaseAll(server);
+        }
+        h.assertTrue(shared.chunks() == 0, "the winner leaked its final ticket");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "wilds_search_deadline")
+    public static void phaseTimeoutReleasesOnlyItsOwnChunksAndLeavesAnotherCandidateLive(GameTestHelper h) {
+        var level = h.getLevel();
+        var player = teams(h, 1, "WildsStall").getFirst();
+        var job = NearbyWildsHomes.begin(player, level, player.getUUID());
+        var here = new ChunkPos(h.absolutePos(BlockPos.ZERO));
+        try {
+            var expired = load(job, here);
+            var live = load(job, here);
+            expired.deadline = level.getGameTime();
+            job.poll(slot -> false);
+            h.assertTrue(expired.tickets.isEmpty() && job.active.equals(List.of(live)) && live.tickets.contains(here)
+                    && job.rejected == 1 && job.lastReason.contains("timeout"),
+                "phase timeout did not retire just the stalled candidate");
+        } finally {
+            NearbyWildsHomes.releaseAll(level.getServer());
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void moreThanSixJobsCannotMultiplyTheServerTicketOrInflightLimits(GameTestHelper h) {
+        var level = h.getLevel();
+        var calls = new ArrayList<ChunkPos>();
+        var shared = new NearbyWildsHomes.SharedTickets((dimension, pos, add) -> { if (add) calls.add(pos); });
+        for (int i = 0; i < 32; i++)
+            shared.tryHold(level, new ChunkPos(90000, 90000 + i));
+        h.assertTrue(calls.size() == 6 && shared.outstanding == 6, "more than six fresh tickets in one tick");
+        shared.count(level.getServer());
+        shared.outstanding = 63;
+        h.assertTrue(shared.tryHold(level, new ChunkPos(90100, 90100))
+                && !shared.tryHold(level, new ChunkPos(90100, 90101)) && shared.outstanding == 64,
+            "a search exceeded the global outstanding load budget");
+        h.assertTrue(shared.tryHold(level, calls.getFirst()) && calls.size() == 7 && shared.outstanding == 64,
+            "an overlapping hold consumed a second native load");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void foundingAndCloneSearchesOpenAtMostFourDistinctCandidates(GameTestHelper h) {
+        var player = teams(h, 1, "WildsFill").getFirst();
+        for (int mode = 0; mode < 3; mode++) {
+            var job = new NearbyWildsHomes.Job(player, h.getLevel(), player.getUUID());
+            if (mode != 0) job.cloneOrigin = BlockPos.ZERO;
+            job.move = mode == 2;
+            job.candidates = java.util.stream.IntStream.range(0, 8).mapToObj(i -> new ChunkPos(81000, 82000 + i)).toList();
+            h.assertTrue(!job.fill() && !job.fill() && job.active.size() == 4 && job.examined.size() == 4
+                    && job.candidateIndex == 4 && job.plots == 0,
+                "did not stop at four concurrent native starts for mode " + mode);
+            job.release();
+        }
+        h.succeed();
+    }
+
     @GameTest(template = "test_room")
     public static void sharedTicketsKeepOneNativeTicketUntilTheLastSearchLetsGo(GameTestHelper h) {
         var calls = new ArrayList<String>();
@@ -83,22 +183,19 @@ public final class WildsSearchGameTests {
         var own = new ChunkPos(common.x + 1, common.z);
         var first = admitted.get(0);
         var second = admitted.get(1);
-        first.requestChunks(List.of(common, own));
-        first.ticketBudget = 4;
-        first.loaded();
-        second.requestChunks(List.of(common));
-        second.ticketBudget = 4;
-        second.loaded();
+        var firstSlot = load(first, common);
+        load(first, own);
+        load(second, common);
         h.assertTrue(shared.holders(world, common) == 2 && shared.holders(world, own) == 1,
             "overlapping searches did not share the chunk: " + shared.holders(world, common));
         second.release();
-        h.assertTrue(shared.holders(world, common) == 1 && first.tickets.contains(common),
+        h.assertTrue(shared.holders(world, common) == 1 && firstSlot.tickets.contains(common),
             "one search finishing took a shared chunk from the other");
         // None of these players is connected, so the next server tick ends every search as a disconnect.
         h.runAfterDelay(3, () -> {
             h.assertTrue(NearbyWildsHomes.jobs(server).stream().noneMatch(admitted::contains),
                 "a disconnected team's search kept running");
-            h.assertTrue(shared.holders(world, common) == 0 && shared.holders(world, own) == 0 && first.tickets.isEmpty(),
+            h.assertTrue(shared.holders(world, common) == 0 && shared.holders(world, own) == 0 && first.active.isEmpty() && firstSlot.tickets.isEmpty(),
                 "a finished search kept its chunk tickets");
             h.succeed();
         });
@@ -114,16 +211,14 @@ public final class WildsSearchGameTests {
         for (var player : players) {
             var job = NearbyWildsHomes.begin(player, level, player.getUUID());
             h.assertTrue(job != null, "a search was not admitted");
-            job.requestChunks(List.of(chunk));
-            job.ticketBudget = 2;
-            job.loaded();
+            load(job, chunk);
             jobs.add(job);
         }
         var shared = NearbyWildsHomes.tickets(server);
         h.assertTrue(shared.holders(level.dimension(), chunk) == 2, "both searches should hold the chunk");
         NearbyWildsHomes.releaseAll(server);
         h.assertTrue(NearbyWildsHomes.jobs(server).isEmpty() && shared.chunks() == 0
-            && jobs.stream().allMatch(job -> job.tickets.isEmpty()), "shutdown left a search or a chunk ticket behind");
+            && jobs.stream().allMatch(job -> job.active.isEmpty()), "shutdown left a search or a chunk ticket behind");
         h.succeed();
     }
 

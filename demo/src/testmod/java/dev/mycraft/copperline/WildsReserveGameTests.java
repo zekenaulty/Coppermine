@@ -61,7 +61,8 @@ public final class WildsReserveGameTests {
         int before = reserve.entries.size();
         try {
             team.openPrepared(entry);
-            h.assertTrue(team.prepared == entry && team.wanted.size() > 1, "opening a prepared clearing did not ask for its chunks");
+            h.assertTrue(team.prepared == entry && !team.fill() && team.active.size() == 1
+                    && team.active.getFirst().wanted.size() > 1, "opening a prepared clearing did not ask for its chunks");
             team.returnPrepared();
             h.assertTrue(reserve.entries.size() == before + 1 && reserve.entries.contains(entry),
                 "a clearing nobody checked was lost when its search ended");
