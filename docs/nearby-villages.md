@@ -51,6 +51,25 @@ moving more than 32 blocks away or changing dimension cancels pending travel.
 Existing Wilds homes keep their addresses and use ordinary immediate home
 travel.
 
+A new team's gate checks any prepared clearing first. If none is available or
+the clearing fails validation, the search can prepare up to four village
+candidates at once. Wilds home previews and moves use the same search with
+their own footprint and distance checks. The first site to pass every check
+wins. Only the server thread approves the site and writes blocks. When a
+request finishes or is cancelled, it gives up all its chunk tickets.
+
+The action bar shows rejections. A progress message reports elapsed time,
+the current phase, ready chunks and the latest rejection every 200 ticks
+or ten seconds, whichever comes first on a running server. Each phase can
+wait 1,200 ticks and the entire search can take 6,000 ticks. These deadlines
+use game time, so low tick rates can extend the real wait.
+
+Servers default to six simultaneous team searches and two reserve clearings
+(`wilds.maxConcurrentSearches` and `wilds.reserveSize`). Teams share six new
+ticket holds per tick and up to 64 outstanding chunk loads. Overlapping
+searches share the same native ticket. The background search prepares one
+candidate at a time and yields to players.
+
 The search uses normal vanilla village candidates near the team's reserved plot
 area. It confirms a loaded native village, living adult residents, actual beds
 and a surviving bell before selecting a home within 192 horizontal blocks of

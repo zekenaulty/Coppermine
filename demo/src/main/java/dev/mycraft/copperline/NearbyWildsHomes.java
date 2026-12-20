@@ -13,6 +13,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.WeakHashMap;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -36,12 +37,15 @@ import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
-/** Finds a new Wilds home beside an ordinary native village; never moves an established home. */
+/** Server-thread village searches for founding, previewing and relocating Wilds homes. */
 @EventBusSubscriber(modid = "mycraft")
 public final class NearbyWildsHomes {
     private static final int PLOTS = 4;
+    private static final int CANDIDATES_PER_TEAM = 4;
     private static final int MARGIN = 12;
     private static final int CAPTURE_REACH = 21;
+    // Four candidates share the previous single 43-by-43 chunk snapshot allowance.
+    private static final int FRESH_LIMIT = (2 * CAPTURE_REACH + 1) * (2 * CAPTURE_REACH + 1);
     private static final int PHASE_TICKS = 1200;
     private static final int TOTAL_TICKS = 6000;
     private static final TicketType<ChunkPos> TICKET = TicketType.create("mycraft_wilds_home",
@@ -81,6 +85,18 @@ public final class NearbyWildsHomes {
         private final Native nativeTickets;
         /** Held chunks still loading: counted at the start of each tick, raised as fresh tickets are added. */
         int outstanding;
+        int remaining = TICK_TICKET_BUDGET;
+
+        /** The last word on issuance, including when there are more jobs than permits. */
+        boolean tryHold(ServerLevel level, ChunkPos pos) {
+            if (remaining == 0) return false;
+            boolean loading = holders(level.dimension(), pos) == 0 && !ready(level, pos);
+            if (loading && outstanding >= MAX_OUTSTANDING) return false;
+            hold(level.dimension(), pos);
+            remaining--;
+            if (loading) outstanding++;
+            return true;
+        }
 
         SharedTickets(Native nativeTickets) { this.nativeTickets = nativeTickets; }
 
@@ -114,6 +130,7 @@ public final class NearbyWildsHomes {
         }
 
         void count(MinecraftServer server) {
+            remaining = TICK_TICKET_BUDGET;
             outstanding = 0;
             holds.forEach((dimension, chunks) -> {
                 var level = server.getLevel(dimension);
@@ -248,10 +265,7 @@ public final class NearbyWildsHomes {
     /** Ends every search and frees its chunks: server shutdown. */
     static void releaseAll(MinecraftServer server) {
         var active = JOBS.remove(server);
-        if (active != null) for (var job : List.copyOf(active)) {
-            job.returnPrepared();
-            job.release();
-        }
+        if (active != null) for (var job : List.copyOf(active)) job.release();
         TICKETS.remove(server);
     }
 
@@ -272,10 +286,13 @@ public final class NearbyWildsHomes {
         }
         var existing = jobs(player.server).stream().filter(j -> j.owner.equals(owner.get())).findFirst();
         if (existing.isPresent()) {
-            Copperline.say(player, existing.get().message);
+            Copperline.say(player, existing.get().progress());
             return true;
         }
-        if (player.isSpectator() || !player.isAlive() || player.isRemoved()) return false;
+        if (player.isSpectator() || !player.isAlive() || player.isRemoved()) {
+            Copperline.say(player, "Wilds travel is unavailable in your current state.");
+            return false;
+        }
         var job = begin(player, level, owner.get());
         if (job == null) {
             Copperline.say(player, FULL);
@@ -283,7 +300,8 @@ public final class NearbyWildsHomes {
         }
         var prepared = reserve(level).take();
         if (prepared != null) job.openPrepared(prepared);
-        Copperline.say(player, job.message + ". Stay near this gate; travel follows when the home is ready.");
+        Copperline.say(player, (prepared == null ? "Preparing a Wilds home" : "Opening a prepared Wilds clearing")
+            + ". Stay near this gate until your home is ready.");
         return true;
     }
 
@@ -293,7 +311,10 @@ public final class NearbyWildsHomes {
         var level=player.serverLevel();
         if(owner.isEmpty() || !FTBChunksAPI.api().isManagerLoaded()
             || !(level.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator)
-            || !level.structureManager().shouldGenerateStructures()) return false;
+            || !level.structureManager().shouldGenerateStructures()) {
+            Copperline.say(player, "Wilds search needs loaded teams, claims and normal terrain with native villages.");
+            return false;
+        }
         var job=begin(player,level,owner.get());
         if(job==null){
             Copperline.say(player,jobs(player.server).stream().anyMatch(j->j.owner.equals(owner.get()))
@@ -308,7 +329,7 @@ public final class NearbyWildsHomes {
 
     static Optional<String> status(ServerPlayer player) {
         return jobs(player.server).stream().filter(job -> owner(player).filter(job.owner::equals).isPresent())
-            .map(job -> job.message).findFirst();
+            .map(Job::progress).findFirst();
     }
 
     private static Optional<UUID> owner(ServerPlayer player) {
@@ -330,7 +351,17 @@ public final class NearbyWildsHomes {
     static void freshChunk(ChunkEvent.Load event) {
         if (!event.isNewChunk() || !(event.getChunk() instanceof LevelChunk chunk)
                 || !(chunk.getLevel() instanceof ServerLevel level) || !level.getServer().isSameThread()) return;
-        for (var job : List.copyOf(jobs(level.getServer()))) if (job.level == level) job.capture(chunk);
+        // One immutable copy even when two live envelopes overlap. Old chunks never count as fresh.
+        var pos = chunk.getPos();
+        Snapshot snapshot = null;
+        for (var job : jobs(level.getServer())) if (job.level == level) {
+            for (var candidate : job.active) {
+                // If the budget is exhausted, reject unproven terrain at the normal safety check.
+                if (job.snapshots >= FRESH_LIMIT || !candidate.captures(pos)) continue;
+                if (snapshot == null) snapshot = Snapshot.capture(chunk);
+                if (candidate.fresh.putIfAbsent(pos.toLong(), snapshot) == null) job.snapshots++;
+            }
+        }
     }
 
     @SubscribeEvent
@@ -345,28 +376,24 @@ public final class NearbyWildsHomes {
         var shared = tickets(server);
         shared.count(server);
         if (server.overworld().getGameTime() % 100 == 0) shared.renew();
-        // Rotate first service each tick; each job receives at most one ticket when contended.
+        // A waiting team goes first on the next tick. The shared counter also covers limits above six.
         java.util.Collections.rotate(active, -1);
         int perJobBudget = Math.max(1, TICK_TICKET_BUDGET / active.size());
         for (var job : List.copyOf(active)) {
-        boolean done;
-        try {
-            job.ticketBudget = perJobBudget;
-            done = job.step();
-        } catch (RuntimeException failure) {
-            LogUtils.getLogger().error("Could not finish a bounded Wilds home search", failure);
-            job.tell("The Wilds home could not finish safely. Existing terrain was retained; try the gate again.");
-            done = true;
-        }
-        if (done) {
-            job.returnPrepared();
+            try {
+                job.ticketBudget = perJobBudget;
+                if (!job.step()) continue;
+            } catch (RuntimeException failure) {
+                LogUtils.getLogger().error("Could not finish a bounded Wilds home search", failure);
+                job.outcome = "Error";
+            }
             job.release();
-            LogUtils.getLogger().info("Wilds search summary: candidates={}, phase={}, elapsedMs={}, rejections={}",
-                job.examined.size(), job.phase, (System.nanoTime() - job.started) / 1_000_000, job.rejections);
+            active.remove(job);
+            if (job.outcome.equals("Error")) job.tell("Wilds search failed. Ask an operator to check the server log.");
+            LogUtils.getLogger().info("Wilds search finished: outcome={}, candidates={}, elapsedMs={}, rejections={}",
+                job.outcome, job.examined.size(), (System.nanoTime() - job.started) / 1_000_000, job.rejections);
             LogUtils.getLogger().debug("Wilds candidate outcomes: dimension={}, owner={}, coordinates={}",
                 job.level.dimension().location(), job.owner, job.candidateOutcomes);
-            active.remove(job);
-        }
         }
         if (active.isEmpty()) {
             JOBS.remove(server);
@@ -437,7 +464,11 @@ public final class NearbyWildsHomes {
         });
     }
 
-    private enum Phase { NEXT, START, VILLAGE, HOME, RESERVE }
+    enum Phase {
+        START("village start"), VILLAGE("residents and beds"), HOME("fresh clearing"), RESERVE("prepared clearing");
+        final String label;
+        Phase(String label) { this.label = label; }
+    }
 
     private record Snapshot(int minY, List<PalettedContainer<BlockState>> sections) {
         static Snapshot capture(LevelChunk chunk) {
@@ -464,19 +495,11 @@ public final class NearbyWildsHomes {
         final ResourceKey<Level> fromDimension;
         final BlockPos from;
         final long expires;
-        final LinkedHashSet<ChunkPos> tickets = new LinkedHashSet<>();
-        final Map<Long, Snapshot> fresh = new HashMap<>();
-        // Speculative metadata probes only; do not generate block chunks outside the active provenance envelope.
-        final Map<Long, Boolean> knownStarts = new HashMap<>();
+        final List<Candidate> active = new ArrayList<>();
         final LinkedHashSet<ChunkPos> deferred = new LinkedHashSet<>();
         final Map<Long, String> candidateOutcomes = new java.util.LinkedHashMap<>();
         List<ChunkPos> candidates = List.of();
-        List<ChunkPos> villageChunks = List.of();
-        List<ChunkPos> wanted = List.of();
-        List<BlockPos> homes = List.of();
-        Phase phase = Phase.NEXT;
-        BlockPos cloneOrigin,cloneMin,cloneMax;
-        /** Move the whole base rather than paste a test clone. */
+        BlockPos cloneOrigin, cloneMin, cloneMax;
         boolean move;
         int plots;
         final LinkedHashSet<Long> examined = new LinkedHashSet<>();
@@ -484,16 +507,12 @@ public final class NearbyWildsHomes {
         final long started = System.nanoTime();
         int ticketBudget;
         int candidateIndex;
-        int homeIndex;
-        ChunkPos candidate;
-        StructureStart village;
-        BlockPos bell;
-        BlockPos home;
-        long deadline;
-        long settled;
+        int rejected;
+        int snapshots;
         long notice;
-        String message = "Preparing a Wilds home beside a native village";
+        long lastNotice = started;
         String lastReason = "No suitable clearing was found";
+        String outcome = "Cancelled";
 
         Job(ServerLevel level) {
             this.level = level;
@@ -503,9 +522,7 @@ public final class NearbyWildsHomes {
             fromDimension = level.dimension();
             from = BlockPos.ZERO;
             expires = level.getGameTime() + TOTAL_TICKS;
-            deadline = level.getGameTime() + PHASE_TICKS;
             notice = Long.MAX_VALUE;
-            message = "Preparing a Wilds clearing for a new team";
         }
 
         Job(ServerPlayer player, ServerLevel level, UUID owner) {
@@ -516,49 +533,43 @@ public final class NearbyWildsHomes {
             fromDimension = player.level().dimension();
             from = player.blockPosition().immutable();
             expires = level.getGameTime() + TOTAL_TICKS;
-            deadline = level.getGameTime() + PHASE_TICKS;
             notice = level.getGameTime() + 200;
         }
 
         ServerPlayer player() { return playerId == null ? null : level.getServer().getPlayerList().getPlayer(playerId); }
 
-        /** Load a prepared clearing and its village; both are checked again once loaded. */
+        /** Give a warm destination exclusive first refusal before starting any new generation. */
         void openPrepared(Prepared entry) {
             prepared = entry;
-            candidate = new ChunkPos(entry.start());
-            bell = BlockPos.of(entry.bell());
-            home = BlockPos.of(entry.home());
-            villageChunks = java.util.Arrays.stream(entry.village()).mapToObj(ChunkPos::new).toList();
-            var load = new ArrayList<>(villageChunks);
-            load.addAll(writeBounds(home).intersectingChunks().toList());
-            requestChunks(load);
-            phase = Phase.RESERVE;
-            message = "Opening a prepared Wilds clearing beside a native village";
+            examined.add(entry.start());
+            candidateOutcomes.put(entry.start(), "Checking reserve");
+            var slot = new Candidate(new ChunkPos(entry.start()));
+            active.add(slot);
+            slot.bell = BlockPos.of(entry.bell());
+            slot.home = BlockPos.of(entry.home());
+            slot.villageChunks = java.util.Arrays.stream(entry.village()).mapToObj(ChunkPos::new).toList();
+            var load = new ArrayList<>(slot.villageChunks);
+            load.addAll(writeBounds(slot.home).intersectingChunks().toList());
+            slot.requestChunks(Phase.RESERVE, load);
         }
 
         /** A prepared clearing that was never checked goes back for the next team. */
         void returnPrepared() {
-            if (prepared != null && phase == Phase.RESERVE) reserve(level).add(prepared);
+            if (prepared != null) reserve(level).add(prepared);
             prepared = null;
         }
 
-        /** Falls back to an ordinary search. */
-        boolean preparedFailed(String reason) {
-            reject("Prepared clearing: " + reason);
-            prepared = null;
-            candidate = null;
-            village = null;
-            bell = null;
-            home = null;
-            phase = Phase.NEXT;
-            message = "Preparing a Wilds home beside a native village";
-            return false;
+        void release() {
+            returnPrepared();
+            for (var slot : active) slot.release();
+            active.clear();
         }
 
-        void reject(String reason) {
+        void reject(ChunkPos pos, String reason) {
             lastReason = reason;
-            if (candidate != null) candidateOutcomes.put(candidate.toLong(), reason);
+            candidateOutcomes.put(pos.toLong(), reason);
             rejections.merge(reason, 1, Integer::sum);
+            rejected++;
         }
 
         void tell(String text) {
@@ -566,184 +577,109 @@ public final class NearbyWildsHomes {
             if (player != null) Copperline.say(player, text);
         }
 
-        void capture(LevelChunk chunk) {
-            var pos = chunk.getPos();
-            // One active candidate, a hard 43×43 chunk envelope, and no persisted/global chunk history.
-            if (candidate != null && Math.abs((long)pos.x - candidate.x) <= CAPTURE_REACH
-                    && Math.abs((long)pos.z - candidate.z) <= CAPTURE_REACH)
-                fresh.computeIfAbsent(pos.toLong(), ignored -> Snapshot.capture(chunk));
-        }
-
-        void requestChunks(List<ChunkPos> chunks) {
-            var next = new LinkedHashSet<>(chunks);
-            var iterator = tickets.iterator();
-            while (iterator.hasNext()) {
-                var pos = iterator.next();
-                if (!next.contains(pos)) {
-                    tickets(level.getServer()).drop(level.dimension(), pos);
-                    iterator.remove();
-                }
-            }
-            wanted = List.copyOf(next);
-            deadline = level.getGameTime() + PHASE_TICKS;
-            settled = 0;
-        }
-
-        boolean loaded() {
-            // Outstanding loads are counted across every search, not per team.
-            var shared = tickets(level.getServer());
-            int budget = ticketBudget;
-            for (var pos : wanted) if (!tickets.contains(pos) && budget > 0) {
-                boolean loading = shared.holders(level.dimension(), pos) == 0 && !ready(level, pos);
-                if (loading && shared.outstanding >= MAX_OUTSTANDING) continue;
-                shared.hold(level.dimension(), pos);
-                tickets.add(pos);
-                budget--;
-                if (loading) shared.outstanding++;
-            }
-            return tickets.containsAll(wanted) && wanted.stream().allMatch(pos -> ready(level, pos));
+        String progress() {
+            var lead = active.stream().max(Comparator.comparing(slot -> slot.phase)).orElse(null);
+            long now = System.nanoTime();
+            String phase = lead == null ? "finding villages" : lead.phase.label + " for "
+                + (now - lead.phaseStart) / 1_000_000_000 + "s, " + lead.readyCount() + "/" + lead.wanted.size() + " chunks ready";
+            if (!FTBChunksAPI.api().isManagerLoaded()) phase = "waiting for claims";
+            return "Wilds " + (now - started) / 1_000_000_000 + "s · " + active.size() + " active · " + phase
+                + (rejected == 0 ? "" : " · " + rejected + " rejected, last reason " + lastReason);
         }
 
         boolean step() {
             var player = player();
-            // Players come first: the background search gives way as soon as any team searches.
             if (reserve && jobs(level.getServer()).stream().anyMatch(job -> !job.reserve)) return true;
             if (!reserve && (player == null || !player.isAlive() || player.isRemoved() || player.isSpectator()
                     || !owner(player).filter(owner::equals).isPresent()
                     || player.level().dimension() != fromDimension || player.blockPosition().distSqr(from) > 32 * 32)) {
-                tell("Wilds home preparation stopped because you left the gate or your team changed. No home was founded.");
+                tell("Wilds search stopped because you left the starting area or your team changed.");
                 return true;
             }
-            if (!reserve && cloneOrigin==null && HubContent.homeOf(player, HubContent.Home.WILDS) != null) {
+            if (!reserve && cloneOrigin == null && HubContent.homeOf(player, HubContent.Home.WILDS) != null) {
                 tell("Your team's Wilds home is already registered. Use the gate to visit it.");
                 return true;
             }
-            if (level.getGameTime() > expires) {
-                reject("Total search timeout");
-                tell("Wilds home preparation timed out safely. Try the gate again; no established home was changed.");
+            long now = level.getGameTime();
+            if (now >= expires) {
+                outcome = "Total timeout";
+                tell("Wilds search timed out safely. " + progress() + ". Try again.");
                 return true;
             }
-            if (phase != Phase.NEXT && level.getGameTime() > deadline) {
-                reject("Phase timeout: " + phase);
-                if (phase == Phase.HOME) return nextHome();
-                if (phase == Phase.RESERVE) returnPrepared(); // Never checked, so still good for the next team.
-                phase = Phase.NEXT;
-                deadline = level.getGameTime() + PHASE_TICKS;
-                return false;
-            }
-            if (!FTBChunksAPI.api().isManagerLoaded()) return false;
-            if (level.getGameTime() >= notice) {
-                tell(message + ". Stay near this gate while the nearby terrain finishes loading.");
-                notice = level.getGameTime() + 200;
-            }
-            if (phase == Phase.NEXT) return nextVillage();
-            if (!loaded()) return false;
-            if (phase == Phase.RESERVE) {
-                // Villagers need a moment after their chunks load, as in an ordinary search.
-                if (settled == 0) { settled = level.getGameTime() + 20; return false; }
-                if (level.getGameTime() < settled) return false;
-                village = NearbyVanillaVillages.startAt(level, candidate);
-                if (village == null) return preparedFailed("the village start is gone");
-                if (claimed(villageChunks) || claimed(NearbyVanillaVillages.chunks(village))) return preparedFailed("the village is claimed");
-                if (NearbyVanillaVillages.inhabited(level, village, candidate.getMiddleBlockPosition(64), -1)
-                        .filter(bell::equals).isEmpty()) return preparedFailed("the village has no residents at its bell");
-                var changed = clearingChanged(level, home, prepared.hash());
-                if (!changed.isEmpty()) return preparedFailed(changed);
-                prepared = null;
-                return found(player);
-            }
-            if (phase == Phase.START) {
-                village = NearbyVanillaVillages.startAt(level, candidate);
-                if (village == null) { ledger(level).remember(candidate.toLong()); reject("No valid native village start"); phase = Phase.NEXT; return false; }
-                var footprint = NearbyVanillaVillages.chunks(village);
-                if (footprint.isEmpty() || claimed(footprint)) { reject("Invalid or claimed village footprint"); phase = Phase.NEXT; return false; }
-                var nativeChunks = new LinkedHashSet<>(footprint);
-                nativeChunks.add(candidate); // Keep metadata available even if a data-pack piece starts off its origin chunk.
-                villageChunks = List.copyOf(nativeChunks);
-                requestChunks(villageChunks);
-                phase = Phase.VILLAGE;
-                message = "Checking the village's residents, beds and meeting bell";
-                return false;
-            }
-            if (phase == Phase.VILLAGE) {
-                if (settled == 0) { settled = level.getGameTime() + 20; return false; }
-                if (level.getGameTime() < settled) return false;
-                var inhabited = NearbyVanillaVillages.inhabited(level, village, candidate.getMiddleBlockPosition(64), -1);
-                if (inhabited.isEmpty() || claimed(villageChunks)) { reject("Village not inhabited or claimed"); phase = Phase.NEXT; return false; }
-                bell = inhabited.get();
-                homes = homeCandidates(bell, owner.getLeastSignificantBits() ^ level.getSeed());
-                homeIndex = 0;
-                return nextHome();
-            }
-            int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, home.getX(), home.getZ());
-            home = home.atY(surface);
-            var reason = obstruction(home);
-            if (!reason.isEmpty()) { reject(reason); return nextHome(); }
-            // Native residents may have changed while the clearing loaded. Never found beside an empty village.
-            if (NearbyVanillaVillages.inhabited(level, village, candidate.getMiddleBlockPosition(64), -1)
-                    .filter(bell::equals).isEmpty() || claimed(villageChunks)) {
-                phase = Phase.NEXT;
-                return false;
-            }
-            if (reserve) {
-                // Same tick as the checks above, so the hash is of the fresh terrain that was verified.
-                reserve(level).add(new Prepared(candidate.toLong(), bell.asLong(), home.asLong(),
-                    boundsHash(level, writeBounds(home)), villageChunks.stream().mapToLong(ChunkPos::toLong).toArray()));
-                LogUtils.getLogger().info("Prepared a Wilds clearing at {} beside the village bell at {}", home, bell);
-                return true;
-            }
-            if(cloneOrigin!=null && move){
-                // Same tick as the checks above: the destination is still exactly the terrain that was verified.
-                var failure=HomeRelocation.move(level,owner,cloneOrigin,cloneMin,cloneMax,home,bell);
-                if(failure.isPresent()){
-                    tell("Your base was not moved: "+failure.get()+". Nothing was changed.");
+
+            int before = rejected;
+            if (FTBChunksAPI.api().isManagerLoaded()) {
+                if (fill()) return true;
+                // Validation and publication run together on this server tick. No second candidate can commit.
+                var winner = poll(Candidate::validate);
+                if (winner != null) {
+                    outcome = winner.finish(player);
+                    candidateOutcomes.put(winner.candidate.toLong(), outcome);
                     return true;
                 }
-                tell("Your base moved to "+home.toShortString()+", beside the native village at "+bell.toShortString()
-                    +". Its claims, home and respawn moved with it. /copperline rtp home revert moves it back.");
-                HubContent.goHome(player,HubContent.Home.WILDS,false);
-                return true;
             }
-            if(cloneOrigin!=null){
-                HomeClone.cloneBlocks(level,cloneMin,cloneMax,cloneOrigin,home);
-                if(HubContent.safeHome(level,home)){
-                    player.teleportTo(level,home.getX()+.5,home.getY(),home.getZ()+.5,player.getYRot(),player.getXRot());
-                    tell("Wilds test clone created. Original home unchanged.");
-                }else tell("Clone pasted, but arrival is obstructed. Original home unchanged.");
-                return true;
+            // Keep tick deadlines stable during pauses. A slow server still reports wall time on its next tick.
+            if (!reserve && (now >= notice || System.nanoTime() - lastNotice >= 10_000_000_000L)) {
+                tell(progress() + (cloneOrigin == null ? ". Stay near the gate." : ". Stay near your home."));
+                notice = now + 200;
+                lastNotice = System.nanoTime();
+            } else if (!reserve && rejected != before) {
+                // Replace the action bar instead of flooding chat with rejected clearings.
+                player.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                    "Wilds · " + rejected + " rejected · " + lastReason), true);
             }
-            return found(player);
+            return false;
         }
 
-        /** Founds the team's home at the verified clearing beside the verified bell, on this tick. */
-        boolean found(ServerPlayer player) {
-            var receipt = NearbyVillages.registry(level).get(owner);
-            if (receipt != null && !NearbyVillages.within(receipt.anchor, bell)) {
-                tell("Your team's first Wilds arrival already has a different village record. Existing addresses were retained.");
-                return true;
+        /** One bounded refill per tick. Never spend another plot while the current plot has a live chance. */
+        boolean fill() {
+            if (prepared != null) return false;
+            int slots = (reserve ? 1 : CANDIDATES_PER_TEAM) - active.size();
+            for (int attempt = 0; attempt < slots; attempt++) {
+                if (candidateIndex == candidates.size() && !active.isEmpty()) break;
+                if (nextVillage()) return true;
             }
-            // All reads and the complete build run on this same server tick; no stale off-thread placement.
-            var spawn = HubContent.found(level, home, HubContent.Home.WILDS);
-            HubContent.Registry.of(level.getServer()).register(owner, HubContent.Home.WILDS, spawn);
-            var nearby = NearbyVillages.registry(level);
-            nearby.request(owner, spawn);
-            nearby.complete(owner, bell, false);
-            tell("Your Wilds home is ready, with a native village "
-                + Math.round(Math.sqrt(horizontalDistance(home, bell))) + " blocks away at " + bell.toShortString() + ".");
-            HubContent.goHome(player, HubContent.Home.WILDS, false);
-            return true;
+            return false;
+        }
+
+        /** Poll independent chunk loads without waiting for the first entry in the list to finish. */
+        Candidate poll(Predicate<Candidate> valid) {
+            for (var it = active.iterator(); it.hasNext();) {
+                var slot = it.next();
+                if (level.getGameTime() >= slot.deadline) {
+                    slot.reject("Phase timeout checking " + slot.phase.label);
+                    if (slot.phase == Phase.HOME) slot.nextHome();
+                    else {
+                        if (slot.phase == Phase.RESERVE) returnPrepared();
+                        slot.done = true;
+                    }
+                } else if (slot.loaded() && valid.test(slot)) {
+                    for (var other : active) if (other != slot) {
+                        candidateOutcomes.put(other.candidate.toLong(), "Another candidate won");
+                        other.release();
+                    }
+                    active.clear();
+                    active.add(slot);
+                    return slot;
+                }
+                if (slot.done) {
+                    slot.release();
+                    it.remove();
+                }
+            }
+            // Every candidate gets turns at the front even with one permit per team.
+            java.util.Collections.rotate(active, -1);
+            return null;
+        }
+
+        boolean busy(ChunkPos pos) {
+            return jobs(level.getServer()).stream().anyMatch(other -> other != this && other.level == level
+                && other.active.stream().anyMatch(slot -> pos.equals(slot.candidate)));
         }
 
         boolean nextVillage() {
-            candidate = null;
-            release();
-            fresh.clear();
-            villageChunks = List.of();
-            village = null;
-            bell = null;
             while (candidateIndex >= candidates.size()) {
-                var available = deferred.stream().filter(pos -> jobs(level.getServer()).stream().noneMatch(other ->
-                    other != this && other.level == level && pos.equals(other.candidate))).toList();
+                var available = deferred.stream().filter(pos -> !busy(pos)).toList();
                 if (!available.isEmpty()) {
                     deferred.removeAll(available);
                     candidates = available;
@@ -752,149 +688,310 @@ public final class NearbyWildsHomes {
                 }
                 if (plots >= PLOTS && !deferred.isEmpty()) return false;
                 if (plots++ >= PLOTS) {
-                    tell("No safe Wilds home beside an inhabited village was found in this bounded search. "
-                        + lastReason + ". Existing terrain was kept; try the gate again for a new plot.");
+                    outcome = "No suitable village";
+                    tell("No safe Wilds clearing near an inhabited village. " + lastReason + ". Try again for a new plot.");
                     return true;
                 }
-                if(cloneOrigin!=null){
-                    double angle=level.random.nextDouble()*Math.PI*2;
-                    double radius=Math.sqrt(3000.0*3000+level.random.nextDouble()*(10000.0*10000-3000.0*3000));
-                    var seed=cloneOrigin.offset((int)Math.round(Math.cos(angle)*radius),0,(int)Math.round(Math.sin(angle)*radius));
-                    candidates=NearbyVanillaVillages.candidates(level,seed);
-                    candidateIndex=0;
-                    continue;
+                BlockPos seed;
+                if (cloneOrigin != null) {
+                    double angle = level.random.nextDouble() * Math.PI * 2;
+                    double radius = Math.sqrt(3000.0 * 3000 + level.random.nextDouble() * (10000.0 * 10000 - 3000.0 * 3000));
+                    seed = cloneOrigin.offset((int)Math.round(Math.cos(angle) * radius), 0, (int)Math.round(Math.sin(angle) * radius));
+                } else {
+                    int index = HubContent.Registry.of(level.getServer()).reservePlot(HubContent.Home.WILDS);
+                    if (index < 0 || index >= HubContent.ROW * 3600) {
+                        outcome = "Out of plots";
+                        tell("No further Wilds home plots are available inside the supported world range.");
+                        return true;
+                    }
+                    var plot = HubContent.plot(index);
+                    seed = new BlockPos(plot.getX() * 2 + 8, WorldStarts.START_Y, plot.getZ() * 2 + 8);
                 }
-                int index = HubContent.Registry.of(level.getServer()).reservePlot(HubContent.Home.WILDS);
-                if (index < 0 || index >= HubContent.ROW * 3600) {
-                    tell("No further Wilds home plots are available inside the supported world range.");
-                    return true;
-                }
-                var plot = HubContent.plot(index);
-                var seed = new BlockPos(plot.getX() * 2 + 8, WorldStarts.START_Y, plot.getZ() * 2 + 8);
                 candidates = NearbyVanillaVillages.candidates(level, seed);
                 candidateIndex = 0;
             }
-            // Cheap, already-loaded metadata screening is bounded and never requests terrain.
-            int end = Math.min(candidates.size(), candidateIndex + 6);
-            for (int i = candidateIndex; i < end; i++) {
-                var pos = candidates.get(i);
-                if (!knownStarts.containsKey(pos.toLong()) && level.getChunkSource().getChunkNow(pos.x, pos.z) != null)
-                    knownStarts.put(pos.toLong(), NearbyVanillaVillages.startAt(level, pos) != null);
+            var pos = candidates.get(candidateIndex++);
+            if (busy(pos)) {
+                deferred.add(pos);
+                reject(pos, "Village candidate already being evaluated by another team");
+            } else if (!examined.add(pos.toLong())) {
+                reject(pos, "Duplicate village candidate");
+            } else if (ledger(level).absent.contains(pos.toLong())) {
+                reject(pos, "Previously verified absent village start");
+            } else if (level.getChunkSource().getChunkNow(pos.x, pos.z) != null
+                    && NearbyVanillaVillages.startAt(level, pos) == null) {
+                reject(pos, "Loaded candidate has no valid native village start");
+            } else {
+                candidateOutcomes.put(pos.toLong(), "Requested");
+                var slot = new Candidate(pos);
+                active.add(slot);
+                slot.requestChunks(Phase.START, List.of(pos));
             }
-            candidate = candidates.get(candidateIndex++);
-            // Avoid concurrent evaluation of the same native start. A busy candidate
-            // is transient, not a persistent rejection.
-            final ChunkPos selected = candidate;
-            if (jobs(level.getServer()).stream().anyMatch(other ->
-                    other != this && other.level == level && selected.equals(other.candidate))) {
-                deferred.add(candidate);
-                reject("Village candidate already being evaluated by another job");
-                candidate = null;
-                return false;
-            }
-            if (!examined.add(candidate.toLong())) {
-                reject("Duplicate village candidate");
-                candidate = null;
-                return false;
-            }
-            if (ledger(level).absent.contains(candidate.toLong())) {
-                reject("Previously verified absent village start");
-                candidate = null;
-                return false;
-            }
-            if (Boolean.FALSE.equals(knownStarts.get(candidate.toLong()))) {
-                reject("Loaded candidate has no valid native village start");
-                candidate = null;
-                return false;
-            }
-            candidateOutcomes.put(candidate.toLong(), "Requested");
-            requestChunks(List.of(candidate));
-            phase = Phase.START;
-            message = "Finding a native village for Wilds plot " + plots + " · candidate " + candidateIndex;
             return false;
         }
 
-        boolean nextHome() {
-            var avoid = village.getBoundingBox().inflatedBy(MARGIN);
-            while (homeIndex < homes.size()) {
-                home = homes.get(homeIndex++);
-                // A moved base keeps whole chunks under it, so its claims move one for one.
-                if (move) home = cloneOrigin.offset(Math.floorDiv(home.getX() - cloneOrigin.getX(), 16) * 16, 0,
-                    Math.floorDiv(home.getZ() - cloneOrigin.getZ(), 16) * 16).atY(home.getY());
-                var bounds = boundsFor(home);
-                if (cloneOrigin!=null && !HomeClone.inRange(cloneOrigin,home)) { reject("Clearing outside clone range"); continue; }
-                if (avoid.intersects(bounds.minX(), bounds.minZ(), bounds.maxX(), bounds.maxZ())
-                        || !insideBorder(bounds)) { reject("Clearing overlaps village or world border"); continue; }
+        /** Everything that may differ between two live native starts belongs to its own candidate. */
+        final class Candidate {
+            final ChunkPos candidate;
+            final LinkedHashSet<ChunkPos> tickets = new LinkedHashSet<>();
+            final Map<Long, Snapshot> fresh = new HashMap<>();
+            List<ChunkPos> villageChunks = List.of();
+            List<ChunkPos> wanted = List.of();
+            List<BlockPos> homes = List.of();
+            Phase phase = Phase.START;
+            int homeIndex;
+            StructureStart village;
+            BlockPos bell;
+            BlockPos home;
+            long deadline;
+            long phaseStart;
+            long settled;
+            boolean done;
+
+            Candidate(ChunkPos candidate) { this.candidate = candidate; }
+
+            boolean captures(ChunkPos pos) {
+                return phase != Phase.RESERVE && Math.abs((long)pos.x - candidate.x) <= CAPTURE_REACH
+                    && Math.abs((long)pos.z - candidate.z) <= CAPTURE_REACH;
+            }
+
+            void reject(String reason) {
+                Job.this.reject(candidate, reason);
+                if (LogUtils.getLogger().isDebugEnabled()) {
+                    LogUtils.getLogger().debug("Wilds start {} rejected in {} after {} ms with {}/{} chunks ready: {}",
+                        candidate, phase, (System.nanoTime() - phaseStart) / 1_000_000, readyCount(), wanted.size(), reason);
+                }
+            }
+
+            void requestChunks(Phase nextPhase, List<ChunkPos> chunks) {
+                var next = new LinkedHashSet<>(chunks);
+                var iterator = tickets.iterator();
+                while (iterator.hasNext()) {
+                    var pos = iterator.next();
+                    if (!next.contains(pos)) {
+                        tickets(level.getServer()).drop(level.dimension(), pos);
+                        iterator.remove();
+                    }
+                }
+                wanted = List.copyOf(next);
+                phase = nextPhase;
+                deadline = level.getGameTime() + PHASE_TICKS;
+                phaseStart = System.nanoTime();
+                settled = 0;
+            }
+
+            int readyCount() {
+                int count = 0;
+                for (var pos : tickets) if (ready(level, pos)) count++;
+                return count;
+            }
+
+            boolean loaded() {
+                var shared = tickets(level.getServer());
+                for (var pos : wanted) {
+                    if (ticketBudget == 0 || shared.remaining == 0) break;
+                    if (!tickets.contains(pos) && shared.tryHold(level, pos)) {
+                        tickets.add(pos);
+                        ticketBudget--;
+                    }
+                }
+                return tickets.size() == wanted.size() && wanted.stream().allMatch(pos -> ready(level, pos));
+            }
+
+            boolean failed(String reason) {
+                reject(reason);
+                if (phase == Phase.RESERVE) prepared = null;
+                done = true;
+                return false;
+            }
+
+            /** Only reads already loaded terrain. Success is consumed immediately on this server tick. */
+            boolean validate() {
+                if (phase == Phase.RESERVE) {
+                    // Villagers need a moment after their chunks load, as in an ordinary search.
+                    if (settled == 0) { settled = level.getGameTime() + 20; return false; }
+                    if (level.getGameTime() < settled) return false;
+                    village = NearbyVanillaVillages.startAt(level, candidate);
+                    if (village == null) return failed("the village start is gone");
+                    if (claimed(villageChunks) || claimed(NearbyVanillaVillages.chunks(village))) return failed("the village is claimed");
+                    if (NearbyVanillaVillages.inhabited(level, village, candidate.getMiddleBlockPosition(64), -1)
+                            .filter(bell::equals).isEmpty()) return failed("the village has no residents at its bell");
+                    var changed = clearingChanged(level, home, prepared.hash());
+                    if (!changed.isEmpty()) return failed(changed);
+                    prepared = null;
+                    return true;
+                }
+                if (phase == Phase.START) {
+                    village = NearbyVanillaVillages.startAt(level, candidate);
+                    if (village == null) {
+                        ledger(level).remember(candidate.toLong());
+                        return failed("No valid native village start");
+                    }
+                    var footprint = NearbyVanillaVillages.chunks(village);
+                    if (footprint.isEmpty() || claimed(footprint)) return failed("Invalid or claimed village footprint");
+                    var nativeChunks = new LinkedHashSet<>(footprint);
+                    nativeChunks.add(candidate); // Keep metadata available even if a data-pack piece starts off its origin chunk.
+                    villageChunks = List.copyOf(nativeChunks);
+                    requestChunks(Phase.VILLAGE, villageChunks);
+                    return false;
+                }
+                if (phase == Phase.VILLAGE) {
+                    if (settled == 0) { settled = level.getGameTime() + 20; return false; }
+                    if (level.getGameTime() < settled) return false;
+                    var inhabited = NearbyVanillaVillages.inhabited(level, village, candidate.getMiddleBlockPosition(64), -1);
+                    if (inhabited.isEmpty() || claimed(villageChunks)) return failed("Village not inhabited or claimed");
+                    bell = inhabited.get();
+                    homes = homeCandidates(bell, owner.getLeastSignificantBits() ^ level.getSeed());
+                    homeIndex = 0;
+                    return nextHome();
+                }
+                int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, home.getX(), home.getZ());
+                home = home.atY(surface);
+                var reason = obstruction(home);
+                if (!reason.isEmpty()) { reject(reason); return nextHome(); }
+                // Native residents may have changed while the clearing loaded. Never found beside an empty village.
+                if (NearbyVanillaVillages.inhabited(level, village, candidate.getMiddleBlockPosition(64), -1)
+                        .filter(bell::equals).isEmpty() || claimed(villageChunks)) {
+                    return failed("Village changed while the clearing loaded");
+                }
+                return true;
+            }
+
+            String finish(ServerPlayer player) {
+                if (reserve) {
+                    // Same tick as the checks above, so the hash is of the fresh terrain that was verified.
+                    reserve(level).add(new Prepared(candidate.toLong(), bell.asLong(), home.asLong(),
+                        boundsHash(level, writeBounds(home)), villageChunks.stream().mapToLong(ChunkPos::toLong).toArray()));
+                    LogUtils.getLogger().info("Prepared a Wilds clearing at {} beside the village bell at {}", home, bell);
+                    return "Reserve filled";
+                }
+                if (cloneOrigin != null) {
+                    var address = HubContent.homeOf(player, HubContent.Home.WILDS);
+                    if (!player.hasPermissions(2) || owner(player).filter(owner::equals).isEmpty()
+                            || address == null || !address.pos().equals(cloneOrigin)) {
+                        tell("Wilds placement cancelled. Permission, team or home address changed.");
+                        return "Authorisation changed";
+                    }
+                }
+                if (cloneOrigin != null && move) {
+                    // Same tick as the checks above: the destination is still exactly the terrain that was verified.
+                    var failure = HomeRelocation.move(level, owner, cloneOrigin, cloneMin, cloneMax, home, bell);
+                    if (failure.isPresent()) {
+                        tell("Wilds base move stopped. " + failure.get());
+                        return "Move failed";
+                    }
+                    tell("Your base moved to " + home.toShortString() + ", beside the native village at " + bell.toShortString()
+                        + ". /copperline rtp home revert moves it back.");
+                    HubContent.goHome(player, HubContent.Home.WILDS, false);
+                    return "Moved";
+                }
+                if (cloneOrigin != null) {
+                    HomeClone.cloneBlocks(level, cloneMin, cloneMax, cloneOrigin, home);
+                    if (HubContent.safeHome(level, home)) {
+                        player.teleportTo(level, home.getX() + .5, home.getY(), home.getZ() + .5, player.getYRot(), player.getXRot());
+                        tell("Wilds test clone created. Original home unchanged.");
+                    } else tell("Clone pasted, but arrival is obstructed. Original home unchanged.");
+                    return "Preview pasted";
+                }
+                var receipt = NearbyVillages.registry(level).get(owner);
+                if (receipt != null && !NearbyVillages.within(receipt.anchor, bell)) {
+                    tell("Your team's first Wilds arrival already has a different village record. Existing addresses were retained.");
+                    return "Conflicting village record";
+                }
+                // All reads and the complete build run on this same server tick; no stale off-thread placement.
+                var spawn = HubContent.found(level, home, HubContent.Home.WILDS);
+                HubContent.Registry.of(level.getServer()).register(owner, HubContent.Home.WILDS, spawn);
+                var nearby = NearbyVillages.registry(level);
+                nearby.request(owner, spawn);
+                nearby.complete(owner, bell, false);
+                tell("Your Wilds home is ready, with a native village "
+                    + Math.round(Math.sqrt(horizontalDistance(home, bell))) + " blocks away at " + bell.toShortString() + ".");
+                HubContent.goHome(player, HubContent.Home.WILDS, false);
+                return "Founded";
+            }
+
+            boolean nextHome() {
+                var avoid = village.getBoundingBox().inflatedBy(MARGIN);
+                while (homeIndex < homes.size()) {
+                    home = homes.get(homeIndex++);
+                    // A moved base keeps whole chunks under it, so its claims move one for one.
+                    if (move) home = cloneOrigin.offset(Math.floorDiv(home.getX() - cloneOrigin.getX(), 16) * 16, 0,
+                        Math.floorDiv(home.getZ() - cloneOrigin.getZ(), 16) * 16).atY(home.getY());
+                    var bounds = boundsFor(home);
+                    if (cloneOrigin!=null && !HomeClone.inRange(cloneOrigin,home)) { reject("Clearing outside clone range"); continue; }
+                    if (avoid.intersects(bounds.minX(), bounds.minZ(), bounds.maxX(), bounds.maxZ())
+                            || !insideBorder(bounds)) { reject("Clearing overlaps village or world border"); continue; }
+                    var chunks = bounds.intersectingChunks().toList();
+                    if (claimed(chunks)) { reject("Clearing claimed before loading"); continue; }
+                    // A previously loaded chunk without our own fresh-generation snapshot cannot be proven unchanged.
+                    if (chunks.stream().anyMatch(pos -> level.getChunkSource().getChunkNow(pos.x, pos.z) != null
+                            && !fresh.containsKey(pos.toLong()))) { reject("Clearing lacks fresh terrain provenance"); continue; }
+                    int predicted = level.getChunkSource().getGenerator().getBaseHeight(home.getX(), home.getZ(),
+                        Heightmap.Types.OCEAN_FLOOR_WG, level, level.getChunkSource().randomState());
+                    if (predicted <= level.getSeaLevel()) { reject("Predicted clearing below sea level"); continue; }
+                    var load = new ArrayList<>(villageChunks);
+                    load.addAll(chunks);
+                    if(cloneOrigin!=null)load.addAll(boundsFor(cloneOrigin).intersectingChunks().toList());
+                    requestChunks(Phase.HOME, load);
+                    return false;
+                }
+                done = true;
+                return false;
+            }
+
+            String obstruction(BlockPos origin) {
+                var bounds = boundsFor(origin);
+                if (origin.getY() <= level.getSeaLevel() || bounds.minY() < level.getMinBuildHeight()
+                        || bounds.maxY() >= level.getMaxBuildHeight() || !insideBorder(bounds)
+                        || !NearbyVillages.within(origin, bell)) return "The clearing is outside safe terrain limits";
                 var chunks = bounds.intersectingChunks().toList();
-                if (claimed(chunks)) { reject("Clearing claimed before loading"); continue; }
-                // A previously loaded chunk without our own fresh-generation snapshot cannot be proven unchanged.
-                if (chunks.stream().anyMatch(pos -> level.getChunkSource().getChunkNow(pos.x, pos.z) != null
-                        && !fresh.containsKey(pos.toLong()))) { reject("Clearing lacks fresh terrain provenance"); continue; }
-                int predicted = level.getChunkSource().getGenerator().getBaseHeight(home.getX(), home.getZ(),
-                    Heightmap.Types.OCEAN_FLOOR_WG, level, level.getChunkSource().randomState());
-                if (predicted <= level.getSeaLevel()) { reject("Predicted clearing below sea level"); continue; }
-                var load = new ArrayList<>(villageChunks);
-                load.addAll(chunks);
-                if(cloneOrigin!=null)load.addAll(boundsFor(cloneOrigin).intersectingChunks().toList());
-                requestChunks(load);
-                phase = Phase.HOME;
-                message = "Checking a fresh starter clearing within 12 chunks of the village";
-                return false;
+                if (cloneOrigin!=null && !HomeClone.isolated(level,origin,player())) return "Another home or player is nearby";
+                if (claimed(chunks)) return "The clearing is claimed";
+                for (var pos : chunks) {
+                    var chunk = level.getChunkSource().getChunkNow(pos.x, pos.z);
+                    if (chunk == null || !fresh.containsKey(pos.toLong())) return "The clearing includes previously generated terrain";
+                    if (chunk.getAllStarts().values().stream().anyMatch(StructureStart::isValid)
+                            || chunk.getAllReferences().values().stream().anyMatch(refs -> !refs.isEmpty()))
+                        return "The clearing overlaps another native structure";
+                    if (chunk.getBlockEntitiesPos().stream().anyMatch(bounds::isInside)) return "The clearing contains stored blocks";
+                }
+                if (!level.getEntities((net.minecraft.world.entity.Entity)null, AABB.of(bounds), entity -> !entity.isRemoved()).isEmpty())
+                    return "The clearing is occupied";
+                for (var pos : BlockPos.betweenClosed(bounds.minX(), bounds.minY(), bounds.minZ(),
+                        bounds.maxX(), bounds.maxY(), bounds.maxZ())) {
+                    var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+                    if (chunk.getBlockState(pos) != fresh.get(ChunkPos.asLong(pos.getX() >> 4, pos.getZ() >> 4)).at(pos))
+                        return "The clearing changed after generation";
+                }
+                return WildsHomestead.suitable(level, origin) ? "" : "The clearing is too steep, wooded or wet";
             }
-            phase = Phase.NEXT;
-            return false;
-        }
 
-        String obstruction(BlockPos origin) {
-            var bounds = boundsFor(origin);
-            if (origin.getY() <= level.getSeaLevel() || bounds.minY() < level.getMinBuildHeight()
-                    || bounds.maxY() >= level.getMaxBuildHeight() || !insideBorder(bounds)
-                    || !NearbyVillages.within(origin, bell)) return "The clearing is outside safe terrain limits";
-            var chunks = bounds.intersectingChunks().toList();
-            if (cloneOrigin!=null && !HomeClone.isolated(level,origin,player())) return "Another home or player is nearby";
-            if (claimed(chunks)) return "The clearing is claimed";
-            for (var pos : chunks) {
-                var chunk = level.getChunkSource().getChunkNow(pos.x, pos.z);
-                if (chunk == null || !fresh.containsKey(pos.toLong())) return "The clearing includes previously generated terrain";
-                if (chunk.getAllStarts().values().stream().anyMatch(StructureStart::isValid)
-                        || chunk.getAllReferences().values().stream().anyMatch(refs -> !refs.isEmpty()))
-                    return "The clearing overlaps another native structure";
-                if (chunk.getBlockEntitiesPos().stream().anyMatch(bounds::isInside)) return "The clearing contains stored blocks";
+            BoundingBox boundsFor(BlockPos at){
+                if(cloneOrigin==null)return writeBounds(at);
+                var delta=at.subtract(cloneOrigin);
+                var a=cloneMin.offset(delta);var b=cloneMax.offset(delta);
+                return new BoundingBox(a.getX(),a.getY(),a.getZ(),b.getX(),b.getY(),b.getZ());
             }
-            if (!level.getEntities((net.minecraft.world.entity.Entity)null, AABB.of(bounds), entity -> !entity.isRemoved()).isEmpty())
-                return "The clearing is occupied";
-            for (var pos : BlockPos.betweenClosed(bounds.minX(), bounds.minY(), bounds.minZ(),
-                    bounds.maxX(), bounds.maxY(), bounds.maxZ())) {
-                var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
-                if (chunk.getBlockState(pos) != fresh.get(ChunkPos.asLong(pos.getX() >> 4, pos.getZ() >> 4)).at(pos))
-                    return "The clearing changed after generation";
+
+            boolean claimed(List<ChunkPos> chunks) {
+                var api = FTBChunksAPI.api();
+                if (!api.isManagerLoaded()) return true;
+                return chunks.stream().anyMatch(pos -> api.getManager().getChunk(new ChunkDimPos(level.dimension(), pos)) != null);
             }
-            return WildsHomestead.suitable(level, origin) ? "" : "The clearing is too steep, wooded or wet";
-        }
 
-        BoundingBox boundsFor(BlockPos at){
-            if(cloneOrigin==null)return writeBounds(at);
-            var delta=at.subtract(cloneOrigin);
-            var a=cloneMin.offset(delta);var b=cloneMax.offset(delta);
-            return new BoundingBox(a.getX(),a.getY(),a.getZ(),b.getX(),b.getY(),b.getZ());
-        }
+            boolean insideBorder(BoundingBox bounds) {
+                return level.getWorldBorder().isWithinBounds(new BlockPos(bounds.minX(), 64, bounds.minZ()))
+                    && level.getWorldBorder().isWithinBounds(new BlockPos(bounds.maxX(), 64, bounds.maxZ()));
+            }
 
-        boolean claimed(List<ChunkPos> chunks) {
-            var api = FTBChunksAPI.api();
-            if (!api.isManagerLoaded()) return true;
-            return chunks.stream().anyMatch(pos -> api.getManager().getChunk(new ChunkDimPos(level.dimension(), pos)) != null);
-        }
-
-        boolean insideBorder(BoundingBox bounds) {
-            return level.getWorldBorder().isWithinBounds(new BlockPos(bounds.minX(), 64, bounds.minZ()))
-                && level.getWorldBorder().isWithinBounds(new BlockPos(bounds.maxX(), 64, bounds.maxZ()));
-        }
-
-        void release() {
-            var shared = tickets(level.getServer());
-            for (var pos : tickets) shared.drop(level.dimension(), pos);
-            tickets.clear();
-            wanted = List.of();
+            void release() {
+                var shared = tickets(level.getServer());
+                for (var pos : tickets) shared.drop(level.dimension(), pos);
+                tickets.clear();
+                snapshots -= fresh.size();
+                fresh.clear();
+                wanted = List.of();
+            }
         }
     }
 
