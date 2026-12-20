@@ -26,7 +26,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Block work an owner hands a companion with the Omni-Tool: Shift-use the companion to select it, then Shift-use the
- * target. Each kind of target is a {@link Site}; the Cobbleforge is the only one so far. A job never reserves its
+ * target. Each kind of target is a {@link Site} on the companion’s round. A job never reserves its
  * target, never loads a chunk, and stores nothing it cannot fit.
  */
 final class CompanionWork {
@@ -44,6 +44,8 @@ final class CompanionWork {
     enum Status {
         TRAVELLING("Walking to work"), WORKING("Working"), UNLOADED("Waiting for the area to load"),
         NO_TOOL("Needs an Omni-Tool"), WORN_TOOL("Omni-Tool worn out"), CARGO_FULL("Storage full"), PAUSED("Paused"),
+        WAITING("Waiting for work"), DELIVERING("Unloading supplies"), NEEDS_GARDENER("Needs a Gardener"),
+        TABLE_FULL("No room at table"), TENDING("Tending pot"), OWNER_AWAY("Waiting for owner’s return"),
         GONE(null), UNREACHABLE(null), FORBIDDEN(null), ELSEWHERE(null);
         final String label;
         Status(String label) { this.label = label; }
@@ -84,6 +86,8 @@ final class CompanionWork {
             }
             if (job.progress < 1) { job.crack(level, golem, (int) (job.progress * 10)); return Status.WORKING; }
             if (!(level.getBlockEntity(job.pos) instanceof CobbleforgeEntity forge)) return Status.GONE;
+            if (owner.level() == level && !IntegrationContent.mayModify(owner, job.pos, InteractionHand.MAIN_HAND))
+                return Status.FORBIDDEN;
             boolean[] honed = {false};
             // A finished stroke rolls its mineral pocket once (#259); a held stroke keeps that roll for its retries.
             if (job.pocket == null) job.pocket = MiningSkill.golemPocket(kit.skills, golem.getRandom(), tool, state);
@@ -101,6 +105,7 @@ final class CompanionWork {
             kit.gear.setStackInSlot(CompanionWorkshop.TOOL, used);
             job.pocket = null;
             pocket.commit(kit.skills);
+            job.batch++;
             if (pocket.found()) Copperline.ring(level, job.pos, 1.15f);
             kit.skills.award(GolemSkills.Discipline.MINING, 1);
             level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, job.pos, Block.getId(state));
@@ -112,7 +117,46 @@ final class CompanionWork {
         }
     };
 
-    static final List<Site> SITES = List.of(COBBLEFORGE);
+    static final Site POT = new Site() {
+        public String id() { return "pot"; }
+        public String label() { return "Garden Pot"; }
+        public boolean accepts(ServerLevel level, BlockPos pos) {
+            return level.getBlockEntity(pos) instanceof GardenPotEntity;
+        }
+        public Status work(CompanionGolem golem, ServerLevel level, CompanionWork job, ServerPlayer owner) {
+            if (!golem.workshop().hasProfession(CompanionWorkshop.GARDENER)) return Status.NEEDS_GARDENER;
+            if (!(level.getBlockEntity(job.pos) instanceof GardenPotEntity pot)) return Status.GONE;
+            if (!golem.field.workPot(owner, level, pot))
+                return golem.field.blocked() ? Status.CARGO_FULL : Status.WAITING;
+            job.batch++;
+            return Status.TENDING;
+        }
+    };
+
+    static ProjectTableEntity destination(ServerLevel level, BlockPos pos) {
+        return switch (level.getBlockEntity(pos)) {
+            case ProjectTableEntity table -> table;
+            case AdvancedRefineryEntity plant -> plant.table();
+            case null, default -> null;
+        };
+    }
+
+    static final Site TABLE = new Site() {
+        public String id() { return "table"; }
+        public String label() { return "Supplies"; }
+        public boolean accepts(ServerLevel level, BlockPos pos) { return destination(level, pos) != null; }
+        public Status work(CompanionGolem golem, ServerLevel level, CompanionWork job, ServerPlayer owner) {
+            var table = destination(level, job.pos);
+            if (table == null) return Status.GONE;
+            if (!CompanionLogistics.accepts(table)) return Status.FORBIDDEN;
+            if (!CompanionLogistics.unload(golem.workshop(), table))
+                return job.batch > 0 ? Status.WAITING : Status.TABLE_FULL;
+            job.batch++;
+            return Status.DELIVERING;
+        }
+    };
+
+    static final List<Site> SITES = List.of(COBBLEFORGE, POT, TABLE);
 
     /** Hammer blows in a stroke that gains {@code rate} a tick: one for each {@link #BLOW_TICKS} ticks it takes. */
     static int blows(float rate) {
@@ -151,7 +195,9 @@ final class CompanionWork {
     /** Hammer blows started in this stroke (#288). */
     int struck;
     int recovery;
-    /** The rolled pocket of a stroke held for room. Not saved: a reload rolls the held stroke again. */
+    int batch, retryAt;
+    private int nextNotice;
+    /** The rolled pocket of a stroke held for room. The roll travels with the job until delivery. */
     MiningSkill.GolemPocket pocket;
     private int crack = -1, stuck;
     private double best = Double.MAX_VALUE;
@@ -171,7 +217,10 @@ final class CompanionWork {
         if (!level.dimension().equals(dimension)) next = Status.ELSEWHERE;
         else if (!level.isLoaded(pos)) next = Status.UNLOADED;
         else if (!site.accepts(level, pos)) next = Status.GONE;
-        else if (owner != null && owner.level() == level && golem.tickCount % 100 == 0
+        else if (owner == null || !owner.getUUID().equals(golem.operator())) next = Status.FORBIDDEN;
+        // The claim API takes its world from the player. Never authorize a delivery against another dimension.
+        else if (site != COBBLEFORGE && owner.level() != level) next = Status.OWNER_AWAY;
+        else if (owner.level() == level && (site != COBBLEFORGE || golem.tickCount % 100 == 0 || progress >= 1)
                 && !IntegrationContent.mayModify(owner, pos, InteractionHand.MAIN_HAND)) next = Status.FORBIDDEN;
         else if (inReach(golem, level)) {
             golem.getNavigation().stop();
@@ -181,8 +230,8 @@ final class CompanionWork {
             next = site.work(golem, level, this, owner);
         } else next = travel(golem, level);
         if (next != Status.WORKING && next != Status.CARGO_FULL) crack(level, golem, -1);
-        if (next == Status.TRAVELLING) { progress = 0; struck = 0; }
-        if (next != status && owner != null && !next.ends()) notice(owner, golem, next);
+        if (next == Status.TRAVELLING && pocket == null) { progress = 0; struck = 0; }
+        if (next != status && owner != null && !next.ends() && golem.tickCount >= nextNotice) notice(owner, golem, next);
         status = next;
         return next;
     }
@@ -259,7 +308,10 @@ final class CompanionWork {
                     + ". It will keep working the " + where() + " when there is room.";
             default -> null;
         };
-        if (text != null) Copperline.say(owner, text);
+        if (text != null) {
+            nextNotice = golem.tickCount + 200;
+            Copperline.say(owner, text);
+        }
     }
 
     static String ending(Status status, CompanionGolem golem, CompanionWork job) {
@@ -273,21 +325,34 @@ final class CompanionWork {
         };
     }
 
-    CompoundTag save() {
+    CompoundTag save(net.minecraft.core.HolderLookup.Provider registries) {
         var tag = new CompoundTag();
         tag.putString("Site", site.id());
         tag.putString("Dimension", dimension.location().toString());
         tag.putLong("Pos", pos.asLong());
+        if (pocket != null) {
+            tag.put("Pocket", pocket.gift().saveOptional(registries));
+            tag.putBoolean("Found", pocket.ledger().found());
+            tag.putInt("Dry", pocket.ledger().dry());
+        }
         return tag;
     }
 
-    static CompanionWork load(CompoundTag tag) {
-        if (tag.isEmpty()) return null;
+    static CompanionWork load(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        if (!tag.contains("Pos", net.minecraft.nbt.Tag.TAG_LONG)) return null;
         var id = ResourceLocation.tryParse(tag.getString("Dimension"));
         if (id == null) return null;
         for (var site : SITES)
-            if (site.id().equals(tag.getString("Site")))
-                return new CompanionWork(site, ResourceKey.create(Registries.DIMENSION, id), BlockPos.of(tag.getLong("Pos")));
+            if (site.id().equals(tag.getString("Site"))) {
+                var job = new CompanionWork(site, ResourceKey.create(Registries.DIMENSION, id), BlockPos.of(tag.getLong("Pos")));
+                if (site == COBBLEFORGE && tag.contains("Pocket")) {
+                    job.pocket = new MiningSkill.GolemPocket(
+                            net.minecraft.world.item.ItemStack.parseOptional(registries, tag.getCompound("Pocket")),
+                            new GolemSkills.Ledger(tag.getBoolean("Found"), Math.max(0, tag.getInt("Dry"))));
+                    job.progress = 1;
+                }
+                return job;
+            }
         return null;
     }
 
@@ -321,16 +386,11 @@ final class CompanionWork {
         golem.removeEffect(MobEffects.GLOWING);
     }
 
-    /** Shift-use with an Omni-Tool on the owner's own companion: release it from work, select it, or clear the selection. */
+    /** Shift-use with an Omni-Tool on the owner's own companion: select it for another link, or cancel. */
     static void select(ServerPlayer owner, CompanionGolem golem) {
         var name = golem.getDisplayName().getString();
-        var job = golem.work();
-        if (job != null) {
-            golem.release(owner.serverLevel());
-            choose(owner, golem);
-            Copperline.say(owner, "Released " + name + " from the " + job.where() + ". Shift-use another target to reassign it,"
-                    + " or Shift-use " + name + " again to let it follow you.");
-        } else if (selected(owner) == golem) {
+        if (!owner.getUUID().equals(golem.operator()) || !golem.canUseWorkshop(owner)) return;
+        if (selected(owner) == golem) {
             forget(owner, golem);
             Copperline.say(owner, name + " is no longer selected.");
         } else if (!OmniTool.is(golem.workshop().tool())) {
@@ -338,8 +398,8 @@ final class CompanionWork {
                     + " your Omni-Tool on it to select it for work.");
         } else {
             choose(owner, golem);
-            Copperline.say(owner, "Selected " + name + ". Shift-use a Cobbleforge within " + RANGE + " blocks with your"
-                    + " Omni-Tool to put it to work, or Shift-use " + name + " again to cancel.");
+            Copperline.say(owner, "Selected " + name + ". Shift-use a pot, Cobbleforge, Project Table or Advanced Refinery within "
+                    + RANGE + " blocks to link it. Shift-use " + name + " again to cancel.");
         }
     }
 
@@ -351,16 +411,26 @@ final class CompanionWork {
         var level = owner.serverLevel();
         var pos = context.getClickedPos();
         var name = golem.getDisplayName().getString();
+        if (!level.isLoaded(pos)) return InteractionResult.CONSUME;
         var site = site(level, pos);
         if (site == null) {
             Copperline.say(owner, name + " cannot work " + level.getBlockState(pos).getBlock().getName().getString()
-                    + ". Shift-use a Cobbleforge, or Shift-use " + name + " to cancel.");
+                    + ". Choose a pot, Cobbleforge, Project Table or Advanced Refinery.");
         } else if (!IntegrationContent.mayModify(owner, pos, context.getHand())) {
             Copperline.say(owner, "You cannot put a companion to work here.");
         } else if (golem.level() != level || !pos.closerThan(golem.blockPosition(), RANGE)) {
             Copperline.say(owner, "That " + site.label() + " is too far from " + name + ". Bring it within " + RANGE + " blocks.");
         } else if (!OmniTool.is(golem.workshop().tool())) {
             Copperline.say(owner, name + " has no Omni-Tool fitted. Use one on it without Shift to fit it.");
+        } else if (site == TABLE && !CompanionLogistics.accepts(destination(level, pos))) {
+            Copperline.say(owner, "Choose an unlocked, placed table or refinery.");
+        } else if (golem.links().stream().anyMatch(job -> job.pos.equals(pos))) {
+            forget(owner, golem);
+            Copperline.say(owner, "Already linked. Remove links in " + name + "’s controls.");
+        } else if (golem.links().size() >= CompanionGolem.MAX_LINKS) {
+            Copperline.say(owner, "All " + CompanionGolem.MAX_LINKS + " links are in use. Remove one in " + name + "’s controls.");
+        } else if (golem.links().stream().anyMatch(job -> !pos.closerThan(job.pos, RANGE))) {
+            Copperline.say(owner, "Keep all work sites within " + RANGE + " blocks of one another.");
         } else if (golem.rotorFlying()) {
             Copperline.say(owner, "Land " + name + " before giving it work.");
         } else {
@@ -368,8 +438,10 @@ final class CompanionWork {
             var job = new CompanionWork(site, level.dimension(), pos);
             golem.assign(job);
             level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + .5, pos.getY() + 1.1, pos.getZ() + .5, 6, .3, .1, .3, 0);
-            Copperline.say(owner, name + " is working the " + job.where() + ". Its cuts go to its cargo. Shift-use "
-                    + name + " with your Omni-Tool, or pick a mode in its controls, to call it back.");
+            var hint = site == POT && !golem.workshop().hasProfession(CompanionWorkshop.GARDENER)
+                    ? " Fit a Gardener to tend pots." : "";
+            Copperline.say(owner, "Linked " + job.where() + " (" + golem.links().size() + "/" + CompanionGolem.MAX_LINKS
+                    + ")." + hint + " Shift-use " + name + " again to add a site. Pick a mode to recall.");
         }
         return InteractionResult.CONSUME;
     }

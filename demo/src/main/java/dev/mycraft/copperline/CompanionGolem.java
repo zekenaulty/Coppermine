@@ -19,7 +19,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -40,6 +39,8 @@ import net.minecraft.world.phys.Vec3;
 public final class CompanionGolem extends MobileGolem {
     private static final int LEASH = 10;
     private static final int RECALL_DISTANCE = 14;
+    private static final EntityDataAccessor<String> PRODUCTION_STATE =
+            SynchedEntityData.defineId(CompanionGolem.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Byte> ROTOR_STATE =
             SynchedEntityData.defineId(CompanionGolem.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<ItemStack> HELD_TOOL =
@@ -47,11 +48,11 @@ public final class CompanionGolem extends MobileGolem {
     private static final TagKey<net.minecraft.world.level.block.Block> KEY_BLOCKS =
             TagKey.create(Registries.BLOCK, Copperline.id("companion_survey"));
     static final String ASSIST_DROP = "mycraft:companion_assist";
-    private static final List<BlockPos> SCAN = BlockPos.withinManhattanStream(BlockPos.ZERO, 6, 3, 6)
+    static final List<BlockPos> SCAN = BlockPos.withinManhattanStream(BlockPos.ZERO, 6, 3, 6)
             .map(BlockPos::immutable).filter(pos -> pos.distSqr(BlockPos.ZERO) <= 36).toList();
 
     enum Mode {
-        ASSIST("Assist"), DEFEND("Defend"), EXPLORE("Explore");
+        ASSIST("Assist"), DEFEND("Defend"), EXPLORE("Explore"), FOLLOW("Follow");
         final String label;
         Mode(String label) { this.label = label; }
     }
@@ -66,10 +67,12 @@ public final class CompanionGolem extends MobileGolem {
     private BlockPos lastTrail;
     private BlockPos scoutTarget;
     private int sampleCursor;
-    private int nextStrike;
     private long nextReport;
     private boolean tendingWorkshop;
-    private CompanionWork work;
+    static final int MAX_LINKS = 16;
+    final CompanionFieldwork field = new CompanionFieldwork(this);
+    private final CompanionRounds rounds = new CompanionRounds(this);
+    private boolean compressing;
 
     public CompanionGolem(EntityType<? extends MobileGolem> type, Level level) {
         super(type, level);
@@ -80,6 +83,7 @@ public final class CompanionGolem extends MobileGolem {
         super.defineSynchedData(builder);
         builder.define(ROTOR_STATE, (byte) 0);
         builder.define(HELD_TOOL,ItemStack.EMPTY);
+        builder.define(PRODUCTION_STATE, "Choose a recipe");
     }
 
     CompanionWorkshop workshop(){return workshop;}
@@ -92,39 +96,43 @@ public final class CompanionGolem extends MobileGolem {
         return isAlive()&&player.isAlive()&&!player.isSpectator()&&player.level()==level()
                 &&player.getUUID().equals(owner)&&distanceToSqr(player)<36;
     }
+    public String productionStatus() { return entityData.get(PRODUCTION_STATE); }
+    boolean compressing() { return compressing; }
+    void toggleCompression() { compressing = !compressing; }
+    boolean mining() { return field.mining(); }
+    void toggleMining() { field.toggleMining(); }
+    boolean defend(ServerPlayer player) { return field.defend(player); }
+    boolean garden(ServerPlayer player, ServerLevel level) { return field.garden(player, level); }
+    boolean mine(ServerPlayer player, ServerLevel level) { return field.mine(player, level); }
+
     int modeIndex(){return mode.ordinal();}
     void selectMode(int index){
         mode=Mode.values()[index];
         scoutTarget=null;
         // Picking a mode is an explicit call back from assigned work.
-        if(work!=null&&level() instanceof ServerLevel server){
+        if(work()!=null&&level() instanceof ServerLevel server){
             var user=owner==null?null:server.getServer().getPlayerList().getPlayer(owner);
-            if(user!=null)Copperline.say(user,getDisplayName().getString()+" left the "+work.where()+" and is following you again.");
+            if(user!=null)Copperline.say(user,getDisplayName().getString()+" is following you again. Cleared all work links.");
             release(server);
         }
         getNavigation().stop();
     }
-    CompanionWork work(){return work;}
-    int workState(){return work==null?0:work.status.ordinal()+1;}
-    void assign(CompanionWork job){
-        if(work!=null&&level() instanceof ServerLevel server)work.idle(server,this);
-        work=job;
-        scoutTarget=null;
-        getNavigation().stop();
+    CompanionWork work() { return rounds.active(); }
+    List<CompanionWork> links() { return rounds.links(); }
+    int workState() { return work() == null ? 0 : work().status.ordinal() + 1; }
+    void assign(CompanionWork job) {
+        scoutTarget = null;
+        rounds.add(job);
     }
-    void release(ServerLevel level){
-        if(work==null)return;
-        work.idle(level,this);
-        work=null;
-        getNavigation().stop();
-    }
-    /** One tick of assigned work; ends the job with a message to the owner when it cannot continue. */
-    void workStep(ServerLevel level,ServerPlayer player){
-        var job=work;
-        var status=job.step(this,level,player);
-        if(!status.ends())return;
-        if(player!=null)Copperline.say(player,CompanionWork.ending(status,this,job));
-        release(level);
+    boolean unlink(int index) { return rounds.unlink(index); }
+    void release(ServerLevel level) { rounds.clear(level); }
+    void workStep(ServerLevel level, ServerPlayer player) { rounds.tick(level, player); }
+
+    private void workshopStep(ServerLevel level) {
+        workshop.tick(level);
+        if (tickCount % 10 == 0) entityData.set(PRODUCTION_STATE, workshop.production.status());
+        if (compressing && !tendingWorkshop && !HubContent.isHub(level) && tickCount % 20 == 0)
+            CompanionLogistics.compress(workshop);
     }
     void openControls(ServerPlayer player){
         if(!canUseWorkshop(player))return;
@@ -182,6 +190,7 @@ public final class CompanionGolem extends MobileGolem {
         catchFall(level);
         if (tickCount % 20 == 0) stride();
         var player = owner == null ? null : level.getServer().getPlayerList().getPlayer(owner);
+        var work = work();
         if (player == null || !player.isAlive() || player.isSpectator()) {
             if (work != null) work.idle(level, this);
             getNavigation().stop();
@@ -190,7 +199,7 @@ public final class CompanionGolem extends MobileGolem {
         }
         if (work != null && !rotorFlying()) {
             // An assigned companion stays at its work while its owner is online, wherever the owner goes.
-            workshop.tick(level);
+            workshopStep(level);
             boolean near = player.level() == level;
             if (!near || player.containerMenu == player.inventoryMenu || distanceToSqr(player) >= 36) tendingWorkshop = false;
             if (tendingWorkshop) { work.idle(level, this); getNavigation().stop(); }
@@ -206,9 +215,10 @@ public final class CompanionGolem extends MobileGolem {
         }
 
         double separation = distanceToSqr(player);
-        workshop.tick(level);
+        workshopStep(level);
         if(player.containerMenu==player.inventoryMenu||separation>=36)tendingWorkshop=false;
         if (rotorFitted() && (ownerFlying(player) || rotorFlying())) {
+            if (!tendingWorkshop && tickCount % 10 == 0) defend(player);
             flyWith(player);
             report(level, player, distanceToSqr(player));
             return true;
@@ -227,10 +237,10 @@ public final class CompanionGolem extends MobileGolem {
                     return true;
                 }
             }
-            if (separation > LEASH * LEASH) navigate(player.blockPosition(), 1.25);
-            else if (mode == Mode.DEFEND && defend(player)) scoutTarget = null;
+            if (tendingWorkshop) getNavigation().stop();
+            else if (separation > LEASH * LEASH) navigate(player.blockPosition(), 1.25);
+            else if (defend(player) || mine(player, level) || garden(player, level)) scoutTarget = null;
             else if (mode == Mode.ASSIST && assist(player, level)) scoutTarget = null;
-            else if(tendingWorkshop)getNavigation().stop();
             else if (mode == Mode.EXPLORE) explore(player);
             else follow(player);
         }
@@ -381,7 +391,7 @@ public final class CompanionGolem extends MobileGolem {
         else getNavigation().stop();
     }
 
-    private void navigate(BlockPos to, double speed) {
+    void navigate(BlockPos to, double speed) {
         var here = blockPosition();
         if (!level().isLoaded(to) || !to.closerThan(here, 25)
                 || !level().hasChunksAt(here.offset(-25, -1, -25), here.offset(25, 1, 25))) {
@@ -389,39 +399,6 @@ public final class CompanionGolem extends MobileGolem {
             return;
         }
         getNavigation().moveTo(to.getX() + .5, to.getY(), to.getZ() + .5, speed);
-    }
-
-    private boolean defend(ServerPlayer player) {
-        if (HubContent.isHub(player.serverLevel())) return false;
-        LivingEntity enemy = player.getLastHurtByMob();
-        if (!threat(player, enemy) || player.tickCount - player.getLastHurtByMobTimestamp() > 120) {
-            enemy = level().getNearestEntity(level().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(7),
-                    mob -> mob.getTarget() == player && threat(player, mob)),
-                    net.minecraft.world.entity.ai.targeting.TargetingConditions.forNonCombat().range(LEASH),
-                    this, getX(), getY(), getZ());
-        }
-        if (enemy == null) return false;
-        if (distanceToSqr(enemy) < 3.25 && hasLineOfSight(enemy)) {
-            getNavigation().stop();
-            getLookControl().setLookAt(enemy);
-            if (tickCount >= nextStrike) {
-                nextStrike = tickCount + Math.max(10,Math.round(20/(1+workshop.skills.speedBonus(GolemSkills.Discipline.GUARDING))));
-                swing(InteractionHand.MAIN_HAND);
-                var tool=workshop.tool();
-                var attack=getAttribute(Attributes.ATTACK_DAMAGE);
-                boolean armed=OmniTool.is(tool)&&!OmniTool.broken(tool)&&attack!=null;
-                double base=attack==null?0:attack.getBaseValue();
-                boolean hit;
-                if(attack!=null)attack.setBaseValue((base+(armed?OmniTool.attack(tool):0))*strike(enemy));
-                try{hit=doHurtTarget(enemy);}
-                finally{if(attack!=null)attack.setBaseValue(base);}
-                if(hit){
-                    workshop.skills.award(GolemSkills.Discipline.GUARDING,3);
-                    if(armed)workshop.gear.setStackInSlot(CompanionWorkshop.TOOL,OmniTool.golemCombatWear(tool,player.serverLevel()));
-                }
-            }
-        } else navigate(enemy.blockPosition(), 1.23);
-        return true;
     }
 
     /** Monster Slayer, and Finishing Blow against a monster at or below 35% health, as bought from Guarding practice. */
@@ -448,11 +425,6 @@ public final class CompanionGolem extends MobileGolem {
         if (current == null || current.amount() != value)
             speed.addOrUpdateTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(STRIDE, value,
                     net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
-    }
-
-    private static boolean threat(ServerPlayer player, LivingEntity entity) {
-        return entity instanceof Enemy && entity.isAlive() && entity.level() == player.level()
-                && entity.distanceToSqr(player) < 64 && !player.isAlliedTo(entity);
     }
 
     private boolean assist(ServerPlayer player, ServerLevel level) {
@@ -603,7 +575,7 @@ public final class CompanionGolem extends MobileGolem {
             if(workshop.table()==null)Copperline.say(user,"Fit a Project Table to collect your companion's local survey.");
             else GolemRadio.collect(user,workshop.table().survey,stack);
         } else if(!stack.isEmpty()){
-            if(!workshop.transferFluid(user,hand))Copperline.say(user,"Fit a refinery with room in its reservoirs.");
+            if(!workshop.transferFluid(user,hand))Copperline.say(user,"Make room in the onboard basin or refinery reservoirs.");
         } else if (user.isShiftKeyDown()) {
             var level = user.serverLevel();
             var item = CompanionRecovery.pack(level, this);
@@ -636,6 +608,8 @@ public final class CompanionGolem extends MobileGolem {
             tag.putUUID(CompanionRecovery.TICKET, ticket);
         }
         tag.putString("Mode", mode.name());
+        tag.putBoolean("Mining", mining());
+        tag.putBoolean("Compressing", compressing);
         if (paint() != null) tag.putInt("Paint", paint().getId());
         if (!radio.isEmpty()) tag.put("Radio", radio.save(registryAccess()));
         if (rotorFitted()) tag.putBoolean("Rotor", true);
@@ -654,6 +628,8 @@ public final class CompanionGolem extends MobileGolem {
     }
 
     private void readWorkshopData(CompoundTag tag) {
+        field.setMining(tag.getBoolean("Mining"));
+        compressing = tag.getBoolean("Compressing");
         mode = Mode.ASSIST;
         try { mode = Mode.valueOf(tag.getString("Mode")); }
         catch (IllegalArgumentException ignored) {}
@@ -675,7 +651,7 @@ public final class CompanionGolem extends MobileGolem {
         super.addAdditionalSaveData(tag);
         tag.put("Companion", workshopData());
         // Kept beside the packed workshop data: packing or recovering a companion ends its job.
-        if (work != null) tag.put("CompanionWork", work.save());
+        rounds.save(tag);
     }
 
     @Override public void readAdditionalSaveData(CompoundTag tag) {
@@ -685,6 +661,6 @@ public final class CompanionGolem extends MobileGolem {
         readBond(data);
         readWorkshopData(data);
         flight(data.getBoolean("Flying"));
-        work = CompanionWork.load(tag.getCompound("CompanionWork"));
+        rounds.load(tag);
     }
 }

@@ -39,7 +39,7 @@ public final class CompanionContent {
             () -> net.neoforged.neoforge.common.extensions.IMenuTypeExtension.create(CompanionMenu::new));
     public static final Supplier<EntityType<CompanionGolem>> TYPE = ENTITIES.register("companion_golem",
             () -> EntityType.Builder.<CompanionGolem>of(CompanionGolem::new, MobCategory.MISC)
-                    .sized(.55f, .85f).clientTrackingRange(8).updateInterval(2).build("mycraft:companion_golem"));
+                    .sized(.55f, .78f).clientTrackingRange(8).updateInterval(2).build("mycraft:companion_golem"));
     public static final Supplier<Item> COMPANION = ITEMS.register("companion_golem", CompanionItem::new);
     public static final Supplier<Item> RADIO = ITEMS.register("golem_radio", RadioItem::new);
     public static final Supplier<Item> RECEIVER = ITEMS.register("survey_receiver",

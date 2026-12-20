@@ -91,7 +91,7 @@ public final class CompanionWorkGameTests {
     }
 
     @GameTest(template = "test_room", timeoutTicks = 40)
-    public static void shiftUsingTheOmniToolSelectsAssignsAndReleasesACompanion(GameTestHelper h) {
+    public static void shiftUsingTheOmniToolSelectsAndLinksWithoutDroppingWork(GameTestHelper h) {
         var level = h.getLevel();
         var pos = forge(h);
         var stone = pos.north();
@@ -119,9 +119,10 @@ public final class CompanionWorkGameTests {
         h.assertTrue(CompanionWork.selected(stranger) == null && golem.work() == job, "a stranger selected or released the companion");
 
         golem.mobInteract(owner, InteractionHand.MAIN_HAND);
-        h.assertTrue(golem.work() == null && CompanionWork.selected(owner) == golem, "Shift-use did not release and reselect");
+        h.assertTrue(golem.work() == job && CompanionWork.selected(owner) == golem, "reselecting discarded the first link");
         shiftUse(owner, pos);
-        h.assertTrue(golem.work() != null, "a released companion could not be reassigned");
+        h.assertTrue(golem.links().size() == 1 && golem.work() == job && CompanionWork.selected(owner) == null,
+                "a second click duplicated or replaced a live job");
         golem.selectMode(CompanionGolem.Mode.DEFEND.ordinal());
         h.assertTrue(golem.work() == null, "picking a mode did not call the companion back");
         golem.mobInteract(owner, InteractionHand.MAIN_HAND);
@@ -284,7 +285,7 @@ public final class CompanionWorkGameTests {
         h.assertTrue(copy.work() != null && copy.work().pos.equals(pos) && copy.work().site == CompanionWork.COBBLEFORGE
                 && copy.work().dimension.equals(level.dimension()) && OmniTool.is(copy.workshop().tool()), "reload lost the assignment");
         var packed = golem.packedSnapshot().get(DataComponents.CUSTOM_DATA).copyTag();
-        h.assertTrue(!packed.contains("CompanionWork") && packed.contains("Workshop"), "a packed companion carries its job");
+        h.assertTrue(!packed.contains("CompanionWork") && !packed.contains("WorkSites") && packed.contains("Workshop"), "a packed companion carries its job");
 
         level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         copy.workStep(level, owner);
@@ -531,6 +532,115 @@ public final class CompanionWorkGameTests {
         h.assertTrue(kit.skills.ledger(MiningSkill.GOLEM_POCKETS).equals(new GolemSkills.Ledger(true, 0)) && golem.work().pocket == null
                 && kit.skills.experience(GolemSkills.Discipline.MINING) == 1, "the stored pocket was not recorded once");
         h.assertTrue(owner.totalExperience == 0, "a golem pocket paid Minecraft XP");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void aLinkedPotThenForgeThenUnloadThenPotAgain(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = forge(h);
+        var forge = (CobbleforgeEntity) level.getBlockEntity(pos);
+        var owner = owner(h, pos);
+        var golem = companion(h, owner, pos.east(), true, true);
+        var kit = golem.workshop();
+        h.assertTrue(kit.fit(new ItemStack(GardenContent.GARDENER_ITEM.get()), false) == 1, "Gardener fitting refused");
+        var site = pos.east().north();
+        level.setBlockAndUpdate(site, GardenContent.CROP_POT.get().defaultBlockState());
+        var pot = (GardenPotEntity) level.getBlockEntity(site);
+        var table = WorkshopPlanningGameTests.table(h, new BlockPos(5, 2, 3));
+        owner.setItemInHand(InteractionHand.MAIN_HAND, OmniToolGameTests.fresh());
+        owner.setShiftKeyDown(true);
+        for (var at : java.util.List.of(site, pos, table.getBlockPos())) {
+            golem.mobInteract(owner, InteractionHand.MAIN_HAND);
+            shiftUse(owner, at);
+        }
+        h.assertTrue(golem.links().size() == 3 && !kit.gardening && !golem.compressing(),
+                "could not link all three sites without ambient work");
+        pot.inventory().setStackInSlot(GardenPotEntity.OUT, new ItemStack(Items.WHEAT, 5));
+        golem.tickCount++;
+        golem.workStep(level, owner);
+        h.assertTrue(!pot.hasOutputs() && count(golem, Items.WHEAT) == 5, "ready pot did not take priority");
+        cut(h, golem, owner, forge, 1);
+        h.assertTrue(count(golem, Items.COBBLESTONE) == 1, "the golem did not mine between harvests");
+        for (int i = 0; i < kit.cargoSlots(); i++)
+            if (kit.cargo.getStackInSlot(i).isEmpty()) kit.cargo.setStackInSlot(i, new ItemStack(Items.DIRT, 64));
+        int dirt = count(golem, Items.DIRT);
+        pot.inventory().setStackInSlot(GardenPotEntity.OUT, new ItemStack(Items.CARROT, 4));
+        for (int tick = 0; tick < 1000 && pot.hasOutputs(); tick++) {
+            golem.tickCount++;
+            golem.workStep(level, owner);
+        }
+        h.assertTrue(!pot.hasOutputs() && count(golem, Items.CARROT) == 4
+                && table.availableSupply(new ItemStack(Items.WHEAT)) == 5
+                && table.availableSupply(new ItemStack(Items.DIRT)) == dirt
+                && table.availableSupply(new ItemStack(Items.COBBLESTONE)) == forge.xp(FORGING),
+                "unloading and resuming lost, duplicated or stranded supplies");
+        level.setBlockAndUpdate(site, Blocks.AIR.defaultBlockState());
+        cut(h, golem, owner, forge, 1);
+        h.assertTrue(golem.links().size() == 2 && golem.work().site == CompanionWork.COBBLEFORGE,
+                "a missing pot dropped the rest of the round");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void fullCompanionCanCompressInPlaceAndKeepMining(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = forge(h);
+        var forge = (CobbleforgeEntity) level.getBlockEntity(pos);
+        var owner = owner(h, pos);
+        var golem = companion(h, owner, pos.east(), true, false);
+        assign(h, golem, pos);
+        var kit = golem.workshop();
+        for (int i = 0; i < kit.cargoSlots(); i++) kit.cargo.setStackInSlot(i, new ItemStack(Items.DIRT, 64));
+        noPocket(golem);
+        golem.toggleCompression();
+        cut(h, golem, owner, forge, 1);
+        var packed = ResourceCompression.compress(new ItemStack(Items.DIRT));
+        h.assertTrue(count(golem, packed.getItem()) == 64 && count(golem, Items.DIRT) == 0
+                && count(golem, Items.COBBLESTONE) == 1, "compression failed to free room for the unpaid stroke");
+        var deployed = CompanionContent.TYPE.get().create(level);
+        deployed.deploy(owner, golem.packedSnapshot());
+        h.assertTrue(deployed.compressing() && deployed.links().isEmpty() && count(deployed, packed.getItem()) == 64,
+                "packing lost compression settings, packed cargo, or retained location bindings");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void legacyJobSurvivesMigrationAndHeldPocketSurvivesDelivery(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = forge(h);
+        var forge = (CobbleforgeEntity) level.getBlockEntity(pos);
+        var owner = owner(h, pos);
+        var golem = companion(h, owner, pos.east(), true, false);
+        var saved = new CompoundTag();
+        golem.saveWithoutId(saved);
+        var legacy = new CompoundTag();
+        legacy.putString("Site", "cobbleforge");
+        legacy.putString("Dimension", level.dimension().location().toString());
+        legacy.putLong("Pos", pos.asLong());
+        saved.put("CompanionWork", legacy);
+        golem.load(saved);
+        h.assertTrue(golem.links().size() == 1 && golem.work().pos.equals(pos), "old single-site job did not migrate");
+        for (int i = 0; i < golem.workshop().cargoSlots(); i++)
+            golem.workshop().cargo.setStackInSlot(i, new ItemStack(Items.STONE, 64));
+        golem.work().pocket = new MiningSkill.GolemPocket(new ItemStack(Items.DIAMOND, 2), new GolemSkills.Ledger(true, 0));
+        for (int tick = 0; tick < 200; tick++) {
+            golem.tickCount++;
+            golem.workStep(level, owner);
+        }
+        h.assertTrue(golem.work().status == CompanionWork.Status.CARGO_FULL && forge.xp(FORGING) == 0,
+                "failed to hold the full cut for storage");
+        var table = WorkshopPlanningGameTests.table(h, new BlockPos(5, 2, 3));
+        golem.assign(new CompanionWork(CompanionWork.TABLE, level.dimension(), table.getBlockPos()));
+        var next = new CompoundTag();
+        golem.saveWithoutId(next);
+        var copy = CompanionContent.TYPE.get().create(level);
+        copy.load(next);
+        h.assertTrue(copy.links().size() == 2 && copy.work().pocket != null && copy.work().pocket.gift().getCount() == 2,
+                "reload rerolled or forgot the held stroke");
+        cut(h, copy, owner, forge, 1);
+        h.assertTrue(table.availableSupply(new ItemStack(Items.STONE)) == 576 && count(copy, Items.DIAMOND) == 2
+                && count(copy, Items.COBBLESTONE) == 1 && copy.work().pocket == null, "failed to resume exactly once");
         h.succeed();
     }
 }
