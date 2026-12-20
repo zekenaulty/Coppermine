@@ -1,0 +1,93 @@
+"""Exercise the actual station plates and synthetic HUD states without a Minecraft client."""
+from collections import Counter
+from io import BytesIO
+from pathlib import Path
+import unittest
+
+try:
+    import numpy as np
+    from PIL import Image
+except ModuleNotFoundError:
+    raise unittest.SkipTest("The optional texture tools require Pillow and NumPy") from None
+
+from art import station_surfaces as surfaces
+from art.texture_sheets import digest, png
+
+ROOT = Path(__file__).resolve().parents[1] / "demo/src/main/resources/assets/mycraft/textures"
+SWATCHES = [Image.new("RGB", (16, 16), "gray")] * 9
+
+
+def draw(name, data, meta=None, **changes):
+    with Image.open(BytesIO(data)) as source:
+        row = {"Texture": name, "Namespace": "mycraft" if name.startswith("gui/station/") else "minecraft",
+               "Category": "gui", "Animated": "False", "Width": str(source.width), "Height": str(source.height),
+               "SHA-256": digest(data)}
+    return surfaces.render({**row, **changes}, data, meta, SWATCHES)
+
+
+class SurfaceTests(unittest.TestCase):
+    def test_native_station_portraits_and_reviewed_crop_rows(self):
+        methods = Counter()
+        for namespace, name in sorted(surfaces.SUPPORTED):
+            if namespace != "mycraft":
+                continue
+            data = (ROOT / (name + ".png")).read_bytes()
+            outputs, method = draw(name, data)
+            methods[method] += 1
+            self.assertEqual({16, 32, 64}, set(outputs))
+            self.assertEqual(1, len(set(outputs.values())))
+            plate = name.split("/")[-1]
+            if plate not in surfaces.REPAIRS:
+                self.assertEqual(data, outputs[64], name)
+                continue
+            y = surfaces.REPAIRS[plate][0]
+            old = Image.open(BytesIO(data)).convert("RGBA")
+            new = Image.open(BytesIO(outputs[64])).convert("RGBA")
+            self.assertEqual(old.size, new.size)
+            self.assertEqual(old.getchannel("A").tobytes(), new.getchannel("A").tobytes())
+            self.assertEqual(old.crop((0, 0, 192, y)).tobytes(), new.crop((0, 0, 192, y)).tobytes())
+            self.assertNotEqual(old.tobytes(), new.tobytes())
+        self.assertEqual({"native station painting": 20, "native station repair": 4}, methods)
+
+    def test_selection_cutout_translucent_wells_and_indicator_masks(self):
+        for sprite in ("hud/hotbar", "hud/hotbar_selection", "hud/heart/frozen_half", "boss_bar/red_progress"):
+            name = "gui/sprites/" + sprite
+            size = surfaces.SIZES["minecraft", name]
+            source = Image.new("RGBA", size, (190, 52, 31, 255))
+            source.paste((0, 0, 0, 0), (4, 1, size[0]-1, size[1]-1))
+            source.putpixel((3, 2), (34, 38, 4, 186))
+            outputs, method = draw(name, png(source))
+            self.assertEqual("workshop-widget", method)
+            for tier, data in outputs.items():
+                actual = Image.open(BytesIO(data))
+                dims = tuple(n*tier//16 for n in size)
+                expected = source.resize(dims, Image.Resampling.NEAREST)
+                self.assertEqual(dims, actual.size)
+                self.assertEqual(expected.getchannel("A").tobytes(), actual.getchannel("A").tobytes())
+                self.assertNotEqual(expected.tobytes(), actual.tobytes())
+
+    def test_keep_warning_red_and_status_colors_distinct(self):
+        error = Image.new("RGB", (28, 21), "#c6c6c6")
+        error.putpixel((5, 3), (186, 55, 15))
+        outputs, _ = draw("gui/sprites/container/anvil/error", png(error))
+        for tier, data in outputs.items():
+            image = Image.open(BytesIO(data))
+            self.assertEqual((186, 55, 15, 255), image.getpixel((5*(tier//16), 3*(tier//16))))
+        for state, color, dominant in (("full", "#ff1313", 0), ("frozen_full", "#4cbad8", 2)):
+            outputs, _ = draw("gui/sprites/hud/heart/" + state, png(Image.new("RGB", (9, 9), color)))
+            self.assertEqual(dominant, np.asarray(Image.open(BytesIO(outputs[64])))[:, :, :3].mean((0, 1)).argmax())
+
+    def test_never_guess_changed_crops_masks_or_state_layouts(self):
+        self.assertIsNone(draw("gui/station/navigation", png(Image.new("RGB", (192, 192))))[0])
+        self.assertIsNone(draw("gui/station/artisan", png(Image.new("RGBA", (192, 192))))[0])
+        name, data = "gui/sprites/hud/armor_full", png(Image.new("RGB", (9, 9), "gray"))
+        for changes in ({"Animated": "True"}, {"Width": "8"}, {"Category": "item"},
+                        {"SHA-256": "0"*64}, {"Namespace": "create"}):
+            self.assertIsNone(draw(name, data, **changes)[0])
+        self.assertIsNone(draw(name, data, b"{}")[0])
+        for sprite in ("hud/crosshair", "boss_bar/notched_6_progress", "widget/button", "container/loom/error"):
+            self.assertNotIn(("minecraft", "gui/sprites/" + sprite), surfaces.SUPPORTED)
+
+
+if __name__ == "__main__":
+    unittest.main()
