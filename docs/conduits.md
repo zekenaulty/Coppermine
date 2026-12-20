@@ -265,3 +265,9 @@ The **Cover Tool** hides a conduit inside an ordinary full block. Craft it from 
 Routes stay inside loaded chunks and never load them. A search visits at most 256 segments for items and fluids, and 1,024 for redstone. Rotation is not carried yet.
 
 See also [precision extraction](precision-extraction.md) for ordered batches and [FE power](fe-power.md) for generators and batteries.
+
+### Client captures
+
+A disposable NeoForge 1.21.1 world ran the new renderer with Create motors. The [angled copper run](evidence/shafts/angled-copper.png), [junctions](evidence/shafts/junctions.png) and [covered section](evidence/shafts/covered.png) show the same fitting in different configurations. The [rotation clip](evidence/shafts/rotation.gif) and [cargo clip](evidence/shafts/in-transit.gif) use frames from the game client.
+
+This fixture paired the initial shaft implementation from 489c823 with the artwork from 2db3c31 and glass supports from e50c91b. The two lines ran at +32 and −64 RPM and reversed to −32 and +64. Each straight line stayed in phase. Removing the drives stopped the rotation, with no change in the sampled shaft crop over 26 ticks. The capture harness and the temporary world are excluded from the mod.
