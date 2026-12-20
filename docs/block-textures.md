@@ -196,6 +196,18 @@ Fixed layouts are counted separately as `native`. This includes existing station
 
 Pass an individual tier ZIP to `texture_progress.py` to check that archive, its effective tiers and metadata. The CSV groups remaining work into review batches of at most six. It distinguishes paintings, variants, registered treatments and inherited paths. A changed hash proves a byte change only. The shulker block sprite, for example, supplies particles while the placed box uses an entity skin. Run the Chromium gallery regression with `CHROME_BIN` set to a local Chromium executable.
 
+### Fit daylight, lunar phases and navigation
+
+For the optional sky pair add `--sky "$out/sky"`. Put the retained opaque atlas in `sheet.png`. Its UTF-8 `selection.json` records the original `prompt`, lowercase `sha256` and a `boxes` object with `sun` and `moon_phases`. Measure two separate square cuts of at least 256 pixels each. The coordinates are left, top, right and bottom with exclusive right and bottom edges.
+
+Inspect the pair in clear conditions at solar noon and at eight successive midnights. The outer light is additive on black. A phase occupies one cell of a 4 × 2 atlas. Only the central 8 × 8 region of each 32 × 32 cell receives new surface art. The original dark rim, earthshine and halo remain. The bright areas occupy 64, 42, 32, 14, 0, 14, 32 and 42 source texels. Use the same crater coordinates across all phases.
+
+Check the normal and firing ghast faces side by side. Compare a warm and a cold strider, the saddle overlay, piglin gear, exposed bone and the blaze’s rotating rods. Keep the FTB player pointer’s unfiltered texture metadata. Inspect the compass against light and dark terrain. Jade cuts the progress arrow from the left, and the two tip masks differ by one pixel.
+
+The optional drafting layer also sets only `tasks_text_color` in FTB Quests’ stacked resource theme, to keep the blue heading readable on dark paper. No quest definitions or player preferences change. This text file does not count as a PNG.
+
+With the locked client and demo JARs, run `python -m unittest sky_materials_test navigation_materials_test nether_materials_test drafting_test` with `PYTHONPATH` set to `scripts`.
+
 ### Fit field maps, inventory guides and raiders
 
 The exporter routes an exact namespace and texture pair to a single registered renderer before the general GUI and material passes. Duplicate claims fail the build. Apply the optional `--charts "$out/charts"` argument with an opaque square `sheet.png` at least 512 pixels wide. Its UTF-8 `selection.json` holds the retained `prompt` and the master’s lowercase `sha256`. Both map states come from this one master. Omit the option to inherit the pair.

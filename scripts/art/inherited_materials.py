@@ -56,6 +56,13 @@ def inherited_step(namespace, name, reason):
     if namespace in {"create", "minecraft"} and name.startswith("map/"):
         return "Review map scale and orientation"
     if namespace == "ftbquests":
+        if name in {"gui/pin", "gui/hidden", "gui/link", "gui/emergency_items", "gui/guide",
+                    "gui/shop", "gui/collect_rewards"}:
+            return "Keep quest theme tint masks"
+        if name == "gui/dependency":
+            return "Keep quest dependency line"
+        if name in {"gui/burger", "gui/chest", "gui/jei/quest", "gui/search"}:
+            return "Confirm active model or icon consumer"
         if name.startswith("shapes/"):
             return "Keep quest shape masks"
         if name in {"block/barrier_open", "block/barrier_open_ctm"}:
@@ -63,10 +70,16 @@ def inherited_step(namespace, name, reason):
     if namespace == "ftbchunks":
         if name.endswith(("_palette", "_mask", "_border")) or name in {"waypoint_beam", "checkered", "force_loaded"}:
             return "Keep map renderer inputs"
+        if name in {"waypoint_default", "waypoint_default_outside", "waypoint_death"}:
+            return "Keep waypoint tint masks"
+        if name in {"waypoint_death_old", "waypoint_home", "waypoint_spawn", "waystone"}:
+            return "Confirm active model or icon consumer"
         return "Check minimap tint and visibility"
     if namespace == "ftblibrary" and name in {"icons/color_blank", "gui/rgbcolorwheel"}:
         return "Keep color picker inputs"
-    if namespace == "curios" or namespace == "ftbteams":
+    if namespace == "ftblibrary" and name in {"gui/background", "gui/missing_image"}:
+        return "Keep sliced background or fallback"
+    if namespace in {"curios", "ftbteams"} or (namespace, name) == ("ftblibrary", "gui/entity"):
         return "Confirm active model or icon consumer"
     if namespace == "lootr" and name == "logo":
         return "Keep branding and panorama"

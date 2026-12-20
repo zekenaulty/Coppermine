@@ -55,7 +55,10 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual("Review inherited resource", action("example", "entity/banner/flower", "entity"))
         self.assertEqual("Review map scale and orientation", action("create", "map/decorations/station", "map"))
         self.assertEqual("Keep map renderer inputs", action("ftbchunks", "circle_mask", "mask"))
-        self.assertEqual("Check minimap tint and visibility", action("ftbchunks", "waypoint_home", "icon"))
+        self.assertEqual("Confirm active model or icon consumer", action("ftbchunks", "waypoint_home", "icon"))
+        self.assertEqual("Keep waypoint tint masks", action("ftbchunks", "waypoint_default", "icon"))
+        self.assertEqual("Keep quest theme tint masks", action("ftbquests", "gui/pin", "icon"))
+        self.assertEqual("Check UI state, tint and visibility", action("other", "gui/pin", "icon"))
 
     def test_paths_identity_and_shared_pngs(self):
         keys = ["minecraft:block/dirt", "mycraft:block/dirt", "mycraft:entity/bench_golem"]
