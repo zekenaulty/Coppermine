@@ -29,6 +29,37 @@ public final class ConduitShaftGameTests {
     }
 
     @GameTest(template = "test_room", timeoutTicks = 120)
+    public static void placedConduitsInheritOneShaftAndKeepManualOff(GameTestHelper h) {
+        var level = h.getLevel();
+        var start = h.absolutePos(new BlockPos(3, 3, 3));
+        var a = segment(level, start);
+        var b = segment(level, start.east());
+        var c = segment(level, start.east(2));
+        var ambiguous = segment(level, start.south(3));
+        var shaft = AllBlocks.SHAFT.getDefaultState();
+        for (var segment : java.util.List.of(a, b, c, ambiguous)) segment.awaitShaft();
+        level.setBlockAndUpdate(start.south(3).west(), shaft.setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+        level.setBlockAndUpdate(start.south(4), shaft.setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
+        h.startSequence().thenIdle(5).thenExecute(() -> {
+            h.assertTrue(a.shaftAxis() == null && b.shaftAxis() == null, "idle run selected an axis");
+            h.assertTrue(ambiguous.shaftAxis() == null, "crossing silently selected a drive");
+            level.setBlockAndUpdate(start.west(), shaft.setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+            RollCrusherGameTests.motor(level, start.west(2), Direction.EAST, 64);
+        }).thenWaitUntil(() -> {
+            h.assertTrue(c.getSpeed() == 64 && c.shaftOpen(Direction.EAST), "drive did not propagate");
+        }).thenExecute(() -> {
+            h.assertTrue(b.toggleShaft(Direction.EAST, true), "could not disengage");
+            level.scheduleTick(b.getBlockPos(), b.getBlockState().getBlock(), 1);
+        }).thenIdle(8).thenExecute(() -> {
+            h.assertTrue(b.shaftAxis() == null && c.getSpeed() == 0 && a.getSpeed() == 64,
+                    "explicit off was overwritten");
+            var copy = new CopperlineConduitEntity(b.getBlockPos(), b.getBlockState());
+            copy.loadWithComponents(b.saveWithoutMetadata(level.registryAccess()), level.registryAccess());
+            h.assertTrue(!copy.awaitingShaft() && copy.shaftAxis() == null, "manual off lost after reload");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 120)
     public static void coupledConduitIsolatesTheOtherArmsAndSurvivesCoverChanges(GameTestHelper h) {
         var level = h.getLevel();
         var pos = h.absolutePos(new BlockPos(3, 3, 3));

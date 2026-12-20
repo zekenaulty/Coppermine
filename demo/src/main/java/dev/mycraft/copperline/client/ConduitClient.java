@@ -16,7 +16,6 @@ public final class ConduitClient {
 
     @SubscribeEvent
     public static void models(ModelEvent.RegisterAdditional event) {
-        event.register(ConduitCogRenderer.MODEL);
         event.register(ConduitCogRenderer.AXLE_PLATE);
     }
 

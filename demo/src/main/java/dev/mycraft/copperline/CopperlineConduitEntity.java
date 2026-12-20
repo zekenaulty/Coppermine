@@ -1,6 +1,7 @@
 package dev.mycraft.copperline;
 
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
+import com.simibubi.create.content.kinetics.base.IRotate;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -67,7 +68,8 @@ public final class CopperlineConduitEntity extends KineticBlockEntity implements
             ConduitDomain.FLUID, ConduitDomain.REDSTONE);
     private final EnumMap<ConduitDomain, List<List<ConduitPort>>> ports = new EnumMap<>(ConduitDomain.class);
     private int closedMask;
-    // An opt-in, single physical shaft per segment. No routing channels, bends or remote kinetic hops.
+    // New player placements may inherit one axis. Old saves and explicit choices stay manual.
+    private boolean awaitingShaft;
     private int shaftMask;
 
     private static int axisBits(Direction dir) {
@@ -82,6 +84,42 @@ public final class CopperlineConduitEntity extends KineticBlockEntity implements
         return (shaftMask & (1 << dir.ordinal())) != 0 && !isSideClosed(dir);
     }
 
+    void awaitShaft() {
+        if (shaftMask == 0 && level instanceof ServerLevel sl) {
+            awaitingShaft = true;
+            setChanged();
+            sl.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
+        }
+    }
+
+    boolean awaitingShaft() { return awaitingShaft; }
+
+    /** Advance by one loaded block per tick. Never make an axis choice at a crossing. */
+    void fitAdjacentShaft(ServerLevel sl) {
+        if (!awaitingShaft || shaftMask != 0) return;
+        Direction candidate = null;
+        for (var side : Direction.values()) {
+            var pos = worldPosition.relative(side);
+            if (isSideClosed(side) || !sl.hasChunkAt(pos)) continue;
+            var neighbor = sl.getBlockState(pos);
+            if (!(neighbor.getBlock() instanceof IRotate drive)
+                    || !drive.hasShaftTowards(sl, pos, neighbor, side.getOpposite())) continue;
+            if (candidate != null && candidate.getAxis() != side.getAxis()) return;
+            candidate = side;
+        }
+        if (candidate != null) toggleShaft(candidate, true);
+    }
+
+    private void notifyShaftNeighbors(ServerLevel sl, Direction.Axis axis) {
+        for (var side : Direction.values()) {
+            if (side.getAxis() != axis) continue;
+            var next = worldPosition.relative(side);
+            if (sl.hasChunkAt(next) && sl.getBlockEntity(next) instanceof CopperlineConduitEntity conduit
+                    && conduit.awaitingShaft)
+                sl.scheduleTick(next, conduit.getBlockState().getBlock(), 1);
+        }
+    }
+
     /** A whole-arm closure masks the fitting temporarily. Turning off both ends frees the axis. */
     boolean toggleShaft(Direction dir, boolean pair) {
         if (!(level instanceof ServerLevel sl) || isRemoved() || isSideClosed(dir)
@@ -89,10 +127,12 @@ public final class CopperlineConduitEntity extends KineticBlockEntity implements
         int bits = pair ? axisBits(dir) : 1 << dir.ordinal();
         int next = (shaftMask & bits) == bits ? shaftMask & ~bits : shaftMask | bits;
         disconnectShaft();
+        awaitingShaft = false;
         shaftMask = next;
         setChanged();
         sl.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
         reconnectShaft();
+        notifyShaftNeighbors(sl, dir.getAxis());
         return true;
     }
 
@@ -454,6 +494,8 @@ public final class CopperlineConduitEntity extends KineticBlockEntity implements
                 FeNetwork.invalidate(sl);
                 ConduitRedstone.invalidate(sl);
                 if (closed) { setEmit(side, 0, false); signals.prune(sl, this); }
+                if (awaitingShaft) sl.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
+                if (!closed && mechanical) notifyShaftNeighbors(sl, side.getAxis());
                 ConduitVisualization.changed(sl, worldPosition);
             }
         }
@@ -585,6 +627,7 @@ public final class CopperlineConduitEntity extends KineticBlockEntity implements
     @Override
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean packet) {
         super.write(tag, registries, packet);
+        if (awaitingShaft) tag.putBoolean("AwaitingShaft", true);
         if (shaftMask != 0) tag.putInt("ShaftEnds", shaftMask);
         if (packet) {
             tag.putInt("Lights", heatLight | energyLight << 4 | fluidLight << 8 | signalLight << 12 | currentArms << 16);
@@ -635,6 +678,7 @@ public final class CopperlineConduitEntity extends KineticBlockEntity implements
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean packet) {
         int previousMask = shaftMask;
         shaftMask = tag.getInt("ShaftEnds") & 63;
+        awaitingShaft = shaftMask == 0 && tag.getBoolean("AwaitingShaft");
         if (shaftMask != 0 && (shaftMask & ~axisBits(Direction.values()[Integer.numberOfTrailingZeros(shaftMask)])) != 0)
             shaftMask = 0;
         super.read(tag, registries, packet);
