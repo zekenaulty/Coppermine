@@ -194,6 +194,12 @@ class ProgressTests(unittest.TestCase):
         rows, _ = progress.checklist(self.csv, archive)
         scene = next(r for r in rows if r["Texture"] == "painting/sea")
         self.assertEqual((64, "Review in-world painting"), (scene["EffectiveTier"], scene["NextStep"]))
+        for malformed in ([0, 0, 32000, 320], [0, 0, 640.0, 320], [True, 0, 641, 320], [0, 0, 640]):
+            record["box"] = malformed
+            manifest.write_text(json.dumps(receipt))
+            with self.subTest(box=malformed), self.assertRaises(ValueError):
+                progress.checklist(self.csv, archive)
+        record["box"] = [0, 0, 640, 320]
         record["pixels"] = 640
         manifest.write_text(json.dumps(receipt))
         with self.assertRaisesRegex(ValueError, "gallery receipt"):

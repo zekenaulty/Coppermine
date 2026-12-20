@@ -76,7 +76,8 @@ class CreateSurfaceTests(unittest.TestCase):
         for tier, data in outputs.items():
             k = tier // 16
             rgb = np.asarray(Image.open(BytesIO(data)))[:, :, :3]
-            text = luminance([60, 59, 71])
+            # Create requests #3d3c48. The client capture rounds it down to #3c3b47.
+            text = luminance([61, 60, 72])
             field = luminance(rgb[2*k:13*k, 12*k:207*k])
             self.assertGreaterEqual((field.min()+.05)/(text+.05), 4.5)
             self.assertLess(rgb[23*k, 100*k, 1], 150)

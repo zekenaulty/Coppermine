@@ -11,6 +11,7 @@ from zipfile import BadZipFile, ZipFile
 from PIL import Image
 
 from art.mod_sources import resource
+from art import wall_art
 from art.texture_sheets import digest
 from art.workshop_paintings import paintings
 from texture_inventory import HEADER
@@ -193,11 +194,11 @@ def layers(source, pack, targets, actual):
         if method == "original wall art":
             w, h = (int(targets[key][k]) for k in ("Width", "Height"))
             cols, rows = w // 16, h // 16
-            l, t, r, b = record["box"]
+            l, t, r, b = wall_art.measured_box(record["box"])
             if (not name.startswith("assets/minecraft/textures/painting/") or metadata is not None
                     or w not in (16, 32, 48, 64) or h not in (16, 32, 48, 64)
-                    or record["blocks"] != [cols, rows] or min(l, t) < 0
-                    or record["pixels"] != min((r-l)//cols, (b-t)//rows) or record["pixels"] < 64
+                    or record["blocks"] != [cols, rows]
+                    or record["pixels"] != wall_art.detail_limit(r-l, b-t, cols, rows)
                     or not all(re.fullmatch("[0-9a-f]{64}", record[k]) for k in ("sheet", "selection"))):
                 raise ValueError(f"Invalid gallery receipt: {name}")
             effective = size if record["pixels"] >= size else 64
