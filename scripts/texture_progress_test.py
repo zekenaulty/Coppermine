@@ -50,6 +50,8 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual("Keep transparent placeholder", action("mycraft", "item/omni/saw_metal", "invisible placeholder"))
         self.assertEqual("Keep shipped 64x artwork", action("mycraft", "block/conduit_shaft", "native 64x mechanism"))
         self.assertEqual("Review inherited resource", action("mycraft", "block/conduit_shaft", "new mask"))
+        for wind in ("entity/conduit/wind", "entity/conduit/wind_vertical"):
+            self.assertEqual("Keep fixed-height wind masks", action("minecraft", wind, "entity"))
         self.assertEqual("Keep dye masks", action("minecraft", "entity/banner/flower", "entity"))
         self.assertEqual("Trace model or effect layers", action("minecraft", "entity/banner_base", "entity"))
         self.assertEqual("Review inherited resource", action("example", "entity/banner/flower", "entity"))

@@ -196,11 +196,21 @@ Fixed layouts are counted separately as `native`. This includes existing station
 
 Pass an individual tier ZIP to `texture_progress.py` to check that archive, its effective tiers and metadata. The CSV groups remaining work into review batches of at most six. It distinguishes paintings, variants, registered treatments and inherited paths. A changed hash proves a byte change only. The shulker block sprite, for example, supplies particles while the placed box uses an entity skin. Run the Chromium gallery regression with `CHROME_BIN` set to a local Chromium executable.
 
+### Fit the nautilus and wildlife
+
+Use `--tidal "$out/tidal"` with the optional sky, charts, drafting and liquid sheets. This adds the underwater **Minecraft** conduit. Copperline transport conduits are separate. Supply an opaque static `sheet.png` and UTF-8 `selection.json` with `prompt`, lowercase `sha256` for the original PNG and four measured `boxes` named `base`, `cage`, `closed_eye` and `open_eye`. As for the sky, each cut is a non-overlapping square of at least 256 pixels. Omit the option to inherit these five layers.
+
+The idle model uses six 6 × 6 faces. Four of those same faces fill the particle sheet. The powered shell uses six 8 × 8 faces cut through by the cage mask. Both eyes use only the top left 8 × 8 on the same 52-texel silhouette. Keep both wind strips and their fixed 32-pixel frame height together. Each strip has 22 frames at three ticks per frame. Check inactive, powered and hunting states underwater using 0, 16 and 42 correctly placed frame blocks.
+
+The 19 wildlife body sheets reuse the Workshop finishes and model-specific islands. Compare sleeping and open armadillo plates, both spider faces under their eye pass, the bat’s folded wings and a snow golem with and without the pumpkin. Underwater, check the moving guardian pupil, turtle shell and egg belly, squid mouth and glow markings. The beam and animated render passes stay independent.
+
+With the locked client available, run `python -m unittest tidal_materials_test overland_materials_test coast_materials_test sky_materials_test` with `PYTHONPATH` set to `scripts`.
+
 ### Fit daylight, lunar phases and navigation
 
 For the optional sky pair add `--sky "$out/sky"`. Put the retained opaque atlas in `sheet.png`. Its UTF-8 `selection.json` records the original `prompt`, lowercase `sha256` and a `boxes` object with `sun` and `moon_phases`. Measure two separate square cuts of at least 256 pixels each. The coordinates are left, top, right and bottom with exclusive right and bottom edges.
 
-Inspect the pair in clear conditions at solar noon and at eight successive midnights. The outer light is additive on black. A phase occupies one cell of a 4 × 2 atlas. Only the central 8 × 8 region of each 32 × 32 cell receives new surface art. The original dark rim, earthshine and halo remain. The bright areas occupy 64, 42, 32, 14, 0, 14, 32 and 42 source texels. Use the same crater coordinates across all phases.
+Inspect the pair in clear conditions at solar noon and at eight successive midnights. The outer light is additive on black. Check the solar teeth against the rendered noon sky. Summing the uncorrected artwork and the sky clips the entire face to white. Register the gold-to-ivory relief as emitted light and preserve the original halo. A phase occupies one cell of a 4 × 2 atlas. Only the central 8 × 8 region of each 32 × 32 cell receives new surface art. The original dark rim, earthshine and halo remain. The bright areas occupy 64, 42, 32, 14, 0, 14, 32 and 42 source texels. Use the same crater coordinates across all phases.
 
 Check the normal and firing ghast faces side by side. Compare a warm and a cold strider, the saddle overlay, piglin gear, exposed bone and the blaze’s rotating rods. Keep the FTB player pointer’s unfiltered texture metadata. Inspect the compass against light and dark terrain. Jade cuts the progress arrow from the left, and the two tip masks differ by one pixel.
 

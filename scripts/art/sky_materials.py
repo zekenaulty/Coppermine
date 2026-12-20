@@ -1,12 +1,10 @@
 """Register a paired solar and lunar painting inside the vanilla additive halo."""
 from io import BytesIO
-import json
-import re
 
 from PIL import Image, ImageChops
 
 from .texture_sheets import digest, png
-from .wall_art import measured_box
+from . import square_sheets
 
 PREFIX = "assets/minecraft/textures/environment/"
 SUN, MOON = PREFIX + "sun.png", PREFIX + "moon_phases.png"
@@ -15,43 +13,15 @@ SOURCES = {
     MOON: ((128, 64), "8e9f0b66bc475f54c37e06f9a13215975263f35d0f030928fe552434211197ef"),
 }
 METHOD = "fitted sky"
-
-
-def _unique(pairs):
-    if len(dict(pairs)) != len(pairs):
-        raise ValueError("Repeated sky field")
-    return dict(pairs)
-
-
-def _boxes(boxes, dims):
-    if not isinstance(boxes, dict) or boxes.keys() != {"sun", "moon_phases"}:
-        raise ValueError("Supply one sun and one moon")
-    bounds = []
-    for name in ("sun", "moon_phases"):
-        l, t, r, b = measured_box(boxes[name])
-        if (r > dims[0] or b > dims[1] or r-l != b-t or r-l < 256
-                or any(l < x2 and r > x1 and t < y2 and b > y1 for x1, y1, x2, y2 in bounds)):
-            raise ValueError("Invalid or overlapping sky selections")
-        bounds.append((l, t, r, b))
-    return bounds
+NAMES = {SUN: "sun", MOON: "moon_phases"}
 
 
 def load(folder):
-    if folder is None:
-        return {}
-    raw = (folder / "sheet.png").read_bytes()
-    selection = (folder / "selection.json").read_bytes()
-    recipe = json.loads(selection, object_pairs_hook=_unique)
-    if (not isinstance(recipe, dict) or recipe.get("sha256") != digest(raw)
-            or not isinstance(recipe.get("prompt"), str) or not recipe["prompt"].strip()):
-        raise ValueError("Changed or undocumented sky sheet")
-    with Image.open(BytesIO(raw), formats=["PNG"]) as im:
-        if im.is_animated or im.convert("RGBA").getchannel("A").getextrema() != (255, 255):
-            raise ValueError("Sky master must be opaque and static")
-        boxes = _boxes(recipe["boxes"], im.size)
-        info = dict(sheet=digest(raw), selection=digest(selection), dimensions=list(im.size))
-        return {key: (im.crop(box).convert("RGB"), dict(info, box=list(box)))
-                for key, box in zip((SUN, MOON), boxes, strict=True)}
+    return square_sheets.load(folder, NAMES)
+
+
+def verify(entries):
+    square_sheets.verify(entries, METHOD, SOURCES, NAMES)
 
 
 def _solar_light(face):
@@ -100,19 +70,3 @@ def render(work, key, row, data, meta):
     with Image.open(BytesIO(data), formats=["PNG"]) as im:
         source = im.convert("RGB")
     return {n: png(_register(master, source, key == MOON, n)) for n in (16, 32, 64)}, info
-
-
-def verify(entries):
-    sky = {k: rec for k, rec in entries.items() if rec["method"] == METHOD}
-    if not sky:
-        return
-    if (sky.keys() != SOURCES.keys() or sky[SUN]["dimensions"] != sky[MOON]["dimensions"]
-            or len({(p["sheet"], p["selection"]) for p in sky.values()}) != 1
-            or any(rec["source"] != SOURCES[k][1] or "metadata" in rec
-                   or not all(re.fullmatch("[a-f0-9]{64}", rec[f]) for f in ("sheet", "selection"))
-                   for k, rec in sky.items())):
-        raise ValueError("Incomplete or inconsistent sky receipt")
-    dims = sky[SUN]["dimensions"]
-    if not isinstance(dims, list) or len(dims) != 2 or any(type(d) is not int for d in dims):
-        raise ValueError("Invalid sky sheet dimensions")
-    _boxes({"sun": sky[SUN]["box"], "moon_phases": sky[MOON]["box"]}, dims)
