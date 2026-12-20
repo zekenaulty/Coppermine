@@ -280,6 +280,7 @@ final class HomeRelocation {
                     nearby.complete(owner, village, false);
                 }
                 carryPlayers(level, owner, box(record.min, record.max), shift);
+                OfflineHomeRespawns.moved(level.getServer(), record, false);
             } catch (RuntimeException failure) {
                 LogUtils.getLogger().error("A home move failed part way; restoring both sites", failure);
                 restore(level, record);
@@ -313,6 +314,7 @@ final class HomeRelocation {
             var denied = claims.apply(record, true);
             if (denied.isPresent()) return denied;
             restore(level, record);
+            OfflineHomeRespawns.moved(level.getServer(), record, true);
             claims.commit();
         }
         delete(level.getServer(), owner);
