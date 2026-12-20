@@ -2,6 +2,21 @@
 
 Workstation handoff, December 7, 2026. The playable profile is **Copperline 0.25.0**. Start PowerShell in `C:\Users\Zythis\Documents\ChatGPT\MC Modpack`. The player can keep using their current session while you edit source, run the isolated server tests, or build a release. A running client picks up Java changes on its next launch.
 
+## Verify a pull request
+
+The Copperline GameTests workflow runs on pull requests, pushes to main and manual dispatch.
+Use Java 21, the pinned Gradle wrapper and Python. The demo build verifies the locked mod downloads
+and compiles quests before running the headless server. Keep the full run unfiltered.
+The pipeline checks the Gradle exit status and runs `python scripts/check_gametest_log.py gametest-ci.log`
+on the captured log. All current tests are required. Started, completed and passed counts must agree
+and meet the reviewed floor in the checker. Compare the count with the last green main run before merging.
+If tests are retired or made optional, review the count and update the checker in the same PR.
+
+Download `copperline-gametest-logs` from the run for the raw log, server logs and any crash reports.
+A green run does not verify client rendering or controls. Follow the [playtest procedure](../../.agents/skills/copperline-playtest/SKILL.md)
+for those checks. Wait for the intermittent failures in #275 to stabilize before requiring the
+`gametest` check in branch protection.
+
 ## Identify the build and the world
 
 | What | Where | Why it matters |

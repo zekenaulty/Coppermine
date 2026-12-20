@@ -23,13 +23,15 @@ jobs:
         with:
           python-version: '3.11'
       - uses: gradle/actions/setup-gradle@v4
+      - name: Check rejection of incomplete and failed GameTest logs
+        run: python -m unittest discover -s scripts -p check_gametest_log_test.py
       - name: Run required headless tests
         shell: bash
         run: |
           set -o pipefail
           chmod +x gradlew
           ./gradlew -Pdemo -PcopperTests runGameTestServer --console=plain 2>&1 | tee gametest-ci.log
-          grep -Ei 'all [0-9]+ required tests passed' gametest-ci.log
+          python scripts/check_gametest_log.py gametest-ci.log
       - name: Retain verification logs
         if: always()
         uses: actions/upload-artifact@v4
