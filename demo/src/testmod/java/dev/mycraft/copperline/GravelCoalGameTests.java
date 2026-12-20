@@ -56,7 +56,7 @@ public class GravelCoalGameTests {
         // A full grid stores all nine dust. Only the eight-cell recipe may make ordinary coal.
         var full=grid(dust,-1,-1);
         var packed=manager.getRecipesFor(RecipeType.CRAFTING,full,level);
-        h.assertTrue(packed.size()==1&&packed.getFirst().id().equals(Copperline.id("packing/compressed_coal_dust_1"))
+        h.assertTrue(packed.size()==1&&packed.getFirst().id().equals(Copperline.id("compression/pack/compressed_coal_dust_1"))
                 &&ItemStack.matches(packed.getFirst().value().assemble(full,level.registryAccess()),
                     ResourceCompression.compress(new ItemStack(dust))),"nine dust must only make a storage block");
         h.assertTrue(!new ItemStack(dust).is(ItemTags.COALS),"dust satisfies vanilla's coals tag");

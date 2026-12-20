@@ -39,10 +39,10 @@ class ResourceCompressionTest(unittest.TestCase):
                 self.assertEqual(model["textures"]["material"], source.replace(":", f":{kind}/"))
                 self.assertEqual(model["textures"]["frame"], f"mycraft:block/compression/frame_{tier}")
                 self.assertEqual(self.read(f"assets/mycraft/models/item/{name}.json")["parent"], f"mycraft:block/{name}")
-                pack = self.read(f"data/mycraft/recipe/packing/{name}.json")
+                pack = self.read(f"data/mycraft/recipe/compression/pack/{name}.json")
                 self.assertEqual(pack["key"]["#"]["items"], previous)
                 self.assertEqual(pack["result"], {"id": block})
-                unpack = self.read(f"data/mycraft/recipe/unpacking/{name}.json")
+                unpack = self.read(f"data/mycraft/recipe/compression/unpack/{name}.json")
                 self.assertEqual(unpack["result"], {"id": previous, "count": 9})
                 previous = block
         frames = (self.out / "assets/mycraft/textures").rglob("*.png")
