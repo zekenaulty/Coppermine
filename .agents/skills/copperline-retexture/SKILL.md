@@ -1,6 +1,6 @@
 ---
 name: copperline-retexture
-description: Adds or changes Copperline textures and models. Covers the painted Copperline collection behind the shipped 16× sprites, the optional 64× overlay, procedural item and part scripts, block texture builds, conduit rails, and checking the result in a real render. Use when a new item, block, machine or GUI needs art, when sprites look wrong in game, or when a change would spend money on image generation.
+description: Finds Copperline art in Google Drive or local checkouts, updates resource packs, and plans original cross-mod textures. Covers the painted Copperline collection behind the shipped 16× sprites, the optional 64× overlay, procedural item and part scripts, block texture builds, conduit rails, and checking the result in a real render. Use when a new item, block, machine or GUI needs art, when sprites look wrong in game, or when a change would spend money on image generation.
 ---
 
 # Retexture Copperline
@@ -8,6 +8,25 @@ description: Adds or changes Copperline textures and models. Covers the painted 
 ## Spending money
 
 Image requests are paid. They are `copperline_pack.py paint`, `block_textures.py build`, and any script that calls the OpenAI Images or Responses API. **Ask the owner before any paid request.** Then cap it with `--max-requests 1` and read the receipt before deciding to spend again. Keep `OPENAI_API_KEY` in the process environment only, never in a file, prompt or log. Planning, assembling, updating from saved artwork, and the procedural scripts are free and offline.
+
+## Find the right collection
+
+Search connected Google Drive for the **Copperline Assets** folder and list its children. Match the date, inspect archive contents and compare hashes before choosing a source. Keep private URLs, asset IDs and collection files out of this public repository. If Drive is unavailable, use the matching local copy or the dated [Workshop exports](../../../art-and-assets/README.md) and state which inputs are missing.
+
+| Need | Where to look | How to recognize it |
+| --- | --- | --- |
+| Continue the private 64x collection | Main development checkout under `.local/copperline-64x` | Look for `collection/manifest.json`, painted sheets and receipts in `collection/jobs`. A new Git worktree usually lacks them. A finished ZIP alone cannot resume painting. |
+| Recover a published overlay | In Drive, inspect `Copperline Local Compatibility.zip` for the root `Copperline-64x.zip` | Check the nested ZIP for `pack.mcmeta` and `assets/mycraft/`. Compare its contents with the installed copy before assuming they match. |
+| Inspect first-party Workshop art | Dated `Copperline-Assets-YYYY-MM-DD.zip` in Drive or the repository snapshot | The Workshop pack also uses the name `Copperline-64x.zip`. Its `copperline-overlay.json` lists original paintings separately from registered material finishes. Verify the dated checksums where available. |
+| Play with both art sets | Dated `Copperline-Combined-64x-YYYY-MM-DD.zip` in Drive or the Windows Copperline Assets folder | Private preview. Retain existing art, fill missing paths and refresh only the selected Workshop paintings. Never use a combined preview as the master for baking defaults. |
+| Plan a full original pack | Dated `Original-pack-inventory-YYYY-MM-DD.csv` alongside the combined ZIP | A point-in-time list of source paths, dimensions, hashes and review hints. Recount after changes to the game, mod locks or Copperline assets. |
+
+## Decide whether to generate
+
+- Run `python scripts/copperline_pack.py plan --client <client> --out <collection>` offline first. Compare the proposed sheets with the latest Workshop manifest, source hashes and model references. A missing private job can already have suitable published art. Keep fitted masks, animation timing and static multi-tile profiles intact.
+- For a full clockwork-steampunk collection, use `python scripts/block_textures.py plan --client <client> --namespace all --mode original` in a separate output tree. This inventories supported mod block models. Count vanilla 1.21.1 client assets, items, skins, GUIs and dynamic textures separately. Do not treat the sheet count as the whole pack cost.
+- Record the style brief and review one mixed scene with terrain, a workstation and moving Create parts before expanding. Check shared materials on every consumer. Report dedicated paintings, material treatments and inherited textures separately.
+- For an authorized handoff, upload a new dated file, verify the destination and file size, and preserve earlier revisions and sharing settings. Report local build, Drive upload, client installation and in-game review separately.
 
 ## Which pipeline owns the asset
 
@@ -25,7 +44,6 @@ Image requests are paid. They are `copperline_pack.py paint`, `block_textures.py
 
 - **Use the right interpreter.** On the owner's workstation, `python` has Pillow and `py -3` may not. Install NumPy too for full overlay renders.
 - **Never repaint from the 16× output.** Keep the private collection outside Git, including the client's `resourcepacks/` and the entire `.local/copperline-64x` folder with its manifest and receipts. Save approved, first-party Workshop exports in [art and assets](../../../art-and-assets/README.md) with checksums so the Windows copy tool can pick them up.
-- **Identify the original pack.** If the local collection is missing, check the owner's private **Copperline Assets** folder on Google Drive when connected. The compatibility archive contains the original `Copperline-64x.zip` at its root. The Workshop preview has the same filename and includes `copperline-overlay.json`. Keep the two copies separate and check coverage before baking newer sprites.
 - **A new item gets its own sheet.** Sheets that were already requested keep their cells. `update` renders only new sprites and keeps published ones.
 - **Painted art replaces procedural output.** Once the painted collection has replaced a procedural script's output, that script's `--check` reports the replaced files as "outdated". `flintlock.py --check` does this on main. Compare with main before calling it a regression. Don't rerun the script without `--check` over painted art.
 - **Third-party packs stay local.** PureBDcraft and the Create community patch are read on your machine for palette and layout only. Never copy their files into the repo or the shipped pack.
