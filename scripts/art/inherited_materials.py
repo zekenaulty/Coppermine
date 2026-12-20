@@ -28,6 +28,8 @@ def inherited_step(namespace, name, reason):
             return "Keep renderer masks"
         if name.startswith(("gui/sprites/realm_status/", "gui/sprites/player_list/")):
             return "Keep service indicators"
+        if name in {"map/decorations/player_off_map", "map/decorations/player_off_limits"}:
+            return "Keep map distance dots"
         if name.startswith("environment/"):
             return "Review sky and weather"
         if name.startswith("misc/"):
@@ -43,6 +45,8 @@ def inherited_step(namespace, name, reason):
             return "Keep branding and panorama"
         if name.startswith("special/"):
             return "Keep selection masks"
+        if name in {"entity/super_glue/slime", "misc/package_blur"}:
+            return "Check translucent effect in motion"
         if name.startswith("particle/"):
             return "Review particle neighbors and alpha"
         if name in {"gui/icons", "gui/trainmap_sprite_sheet"}:

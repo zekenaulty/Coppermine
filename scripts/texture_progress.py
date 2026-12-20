@@ -167,7 +167,8 @@ def layers(source, pack, targets, actual):
     if painted["sizes"].keys() != dedicated:
         raise ValueError("Painting tier and layer methods disagree")
 
-    from art import drafting
+    from art import chart_materials, drafting
+    chart_materials.verify(entries)
     drafting.verify(entries)
 
     result = {}
@@ -204,6 +205,10 @@ def layers(source, pack, targets, actual):
             result[key] = (method, size, "native", "", "")
             continue
         effective = painted["sizes"].get(name, min(size, 64))
+        if method == chart_materials.METHOD:
+            side = chart_materials.SOURCES[name][0] * effective // 16
+            if dimensions != (side, side):
+                raise ValueError(f"Changed map dimensions: {name}")
         if method == drafting.BOARD_METHOD:
             effective = size if record["pixels"] >= size else 64
             side = drafting.BOARDS[name][0] * effective // 16

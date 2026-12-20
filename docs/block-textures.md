@@ -196,6 +196,18 @@ Fixed layouts are counted separately as `native`. This includes existing station
 
 Pass an individual tier ZIP to `texture_progress.py` to check that archive, its effective tiers and metadata. The CSV groups remaining work into review batches of at most six. It distinguishes paintings, variants, registered treatments and inherited paths. A changed hash proves a byte change only. The shulker block sprite, for example, supplies particles while the placed box uses an entity skin. Run the Chromium gallery regression with `CHROME_BIN` set to a local Chromium executable.
 
+### Fit field maps, inventory guides and raiders
+
+The exporter routes an exact namespace and texture pair to a single registered renderer before the general GUI and material passes. Duplicate claims fail the build. Apply the optional `--charts "$out/charts"` argument with an opaque square `sheet.png` at least 512 pixels wide. Its UTF-8 `selection.json` holds the retained `prompt` and the master’s lowercase `sha256`. Both map states come from this one master. Omit the option to inherit the pair.
+
+- The hand renderer draws a 142-unit paper around 128 units of live map data. Check both states with the center covered. A one-texel inset on the original 64-wide paper lets the survey marks clear its irregular edge. Keep the torn alpha and the checker state’s double resolution. The inventory map and its runtime tint layer are separate.
+- Check the 16 banner colors and the directional markers at oblique headings. Inspect the center opening of Create’s station ring on a map. Keep both off-map distance dots in their original white. The empty inventory guides need to contrast with the fitted well at rest and during the smithing fade. Check enchanting runes and green costs separately on normal, highlighted and unavailable offers.
+- Compare resting and attacking mobs. Check the witch’s hat and nose, crossed arms, held items, evoker jaws and the translucent vex tail. Preserve the charging marks. The ravager fit is limited to the existing leg plates and saddle leather.
+
+Run `python -m unittest chart_materials_test map_markers_test raider_materials_test slot_materials_test station_surfaces_test texture_collection_test texture_progress_test` with `PYTHONPATH` set to `scripts`. The source checks use the local Minecraft client and locked Create JAR.
+
+For a verified layered ZIP, filter the progress CSV to `Provenance=inherited`. The `NextStep` column separates inputs to keep from art to review. A recommendation to keep a palette, transparent placeholder or shared mask still has `Status=Missing`, an empty effective tier and a batch number. These recommendations never increase coverage. A plain ZIP without the layer manifest retains the ordinary artwork planning queue.
+
 ### Fit the drafting desk and village fittings
 
 The collection fits the enchanting book, armor stand, minecart, bell, Create train and logistics hats, and minecart coupling from their locked models. Compare turning and resting pages. Check the stand from the rear, the bell in motion, and both cart ends. The hats share geometry, but the logistics visor uses a different paint mask. The coupling connector stretches a narrow piece of the atlas. Inspect the joint on rails.

@@ -37,6 +37,12 @@ class FinishTests(unittest.TestCase):
     def setUp(self):
         self.swatches = [Image.linear_gradient("L")] * 9
 
+    def test_exact_material_registrations_are_unique(self):
+        self.assertIs(collection.ROUTES[("minecraft", "entity/illager/vex")], collection.raider_materials)
+        self.assertIs(collection.ROUTES[("create", "map/decorations/station")], collection.map_markers)
+        with self.assertRaisesRegex(ValueError, "Multiple material renderers"):
+            collection.material_routes([collection.map_markers, collection.map_markers])
+
     def test_protected_layouts(self):
         for example in (sample("colormap/grass"), sample("models/armor"), sample("block/water_flow"),
                         sample("block/destroy_stage_1"), sample(color=(0, 0, 0, 0))):

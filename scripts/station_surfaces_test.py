@@ -77,6 +77,46 @@ class SurfaceTests(unittest.TestCase):
             outputs, _ = draw("gui/sprites/hud/heart/" + state, png(Image.new("RGB", (9, 9), color)))
             self.assertEqual(dominant, np.asarray(Image.open(BytesIO(outputs[64])))[:, :, :3].mean((0, 1)).argmax())
 
+    def test_enchantment_runes_and_costs_on_all_three_rows(self):
+        # EnchantmentScreen.renderBg uses these fixed foreground colors.
+        # The disabled sprite is also drawn empty when an offer has cost 0.
+        def luminance(rgb):
+            c = np.asarray(rgb, dtype=float)/255
+            linear = np.where(c <= .04045, c/12.92, ((c+.055)/1.055)**2.4)
+            return linear @ np.array([.2126, .7152, .0722])
+
+        def contrast(background, text):
+            a, b = luminance(background), luminance(text)
+            return ((np.maximum(a, b)+.05)/(np.minimum(a, b)+.05)).min()
+
+        for suffix, fill, runes, price in (
+            ("", "#a09172", (104, 94, 74), (128, 255, 32)),
+            ("_highlighted", "#b688ae", (255, 255, 128), (128, 255, 32)),
+            ("_disabled", "#51493a", (52, 47, 37), (64, 127, 16)),
+        ):
+            name = "gui/sprites/container/enchanting_table/enchantment_slot" + suffix
+            sprite = Image.new("RGBA", (108, 19), fill)
+            sprite.putpixel((0, 0), (1, 2, 3, 127))
+            layers, method = draw(name, png(sprite))
+            self.assertEqual(method, "workshop-widget")
+            self.assertEqual(set(layers), {16, 32, 64})
+            for tier, data in layers.items():
+                with self.subTest(state=suffix, tier=tier):
+                    s = tier//16
+                    art = np.asarray(Image.open(BytesIO(data)))
+                    self.assertEqual(art.shape, (19*s, 108*s, 4))
+                    self.assertTrue((art[:s, :s] == (1, 2, 3, 127)).all())
+                    self.assertTrue((art[s:-s, s:-s, 3] == 255).all())
+                    # EnchantmentNames clips to the first line. Keep the
+                    # lower left usable for shorter wrapped text as well.
+                    for area in (art[2*s:9*s, 20*s:100*s], art[11*s:18*s, 20*s:89*s]):
+                        self.assertGreaterEqual(contrast(area[..., :3], runes), 4.5)
+                    # One or two digits and their one-pixel shadow.
+                    cost = art[9*s:17*s, 94*s:106*s, :3]
+                    self.assertGreaterEqual(contrast(cost, price), 4.5)
+                    level = art[s:17*s, s:17*s, :3]
+                    self.assertEqual(luminance(level).mean() > .30, suffix == "_disabled")
+
     def test_never_guess_changed_crops_masks_or_state_layouts(self):
         self.assertIsNone(draw("gui/station/navigation", png(Image.new("RGB", (192, 192))))[0])
         self.assertIsNone(draw("gui/station/artisan", png(Image.new("RGBA", (192, 192))))[0])
