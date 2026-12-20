@@ -1,5 +1,6 @@
 package dev.mycraft.copperline;
 
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -126,6 +127,47 @@ public class CompactReactorGameTests {
                 h.succeed();
             });
         });
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 55)
+    public static void inspectionCannotSpendStoredHeatAgain(GameTestHelper h) {
+        var level = h.getLevel();
+        var reactor = place(h);
+        h.setBlock(AT.east(), SolarThermalContent.CONDUIT.get());
+        h.setBlock(AT.east(2), SolarThermalContent.THERMAL_CELL.get());
+        h.setBlock(AT.east(3), Blocks.REDSTONE_BLOCK);
+        var cell = (InsulatedThermalCellEntity)h.getBlockEntity(AT.east(2));
+        reactor.port.insertItem(0, fuel(1), false);
+        reactor.setEnabled(true);
+        var receiverAt = AT.south();
+        var panelAt = AT.south(2);
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(level.getGameTime() % SolarThermalNetwork.STEP_TICKS == 1
+                        && reactor.lastWatts() == 24_000, "waiting for a settled cell charge"))
+                .thenExecute(() -> {
+                    h.assertTrue(cell.isHoldingReserve() && cell.storedJoules() == 12_000, "missing locked charge");
+                    h.setBlock(receiverAt, SolarThermalContent.SOLAR_RECEIVER.get());
+                    var receiver = (SolarHeatReceiverEntity)h.getBlockEntity(receiverAt);
+                    // Force an out-of-date panel appearance. Only the paid step should update it.
+                    h.setBlock(panelAt.above(), Blocks.STONE);
+                    h.setBlock(panelAt, SolarThermalContent.SOLAR_PANEL.get().defaultBlockState()
+                            .setValue(SolarThermalPanelBlock.LIT, true));
+                    var seen = SolarThermalNetwork.inspect(level, receiver.getBlockPos());
+                    h.assertTrue(seen.totalReceivers() == 1 && seen.totalPanels() == 1 && seen.clearPanels() == 0
+                            && seen.receiverWatts() == 0 && seen.deliveredLevel() == HeatLevel.NONE,
+                            "inspection reported unearned heat to Skyfire");
+                    SolarThermalNetwork.markDirty(level, receiver.getBlockPos());
+                    SolarThermalNetwork.tickEndpoint(level, receiver.getBlockPos());
+                    h.assertTrue(receiver.heatLevel() == HeatLevel.NONE && reactor.remaining() == 11_988_000
+                            && cell.storedJoules() == 12_000 && h.getBlockState(panelAt).getValue(SolarThermalPanelBlock.LIT),
+                            "inspection or dirty refresh changed the world between paid steps");
+                })
+                .thenWaitUntil(() -> h.assertTrue(((SolarHeatReceiverEntity)h.getBlockEntity(receiverAt)).heatLevel()
+                        == HeatLevel.SEETHING, "receiver never received a paid step"))
+                .thenExecute(() -> h.assertTrue(reactor.remaining() == 11_964_000 && cell.storedJoules() == 24_000
+                        && !h.getBlockState(panelAt).getValue(SolarThermalPanelBlock.LIT),
+                        "the next step must pay for both the receiver and the locked cell"))
+                .thenSucceed();
     }
 
     @GameTest(template = "test_room", timeoutTicks = 50)

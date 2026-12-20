@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -83,7 +84,6 @@ public final class SolarThermalNetwork {
     private static final class EvalWindow {
         long gameTime = Long.MIN_VALUE;
         final LongOpenHashSet visited = new LongOpenHashSet();
-        boolean dirty;
     }
 
     private static final Map<ServerLevel, EvalWindow> WINDOWS = new WeakHashMap<>();
@@ -151,23 +151,22 @@ public final class SolarThermalNetwork {
 
     public static void markDirty(Level level, BlockPos pos) {
         if (level instanceof ServerLevel server) {
-            WINDOWS.computeIfAbsent(server, k -> new EvalWindow()).dirty = true;
+            // Heat topology is sampled anew on every paid step. Never grant fresh heat between steps.
             FeNetwork.invalidate(server);
         }
     }
 
     public static void tickEndpoint(ServerLevel level, BlockPos endpointPos) {
         long now = level.getGameTime();
+        if (now % STEP_TICKS != 0) return;
         EvalWindow win = WINDOWS.computeIfAbsent(level, k -> new EvalWindow());
-        if (!win.dirty && (now % STEP_TICKS) != 0) return;
         if (win.gameTime != now) {
             win.gameTime = now;
             win.visited.clear();
-            win.dirty = false;
         }
         long key = endpointPos.asLong();
         if (win.visited.contains(key)) return;
-        evaluateComponent(level, endpointPos, win.visited, (now % STEP_TICKS) == 0);
+        evaluateComponent(level, endpointPos, win.visited, true);
     }
 
     /** On-demand read-only scan for empty-hand inspection on panels or conduits that may have no receiver yet. */
@@ -257,7 +256,7 @@ public final class SolarThermalNetwork {
             totalPanels += weight;
             if (clear) clearPanels += weight;
             boolean shouldLight = clear && sunLit;
-            if (ps.hasProperty(SolarThermalPanelBlock.LIT) && ps.getValue(SolarThermalPanelBlock.LIT) != shouldLight) {
+            if (integrateEnergy && ps.hasProperty(SolarThermalPanelBlock.LIT) && ps.getValue(SolarThermalPanelBlock.LIT) != shouldLight) {
                 level.setBlock(pPos, ps.setValue(SolarThermalPanelBlock.LIT, shouldLight), Block.UPDATE_CLIENTS);
             }
         }
@@ -268,18 +267,24 @@ public final class SolarThermalNetwork {
             if (level.getBlockState(hPos).getBlock() instanceof SolarHearthBlock h) solarWatts += h.kilowatts * 1000;
         }
 
-        // Quote each controller once. Inspections can only see its most recent paid delivery.
-        int renewableWatts = solarWatts;
-        int[] offers = new int[reactors.size()];
-        for (int i = 0; i < offers.length; i++) {
-            var reactor = reactors.get(i);
-            offers[i] = integrateEnergy ? reactor.offerWatts() : reactor.lastWatts();
-            solarWatts += offers[i];
-        }
-
         List<ThermalReceiver> activeReceivers = new ArrayList<>(receivers.size());
         for (ThermalReceiver r : receivers) {
             if (!r.isPaused()) activeReceivers.add(r);
+        }
+
+        // A prior delivery is telemetry only. In particular, a new receiver must not borrow heat
+        // that was already put into a cell. Panel and conduit inspections also use this for Skyfire.
+        if (!integrateEnergy) {
+            for (var reactor : reactors) solarWatts += reactor.lastWatts();
+            return summarize(totalPanels, clearPanels, conduitBlocks, solarWatts, receivers.size(),
+                    activeReceivers, cells, 0, ThermalReceiver::heatLevel);
+        }
+
+        int renewableWatts = solarWatts;
+        int[] offers = new int[reactors.size()];
+        for (int i = 0; i < offers.length; i++) {
+            offers[i] = reactors.get(i).offerWatts();
+            solarWatts += offers[i];
         }
 
         List<ThermalStore> unlockedCells = new ArrayList<>(cells.size());
@@ -312,7 +317,7 @@ public final class SolarThermalNetwork {
         }
         int netCellWatts = 0;
 
-        if (integrateEnergy && !cells.isEmpty()) {
+        if (!cells.isEmpty()) {
             if (solarWatts > demandWatts) {
                 // Surplus generation charges all connected non-full cells (even ones holding reserve).
                 int surplusWatts = solarWatts - demandWatts;
@@ -343,7 +348,7 @@ public final class SolarThermalNetwork {
 
         // Dispatch renewable generation first. Charge fuel only for heat delivered to receivers
         // and for joules actually accepted by storage, including partial or rate-limited cells.
-        if (integrateEnergy && !reactors.isEmpty()) {
+        if (!reactors.isEmpty()) {
             int needed = Math.max(0, demandWatts + netCellWatts - renewableWatts);
             solarWatts = renewableWatts;
             for (int i = 0; i < offers.length; i++) {
@@ -354,36 +359,9 @@ public final class SolarThermalNetwork {
             }
         }
 
-        long totalStored = 0L;
-        for (ThermalStore c : cells) totalStored += c.storedJoules();
-        long totalCap = 0L;
-        for (ThermalStore c : cells) totalCap += c.capacity();
-
-        // Inspection must report the heat actually delivered after individual receiver limits.
-        HeatLevel highestDelivered = HeatLevel.NONE;
-        HeatLevel lowestDelivered = activeReceivers.isEmpty() ? HeatLevel.NONE : HeatLevel.SEETHING;
-        for (ThermalReceiver receiver : activeReceivers) {
-            HeatLevel actual = capped(chosenLevel, receiver.heatCap());
-            if (actual.isAtLeast(highestDelivered)) highestDelivered = actual;
-            if (lowestDelivered.isAtLeast(actual)) lowestDelivered = actual;
-        }
-
-        Summary summary = new Summary(
-                totalPanels,
-                clearPanels,
-                conduitBlocks,
-                solarWatts,
-                activeReceivers.size(),
-                receivers.size(),
-                highestDelivered,
-                lowestDelivered,
-                demandWatts,
-                cells.size(),
-                totalStored,
-                totalCap,
-                netCellWatts
-        );
-
+        HeatLevel settled = chosenLevel;
+        Summary summary = summarize(totalPanels, clearPanels, conduitBlocks, solarWatts, receivers.size(),
+                activeReceivers, cells, netCellWatts, receiver -> capped(settled, receiver.heatCap()));
         for (ThermalReceiver r : receivers) {
             r.applyNetworkResult(r.isPaused() ? HeatLevel.NONE : capped(chosenLevel, r.heatCap()), summary);
         }
@@ -394,6 +372,27 @@ public final class SolarThermalNetwork {
             ce.applyNetworkSummary(summary);
         }
         return summary;
+    }
+
+    private static Summary summarize(int totalPanels, int clearPanels, int conduitBlocks, int generationWatts,
+            int receiverCount, List<ThermalReceiver> active, List<ThermalStore> cells, int netCellWatts,
+            Function<ThermalReceiver, HeatLevel> delivered) {
+        long totalStored = 0L, totalCap = 0L;
+        for (ThermalStore cell : cells) {
+            totalStored += cell.storedJoules();
+            totalCap += cell.capacity();
+        }
+        int draw = 0;
+        HeatLevel highest = HeatLevel.NONE;
+        HeatLevel lowest = active.isEmpty() ? HeatLevel.NONE : HeatLevel.SEETHING;
+        for (ThermalReceiver receiver : active) {
+            HeatLevel actual = delivered.apply(receiver);
+            draw += wattsForLevel(actual);
+            if (actual.isAtLeast(highest)) highest = actual;
+            if (lowest.isAtLeast(actual)) lowest = actual;
+        }
+        return new Summary(totalPanels, clearPanels, conduitBlocks, generationWatts, active.size(), receiverCount,
+                highest, lowest, draw, cells.size(), totalStored, totalCap, netCellWatts);
     }
 
     /** {@code level}, lowered to {@code cap} when it is above it. */

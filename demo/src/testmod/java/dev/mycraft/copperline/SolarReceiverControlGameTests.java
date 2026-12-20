@@ -35,6 +35,7 @@ public class SolarReceiverControlGameTests {
             cells.add(cell);
         }
         receiver.setCap(HeatLevel.KINDLED);
+        var secondAt = at.south();
         long[] start = {0};
         h.startSequence()
                 .thenWaitUntil(() -> h.assertTrue(receiver.heatLevel() == HeatLevel.KINDLED,
@@ -48,10 +49,14 @@ public class SolarReceiverControlGameTests {
                     var summary = SolarThermalNetwork.inspect(level, at);
                     h.assertTrue(summary.deliveredLevel() == HeatLevel.KINDLED && summary.receiverWatts() == 9_000,
                             "Network inspection must describe the actual capped output and draw");
-                    var secondAt = at.south();
                     level.setBlockAndUpdate(secondAt, SolarThermalContent.SOLAR_RECEIVER.get().defaultBlockState());
                     var second = (SolarHeatReceiverEntity) level.getBlockEntity(secondAt);
                     second.setCap(HeatLevel.SMOULDERING);
+                    var pending = SolarThermalNetwork.inspect(level, at);
+                    h.assertTrue(second.heatLevel() == HeatLevel.NONE && pending.receiverWatts() == 9_000,
+                            "The new receiver must wait for a paid step");
+                })
+                .thenWaitUntil(() -> {
                     var mixed = SolarThermalNetwork.inspect(level, at);
                     h.assertTrue(mixed.deliveredLevel() == HeatLevel.KINDLED
                                     && mixed.lowestDeliveredLevel() == HeatLevel.SMOULDERING && mixed.receiverWatts() == 12_000,
