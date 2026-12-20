@@ -41,3 +41,5 @@ python scripts/art/bake_collection.py D:/Art/workshop-preview.zip
 Choose a new ZIP name for each build. Check the dry-run count against the selected paintings before using `--write`. The baker reads the embedded list of original paintings and leaves the material passes out of the defaults. It preserves native sprite widths, including fitted 32-pixel layers and the 64-pixel shaft. A full original collection without a preview manifest still bakes every block and item.
 
 Place the ZIP above **Mod Resources** in the resource pack list. The Project Table should show a wood-grain front with two aligned copper handles. The pack uses the model installed by the mod.
+
+[Default workbench](evidence/workshop/bench.png) and [four alloys](evidence/workshop/metals.png) in a disposable Minecraft 1.21.1 client. Set resource pack priority before entering a world. Reloading the full set of models while playing exhausted the test client's heap even with 7 GiB allocated.
