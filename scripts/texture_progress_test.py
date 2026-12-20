@@ -103,6 +103,80 @@ class ProgressTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             progress.main(args)
 
+    def preview(self, size=64):
+        styles = {"block/oak_planks": "dedicated painting", "block/birch_planks": "painted wood variant",
+                  "entity/creeper": "fitted entity", "block/stone": "registered material",
+                  "block/fire": "registered animation", "gui/slot": "workshop-widget", "font/ascii": "inherited"}
+        names = ["minecraft:" + path for path in styles]
+        prefix = "assets/minecraft/textures/"
+        meta = b'{"animation":{}}'
+        self.files[prefix + "block/fire.png.mcmeta"] = meta
+        self.prepare(names, names[:-1], ["minecraft:block/fire"])
+        archive = self.root / progress.PRIMARY.replace("64x", f"{size}x")
+        painting = prefix + "block/oak_planks.png"
+        if size > 64:
+            with ZipFile(self.archive) as original, ZipFile(archive, "w") as high:
+                for key in original.namelist():
+                    data = png(Image.new("RGB", (size, size), "green")) if key == painting else original.read(key)
+                    high.writestr(key, data)
+        entries = {}
+        for path, method in styles.items():
+            record = entries[prefix + path + ".png"] = dict(method=method, source="a" * 64)
+            if method == "inherited":
+                record["reason"] = "font"
+            else:
+                record["output"] = {"64": self.output}
+            if path == "block/birch_planks":
+                record["parent"] = "minecraft:oak_planks"
+            if path == "block/fire":
+                record["metadata"] = digest(meta)
+            if path == "entity/creeper":
+                record["material"] = "e" * 64
+        n = 1 if size > 64 else 6
+        tier = dict(sha256=digest(archive.read_bytes()), at_target=n, fallback_64=6-n)
+        painted = dict(sizes={painting: size}, at_target=1, fallback=0)
+        receipt = dict(inventory=digest(self.csv.read_bytes()), counts=Counter(styles.values()), entries=entries,
+                       tiers={str(size): tier}, painting_tiers={str(size): painted}, materials="e" * 64)
+        (self.root / "layer-manifest.json").write_text(json.dumps(receipt))
+        return archive, receipt
+
+    def test_layers_keep_original_art_queue_and_64x_fallbacks(self):
+        for size in (64, 256):
+            archive, receipt = self.preview(size)
+            rows, extras = progress.checklist(self.csv, archive)
+            self.assertFalse(extras)
+            self.assertEqual(receipt["counts"], Counter(r["Provenance"] for r in rows))
+            layers = {r["Provenance"]: r for r in rows}
+            self.assertEqual("", layers["dedicated painting"]["Batch"])
+            self.assertEqual(6, sum(bool(row["Batch"]) for row in rows))
+            self.assertEqual("minecraft:oak_planks", layers["painted wood variant"]["Parent"])
+            self.assertEqual("font", layers["inherited"]["Reason"])
+            self.assertEqual(size, layers["dedicated painting"]["EffectiveTier"])
+            self.assertEqual(64, layers["registered material"]["EffectiveTier"])
+            self.assertEqual("", layers["inherited"]["EffectiveTier"])
+
+    def test_stale_or_mixed_receipts_are_rejected(self):
+        manifest = self.root / "layer-manifest.json"
+        for key, value in (("inventory", "bad"), ("tiers.64.sha256", "bad"), ("tiers.64.at_target", 7),
+                           ("counts.inherited", 2), ("source", "bad"), ("output.64", "bad"),
+                           ("metadata", "bad"), ("parent", "other:oak_planks"), ("materials", "bad")):
+            archive, receipt = self.preview()
+            node = receipt
+            if key.split(".")[0] in {"metadata", "output", "source", "parent"}:
+                texture = "birch_planks" if key == "parent" else "fire"
+                node = node["entries"][f"assets/minecraft/textures/block/{texture}.png"]
+            *parts, field = key.split(".")
+            for part in parts:
+                node = node[part]
+            node[field] = value
+            manifest.write_text(json.dumps(receipt))
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                progress.checklist(self.csv, archive)
+        archive, _ = self.preview(256)
+        self.archive.write_bytes(archive.read_bytes())
+        with self.assertRaisesRegex(ValueError, "tier"):
+            progress.checklist(self.csv, self.archive)
+
     def test_reject_duplicate_paths_and_traversal(self):
         key = "minecraft:block/dirt"
         self.prepare([key, key], [key])
