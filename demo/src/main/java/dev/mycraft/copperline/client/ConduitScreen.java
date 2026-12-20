@@ -352,16 +352,13 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
                 "Select a sample to edit its amount. Right-click a sample to remove it.":
                 "Your inventory is shown for reference. Items and fluids use it as a copy-only filter palette.");
         paletteInfo.caption=flow?"Copy only":"Read only";
-        var axis=menu.conduit.shaftAxis();
-        boolean aligned=axis==null||axis==menu.side().getAxis();
         boolean coupled=menu.conduit.shaftOpen(menu.side());
         shaft.visible=!editing;
-        shaft.active=!closed&&aligned;
-        String speedLabel=menu.conduit.isOverStressed()?"Overstressed":menu.conduit.getSpeed()+" RPM";
+        shaft.active=!closed;
+        String speedLabel=menu.conduit.isOverStressed()?"Overstressed":menu.conduit.shaftSpeed(menu.side())+" RPM";
         shaft.state(coupled?"Shaft on":"Shaft off","Shaft · "+FACES[menu.face]+" · "+speedLabel,
                 closed?"Reopen this arm to change its shaft.":
-                !aligned?"Disconnect both shaft ends on "+axis.getName().toUpperCase(java.util.Locale.ROOT)+" before changing axis.":
-                "Click to toggle this shaft end. Shift-click for both ends. Use a gearbox for turns or a gearshift for reverse. Conflicting drives can break blocks.",coupled);
+                "Click to toggle this end. Shift-click for both ends. Fit another axis for a 1:1 bevel turn. Conflicting drives can break blocks.",coupled);
         heatInfo.detail("Heat: shared automatically","Heat flows automatically across open connected faces. It has no separate insert or extract switches.\n"+
             "Closing a whole face also disconnects heat."+(menu.conduit.telemetry().isEmpty()?"":"\n\n"+menu.conduit.telemetry()));
     }

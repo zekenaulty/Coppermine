@@ -24,11 +24,11 @@ final class ConduitRails {
     private static final ResourceLocation MAGMA = ResourceLocation.withDefaultNamespace("block/magma");
     private static final Direction[] AXES = {Direction.SOUTH, Direction.EAST, Direction.UP};
     private static final ResourceLocation SHAFT = pipe("shaft"),
-            RIM = pipe("forged"), HUB = pipe("copper"), CLEAR_HUB = pipe("window");
+            RIM = pipe("forged");
     // A square of half-width 2 sweeps sqrt(8) pixels. Both the windows and the
     // diagonal channels (3.125 + 1.375) / sqrt(2) clear all four corners.
     private static final float CORE = 2f / 16, EDGE = .125f / 16, SOCKET = 2.875f / 16;
-    static final float RADIUS = 3.125f / 16, SHOULDER = 1.375f / 16, HUB_RADIUS = CopperlineConduitBlock.BUNDLE_RADIUS / 16f;
+    static final float RADIUS = 3.125f / 16, SHOULDER = 1.375f / 16, HUB_RADIUS = ConduitJunction.SOCKET / 16f;
     private static final float STOP = CopperlineConduitBlock.ITEM_RADIUS / 16f;
     private static final float STRAP = .5f / 16f;
     private static final float DIAGONAL = .70710678f;
@@ -58,7 +58,7 @@ final class ConduitRails {
     }
 
     static void draw(CopperlineConduitEntity be, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay,
-                     boolean junction, float angle) {
+                     boolean junction, float angle, boolean nearby) {
         var state = be.getBlockState();
         var atlas = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
         var energy = atlas.apply(ENERGY);
@@ -81,22 +81,9 @@ final class ConduitRails {
         var out = buffers.getBuffer(RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS));
         boolean bare = true;
         for (var side : SIDES) if (CopperlineConduitBlock.connected(state, side)) bare = false;
-        // A fixed bearing at a bend or tee separates the moving axis from stationary side taps.
         if (junction) {
-            var face = atlas.apply(clear ? CLEAR_HUB : HUB);
-            for (var side : SIDES) {
-                pose.pushPose();
-                pose.translate(.5, .5, .5);
-                pose.mulPose(side.getRotation());
-                pose.mulPose(Axis.XP.rotationDegrees(-90));
-                var hub = new Span(pose.last(), out, 0, HUB_RADIUS, light, overlay, white);
-                if (CopperlineConduitBlock.connected(state, side)) hub.bearing(rim);
-                else {
-                    hub.cap(face, HUB_RADIUS, 1, HUB_RADIUS);
-                    if (clear) hub.lip(rim, HUB_RADIUS + .001f, 1, 0, STRAP, HUB_RADIUS, STRAP, -HUB_RADIUS);
-                }
-                pose.popPose();
-            }
+            ConduitJunction.draw(be, pose, buffers, body, white, light, overlay, angle, clear, nearby);
+            out = buffers.getBuffer(RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS));
         }
         for (var axis : AXES) {
             boolean positive = CopperlineConduitBlock.connected(state, axis);
@@ -106,7 +93,14 @@ final class ConduitRails {
             pose.translate(.5, .5, .5);
             if (axis == Direction.EAST) pose.mulPose(Axis.YP.rotationDegrees(90));
             if (axis == Direction.UP) pose.mulPose(Axis.XP.rotationDegrees(-90));
-            boolean drive = be.shaftAxis() == axis.getAxis();
+            boolean drive = be.shaftOpen(axis) || be.shaftOpen(axis.getOpposite());
+            if (junction && clear && drive && !be.bevelJoint() && positive && negative) {
+                // A straight axle may cross a non-mechanical branch without coupling it.
+                pose.pushPose();
+                pose.mulPose(Axis.ZP.rotation(angle));
+                new Span(pose.last(), out, -HUB_RADIUS, HUB_RADIUS, light, overlay, white).tube(body, true);
+                pose.popPose();
+            }
 
             // On a straight run the two halves share a continuous UV and a single set of faces.
             for (int sign = -1; sign <= 1; sign += 2) {
@@ -130,7 +124,9 @@ final class ConduitRails {
                     if (end > 0 && positive) span.current(liquid, tint, Math.max(0, start), end, be.fluidDirection(axis), time);
                 }
                 pose.pushPose();
-                if (drive && angle != 0) pose.mulPose(Axis.ZP.rotation(angle));
+                Direction arm = sign < 0 ? axis.getOpposite() : axis;
+                if (angle != 0 && (junction ? be.shaftOpen(arm) : drive))
+                    pose.mulPose(Axis.ZP.rotation(angle * (junction ? be.getRotationSpeedModifier(arm) : 1)));
                 var rotor = new Span(pose.last(), out, start, end, light, overlay, white);
                 rotor.tube(body, clear);
                 if (!negative && !junction) rotor.socket(rim, -1);
@@ -318,12 +314,6 @@ final class ConduitRails {
             vertex(x,y,b, sprite.getU0(),bottom, nx,ny,0, color,glow);
         }
 
-        // The housing stays fixed. A square-keyed bronze bush spins inside the octagonal rim.
-        private void bearing(TextureAtlasSprite rim) {
-            for (int i = 0; i < 4; i++)
-                lip(rim, HUB_RADIUS, 1, i, HUB_RADIUS, HUB_RADIUS, SOCKET, SOCKET);
-        }
-
         // A 16-sided bearing leaves room for the diagonal of the square shaft.
         // The stationary bezel sits just in front of the moving disc. Its slight
         // radial overlap covers the scalloped gap at every rotation angle.
@@ -362,21 +352,10 @@ final class ConduitRails {
             }
         }
 
-        private void lip(TextureAtlasSprite sprite, float z, int sign, int i, float width, float height, float x, float y) {
-            point(sprite, z, sign, i, -width, height, 0, 0);
-            point(sprite, z, sign, i, width, height, 1, 0);
-            point(sprite, z, sign, i, x, y, 1, 1);
-            point(sprite, z, sign, i, -x, y, 0, 1);
-        }
-
         private void point(TextureAtlasSprite sprite, float z, int sign, int i, float x, float y, float u, float v) {
             float px = switch(i) { case 0 -> x; case 1 -> y; case 2 -> -x; default -> -y; };
             float py = switch(i) { case 0 -> y; case 1 -> -x; case 2 -> -y; default -> x; };
             vertex(px, py, z, sprite.getU(u), sprite.getV(v), 0, 0, sign, 0xffffffff, light);
-        }
-
-        private void cap(TextureAtlasSprite sprite, float z, int nz, float r) {
-            lip(sprite, z, nz, 0, r, r, r, -r);
         }
 
         private void vertex(float x, float y, float z, float u, float v, float nx, float ny, float nz, int color, int glow) {
