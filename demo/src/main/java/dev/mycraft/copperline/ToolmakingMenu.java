@@ -9,7 +9,6 @@ import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
@@ -29,7 +28,7 @@ import net.minecraft.world.item.ShearsItem;
  * </ul>
  * The result shows on the right with a line saying what taking it does; taking it spends exactly that.
  */
-public final class ToolmakingMenu extends AbstractContainerMenu implements StationPlayerMenu, StationNavigationMenu {
+public final class ToolmakingMenu extends StationInventoryMenu implements StationNavigationMenu {
     public static final int TOOL=0,MATERIAL=1,INPUTS=2,RESULT=2,PLAYER_FIRST=3,PLAYER_END=39;
     public static final int TARGET_VIEW=PLAYER_END;
     public static final int BACK_TO_WORKBENCH=0, CHOOSE_REPAIR=1, CHOOSE_INVEST=2;
@@ -504,11 +503,8 @@ public final class ToolmakingMenu extends AbstractContainerMenu implements Stati
             if(stack.is(EquipmentContent.HARNESS.get()) || stack.getItem() instanceof EquipmentContent.BatteryItem)
                 if(DriveBattery.receive(stack,(int)Math.min(256,Math.abs(refinery.getSpeed())*CopperlineConfig.windingRate()))>0)inputs.setChanged();
         }
-        if(playerInventory!=null)playerInventory.refresh();
         super.broadcastChanges();
-        if(playerInventory!=null)playerInventory.sendCounts(false);
     }
-    @Override public void sendAllDataToRemote(){super.sendAllDataToRemote();if(playerInventory!=null)playerInventory.sendCounts(true);}
     private boolean validInputs(Player p){
         if(!(p instanceof ServerPlayer sp))return true;
         if(quoted==null||quoted.item()!=gear()||!ItemStack.matches(gear(),plannedWorkpiece)||!ItemStack.matches(inputs.getItem(MATERIAL),plannedMaterial)

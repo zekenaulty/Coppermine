@@ -9,7 +9,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -21,7 +20,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  * cursor, never consumed) and a quantity; the server keeps a read-only {@link WorkshopRequest.Plan} of what the order
  * would take. Request submits an ordinary finite Coordinator order only after the server explains it again.
  */
-public final class WorkshopRequestMenu extends AbstractContainerMenu implements StationNavigationMenu, StationPlayerMenu {
+public final class WorkshopRequestMenu extends StationInventoryMenu implements StationNavigationMenu {
     public static final int SUBMIT = 1, TARGET_FROM_CARRIED = 2, CLEAR = 3;
     public static final int PLAYER_FIRST = 0, PLAYER_END = PLAYER_FIRST + 36;
     private final Player viewer;
@@ -164,7 +163,6 @@ public final class WorkshopRequestMenu extends AbstractContainerMenu implements 
     }
 
     @Override public void broadcastChanges() {
-        personal.refresh();
         super.broadcastChanges();
         if (!(viewer instanceof ServerPlayer player) || player.containerMenu != this || !stillValid(player)) return;
         long tick = player.level().getGameTime();

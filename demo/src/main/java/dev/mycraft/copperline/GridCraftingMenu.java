@@ -14,7 +14,7 @@ import net.neoforged.neoforge.items.SlotItemHandler;
  * The refinery's crafting grid: up to nine by nine cells (only the square the crafters fill takes items), four output
  * slots, and Craft / Craft all. Items left in the grid stay there, as on Create's crafters.
  */
-public final class GridCraftingMenu extends AbstractContainerMenu implements StationPlayerMenu, StationNavigationMenu {
+public final class GridCraftingMenu extends StationInventoryMenu implements StationNavigationMenu {
     public static final int GRID_X=8,GRID_Y=18,OUT_X=204,OUT_Y=72,PLAYER_Y=194;
     public static final int OUT_FIRST=GridCrafting.CELLS,PLAYER_FIRST=OUT_FIRST+AdvancedRefineryEntity.CRAFT_OUT,SLOT_COUNT=PLAYER_FIRST+36;
     public static final int CRAFT=0,CRAFT_ALL=1,REMOVE_CRAFTER=2,DRAWER=3,INSTALL_CRAFTER=4,INSTALL_CRAFTER_BULK=5,TAB=10;
@@ -58,8 +58,6 @@ public final class GridCraftingMenu extends AbstractContainerMenu implements Sta
     }
     @Override public StationNavigationState navigation(){return navigation;}
     @Override public StationPlayerInventory playerInventory(){return playerInventory;}
-    @Override public void broadcastChanges(){playerInventory.refresh();super.broadcastChanges();playerInventory.sendCounts(false);}
-    @Override public void sendAllDataToRemote(){super.sendAllDataToRemote();playerInventory.sendCounts(true);}
     public int size(){return data.get(0);}
     public int crafters(){return data.get(1);}
     public int progress(){return data.get(2);}

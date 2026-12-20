@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** The four displayed stacks are icons only. Pickup exchanges one actual, fully packed dock with the cursor. */
-public final class BeltDockMenu extends AbstractContainerMenu implements StationNavigationMenu, StationPlayerMenu {
+public final class BeltDockMenu extends StationInventoryMenu implements StationNavigationMenu {
     private final BeltDocks docks;
     private final Player owner;
     private final StationNavigationState navigation;
@@ -94,7 +94,6 @@ public final class BeltDockMenu extends AbstractContainerMenu implements Station
         return old;
     }
     @Override public void broadcastChanges(){
-        personal.refresh();
         if(docks!=null&&owner instanceof ServerPlayer sp&&sp.containerMenu==this&&stillValid(sp)&&sp.level().getGameTime()>=nextView){
             nextView=sp.level().getGameTime()+5;
             var data=new CompoundTag();data.putInt("RPM",docks.rpm);data.putBoolean("Running",docks.host.running());

@@ -14,7 +14,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
@@ -23,7 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.nbt.CompoundTag;
 
-public final class BeltMenu extends AbstractContainerMenu implements StorageTransferMenu, StationPlayerMenu, StationNavigationMenu {
+public final class BeltMenu extends StationInventoryMenu implements StorageTransferMenu, StationNavigationMenu {
     public static final int GROUPS = 27;
     private static final int PLAYER_END=GROUPS+36;
     public static final int OPEN_WORKBENCH=5,OPEN_REFINERY=6,TOGGLE_REFINERY=7,TRANSFER_FLUID=8;
@@ -230,9 +229,8 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
             reservoirs.set(0,plant==null?0:plant.water.getFluidAmount());
             reservoirs.set(1,plant==null?0:plant.lava.getFluidAmount());
         }
-        transferDock.refresh();playerInventory.refresh();super.broadcastChanges();playerInventory.sendCounts(false);
+        transferDock.refresh();super.broadcastChanges();
     }
-    @Override public void sendAllDataToRemote(){super.sendAllDataToRemote();playerInventory.sendCounts(true);}
 
     private void refreshPage(ItemStack belt){
         var data = BeltContent.read(belt);
@@ -431,7 +429,8 @@ public final class BeltMenu extends AbstractContainerMenu implements StorageTran
             }
             default -> { return false; }
         }
-        BeltContent.write(belt, data);
+        // Paging and switching views only change this viewer. Rewriting stock would rebuild the live workshop.
+        if (id == 3 || id == 4) BeltContent.write(belt, data);
         broadcastChanges();
         return true;
     }

@@ -12,7 +12,7 @@ import net.minecraft.world.InteractionHand;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 /** Shares the refinery's process, engine rack, kiln bay and personal smelting controls between client and server. */
-public final class AdvancedRefineryMenu extends AbstractContainerMenu implements StorageTransferMenu, StationPlayerMenu, StationNavigationMenu {
+public final class AdvancedRefineryMenu extends StationInventoryMenu implements StorageTransferMenu, StationNavigationMenu {
     public static final int PLANT=0,KILN=1,SMELT=2,ENGINE=3,FLUIDS=4,OVERFLOW=5,OPEN_GRID=6,EJECT_CORE=7;
     public static final int ENGINE_ENABLE=8,ENGINE_REVERSE=9,ENGINE_SLOWER=10,ENGINE_FASTER=11,
             ENGINE_EJECT=12,OPEN_TAB=16;
@@ -154,8 +154,7 @@ public final class AdvancedRefineryMenu extends AbstractContainerMenu implements
     @Override public StationNavigationState navigation(){return navigation;}
     @Override public TransferDock transferDock(){return transferDock;}
     @Override public StationPlayerInventory playerInventory(){return playerInventory;}
-    @Override public void sendAllDataToRemote(){super.sendAllDataToRemote();playerInventory.sendCounts(true);}
-    @Override public void broadcastChanges(){transferDock.refresh();playerInventory.refresh();super.broadcastChanges();playerInventory.sendCounts(false);
+    @Override public void broadcastChanges(){transferDock.refresh();super.broadcastChanges();
         if(plant!=null&&owner instanceof ServerPlayer sp&&sp.containerMenu==this)
             overflow.update(sp,containerId,plant.overflowView());
     }

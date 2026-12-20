@@ -118,8 +118,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
     }
 
     private void send(int action) {
-        if (minecraft != null && minecraft.gameMode != null)
-            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, action);
+        stationButton(action);
     }
 
     /** Pack this belt's groups from the first page in the shared Project Table order. */

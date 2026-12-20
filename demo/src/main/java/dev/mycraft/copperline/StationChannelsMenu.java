@@ -10,7 +10,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -22,7 +21,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  * channels on each, what this station drives and what the rest of the network drives, and a label per endpoint.
  * It also binds the station's built-in signals to endpoints (#162). The view never drives a channel itself.
  */
-public final class StationChannelsMenu extends AbstractContainerMenu implements StationNavigationMenu, StationPlayerMenu {
+public final class StationChannelsMenu extends StationInventoryMenu implements StationNavigationMenu {
     public static final int PLAYER_FIRST = 0, PLAYER_END = PLAYER_FIRST + 36;
 
     private final ProjectTableEntity table;
@@ -315,7 +314,6 @@ public final class StationChannelsMenu extends AbstractContainerMenu implements 
 
     @Override
     public void broadcastChanges() {
-        personal.refresh();
         if (table != null && !owner.level().isClientSide && stillValid(owner)) refreshSnapshot();
         super.broadcastChanges();
     }

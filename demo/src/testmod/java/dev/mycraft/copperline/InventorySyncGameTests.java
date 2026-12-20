@@ -116,9 +116,16 @@ public class InventorySyncGameTests {
         for (var update : sent) client.readCounts(update.ordinals(), update.counts());
     }
 
+    private static int reported(List<DrawerCountsPayload> batches, int ordinal) {
+        for (var update : batches) if (update.belt())
+            for (int i = 0; i < update.ordinals().length; i++)
+                if (update.ordinals()[i] == ordinal) return update.counts()[i];
+        return -1;
+    }
+
     /** The same paid click in each menu, deliberately sent one slot update late. */
     private static void measure(GameTestHelper h, BeltCursorTransitionGameTests.Viewer player, AbstractContainerMenu menu) {
-        String name = menu.getClass().getSimpleName();
+        String name = menu.getClass().getSimpleName() + "[" + menu.containerId + "]";
         player.containerMenu = menu;
         var panel = ((StationPlayerMenu) menu).playerInventory();
         var wire = new Wire();
@@ -129,6 +136,8 @@ public class InventorySyncGameTests {
         menu.setSynchronizer(wire);
         int open = wire.total() + batches.size();
         int openBelt = (int) batches.stream().filter(DrawerCountsPayload::belt).count();
+        h.assertTrue(wire.contents == 1 && open <= 96 && openBelt == 1 && reported(batches, 0) == 37,
+            name + " opening cost " + open + " packets with " + openBelt + " belt batches");
         menu.broadcastChanges();
         boolean host = panel.hostSuppliesVisible();
         if (!host) h.assertTrue(menu.clickMenuButton(player, StationPlayerInventory.BELT), name + " refused the belt");
@@ -140,6 +149,7 @@ public class InventorySyncGameTests {
         player.sent.clear();
         menu.broadcastChanges();
         int idle = wire.total() + batches.size();
+        h.assertTrue(idle == 0, name + " idle tick sent " + idle + " inventory packets");
         int seen = menu.getStateId();
         player.getInventory().setItem(2, new ItemStack(Items.STICK, menu.containerId));
         menu.broadcastChanges();
@@ -153,13 +163,27 @@ public class InventorySyncGameTests {
         int staleBelt = (int) batches.stream().filter(DrawerCountsPayload::belt).count();
         LOG.info("INVENTORY SYNC (#250): {} open={} belt={} idle={} stale={} belt={} full={} in {} us",
             name, open, openBelt, idle, stale, staleBelt, wire.contents, micros);
-        h.assertTrue(wire.contents == 1 && menu.getCarried().is(Items.IRON_INGOT)
-            && menu.getCarried().getCount() == 37 && panel.beltCount(panel.beltSlot(0)) == 0,
-            name + " failed to take 37 iron during a stale click");
+        h.assertTrue(menu.getCarried().is(Items.IRON_INGOT) && menu.getCarried().getCount() == 37,
+            name + " stale click expected 37 iron on cursor, got " + menu.getCarried());
+        checkIron(h, player, panel, name, 0);
+        h.assertTrue(wire.contents == 1 && stale <= 96 && staleBelt == 1 && reported(batches, 0) == 0,
+            name + " stale click cost " + stale + " packets with " + staleBelt + " belt batches, reported " + reported(batches, 0));
+        wire.reset();
+        batches.clear();
         click(player, menu, menu.getStateId(), slot, menu.getCarried().copy());
-        h.assertTrue(menu.getCarried().isEmpty() && panel.beltCount(panel.beltSlot(0)) == 37,
-            name + " failed to return the iron");
+        h.assertTrue(wire.contents == 0 && wire.total() + batches.size() <= 12 && reported(batches, 0) == 37,
+            name + " incremental reply sent " + wire + " and " + batches.size() + " batches");
+        h.assertTrue(menu.getCarried().isEmpty(), name + " failed to return the iron");
+        checkIron(h, player, panel, name, 37);
         player.containerMenu = player.inventoryMenu;
+    }
+
+    private static void checkIron(GameTestHelper h, ServerPlayer player, StationPlayerInventory panel, String name, int expected) {
+        var stored = BeltContent.storage(BeltContent.read(BeltContent.worn(player)), player.registryAccess());
+        long iron = stored.exactCount(new ItemStack(Items.IRON_INGOT));
+        int shown = panel.beltCount(panel.beltSlot(0));
+        h.assertTrue(iron == expected, name + " expected " + expected + " iron in belt, found " + iron);
+        h.assertTrue(shown == expected, name + " panel shows " + shown + " with " + expected + " in belt");
     }
 
     @GameTest(template = "test_room")
@@ -181,11 +205,20 @@ public class InventorySyncGameTests {
         var table = new Table();
         measure(h, player, new ProjectTableMenu(1, inv, table));
         LOG.info("INVENTORY SYNC (#250): {} table validity checks for {} possible belt groups", table.checks, ProjectTableMenu.MAX_DRAWER);
+        h.assertTrue(table.checks < 40, "slot sync repeated live JEI access checks " + table.checks + " times");
         measure(h, player, new ToolmakingMenu(2, inv, b.table));
         measure(h, player, new StationComponentsMenu(3, inv, b.table));
         measure(h, player, new StationChannelsMenu(4, inv, b.table));
         measure(h, player, new StationFluidsMenu(5, inv, b.table));
-        measure(h, player, new BeltMenu(6, inv, BeltContent.identify(belt), null, null));
+        var supplies = new BeltMenu(6, inv, BeltContent.identify(belt), null, null);
+        measure(h, player, supplies);
+        player.containerMenu = supplies;
+        var stock = belt.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+        h.assertTrue(supplies.clickMenuButton(player, 1) && supplies.pageIndex() == 1 && supplies.count(0) == 3
+            && supplies.clickMenuButton(player, 0) && supplies.pageIndex() == 0 && supplies.count(0) == 37
+            && belt.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA) == stock,
+            "page navigation rewrote the belt or showed stale counts");
+        player.containerMenu = player.inventoryMenu;
 
         h.assertTrue(BeltWorkshop.fit(belt, new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()), player) == 1,
             "the portable refinery did not fit");
@@ -199,6 +232,34 @@ public class InventorySyncGameTests {
         measure(h, player, new BeltDockMenu(10, inv, work.docks, -1));
         measure(h, player, new WorkshopRequestMenu(11, inv, work.table(), ItemStack.EMPTY));
         BeltWorkshop.forget(player);
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void aShorterBeltRetiresOldCountsEvenWhenUpdatesAreHeld(GameTestHelper h) {
+        var bench = new ProjectTableGameTests.Bench(h);
+        var player = new BeltCursorTransitionGameTests.Viewer(h);
+        player.setPos(bench.at.getX() + .5, bench.at.getY(), bench.at.getZ() + 1.5);
+        BeltCursorTransitionGameTests.stockedBelt(player);
+        var menu = new StationChannelsMenu(11, player.getInventory(), bench.table);
+        player.containerMenu = menu;
+        var sent = new ArrayList<DrawerCountsPayload>();
+        menu.playerInventory().countSink = sent::add;
+        menu.setSynchronizer(new Wire());
+        h.assertTrue(reported(sent, 27) == 3, "no opening count for the second page");
+        sent.clear();
+        menu.suppressRemoteUpdates();
+        BeltCursorTransitionGameTests.wear(player, ItemStack.EMPTY);
+        menu.broadcastChanges();
+        menu.broadcastChanges();
+        h.assertTrue(sent.isEmpty(), "belt counts escaped a suppressed click");
+        menu.resumeRemoteUpdates();
+        menu.broadcastFullState();
+        h.assertTrue(sent.size() == 1 && reported(sent, 0) == 0 && reported(sent, 27) == 0,
+            "the old belt pages were not cleared together");
+        sent.clear();
+        menu.broadcastChanges();
+        h.assertTrue(sent.isEmpty(), "cleared counts were resent on an idle tick");
         h.succeed();
     }
 

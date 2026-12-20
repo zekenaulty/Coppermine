@@ -77,7 +77,7 @@ public final class BeltCursorTransitionGameTests {
         Slot beltGear(){return gear(personal());}
     }
 
-    private static void wear(ServerPlayer player,ItemStack belt) {
+    static void wear(ServerPlayer player,ItemStack belt) {
         if(ModList.get().isLoaded("curios"))top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).orElseThrow()
             .getStacksHandler("belt").orElseThrow().getStacks().setStackInSlot(0,belt);
         else player.setItemSlot(EquipmentSlot.CHEST,belt);
