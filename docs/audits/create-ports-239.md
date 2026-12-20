@@ -33,9 +33,11 @@
 | Setup | Required outcome |
 | --- | --- |
 | Barrel → conduit → moving belt → brass funnel → barrel | Of six named ingots, four enter the belt. A second pulse at the occupied entry costs nothing. The packet stops for a rejecting filter, waits for space after the filter opens, then enters the single free slot with its name intact. |
-| Barrel → conduit → powered deployer above a depot | A plank filter rejects stone and protects four planks against withdrawal. One shaft and one plank become a cogwheel. Changing the filter makes the other three planks recoverable once. |
+| Barrel → conduit → powered deployer above a depot | A plank filter rejects stone and protects four planks against withdrawal. One shaft and one plank become a cogwheel. A second conduit withdraws the cog before the next cycle. Changing the filter makes the other three planks recoverable once. |
 | Barrel → conduit → powered wheel gap → blocked depot | The controller accepts four of seven sand and protects its input. A save and load of the controller must preserve the four clay balls and the exact number of gold fines rolled before discharge. |
 | Barrel → paired conduits → distant depot | After four of seven named ingots arrive, let the remote chunk unload. Retry while absent and wait through an automatic extraction interval. The test reloads the chunk, withdraws the first packet from the new handler and sends the last three. |
+
+Remove a finished cogwheel promptly if you want a small one. Create can deploy a second plank onto that cogwheel to produce a large cogwheel. An input filter on the deployer does not control what the depot offers for processing.
 
 The crusher accepts items even without a recipe. Create clears those inputs during processing. Its ProcessingInventory can call its insertion callback during simulation, so a timer alone does not prove a payment. Check both inventories. Place a compatible catcher directly below the controller before starting. Without one, Create can discharge loose items itself.
 

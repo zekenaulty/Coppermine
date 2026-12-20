@@ -137,6 +137,8 @@ public class CreateConduitLineGameTests {
         var filter = BlockEntityBehaviour.get(level, at, FilteringBehaviour.TYPE);
         var hand = port(level, at, Direction.WEST);
         var work = port(level, depot, Direction.UP);
+        var product = link(level, depot, Direction.EAST);
+        product.barrel.setItem(0, AllBlocks.SHAFT.asStack());
         filter.setFilter(new ItemStack(Items.OAK_PLANKS));
         link.barrel.setItem(0, new ItemStack(Items.STONE, 2));
         link.barrel.setItem(1, new ItemStack(Items.OAK_PLANKS, 5));
@@ -149,21 +151,31 @@ public class CreateConduitLineGameTests {
             h.assertTrue(port(level, at, side).extractItem(0, 4, true).isEmpty(), "held supply exposed on " + side);
         motor(level, at.north(), Direction.SOUTH, 64);
         h.startSequence().thenWaitUntil(() -> h.assertTrue(deployer.getSpeed() == 64, "waiting for deployer shaft"))
-          .thenExecute(() -> h.assertTrue(work.insertItem(0, AllBlocks.SHAFT.asStack(), false).isEmpty(), "shaft refused"))
+          .thenExecute(() -> {
+              product.send();
+              h.assertTrue(product.barrel.isEmpty() && ItemStack.matches(work.getStackInSlot(0), AllBlocks.SHAFT.asStack()),
+                      "shaft refused");
+          })
           .thenWaitUntil(() -> h.assertTrue(count(work).getOrDefault(AllBlocks.COGWHEEL.asItem(), 0) == 1,
                   "waiting for native cogwheel recipe on depot"))
           .thenExecute(() -> {
               h.assertTrue(count(work).size() == 1 && hand.getStackInSlot(0).getCount() == 3, "shaft or plank payment changed");
+              // A cog left here is itself an input to create:deploying/large_cogwheel with another plank.
+              product.recover();
+              h.assertTrue(count(work).isEmpty() && ItemStack.matches(product.barrel.getItem(0), AllBlocks.COGWHEEL.asStack()),
+                      "finished cog stranded on depot " + count(work));
               filter.setFilter(new ItemStack(Items.BIRCH_PLANKS));
           })
           .thenWaitUntil(() -> h.assertTrue(hand.getSlots() == 2 && hand.getStackInSlot(1).isEmpty(),
                   "waiting for displaced planks to enter overflow"))
           .thenExecute(() -> {
+              h.assertTrue(ItemStack.matches(hand.extractItem(0, 4, true), new ItemStack(Items.OAK_PLANKS, 3)),
+                      "expected three unused planks in overflow, got " + count(hand) + " above " + count(work));
               link.recover();
               link.recover();
               h.assertTrue(hand.getSlots() == 1 && hand.getStackInSlot(0).isEmpty()
                       && link.barrel.countItem(Items.OAK_PLANKS) == 4 && link.barrel.countItem(Items.STONE) == 2,
-                      "overflow lost or paid twice");
+                      "overflow lost or paid twice, hand " + count(hand) + ", stock " + count(link.barrel));
           }).thenSucceed();
     }
 
