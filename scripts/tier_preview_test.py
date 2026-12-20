@@ -21,10 +21,12 @@ TEMPLATE = Path(__file__).with_name("art") / "tier_preview.html"
 
 @unittest.skipUnless(CHROME, "Set CHROME_BIN to a local Chromium executable to check the gallery")
 class GalleryTests(unittest.TestCase):
-    def check_gallery(self, sprite, copies, door=False):
+    def check_gallery(self, sprite, copies, door=False, painting=False):
         data = BytesIO()
         sprite.save(data, "PNG")
         previews = {"assets/minecraft/textures/block/proof.png": [b64encode(data.getvalue()).decode()] * 3}
+        if painting:
+            previews = {"assets/minecraft/textures/painting/sea.png": next(iter(previews.values()))}
         if door:
             previews = {}
             for part, y in (("bottom", 64), ("top", 0)):
@@ -63,7 +65,7 @@ window.addEventListener('load',()=>{
             self.assertIsNotNone(frames, result.stderr)
             screenshot = Image.open(capture).convert("RGB")
 
-        height = 128 if door else 64
+        height = sprite.height if painting else 128 if door else 64
         first = sprite.crop((0, 0, 64, height)).convert("RGBA")
         native = Image.new("RGBA", (64 * copies, height * copies))
         for x in range(copies):
@@ -81,6 +83,11 @@ window.addEventListener('load',()=>{
                 error = ImageChops.difference(panel, scaled)
                 self.assertLessEqual(max(hi for lo, hi in error.getextrema()), 1)
             offset += width
+
+    def test_landscape_painting_uses_the_entire_canvas(self):
+        scene = Image.new("RGB", (64, 32), "navy")
+        scene.paste("orange", (0, 24, 64, 32))
+        self.check_gallery(scene, 1, painting=True)
 
     def test_joined_door_pixels(self):
         leaf = Image.new("RGB", (64, 128), "maroon")

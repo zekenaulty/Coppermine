@@ -194,6 +194,25 @@ Fixed layouts are counted separately as `native`. This includes existing station
 
 Pass an individual tier ZIP to `texture_progress.py` to check that archive, its effective tiers and metadata. The CSV groups remaining work into review batches of at most six. It distinguishes paintings, variants, registered treatments and inherited paths. A changed hash proves a byte change only. The shulker block sprite, for example, supplies particles while the placed box uses an entity skin. Run the Chromium gallery regression with `CHROME_BIN` set to a local Chromium executable.
 
+### Bring original paintings into the gallery
+
+Add `--gallery "$out/gallery"` to the layered preview command. Give each selected sheet its own subfolder with a full-resolution `sheet.png` and a `selection.json`. Keep rejected experiments elsewhere. The gallery reads the sheets offline and makes no requests. Use a new output directory when a selection changes.
+
+Each selection records the SHA-256 of the exact PNG, its original prompt, and one measured rectangle per painting. Keys are filenames without extensions from the Minecraft painting inventory. Coordinates are left, top, right, bottom in sheet pixels with exclusive right and bottom edges. Mixed row heights and unequal column counts are supported. For a 1200×600 sheet with a measured split at x=800, a possible selection is
+
+```json
+{
+  "sha256": "<64 lowercase hex digits from sheet.png>",
+  "prompt": "<the complete original brief>",
+  "images": {
+    "sea": [4, 102, 796, 498],
+    "plant": [804, 101, 1196, 493]
+  }
+}
+```
+
+The exporter checks the crop against each painting's block dimensions in the locked inventory. A four-by-three painting needs at least 256×192 source pixels to ship at 64×. A higher tier falls back to the 64× export if either axis lacks enough detail. There is no interpolation from a smaller export. The gallery reads the packed images at their full aspect ratio. Select a thumbnail to compare all three core sizes, then inspect the artwork on walls facing different directions in the isolated client. Include the shared canvas back and edges in the review.
+
 ### Recover earlier Workshop paintings
 
 If you have the original private job library, add both of the following arguments to `texture_collection.py` when making a new preview.

@@ -8,10 +8,13 @@ from .collection_render import materialize
 from .texture_sheets import png
 
 TIERS = (16, 32, 64)
+LIGHT_LEVELS = {f"item/light_{i:02}" for i in range(16)}
 
 
 def role(row):
     ns, name, kind = row["Namespace"], row["Texture"], row["Category"]
+    if (ns, name) == ("ftblibrary", "icons/color_blank"):
+        return "runtime color swatch"
     if ns == "ftbchunks" or kind in {"trims", "colormap", "font", "map", "shapes", "special",
                                     "misc", "environment", "painting"}:
         return "technical or authored art"
@@ -19,8 +22,9 @@ def role(row):
         return "unmeasured entity layout"
     if kind == "gui":
         return "interface layout"
-    if name.startswith(("item/filled_map", "block/destroy_stage_", "item/empty_armor_slot",
-                        "item/empty_slot", "item/light_", "block/debug", "block/structure_")):
+    if name in LIGHT_LEVELS or name.startswith((
+            "item/filled_map", "block/destroy_stage_", "item/empty_armor_slot",
+            "item/empty_slot", "block/debug", "block/structure_")):
         return "renderer mask or technical icon"
     if name in {"block/barrier_open", "block/barrier_open_ctm"}:
         return "custom CTM pair"

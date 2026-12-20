@@ -24,6 +24,12 @@ footer{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
 a{color:#ffdda2;background:#203139;padding:8px 14px;border-radius:6px;text-decoration:none}
 p a{white-space:nowrap;padding:0;background:none;text-decoration:underline}
 a:hover{background:#344750}a span{display:block;font-size:12px;color:#b5c6c6}
+#album{margin:34px 0;padding-top:24px;border-top:1px solid #3f5052}
+#album h2{font:normal 32px Georgia,serif;margin:0}
+#prints{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(145px,100%),1fr));gap:20px 12px}
+#prints button{display:grid;grid-template-rows:150px auto;justify-items:center;align-items:center;gap:10px;font-size:13px;border-color:transparent;background:none;color:#cebba1;padding:5px}
+#prints img{max-height:148px;max-width:100%;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 4px 5px #060f12)}
+#prints button:is(:focus-visible,:hover,[aria-current=true]){border-color:#e7a66c;color:#ffdfa9}
 @media(max-width:650px){section{grid-template-columns:1fr}nav{gap:6px}select{flex-basis:100%}}
 </style>
 <header><div><small>COPPERLINE &nbsp; / &nbsp; ORIGINAL COLLECTION</small><h1>Material proofs</h1></div><span id="total"></span></header>
@@ -33,6 +39,9 @@ a:hover{background:#344750}a span{display:block;font-size:12px;color:#b5c6c6}
 <p>Each panel uses the pixels from its own ZIP at the same display size. Doors show both halves together. Animated strips show the first frame. Check motion and model fit in Minecraft.</p>
 <!-- collection -->
 <footer aria-label="Pack downloads"></footer>
+<aside id="album" hidden><h2>Village gallery</h2>
+<p>Select a print to compare the three core sizes. Each thumbnail uses the 64× pack.</p>
+<div id="prints"></div></aside>
 <script>
 const tiers=__TIERS__;
 for(const [n,[full,lower,native]] of Object.entries(tiers)){
@@ -50,10 +59,25 @@ for(const name of names){
   if(name.endsWith('_door_bottom.png') && Object.hasOwn(previews,name.replace(/_bottom\.png$/,'_top.png'))) continue;
   const whole=name.endsWith('_door_top.png') && Object.hasOwn(previews,name.replace(/_top\.png$/,'_bottom.png'));
   const label=(whole?name.replace(/_top\.png$/,'.png'):name).split('/').pop().slice(0,-4).replaceAll('_',' ').replace(/^./,c=>c.toUpperCase());
-  select.add(new Option(label+'  ·  '+name.split('/')[1],name));
+  const group=name.includes('/textures/painting/')?'Wall art · ':'';
+  select.add(new Option(group+label+'  ·  '+name.split('/')[1],name));
 }
 select.value=names.find(k=>k.endsWith('/project_table_front.png'))||select.options[0].value;
-const buttons=document.querySelectorAll('button');
+const buttons=document.querySelectorAll('nav button');
+const prints=document.querySelector('#prints');
+for(const key of names.filter(k=>k.startsWith('assets/minecraft/textures/painting/'))){
+  const button=document.createElement('button'), image=document.createElement('img');
+  const title=key.split('/').pop().slice(0,-4).replaceAll('_',' ').replace(/^./,c=>c.toUpperCase());
+  image.src='data:image/png;base64,'+previews[key][2];
+  image.alt='';button.value=key;
+  button.append(image,title);
+  button.onclick=()=>{
+    select.value=key;repeat=false;draw();select.focus({preventScroll:true});
+    select.scrollIntoView({block:'start'});
+  };
+  prints.append(button);
+}
+document.querySelector('#album').hidden=!prints.children.length;
 let repeat=false;
 function draw(){
   const name=select.value, grid=document.querySelector('section');
@@ -62,6 +86,7 @@ function draw(){
   const joined=name!==stem && whole.every(k=>Object.hasOwn(previews,k));
   const layers=joined?whole:[name], copies=repeat?3:1;
   grid.replaceChildren();
+  for(const print of prints.children) print.setAttribute('aria-current',String(print.value===name));
   document.querySelector('code').textContent=layers.join(' + ');
   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(repeat))));
   previews[name].forEach((_,i)=>{
@@ -72,7 +97,7 @@ function draw(){
     title.append(size,['Base','Performance','Primary'][i]);
     const bed=document.createElement('div'), tile=document.createElement('canvas');
     bed.className='checker';tile.className='tile';bed.append(tile);
-    tile.style.aspectRatio='1 / '+layers.length;
+    const art=name.startsWith('assets/minecraft/textures/painting/');
     let loaded=0;
     const frames=layers.map(key=>{
       const img=new Image();
@@ -80,13 +105,15 @@ function draw(){
         if(++loaded!==layers.length) return;
         // Join door halves at native resolution before scaling the completed mosaic.
         const side=frames[0].naturalWidth;
+        const height=art?frames[0].naturalHeight:side;
         tile.width=side*copies;
-        tile.height=tile.width*frames.length;
+        tile.height=height*copies*frames.length;
+        tile.style.aspectRatio=tile.width+' / '+tile.height;
         const ctx=tile.getContext('2d');
         ctx.imageSmoothingEnabled=false;
         frames.forEach((frame,j)=>{
           for(let y=0;y<copies;y++) for(let x=0;x<copies;x++){
-            ctx.drawImage(frame,0,0,side,side,x*side,(y*frames.length+j)*side,side,side);
+            ctx.drawImage(frame,0,0,side,height,x*side,(y*frames.length+j)*height,side,height);
           }
         });
       };

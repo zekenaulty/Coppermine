@@ -589,13 +589,22 @@ def profession():
     box([3,12,4],[6,16,12],"iron");box([9,12,4],[12,16,12],"iron")
     box([10,13,7],[16,15,9],"copper");box([13,12,7],[15,16,9],"iron")
     write_json(ASSETS / "models/block/fitters_vise.json", {"parent":"minecraft:block/block","textures":{"base":"minecraft:block/smithing_table_front","top":"minecraft:block/stripped_spruce_log_top","iron":"minecraft:block/iron_block","copper":"minecraft:block/cut_copper","particle":"minecraft:block/spruce_planks"},"elements":parts})
-    for entity in ("villager","zombie_villager"):
-        image=Image.new("RGBA",(64,64));d=ImageDraw.Draw(image)
-        # Short split leather apron, copper buckles and a vertical pocket for calipers.
-        d.rectangle((16,25,39,35),fill="#584637");d.rectangle((16,30,39,31),fill="#302f31")
-        d.rectangle((20,26,26,29),fill="#86654b");d.rectangle((21,24,22,27),fill="#c99165")
-        d.rectangle((26,24,27,27),fill="#c99165");d.rectangle((22,30,24,31),fill="#e3ab71")
-        d.rectangle((25,32,27,34),fill="#b5835f");d.point((26,32),fill="#c3d0ce")
+    # Both models cover the torso with an 8x20x6 robe. Its front starts at
+    # (6,44), with the folded arms covering the upper part on living villagers.
+    image = Image.new("RGBA", (64, 64))
+    d = ImageDraw.Draw(image)
+    d.rectangle((6, 45, 13, 60), fill="#584637")
+    d.rectangle((7, 46, 12, 51), fill="#86654b")
+    for x in (7, 12):
+        d.rectangle((x, 44, x, 48), fill="#c99165")
+    # Wrap the belt around all four vertical faces. Keep buckle and calipers
+    # below the arms and leave the lower hem split.
+    d.rectangle((0, 52, 27, 53), fill="#302f31")
+    d.rectangle((9, 52, 10, 53), fill="#e3ab71")
+    d.rectangle((11, 55, 13, 58), fill="#b5835f")
+    d.rectangle((12, 54, 12, 56), fill="#c3d0ce")
+    d.rectangle((9, 59, 9, 60), fill=(0, 0, 0, 0))
+    for entity in ("villager", "zombie_villager"):
         save_image(image, ASSETS/"textures/entity"/entity/"profession/line_fitter.png")
 
 
