@@ -27,15 +27,17 @@ Use **Start Client.cmd** or the client shortcut to open the menu without joining
 
 ## Change the port
 
-Run **Edit Port.cmd**, change the one number in **Port.txt** (1024 through 65535), save and close. Start or restart this server to apply it. The default is **25566**. The launcher reports a conflict if the port is busy and never selects a different one silently. While the server is running, **Join Server.cmd** and **Show Server Address.cmd** use the active port. After a change, update any manually saved Minecraft server entry or use **Join Server.cmd**.
+Run **Edit Port.cmd** to see the current setting. Type an available port from 1024 to 65535 and press Enter to save it to **Port.txt**. Press Enter with no value to cancel. A busy or invalid port leaves the file unchanged. You can also edit the single line in **Port.txt** yourself. The default is **25566**.
+
+The change takes effect on the **next server start or restart**. Until then, **Join Server.cmd**, **Show Server Address.cmd** and **Server Address.txt** keep using the running server's address. The launcher checks the port again at startup and never silently picks another one. Update any manually saved Minecraft server entry after restarting, or use **Join Server.cmd**.
 
 ## Change the game source
 
 The first command downloads the Windows launcher from **codex/qa-test-build** into **.launcher**. Setup builds the installed tools in **tools** and clones the selected game branch into **source**. **--branch** defaults to **main**. The game branch need not contain a launcher. The GitHub checkout includes root files, coppermine, gradle and scripts. To include all artwork and documentation, run **git -C source sparse-checkout disable**.
 
-1. Run **Edit Branch.cmd** or open **Branch.txt** in the installation folder.
-2. Enter one trusted remote game branch, such as **main** or **dev** if published. Omit origin/. Save the file. The build runs scripts from that branch.
-3. Close the client and run **Update Coppermine.cmd**. Only the game checkout changes. The installed launcher and its checkout stay in place. A missing or incompatible branch, local source edits or a non-fast-forward update will stop the update. Fix the selection and retry.
+1. Run **Edit Branch.cmd** to see the selected game source. Type a short branch name such as **main** or **dev** and press Enter to save it to **Branch.txt**. Omit origin/. Press Enter with no value to cancel. Invalid names leave the file unchanged.
+2. You can also edit **Branch.txt** directly. Keep one branch name on a single line. Choose a trusted branch because the build runs its scripts.
+3. Close the client and run **Update Coppermine.cmd** to apply the selection. The prompt checks the name locally. Update checks that the remote branch exists and contains a compatible Coppermine build. The installed launcher and its checkout stay in place. Missing branches, incompatible builds, local source edits and non-fast-forward updates stop the update. Fix the selection and retry.
 
 Switching branches keeps the same game directories. Use a separate empty folder for incompatible builds. Switching back cannot undo changes a game made to a save. Run **py -3 tools\coppermine.py status** to check the selected branch, prepared branch, commit, address and server process.
 

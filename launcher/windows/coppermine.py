@@ -95,13 +95,18 @@ def git(*args, capture=False):
     return result.stdout.strip() if capture else None
 
 
-def selected_branch():
-    path = HOME / 'Branch.txt'
-    name = path.read_text(encoding='utf-8-sig').strip()
+def validate_branch(name):
     if not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_./-]*', name) or name.startswith('refs/'):
         raise RuntimeError('Branch.txt must contain one short Git branch name, such as main or dev.')
-    git('check-ref-format', 'refs/heads/' + name)
+    try:
+        git('check-ref-format', 'refs/heads/' + name)
+    except subprocess.CalledProcessError:
+        raise RuntimeError('Invalid Git branch name. Use a short branch name such as main or dev.') from None
     return name
+
+
+def selected_branch():
+    return validate_branch((HOME / 'Branch.txt').read_text(encoding='utf-8-sig').strip())
 
 
 def active_branch():
@@ -218,14 +223,17 @@ def installed():
     return release
 
 
-def configured_port():
-    path = HOME / 'Port.txt'
-    # Installations predating Port.txt retain their original port.
-    raw = (path.read_text(encoding='utf-8-sig').strip() if path.exists()
-           else str(settings().get('port', '')))
+def validate_port(raw):
     if not re.fullmatch(r'[0-9]{4,5}', raw) or not 1024 <= int(raw) <= 65535:
         raise RuntimeError('Port.txt must contain one port number between 1024 and 65535.')
     return int(raw)
+
+
+def configured_port():
+    path = HOME / 'Port.txt'
+    # Installations predating Port.txt retain their original port.
+    return validate_port(path.read_text(encoding='utf-8-sig').strip() if path.exists()
+                         else str(settings().get('port', '')))
 
 
 def check_port_available(port):
@@ -276,6 +284,50 @@ def show_address():
     elif active != desired:
         print(f'Port {desired} will take effect on the next server start.')
     print('After startup, use Join Server.cmd to connect automatically. Ignore the LAN discovery address.')
+
+
+def edit_setting(kind):
+    branch = kind == 'branch'
+    path = HOME / ('Branch.txt' if branch else 'Port.txt')
+    label = 'game source branch' if branch else 'server port'
+    before = path.read_bytes() if path.exists() else None
+    current = (before.decode('utf-8-sig').strip() if before is not None
+               else str(settings().get(kind, '')))
+    print(f'Current {label}: {current or "(unset)"}')
+    if branch:
+        print('Use a short name such as main or dev. Update Coppermine.cmd checks GitHub and applies the change.')
+        print('The installed launcher stays on its current version.')
+    else:
+        print('Choose a port from 1024 to 65535. It takes effect on the next server start or restart.')
+    try:
+        raw = input(f'New {label} (Enter to cancel): ').strip()
+    except (EOFError, KeyboardInterrupt):
+        raw = ''
+    if not raw:
+        print(f'Cancelled. {path.name} is unchanged.')
+        return
+
+    # Allow a manual edit while the prompt is open, but never overwrite it.
+    with lock('update'):
+        try:
+            value = validate_branch(raw) if branch else validate_port(raw)
+            if not branch and value != active_game_port():
+                check_port_available(value)
+        except RuntimeError as error:
+            raise RuntimeError(f'{error} {path.name} is unchanged.') from None
+        if path.is_symlink() or (path.read_bytes() if path.exists() else None) != before:
+            raise RuntimeError(f'{path.name} was changed or linked. Reopen the prompt and try again.')
+        pending = path.with_suffix(f'.{secrets.token_hex(6)}.pending')
+        try:
+            pending.write_text(f'{value}\n', encoding='utf-8')
+            pending.replace(path)
+        finally:
+            pending.unlink(missing_ok=True)
+        print(f'Saved {value} to {path.name}.')
+        if branch:
+            print('Close the client and run Update Coppermine.cmd to build that game branch.')
+        else:
+            show_address()
 
 
 def stop_for_restart():
@@ -762,12 +814,15 @@ def main():
         list_worlds()
     elif action == 'address':
         show_address()
+    elif action in ('edit-branch', 'edit-port'):
+        edit_setting(action.removeprefix('edit-'))
     elif action == 'status':
         print(json.dumps(dict(server=control('status'), address=connection_address(),
                               configured_port=configured_port(), active=active_branch(),
                               selected=selected_branch(), installed=installed()['commit']), indent=2))
     else:
-        raise RuntimeError('Expected client, server, update, restart, stop, reset, reset-dungeon, worlds, address, status or prepare.')
+        raise RuntimeError('Expected client, server, update, restart, stop, reset, reset-dungeon, worlds, '
+                           'address, edit-branch, edit-port, status or prepare.')
     return 0
 
 

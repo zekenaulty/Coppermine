@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import socket
 import tempfile
@@ -50,6 +51,87 @@ class InstallationTests(unittest.TestCase):
                 app.selected_branch()
         path.write_text('codex/qa-test-build\n', encoding='utf-8-sig')
         self.assertEqual('codex/qa-test-build', app.selected_branch())
+
+    def run_editor(self, name, reply, expected=0):
+        # Run the shipped CMD and a new Python process from outside an install with spaces.
+        wrapper = f'Edit {name}.cmd'
+        shutil.copyfile(install.HERE / 'commands' / wrapper, self.root / wrapper)
+        shutil.copyfile(install.HERE / 'coppermine.py', self.root / 'tools/coppermine.py')
+        result = subprocess.run(['cmd.exe', '/d', '/c', 'call', self.root / wrapper],
+                                cwd=self.root.parent, input=reply + '\n', text=True, timeout=15,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        self.assertEqual(result.returncode, expected, result.stdout)
+        self.assertIn('Enter to cancel', result.stdout)
+        return result.stdout
+
+    def test_edit_branch_saves_game_selection_until_update(self):
+        path = self.root / 'Branch.txt'
+        path.write_text('main\n', encoding='utf-8-sig')
+        output = self.run_editor('Branch', '  dev  ')
+        self.assertIn('Current game source branch: main', output)
+        self.assertIn('Saved dev to Branch.txt', output)
+        self.assertIn('Update Coppermine.cmd', output)
+        self.assertEqual('dev', app.selected_branch())
+        self.assertEqual('main', app.active_branch())
+        self.assertIn('Current game source branch: dev', self.run_editor('Branch', ''))
+        self.assertEqual('dev', path.read_text().strip())
+
+    def test_edit_port_saves_and_refreshes_stopped_address(self):
+        path = self.root / 'Port.txt'
+        path.write_text('25566\n')
+        app.ensure_properties()
+        props = self.root / 'server/server.properties'
+        before = props.read_bytes()
+        output = self.run_editor('Port', str(self.port))
+        self.assertIn('Current server port: 25566', output)
+        self.assertIn(f'Saved {self.port} to Port.txt', output)
+        self.assertIn('next server start', output)
+        self.assertEqual(self.port, app.configured_port())
+        self.assertEqual(f'127.0.0.1:{self.port}', (self.root / 'Server Address.txt').read_text().strip())
+        self.assertIn(f'Current server port: {self.port}', self.run_editor('Port', ''))
+        self.assertEqual(before, props.read_bytes())
+
+    def test_editors_cancel_or_reject_without_rewriting_files(self):
+        for name, initial, invalid in [('Branch', 'main', ('-bad', 'dev..test', 'x & del')),
+                                       ('Port', '25566', ('1023', '65536', '12xx'))]:
+            path = self.root / f'{name}.txt'
+            path.write_text(initial + '\n', encoding='utf-8-sig')
+            before = path.read_bytes()
+            for reply in ('', '   ', *invalid):
+                with self.subTest(name=name, reply=reply):
+                    output = self.run_editor(name, reply, expected=1 if reply.strip() else 0)
+                    self.assertIn('unchanged', output)
+                    self.assertEqual(before, path.read_bytes())
+        self.assertFalse((self.root / 'Server Address.txt').exists())
+
+    def test_port_prompt_rejects_a_busy_port(self):
+        path = self.root / 'Port.txt'
+        path.write_text('25566')
+        with socket.socket() as other:
+            other.bind(('127.0.0.1', 0))
+            other.listen()
+            output = self.run_editor('Port', str(other.getsockname()[1]), expected=1)
+        self.assertIn('in use or unavailable', output)
+        self.assertEqual('25566', path.read_text())
+
+    def test_port_prompt_keeps_live_address_until_restart(self):
+        path = self.root / 'Port.txt'
+        path.write_text('25566')
+        with patch.object(app, 'active_game_port', return_value=25566), \
+                patch('builtins.input', return_value=str(self.port)):
+            app.edit_setting('port')
+        self.assertEqual(self.port, app.configured_port())
+        self.assertEqual('127.0.0.1:25566', (self.root / 'Server Address.txt').read_text().strip())
+
+    def test_manual_change_while_prompt_is_open_is_preserved(self):
+        path = self.root / 'Branch.txt'
+        path.write_text('main')
+        def manual_edit(prompt):
+            path.write_text('test/example')
+            return 'dev'
+        with patch('builtins.input', side_effect=manual_edit), self.assertRaisesRegex(RuntimeError, 'changed'):
+            app.edit_setting('branch')
+        self.assertEqual('test/example', app.selected_branch())
 
     def test_switch_branch_return_and_failed_build_rollback(self):
         # Exercise actual Git refs, including a tracking clone with only one initial branch.
