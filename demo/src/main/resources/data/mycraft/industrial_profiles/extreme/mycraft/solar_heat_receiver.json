@@ -15,7 +15,7 @@
       { "item": "minecraft:bricks" }
     ],
     "B": { "item": "mycraft:frame_bank" },
-    "R": { "item": "mycraft:regulator_bank" }
+    "R": { "item": "mycraft:thermal_regulator" }
   },
   "result": {
     "id": "mycraft:solar_heat_receiver",

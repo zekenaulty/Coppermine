@@ -8,7 +8,7 @@ Check `/copperline difficulty` before laying out a factory. JEI shows the active
 
 **Expert** adds a shared parts line. Start by powering an ordinary Create Mechanical Press and Mechanical Saw. Neither tool needs one of the new parts. A press over a depot produces sheets. A press over a basin makes seals. A single press can do both jobs if you swap the equipment beneath it.
 
-**Extreme** gives frame and regulator production a sustained load. Build the two parts lines side by side, then split off a few single frames for the saw. An eight-bushing batch equips four gear stages. One pair of banks can finish a Kiln or a Solar Heat Receiver. Panels and steam engines use a single regulator alongside a frame bank, so you can expand a power plant without building a bank of regulators per engine.
+**Extreme** gives frame and regulator production a sustained load. Build the two parts lines side by side, then split off a few single frames for the saw. An eight-bushing batch equips four gear stages. One pair of banks can finish a Kiln. Panels, heat receivers and steam engines use a single regulator alongside a frame bank. This matters at scale because a Master Solar Hearth consumes 64 heat receivers.
 
 ## What to stock
 
@@ -33,7 +33,8 @@ For one **pair of banks**, budget 6 frames, 4 regulators, 2 additional seals, 2 
 | Copperline Conduit, batch of 8 | Frame and seal | Frame bank and regulator |
 | Remote Conduit or Remote Cog, paired ends | Frame and electron tube | Frame bank and precision mechanism |
 | Solar Thermal Panel, batch of 3 | Frame and regulator | Frame bank and regulator |
-| Integrated Kiln or Solar Heat Receiver | Frame and regulator | One of each bank |
+| Solar Heat Receiver | Frame and regulator | Frame bank and regulator |
+| Integrated Kiln | Frame and regulator | One of each bank |
 | Paired Roll Crusher or Quarry Refinery | 2 frames each | 2 frame banks and 2 Geared Tool Bearings each |
 | Refinery Works | Frame and Geared Tool Bearing | One of each bank and a Geared Tool Bearing |
 | Hydraulic Washing Chamber | Seal | Regulator |
