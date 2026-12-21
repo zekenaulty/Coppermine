@@ -16,7 +16,7 @@ public final class WorkshopManual {
         String[][] entries={
             {"THE MILLWRIGHT", "Ada Pike's field manual. Follow the copper paths. Named golems mark your place. The quest book gives goals and rewards; JEI gives recipes."},
             {"YOUR FOUR HOMES", "Empty-hand a floor gate to found or visit your team's base. Find the Wilds gate by the oak for normal terrain with hostile mobs. Its homestead has the same starter stations."},
-            {"KEEP THE ADDRESS", "Use /copperline home sky, stone, ocean or wilds to revisit a founded base. In that world, /copperline home set moves your team's arrival to safe ground."},
+            {"KEEP THE ADDRESS", "Use /coppermine home sky, stone, ocean or wilds to revisit a founded base. In that world, /coppermine home set moves your team's arrival to safe ground."},
             {"PACK A GATE", "Outside the hub, crouch-use any gate with an Omni-Tool. Every mode works. A moved Wild Gate detaches its old partner and links anew next trip."},
             {"THE FIRST STONES", "At home, mine the Cobbleforge north of the path. A pick gives cobble, a Stone Hammer gives gravel. The face stays solid. Crouch-use an Omni-Tool to move it."},
             {"HAND ASSAY", "Hold a mesh in your main hand and four matching cobble, sand or gravel offhand or in an equipped Work Belt. Use it on running water. JEI's Hand Sifting pages show each weave and feed. Nine matching fines pack into a pile."},
@@ -29,7 +29,7 @@ public final class WorkshopManual {
             {"POTS AND LOAM", "Compost greens for bone meal. Two sand, two gravel and one bone meal make four dirt. Mill dirt for clay, then fire terracotta for Crop and Tree Pots."},
             {"THE CREW'S PLACE", "Hub golems demonstrate the trades. Your worker's Stock page opens Power and routes. Fit a Spring Cell, then use Omni-Tool Link to register a supply port."},
             {"A COMPANION ON THE ROAD", "Deploy a Companion Golem. Empty hand cycles Assist, Defend and Explore. Crouch-use an empty hand to pack it. A paired Golem Radio sends key sights and named compass waypoints to a Workshop Survey Receiver."},
-            {"KEEP THE BOND", "A fitted rotor catches a fall. Pick up a fallen companion's packed body. If the body is lost, The Homestead opens a reclaim quest. Use /copperline companion to see lost bonds."},
+            {"KEEP THE BOND", "A fitted rotor catches a fall. Pick up a fallen companion's packed body. If the body is lost, The Homestead opens a reclaim quest. Use /coppermine companion to see lost bonds."},
             {"SKYFIRE", "The south-east mirrors feed a heat conduit, store and receiver. Nine base panels reach Kindled in clear noon sun. A thermal cell covers shade and night."},
             {"SHARED PORTS", "Use an Omni Tool to open conduit ports. Turn on From block at the source and To block at the destination. Match their channels."},
             {"ITEM ORDERS", "Set samples, counts and Complete Order at a precision inlet. Station side modes still apply. Shift-use the hub with a wrench for clear casing."},
@@ -44,7 +44,7 @@ public final class WorkshopManual {
             {"FAN-HEATED KILN", "The kiln uses a water-driven Thermal Exchanger with a lava reservoir. Its fan smelts cobble into stone without burning fuel."},
             {"DUNGEON HOLD", "Use the purple Dungeon Gate to claim a hold. Explore linked rooms and vaults above and below. Use a Hearthstone to return to your team's claim."},
             {"NAMED STOPS", "Open your signed line with a copper sheet. After return freight, crouch-use a Hearthstone on either signed stop. Carry one paper for the ride."},
-            {"FIND THE NEXT PAGE", "Use /copperline guide for a replacement, or craft a book with copper. The quest book tracks progress. Hover gates for controls; JEI shows their recipes."}
+            {"FIND THE NEXT PAGE", "Use /coppermine guide for a replacement, or craft a book with copper. The quest book tracks progress. Hover gates for controls; JEI shows their recipes."}
         };
         for(var e:entries)Journal.page(pages,e[0],e[1]);
         return new WrittenBookContent(Filterable.passThrough("Millwright's Field Manual"),"Ada Pike",0,pages,true);

@@ -49,7 +49,7 @@ final class DungeonShowcase {
                 boolean ready = state.plot(id).isPresent();
                 ProvingGround.announce(level, ready ? entry.title() + " is ready. Click to visit."
                     : "The library plot is occupied. Clear its site near " + site.toShortString() + " and try again.",
-                    ready ? "/copperline qa goto " + id : "/copperline qa library");
+                    ready ? "/coppermine qa goto " + id : "/coppermine qa library");
             }));
             return true;
         }
@@ -72,7 +72,7 @@ final class DungeonShowcase {
             long rooms = state.plots().stream().filter(ProvingGroundSite.Plot::dungeon).count();
             String detail = missing.isEmpty() ? "" : " No clear site was available for " + String.join(", ", missing)
                 + ". Free a site along the east aisle and visit again.";
-            ProvingGround.announce(level, "The dungeon wing has " + rooms + " marked editing plots." + detail, "/copperline qa dungeons");
+            ProvingGround.announce(level, "The dungeon wing has " + rooms + " marked editing plots." + detail, "/coppermine qa dungeons");
         }));
         return true;
     }

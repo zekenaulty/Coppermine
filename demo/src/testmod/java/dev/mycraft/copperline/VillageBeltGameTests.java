@@ -141,8 +141,8 @@ public class VillageBeltGameTests {
         level.setBlock(anchor.north(2), Blocks.BELL.defaultBlockState(), 3);
         helper.runAfterDelay(3, () -> {
             var commands = level.getServer().getCommands();
-            commands.performPrefixedCommand(player.createCommandSourceStack(), "copperline village recruit");
-            commands.performPrefixedCommand(player.createCommandSourceStack(), "copperline village recruit");
+            commands.performPrefixedCommand(player.createCommandSourceStack(), "coppermine village recruit");
+            commands.performPrefixedCommand(player.createCommandSourceStack(), "coppermine village recruit");
             var workers = level.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class,
                 new net.minecraft.world.phys.AABB(spawn).inflate(2), worker -> worker.getVillagerData().getProfession() == LineFitter.JOB.get());
             helper.assertTrue(workers.size() == 1 && player.getInventory().countItem(Items.EMERALD) == 4,
@@ -230,8 +230,8 @@ public class VillageBeltGameTests {
             p.setShiftKeyDown(true);
             NeoForge.EVENT_BUS.post(new PlayerInteractEvent.EntityInteract(p, InteractionHand.MAIN_HAND, resident));
             var commands = level.getServer().getCommands();
-            commands.performPrefixedCommand(p.createCommandSourceStack(), "copperline village walk");
-            commands.performPrefixedCommand(p.createCommandSourceStack(), "copperline village inspect");
+            commands.performPrefixedCommand(p.createCommandSourceStack(), "coppermine village walk");
+            commands.performPrefixedCommand(p.createCommandSourceStack(), "coppermine village inspect");
             helper.assertTrue(p.totalExperience == 0, "unfinished construction paid");
             var plan = VillageBlueprint.WALK;
             for (var cell : plan.cells(anchor, Direction.WEST)) {
@@ -245,11 +245,11 @@ public class VillageBeltGameTests {
             }
             for (int i = 0; i < p.getInventory().items.size(); i++)
                 p.getInventory().items.set(i, new ItemStack(Items.DIRT, 64));
-            commands.performPrefixedCommand(p.createCommandSourceStack(), "copperline village inspect");
+            commands.performPrefixedCommand(p.createCommandSourceStack(), "coppermine village inspect");
             helper.assertTrue(p.totalExperience == 0 && MiningSkill.marks(p) == 0, "full inventory caused a partial award");
             p.getInventory().items.set(9, ItemStack.EMPTY);
-            commands.performPrefixedCommand(p.createCommandSourceStack(), "copperline village inspect");
-            commands.performPrefixedCommand(p.createCommandSourceStack(), "copperline village inspect");
+            commands.performPrefixedCommand(p.createCommandSourceStack(), "coppermine village inspect");
+            commands.performPrefixedCommand(p.createCommandSourceStack(), "coppermine village inspect");
             var ledger = Copperline.data(p).getCompound("VillageCommissions");
             var id = resident.getPersistentData().getString("CopperlineSettlement");
             helper.assertTrue(p.totalExperience == plan.xp && MiningSkill.marks(p) == plan.marks

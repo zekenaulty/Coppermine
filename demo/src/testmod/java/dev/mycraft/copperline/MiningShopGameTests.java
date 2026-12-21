@@ -29,30 +29,30 @@ public class MiningShopGameTests {
         var p=CopperlineGameTests.actor(h.getLevel(),new GameProfile(UUID.randomUUID(),"ShelfBuyer"));
         var source=p.createCommandSourceStack().withPermission(0);
         var cmd=h.getLevel().getServer().getCommands().getDispatcher();
-        h.assertTrue(cmd.execute("copperline shop",source)==1,"shelf missing for ordinary players");
+        h.assertTrue(cmd.execute("coppermine shop",source)==1,"shelf missing for ordinary players");
         p.giveExperiencePoints(19);
         p.onEnchantmentPerformed(new ItemStack(Items.BOOK),2);
         h.assertTrue(p.totalExperience>=12 && MiningShop.points(p)<4,"fixture needs historical XP after enchanting");
         var progress=p.experienceProgress;
-        h.assertTrue(cmd.execute("copperline shop buy supper",source)==0 && p.experienceProgress==progress
+        h.assertTrue(cmd.execute("coppermine shop buy supper",source)==0 && p.experienceProgress==progress
                 && p.getInventory().countItem(Items.BREAD)==0,"shelf spent historical XP");
         p.setExperienceLevels(2);p.setExperiencePoints(1);
-        h.assertTrue(MiningShop.points(p)==17 && cmd.execute("copperline shop buy andesite",source)==1
+        h.assertTrue(MiningShop.points(p)==17 && cmd.execute("coppermine shop buy andesite",source)==1
                 && MiningShop.points(p)==5 && p.getInventory().countItem(Items.ANDESITE)==4,"level-crossing payment");
         // Both sides of each vanilla XP curve change.
         for(int[] sample:new int[][]{{16,352},{17,394},{31,1507},{32,1628}}){
             p.setExperienceLevels(sample[0]);p.setExperiencePoints(2);
-            h.assertTrue(MiningShop.points(p)==sample[1]+2 && cmd.execute("copperline shop buy torches",source)==1
+            h.assertTrue(MiningShop.points(p)==sample[1]+2 && cmd.execute("coppermine shop buy torches",source)==1
                     && MiningShop.points(p)==sample[1]-4,"wrong XP rate at level "+sample[0]);
         }
         long before=MiningShop.points(p);
-        h.assertTrue(cmd.execute("copperline shop buy drill",source)==0 && MiningShop.points(p)==before,"bypassed mill witness");
+        h.assertTrue(cmd.execute("coppermine shop buy drill",source)==0 && MiningShop.points(p)==before,"bypassed mill witness");
         Copperline.record(p,RefinerCommission.MILL);
         before=MiningShop.points(p); // filing this drawing also pays its one-time 12 XP
-        h.assertTrue(cmd.execute("copperline shop buy drill",source)==1 && MiningShop.points(p)==before-48
+        h.assertTrue(cmd.execute("coppermine shop buy drill",source)==1 && MiningShop.points(p)==before-48
                 && p.getInventory().countItem(AllBlocks.MECHANICAL_DRILL.asItem())==1,"witnessed drill sale");
         for(int i=0;i<p.getInventory().items.size();i++)p.getInventory().items.set(i,new ItemStack(Items.STONE,64));
-        h.assertTrue(cmd.execute("copperline shop buy torches",source)==0 && MiningShop.points(p)==before-48
+        h.assertTrue(cmd.execute("coppermine shop buy torches",source)==0 && MiningShop.points(p)==before-48
                 && p.getInventory().countItem(Items.TORCH)==0,"charged for a parcel without room");
         h.succeed();
     }
@@ -66,13 +66,13 @@ public class MiningShopGameTests {
         // Shelf navigation tabs work for ordinary players.
         for(String tab:java.util.stream.Stream.concat(java.util.Arrays.stream(MiningShop.Shelf.values())
                 .map(MiningShop.Shelf::commandName),java.util.stream.Stream.of("all")).toList()){
-            h.assertTrue(cmd.execute("copperline shop "+tab,src)==1,"shop tab failed: "+tab);
+            h.assertTrue(cmd.execute("coppermine shop "+tab,src)==1,"shop tab failed: "+tab);
         }
 
         p.giveExperiencePoints(1200);
         long start=MiningShop.points(p);
         // Cobble is immediately available at 16 for 24 XP (1.5 XP / cobble).
-        h.assertTrue(cmd.execute("copperline shop buy cobble",src)==1
+        h.assertTrue(cmd.execute("coppermine shop buy cobble",src)==1
             &&p.getInventory().countItem(Items.COBBLESTONE)==16
             &&MiningShop.points(p)==start-24,"immediate cobble sink failed");
 
@@ -80,7 +80,7 @@ public class MiningShopGameTests {
         for(String locked:new String[]{"deepslate","shaft","cogwheel","large_cogwheel","casing",
                 "water_wheel","large_water_wheel","crushing_wheels","kiln","quarry_refinery"}){
             long bal=MiningShop.points(p);
-            h.assertTrue(cmd.execute("copperline shop buy "+locked,src)==0&&MiningShop.points(p)==bal,
+            h.assertTrue(cmd.execute("coppermine shop buy "+locked,src)==0&&MiningShop.points(p)==bal,
                 "locked shop offer bypassed gate: "+locked);
         }
 
@@ -90,11 +90,11 @@ public class MiningShopGameTests {
         h.assertTrue(!offer("casing").unlocked(p),"a building rank alone revealed an industrial casing");
         discover(p,"casing");
         long beforeParts=MiningShop.points(p);
-        h.assertTrue(cmd.execute("copperline shop buy deepslate",src)==1
-            &&cmd.execute("copperline shop buy shaft",src)==1
-            &&cmd.execute("copperline shop buy cogwheel",src)==1
-            &&cmd.execute("copperline shop buy large_cogwheel",src)==1
-            &&cmd.execute("copperline shop buy casing",src)==1,"unlocked kinetic/rock sinks failed");
+        h.assertTrue(cmd.execute("coppermine shop buy deepslate",src)==1
+            &&cmd.execute("coppermine shop buy shaft",src)==1
+            &&cmd.execute("coppermine shop buy cogwheel",src)==1
+            &&cmd.execute("coppermine shop buy large_cogwheel",src)==1
+            &&cmd.execute("coppermine shop buy casing",src)==1,"unlocked kinetic/rock sinks failed");
         h.assertTrue(MiningShop.points(p)==beforeParts-(16+12+12+16+18)
             &&p.getInventory().countItem(Items.COBBLED_DEEPSLATE)==8
             &&p.getInventory().countItem(AllBlocks.SHAFT.asItem())>=8
@@ -110,11 +110,11 @@ public class MiningShopGameTests {
         h.assertTrue(!offer("crushing_wheels").unlocked(p),"a public demonstration alone unlocked wheel sets");
         discover(p,"crushing_wheels");
         long beforeMachines=MiningShop.points(p);
-        h.assertTrue(cmd.execute("copperline shop buy water_wheel",src)==1
-            &&cmd.execute("copperline shop buy large_water_wheel",src)==1
-            &&cmd.execute("copperline shop buy crushing_wheels",src)==1
-            &&cmd.execute("copperline shop buy kiln",src)==1
-            &&cmd.execute("copperline shop buy quarry_refinery",src)==1,"mastered wheels or machines purchase failed");
+        h.assertTrue(cmd.execute("coppermine shop buy water_wheel",src)==1
+            &&cmd.execute("coppermine shop buy large_water_wheel",src)==1
+            &&cmd.execute("coppermine shop buy crushing_wheels",src)==1
+            &&cmd.execute("coppermine shop buy kiln",src)==1
+            &&cmd.execute("coppermine shop buy quarry_refinery",src)==1,"mastered wheels or machines purchase failed");
         h.assertTrue(MiningShop.points(p)==beforeMachines-(20+32+160+128+256)
             &&p.getInventory().countItem(AllBlocks.WATER_WHEEL.asItem())==1
             &&p.getInventory().countItem(AllBlocks.LARGE_WATER_WHEEL.asItem())==1
@@ -144,10 +144,10 @@ public class MiningShopGameTests {
         var cmd=h.getLevel().getServer().getCommands().getDispatcher();
         p.giveExperiencePoints(24*4+10);
         long start=MiningShop.points(p);
-        h.assertTrue(cmd.execute("copperline shop buy cobble 4",src)==4&&MiningShop.points(p)==start-96
+        h.assertTrue(cmd.execute("coppermine shop buy cobble 4",src)==4&&MiningShop.points(p)==start-96
                 &&p.getInventory().countItem(Items.COBBLESTONE)==64,"four cobble parcels");
-        h.assertTrue(cmd.execute("copperline shop buy torches 4",src)==1&&MiningShop.points(p)==start-102,"should stop after the one it could pay for");
-        h.assertTrue(cmd.execute("copperline shop buy torches 4",src)==0,"nothing left to pay with");
+        h.assertTrue(cmd.execute("coppermine shop buy torches 4",src)==1&&MiningShop.points(p)==start-102,"should stop after the one it could pay for");
+        h.assertTrue(cmd.execute("coppermine shop buy torches 4",src)==0,"nothing left to pay with");
         h.succeed();
     }
 
@@ -160,10 +160,10 @@ public class MiningShopGameTests {
         h.assertTrue(MiningShop.parcelsPerStack(cobble)==4,"a stack of cobble is four parcels of sixteen");
         p.giveExperiencePoints(200);
         long start=MiningShop.points(p);
-        h.assertTrue(cmd.execute("copperline shop buy cobble stack",src)==4&&p.getInventory().countItem(Items.COBBLESTONE)==64
+        h.assertTrue(cmd.execute("coppermine shop buy cobble stack",src)==4&&p.getInventory().countItem(Items.COBBLESTONE)==64
                 &&MiningShop.points(p)==start-96,"a full stack of cobble");
         p.setExperienceLevels(0);p.setExperiencePoints(0);p.giveExperiencePoints(50);
-        h.assertTrue(cmd.execute("copperline shop buy cobble stack",src)==2&&p.getInventory().countItem(Items.COBBLESTONE)==96
+        h.assertTrue(cmd.execute("coppermine shop buy cobble stack",src)==2&&p.getInventory().countItem(Items.COBBLESTONE)==96
                 &&MiningShop.points(p)==2,"short of a stack, it should buy the two parcels it can afford");
         h.succeed();
     }
@@ -221,7 +221,7 @@ public class MiningShopGameTests {
             var offer=offer(supply.id());
             h.assertTrue(offer.unlock().isEmpty()&&offer.unlocked(p)&&offer.count()==1&&offer.cost()==supply.cost(),
                 "recovery supply needs a discovery or has the wrong parcel: "+supply.id());
-            h.assertTrue(command.execute("copperline shop buy "+supply.id(),source)==0&&p.getInventory().countItem(supply.item())==0,
+            h.assertTrue(command.execute("coppermine shop buy "+supply.id(),source)==0&&p.getInventory().countItem(supply.item())==0,
                 "recovery supply was free: "+supply.id());
         }
         h.assertTrue(MiningShop.STOCK.stream().noneMatch(o->o.item()==Items.LAVA_BUCKET),"the shelf bypassed the first crucible lava lesson");
@@ -229,7 +229,7 @@ public class MiningShopGameTests {
         long mining=MiningSkill.marks(p),harvest=HarvestSkill.marks(p),building=BuilderSkill.marks(p);
         for(var supply:recovery){
             long before=MiningShop.points(p);
-            h.assertTrue(command.execute("copperline shop buy "+supply.id(),source)==1
+            h.assertTrue(command.execute("coppermine shop buy "+supply.id(),source)==1
                 &&MiningShop.points(p)==before-supply.cost()&&p.getInventory().countItem(supply.item())==1,
                 "recovery purchase quantity or charge: "+supply.id());
         }
@@ -324,10 +324,10 @@ public class MiningShopGameTests {
             var o=offer(id);
             long before=MiningShop.points(p);
             Copperline.record(p,MiningShop.stockFact(o));
-            h.assertTrue(cmd.execute("copperline shop buy "+id+" stack",source)==0 && MiningShop.points(p)==before,
+            h.assertTrue(cmd.execute("coppermine shop buy "+id+" stack",source)==0 && MiningShop.points(p)==before,
                     "a stale stock fact bypassed discovery for "+id);
             discover(p,id);
-            h.assertTrue(cmd.execute("copperline shop buy "+id+" 2",source)==2 && MiningShop.points(p)==before-2L*o.cost()
+            h.assertTrue(cmd.execute("coppermine shop buy "+id+" 2",source)==2 && MiningShop.points(p)==before-2L*o.cost()
                     && p.getInventory().countItem(o.item())==2*o.count(),"bad parcel or charge for "+id);
             h.assertTrue(ProductionMastery.count(p,o.itemId())==0,"XP purchases or discovery counted as production");
         }

@@ -132,9 +132,9 @@ public final class ExplorationSkill {
             + DungeonProgress.summary(player);
     }
     @SubscribeEvent static void commands(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("survey")
+        event.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(Commands.literal("survey")
             .then(Commands.literal("back").executes(ctx -> SurveyReturn.back(ctx.getSource().getPlayerOrException())))));
-        event.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("exploration").executes(ctx -> {
+        event.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(Commands.literal("exploration").executes(ctx -> {
             var player = ctx.getSource().getPlayerOrException();
             Copperline.say(player, summary(player));
             return 1;

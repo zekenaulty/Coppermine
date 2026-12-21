@@ -53,7 +53,7 @@ public final class MaterialsShopReviewCapture {
                     else if(action.equals("chest")||action.equals("preview"))mc.player.connection.sendCommand("materials_review "+action);
                     else if(action.equals("chat")){
                         mc.player.closeContainer();mc.gui.getChat().clearMessages(false);CHAT.clear();
-                        mc.setScreen(new ChatScreen(""));mc.player.connection.sendCommand("copperline shop");
+                        mc.setScreen(new ChatScreen(""));mc.player.connection.sendCommand("coppermine shop");
                     }else if(action.equals("book")||action.startsWith("book_")){
                         mc.player.closeContainer();var file=ClientQuestFile.getInstance();
                         String shelf=action.equals("book")?"materials":action.substring(5);
@@ -139,7 +139,7 @@ public final class MaterialsShopReviewCapture {
     }
     private static void link(Map<String,JsonObject> links,Style style,int x,int y,String surface){
         if(style==null||style.getClickEvent()==null||style.getClickEvent().getAction()!=ClickEvent.Action.RUN_COMMAND)return;
-        String command=style.getClickEvent().getValue();if(!command.startsWith("/copperline shop"))return;
+        String command=style.getClickEvent().getValue();if(!command.startsWith("/coppermine shop"))return;
         links.computeIfAbsent(command,key->{var out=new JsonObject();out.addProperty("command",key);out.addProperty("x",x);out.addProperty("y",y);out.addProperty("surface",surface);return out;});
     }
 }

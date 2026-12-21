@@ -282,7 +282,7 @@ public final class VillageBoardScreen extends AbstractContainerScreen<VillageBoa
             for (var note : job.notes()) add(out, Component.literal("• " + note), width, STATUS_COLOR[job.status() == BUSY ? BUSY : LOCKED]);
         }
         if (job.status() == ACCEPTED)
-            add(out, Component.literal("Accepted. At your plot's corner, select [Start the plot here] in chat or run /copperline village board start."), width, STATUS_COLOR[ACCEPTED]);
+            add(out, Component.literal("Accepted. At your plot's corner, select [Start the plot here] in chat or run /coppermine village board start."), width, STATUS_COLOR[ACCEPTED]);
         if (!job.progress().isEmpty()) add(out, Component.literal(job.progress()), width, STATUS_COLOR[ACTIVE]);
         add(out, Component.literal(job.status() == DONE ? "Paid:" : "Pays:"), width, StationUi.MUTED);
         for (var reward : job.rewards()) add(out, Component.literal("• " + reward), width, StationUi.INK);

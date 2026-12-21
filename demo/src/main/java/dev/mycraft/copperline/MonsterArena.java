@@ -460,7 +460,7 @@ public final class MonsterArena {
                     var player = c.getSource().getPlayerOrException(); int amount = MonsterArenaInventory.recover(player);
                     player.sendSystemMessage(Component.translatable("message.mycraft.monster_arena.recovered", amount, MonsterArenaInventory.pending(player))); return 1;
                 }));
-        event.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("monster").then(arena))
+        event.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(Commands.literal("monster").then(arena))
                 .then(Commands.literal("home").then(Commands.literal("arena").executes(c -> enter(c.getSource().getPlayerOrException()) ? 1 : 0))));
     }
 }

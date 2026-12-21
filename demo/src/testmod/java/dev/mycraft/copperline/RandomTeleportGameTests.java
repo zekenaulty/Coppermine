@@ -84,17 +84,17 @@ public final class RandomTeleportGameTests {
             h.assertTrue(!RandomTeleport.supported(player.server.getLevel(Level.NETHER))
                       && !RandomTeleport.supported(player.server.getLevel(Level.END)), "restricted world supported");
             player.getAbilities().mayBuild = false;
-            h.assertTrue(dispatch.execute("copperline rtp", source) == 0 && !data.contains("RandomTeleportAttempt"),
+            h.assertTrue(dispatch.execute("coppermine rtp", source) == 0 && !data.contains("RandomTeleportAttempt"),
                 "ineligible player spent a cooldown or requested terrain");
             player.getAbilities().mayBuild = true;
-            h.assertTrue(dispatch.execute("copperline rtp", source) == 1
-                      && dispatch.execute("copperline rtp", source) == 0, "player could not start exactly one request");
-            h.assertTrue(dispatch.execute("copperline rtp cancel", source) == 1
-                      && dispatch.execute("copperline rtp cancel", source) == 0, "cancellation was not exact once");
+            h.assertTrue(dispatch.execute("coppermine rtp", source) == 1
+                      && dispatch.execute("coppermine rtp", source) == 0, "player could not start exactly one request");
+            h.assertTrue(dispatch.execute("coppermine rtp cancel", source) == 1
+                      && dispatch.execute("coppermine rtp cancel", source) == 0, "cancellation was not exact once");
             data.putLong("RandomTeleportAttempt", now - RandomTeleport.COOLDOWN + 1);
-            h.assertTrue(dispatch.execute("copperline rtp", source) == 0, "cancellation bypassed cooldown");
+            h.assertTrue(dispatch.execute("coppermine rtp", source) == 0, "cancellation bypassed cooldown");
             data.putLong("RandomTeleportAttempt", now - RandomTeleport.COOLDOWN);
-            h.assertTrue(dispatch.execute("copperline rtp", source) == 1, "request refused after cooldown");
+            h.assertTrue(dispatch.execute("coppermine rtp", source) == 1, "request refused after cooldown");
             RandomTeleport.changedDimension(new PlayerEvent.PlayerChangedDimensionEvent(player, Level.OVERWORLD, Level.NETHER));
             h.assertTrue(RandomTeleport.cancel(player) == 0 && player.position().equals(origin),
                 "dimension change kept a stale request or moved the player");

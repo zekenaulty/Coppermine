@@ -102,7 +102,7 @@ public final class CopperlineConfig {
         PLAYTEST_EQUIPMENT_KIT=b.comment("Issue one base clockwork armor set and a usable basic storage belt per player, including existing saves.",
                 "Enabled for this playtest pack. Disable for ordinary Survival starts; claimed kits are never issued again automatically.")
                 .define("playtestEquipmentKit",true);
-        PROVING_GROUND_OPEN=b.comment("Let any player use a Proving Gate and the /copperline qa commands. Off keeps the Proving Ground,",
+        PROVING_GROUND_OPEN=b.comment("Let any player use a Proving Gate and the /coppermine qa commands. Off keeps the Proving Ground,",
                 "its exports and its live templates to operators.")
                 .define("provingGroundOpen",true);
         PROVING_GROUND_FOLDER=b.comment("Absolute folder for Proving Ground exports, history and the agent's inbox. Empty uses qa/ in the game folder.")

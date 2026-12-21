@@ -286,7 +286,7 @@ final class VillageIndustry {
         Copperline.say(player, planInventory(plan));
         if (!entry.cargo.isEmpty())
             Copperline.say(player, "Supply " + DELIVERY + " " + entry.cargo + " from a Coordinator-equipped workshop."
-                + " Stand by that workshop and use /copperline village industry dispatch <dock x y z>."
+                + " Stand by that workshop and use /coppermine village industry dispatch <dock x y z>."
                 + " Delivered " + project.getInt("Delivered") + "/" + DELIVERY + ".");
         if (!plan.proof().isEmpty())
             Copperline.say(player, "Demonstrate fresh work in each stage · " + String.join(", ", plan.proof().stream()
@@ -449,7 +449,7 @@ final class VillageIndustry {
     static LiteralArgumentBuilder<CommandSourceStack> commands() {
         var industry = Commands.literal("industry").executes(ctx -> {
             var player = ctx.getSource().getPlayerOrException();
-            Copperline.say(player, "Speak to a village specialist or browse /copperline village industry dictionary.");
+            Copperline.say(player, "Speak to a village specialist or browse /coppermine village industry dictionary.");
             return 1;
         });
         var accept = Commands.literal("accept");

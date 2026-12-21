@@ -376,10 +376,10 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
             case "general_step" -> "Step up one block. Sneak to pause.";
             case "general_ladder" -> "Hold Jump on a ladder.";
             case "general_mobile_meal" -> "Walk faster while eating.";
-            case "general_gather" -> "/copperline gather · Recent drops";
+            case "general_gather" -> "/coppermine gather · Recent drops";
             case "general_familiar" -> "Gather only items you carry.";
-            case "general_trail" -> "/copperline trail · Last toss";
-            case "general_wayback" -> "/copperline trail mark or back";
+            case "general_trail" -> "/coppermine trail · Last toss";
+            case "general_wayback" -> "/coppermine trail mark or back";
             default -> node.description();
         };
     }

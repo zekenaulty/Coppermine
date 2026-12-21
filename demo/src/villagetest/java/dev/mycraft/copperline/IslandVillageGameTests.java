@@ -76,7 +76,7 @@ public final class IslandVillageGameTests {
         NeoForge.EVENT_BUS.post(new PlayerInteractEvent.EntityInteract(player, InteractionHand.MAIN_HAND, resident));
         player.setPos(plot.getX()+.5,plot.getY(),plot.getZ()+.5);
         player.setYRot(0);
-        commands.performPrefixedCommand(player.createCommandSourceStack(), "copperline village canopy");
+        commands.performPrefixedCommand(player.createCommandSourceStack(), "coppermine village canopy");
         var ledger = VillageCommissions.ledger(player);
         h.assertTrue(ledger.getCompound("ActiveProject").getString("Village").equals(id), "Distant terrace could not accept");
         for (var cell : VillageBlueprint.CANOPY.cells(plot, Direction.SOUTH)) {
@@ -87,11 +87,11 @@ public final class IslandVillageGameTests {
             };
             level.setBlock(cell.pos(), block.defaultBlockState(), 2);
         }
-        commands.performPrefixedCommand(player.createCommandSourceStack(), "copperline village inspect");
+        commands.performPrefixedCommand(player.createCommandSourceStack(), "coppermine village inspect");
         h.assertTrue(registry.site(id).getInt("VillageXp")==0, "Claimed from outside inspection range");
         player.setPos(resident.position());
-        commands.performPrefixedCommand(player.createCommandSourceStack(), "copperline village inspect");
-        commands.performPrefixedCommand(player.createCommandSourceStack(), "copperline village inspect");
+        commands.performPrefixedCommand(player.createCommandSourceStack(), "coppermine village inspect");
+        commands.performPrefixedCommand(player.createCommandSourceStack(), "coppermine village inspect");
         var saved = registry.save(new CompoundTag(),level.registryAccess());
         var reloaded = VillageCommissions.Villages.load(saved,level.registryAccess());
         var town = reloaded.site(id);

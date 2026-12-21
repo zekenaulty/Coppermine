@@ -353,7 +353,7 @@ public final class BuilderSkill {
         long old=marks(p),next=Math.min(Long.MAX_VALUE-bonusMarks,old)+bonusMarks;
         int r=rank(next);d.putLong("Marks",next);
         if(announce){
-            if(old==0)Copperline.say(p,"Builder’s ledger opened. Crafting, Project Table work, building and machine milestones advance your rank. Check /copperline build.");
+            if(old==0)Copperline.say(p,"Builder’s ledger opened. Crafting, Project Table work, building and machine milestones advance your rank. Check /coppermine build.");
             if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Base dividend chance: 1 in "+ODDS[TradeRanks.manual(r)-1]+"; standard dividends pay up to "+dividendXp(r)+" XP. Your lifetime practice also funds skill talents and masteries.");
             int xp=payXp?(bonusMarks>=18?16:10):0;
             ItemStack gift=workshopDividend(p.getRandom(),TradeRanks.manual(r),true,p,ProgressionConfig.building(p.server));
@@ -371,7 +371,7 @@ public final class BuilderSkill {
     private static int practice(ServerPlayer p,int v){
         var d=data(p);long old=marks(p),next=Math.min(Long.MAX_VALUE-v,old)+v;
         int r=rank(next);d.putLong("Marks",next);
-        if(old==0)Copperline.say(p,"Builder’s ledger opened. Crafting, Project Table work, building, hand cranking and machine milestones advance your rank. /copperline build shows your progress.");
+        if(old==0)Copperline.say(p,"Builder’s ledger opened. Crafting, Project Table work, building, hand cranking and machine milestones advance your rank. /coppermine build shows your progress.");
         if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Base dividend chance: 1 in "+ODDS[TradeRanks.manual(r)-1]+"; standard dividends pay up to "+dividendXp(r)+" XP. Your lifetime practice also funds skill talents and masteries.");
         return r;
     }
@@ -519,7 +519,7 @@ public final class BuilderSkill {
             Copperline.say(p,summary(p)+". Crafting, Project Table work, building structures, hand cranking, placing machines and unlocking workshop drawings all advance your rank.");
             return 1;
         };
-        e.getDispatcher().register(Commands.literal("copperline")
+        e.getDispatcher().register(Commands.literal(Copperline.COMMAND)
             .then(Commands.literal("build").executes(exec))
             .then(Commands.literal("craft").executes(exec)));
     }

@@ -63,18 +63,18 @@ public final class MaterialsShopGameTests {
     public static void everyNewMaterialStartsLockedExceptEmeraldAndDirectCommandsCannotBypassIt(GameTestHelper h) throws Exception {
         var player=actor(h,"MaterialBuyer");player.giveExperiencePoints(5000);
         var command=player.server.getCommands().getDispatcher();var source=player.createCommandSourceStack().withPermission(0);
-        h.assertTrue(command.execute("copperline shop materials",source)==1,"materials chat shelf is unavailable");
+        h.assertTrue(command.execute("coppermine shop materials",source)==1,"materials chat shelf is unavailable");
         int forms=0;
         for(var offer:MiningShop.STOCK)if(offer.shelf()==MiningShop.Shelf.MATERIALS){
             forms++;h.assertTrue(offer.item()!=Items.AIR&&offer.count()==1,"missing material or unexpected parcel size");
             if(offer.item()==Items.EMERALD)continue;
             long before=MiningShop.points(player);
-            h.assertTrue(!offer.unlocked(player)&&command.execute("copperline shop buy "+offer.id()+" stack",source)==0
+            h.assertTrue(!offer.unlocked(player)&&command.execute("coppermine shop buy "+offer.id()+" stack",source)==0
                 &&MiningShop.points(player)==before&&player.getInventory().countItem(offer.item())==0,
                 "locked material spent XP or bypassed first acquisition: "+offer.id());
         }
         var emerald=offer("minecraft:emerald");long before=MiningShop.points(player);
-        h.assertTrue(forms==22&&emerald.unlock().isEmpty()&&command.execute("copperline shop buy "+emerald.id(),source)==1
+        h.assertTrue(forms==22&&emerald.unlock().isEmpty()&&command.execute("coppermine shop buy "+emerald.id(),source)==1
             &&MiningShop.points(player)==before-emerald.cost()&&player.getInventory().countItem(Items.EMERALD)==1,
             "emerald was gated or charged incorrectly");h.succeed();
     }
@@ -173,7 +173,7 @@ public final class MaterialsShopGameTests {
         var bronze=offer("mycraft:bronze_ingot");player.giveExperiencePoints(bronze.cost()*2+1);
         Copperline.child(Copperline.data(player),"Mining").putLong("Marks",128);
         long marks=MiningSkill.marks(player);var command=player.server.getCommands().getDispatcher();var source=player.createCommandSourceStack().withPermission(0);
-        h.assertTrue(command.execute("copperline shop buy "+bronze.id()+" 4",source)==2
+        h.assertTrue(command.execute("coppermine shop buy "+bronze.id()+" 4",source)==2
             &&MiningShop.points(player)==1&&player.getInventory().countItem(bronze.item())==2&&MiningSkill.marks(player)==marks,
             "bulk metal purchase overspent currency, paid the wrong quantity or spent skill marks");
         player.giveExperiencePoints(100);

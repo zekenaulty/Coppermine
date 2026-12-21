@@ -124,7 +124,7 @@ final class DungeonRehearsal {
         catch (IOException error) { return error.getMessage(); }
         var slots = active.computeIfAbsent(level, ignored -> new HashMap<>());
         if (slots.values().stream().anyMatch(run -> run.owner.equals(player.getUUID())))
-            return "Your tryout is already open. Use /copperline qa tryout restart or leave.";
+            return "Your tryout is already open. Use /coppermine qa tryout restart or leave.";
         var requests = pending.computeIfAbsent(level, ignored -> new HashMap<>());
         if (requests.containsKey(player.getUUID())) return "An empty rehearsal site is already being checked.";
         var state = ProvingGroundSite.State.of(level);
@@ -255,7 +255,7 @@ final class DungeonRehearsal {
 
     private static Component action(String label, String verb) {
         return Component.literal(label).withStyle(s -> s.withUnderlined(true).withClickEvent(
-            new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/copperline qa tryout " + verb)));
+            new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/coppermine qa tryout " + verb)));
     }
 
     private static void clear(ServerLevel level, int slot) {

@@ -43,7 +43,7 @@ final class GeneralUtility {
 
     @SubscribeEvent
     static void commands(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("copperline")
+        event.getDispatcher().register(Commands.literal(Copperline.COMMAND)
             .then(Commands.literal("gather").executes(c -> gather(c.getSource().getPlayerOrException())))
             .then(Commands.literal("trail")
                 .executes(c -> bearing(c.getSource().getPlayerOrException(), false))
@@ -155,7 +155,7 @@ final class GeneralUtility {
         if (!PassiveSkillEffects.eligible(player) || SkillTrees.value(player, "general_wayback") <= 0)
             return deny(player, waybackLocked());
         remember(player, MARK);
-        player.sendSystemMessage(text("marked", "Saved %s. Use /copperline trail back for a bearing.",
+        player.sendSystemMessage(text("marked", "Saved %s. Use /coppermine trail back for a bearing.",
             Copperline.coords(player.blockPosition())));
         return 1;
     }
@@ -170,7 +170,7 @@ final class GeneralUtility {
         var point = Copperline.data(player).getCompound(back ? MARK : TOSS);
         long age = player.server.overworld().getGameTime() - point.getLong("Time");
         if (!point.contains("Position", 4) || !back && (age < 0 || age >= TOSS_TICKS))
-            return deny(player, back ? text("no_mark", "Save this spot with /copperline trail mark first.")
+            return deny(player, back ? text("no_mark", "Save this spot with /coppermine trail mark first.")
                 : text("no_trail", "No personal item toss in the last five minutes."));
         if (!player.level().dimension().location().toString().equals(point.getString("World")))
             return deny(player, text("elsewhere", "Return to %s for that bearing.", point.getString("World")));

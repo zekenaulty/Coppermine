@@ -31,7 +31,7 @@ final class HarvestReplant {
         var settings = SkillTrees.allocation(player, SkillTrees.Skill.HARVEST);
         if (enabled != null) settings.putBoolean("Replant", enabled);
         Copperline.say(player, "Replant " + (settings.getBoolean("Replant") ? "on" : "off")
-            + " · Uses one dropped seed or vegetable per ripe field crop. Crouch to skip. /copperline harvest replant on|off");
+            + " · Uses one dropped seed or vegetable per ripe field crop. Crouch to skip. /coppermine harvest replant on|off");
         return 1;
     }
 

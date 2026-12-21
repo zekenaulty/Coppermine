@@ -63,7 +63,7 @@ public final class DefenseSkill {
         if(amount==0)return 0;
         long before=marks(player),after=Math.min(Long.MAX_VALUE-amount,before)+amount;
         data.putLong("Marks",after);
-        if(before==0)player.sendSystemMessage(Component.literal("Defense practice opened. Health damage from any source trains you and your equipped armor. Open Skills or use /copperline skills defense to grow your defenses.")
+        if(before==0)player.sendSystemMessage(Component.literal("Defense practice opened. Health damage from any source trains you and your equipped armor. Open Skills or use /coppermine skills defense to grow your defenses.")
             .withStyle(ChatFormatting.GOLD));
         if(MiningSkill.rank(after)>MiningSkill.rank(before))
             player.displayClientMessage(Component.literal("Defense rank "+rank(player)+" · "+after+" skill XP earned").withStyle(ChatFormatting.GOLD),true);
@@ -79,7 +79,7 @@ public final class DefenseSkill {
     }
 
     @SubscribeEvent static void commands(RegisterCommandsEvent event){
-        event.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("defense").executes(context->{
+        event.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(Commands.literal("defense").executes(context->{
             Copperline.say(context.getSource().getPlayerOrException(),summary(context.getSource().getPlayerOrException()));
             return 1;
         })));

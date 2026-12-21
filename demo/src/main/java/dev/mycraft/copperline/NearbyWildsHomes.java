@@ -882,7 +882,7 @@ public final class NearbyWildsHomes {
                         return "Move failed";
                     }
                     tell("Your base moved to " + home.toShortString() + ", beside the native village at " + bell.toShortString()
-                        + ". /copperline rtp home revert moves it back.");
+                        + ". /coppermine rtp home revert moves it back.");
                     HubContent.goHome(player, HubContent.Home.WILDS, false);
                     return "Moved";
                 }

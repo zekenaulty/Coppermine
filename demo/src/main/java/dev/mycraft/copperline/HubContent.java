@@ -329,7 +329,7 @@ public final class HubContent {
             p.setRespawnPosition(kind.dimension,arrival,p.getYRot(),true,false);
             c.getSource().sendSuccess(()->Component.translatable("message.mycraft.home_gate.set"),false);return 1;
         }));
-        e.getDispatcher().register(Commands.literal("copperline").then(home)
+        e.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(home)
             .then(Commands.literal("guide").executes(c->{WorkshopManual.give(c.getSource().getPlayerOrException());return 1;}))
             .then(Commands.literal("hub").then(Commands.literal("rebuild").requires(c->c.hasPermission(2))
                 .executes(c->{var l=c.getSource().getLevel();if(!isHub(l))return 0;

@@ -71,6 +71,6 @@ public final class MiningFocus {
         var command = Commands.literal("focus").executes(ctx -> focus(ctx.getSource().getPlayerOrException(), null));
         for (var name : NAMES) command.then(Commands.literal(name).executes(ctx -> focus(ctx.getSource().getPlayerOrException(), name)));
         command.then(Commands.literal("off").executes(ctx -> focus(ctx.getSource().getPlayerOrException(), "off")));
-        event.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("mining").then(command)));
+        event.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(Commands.literal("mining").then(command)));
     }
 }

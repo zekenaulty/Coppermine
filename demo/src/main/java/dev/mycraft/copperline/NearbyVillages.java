@@ -218,9 +218,9 @@ public final class NearbyVillages {
         }
         if (entry.status == Status.BLOCKED)
             return "Nearby village needs attention: " + entry.reason
-                + ". Existing builds were kept. Use /copperline village nearby retry after clearing the obstruction.";
+                + ". Existing builds were kept. Use /coppermine village nearby retry after clearing the obstruction.";
         return "Checking a village within 12 chunks of your team's first arrival · " + entry.reason
-            + ". Use /copperline village nearby for its address and status.";
+            + ". Use /coppermine village nearby for its address and status.";
     }
 
     @SubscribeEvent
@@ -243,7 +243,7 @@ public final class NearbyVillages {
 
     @SubscribeEvent
     static void commands(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("village")
+        event.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(Commands.literal("village")
             .then(Commands.literal("nearby").executes(context -> status(context.getSource().getPlayerOrException(), false))
                 .then(Commands.literal("retry").executes(context -> status(context.getSource().getPlayerOrException(), true))))));
     }

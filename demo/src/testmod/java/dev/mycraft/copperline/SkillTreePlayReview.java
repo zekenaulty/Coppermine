@@ -73,7 +73,7 @@ public final class SkillTreePlayReview {
         atlas.putLong("Charted",400);
         data.putBoolean(READY,true);
         player.sendSystemMessage(Component.literal("SKILL TREE REVIEW: supplied 2,000 Marks per trade and 400 charted chunks once. "
-            +"Survival is active; these are QA earnings, not natural acquisition. Open /copperline skills and use the normal controls."));
+            +"Survival is active; these are QA earnings, not natural acquisition. Open /coppermine skills and use the normal controls."));
         return 1;
     }
 

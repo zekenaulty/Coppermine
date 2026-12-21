@@ -38,7 +38,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-/** {@code /copperline qa}: travel, selection, export, live templates and rebuilds for the Proving Ground. */
+/** {@code /coppermine qa}: travel, selection, export, live templates and rebuilds for the Proving Ground. */
 @EventBusSubscriber(modid = "mycraft")
 public final class ProvingGroundCommands {
     private ProvingGroundCommands() {}
@@ -101,7 +101,7 @@ public final class ProvingGroundCommands {
                     .executes(c -> rebuild(c.getSource(), "village", StringArgumentType.getString(c, "style")))))
             .then(Commands.literal("plot").then(Commands.argument("template", ResourceLocationArgument.id()).suggests(PLOTS)
                 .executes(c -> rebuildPlot(c.getSource(), ResourceLocationArgument.getId(c, "template"))))));
-        event.getDispatcher().register(Commands.literal("copperline").then(qa));
+        event.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(qa));
     }
 
     // ---------------------------------------------------------------- helpers
@@ -190,11 +190,11 @@ public final class ProvingGroundCommands {
         }
         visit(source, rooms.getFirst().template());
         player.sendSystemMessage(Component.literal("Browse shipped library rooms").withStyle(s -> s.withColor(ChatFormatting.GOLD)
-            .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/copperline qa library"))));
+            .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/coppermine qa library"))));
         player.sendSystemMessage(Component.literal("Underworks drafting plots · click a room to visit"));
         for (var room : rooms) player.sendSystemMessage(Component.literal(room.entry().title()).withStyle(s ->
             s.withColor(ChatFormatting.AQUA).withUnderlined(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,
-                "/copperline qa goto " + room.template()))));
+                "/coppermine qa goto " + room.template()))));
         return 1;
     }
 
@@ -208,13 +208,13 @@ public final class ProvingGroundCommands {
         int first = (page - 1) * 12;
         for (var room : rooms.subList(first, Math.min(first + 12, rooms.size())))
             source.sendSuccess(() -> Component.literal(room.title()).withStyle(s -> s.withColor(ChatFormatting.AQUA)
-                .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/copperline qa goto " + room.template()))), false);
+                .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/coppermine qa goto " + room.template()))), false);
         if (page > 1 || page < pages) source.sendSuccess(() -> {
             var navigation = Component.empty();
             if (page > 1) navigation.append(Component.literal("« Previous  ").withStyle(s -> s.withClickEvent(
-                new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/copperline qa library " + (page - 1)))));
+                new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/coppermine qa library " + (page - 1)))));
             if (page < pages) navigation.append(Component.literal("Next »").withStyle(s -> s.withClickEvent(
-                new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/copperline qa library " + (page + 1)))));
+                new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/coppermine qa library " + (page + 1)))));
             return navigation;
         }, false);
         return 1;
@@ -256,9 +256,9 @@ public final class ProvingGroundCommands {
         var level = source.getServer().getLevel(ProvingGround.DIMENSION);
         Optional<ProvingGroundSite.Plot> plot = template == null ? plotHere(player)
             : level == null ? Optional.empty() : ProvingGroundSite.State.of(level).plot(template);
-        if (plot.isEmpty()) return fail(source, template == null ? "Stand in a showcase plot, or name one: /copperline qa select <template>."
+        if (plot.isEmpty()) return fail(source, template == null ? "Stand in a showcase plot, or name one: /coppermine qa select <template>."
             : "No showcase plot holds " + template + ".");
-        if (!ProvingGround.inside(player)) return fail(source, "Selections are made in the world you stand in. Use /copperline qa goto " + plot.get().template() + " first.");
+        if (!ProvingGround.inside(player)) return fail(source, "Selections are made in the world you stand in. Use /coppermine qa goto " + plot.get().template() + " first.");
         var box = plot.get().box();
         var selection = WorldEditServerState.getSelections().getOrCreate(player.getUUID());
         selection.setMode(SelectionMode.CUBOID);
@@ -298,13 +298,13 @@ public final class ProvingGroundCommands {
             if (inside) plot = covered(level, BoundingBox.fromCorners(min, max)).orElse(null);
         } else {
             plot = plotHere(player).orElse(null);
-            if (plot == null) return fail(source, "Select the building first (/copperline qa select, or the WorldEdit Wand), or stand in a showcase plot.");
+            if (plot == null) return fail(source, "Select the building first (/coppermine qa select, or the WorldEdit Wand), or stand in a showcase plot.");
             min = plot.origin();
             size = plot.size();
         }
         if (named != null && plot != null && !plot.template().equals(named)) plot = null;
         var id = named != null ? named : plot != null ? plot.template() : null;
-        if (id == null) return fail(source, "This selection is not a showcase plot. Name the template: /copperline qa export <namespace:path>.");
+        if (id == null) return fail(source, "This selection is not a showcase plot. Name the template: /coppermine qa export <namespace:path>.");
         if (!WorldEditLimits.allow(source, (long) size.getX() * size.getY() * size.getZ(), "The selection")) return 0;
         try {
             var result = ProvingGroundTemplates.export(player, id, min, size, plot, live);
@@ -313,7 +313,7 @@ public final class ProvingGroundCommands {
                 + result.changes() + " blocks differ from the shipped template)."), false);
             source.sendSuccess(() -> copyable("File: ", result.nbt().toString()), false);
             if (live) source.sendSuccess(() -> Component.literal("Live in this save: villages generated from now on use it. "
-                + "/copperline qa revert " + id + " undoes that."), false);
+                + "/coppermine qa revert " + id + " undoes that."), false);
             return 1;
         } catch (IOException failed) {
             return fail(source, "Export failed: " + failed.getMessage());

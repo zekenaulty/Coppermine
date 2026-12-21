@@ -99,8 +99,12 @@ public enum IndustrialProfile {
         data.putString("IndustryGuide", profile.id());
         player.sendSystemMessage(Component.literal("Industry • " + profile.id() + " • " + profile.description + " ")
                 .withStyle(ChatFormatting.GOLD)
-                .append(Component.literal("[Recipe and shop guide]").withStyle(style -> style.withColor(ChatFormatting.AQUA)
-                        .withUnderlined(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/copperline difficulty")))));
+                .append(guideLink()));
+    }
+
+    static Component guideLink() {
+        return Component.literal("[Recipe and shop guide]").withStyle(style -> style.withColor(ChatFormatting.AQUA)
+                .withUnderlined(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/coppermine difficulty")));
     }
 
     static LiteralArgumentBuilder<CommandSourceStack> command() {
@@ -113,13 +117,13 @@ public enum IndustrialProfile {
             source.sendSuccess(() -> Component.literal("Industry • " + live.id() + " — " + live.description
                     + (journal.pending() == null ? "" : "\nAfter restart • " + journal.pending())), false);
             source.sendSuccess(() -> Component.literal("Use JEI and the Project Table for current recipes. Quest examples use Normal."
-                    + " Check /copperline shop parts for live prices and production counts."), false);
+                    + " Check /coppermine shop parts for live prices and production counts."), false);
             if (live != EASY) source.sendSuccess(() -> Component.literal("Before Refinery Works, run cobbled deepslate through the rolls"
                     + " and cobble through an unmeshed Quarry on Full line. Crouch-use paper to observe an automated run."), false);
             for (var p : values()) if (p != live)
                 source.sendSuccess(() -> Component.literal(p.id() + " — " + p.description), false);
             if (source.hasPermission(2))
-                source.sendSuccess(() -> Component.literal("/copperline difficulty set <mode> • restart to apply, or cancel before restart."), false);
+                source.sendSuccess(() -> Component.literal("/coppermine difficulty set <mode> • restart to apply, or cancel before restart."), false);
             return 1;
         }).then(set).then(Commands.literal("cancel").requires(s -> s.hasPermission(2))
                 .executes(c -> change(c.getSource(), null)))

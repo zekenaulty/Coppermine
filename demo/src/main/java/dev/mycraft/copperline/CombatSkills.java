@@ -239,7 +239,7 @@ public final class CombatSkills {
         long next = Math.min(Long.MAX_VALUE - amount, old) + amount;
         data(player, sword).putLong("Marks", next);
         if (old == 0) player.sendSystemMessage(Component.literal((sword ? "Swordsmanship" : "Combat")
-            + " practice opened. Spend its skill XP on passives in /copperline skills.").withStyle(ChatFormatting.GOLD));
+            + " practice opened. Spend its skill XP on passives in /coppermine skills.").withStyle(ChatFormatting.GOLD));
         int rank = MiningSkill.rank(next);
         if (rank > MiningSkill.rank(old)) player.displayClientMessage(Component.literal((sword ? "Swordsmanship" : "Combat")
             + " rank " + rank + " · " + next + " skill XP earned").withStyle(ChatFormatting.GOLD), true);
@@ -253,10 +253,10 @@ public final class CombatSkills {
     }
 
     private static void commands(RegisterCommandsEvent event) {
-        var root = Commands.literal("copperline");
+        var root = Commands.literal(Copperline.COMMAND);
         for (boolean sword : new boolean[]{false, true}) root.then(Commands.literal(sword ? "swordsmanship" : "combat").executes(context -> {
             var player = context.getSource().getPlayerOrException();
-            Copperline.say(player, summary(player, sword) + " Open /copperline skills to invest.");
+            Copperline.say(player, summary(player, sword) + " Open /coppermine skills to invest.");
             return 1;
         }));
         event.getDispatcher().register(root);

@@ -44,7 +44,7 @@ public final class VillageWorkshopPlayReview {
 
     private static List<String> astra() {
         if (SURVEY) return java.util.stream.IntStream.range(0,22)
-            .mapToObj(i -> i==21 ? "copperline village" : "village_workshop_review view "+i).toList();
+            .mapToObj(i -> i==21 ? "coppermine village" : "village_workshop_review view "+i).toList();
         var commands = new java.util.ArrayList<>(List.of("astra crown","astra river","astra highland"));
         for (var key : AstraVillage.book().plots().keySet()) commands.add("astra crown " + key);
         for (int i=40;i<48;i++) commands.add("village_workshop_review view "+i);

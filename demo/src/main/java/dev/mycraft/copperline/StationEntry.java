@@ -20,7 +20,7 @@ public final class StationEntry {
 
     @SubscribeEvent
     public static void register(RegisterCommandsEvent e) {
-        e.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("entry")
+        e.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(Commands.literal("entry")
                 .then(Commands.argument("words", StringArgumentType.greedyString()).executes(c ->
                         write(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "words"))))));
     }

@@ -45,7 +45,7 @@ public final class VillageLegacyLayoutGameTests {
     private static void command(Scene scene, String text) {
         var player = scene.player();
         player.serverLevel().getServer().getCommands().performPrefixedCommand(player.createCommandSourceStack(),
-            "copperline village industry " + text);
+            "coppermine village industry " + text);
     }
 
     private static void contact(Scene scene) {

@@ -143,16 +143,16 @@ public class VillageIndustryGameTests {
         helper.runAfterDelay(3, () -> {
             var commands = level.getServer().getCommands();
             NeoForge.EVENT_BUS.post(new PlayerInteractEvent.EntityInteract(player, InteractionHand.MAIN_HAND, worker));
-            commands.performPrefixedCommand(player.createCommandSourceStack(), "copperline village industry accept watch_store");
+            commands.performPrefixedCommand(player.createCommandSourceStack(), "coppermine village industry accept watch_store");
             helper.assertTrue(!VillageIndustry.active(player), "a Farmer issued the Mason's job");
             worker.setVillagerData(worker.getVillagerData().setProfession(VillagerProfession.MASON));
-            commands.performPrefixedCommand(player.createCommandSourceStack(), "copperline village industry accept watch_store");
+            commands.performPrefixedCommand(player.createCommandSourceStack(), "coppermine village industry accept watch_store");
             helper.assertTrue(VillageIndustry.active(player), "Mason could not issue the open contract");
-            commands.performPrefixedCommand(player.createCommandSourceStack(), "copperline village industry inspect");
+            commands.performPrefixedCommand(player.createCommandSourceStack(), "coppermine village industry inspect");
             helper.assertTrue(player.totalExperience == 0, "unfinished work paid");
             place(helper, shape, floor, Rotation.NONE);
-            commands.performPrefixedCommand(player.createCommandSourceStack(), "copperline village industry inspect");
-            commands.performPrefixedCommand(player.createCommandSourceStack(), "copperline village industry inspect");
+            commands.performPrefixedCommand(player.createCommandSourceStack(), "coppermine village industry inspect");
+            commands.performPrefixedCommand(player.createCommandSourceStack(), "coppermine village industry inspect");
             var id = worker.getPersistentData().getString("CopperlineSettlement");
             var town = VillageCommissions.Villages.in(level).site(id);
             helper.assertTrue(player.totalExperience == 768 && BuilderSkill.marks(player) == 768
@@ -192,7 +192,7 @@ public class VillageIndustryGameTests {
         helper.runAfterDelay(3, () -> {
             var commands = level.getServer().getCommands();
             NeoForge.EVENT_BUS.post(new PlayerInteractEvent.EntityInteract(player, InteractionHand.MAIN_HAND, resident));
-            commands.performPrefixedCommand(player.createCommandSourceStack(), "copperline village industry accept dispatch_post");
+            commands.performPrefixedCommand(player.createCommandSourceStack(), "coppermine village industry accept dispatch_post");
             helper.assertTrue(VillageIndustry.active(player), "dispatch contract was not accepted");
             place(helper, VillageSchematics.get("dispatch_post"), origin, Rotation.NONE);
             helper.assertTrue(level.getBlockEntity(worker.getBlockPos()) == worker
@@ -202,7 +202,7 @@ public class VillageIndustryGameTests {
             player.setPos(fixture.table().getBlockPos().getX() + .5, origin.getY() + 1,
                 fixture.table().getBlockPos().getZ() - .5);
             commands.performPrefixedCommand(player.createCommandSourceStack(),
-                "copperline village industry dispatch " + at.getX() + " " + at.getY() + " " + at.getZ());
+                "coppermine village industry dispatch " + at.getX() + " " + at.getY() + " " + at.getZ());
         });
         helper.succeedWhen(() -> {
             var target = level.getBlockEntity(fixture.barrel().getBlockPos());
@@ -214,7 +214,7 @@ public class VillageIndustryGameTests {
                 "dispatch settled the commission before village inspection");
             int priorXp = player.totalExperience;
             long priorMarks = BuilderSkill.marks(player);
-            level.getServer().getCommands().performPrefixedCommand(player.createCommandSourceStack(), "copperline village industry inspect");
+            level.getServer().getCommands().performPrefixedCommand(player.createCommandSourceStack(), "coppermine village industry inspect");
             helper.assertTrue(player.totalExperience - priorXp == 1024 && BuilderSkill.marks(player) - priorMarks == 1024
                 && Copperline.has(player, "village_industry/dispatch_post"),
                 "worker delivery did not close the village commission");

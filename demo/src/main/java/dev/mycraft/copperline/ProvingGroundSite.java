@@ -452,7 +452,7 @@ public final class ProvingGroundSite {
         var gate = hallGate(center);
         level.setBlock(gate, ProvingGround.GATE.get().defaultBlockState(), flags);
         sign(level, gate.east(), "Proving Gate", "empty hand:", "back where you", "came from");
-        sign(level, gate.west(), "Village: north", "Showcase: south", "Dungeons: east", "/copperline qa");
+        sign(level, gate.west(), "Village: north", "Showcase: south", "Dungeons: east", "/coppermine qa");
     }
 
     // ---------------------------------------------------------------- the village
@@ -678,7 +678,7 @@ public final class ProvingGroundSite {
             state.villageReady = true;
             state.setDirty();
         }));
-        queue(new Job("village", level, tasks, () -> ProvingGround.announce(level, "The village is ready.", "/copperline qa village")));
+        queue(new Job("village", level, tasks, () -> ProvingGround.announce(level, "The village is ready.", "/coppermine qa village")));
     }
 
     /** Clears every plot and lays the showcase out again from the current templates, overrides included. */
@@ -704,7 +704,7 @@ public final class ProvingGroundSite {
         queue(new Job("showcase", level, tasks, () -> {
             state.showcaseReady = true;
             state.setDirty();
-            ProvingGround.announce(level, "The showcase is ready: " + plots.size() + " buildings.", "/copperline qa hall");
+            ProvingGround.announce(level, "The showcase is ready: " + plots.size() + " buildings.", "/coppermine qa hall");
         }));
     }
 
@@ -755,7 +755,7 @@ public final class ProvingGroundSite {
                 if (text.getMessage(0, false).getString().equals("Village: north")
                     && text.getMessage(1, false).getString().equals("Showcase: south")
                     && text.getMessage(2, false).getString().isEmpty()
-                    && text.getMessage(3, false).getString().equals("/copperline qa"))
+                    && text.getMessage(3, false).getString().equals("/coppermine qa"))
                     sign.setText(text.setMessage(2, Component.literal("Dungeons: east")), true);
             }
         }

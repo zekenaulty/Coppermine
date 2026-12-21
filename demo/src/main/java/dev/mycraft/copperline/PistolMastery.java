@@ -253,7 +253,7 @@ public final class PistolMastery {
         player.sendSystemMessage(Component.translatable("pistol.mycraft.slaying.rules").withStyle(ChatFormatting.GRAY));
         player.sendSystemMessage(Component.translatable("pistol.mycraft.slaying.skills")
             .withStyle(style -> style.withColor(ChatFormatting.AQUA)
-                .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/copperline skills marksmanship"))));
+                .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/coppermine skills marksmanship"))));
         if (current > 1) player.sendSystemMessage(pageLink(current - 1));
         if (current < pages) player.sendSystemMessage(pageLink(current + 1));
         return entries.size();
@@ -261,11 +261,11 @@ public final class PistolMastery {
 
     private static Component pageLink(int page) {
         return Component.translatable("pistol.mycraft.slaying.page", page).withStyle(style -> style
-            .withColor(ChatFormatting.AQUA).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/copperline pistol " + page)));
+            .withColor(ChatFormatting.AQUA).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/coppermine pistol " + page)));
     }
 
     @SubscribeEvent public static void commands(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("pistol")
+        event.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(Commands.literal("pistol")
             .executes(context -> ledger(context.getSource().getPlayerOrException(), 1))
             .then(Commands.argument("page", IntegerArgumentType.integer(1))
                 .executes(context -> ledger(context.getSource().getPlayerOrException(), IntegerArgumentType.getInteger(context, "page"))))));

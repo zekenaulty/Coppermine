@@ -157,7 +157,7 @@ public final class HarvestSkill {
     private static void award(ServerLevel level,BlockPos pos,BlockState state,ServerPlayer p,int v,ItemStack tool,List<ItemStack> suppliedFind,boolean fishing){
         var d=data(p);long old=marks(p),next=TradeRanks.add(d,v+BeltContent.useBonus(p,tool,v));
         int r=rank(next);
-        if(old==0)Copperline.say(p,"Harvest ledger opened. Your first find turns up within 10 harvests. /copperline harvest shows your rank. Spend XP with /copperline shop.");
+        if(old==0)Copperline.say(p,"Harvest ledger opened. Your first find turns up within 10 harvests. /coppermine harvest shows your rank. Spend XP with /coppermine shop.");
         if(r>rank(old))Copperline.say(p,"Harvest rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Base find chance: 1 in "+ODDS[TradeRanks.manual(r)-1]+"; finds pay "+findXp(r)+" XP. Your lifetime practice also funds skill talents and masteries.");
         // Ultimine tree or crop batches credit every harvested block and share one bonus roll per server tick.
         long tick=p.server.overworld().getGameTime();
@@ -364,7 +364,7 @@ public final class HarvestSkill {
     }
 
     private static void commands(RegisterCommandsEvent e){
-        e.getDispatcher().register(Commands.literal("copperline")
+        e.getDispatcher().register(Commands.literal(Copperline.COMMAND)
             .then(Commands.literal("harvest").then(HarvestReplant.command()).executes(ctx->{
                 var p=ctx.getSource().getPlayerOrException();
                 Copperline.say(p,summary(p)+". Trees, gourds, ripe crops and successful fishing catches earn 2 marks; grass, leaves, cane, kelp and berries earn 1. Each harvest can yield extra timber, produce or shore supplies and vanilla XP.");

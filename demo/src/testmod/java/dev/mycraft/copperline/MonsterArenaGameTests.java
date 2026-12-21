@@ -145,7 +145,7 @@ public final class MonsterArenaGameTests {
             "repeated entry replaced the departure with an arena location or restarted the run");
         MonsterArena.leave(player); h.assertTrue(MonsterArena.finishReturn(player), "first voluntary return failed");
         exact(h, player, h.getLevel(), original, 0, 0);
-        player.server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), "copperline home arena");
+        player.server.getCommands().performPrefixedCommand(player.createCommandSourceStack(), "coppermine home arena");
         h.assertTrue(MonsterArena.inside(player) && center.equals(MonsterArena.home(player))
                 && MonsterArena.session(player) != session, "home arena alias failed to revisit the same personal arena");
         h.succeed();

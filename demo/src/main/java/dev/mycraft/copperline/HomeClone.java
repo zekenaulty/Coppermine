@@ -32,7 +32,7 @@ final class HomeClone {
             home.then(literal.then(Commands.argument("down",IntegerArgumentType.integer(19,127)).then(up)));
         }
         home.then(Commands.literal("revert").executes(ctx->HomeRelocation.startRevert(ctx.getSource().getPlayerOrException())));
-        e.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("rtp").then(home)));
+        e.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(Commands.literal("rtp").then(home)));
     }
     private static int start(ServerPlayer p,int down,int up,boolean move) {
         var level=p.serverLevel();
@@ -53,7 +53,7 @@ final class HomeClone {
         if(min.getY()<level.getMinBuildHeight() || max.getY()>=level.getMaxBuildHeight()
             || 4L*radius*radius*(down+up+1)>1048576L) {Copperline.say(p,"Clone volume exceeds limits.");return 0;}
         if(!home.arrivalInside(min,max)){
-            Copperline.say(p,"Use /copperline home set inside the base first. The arrival, floor and headroom must fit within "
+            Copperline.say(p,"Use /coppermine home set inside the base first. The arrival, floor and headroom must fit within "
                 +min.toShortString()+" through "+max.toShortString()+".");return 0;
         }
         if(kind==HubContent.Home.WILDS)return NearbyWildsHomes.requestClone(p,home,min,max,move)?1:0;

@@ -42,6 +42,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @Mod("mycraft")
 public class Copperline {
+    static final String COMMAND = "coppermine";
     static final String HOME="home", FIELD="field", OWNER="CopperlineOwner";
     static final String KILN="field/kiln", ORIGIN="field/origin", SURVEY="field/survey", AGE="field/age_two",
         PRESS="resonance/pressed", TUNED="resonance/tuned", DELIVERY="resonance/delivery",
@@ -125,6 +126,7 @@ public class Copperline {
         NeoForge.EVENT_BUS.addListener(Copperline::login);
         NeoForge.EVENT_BUS.addListener(Copperline::assayEntry);
         NeoForge.EVENT_BUS.addListener(Copperline::commands);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Copperline::legacyCommands);
     }
 
     static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath("mycraft",path); }
@@ -366,7 +368,7 @@ public class Copperline {
         }
         if (b.getPersistentData().hasUUID(OWNER)&&!owns(b,p)) {say(p,"Another surveyor has signed this station.");return;}
         String k=!d.contains(HOME)?HOME:!d.contains(FIELD)?FIELD:null;
-        if(k==null){say(p,"Both ends are signed. To relocate one, stand at it and use /copperline release home or node.");return;}
+        if(k==null){say(p,"Both ends are signed. To relocate one, stand at it and use /coppermine release home or node.");return;}
         if ((b instanceof AdvancedRefineryEntity||storage instanceof ProjectTableEntity&&FIELD.equals(k))&&!StationEndpoint.fitted(level,at)) {
             say(p,"Fit a Transit Node before signing this machine as a freight address.");return;
         }
@@ -519,8 +521,17 @@ public class Copperline {
     static void login(PlayerEvent.PlayerLoggedInEvent e) {
         if(e.getEntity() instanceof ServerPlayer p){IntegrationPlan.creditLesserMills(p);IntegrationPlan.Mastery.earned(p);IndustrialProfile.welcome(p);if(!data(p).getBoolean("issued")){Journal.issue(p);say(p,"Ada Pike left a ledger in your pack. Read it, then open your inventory's quest book to begin Fieldwork.");}else Journal.refresh(p);}
     }
+    /** Alias the completed root on every dispatcher rebuild. Redirects handle children only,
+     * so explicitly share the bare command too. All subcommand permissions stay on their original nodes. */
+    private static void legacyCommands(RegisterCommandsEvent event) {
+        var dispatcher = event.getDispatcher();
+        var primary = dispatcher.getRoot().getChild(COMMAND);
+        dispatcher.register(Commands.literal("copperline").requires(primary.getRequirement())
+                .executes(primary.getCommand()).redirect(primary));
+    }
+
     static void commands(RegisterCommandsEvent e) {
-        var root=Commands.literal("copperline");
+        var root=Commands.literal(COMMAND);
         root.then(IndustrialProfile.command());
         root.executes(c->{var p=c.getSource().getPlayerOrException();say(p,Journal.status(p));return 1;});
         root.then(Commands.literal("status").executes(c->{var p=c.getSource().getPlayerOrException();say(p,Journal.status(p));return 1;}));

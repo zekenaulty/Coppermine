@@ -342,7 +342,7 @@ final class VillageCommissions {
                     + center.offset(-24, 1, 26).toShortString() + " or " + center.offset(34, 1, 26).toShortString()
                     + ". Check the ground before building.");
         }
-        Copperline.say(player, "Crouch-use an adult villager for commissions. Use /copperline village recruit near a bell, bed and vise.");
+        Copperline.say(player, "Crouch-use an adult villager for commissions. Use /coppermine village recruit near a bell, bed and vise.");
     }
 
     private static void boards(ServerPlayer player, Villager villager, String id) {
@@ -377,7 +377,7 @@ final class VillageCommissions {
 
     static void action(ServerPlayer player, String label, String action) {
         player.sendSystemMessage(Component.literal(label).withStyle(style -> style.withColor(ChatFormatting.AQUA)
-            .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/copperline village" + (action.isEmpty() ? "" : " " + action)))));
+            .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/coppermine village" + (action.isEmpty() ? "" : " " + action)))));
     }
 
     static boolean paid(CompoundTag data, String village, VillageBlueprint plan) {
@@ -621,6 +621,6 @@ final class VillageCommissions {
         village.then(Commands.literal("recruit").executes(ctx -> recruit(ctx.getSource().getPlayerOrException())));
         village.then(VillageIndustry.commands());
         village.then(VillageBoard.commands());
-        event.getDispatcher().register(Commands.literal("copperline").then(village));
+        event.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(village));
     }
 }

@@ -23,14 +23,14 @@ public class StationEntryGameTests {
         CopperlineGameTests.use(p,at,Items.COPPER_INGOT,1);
         var dispatcher=level.getServer().getCommands().getDispatcher();
         var sender=p.createCommandSourceStack().withPermission(0);
-        h.assertTrue(dispatcher.execute("copperline entry Before the first run",sender)==0,"wrote before making a delivery");
+        h.assertTrue(dispatcher.execute("coppermine entry Before the first run",sender)==0,"wrote before making a delivery");
         // Only this isolated command test supplies the prerequisite. The full route test earns it in play.
         Copperline.record(p,Copperline.DELIVERY);
         p.setPos(at.getX()+12,at.getY(),at.getZ());
-        h.assertTrue(dispatcher.execute("copperline entry Too far",p.createCommandSourceStack().withPermission(0))==0,"wrote remotely");
+        h.assertTrue(dispatcher.execute("coppermine entry Too far",p.createCommandSourceStack().withPermission(0))==0,"wrote remotely");
         p.setPos(at.getX()+.5,at.getY(),at.getZ()+1);
-        h.assertTrue(dispatcher.execute("copperline entry Lamps for the night shift",p.createCommandSourceStack().withPermission(0))==1,"ordinary player could not sign");
-        h.assertTrue(dispatcher.execute("copperline entry The lamps made it",p.createCommandSourceStack().withPermission(0))==1,"could not revise own entry");
+        h.assertTrue(dispatcher.execute("coppermine entry Lamps for the night shift",p.createCommandSourceStack().withPermission(0))==1,"ordinary player could not sign");
+        h.assertTrue(dispatcher.execute("coppermine entry The lamps made it",p.createCommandSourceStack().withPermission(0))==1,"could not revise own entry");
         var pages=Journal.content(p).pages().stream().map(page->page.raw().getString()).toList();
         h.assertTrue(pages.stream().anyMatch(s->s.contains("The lamps made it") && s.contains(Copperline.coords(at))),"no signed page for the real site");
         h.assertTrue(pages.stream().noneMatch(s->s.contains("Lamps for the night shift")),"revisions left two entries");

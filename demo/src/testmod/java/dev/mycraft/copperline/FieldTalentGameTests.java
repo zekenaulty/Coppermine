@@ -35,7 +35,7 @@ public final class FieldTalentGameTests {
     }
 
     private static int run(ServerPlayer player, String command) throws CommandSyntaxException {
-        return player.server.getCommands().getDispatcher().execute("copperline " + command,
+        return player.server.getCommands().getDispatcher().execute("coppermine " + command,
             player.createCommandSourceStack().withPermission(0));
     }
 

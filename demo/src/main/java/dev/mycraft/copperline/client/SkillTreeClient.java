@@ -41,7 +41,7 @@ public final class SkillTreeClient {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.getConnection() == null || !mc.player.isAlive() || mc.player.isSpectator()) return;
         if (mc.screen != null && mc.player.containerMenu != mc.player.inventoryMenu) mc.player.closeContainer();
-        mc.getConnection().sendCommand("copperline skills");
+        mc.getConnection().sendCommand("coppermine skills");
     }
 
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {

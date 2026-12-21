@@ -182,11 +182,11 @@ final class CompanionRecovery extends SavedData {
 
     private static void notifyLoss(ServerPlayer player) {
         Copperline.record(player, LOST);
-        Copperline.say(player, "Your companion's bond is recoverable. See The Homestead or use /copperline companion.");
+        Copperline.say(player, "Your companion's bond is recoverable. See The Homestead or use /coppermine companion.");
     }
 
     @SubscribeEvent static void commands(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("companion")
+        event.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(Commands.literal("companion")
                 .executes(c -> list(c.getSource().getPlayerOrException()))
                 .then(Commands.literal("reclaim").executes(c -> reclaim(c.getSource().getPlayerOrException(), ""))
                         .then(Commands.argument("bond", StringArgumentType.word()).executes(c ->
@@ -201,7 +201,7 @@ final class CompanionRecovery extends SavedData {
         }
         data.entries.forEach((bond, entry) -> {
             if (entry.state() == State.LOST && entry.owner().equals(player.getUUID())) {
-                Copperline.say(player, entry.snapshot().getHoverName().getString()+" · /copperline companion reclaim "+bond);
+                Copperline.say(player, entry.snapshot().getHoverName().getString()+" · /coppermine companion reclaim "+bond);
             }
         });
         return 1;
@@ -216,7 +216,7 @@ final class CompanionRecovery extends SavedData {
                 && pair.getValue().owner().equals(player.getUUID())
                 && (requested.isBlank() || pair.getKey().toString().equalsIgnoreCase(requested))).toList();
         if (matches.size() != 1 || !matches.getFirst().getValue().snapshot().is(CompanionContent.COMPANION.get())) {
-            Copperline.say(player, "Use /copperline companion to see which bonds you can reclaim.");
+            Copperline.say(player, "Use /coppermine companion to see which bonds you can reclaim.");
             return 0;
         }
         int slot = player.getInventory().getFreeSlot();

@@ -158,8 +158,8 @@ public final class VillageBoardGameTests {
 
             VillageIndustryGameTests.place(helper, VillageSchematics.get("watch_store"), floor, Rotation.NONE);
             var commands = level.getServer().getCommands();
-            commands.performPrefixedCommand(player.createCommandSourceStack(), "copperline village industry inspect");
-            commands.performPrefixedCommand(player.createCommandSourceStack(), "copperline village industry inspect");
+            commands.performPrefixedCommand(player.createCommandSourceStack(), "coppermine village industry inspect");
+            commands.performPrefixedCommand(player.createCommandSourceStack(), "coppermine village industry inspect");
             helper.assertTrue(player.totalExperience == 768 && player.getInventory().countItem(Items.LANTERN) == 12
                     && Copperline.has(player, "village_industry/watch_store"), "the board's job did not pay once through the Mason's claim");
             helper.assertTrue(VillageBoard.listing(player, village.board()).find("watch_store").status() == VillageBoard.Status.DONE,

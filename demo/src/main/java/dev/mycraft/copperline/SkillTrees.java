@@ -283,19 +283,19 @@ public final class SkillTrees {
             2, 1, 1, List.of(), 1, Unit.TOGGLE);
         general(nodes, "general_mobile_meal", "Trail Meal", "Keep half your movement input while eating food. Does not affect drinks or weapons.",
             2, 2, 1, List.of(new Requirement("general_quick_meal", 1)), 1, Unit.TOGGLE);
-        general(nodes, "general_gather", "Gather", "Use /copperline gather for your own recent block drops within 2, 3 or 4 blocks. Turn off your belt magnet first.",
+        general(nodes, "general_gather", "Gather", "Use /coppermine gather for your own recent block drops within 2, 3 or 4 blocks. Turn off your belt magnet first.",
             0, 3, 3, List.of(), 1, Unit.BLOCKS);
         general(nodes, "general_familiar", "Familiar", "Limit Gather to items matching stacks in your inventory or equipped belt. Switch off to gather all eligible drops.",
             1, 3, 1, List.of(new Requirement("general_gather", 1)), 1, Unit.TOGGLE);
-        general(nodes, "general_trail", "Trail", "Use /copperline trail within five minutes for a bearing to your last throw point.",
+        general(nodes, "general_trail", "Trail", "Use /coppermine trail within five minutes for a bearing to your last throw point.",
             0, 4, 1, List.of(), 1, Unit.TOGGLE);
-        general(nodes, "general_wayback", "Wayback", "Use /copperline trail mark here, then /copperline trail back for a bearing to your saved spot.",
+        general(nodes, "general_wayback", "Wayback", "Use /coppermine trail mark here, then /coppermine trail back for a bearing to your saved spot.",
             1, 4, 1, List.of(), 1, Unit.TOGGLE);
 
         technique(nodes, Skill.HARVEST, "harvest_replant", "Second Sowing",
-            "Use /copperline harvest replant on to replant mature crops with one real seed. Crouch to skip.", "harvest_gleaner");
+            "Use /coppermine harvest replant on to replant mature crops with one real seed. Crouch to skip.", "harvest_gleaner");
         technique(nodes, Skill.EXPLORATION, "exploration_return", "Survey Bearing",
-            "Use /copperline survey back to find the last site you actually surveyed in this dimension.", "exploration_stride");
+            "Use /coppermine survey back to find the last site you actually surveyed in this dimension.", "exploration_stride");
         technique(nodes, Skill.COMBAT, "combat_outnumbered", "Watch Your Flanks",
             "A hostile hit warns you if at least three visible attackers within eight blocks target you. Five seconds between warnings.", "combat_guard");
         technique(nodes, Skill.SWORDSMANSHIP, "sword_riposte", "Riposte",

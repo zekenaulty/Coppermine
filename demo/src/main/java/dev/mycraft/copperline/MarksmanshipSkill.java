@@ -109,9 +109,9 @@ public final class MarksmanshipSkill {
                 +" · +"+rank+"% bow/crossbow arrow and flintlock damage against hostiles";
     }
     private static void commands(RegisterCommandsEvent event){
-        event.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("marksmanship").executes(context->{
+        event.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(Commands.literal("marksmanship").executes(context->{
             var player=context.getSource().getPlayerOrException();
-            Copperline.say(player,summary(player)+". Confirmed arrow and flintlock hits earn 4 marks. Spend its available skill XP in /copperline skills marksmanship. Vanilla XP and a pistol's own rank remain separate.");
+            Copperline.say(player,summary(player)+". Confirmed arrow and flintlock hits earn 4 marks. Spend its available skill XP in /coppermine skills marksmanship. Vanilla XP and a pistol's own rank remain separate.");
             return 1;
         })));
     }

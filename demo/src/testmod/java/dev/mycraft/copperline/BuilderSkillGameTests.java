@@ -338,19 +338,19 @@ public final class BuilderSkillGameTests {
 
         var cmd=l.getServer().getCommands().getDispatcher();
         var src=p.createCommandSourceStack().withPermission(0);
-        h.assertTrue(cmd.execute("copperline build",src)==1&&cmd.execute("copperline craft",src)==1
-            &&cmd.execute("copperline skills summary",src)==1,"builder/skills commands failed");
+        h.assertTrue(cmd.execute("coppermine build",src)==1&&cmd.execute("coppermine craft",src)==1
+            &&cmd.execute("coppermine skills summary",src)==1,"builder/skills commands failed");
 
         p.giveExperiencePoints(200);
-        h.assertTrue(cmd.execute("copperline shop buy alloy",src)==0
-            &&cmd.execute("copperline shop buy drawer",src)==0
-            &&cmd.execute("copperline shop buy saw",src)==0,"locked skill shop parcels bypassed rank gates");
+        h.assertTrue(cmd.execute("coppermine shop buy alloy",src)==0
+            &&cmd.execute("coppermine shop buy drawer",src)==0
+            &&cmd.execute("coppermine shop buy saw",src)==0,"locked skill shop parcels bypassed rank gates");
 
         Copperline.child(Copperline.data(p),"Building").putLong("Marks",384); // Rank 4 Tinker
         long before=MiningShop.points(p);
-        h.assertTrue(cmd.execute("copperline shop buy alloy",src)==1
-            &&cmd.execute("copperline shop buy drawer",src)==1
-            &&cmd.execute("copperline shop buy saw",src)==1,"Rank 4 Tinker could not buy alloy, drawer and saw");
+        h.assertTrue(cmd.execute("coppermine shop buy alloy",src)==1
+            &&cmd.execute("coppermine shop buy drawer",src)==1
+            &&cmd.execute("coppermine shop buy saw",src)==1,"Rank 4 Tinker could not buy alloy, drawer and saw");
         h.assertTrue(MiningShop.points(p)==before-20-24-48
             &&p.getInventory().countItem(AllItems.ANDESITE_ALLOY.get())>=4
             &&p.getInventory().countItem(ProjectTableContent.BARREL_DRAWER.get())>=1

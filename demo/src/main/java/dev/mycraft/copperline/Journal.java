@@ -99,8 +99,8 @@ final class Journal {
         if(d.getInt("trips")>0)page(pages,"FREIGHT RECEIPT","Last received at "+d.getString("arrival")+": "+d.getString("cargo")+". Successful dispatches: "+d.getInt("trips")+".");
         if(d.getInt("rides")>0)page(pages,"PASSENGER REGISTER","Last arrival at "+d.getString("lastPassengerArrival")+" · "+Copperline.coords(BlockPos.of(d.getLong("lastPassengerSite")))+". Journeys taken: "+d.getInt("rides")+".");
         StationEntry.appendPages(p,pages);
-        page(pages,"LOOSE LEAF","/copperline status shows the next operation. /copperline journal restores a lost copy.");
-        page(pages,"STATION LABELS","Stand at the address and use /copperline name home NAME or /copperline name node NAME. Use /copperline release home or node to relocate it.");
+        page(pages,"LOOSE LEAF","/coppermine status shows the next operation. /coppermine journal restores a lost copy.");
+        page(pages,"STATION LABELS","Stand at the address and use /coppermine name home NAME or /coppermine name node NAME. Use /coppermine release home or node to relocate it.");
         return new WrittenBookContent(Filterable.passThrough("The Copperline"),"Ada Pike",0,pages,true);
     }
     static String firstCargoLine(String kind) {
@@ -119,7 +119,7 @@ final class Journal {
         s.set(DataComponents.WRITTEN_BOOK_CONTENT,content(p));
         // A full inventory should never throw a book on the ground or grant an endless stream of drops.
         if(inventory.add(s)){Copperline.data(p).putBoolean("issued",true);p.inventoryMenu.broadcastChanges();}
-        else Copperline.say(p,"Make one inventory slot available, then use /copperline journal.");
+        else Copperline.say(p,"Make one inventory slot available, then use /coppermine journal.");
     }
     static void refresh(ServerPlayer p) {
         WrittenBookContent c=null;var inv=p.getInventory();for(int i=0;i<inv.getContainerSize();i++){

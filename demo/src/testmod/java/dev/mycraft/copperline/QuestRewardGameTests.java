@@ -198,17 +198,17 @@ public final class QuestRewardGameTests {
         resident.moveTo(anchor.getX()+2.5,anchor.getY(),anchor.getZ()+.5,0,0);level.addFreshEntity(resident);
         h.runAfterDelay(3,()->{
             p.setShiftKeyDown(true);NeoForge.EVENT_BUS.post(new PlayerInteractEvent.EntityInteract(p,InteractionHand.MAIN_HAND,resident));
-            var commands=level.getServer().getCommands();commands.performPrefixedCommand(p.createCommandSourceStack(),"copperline village walk");var plan=VillageBlueprint.WALK;
+            var commands=level.getServer().getCommands();commands.performPrefixedCommand(p.createCommandSourceStack(),"coppermine village walk");var plan=VillageBlueprint.WALK;
             for(var cell:plan.cells(anchor,Direction.WEST)){
                 var block=switch(cell.symbol()){case 'F'->Blocks.STONE_BRICKS;case 'P'->Blocks.OAK_FENCE;case 'L'->Blocks.LANTERN;default->Blocks.AIR;};
                 level.setBlock(cell.pos(),block.defaultBlockState(),3);
             }
-            fullBackpack(p);commands.performPrefixedCommand(p.createCommandSourceStack(),"copperline village inspect");
+            fullBackpack(p);commands.performPrefixedCommand(p.createCommandSourceStack(),"coppermine village inspect");
             h.assertTrue(p.totalExperience==0&&MiningSkill.marks(p)==0&&!Copperline.has(p,"village/walk")&&stock(p,belt).exactCount(reward)==capacity,
                     "full destinations partially claimed a village commission");
             var data=BeltContent.read(belt);var drawer=BeltContent.storage(data,p.registryAccess());h.assertTrue(drawer.withdraw(0,1,false).getCount()==1,"failed to free reward space");
-            BeltContent.saveStorage(belt,data,drawer,p.registryAccess());commands.performPrefixedCommand(p.createCommandSourceStack(),"copperline village inspect");
-            commands.performPrefixedCommand(p.createCommandSourceStack(),"copperline village inspect");var ledger=Copperline.data(p).getCompound("VillageCommissions");
+            BeltContent.saveStorage(belt,data,drawer,p.registryAccess());commands.performPrefixedCommand(p.createCommandSourceStack(),"coppermine village inspect");
+            commands.performPrefixedCommand(p.createCommandSourceStack(),"coppermine village inspect");var ledger=Copperline.data(p).getCompound("VillageCommissions");
             var settlement=resident.getPersistentData().getString("CopperlineSettlement");
             h.assertTrue(stock(p,belt).exactCount(reward)==capacity&&p.getInventory().countItem(reward.getItem())==0&&p.totalExperience==plan.xp&&MiningSkill.marks(p)==plan.marks
                     &&ledger.getCompound("Reputation").getInt(settlement)==plan.reputation&&ledger.getCompound("Trust").getInt(resident.getUUID().toString())==plan.trust

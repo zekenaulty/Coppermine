@@ -135,7 +135,7 @@ public final class MiningSkill {
         if(v==3)MiningProof.ore(e,p);
         var d=data(p);long old=marks(p),next=TradeRanks.add(d,v+BeltContent.useBonus(p,e.getTool(),v));
         int r=rank(next);
-        if(old==0)Copperline.say(p,"Mining ledger opened. Your first pocket turns up within 12 mining strokes. /copperline mining shows your rank. Spend XP with /copperline shop.");
+        if(old==0)Copperline.say(p,"Mining ledger opened. Your first pocket turns up within 12 mining strokes. /coppermine mining shows your rank. Spend XP with /coppermine shop.");
         if(r>rank(old))Copperline.say(p,"Mining rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Base pocket chance: 1 in "+ODDS[TradeRanks.manual(r)-1]+"; pockets pay "+pocketXp(r)+" XP. Your lifetime practice also funds skill talents and masteries.");
         // A vein advances the trade for every actual block but only rolls one stroke's bonus per tick.
         long tick=p.server.overworld().getGameTime();
@@ -164,7 +164,7 @@ public final class MiningSkill {
         var l=p.serverLevel();
         var d=data(p);long old=marks(p),next=Math.min(Long.MAX_VALUE-2,old)+2;
         int r=rank(next);d.putLong("Marks",next);
-        if(old==0)Copperline.say(p,"Mining ledger opened. Hand-sifting and pick work both advance your rank. /copperline mining shows your progress.");
+        if(old==0)Copperline.say(p,"Mining ledger opened. Hand-sifting and pick work both advance your rank. /coppermine mining shows your progress.");
         if(r>rank(old))Copperline.say(p,"Mining rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Base pocket chance: 1 in "+ODDS[TradeRanks.manual(r)-1]+"; pockets pay "+pocketXp(r)+" XP. Your lifetime practice also funds skill talents and masteries.");
         long tick=p.server.overworld().getGameTime();
         if(d.contains("LastStroke")&&d.getLong("LastStroke")==tick)return;
@@ -326,7 +326,7 @@ public final class MiningSkill {
             +IndustrialProfile.active(p.server).id()+" · "+MiningPockets.personal(p,r).next();
     }
     private static void commands(RegisterCommandsEvent e){
-        e.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("mining").executes(ctx->{
+        e.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(Commands.literal("mining").executes(ctx->{
             var p=ctx.getSource().getPlayerOrException();
             Copperline.say(p,summary(p)+". Quarry stone earns 1 mark and ore earns 3. Each swing can uncover a richer supply pocket and vanilla XP.");
             return 1;

@@ -76,7 +76,7 @@ public final class RandomTeleport {
     }
 
     @SubscribeEvent static void commands(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("copperline")
+        event.getDispatcher().register(Commands.literal(Copperline.COMMAND)
             .then(Commands.literal("rtp").executes(c -> travel(c.getSource().getPlayerOrException()))
                 .then(Commands.literal("cancel").executes(c -> cancel(c.getSource().getPlayerOrException())))));
     }
@@ -169,7 +169,7 @@ public final class RandomTeleport {
         boolean underground=HubContent.Home.of(level.dimension())==HubContent.Home.STONE
             || WorldStarts.kindOf(level)==WorldStarts.Kind.STONE;
         requests.add(new Search(player,level,origin,underground,0,level.getServer().getTickCount()));
-        player.sendSystemMessage(Component.literal("Searching for a safe destination. Use /copperline rtp cancel to stop."));
+        player.sendSystemMessage(Component.literal("Searching for a safe destination. Use /coppermine rtp cancel to stop."));
         return 1;
     }
 

@@ -128,7 +128,7 @@ public final class HarvestSkillGameTests {
 
         var cmd=l.getServer().getCommands().getDispatcher();
         var src=p.createCommandSourceStack().withPermission(0);
-        h.assertTrue(cmd.execute("copperline harvest",src)==1&&cmd.execute("copperline skills summary",src)==1,"harvest or skills command failed");
+        h.assertTrue(cmd.execute("coppermine harvest",src)==1&&cmd.execute("coppermine skills summary",src)==1,"harvest or skills command failed");
         h.succeed();
     }
 }

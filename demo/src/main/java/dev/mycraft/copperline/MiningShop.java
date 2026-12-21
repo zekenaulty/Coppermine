@@ -188,7 +188,7 @@ public final class MiningShop {
                 .then(Commands.literal("stack").executes(c->buy(c.getSource().getPlayerOrException(),offer,parcelsPerStack(offer))))
                 .then(Commands.argument("times",com.mojang.brigadier.arguments.IntegerArgumentType.integer(1,64))
                         .executes(c->buy(c.getSource().getPlayerOrException(),offer,com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c,"times")))));
-        e.getDispatcher().register(Commands.literal("copperline").then(shop.then(buy)));
+        e.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(shop.then(buy)));
     }
 
     private static MutableComponent tab(String text,String command,boolean active){
@@ -204,7 +204,7 @@ public final class MiningShop {
         var profile = IndustrialProfile.active(p.server);
         p.sendSystemMessage(Component.literal("Ada’s supply shelf · "+profile.id()+" · "+points(p)+" XP available").withStyle(ChatFormatting.GOLD));
         p.sendSystemMessage(Component.literal("Shelves: ").withStyle(ChatFormatting.GRAY)
-            .append(tab("All","/copperline shop all",filter==null)));
+            .append(tab("All","/coppermine shop all",filter==null)));
         // Two sections per line keep the full eight-section navigation readable in ordinary chat widths.
         var shelves=Shelf.values();
         for(int i=0;i<shelves.length;i+=2){
@@ -212,7 +212,7 @@ public final class MiningShop {
             for(int j=i;j<Math.min(i+2,shelves.length);j++){
                 var shelf=shelves[j];
                 if(j>i)nav.append("  ");
-                nav.append(tab(shelf.label,"/copperline shop "+shelf.commandName(),filter==shelf));
+                nav.append(tab(shelf.label,"/coppermine shop "+shelf.commandName(),filter==shelf));
             }
             p.sendSystemMessage(nav);
         }
@@ -229,9 +229,9 @@ public final class MiningShop {
                     .append(o.item().getDescription()).append("  ·  "+terms.price()+" XP");
             if(denied==null){
                 row.withStyle(s->s.withColor(ChatFormatting.AQUA).withUnderlined(true)
-                    .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/copperline shop buy "+o.id())));
+                    .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/coppermine shop buy "+o.id())));
                 row.append(Component.literal("  [Stack]").withStyle(s->s.withColor(ChatFormatting.DARK_AQUA)
-                    .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/copperline shop buy "+o.id()+" stack"))
+                    .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/coppermine shop buy "+o.id()+" stack"))
                     .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT,
                         Component.literal("Up to "+parcelsPerStack(o)*o.count()+" for "+parcelsPerStack(o)*terms.price()+" XP · buys what you can afford")))));
             }

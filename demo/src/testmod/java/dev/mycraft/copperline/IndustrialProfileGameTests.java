@@ -93,9 +93,9 @@ public final class IndustrialProfileGameTests {
         var operator = player.withPermission(2);
         var before = server.getWorldData().getDifficulty();
         var profile = IndustrialProfile.active(server);
-        h.assertTrue(dispatcher.execute("copperline difficulty", player) == 1, "ordinary players cannot read the mode");
+        h.assertTrue(dispatcher.execute("coppermine difficulty", player) == 1, "ordinary players cannot read the mode");
         for (var action : List.of("set easy", "set expert", "set extreme", "set normal", "history", "cancel")) {
-            String command = "copperline difficulty " + action;
+            String command = "coppermine difficulty " + action;
             h.assertTrue(dispatcher.parse(command, player).getReader().canRead()
                     && !dispatcher.parse(command, operator).getReader().canRead(), "permission leak or missing command " + command);
         }

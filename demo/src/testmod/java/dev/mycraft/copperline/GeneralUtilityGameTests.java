@@ -37,7 +37,7 @@ public final class GeneralUtilityGameTests {
     }
 
     private static int run(ServerPlayer p, String command) throws Exception {
-        return p.server.getCommands().getDispatcher().execute("copperline " + command,
+        return p.server.getCommands().getDispatcher().execute("coppermine " + command,
             p.createCommandSourceStack().withPermission(0));
     }
 

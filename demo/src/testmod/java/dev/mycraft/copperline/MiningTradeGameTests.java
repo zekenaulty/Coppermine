@@ -105,7 +105,7 @@ public final class MiningTradeGameTests {
         h.assertTrue(MiningSkill.rank(p)==10&&p.totalExperience>=25,"rank-10 pocket XP did not scale");
         h.assertTrue(p.getInventory().countItem(Items.DIAMOND)==2,"rank-10 diamond pocket did not yield two bonus diamonds");
         var cmd=l.getServer().getCommands().getDispatcher();
-        h.assertTrue(cmd.execute("copperline mining",p.createCommandSourceStack().withPermission(0))==1,"mining ledger command failed");
+        h.assertTrue(cmd.execute("coppermine mining",p.createCommandSourceStack().withPermission(0))==1,"mining ledger command failed");
         h.succeed();
     }
 }
