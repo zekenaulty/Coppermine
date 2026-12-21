@@ -105,8 +105,8 @@
       "text": [
         "Ada circled the empty burner stand in chalk. “No fortress on this route, and brass melts at nine hundred degrees. Bring the sun indoors through one insulated pipe.”",
         "For three Solar Thermal Panels, lay three Glass across the top, a Zinc Ingot between two Copper Sheets in the middle and an Iron Ingot between two Andesite Alloy below. For a Solar Heat Receiver, wrap a Stone Crucible or Furnace in Copper Sheets, Iron Ingots, Glass and Smooth Stone or Bricks.",
-        "For eight Copperline Conduits, put an Andesite Alloy between two Copper Sheets in both the top and bottom rows. Across the middle, place Redstone Dust, a Shaft and a Fluid Pipe in that order. Use mined dust, or crush Cobbled Deepslate and craft four Redstone Grit into one dust. Leave Shaft off for a heat line.",
-        "Lay touching Solar Thermal Panels in a flat open-sky array. Touching panels pool their heat laterally—attach a Copperline Conduit to any single edge or underside of the array and route it to your Solar Heat Receiver with no bottleneck. Under clear midday sun, 3+ panels reach Smouldering, 9+ panels (a 3×3 array) reach Kindled heat for Create Brass mixing, Diamond pressing, Steam Boilers and Integrated Kilns, and 24+ panels reach Seething superheat. Empty your hands and right-click any panel or receiver, open a conduit with an Omni Tool, or wear Engineer’s Goggles to read the live wattage.",
+        "For eight Coppermine Conduits, put an Andesite Alloy between two Copper Sheets in both the top and bottom rows. Across the middle, place Redstone Dust, a Shaft and a Fluid Pipe in that order. Use mined dust, or crush Cobbled Deepslate and craft four Redstone Grit into one dust. Leave Shaft off for a heat line.",
+        "Lay touching Solar Thermal Panels in a flat open-sky array. Touching panels pool their heat laterally—attach a Coppermine Conduit to any single edge or underside of the array and route it to your Solar Heat Receiver with no bottleneck. Under clear midday sun, 3+ panels reach Smouldering, 9+ panels (a 3×3 array) reach Kindled heat for Create Brass mixing, Diamond pressing, Steam Boilers and Integrated Kilns, and 24+ panels reach Seething superheat. Empty your hands and right-click any panel or receiver, open a conduit with an Omni Tool, or wear Engineer’s Goggles to read the live wattage.",
         "Stand near a receiver delivering Kindled heat to learn the solar drawings. Its owner also learns them while online. You can check the heat by using a connected panel with both hands empty. These plans upgrade generators and batteries in The Power Line. The base electrical equipment works without this trial."
       ]
     },
@@ -129,7 +129,7 @@
       ],
       "journal": "We lagged a copper core in masonry beside the conduit. Long after the mirrors went dark, the basin kept pouring brass.",
       "text": [
-        "Clouds and night cool an unbuffered mirror array. Craft an Insulated Thermal Cell from a Copper Block, three Copper Sheets, an Andesite Alloy and four Smooth Stone or Bricks, and connect it anywhere along your Copperline Conduit bus.",
+        "Clouds and night cool an unbuffered mirror array. Craft an Insulated Thermal Cell from a Copper Block, three Copper Sheets, an Andesite Alloy and four Smooth Stone or Bricks, and connect it anywhere along your Coppermine Conduit bus.",
         "Whenever solar generation exceeds what active receivers draw—or while a receiver is paused by redstone—surplus wattage charges connected cells up to 1,800 kJ apiece. When rain or night drops array output, unlocked cells discharge automatically (1 cell sustains Kindled heat for 200 seconds; 3 cells carry a Kindled foundry through an entire night, and 2+ cells can sustain Seething heat). Power a cell with redstone to hold its reserve locked, or mine it to carry stored heat intact."
       ],
       "requires": [
@@ -157,7 +157,7 @@
       "text": [
         "Ada’s form has spaces for sand, gravel and fines. “Please leave me the middle one,” the road crew wrote. “Last week we got a sack of iron and nothing to bed the rails on.”",
         "Use ordinary sand in a powered Create Millstone. After it produces gravel, crouch-use a sheet of paper (or a working Omni-Tool) on that Millstone. The mark remains even when the stock leaves or the drive stops. You keep the paper. The mill can be part of your existing line.",
-        "Filing the drawing pays 12 XP and opens the 48 XP Mechanical Drill in /copperline shop. Set a powered drill facing the spot where your generator makes cobble. The crew may also claim two chutes. Pin the Milling Column plan at a Project Table or look it up in JEI.",
+        "Filing the drawing pays 12 XP and opens the 48 XP Mechanical Drill in /coppermine shop. Set a powered drill facing the spot where your generator makes cobble. The crew may also claim two chutes. Pin the Milling Column plan at a Project Table or look it up in JEI.",
         "Mill gravel for guaranteed flint and iron fines. Two charcoal and one flint make one Gunpowder in the small shaped crafting recipe shown in JEI; an unheated Mechanical Mixer makes two from the same ingredients. Charcoal is used directly, so this powder route leaves the Coal Dust carbon chain intact."
       ],
       "rewards": [
@@ -355,7 +355,7 @@
       "journal": "The water carried off the dust. My first handful left a sample in the mesh.",
       "text": [
         "Four sticks and four wheat or string make a Fiber Mesh. Keep seeds to replant. Collect at least four cobblestone, hold the mesh in your main hand and the stone in your offhand. Use the mesh while aiming at flowing water.",
-        "Your first successful rinse pays 4 XP. Hand-sifting four cobble in flowing water also advances your mining skill (+2 marks per rinse), can trigger mineral pockets, and from Rank 2 onward pans bonus copper nuggets, zinc nuggets, flint or coal dust alongside your guaranteed andesite and iron nugget. Type /copperline skills to check your mining, harvest and builder ledgers, or /copperline shop to spend spare XP without losing rank.",
+        "Your first successful rinse pays 4 XP. Hand-sifting four cobble in flowing water also advances your mining skill (+2 marks per rinse), can trigger mineral pockets, and from Rank 2 onward pans bonus copper nuggets, zinc nuggets, flint or coal dust alongside your guaranteed andesite and iron nugget. Type /coppermine skills to check your mining, harvest and builder ledgers, or /coppermine shop to spend spare XP without losing rank.",
         "Stand at the channel and use the mesh while aiming directly at moving water. Each handful leaves at least one andesite and one iron nugget; Quarry Mastery can add materials. The mesh can be reused after two seconds. Eight handfuls supply the minerals for four andesite alloy. Logs and planks supply the casing, cog and crank.",
         "Keep spare stone and a sapling. The same screen later fits the quarry rolls. When the Millstone is running, The Assay Office shows how to earn the first pair of Crushing Wheels.",
         "Every later mesh still works in your hand. Four matching sand or gravel can also be rinsed: sand starts with two Quartz Chips and one Clay Dust; gravel starts with one Quartz Chips and a flint chance. Each tier adds its cumulative products. Keep the selected feed in your offhand; an equipped Work Belt tops up that same material. With no offhand feed, the belt tries cobblestone, then sand, then gravel. All meshes share the two-second cooldown."

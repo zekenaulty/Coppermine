@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Mycraft authored quest chapter",
+  "title": "Coppermine quest chapter",
   "type": "object",
   "additionalProperties": false,
   "required": ["id", "title", "description", "order", "icon", "quests"],

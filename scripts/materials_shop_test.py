@@ -59,9 +59,15 @@ class MaterialsShelf(unittest.TestCase):
         lang = {}
         book = quests.shelf_chapter(self.shop, quests.stable_id, lang)
         cards = {q["id"]: q for q in book["quests"]}
-        header = cards[quests.stable_id("quest/supply_shelf.materials")]
-        self.assertEqual(header["tasks"][0]["advancement"], quests.SHOP_FACT)
-        self.assertIn("/copperline shop materials", "".join(lang[f"quest.{header['id']}.quest_desc"]))
+
+        def shelf_link(card, shelf):
+            chat = json.loads(lang[f"quest.{card['id']}.quest_desc"][-1])[0]
+            self.assertEqual(chat["clickEvent"], {"action": "run_command", "value": "/coppermine shop " + shelf})
+
+        for shelf in self.shop["shelves"]:
+            header = cards[quests.stable_id("quest/supply_shelf." + shelf["id"])]
+            self.assertEqual(header["tasks"][0]["advancement"], quests.SHOP_FACT)
+            shelf_link(header, shelf["id"])
         for offer in self.shop["offers"]:
             card = cards[quests.stable_id("quest/supply_shelf.offer." + offer["id"])]
             self.assertNotIn("rewards", card)
@@ -70,8 +76,11 @@ class MaterialsShelf(unittest.TestCase):
                              quests.stock_fact(offer) if offer.get("unlock") else quests.SHOP_FACT)
             self.assertEqual(card.get("invisible", False), bool(offer.get("unlock")))
             components = json.loads(lang[f"quest.{card['id']}.quest_desc"][0])
-            commands = [c["clickEvent"]["value"] for c in components if "clickEvent" in c]
-            base = "/copperline shop buy " + offer["id"]
+            shelf_link(card, offer["shelf"])
+            clicks = [c["clickEvent"] for c in components if "clickEvent" in c]
+            self.assertTrue(all(click["action"] == "run_command" for click in clicks))
+            commands = [click["value"] for click in clicks]
+            base = "/coppermine shop buy " + offer["id"]
             self.assertEqual(commands, [base, base + " 4", base + " stack"])
 
     def test_all_81_offer_identities_retained_and_targeted_regating_and_repricing_only(self):
@@ -87,6 +96,9 @@ class MaterialsShelf(unittest.TestCase):
                 self.assertIn(old["id"], current)
                 expected = dict(old)
                 key = old["id"]
+                if key == "conduit":
+                    # Only the display name changed. The stock and discovery identifiers stay fixed.
+                    expected["name"] = "Coppermine Conduit"
                 if key in {"casing", "conduit", "solar_panel", "solar_receiver", "crushing_wheels"}:
                     expected["unlock"] = [c + "+obtained:" + expected["item"] for c in old["unlock"]]
                     expected["requirement"] = old["requirement"].split(" · ")[0] + " and obtain this item"

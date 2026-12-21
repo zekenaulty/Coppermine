@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * A Copperline Conduit segment. Heat pools across the bus. Every face has a port for items, fluids, energy and
+ * A Coppermine Conduit segment. Heat pools across the bus. Every face has a port for items, fluids, energy and
  * redstone ({@link ConduitPort}), set with the Omni Tool, and a wrench mask that closes the face to everything.
  */
 public final class CopperlineConduitEntity extends SplitShaftBlockEntity implements IHaveGoggleInformation, CableCover {
@@ -556,7 +556,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
         int watts = Math.max(summary.solarWatts(), summary.receiverWatts());
         int brightness = Math.min(15, (watts + 1599) / 1600);
         if (heatLight != brightness) { heatLight = brightness; syncClient(); }
-        String line = summary.formatLine("Copperline Conduit [" + domainSummary() + "]").getString();
+        String line = summary.formatLine("Coppermine Conduit [" + domainSummary() + "]").getString();
         if (!line.equals(syncedTelemetry)) {
             syncedTelemetry = line;
             syncClient();
@@ -652,7 +652,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        tooltip.add(Component.literal("    Copperline Conduit").withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.literal("    Coppermine Conduit").withStyle(ChatFormatting.GOLD));
         tooltip.add(Component.literal("    Carries: " + domainSummary()).withStyle(ChatFormatting.AQUA));
         tooltip.add(Component.literal("    " + (transparent ? "Clear casing · item movement visible" : "Copper casing · item movement hidden"))
                 .withStyle(ChatFormatting.GRAY));

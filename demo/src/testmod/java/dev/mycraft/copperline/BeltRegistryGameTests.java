@@ -67,7 +67,7 @@ public final class BeltRegistryGameTests {
         for(var block:BuiltInRegistries.BLOCK)if(block.asItem()!=Items.AIR)blocks.add(block.asItem());
         for(var item:BuiltInRegistries.ITEM)if(item instanceof BlockItem)blocks.add(item);
         h.assertTrue(blocks.contains(Items.STONE)&&blocks.contains(AdvancedWorksContent.REFINERY_ITEM.get()),
-                "block registry missing vanilla or Copperline items");
+                "block registry missing vanilla or Coppermine items");
         var other=bench.viewer("OtherOperator");
         var packed=new ArrayList<ItemStack>();
         for(var item:blocks)if(item instanceof GolemBlockItem){

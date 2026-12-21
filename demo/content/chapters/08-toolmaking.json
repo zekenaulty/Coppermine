@@ -449,7 +449,7 @@
       "text": [
         "One iron nugget and one gunpowder craft four Flintlock Cartridges. Make two batches for a stack of eight. For early powder, put two charcoal beside each other and flint below the left charcoal; this makes one gunpowder. An unheated mixer makes two powder from those same ingredients. Zinc washing also has a powder byproduct.",
         "The Clockwork Flintlock and Clockwork Shotgun share these cartridges. Both draw from an equipped Work Belt first, then carried stock. Hold use on the empty gun, wait for the loading cue, then release to pay for one round. Click again to fire.",
-        "A loaded round stays with the gun through storage, repair and upgrades. Confirmed hostile hits train the gun and your shared Marksmanship skill. Check /copperline marksmanship or /copperline skills."
+        "A loaded round stays with the gun through storage, repair and upgrades. Confirmed hostile hits train the gun and your shared Marksmanship skill. Check /coppermine marksmanship or /coppermine skills."
       ]
     },
     {
@@ -590,7 +590,7 @@
       "text": [
         "Bows, crossbow arrows and the Clockwork Flintlock share a player skill: Marksmanship. Confirmed ranged hits that damage hostile creatures train it. Air shots, blocked or canceled damage, pets, PvP and fake-player shots do not.",
         "Each hit earns four marks. The first rank takes eight successful hits, and rank ten takes eight hundred. Each rank adds one percent ranged damage against nonallied hostiles before defenses, up to ten percent. This practice neither spends nor grants currency XP.",
-        "Use /copperline marksmanship or /copperline skills to check your progress. A bow user brings that skill to a new pistol. The pistol also keeps its own equipment rank and fitted parts, so developing it still matters. Crossbow fireworks and tridents are outside this skill for now."
+        "Use /coppermine marksmanship or /coppermine skills to check your progress. A bow user brings that skill to a new pistol. The pistol also keeps its own equipment rank and fitted parts, so developing it still matters. Crossbow fireworks and tridents are outside this skill for now."
       ]
     },
     {

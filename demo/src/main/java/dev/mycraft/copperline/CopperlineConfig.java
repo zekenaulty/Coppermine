@@ -114,7 +114,7 @@ public final class CopperlineConfig {
                 .defineInRange("permissionLevel",0,0,4);
         WORLD_EDIT_MAX_BLOCKS=b.comment("Most positions one WorldEdit operation may read or change: a selection, clipboard, shape, stack or move.")
                 .defineInRange("maxBlocks",1_048_576,1,50_000_000);
-        WORLD_EDIT_EXPORT=b.comment("Allow 'template save --export' and 'template pool add' to write into a Copperline source checkout.",
+        WORLD_EDIT_EXPORT=b.comment("Allow 'template save --export' and 'template pool add' to write into a Coppermine source checkout.",
                 "Exports need a resources folder: exportRoot, or demo/src/main/resources found above the game directory.")
                 .define("export",true);
         WORLD_EDIT_EXPORT_ROOT=b.comment("Absolute resources folder for exports. Empty searches upward from the game directory.")

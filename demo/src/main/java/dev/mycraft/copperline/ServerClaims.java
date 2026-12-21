@@ -82,7 +82,7 @@ public final class ServerClaims {
         var owner = teams.getTeamByID(TEAM_ID).orElse(null);
         if (owner == null) {
             try {
-                owner = teams.createServerTeam(source, "Copperline Server", "Protected public hub and personal monster arenas",
+                owner = teams.createServerTeam(source, "Coppermine Server", "Protected public hub and personal monster arenas",
                     Color4I.rgb(0xB87333), TEAM_ID);
                 owner.getExtraData().putBoolean(MARKER, true); owner.markDirty();
             } catch (CommandSyntaxException exception) {
@@ -109,7 +109,7 @@ public final class ServerClaims {
             }
         } catch (RuntimeException exception) {
             rollback(manager, source, attempted);
-            LogUtils.getLogger().warn("Copperline site claim callback failed in {}", level.dimension().location(), exception);
+            LogUtils.getLogger().warn("Coppermine site claim callback failed in {}", level.dimension().location(), exception);
             return failed(level, "a claim callback failed while protecting the site");
         }
         return true;
@@ -138,11 +138,11 @@ public final class ServerClaims {
                         ChunkSyncInfo.create(System.currentTimeMillis(), at.x(), at.z(), null))
                         .sendToAll(source.getServer(), nativeData);
                 } catch (RuntimeException syncFailure) {
-                    LogUtils.getLogger().warn("Copperline site rollback map update failed at {}", at, syncFailure);
+                    LogUtils.getLogger().warn("Coppermine site rollback map update failed at {}", at, syncFailure);
                 }
             }
             // Continue so one failing callback cannot strand the remaining newly claimed chunks.
-            LogUtils.getLogger().warn("Copperline site rollback callback failed at {}", at, exception);
+            LogUtils.getLogger().warn("Coppermine site rollback callback failed at {}", at, exception);
         }
     }
 
@@ -190,7 +190,7 @@ public final class ServerClaims {
         if (HubContent.isHub(level)) protectHub(level);
     }
     private static boolean failed(ServerLevel level, String reason) {
-        LogUtils.getLogger().warn("Copperline server claim protection in {}: {}", level.dimension().location(), reason);
+        LogUtils.getLogger().warn("Coppermine server claim protection in {}: {}", level.dimension().location(), reason);
         return false;
     }
 }

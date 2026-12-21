@@ -398,7 +398,7 @@ public class WorldStartGameTests {
         p.discard();h.succeed();
     }
 
-    // ---------------- the Copperline Hub ----------------
+    // ---------------- the Coppermine Hub ----------------
     @GameTest(template="test_room",timeoutTicks=20)
     public static void theHubTypeIsAVoidPlazaWithFourHomeWorlds(GameTestHelper h){
         var presets=h.getLevel().registryAccess().registryOrThrow(Registries.WORLD_PRESET);

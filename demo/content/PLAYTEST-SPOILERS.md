@@ -1,10 +1,10 @@
 # The Copperline — playtest walkthrough and spoilers
 
-**This includes the chord solution.** For discovery play, close this page and follow the in-game book. The demo suits a normal fresh Overworld and one survival player. No particular seed, generated building, village, second player, operator command or quest reward is necessary.
+**This includes the chord solution.** For discovery play, close this page and follow the in-game book. You can restore The Copperline on your own in a fresh survival Overworld. No particular seed, generated building, village, second player, operator command or quest reward is necessary.
 
 ## Timing to test
 
-**Design target is roughly two to four hours across both ages.** The following are estimates of active first-time play from empty hands. An experienced Create player can beat them. Ore luck, terrain and learning the layouts can extend them. No completion timer or minimum session length is intended.
+**Allow roughly two to four hours for the first two ages of the freight route.** The following are estimates of active first-time play from empty hands. An experienced Create player can beat them. Ore luck, terrain and learning the layouts can extend them. No completion timer or minimum session length is intended.
 
 | Activity | Working estimate |
 | --- | --- |
@@ -20,7 +20,7 @@ The main route totals **100–180 minutes** before optional work. Taking a surve
 
 1. **Get two addresses on the map.** Choose a base with access to wood, stone, food and fuel. Make a barrel with an upright lightning rod on top. Crouch and use a loose copper ingot on the barrel in the Overworld. This is the home address. Compare two possible field sites and register a second barrel and rod at least 96 horizontal blocks from home. Copy the coordinates or make waypoints. The two rods need six copper ingots total, in addition to the loose ingot used for inspection. Reserve additional copper for the press and tuning.
 2. **Witness the batch.** Stack a single chest, a downward hopper, and a regular furnace, bottom to top. Start with a clean output slot, hopper and chest. Put four or more cobblestone into the input, crouch and use copper on the furnace to start the observation, then add fuel. Work nearby, out of its inventory, until four stone reach the chest. If an earlier firing dirtied the output, empty it and arm the fresh batch again. A stockpile of stone or an already finished furnace output cannot by itself establish this fact.
-3. Both the survey and the witnessed batch earn the personal **Age II** fact. Run `/copperline status` if something looks incomplete. `/copperline journal` refreshes or replaces the field folio. Check that its callbacks fit the actual player's record. Optional book checkmarks for signs, paths and seat placement are player reports.
+3. Both the survey and the witnessed batch earn the personal **Age II** fact. Run `/coppermine status` if something looks incomplete. `/coppermine journal` refreshes or replaces the field folio. Check that its callbacks fit the actual player's record. Optional book checkmarks for signs, paths and seat placement are player reports.
 
 ## Resonance
 

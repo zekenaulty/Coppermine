@@ -1,4 +1,4 @@
-"""Author Mycraft quest chapters. Python 3.11+, no packages or network needed."""
+"""Author quest chapters for Create: Coppermine. Python 3.11+, no packages or network needed."""
 
 import argparse
 import copy
@@ -208,7 +208,7 @@ def shelf_chapter(shop, ident, lang):
     """Ada's supply shelf as a quest-book chapter: a row of parcel icons per shelf, each opening to a [Buy] link.
 
     A gated parcel appears when the team completes its stock task. Purchase eligibility is personal.
-    The links run /copperline shop buy, the same server command as the
+    The links run /coppermine shop buy, the same server command as the
     chat shelf, which checks the unlock, the price and inventory room on every click. The book cannot know a
     player's balance, so each page links the chat shelf, which shows it.
     """
@@ -225,7 +225,7 @@ def shelf_chapter(shop, ident, lang):
         offers = [o for o in shop["offers"] if o["shelf"] == shelf["id"]]
         need(offers, f"shop: shelf {shelf['id']} is empty")
         chat = {"text": "[Open the shelf in chat]", "color": "yellow", "underlined": True,
-                "clickEvent": {"action": "run_command", "value": "/copperline shop " + shelf["id"]},
+                "clickEvent": {"action": "run_command", "value": "/coppermine shop " + shelf["id"]},
                 "hoverEvent": {"action": "show_text", "contents": "Shows your balance and every parcel, locked ones too"}}
         key = "supply_shelf." + shelf["id"]
         q_id = ident("quest/" + key)
@@ -247,7 +247,7 @@ def shelf_chapter(shop, ident, lang):
             okey = "supply_shelf.offer." + o["id"]
             o_id = ident("quest/" + okey)
             what = f"{o['count']} × {o['name']}"
-            buy = "/copperline shop buy " + o["id"]
+            buy = "/coppermine shop buy " + o["id"]
             terms = prices.get(o["id"])
             price = "Mode prices below" if terms else f"{o['cost']} XP"
             hint = "Check this profile’s price below" if terms else f"Spend {o['cost']} XP"

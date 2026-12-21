@@ -68,10 +68,10 @@ public final class IndustrialRecipePack extends AbstractPackResources {
                 files.put(path, Files.readAllBytes(file));
             }
         } catch (IOException ex) {
-            throw new UncheckedIOException("Cannot read Copperline profile " + mode.id(), ex);
+            throw new UncheckedIOException("Cannot read Coppermine profile " + mode.id(), ex);
         }
-        if (files.isEmpty()) throw new IllegalStateException("Missing Copperline recipes for " + mode.id());
-        var title = Component.literal("Copperline • " + mode.id());
+        if (files.isEmpty()) throw new IllegalStateException("Missing Coppermine recipes for " + mode.id());
+        var title = Component.literal("Coppermine • " + mode.id());
         var info = new PackLocationInfo(ID, title, PackSource.BUILT_IN, Optional.empty());
         var supplier = new Pack.ResourcesSupplier() {
             @Override public PackResources openPrimary(PackLocationInfo location) {

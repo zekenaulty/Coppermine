@@ -82,7 +82,7 @@ public class SolarThermalGameTests {
                 "missing or ambiguous copperline_conduit recipe");
         var conduitOut = conduitMatches.getFirst().value().assemble(conduitGrid, level.registryAccess());
         h.assertTrue(conduitOut.is(SolarThermalContent.CONDUIT_ITEM.get()) && conduitOut.getCount() == 8,
-                "expected 8 Copperline Conduits, got " + conduitOut);
+                "expected 8 Coppermine Conduits, got " + conduitOut);
 
         // 3. Solar Heat Receiver (1x with either Stone Crucible or Furnace)
         for (Item core : List.of(FirstLavaContent.CRUCIBLE_ITEM.get(), Items.FURNACE)) {

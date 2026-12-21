@@ -10,12 +10,12 @@
       "title": "A line with no address",
       "text": [
         "The first page bears a thumbprint in stove black. “They gave me a timetable before they gave me a destination.” Someone has signed beneath it in a smaller hand. Ada Pike, porter.",
-        "On a Copperline homestead, look south for the workshop with a Project Table and a supply barrel. Otherwise, start with wood and a crafting table. Choose a Project Table to sign in “Home platform”. Its supply drawer can receive freight.",
-        "Take a pick along. Mining stone, ore and hand-sifting cobble build mining skill; chopping trees, clearing grass and harvesting ripe crops build harvest skill; crafting, Project Table work, building and machine commissions build your builder’s ledger. Ultimine counts too. Check all three with /copperline skills (or /copperline mining, /copperline harvest and /copperline build), and spend ordinary XP points in /copperline shop.",
+        "On a Coppermine homestead, look south for the workshop with a Project Table and a supply barrel. Otherwise, start with wood and a crafting table. Choose a Project Table to sign in “Home platform”. Its supply drawer can receive freight.",
+        "Take a pick along. Mining stone, ore and hand-sifting cobble build mining skill; chopping trees, clearing grass and harvesting ripe crops build harvest skill; crafting, Project Table work, building and machine commissions build your builder’s ledger. Ultimine counts too. Check all three with /coppermine skills (or /coppermine mining, /coppermine harvest and /coppermine build), and spend ordinary XP points in /coppermine shop.",
         "Open “Your first Project Table” to try a pinned recipe. Keep coal and sticks in the drawer and make a second batch of torches.",
         "Hungry already? Break grass for wheat seeds. Put two seeds in separate squares of your inventory crafting grid to make a Seed Patty. Eat it as it is, or read “The first supper” to see how to toast it for a better meal.",
         "Prefer to build first? “Four stone for the sill” works in either order with the home station. When four stone reach the chest, claim the parts for a whole Integrated Kiln and assemble it at your Project Table. This opening page is just a bookmark.",
-        "Your Copperline journal follows your personal survey. Run /copperline journal if you lose the book, or /copperline status to check what the station knows.",
+        "Your Copperline journal follows your personal survey. Run /coppermine journal if you lose the book, or /coppermine status to check what the station knows.",
         "A loose envelope in The Lost Postmark opens an optional field mystery. Take any ordinary compass, or claim Ada’s when your crew has surveyed the far station."
       ],
       "icon": "minecraft:writable_book",
@@ -105,7 +105,7 @@
       "text": [
         "Choose somewhere you would like to come back to wet, hungry and carrying too much stone. A bank above a stream, the dry mouth of a cave, or a cleared patch among the trees will do.",
         "Place a Project Table. Crouch and use a copper ingot or your Omni-Tool on it to sign your freight home. The supply drawer is where home receives cargo.",
-        "The default name is its coordinates. Stand beside the table and use /copperline name home followed by the name you want. Your crew can now claim “Parts for your bench” for a spare workshop."
+        "The default name is its coordinates. Stand beside the table and use /coppermine name home followed by the name you want. Your crew can now claim “Parts for your bench” for a spare workshop."
       ],
       "icon": "mycraft:project_table",
       "x": -2,
@@ -119,7 +119,7 @@
       ],
       "hints": [
         "Find the recipe in “Your first Project Table” or JEI. Signing does not spend the copper ingot.",
-        "A previously signed home barrel still works. To move home, stand by the old address, use /copperline release home, and sign the table. The new pair needs a copper sheet to reopen freight."
+        "A previously signed home barrel still works. To move home, stand by the old address, use /coppermine release home, and sign the table. The new pair needs a copper sheet to reopen freight."
       ]
     },
     {
@@ -217,7 +217,7 @@
       "text": [
         "What would you carry this far twice? A patch of sand could become a glassworks. A ledge above a cave could hold spare tools on the way down. Walk past one candidate before choosing the other.",
         "Place a barrel and upright lightning rod or a Freight Station at least 96 blocks from your Project Table. Crouch-use a copper ingot on that node to record it. Mark the return route while the land still looks familiar.",
-        "Both inventories hold local stock until you open freight in Resonance. The node defaults to its coordinates. Stand beside it and use /copperline name node followed by its name.",
+        "Both inventories hold local stock until you open freight in Resonance. The node defaults to its coordinates. Stand beside it and use /coppermine name node followed by its name.",
         "After signing the far barrel, claim Ada’s Survey Compass here. Crouch-use the air to switch between postmarks, landforms, villages and vaults. A Project Table can make a replacement from a compass, two copper ingots and paper. Any ordinary compass still takes postmark rubbings."
       ],
       "icon": "minecraft:compass",

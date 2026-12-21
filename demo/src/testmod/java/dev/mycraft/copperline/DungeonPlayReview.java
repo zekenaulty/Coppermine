@@ -56,7 +56,7 @@ public final class DungeonPlayReview {
 
     private static int enter(ServerPlayer player) throws CommandSyntaxException {
         var level = player.serverLevel();
-        require(level.dimension() == Level.OVERWORLD && HubContent.isHub(level), "Start in the naturally generated Copperline Hub.");
+        require(level.dimension() == Level.OVERWORLD && HubContent.isHub(level), "Start in the naturally generated Coppermine Hub.");
         var gate = HubBuilder.DUNGEON_GATE.offset(0, WorldStarts.START_Y, 0);
         require(level.getBlockState(gate).is(DungeonContent.GATE.get()), "The native Hub Dungeon Gate is missing; no replacement was placed.");
         player.setGameMode(GameType.SURVIVAL);

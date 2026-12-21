@@ -1,4 +1,8 @@
-# Play The Copperline
+# Play Create: Coppermine
+
+*From a single stone to an industrial civilization.*
+
+Build your workshop and restore **The Copperline**, Ada Pike’s freight network. The pack combines Create with the **Coppermine** mod and other independently maintained mods. Use `/coppermine status` to check your route. The original `/copperline` command still works.
 
 New [Sky and Ocean islands](../docs/village-studio/islands/README.md) include Astra estates in ordinary village generation. Follow a village bearing to unexplored terrain.
 
@@ -12,20 +16,20 @@ A freight ledger has survived. Both addresses are blank. Ada Pike, the porter wh
 
 **Start in an ordinary survival Overworld.** You decide where the stations belong and what makes the trip between them worth taking. No seed, generated ruin, command privileges or second player is required.
 
-**On this PC**, the prepared save is **Copperline - First Departure**. It starts beside a birch forest and water, with normal difficulty, commands off, and Ada’s field copy as the only inventory item. The workshop used for testing is a different save.
+**If you have the original playtest saves**, look for **Copperline - First Departure**. It starts beside a birch forest and water, with normal difficulty, commands off, and Ada’s field copy as the only inventory item. The workshop used for testing is a different save.
 
-Visit **The Quarry Works - Compact Crusher** in Singleplayer for the [current one-block installation](../docs/evidence/single-block-crusher.md). **The Quarry Works** is the [original two-head installation](../docs/quarry-works-tour.md). Both have a cobble drill, mill, sorter, washer and kiln, plus a foundry with a captured Blaze Burner and supplies for your first brass.
+With those saves installed, visit **The Quarry Works - Compact Crusher** in Singleplayer for the [current one-block installation](../docs/evidence/single-block-crusher.md). **The Quarry Works** is the [original two-head installation](../docs/quarry-works-tour.md). Both have a cobble drill, mill, sorter, washer and kiln, plus a foundry with a captured Blaze Burner and supplies for your first brass.
 
-**For a void start on this workstation**, choose **Singleplayer → Copperline - The Last Siding**. [Read the island field guide](../docs/skyblock-trial.md) for the first food, lava and hand-worked shaft. [The mesh guide](../docs/refinery-meshes.md) covers the later mineral lines.
+**For a void start in the original saves**, choose **Singleplayer → Copperline - The Last Siding**. [Read the island field guide](../docs/skyblock-trial.md) for the first food, lava and hand-worked shaft. [The mesh guide](../docs/refinery-meshes.md) covers the later mineral lines.
 
-**Controls and display.** Open **Options → Controls → Key Binds** to search for a binding or show conflicts using Controlling. New client profiles use the Copperline playtest bindings and start fullscreen, with view bobbing off and GUI scale set to 5. Minecraft may use a smaller scale when the display requires it. Existing profiles keep their saved preferences.
+**Controls and display.** Open **Options → Controls → Key Binds** to search for a binding or show conflicts using Controlling. New client profiles use the Coppermine playtest bindings and start fullscreen, with view bobbing off and GUI scale set to 5. Minecraft may use a smaller scale when the display requires it. Existing profiles keep their saved preferences.
 
-**Everyday abilities.** Press **K** or the inventory **Skills** button, then choose **General**. Spend ordinary
-Minecraft XP points on Long Breath, Water Breathing, Clear Water, Conditioning, Gentle Steps and Quick Meal.
-Purchases are permanent; each owned perk has a free Enable/Disable switch. The existing eight practice trees
+**Everyday abilities.** Press **K** or the inventory **Skills** button, then choose **General**. Use the arrows to browse Aquatics, Footwork, Endurance, Field utility and Awareness. Spend ordinary
+Minecraft XP points on perks like Long Breath, High Step and Gather.
+Purchases are permanent. Switch each owned perk on or off for free. The existing eight practice trees
 keep their own skill XP. See [perks, prices and effects](../docs/skill-trees.md#general-everyday-perks-bought-with-minecraft-xp).
 
-**Ada's Supply Shelf.** Open the quest book's Supply Shelf chapter or use `/copperline shop`. Eight shelves
+**Ada's Supply Shelf.** Open the quest book's Supply Shelf chapter or use `/coppermine shop`. Eight shelves
 group the existing offers by purpose. **Growing & Forestry** includes replacement oak saplings, wheat seeds
 and dirt; **Essentials & Recovery** includes water buckets. New machine parcels use their recipe ingredient values, including credit for returned
 empty buckets; machines still respect their listed progression or first-acquisition requirements. See the
@@ -33,9 +37,9 @@ empty buckets; machines still respect their listed progression or first-acquisit
 
 ## Your first five minutes
 
-**Taking the expedition route?** Sign the far station and claim Ada’s Survey Compass. Crouch-right-click the air until it says **Villages**, then follow the needle into fresh terrain. Bring twelve flint. A novice Line Fitter will buy them for an emerald, enough to buy four shafts. Fresh Copperline settlements also have five working job houses: the renovated sand mill, a crushing house, a washhouse, a blast house and a pressing house. Collect the mill's sand, feed gravel into the crusher, wash and blast the fines, or put ingots on the Presswright's depot for sheets. Past the houses, a works street leads to a lumber mill that saws its own tree pot's logs into planks, and an ore dressing works that grinds and washes its own iron. Existing villages are not rebuilt on update, and ordinary vanilla Wilds villages do not receive these houses automatically. In Stone Block, reaching Scout rank reveals the target elevation. See the [seeded tour and terrain guide](../docs/exploration-sites.md), [village and vault guide](../docs/expedition-settlements.md), [village job houses](../docs/village-jobs.md), [the works quarter](../docs/works-quarter.md) and [Clockwork Chopper controls](../docs/clockwork-chopper.md).
+**Taking the expedition route?** Sign the far station and claim Ada’s Survey Compass. Crouch-right-click the air until it says **Villages**, then follow the needle into fresh terrain. Bring twelve flint. A novice Line Fitter will buy them for an emerald, enough to buy four shafts. Fresh Coppermine settlements also have five working job houses: the renovated sand mill, a crushing house, a washhouse, a blast house and a pressing house. Collect the mill's sand, feed gravel into the crusher, wash and blast the fines, or put ingots on the Presswright's depot for sheets. Past the houses, a works street leads to a lumber mill that saws its own tree pot's logs into planks, and an ore dressing works that grinds and washes its own iron. Existing villages are not rebuilt on update, and ordinary vanilla Wilds villages do not receive these houses automatically. In Stone Block, reaching Scout rank reveals the target elevation. See the [seeded tour and terrain guide](../docs/exploration-sites.md), [village and vault guide](../docs/expedition-settlements.md), [village job houses](../docs/village-jobs.md), [the works quarter](../docs/works-quarter.md) and [Clockwork Chopper controls](../docs/clockwork-chopper.md).
 
-1. Double-click [Play Copperline.cmd](../Play%20Copperline.cmd) on this PC. It starts NeoForge with one fixed build for the whole session. Restart with the same launcher to pick up changes. Choose **Singleplayer**. A new world with the normal defaults and commands off is fine. Your previous workshop worlds belong to a separate profile.
+1. From a source checkout, double-click [Play Coppermine.cmd](../Play%20Coppermine.cmd). It starts NeoForge with one fixed build for the whole session. Restart with the same launcher to pick up changes. Choose **Singleplayer**. A new world with the normal defaults and commands off is fine. For a packaged installation, use the Minecraft launcher profile where you installed the pack.
 2. Open the signed book **The Copperline** in your hand. Close it, press **E**, and click the quest book. Read **I · Fieldwork → A line with no address**. The signed folio is your personal account. The inventory quest book has the instructions, optional hints and team rewards.
 3. Pick a place you might actually live. Look for wood, food and an exposed patch of stone. **Your first Project Table** shows how to set up a bench from the first day. You can also start a kiln or scout a second workshop. Keep a loose copper ingot on you once you smelt some.
 4. Press **M** to mark somewhere you want to find again. In the inventory, search JEI for a part and press **R** over it for the recipe. Look for Create's **Ponder** prompt when a drawing of a moving machine would help.
@@ -88,13 +92,13 @@ With structures enabled, your first **Sky or Ocean home** starts in a village. F
 
 Each new start has three different households, a Sky windmill or Ocean boathouse, and sometimes an old watchtower or ruin. The sails and the boat on trestles are decorative. Your workshop stays in the middle.
 
-Run `/copperline village` on a village island to see its shared level, projects, specialties and XP to the next level. Crouch-use an adult villager with an empty hand, then walk to a building plot before choosing a commission in chat. On new starts the command gives you two plot corners by the barn. Face south at either corner. Try **Meeting canopy**, build it and return to a resident for inspection. Its 180 village XP take a new village to level 2. Each island keeps its own progress. Your reputation and a resident's trust are personal.
+Run `/coppermine village` on a village island to see its shared level, projects, specialties and XP to the next level. Crouch-use an adult villager with an empty hand, then walk to a building plot before choosing a commission in chat. On new starts the command gives you two plot corners by the barn. Face south at either corner. Try **Meeting canopy**, build it and return to a resident for inspection. Its 180 village XP take a new village to level 2. Each island keeps its own progress. Your reputation and a resident's trust are personal.
 
 Use the survey compass's **Landforms and caverns** bearing to explore newly generated islands. Look for a striped tent, a greenhouse, a signal tower or a ship. On a pirate deck, cross the red carpet and raise both levers. Watch for two waves of guards. On Peaceful, use a survey compass on the seal through the opening in the bars. Some islands have full Underworks encounters.
 
 ### Cobble before you own a drill
 
-New Copperline homes have a **[Cobbleforge](../docs/world-starts.md#the-homestead)** north of the arrival path. Hold mine with a pick for cobblestone or a Stone Hammer for gravel. Crouch-use your Omni-Tool to move the block. A companion with a fitted Omni-Tool can mine it for you: crouch-use your Omni-Tool on the companion, then on the forge ([details](../docs/companion.md#work-assignments)). A stationary Mechanical Drill can mine it into a hopper below. Walk straight onto the wheat field to the east. In the Wilds, follow the southern path to the lanterns and close the fort door behind you. The red bed is inside with the workshop and starter barrel.
+New Coppermine homes have a **[Cobbleforge](../docs/world-starts.md#the-homestead)** north of the arrival path. Hold mine with a pick for cobblestone or a Stone Hammer for gravel. Crouch-use your Omni-Tool to move the block. A companion with a fitted Omni-Tool can mine it for you: crouch-use your Omni-Tool on the companion, then on the forge ([details](../docs/companion.md#work-assignments)). A stationary Mechanical Drill can mine it into a hopper below. Walk straight onto the wheat field to the east. In the Wilds, follow the southern path to the lanterns and close the fort door behind you. The red bed is inside with the workshop and starter barrel.
 
 For a traditional fluid generator instead, dig a four-cell trench in nonflammable blocks. Read this line from left to right.
 
@@ -207,11 +211,11 @@ A transport can inspect the result, check its filter or simulate taking an item.
 
 For a brass funnel, use **up to** or set **exactly** to a quantity the table can offer. With a four-torch recipe, exactly eight waits even with two complete sets of ingredients. If you want stacks of 64 downstream, let a hopper or funnel collect batches into a chest and draw full stacks from there. [See the tested hopper and funnel layouts.](../docs/evidence/table-extraction.md)
 
-The table spends matching items on its grid first, then in its own drawer pages. It never borrows from your backpack or an adjacent chest. Reusable ingredients and recipe containers must fit back in the table or the craft waits. Copperline’s mastery-gated machine integration plans still need a player at the bench. Map scaling and locking also stay at the work surface. On worlds with the optional limited-crafting rule, ordinary recipe-book recipes require a player. Automated pulls issue no personal crafting or quest credit.
+The table spends matching items on its grid first, then in its own drawer pages. It never borrows from your backpack or an adjacent chest. Reusable ingredients and recipe containers must fit back in the table or the craft waits. Coppermine’s mastery-gated machine integration plans still need a player at the bench. Map scaling and locking also stay at the work surface. On worlds with the optional limited-crafting rule, ordinary recipe-book recipes require a player. Automated pulls issue no personal crafting or quest credit.
 
 ## When the supply drawer fills up
 
-All ordinary dirt in the supply drawer shares one slot, even when another stack arrives on a different page or through a hopper. Each slot starts with room for **four normal stacks** of its item: 256 dirt, 64 ender pearls or four buckets. Feed the table [Storage Matrices](../docs/advanced-refinery.md#storage-matrices) to increase every slot’s depth. Existing over-capacity stock stays safe but cannot receive more of that item until room is available. The table keeps named samples, damaged tools, enchanted items and machines with different contents separate. The nine crafting squares keep their usual stacks. An existing table combines matching supplies the first time it loads, including if it was packed in your inventory. Keep a backup if you intend to downgrade. Older Copperline releases cannot read the new drawer counts.
+All ordinary dirt in the supply drawer shares one slot, even when another stack arrives on a different page or through a hopper. Each slot starts with room for **four normal stacks** of its item: 256 dirt, 64 ender pearls or four buckets. Feed the table [Storage Matrices](../docs/advanced-refinery.md#storage-matrices) to increase every slot’s depth. Existing over-capacity stock stays safe but cannot receive more of that item until room is available. The table keeps named samples, damaged tools, enchanted items and machines with different contents separate. The nine crafting squares keep their usual stacks. An existing table combines matching supplies the first time it loads, including if it was packed in your inventory. Keep a backup if you intend to downgrade. Older releases cannot read the new drawer counts.
 
 Left-click a supply with an empty cursor to take one ordinary stack. Right-click takes half of that stack, rounded up. Shift-click a player stack to send it to its existing supply slot on any page. Items withdrawn to your backpack, onto the ground or into a hopper obey their normal stack size. At the slot limit, excess stays with the sender. [See the counted drawer in a survival game.](../docs/evidence/counted-project-table.md)
 
@@ -316,17 +320,17 @@ A chest, barrel or minecart chest that generated with loot keeps **golden corner
 
 ## Make FE with the sun
 
-A **Solar Generator** is a solar panel wired for FE: craft one from a Solar Thermal Panel, copper sheets, an electron tube, andesite alloy and redstone. It needs open sky. A **Battery** is a rewired thermal cell that stores FE and keeps its charge when mined. Four solar generators, a glowstone core, a battery, electron tubes and a redstone block make a **Glowstone Core Generator**. It runs day and night, anywhere. Connect them with Copperline Conduits, or place them touching. Generators and batteries compress at the Project Table like the other solar tiers. Use a generator on the Advanced Refinery to make the refinery a power plant. A generator also turns a Create shaft placed below it. Craft a water mill with an electron tube and two Red Alloy Wire into a **water dynamo**, which turns its shaft and makes FE.
+A **Solar Generator** is a solar panel wired for FE: craft one from a Solar Thermal Panel, copper sheets, an electron tube, andesite alloy and redstone. It needs open sky. A **Battery** is a rewired thermal cell that stores FE and keeps its charge when mined. Four solar generators, a glowstone core, a battery, electron tubes and a redstone block make a **Glowstone Core Generator**. It runs day and night, anywhere. Connect them with Coppermine Conduits, or place them touching. Generators and batteries compress at the Project Table like the other solar tiers. Use a generator on the Advanced Refinery to make the refinery a power plant. A generator also turns a Create shaft placed below it. Craft a water mill with an electron tube and two Red Alloy Wire into a **water dynamo**, which turns its shaft and makes FE.
 
 Run **Red Alloy Wire** along floors, up walls and across ceilings from a generator or battery to an **Electric Lamp**, **Electric Lantern**, **Simple Lamp** or **Electric Torch**. A powered light fills its whole radius with invisible light, so nothing spawns there. A redstone signal switches it off. See [FE power](../docs/fe-power.md).
 
 ## Route anything through conduits
 
-A **Copperline Conduit** carries heat, items, fluids, FE and redstone on the same segments. Use an **Omni Tool** on a face, in any mode, to open its ports. Each face can insert, extract or both, on any of 16 colour channels. It has free filters with stock levels, priority, round robin and redstone control. Crouch-use an arm to close that face. Reopen it from the port screen. Crouch-use the central hub with the Omni Tool or Create Wrench to toggle clear casing and moving item previews across the connected network. See [Copperline Conduits](../docs/conduits.md).
+A **Coppermine Conduit** carries heat, items, fluids, FE and redstone on the same segments. Use an **Omni Tool** on a face, in any mode, to open its ports. Each face can insert, extract or both, on any of 16 colour channels. It has free filters with stock levels, priority, round robin and redstone control. Crouch-use an arm to close that face. Reopen it from the port screen. Crouch-use the central hub with the Omni Tool or Create Wrench to toggle clear casing and moving item previews across the connected network. See [Coppermine Conduits](../docs/conduits.md).
 
 ## What you can do this evening
 
-**Fieldwork** gives you a home Project Table, a far freight node, and a kiln that works while you do something else. Crouch-use copper to sign each address. Their coordinates are the default labels. Stand at an address and use `/copperline name home Hearth Quay` or `/copperline name node Birch Landing` to name it.
+**Fieldwork** gives you a home Project Table, a far freight node, and a kiln that works while you do something else. Crouch-use copper to sign each address. Their coordinates are the default labels. Stand at an address and use `/coppermine name home Hearth Quay` or `/coppermine name node Birch Landing` to name it.
 
 **Resonance** opens when you have surveyed the route and witnessed a working kiln batch. After you commission a moving press, load both signed chunks and crouch-use its copper sheet on your home table. Claim the two redstone in **Resonance → The first two fares**. Crouch-use one dust at either address to send up to eight items from storage. Keep the other dust for the return load.
 
@@ -336,18 +340,18 @@ A **Copperline Conduit** carries heat, items, fluids, FE and redstone on the sam
 
 **The Lost Postmark** is an optional case you can carry while mining. An ordinary compass works. Your crew can also claim Ada’s compass after the survey. Clues discovered early count. There is no penalty for leaving the envelope unopened.
 
-After your first delivery, stand beside either signed station and use `/copperline entry <your words>` to write a line in your folio. You have one editable page per station. Its location and your own words stay with the journal.
+After your first delivery, stand beside either signed station and use `/coppermine entry <your words>` to write a line in your folio. You have one editable page per station. Its location and your own words stay with the journal.
 
 Allow an estimated **100–180 minutes** for a first main-route run, or **two to four hours** with a field excursion, route building and a return load. Survival resource luck and familiarity with Create make a difference. No timer enforces the estimate.
 
-For a playtest recap, save and quit, then run `py -3 scripts/recap.py "runs/demo-client/saves/Your World"` from the workspace. It reads your local Minecraft play-time statistic and the time of each witnessed milestone. Nothing is uploaded. The recap can include standing idle, so a note about where you got stuck is useful.
+For a playtest recap, save and quit, then run `py -3 scripts/recap.py "runs/coppermine-client/saves/Your World"` from the workspace. It reads your local Minecraft play-time statistic and the time of each witnessed milestone. Nothing is uploaded. The recap can include standing idle, so a note about where you got stuck is useful.
 
 ## If the line goes quiet
 
-- `/copperline status` reports your next operation. `/copperline journal` replaces a lost folio if you have a free inventory slot. Neither requires cheats.
+- `/coppermine status` reports your next operation. `/coppermine journal` replaces a lost folio if you have a free inventory slot. Neither requires cheats.
 - A machine or destination outside simulation distance needs its chunk ticking. Open **M**, then **C** to manage chunks. Left-click to claim and Shift + left-click to force-load. Shift + right-click releases the ticket. Keep the world running. If a destination cannot receive a delivery, its cargo and dust stay with you.
 - You can solve the sound puzzle with the volume off. Inspect the home station to read the current values. The quest book contains two increasingly direct hints.
-- Make a backup of `runs/demo-client/saves` with the game closed before experimenting with an existing save. The development profile and launcher imports keep separate saves.
+- Close the game and back up your saves before experimenting. The source launcher uses `runs/coppermine-client/saves` for fresh installations. If you already use `runs/demo-client/saves`, check that folder for your old worlds and use it for the recap. Launcher imports keep separate saves.
 
 [Workshop and freight photographs](../docs/evidence/integrated-machines.md) · [Claim and spend the kiln parts](../docs/evidence/workshop-rewards.md) · [Server checks](../docs/evidence/demo-server.md) · [Author a quest or review a Terra draft](../docs/authoring.md) · [Walkthrough with puzzle spoilers](content/PLAYTEST-SPOILERS.md)
 

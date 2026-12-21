@@ -61,8 +61,8 @@
       "id": "tuning_commission",
       "title": "Name the stations",
       "text": [
-        "Put your own name on each stop. Use /copperline name home <name> or /copperline name field <name> beside that signed station.",
-        "Use /copperline waypoint to see the names in your route book. The three paper fares are ready for passenger service once return freight is complete."
+        "Put your own name on each stop. Use /coppermine name home <name> or /coppermine name field <name> beside that signed station.",
+        "Use /coppermine waypoint to see the names in your route book. The three paper fares are ready for passenger service once return freight is complete."
       ],
       "icon": "minecraft:note_block",
       "x": -2.2,
@@ -131,7 +131,7 @@
       "id": "read_notches",
       "title": "Read the route book",
       "text": [
-        "Use /copperline status to see what your line needs next. Use /copperline waypoint to see the two signed station labels."
+        "Use /coppermine status to see what your line needs next. Use /coppermine waypoint to see the two signed station labels."
       ],
       "icon": "minecraft:paper",
       "x": 0,
@@ -239,7 +239,7 @@
       "text": [
         "The first entry in the old freight book is a complaint. The second is a drawing of a doorstep, with a crate waiting on it. There is no third entry in Ada’s hand.",
         "Leave your own entry at either station. What arrived? Who, or what workshop, needed it? If sending it felt like more work than carrying it, try naming the cargo that would make this line worth keeping.",
-        "To write your own line in the folio, stand beside either of your signed stations after the first delivery and use /copperline entry <words>. You can also leave this reflection unwritten.",
+        "To write your own line in the folio, stand beside either of your signed stations after the first delivery and use /coppermine entry <words>. You can also leave this reflection unwritten.",
         "You can leave the book here and keep using the kiln, press and stations. The optional passenger ticket opens after Return freight. Release spare chunk tickets when you close up shop."
       ],
       "icon": "minecraft:writable_book",
@@ -281,7 +281,7 @@
       "title": "Freight across worlds",
       "text": [
         "Craft two Transit Nodes from lightning rods, amethyst shards, Create copper sheets and ender pearls. Crouch-use one on your home Project Table and the other on a Freight Station, rod-topped barrel or Advanced Refinery in another world.",
-        "Use /copperline release node at your old node if you have one. Sign the new node with copper while the home chunk is loaded. Keep both chunks loaded, then commission the pair with a copper sheet at home.",
+        "Use /coppermine release node at your old node if you have one. Sign the new node with copper while the home chunk is loaded. Keep both chunks loaded, then commission the pair with a copper sheet at home.",
         "Crouch-use redstone dust at either address to send up to eight items. A workshop sends from and receives into its supply drawer. The Transit Node fits without using a machine face."
       ],
       "icon": "mycraft:transit_node",

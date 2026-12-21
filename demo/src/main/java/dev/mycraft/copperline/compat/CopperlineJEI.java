@@ -142,7 +142,7 @@ public final class CopperlineJEI implements IModPlugin {
     @Override public void onRuntimeAvailable(IJeiRuntime runtime){
         var known=runtime.getRecipeManager();
         for(var page:CREATE.values())if(known.getRecipeType(page.getUid()).isEmpty())
-            LOG.warn("Copperline: JEI has no page {}; machines registered for it are not shown there",page.getUid());
+            LOG.warn("Coppermine: JEI has no page {}; machines registered for it are not shown there",page.getUid());
     }
 
     // ---------------- pages ----------------

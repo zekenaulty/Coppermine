@@ -10,7 +10,7 @@
       "title": "Break it down",
       "subtitle": "Hammer stone into gravel",
       "text": [
-        "On a Copperline homestead, look in the workshop barrel for a Stone Hammer. It breaks stone or cobblestone into gravel, then gravel into sand.",
+        "On a Coppermine homestead, look in the workshop barrel for a Stone Hammer. It breaks stone or cobblestone into gravel, then gravel into sand.",
         "Find the Cobbleforge between the lanterns north of your arrival point. Hold mine with a pick for cobblestone or the Stone Hammer for gravel. The block stays solid between strikes. Crouch-use an Omni-Tool to move it.",
         "Use an empty hand to read its four levels. Forging adds gravel, sand and XP as you mine. Screening adds sand to hammer strikes. Honing helps your Omni-Tool learn Mining. A stationary Mechanical Drill trains the Flywheel for extra cobble. Put a hopper under the block to catch it.",
         "In Stone Block, the surrounding cave walls are a quarry too: dig out useful space while collecting stone or hammering gravel. You can craft another hammer from seven cobblestone and two sticks."
@@ -66,7 +66,7 @@
       "title": "First harvest",
       "subtitle": "Bring in the wheat",
       "text": [
-        "On a Copperline homestead, harvest the ripe wheat east of the workshop and replant. Elsewhere, break grass for seeds and sow them on tilled soil beside water. Four wheat and four sticks make your first Fiber Mesh. See “Four stones in a stream” in The Quarry Works.",
+        "On a Coppermine homestead, harvest the ripe wheat east of the workshop and replant. Elsewhere, break grass for seeds and sow them on tilled soil beside water. Four wheat and four sticks make your first Fiber Mesh. See “Four stones in a stream” in The Quarry Works.",
         "Plant flax beside the wheat for your Work Belt. The homestead barrel has two Flax Seeds and two kelp. Grow a patch of kelp before drying your last pieces. For more seeds, use shears on a tree and craft a leaf block with wheat seeds. The Supply Shelf also sells Flax Seeds after the village growing beds commission.",
         "Replant after each mature harvest. Combine four Flax Fibres with one dried kelp, then smelt the uncured leather. Do that twice and spin two more fibres into string. Add three copper ingots to the two leather and one string for a Work Belt. See “Carry your workshop” in The Toolmaker’s Bench."
       ],
@@ -80,7 +80,7 @@
       "title": "Along the channel",
       "subtitle": "Grow sugar cane",
       "text": [
-        "On a Copperline homestead, sugar cane west of spawn grows on sand beside a water channel. Cut it above the bottom block and it grows back.",
+        "On a Coppermine homestead, sugar cane west of spawn grows on sand beside a water channel. Cut it above the bottom block and it grows back.",
         "Paper comes from cane, and so do the first maps and books. Cane also grows in a Crop Pot, once you can fire one."
       ],
       "icon": "minecraft:sugar_cane",
@@ -93,9 +93,9 @@
       "title": "Timber without a forest",
       "subtitle": "Grow and fell your own trees",
       "text": [
-        "On a Copperline homestead, fell the oak by the workshop with the axe from the barrel. Save saplings and replant. The barrel holds spares.",
+        "On a Coppermine homestead, fell the oak by the workshop with the axe from the barrel. Save saplings and replant. The barrel holds spares.",
         "In Stone Block, replant in the lit grove and dig more room for taller trees. On Sky and Ocean islands, keep the first oak's canopy clear; another grassy tree pocket waits farther east. A little bone meal can hurry the next oak.",
-        "Natural logs train Harvest; later, your Omni-Tool gains Woodcutting too. Check /copperline harvest. Placed logs do not train either.",
+        "Natural logs train Harvest; later, your Omni-Tool gains Woodcutting too. Check /coppermine harvest. Placed logs do not train either.",
         "Tree Pots come after fired clay. Until then, grow and cut real trees, and compost spare greens."
       ],
       "icon": "minecraft:oak_sapling",
@@ -150,7 +150,7 @@
       "id": "companion_reclaimed",
       "title": "Reclaim your companion",
       "text": [
-        "Make one slot available and run /copperline companion reclaim. If you have several lost companions, /copperline companion lists their names and reclaim commands.",
+        "Make one slot available and run /coppermine companion reclaim. If you have several lost companions, /coppermine companion lists their names and reclaim commands.",
         "The same companion returns in packed form with its last recorded workshop, supplies and fitted equipment. Bound companions can be reclaimed by their operator and each loss has one recovery. You can return after a server restart."
       ],
       "icon": "mycraft:companion_golem",

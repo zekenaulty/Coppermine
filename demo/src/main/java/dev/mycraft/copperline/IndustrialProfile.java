@@ -72,7 +72,7 @@ public enum IndustrialProfile {
             var server = e.getServer();
             var actual = IndustrialRecipePack.profile(server.getResourceManager());
             var expected = ProfileJournal.read(root(server)).next();
-            if (actual != expected) throw new IllegalStateException("Expected Copperline " + expected.id()
+            if (actual != expected) throw new IllegalStateException("Expected Coppermine " + expected.id()
                     + " but loaded " + actual.id() + ". Check the server datapacks before opening this world.");
             ACTIVE.put(server, actual);
         });
@@ -82,7 +82,7 @@ public enum IndustrialProfile {
             try {
                 ProfileJournal.read(path).confirm(path, active(server));
             } catch (IOException ex) {
-                throw new UncheckedIOException("Could not confirm Copperline profile for " + path, ex);
+                throw new UncheckedIOException("Could not confirm Coppermine profile for " + path, ex);
             }
         });
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> ACTIVE.remove(e.getServer()));

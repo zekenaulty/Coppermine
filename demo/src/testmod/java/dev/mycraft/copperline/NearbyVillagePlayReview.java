@@ -94,7 +94,7 @@ public final class NearbyVillagePlayReview {
     }
 
     private static int home(ServerPlayer player, HubContent.Home destination) throws CommandSyntaxException {
-        require(HubContent.isHub(player.server.overworld()), "Use a Copperline Hub review save for home travel.");
+        require(HubContent.isHub(player.server.overworld()), "Use a Coppermine Hub review save for home travel.");
         var before = owner(player);
         require(HubContent.goHome(player, destination), "Normal home travel refused; no alternate teleport was attempted.");
         var registered = HubContent.homeOf(player, destination);

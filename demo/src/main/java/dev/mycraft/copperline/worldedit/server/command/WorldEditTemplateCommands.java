@@ -237,7 +237,7 @@ public final class WorldEditTemplateCommands {
             Optional<Path> root = WorldEditTemplates.resourcesRoot(source.getServer());
             if (root.isEmpty()) {
                 source.sendFailure(Component.literal("Template " + actionLabel + " in this world as " + id
-                        + ", but not exported: no Copperline resources folder was found (worldEdit.export, worldEdit.exportRoot)."));
+                        + ", but not exported: no Coppermine resources folder was found (worldEdit.export, worldEdit.exportRoot)."));
                 return 0;
             }
             Optional<Path> structureFile = WorldEditTemplates.resourceFile(root.get(), id, "structure", ".nbt");
@@ -359,7 +359,7 @@ public final class WorldEditTemplateCommands {
     private static int addToPool(CommandSourceStack source, ResourceLocation pool, ResourceLocation parsedId, int weight) {
         Optional<Path> root = WorldEditTemplates.resourcesRoot(source.getServer());
         if (root.isEmpty()) {
-            source.sendFailure(Component.literal("No Copperline resources folder was found (worldEdit.export, worldEdit.exportRoot)."));
+            source.sendFailure(Component.literal("No Coppermine resources folder was found (worldEdit.export, worldEdit.exportRoot)."));
             return 0;
         }
         return addToPool(source, root.get(), pool, parsedId, weight);

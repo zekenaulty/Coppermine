@@ -155,7 +155,7 @@ public class Copperline {
     }
     static void record(ServerPlayer p,String path) {
         var a=p.server.getAdvancements().get(id(path));
-        if (a==null) throw new IllegalStateException("Missing Copperline advancement "+path);
+        if (a==null) throw new IllegalStateException("Missing Coppermine advancement "+path);
         if (p.getAdvancements().award(a,"witnessed")) Journal.refresh(p);
     }
     static void age(ServerPlayer p) {
@@ -166,7 +166,7 @@ public class Copperline {
         }
     }
     static void say(ServerPlayer p,String text) {
-        p.sendSystemMessage(Component.literal("Copperline  ").withStyle(ChatFormatting.GOLD)
+        p.sendSystemMessage(Component.literal("Coppermine  ").withStyle(ChatFormatting.GOLD)
                 .append(Component.literal(text).withStyle(ChatFormatting.WHITE)));
     }
     static void ring(ServerLevel level,BlockPos pos,float pitch) {
