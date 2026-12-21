@@ -23,6 +23,14 @@ Checked the 28 named item rewards in [the reward catalog](../../demo/schema/rewa
 * The assay commission gives a team two crushing wheels after the mill batch. Each Paired Roll Crusher takes two wheels. The Works uses one crusher directly and another inside the Quarry Refinery. The gift covers 2 of the required 4 wheels across all four profiles. Buying replacement wheels is unavailable in Expert and Extreme. Ordinary multiplayer sharing between teams remains possible.
 * Reward delivery can teach the shop that a player has seen an item. Possession is separate from making a batch. A delivered parcel never counts as production toward a volume gate.
 
+## Reading the existing quest text
+
+The quest book's quantities and example layouts describe **Normal**. Quest IDs, tasks, rewards and claims are unchanged. Use the active server's JEI recipe and the live shop for other profiles.
+
+* Two descriptions in [The Quarry Works](../../demo/content/chapters/07-quarryworks.json) give incomplete unlock instructions even on Normal. `refinery_works` lists milling and crushing, and `advanced_refinery` lists the original five lessons for its constituent plans. Normal, Expert and Extreme also require personal demonstrations of the Paired Roll Crusher delivering redstone grit from cobbled deepslate and an unmeshed Quarry Refinery on Full line delivering all three metal fines from cobblestone. Easy skips these two demonstrations. The quest cards alone do not confer these lessons.
+* [Fieldwork](../../demo/content/chapters/01-fieldwork.json) promises every part at `kiln` and gives the Normal grid at `made_kiln`. The commission remains useful on the two harder profiles, but does not cover their additional parts. [Hydraulics](../../demo/content/chapters/05-hydraulics.json) describes Normal gear components, and `made_crusher` and `made_refinery` in The Quarry Works also list Normal parts.
+* The Quarry Works' 48 XP Mechanical Drill offer after the Millstone trial applies on Normal. Easy costs 39 XP, Expert costs 72 XP after making one, and Extreme requires factory production. The Obsidian offer in [End Journey](../../demo/content/chapters/09-end-journey.json) and pots and flax in [Homestead](../../demo/content/chapters/00-homestead.json) stay the same.
+
 ## Regression coverage
 
 * `GolemCraftingRegressionGameTests.changedProfileReplansUnpaidNestedDemandBeforeSpending` restores a saved preparation with another profile stamp and replaces the parent's stick demand with diamond demand. The log must remain intact. The nearby same-profile control must still make four planks.
