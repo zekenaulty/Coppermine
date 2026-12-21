@@ -222,12 +222,12 @@ public final class GolemTalentGameTests {
         var rand = net.minecraft.util.RandomSource.create(259);
         skills.record(MiningSkill.GOLEM_POCKETS, new GolemSkills.Ledger(true, 0));
         int finds = 0;
-        for (int i = 0; i < rolls; i++) if (MiningSkill.golemPocket(skills, rand, ItemStack.EMPTY, state).found()) finds++;
+        for (int i = 0; i < rolls; i++) if (MiningSkill.rollPocket(skills, rand, ItemStack.EMPTY, state, classic(skills)).found()) finds++;
         h.assertTrue(Math.abs(finds / (double) rolls - expected) < .01, "pocket rate " + finds / (double) rolls + ", expected " + expected);
         var untrained = new GolemSkills();
         untrained.record(MiningSkill.GOLEM_POCKETS, new GolemSkills.Ledger(true, 0));
         finds = 0;
-        for (int i = 0; i < rolls; i++) if (MiningSkill.golemPocket(untrained, rand, ItemStack.EMPTY, state).found()) finds++;
+        for (int i = 0; i < rolls; i++) if (MiningSkill.rollPocket(untrained, rand, ItemStack.EMPTY, state, classic(untrained)).found()) finds++;
         h.assertTrue(Math.abs(finds / (double) rolls - 1.0 / 16) < .01, "untrained pocket rate " + finds / (double) rolls);
 
         // Rich Seams adds 10% per rank to what a pocket holds. A dry streak at its limit makes every roll a find.
@@ -240,7 +240,7 @@ public final class GolemTalentGameTests {
             who.record(MiningSkill.GOLEM_POCKETS, new GolemSkills.Ledger(false, 11));
             var roll = net.minecraft.util.RandomSource.create(2590);
             for (int i = 0; i < 4000; i++) {
-                var pocket = MiningSkill.golemPocket(who, roll, ItemStack.EMPTY, state);
+                var pocket = MiningSkill.rollPocket(who, roll, ItemStack.EMPTY, state, classic(who));
                 h.assertTrue(pocket.found(), "a roll at the dry limit missed");
                 items[pass] += pocket.gift().getCount();
             }
@@ -324,5 +324,10 @@ public final class GolemTalentGameTests {
             h.assertTrue(!CopperlineConfig.golemCraftDividends()
                     && g.skills().ledger(BuilderSkill.GOLEM_DIVIDENDS).equals(new GolemSkills.Ledger(false, 9)), "a craft rolled a dividend while off");
         });
+    }
+
+    private static MiningPockets classic(GolemSkills skills) {
+        return new MiningPockets(ProgressionConfig.defaults(IndustrialProfile.EASY),
+                MiningSkill.rank(skills.experience(MINING)), true, false, false);
     }
 }

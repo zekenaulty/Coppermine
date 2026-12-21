@@ -128,6 +128,7 @@ public final class CopperlineConfig {
                 "so a new team can be given one at once. Each is checked again before use; 0 turns this off.")
                 .defineInRange("reserveSize",2,0,8);
         b.pop();
+        ProgressionConfig.define(b);
         SPEC=b.build();
     }
     static int wildsReserveSize(){return SPEC.isLoaded()?WILDS_RESERVE_SIZE.get():WILDS_RESERVE_SIZE.getDefault();}
