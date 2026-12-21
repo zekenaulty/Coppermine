@@ -41,7 +41,7 @@ Start 0.41.0 in a [fresh installation](coppermine-migration.md) with a new world
    stop
    ```
 
-   On a fresh world, expect **Normal** active and **Expert** pending. Substitute `easy`, `normal` or `extreme` for a different target. To withdraw a queued change, enter `coppermine difficulty cancel` before `stop`.
+   On a fresh world, look for `Industry • normal` and `After restart • expert`. Substitute `easy`, `normal` or `extreme` for a different target. To withdraw a queued change, enter `coppermine difficulty cancel` before `stop`.
 3. Wait for shutdown to finish. Restart the same server on the same save. Recipes load when the world opens. An empty server and `reload` both leave the change pending.
 4. After `Done`, verify the result before inviting players.
 
@@ -50,7 +50,7 @@ Start 0.41.0 in a [fresh installation](coppermine-migration.md) with a new world
    coppermine difficulty history
    ```
 
-   Expect **Expert** active with no pending change. The history should show the request and activation. If the selection is missing, check the server working directory, `level-name` and that world’s `coppermine-industrial.json` before changing anything else.
+   Look for `Industry • expert` with no `After restart` line. The history should show `queued normal → expert` followed by `activated normal → expert`. If the selection is missing, check the server working directory, `level-name` and that world’s `coppermine-industrial.json` before changing anything else.
 
 In chat, use the slash-prefixed commands above. Existing scripts can still use `copperline` as an alias for `coppermine`. The vanilla `difficulty` command only changes Minecraft’s combat difficulty.
 

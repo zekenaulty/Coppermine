@@ -2,6 +2,8 @@
 
 Open **Coppermine Textures.cmd** to scan the checkout and launch a private offline gallery that includes previews from local packs. Set `COPPERMINE_CLIENT` to your client directory. The launcher also accepts `COPPERLINE_CLIENT` for existing setups. Otherwise it checks `D:\Coppermine\client` and falls back to `D:\Copperline\client`. The examples below use the original Windows workspace. Substitute your own paths.
 
+**Using older art in the game?** [Convert each resource pack to a separate Coppermine ZIP](../art-and-assets/README.md#use-copperline-packs-in-coppermine-0410-and-later). Keep the original dated Workshop ZIP for the archive checks below. Install the converted copy in the new instance.
+
 Use Python 3.10 or newer with Pillow and Requests. On this Windows setup, `python` and `py -3` can select different interpreters. Install dependencies into the interpreter you use for this tool.
 
 ```powershell
