@@ -92,13 +92,14 @@ public final class IndustrialProfileGameTests {
         var player = server.createCommandSourceStack().withPermission(0).withSuppressedOutput();
         var operator = player.withPermission(2);
         var before = server.getWorldData().getDifficulty();
+        var profile = IndustrialProfile.active(server);
         h.assertTrue(dispatcher.execute("copperline difficulty", player) == 1, "ordinary players cannot read the mode");
         for (var action : List.of("set easy", "set expert", "set extreme", "set normal", "history", "cancel")) {
             String command = "copperline difficulty " + action;
             h.assertTrue(dispatcher.parse(command, player).getReader().canRead()
                     && !dispatcher.parse(command, operator).getReader().canRead(), "permission leak or missing command " + command);
         }
-        h.assertTrue(before == server.getWorldData().getDifficulty() && IndustrialProfile.active(server) == IndustrialProfile.NORMAL,
+        h.assertTrue(before == server.getWorldData().getDifficulty() && IndustrialProfile.active(server) == profile,
                 "a status query changed this save");
         h.succeed();
     }
