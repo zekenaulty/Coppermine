@@ -2,7 +2,7 @@
 
 *From a single stone to an industrial civilization.*
 
-Build your workshop and restore **The Copperline**, Ada Pike’s freight network. The pack combines Create with the **Coppermine** mod and other independently maintained mods. Use `/coppermine status` to check your route. The original `/copperline` command still works.
+Build your workshop and restore **The Copperline**, Ada Pike’s freight network. The pack combines Create with the **Coppermine** mod and other independently maintained mods. Use `/coppermine status` to check your route.
 
 **Create a new world for 0.41.0.** Keep previous playtest worlds with their original client and server. The new IDs require a fresh save. Follow the [install and rollback guide](../docs/coppermine-migration.md) before changing an existing setup.
 

@@ -126,7 +126,6 @@ public class Copperline {
         NeoForge.EVENT_BUS.addListener(Copperline::login);
         NeoForge.EVENT_BUS.addListener(Copperline::assayEntry);
         NeoForge.EVENT_BUS.addListener(Copperline::commands);
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Copperline::legacyCommands);
     }
 
     static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath("coppermine",path); }
@@ -520,14 +519,6 @@ public class Copperline {
     }
     static void login(PlayerEvent.PlayerLoggedInEvent e) {
         if(e.getEntity() instanceof ServerPlayer p){IntegrationPlan.creditLesserMills(p);IntegrationPlan.Mastery.earned(p);IndustrialProfile.welcome(p);if(!data(p).getBoolean("issued")){Journal.issue(p);say(p,"Ada Pike left a ledger in your pack. Read it, then open your inventory's quest book to begin Fieldwork.");}else Journal.refresh(p);}
-    }
-    /** Alias the completed root on every dispatcher rebuild. Redirects handle children only,
-     * so explicitly share the bare command too. All subcommand permissions stay on their original nodes. */
-    private static void legacyCommands(RegisterCommandsEvent event) {
-        var dispatcher = event.getDispatcher();
-        var primary = dispatcher.getRoot().getChild(COMMAND);
-        dispatcher.register(Commands.literal("copperline").requires(primary.getRequirement())
-                .executes(primary.getCommand()).redirect(primary));
     }
 
     static void commands(RegisterCommandsEvent e) {
