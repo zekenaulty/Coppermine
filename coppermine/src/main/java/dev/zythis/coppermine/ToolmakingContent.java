@@ -28,13 +28,13 @@ import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
 /**
  * The Omni-Tool and the Toolmaking Module it is developed at: the tool, its components, its repair recipe, the
- * {@code mycraft:omni_material} data map ({@link OmniMaterial}) and the module's screen.
+ * {@code coppermine:omni_material} data map ({@link OmniMaterial}) and the module's screen.
  */
 public final class ToolmakingContent {
-    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"mycraft");
-    private static final DeferredRegister<DataComponentType<?>> COMPONENTS=DeferredRegister.create(Registries.DATA_COMPONENT_TYPE,"mycraft");
-    private static final DeferredRegister<MenuType<?>> MENUS=DeferredRegister.create(Registries.MENU,"mycraft");
-    private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS=DeferredRegister.create(Registries.RECIPE_SERIALIZER,"mycraft");
+    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"coppermine");
+    private static final DeferredRegister<DataComponentType<?>> COMPONENTS=DeferredRegister.create(Registries.DATA_COMPONENT_TYPE,"coppermine");
+    private static final DeferredRegister<MenuType<?>> MENUS=DeferredRegister.create(Registries.MENU,"coppermine");
+    private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS=DeferredRegister.create(Registries.RECIPE_SERIALIZER,"coppermine");
     private ToolmakingContent(){}
 
     public static final DeferredHolder<DataComponentType<?>,DataComponentType<UUID>> OMNI_ID=COMPONENTS.register("omni_id",
@@ -64,8 +64,8 @@ public final class ToolmakingContent {
         ToolFitting(){ super(new Item.Properties()); }
         @Override public void appendHoverText(ItemStack stack, TooltipContext ctx, java.util.List<Component> lines, TooltipFlag flag){
             var entry=OmniTreatment.of(stack);
-            if(entry!=null) lines.add(Component.translatable("treatment.mycraft."+entry.treatment().getSerializedName()+".hint"));
-            lines.add(Component.translatable("item.mycraft.tool_fitting.install").withStyle(net.minecraft.ChatFormatting.GRAY));
+            if(entry!=null) lines.add(Component.translatable("treatment.coppermine."+entry.treatment().getSerializedName()+".hint"));
+            lines.add(Component.translatable("item.coppermine.tool_fitting.install").withStyle(net.minecraft.ChatFormatting.GRAY));
         }
     }
     public static final DeferredHolder<RecipeSerializer<?>,RecipeSerializer<OmniRepairRecipe>> REPAIR=SERIALIZERS.register("omni_tool_repair",
@@ -86,7 +86,7 @@ public final class ToolmakingContent {
     public static void open(ServerPlayer p,ProjectTableEntity table){
         if(table==null||table.isRemoved()||!table.stillValid(p)||!table.canOpen(p))return;
         var pos=table.getBlockPos();
-        p.openMenu(new StationMenuProvider((id,inv,user)->new ToolmakingMenu(id,inv,table),Component.translatable("gui.mycraft.toolmaking")),pos);
+        p.openMenu(new StationMenuProvider((id,inv,user)->new ToolmakingMenu(id,inv,table),Component.translatable("gui.coppermine.toolmaking")),pos);
     }
     /** A worn-out tool hits like a fist. */
     private static void wornOutStrikesBare(ItemAttributeModifierEvent e){

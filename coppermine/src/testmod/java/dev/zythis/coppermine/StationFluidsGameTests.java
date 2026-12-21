@@ -26,7 +26,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Project Table fluid storage through installed copper tanks (#172). */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class StationFluidsGameTests {
     private static Fluid fluid(String id) {
         return BuiltInRegistries.FLUID.get(ResourceLocation.parse(id));

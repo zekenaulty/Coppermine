@@ -25,7 +25,7 @@ public record StationProgress(Kind kind, int level, int maxLevel, long into, lon
         Component label() { return text("kind." + name().toLowerCase(java.util.Locale.ROOT)); }
     }
 
-    static MutableComponent text(String key, Object... args) { return Component.translatable("gui.mycraft.progress." + key, args); }
+    static MutableComponent text(String key, Object... args) { return Component.translatable("gui.coppermine.progress." + key, args); }
 
     boolean maxed() { return level >= maxLevel; }
     float fraction() { return maxed() || span <= 0 ? 1f : Math.clamp((float) into / span, 0f, 1f); }

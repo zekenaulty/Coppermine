@@ -1,0 +1,14 @@
+{
+  "type": "coppermine:refinery_sifting",
+  "input": "minecraft:sand",
+  "mesh": "coppermine:fiber_mesh",
+  "results": [
+    {
+      "item": "coppermine:quartz_chips",
+      "count": 2
+    },
+    {
+      "item": "coppermine:clay_dust"
+    }
+  ]
+}

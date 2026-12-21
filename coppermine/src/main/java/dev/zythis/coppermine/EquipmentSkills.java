@@ -21,7 +21,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
 
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class EquipmentSkills {
     private record WornPiece(EquipmentSlot slot,ItemStack stack) {}
     private record ProtectionHit(DamageSource source,long tick,List<WornPiece> armor,float healthBefore) {}

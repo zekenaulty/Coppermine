@@ -16,7 +16,7 @@ public final class RefineryOverflow {
     public enum Mode {
         STOP, EXCESS, ALL;
         public int button(){return 40+ordinal();}
-        public Component label(){return Component.translatable("gui.mycraft.overflow."+name().toLowerCase(java.util.Locale.ROOT));}
+        public Component label(){return Component.translatable("gui.coppermine.overflow."+name().toLowerCase(java.util.Locale.ROOT));}
         static Mode button(int id){
             for(var mode:values())if(mode.button()==id)return mode;
             return null;

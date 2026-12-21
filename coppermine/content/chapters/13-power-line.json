@@ -3,20 +3,20 @@
   "title": "The Power Line",
   "description": "Start with sun or moving water. Try a lamp beside the source, then carry current across the yard or store it for a night shift. The solar foundry teaches the higher tiers.",
   "order": 12,
-  "icon": "mycraft:solar_generator",
+  "icon": "coppermine:solar_generator",
   "quests": [
     {
       "id": "sun_cell",
       "title": "A panel that makes current",
       "subtitle": "Craft a Solar Generator",
-      "icon": "mycraft:solar_generator",
+      "icon": "coppermine:solar_generator",
       "x": -3,
       "y": -1,
       "optional": true,
       "tasks": [
         {
           "type": "item",
-          "value": "mycraft:solar_generator",
+          "value": "coppermine:solar_generator",
           "title": "Craft a Solar Generator"
         }
       ],
@@ -30,14 +30,14 @@
       "id": "red_wire",
       "title": "Red alloy",
       "subtitle": "Make a run of Red Alloy Wire",
-      "icon": "mycraft:red_alloy_wire",
+      "icon": "coppermine:red_alloy_wire",
       "x": 1,
       "y": -2,
       "optional": true,
       "tasks": [
         {
           "type": "item",
-          "value": "mycraft:red_alloy_wire",
+          "value": "coppermine:red_alloy_wire",
           "count": 16,
           "title": "Collect 16 Red Alloy Wire"
         }
@@ -51,18 +51,18 @@
       "id": "first_light",
       "title": "First light",
       "subtitle": "Power an electric light and inspect it",
-      "icon": "mycraft:electric_lamp",
+      "icon": "coppermine:electric_lamp",
       "x": 3,
       "y": -2,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:power/first_light"
+          "value": "coppermine:power/first_light"
         }
       ],
       "facts": [
-        "mycraft:power/first_light"
+        "coppermine:power/first_light"
       ],
       "journal": "I checked the lamp while it glowed. Ada could read her timetable by it.",
       "text": [
@@ -75,18 +75,18 @@
       "id": "banked",
       "title": "Daylight in a jar",
       "subtitle": "Charge a Battery and inspect it",
-      "icon": "mycraft:battery",
+      "icon": "coppermine:battery",
       "x": 1,
       "y": 0,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:power/stored_charge"
+          "value": "coppermine:power/stored_charge"
         }
       ],
       "facts": [
-        "mycraft:power/stored_charge"
+        "coppermine:power/stored_charge"
       ],
       "journal": "The gauge showed charge in the battery. We have something in reserve now.",
       "text": [
@@ -99,7 +99,7 @@
       "id": "more_cells",
       "title": "A deeper reserve",
       "subtitle": "Compress five Batteries into a Reinforced Battery",
-      "icon": "mycraft:reinforced_battery",
+      "icon": "coppermine:reinforced_battery",
       "x": 3,
       "y": 0,
       "optional": true,
@@ -109,11 +109,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/made_reinforced_battery"
+          "value": "coppermine:quarry/made_reinforced_battery"
         }
       ],
       "facts": [
-        "mycraft:quarry/made_reinforced_battery"
+        "coppermine:quarry/made_reinforced_battery"
       ],
       "journal": "Five batteries went onto the Project Table and one came off, holding all their charge.",
       "text": [
@@ -125,7 +125,7 @@
       "id": "night_shift",
       "title": "The night shift",
       "subtitle": "Build a Glowstone Core Generator",
-      "icon": "mycraft:glowstone_core_generator",
+      "icon": "coppermine:glowstone_core_generator",
       "x": -1,
       "y": 0,
       "optional": true,
@@ -135,7 +135,7 @@
       "tasks": [
         {
           "type": "item",
-          "value": "mycraft:glowstone_core_generator",
+          "value": "coppermine:glowstone_core_generator",
           "title": "Craft a Glowstone Core Generator"
         }
       ],
@@ -148,18 +148,18 @@
       "id": "power_plant",
       "title": "The refinery as a power plant",
       "subtitle": "Fit a generator to the Advanced Refinery",
-      "icon": "mycraft:advanced_refinery",
+      "icon": "coppermine:advanced_refinery",
       "x": 1,
       "y": 2,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:power/refinery_plant"
+          "value": "coppermine:power/refinery_plant"
         }
       ],
       "facts": [
-        "mycraft:power/refinery_plant"
+        "coppermine:power/refinery_plant"
       ],
       "journal": "I fitted a generator into the refinery’s spare bay. The yard has a new place to draw current.",
       "text": [
@@ -171,7 +171,7 @@
       "id": "concentrated",
       "title": "Concentrated current",
       "subtitle": "Compress four Solar Generators",
-      "icon": "mycraft:concentrated_solar_generator",
+      "icon": "coppermine:concentrated_solar_generator",
       "x": -1,
       "y": -2,
       "optional": true,
@@ -182,11 +182,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/made_concentrated_solar_generator"
+          "value": "coppermine:quarry/made_concentrated_solar_generator"
         }
       ],
       "facts": [
-        "mycraft:quarry/made_concentrated_solar_generator"
+        "coppermine:quarry/made_concentrated_solar_generator"
       ],
       "journal": "Four solar generators became one, with four times the output.",
       "text": [
@@ -205,11 +205,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:power/turned_shaft"
+          "value": "coppermine:power/turned_shaft"
         }
       ],
       "facts": [
-        "mycraft:power/turned_shaft"
+        "coppermine:power/turned_shaft"
       ],
       "journal": "I checked the running generator. The shaft under it was turning too.",
       "text": [
@@ -223,18 +223,18 @@
       "id": "dynamo",
       "title": "The river’s current",
       "subtitle": "Run a water dynamo",
-      "icon": "mycraft:compact_water_dynamo",
+      "icon": "coppermine:compact_water_dynamo",
       "x": -3,
       "y": 2,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:power/dynamo_running"
+          "value": "coppermine:power/dynamo_running"
         }
       ],
       "facts": [
-        "mycraft:power/dynamo_running"
+        "coppermine:power/dynamo_running"
       ],
       "journal": "I opened the dynamo and found current on its gauge. The mill can do two jobs at once.",
       "text": [

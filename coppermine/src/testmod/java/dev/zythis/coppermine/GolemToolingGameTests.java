@@ -8,7 +8,7 @@ import net.minecraft.world.item.*;
 import net.neoforged.neoforge.gametest.*;
 
 /** Golems fit, swap and craft the tools their work needs, and craft in batches as large as the stock allows. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class GolemToolingGameTests {
     private static Item item(String id){return AdvancedWorksGameTests.item(id);}
     private static void put(ProjectTableEntity t,Item item,int count){

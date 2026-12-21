@@ -23,9 +23,9 @@ import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /** A knot belongs to one physical cord. Measurements require only the two coordinates. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class SurveyCordItem extends Item {
-    static final String MARK="mycraft:survey_knot", MEASURE_ROUTE="field/measure_route";
+    static final String MARK="coppermine:survey_knot", MEASURE_ROUTE="field/measure_route";
     public SurveyCordItem(Item.Properties properties) { super(properties.stacksTo(1)); }
 
     record Knot(String dimension, BlockPos pos) {}

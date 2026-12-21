@@ -117,7 +117,7 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
     @Override public Component quickStatus(){
         return Component.literal("Gardener Golem · "+pots().size()+" pots · "+state+" · "+harvests+" harvests, "+dirtMade+" dirt");
     }
-    public Component menuTitle(){return Component.translatable("block.mycraft.gardener_golem");}
+    public Component menuTitle(){return Component.translatable("block.coppermine.gardener_golem");}
 
     /** Pots within one block in every direction, except the workstation itself. */
     public List<GardenPotEntity> pots(){

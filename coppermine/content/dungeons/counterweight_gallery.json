@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "id": "mycraft:counterweight_gallery",
+  "id": "coppermine:counterweight_gallery",
   "title": "Counterweight Gallery",
   "bounds": [-35, -3, -14, 5, 9, 16],
   "trigger": [-33, -2, -1, -29, 1, 3],

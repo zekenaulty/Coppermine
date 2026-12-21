@@ -7,7 +7,7 @@ import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.neoforged.neoforge.gametest.*;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class SurveyFoundationGameTests {
     @GameTest(template="test_room")
     public static void finalSupportPassRestoresBottomAirWithoutReplacingBuildingOrWater(GameTestHelper h){

@@ -33,8 +33,8 @@ import net.neoforged.fml.ModList;
 
 /** A fixed, required pack for this open world. All consumers see the ordinary native recipe and ID. */
 public final class IndustrialRecipePack extends AbstractPackResources {
-    private static final String ID = "mycraft:industrial_profile";
-    private static final Set<String> TYPES = Set.of("minecraft:crafting_shaped", "minecraft:crafting_shapeless", "mycraft:integration");
+    private static final String ID = "coppermine:industrial_profile";
+    private static final Set<String> TYPES = Set.of("minecraft:crafting_shaped", "minecraft:crafting_shapeless", "coppermine:integration");
     private final IndustrialProfile profile;
     private final Map<ResourceLocation, byte[]> recipes;
     private final Set<String> namespaces;
@@ -55,8 +55,8 @@ public final class IndustrialRecipePack extends AbstractPackResources {
     }
 
     static Pack pack(IndustrialProfile mode) {
-        var root = ModList.get().getModFileById("mycraft").getFile()
-                .findResource("data", "mycraft", "industrial_profiles", mode.id());
+        var root = ModList.get().getModFileById("coppermine").getFile()
+                .findResource("data", "coppermine", "industrial_profiles", mode.id());
         var files = new LinkedHashMap<ResourceLocation, byte[]>();
         try (var paths = Files.walk(root)) {
             for (var file : paths.filter(Files::isRegularFile).sorted().toList()) {
@@ -130,7 +130,7 @@ public final class IndustrialRecipePack extends AbstractPackResources {
 
     static void checkReplacement(ResourceLocation id, JsonObject base, JsonObject override) {
         String type = base.get("type").getAsString();
-        boolean integration = type.equals("mycraft:integration");
+        boolean integration = type.equals("coppermine:integration");
         if (!TYPES.contains(type) || !base.get("type").equals(override.get("type"))
                 || !java.util.Objects.equals(base.get("receipt"), override.get("receipt")))
             throw new IllegalStateException("Industrial recipe " + id + " changes type or receipt");

@@ -40,7 +40,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-@Mod("mycraft")
+@Mod("coppermine")
 public class Copperline {
     static final String COMMAND = "coppermine";
     static final String HOME="home", FIELD="field", OWNER="CopperlineOwner";
@@ -51,7 +51,7 @@ public class Copperline {
     static final String INTERWORLD_FREIGHT="resonance/interworld_freight";
     static final String QUARRY_MANIFEST="quarryPostageManifest";
     private static final CompoundTag QUARRY_STAMP=new CompoundTag();
-    static { QUARRY_STAMP.putBoolean("mycraft:quarry_redstone",true); }
+    static { QUARRY_STAMP.putBoolean("coppermine:quarry_redstone",true); }
     static final ResourceLocation ZINC_SAMPLE=id("washed_zinc_grain");
 
     public Copperline(net.neoforged.bus.api.IEventBus modBus, net.neoforged.fml.ModContainer container) {
@@ -129,16 +129,16 @@ public class Copperline {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Copperline::legacyCommands);
     }
 
-    static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath("mycraft",path); }
+    static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath("coppermine",path); }
     private static void assayEntry(AdvancementProgressEvent e) {
         var fact=e.getAdvancement().id();
         if(e.getProgressType()==AdvancementProgressEvent.ProgressType.GRANT&&e.getAdvancementProgress().isDone()
-                &&fact.getNamespace().equals("mycraft")&&e.getEntity() instanceof ServerPlayer learner)
+                &&fact.getNamespace().equals("coppermine")&&e.getEntity() instanceof ServerPlayer learner)
             IntegrationPlan.Mastery.earned(learner);
         // Hidden advancements have no display and therefore don't emit AdvancementEarnEvent in 1.21.1.
         // The inventory and furnace triggers still emit progress after each granted criterion.
         if (e.getProgressType()==AdvancementProgressEvent.ProgressType.GRANT && e.getAdvancementProgress().isDone()
-                && fact.getNamespace().equals("mycraft") && fact.getPath().startsWith("assay/")
+                && fact.getNamespace().equals("coppermine") && fact.getPath().startsWith("assay/")
                 && !fact.getPath().equals(ASSAY_DELIVERED) && !fact.getPath().equals(QUARRY_POSTAGE)
                 && e.getEntity() instanceof ServerPlayer p) Journal.refresh(p);
     }
@@ -147,7 +147,7 @@ public class Copperline {
         return root.getCompound(key);
     }
     static CompoundTag data(ServerPlayer p) {
-        return child(child(p.getPersistentData(),Player.PERSISTED_NBT_TAG),"MycraftCopperline");
+        return child(child(p.getPersistentData(),Player.PERSISTED_NBT_TAG),"CoppermineCopperline");
     }
     static boolean has(ServerPlayer p,String path) {
         AdvancementHolder a=p.server.getAdvancements().get(id(path));
@@ -426,7 +426,7 @@ public class Copperline {
         if (!p.getAbilities().instabuild) foil.shrink(1);
         d.putBoolean("attuned",true); record(p,TUNED);Journal.refresh(p);
         ring(p.serverLevel(),pos,1.25f);
-        say(p,"Line open: "+label(d,HOME)+" to "+label(d,FIELD)+". Claim 'The first two fares' in Resonance. Load either station, then crouch-use redstone dust to send cargo.");
+        say(p,"The Copperline is open from "+label(d,HOME)+" to "+label(d,FIELD)+". Claim 'The first two fares' in Resonance. Load either station, then crouch-use redstone dust to send cargo.");
     }
     private static boolean quarryPostage(ItemStack dust) {
         if (!dust.is(Items.REDSTONE)) return false;

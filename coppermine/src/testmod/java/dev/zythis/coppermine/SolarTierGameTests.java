@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.*;
 
 /** Compressed solar panels (x4 a tier) and thermal cells (x5 a tier). */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class SolarTierGameTests {
     static void clearSky(GameTestHelper h,BlockPos pos){

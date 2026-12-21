@@ -29,7 +29,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.*;
 import java.util.function.Consumer;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class PassengerGameTests {
     private static final String PASSAGE="resonance/passage";

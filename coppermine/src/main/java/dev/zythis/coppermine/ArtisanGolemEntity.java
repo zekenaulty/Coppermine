@@ -85,7 +85,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
             @Override public boolean stillValid(Player player){return beltMounted()?dockValid(player):net.minecraft.world.Container.stillValidBlockEntity(ArtisanGolemEntity.this,player);}
             @Override ArtisanGolemEntity dockedArtisan(){return beltMounted()?ArtisanGolemEntity.this:null;}
             @Override public void setChanged(){super.setChanged();ArtisanGolemEntity.this.setChanged();}
-            @Override protected Component getDefaultName(){return Component.translatable("gui.mycraft.artisan.buffer");}
+            @Override protected Component getDefaultName(){return Component.translatable("gui.coppermine.artisan.buffer");}
         };
     }
     @Override public void setLevel(Level l){super.setLevel(l);buffer.setLevel(l);}
@@ -146,7 +146,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     public int lastBatch(){return lastBatch;}
     public int progress(){return !committed||total<=0?0:Math.clamp(Math.round(1000*(1-remaining/total)),0,1000);}
     @Override public String workerRole(){return "artisan";}
-    public Component menuTitle(){return Component.translatable("block.mycraft.artisan_golem");}
+    public Component menuTitle(){return Component.translatable("block.coppermine.artisan_golem");}
     @Override public Component quickStatus(){return Component.literal(menuTitle().getString()+" · "+mode.label()+" · "+state);}
     // The three golems it replaces, in one body.
     @Override public float calculateStressApplied(){
@@ -167,7 +167,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         }
         // Stripping takes an axe or a saw, so it goes before a saw-only cutting recipe for the same log.
         out.sort(Comparator.comparingInt((ResourceLocation id)->WorkshopRecipePolicy.priority(sl,id,target))
-                .thenComparing(id->!id.getPath().startsWith("strip/")||!id.getNamespace().equals("mycraft")).thenComparing(ResourceLocation::toString));
+                .thenComparing(id->!id.getPath().startsWith("strip/")||!id.getNamespace().equals("coppermine")).thenComparing(ResourceLocation::toString));
         return out;
     }
     // Immutable lists throw on contains(null): a newly placed golem has no target or chosen recipe yet.

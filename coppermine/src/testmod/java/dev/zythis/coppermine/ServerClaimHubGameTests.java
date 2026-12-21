@@ -54,8 +54,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.neoforged.neoforge.network.registration.NetworkRegistry;
 
-/** Opt-in native tests in a disposable, real mycraft:hub world; never register in the ordinary flat test world. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+/** Opt-in native tests in a disposable, real coppermine:hub world; never register in the ordinary flat test world. */
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class ServerClaimHubGameTests {
     private static final InteractionHand MAIN = InteractionHand.MAIN_HAND;
     private static final BlockPos ORIGIN = new BlockPos(0, WorldStarts.START_Y, 0);
@@ -72,7 +72,7 @@ public final class ServerClaimHubGameTests {
     }
 
     private static TestFunction test(String name, int ticks, Consumer<GameTestHelper> action) {
-        return new TestFunction("server_claim_hub", name.toLowerCase(Locale.ROOT), "mycraft:test_room", ticks, 0, true, action);
+        return new TestFunction("server_claim_hub", name.toLowerCase(Locale.ROOT), "coppermine:test_room", ticks, 0, true, action);
     }
 
     public static void protectedHubManualAndAssayStayReadOnly(GameTestHelper h) {
@@ -272,7 +272,7 @@ public final class ServerClaimHubGameTests {
         Scope(GameTestHelper h) {
             this.h = h; hub = h.getLevel();
             h.assertTrue(HubContent.isHub(hub) && Boolean.getBoolean("copperline.serverClaimsHubReview"),
-                    "Run this opt-in suite only in a disposable native mycraft:hub world");
+                    "Run this opt-in suite only in a disposable native coppermine:hub world");
             h.assertTrue(ServerClaims.team(hub.getServer()).isPresent(), "Hub startup did not create the managed server team");
             for (var chunk : ServerClaims.footprint(hub, ServerClaims.hubBounds())) {
                 var at = new BlockPos(chunk.x() * 16, WorldStarts.START_Y, chunk.z() * 16);

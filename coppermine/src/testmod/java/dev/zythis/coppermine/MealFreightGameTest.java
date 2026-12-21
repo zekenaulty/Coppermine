@@ -14,7 +14,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.UUID;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class MealFreightGameTest {
     @GameTest(template="test_room", timeoutTicks=160)

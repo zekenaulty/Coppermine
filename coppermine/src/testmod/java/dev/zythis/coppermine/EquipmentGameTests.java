@@ -18,7 +18,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.gametest.*;
 import static dev.zythis.coppermine.AdvancedWorksGameTests.item;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class EquipmentGameTests {
     @GameTest(template="test_room")
     public static void crashSavedFlightGrantIsReclaimedWithoutAnInMemorySession(GameTestHelper h){
@@ -28,7 +28,7 @@ public final class EquipmentGameTests {
         var saved=p.saveWithoutId(new CompoundTag());var loaded=actor(h);loaded.load(saved);
         FlightHarness.recoverLoadedGrant(loaded);
         h.assertTrue(!FlightHarness.active(loaded)&&!loaded.getAbilities().mayfly&&!loaded.getAbilities().flying
-                &&!loaded.getPersistentData().contains("mycraft_harness_flight"),"crash-loaded grant remained free flight");
+                &&!loaded.getPersistentData().contains("coppermine_harness_flight"),"crash-loaded grant remained free flight");
         h.succeed();
     }
     @GameTest(template="test_room")

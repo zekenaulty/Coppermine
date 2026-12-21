@@ -11,8 +11,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** The Builder's Wand and what each wand remembers (#222). */
 public final class BuildersWandContent {
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "mycraft");
-    private static final DeferredRegister<DataComponentType<?>> COMPONENTS = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, "mycraft");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "coppermine");
+    private static final DeferredRegister<DataComponentType<?>> COMPONENTS = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, "coppermine");
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<BuildersWand.Selection>> SELECTION =
         COMPONENTS.register("wand_block", () -> DataComponentType.<BuildersWand.Selection>builder()

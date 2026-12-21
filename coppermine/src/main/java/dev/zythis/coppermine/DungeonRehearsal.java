@@ -36,7 +36,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /** Authoring sandboxes have no live override, campaign payout or persistent residency. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 final class DungeonRehearsal {
     static final int BAYS = 4;
     private static final int WIDTH = DungeonArchitecture.COURT_MAX - DungeonArchitecture.COURT_MIN + 1;

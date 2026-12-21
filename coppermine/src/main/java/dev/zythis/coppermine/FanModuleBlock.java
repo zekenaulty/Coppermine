@@ -68,7 +68,7 @@ public abstract class FanModuleBlock<T extends FanModuleEntity> extends Horizont
         if(l.isClientSide)return ItemInteractionResult.SUCCESS;
         if(!(p instanceof ServerPlayer sp)||be==null||!IntegrationContent.mayModify(sp,pos,hand))return ItemInteractionResult.FAIL;
         if(container){
-            if(!front || !FluidUtil.interactWithFluidHandler(p,hand,be.tank()))sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("fan_module.mycraft.bucket_hint"),true);
+            if(!front || !FluidUtil.interactWithFluidHandler(p,hand,be.tank()))sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("fan_module.coppermine.bucket_hint"),true);
             return ItemInteractionResult.CONSUME;
         }
         return be.onHeldItem(sp,hand)?ItemInteractionResult.CONSUME:ItemInteractionResult.FAIL;

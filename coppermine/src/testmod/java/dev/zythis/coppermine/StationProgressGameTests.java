@@ -9,7 +9,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** The workbench progression readout (#140) reads station practice and the viewer's own ranks from synced menu data. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class StationProgressGameTests {
     @GameTest(template = "test_room", timeoutTicks = 20)
     public static void workbenchSyncsStationPracticeViewerRanksAndTheBonus(GameTestHelper h) {

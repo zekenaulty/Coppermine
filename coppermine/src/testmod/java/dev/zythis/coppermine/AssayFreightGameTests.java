@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class AssayFreightGameTests {
     @GameTest(template="test_room",timeoutTicks=490)

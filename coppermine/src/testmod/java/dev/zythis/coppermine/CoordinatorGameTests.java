@@ -20,7 +20,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import static dev.zythis.coppermine.AdvancedWorksGameTests.item;
 import static dev.zythis.coppermine.AdvancedWorksGameTests.put;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class CoordinatorGameTests {
     static AdvancedRefineryEntity station(GameTestHelper helper) {

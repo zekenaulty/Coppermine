@@ -47,7 +47,7 @@ def family(ns, path):
     kind, _, name = path.partition("/")
     stem = name.split("/")[0].split("_")[0] or kind
     if kind == "block":
-        if ns in ("create", "mycraft"):
+        if ns in ("create", "coppermine"):
             return ("Create" if ns == "create" else "Copperline"), stem
         if ns == "minecraft":
             for species in "dark_oak oak birch spruce jungle acacia mangrove cherry crimson warped bamboo".split():
@@ -122,12 +122,12 @@ def verify_workshop(name, entries):
     record = entries[name]
     method = record["method"]
     if method in {"restored workshop block", "restored workshop animation"}:
-        if (not name.startswith("assets/mycraft/textures/block/")
+        if (not name.startswith("assets/coppermine/textures/block/")
                 or record["legacy_output"] != record["output"]["64"]
                 or ("metadata" in record) != (method == "restored workshop animation")):
             raise ValueError(f"Workshop block receipt mismatch: {name}")
         return
-    if (not name.startswith("assets/mycraft/textures/item/")
+    if (not name.startswith("assets/coppermine/textures/item/")
             or method not in {"restored workshop item", "restored workshop tint"}
             or record["output"]["16"] != record["source"] or "metadata" in record):
         raise ValueError(f"Workshop item receipt mismatch: {name}")
@@ -297,17 +297,17 @@ def next_step(status, mismatch, method, layered):
 def provenance(root, key, output, collection, workshop):
     """Receipts hint at origin only when the recorded output is actually in the ZIP."""
     ns, name = key.split(":")
-    if ns == "mycraft" and workshop.get(name) == output:
+    if ns == "coppermine" and workshop.get(name) == output:
         return "Workshop painting"
-    record = collection.get(name, {}) if ns == "mycraft" else {}
+    record = collection.get(name, {}) if ns == "coppermine" else {}
     if name.startswith("block/"):
-        folder = root if ns == "mycraft" else root / "mods" / ns
+        folder = root if ns == "coppermine" else root / "mods" / ns
         path = folder / "textures" / (name[6:] + ".json")
         if path.is_file():
             record = json.loads(path.read_bytes())
     if not isinstance(record, dict) or record.get("output") != output:
         return "Unknown"
-    if ns == "mycraft" and record.get("painting") == name:
+    if ns == "coppermine" and record.get("painting") == name:
         return "Workshop painting"
     if record.get("sheet"):
         return "Imported sheet"

@@ -31,7 +31,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.bus.api.EventPriority;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class BuilderSkillGameTests {
     private static ServerPlayer builder(GameTestHelper h,BlockPos a){
         var p=RollCrusherGameTests.actor(h.getLevel());

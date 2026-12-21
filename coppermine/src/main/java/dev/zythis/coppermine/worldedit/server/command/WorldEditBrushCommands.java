@@ -211,7 +211,7 @@ public final class WorldEditBrushCommands {
         var registry = source.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE);
         var found = registry.getHolder(ResourceKey.create(Registries.CONFIGURED_FEATURE, id));
         if (found.isEmpty() && id.getNamespace().equals("minecraft"))
-            found = registry.getHolder(ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath("mycraft", id.getPath())));
+            found = registry.getHolder(ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath("coppermine", id.getPath())));
         if (found.isEmpty()) {
             source.sendFailure(Component.literal("Unknown feature: " + id + ". Try oak, birch, spruce, mega_spruce, jungle_tree, cherry or dark_oak."));
             return null;

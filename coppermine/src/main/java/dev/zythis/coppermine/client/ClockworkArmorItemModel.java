@@ -43,7 +43,7 @@ final class ClockworkArmorItemModel implements IUnbakedGeometry<ClockworkArmorIt
     }
 
     private ResourceLocation part(String name) {
-        return ResourceLocation.fromNamespaceAndPath("mycraft", "item/armor/" + piece + "/" + name);
+        return ResourceLocation.fromNamespaceAndPath("coppermine", "item/armor/" + piece + "/" + name);
     }
 
     @Override public void resolveParents(Function<ResourceLocation, UnbakedModel> models, IGeometryBakingContext context) {

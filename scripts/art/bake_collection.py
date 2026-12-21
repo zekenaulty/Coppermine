@@ -6,7 +6,7 @@ from pathlib import Path
 from zipfile import ZipFile
 from PIL import Image, ImageFilter
 
-ROOT = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/mycraft/textures"
+ROOT = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/coppermine/textures"
 
 
 def bake(source, size):
@@ -50,7 +50,7 @@ def main():
             rel = path.relative_to(ROOT)
             if rel.parts[0] not in ("block", "item"):
                 continue
-            name = "assets/mycraft/textures/" + rel.as_posix()
+            name = "assets/coppermine/textures/" + rel.as_posix()
             with Image.open(path) as original:
                 w, h = original.size
             with Image.open(BytesIO(archive.read(name))) as image:

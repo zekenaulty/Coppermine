@@ -25,11 +25,11 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class FlightHarness {
     public static final int TOGGLE=128;
     private static final Map<UUID,Session> SESSIONS=new HashMap<>();
-    private static final String GRANT="mycraft_harness_flight";
+    private static final String GRANT="coppermine_harness_flight";
     /** Client display state, updated only by server packets. */
     public static final Map<Integer,Integer> VISUALS=new HashMap<>();
     static final class Session {

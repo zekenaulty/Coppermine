@@ -28,7 +28,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 
 /** Bounded fixture/view bridge and compact live UI evidence. Never dispatches Buy or synthetic clicks. */
-@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT)
+@EventBusSubscriber(modid="coppermine",value=Dist.CLIENT)
 public final class MaterialsShopReviewCapture {
     private static String last="",pending="",action="";
     private static int settle,ticks;

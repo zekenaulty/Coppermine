@@ -72,7 +72,7 @@ import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.neoforged.neoforge.network.registration.NetworkRegistry;
 
 /** Real FTB claims and native block, item, combat, pickup and explosion routes in the arena dimension. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class MonsterArenaProtectionGameTests {
     private static final InteractionHand MAIN = InteractionHand.MAIN_HAND;
 

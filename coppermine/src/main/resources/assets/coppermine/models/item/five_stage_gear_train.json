@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "coppermine:item/five_stage_gear_train"
+  }
+}

@@ -9,7 +9,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import org.jetbrains.annotations.Nullable;
 
-/** {@code "processor_type": "mycraft:palette"}: repaints a structure's blocks through a {@link BlockPalette}. */
+/** {@code "processor_type": "coppermine:palette"}: repaints a structure's blocks through a {@link BlockPalette}. */
 public final class PaletteProcessor extends StructureProcessor implements StyleProcessor {
     public static final MapCodec<PaletteProcessor> CODEC = BlockPalette.MAP_CODEC.xmap(PaletteProcessor::new, PaletteProcessor::palette);
 

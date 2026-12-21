@@ -28,7 +28,7 @@
       "x": 2,
       "y": 0,
       "icon": {
-        "id": "mycraft:village_noticeboard",
+        "id": "coppermine:village_noticeboard",
         "count": 1
       },
       "optional": true,
@@ -36,7 +36,7 @@
         {
           "id": "05124A9A33420584",
           "type": "advancement",
-          "advancement": "mycraft:village/noticeboard"
+          "advancement": "coppermine:village/noticeboard"
         }
       ]
     },
@@ -58,7 +58,7 @@
         {
           "id": "6053572610DB3322",
           "type": "advancement",
-          "advancement": "mycraft:village/walk"
+          "advancement": "coppermine:village/walk"
         }
       ]
     },
@@ -80,7 +80,7 @@
         {
           "id": "583A526A0A095C8C",
           "type": "advancement",
-          "advancement": "mycraft:village/canopy"
+          "advancement": "coppermine:village/canopy"
         }
       ]
     },
@@ -89,7 +89,7 @@
       "x": 1,
       "y": 2,
       "icon": {
-        "id": "mycraft:crop_pot",
+        "id": "coppermine:crop_pot",
         "count": 1
       },
       "dependencies": [
@@ -102,7 +102,7 @@
         {
           "id": "127D7F1042938298",
           "type": "advancement",
-          "advancement": "mycraft:village/garden"
+          "advancement": "coppermine:village/garden"
         }
       ]
     },
@@ -124,7 +124,7 @@
         {
           "id": "37C9EFEEADE825BA",
           "type": "advancement",
-          "advancement": "mycraft:village/depot"
+          "advancement": "coppermine:village/depot"
         }
       ]
     }

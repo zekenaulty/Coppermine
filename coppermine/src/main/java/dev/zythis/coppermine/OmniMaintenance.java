@@ -31,7 +31,7 @@ public final class OmniMaintenance {
     private static final String KEY="OmniMaintenance";
     public static final int MAX_XP_FLOOR=1_000_000,MAX_XP_ALLOWANCE=10_000,MAX_MATERIAL_RESERVE=4096;
     public static final int DURABILITY_PER_XP=2;
-    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"mycraft");
+    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"coppermine");
     public static final Supplier<Item> FITTING=ITEMS.register("omni_maintenance_fitting",()->new Item(new Item.Properties()){
         @Override public void appendHoverText(ItemStack stack,TooltipContext ctx,List<Component> lines,TooltipFlag flag){
             lines.add(Component.literal("Fit to an Omni-Tool at any Project Table.").withStyle(ChatFormatting.GRAY));

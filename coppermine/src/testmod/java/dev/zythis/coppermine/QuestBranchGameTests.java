@@ -13,7 +13,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import static dev.zythis.coppermine.CommissionRewardGameTests.*;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class QuestBranchGameTests {
     @GameTest(template="test_room",timeoutTicks=180)

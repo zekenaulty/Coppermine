@@ -1,0 +1,14 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "coppermine:copper_fines_pile"
+    }
+  ],
+  "results": [
+    {
+      "id": "coppermine:washed_copper_grain_pile",
+      "count": 2
+    }
+  ]
+}

@@ -27,7 +27,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  */
 public final class MarksmanshipSkill {
     public static final int MAX_RANK=10,MARKS_PER_HIT=4;
-    private static final String PROJECTILE_DATA="MycraftMarksmanship";
+    private static final String PROJECTILE_DATA="CoppermineMarksmanship";
     // Vanilla Piercing IV reaches five victims. Leave room for compatible bows without unbounded saved history.
     private static final int MAX_TARGETS=16;
     private static boolean registered;
@@ -98,8 +98,8 @@ public final class MarksmanshipSkill {
         shot.data().put("Targets",targets);shot.projectile().getPersistentData().put(PROJECTILE_DATA,shot.data());
         var player=shot.player();long before=marks(player),after=Math.min(Long.MAX_VALUE-MARKS_PER_HIT,before)+MARKS_PER_HIT;
         data(player).putLong("Marks",after);
-        if(before==0)player.sendSystemMessage(Component.translatable("message.mycraft.marksmanship.opened").withStyle(ChatFormatting.GOLD));
-        if(rank(after)>rank(before))player.displayClientMessage(Component.translatable("message.mycraft.marksmanship.rank",rank(after),MAX_RANK,rank(after))
+        if(before==0)player.sendSystemMessage(Component.translatable("message.coppermine.marksmanship.opened").withStyle(ChatFormatting.GOLD));
+        if(rank(after)>rank(before))player.displayClientMessage(Component.translatable("message.coppermine.marksmanship.rank",rank(after),MAX_RANK,rank(after))
                 .withStyle(ChatFormatting.GOLD),true);
     }
     public static String summary(ServerPlayer player){

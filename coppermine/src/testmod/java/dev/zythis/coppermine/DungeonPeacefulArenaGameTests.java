@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class DungeonPeacefulArenaGameTests {
     private static final int SETUP_TICKS = 600;

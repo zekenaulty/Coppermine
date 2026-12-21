@@ -1,8 +1,8 @@
 {
   "replace": false,
   "values": [
-    "mycraft:advanced_refinery",
-    "mycraft:mixer_golem",
-    "mycraft:press_golem"
+    "coppermine:advanced_refinery",
+    "coppermine:mixer_golem",
+    "coppermine:press_golem"
   ]
 }

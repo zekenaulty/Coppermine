@@ -17,7 +17,7 @@ final class DungeonLibrary {
     private DungeonLibrary() {}
 
     static boolean isRoom(ResourceLocation id) {
-        return id.getNamespace().equals("mycraft") && id.getPath().startsWith(PREFIX);
+        return id.getNamespace().equals("coppermine") && id.getPath().startsWith(PREFIX);
     }
 
     static List<ProvingGroundSite.Entry> entries(ServerLevel level) {

@@ -115,7 +115,7 @@ public final class StationPlayerInventory {
 
     private void addEquipment(Slot slot,String translation,String fallback,String key){
         appended.add(slot);equipment.add(new EquippedSlot(slot,
-                Component.translatableWithFallback("gui.mycraft.player_inventory."+translation,fallback),key));
+                Component.translatableWithFallback("gui.coppermine.player_inventory."+translation,fallback),key));
     }
     public Layout layout(){return layout;}
     public List<Slot> slots(){return List.copyOf(appended);}

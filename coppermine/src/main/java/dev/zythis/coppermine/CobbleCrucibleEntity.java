@@ -78,7 +78,7 @@ public final class CobbleCrucibleEntity extends KineticBlockEntity {
 
     public Component menuTitle() {
         return core == CrucibleCore.NONE
-                ? Component.translatable("block.mycraft.cobble_crucible")
+                ? Component.translatable("block.coppermine.cobble_crucible")
                 : Component.literal("Cobble Crucible · ").append(new ItemStack(targetProduct()).getHoverName());
     }
 

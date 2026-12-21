@@ -51,21 +51,21 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * anyone there and back. Players keep a separate inventory, ender chest and game mode inside, so nothing made in
  * Creative leaks into their survival game. See docs/proving-ground.md.
  */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class ProvingGround {
     private ProvingGround() {}
 
     public static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION, Copperline.id("proving_ground"));
-    static final String DATA = "mycraft_proving_ground";
+    static final String DATA = "coppermine_proving_ground";
 
-    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "mycraft");
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "mycraft");
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "coppermine");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "coppermine");
     public static final DeferredHolder<Block, ProvingGate> GATE = BLOCKS.register("proving_gate", () -> new ProvingGate(
         BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(1.5f, 6f).sound(SoundType.TUFF_BRICKS).lightLevel(s -> 10)));
     public static final DeferredHolder<Item, BlockItem> GATE_ITEM = ITEMS.register("proving_gate", () -> new BlockItem(GATE.get(), new Item.Properties()) {
         @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
             super.appendHoverText(stack, context, lines, flag);
-            lines.add(Component.translatable("guide.mycraft.gate.proving_gate").withStyle(ChatFormatting.AQUA));
+            lines.add(Component.translatable("guide.coppermine.gate.proving_gate").withStyle(ChatFormatting.AQUA));
         }
     });
 
@@ -110,12 +110,12 @@ public final class ProvingGround {
     /** Remembers where the player stands, then takes them to the village, or to the hall while the village is raised. */
     public static boolean enter(ServerPlayer player) {
         if (!allowed(player)) {
-            player.displayClientMessage(Component.translatable("message.mycraft.proving_ground.closed"), false);
+            player.displayClientMessage(Component.translatable("message.coppermine.proving_ground.closed"), false);
             return false;
         }
         var level = player.server.getLevel(DIMENSION);
         if (level == null) {
-            player.displayClientMessage(Component.translatable("message.mycraft.proving_ground.unavailable"), false);
+            player.displayClientMessage(Component.translatable("message.coppermine.proving_ground.unavailable"), false);
             return false;
         }
         if (inside(player)) return true;
@@ -134,8 +134,8 @@ public final class ProvingGround {
         var arrival = village ? state.arrival : ProvingGroundSite.hallStand(ProvingGroundSite.hallCenter(floor));
         player.changeDimension(new DimensionTransition(level, Vec3.atBottomCenterOf(arrival), Vec3.ZERO, 180f, 0f,
             DimensionTransition.PLAY_PORTAL_SOUND));
-        player.displayClientMessage(Component.translatable(village ? "message.mycraft.proving_ground.arrived"
-            : "message.mycraft.proving_ground.building"), false);
+        player.displayClientMessage(Component.translatable(village ? "message.coppermine.proving_ground.arrived"
+            : "message.coppermine.proving_ground.building"), false);
         return true;
     }
 

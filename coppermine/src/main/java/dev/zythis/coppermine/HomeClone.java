@@ -19,9 +19,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 
 /** Operator home previews and Wilds relocation commands. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 final class HomeClone {
-    private static final TicketType<ChunkPos> TICKET=TicketType.create("mycraft_home_clone",Comparator.comparingLong(ChunkPos::toLong),1400);
+    private static final TicketType<ChunkPos> TICKET=TicketType.create("coppermine_home_clone",Comparator.comparingLong(ChunkPos::toLong),1400);
     private static Job job;
     @SubscribeEvent static void commands(RegisterCommandsEvent e) {
         var home=Commands.literal("home").requires(s->s.hasPermission(2));

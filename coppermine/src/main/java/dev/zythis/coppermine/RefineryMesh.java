@@ -50,7 +50,7 @@ public enum RefineryMesh implements StringRepresentable {
         @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flags){
             super.appendHoverText(stack,context,lines,flags);
             lines.add(Component.translatable(getDescriptionId()+".hint"));
-            lines.add(Component.translatable("item.mycraft.mesh.hand_hint"));
+            lines.add(Component.translatable("item.coppermine.mesh.hand_hint"));
         }
     }
 }

@@ -8,7 +8,7 @@ import mezz.jei.api.registration.IGuiHandlerRegistration;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.resources.ResourceLocation;
 @JeiPlugin public final class PrecisionJEI implements IModPlugin{
-    @Override public ResourceLocation getPluginUid(){return ResourceLocation.fromNamespaceAndPath("mycraft","precision_extraction");}
+    @Override public ResourceLocation getPluginUid(){return ResourceLocation.fromNamespaceAndPath("coppermine","precision_extraction");}
     @Override public void registerGuiHandlers(IGuiHandlerRegistration r){r.addGhostIngredientHandler(PrecisionScreen.class,new Ghosts());}
     private static final class Ghosts implements IGhostIngredientHandler<PrecisionScreen>{
         @Override public <I> List<Target<I>> getTargetsTyped(PrecisionScreen s,ITypedIngredient<I> ingredient,boolean start){

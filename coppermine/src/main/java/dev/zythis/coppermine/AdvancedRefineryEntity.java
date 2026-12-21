@@ -563,7 +563,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         deepPlan=deep==null?null:new SourcePlan(true,null,List.of(deep));
         packingRecipes=manager.getAllRecipesFor(RecipeType.CRAFTING).stream().filter(holder->{
             String id=holder.id().getPath();
-            return holder.id().getNamespace().equals("mycraft")&&(id.startsWith("packing/")&&(id.contains("fines_pile")||id.contains("grain_pile"))
+            return holder.id().getNamespace().equals("coppermine")&&(id.startsWith("packing/")&&(id.contains("fines_pile")||id.contains("grain_pile"))
                 ||Set.of("quarry_redstone","glowstone_dust_from_luminous_grit","quartz_from_quartz_chips","lapis_from_concentrate","clay_ball_from_dust").contains(id));
         }).map(RecipeHolder::value).toList();
     }
@@ -662,11 +662,11 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     }
     private StandardProcessingRecipe<?> mineralWashRecipe(ItemStack stack){
         var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
-        return id.getNamespace().equals("mycraft")&&id.getPath().endsWith("_fines_pile")?recipe(AllRecipeTypes.SPLASHING,stack):null;
+        return id.getNamespace().equals("coppermine")&&id.getPath().endsWith("_fines_pile")?recipe(AllRecipeTypes.SPLASHING,stack):null;
     }
     private boolean mineralHeatInput(ItemStack stack){
         var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
-        return id.getNamespace().equals("mycraft")&&id.getPath().startsWith("washed_")&&id.getPath().endsWith("_pile")
+        return id.getNamespace().equals("coppermine")&&id.getPath().startsWith("washed_")&&id.getPath().endsWith("_pile")
                 &&KilnFanHeat.find(level,stack)!=null;
     }
     private boolean finishingInput(ItemStack stack){

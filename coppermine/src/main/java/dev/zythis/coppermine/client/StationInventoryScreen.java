@@ -224,7 +224,7 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
         if (trace != null) trace.frame();
     }
 
-    @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT)
+    @EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT)
     public static final class NativeControls {
         @SubscribeEvent(priority = EventPriority.LOWEST)
         public static void initialized(ScreenEvent.Init.Post event) {

@@ -23,7 +23,7 @@ import net.neoforged.neoforge.gametest.*;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /** Refines physical inputs using the shipped machine, native motors/water mills, hoppers and ordinary survival pickup. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public class QuarryRefineryGameTests {
     private static QuarryRefineryEntity install(ServerLevel l, BlockPos at) {
         l.setBlockAndUpdate(at,RefinerContent.QUARRY_REFINERY.get().defaultBlockState());
@@ -34,7 +34,7 @@ public class QuarryRefineryGameTests {
     private static void record(Map<Item,Integer> m,ItemStack s){if(!s.isEmpty())m.merge(s.getItem(),s.getCount(),Integer::sum);}
     private static Map<Item,Integer> drain(IItemHandler out){var result=new HashMap<Item,Integer>();for(int i=0;i<out.getSlots();i++)record(result,out.extractItem(i,64,false));return result;}
     private static Map<Item,Integer> inventory(Container bin){var result=new HashMap<Item,Integer>();for(int i=0;i<bin.getContainerSize();i++)record(result,bin.getItem(i));return result;}
-    private static Item id(String name){return BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.parse("mycraft:"+name)).orElseThrow();}
+    private static Item id(String name){return BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.parse("coppermine:"+name)).orElseThrow();}
     private static void checkProducts(GameTestHelper h,Map<Item,Integer> goods,int count){
         for(String name:List.of("iron_fines","copper_fines","zinc_fines","clay_dust"))h.assertTrue(goods.getOrDefault(id(name),0)==count,"wrong "+name+" yield: "+goods);
         for(var e:goods.entrySet())h.assertTrue(Set.of(id("iron_fines"),id("copper_fines"),id("zinc_fines"),id("clay_dust"),id("coal_dust"),Items.FLINT,Items.CLAY_BALL).contains(e.getKey())&&e.getValue()<=count,"unexpected product or repeated chance result: "+goods);

@@ -1,9 +1,9 @@
 {
   "replace": false,
   "values": [
-    "mycraft:clockwork_helmet",
-    "mycraft:clockwork_chestplate",
-    "mycraft:clockwork_leggings",
-    "mycraft:clockwork_boots"
+    "coppermine:clockwork_helmet",
+    "coppermine:clockwork_chestplate",
+    "coppermine:clockwork_leggings",
+    "coppermine:clockwork_boots"
   ]
 }

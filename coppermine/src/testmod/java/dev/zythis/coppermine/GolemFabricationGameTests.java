@@ -18,7 +18,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import static dev.zythis.coppermine.AdvancedWorksGameTests.item;
 import static dev.zythis.coppermine.AdvancedWorksGameTests.put;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class GolemFabricationGameTests {
     @GameTest(template="test_room",timeoutTicks=350)
@@ -28,10 +28,10 @@ public class GolemFabricationGameTests {
         var artisan=ArtisanGolemGameTests.artisan(h,table,Direction.EAST);
         var operator=CopperlineGameTests.actor(level,new GameProfile(UUID.randomUUID(),"Millwright"));
         Copperline.data(operator).putInt("FabricationKnowledge",IntegrationPlan.Mastery.HEAVY.bit);
-        var advanced=item("mycraft:advanced_heavy_water_mill");
-        var industrial=item("mycraft:industrial_heavy_water_mill");
-        put(table,"mycraft:advanced_heavy_water_mill",3);
-        put(artisan.buffer(),"mycraft:heavy_water_mill",4);
+        var advanced=item("coppermine:advanced_heavy_water_mill");
+        var industrial=item("coppermine:industrial_heavy_water_mill");
+        put(table,"coppermine:advanced_heavy_water_mill",3);
+        put(artisan.buffer(),"coppermine:heavy_water_mill",4);
         put(table,"create:gearbox",4);
         for(int i=0;i<3;i++){
             put(table,"minecraft:water_bucket",1);
@@ -43,7 +43,7 @@ public class GolemFabricationGameTests {
                 "expected recursive fabrication of the fourth advanced mill: "+artisan.status()))
             .thenExecute(()->{
                 var saved=artisan.saveWithFullMetadata(level.registryAccess());
-                h.assertTrue(saved.getString("PrepRecipe").equals("mycraft:integration/advanced_heavy_water_mill"),
+                h.assertTrue(saved.getString("PrepRecipe").equals("coppermine:integration/advanced_heavy_water_mill"),
                         "wrong intermediate in saved order");
                 // Loading a BE alone clears Create's live network state. Reconnect the test fixture
                 // as a chunk reload would, before asking the restored order to keep working.
@@ -59,7 +59,7 @@ public class GolemFabricationGameTests {
             .thenExecute(()->{
                 h.assertTrue(artisan.subCrafts()==1&&artisan.batches()==1,"expected one intermediate and one final fabrication");
                 var buffer=artisan.buffer();
-                for(var part:List.of(item("mycraft:heavy_water_mill"),advanced,item("create:gearbox"),Items.WATER_BUCKET))
+                for(var part:List.of(item("coppermine:heavy_water_mill"),advanced,item("create:gearbox"),Items.WATER_BUCKET))
                     h.assertTrue(table.countItem(part)+buffer.countItem(part)==0,"unpaid part "+part);
                 h.assertTrue(table.countItem(Items.BUCKET)+buffer.countItem(Items.BUCKET)==6,"expected all six empty buckets");
                 operator.discard();
@@ -71,7 +71,7 @@ public class GolemFabricationGameTests {
         var table=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));
         var golem=ArtisanGolemGameTests.artisan(h,table,Direction.NORTH);
         var operator=CopperlineGameTests.actor(h.getLevel(),new GameProfile(UUID.randomUUID(),"Foundry"));
-        var kiln=item("mycraft:integrated_kiln");
+        var kiln=item("coppermine:integrated_kiln");
         golem.select(new ItemStack(Items.BEDROCK),null);
         h.assertTrue(golem.mode()!=ArtisanGolemEntity.Mode.TOOLING,"unrecognised output switched to tool maintenance");
         put(golem.buffer(),"minecraft:chest",1);put(table,"minecraft:chest",2);
@@ -96,14 +96,14 @@ public class GolemFabricationGameTests {
         var mixer=AdvancedWorksGameTests.golem(h,table,true,Direction.NORTH);
         var operator=CopperlineGameTests.actor(h.getLevel(),new GameProfile(UUID.randomUUID(),"Heatworker"));
         Copperline.data(operator).putInt("FabricationKnowledge",IntegrationPlan.Mastery.SOLAR.bit);
-        var cell=item("mycraft:insulated_thermal_cell");
-        put(table,"mycraft:insulated_thermal_cell",4);
+        var cell=item("coppermine:insulated_thermal_cell");
+        put(table,"coppermine:insulated_thermal_cell",4);
         var charged=new ItemStack(cell);
         var charge=new CompoundTag();charge.putLong("StoredJoules",127);
         charged.set(FanModuleContent.CARGO.get(),CustomData.of(charge));
         table.depositDrawer(-1,charged,false);
         put(table,"minecraft:redstone",2);put(table,"minecraft:quartz",2);
-        var result=item("mycraft:reinforced_thermal_cell");
+        var result=item("coppermine:reinforced_thermal_cell");
         mixer.commission(operator);mixer.select(new ItemStack(result),null);
         h.succeedWhen(()->{
             var made=table.tryWithdrawMatching(s->s.is(result),1);
@@ -125,7 +125,7 @@ public class GolemFabricationGameTests {
         packed.set(FanModuleContent.CARGO.get(),CustomData.of(contents));
         table.depositDrawer(-1,packed,false);
         put(table,"minecraft:chest",2);put(table,"minecraft:hopper",3);put(table,"minecraft:copper_ingot",2);put(table,"minecraft:furnace",1);
-        var kiln=item("mycraft:integrated_kiln");
+        var kiln=item("coppermine:integrated_kiln");
         golem.commission(operator);golem.select(new ItemStack(kiln),null);
         h.startSequence().thenIdle(30).thenExecute(()->{
             h.assertTrue(golem.status().contains("unpack")&&table.countItem(Items.HOPPER)==3&&table.countItem(Items.CHEST)==3,"unsafe constituent was spent · "+golem.status());
@@ -159,10 +159,10 @@ public class GolemFabricationGameTests {
         var mixer=AdvancedWorksGameTests.golem(h,table,true,Direction.NORTH);
         var operator=CopperlineGameTests.actor(h.getLevel(),new GameProfile(UUID.randomUUID(),"Millwright"));
         Copperline.data(operator).putInt("FabricationKnowledge",IntegrationPlan.Mastery.GEARED.bit);
-        put(table,"mycraft:compact_water_mill",3);put(table,"create:water_wheel",4);
-        put(table,"create:shaft",2);put(table,"mycraft:five_stage_gear_train",1);
+        put(table,"coppermine:compact_water_mill",3);put(table,"create:water_wheel",4);
+        put(table,"create:shaft",2);put(table,"coppermine:five_stage_gear_train",1);
         put(table,"create:andesite_casing",1);put(table,"create:gearbox",5);put(table,"minecraft:water_bucket",1);
-        var result=item("mycraft:advanced_compact_water_mill");
+        var result=item("coppermine:advanced_compact_water_mill");
         mixer.commission(operator);mixer.select(new ItemStack(result),null);
         h.succeedWhen(()->{
             h.assertTrue(table.countItem(result)==1,"waiting for nested mill plan · "+mixer.status());

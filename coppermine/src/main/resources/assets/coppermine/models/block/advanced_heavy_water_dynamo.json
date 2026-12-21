@@ -1,0 +1,7 @@
+{
+  "parent": "coppermine:block/advanced_heavy_water_mill",
+  "textures": {
+    "lid": "coppermine:block/power/dynamo_lid",
+    "detail_copper": "coppermine:block/power/power_trim"
+  }
+}

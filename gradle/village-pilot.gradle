@@ -11,15 +11,15 @@ gradle.projectsEvaluated {
     p.tasks.named('processResources').configure {
         from(p.zipTree(pack)) {
             if (towns) {
-                include 'data/mycraft/structure/towns/**/*.nbt', 'data/mycraft/worldgen/template_pool/towns/*.json'
+                include 'data/coppermine/structure/towns/**/*.nbt', 'data/coppermine/worldgen/template_pool/towns/*.json'
             } else if (wards) {
-                include 'data/mycraft/structure/wards/**/*.nbt', 'data/mycraft/worldgen/template_pool/citadel/*.json'
+                include 'data/coppermine/structure/wards/**/*.nbt', 'data/coppermine/worldgen/template_pool/citadel/*.json'
             } else if (landmarks) {
                 ['mill','gate','inn','stars'].each { family ->
-                    (1..4).each { step -> include "data/mycraft/structure/landmarks/${family}_${step}.nbt" }
+                    (1..4).each { step -> include "data/coppermine/structure/landmarks/${family}_${step}.nbt" }
                 }
             } else ['sand_mill','washhouse','dispatch_post'].each { name ->
-                include "data/mycraft/structure/village_pilot/${name}.nbt"
+                include "data/coppermine/structure/village_pilot/${name}.nbt"
             }
         }
     }
@@ -39,15 +39,15 @@ gradle.projectsEvaluated {
             wards && tests ? 'build/ward-tests' : "build/${profile}")
     p.neoForge.runs.named('client') {
         gameDirectory = p.file("runs/${profile}-client")
-        systemProperty 'mycraft.towns', towns.toString()
-        systemProperty 'mycraft.wards', wards.toString()
-        systemProperty 'mycraft.landmarks', landmarks.toString()
-        systemProperty 'mycraft.villagePilot', 'true'
+        systemProperty 'coppermine.towns', towns.toString()
+        systemProperty 'coppermine.wards', wards.toString()
+        systemProperty 'coppermine.landmarks', landmarks.toString()
+        systemProperty 'coppermine.villagePilot', 'true'
         systemProperty 'copperline.villageWorkshopReview', 'true'
         programArguments.addAll(['--width', '1280', '--height', '800'])
     }
     p.neoForge.runs.named('gameTestServer') {
         gameDirectory = p.file("runs/${profile}")
-        systemProperty 'mycraft.villagePilot', 'true'
+        systemProperty 'coppermine.villagePilot', 'true'
     }
 }

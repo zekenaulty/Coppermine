@@ -40,7 +40,7 @@ public final class TransferDockUi {
     }
 
     static Component label(String key, String fallback, Object... args) {
-        return Component.translatableWithFallback("gui.mycraft.transfer." + key, fallback, args);
+        return Component.translatableWithFallback("gui.coppermine.transfer." + key, fallback, args);
     }
 
     public void sync() {

@@ -19,7 +19,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * candidates and the absent-village ledger, without generating Wilds terrain. Each test that starts searches
  * has its own batch: searches are server-wide, so two such tests must not run side by side.
  */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class WildsSearchGameTests {
     private static List<ServerPlayer> teams(GameTestHelper h, int count, String name) {

@@ -110,7 +110,7 @@ public final class AssemblyGolemEntity extends AbstractMechanicalGolemEntity {
     }
 
     public Component menuTitle() {
-        return Component.translatable("block.mycraft.mechanical_assembly_golem");
+        return Component.translatable("block.coppermine.mechanical_assembly_golem");
     }
 
     public ItemStack targetProduct() {

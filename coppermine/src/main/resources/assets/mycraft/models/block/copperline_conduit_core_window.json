@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/block",
-  "textures": {
-    "particle": "mycraft:block/project_table_copper",
-    "edge": "mycraft:block/conduit_forged"
-  },
-  "elements": []
-}

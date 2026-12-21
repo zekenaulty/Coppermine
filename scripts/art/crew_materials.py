@@ -43,9 +43,9 @@ _CREW = {
 _ARMOR = ("f249b2d330690923", "3932293d7dff43fb", "c0947aa0e18b3e6c", "0f7350560ec06def", "f3670692567e2b51")
 _REVIEWED = {
     **{("minecraft", _ZOMBIE + k): v for k, v in _VANILLA.items()},
-    **{("mycraft", _ZOMBIE + "profession/" + k): v for k, v in _TRADES.items()},
-    **{("mycraft", k): v for k, v in _CREW.items()},
-    **{("mycraft", f"models/armor/clockwork_{i}"): v for i, v in enumerate(_ARMOR)},
+    **{("coppermine", _ZOMBIE + "profession/" + k): v for k, v in _TRADES.items()},
+    **{("coppermine", k): v for k, v in _CREW.items()},
+    **{("coppermine", f"models/armor/clockwork_{i}"): v for i, v in enumerate(_ARMOR)},
 }
 SUPPORTED = frozenset(_REVIEWED)
 _HATS = {"butcher": "partial", **dict.fromkeys(("farmer", "fisherman", "fletcher", "librarian", "shepherd"), "full")}

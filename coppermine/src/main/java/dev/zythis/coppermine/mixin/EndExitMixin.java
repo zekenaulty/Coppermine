@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ServerPlayer.class)
 abstract class EndExitMixin {
     @Inject(method="findRespawnPositionAndUseSpawnBlock",at=@At("RETURN"),cancellable=true)
-    private void mycraft$repeatEndReturn(boolean fromEnd,DimensionTransition.PostDimensionTransition post,
+    private void coppermine$repeatEndReturn(boolean fromEnd,DimensionTransition.PostDimensionTransition post,
                                        CallbackInfoReturnable<DimensionTransition> cir){
         var player=(ServerPlayer)(Object)this;
         // Credits and death remove the old player before PlayerList computes its respawn. Its event owns those cases.

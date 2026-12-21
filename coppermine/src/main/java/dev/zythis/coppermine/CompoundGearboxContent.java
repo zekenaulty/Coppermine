@@ -22,9 +22,9 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class CompoundGearboxContent {
-    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "mycraft");
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "mycraft");
-    private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "mycraft");
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "coppermine");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "coppermine");
+    private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "coppermine");
 
     public static final List<DeferredHolder<Block, CompoundGearboxBlock>> TIERS = tiers();
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompoundGearboxEntity>> ENTITY =
@@ -45,13 +45,13 @@ public final class CompoundGearboxContent {
                 @Override
                 public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
                     super.appendHoverText(stack, context, lines, flag);
-                    lines.add(Component.translatable("block.mycraft.compound_gearbox.ratio", count, 1 << count)
+                    lines.add(Component.translatable("block.coppermine.compound_gearbox.ratio", count, 1 << count)
                             .withStyle(ChatFormatting.AQUA));
-                    lines.add(Component.translatable("block.mycraft.compound_gearbox.hint").withStyle(ChatFormatting.GRAY));
-                    lines.add(Component.translatable("block.mycraft.compound_gearbox.ports").withStyle(ChatFormatting.GRAY));
-                    lines.add(Component.translatable("block.mycraft.compound_gearbox.rotation_"
+                    lines.add(Component.translatable("block.coppermine.compound_gearbox.hint").withStyle(ChatFormatting.GRAY));
+                    lines.add(Component.translatable("block.coppermine.compound_gearbox.ports").withStyle(ChatFormatting.GRAY));
+                    lines.add(Component.translatable("block.coppermine.compound_gearbox.rotation_"
                             + ((count & 1) == 0 ? "same" : "reversed")).withStyle(ChatFormatting.GRAY));
-                    lines.add(Component.translatable("block.mycraft.compound_gearbox.wrench").withStyle(ChatFormatting.DARK_GRAY));
+                    lines.add(Component.translatable("block.coppermine.compound_gearbox.wrench").withStyle(ChatFormatting.DARK_GRAY));
                 }
             });
             tiers.add(block);

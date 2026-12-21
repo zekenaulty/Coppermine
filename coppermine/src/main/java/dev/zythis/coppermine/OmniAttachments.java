@@ -42,7 +42,7 @@ public final class OmniAttachments {
     }
 
     public static Component label(Type type) {
-        return Component.translatable("omni.mycraft.attachment." + type.key());
+        return Component.translatable("omni.coppermine.attachment." + type.key());
     }
 
     public static Type kindOf(ItemStack item) {

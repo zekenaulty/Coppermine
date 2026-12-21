@@ -25,18 +25,18 @@
     {
       "id": "noticeboard",
       "title": "The village noticeboard",
-      "icon": "mycraft:village_noticeboard",
+      "icon": "coppermine:village_noticeboard",
       "x": 2,
       "y": 0,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:village/noticeboard"
+          "value": "coppermine:village/noticeboard"
         }
       ],
       "facts": [
-        "mycraft:village/noticeboard"
+        "coppermine:village/noticeboard"
       ],
       "journal": "I found the village noticeboard, where every job the village offers is pinned up.",
       "text": [
@@ -57,11 +57,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:village/walk"
+          "value": "coppermine:village/walk"
         }
       ],
       "facts": [
-        "mycraft:village/walk"
+        "coppermine:village/walk"
       ],
       "journal": "I finished footpath lanterns and earned the trust of the village.",
       "text": [
@@ -82,11 +82,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:village/canopy"
+          "value": "coppermine:village/canopy"
         }
       ],
       "facts": [
-        "mycraft:village/canopy"
+        "coppermine:village/canopy"
       ],
       "journal": "I finished meeting canopy and earned the trust of the village.",
       "text": [
@@ -97,7 +97,7 @@
     {
       "id": "garden",
       "title": "Village growing beds",
-      "icon": "mycraft:crop_pot",
+      "icon": "coppermine:crop_pot",
       "x": 1,
       "y": 2,
       "optional": true,
@@ -107,11 +107,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:village/garden"
+          "value": "coppermine:village/garden"
         }
       ],
       "facts": [
-        "mycraft:village/garden"
+        "coppermine:village/garden"
       ],
       "journal": "I finished village growing beds and earned the trust of the village.",
       "text": [
@@ -132,11 +132,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:village/depot"
+          "value": "coppermine:village/depot"
         }
       ],
       "facts": [
-        "mycraft:village/depot"
+        "coppermine:village/depot"
       ],
       "journal": "I finished public receiving depot and earned the trust of the village.",
       "text": [

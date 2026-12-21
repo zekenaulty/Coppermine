@@ -1,0 +1,28 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "MGM",
+      "GWG",
+      "MGM"
+    ],
+    "key": {
+      "M": {
+        "item": "coppermine:compact_water_mill"
+      },
+      "G": {
+        "item": "create:gearbox"
+      },
+      "W": {
+        "item": "minecraft:water_bucket"
+      }
+    },
+    "result": {
+      "id": "coppermine:advanced_compact_water_mill"
+    }
+  },
+  "requires": [
+    "geared_line"
+  ],
+  "receipt": "coppermine:hydraulics/advanced_compact_mill"
+}

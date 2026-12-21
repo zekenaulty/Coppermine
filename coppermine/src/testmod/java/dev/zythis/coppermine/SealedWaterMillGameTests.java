@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.UUID;
 
 /** Advanced and Industrial mills: four of the tier below, sealed water, linkable like the originals. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class SealedWaterMillGameTests {
     static BlockPos place(GameTestHelper h,BlockPos relative,WaterMillTier tier){
@@ -41,10 +41,10 @@ public class SealedWaterMillGameTests {
         record Plan(String out,String below,int buckets){}
         for(var p:List.of(new Plan("advanced_compact_water_mill","compact_water_mill",1),new Plan("advanced_heavy_water_mill","heavy_water_mill",3),
                 new Plan("industrial_compact_water_mill","advanced_compact_water_mill",1),new Plan("industrial_heavy_water_mill","advanced_heavy_water_mill",3))){
-            var holder=plans.stream().filter(r->r.id().equals(ResourceLocation.parse("mycraft:integration/"+p.out()))).findFirst();
+            var holder=plans.stream().filter(r->r.id().equals(ResourceLocation.parse("coppermine:integration/"+p.out()))).findFirst();
             h.assertTrue(holder.isPresent(),"missing plan "+p.out());
             var ings=holder.get().value().getIngredients();
-            var below=AdvancedWorksGameTests.item("mycraft:"+p.below());
+            var below=AdvancedWorksGameTests.item("coppermine:"+p.below());
             long mills=ings.stream().filter(i->i.test(new ItemStack(below))).count();
             long buckets=ings.stream().filter(i->i.test(new ItemStack(Items.WATER_BUCKET))).count();
             h.assertTrue(mills==4&&buckets==p.buckets(),p.out()+" takes "+mills+" mills and "+buckets+" buckets");
@@ -129,7 +129,7 @@ public class SealedWaterMillGameTests {
         var e=refineryLine(h,new BlockPos(4,2,4),WaterMillTier.INDUSTRIAL_HEAVY);
         e.cobbleEnabled=false;e.deepslateEnabled=false;
         // 40 piles of iron fines: each pile washes into two piles and fires into two ingots.
-        for(int left=9*40;left>0;left-=64)AdvancedWorksGameTests.put(e.table(),"mycraft:iron_fines",Math.min(64,left));
+        for(int left=9*40;left>0;left-=64)AdvancedWorksGameTests.put(e.table(),"coppermine:iron_fines",Math.min(64,left));
         long[] first={-1};
         h.onEachTick(()->{if(first[0]<0&&e.table().countItem(Items.IRON_INGOT)>0)first[0]=h.getTick();});
         h.succeedWhen(()->{

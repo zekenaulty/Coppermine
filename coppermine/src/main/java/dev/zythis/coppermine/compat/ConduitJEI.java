@@ -21,7 +21,7 @@ import net.neoforged.neoforge.fluids.FluidUtil;
 public final class ConduitJEI implements IModPlugin {
     @Override
     public ResourceLocation getPluginUid() {
-        return ResourceLocation.fromNamespaceAndPath("mycraft", "conduit_filters");
+        return ResourceLocation.fromNamespaceAndPath("coppermine", "conduit_filters");
     }
 
     @Override

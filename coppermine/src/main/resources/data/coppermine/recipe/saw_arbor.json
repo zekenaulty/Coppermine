@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [" S ", "IBI"],
+  "key": {
+    "S": {"item": "create:shaft"},
+    "I": {"item": "create:iron_sheet"},
+    "B": {"item": "create:mechanical_saw"}
+  },
+  "result": {"id": "coppermine:saw_arbor", "count": 1}
+}

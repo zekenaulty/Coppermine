@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class OmniTransmissionGameTests {
     @GameTest(template="test_room",timeoutTicks=600)
     public static void everyOmniInputPowersTheOtherFiveAndShiftsAcrossRedstone(GameTestHelper h) {

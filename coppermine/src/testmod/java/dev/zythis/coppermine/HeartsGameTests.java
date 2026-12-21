@@ -14,7 +14,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import static dev.zythis.coppermine.HeartProgress.*;
 import static dev.zythis.coppermine.SkillTrees.Skill.COMBAT;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class HeartsGameTests {
     private static ServerPlayer actor(GameTestHelper h){
         var p=CopperlineGameTests.actor(h.getLevel(),new GameProfile(UUID.randomUUID(),"HeartTester"));

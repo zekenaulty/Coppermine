@@ -33,7 +33,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Actual native menu cleanup, bounded overflow custody and exactly-once delivery. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class MonsterArenaInventoryGameTests {
     private static ServerPlayer connected(ServerPlayer player) {
         var wire = player.connection.getConnection();

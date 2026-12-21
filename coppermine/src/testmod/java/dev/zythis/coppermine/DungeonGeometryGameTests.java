@@ -25,7 +25,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Exercises the blocks actually emitted by the chunk renderer, independently of its room masks. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class DungeonGeometryGameTests {
     private record Room(int x, int floor, int z) {}
     private record Foot(int x, int twiceY, int z) {

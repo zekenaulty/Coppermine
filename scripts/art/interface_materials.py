@@ -55,7 +55,7 @@ SLICED = {"advancements/title_box", "social_interactions/background", "popup/bac
 
 def _controls(ns, name, size):
     sprite = name.removeprefix("gui/sprites/")
-    if ns == "mycraft" and name in ("gui/station/parchment", "gui/station/table", "gui/station/drawer"):
+    if ns == "coppermine" and name in ("gui/station/parchment", "gui/station/table", "gui/station/drawer"):
         return "station" if size == (192, 192) else None
     if ns == "invtweaks" and name == "gui/button_sprites" and size == (256, 256):
         return "plate"
@@ -137,7 +137,7 @@ def _style(ns, name, size, bounds):
             return "scroller"
     if ns == "create" and name == "gui/player_inventory" and size == (256, 256) and bounds == (176, 108):
         return "panel"
-    if ns == "mycraft" and name == "gui/container/project_table" and size == (256, 256) and bounds == (176, 240):
+    if ns == "coppermine" and name == "gui/container/project_table" and size == (256, 256) and bounds == (176, 240):
         return "project"
     if ns == "ftblibrary" and re.fullmatch(r"gui/nord_button(_disabled|_hovered)?", name) and size == (200, 20):
         return "button"

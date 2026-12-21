@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": { "item": "create:electron_tube" },
+    "C": { "item": "create:brass_casing" },
+    "R": { "item": "minecraft:crafting_table" },
+    "F": { "item": "coppermine:pressure_frame" },
+    "U": { "item": "coppermine:mill_bushing" }
+  },
+  "pattern": ["FBF", "UCU", " R "],
+  "result": {
+    "count": 3,
+    "id": "create:mechanical_crafter"
+  }
+}

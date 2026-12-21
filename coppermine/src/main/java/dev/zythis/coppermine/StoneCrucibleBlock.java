@@ -55,6 +55,6 @@ public final class StoneCrucibleBlock extends BaseEntityBlock {
     @Override public boolean canHarvestBlock(BlockState state,net.minecraft.world.level.BlockGetter view,BlockPos pos,Player player){return true;}
     @Override public BlockState playerWillDestroy(Level l,BlockPos pos,BlockState s,Player p){PackedWorkshop.creativeDrop(l,pos,p);return super.playerWillDestroy(l,pos,s,p);}
     @Override public void appendHoverText(ItemStack s,Item.TooltipContext c,List<Component> lines,TooltipFlag f){
-        lines.add(Component.translatable("block.mycraft.stone_crucible.hint").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("block.coppermine.stone_crucible.hint").withStyle(ChatFormatting.GRAY));
     }
 }

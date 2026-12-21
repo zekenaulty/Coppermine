@@ -16,7 +16,7 @@ record AstraIsland(String name, String crest, String trees, String strata, Strin
     private static final JsonObject DESIGNS = load();
 
     private static JsonObject load() {
-        try (var stream = AstraIsland.class.getResourceAsStream("/data/mycraft/copperline/astra_islands.json")) {
+        try (var stream = AstraIsland.class.getResourceAsStream("/data/coppermine/copperline/astra_islands.json")) {
             if (stream == null) throw new IllegalStateException("Missing Astra island profiles");
             return JSON.fromJson(new InputStreamReader(stream, StandardCharsets.UTF_8), JsonObject.class);
         } catch (IOException e) {

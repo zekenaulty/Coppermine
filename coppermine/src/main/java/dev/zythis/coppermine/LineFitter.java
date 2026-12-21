@@ -26,16 +26,16 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** A native restocking trade profession at the vise in an expedition village. */
 final class LineFitter {
-    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "mycraft");
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "mycraft");
-    private static final DeferredRegister<PoiType> SITES = DeferredRegister.create(Registries.POINT_OF_INTEREST_TYPE, "mycraft");
-    private static final DeferredRegister<VillagerProfession> JOBS = DeferredRegister.create(Registries.VILLAGER_PROFESSION, "mycraft");
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "coppermine");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "coppermine");
+    private static final DeferredRegister<PoiType> SITES = DeferredRegister.create(Registries.POINT_OF_INTEREST_TYPE, "coppermine");
+    private static final DeferredRegister<VillagerProfession> JOBS = DeferredRegister.create(Registries.VILLAGER_PROFESSION, "coppermine");
     static final DeferredHolder<Block, Block> VISE = BLOCKS.register("fitters_vise", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.SMITHING_TABLE).noOcclusion()));
     private static final DeferredHolder<Item, BlockItem> VISE_ITEM = ITEMS.register("fitters_vise", () -> new BlockItem(VISE.get(), new Item.Properties()));
     static final DeferredHolder<PoiType, PoiType> SITE = SITES.register("fitters_vise",
         () -> new PoiType(Set.copyOf(VISE.get().getStateDefinition().getPossibleStates()), 1, 1));
     static final DeferredHolder<VillagerProfession, VillagerProfession> JOB = JOBS.register("line_fitter", () ->
-        new VillagerProfession("mycraft:line_fitter", site -> site.is(SITE.getKey()), site -> site.is(SITE.getKey()),
+        new VillagerProfession("coppermine:line_fitter", site -> site.is(SITE.getKey()), site -> site.is(SITE.getKey()),
             ImmutableSet.of(), ImmutableSet.of(), SoundEvents.VILLAGER_WORK_TOOLSMITH));
 
     static void register(IEventBus bus) {

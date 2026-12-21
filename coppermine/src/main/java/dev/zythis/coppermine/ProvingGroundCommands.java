@@ -39,7 +39,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /** {@code /coppermine qa}: travel, selection, export, live templates and rebuilds for the Proving Ground. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class ProvingGroundCommands {
     private ProvingGroundCommands() {}
 

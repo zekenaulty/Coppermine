@@ -18,7 +18,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class CompanionProductionGameTests {
     private record Crew(CompanionGolem golem,ServerPlayer owner,CompanionWorkshop kit){}
     private static Crew crew(GameTestHelper h){
@@ -84,7 +84,7 @@ public final class CompanionProductionGameTests {
                 "Cold press unpacked the diamond block");
         h.assertTrue(!MiningProof.diamond(c.owner), "a cold press granted diamond credit");
         c.kit.fit(new ItemStack(SolarThermalContent.MASTER_HEARTH.get()), false);
-        c.kit.stow(new ItemStack(AdvancedWorksGameTests.item("mycraft:fired_carbon_pellet"), 8), false);
+        c.kit.stow(new ItemStack(AdvancedWorksGameTests.item("coppermine:fired_carbon_pellet"), 8), false);
         c.kit.stow(new ItemStack(Items.QUARTZ), false);
         run(h, c.kit, 300);
         h.assertTrue(c.kit.production.physical() == 1 && c.kit.stock().view().countItem(Items.DIAMOND_BLOCK) == 1,

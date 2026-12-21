@@ -9,7 +9,7 @@ import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingConversionEvent;
 
 /** Ambient danger belongs outside the Hold and authored vault courts; trial guards use explicit triggers. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class DungeonEncounters {
     private DungeonEncounters() {}
     static boolean warded(DungeonLayout layout,BlockPos pos) {

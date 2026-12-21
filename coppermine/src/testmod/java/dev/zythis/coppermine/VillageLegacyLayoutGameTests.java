@@ -20,7 +20,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Real commissions must accept the intact original building, without accepting mixtures or old production. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class VillageLegacyLayoutGameTests {
     private record Scene(ServerPlayer player, Villager resident, BlockPos origin) {}

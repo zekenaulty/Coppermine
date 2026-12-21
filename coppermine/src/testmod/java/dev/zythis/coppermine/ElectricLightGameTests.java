@@ -14,7 +14,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * Red alloy wire and electric lights. A lit light reaches far outside its test room, so these run in their own
  * batch and each test switches its light off or removes it before it ends.
  */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class ElectricLightGameTests {
     @GameTest(template = "test_room", batch = "electric_lights", timeoutTicks = 120)

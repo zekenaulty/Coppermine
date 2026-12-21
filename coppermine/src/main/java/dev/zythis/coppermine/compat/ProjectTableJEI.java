@@ -42,7 +42,7 @@ import java.util.Optional;
 @JeiPlugin
 public final class ProjectTableJEI implements IModPlugin {
     @Override public ResourceLocation getPluginUid() {
-        return ResourceLocation.fromNamespaceAndPath("mycraft", "project_table");
+        return ResourceLocation.fromNamespaceAndPath("coppermine", "project_table");
     }
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalysts(RecipeTypes.CRAFTING, ProjectTableContent.ITEM.get());
@@ -141,8 +141,8 @@ public final class ProjectTableJEI implements IModPlugin {
             public RecipeType<RecipeHolder<CraftingRecipe>> getRecipeType() { return RecipeTypes.CRAFTING; }
             public boolean canHandle(ProjectTableMenu menu, RecipeHolder<CraftingRecipe> recipe) { return !menu.isPinned()&&!menu.showingSides(); }
             public IRecipeTransferError getHandlingError(ProjectTableMenu menu, RecipeHolder<CraftingRecipe> recipe) {
-                if (menu.showingSides()) return helper.createUserErrorWithTooltip(Component.translatable("gui.mycraft.project_table.sides_for_jei"));
-                return menu.isPinned() ? helper.createUserErrorWithTooltip(Component.translatable("gui.mycraft.project_table.unpin_for_jei")) : null;
+                if (menu.showingSides()) return helper.createUserErrorWithTooltip(Component.translatable("gui.coppermine.project_table.sides_for_jei"));
+                return menu.isPinned() ? helper.createUserErrorWithTooltip(Component.translatable("gui.coppermine.project_table.unpin_for_jei")) : null;
             }
             public List<Slot> getRecipeSlots(ProjectTableMenu menu, RecipeHolder<CraftingRecipe> recipe) {
                 return List.copyOf(menu.slots.subList(1, 10));

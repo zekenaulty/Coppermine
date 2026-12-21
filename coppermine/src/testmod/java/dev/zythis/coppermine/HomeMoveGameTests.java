@@ -26,7 +26,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** #285/#300: a whole base moves to a destination, and a revert puts both sites back from the saved snapshot. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class HomeMoveGameTests {
     private static float shaftSpeed(ServerLevel level, BlockPos pos) {

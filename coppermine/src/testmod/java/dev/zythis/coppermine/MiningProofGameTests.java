@@ -18,7 +18,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class MiningProofGameTests {
     @GameTest(template = "test_room")
@@ -30,7 +30,7 @@ public final class MiningProofGameTests {
         player.setShiftKeyDown(false);
         RewardDelivery.give(player, new ItemStack(Items.DIAMOND));
         RewardDelivery.give(player, new ItemStack(Items.GOLD_INGOT));
-        RewardDelivery.give(player, new ItemStack(AdvancedWorksGameTests.item("mycraft:fired_carbon_pellet")));
+        RewardDelivery.give(player, new ItemStack(AdvancedWorksGameTests.item("coppermine:fired_carbon_pellet")));
         ShopDiscovery.reconcile(player);
         h.assertTrue(!MiningProof.diamond(player) && !MiningProof.gold(player) && !MiningProof.carbon(player),
                 "possession signed a mining operation");
@@ -80,7 +80,7 @@ public final class MiningProofGameTests {
                     player.getOffhandItem().grow(1);
                     HandSifting.use(level, player, InteractionHand.MAIN_HAND);
                     h.assertTrue(MiningProof.gold(player) && player.getOffhandItem().isEmpty()
-                            && player.getInventory().countItem(AdvancedWorksGameTests.item("mycraft:gold_fines")) > 0,
+                            && player.getInventory().countItem(AdvancedWorksGameTests.item("coppermine:gold_fines")) > 0,
                             "a paid gold fine missed its personal proof");
                 }).thenSucceed();
     }

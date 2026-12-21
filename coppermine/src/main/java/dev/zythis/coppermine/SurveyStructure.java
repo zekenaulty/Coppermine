@@ -23,8 +23,8 @@ public final class SurveyStructure extends Structure {
         SurveyTerrainProfile.CODEC.listOf(1,16).fieldOf("terrain_profiles").forGetter(s->s.profiles)
     ).apply(i,SurveyStructure::new));
 
-    private static final DeferredRegister<StructureType<?>> TYPES=DeferredRegister.create(Registries.STRUCTURE_TYPE,"mycraft");
-    private static final DeferredRegister<StructurePieceType> PIECES=DeferredRegister.create(Registries.STRUCTURE_PIECE,"mycraft");
+    private static final DeferredRegister<StructureType<?>> TYPES=DeferredRegister.create(Registries.STRUCTURE_TYPE,"coppermine");
+    private static final DeferredRegister<StructurePieceType> PIECES=DeferredRegister.create(Registries.STRUCTURE_PIECE,"coppermine");
     private static final java.util.function.Supplier<StructureType<SurveyStructure>> TYPE=TYPES.register("survey_site",()->()->CODEC);
     static final java.util.function.Supplier<StructurePieceType> TERRAIN=PIECES.register("survey_terrain_v1",()->(ctx,tag)->new SurveyTerrainPiece(tag));
     static final java.util.function.Supplier<StructurePieceType> FOUNDATIONS=PIECES.register("survey_foundations_v1",()->(ctx,tag)->new SurveyFoundationPiece(tag));

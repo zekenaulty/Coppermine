@@ -1,0 +1,26 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "SCS",
+      "C C",
+      " S "
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:chest"
+      },
+      "S": {
+        "item": "create:copper_sheet"
+      }
+    },
+    "result": {
+      "id": "coppermine:kiln_liner",
+      "count": 1
+    }
+  },
+  "requires": [
+    "kiln"
+  ],
+  "receipt": "coppermine:integration/made_liner"
+}

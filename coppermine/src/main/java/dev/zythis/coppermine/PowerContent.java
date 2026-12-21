@@ -28,9 +28,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class PowerContent {
     private PowerContent() {}
 
-    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "mycraft");
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "mycraft");
-    private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "mycraft");
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "coppermine");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "coppermine");
+    private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "coppermine");
 
     /** Full sun on one solar generator; each tier packs four. */
     public static final int SOLAR_FE = 20;
@@ -57,7 +57,7 @@ public final class PowerContent {
             if (!glowstone) props = props.sound(SoundType.COPPER);
             final var p = props.lightLevel(s -> s.getValue(PowerGeneratorBlock.LIT) ? (glowstone ? 12 : 4) : 0);
             var block = BLOCKS.register(TIERS[tier] + id, () -> new PowerGeneratorBlock(p, rate, glowstone, t));
-            ITEMS.register(TIERS[tier] + id, () -> item(block.get(), "block.mycraft." + id + ".hint"));
+            ITEMS.register(TIERS[tier] + id, () -> item(block.get(), "block.coppermine." + id + ".hint"));
             list.add(block);
         }
         return List.copyOf(list);
@@ -71,7 +71,7 @@ public final class PowerContent {
             var block = BLOCKS.register(names[tier], () -> new PowerBatteryBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.FURNACE)
                     .strength(3.0f).noOcclusion()
                     .lightLevel(s -> switch (s.getValue(PowerBatteryBlock.CHARGE)) { case 3 -> 12; case 2 -> 9; case 1 -> 5; default -> 0; }), multiplier));
-            ITEMS.register(names[tier], () -> item(block.get(), "block.mycraft.battery.hint"));
+            ITEMS.register(names[tier], () -> item(block.get(), "block.coppermine.battery.hint"));
             list.add(block);
         }
         return List.copyOf(list);
@@ -86,12 +86,12 @@ public final class PowerContent {
                 super.appendHoverText(s, ctx, lines, flag);
                 lines.add(Component.translatable(hintKey).withStyle(ChatFormatting.GRAY));
                 if (block instanceof PowerGeneratorBlock g)
-                    lines.add(Component.translatable(g.glowstone ? "item.mycraft.power_tier.glowstone" : "item.mycraft.power_tier.solar",
+                    lines.add(Component.translatable(g.glowstone ? "item.coppermine.power_tier.glowstone" : "item.coppermine.power_tier.solar",
                             FeNetwork.fe(g.fePerTick)).withStyle(ChatFormatting.DARK_AQUA));
                 if (block instanceof PowerGeneratorBlock g)
-                    lines.add(Component.translatable("item.mycraft.power_tier.rotation", FeNetwork.fe((long) g.fePerTick * PowerGeneratorEntity.SU_PER_FE)).withStyle(ChatFormatting.DARK_AQUA));
+                    lines.add(Component.translatable("item.coppermine.power_tier.rotation", FeNetwork.fe((long) g.fePerTick * PowerGeneratorEntity.SU_PER_FE)).withStyle(ChatFormatting.DARK_AQUA));
                 if (block instanceof PowerBatteryBlock b) {
-                    lines.add(Component.translatable("item.mycraft.power_tier.battery", FeNetwork.fe(b.capacity()), FeNetwork.fe(b.rate()))
+                    lines.add(Component.translatable("item.coppermine.power_tier.battery", FeNetwork.fe(b.capacity()), FeNetwork.fe(b.rate()))
                             .withStyle(ChatFormatting.DARK_AQUA));
                     if (s.has(FanModuleContent.CARGO.get())) {
                         int stored = s.get(FanModuleContent.CARGO.get()).copyTag().getInt("StoredEnergy");

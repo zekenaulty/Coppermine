@@ -11,7 +11,7 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import net.neoforged.neoforge.gametest.*;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class RequestedSmeltingGameTests {
     private static Item item(String id){return AdvancedWorksGameTests.item(id);}
     private static AdvancedRefineryEntity refinery(GameTestHelper h){var e=AdvancedWorksGameTests.plant(h,new BlockPos(4,3,4),128);e.cobbleEnabled=e.deepslateEnabled=false;return e;}
@@ -25,13 +25,13 @@ public final class RequestedSmeltingGameTests {
         var carbon=AdvancedWorksGameTests.golem(h,t,false,Direction.NORTH);
         var diamond=AdvancedWorksGameTests.golem(h,t,false,Direction.WEST);
         var brass=AdvancedWorksGameTests.golem(h,t,true,Direction.SOUTH);
-        carbon.select(new ItemStack(item("mycraft:carbon_pellet")),null);diamond.select(new ItemStack(Items.DIAMOND),null);brass.select(new ItemStack(item("create:brass_ingot")),null);
-        put(t,item("mycraft:coal_dust"),64);put(t,Items.FLINT,8);put(t,Items.QUARTZ,1);put(t,Items.COPPER_INGOT,1);put(t,item("create:zinc_ingot"),1);put(t,Items.CLAY_BALL,32);
+        carbon.select(new ItemStack(item("coppermine:carbon_pellet")),null);diamond.select(new ItemStack(Items.DIAMOND),null);brass.select(new ItemStack(item("create:brass_ingot")),null);
+        put(t,item("coppermine:coal_dust"),64);put(t,Items.FLINT,8);put(t,Items.QUARTZ,1);put(t,Items.COPPER_INGOT,1);put(t,item("create:zinc_ingot"),1);put(t,Items.CLAY_BALL,32);
         h.succeedWhen(()->{
             h.assertTrue(t.countItem(Items.DIAMOND)==1&&t.countItem(item("create:brass_ingot"))==2,"waiting for real three-golem line · "+diamond.status());
             h.assertTrue(t.countItem(Items.CLAY_BALL)==32&&t.countItem(Items.BRICK)==0,"unrequested clay cooked");
-            h.assertTrue(t.countItem(item("mycraft:carbon_pellet"))==0&&t.countItem(item("mycraft:fired_carbon_pellet"))==0,"overproduced heated intermediates");
-            h.assertTrue(t.countItem(item("mycraft:coal_dust"))==0&&t.countItem(Items.FLINT)==0&&t.countItem(Items.QUARTZ)==0,"incorrect diamond payment");
+            h.assertTrue(t.countItem(item("coppermine:carbon_pellet"))==0&&t.countItem(item("coppermine:fired_carbon_pellet"))==0,"overproduced heated intermediates");
+            h.assertTrue(t.countItem(item("coppermine:coal_dust"))==0&&t.countItem(Items.FLINT)==0&&t.countItem(Items.QUARTZ)==0,"incorrect diamond payment");
         });
     }
     @GameTest(template="test_room",timeoutTicks=600)
@@ -39,7 +39,7 @@ public final class RequestedSmeltingGameTests {
         var e=refinery(h);var t=e.table();var g=AdvancedWorksGameTests.golem(h,t,true,Direction.NORTH);g.select(new ItemStack(item("create:brass_ingot")),null);
         g.configureProduction(ProductionSettings.CONTINUOUS);
         var state=AllBlocks.BLAZE_BURNER.getDefaultState().setValue(BlazeBurnerBlock.HEAT_LEVEL,HeatLevel.SMOULDERING);h.getLevel().setBlockAndUpdate(e.getBlockPos().below(),state);BlazeBurnerBlock.tryInsert(state,h.getLevel(),e.getBlockPos().below(),new ItemStack(Items.LAVA_BUCKET),false,false,false);
-        put(t,item("mycraft:copper_fines_pile"),1);put(t,item("mycraft:zinc_fines_pile"),1);
+        put(t,item("coppermine:copper_fines_pile"),1);put(t,item("coppermine:zinc_fines_pile"),1);
         h.succeedWhen(()->h.assertTrue(t.countItem(item("create:brass_ingot"))==4,"ingredient preparation bypassed washing or lost doubling"));
     }
     @GameTest(template="test_room",timeoutTicks=600)
@@ -54,16 +54,16 @@ public final class RequestedSmeltingGameTests {
     }
     @GameTest(template="test_room",timeoutTicks=520)
     public static void cancelledAndUnpoweredOrdersNeverBecomeBlanketSmelting(GameTestHelper h){
-        var e=refinery(h);var t=e.table();put(t,item("mycraft:carbon_pellet"),16);put(t,Items.CLAY_BALL,32);
+        var e=refinery(h);var t=e.table();put(t,item("coppermine:carbon_pellet"),16);put(t,Items.CLAY_BALL,32);
         var g=AdvancedWorksGameTests.golem(h,t,false,Direction.NORTH);g.select(new ItemStack(Items.DIAMOND),null);
         h.getLevel().removeBlock(e.getBlockPos().below(),false);
         // No Kindled heat: this golem cannot execute its recipe or request preparation yet.
         h.runAfterDelay(180,()->{
-            h.assertTrue(t.countItem(item("mycraft:carbon_pellet"))==16&&t.countItem(Items.CLAY_BALL)==32,"idle recipe triggered blanket cooking");
+            h.assertTrue(t.countItem(item("coppermine:carbon_pellet"))==16&&t.countItem(Items.CLAY_BALL)==32,"idle recipe triggered blanket cooking");
             g.select(ItemStack.EMPTY,null);put(t,Items.QUARTZ,1);
             var hot=AllBlocks.BLAZE_BURNER.getDefaultState().setValue(BlazeBurnerBlock.HEAT_LEVEL,HeatLevel.SMOULDERING);h.getLevel().setBlockAndUpdate(e.getBlockPos().below(),hot);BlazeBurnerBlock.tryInsert(hot,h.getLevel(),e.getBlockPos().below(),new ItemStack(Items.LAVA_BUCKET),false,false,false);
         });
-        h.runAfterDelay(400,()->{h.assertTrue(t.countItem(item("mycraft:carbon_pellet"))==16&&t.countItem(item("mycraft:fired_carbon_pellet"))==0&&t.countItem(Items.BRICK)==0,"cancelled demand lingered");h.succeed();});
+        h.runAfterDelay(400,()->{h.assertTrue(t.countItem(item("coppermine:carbon_pellet"))==16&&t.countItem(item("coppermine:fired_carbon_pellet"))==0&&t.countItem(Items.BRICK)==0,"cancelled demand lingered");h.succeed();});
     }
     @GameTest(template="test_room",timeoutTicks=1200)
     public static void anOrderFiresWholeStacksForEveryCraftTheStockAllowsInOneBatch(GameTestHelper h){
@@ -80,7 +80,7 @@ public final class RequestedSmeltingGameTests {
     }
     @GameTest(template="test_room",timeoutTicks=500)
     public static void stockOrderFiresOnlyWhatOneDiamondNeeds(GameTestHelper h){
-        var e=refinery(h);var table=e.table();var raw=item("mycraft:carbon_pellet");
+        var e=refinery(h);var table=e.table();var raw=item("coppermine:carbon_pellet");
         var burner=e.getBlockPos().below();
         var heat=AllBlocks.BLAZE_BURNER.getDefaultState().setValue(BlazeBurnerBlock.HEAT_LEVEL,HeatLevel.SMOULDERING);
         h.getLevel().setBlockAndUpdate(burner,heat);
@@ -91,7 +91,7 @@ public final class RequestedSmeltingGameTests {
         put(table,raw,64);put(table,Items.QUARTZ,8);
         h.startSequence().thenWaitUntil(()->h.assertTrue(table.countItem(Items.DIAMOND)==1,"waiting for target diamond: "+press.status()))
             .thenIdle(40).thenExecute(()->h.assertTrue(table.countItem(raw)==56&&table.countItem(Items.QUARTZ)==7
-                &&table.countItem(item("mycraft:fired_carbon_pellet"))==0,
+                &&table.countItem(item("coppermine:fired_carbon_pellet"))==0,
                 "the helper kiln charged for a future order: "+table.countItem(raw)+" raw pellets remain")).thenSucceed();
     }
     @GameTest(template="test_room",timeoutTicks=1600)

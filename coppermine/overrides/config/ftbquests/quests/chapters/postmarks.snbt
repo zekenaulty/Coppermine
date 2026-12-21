@@ -25,7 +25,7 @@
         {
           "id": "747B8121B68BB87E",
           "type": "advancement",
-          "advancement": "mycraft:postmark/copper"
+          "advancement": "coppermine:postmark/copper"
         }
       ]
     },
@@ -64,7 +64,7 @@
         {
           "id": "50B0521D2D7D6A05",
           "type": "advancement",
-          "advancement": "mycraft:postmark/signal"
+          "advancement": "coppermine:postmark/signal"
         }
       ]
     },
@@ -86,7 +86,7 @@
         {
           "id": "3AA0F528CF83EA78",
           "type": "advancement",
-          "advancement": "mycraft:postmark/amethyst"
+          "advancement": "coppermine:postmark/amethyst"
         }
       ]
     }

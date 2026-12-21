@@ -3,7 +3,7 @@
   "filename": "quarryworks",
   "order_index": 6,
   "icon": {
-    "id": "mycraft:milling_column",
+    "id": "coppermine:milling_column",
     "count": 1
   },
   "quests": [
@@ -12,7 +12,7 @@
       "x": -2,
       "y": -8,
       "icon": {
-        "id": "mycraft:concentrated_solar_panel",
+        "id": "coppermine:concentrated_solar_panel",
         "count": 1
       },
       "dependencies": [
@@ -25,7 +25,7 @@
         {
           "id": "733EF59DBEA82A78",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_concentrated_solar_panel"
+          "advancement": "coppermine:quarry/made_concentrated_solar_panel"
         }
       ]
     },
@@ -34,7 +34,7 @@
       "x": 0,
       "y": -8,
       "icon": {
-        "id": "mycraft:radiant_solar_panel",
+        "id": "coppermine:radiant_solar_panel",
         "count": 1
       },
       "dependencies": [
@@ -47,7 +47,7 @@
         {
           "id": "10335385A5665654",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_radiant_solar_panel"
+          "advancement": "coppermine:quarry/made_radiant_solar_panel"
         }
       ]
     },
@@ -56,7 +56,7 @@
       "x": 2,
       "y": -8,
       "icon": {
-        "id": "mycraft:master_solar_panel",
+        "id": "coppermine:master_solar_panel",
         "count": 1
       },
       "dependencies": [
@@ -69,7 +69,7 @@
         {
           "id": "0AFD91AF840E97BB",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_master_solar_panel"
+          "advancement": "coppermine:quarry/made_master_solar_panel"
         }
       ]
     },
@@ -78,7 +78,7 @@
       "x": -4,
       "y": -6,
       "icon": {
-        "id": "mycraft:solar_heat_receiver",
+        "id": "coppermine:solar_heat_receiver",
         "count": 1
       },
       "optional": true,
@@ -86,7 +86,7 @@
         {
           "id": "19CCE0E7B8E13FB5",
           "type": "advancement",
-          "advancement": "mycraft:quarry/solar_kindled"
+          "advancement": "coppermine:quarry/solar_kindled"
         }
       ]
     },
@@ -95,7 +95,7 @@
       "x": -2,
       "y": -6,
       "icon": {
-        "id": "mycraft:concentrated_solar_hearth",
+        "id": "coppermine:concentrated_solar_hearth",
         "count": 1
       },
       "dependencies": [
@@ -108,7 +108,7 @@
         {
           "id": "2FCF352065C97B5D",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_concentrated_solar_hearth"
+          "advancement": "coppermine:quarry/made_concentrated_solar_hearth"
         }
       ]
     },
@@ -117,7 +117,7 @@
       "x": 0,
       "y": -6,
       "icon": {
-        "id": "mycraft:radiant_solar_hearth",
+        "id": "coppermine:radiant_solar_hearth",
         "count": 1
       },
       "dependencies": [
@@ -130,7 +130,7 @@
         {
           "id": "1D83A8D27D1DD789",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_radiant_solar_hearth"
+          "advancement": "coppermine:quarry/made_radiant_solar_hearth"
         }
       ]
     },
@@ -139,7 +139,7 @@
       "x": 2,
       "y": -6,
       "icon": {
-        "id": "mycraft:master_solar_hearth",
+        "id": "coppermine:master_solar_hearth",
         "count": 1
       },
       "dependencies": [
@@ -152,7 +152,7 @@
         {
           "id": "28AAA136FCC568FE",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_master_solar_hearth"
+          "advancement": "coppermine:quarry/made_master_solar_hearth"
         }
       ]
     },
@@ -161,7 +161,7 @@
       "x": -10,
       "y": -4,
       "icon": {
-        "id": "mycraft:luminous_grit",
+        "id": "coppermine:luminous_grit",
         "count": 1
       },
       "dependencies": [
@@ -186,7 +186,7 @@
         {
           "id": "17355F6A07EBACBF",
           "type": "advancement",
-          "advancement": "mycraft:assay/first_luminous_grit"
+          "advancement": "coppermine:assay/first_luminous_grit"
         }
       ]
     },
@@ -195,7 +195,7 @@
       "x": -8,
       "y": -4,
       "icon": {
-        "id": "mycraft:lapis_concentrate",
+        "id": "coppermine:lapis_concentrate",
         "count": 1
       },
       "dependencies": [
@@ -208,7 +208,7 @@
         {
           "id": "2B6C21D66F23D4F2",
           "type": "advancement",
-          "advancement": "mycraft:assay/first_lapis_concentrate"
+          "advancement": "coppermine:assay/first_lapis_concentrate"
         }
       ]
     },
@@ -217,7 +217,7 @@
       "x": -2,
       "y": -4,
       "icon": {
-        "id": "mycraft:insulated_thermal_cell",
+        "id": "coppermine:insulated_thermal_cell",
         "count": 1
       },
       "dependencies": [
@@ -230,7 +230,7 @@
         {
           "id": "40E89F7E84FF7A93",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_thermal_cell"
+          "advancement": "coppermine:quarry/made_thermal_cell"
         }
       ]
     },
@@ -239,7 +239,7 @@
       "x": 0,
       "y": -4,
       "icon": {
-        "id": "mycraft:reinforced_thermal_cell",
+        "id": "coppermine:reinforced_thermal_cell",
         "count": 1
       },
       "dependencies": [
@@ -252,7 +252,7 @@
         {
           "id": "41FC7B5009964939",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_reinforced_thermal_cell"
+          "advancement": "coppermine:quarry/made_reinforced_thermal_cell"
         }
       ]
     },
@@ -261,7 +261,7 @@
       "x": 2,
       "y": -4,
       "icon": {
-        "id": "mycraft:industrial_thermal_cell",
+        "id": "coppermine:industrial_thermal_cell",
         "count": 1
       },
       "dependencies": [
@@ -274,7 +274,7 @@
         {
           "id": "1E27F3C7DE5DA555",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_industrial_thermal_cell"
+          "advancement": "coppermine:quarry/made_industrial_thermal_cell"
         }
       ]
     },
@@ -283,7 +283,7 @@
       "x": 4,
       "y": -4,
       "icon": {
-        "id": "mycraft:master_thermal_cell",
+        "id": "coppermine:master_thermal_cell",
         "count": 1
       },
       "dependencies": [
@@ -296,7 +296,7 @@
         {
           "id": "72DF35433810BFD3",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_master_thermal_cell"
+          "advancement": "coppermine:quarry/made_master_thermal_cell"
         }
       ]
     },
@@ -305,7 +305,7 @@
       "x": -9,
       "y": -2,
       "icon": {
-        "id": "mycraft:quartz_chips",
+        "id": "coppermine:quartz_chips",
         "count": 1
       },
       "optional": true,
@@ -325,7 +325,7 @@
         {
           "id": "487B9DC11A81F963",
           "type": "advancement",
-          "advancement": "mycraft:assay/first_quartz_chips"
+          "advancement": "coppermine:assay/first_quartz_chips"
         }
       ]
     },
@@ -334,7 +334,7 @@
       "x": -4,
       "y": -2,
       "icon": {
-        "id": "mycraft:milling_column",
+        "id": "coppermine:milling_column",
         "count": 1
       },
       "dependencies": [
@@ -347,7 +347,7 @@
         {
           "id": "01BDA39FA61D1654",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_column"
+          "advancement": "coppermine:quarry/made_column"
         }
       ]
     },
@@ -356,7 +356,7 @@
       "x": -10,
       "y": 0,
       "icon": {
-        "id": "mycraft:fiber_mesh",
+        "id": "coppermine:fiber_mesh",
         "count": 1
       },
       "optional": true,
@@ -365,7 +365,7 @@
           "id": "5D7C56519C0687E8",
           "type": "item",
           "item": {
-            "id": "mycraft:fiber_mesh",
+            "id": "coppermine:fiber_mesh",
             "count": 1
           }
         }
@@ -376,7 +376,7 @@
       "x": -8,
       "y": 0,
       "icon": {
-        "id": "mycraft:fiber_mesh",
+        "id": "coppermine:fiber_mesh",
         "count": 1
       },
       "optional": true,
@@ -384,7 +384,7 @@
         {
           "id": "5AC69DEFEBDD67E5",
           "type": "advancement",
-          "advancement": "mycraft:quarry/first_hand_sift"
+          "advancement": "coppermine:quarry/first_hand_sift"
         }
       ]
     },
@@ -413,7 +413,7 @@
         {
           "id": "2B0FC50C9D4ED4AC",
           "type": "advancement",
-          "advancement": "mycraft:quarry/mill_trial"
+          "advancement": "coppermine:quarry/mill_trial"
         }
       ]
     },
@@ -422,7 +422,7 @@
       "x": -2,
       "y": 0,
       "icon": {
-        "id": "mycraft:quarry_refinery",
+        "id": "coppermine:quarry_refinery",
         "count": 1
       },
       "dependencies": [
@@ -448,7 +448,7 @@
         {
           "id": "66800D387863E784",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_refinery"
+          "advancement": "coppermine:quarry/made_refinery"
         }
       ]
     },
@@ -457,7 +457,7 @@
       "x": 0,
       "y": 0,
       "icon": {
-        "id": "mycraft:fired_carbon_pellet",
+        "id": "coppermine:fired_carbon_pellet",
         "count": 1
       },
       "dependencies": [
@@ -470,7 +470,7 @@
         {
           "id": "215FBEF7BB7F7A97",
           "type": "advancement",
-          "advancement": "mycraft:assay/first_fired_carbon"
+          "advancement": "coppermine:assay/first_fired_carbon"
         }
       ]
     },
@@ -499,7 +499,7 @@
         {
           "id": "4B5742A9950E7AF7",
           "type": "advancement",
-          "advancement": "mycraft:quarry/roll_trial"
+          "advancement": "coppermine:quarry/roll_trial"
         }
       ]
     },
@@ -508,7 +508,7 @@
       "x": -4,
       "y": 2,
       "icon": {
-        "id": "mycraft:paired_roll_crusher",
+        "id": "coppermine:paired_roll_crusher",
         "count": 1
       },
       "dependencies": [
@@ -521,7 +521,7 @@
         {
           "id": "61F1698EA91F0457",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_crusher"
+          "advancement": "coppermine:quarry/made_crusher"
         }
       ]
     },
@@ -530,7 +530,7 @@
       "x": -2,
       "y": 3,
       "icon": {
-        "id": "mycraft:refinery_works",
+        "id": "coppermine:refinery_works",
         "count": 1
       },
       "dependencies": [
@@ -544,7 +544,7 @@
         {
           "id": "5543CF36A97F752F",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_refinery_works"
+          "advancement": "coppermine:quarry/made_refinery_works"
         }
       ]
     },
@@ -553,7 +553,7 @@
       "x": 0,
       "y": 3,
       "icon": {
-        "id": "mycraft:advanced_refinery",
+        "id": "coppermine:advanced_refinery",
         "count": 1
       },
       "dependencies": [
@@ -570,7 +570,7 @@
           "id": "1E0A3C629F588C7B",
           "type": "item",
           "item": {
-            "id": "mycraft:packed_barrel_drawer",
+            "id": "coppermine:packed_barrel_drawer",
             "count": 1
           },
           "count": 1,
@@ -581,7 +581,7 @@
         {
           "id": "1857E6B42C20841E",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_advanced_refinery"
+          "advancement": "coppermine:quarry/made_advanced_refinery"
         }
       ]
     },
@@ -598,7 +598,7 @@
         {
           "id": "4D92FB62D3FA3554",
           "type": "advancement",
-          "advancement": "mycraft:field/first_lava"
+          "advancement": "coppermine:field/first_lava"
         }
       ]
     },
@@ -607,7 +607,7 @@
       "x": -4,
       "y": 4,
       "icon": {
-        "id": "mycraft:cobble_crucible",
+        "id": "coppermine:cobble_crucible",
         "count": 1
       },
       "dependencies": [
@@ -620,7 +620,7 @@
         {
           "id": "28C9EFB557E7DAF0",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_cobble_crucible"
+          "advancement": "coppermine:quarry/made_cobble_crucible"
         }
       ]
     },
@@ -629,7 +629,7 @@
       "x": -4,
       "y": 6,
       "icon": {
-        "id": "mycraft:nether_crucible_core",
+        "id": "coppermine:nether_crucible_core",
         "count": 1
       },
       "dependencies": [
@@ -642,7 +642,7 @@
         {
           "id": "00AC9B53083D5A8A",
           "type": "advancement",
-          "advancement": "mycraft:quarry/fitted_crucible_core"
+          "advancement": "coppermine:quarry/fitted_crucible_core"
         }
       ]
     },
@@ -651,7 +651,7 @@
       "x": -2,
       "y": 6,
       "icon": {
-        "id": "mycraft:lava_well",
+        "id": "coppermine:lava_well",
         "count": 1
       },
       "dependencies": [
@@ -664,7 +664,7 @@
         {
           "id": "6DB8851B83744792",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_lava_well"
+          "advancement": "coppermine:quarry/made_lava_well"
         }
       ]
     }

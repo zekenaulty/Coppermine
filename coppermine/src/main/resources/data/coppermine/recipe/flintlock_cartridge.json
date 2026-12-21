@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {"item": "minecraft:iron_nugget"},
+    {"item": "minecraft:gunpowder"}
+  ],
+  "result": {"id": "coppermine:flintlock_cartridge", "count": 4}
+}

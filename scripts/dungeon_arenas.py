@@ -227,7 +227,7 @@ def generate(Template, room, content):
         for z in (15, 17):
             t.at(37, 3, z, "redstone_lamp", lit="false")
         t.at(37, 4, 16, "redstone_lamp", lit="false")
-        data = n.Compound({"id": n.String("mycraft:survey_vault"),
+        data = n.Compound({"id": n.String("coppermine:survey_vault"),
                            "Schematic": n.String(json.dumps(definition, separators=(",", ":")))})
-        t.at(*seal, "mycraft:survey_vault", data, facing="north")
+        t.at(*seal, "coppermine:survey_vault", data, facing="north")
         t.save(name)

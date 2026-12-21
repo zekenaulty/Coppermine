@@ -40,7 +40,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * <ul>
  * <li>Each plant needs its soil: earth for crops, saplings, berries and bamboo; sand for cactus; earth or sand plus
  *     water for sugar cane and kelp; soul sand for nether wart; a jungle log for cocoa. Soils are item tags
- *     ({@code mycraft:pot_soil/*}), so a modpack can add more.</li>
+ *     ({@code coppermine:pot_soil/*}), so a modpack can add more.</li>
  * <li>Water is required by cane and kelp and doubles the speed of everything that grows in earth. A pot holds one
  *     bucket ({@value #WATER_CAPACITY} mB), and plants never use it up: once watered, a pot stays watered.</li>
  * <li>Bone meal in the fertilizer slot is spent automatically, one every {@value #FEED_TICKS} ticks.</li>

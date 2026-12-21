@@ -22,7 +22,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Integration at the chamber boundary, including live reload, actual shots and deterministic settlement. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class CartridgeConservationGameTests {
     // The first eight native random draws are below .25, including wear and pellet angle draws.

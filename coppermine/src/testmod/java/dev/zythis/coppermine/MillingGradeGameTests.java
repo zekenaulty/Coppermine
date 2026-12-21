@@ -17,9 +17,9 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.*;
 import net.neoforged.neoforge.items.IItemHandler;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class MillingGradeGameTests {
-    private static Item iron(){return BuiltInRegistries.ITEM.get(ResourceLocation.parse("mycraft:iron_fines"));}
+    private static Item iron(){return BuiltInRegistries.ITEM.get(ResourceLocation.parse("coppermine:iron_fines"));}
     static Map<Item,Integer> count(IItemHandler port){
         var result=new HashMap<Item,Integer>();if(port!=null)for(int i=0;i<port.getSlots();i++){var s=port.getStackInSlot(i);if(!s.isEmpty())result.merge(s.getItem(),s.getCount(),Integer::sum);}return result;
     }
@@ -33,7 +33,7 @@ public final class MillingGradeGameTests {
     }
     private static void grade(GameTestHelper h,int order,Item target,boolean old){
         var l=h.getLevel();var at=h.absolutePos(new BlockPos(4,13,4));
-        var state=BuiltInRegistries.BLOCK.get(ResourceLocation.parse("mycraft:milling_column")).defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH);
+        var state=BuiltInRegistries.BLOCK.get(ResourceLocation.parse("coppermine:milling_column")).defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH);
         l.setBlockAndUpdate(at,state);var mill=(MillingColumnEntity)l.getBlockEntity(at);powered(l,at);
         var in=port(l,at,Direction.UP);var bottom=port(l,at,Direction.DOWN);
         l.setBlockAndUpdate(at.below(2),Blocks.BARREL.defaultBlockState());var bin=(Container)l.getBlockEntity(at.below(2));

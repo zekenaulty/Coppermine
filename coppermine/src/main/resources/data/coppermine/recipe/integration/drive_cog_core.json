@@ -1,0 +1,28 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      " P ",
+      "CHC",
+      " P "
+    ],
+    "key": {
+      "P": {
+        "item": "create:brass_sheet"
+      },
+      "C": {
+        "item": "coppermine:industrial_heavy_water_mill"
+      },
+      "H": {
+        "item": "create:precision_mechanism"
+      }
+    },
+    "result": {
+      "id": "coppermine:drive_cog_core"
+    }
+  },
+  "requires": [
+    "heavy_line"
+  ],
+  "receipt": "coppermine:hydraulics/made_drive_cog_core"
+}

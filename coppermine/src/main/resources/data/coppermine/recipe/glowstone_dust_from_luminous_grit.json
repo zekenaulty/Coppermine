@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "coppermine:luminous_grit"
+    },
+    {
+      "item": "coppermine:luminous_grit"
+    },
+    {
+      "item": "coppermine:luminous_grit"
+    },
+    {
+      "item": "coppermine:luminous_grit"
+    }
+  ],
+  "result": {
+    "id": "minecraft:glowstone_dust"
+  }
+}

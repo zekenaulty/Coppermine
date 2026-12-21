@@ -6,7 +6,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.gametest.*;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class StationPracticeGameTests {
     @GameTest(template="test_room",timeoutTicks=80)
@@ -55,7 +55,7 @@ public class StationPracticeGameTests {
         var table=plant.table();
         table.loadAdditional(upgraded,regs);
         h.assertTrue(table.practice.unlocked(),"placed upgrade lost mastery");
-        AdvancedWorksGameTests.put(table,"mycraft:iron_fines_pile",1);
+        AdvancedWorksGameTests.put(table,"coppermine:iron_fines_pile",1);
         RefineryOverflowGameTests.fillGroups(table,1);
         plant.wash(32,1);
         plant.wash(100000,1);

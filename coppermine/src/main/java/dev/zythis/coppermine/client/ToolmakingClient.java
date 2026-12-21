@@ -27,11 +27,11 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
  * The Toolmaking bench screen and the Omni-Tool's native layered appearance. Core metal keeps its tint;
  * grade, installed fittings and broken condition select matching icon and held parts.
  */
-@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid="coppermine",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
 public final class ToolmakingClient {
     private ToolmakingClient(){}
     @SubscribeEvent public static void itemModels(ModelEvent.RegisterGeometryLoaders e){
-        e.register(ResourceLocation.fromNamespaceAndPath("mycraft","omni_tool"),OmniToolItemModel.LOADER);
+        e.register(ResourceLocation.fromNamespaceAndPath("coppermine","omni_tool"),OmniToolItemModel.LOADER);
     }
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent e){e.register(ToolmakingContent.MENU.get(),Bench::new);}
     @SubscribeEvent public static void colors(RegisterColorHandlersEvent.Item e){
@@ -43,7 +43,7 @@ public final class ToolmakingClient {
         },ToolmakingContent.OMNI_TOOL.get());
     }
     @SubscribeEvent public static void setup(FMLClientSetupEvent e){
-        e.enqueueWork(()->ItemProperties.register(ToolmakingContent.OMNI_TOOL.get(),net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("mycraft","broken"),(stack,level,entity,seed)->OmniTool.broken(stack)?1:0));
+        e.enqueueWork(()->ItemProperties.register(ToolmakingContent.OMNI_TOOL.get(),net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("coppermine","broken"),(stack,level,entity,seed)->OmniTool.broken(stack)?1:0));
     }
     public static final class Bench extends StationInventoryScreen<ToolmakingMenu>{
         private StationNavigation capabilities;
@@ -54,7 +54,7 @@ public final class ToolmakingClient {
             super(m,inv,title);imageWidth=184;imageHeight=224;inventoryLabelY=130; // a gutter for the belt tab's scrollbar (#242)
         }
         private static Component text(String key,String fallback,Object... args){
-            return Component.translatableWithFallback("gui.mycraft.toolmaking."+key,fallback,args);
+            return Component.translatableWithFallback("gui.coppermine.toolmaking."+key,fallback,args);
         }
 
         @Override protected void init(){
@@ -106,7 +106,7 @@ public final class ToolmakingClient {
         private Component targetName(EquippedWorkpiece.Source source){
             if(source==null)return text("target.none","No compatible gear equipped");
             if(source==EquippedWorkpiece.Source.STATION)
-                return Component.empty().append(source.label()).append(": ").append(Component.translatable("block.mycraft.advanced_refinery"));
+                return Component.empty().append(source.label()).append(": ").append(Component.translatable("block.coppermine.advanced_refinery"));
             var stack=minecraft==null||minecraft.player==null?ItemStack.EMPTY:source.stack(minecraft.player);
             return Component.empty().append(source.label()).append(": ").append(stack.isEmpty()
                     ?text("target.empty","Empty"):stack.getHoverName());
@@ -143,7 +143,7 @@ public final class ToolmakingClient {
 
             coreWork.visible=menu.canChooseCoreWork();
             coreWork.active=coreWork.visible&&emptyCursor;
-            coreWork.setMessage(Component.translatable(menu.investingCore()?"gui.mycraft.toolmaking.choose_repair":"gui.mycraft.toolmaking.choose_invest"));
+            coreWork.setMessage(Component.translatable(menu.investingCore()?"gui.coppermine.toolmaking.choose_repair":"gui.coppermine.toolmaking.choose_invest"));
             coreWork.setTooltip(Tooltip.create(text("core_choice_help",
                     "Choose whether this material repairs the worn core or counts toward a material investment.")));
             apply.visible=wearing;apply.active=wearing&&emptyCursor&&menu.canApply();
@@ -214,8 +214,8 @@ public final class ToolmakingClient {
                 var gear=menu.workpiece();
                 StationUi.line(g,font,gear.isEmpty()?text("target.empty","Empty"):gear.getHoverName(),30,49,116,StationUi.INK);
             }
-            g.drawString(font,Component.translatable("gui.mycraft.toolmaking.tool"),27,96,StationUi.INK,false);
-            g.drawString(font,Component.translatable("gui.mycraft.toolmaking.material"),62,96,StationUi.INK,false);
+            g.drawString(font,Component.translatable("gui.coppermine.toolmaking.tool"),27,96,StationUi.INK,false);
+            g.drawString(font,Component.translatable("gui.coppermine.toolmaking.material"),62,96,StationUi.INK,false);
             StationUi.line(g,font,menu.equippedMode()?text("preview","Preview"):text("result","Result"),120,96,48,StationUi.INK);
             var line=hasShiftDown()&&!menu.preview().isEmpty()&&menu.status()!=ToolmakingMenu.REPAIR
                 ?Component.literal("Batch • Uses "+menu.cost(true)+(menu.change(true)>0?" • Returns "+menu.change(true):"")):statusLine();
@@ -245,8 +245,8 @@ public final class ToolmakingClient {
                 var material=menu.getSlot(ToolmakingMenu.MATERIAL).getItem();
                 return text("fit_upgrade","Fit %s",material.getHoverName());
             }
-            if(menu.status()==ToolmakingMenu.GOLEM_FIT)return Component.translatable("gui.mycraft.toolmaking.status.23");
-            if(menu.status()==ToolmakingMenu.GOLEM_DENIED)return Component.translatable("gui.mycraft.toolmaking.status.24");
+            if(menu.status()==ToolmakingMenu.GOLEM_FIT)return Component.translatable("gui.coppermine.toolmaking.status.23");
+            if(menu.status()==ToolmakingMenu.GOLEM_DENIED)return Component.translatable("gui.coppermine.toolmaking.status.24");
             if(menu.status()==ToolmakingMenu.SERVICE_FIT)return Component.literal("Fit Maintenance Fitting");
             if(menu.status()==ToolmakingMenu.TANK_FIT)return Component.literal("Fit Copper Fluid Tank ("+menu.detail()+"/"+RefineryFluidPool.MAX_TANKS+")");
             if(menu.status()==ToolmakingMenu.TANK_NEEDS_REFINERY)return Component.literal("Fit a Project Table or refinery first");
@@ -255,17 +255,17 @@ public final class ToolmakingClient {
             if(menu.status()==ToolmakingMenu.REPAIR){
                 var tool=menu.workpiece();
                 int restored=tool.getDamageValue()-menu.preview().getDamageValue();
-                return Component.translatable("gui.mycraft.toolmaking.repair_amount",Math.max(0,restored),menu.detail());
+                return Component.translatable("gui.coppermine.toolmaking.repair_amount",Math.max(0,restored),menu.detail());
             }
             if(menu.status()==ToolmakingMenu.TREAT){
                 var material=menu.getSlot(ToolmakingMenu.MATERIAL).getItem();
                 if(material.getItem() instanceof EquipmentContent.Fitting)
-                    return Component.translatable("gui.mycraft.toolmaking.fit_equipment",material.getHoverName());
+                    return Component.translatable("gui.coppermine.toolmaking.fit_equipment",material.getHoverName());
                 var treatment=OmniTreatment.of(material);
-                if(treatment!=null)return Component.translatable("gui.mycraft.toolmaking.apply_treatment",
-                        Component.translatable("treatment.mycraft."+treatment.treatment().getSerializedName()),menu.detail());
+                if(treatment!=null)return Component.translatable("gui.coppermine.toolmaking.apply_treatment",
+                        Component.translatable("treatment.coppermine."+treatment.treatment().getSerializedName()),menu.detail());
             }
-            return Component.translatable("gui.mycraft.toolmaking.status."+menu.status(),menu.detail());
+            return Component.translatable("gui.coppermine.toolmaking.status."+menu.status(),menu.detail());
         }
 
         private List<Component> quoteLines(){
@@ -319,11 +319,11 @@ public final class ToolmakingClient {
                 var gear=menu.workpiece();
                 if(hoveredSlot.index==ToolmakingMenu.MATERIAL&&EquipmentProgress.is(gear))
                     g.renderComponentTooltip(font,List.of(
-                        Component.translatable("gui.mycraft.toolmaking.slot.1"),EquipmentProgress.fittingHint(gear)),x,y);
+                        Component.translatable("gui.coppermine.toolmaking.slot.1"),EquipmentProgress.fittingHint(gear)),x,y);
                 else if(hoveredSlot.index==ToolmakingMenu.MATERIAL&&FlintlockPistol.is(gear))
                     g.renderComponentTooltip(font,List.of(
-                        Component.translatable("gui.mycraft.toolmaking.slot.1"),PistolProgression.materialHint(gear)),x,y);
-                else g.renderTooltip(font,Component.translatable("gui.mycraft.toolmaking.slot."+hoveredSlot.index),x,y);
+                        Component.translatable("gui.coppermine.toolmaking.slot.1"),PistolProgression.materialHint(gear)),x,y);
+                else g.renderTooltip(font,Component.translatable("gui.coppermine.toolmaking.slot."+hoveredSlot.index),x,y);
             }
             if(menu.equippedMode()&&!reselectTarget.visible&&x>=leftPos+30&&x<leftPos+146&&y>=topPos+38&&y<topPos+58)
                 g.renderComponentTooltip(font,List.of(targetName(menu.selectedTarget()),

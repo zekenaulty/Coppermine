@@ -54,8 +54,8 @@ public record OmniActionPayload(UUID toolId, int action, int value, int xpFloor,
                 if (!OmniTool.modeAvailable(tool, mode)) return false;
                 if (mode == OmniTool.Mode.SMART) tool.remove(ToolmakingContent.OMNI_MODE.get());
                 else tool.set(ToolmakingContent.OMNI_MODE.get(), mode);
-                player.displayClientMessage(Component.translatable("message.mycraft.omni_tool.mode",
-                    Component.translatable("omni.mycraft.mode." + mode.getSerializedName())), true);
+                player.displayClientMessage(Component.translatable("message.coppermine.omni_tool.mode",
+                    Component.translatable("omni.coppermine.mode." + mode.getSerializedName())), true);
                 player.level().playSound(null, player.blockPosition(), SoundEvents.ARMOR_EQUIP_CHAIN.value(),
                     SoundSource.PLAYERS, .5f, 1.6f);
                 changed = true;
@@ -67,7 +67,7 @@ public record OmniActionPayload(UUID toolId, int action, int value, int xpFloor,
                 // An explicitly edited allowance authorizes only the player who saved this intent.
                 changed = OmniMaintenance.configure(player, tool, OmniMaintenance.Mode.values()[value],
                     xpFloor, xpAllowance, materialReserve);
-                if (changed) player.displayClientMessage(Component.translatable("message.mycraft.omni_tool.maintenance_saved"), true);
+                if (changed) player.displayClientMessage(Component.translatable("message.coppermine.omni_tool.maintenance_saved"), true);
             }
             case GOLEM_LINK -> { changed = GolemLink.trigger(player, tool, value != 0); }
             default -> { return false; }

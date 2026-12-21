@@ -12,7 +12,7 @@ from .collection import special_sheets
 from .collection_render import materialize
 from .texture_sheets import digest, png
 
-ASSETS = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/mycraft"
+ASSETS = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/coppermine"
 # Hash the measured part, box, face, corner and normalized UV, independent of world
 # positions, lighting and row order. Re-audit a changed layout before admitting it.
 _CREEPER = "58b5ac4dd21895e5742c13b05fce74162f8d2a2564b891ee470f86232a575a44"
@@ -113,7 +113,7 @@ def sources(jar, assets):
     for key, rig in sorted(custom.items()):
         path = assets / "textures/entity" / (key + ".png")
         meta = path.with_suffix(".png.mcmeta")
-        name = f"assets/mycraft/textures/entity/{key}.png"
+        name = f"assets/coppermine/textures/entity/{key}.png"
         yield name, rig, path.read_bytes(), meta.read_bytes() if meta.exists() else None
 
 

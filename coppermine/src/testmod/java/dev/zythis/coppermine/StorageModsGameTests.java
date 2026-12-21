@@ -9,7 +9,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** The pack's treasure-chest mod is loaded. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class StorageModsGameTests {
     @GameTest(template = "test_room", timeoutTicks = 20)

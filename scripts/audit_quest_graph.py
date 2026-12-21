@@ -28,7 +28,7 @@ def inventory(commit):
         names = git("ls-tree", "--name-only", "-r", commit, folder).decode().splitlines()
         return [name for name in names if name.endswith(extension)]
 
-    data = "coppermine/src/main/resources/data/mycraft/copperline"
+    data = "coppermine/src/main/resources/data/coppermine/copperline"
     book = "coppermine/overrides/config/ftbquests/quests"
     lang = read(f"{book}/lang/en_us.snbt")
     journal = {page["id"]: page for page in read(f"{data}/journal.json")}

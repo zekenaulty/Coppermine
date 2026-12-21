@@ -5,7 +5,7 @@ import json
 from project_table import Pixels
 
 
-ROOT = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/mycraft"
+ROOT = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/coppermine"
 
 
 def sprite(name, colors, rows):
@@ -18,7 +18,7 @@ def sprite(name, colors, rows):
             if pixel != ".":
                 canvas.dot(x, y, palette[pixel])
     canvas.save(f"item/{name}.png")
-    model = {"parent": "minecraft:item/generated", "textures": {"layer0": f"mycraft:item/{name}"}}
+    model = {"parent": "minecraft:item/generated", "textures": {"layer0": f"coppermine:item/{name}"}}
     filename = ROOT / f"models/item/{name}.json"
     filename.parent.mkdir(parents=True, exist_ok=True)
     filename.write_text(json.dumps(model, indent=2) + "\n", encoding="utf-8")

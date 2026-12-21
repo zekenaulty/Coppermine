@@ -64,7 +64,7 @@ public final class ConduitMenu extends AbstractContainerMenu {
     public static void open(ServerPlayer sp, CopperlineConduitEntity ce, Direction side) {
         var at = ce.getBlockPos();
         sp.openMenu(new SimpleMenuProvider((id, inv, p) -> new ConduitMenu(id, inv, at, side.ordinal()),
-                Component.translatable("block.mycraft.copperline_conduit")), b -> {
+                Component.translatable("block.coppermine.copperline_conduit")), b -> {
             b.writeBlockPos(at);
             b.writeByte(side.ordinal());
         });

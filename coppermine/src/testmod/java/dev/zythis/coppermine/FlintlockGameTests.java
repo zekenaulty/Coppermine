@@ -31,7 +31,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Real crafting, native item-use lifetime, paid ammunition, swept impacts and normal combat protection. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class FlintlockGameTests {
     private static final InteractionHand MAIN = InteractionHand.MAIN_HAND;

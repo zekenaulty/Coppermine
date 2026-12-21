@@ -34,7 +34,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import static dev.zythis.coppermine.AdvancedWorksGameTests.item;
 
 /** Native damage, item wear, recipes and paid bench transactions for persistent Clockwork armor. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class ArmorProgressionGameTests {
     private static ServerPlayer actor(GameTestHelper h) {
         var p=CopperlineGameTests.actor(h.getLevel(),new GameProfile(UUID.randomUUID(),"ArmorTester"));
@@ -223,7 +223,7 @@ public final class ArmorProgressionGameTests {
         var liningGrid=CraftingInput.of(3,3,List.of(wool,string,wool.copy(),string.copy(),new ItemStack(Items.COPPER_INGOT),string.copy(),wool.copy(),string.copy(),wool.copy()));
         var lining=(CraftingRecipe)h.getLevel().getRecipeManager().byKey(Copperline.id("service_lining")).orElseThrow().value();
         h.assertTrue(lining.matches(liningGrid,h.getLevel())&&lining.assemble(liningGrid,h.getLevel().registryAccess()).is(EquipmentContent.LINING.get()),"service lining has no working native recipe");
-        var bronze=new ItemStack(item("mycraft:bronze_ingot"));
+        var bronze=new ItemStack(item("coppermine:bronze_ingot"));
         var damperGrid=CraftingInput.of(3,3,List.of(ItemStack.EMPTY,new ItemStack(Items.IRON_INGOT),ItemStack.EMPTY,bronze,new ItemStack(item("create:cogwheel")),bronze.copy(),ItemStack.EMPTY,new ItemStack(item("create:shaft")),ItemStack.EMPTY));
         var damper=(CraftingRecipe)h.getLevel().getRecipeManager().byKey(Copperline.id("impact_damper")).orElseThrow().value();
         h.assertTrue(damper.matches(damperGrid,h.getLevel())&&damper.assemble(damperGrid,h.getLevel().registryAccess()).is(EquipmentContent.DAMPER.get()),"impact damper has no working native recipe");

@@ -1,0 +1,7 @@
+{
+  "parent": "coppermine:block/radiant_glowstone_core_generator",
+  "textures": {
+    "core": "coppermine:block/power/glow_core_lit",
+    "glow": "coppermine:block/power/glow_window_lit"
+  }
+}

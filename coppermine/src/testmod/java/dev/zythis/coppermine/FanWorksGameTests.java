@@ -23,7 +23,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.gametest.*;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class FanWorksGameTests {
     static void click(ServerPlayer p,BlockPos pos,Direction face,boolean sneak){
@@ -84,10 +84,10 @@ public class FanWorksGameTests {
         p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.PAPER));
         h.startSequence().thenWaitUntil(()->h.assertTrue(wet.ready()&&hot.ready(),"wait for native fans"))
         .thenExecute(()->{
-            wd.setHeldItem(new ItemStack(OreAssayMachineGameTests.id("mycraft:washed_iron_grain"),2));hd.setHeldItem(new ItemStack(Items.GLASS));
+            wd.setHeldItem(new ItemStack(OreAssayMachineGameTests.id("coppermine:washed_iron_grain"),2));hd.setHeldItem(new ItemStack(Items.GLASS));
             click(p,wd.getBlockPos(),Direction.NORTH,true);click(p,hd.getBlockPos(),Direction.SOUTH,true);
             h.assertTrue(!Copperline.has(p,FanCommission.WET)&&!Copperline.has(p,FanCommission.HOT),"old goods forged a drawing");
-            wd.setHeldItem(new ItemStack(OreAssayMachineGameTests.id("mycraft:iron_fines")));hd.setHeldItem(new ItemStack(Items.SAND));
+            wd.setHeldItem(new ItemStack(OreAssayMachineGameTests.id("coppermine:iron_fines")));hd.setHeldItem(new ItemStack(Items.SAND));
         }).thenWaitUntil(()->h.assertTrue(wd.getHeldItem().getCount()==2&&hd.getHeldItem().is(Items.GLASS),"wait for actual sand and fines to finish"))
         .thenExecute(()->{
             wd.setHeldItem(ItemStack.EMPTY);hd.setHeldItem(ItemStack.EMPTY);

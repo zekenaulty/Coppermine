@@ -25,7 +25,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 final class GolemRadio {
     private GolemRadio() {}
 

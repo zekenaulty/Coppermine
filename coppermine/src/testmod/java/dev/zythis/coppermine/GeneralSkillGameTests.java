@@ -35,7 +35,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Native wallet, player persistence, movement, food use, breathing and landing exercise the General boundary. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class GeneralSkillGameTests {
     private static final SkillTrees.Skill GENERAL = SkillTrees.Skill.GENERAL;
 

@@ -9,7 +9,7 @@ import net.neoforged.neoforge.gametest.*;
 import java.util.UUID;
 
 /** Fan heat blasts full stacks, the whole bay at once, as a Create fan does to dropped stacks. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class KilnBatchGameTests {
     static void put(IntegratedKilnEntity k,int index,ItemStack s){k.setItem(IntegratedKilnEntity.baySlot(IntegratedKilnEntity.INTAKE,index),s);}
@@ -86,8 +86,8 @@ public class KilnBatchGameTests {
     public static void refineryKilnBayCooksFullStacksTogether(GameTestHelper h){
         var e=AdvancedWorksGameTests.plant(h,new BlockPos(3,2,3),256);
         e.cobbleEnabled=false;e.deepslateEnabled=false;
-        var pile=AdvancedWorksGameTests.item("mycraft:washed_iron_grain_pile");
-        for(int i=0;i<3;i++)AdvancedWorksGameTests.put(e.table(),"mycraft:washed_iron_grain_pile",64);
+        var pile=AdvancedWorksGameTests.item("coppermine:washed_iron_grain_pile");
+        for(int i=0;i<3;i++)AdvancedWorksGameTests.put(e.table(),"coppermine:washed_iron_grain_pile",64);
         int[] most={0};long[] start={-1};
         h.onEachTick(()->{most[0]=Math.max(most[0],e.kilnStacks());if(start[0]<0&&e.kilnStacks()>0)start[0]=h.getTick();});
         h.succeedWhen(()->{
@@ -101,7 +101,7 @@ public class KilnBatchGameTests {
     public static void refineryKilnBaySurvivesPackingMidBatch(GameTestHelper h){
         var e=AdvancedWorksGameTests.plant(h,new BlockPos(3,2,3),32);
         e.cobbleEnabled=false;e.deepslateEnabled=false;
-        AdvancedWorksGameTests.put(e.table(),"mycraft:washed_iron_grain_pile",64);AdvancedWorksGameTests.put(e.table(),"mycraft:washed_gold_grain_pile",20);
+        AdvancedWorksGameTests.put(e.table(),"coppermine:washed_iron_grain_pile",64);AdvancedWorksGameTests.put(e.table(),"coppermine:washed_gold_grain_pile",20);
         h.startSequence().thenWaitUntil(()->h.assertTrue(e.kilnStacks()==2&&e.kilnProgress()>100,"bay did not load"))
         .thenExecute(()->{
             h.assertTrue(!e.canResetMachine(),"a loaded kiln bay must block reset");

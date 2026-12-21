@@ -18,7 +18,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * squares or the first empty square of a loose grid. Ctrl+Shift-click sends a grid square to the inventory Shift
  * would not. Both conserve items and never displace them, and Shift itself is unchanged.
  */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class GridShortcutGameTests {
     private GridShortcutGameTests() {}
     /** Menu slot of the player's main-inventory index 9 (the first slot above the hotbar). */

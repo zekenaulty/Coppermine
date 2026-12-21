@@ -10,7 +10,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 
 /** Clear Water changes only the current underwater fog distances, using the server-synchronized perk value. */
-@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT)
+@EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT)
 public final class GeneralSkillsClient {
     private GeneralSkillsClient() {}
 

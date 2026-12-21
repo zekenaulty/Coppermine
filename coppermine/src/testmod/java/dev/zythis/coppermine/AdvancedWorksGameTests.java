@@ -18,7 +18,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.gametest.*;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class AdvancedWorksGameTests {
     static Item item(String id){return BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));}
     static AdvancedRefineryEntity plant(GameTestHelper h,BlockPos relative,int rpm){
@@ -43,7 +43,7 @@ public final class AdvancedWorksGameTests {
     @GameTest(template="test_room",timeoutTicks=1800)
     public static void packingWashingDoublesGoldAndMetalsAndHigherRpmSmeltsFaster(GameTestHelper h){
         var slow=plant(h,new BlockPos(2,2,2),32);var fast=plant(h,new BlockPos(6,2,5),128);
-        for(var e:List.of(slow,fast)){e.cobbleEnabled=false;e.deepslateEnabled=false;for(var metal:List.of("iron","copper","zinc","gold"))put(e.table(),"mycraft:"+metal+"_fines",9);}
+        for(var e:List.of(slow,fast)){e.cobbleEnabled=false;e.deepslateEnabled=false;for(var metal:List.of("iron","copper","zinc","gold"))put(e.table(),"coppermine:"+metal+"_fines",9);}
         long[] finished={-1,-1};
         h.onEachTick(()->{if(finished[0]<0&&slow.table().countItem(Items.GOLD_INGOT)==2)finished[0]=h.getTick();if(finished[1]<0&&fast.table().countItem(Items.GOLD_INGOT)==2)finished[1]=h.getTick();});
         h.succeedWhen(()->{
@@ -53,7 +53,7 @@ public final class AdvancedWorksGameTests {
     }
     @GameTest(template="test_room",timeoutTicks=700)
     public static void packedRefineryRetainsSharedStorageFittingsMeshesFluidsAndPendingWork(GameTestHelper h){
-        var e=plant(h,new BlockPos(3,2,3),128);e.table().installDrawer(true);put(e.table(),"mycraft:gold_fines",9);e.table().setItem(0,new ItemStack(Items.STICK));e.table().setPinned(true);
+        var e=plant(h,new BlockPos(3,2,3),128);e.table().installDrawer(true);put(e.table(),"coppermine:gold_fines",9);e.table().setItem(0,new ItemStack(Items.STICK));e.table().setPinned(true);
         e.table().setSideMode(MachineItemSides.Face.LEFT,ProjectTableEntity.PortMode.INPUT);e.meshes.insertItem(1,RefineryMesh.COPPER.sample(),false);
         h.runAfterDelay(35,()->{
             var oldPort=e.fluidPort();var at=e.getBlockPos();var kit=new ItemStack(AdvancedWorksContent.REFINERY.get());kit.applyComponents(e.collectComponents());
@@ -95,7 +95,7 @@ public final class AdvancedWorksGameTests {
     @GameTest(template="test_room",timeoutTicks=400)
     public static void pressWaitsForCompleteEightToOneBatchAndPreservesOutstandingOutput(GameTestHelper h){
         var at=h.absolutePos(new BlockPos(3,2,3));h.getLevel().setBlockAndUpdate(at,ProjectTableContent.BLOCK.get().defaultBlockState());var t=(ProjectTableEntity)h.getLevel().getBlockEntity(at);
-        var g=golem(h,t,false,Direction.NORTH);put(t,"minecraft:flint",64);g.select(new ItemStack(item("mycraft:carbon_pellet")),null);
+        var g=golem(h,t,false,Direction.NORTH);put(t,"minecraft:flint",64);g.select(new ItemStack(item("coppermine:carbon_pellet")),null);
         h.runAfterDelay(50,()->{
             h.assertTrue(t.countItem(Items.FLINT)==64,"incomplete ratio order consumed flint");
             var readout=g.workReport();
@@ -104,27 +104,27 @@ public final class AdvancedWorksGameTests {
                     &&text.contains("Waiting ")&&!text.contains("Waiting 0s"),"missing order, shortage, location or elapsed wait: "+text);
             long since=g.saveCustomOnly(h.getLevel().registryAccess()).getLong("WaitStarted");
             h.assertTrue(since>0&&since<h.getLevel().getGameTime()-20,"wait timer restarted while polling for coal dust");
-            put(t,"mycraft:coal_dust",8);
-            h.succeedWhen(()->{h.assertTrue(t.countItem(item("mycraft:carbon_pellet"))==1,"press did not complete native 8:1 basin order · "+g.status());h.assertTrue(t.countItem(Items.FLINT)==63&&t.countItem(item("mycraft:coal_dust"))==0,"incorrect recipe ratio");});
+            put(t,"coppermine:coal_dust",8);
+            h.succeedWhen(()->{h.assertTrue(t.countItem(item("coppermine:carbon_pellet"))==1,"press did not complete native 8:1 basin order · "+g.status());h.assertTrue(t.countItem(Items.FLINT)==63&&t.countItem(item("coppermine:coal_dust"))==0,"incorrect recipe ratio");});
         });
     }
     @GameTest(template="test_room",timeoutTicks=450)
     public static void paidPressOrderSurvivesFullDrawerPowerLossAndPacking(GameTestHelper h){
         var at=h.absolutePos(new BlockPos(3,2,3));h.getLevel().setBlockAndUpdate(at,ProjectTableContent.BLOCK.get().defaultBlockState());var t=(ProjectTableEntity)h.getLevel().getBlockEntity(at);
-        var g=golem(h,t,false,Direction.NORTH);put(t,"minecraft:flint",64);put(t,"mycraft:coal_dust",8);g.tank.fill(new FluidStack(Fluids.WATER,1000),FluidAction.EXECUTE);g.select(new ItemStack(item("mycraft:carbon_pellet")),null);
+        var g=golem(h,t,false,Direction.NORTH);put(t,"minecraft:flint",64);put(t,"coppermine:coal_dust",8);g.tank.fill(new FluidStack(Fluids.WATER,1000),FluidAction.EXECUTE);g.select(new ItemStack(item("coppermine:carbon_pellet")),null);
         final ProcessGolemEntity[] restored={null};
         h.startSequence().thenWaitUntil(()->h.assertTrue(g.progress()>0,"waiting for a paid press charge")).thenExecute(()->{
             for(int i=1;i<27;i++){var s=new ItemStack(Items.BOOK,64);s.set(DataComponents.CUSTOM_NAME,Component.literal("Blocked "+i));t.setItem(ProjectTableEntity.GRID+i,s);}
-        }).thenWaitUntil(()->h.assertTrue(g.progress()==1000&&t.countItem(item("mycraft:carbon_pellet"))==0,"waiting for held finished output")).thenExecute(()->{
+        }).thenWaitUntil(()->h.assertTrue(g.progress()==1000&&t.countItem(item("coppermine:carbon_pellet"))==0,"waiting for held finished output")).thenExecute(()->{
             var pos=g.getBlockPos();var kit=new ItemStack(ProcessGolemContent.PRESS.get());kit.applyComponents(g.collectComponents());h.assertTrue(kit.getMaxStackSize()==1,"paid golem stacked");
             h.getLevel().setBlockAndUpdate(pos.south(),Blocks.AIR.defaultBlockState());h.getLevel().setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());
             h.getLevel().setBlockAndUpdate(pos,ProcessGolemContent.PRESS.get().defaultBlockState().setValue(AbstractMechanicalGolemBlock.FACING,Direction.NORTH));
             restored[0]=(ProcessGolemEntity)h.getLevel().getBlockEntity(pos);restored[0].applyComponentsFromItemStack(kit);h.assertTrue(restored[0].tank.getFluidAmount()==1000,"packed basin fluid lost");
         }).thenIdle(30).thenExecute(()->{
-            h.assertTrue(t.countItem(item("mycraft:carbon_pellet"))==0&&t.countItem(Items.FLINT)==63,"power loss changed paid stock");
+            h.assertTrue(t.countItem(item("coppermine:carbon_pellet"))==0&&t.countItem(Items.FLINT)==63,"power loss changed paid stock");
             for(int i=1;i<27;i++)t.removeItemNoUpdate(ProjectTableEntity.GRID+i);
             RollCrusherGameTests.motor(h.getLevel(),restored[0].getBlockPos().south(),Direction.NORTH,128);
-        }).thenWaitUntil(()->h.assertTrue(t.countItem(item("mycraft:carbon_pellet"))==1&&restored[0].batches()==1,"packed paid output did not resume once")).thenExecute(()->h.assertTrue(t.countItem(Items.FLINT)==63&&t.countItem(item("mycraft:coal_dust"))==0,"packed order paid twice")).thenSucceed();
+        }).thenWaitUntil(()->h.assertTrue(t.countItem(item("coppermine:carbon_pellet"))==1&&restored[0].batches()==1,"packed paid output did not resume once")).thenExecute(()->h.assertTrue(t.countItem(Items.FLINT)==63&&t.countItem(item("coppermine:coal_dust"))==0,"packed order paid twice")).thenSucceed();
     }
     @GameTest(template="test_room",timeoutTicks=700)
     public static void fullSharedDrawerBackpressuresBothCruciblesAndReleasesWithoutRerolls(GameTestHelper h){
@@ -134,7 +134,7 @@ public final class AdvancedWorksGameTests {
             h.assertTrue(e.sourceCharges()==2,"blocked source generated more than its one held charge per crucible");
             h.assertTrue(t.countItem(Items.BOOK)==1728,"source overwrote shared stock");
             for(int i=0;i<12;i++)t.removeItemNoUpdate(ProjectTableEntity.GRID+i);
-            h.succeedWhen(()->h.assertTrue(e.sourceCharges()>2&&t.countItem(item("mycraft:iron_fines"))>0,"source did not release retained products and restart"));
+            h.succeedWhen(()->h.assertTrue(e.sourceCharges()>2&&t.countItem(item("coppermine:iron_fines"))>0,"source did not release retained products and restart"));
         });
     }
     @GameTest(template="test_room",timeoutTicks=80)

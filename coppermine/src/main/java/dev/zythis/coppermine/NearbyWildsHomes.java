@@ -38,7 +38,7 @@ import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /** Server-thread village searches for founding, previewing and relocating Wilds homes. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class NearbyWildsHomes {
     private static final int PLOTS = 4;
     private static final int CANDIDATES_PER_TEAM = 4;
@@ -48,7 +48,7 @@ public final class NearbyWildsHomes {
     private static final int FRESH_LIMIT = (2 * CAPTURE_REACH + 1) * (2 * CAPTURE_REACH + 1);
     private static final int PHASE_TICKS = 1200;
     private static final int TOTAL_TICKS = 6000;
-    private static final TicketType<ChunkPos> TICKET = TicketType.create("mycraft_wilds_home",
+    private static final TicketType<ChunkPos> TICKET = TicketType.create("coppermine_wilds_home",
         Comparator.comparingLong(ChunkPos::toLong), 1400);
     private static final int MAX_OUTSTANDING = 64;
     private static final int TICK_TICKET_BUDGET = 6;
@@ -201,7 +201,7 @@ public final class NearbyWildsHomes {
     static Reserve reserve(ServerLevel level) {
         var data = level.getDataStorage().computeIfAbsent(
             new net.minecraft.world.level.saveddata.SavedData.Factory<>(Reserve::new, Reserve::load, null),
-            "mycraft_wilds_reserve_v1");
+            "coppermine_wilds_reserve_v1");
         data.keyTo(fingerprint(level));
         return data;
     }
@@ -443,7 +443,7 @@ public final class NearbyWildsHomes {
     private static CandidateLedger ledger(ServerLevel level) {
         var data = level.getDataStorage().computeIfAbsent(
             new net.minecraft.world.level.saveddata.SavedData.Factory<>(CandidateLedger::new, CandidateLedger::load, null),
-            "mycraft_wilds_candidates_v2");
+            "coppermine_wilds_candidates_v2");
         data.keyTo(fingerprint(level));
         return data;
     }

@@ -29,7 +29,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /** First-mill powder, actual unheated mixing, and mass-normalized native wash byproducts. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class PowderWashingGameTests {
     private static Item item(String id){return OreAssayMachineGameTests.id(id);}
@@ -57,7 +57,7 @@ public final class PowderWashingGameTests {
         var manual=matches.getFirst().value();
         h.assertTrue(ItemStack.matches(manual.assemble(input,level.registryAccess()),new ItemStack(Items.GUNPOWDER))
             &&manual.getRemainingItems(input).stream().allMatch(ItemStack::isEmpty),"manual powder manufactured an extra output or remainder");
-        for(var wrong:List.of(Items.COAL,item("mycraft:coal_dust"),Items.COBBLESTONE)){
+        for(var wrong:List.of(Items.COAL,item("coppermine:coal_dust"),Items.COBBLESTONE)){
             var substitute=CraftingInput.of(2,2,List.of(new ItemStack(wrong),new ItemStack(Items.CHARCOAL),
                 new ItemStack(Items.FLINT),ItemStack.EMPTY));
             h.assertTrue(!manual.matches(substitute,level),"starter powder accepted a substituted carbon or rock ingredient: "+wrong);
@@ -79,7 +79,7 @@ public final class PowderWashingGameTests {
         RollCrusherGameTests.motor(level,mixerPos.east().above(),Direction.DOWN,128);
         var basin=(BasinBlockEntity)level.getBlockEntity(basinPos);
         var mixer=(MechanicalMixerBlockEntity)level.getBlockEntity(mixerPos);
-        var efficient=recipe(h,"mycraft:mixing/gunpowder");
+        var efficient=recipe(h,"coppermine:mixing/gunpowder");
         h.assertTrue(efficient instanceof MixingRecipe&&efficient.getRequiredHeat()==HeatCondition.NONE
             &&efficient.getFluidIngredients().isEmpty()&&efficient.getFluidResults().isEmpty(),"starter automation gained a heat or fluid prerequisite");
         var input=basin.getInputInventory();var output=basin.getOutputInventory();
@@ -97,13 +97,13 @@ public final class PowderWashingGameTests {
 
     @GameTest(template="test_room",timeoutTicks=30)
     public static void zincPowderKeepsTheMetalAndTheSameExpectedYieldAcrossPacking(GameTestHelper h){
-        var loose=recipe(h,"mycraft:splashing/zinc_fines");var pile=recipe(h,"mycraft:splashing/zinc_fines_pile");
+        var loose=recipe(h,"coppermine:splashing/zinc_fines");var pile=recipe(h,"coppermine:splashing/zinc_fines_pile");
         var nativeZinc=recipe(h,"create:splashing/crushed_raw_zinc");
-        var grain=item("mycraft:washed_zinc_grain");var grainPile=item("mycraft:washed_zinc_grain_pile");
+        var grain=item("coppermine:washed_zinc_grain");var grainPile=item("coppermine:washed_zinc_grain_pile");
         var nugget=item("create:zinc_nugget");
         h.assertTrue(expected(loose,grain)==2&&expected(pile,grainPile)==2,"zinc washing lost its two metal outputs");
         var unpack=h.getLevel().getRecipeManager().byKey(Copperline.id("unpacking/zinc_fines_pile")).orElseThrow();
-        var unpackInput=CraftingInput.of(1,1,List.of(new ItemStack(item("mycraft:zinc_fines_pile"))));
+        var unpackInput=CraftingInput.of(1,1,List.of(new ItemStack(item("coppermine:zinc_fines_pile"))));
         var nine=h.getLevel().getRecipeManager().getRecipesFor(RecipeType.CRAFTING,unpackInput,h.getLevel());
         h.assertTrue(nine.size()==1&&nine.getFirst().id().equals(unpack.id())
             &&nine.getFirst().value().assemble(unpackInput,h.getLevel().registryAccess()).getCount()==9,"zinc pile no longer represents nine fines");

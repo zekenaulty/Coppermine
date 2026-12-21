@@ -15,29 +15,29 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
-@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class VillagePonder implements PonderPlugin {
     @SubscribeEvent
     static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> PonderIndex.addPlugin(new VillagePonder()));
     }
 
-    @Override public String getModId() { return "mycraft"; }
+    @Override public String getModId() { return "coppermine"; }
 
     @Override public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         for (var plan : VillageSchematics.plans())
-            helper.addStoryBoard(ResourceLocation.fromNamespaceAndPath("mycraft", "survey_compass"), plan.template(),
+            helper.addStoryBoard(ResourceLocation.fromNamespaceAndPath("coppermine", "survey_compass"), plan.template(),
                 (scene, util) -> explain(scene, util, plan));
         for (var id : java.util.List.of("ore_mill", "ore_crusher", "wash_mill", "wash_crusher")) {
             var plan = VillageSchematics.get(id);
             var item = id.startsWith("wash") ? "hydraulic_washing_chamber" : "milling_column";
-            helper.addStoryBoard(ResourceLocation.fromNamespaceAndPath("mycraft", item), plan.template(),
+            helper.addStoryBoard(ResourceLocation.fromNamespaceAndPath("coppermine", item), plan.template(),
                 (scene, util) -> explain(scene, util, plan));
         }
         // A works building is also its specialist's job site lesson.
         for (var entry : java.util.Map.of("sawbench", "lumber_mill", "dressers_buddle", "dressing_works").entrySet()) {
             var plan = VillageSchematics.get(entry.getValue());
-            helper.addStoryBoard(ResourceLocation.fromNamespaceAndPath("mycraft", entry.getKey()), plan.template(),
+            helper.addStoryBoard(ResourceLocation.fromNamespaceAndPath("coppermine", entry.getKey()), plan.template(),
                 (scene, util) -> explain(scene, util, plan));
         }
     }

@@ -17,7 +17,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Native menu transactions: the visible tabs are different views of one player's existing items. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class StationPlayerInventoryGameTests {
     private static ItemStack belt(ServerPlayer player,int pages) {
         var belt=new ItemStack(BeltContent.BELT.get());BeltContent.identify(belt);

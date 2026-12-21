@@ -33,7 +33,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /** An opt-in, creative flat-world tour. Never writes into the survival village placement path. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class AstraVillage {
     private static final List<String> STYLES=List.of("highland","river","crown");
     private static final int TILE=56, Y=92;
@@ -46,7 +46,7 @@ public final class AstraVillage {
     private static final class CatalogHolder {
         static final Catalog BOOK=load();
         private static Catalog load() {
-            try (var stream=AstraVillage.class.getResourceAsStream("/data/mycraft/copperline/astra.json")) {
+            try (var stream=AstraVillage.class.getResourceAsStream("/data/coppermine/copperline/astra.json")) {
                 if (stream==null) throw new IllegalStateException("Missing Astra catalog");
                 return new Gson().fromJson(new InputStreamReader(stream,StandardCharsets.UTF_8),Catalog.class);
             } catch (IOException e) { throw new IllegalStateException(e); }
@@ -145,7 +145,7 @@ public final class AstraVillage {
 
     private static boolean advance(ServerPlayer p,Build job) {
         var level=p.serverLevel();
-        var data=level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Built::new,Built::read,null),"mycraft_astra");
+        var data=level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Built::new,Built::read,null),"coppermine_astra");
         var tile=job.todo.remove();
         String id=job.style+"_"+tile.x+"_"+tile.z;
         if (data.parcels.contains(id)) return true;
@@ -198,7 +198,7 @@ public final class AstraVillage {
     }
 
     static void place(ServerLevel level,BlockPos at,String key) {
-        var template=level.getStructureManager().get(ResourceLocation.parse("mycraft:astra/"+key)).orElseThrow();
+        var template=level.getStructureManager().get(ResourceLocation.parse("coppermine:astra/"+key)).orElseThrow();
         var settings=new StructurePlaceSettings().addProcessor(JigsawReplacementProcessor.INSTANCE);
         if (!template.placeInWorld(level,at,at,settings,RandomSource.create(key.hashCode()),3))
             throw new IllegalStateException("Cannot place "+key);

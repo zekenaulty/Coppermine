@@ -21,7 +21,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** A station's built-in signals on its channel endpoints (#162): the pause input and the status outputs. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class StationSignalGameTests {
     private StationSignalGameTests() {}
 

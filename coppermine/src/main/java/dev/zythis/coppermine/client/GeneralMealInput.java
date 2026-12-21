@@ -7,7 +7,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
 
-@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT)
+@EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT)
 public final class GeneralMealInput {
     private GeneralMealInput() {}
 

@@ -21,7 +21,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.*;
 
 /** The Lava Well: a Cobble Crucible over a heat source, drilling and melting at both halves' own pace. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class LavaWellGameTests {
     static ItemStack crucibleWith(CompoundTag cargo){
         var s=new ItemStack(FirstLavaContent.COBBLE_CRUCIBLE_ITEM.get());
@@ -50,7 +50,7 @@ public final class LavaWellGameTests {
         var made=plan.assemble(input,regs);
         var at=h.absolutePos(new BlockPos(3,2,3));l.setBlockAndUpdate(at,FirstLavaContent.LAVA_WELL.get().defaultBlockState());
         var well=(LavaWellEntity)l.getBlockEntity(at);well.applyComponentsFromItemStack(made);
-        h.assertTrue(well.core()==CrucibleCore.NETHER&&well.heat().equals("mycraft:master_solar_hearth"),"carried "+well.core()+" / "+well.heat());
+        h.assertTrue(well.core()==CrucibleCore.NETHER&&well.heat().equals("coppermine:master_solar_hearth"),"carried "+well.core()+" / "+well.heat());
         var burner=grid(plan,crucibleWith(new CompoundTag()),new ItemStack(AllBlocks.BLAZE_BURNER.asItem()));
         h.assertTrue(plan.matches(burner,l),"a Blaze Burner should be a heat source");
         var stocked=new CompoundTag();var items=new ListTag();var cobble=new CompoundTag();
@@ -68,7 +68,7 @@ public final class LavaWellGameTests {
         l.setBlockAndUpdate(at,FirstLavaContent.LAVA_WELL.get().defaultBlockState().setValue(LavaWellBlock.HORIZONTAL_FACING,Direction.NORTH));
         var well=(LavaWellEntity)l.getBlockEntity(at);
         var setup=new ItemStack(FirstLavaContent.LAVA_WELL_ITEM.get());var tag=new CompoundTag();
-        tag.putString("Core","nether");tag.putString("Heat","mycraft:master_solar_hearth");setup.set(FanModuleContent.CARGO.get(),CustomData.of(tag));
+        tag.putString("Core","nether");tag.putString("Heat","coppermine:master_solar_hearth");setup.set(FanModuleContent.CARGO.get(),CustomData.of(tag));
         well.applyComponentsFromItemStack(setup);
         RollCrusherGameTests.motor(l,at.west(),Direction.EAST,64);
         double drill=BlockStressValues.getImpact(AllBlocks.MECHANICAL_DRILL.get());
@@ -113,12 +113,12 @@ public final class LavaWellGameTests {
 
     @GameTest(template="test_room",timeoutTicks=20)
     public static void eachHalfKeepsItsOwnPace(GameTestHelper h){
-        h.assertTrue(LavaWellEntity.ticksPerBucket(CrucibleCore.NONE,"mycraft:solar_hearth",64)==512,"plain well at 64 RPM");
-        h.assertTrue(LavaWellEntity.ticksPerBucket(CrucibleCore.NONE,"mycraft:master_solar_hearth",256)==64,"drill-limited at 256 RPM");
-        h.assertTrue(LavaWellEntity.ticksPerBucket(CrucibleCore.NETHER,"mycraft:master_solar_hearth",256)==32,"nether core drills and melts fastest");
-        h.assertTrue(LavaWellEntity.ticksPerBucket(CrucibleCore.NONE,"mycraft:solar_hearth",128)==256,"twice the RPM, twice the lava");
-        h.assertTrue(LavaWellEntity.ticksPerBucket(CrucibleCore.NONE,"mycraft:concentrated_solar_hearth",64)
-                <LavaWellEntity.ticksPerBucket(CrucibleCore.NONE,"mycraft:solar_hearth",64),"a hotter source should melt faster");
+        h.assertTrue(LavaWellEntity.ticksPerBucket(CrucibleCore.NONE,"coppermine:solar_hearth",64)==512,"plain well at 64 RPM");
+        h.assertTrue(LavaWellEntity.ticksPerBucket(CrucibleCore.NONE,"coppermine:master_solar_hearth",256)==64,"drill-limited at 256 RPM");
+        h.assertTrue(LavaWellEntity.ticksPerBucket(CrucibleCore.NETHER,"coppermine:master_solar_hearth",256)==32,"nether core drills and melts fastest");
+        h.assertTrue(LavaWellEntity.ticksPerBucket(CrucibleCore.NONE,"coppermine:solar_hearth",128)==256,"twice the RPM, twice the lava");
+        h.assertTrue(LavaWellEntity.ticksPerBucket(CrucibleCore.NONE,"coppermine:concentrated_solar_hearth",64)
+                <LavaWellEntity.ticksPerBucket(CrucibleCore.NONE,"coppermine:solar_hearth",64),"a hotter source should melt faster");
         h.succeed();
     }
 }

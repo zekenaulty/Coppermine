@@ -21,7 +21,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import static dev.zythis.coppermine.StationItemTransfer.*;
 
 /** Direct item transfer between Project Table or refinery faces and the blocks beside them (#159). */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class StationItemTransferGameTests {
     static int drawer(ProjectTableEntity t, Item item) {
         int n = 0;

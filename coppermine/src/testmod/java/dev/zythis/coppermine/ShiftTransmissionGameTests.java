@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.gametest.*;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class ShiftTransmissionGameTests {
     private record Rig(ShiftTransmissionBlock block,Direction.Axis plane,Direction input){}
     private static Direction control(Rig r){
@@ -80,10 +80,10 @@ public final class ShiftTransmissionGameTests {
             h.assertTrue(ports==(block.isGearbox()?4:2),"wrong shaft plane");
         }
         for(var row:List.of(
-            new String[]{"inverted_gearshift","create:gearshift","minecraft:redstone_torch","mycraft:inverted_gearshift"},
-            new String[]{"gearshift_gearbox","create:gearshift","create:gearbox","mycraft:gearshift_gearbox"},
-            new String[]{"inverted_gearshift_gearbox","mycraft:inverted_gearshift","create:gearbox","mycraft:inverted_gearshift_gearbox"},
-            new String[]{"gearshift_vertical_gearbox","create:gearshift","create:vertical_gearbox","mycraft:vertical_gearshift_gearbox"})){
+            new String[]{"inverted_gearshift","create:gearshift","minecraft:redstone_torch","coppermine:inverted_gearshift"},
+            new String[]{"gearshift_gearbox","create:gearshift","create:gearbox","coppermine:gearshift_gearbox"},
+            new String[]{"inverted_gearshift_gearbox","coppermine:inverted_gearshift","create:gearbox","coppermine:inverted_gearshift_gearbox"},
+            new String[]{"gearshift_vertical_gearbox","create:gearshift","create:vertical_gearbox","coppermine:vertical_gearshift_gearbox"})){
             var recipe=l.getRecipeManager().byKey(Copperline.id(row[0])).orElseThrow().value();
             var grid=CraftingInput.of(2,1,List.of(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(row[1]))),new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(row[2])))));
             var crafting=(net.minecraft.world.item.crafting.CraftingRecipe)recipe;

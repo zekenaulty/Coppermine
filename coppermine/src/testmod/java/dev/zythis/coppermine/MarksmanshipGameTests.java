@@ -31,7 +31,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Real weapon releases and native damage events exercise the shared player skill independently of pistol rank. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class MarksmanshipGameTests {
     private static final InteractionHand MAIN=InteractionHand.MAIN_HAND;
     private static ServerPlayer actor(GameTestHelper h){

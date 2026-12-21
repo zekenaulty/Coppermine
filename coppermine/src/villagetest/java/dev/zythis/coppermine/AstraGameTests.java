@@ -19,7 +19,7 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class AstraGameTests {
     @GameTest(template="test_room",timeoutTicks=1400)
@@ -63,7 +63,7 @@ public final class AstraGameTests {
                 ExplorationSettlements.addPieces(level.getStructureManager(),level.registryAccess(),plan,center,kind,false,size,seed);
                 var parts=plan.build().pieces();
                 var lots=parts.stream().map(p -> (PoolElementStructurePiece)p)
-                    .filter(p -> p.getElement().toString().contains("mycraft:astra/")).toList();
+                    .filter(p -> p.getElement().toString().contains("coppermine:astra/")).toList();
                 h.assertTrue(lots.size()==size+1,"Island plots "+kind+" "+seed+" size "+size+" got "+lots.size());
                 for (var lot:lots) {
                     var box=lot.getBoundingBox();
@@ -78,7 +78,7 @@ public final class AstraGameTests {
                 var box=lots.getFirst().getBoundingBox();
                 var volume=AABB.of(box);
                 var picked=nearby.start().getPieces().stream().filter(piece -> piece instanceof PoolElementStructurePiece q
-                    && q.getElement().toString().contains("mycraft:astra/")).findFirst().orElseThrow();
+                    && q.getElement().toString().contains("coppermine:astra/")).findFirst().orElseThrow();
                 h.assertTrue(picked.getBoundingBox().equals(box),"Inconsistent island plan "+kind);
                 for (var chunk:nearby.chunks()) if (box.intersects(chunk.getMinBlockX(),chunk.getMinBlockZ(),chunk.getMaxBlockX(),chunk.getMaxBlockZ()))
                     level.getChunk(chunk.x,chunk.z);

@@ -56,7 +56,7 @@ final class FlintlockItemModel implements IUnbakedGeometry<FlintlockItemModel> {
     }
 
     private ResourceLocation part(String name,boolean gui) {
-        return ResourceLocation.fromNamespaceAndPath("mycraft","item/"+folder+"/"+name+(gui?"_gui":"_held"));
+        return ResourceLocation.fromNamespaceAndPath("coppermine","item/"+folder+"/"+name+(gui?"_gui":"_held"));
     }
 
     @Override public void resolveParents(Function<ResourceLocation,UnbakedModel> models,IGeometryBakingContext context) {

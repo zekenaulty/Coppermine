@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:stone",
+    "minecraft:cobblestone",
+    "coppermine:cobbleforge",
+    "minecraft:deepslate",
+    "minecraft:cobbled_deepslate",
+    "minecraft:gravel",
+    "minecraft:sand"
+  ]
+}

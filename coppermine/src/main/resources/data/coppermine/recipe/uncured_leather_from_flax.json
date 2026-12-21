@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "coppermine:flax_fibre"
+    },
+    {
+      "item": "coppermine:flax_fibre"
+    },
+    {
+      "item": "coppermine:flax_fibre"
+    },
+    {
+      "item": "coppermine:flax_fibre"
+    },
+    {
+      "item": "minecraft:dried_kelp"
+    }
+  ],
+  "result": {
+    "id": "coppermine:uncured_leather",
+    "count": 1
+  }
+}

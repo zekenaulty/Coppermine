@@ -29,7 +29,7 @@ public final class AssemblyGolemJEI implements IModPlugin {
 
     @Override
     public ResourceLocation getPluginUid() {
-        return ResourceLocation.fromNamespaceAndPath("mycraft", "assembly_golem");
+        return ResourceLocation.fromNamespaceAndPath("coppermine", "assembly_golem");
     }
 
     @Override

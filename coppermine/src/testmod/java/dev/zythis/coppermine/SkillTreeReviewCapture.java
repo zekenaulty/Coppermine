@@ -34,7 +34,7 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 import org.lwjgl.glfw.GLFW;
 
 /** Opt-in setup, native input observation and rendered evidence. Never dispatches a skill menu action. */
-@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT)
+@EventBusSubscriber(modid="coppermine",value=Dist.CLIENT)
 public final class SkillTreeReviewCapture {
     private record Capture(String nonce,String action) {}
     private static final ArrayDeque<JsonObject> INPUT=new ArrayDeque<>();

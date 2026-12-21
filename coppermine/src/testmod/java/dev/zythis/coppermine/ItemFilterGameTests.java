@@ -30,7 +30,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * combine with Hide winning; choices survive a restart for their own player only; and a filtered view never changes
  * what is stored or what crafting can use.
  */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class ItemFilterGameTests {
     private ItemFilterGameTests() {}
 
@@ -67,7 +67,7 @@ public final class ItemFilterGameTests {
             "an unknown item did not fall into Other");
         h.assertTrue(sorter.categories(of(Items.NAME_TAG)).contains(Category.TOOLS), "creative tab membership was ignored");
         h.assertTrue(sorter.categories(ItemStack.EMPTY).isEmpty(), "an empty stack has a category");
-        h.assertTrue(ItemFilters.mod(of(ProjectTableContent.ITEM.get())).equals("mycraft")
+        h.assertTrue(ItemFilters.mod(of(ProjectTableContent.ITEM.get())).equals("coppermine")
             && ItemFilters.mod(of(Items.STICK)).equals("minecraft"), "mod namespaces are wrong");
         h.succeed();
     }

@@ -25,8 +25,8 @@ public final class FanCommission {
         if(type==AllFanProcessingTypes.SPLASHING)VillageSchematics.produced(depot,"sluicing",input.stack.getCount());
         int bit=0;
         var in=id(input.stack);
-        if(type==AllFanProcessingTypes.SPLASHING && in.startsWith("mycraft:") && (in.endsWith("_fines")||in.endsWith("_fines_pile"))){
-            String metal=in.substring(8,in.indexOf("_fines")); String out="mycraft:washed_"+metal+(in.endsWith("_pile")?"_grain_pile":"_grain");
+        if(type==AllFanProcessingTypes.SPLASHING && in.startsWith("coppermine:") && (in.endsWith("_fines")||in.endsWith("_fines_pile"))){
+            String metal=in.substring(8,in.indexOf("_fines")); String out="coppermine:washed_"+metal+(in.endsWith("_pile")?"_grain_pile":"_grain");
             if(result.getOutputs().stream().anyMatch(t->id(t.stack).equals(out)))bit=1;
         }
         if(type==AllFanProcessingTypes.BLASTING && input.stack.is(Items.SAND) && result.getOutputs().stream().anyMatch(t->t.stack.is(Items.GLASS)))bit=2;

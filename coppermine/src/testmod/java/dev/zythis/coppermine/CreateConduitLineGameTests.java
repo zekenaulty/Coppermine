@@ -35,7 +35,7 @@ import static dev.zythis.coppermine.MillingGradeGameTests.count;
 import static dev.zythis.coppermine.RollCrusherGameTests.motor;
 
 /** Real Create controllers and tickers. Pulse each conduit once to isolate exactly one four-item budget. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class CreateConduitLineGameTests {
     private record Link(ServerLevel level, CopperlineConduitEntity conduit, Direction toMachine, Container barrel) {

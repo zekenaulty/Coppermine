@@ -19,7 +19,7 @@ def build(v):
     h.extend(13)
     h.size[1] = 9  # one extra roof course above the original cottage
     # Home: the stonecutter becomes the quern, the clay pile becomes the kitchen corner and the bed.
-    h.swap(4, 1, 6, "stonecutter", "mycraft:millers_quern")
+    h.swap(4, 1, 6, "stonecutter", "coppermine:millers_quern")
     h.swap(5, 1, 2, "clay", "crafting_table")
     h.swap(4, 1, 2, "clay", "furnace", facing="south")
     h.swap(5, 2, 2, "clay", "air")
@@ -125,5 +125,5 @@ def build(v):
         h.put(11, y, 0, "ladder", facing="west", waterlogged="false")
     h.fresh(7, 1, 7, "lantern", hanging="false", waterlogged="false")
 
-    h.check("mycraft:millers_quern", "miller")
+    h.check("coppermine:millers_quern", "miller")
     h.save("sand_mill")

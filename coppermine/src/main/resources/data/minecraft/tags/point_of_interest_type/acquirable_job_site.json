@@ -1,13 +1,13 @@
 {
   "replace": false,
   "values": [
-    "mycraft:fitters_vise",
-    "mycraft:millers_quern",
-    "mycraft:wash_tub",
-    "mycraft:casting_bench",
-    "mycraft:crushers_anvil",
-    "mycraft:presswrights_bench",
-    "mycraft:sawbench",
-    "mycraft:dressers_buddle"
+    "coppermine:fitters_vise",
+    "coppermine:millers_quern",
+    "coppermine:wash_tub",
+    "coppermine:casting_bench",
+    "coppermine:crushers_anvil",
+    "coppermine:presswrights_bench",
+    "coppermine:sawbench",
+    "coppermine:dressers_buddle"
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "coppermine:flintlock_cartridge"
+    },
+    {
+      "item": "coppermine:flintlock_cartridge"
+    },
+    {
+      "item": "coppermine:flintlock_cartridge"
+    },
+    {
+      "item": "coppermine:flintlock_cartridge"
+    },
+    {
+      "tag": "c:ingots/steel"
+    }
+  ],
+  "result": {
+    "id": "coppermine:piercing_cartridge",
+    "count": 4
+  }
+}

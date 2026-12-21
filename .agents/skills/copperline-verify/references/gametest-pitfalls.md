@@ -1,6 +1,6 @@
 # GameTest pitfalls
 
-These came up while writing Copperline GameTests in December 2026. Each entry names the symptom you would see. Tests live in `coppermine/src/testmod/java/dev/zythis/coppermine/*GameTests.java`, under `@GameTestHolder("mycraft")`, and there is no JUnit suite. Before writing a helper, check `CopperlineGameTests` and the neighbouring tests for one that already exists.
+These came up while writing Copperline GameTests in December 2026. Each entry names the symptom you would see. Tests live in `coppermine/src/testmod/java/dev/zythis/coppermine/*GameTests.java`, under `@GameTestHolder("coppermine")`, and there is no JUnit suite. Before writing a helper, check `CopperlineGameTests` and the neighbouring tests for one that already exists.
 
 ## The test player
 
@@ -12,7 +12,7 @@ These came up while writing Copperline GameTests in December 2026. Each entry na
 
 ## World and fixtures
 
-- **Templates.** `test_room` is 8 × 7 × 8. `works_lot` is 24 × 18 × 28 of empty air and suits range and area tests. Both are in `coppermine/src/testmod/resources/data/mycraft/structure/`.
+- **Templates.** `test_room` is 8 × 7 × 8. `works_lot` is 24 × 18 × 28 of empty air and suits range and area tests. Both are in `coppermine/src/testmod/resources/data/coppermine/structure/`.
 - **Facing.** A player with yaw 0 faces +Z.
 - **Dropped items.** The `ItemEntity(level, x, y, z, stack)` constructor gives the item a random velocity. To check that something wasn't pushed, use the constructor that takes an explicit zero velocity.
 - **Cooldowns.** An item's cooldown is still running right after you use it in a test. Tick the cooldowns, or wait, before asserting on the next action.

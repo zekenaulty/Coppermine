@@ -50,7 +50,7 @@ import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.neoforged.neoforge.network.registration.NetworkRegistry;
 
 /** Actual dimension travel, native lethal damage and live wave entities in the registered arena dimension. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class MonsterArenaGameTests {
     private MonsterArenaGameTests() { }
 

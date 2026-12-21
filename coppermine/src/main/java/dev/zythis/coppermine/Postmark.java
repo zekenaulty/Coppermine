@@ -23,7 +23,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import java.util.List;
 
 /** Two survey readings and an on-demand read-only receiver check. No ticks or chunk tickets. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class Postmark {
     static final String COPPER = "copper", AMETHYST = "amethyst", SIGNAL = "postmark/signal";
     private static final String NOTES = "postmarkSamples";
@@ -132,7 +132,7 @@ public final class Postmark {
             var note = notes.getCompound(kind);
             // Keep the exact observed block and position. Moving/placing a block never rewrites history.
             pages.add(Filterable.passThrough(Component.translatableWithFallback(
-                    "book.mycraft.copperline.postmark_sample", "POSTMARK REGISTER\n\n%1$s\nOverworld\n%2$s\n\nThe first place my compass read this mark.",
+                    "book.coppermine.copperline.postmark_sample", "POSTMARK REGISTER\n\n%1$s\nOverworld\n%2$s\n\nThe first place my compass read this mark.",
                     blockName(note), Copperline.coords(BlockPos.of(note.getLong("pos"))))));
         }
     }

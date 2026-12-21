@@ -15,7 +15,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import static dev.zythis.coppermine.GolemSkills.Discipline.*;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class GolemTalentGameTests {
     private static SkillTrees.Node node(String id) { return SkillTrees.node(id).orElseThrow(); }

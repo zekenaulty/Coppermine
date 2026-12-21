@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "coppermine:block/remote_cog"
+    },
+    "facing=east": {
+      "model": "coppermine:block/remote_cog",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "coppermine:block/remote_cog",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "coppermine:block/remote_cog",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "coppermine:block/remote_cog",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "coppermine:block/remote_cog",
+      "x": 90
+    }
+  }
+}

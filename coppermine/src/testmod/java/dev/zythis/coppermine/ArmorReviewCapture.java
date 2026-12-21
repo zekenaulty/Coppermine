@@ -33,7 +33,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
  * integrated review world. Requests are "nonce bootstrap|display|inspect0..7|equip0..4|fitted|palette|
  * worn|defense|compact|wide|title|state|capture" in armor-review.request. Screenshots come from Minecraft's render target.
  */
-@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT)
+@EventBusSubscriber(modid="coppermine",value=Dist.CLIENT)
 public final class ArmorReviewCapture {
     private static String last="",pending="",action="";
     private static int ticks,settle,remaining;

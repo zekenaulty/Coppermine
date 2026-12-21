@@ -25,11 +25,11 @@ public final class StorageMatrixItem extends Item {
 
     @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flag){
         super.appendHoverText(stack,context,lines,flag);
-        lines.add(Component.translatable("item.mycraft.storage_matrix.adds",String.format(java.util.Locale.ROOT,"%,d",stacks))
+        lines.add(Component.translatable("item.coppermine.storage_matrix.adds",String.format(java.util.Locale.ROOT,"%,d",stacks))
                 .withStyle(ChatFormatting.GRAY));
-        lines.add(Component.translatable("item.mycraft.storage_matrix.hint",tier+1,TIER_STACKS.length,sockets(tier))
+        lines.add(Component.translatable("item.coppermine.storage_matrix.hint",tier+1,TIER_STACKS.length,sockets(tier))
                 .withStyle(ChatFormatting.DARK_GRAY));
-        if(tier>0)lines.add(Component.translatable("item.mycraft.storage_matrix.prerequisite",
+        if(tier>0)lines.add(Component.translatable("item.coppermine.storage_matrix.prerequisite",
                 ProjectTableContent.MATRICES.get(tier-1).get().getDescription()).withStyle(ChatFormatting.DARK_GRAY));
     }
 

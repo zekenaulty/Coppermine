@@ -108,7 +108,7 @@ public final class WorldEditTemplates {
         return Optional.empty();
     }
 
-    /** {@code data/mycraft/<folder>/<path><suffix>} under root, refusing anything that would leave it. */
+    /** {@code data/coppermine/<folder>/<path><suffix>} under root, refusing anything that would leave it. */
     public static Optional<Path> resourceFile(Path root, ResourceLocation id, String folder, String suffix) {
         if (!WorldEditConstants.MODID.equals(id.getNamespace()) || safePath(id.getPath()).isEmpty()) {
             return Optional.empty();

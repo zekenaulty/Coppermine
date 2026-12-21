@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 
 @JeiPlugin
 public final class ProcessGolemJEI implements IModPlugin {
-    public ResourceLocation getPluginUid(){return ResourceLocation.fromNamespaceAndPath("mycraft","process_golems");}
+    public ResourceLocation getPluginUid(){return ResourceLocation.fromNamespaceAndPath("coppermine","process_golems");}
     public void registerGuiHandlers(IGuiHandlerRegistration r){
         r.addGhostIngredientHandler(dev.zythis.coppermine.client.WorkerProductionScreen.class,new IGhostIngredientHandler<dev.zythis.coppermine.client.WorkerProductionScreen>(){
             @SuppressWarnings("unchecked") public <I> List<Target<I>> getTargetsTyped(dev.zythis.coppermine.client.WorkerProductionScreen screen,ITypedIngredient<I> ingredient,boolean start){

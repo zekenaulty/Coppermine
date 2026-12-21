@@ -223,8 +223,8 @@ def geometry(name):
 
 
 def models():
-    root = {"parent": "minecraft:item/handheld", "loader": "mycraft:clockwork_shotgun", "gui_light": "front",
-            "textures": {"particle": "mycraft:item/shotgun/body"},
+    root = {"parent": "minecraft:item/handheld", "loader": "coppermine:clockwork_shotgun", "gui_light": "front",
+            "textures": {"particle": "coppermine:item/shotgun/body"},
             "display": {
                 "gui": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]},
                 "firstperson_righthand": {"rotation": [0, 100, 0], "translation": [-1, 1.6, .6], "scale": [.8, .8, .8]},
@@ -237,13 +237,13 @@ def models():
     for name in PARTS:
         yield ASSETS/f"models/item/shotgun/{name}_gui.json", {
             "parent": "minecraft:item/generated", "gui_light": "front",
-            "textures": {"layer0": f"mycraft:item/shotgun/{name}"}}
+            "textures": {"layer0": f"coppermine:item/shotgun/{name}"}}
         yield ASSETS/f"models/item/shotgun/{name}_held.json", {
-            "textures": {"particle": "mycraft:item/flintlock/atlas", "atlas": "mycraft:item/flintlock/atlas"},
+            "textures": {"particle": "coppermine:item/flintlock/atlas", "atlas": "coppermine:item/flintlock/atlas"},
             "elements": geometry(name)}
     for name in ITEMS:
         yield ASSETS/f"models/item/{name}.json", {
-            "parent": "minecraft:item/generated", "textures": {"layer0": f"mycraft:item/{name}"}}
+            "parent": "minecraft:item/generated", "textures": {"layer0": f"coppermine:item/{name}"}}
 
 
 def write_models(check=False):

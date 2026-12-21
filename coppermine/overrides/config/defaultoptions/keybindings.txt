@@ -137,9 +137,9 @@ key_key.jei.previousCategory:key.keyboard.page.up:SHIFT
 key_key.jei.nextCategory:key.keyboard.page.down:SHIFT
 key_key.jei.closeRecipeGui:key.keyboard.escape
 key_key.jei.copy.recipe.id:key.keyboard.unknown
-key_key.mycraft.sort_hovered:key.keyboard.r
-key_key.mycraft.harness_engage:key.keyboard.g
-key_key.mycraft.harness_down:key.keyboard.x
-key_key.mycraft.harness_gear:key.keyboard.v
-key_key.mycraft.descend:key.keyboard.x
-key_key.mycraft.governor:key.keyboard.v
+key_key.coppermine.sort_hovered:key.keyboard.r
+key_key.coppermine.harness_engage:key.keyboard.g
+key_key.coppermine.harness_down:key.keyboard.x
+key_key.coppermine.harness_gear:key.keyboard.v
+key_key.coppermine.descend:key.keyboard.x
+key_key.coppermine.governor:key.keyboard.v

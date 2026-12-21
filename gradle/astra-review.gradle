@@ -21,16 +21,16 @@ gradle.projectsEvaluated {
             doLast {
                 p.copy {
                     from overlay
-                    into new File(destinationDir, 'data/mycraft')
+                    into new File(destinationDir, 'data/coppermine')
                 }
             }
         }
     }
     p.neoForge.runs.named('client') {
-        if (p.hasProperty('landfall')) systemProperty 'mycraft.landfall', p.property('landfall')
-        if (p.hasProperty('astraSurvey')) systemProperty 'mycraft.astraSurvey', 'true'
+        if (p.hasProperty('landfall')) systemProperty 'coppermine.landfall', p.property('landfall')
+        if (p.hasProperty('astraSurvey')) systemProperty 'coppermine.astraSurvey', 'true'
         gameDirectory = p.file(p.hasProperty('astraSurvey') ? 'runs/astra-survey' : p.hasProperty('astraOverlay') ? 'runs/astra-second' : 'runs/astra-gallery')
-        systemProperty 'mycraft.astraReview', 'true'
+        systemProperty 'coppermine.astraReview', 'true'
         systemProperty 'copperline.villageWorkshopReview', 'true'
         programArguments.addAll(['--width', '1280', '--height', '800'])
     }

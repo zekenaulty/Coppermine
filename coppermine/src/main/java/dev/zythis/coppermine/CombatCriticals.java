@@ -15,7 +15,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /** An optional Combat technique uses the native critical-hit path without stacking another critical. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class CombatCriticals {
     private record Swing(long tick, Entity target, boolean charged, double chance) { }
     private static final Map<ServerPlayer, Swing> SWINGS = new WeakHashMap<>();

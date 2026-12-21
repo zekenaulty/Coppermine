@@ -1,0 +1,52 @@
+{
+  "values": {
+    "minecraft:redstone": {
+      "treatment": "haste",
+      "count": 16
+    },
+    "minecraft:redstone_block": {
+      "treatment": "haste",
+      "count": 2
+    },
+    "create:powdered_obsidian": {
+      "treatment": "reinforced",
+      "count": 4
+    },
+    "create:polished_rose_quartz": {
+      "treatment": "honed",
+      "count": 2
+    },
+    "create:chute": {
+      "treatment": "gathering",
+      "count": 1
+    },
+    "minecraft:hopper": {
+      "treatment": "gathering",
+      "count": 1
+    },
+    "create:blaze_cake": {
+      "treatment": "searing",
+      "count": 1
+    },
+    "coppermine:impact_head": {
+      "treatment": "impact",
+      "count": 1
+    },
+    "coppermine:counterweight_grip": {
+      "treatment": "counterbalance",
+      "count": 1
+    },
+    "coppermine:tool_drive_bearing": {
+      "treatment": "geared_drive",
+      "count": 1
+    },
+    "coppermine:clockwork_blade": {
+      "treatment": "clockwork_blade",
+      "count": 1
+    },
+    "coppermine:saw_arbor": {
+      "treatment": "saw_arbor",
+      "count": 1
+    }
+  }
+}

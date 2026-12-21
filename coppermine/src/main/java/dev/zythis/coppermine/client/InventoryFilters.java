@@ -10,7 +10,7 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
 
 /**
- * This computer's side of the display filters (#243): choices are stored in {@code config/copperline-view-filters.json}
+ * This computer's side of the display filters (#243): choices are stored in {@code config/coppermine-view-filters.json}
  * under the signed-in profile, and items are sorted using the creative tabs this player sees.
  */
 public final class InventoryFilters {
@@ -25,7 +25,7 @@ public final class InventoryFilters {
 
     /** This player's filters for one view, such as "drawer" or "belt_drawer". */
     static ItemFilters.View view(String key) {
-        if (store == null) store = new ItemFilters.Store(FMLPaths.CONFIGDIR.get().resolve("copperline-view-filters.json"));
+        if (store == null) store = new ItemFilters.Store(FMLPaths.CONFIGDIR.get().resolve("coppermine-view-filters.json"));
         return store.view(player(), key);
     }
 
@@ -41,7 +41,7 @@ public final class InventoryFilters {
     }
 
     /** Categories come from tags and creative tabs, which change when a server sends its own. */
-    @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT)
+    @EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT)
     public static final class Refresh {
         private Refresh() {}
         @SubscribeEvent public static void tags(TagsUpdatedEvent event) {

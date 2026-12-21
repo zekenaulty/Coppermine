@@ -47,16 +47,16 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * built by {@code scripts/village_jobs.py}, and works at its own job site block in that house.
  */
 final class VillageJobs {
-    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "mycraft");
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "mycraft");
-    private static final DeferredRegister<PoiType> SITES = DeferredRegister.create(Registries.POINT_OF_INTEREST_TYPE, "mycraft");
-    private static final DeferredRegister<VillagerProfession> PROFESSIONS = DeferredRegister.create(Registries.VILLAGER_PROFESSION, "mycraft");
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "coppermine");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "coppermine");
+    private static final DeferredRegister<PoiType> SITES = DeferredRegister.create(Registries.POINT_OF_INTEREST_TYPE, "coppermine");
+    private static final DeferredRegister<VillagerProfession> PROFESSIONS = DeferredRegister.create(Registries.VILLAGER_PROFESSION, "coppermine");
 
     /** A job: its house template, its job site block and item, the site's point of interest and the profession. */
     record Job(String house, DeferredHolder<Block, Block> site, DeferredHolder<Item, BlockItem> item,
                DeferredHolder<PoiType, PoiType> poi, DeferredHolder<VillagerProfession, VillagerProfession> profession,
                String folder) {
-        ResourceLocation template() { return ResourceLocation.fromNamespaceAndPath("mycraft", folder + house); }
+        ResourceLocation template() { return ResourceLocation.fromNamespaceAndPath("coppermine", folder + house); }
     }
 
     /** Cobblestone generator, drill and millstone: a barrel of sand. */
@@ -106,7 +106,7 @@ final class VillageJobs {
         });
         var item = ITEMS.register(siteName, () -> new BlockItem(site.get(), new Item.Properties()));
         var poi = SITES.register(siteName, () -> new PoiType(Set.copyOf(site.get().getStateDefinition().getPossibleStates()), 1, 1));
-        var profession = PROFESSIONS.register(name, () -> new VillagerProfession("mycraft:" + name,
+        var profession = PROFESSIONS.register(name, () -> new VillagerProfession("coppermine:" + name,
             holder -> holder.is(poi.getKey()), holder -> holder.is(poi.getKey()), ImmutableSet.of(), ImmutableSet.of(), sound));
         return new Job(house, site, item, poi, profession, folder);
     }
@@ -127,8 +127,8 @@ final class VillageJobs {
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) for (var job : EVERY) event.accept(job.item().get());
     }
 
-    private static Item mycraft(String id) {
-        return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("mycraft", id));
+    private static Item coppermine(String id) {
+        return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("coppermine", id));
     }
 
     private static VillagerTrades.ItemListing exchange(ItemLike input, int cost, ItemLike output, int count, int uses, int xp) {
@@ -166,9 +166,9 @@ final class VillageJobs {
             tiers.get(1).add(exchange(Items.GRAVEL, 10, Items.EMERALD, 1, 12, 2));
             tiers.get(1).add(exchange(Items.EMERALD, 1, Items.CLAY_BALL, 6, 12, 1));
             tiers.get(2).add(exchange(Items.EMERALD, 3, AllBlocks.ENCASED_FAN.get(), 1, 6, 5));
-            tiers.get(3).add(exchange(Items.EMERALD, 2, mycraft("washed_iron_grain"), 6, 8, 10));
+            tiers.get(3).add(exchange(Items.EMERALD, 2, coppermine("washed_iron_grain"), 6, 8, 10));
             tiers.get(4).add(exchange(Items.EMERALD, 4, WASHER.item().get(), 1, 4, 15));
-            tiers.get(5).add(exchange(Items.EMERALD, 5, mycraft("washed_gold_grain"), 6, 4, 20));
+            tiers.get(5).add(exchange(Items.EMERALD, 5, coppermine("washed_gold_grain"), 6, 4, 20));
         } else if (event.getType() == SMELTER.profession().get()) {
             tiers.get(1).add(exchange(Items.COAL, 15, Items.EMERALD, 1, 16, 2));
             tiers.get(1).add(exchange(Items.EMERALD, 1, Items.GLASS, 8, 12, 1));
@@ -181,9 +181,9 @@ final class VillageJobs {
         } else if (event.getType() == CRUSHER.profession().get()) {
             tiers.get(1).add(exchange(Items.GRAVEL, 16, Items.EMERALD, 1, 12, 2));
             tiers.get(1).add(exchange(Items.EMERALD, 1, Items.FLINT, 4, 12, 1));
-            tiers.get(2).add(exchange(Items.EMERALD, 2, mycraft("iron_fines"), 6, 10, 5));
-            tiers.get(2).add(exchange(Items.EMERALD, 2, mycraft("copper_fines"), 6, 10, 5));
-            tiers.get(3).add(exchange(Items.EMERALD, 2, mycraft("zinc_fines"), 6, 8, 10));
+            tiers.get(2).add(exchange(Items.EMERALD, 2, coppermine("iron_fines"), 6, 10, 5));
+            tiers.get(2).add(exchange(Items.EMERALD, 2, coppermine("copper_fines"), 6, 10, 5));
+            tiers.get(3).add(exchange(Items.EMERALD, 2, coppermine("zinc_fines"), 6, 8, 10));
             tiers.get(4).add(exchange(Items.EMERALD, 4, CRUSHER.item().get(), 1, 4, 15));
             tiers.get(5).add(exchange(Items.EMERALD, 3, AllBlocks.CHUTE.get(), 4, 6, 20));
         } else if (event.getType() == PRESSWRIGHT.profession().get()) {
@@ -199,20 +199,20 @@ final class VillageJobs {
             tiers.get(1).add(exchange(Items.EMERALD, 1, Items.OAK_PLANKS, 16, 16, 1));
             tiers.get(2).add(exchange(Items.EMERALD, 1, Items.STRIPPED_OAK_LOG, 6, 12, 5));
             tiers.get(2).add(exchange(Items.OAK_SAPLING, 8, Items.EMERALD, 1, 12, 10));
-            tiers.get(3).add(exchange(Items.EMERALD, 4, mycraft("tree_pot"), 1, 4, 10));
+            tiers.get(3).add(exchange(Items.EMERALD, 4, coppermine("tree_pot"), 1, 4, 10));
             tiers.get(4).add(exchange(Items.EMERALD, 4, SAWYER.item().get(), 1, 4, 15));
             tiers.get(4).add(exchange(Items.EMERALD, 5, AllBlocks.MECHANICAL_SAW.get(), 1, 4, 15));
             tiers.get(5).add(exchange(Items.EMERALD, 5, Items.STRIPPED_OAK_LOG, TIMBER_PARCEL, 4, 20));
         } else if (event.getType() == ORE_DRESSER.profession().get()) {
             tiers.get(1).add(exchange(Items.COBBLESTONE, 24, Items.EMERALD, 1, 16, 2));
             tiers.get(1).add(exchange(Items.EMERALD, 1, Items.FLINT, 4, 12, 1));
-            tiers.get(2).add(exchange(Items.EMERALD, 2, mycraft("iron_fines"), 6, 10, 5));
+            tiers.get(2).add(exchange(Items.EMERALD, 2, coppermine("iron_fines"), 6, 10, 5));
             tiers.get(2).add(exchange(Items.EMERALD, 3, AllBlocks.MILLSTONE.get(), 1, 6, 5));
-            tiers.get(3).add(exchange(Items.EMERALD, 2, mycraft("washed_iron_grain"), 6, 8, 10));
-            tiers.get(3).add(exchange(Items.EMERALD, 2, mycraft("coal_dust"), 6, 8, 10));
+            tiers.get(3).add(exchange(Items.EMERALD, 2, coppermine("washed_iron_grain"), 6, 8, 10));
+            tiers.get(3).add(exchange(Items.EMERALD, 2, coppermine("coal_dust"), 6, 8, 10));
             tiers.get(4).add(exchange(Items.EMERALD, 4, ORE_DRESSER.item().get(), 1, 4, 15));
-            tiers.get(5).add(exchange(Items.EMERALD, 4, mycraft("washed_copper_grain"), 6, 4, 20));
-            tiers.get(5).add(exchange(Items.EMERALD, 4, mycraft("washed_zinc_grain"), 6, 4, 20));
+            tiers.get(5).add(exchange(Items.EMERALD, 4, coppermine("washed_copper_grain"), 6, 4, 20));
+            tiers.get(5).add(exchange(Items.EMERALD, 4, coppermine("washed_zinc_grain"), 6, 4, 20));
         }
     }
 }

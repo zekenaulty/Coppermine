@@ -23,7 +23,7 @@ def build(v):
 
     # The old smith's bench and timber shelf become the resident's two worktops.
     # Leave the entire x=5 aisle clear between the double doors and the workbench.
-    h.swap(6, 1, 2, "smithing_table", "mycraft:presswrights_bench")
+    h.swap(6, 1, 2, "smithing_table", "coppermine:presswrights_bench")
     h.swap(5, 1, 2, "oak_planks", "crafting_table")
     h.bed(6, 1, 8, "cyan", "south")
     h.resident(4, 1, 8, "presswright")
@@ -64,7 +64,7 @@ def build(v):
     lines = ["PRESSWRIGHT", "Ingots to sheets", "Use the depot", ""]
     h.swap(1, 2, 7, "wall_torch", "spruce_wall_sign", _sign(v, lines), facing="west", waterlogged="false")
 
-    h.check("mycraft:presswrights_bench", "presswright")
+    h.check("coppermine:presswrights_bench", "presswright")
     h.save("pressing_house")
     return h
 

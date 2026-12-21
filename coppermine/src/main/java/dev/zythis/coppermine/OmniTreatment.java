@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 
 /**
- * A treatment worked into an Omni-Tool in the Project Table's Equipment view, as data: {@code mycraft:omni_treatment}
+ * A treatment worked into an Omni-Tool in the Project Table's Equipment view, as data: {@code coppermine:omni_treatment}
  * ({@code data/<ns>/data_maps/item/omni_treatment.json}). Each entry names the treatment the item applies and how many
  * of the item one level takes, so several items can give the same treatment (redstone dust, or fewer redstone blocks).
  *

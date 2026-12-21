@@ -23,7 +23,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Every sheet sold after discovery has a real, one-ingot pressing route before the shop can stock it. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class MaterialsSheetGameTests {
     private record Form(String metal,String ingot,String sheet,String recipe){}
@@ -32,12 +32,12 @@ public final class MaterialsSheetGameTests {
         new Form("iron","minecraft:iron_ingot","create:iron_sheet","create:pressing/iron_ingot"),
         new Form("gold","minecraft:gold_ingot","create:golden_sheet","create:pressing/gold_ingot"),
         new Form("brass","create:brass_ingot","create:brass_sheet","create:pressing/brass_ingot"),
-        new Form("bronze","mycraft:bronze_ingot","mycraft:bronze_sheet","mycraft:pressing/bronze_sheet"),
-        new Form("tin","mycraft:tin_ingot","mycraft:tin_sheet","mycraft:pressing/tin_sheet"),
-        new Form("zinc","create:zinc_ingot","mycraft:zinc_sheet","mycraft:pressing/zinc_sheet"),
-        new Form("rose_gold","mycraft:rose_gold_ingot","mycraft:rose_gold_sheet","mycraft:pressing/rose_gold_sheet"),
-        new Form("steel","mycraft:steel_ingot","mycraft:steel_sheet","mycraft:pressing/steel_sheet"),
-        new Form("netherite","minecraft:netherite_ingot","mycraft:netherite_sheet","mycraft:pressing/netherite_sheet"));
+        new Form("bronze","coppermine:bronze_ingot","coppermine:bronze_sheet","coppermine:pressing/bronze_sheet"),
+        new Form("tin","coppermine:tin_ingot","coppermine:tin_sheet","coppermine:pressing/tin_sheet"),
+        new Form("zinc","create:zinc_ingot","coppermine:zinc_sheet","coppermine:pressing/zinc_sheet"),
+        new Form("rose_gold","coppermine:rose_gold_ingot","coppermine:rose_gold_sheet","coppermine:pressing/rose_gold_sheet"),
+        new Form("steel","coppermine:steel_ingot","coppermine:steel_sheet","coppermine:pressing/steel_sheet"),
+        new Form("netherite","minecraft:netherite_ingot","coppermine:netherite_sheet","coppermine:pressing/netherite_sheet"));
     private static Item item(String id){return BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));}
 
     @GameTest(template="test_room",timeoutTicks=20)

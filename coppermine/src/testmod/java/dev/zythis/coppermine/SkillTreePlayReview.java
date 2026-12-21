@@ -26,7 +26,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 
 /** Supplied earnings and readback only. Purchases, navigation and refunds require native UI input. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class SkillTreePlayReview {
     static final String WORLD_NAME="Skill Tree Review", READY="SkillTreeReviewSeeded";
     private static final String GENERAL_READY="GeneralSkillReviewSeeded";
@@ -108,7 +108,7 @@ public final class SkillTreePlayReview {
         data.remove("SkillTrees");
         for(var trade:TRADES)Copperline.child(data,trade).putLong("Marks",700000);
         Copperline.child(data,"TravelAtlas").putLong("Charted",175000);
-        for(var fact:List.of("assay/first_quartz_chips","assay/first_luminous_grit","assay/first_lapis_concentrate","shop/discovered/mycraft/tin_ingot")) {
+        for(var fact:List.of("assay/first_quartz_chips","assay/first_luminous_grit","assay/first_lapis_concentrate","shop/discovered/coppermine/tin_ingot")) {
             var advancement=player.server.getAdvancements().get(Copperline.id(fact));
             for(var criterion:advancement.value().criteria().keySet())player.getAdvancements().award(advancement,criterion);
         }
@@ -233,9 +233,9 @@ public final class SkillTreePlayReview {
         var root=player.server.getWorldPath(LevelResource.ROOT);
         var file=root.resolve("playerdata").resolve(player.getUUID()+".dat");
         var saved=NbtIo.readCompressed(file,NbtAccounter.create(16*1024*1024));
-        var disk=saved.getCompound("NeoForgeData").getCompound(Player.PERSISTED_NBT_TAG).getCompound("MycraftCopperline");
+        var disk=saved.getCompound("NeoForgeData").getCompound(Player.PERSISTED_NBT_TAG).getCompound("CoppermineCopperline");
         var owner=NbtIo.readCompressed(root.resolve("level.dat"),NbtAccounter.create(16*1024*1024)).getCompound("Data").getCompound("Player");
-        var ownerData=owner.getCompound("NeoForgeData").getCompound(Player.PERSISTED_NBT_TAG).getCompound("MycraftCopperline");
+        var ownerData=owner.getCompound("NeoForgeData").getCompound(Player.PERSISTED_NBT_TAG).getCompound("CoppermineCopperline");
         var result=new JsonObject();var snapshot=persistent(disk);var ownerSnapshot=persistent(ownerData);var live=persistent(Copperline.data(player));
         result.addProperty("file","playerdata/"+player.getUUID()+".dat");
         result.addProperty("bytes",Files.size(file));result.addProperty("playerFileMatchesLive",snapshot.equals(live));

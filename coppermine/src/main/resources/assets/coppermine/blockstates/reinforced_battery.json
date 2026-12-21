@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "charge=0": {
+      "model": "coppermine:block/reinforced_battery_0"
+    },
+    "charge=1": {
+      "model": "coppermine:block/reinforced_battery_1"
+    },
+    "charge=2": {
+      "model": "coppermine:block/reinforced_battery_2"
+    },
+    "charge=3": {
+      "model": "coppermine:block/reinforced_battery_3"
+    }
+  }
+}

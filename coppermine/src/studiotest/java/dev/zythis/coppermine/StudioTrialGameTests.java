@@ -23,15 +23,15 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Loaded only by the studio test profile. The room must arrive through the real draft catalog. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class StudioTrialGameTests {
     @GameTestGenerator
     public static List<TestFunction> compiledRooms() {
-        String draft = System.getProperty("mycraft.studioDraft");
-        if (draft != null) return List.of(new TestFunction("studio_draft", "compiled_draft", "mycraft:test_room",
+        String draft = System.getProperty("coppermine.studioDraft");
+        if (draft != null) return List.of(new TestFunction("studio_draft", "compiled_draft", "coppermine:test_room",
             1400, 0, true, h -> exercise(h, Copperline.id(draft), false, 0)));
-        String library = System.getProperty("mycraft.studioLibrary");
+        String library = System.getProperty("coppermine.studioLibrary");
         var tests = new ArrayList<TestFunction>();
         if (library == null) return tests;
         List<String> names;
@@ -42,7 +42,7 @@ public final class StudioTrialGameTests {
         }
         for (String name : names) {
             int index = tests.size();
-            tests.add(new TestFunction("studio_library_" + index / 8, "library_" + name, "mycraft:test_room",
+            tests.add(new TestFunction("studio_library_" + index / 8, "library_" + name, "coppermine:test_room",
                 1400, 0, true, h -> exercise(h, Copperline.id(DungeonLibrary.PREFIX + name), true, index)));
         }
         return tests;

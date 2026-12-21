@@ -46,7 +46,7 @@ public final class PistolProgression {
         public final boolean advanced;
         Fitting(int rank,boolean advanced){this.rank=rank;this.advanced=advanced;}
         public String key(){return name().toLowerCase(Locale.ROOT);}
-        public Component label(){return Component.translatable("pistol.mycraft.fitting."+key());}
+        public Component label(){return Component.translatable("pistol.coppermine.fitting."+key());}
         public Item item(){
             return switch(this){
                 case BARREL->FlintlockContent.BARREL.get();case ACTION->FlintlockContent.ACTION.get();case SIGHT->FlintlockContent.SIGHT.get();
@@ -333,50 +333,50 @@ public final class PistolProgression {
     }
     public static void tooltip(ItemStack pistol,List<Component> lines){
         int rank=rank(pistol);
-        lines.add(Component.translatable("pistol.mycraft.rank",rank,MAX_RANK).withStyle(ChatFormatting.GOLD));
-        lines.add(Component.translatable(rank<MAX_RANK?"pistol.mycraft.practice":"pistol.mycraft.practice_mastered",
+        lines.add(Component.translatable("pistol.coppermine.rank",rank,MAX_RANK).withStyle(ChatFormatting.GOLD));
+        lines.add(Component.translatable(rank<MAX_RANK?"pistol.coppermine.practice":"pistol.coppermine.practice_mastered",
                 experience(pistol),threshold(rank+1)).withStyle(ChatFormatting.GRAY));
-        lines.add(Component.translatable("pistol.mycraft.core",title(coreName(pistol)),
-                Component.translatable("round.mycraft.tier."+Math.min(3,tier(pistol)))).withStyle(ChatFormatting.GOLD));
+        lines.add(Component.translatable("pistol.coppermine.core",title(coreName(pistol)),
+                Component.translatable("round.coppermine.tier."+Math.min(3,tier(pistol)))).withStyle(ChatFormatting.GOLD));
         var metals=data(pistol).getCompound("Metals");
         for(var key:new java.util.TreeSet<>(metals.getAllKeys())){
             var id=ResourceLocation.tryParse(key);var item=id==null?null:BuiltInRegistries.ITEM.getOptional(id).orElse(null);
             var core=item==null?null:coreOf(item);
             if(core==null||!better(item,core,coreItem(pistol),core(pistol)))continue;
             var material=OmniMaterial.of(item);
-            lines.add(Component.translatable("pistol.mycraft.core_progress",title(material==null?key:material.material()),
+            lines.add(Component.translatable("pistol.coppermine.core_progress",title(material==null?key:material.material()),
                 Math.min(metals.getInt(key),core.units()),core.units(),coreRank(item)).withStyle(ChatFormatting.GRAY));
         }
-        lines.add(Component.translatable("pistol.mycraft.investments",investments(pistol),MAX_INVESTMENTS,
+        lines.add(Component.translatable("pistol.coppermine.investments",investments(pistol),MAX_INVESTMENTS,
                 usedSlots(pistol),capacity(pistol)).withStyle(ChatFormatting.GRAY));
         if(treated(pistol)>0||tier(pistol)>0){
-            var line=Component.translatable("pistol.mycraft.treatments",treated(pistol),treatmentCapacity(pistol));
+            var line=Component.translatable("pistol.coppermine.treatments",treated(pistol),treatmentCapacity(pistol));
             for(var t:OmniTreatment.Treatment.values())if(treatment(pistol,t)>0)
-                line.append(" ").append(Component.translatable("treatment.mycraft."+t.getSerializedName())).append(" "+treatment(pistol,t));
+                line.append(" ").append(Component.translatable("treatment.coppermine."+t.getSerializedName())).append(" "+treatment(pistol,t));
             lines.add(line.withStyle(ChatFormatting.GRAY));
         }
         for(var fitting:Fitting.values())if(fitting(pistol,fitting)>0)
-            lines.add(Component.translatable("pistol.mycraft.fitted",fitting.label()).withStyle(ChatFormatting.DARK_AQUA));
+            lines.add(Component.translatable("pistol.coppermine.fitted",fitting.label()).withStyle(ChatFormatting.DARK_AQUA));
         var round=selected(pistol);
-        lines.add((round==null?Component.translatable("pistol.mycraft.round_any"):Component.translatable("pistol.mycraft.round",round.label()))
+        lines.add((round==null?Component.translatable("pistol.coppermine.round_any"):Component.translatable("pistol.coppermine.round",round.label()))
                 .withStyle(ChatFormatting.GRAY));
-        if(laser(pistol))lines.add(Component.translatable("pistol.mycraft.charge",charge(pistol)/1000,CHARGE_CAPACITY/1000)
+        if(laser(pistol))lines.add(Component.translatable("pistol.coppermine.charge",charge(pistol)/1000,CHARGE_CAPACITY/1000)
                 .withStyle(ChatFormatting.YELLOW));
-        lines.add(Component.translatable("pistol.mycraft.repair",new ItemStack(coreItem(pistol)).getHoverName(),repairPer(pistol))
+        lines.add(Component.translatable("pistol.coppermine.repair",new ItemStack(coreItem(pistol)).getHoverName(),repairPer(pistol))
                 .withStyle(ChatFormatting.GRAY));
     }
     public static Component materialHint(ItemStack pistol){
-        return Component.translatable("pistol.mycraft.bench_hint").withStyle(ChatFormatting.GRAY);
+        return Component.translatable("pistol.coppermine.bench_hint").withStyle(ChatFormatting.GRAY);
     }
     public static void fittingTooltip(ItemStack material,List<Component> lines){
         var fitting=fittingFor(material);if(fitting==null)return;
-        lines.add(Component.translatable("pistol.mycraft.fitting."+fitting.key()+".hint"));
-        lines.add(Component.translatable("pistol.mycraft.fitting.rank",fitting.rank).withStyle(ChatFormatting.GRAY));
-        if(fitting==Fitting.FOCUS)lines.add(Component.translatable("pistol.mycraft.fitting.focus.core").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("pistol.coppermine.fitting."+fitting.key()+".hint"));
+        lines.add(Component.translatable("pistol.coppermine.fitting.rank",fitting.rank).withStyle(ChatFormatting.GRAY));
+        if(fitting==Fitting.FOCUS)lines.add(Component.translatable("pistol.coppermine.fitting.focus.core").withStyle(ChatFormatting.GRAY));
         if(fitting==Fitting.MAGAZINE||fitting==Fitting.FOCUS)
-            lines.add(Component.translatable("pistol.mycraft.fitting.pistol_only").withStyle(ChatFormatting.GRAY));
-        if(fitting==Fitting.DOUBLE)lines.add(Component.translatable("pistol.mycraft.fitting.shotgun_only").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.translatable(fitting.advanced?"pistol.mycraft.fitting.advanced":"pistol.mycraft.fitting.basic")
+            lines.add(Component.translatable("pistol.coppermine.fitting.pistol_only").withStyle(ChatFormatting.GRAY));
+        if(fitting==Fitting.DOUBLE)lines.add(Component.translatable("pistol.coppermine.fitting.shotgun_only").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable(fitting.advanced?"pistol.coppermine.fitting.advanced":"pistol.coppermine.fitting.basic")
                 .withStyle(ChatFormatting.GRAY));
     }
 }

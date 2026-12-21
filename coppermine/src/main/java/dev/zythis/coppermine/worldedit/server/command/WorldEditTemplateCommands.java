@@ -62,7 +62,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.level.storage.LevelResource;
 
 /**
- * Structure templates: save a cuboid selection as {@code mycraft:<category>/<name>}, load or paste any template,
+ * Structure templates: save a cuboid selection as {@code coppermine:<category>/<name>}, load or paste any template,
  * and register exported buildings in the survey-village pools.
  */
 public final class WorldEditTemplateCommands {

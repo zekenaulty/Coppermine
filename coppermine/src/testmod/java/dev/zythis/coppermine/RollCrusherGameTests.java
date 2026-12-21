@@ -23,7 +23,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.gametest.*;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class RollCrusherGameTests{
     static ServerPlayer actor(ServerLevel l){var p=CopperlineGameTests.actor(l,new GameProfile(UUID.randomUUID(),"RollKeeper"));p.setShiftKeyDown(false);return p;}
@@ -88,7 +88,7 @@ public class RollCrusherGameTests{
             h.assertTrue(time[1]>=0&&time[2]>=0,"waiting for native/compact outputs "+time[1]+"/"+time[2]);
         }).thenExecute(()->{
             h.assertTrue(Math.abs(time[1]-time[2])<=1,"native and compact charge timing diverged "+time[1]+"/"+time[2]);
-            int gravel=0,grit=0;var gritItem=BuiltInRegistries.ITEM.get(ResourceLocation.parse("mycraft:redstone_grit"));
+            int gravel=0,grit=0;var gritItem=BuiltInRegistries.ITEM.get(ResourceLocation.parse("coppermine:redstone_grit"));
             for(int i=0;i<4;i++){var s=r.out().extractItem(0,64,false);if(s.is(Items.GRAVEL))gravel+=s.getCount();if(s.is(gritItem))grit+=s.getCount();}
             h.assertTrue(gravel==count&&grit>=count&&grit<=2*count,"redstone grit and gravel not paid once per input: "+grit+" grit, "+gravel+" gravel");
             LogUtils.getLogger().info("ROLL_BENCH rpm={} size={} nativeTicks={} compactTicks={} gravel={} grit={}",rpm,count,time[1],time[2],gravel,grit);
@@ -184,7 +184,7 @@ public class RollCrusherGameTests{
              r.p().setItemInHand(InteractionHand.MAIN_HAND,kit);place(r.p(),at,Direction.NORTH);
              h.assertTrue(r.a()!=null&&r.a().integrated(),"second unpack failed at "+at+": "+l.getBlockState(at));
              int iron=0,copper=0,zinc=0,clay=0,total=0;for(int i=0;i<24;i++){var out=r.out().extractItem(0,64,false);total+=out.getCount();
-                 if(!out.isEmpty())switch(BuiltInRegistries.ITEM.getKey(out.getItem()).toString()){case "mycraft:iron_fines"->iron+=out.getCount();case "mycraft:copper_fines"->copper+=out.getCount();case "mycraft:zinc_fines"->zinc+=out.getCount();case "mycraft:clay_dust"->clay+=out.getCount();}}
+                 if(!out.isEmpty())switch(BuiltInRegistries.ITEM.getKey(out.getItem()).toString()){case "coppermine:iron_fines"->iron+=out.getCount();case "coppermine:copper_fines"->copper+=out.getCount();case "coppermine:zinc_fines"->zinc+=out.getCount();case "coppermine:clay_dust"->clay+=out.getCount();}}
              int paid=0;for(var raw:frozen[0].getList("Products",net.minecraft.nbt.Tag.TAG_COMPOUND))paid+=ItemStack.parseOptional(l.registryAccess(),(net.minecraft.nbt.CompoundTag)raw).getCount();
              h.assertTrue(total==paid&&iron==32&&copper==32&&zinc==32&&clay==32&&r.out().getStackInSlot(0).isEmpty(),"paid lot rerolled, duplicated or lost across unpacking");
              l.removeBlock(at,false);l.removeBlock(at.east(),false);l.removeBlock(at.west(2),false);l.removeBlock(at.below(),false);
@@ -240,7 +240,7 @@ public class RollCrusherGameTests{
                 .thenExecute(()->h.assertTrue(current[0].in().insertItem(0,new ItemStack(Items.COBBLED_DEEPSLATE),false).isEmpty(),"paid input refused"))
                 .thenWaitUntil(()->h.assertTrue(!current[0].out().getStackInSlot(0).isEmpty(),"waiting for 1 paid batch"))
                 .thenExecute(()->{var got=drainCertain(current[0].out());
-                    var grit=BuiltInRegistries.ITEM.get(ResourceLocation.parse("mycraft:redstone_grit"));
+                    var grit=BuiltInRegistries.ITEM.get(ResourceLocation.parse("coppermine:redstone_grit"));
                     h.assertTrue(got.stream().filter(s->s.is(Items.GRAVEL)).mapToInt(ItemStack::getCount).sum()==1&&got.stream().filter(s->s.is(grit)).mapToInt(ItemStack::getCount).sum()>=1&&got.stream().filter(s->s.is(grit)).mapToInt(ItemStack::getCount).sum()<=2,"each signed drive must pay one real batch exactly once: "+got);});
             seq.thenExecute(()->{l.removeBlock(pos,false);l.removeBlock(pos.relative(side),false);h.assertTrue(l.getBlockState(pos.relative(side.getOpposite())).is(Blocks.GOLD_BLOCK),"orientation broke neighboring wall");l.removeBlock(pos.relative(side.getOpposite()),false);});
         }

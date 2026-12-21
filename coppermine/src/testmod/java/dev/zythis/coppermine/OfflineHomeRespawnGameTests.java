@@ -18,7 +18,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerSetSpawnEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class OfflineHomeRespawnGameTests {
     private static OfflineHomeRespawns reload(OfflineHomeRespawns data, GameTestHelper h) {

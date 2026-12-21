@@ -28,7 +28,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Expandable shared refinery fluid pool using Create copper Fluid Tanks (#149). */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class RefineryFluidPoolGameTests {
     private static Fluid createFluid(String id) {
         return BuiltInRegistries.FLUID.get(ResourceLocation.parse(id));

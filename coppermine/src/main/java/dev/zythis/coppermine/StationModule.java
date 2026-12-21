@@ -44,13 +44,13 @@ public enum StationModule {
         public ModuleItem(StationModule kind){super(new Item.Properties().stacksTo(1));this.kind=kind;}
         @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flag){
             super.appendHoverText(stack,context,lines,flag);
-            if(kind==TRANSIT){lines.add(Component.translatable("tooltip.mycraft.transit_node.summary").withStyle(ChatFormatting.GRAY));return;}
-            lines.add(Component.translatable("item.mycraft.station_module.hint").withStyle(ChatFormatting.GRAY));
+            if(kind==TRANSIT){lines.add(Component.translatable("tooltip.coppermine.transit_node.summary").withStyle(ChatFormatting.GRAY));return;}
+            lines.add(Component.translatable("item.coppermine.station_module.hint").withStyle(ChatFormatting.GRAY));
             lines.add(Component.translatable(getDescriptionId()+".hint").withStyle(ChatFormatting.GRAY));
         }
     }
 
-    @EventBusSubscriber(modid="mycraft")
+    @EventBusSubscriber(modid="coppermine")
     public static final class Installer {
         private Installer(){}
         @SubscribeEvent(priority=EventPriority.HIGH)
@@ -61,15 +61,15 @@ public enum StationModule {
             event.setCanceled(true);event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
             if(!(event.getEntity() instanceof ServerPlayer p))return;
             if(!p.canInteractWithBlock(event.getPos(),0)||!IntegrationContent.mayModify(p,event.getPos(),event.getHand())||!table.canOpen(p)){
-                p.displayClientMessage(Component.translatable("message.mycraft.station_module.denied"),true);return;
+                p.displayClientMessage(Component.translatable("message.coppermine.station_module.denied"),true);return;
             }
             if(kind.refineryOnly&&!(event.getLevel().getBlockEntity(event.getPos()) instanceof AdvancedRefineryEntity)){
-                p.displayClientMessage(Component.translatable("message.mycraft.station_module.refinery_only",held.getHoverName()),true);return;
+                p.displayClientMessage(Component.translatable("message.coppermine.station_module.refinery_only",held.getHoverName()),true);return;
             }
-            if(!table.installModule(held)){p.displayClientMessage(Component.translatable("message.mycraft.station_module.already",held.getHoverName()),true);return;}
+            if(!table.installModule(held)){p.displayClientMessage(Component.translatable("message.coppermine.station_module.already",held.getHoverName()),true);return;}
             if(!p.getAbilities().instabuild)held.shrink(1);
             event.getLevel().playSound(null,event.getPos(),net.minecraft.sounds.SoundEvents.SMITHING_TABLE_USE,net.minecraft.sounds.SoundSource.BLOCKS,.8f,1.1f);
-            p.displayClientMessage(Component.translatable("message.mycraft.station_module.fitted",held.getHoverName()),true);
+            p.displayClientMessage(Component.translatable("message.coppermine.station_module.fitted",held.getHoverName()),true);
         }
     }
 }

@@ -55,7 +55,7 @@ final class ConduitRails {
     }
 
     private static ResourceLocation pipe(String name) {
-        return ResourceLocation.fromNamespaceAndPath("mycraft", "block/conduit_" + name);
+        return ResourceLocation.fromNamespaceAndPath("coppermine", "block/conduit_" + name);
     }
 
     static void draw(CopperlineConduitEntity be, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay,

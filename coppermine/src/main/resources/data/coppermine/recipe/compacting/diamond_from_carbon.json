@@ -1,0 +1,38 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "coppermine:fired_carbon_pellet"
+    },
+    {
+      "item": "coppermine:fired_carbon_pellet"
+    },
+    {
+      "item": "coppermine:fired_carbon_pellet"
+    },
+    {
+      "item": "coppermine:fired_carbon_pellet"
+    },
+    {
+      "item": "coppermine:fired_carbon_pellet"
+    },
+    {
+      "item": "coppermine:fired_carbon_pellet"
+    },
+    {
+      "item": "coppermine:fired_carbon_pellet"
+    },
+    {
+      "item": "coppermine:fired_carbon_pellet"
+    },
+    {
+      "item": "minecraft:quartz"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:diamond"
+    }
+  ]
+}

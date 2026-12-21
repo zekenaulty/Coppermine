@@ -21,7 +21,7 @@ import org.joml.Vector3f;
 /** Render the original north-facing gear about its axle, in the world and in the port map. */
 final class ConduitCogRenderer implements BlockEntityRenderer<CopperlineConduitEntity> {
     static final ModelResourceLocation AXLE_PLATE = ModelResourceLocation.standalone(
-            ResourceLocation.fromNamespaceAndPath("mycraft", "block/conduit_axle_plate"));
+            ResourceLocation.fromNamespaceAndPath("coppermine", "block/conduit_axle_plate"));
     private static final Direction[] SIDES = Direction.values();
 
     @Override

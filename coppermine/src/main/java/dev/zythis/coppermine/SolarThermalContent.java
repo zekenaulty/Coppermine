@@ -32,9 +32,9 @@ public final class SolarThermalContent {
 
     private SolarThermalContent() {}
 
-    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "mycraft");
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "mycraft");
-    private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "mycraft");
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "coppermine");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "coppermine");
+    private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "coppermine");
 
     public static final DeferredHolder<Block, SolarThermalPanelBlock> SOLAR_PANEL = BLOCKS.register("solar_thermal_panel",
             () -> new SolarThermalPanelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK)
@@ -52,13 +52,13 @@ public final class SolarThermalContent {
     public static final DeferredHolder<Block, RemoteCogBlock> DRIVE = BLOCKS.register("ender_drive",
             () -> new RemoteCogBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).strength(2).noOcclusion()));
     public static final DeferredHolder<Item, BlockItem> DRIVE_ITEM = ITEMS.register("ender_drive",
-            () -> hintedItem(DRIVE.get(), "block.mycraft.ender_drive.hint", false));
+            () -> hintedItem(DRIVE.get(), "block.coppermine.ender_drive.hint", false));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RemoteCogEntity>> COG_ENTITY = ENTITIES.register("remote_cog",
             () -> BlockEntityType.Builder.of(RemoteCogEntity::new, COG.get(), DRIVE.get()).build(null));
     public static final DeferredHolder<Item, BlockItem> REMOTE_ITEM = ITEMS.register("remote_conduit",
-            () -> hintedItem(REMOTE.get(), "block.mycraft.remote_conduit.hint", false));
+            () -> hintedItem(REMOTE.get(), "block.coppermine.remote_conduit.hint", false));
     public static final DeferredHolder<Item, BlockItem> COG_ITEM = ITEMS.register("remote_cog",
-            () -> hintedItem(COG.get(), "block.mycraft.remote_cog.hint", false));
+            () -> hintedItem(COG.get(), "block.coppermine.remote_cog.hint", false));
     /** Disguises conduits with ordinary building blocks (#210). */
     public static final DeferredHolder<Item, CoverToolItem> COVER_TOOL = ITEMS.register("cover_tool",
             () -> new CoverToolItem(new Item.Properties().durability(256)));
@@ -97,7 +97,7 @@ public final class SolarThermalContent {
             () -> new Item(new Item.Properties()) {
                 @Override
                 public void appendHoverText(ItemStack s, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
-                    lines.add(Component.translatable("item.mycraft.glowstone_core.hint").withStyle(ChatFormatting.GRAY));
+                    lines.add(Component.translatable("item.coppermine.glowstone_core.hint").withStyle(ChatFormatting.GRAY));
                 }
             });
     /**
@@ -119,7 +119,7 @@ public final class SolarThermalContent {
                     case SMOULDERING -> 9;
                     default -> 10; // the glowstone core always glows
                 }), kilowatts, cells));
-        ITEMS.register(id, () -> hintedItem(block.get(), "block.mycraft.solar_hearth.hint", true));
+        ITEMS.register(id, () -> hintedItem(block.get(), "block.coppermine.solar_hearth.hint", true));
         return block;
     }
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarHearthEntity>> HEARTH_ENTITY = ENTITIES.register("solar_hearth",
@@ -129,7 +129,7 @@ public final class SolarThermalContent {
         var block = BLOCKS.register(id, () -> new SolarThermalPanelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK)
                 .strength(2.5f).sound(SoundType.COPPER).noOcclusion()
                 .lightLevel(s -> s.getValue(SolarThermalPanelBlock.LIT) ? 4 : 0), multiplier));
-        ITEMS.register(id, () -> hintedItem(block.get(), "block.mycraft.solar_thermal_panel.hint", false));
+        ITEMS.register(id, () -> hintedItem(block.get(), "block.coppermine.solar_thermal_panel.hint", false));
         return block;
     }
     private static DeferredHolder<Block, InsulatedThermalCellBlock> cell(String id, int multiplier) {
@@ -141,7 +141,7 @@ public final class SolarThermalContent {
                     case 1 -> 5;
                     default -> 0;
                 }), multiplier));
-        ITEMS.register(id, () -> hintedItem(block.get(), "block.mycraft.insulated_thermal_cell.hint", true));
+        ITEMS.register(id, () -> hintedItem(block.get(), "block.coppermine.insulated_thermal_cell.hint", true));
         return block;
     }
 
@@ -155,16 +155,16 @@ public final class SolarThermalContent {
             () -> BlockEntityType.Builder.of(InsulatedThermalCellEntity::new, CELLS.stream().map(DeferredHolder::get).toArray(Block[]::new)).build(null));
 
     public static final DeferredHolder<Item, BlockItem> SOLAR_PANEL_ITEM = ITEMS.register("solar_thermal_panel",
-            () -> hintedItem(SOLAR_PANEL.get(), "block.mycraft.solar_thermal_panel.hint", false));
+            () -> hintedItem(SOLAR_PANEL.get(), "block.coppermine.solar_thermal_panel.hint", false));
 
     public static final DeferredHolder<Item, BlockItem> CONDUIT_ITEM = ITEMS.register("copperline_conduit",
-            () -> hintedItem(CONDUIT.get(), "block.mycraft.copperline_conduit.hint", false));
+            () -> hintedItem(CONDUIT.get(), "block.coppermine.copperline_conduit.hint", false));
 
     public static final DeferredHolder<Item, BlockItem> SOLAR_RECEIVER_ITEM = ITEMS.register("solar_heat_receiver",
-            () -> hintedItem(SOLAR_RECEIVER.get(), "block.mycraft.solar_heat_receiver.hint", false));
+            () -> hintedItem(SOLAR_RECEIVER.get(), "block.coppermine.solar_heat_receiver.hint", false));
 
     public static final DeferredHolder<Item, BlockItem> THERMAL_CELL_ITEM = ITEMS.register("insulated_thermal_cell",
-            () -> hintedItem(THERMAL_CELL.get(), "block.mycraft.insulated_thermal_cell.hint", true));
+            () -> hintedItem(THERMAL_CELL.get(), "block.coppermine.insulated_thermal_cell.hint", true));
 
     private static BlockItem hintedItem(Block block, String hintKey, boolean packable) {
         return new BlockItem(block, new Item.Properties()) {
@@ -178,13 +178,13 @@ public final class SolarThermalContent {
                 super.appendHoverText(s, ctx, lines, flag);
                 lines.add(Component.translatable(hintKey).withStyle(ChatFormatting.GRAY));
                 if (block instanceof SolarThermalPanelBlock p && p.multiplier > 1)
-                    lines.add(Component.translatable("item.mycraft.solar_tier.panel", p.multiplier, p.multiplier * SolarThermalNetwork.WATTS_PER_PANEL / 1000).withStyle(ChatFormatting.DARK_AQUA));
+                    lines.add(Component.translatable("item.coppermine.solar_tier.panel", p.multiplier, p.multiplier * SolarThermalNetwork.WATTS_PER_PANEL / 1000).withStyle(ChatFormatting.DARK_AQUA));
                 int cells = block instanceof InsulatedThermalCellBlock c ? c.multiplier : block instanceof SolarHearthBlock h ? h.cells : 1;
                 if (block instanceof SolarHearthBlock h)
-                    lines.add(Component.translatable("item.mycraft.solar_tier.hearth", h.kilowatts,
+                    lines.add(Component.translatable("item.coppermine.solar_tier.hearth", h.kilowatts,
                             cells * SolarThermalNetwork.CELL_CAPACITY_JOULES / 1000).withStyle(ChatFormatting.DARK_AQUA));
                 else if (cells > 1)
-                    lines.add(Component.translatable("item.mycraft.solar_tier.cell", cells, cells * SolarThermalNetwork.CELL_CAPACITY_JOULES / 1000,
+                    lines.add(Component.translatable("item.coppermine.solar_tier.cell", cells, cells * SolarThermalNetwork.CELL_CAPACITY_JOULES / 1000,
                             cells * SolarThermalNetwork.CELL_MAX_DISCHARGE_WATTS / 1000).withStyle(ChatFormatting.DARK_AQUA));
                 if ((block instanceof SolarHeatReceiverBlock || block instanceof SolarHearthBlock)
                         && s.has(FanModuleContent.CARGO.get())) {

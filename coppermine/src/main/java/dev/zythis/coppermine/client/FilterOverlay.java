@@ -62,7 +62,7 @@ final class FilterOverlay {
     }
 
     static Component label(String key, String fallback, Object... args) {
-        return Component.translatableWithFallback("gui.mycraft.filters." + key, fallback, args);
+        return Component.translatableWithFallback("gui.coppermine.filters." + key, fallback, args);
     }
 
     boolean open() { return open; }

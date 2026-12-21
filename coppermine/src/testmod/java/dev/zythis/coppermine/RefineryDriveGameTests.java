@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class RefineryDriveGameTests {
     @GameTest(template="test_room",timeoutTicks=3030)
     public static void sustainedSourceAgainstQuarryAt32(GameTestHelper h){ compare(h,32); }
@@ -30,7 +30,7 @@ public final class RefineryDriveGameTests {
         level.setBlockAndUpdate(pos,RefinerContent.QUARRY_REFINERY.get().defaultBlockState());
         var quarry=(QuarryRefineryEntity)level.getBlockEntity(pos);
         RollCrusherGameTests.motor(level,pos.west(),Direction.EAST,rpm);
-        var mineral=AdvancedWorksGameTests.item("mycraft:copper_fines");
+        var mineral=AdvancedWorksGameTests.item("coppermine:copper_fines");
         var in=quarry.itemPort(Direction.UP);var out=quarry.itemPort(Direction.DOWN);
         int period=1+Math.ceilDiv(250,rpm/16);
         long[] counts=new long[2],warm=new long[2],first={-1,-1};
@@ -80,13 +80,13 @@ public final class RefineryDriveGameTests {
             p.portableTick(256);
             // All real products on this route. A washed pile is waiting for the kiln while the
             // last lapis concentrate has been packed. Its next guaranteed drop needs address 28.
-            for(String id:java.util.List.of("mycraft:quartz_chips","minecraft:flint","mycraft:tin_fines","mycraft:coal_dust",
-                    "mycraft:luminous_grit","mycraft:gold_fines","minecraft:amethyst_shard","mycraft:iron_fines",
-                    "mycraft:copper_fines","mycraft:zinc_fines","mycraft:clay_dust","minecraft:clay_ball",
+            for(String id:java.util.List.of("coppermine:quartz_chips","minecraft:flint","coppermine:tin_fines","coppermine:coal_dust",
+                    "coppermine:luminous_grit","coppermine:gold_fines","minecraft:amethyst_shard","coppermine:iron_fines",
+                    "coppermine:copper_fines","coppermine:zinc_fines","coppermine:clay_dust","minecraft:clay_ball",
                     "minecraft:quartz","minecraft:glowstone_dust","minecraft:lapis_lazuli","minecraft:gunpowder",
-                    "minecraft:iron_ingot","minecraft:copper_ingot","create:zinc_ingot","mycraft:tin_ingot","minecraft:gold_ingot",
-                    "mycraft:iron_fines_pile","mycraft:copper_fines_pile","mycraft:zinc_fines_pile","mycraft:tin_fines_pile",
-                    "mycraft:gold_fines_pile","mycraft:washed_iron_grain_pile"))
+                    "minecraft:iron_ingot","minecraft:copper_ingot","create:zinc_ingot","coppermine:tin_ingot","minecraft:gold_ingot",
+                    "coppermine:iron_fines_pile","coppermine:copper_fines_pile","coppermine:zinc_fines_pile","coppermine:tin_fines_pile",
+                    "coppermine:gold_fines_pile","coppermine:washed_iron_grain_pile"))
                 AdvancedWorksGameTests.put(p.table(),id,1);
             h.assertTrue(p.table().occupiedDrawerGroups()==27,"expected a full first page");
             p.portableTick(256);
@@ -94,7 +94,7 @@ public final class RefineryDriveGameTests {
         var data=new CompoundTag();
         narrow.writeModule(data,h.getLevel().registryAccess());
         var held=data.getList("CobbleProducts",10);
-        h.assertTrue(narrow.sourceCharges()==1&&held.getCompound(0).getString("id").equals("mycraft:lapis_concentrate"),
+        h.assertTrue(narrow.sourceCharges()==1&&held.getCompound(0).getString("id").equals("coppermine:lapis_concentrate"),
                 "the single page should hold the paid lapis roll: "+held);
         h.assertTrue(wide.sourceCharges()==2&&wide.overflow.totals.isEmpty(),"a free address should keep both rolls moving");
         LogUtils.getLogger().info("REFINERY_PRESSURE one_page={} two_pages={} held={}",narrow.sourceCharges(),wide.sourceCharges(),held);

@@ -15,10 +15,10 @@ import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 
 public final class AdvancedWorksContent {
-    private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"mycraft");
-    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"mycraft");
-    private static final DeferredRegister<BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"mycraft");
-    private static final DeferredRegister<MenuType<?>> MENUS=DeferredRegister.create(Registries.MENU,"mycraft");
+    private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"coppermine");
+    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"coppermine");
+    private static final DeferredRegister<BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"coppermine");
+    private static final DeferredRegister<MenuType<?>> MENUS=DeferredRegister.create(Registries.MENU,"coppermine");
     public static final DeferredHolder<Block,AdvancedRefineryBlock> REFINERY=BLOCKS.register("advanced_refinery",()->new AdvancedRefineryBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).strength(4).noOcclusion()));
     public static final DeferredHolder<Item,Item> WORKS=ITEMS.register("refinery_works",()->new Item(new Item.Properties()));
     private static DeferredHolder<Item,CogCoreItem> core(String id,int credits) {
@@ -29,7 +29,7 @@ public final class AdvancedWorksContent {
     public static final DeferredHolder<Item,BlockItem> REFINERY_ITEM=ITEMS.register("advanced_refinery",()->new BlockItem(REFINERY.get(),new Item.Properties()){
         @Override public int getMaxStackSize(ItemStack s){return s.has(FanModuleContent.CARGO.get())?1:super.getMaxStackSize(s);}
         @Override public void appendHoverText(ItemStack s,TooltipContext c,java.util.List<net.minecraft.network.chat.Component> lines,TooltipFlag f){
-            lines.add(net.minecraft.network.chat.Component.translatable("tooltip.mycraft.advanced_refinery.summary"));
+            lines.add(net.minecraft.network.chat.Component.translatable("tooltip.coppermine.advanced_refinery.summary"));
             if(c.registries()!=null){
                 var pool=RefineryFluidPool.inspectItem(s,c.registries());
                 if(pool!=null&&(pool.tanks()>0||pool.usedVolume()>0)){
@@ -46,7 +46,7 @@ public final class AdvancedWorksContent {
     public static void openPlant(ServerPlayer p,AdvancedRefineryEntity e){openPlant(p,e,AdvancedRefineryMenu.PLANT);}
     /** Open the Plant screen on one of its tabs ({@link AdvancedRefineryMenu#PLANT}, KILN or SMELT). */
     public static void openPlant(ServerPlayer p,AdvancedRefineryEntity e,int view){
-        p.openMenu(new StationMenuProvider((id,inv,user)->{var m=new AdvancedRefineryMenu(id,inv,e);m.view=view;return m;},net.minecraft.network.chat.Component.translatable("block.mycraft.advanced_refinery")),
+        p.openMenu(new StationMenuProvider((id,inv,user)->{var m=new AdvancedRefineryMenu(id,inv,e);m.view=view;return m;},net.minecraft.network.chat.Component.translatable("block.coppermine.advanced_refinery")),
             buf->{buf.writeBlockPos(e.getBlockPos());buf.writeByte(view);});
     }
     public static void register(IEventBus bus){BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);MENUS.register(bus);bus.addListener(AdvancedWorksContent::ports);bus.addListener(AdvancedWorksContent::creative);}

@@ -28,9 +28,9 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 /** Rigid, socket-to-socket villages. Roads must follow the island floor even when the column heightmap is ocean or cave roof. */
 final class ExplorationSettlements {
-    private static final String DIRECTORY = "mycraft:expedition/v1/";
+    private static final String DIRECTORY = "coppermine:expedition/v1/";
     private static final String PLAINS = "minecraft:village/plains/";
-    private static final String WORKS = "mycraft:village/works/";
+    private static final String WORKS = "coppermine:village/works/";
     private static final int REACH = 78;
     private final StructureTemplateManager templates;
     private final Registry<StructureTemplatePool> pools;
@@ -69,9 +69,9 @@ final class ExplorationSettlements {
         }
     }
 
-    /** {@code mycraft:village_style/<world>}, a processor list in {@code data/mycraft/worldgen/processor_list/village_style/}. */
+    /** {@code coppermine:village_style/<world>}, a processor list in {@code data/coppermine/worldgen/processor_list/village_style/}. */
     static ResourceLocation villageStyle(WorldStarts.Kind kind) {
-        return ResourceLocation.fromNamespaceAndPath("mycraft", "village_style/" + kind.name().toLowerCase(java.util.Locale.ROOT));
+        return ResourceLocation.fromNamespaceAndPath("coppermine", "village_style/" + kind.name().toLowerCase(java.util.Locale.ROOT));
     }
 
     private StructurePoolElement styled(StructurePoolElement element) {
@@ -107,7 +107,7 @@ final class ExplorationSettlements {
     static void discovery(StructureTemplateManager templates, RegistryAccess registries, StructurePiecesBuilder pieces,
                           ExplorationSites.Site site, String name) {
         var layout = new ExplorationSettlements(templates,registries,pieces,site.seed());
-        layout.center(rigid("mycraft:"+name),site.center());
+        layout.center(rigid("coppermine:"+name),site.center());
     }
 
     // Coordinates are the north-west corners of the sockets in landfall/green. Choose
@@ -138,12 +138,12 @@ final class ExplorationSettlements {
         var plan = cottages(site);
         var layout = new ExplorationSettlements(level.getStructureManager(), level.registryAccess(), pieces, site.seed());
         var floor = site.center();
-        layout.place(rigid("mycraft:landfall/green"), floor.offset(-34, 0, -34), Rotation.NONE);
+        layout.place(rigid("coppermine:landfall/green"), floor.offset(-34, 0, -34), Rotation.NONE);
         for (int i = 0; i < 3; i++)
-            layout.place(rigid("mycraft:landfall/" + plan.homes().get(i)), floor.offset(-30 + i * 24, 0, -34), Rotation.NONE);
-        layout.place(rigid("mycraft:landfall/" + plan.landmark()), floor.offset(-34, 0, 12), Rotation.NONE);
+            layout.place(rigid("coppermine:landfall/" + plan.homes().get(i)), floor.offset(-30 + i * 24, 0, -34), Rotation.NONE);
+        layout.place(rigid("coppermine:landfall/" + plan.landmark()), floor.offset(-34, 0, 12), Rotation.NONE);
         if (!plan.relic().isEmpty())
-            layout.place(rigid("mycraft:landfall/" + plan.relic()), floor.offset(24, 0, 5), Rotation.NONE);
+            layout.place(rigid("coppermine:landfall/" + plan.relic()), floor.offset(24, 0, 5), Rotation.NONE);
     }
 
     private static StructurePoolElement rigid(String name) {
@@ -274,7 +274,7 @@ final class ExplorationSettlements {
         for (int i = 0; i < 4 && count <= size; i++) {
             var rotation = Rotation.values()[(i + turn) % 4];
             var entry = plots.get((offset + count) % plots.size());
-            var element = rigid("mycraft:astra/" + entry.getKey());
+            var element = rigid("coppermine:astra/" + entry.getKey());
             var local = element.getBoundingBox(templates, BlockPos.ZERO, Rotation.NONE);
             int x = REACH + 1 - local.getXSpan();
             int z = REACH + 1 - local.getZSpan();
@@ -301,7 +301,7 @@ final class ExplorationSettlements {
                     at.getX()+13, floor.getY()+12, at.getZ()+13);
                 if (!inside(area) || occupied.stream().anyMatch(area::intersects)) continue;
                 String key = commons.get(random.nextInt(commons.size()));
-                place(rigid("mycraft:astra_lane/"+key), at, Rotation.NONE);
+                place(rigid("coppermine:astra_lane/"+key), at, Rotation.NONE);
             }
         }
     }
@@ -363,7 +363,7 @@ final class ExplorationSettlements {
                         && path.get(i + length).equals(start.offset(delta.multiply(length)))) length++;
             }
             int run = length >= 8 ? 8 : length >= 4 ? 4 : 1;
-            var piece = place(rigid("mycraft:astra_lane/path_" + run), start, rotation);
+            var piece = place(rigid("coppermine:astra_lane/path_" + run), start, rotation);
             solid.add(piece.getBoundingBox());
             streets.add(piece.getBoundingBox());
             i += run;
@@ -537,7 +537,7 @@ final class ExplorationSettlements {
 
     private void industrialExtension(PoolElementStructurePiece road, Direction outward, int size, int arm) {
         var end = sockets(road, "street").stream().filter(s -> facing(s) == outward).findFirst().orElseThrow();
-        var approach = connect(rigid("mycraft:village/v1/industrial_road"), end, "street", Direction.NORTH);
+        var approach = connect(rigid("coppermine:village/v1/industrial_road"), end, "street", Direction.NORTH);
         solid.add(approach.getBoundingBox());
         var exit = sockets(approach, "street").stream().filter(s -> facing(s) == outward).findFirst().orElseThrow();
         var choices = switch (arm) {

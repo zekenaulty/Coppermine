@@ -17,7 +17,7 @@ import net.neoforged.neoforge.gametest.*;
 import java.util.*;
 import static dev.zythis.coppermine.CopperlineGameTests.*;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class FreightStationGameTests {
     static ItemStack named(Item item,int n,String label){var stack=new ItemStack(item,n);stack.set(DataComponents.CUSTOM_NAME,Component.literal(label));return stack;}

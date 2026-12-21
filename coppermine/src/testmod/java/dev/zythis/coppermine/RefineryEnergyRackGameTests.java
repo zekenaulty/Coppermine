@@ -13,7 +13,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Generator, battery and ThermoCell racks on the Advanced Refinery (#161). */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class RefineryEnergyRackGameTests {
     private static AdvancedRefineryEntity refinery(GameTestHelper h, BlockPos local) {
         var at = h.absolutePos(local);

@@ -20,7 +20,7 @@ import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /** The steward offers the bout. The seal remains the single authority on rounds and prizes. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 final class DungeonArena {
     static final String HOME = "CopperlineRingSeal";
     static final BlockPos LECTERN = new BlockPos(-31, -2, 0);
@@ -57,8 +57,8 @@ final class DungeonArena {
 
     static Steward steward(String schematicId) {
         return switch (schematicId) {
-            case "mycraft:bellfoundry_ring" -> Steward.JACK;
-            case "mycraft:cinder_exchange" -> Steward.TALLOW;
+            case "coppermine:bellfoundry_ring" -> Steward.JACK;
+            case "coppermine:cinder_exchange" -> Steward.TALLOW;
             default -> null;
         };
     }

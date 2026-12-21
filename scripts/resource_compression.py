@@ -97,7 +97,7 @@ def unique(pairs):
 
 def generate(manifest, out):
     resources = json.loads(manifest.read_text(encoding="utf-8"), object_pairs_hook=unique)
-    assets, data = out / "assets/mycraft", out / "data/mycraft"
+    assets, data = out / "assets/coppermine", out / "data/coppermine"
 
     def write(key, obj):
         path = key.parent / (key.name + ".json")
@@ -123,7 +123,7 @@ def generate(manifest, out):
         validate_id(texture)
         stem = "compressed_" + config.get("name", path)
         names = [f"{stem}_{i}" for i in range(1, TIERS+1)]
-        upper = ["mycraft:" + name for name in names]
+        upper = ["coppermine:" + name for name in names]
         lower = config.get("from", []) + [source]
         for entry in lower + upper:
             validate_id(entry)
@@ -135,11 +135,11 @@ def generate(manifest, out):
         recipes = []
         previous = source
         for tier, (name, block) in enumerate(zip(names, upper), 1):
-            write(assets / "blockstates" / name, {"variants": {"": {"model": "mycraft:block/" + name}}})
-            write(assets / "models/item" / name, {"parent": "mycraft:block/" + name})
+            write(assets / "blockstates" / name, {"variants": {"": {"model": "coppermine:block/" + name}}})
+            write(assets / "models/item" / name, {"parent": "coppermine:block/" + name})
             write(assets / "models/block" / name, {
-                "parent": "mycraft:block/compression/" + kind,
-                "textures": {"material": texture, "frame": f"mycraft:block/compression/frame_{tier}"}})
+                "parent": "coppermine:block/compression/" + kind,
+                "textures": {"material": texture, "frame": f"coppermine:block/compression/frame_{tier}"}})
             write(data / "loot_table/blocks" / name, {"type": "minecraft:block", "pools": [{
                 "rolls": 1, "entries": [{"type": "minecraft:item", "name": block}],
                 "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
@@ -152,7 +152,7 @@ def generate(manifest, out):
             write(data / "recipe/compression/unpack" / name, {
                 "type": "minecraft:crafting_shapeless", "category": "misc",
                 "ingredients": [plain(block)], "result": {"id": previous, "count": 9}})
-            recipes += ["mycraft:compression/pack/" + pack_name, "mycraft:compression/unpack/" + name]
+            recipes += ["coppermine:compression/pack/" + pack_name, "coppermine:compression/unpack/" + name]
             previous = block
         write(data / "advancement/recipes/compression" / stem, {
             "parent": "minecraft:recipes/root",

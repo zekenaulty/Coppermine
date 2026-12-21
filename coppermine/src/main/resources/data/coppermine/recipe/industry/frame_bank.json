@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["FSF", "T T", "FSF"],
+  "key": {
+    "F": { "item": "coppermine:pressure_frame" },
+    "S": { "item": "coppermine:ceramic_seal" },
+    "T": { "item": "minecraft:smooth_stone" }
+  },
+  "result": { "id": "coppermine:frame_bank" }
+}

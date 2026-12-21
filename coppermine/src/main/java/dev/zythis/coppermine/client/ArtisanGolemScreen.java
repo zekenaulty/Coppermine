@@ -30,7 +30,7 @@ public final class ArtisanGolemScreen extends TransferDockScreen<ArtisanGolemMen
         String[] names={"Clear","<",">"};
         for(int i=0;i<3;i++){final int b=i;addRenderableWidget(StationUi.button(Component.literal(names[i]),w->send(b)).bounds(leftPos+40+30*i,topPos+26,28,16).build());}
         mode=addRenderableWidget(StationUi.button(Component.empty(),w->send(ArtisanGolemMenu.MODE)).bounds(leftPos+11,topPos+104,89,14).build());
-        addRenderableWidget(StationUi.button(Component.translatable("gui.mycraft.artisan.buffer"),w->send(ArtisanGolemMenu.BUFFER)).bounds(leftPos+103,topPos+104,72,14).build());
+        addRenderableWidget(StationUi.button(Component.translatable("gui.coppermine.artisan.buffer"),w->send(ArtisanGolemMenu.BUFFER)).bounds(leftPos+103,topPos+104,72,14).build());
     }
     public void acceptJeiTarget(ItemStack s){PacketDistributor.sendToServer(new SelectGolemTargetPayload(menu.containerId,menu.pos(),s.isEmpty()?ItemStack.EMPTY:s.copyWithCount(1),Optional.empty()));}
     @Override public boolean mouseClicked(double x,double y,int button){

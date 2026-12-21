@@ -8,16 +8,16 @@
   "processing_time": 250,
   "results": [
     {
-      "id": "mycraft:iron_fines"
+      "id": "coppermine:iron_fines"
     },
     {
-      "id": "mycraft:copper_fines"
+      "id": "coppermine:copper_fines"
     },
     {
-      "id": "mycraft:zinc_fines"
+      "id": "coppermine:zinc_fines"
     },
     {
-      "id": "mycraft:clay_dust"
+      "id": "coppermine:clay_dust"
     },
     {
       "id": "minecraft:flint",
@@ -28,7 +28,7 @@
       "chance": 0.05
     },
     {
-      "id": "mycraft:coal_dust",
+      "id": "coppermine:coal_dust",
       "chance": 0.7
     }
   ]

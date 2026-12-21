@@ -27,18 +27,18 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class LightingContent {
     private LightingContent() {}
 
-    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "mycraft");
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "mycraft");
-    private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "mycraft");
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "coppermine");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "coppermine");
+    private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "coppermine");
 
     public static final DeferredHolder<Block, RedAlloyWireBlock> WIRE = BLOCKS.register("red_alloy_wire",
             () -> new RedAlloyWireBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_WIRE).noCollission().instabreak()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RedAlloyWireEntity>> WIRE_ENTITY = ENTITIES.register("red_alloy_wire",
             () -> BlockEntityType.Builder.of(RedAlloyWireEntity::new, WIRE.get()).build(null));
     public static final DeferredHolder<Item, BlockItem> WIRE_ITEM = ITEMS.register("red_alloy_wire",
-            () -> hinted(WIRE.get(), "block.mycraft.red_alloy_wire.hint"));
+            () -> hinted(WIRE.get(), "block.coppermine.red_alloy_wire.hint"));
 
-    private static final DeferredRegister<DataComponentType<?>> COMPONENTS = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, "mycraft");
+    private static final DeferredRegister<DataComponentType<?>> COMPONENTS = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, "coppermine");
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ChannelSwitchEntity.Panel>> SWITCH_PANEL =
             COMPONENTS.register("switch_panel", () -> DataComponentType.<ChannelSwitchEntity.Panel>builder()
                     .persistent(ChannelSwitchEntity.Panel.CODEC).networkSynchronized(ChannelSwitchEntity.Panel.STREAM_CODEC).build());
@@ -59,7 +59,7 @@ public final class LightingContent {
                     var logic = new LogicCircuit(type);
                     logic.unpack(stack.getOrDefault(LOGIC_SETTING.get(), 0));
                     lines.add(Component.translatable(getDescriptionId() + ".hint").withStyle(ChatFormatting.GRAY));
-                    lines.add(Component.translatable("item.mycraft.logic.setting", type.setting(logic.setting)).withStyle(ChatFormatting.GOLD));
+                    lines.add(Component.translatable("item.coppermine.logic.setting", type.setting(logic.setting)).withStyle(ChatFormatting.GOLD));
                 }
             });
         }
@@ -95,7 +95,7 @@ public final class LightingContent {
                     var color = ChannelSwitchEntity.color(panel.channel(socket));
                     var name = Component.translatable("color.minecraft." + color.getName());
                     lines.add((momentary ? name : Component.translatable(key + ".line", name, Component.translatable(
-                            (panel.on() >> socket & 1) != 0 ? "block.mycraft.channel_switch.on" : "block.mycraft.channel_switch.off")))
+                            (panel.on() >> socket & 1) != 0 ? "block.coppermine.channel_switch.on" : "block.coppermine.channel_switch.off")))
                             .withColor(color.getTextColor()));
                 }
                 lines.add(Component.translatable(key + ".hint").withStyle(ChatFormatting.GRAY));
@@ -124,8 +124,8 @@ public final class LightingContent {
         ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()) {
             @Override public void appendHoverText(ItemStack s, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
                 super.appendHoverText(s, ctx, lines, flag);
-                lines.add(Component.translatable("block.mycraft.electric_light.hint").withStyle(ChatFormatting.GRAY));
-                lines.add(Component.translatable("item.mycraft.electric_light.stats", kind.radius, kind.fePerTick).withStyle(ChatFormatting.DARK_AQUA));
+                lines.add(Component.translatable("block.coppermine.electric_light.hint").withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable("item.coppermine.electric_light.stats", kind.radius, kind.fePerTick).withStyle(ChatFormatting.DARK_AQUA));
             }
         });
         return block;

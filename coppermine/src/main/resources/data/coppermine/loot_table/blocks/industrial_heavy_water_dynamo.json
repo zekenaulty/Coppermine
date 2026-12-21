@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "coppermine:industrial_heavy_water_dynamo",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "source": "block_entity",
+              "include": [
+                "coppermine:mill_output_rpm",
+                "coppermine:mill_reversed"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

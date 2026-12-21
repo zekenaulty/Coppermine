@@ -25,7 +25,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 
 /** Explicitly supplied, test-source-only visual samples. No natural Survival progress is claimed. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class ArmorPlayReview {
     static final String WORLD_NAME="Clockwork Armor Review";
     private static final String TAG="CopperlineArmorReviewDisplay";

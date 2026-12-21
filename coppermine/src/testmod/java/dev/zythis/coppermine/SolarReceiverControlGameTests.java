@@ -18,7 +18,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** The receiver must let a player choose ordinary heat without spending a superheated reserve. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class SolarReceiverControlGameTests {
     @GameTest(template = "test_room", timeoutTicks = 100)

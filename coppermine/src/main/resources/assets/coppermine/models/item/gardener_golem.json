@@ -1,0 +1,5 @@
+{
+  "parent": "coppermine:item/bench_golem_base",
+  "loader": "coppermine:bench_golem",
+  "role": "gardener"
+}

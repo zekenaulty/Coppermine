@@ -21,7 +21,7 @@ import static dev.zythis.coppermine.StationChannelGameTests.switchOn;
 import static dev.zythis.coppermine.StationChannels.index;
 
 /** The same station wiring must control actual heat delivery without bypassing local stops. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class CompactReactorSignalGameTests {
     private static final BlockPos AT = new BlockPos(3, 2, 3), EAST = AT.east(), WEST = AT.west();
     private static final int RED = DyeColor.RED.getId(), BLUE = DyeColor.BLUE.getId(), LIME = DyeColor.LIME.getId();

@@ -53,7 +53,7 @@ public final class SkillTrees {
     private static final int[] DISCOVERY_RANKS = {5, 15, 25, 40};
     private static final String[] MINING_REWARDS = {"2 Quartz Chips", "2 Luminous Grit", "2 Lapis Concentrate", "2 Tin Fines"};
     private static final String[] MINING_REQUIREMENTS = {"Obtain Quartz Chips", "Obtain Luminous Grit", "Obtain Lapis Concentrate", "Obtain Tin Ingot"};
-    private static final String[] MINING_FACTS = {"assay/first_quartz_chips", "assay/first_luminous_grit", "assay/first_lapis_concentrate", "shop/discovered/mycraft/tin_ingot"};
+    private static final String[] MINING_FACTS = {"assay/first_quartz_chips", "assay/first_luminous_grit", "assay/first_lapis_concentrate", "shop/discovered/coppermine/tin_ingot"};
     private static final String[] HARVEST_REWARDS = {"2 Bone Meal", "1 Flax Seed", "1 Honeycomb", "1 Moss Block"};
     private static final String[] HARVEST_REQUIREMENTS = {"Fieldwork or fishing", "Complete the village growing beds; fieldwork", "Overworld timber", "Overworld timber, fieldwork or fishing"};
 

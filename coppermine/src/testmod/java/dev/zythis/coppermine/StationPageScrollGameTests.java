@@ -11,7 +11,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Scrollbars ask the server for a page directly (#242): checked, and never while an item is on the cursor. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class StationPageScrollGameTests {
     private StationPageScrollGameTests() {}
 

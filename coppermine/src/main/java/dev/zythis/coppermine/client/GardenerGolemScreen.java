@@ -23,7 +23,7 @@ public final class GardenerGolemScreen extends StationScreen<GardenerGolemMenu> 
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         stationFrame(g, StationArt.GARDENER);g.fill(leftPos+5,topPos+16,leftPos+181,topPos+122,0xe03d5236);
         var e=menu.golem();
-        StationUi.status(g,font,Component.translatable("gui.mycraft.gardener.pot_choices"),
+        StationUi.status(g,font,Component.translatable("gui.coppermine.gardener.pot_choices"),
                 leftPos+11,topPos+21,109,3,StationUi.PANEL_TEXT);
         for(var slot:menu.slots)StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
         if(e==null)return;
@@ -35,7 +35,7 @@ public final class GardenerGolemScreen extends StationScreen<GardenerGolemMenu> 
     }
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){
         super.renderLabels(g,mx,my);
-        g.drawString(font,Component.translatable("gui.mycraft.gardener.tools"),GardenerGolemMenu.HOE_X,GardenerGolemMenu.TOOLS_Y-10,0xffeee2c5,false);
+        g.drawString(font,Component.translatable("gui.coppermine.gardener.tools"),GardenerGolemMenu.HOE_X,GardenerGolemMenu.TOOLS_Y-10,0xffeee2c5,false);
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
         super.render(g,mx,my,dt);renderTooltip(g,mx,my);

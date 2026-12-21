@@ -15,13 +15,13 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
-@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class GolemClient {
     private GolemClient() {}
 
     @SubscribeEvent
     public static void itemModels(ModelEvent.RegisterGeometryLoaders event) {
-        event.register(ResourceLocation.fromNamespaceAndPath("mycraft", "bench_golem"), BenchGolemItemModel.LOADER);
+        event.register(ResourceLocation.fromNamespaceAndPath("coppermine", "bench_golem"), BenchGolemItemModel.LOADER);
     }
 
     @SubscribeEvent

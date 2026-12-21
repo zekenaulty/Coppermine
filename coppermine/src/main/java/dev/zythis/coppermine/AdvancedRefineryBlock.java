@@ -14,7 +14,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidUtil;
 
-@net.neoforged.fml.common.EventBusSubscriber(modid="mycraft")
+@net.neoforged.fml.common.EventBusSubscriber(modid="coppermine")
 public final class AdvancedRefineryBlock extends DryRefinerBlock<AdvancedRefineryEntity> implements ConduitConnectable{
     public AdvancedRefineryBlock(Properties p){super(p);}
     @Override public boolean canConnectConduit(net.minecraft.world.level.BlockGetter level,BlockPos pos,BlockState state,Direction side,ConduitDomain domain){
@@ -47,14 +47,14 @@ public final class AdvancedRefineryBlock extends DryRefinerBlock<AdvancedRefiner
         if(!(player instanceof ServerPlayer p)||!IntegrationContent.mayModify(p,pos,hand))return ItemInteractionResult.FAIL;
         var e=getBlockEntity(l,pos);if(e==null||!e.table().canOpen(p))return ItemInteractionResult.FAIL;
         if(RefineryHearth.accepts(stack)){
-            if(e.installHearth(stack)){stack.consume(1,p);p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.mycraft.refinery.hearth_fitted"),true);}
-            else p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.mycraft.refinery.hearth_full"),true);
+            if(e.installHearth(stack)){stack.consume(1,p);p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.coppermine.refinery.hearth_fitted"),true);}
+            else p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.coppermine.refinery.hearth_full"),true);
             return ItemInteractionResult.CONSUME;
         }
         if(PowerContent.isGenerator(stack)){
-            if(e.installGenerator(stack)){stack.consume(1,p);p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.mycraft.refinery.generator_fitted"),true);
+            if(e.installGenerator(stack)){stack.consume(1,p);p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.coppermine.refinery.generator_fitted"),true);
                 PowerQuests.witness(p,PowerQuests.REFINERY_PLANT,"Power plant · The refinery now makes FE for your line.");}
-            else p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.mycraft.refinery.generator_full",RefineryGenerator.LIMIT),true);
+            else p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.coppermine.refinery.generator_full",RefineryGenerator.LIMIT),true);
             return ItemInteractionResult.CONSUME;
         }
         if(RefineryBatteries.accepts(stack)||RefineryThermalCells.accepts(stack)){
@@ -63,7 +63,7 @@ public final class AdvancedRefineryBlock extends DryRefinerBlock<AdvancedRefiner
             if(check.allowed()&&RefineryComponents.install(e.table(),p,stack,false)==1){
                 boolean battery=check.id()==RefineryComponents.ComponentId.FE_BATTERY;
                 stack.consume(1,p);
-                p.displayClientMessage(net.minecraft.network.chat.Component.translatable(battery?"message.mycraft.refinery.battery_fitted":"message.mycraft.refinery.thermal_cell_fitted",
+                p.displayClientMessage(net.minecraft.network.chat.Component.translatable(battery?"message.coppermine.refinery.battery_fitted":"message.coppermine.refinery.thermal_cell_fitted",
                     battery?e.batteries.count():e.thermalCells.count(),battery?RefineryBatteries.LIMIT:RefineryThermalCells.LIMIT),true);
             }else p.displayClientMessage(net.minecraft.network.chat.Component.literal(check.reason()==null?"Not a compatible refinery component.":check.reason()),true);
             return ItemInteractionResult.CONSUME;

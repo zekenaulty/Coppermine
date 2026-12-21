@@ -31,7 +31,7 @@ final class StationNeighbourView {
     private static final int W = 52, H = 19, GOLD = StationUi.WARNING, MINT = 0xff78ffde;
     private static final int TO = ProjectTableMenu.TO_BLOCK, FROM = ProjectTableMenu.FROM_BLOCK;
     private static Component text(String key, Object... args) {
-        return Component.translatable("gui.mycraft.station_neighbours." + key, args);
+        return Component.translatable("gui.coppermine.station_neighbours." + key, args);
     }
     private final ProjectTableMenu menu;
     private final MachineItemSidePanel<PortMode> panel;
@@ -127,7 +127,7 @@ final class StationNeighbourView {
                 ConduitScene.miniature(g, state, tx + 9, ty + 8, 9f);
             } else {
                 g.renderOutline(tx + 3, ty + 2, 12, 12, 0xff587b72);
-                g.drawCenteredString(font, Component.translatable("gui.mycraft.machine_sides.short." + side.getName()),
+                g.drawCenteredString(font, Component.translatable("gui.coppermine.machine_sides.short." + side.getName()),
                         tx + 9, ty + 4, StationUi.SUCCESS);
             }
             g.pose().pushPose();

@@ -61,7 +61,7 @@ public final class ClockworkChopper extends VehicleEntity {
         if ((buttons & ~127)!=0) return;
         if ((buttons & SHIFT_GEAR)!=0 && (keys & SHIFT_GEAR)==0){
             entityData.set(GEAR,(gear()+1)%TRAVEL.length);
-            pilot.displayClientMessage(Component.translatable("chopper.mycraft.gear."+gear()),true);
+            pilot.displayClientMessage(Component.translatable("chopper.coppermine.gear."+gear()),true);
         }
         keys=buttons;
         lastInputTick=tickCount;

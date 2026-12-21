@@ -40,7 +40,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Native paid shots, combat events and service transactions qualify each physical pistol's slaying record. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class PistolMasteryGameTests {
     private static final InteractionHand MAIN = InteractionHand.MAIN_HAND;
 
@@ -397,9 +397,9 @@ public final class PistolMasteryGameTests {
         PistolMastery.recordKill(pistol, EntityType.CREEPER);
         h.assertTrue(PistolMastery.kills(pistol, EntityType.CREEPER) == PistolMastery.MAX_KILLS, "capped kill counter overflowed");
         var shot = source(h, player, pistol);
-        var shotData = shot.getPersistentData().getCompound("MycraftPistolMasteryShot");
+        var shotData = shot.getPersistentData().getCompound("CopperminePistolMasteryShot");
         var ranks = shotData.getCompound("Ranks"); ranks.putInt("minecraft:creeper", Integer.MAX_VALUE); ranks.putInt("minecraft:zombie", -7);
-        shotData.put("Ranks", ranks); shot.getPersistentData().put("MycraftPistolMasteryShot", shotData);
+        shotData.put("Ranks", ranks); shot.getPersistentData().put("CopperminePistolMasteryShot", shotData);
         var saved = shot.saveWithoutId(new CompoundTag()); shot.discard();
         var restored = FlintlockContent.SHOT.get().create(h.getLevel()); restored.load(saved); restored.setOwner(player);
         NeoForge.EVENT_BUS.post(new EntityJoinLevelEvent(restored, h.getLevel(), true));

@@ -3,7 +3,7 @@
   "filename": "toolmaking",
   "order_index": 7,
   "icon": {
-    "id": "mycraft:omni_tool",
+    "id": "coppermine:omni_tool",
     "count": 1
   },
   "quests": [
@@ -12,7 +12,7 @@
       "x": -1,
       "y": -6,
       "icon": {
-        "id": "mycraft:flintlock_pistol",
+        "id": "coppermine:flintlock_pistol",
         "count": 1
       },
       "optional": true,
@@ -48,7 +48,7 @@
       "x": 3,
       "y": -6,
       "icon": {
-        "id": "mycraft:bronze_ingot",
+        "id": "coppermine:bronze_ingot",
         "count": 1
       },
       "optional": true,
@@ -57,7 +57,7 @@
           "id": "08AFF95A1B0A9594",
           "type": "item",
           "item": {
-            "id": "mycraft:bronze_ingot",
+            "id": "coppermine:bronze_ingot",
             "count": 1
           }
         }
@@ -68,7 +68,7 @@
       "x": 5,
       "y": -6,
       "icon": {
-        "id": "mycraft:flintlock_barrel",
+        "id": "coppermine:flintlock_barrel",
         "count": 1
       },
       "dependencies": [
@@ -82,7 +82,7 @@
           "id": "47B52AF105662BD9",
           "type": "item",
           "item": {
-            "id": "mycraft:flintlock_barrel",
+            "id": "coppermine:flintlock_barrel",
             "count": 1
           }
         }
@@ -93,7 +93,7 @@
       "x": -7,
       "y": -4,
       "icon": {
-        "id": "mycraft:omni_tool",
+        "id": "coppermine:omni_tool",
         "count": 1
       },
       "optional": true,
@@ -109,7 +109,7 @@
       "x": -5,
       "y": -4,
       "icon": {
-        "id": "mycraft:omni_tool",
+        "id": "coppermine:omni_tool",
         "count": 1
       },
       "dependencies": [
@@ -122,7 +122,7 @@
         {
           "id": "500FFF9C2FDCB442",
           "type": "advancement",
-          "advancement": "mycraft:tools/seasoned"
+          "advancement": "coppermine:tools/seasoned"
         }
       ]
     },
@@ -131,7 +131,7 @@
       "x": -1,
       "y": -4,
       "icon": {
-        "id": "mycraft:flintlock_pistol",
+        "id": "coppermine:flintlock_pistol",
         "count": 1
       },
       "optional": true,
@@ -140,7 +140,7 @@
           "id": "5EF7C68771D46896",
           "type": "item",
           "item": {
-            "id": "mycraft:flintlock_pistol",
+            "id": "coppermine:flintlock_pistol",
             "count": 1
           }
         }
@@ -151,7 +151,7 @@
       "x": 1,
       "y": -4,
       "icon": {
-        "id": "mycraft:flintlock_cartridge",
+        "id": "coppermine:flintlock_cartridge",
         "count": 1
       },
       "optional": true,
@@ -160,7 +160,7 @@
           "id": "180851B88D34126C",
           "type": "item",
           "item": {
-            "id": "mycraft:flintlock_cartridge",
+            "id": "coppermine:flintlock_cartridge",
             "count": 1
           },
           "count": 8
@@ -172,7 +172,7 @@
       "x": 3,
       "y": -4,
       "icon": {
-        "id": "mycraft:clockwork_shotgun",
+        "id": "coppermine:clockwork_shotgun",
         "count": 1
       },
       "optional": true,
@@ -181,7 +181,7 @@
           "id": "4C051B047F9B26A4",
           "type": "item",
           "item": {
-            "id": "mycraft:clockwork_shotgun",
+            "id": "coppermine:clockwork_shotgun",
             "count": 1
           }
         }
@@ -192,7 +192,7 @@
       "x": 5,
       "y": -4,
       "icon": {
-        "id": "mycraft:shotgun_double_barrel",
+        "id": "coppermine:shotgun_double_barrel",
         "count": 1
       },
       "dependencies": [
@@ -208,7 +208,7 @@
           "id": "365477A8976E9F67",
           "type": "item",
           "item": {
-            "id": "mycraft:shotgun_double_barrel",
+            "id": "coppermine:shotgun_double_barrel",
             "count": 1
           }
         }
@@ -232,7 +232,7 @@
         {
           "id": "13450273C815C2C7",
           "type": "advancement",
-          "advancement": "mycraft:tools/first_turn"
+          "advancement": "coppermine:tools/first_turn"
         }
       ]
     },
@@ -241,7 +241,7 @@
       "x": -5,
       "y": -2,
       "icon": {
-        "id": "mycraft:omni_tool",
+        "id": "coppermine:omni_tool",
         "count": 1
       },
       "dependencies": [
@@ -254,7 +254,7 @@
         {
           "id": "16DC60FCCAA8A484",
           "type": "advancement",
-          "advancement": "mycraft:tools/graded"
+          "advancement": "coppermine:tools/graded"
         }
       ]
     },
@@ -276,7 +276,7 @@
         {
           "id": "18D89B9AF2019DF1",
           "type": "advancement",
-          "advancement": "mycraft:tools/invested"
+          "advancement": "coppermine:tools/invested"
         }
       ]
     },
@@ -285,7 +285,7 @@
       "x": 1,
       "y": -2,
       "icon": {
-        "id": "mycraft:clockwork_chestplate",
+        "id": "coppermine:clockwork_chestplate",
         "count": 1
       },
       "optional": true,
@@ -301,7 +301,7 @@
       "x": 3,
       "y": -2,
       "icon": {
-        "id": "mycraft:toolmaking_module",
+        "id": "coppermine:toolmaking_module",
         "count": 1
       },
       "optional": true,
@@ -310,7 +310,7 @@
           "id": "61520738515A6715",
           "type": "item",
           "item": {
-            "id": "mycraft:toolmaking_module",
+            "id": "coppermine:toolmaking_module",
             "count": 1
           }
         }
@@ -321,7 +321,7 @@
       "x": 5,
       "y": -2,
       "icon": {
-        "id": "mycraft:flintlock_action",
+        "id": "coppermine:flintlock_action",
         "count": 1
       },
       "dependencies": [
@@ -335,7 +335,7 @@
           "id": "787643187A8D212B",
           "type": "item",
           "item": {
-            "id": "mycraft:flintlock_action",
+            "id": "coppermine:flintlock_action",
             "count": 1
           }
         }
@@ -359,7 +359,7 @@
         {
           "id": "6D9BD23E95346A22",
           "type": "advancement",
-          "advancement": "mycraft:tools/added_function"
+          "advancement": "coppermine:tools/added_function"
         }
       ]
     },
@@ -368,7 +368,7 @@
       "x": -5,
       "y": 0,
       "icon": {
-        "id": "mycraft:omni_tool",
+        "id": "coppermine:omni_tool",
         "count": 1
       },
       "tasks": [
@@ -376,7 +376,7 @@
           "id": "1F099AE81EC63606",
           "type": "item",
           "item": {
-            "id": "mycraft:omni_tool",
+            "id": "coppermine:omni_tool",
             "count": 1
           }
         }
@@ -400,7 +400,7 @@
         {
           "id": "77A84A335FF0E3BC",
           "type": "advancement",
-          "advancement": "mycraft:tools/treated"
+          "advancement": "coppermine:tools/treated"
         }
       ]
     },
@@ -409,7 +409,7 @@
       "x": 1,
       "y": 0,
       "icon": {
-        "id": "mycraft:rose_gold_ingot",
+        "id": "coppermine:rose_gold_ingot",
         "count": 1
       },
       "optional": true,
@@ -418,7 +418,7 @@
           "id": "24F4E595593DF217",
           "type": "item",
           "item": {
-            "id": "mycraft:rose_gold_ingot",
+            "id": "coppermine:rose_gold_ingot",
             "count": 1
           }
         }
@@ -429,7 +429,7 @@
       "x": 3,
       "y": 0,
       "icon": {
-        "id": "mycraft:steel_ingot",
+        "id": "coppermine:steel_ingot",
         "count": 1
       },
       "optional": true,
@@ -438,7 +438,7 @@
           "id": "19ED4C61CBE49F6F",
           "type": "item",
           "item": {
-            "id": "mycraft:steel_ingot",
+            "id": "coppermine:steel_ingot",
             "count": 1
           }
         }
@@ -449,7 +449,7 @@
       "x": 5,
       "y": 0,
       "icon": {
-        "id": "mycraft:flintlock_sight",
+        "id": "coppermine:flintlock_sight",
         "count": 1
       },
       "dependencies": [
@@ -464,7 +464,7 @@
           "id": "2EB18B1E84F9FAAD",
           "type": "item",
           "item": {
-            "id": "mycraft:flintlock_sight",
+            "id": "coppermine:flintlock_sight",
             "count": 1
           }
         }
@@ -488,7 +488,7 @@
         {
           "id": "1C6275213506A9DD",
           "type": "advancement",
-          "advancement": "mycraft:tools/engineering"
+          "advancement": "coppermine:tools/engineering"
         }
       ]
     },
@@ -497,7 +497,7 @@
       "x": 1,
       "y": 3,
       "icon": {
-        "id": "mycraft:mixer_golem",
+        "id": "coppermine:mixer_golem",
         "count": 1
       },
       "dependencies": [
@@ -510,7 +510,7 @@
         {
           "id": "4DEC82D66AAEAA3D",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_mixer_golem"
+          "advancement": "coppermine:quarry/made_mixer_golem"
         }
       ]
     },
@@ -519,14 +519,14 @@
       "x": -1,
       "y": 4,
       "icon": {
-        "id": "mycraft:gardener_golem",
+        "id": "coppermine:gardener_golem",
         "count": 1
       },
       "tasks": [
         {
           "id": "18B2ED971E35E1B6",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_gardener_golem"
+          "advancement": "coppermine:quarry/made_gardener_golem"
         }
       ]
     },
@@ -535,7 +535,7 @@
       "x": 3,
       "y": 4,
       "icon": {
-        "id": "mycraft:artisan_golem",
+        "id": "coppermine:artisan_golem",
         "count": 1
       },
       "dependencies": [
@@ -550,7 +550,7 @@
         {
           "id": "0EE3F4B14C181E9B",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_artisan_golem"
+          "advancement": "coppermine:quarry/made_artisan_golem"
         }
       ]
     },
@@ -559,7 +559,7 @@
       "x": -7,
       "y": 5,
       "icon": {
-        "id": "mycraft:work_belt",
+        "id": "coppermine:work_belt",
         "count": 1
       },
       "optional": true,
@@ -568,7 +568,7 @@
           "id": "3F90984B592C2FD9",
           "type": "item",
           "item": {
-            "id": "mycraft:work_belt",
+            "id": "coppermine:work_belt",
             "count": 1
           }
         }
@@ -579,7 +579,7 @@
       "x": -5,
       "y": 5,
       "icon": {
-        "id": "mycraft:barrel_drawer",
+        "id": "coppermine:barrel_drawer",
         "count": 1
       },
       "dependencies": [
@@ -600,7 +600,7 @@
       "x": 1,
       "y": 5,
       "icon": {
-        "id": "mycraft:press_golem",
+        "id": "coppermine:press_golem",
         "count": 1
       },
       "dependencies": [
@@ -613,7 +613,7 @@
         {
           "id": "57D3E49D2E73252C",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_press_golem"
+          "advancement": "coppermine:quarry/made_press_golem"
         }
       ]
     },
@@ -622,7 +622,7 @@
       "x": 3,
       "y": 6,
       "icon": {
-        "id": "mycraft:mechanical_assembly_golem",
+        "id": "coppermine:mechanical_assembly_golem",
         "count": 1
       },
       "optional": true,
@@ -630,7 +630,7 @@
         {
           "id": "0FDF260D5C0BFF2B",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_assembly_golem"
+          "advancement": "coppermine:quarry/made_assembly_golem"
         }
       ]
     }

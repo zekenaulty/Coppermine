@@ -24,11 +24,11 @@ import net.neoforged.neoforge.items.IItemHandler;
  * <p>Which blocks count is data, not code. A block is reached only if it is in one of these block tags, so a furnace
  * or another mod's machine is never mistaken for a chest just because it has slots:
  * <ul>
- *   <li>{@code mycraft:golem_reach/storage}: chests, barrels, vaults. Golems fetch missing ingredients from them, and
+ *   <li>{@code coppermine:golem_reach/storage}: chests, barrels, vaults. Golems fetch missing ingredients from them, and
  *       put finished items there when the workstation drawer is full.</li>
- *   <li>{@code mycraft:golem_reach/conveyors}: depots and belts. Golems take ingredients off them, but never put
+ *   <li>{@code coppermine:golem_reach/conveyors}: depots and belts. Golems take ingredients off them, but never put
  *       finished items back on: a conveyor carries things somewhere, it is not storage.</li>
- *   <li>{@code mycraft:golem_reach/fluid_sources}: Springs and tanks. Golems draw water, lava and other recipe fluids
+ *   <li>{@code coppermine:golem_reach/fluid_sources}: Springs and tanks. Golems draw water, lava and other recipe fluids
  *       from them.</li>
  * </ul>
  * A mod added later joins by adding its blocks to these tags, with {@code "required": false} entries so the pack still

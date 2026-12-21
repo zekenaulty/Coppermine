@@ -21,9 +21,9 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Finite encounter actors. These types have no natural spawn entries or reinforcement goals. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class DungeonBestiary {
-    private static final DeferredRegister<EntityType<?>> TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, "mycraft");
+    private static final DeferredRegister<EntityType<?>> TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, "coppermine");
     public static final Supplier<EntityType<RivetGoblin>> GOBLIN = mob("rivet_goblin", RivetGoblin::new, .57f, 1.28f);
     public static final Supplier<EntityType<Vindicator>> AXEMAN = mob("rivet_axeman", Vindicator::new, .6f, 1.95f);
     public static final Supplier<EntityType<Pillager>> MARKSMAN = mob("ratchet_marksman", Pillager::new, .6f, 1.95f);
@@ -33,7 +33,7 @@ public final class DungeonBestiary {
 
     private static <T extends Mob> Supplier<EntityType<T>> mob(String id, EntityType.EntityFactory<T> factory, float width, float height) {
         return TYPES.register(id, () -> EntityType.Builder.of(factory, MobCategory.MONSTER)
-            .sized(width, height).clientTrackingRange(10).build("mycraft:" + id));
+            .sized(width, height).clientTrackingRange(10).build("coppermine:" + id));
     }
 
     static void register(IEventBus bus) {

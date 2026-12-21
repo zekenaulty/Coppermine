@@ -61,7 +61,7 @@ class LegacyItemsTests(unittest.TestCase):
             path = root / "item/omni/base_0_gui.json"
             path.parent.mkdir(parents=True)
             name = "item/omni/base_0_fixed"
-            layers = {"layer0": "mycraft:" + name, "layer1": "mycraft:item/omni/base_0_metal"}
+            layers = {"layer0": "coppermine:" + name, "layer1": "coppermine:item/omni/base_0_metal"}
             path.write_text(json.dumps({"textures": layers}))
             self.assertEqual(legacy._pair(name, root), "item/omni/base_0_metal")
             layers["layer1"], layers["layer0"] = layers["layer0"], layers["layer1"]

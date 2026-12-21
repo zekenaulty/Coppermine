@@ -40,7 +40,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
  * normal game path; visit teleports only for inspection. Mark supplies one gold block and a barrel holding
  * seventeen quartz. Neither assisted travel nor supplied markers establish earned Survival progression.
  */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class NearbyVillagePlayReview {
     private static final String WORLD_NAME = "Copperline Nearby Village Review";
     private static final String RECORDS = "NearbyVillagePlayReview";

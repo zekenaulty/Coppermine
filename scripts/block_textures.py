@@ -21,7 +21,7 @@ from art.texture_sheets import Tile, digest, palette, prepare, request_image, sp
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / "coppermine/src/main/resources/assets/mycraft"
+ASSETS = ROOT / "coppermine/src/main/resources/assets/coppermine"
 WORK = ROOT / ".local/copperline-64x"
 PACK = "Copperline-64x.zip"
 
@@ -178,14 +178,14 @@ def inventory(args, work, packs, consumers):
     # Collect consumers first. A texture can be used exclusively by a different mod.
     sources = {}
     with ExitStack() as stack:
-        for ns, jar in [("mycraft", None), *sorted(jars.items())]:
+        for ns, jar in [("coppermine", None), *sorted(jars.items())]:
             z = stack.enter_context(zipfile.ZipFile(jar)) if jar else None
             if ns == "minecraft" and ("version.json" not in z.namelist()
                                       or json.loads(z.read("version.json")).get("id") != "1.21.1"):
                 raise ValueError("Expected a Minecraft 1.21.1 client JAR")
             sources[ns] = load_sources(args.assets, ns, z, packs, consumers)
         for ns, (models, blocks, root, covered) in sources.items():
-            folder = work if ns == "mycraft" else work / "mods" / resource(ns)
+            folder = work if ns == "coppermine" else work / "mods" / resource(ns)
             if args.action == "build" and args.namespace in ("all", ns):
                 recover(folder, root)
             tiles, review = {}, {}
@@ -208,7 +208,7 @@ def inventory(args, work, packs, consumers):
                 except ValueError as exc:
                     review[name] = str(exc)
                     continue
-                if ns != "mycraft" and tile.source is None:
+                if ns != "coppermine" and tile.source is None:
                     # Mods can bind a dynamic sprite at runtime, e.g. Create's track overlay.
                     review[name] = "No static source in the mod JAR"
                 else:
@@ -246,7 +246,7 @@ def collection_files(work, library):
             path = library.target(rel)
         else:
             path = directory / "textures" / (name + ".png")
-        entry = f"assets/mycraft/textures/{name}.png"
+        entry = f"assets/coppermine/textures/{name}.png"
         yield entry, checked(path, record["output"])
         if "metadata" in record:
             yield entry + ".mcmeta", checked(path.with_suffix(".png.mcmeta"), record["metadata"])
@@ -264,7 +264,7 @@ def package(work, libraries, filename, install):
         if filename == PACK and (work / "collection/manifest.json").exists():
             description = "Copperline | Clockwork & copper"
         write("pack.mcmeta", encode({"pack": {"pack_format": 34, "description": description + " | 64x"}}))
-        for entry, data in collection_files(work, libraries["mycraft"]):
+        for entry, data in collection_files(work, libraries["coppermine"]):
             write(entry, data)
             if entry.startswith("assets/") and entry.endswith(".png"):
                 packed.append(entry)
@@ -477,7 +477,7 @@ def main(argv=None):
     parser.add_argument("--sheet-plan", type=Path, help="Original material sheet recipe for plan or pack")
     parser.add_argument("--sheet-art", type=Path, help="Local finished sheet to import with pack")
     parser.add_argument("--install", action="store_true", help="Copy/update this overlay in --client")
-    parser.add_argument("--namespace", default="mycraft", help="Mod from scan, or all for a shared budget")
+    parser.add_argument("--namespace", default="coppermine", help="Mod from scan, or all for a shared budget")
     parser.add_argument("--mode", choices=["gaps", "original"], default="gaps",
                         help="Respect installed patches or create a separate house collection")
     parser.add_argument("--block", help="Blockstate or model name, including inherited textures")
@@ -486,7 +486,7 @@ def main(argv=None):
     parser.add_argument("--max-requests", type=int, default=0, help="Maximum new paid calls, default 0")
     parser.add_argument("--model", default="gpt-image-2.6-sunburst")
     parser.add_argument("--quality", default="medium", choices=["low", "medium", "high"])
-    parser.add_argument("--assets", type=Path, default=ASSETS, help="Root of the mycraft namespace")
+    parser.add_argument("--assets", type=Path, default=ASSETS, help="Root of the coppermine namespace")
     parser.add_argument("--out", type=Path, default=WORK, help="Local results, receipts and zip")
     parser.add_argument("--style-pack", type=Path, help="Local PureBDcraft 64x archive")
     args = parser.parse_args(argv)
@@ -505,7 +505,7 @@ def main(argv=None):
         raise ValueError("Choose a separate output folder outside the source assets")
     if args.install and (not args.client or args.action not in ("build", "pack")):
         parser.error("--install requires --client and build or pack")
-    if (args.action == "scan" or args.namespace != "mycraft") and not args.client and not args.minecraft_jar:
+    if (args.action == "scan" or args.namespace != "coppermine") and not args.client and not args.minecraft_jar:
         parser.error("Use --client to locate mods and resource packs")
     if args.namespace == "all" and (args.block or args.texture):
         parser.error("Select one namespace when filtering by block or texture")
@@ -522,7 +522,7 @@ def main(argv=None):
         if args.action == "plan":
             return
     if args.workshop:
-        import_workshop(args, work, libraries["mycraft"])
+        import_workshop(args, work, libraries["coppermine"])
     if args.action == "scan":
         gallery(args, libraries, consumers, work)
         return

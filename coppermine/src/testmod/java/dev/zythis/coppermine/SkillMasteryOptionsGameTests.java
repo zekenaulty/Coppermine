@@ -35,7 +35,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Native rewards and combat verify independent investments, optional discoveries and forty-rank progression. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class SkillMasteryOptionsGameTests {
     /** Keep all eight practice-funded disciplines under the original allocation/refund contract. */
     private static java.util.List<SkillTrees.Skill> disciplines() {
@@ -150,7 +150,7 @@ public final class SkillMasteryOptionsGameTests {
             && !SkillTrees.purchase(player, node.id()).success() && node.nextCost(4) == SkillTrees.UNPAYABLE,
             "level forty discovery did not terminate after exactly four purchases");
         known(h, player, "assay/first_luminous_grit"); known(h, player, "assay/first_lapis_concentrate");
-        known(h, player, "shop/discovered/mycraft/tin_ingot");
+        known(h, player, "shop/discovered/coppermine/tin_ingot");
         h.assertTrue(SkillTrees.activeDiscoveries(player, skill) == 15, "fully paid and introduced specimen pool is incomplete");
         before = SkillTrees.spent(player, skill);
         var saved = player.saveWithoutId(new CompoundTag()); var loaded = actor(h); loaded.load(saved);
@@ -213,7 +213,7 @@ public final class SkillMasteryOptionsGameTests {
         var player = actor(h); fund(player, SkillTrees.Skill.MINING, 2_000_000);
         branches(h, player, SkillTrees.Skill.MINING, 3); buy(h, player, "mining_discoveries", 4);
         known(h, player, "assay/first_quartz_chips"); known(h, player, "assay/first_luminous_grit");
-        known(h, player, "assay/first_lapis_concentrate"); known(h, player, "shop/discovered/mycraft/tin_ingot");
+        known(h, player, "assay/first_lapis_concentrate"); known(h, player, "shop/discovered/coppermine/tin_ingot");
         buy(h, player, "mining_mastery", 20); buy(h, player, "mining_streamcraft_mastery", 20);
         close(h, PassiveSkillEffects.miningYield(player, true), .55, "pickaxe pocket received the hand-sifting investment");
         close(h, PassiveSkillEffects.handSiftingYield(player, true), .65, "mesh pocket omitted its focused yield");

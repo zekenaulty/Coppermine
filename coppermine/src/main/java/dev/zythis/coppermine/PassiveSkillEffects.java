@@ -31,7 +31,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Purchased passives, applied through native attributes and the existing guarded reward paths. */
 public final class PassiveSkillEffects {
-    private static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(Registries.ATTRIBUTE, "mycraft");
+    private static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(Registries.ATTRIBUTE, "coppermine");
     // These three values are synced by vanilla. BreakSpeed can select the real block on both logical sides,
     // including an Omni-Tool whose mining/woodcutting function is chosen by that block, not its right-click mode.
     static final Holder<Attribute> MINING_SPEED = attribute("skill_mining_speed", 1);
@@ -44,7 +44,7 @@ public final class PassiveSkillEffects {
     private PassiveSkillEffects() {}
 
     private static Holder<Attribute> attribute(String name, double max) {
-        return ATTRIBUTES.register(name, () -> new RangedAttribute("attribute.mycraft." + name, 0, 0, max).setSyncable(true));
+        return ATTRIBUTES.register(name, () -> new RangedAttribute("attribute.coppermine." + name, 0, 0, max).setSyncable(true));
     }
 
     static void register(IEventBus bus) {

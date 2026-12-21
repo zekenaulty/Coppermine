@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GEG",
+    "TBT",
+    "GRG"
+  ],
+  "key": {
+    "G": {
+      "item": "coppermine:solar_generator"
+    },
+    "E": {
+      "item": "coppermine:glowstone_core"
+    },
+    "T": {
+      "item": "create:electron_tube"
+    },
+    "B": {
+      "item": "coppermine:battery"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "result": {
+    "id": "coppermine:glowstone_core_generator",
+    "count": 1
+  }
+}

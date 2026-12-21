@@ -18,7 +18,7 @@ import dev.zythis.coppermine.CopperlineConduitBlock.Link;
 import dev.zythis.coppermine.CopperlineConduitEntity.ItemMode;
 
 /** Conduit faces pull from and push into neighbouring inventories, Ender IO style, on their own. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class ConduitItemGameTests {
     private static ChestBlockEntity chest(GameTestHelper h, BlockPos local) {

@@ -61,8 +61,8 @@ public abstract class FanModuleEntity extends KineticBlockEntity {
             level.setBlock(worldPosition,s.setValue(FanModuleBlock.ACTIVE,active),3);
     }
     protected Component statusText(){
-        return Component.translatable("fan_module.mycraft.status",new FluidStack(medium,1).getHoverName(),reservoir.getFluidAmount(),
-                (int)Math.abs(getSpeed()),Component.translatable("fan_module.mycraft."+(!mediumReady()?"fill":getSpeed()==0?"stopped":getBlockState().getValue(FanModuleBlock.ACTIVE)?"active":"ready")));
+        return Component.translatable("fan_module.coppermine.status",new FluidStack(medium,1).getHoverName(),reservoir.getFluidAmount(),
+                (int)Math.abs(getSpeed()),Component.translatable("fan_module.coppermine."+(!mediumReady()?"fill":getSpeed()==0?"stopped":getBlockState().getValue(FanModuleBlock.ACTIVE)?"active":"ready")));
     }
     public boolean acceptsManual(ItemStack held){return false;}
     public boolean onHeldItem(ServerPlayer p,InteractionHand hand){return false;}

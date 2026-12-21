@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "coppermine:block/millers_quern"
+    }
+  }
+}

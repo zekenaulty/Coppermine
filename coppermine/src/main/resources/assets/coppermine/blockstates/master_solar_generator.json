@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "coppermine:block/master_solar_generator"
+    },
+    "lit=true": {
+      "model": "coppermine:block/master_solar_generator_lit"
+    }
+  }
+}

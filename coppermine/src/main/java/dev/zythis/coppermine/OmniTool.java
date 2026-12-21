@@ -444,20 +444,20 @@ public final class OmniTool extends Item {
         if(after==before)return;
         refresh(s);
         if(who instanceof ServerPlayer p&&!(p instanceof FakePlayer)){
-            var fn=Component.translatable("omni.mycraft.function."+f.getSerializedName());
+            var fn=Component.translatable("omni.coppermine.function."+f.getSerializedName());
             int grade=grade(s);
             if(grade>gradeBefore)witness(p,GRADED);
             if(after>=SEASONED)witness(p,SEASONED_FACT);
             if(grade>gradeBefore){
-                p.sendSystemMessage(Component.translatable("message.mycraft.omni_tool.grade",s.getHoverName(),
-                    Component.translatable("omni.mycraft.grade."+grade)).withStyle(ChatFormatting.GOLD));
+                p.sendSystemMessage(Component.translatable("message.coppermine.omni_tool.grade",s.getHoverName(),
+                    Component.translatable("omni.coppermine.grade."+grade)).withStyle(ChatFormatting.GOLD));
                 p.level().playSound(null,p.blockPosition(),SoundEvents.UI_TOAST_CHALLENGE_COMPLETE,SoundSource.PLAYERS,.6f,1.2f);
             }else p.level().playSound(null,p.blockPosition(),SoundEvents.PLAYER_LEVELUP,SoundSource.PLAYERS,.5f,1.4f);
             if((before<SEASONED&&after>=SEASONED)||(before<MASTERY_LEVEL&&after>=MASTERY_LEVEL))
-                p.sendSystemMessage(Component.translatable("message.mycraft.omni_tool."+(after>=MASTERY_LEVEL?"mastered":"seasoned"),s.getHoverName(),fn,
-                    Component.translatable("omni.mycraft.mastery."+f.getSerializedName())).withStyle(ChatFormatting.GOLD));
-            var line=Component.translatable("message.mycraft.omni_tool.level",s.getHoverName(),fn,after);
-            if(capacity(s)>roomBefore)line.append(Component.translatable("message.mycraft.omni_tool.room"));
+                p.sendSystemMessage(Component.translatable("message.coppermine.omni_tool."+(after>=MASTERY_LEVEL?"mastered":"seasoned"),s.getHoverName(),fn,
+                    Component.translatable("omni.coppermine.mastery."+f.getSerializedName())).withStyle(ChatFormatting.GOLD));
+            var line=Component.translatable("message.coppermine.omni_tool.level",s.getHoverName(),fn,after);
+            if(capacity(s)>roomBefore)line.append(Component.translatable("message.coppermine.omni_tool.room"));
             p.displayClientMessage(line.withStyle(ChatFormatting.GOLD),true);
         }
     }
@@ -566,7 +566,7 @@ public final class OmniTool extends Item {
         amount=shrug(s,amount,entity==null?null:entity.getRandom(),WORKING.get());
         int room=Math.max(0,s.getMaxDamage()-1-s.getDamageValue());amount=Math.min(amount,room);
         if(amount>0&&amount==room&&entity instanceof ServerPlayer p){
-            p.displayClientMessage(Component.translatable("message.mycraft.omni_tool.worn",s.getHoverName(),core(s).getDescription()).withStyle(ChatFormatting.RED),true);
+            p.displayClientMessage(Component.translatable("message.coppermine.omni_tool.worn",s.getHoverName(),core(s).getDescription()).withStyle(ChatFormatting.RED),true);
             p.level().playSound(null,p.blockPosition(),SoundEvents.ITEM_BREAK,SoundSource.PLAYERS,.8f,.7f);
         }
         return amount;
@@ -644,7 +644,7 @@ public final class OmniTool extends Item {
             return wouldActOn(ctx,s,state,shift)?warnWorn(s,player):InteractionResult.PASS;
         }
         if(state.getBlock() instanceof IWrenchable&&OmniWrench.autoWrenchable(state.getBlock(),shift)&&!has(s,Function.ENGINEERING)){
-            if(player instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("message.mycraft.omni_tool.needs_engineering").withStyle(ChatFormatting.YELLOW),true);
+            if(player instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("message.coppermine.omni_tool.needs_engineering").withStyle(ChatFormatting.YELLOW),true);
             return InteractionResult.FAIL;
         }
         var axe=useToolAs(ctx,s,Items.IRON_AXE,Function.WOODCUTTING);
@@ -654,7 +654,7 @@ public final class OmniTool extends Item {
                 var hoe=useToolAs(ctx,s,Items.IRON_HOE,Function.TILLING);
                 if(hoe.consumesAction())return hoe;
             }else if(probeAbility(ctx,state,Items.IRON_HOE,ItemAbilities.HOE_TILL)){
-                if(player instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("message.mycraft.omni_tool.needs_tilling").withStyle(ChatFormatting.YELLOW),true);
+                if(player instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("message.coppermine.omni_tool.needs_tilling").withStyle(ChatFormatting.YELLOW),true);
                 return InteractionResult.FAIL;
             }
         }else{
@@ -671,7 +671,7 @@ public final class OmniTool extends Item {
         return InteractionResult.PASS;
     }
     private static InteractionResult warnWorn(ItemStack s,Player player){
-        if(player instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("message.mycraft.omni_tool.worn",s.getHoverName(),core(s).getDescription()).withStyle(ChatFormatting.RED),true);
+        if(player instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("message.coppermine.omni_tool.worn",s.getHoverName(),core(s).getDescription()).withStyle(ChatFormatting.RED),true);
         return InteractionResult.FAIL;
     }
     private InteractionResult useToolAs(UseOnContext ctx,ItemStack s,Item delegate,Function fn){
@@ -749,51 +749,51 @@ public final class OmniTool extends Item {
         return !to.is(this)||!java.util.Objects.equals(id(from),id(to))||mode(from)!=mode(to)||broken(from)!=broken(to);
     }
     @Override public Component getName(ItemStack s){
-        var m=OmniMaterial.of(core(s));var material=Component.translatable("material.mycraft."+(m==null?"copper":m.material()));
+        var m=OmniMaterial.of(core(s));var material=Component.translatable("material.coppermine."+(m==null?"copper":m.material()));
         int g=grade(s);if(g==0)return Component.translatable(getDescriptionId()+".named",material);
         var name=Component.translatable(getDescriptionId()+".graded",material,g);
         return g>=GRADES.length-1?name.withStyle(ChatFormatting.GOLD):name;
     }
     @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag flag){
         EquipmentGuide.condition(s,lines);
-        lines.add(Component.translatable("item.mycraft.omni_tool.mode",Component.translatable("omni.mycraft.mode."+mode(s).getSerializedName())).withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("item.coppermine.omni_tool.mode",Component.translatable("omni.coppermine.mode."+mode(s).getSerializedName())).withStyle(ChatFormatting.GRAY));
         int g=grade(s),total=masteryLevels(s);
-        var gradeLine=Component.translatable("item.mycraft.omni_tool.grade",Component.translatable("omni.mycraft.grade."+g)).withStyle(rarity(g).color());
-        if(g+1<GRADES.length)gradeLine.append(Component.translatable("item.mycraft.omni_tool.next_grade",GRADES[g+1]-total).withStyle(ChatFormatting.DARK_GRAY));
+        var gradeLine=Component.translatable("item.coppermine.omni_tool.grade",Component.translatable("omni.coppermine.grade."+g)).withStyle(rarity(g).color());
+        if(g+1<GRADES.length)gradeLine.append(Component.translatable("item.coppermine.omni_tool.next_grade",GRADES[g+1]-total).withStyle(ChatFormatting.DARK_GRAY));
         lines.add(gradeLine);
         var clip=ConduitClipboard.clip(s);
-        if(clip!=null)lines.add(Component.translatable("item.mycraft.omni_tool.conduit_clip",ConduitClipboard.describe(clip),clip.size()).withStyle(ChatFormatting.DARK_AQUA));
+        if(clip!=null)lines.add(Component.translatable("item.coppermine.omni_tool.conduit_clip",ConduitClipboard.describe(clip),clip.size()).withStyle(ChatFormatting.DARK_AQUA));
     }
     public static void appendFunctionTips(ItemStack s,List<Component> lines){
         var xp=experience(s);
         for(var f:Function.values()){
-            MutableComponent name=Component.translatable("omni.mycraft.function."+f.getSerializedName());
-            if(!has(s,f)){lines.add(name.append(Component.translatable("item.mycraft.omni_tool.not_added")).withStyle(ChatFormatting.DARK_GRAY));continue;}
+            MutableComponent name=Component.translatable("omni.coppermine.function."+f.getSerializedName());
+            if(!has(s,f)){lines.add(name.append(Component.translatable("item.coppermine.omni_tool.not_added")).withStyle(ChatFormatting.DARK_GRAY));continue;}
             long have=xp.get(f);int l=level(have);
-            var line=Component.translatable("item.mycraft.omni_tool.function",name,l);
-            if(l>=SEASONED)line.append(Component.translatable(l>=MASTERY_LEVEL?"item.mycraft.omni_tool.mastered":"item.mycraft.omni_tool.seasoned"));
+            var line=Component.translatable("item.coppermine.omni_tool.function",name,l);
+            if(l>=SEASONED)line.append(Component.translatable(l>=MASTERY_LEVEL?"item.coppermine.omni_tool.mastered":"item.coppermine.omni_tool.seasoned"));
             if(l<MAX_LEVEL)line.append(Component.literal("  "+(have-LEVELS[l])+"/"+(LEVELS[l+1]-LEVELS[l])).withStyle(ChatFormatting.DARK_GRAY));
             lines.add(line.withStyle(l>0?ChatFormatting.GOLD:ChatFormatting.GRAY));
         }
-        lines.add(Component.translatable("item.mycraft.omni_tool.repair",core(s).getDescription()).withStyle(ChatFormatting.DARK_GRAY));
+        lines.add(Component.translatable("item.coppermine.omni_tool.repair",core(s).getDescription()).withStyle(ChatFormatting.DARK_GRAY));
     }
     public static void appendWorkshopTips(ItemStack s,List<Component> lines){
         EquipmentGuide.history(s,lines);
         var treated=upgrades(s).treatments();
-        var slots=Component.translatable("item.mycraft.omni_tool.capacity",upgrades(s).treated(),capacity(s)).withStyle(ChatFormatting.GRAY);
+        var slots=Component.translatable("item.coppermine.omni_tool.capacity",upgrades(s).treated(),capacity(s)).withStyle(ChatFormatting.GRAY);
         for(var t:OmniTreatment.Treatment.values()){
             int l=treated.getOrDefault(t,0);if(l<=0)continue;
             slots.append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY))
-                .append(Component.translatable("treatment.mycraft."+t.getSerializedName()).withStyle(ChatFormatting.AQUA));
+                .append(Component.translatable("treatment.coppermine."+t.getSerializedName()).withStyle(ChatFormatting.AQUA));
             if(t.maxLevel>1)slots.append(Component.literal(" "+l).withStyle(ChatFormatting.AQUA));
         }
         lines.add(slots);
-        lines.add(Component.translatable("item.mycraft.omni_tool.linked_collection").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("item.coppermine.omni_tool.linked_collection").withStyle(ChatFormatting.GRAY));
         lines.add(Component.translatable(treatment(s,OmniTreatment.Treatment.GATHERING)>0
-                ?"treatment.mycraft.gathering.hint":"item.mycraft.omni_tool.gathering_fit").withStyle(ChatFormatting.GRAY));
+                ?"treatment.coppermine.gathering.hint":"item.coppermine.omni_tool.gathering_fit").withStyle(ChatFormatting.GRAY));
         for(var t:traits(s))
-            lines.add(Component.translatable("trait.mycraft."+t.getSerializedName()).withStyle(ChatFormatting.GOLD)
+            lines.add(Component.translatable("trait.coppermine."+t.getSerializedName()).withStyle(ChatFormatting.GOLD)
                 .append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY))
-                .append(Component.translatable("trait.mycraft."+t.getSerializedName()+".hint").withStyle(ChatFormatting.GRAY)));
+                .append(Component.translatable("trait.coppermine."+t.getSerializedName()+".hint").withStyle(ChatFormatting.GRAY)));
     }
 }

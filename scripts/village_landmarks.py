@@ -268,11 +268,11 @@ class Site:
 
     def ore_line(self,z):
         # Reuse the shipping plant's inventory tags, power and hopper order.
-        t = n.load(ROOT/"coppermine/src/main/resources/data/mycraft/structure/village/v1/ore_mill.nbt")
+        t = n.load(ROOT/"coppermine/src/main/resources/data/coppermine/structure/village/v1/ore_mill.nbt")
         for (x,y,k),cell in cells(t).items():
             if k==4 and (x==4 and 4<=y<=8 or x==5 and y in (6,8)):
                 self.blocks[6+x-4,y-3,z+4] = cell
-        self.put(8,1,z+4,"mycraft:project_table")
+        self.put(8,1,z+4,"coppermine:project_table")
 
     def tower(self):
         p,f = self.put,self.fill
@@ -525,7 +525,7 @@ def build_street(plan,out):
                 t=n.File({"DataVersion":n.Int(3955),"entities":n.List[n.Compound]()})
                 size=(45,max(y for x,y,z in site.blocks)+1,39)
                 data=encode(t,site.blocks,size)
-                pack.writestr(f"data/mycraft/structure/landmarks/{key}.nbt",data)
+                pack.writestr(f"data/coppermine/structure/landmarks/{key}.nbt",data)
                 target=hashlib.sha256(gzip.decompress(data)).hexdigest()
                 delta=changes(old,site.blocks)
                 write_json(out/(key+".json"),dict(mode="renovation" if old else "new",source=previous,

@@ -18,7 +18,7 @@ import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /** The four racks retain the actual mill items, including their standalone gearbox settings. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class RefineryEngines {
     public static final List<WaterMillTier> TIERS=List.of(WaterMillTier.ADVANCED_COMPACT,WaterMillTier.ADVANCED_HEAVY,
         WaterMillTier.INDUSTRIAL_COMPACT,WaterMillTier.INDUSTRIAL_HEAVY);
@@ -45,11 +45,11 @@ public final class RefineryEngines {
             ||!refinery.table().canOpen(player))return;
         var label=held.getHoverName();
         if(!refinery.installEngine(held)) {
-            player.displayClientMessage(Component.translatable("message.mycraft.engine_rack_full",label,LIMIT),true);
+            player.displayClientMessage(Component.translatable("message.coppermine.engine_rack_full",label,LIMIT),true);
             return;
         }
         held.consume(1,player);
-        player.displayClientMessage(Component.translatable("message.mycraft.engine_fitted",label,refinery.engines.count(tier),LIMIT),true);
+        player.displayClientMessage(Component.translatable("message.coppermine.engine_fitted",label,refinery.engines.count(tier),LIMIT),true);
     }
     public int count(int tier){return racks.get(tier).size();}
     public boolean empty(){return racks.stream().allMatch(List::isEmpty);}

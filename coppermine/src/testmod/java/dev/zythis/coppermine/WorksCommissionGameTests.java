@@ -20,7 +20,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import static dev.zythis.coppermine.IntegrationPlan.Mastery.*;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class WorksCommissionGameTests {
     private static ProjectTableMenu mirror(ProjectTableMenu server, ServerPlayer player) {

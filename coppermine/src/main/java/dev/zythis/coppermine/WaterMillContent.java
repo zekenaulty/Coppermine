@@ -17,10 +17,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.List;
 
 public final class WaterMillContent {
-    private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"mycraft");
-    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"mycraft");
-    private static final DeferredRegister<BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"mycraft");
-    private static final DeferredRegister<MenuType<?>> MENUS=DeferredRegister.create(Registries.MENU,"mycraft");
+    private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"coppermine");
+    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"coppermine");
+    private static final DeferredRegister<BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"coppermine");
+    private static final DeferredRegister<MenuType<?>> MENUS=DeferredRegister.create(Registries.MENU,"coppermine");
     public static final DeferredHolder<Block,CompactWaterMillBlock> STANDARD=mill(WaterMillTier.COMPACT), HEAVY=mill(WaterMillTier.HEAVY),
         ADVANCED_COMPACT=mill(WaterMillTier.ADVANCED_COMPACT), ADVANCED_HEAVY=mill(WaterMillTier.ADVANCED_HEAVY),
         INDUSTRIAL_COMPACT=mill(WaterMillTier.INDUSTRIAL_COMPACT), INDUSTRIAL_HEAVY=mill(WaterMillTier.INDUSTRIAL_HEAVY);
@@ -47,13 +47,13 @@ public final class WaterMillContent {
             @Override public void appendHoverText(ItemStack stack,TooltipContext ctx,List<Component> lines,TooltipFlag flag){
                 super.appendHoverText(stack,ctx,lines,flag);
                 int rpm=CompactWaterMillEntity.carriedRpm(stack);
-                if(rpm>0)lines.add(Component.translatable("item.mycraft.water_mill.set",rpm).withStyle(ChatFormatting.AQUA));
-                if(CompactWaterMillEntity.carriedReverse(stack))lines.add(Component.translatable("item.mycraft.water_mill.reversed").withStyle(ChatFormatting.AQUA));
-                lines.add(Component.translatable("item.mycraft.water_mill.controls").withStyle(ChatFormatting.GRAY));
-                lines.add(Component.translatable("item.mycraft.water_mill."+(tier.sealed?"sealed":"flow")).withStyle(ChatFormatting.GRAY));
-                lines.add(Component.translatable("item.mycraft.water_mill."+tier.key).withStyle(ChatFormatting.GRAY));
-                lines.add(Component.translatable("item.mycraft.water_mill.rated",Math.round(CompactWaterMillEntity.ratedCapacity(tier))).withStyle(ChatFormatting.DARK_AQUA));
-                if(dynamo)lines.add(Component.translatable("item.mycraft.water_dynamo.fe",CompactWaterMillEntity.fePerTick(tier)).withStyle(ChatFormatting.DARK_AQUA));
+                if(rpm>0)lines.add(Component.translatable("item.coppermine.water_mill.set",rpm).withStyle(ChatFormatting.AQUA));
+                if(CompactWaterMillEntity.carriedReverse(stack))lines.add(Component.translatable("item.coppermine.water_mill.reversed").withStyle(ChatFormatting.AQUA));
+                lines.add(Component.translatable("item.coppermine.water_mill.controls").withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable("item.coppermine.water_mill."+(tier.sealed?"sealed":"flow")).withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable("item.coppermine.water_mill."+tier.key).withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable("item.coppermine.water_mill.rated",Math.round(CompactWaterMillEntity.ratedCapacity(tier))).withStyle(ChatFormatting.DARK_AQUA));
+                if(dynamo)lines.add(Component.translatable("item.coppermine.water_dynamo.fe",CompactWaterMillEntity.fePerTick(tier)).withStyle(ChatFormatting.DARK_AQUA));
             }
         });
         return block;

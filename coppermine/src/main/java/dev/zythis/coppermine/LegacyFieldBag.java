@@ -67,6 +67,6 @@ final class LegacyFieldBag extends BundleItem {
 
     @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flags) {
         super.appendHoverText(stack, context, lines, flags);
-        lines.add(Component.translatable("item.mycraft.field_bag.hint"));
+        lines.add(Component.translatable("item.coppermine.field_bag.hint"));
     }
 }

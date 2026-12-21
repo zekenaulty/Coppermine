@@ -17,14 +17,14 @@ if (shippingGame) {
         description = 'Compile the approved quest chapters into FTB cards and native journal pages.'
         def python = System.getProperty('os.name').startsWith('Windows') ? ['py', '-3'] : ['python3']
         commandLine(python + ['scripts/quests.py', 'build'])
-        inputs.files(file('scripts/quests.py'), file('coppermine/src/main/resources/data/mycraft/copperline/shop.json'),
+        inputs.files(file('scripts/quests.py'), file('coppermine/src/main/resources/data/coppermine/copperline/shop.json'),
                      fileTree('coppermine/content/chapters'), fileTree('coppermine/schema'),
-                     fileTree('coppermine/src/main/resources/data/mycraft/data_maps/item'),
-                     fileTree('coppermine/src/main/resources/data/mycraft/advancement'))
+                     fileTree('coppermine/src/main/resources/data/coppermine/data_maps/item'),
+                     fileTree('coppermine/src/main/resources/data/coppermine/advancement'))
         outputs.dir(file('coppermine/overrides/config/ftbquests/quests'))
-        outputs.file(file('coppermine/src/main/resources/data/mycraft/copperline/journal.json'))
-        outputs.dir(file('coppermine/src/main/resources/data/mycraft/advancement/shop/offer'))
-        outputs.dir(file('coppermine/src/main/resources/data/mycraft/advancement/shop/discovered'))
+        outputs.file(file('coppermine/src/main/resources/data/coppermine/copperline/journal.json'))
+        outputs.dir(file('coppermine/src/main/resources/data/coppermine/advancement/shop/offer'))
+        outputs.dir(file('coppermine/src/main/resources/data/coppermine/advancement/shop/discovered'))
     }
     tasks.named('processResources') { dependsOn(questCompiler) }
 }
@@ -83,7 +83,7 @@ questRuns.each { side ->
                 }
             }
             def source = new File(pilot, 'overrides')
-            def record = new File(runDir, '.mycraft-override-hashes.json')
+            def record = new File(runDir, '.coppermine-override-hashes.json')
             def previous = record.isFile() ? new JsonSlurper().parse(record) : [:]
             def hash = { f -> MessageDigest.getInstance('SHA-256').digest(f.bytes).encodeHex().toString() }
             fileTree(source).files.sort().each { src ->
@@ -104,7 +104,7 @@ questRuns.each { side ->
                 } else if (shippingGame && !clientDefaults && !providers.gradleProperty('keepQuestEdits').isPresent()) {
                     // FTB also rewrites SNBT on normal shutdown. Byte differences alone do not
                     // distinguish an editor change from serialization of identical content.
-                    def backup = new File(runDir, ".mycraft-quest-backups/${actual}/${path}")
+                    def backup = new File(runDir, ".coppermine-quest-backups/${actual}/${path}")
                     if (!backup.exists()) {
                         backup.parentFile.mkdirs()
                         Files.copy(dest.toPath(), backup.toPath())

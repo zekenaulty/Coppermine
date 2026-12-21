@@ -1,0 +1,33 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "PCT",
+      "SGS"
+    ],
+    "key": {
+      "P": {
+        "item": "coppermine:crop_pot"
+      },
+      "C": {
+        "item": "create:andesite_casing"
+      },
+      "T": {
+        "item": "coppermine:tree_pot"
+      },
+      "S": {
+        "item": "create:shaft"
+      },
+      "G": {
+        "item": "create:cogwheel"
+      }
+    },
+    "result": {
+      "id": "coppermine:gardener_golem"
+    }
+  },
+  "requires": [
+    "kiln"
+  ],
+  "receipt": "coppermine:quarry/made_gardener_golem"
+}

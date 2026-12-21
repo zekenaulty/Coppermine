@@ -27,7 +27,7 @@ import java.util.Set;
  * (see {@link HubContent}). The Nether, End, and Wilds follow the world's difficulty. Natural hostile spawns are
  * suppressed in the Overworld and the other home dimensions.
  */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class WorldStarts {
     private WorldStarts(){}
     public enum Kind{SKY,STONE,OCEAN,WILDS}

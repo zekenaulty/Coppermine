@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "WHL",
+    " B "
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:water_bucket"
+    },
+    "H": [
+      {
+        "item": "minecraft:hopper"
+      },
+      {
+        "item": "create:chute"
+      }
+    ],
+    "L": {
+      "item": "minecraft:lava_bucket"
+    },
+    "B": {
+      "item": "minecraft:barrel"
+    }
+  },
+  "result": {
+    "id": "coppermine:cobbleforge",
+    "count": 1
+  }
+}

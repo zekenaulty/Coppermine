@@ -39,7 +39,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Native pickup packets and the deferred transition that retains a removed belt on the inventory cursor. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class BeltCursorTransitionGameTests {
     static final class Viewer extends ServerPlayer {
         final List<Packet<?>> sent=new ArrayList<>();

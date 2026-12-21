@@ -1,5 +1,5 @@
 {
   "values": {
-    "mycraft:coal_dust": {"burn_time": 200}
+    "coppermine:coal_dust": {"burn_time": 200}
   }
 }

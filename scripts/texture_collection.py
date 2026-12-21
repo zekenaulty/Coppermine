@@ -96,7 +96,7 @@ def workshop_layers(library, workshop):
 def restore(entry, layer, data, meta):
     """Refuse drift in the shipped defaults, frame timings or renderer masks."""
     outputs, sidecar, details = layer
-    if (not entry.startswith("assets/mycraft/textures/") or not details["method"].startswith("restored workshop ")
+    if (not entry.startswith("assets/coppermine/textures/") or not details["method"].startswith("restored workshop ")
             or {"source", "metadata", "output", "reason"}.intersection(details)):
         raise ValueError(f"Unexpected restored layer {entry}")
     if (sidecar is None) != (meta is None) or (sidecar and

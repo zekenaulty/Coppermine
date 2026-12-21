@@ -3,7 +3,7 @@
   "filename": "underworks",
   "order_index": 8,
   "icon": {
-    "id": "mycraft:dungeon_gate",
+    "id": "coppermine:dungeon_gate",
     "count": 1
   },
   "quests": [
@@ -12,7 +12,7 @@
       "x": -2,
       "y": -2,
       "icon": {
-        "id": "mycraft:survey_compass",
+        "id": "coppermine:survey_compass",
         "count": 1
       },
       "dependencies": [
@@ -25,7 +25,7 @@
         {
           "id": "737E9A1E83FAF096",
           "type": "advancement",
-          "advancement": "mycraft:underworks/bearing"
+          "advancement": "coppermine:underworks/bearing"
         }
       ]
     },
@@ -34,14 +34,14 @@
       "x": -4,
       "y": 0,
       "icon": {
-        "id": "mycraft:dungeon_gate",
+        "id": "coppermine:dungeon_gate",
         "count": 1
       },
       "tasks": [
         {
           "id": "1B3C5338E6C156C5",
           "type": "advancement",
-          "advancement": "mycraft:underworks/hold"
+          "advancement": "coppermine:underworks/hold"
         }
       ]
     },
@@ -62,7 +62,7 @@
         {
           "id": "744492F8920E6379",
           "type": "advancement",
-          "advancement": "mycraft:underworks/entered"
+          "advancement": "coppermine:underworks/entered"
         }
       ]
     },
@@ -83,7 +83,7 @@
         {
           "id": "3F0A3C6AA8834660",
           "type": "advancement",
-          "advancement": "mycraft:underworks/signal"
+          "advancement": "coppermine:underworks/signal"
         }
       ]
     },
@@ -104,7 +104,7 @@
         {
           "id": "5FED00E9E6D3F55C",
           "type": "advancement",
-          "advancement": "mycraft:underworks/conquered"
+          "advancement": "coppermine:underworks/conquered"
         }
       ]
     },
@@ -113,7 +113,7 @@
       "x": -4,
       "y": 2,
       "icon": {
-        "id": "mycraft:hearthstone",
+        "id": "coppermine:hearthstone",
         "count": 1
       },
       "dependencies": [
@@ -126,7 +126,7 @@
         {
           "id": "7121D66AFACA9F92",
           "type": "advancement",
-          "advancement": "mycraft:underworks/return_hold"
+          "advancement": "coppermine:underworks/return_hold"
         }
       ]
     }

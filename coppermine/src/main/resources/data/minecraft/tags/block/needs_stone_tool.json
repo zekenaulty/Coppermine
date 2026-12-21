@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mycraft:tin_block",
-    "mycraft:bronze_block"
+    "coppermine:tin_block",
+    "coppermine:bronze_block"
   ]
 }

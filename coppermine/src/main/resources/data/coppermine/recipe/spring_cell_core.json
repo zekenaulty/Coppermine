@@ -1,0 +1,23 @@
+{
+  "type": "coppermine:equipment_assembly",
+  "category": "equipment",
+  "pattern": [
+    "BCB",
+    "CGC",
+    "BCB"
+  ],
+  "key": {
+    "B": {
+      "item": "coppermine:steel_ingot"
+    },
+    "C": {
+      "item": "coppermine:spring_cell_matrix"
+    },
+    "G": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "id": "coppermine:spring_cell_core"
+  }
+}

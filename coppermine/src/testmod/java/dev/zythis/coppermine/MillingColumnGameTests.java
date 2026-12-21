@@ -35,10 +35,10 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class MillingColumnGameTests {
-    private static Item id(String path){return BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath("mycraft",path)).orElseThrow();}
+    private static Item id(String path){return BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath("coppermine",path)).orElseThrow();}
     private static void motor(ServerLevel l,BlockPos where,Direction face,int rpm){
         l.setBlockAndUpdate(where,AllBlocks.CREATIVE_MOTOR.getDefaultState().setValue(BlockStateProperties.FACING,face));
         ((CreativeMotorBlockEntity)l.getBlockEntity(where)).generatedSpeed.setValue(rpm);

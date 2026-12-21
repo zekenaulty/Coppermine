@@ -1,6 +1,0 @@
-{
-  "parent": "mycraft:block/reinforced_thermal_cell_0",
-  "textures": {
-    "gauge": "minecraft:block/lava_still"
-  }
-}

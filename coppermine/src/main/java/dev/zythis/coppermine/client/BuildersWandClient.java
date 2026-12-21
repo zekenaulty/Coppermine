@@ -22,7 +22,7 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
 /** The Builder's Wand on screen (#222): its chosen block on the slot, a line above the hotbar and outlines of the next click. */
-@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT)
+@EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT)
 public final class BuildersWandClient {
     private BuildersWandClient() {}
 
@@ -31,7 +31,7 @@ public final class BuildersWandClient {
     private static ItemStack countedFor = ItemStack.EMPTY;
     private static long ready;
 
-    @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+    @EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
     static final class Setup {
         @SubscribeEvent static void decorations(RegisterItemDecorationsEvent event) {
             // The chosen block, small in the slot's lower right, so a hotbar of wands reads at a glance.
@@ -76,15 +76,15 @@ public final class BuildersWandClient {
         var wand = held();
         if (wand.isEmpty()) return;
         var block = BuildersWand.selected(wand);
-        var mode = Component.translatable("item.mycraft.builders_wand.mode." + BuildersWand.mode(wand).getSerializedName());
+        var mode = Component.translatable("item.coppermine.builders_wand.mode." + BuildersWand.mode(wand).getSerializedName());
         Component text;
         int color = 0xffd8c59d;
-        if (block.isEmpty()) { text = Component.translatable("hud.mycraft.builders_wand.none", mode); color = 0xffb9c5c4; }
+        if (block.isEmpty()) { text = Component.translatable("hud.coppermine.builders_wand.none", mode); color = 0xffb9c5c4; }
         else {
             long n = ready(block);
-            if (n == Long.MAX_VALUE) text = Component.translatable("hud.mycraft.builders_wand.creative", block.getHoverName(), mode);
+            if (n == Long.MAX_VALUE) text = Component.translatable("hud.coppermine.builders_wand.creative", block.getHoverName(), mode);
             else {
-                text = Component.translatable("hud.mycraft.builders_wand.ready", block.getHoverName(), mode, String.format(Locale.ROOT, "%,d", n));
+                text = Component.translatable("hud.coppermine.builders_wand.ready", block.getHoverName(), mode, String.format(Locale.ROOT, "%,d", n));
                 if (n == 0) color = 0xffe7a38e;
             }
         }

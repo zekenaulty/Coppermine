@@ -16,8 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "coppermine/src/main/resources/data"
-CATALOG = RES / "mycraft/copperline/shop.json"
-POLICY = RES / "mycraft/copperline/shop_pricing.json"
+CATALOG = RES / "coppermine/copperline/shop.json"
+POLICY = RES / "coppermine/copperline/shop_pricing.json"
 
 
 class Invalid(ValueError):
@@ -118,7 +118,7 @@ class Pricing:
     @staticmethod
     def ingredients(document):
         kind = document["type"]
-        if kind == "mycraft:integration":
+        if kind == "coppermine:integration":
             body = document["assembly"]
             kind = "minecraft:crafting_shaped"
         else:

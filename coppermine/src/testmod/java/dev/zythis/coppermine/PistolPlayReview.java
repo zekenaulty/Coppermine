@@ -38,7 +38,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 
 /** Supplied QA scene only. Loading, release, firing and inventory selection require native input. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class PistolPlayReview {
     public static final String WORLD_NAME="Flintlock Pistol Review";
     private static final BlockPos ORIGIN=new BlockPos(90,201,0),TABLE=ORIGIN.offset(4,0,-3);

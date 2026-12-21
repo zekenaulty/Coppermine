@@ -6,7 +6,7 @@ from pathlib import Path
 import json
 from PIL import Image, ImageDraw
 
-ROOT = Path('coppermine/src/main/resources/assets/mycraft')
+ROOT = Path('coppermine/src/main/resources/assets/coppermine')
 CLEAR = (0, 0, 0, 0)
 INK = '#2a1d14'
 LEATHER, LEATHER_LIGHT, LEATHER_DARK = '#8a5530', '#b07444', '#5c351c'
@@ -162,6 +162,6 @@ if __name__ == '__main__':
     for name, draw in ICONS.items():
         draw().save(ROOT / 'textures/item' / f'{name}.png')
         (ROOT / 'models/item' / f'{name}.json').write_text(json.dumps(
-            {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mycraft:item/{name}'}}, indent=2) + '\n')
+            {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'coppermine:item/{name}'}}, indent=2) + '\n')
     (ROOT / 'textures/entity').mkdir(parents=True, exist_ok=True)
     belt_atlas().save(ROOT / 'textures/entity/work_belt.png')

@@ -37,7 +37,7 @@ import top.theillusivec4.curios.api.CuriosApi;
 import static dev.zythis.coppermine.CommissionRewardGameTests.*;
 
 /** Real FTB claims retain their receipts and overflow policy; native parcels retain their atomic retry. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class QuestRewardGameTests {
     private static ServerPlayer actor(GameTestHelper h,String name){
         var p=CopperlineGameTests.actor(h.getLevel(),new GameProfile(UUID.randomUUID(),name));login(p);

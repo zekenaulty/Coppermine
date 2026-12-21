@@ -12,7 +12,7 @@ import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /** Public Hub actions within the server claim; all other FTB protection remains in force. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class ServerClaimHubAccess {
     private ServerClaimHubAccess() { }
 

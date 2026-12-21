@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "coppermine:block/ender_drive"
+    },
+    "facing=east": {
+      "model": "coppermine:block/ender_drive",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "coppermine:block/ender_drive",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "coppermine:block/ender_drive",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "coppermine:block/ender_drive",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "coppermine:block/ender_drive",
+      "x": 90
+    }
+  }
+}

@@ -19,15 +19,15 @@ import net.minecraft.world.item.*;
 /** Handfuls and powered charges share loaded recipes, with their actual feed and payment shown separately. */
 @JeiPlugin
 public final class SiftingJEI implements IModPlugin {
-    private static final RecipeType<SiftingRecipe> TYPE=RecipeType.create("mycraft","refinery_sifting",SiftingRecipe.class);
-    private static final RecipeType<SiftingRecipe> HAND_TYPE=RecipeType.create("mycraft","hand_sifting",SiftingRecipe.class);
-    public ResourceLocation getPluginUid(){return ResourceLocation.fromNamespaceAndPath("mycraft","refinery_meshes");}
+    private static final RecipeType<SiftingRecipe> TYPE=RecipeType.create("coppermine","refinery_sifting",SiftingRecipe.class);
+    private static final RecipeType<SiftingRecipe> HAND_TYPE=RecipeType.create("coppermine","hand_sifting",SiftingRecipe.class);
+    public ResourceLocation getPluginUid(){return ResourceLocation.fromNamespaceAndPath("coppermine","refinery_meshes");}
     public void registerCategories(IRecipeCategoryRegistration r){
         var gui=r.getJeiHelpers().getGuiHelper();r.addRecipeCategories(new Page(gui,false),new Page(gui,true));
     }
     public void registerRecipes(IRecipeRegistration r){
         for(var mesh:RefineryMesh.values())if(mesh!=RefineryMesh.NONE)
-            r.addItemStackInfo(mesh.sample(),Component.translatable("jei.mycraft.sifting.by_hand"));
+            r.addItemStackInfo(mesh.sample(),Component.translatable("jei.coppermine.sifting.by_hand"));
         var level=Minecraft.getInstance().level;
         if(level==null)return;
         var recipes=level.getRecipeManager().getAllRecipesFor(IntegrationContent.SIFTING.get()).stream()
@@ -49,7 +49,7 @@ public final class SiftingJEI implements IModPlugin {
             this.hand=hand;icon=gui.createDrawableItemStack(hand?RefineryMesh.FIBER.sample():new ItemStack(RefinerContent.QUARRY_REFINERY.get()));
         }
         public RecipeType<SiftingRecipe> getRecipeType(){return hand?HAND_TYPE:TYPE;}
-        public Component getTitle(){return Component.translatable(hand?"jei.mycraft.hand_sifting":"jei.mycraft.refinery_sifting");}
+        public Component getTitle(){return Component.translatable(hand?"jei.coppermine.hand_sifting":"jei.coppermine.refinery_sifting");}
         public IDrawable getIcon(){return icon;}
         public int getWidth(){return 166;}
         public int getHeight(){return OUTPUT_Y+Math.ceilDiv(SiftingRecipe.MAX_RESULTS,COLUMNS)*SPACING_Y;}
@@ -63,11 +63,11 @@ public final class SiftingJEI implements IModPlugin {
         private static void slot(IRecipeLayoutBuilder b,RecipeIngredientRole role,int x,int y,ItemStack item){b.addSlot(role,x,y).addItemStack(item).setStandardSlotBackground();}
         public void draw(SiftingRecipe r,IRecipeSlotsView slots,GuiGraphics g,double mx,double my){
             var font=Minecraft.getInstance().font;
-            g.drawString(font,Component.translatable("jei.mycraft.sifting.feed"),3,4,0xff3b3932,false);
-            if(hand)g.drawString(font,Component.translatable("jei.mycraft.sifting.handful"),48,20,0xff3b3932,false);
-            else g.drawString(font,Component.translatable("jei.mycraft.sifting.internal"),50,4,0xff3b3932,false);
-            g.drawString(font,Component.translatable(hand?"jei.mycraft.sifting.hand_mesh":"jei.mycraft.sifting.mesh"),110,4,0xff3b3932,false);
-            g.drawString(font,Component.translatable(hand?"jei.mycraft.sifting.hand_output":"jei.mycraft.sifting.output"),3,39,0xff3b3932,false);
+            g.drawString(font,Component.translatable("jei.coppermine.sifting.feed"),3,4,0xff3b3932,false);
+            if(hand)g.drawString(font,Component.translatable("jei.coppermine.sifting.handful"),48,20,0xff3b3932,false);
+            else g.drawString(font,Component.translatable("jei.coppermine.sifting.internal"),50,4,0xff3b3932,false);
+            g.drawString(font,Component.translatable(hand?"jei.coppermine.sifting.hand_mesh":"jei.coppermine.sifting.mesh"),110,4,0xff3b3932,false);
+            g.drawString(font,Component.translatable(hand?"jei.coppermine.sifting.hand_output":"jei.coppermine.sifting.output"),3,39,0xff3b3932,false);
             for(int i=0;i<r.results().size();i++){
                 String chance=r.results().get(i).chance()+"%";
                 g.drawString(font,chance,19+i%COLUMNS*SPACING_X-font.width(chance)/2,OUTPUT_Y+18+i/COLUMNS*SPACING_Y,0xff413b2c,false);

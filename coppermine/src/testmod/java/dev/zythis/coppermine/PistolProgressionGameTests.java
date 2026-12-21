@@ -24,7 +24,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Native Equipment, repair, enchantment and identity contracts for one growing, already-loaded pistol. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class PistolProgressionGameTests {
     private static ItemStack pistol(GameTestHelper h,int hits){
         var stack=new ItemStack(FlintlockContent.PISTOL.get());

@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [{"item": "coppermine:remote_cog"}, {"item": "create:brass_casing"}],
+  "result": {"id": "coppermine:ender_drive"}
+}

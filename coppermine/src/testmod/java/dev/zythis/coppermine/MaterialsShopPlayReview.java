@@ -30,7 +30,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 
 /** Disposable-world fixtures and readback only. Purchases and chest acquisition require native input. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class MaterialsShopPlayReview {
     private static final BlockPos CHEST=new BlockPos(40,201,1);
     private static final String READY="MaterialsShopReviewReady";

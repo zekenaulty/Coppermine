@@ -18,9 +18,9 @@ import net.neoforged.neoforge.gametest.*;
 import static dev.zythis.coppermine.RenewableQuarryGameTests.put;
 import static dev.zythis.coppermine.MillingGradeGameTests.count;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class QuarryDiamondGameTests {
-    private static Item part(String name){return BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("mycraft:"+name)).orElseThrow();}
+    private static Item part(String name){return BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("coppermine:"+name)).orElseThrow();}
     @GameTest(template="test_room",timeoutTicks=3100)
     public static void fireEightRealPelletsAndHeatTheFinalPressChargeOnce(GameTestHelper h) {
         var l=h.getLevel();var at=h.absolutePos(new BlockPos(3,13,3));var fire=at.below();var head=at.above(2);var kiln=at.south(3);

@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "mycraft:item/armor/leggings/base_4",
-    "layer1": "mycraft:item/armor/leggings/base_4_metal"
-  }
-}

@@ -99,7 +99,7 @@ final class VillageCommissions {
         }
 
         static Villages in(ServerLevel level) {
-            return level.getDataStorage().computeIfAbsent(new Factory<>(Villages::new, Villages::load), "mycraft_village_commissions");
+            return level.getDataStorage().computeIfAbsent(new Factory<>(Villages::new, Villages::load), "coppermine_village_commissions");
         }
 
         @Override public CompoundTag save(CompoundTag tag, HolderLookup.Provider lookup) {

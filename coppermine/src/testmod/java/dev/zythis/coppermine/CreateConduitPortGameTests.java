@@ -23,7 +23,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /** Native handlers from the pinned Create jar, without emulated inventories or private field access. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class CreateConduitPortGameTests {
     @GameTest(template="test_room")

@@ -50,7 +50,7 @@ import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.neoforged.neoforge.network.registration.NetworkRegistry;
 
 /** Saved entry semantics and one real native village; actual home-dimension arrivals need the exported-server trial. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class NearbyVillageGameTests {
     private static final AtomicInteger RUNS=new AtomicInteger();
@@ -160,10 +160,10 @@ public final class NearbyVillageGameTests {
         var set=h.getLevel().registryAccess().registryOrThrow(Registries.STRUCTURE_SET).getOrThrow(ExplorationSites.SET);
         h.assertTrue(set.placement() instanceof RandomSpreadStructurePlacement,"ordinary survey placement no longer uses random spread");
         var spread=(RandomSpreadStructurePlacement)set.placement();
-        var placement=resource("/data/mycraft/worldgen/structure_set/survey_sites.json").getAsJsonObject("placement");
+        var placement=resource("/data/coppermine/worldgen/structure_set/survey_sites.json").getAsJsonObject("placement");
         h.assertTrue(spread.spacing()==23&&spread.separation()==13&&placement.get("salt").getAsInt()==32041417,
             "the local guarantee changed ordinary structure spacing, separation or salt");
-        var distribution=resource("/data/mycraft/worldgen/structure/survey_site.json");
+        var distribution=resource("/data/coppermine/worldgen/structure/survey_site.json");
         h.assertTrue(distribution.get("village_percent").getAsInt()==43
                 &&distribution.get("dungeon_percent").getAsInt()==26
                 &&distribution.get("large_percent").getAsInt()==13,

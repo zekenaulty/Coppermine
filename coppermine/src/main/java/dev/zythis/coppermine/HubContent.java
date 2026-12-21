@@ -50,7 +50,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * Each team gets its own homestead on a plot far from every other, and a Hub Gate there leads back.
  * Death and beds return players to their home, not the hub.
  */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class HubContent {
     private HubContent(){}
     /** Home worlds. Every team's plot sits {@link #SPACING} blocks from the next, so neighbours never meet by accident. */
@@ -67,8 +67,8 @@ public final class HubContent {
         return new BlockPos((1+index%ROW)*SPACING,WorldStarts.START_Y,(index/ROW)*SPACING);
     }
 
-    private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"mycraft");
-    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"mycraft");
+    private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"coppermine");
+    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"coppermine");
     private static BlockBehaviour.Properties gate(Block look){return BlockBehaviour.Properties.ofFullCopy(look).strength(8f,1200f).lightLevel(s->12);}
     public static final DeferredHolder<Block,GateBlock> SKY_GATE=BLOCKS.register("sky_gate",()->new GateBlock(gate(Blocks.CALCITE),Home.SKY));
     public static final DeferredHolder<Block,GateBlock> STONE_GATE=BLOCKS.register("stone_gate",()->new GateBlock(gate(Blocks.STONE_BRICKS),Home.STONE));
@@ -79,7 +79,7 @@ public final class HubContent {
         for(var b:List.of(SKY_GATE,STONE_GATE,OCEAN_GATE,WILDS_GATE,HUB_GATE))ITEMS.register(b.getId().getPath(),()->new BlockItem(b.get(),new Item.Properties()){
             @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flag){
                 super.appendHoverText(stack,context,lines,flag);
-                lines.add(Component.translatable("guide.mycraft.gate."+b.getId().getPath()).withStyle(ChatFormatting.AQUA));
+                lines.add(Component.translatable("guide.coppermine.gate."+b.getId().getPath()).withStyle(ChatFormatting.AQUA));
             }
         });
     }
@@ -153,7 +153,7 @@ public final class HubContent {
         private final Set<UUID> equipped=new LinkedHashSet<>();
         private final int[] next=new int[Home.values().length];
         public static Registry of(MinecraftServer server){
-            return server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(Registry::new,Registry::load,null),"mycraft_homes");
+            return server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(Registry::new,Registry::load,null),"coppermine_homes");
         }
         public Homestead get(UUID owner){var kind=active.get(owner);return kind==null?null:get(owner,kind);}
         public Homestead get(UUID owner,Home home){var all=homes.get(owner);return all==null?null:all.get(home);}
@@ -265,10 +265,10 @@ public final class HubContent {
     /** A gate may found a new world; chat travel only visits an already founded home. */
     public static boolean goHome(ServerPlayer player,Home wanted){return goHome(player,wanted,true);}
     static boolean goHome(ServerPlayer player,Home wanted,boolean mayFound){
-        var level=player.server.getLevel(wanted.dimension);if(level==null){player.displayClientMessage(Component.translatable("message.mycraft.home_gate.unavailable"),false);return false;}
+        var level=player.server.getLevel(wanted.dimension);if(level==null){player.displayClientMessage(Component.translatable("message.coppermine.home_gate.unavailable"),false);return false;}
         var h=homeOf(player,wanted);var reg=Registry.of(player.server);boolean founded=false;
         if(h==null){
-            if(!mayFound){player.displayClientMessage(Component.translatable("message.mycraft.home_gate.unfounded"),false);return false;}
+            if(!mayFound){player.displayClientMessage(Component.translatable("message.coppermine.home_gate.unfounded"),false);return false;}
             if(wanted==Home.WILDS){
                 return NearbyWildsHomes.request(player);
             }else{
@@ -289,14 +289,14 @@ public final class HubContent {
             founded=true;
         }
         if(!safeHome(level,h.pos())){
-            player.displayClientMessage(Component.translatable("message.mycraft.home_gate.blocked"),false);return false;
+            player.displayClientMessage(Component.translatable("message.coppermine.home_gate.blocked"),false);return false;
         }
         reg.visit(reg.get(owner(player),wanted)!=null?owner(player):player.getUUID(),wanted);
         EndJourney.setHomeRespawn(player,wanted.dimension,h.pos());
         float yaw=NearbyVillageLookup.startAt(level,h.pos().below())!=null ? 180f : 0f;
         player.changeDimension(new DimensionTransition(level,Vec3.atBottomCenterOf(h.pos()),Vec3.ZERO,yaw,0f,DimensionTransition.PLAY_PORTAL_SOUND));
-        var where=Component.translatable("dimension.mycraft."+wanted.dimension.location().getPath());
-        player.displayClientMessage(Component.translatable(founded?"message.mycraft.home_gate.founded":"message.mycraft.home_gate.arrived",where),false);
+        var where=Component.translatable("dimension.coppermine."+wanted.dimension.location().getPath());
+        player.displayClientMessage(Component.translatable(founded?"message.coppermine.home_gate.founded":"message.coppermine.home_gate.arrived",where),false);
         return true;
     }
     static boolean safeHome(ServerLevel level,BlockPos pos){
@@ -316,18 +316,18 @@ public final class HubContent {
     static BlockPos arrivalAt(Vec3 feet){return BlockPos.containing(feet.x,Math.ceil(feet.y),feet.z);}
     @SubscribeEvent static void commands(RegisterCommandsEvent e){
         var home=Commands.literal("home").executes(c->{
-            c.getSource().sendSuccess(()->Component.translatable("message.mycraft.home_gate.commands"),false);return 1;
+            c.getSource().sendSuccess(()->Component.translatable("message.coppermine.home_gate.commands"),false);return 1;
         });
         for(var kind:Home.values())home.then(Commands.literal(kind.name().toLowerCase(Locale.ROOT))
             .executes(c->goHome(c.getSource().getPlayerOrException(),kind,false)?1:0));
         home.then(Commands.literal("set").executes(c->{
             var p=c.getSource().getPlayerOrException();var kind=Home.of(p.level().dimension());var arrival=arrivalAt(p.position());
             if(kind==null||Registry.of(p.server).get(owner(p),kind)==null||!safeHome(p.serverLevel(),arrival)||!IntegrationContent.mayModify(p,arrival,net.minecraft.world.InteractionHand.MAIN_HAND)){
-                c.getSource().sendFailure(Component.translatable("message.mycraft.home_gate.set_failed"));return 0;
+                c.getSource().sendFailure(Component.translatable("message.coppermine.home_gate.set_failed"));return 0;
             }
             Registry.of(p.server).setArrival(owner(p),kind,arrival);
             p.setRespawnPosition(kind.dimension,arrival,p.getYRot(),true,false);
-            c.getSource().sendSuccess(()->Component.translatable("message.mycraft.home_gate.set"),false);return 1;
+            c.getSource().sendSuccess(()->Component.translatable("message.coppermine.home_gate.set"),false);return 1;
         }));
         e.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(home)
             .then(Commands.literal("guide").executes(c->{WorkshopManual.give(c.getSource().getPlayerOrException());return 1;}))
@@ -345,7 +345,7 @@ public final class HubContent {
     public static void goToHub(ServerPlayer player){
         var hub=player.server.overworld();var spawn=hub.getSharedSpawnPos();
         player.changeDimension(new DimensionTransition(hub,Vec3.atBottomCenterOf(spawn),Vec3.ZERO,hub.getSharedSpawnAngle(),0f,DimensionTransition.PLAY_PORTAL_SOUND));
-        player.displayClientMessage(Component.translatable("message.mycraft.home_gate.hub"),true);
+        player.displayClientMessage(Component.translatable("message.coppermine.home_gate.hub"),true);
     }
 
     public static final class GateBlock extends Block {
@@ -391,7 +391,7 @@ public final class HubContent {
     static boolean guarded(Player player,Level level){
         return isHub(level)&&!(player.isCreative()&&player.hasPermissions(2));
     }
-    private static void deny(Player player){if(player instanceof ServerPlayer sp)sp.displayClientMessage(Component.translatable("message.mycraft.hub.protected"),true);}
+    private static void deny(Player player){if(player instanceof ServerPlayer sp)sp.displayClientMessage(Component.translatable("message.coppermine.hub.protected"),true);}
     @SubscribeEvent static void noBreaking(BlockEvent.BreakEvent e){if(e.getLevel() instanceof Level l&&guarded(e.getPlayer(),l)){e.setCanceled(true);deny(e.getPlayer());}}
     @SubscribeEvent static void noPlacing(BlockEvent.EntityPlaceEvent e){if(e.getEntity() instanceof Player p&&e.getLevel() instanceof Level l&&guarded(p,l)){e.setCanceled(true);deny(p);}}
     @SubscribeEvent(priority=EventPriority.LOWEST) static void noItemsOnBlocks(PlayerInteractEvent.RightClickBlock e){
@@ -406,7 +406,7 @@ public final class HubContent {
             p.openMenu(new net.minecraft.world.SimpleMenuProvider((id,inv,user)->
                 new net.minecraft.world.inventory.LecternMenu(id,book,new net.minecraft.world.inventory.SimpleContainerData(1)){
                     @Override public boolean clickMenuButton(Player reader,int action){return action!=3&&super.clickMenuButton(reader,action);}
-                },Component.translatable("item.mycraft.workshop_manual")));
+                },Component.translatable("item.coppermine.workshop_manual")));
         }
     }
     @SubscribeEvent(priority=EventPriority.HIGH) static void showAssayStock(PlayerInteractEvent.RightClickBlock event){

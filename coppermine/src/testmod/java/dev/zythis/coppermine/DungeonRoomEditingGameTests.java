@@ -27,7 +27,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class DungeonRoomEditingGameTests {
     private DungeonRoomEditingGameTests() {}
@@ -125,7 +125,7 @@ public final class DungeonRoomEditingGameTests {
                 h.assertTrue(draft.save(new CompoundTag()).getList("entities", Tag.TAG_COMPOUND).isEmpty(), "A live guard leaked into the draft");
                 var handoff = DungeonRoomEdits.describe(draft).get(0).getAsJsonObject();
                 h.assertTrue(handoff.get("facing").getAsString().equals("north")
-                    && handoff.getAsJsonObject("schematic").get("id").getAsString().equals("mycraft:lost_foundry"), "Missing authored encounter description");
+                    && handoff.getAsJsonObject("schematic").get("id").getAsString().equals("coppermine:lost_foundry"), "Missing authored encounter description");
             } catch (IOException failure) {
                 throw new AssertionError(failure);
             } finally {
@@ -148,7 +148,7 @@ public final class DungeonRoomEditingGameTests {
             expectInvalid(h, manager.readStructure(oversized), "courts fit");
         }
         for (var state : tag.getList("palette", Tag.TAG_COMPOUND))
-            if (((CompoundTag)state).getString("Name").equals("mycraft:survey_vault"))
+            if (((CompoundTag)state).getString("Name").equals("coppermine:survey_vault"))
                 ((CompoundTag)state).getCompound("Properties").putString("facing", Direction.EAST.getSerializedName());
         expectInvalid(h, manager.readStructure(tag), "outside");
         var crop = new StructureTemplate();

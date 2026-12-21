@@ -13,7 +13,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
  * transfer-dock-review.request. Native mouse/keyboard input still performs every dock insertion,
  * direction change and transfer; OmniEquipmentReviewCapture records screenshots and input receipts.
  */
-@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT)
+@EventBusSubscriber(modid="coppermine",value=Dist.CLIENT)
 public final class TransferDockReviewCapture {
     private static String last="",pending="";
     private static int settle;

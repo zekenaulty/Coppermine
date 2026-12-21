@@ -26,7 +26,7 @@ class WorkshopPaintings(unittest.TestCase):
         with ZipFile(buffer, "w") as archive:
             archive.writestr("copperline-overlay.json", json.dumps(manifest))
             if not missing:
-                member = f"assets/mycraft/textures/{name}.png"
+                member = f"assets/coppermine/textures/{name}.png"
                 archive.writestr(member, data)
                 if duplicate:
                     with warnings.catch_warnings():

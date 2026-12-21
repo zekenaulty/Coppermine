@@ -23,8 +23,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  */
 public final class GridCraftingContent {
     private GridCraftingContent(){}
-    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"mycraft");
-    private static final DeferredRegister<MenuType<?>> MENUS=DeferredRegister.create(Registries.MENU,"mycraft");
+    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"coppermine");
+    private static final DeferredRegister<MenuType<?>> MENUS=DeferredRegister.create(Registries.MENU,"coppermine");
     public static final DeferredHolder<Item,StationModule.ModuleItem> MODULE=ITEMS.register("mechanical_crafting_module",()->new StationModule.ModuleItem(StationModule.MECHANICAL_CRAFTING));
     public static final DeferredHolder<MenuType<?>,MenuType<GridCraftingMenu>> MENU=MENUS.register("crafting_grid",()->IMenuTypeExtension.create(GridCraftingMenu::new));
     static void register(IEventBus bus){
@@ -33,7 +33,7 @@ public final class GridCraftingContent {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH,GridCraftingContent::feed);
     }
     public static void open(ServerPlayer p,AdvancedRefineryEntity e){
-        p.openMenu(new StationMenuProvider((id,inv,user)->new GridCraftingMenu(id,inv,e),Component.translatable("gui.mycraft.crafting_grid")),e.getBlockPos());
+        p.openMenu(new StationMenuProvider((id,inv,user)->new GridCraftingMenu(id,inv,e),Component.translatable("gui.coppermine.crafting_grid")),e.getBlockPos());
     }
     /** Crouch-use a stack of Mechanical Crafters on a refinery with the module to feed it as many as fit. */
     private static void feed(PlayerInteractEvent.RightClickBlock event){
@@ -42,20 +42,20 @@ public final class GridCraftingContent {
         if(!(event.getLevel().getBlockEntity(event.getPos()) instanceof AdvancedRefineryEntity refinery))return;
         if(!refinery.gridFitted()){
             // Leave ordinary placement alone; just say what the crafters are for.
-            if(event.getEntity() instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("message.mycraft.crafting_grid.needs_module"),true);
+            if(event.getEntity() instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("message.coppermine.crafting_grid.needs_module"),true);
             return;
         }
         event.setCanceled(true);event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
         if(!(event.getEntity() instanceof ServerPlayer p))return;
         if(!p.canInteractWithBlock(event.getPos(),0)||!IntegrationContent.mayModify(p,event.getPos(),event.getHand())||!refinery.table().canOpen(p)){
-            p.displayClientMessage(Component.translatable("message.mycraft.station_module.denied"),true);return;
+            p.displayClientMessage(Component.translatable("message.coppermine.station_module.denied"),true);return;
         }
         int fed=refinery.feedCrafters(held.getCount());
-        if(fed<=0){p.displayClientMessage(Component.translatable("message.mycraft.crafting_grid.full",refinery.crafters()),true);return;}
+        if(fed<=0){p.displayClientMessage(Component.translatable("message.coppermine.crafting_grid.full",refinery.crafters()),true);return;}
         if(!p.getAbilities().instabuild)held.shrink(fed);
         event.getLevel().playSound(null,event.getPos(),net.minecraft.sounds.SoundEvents.ANVIL_USE,net.minecraft.sounds.SoundSource.BLOCKS,.4f,1.4f);
         int n=refinery.gridSize(),next=GridCrafting.crafters(n+1);
-        p.displayClientMessage(n>=CopperlineConfig.gridMax()?Component.translatable("message.mycraft.crafting_grid.max",n,n,refinery.crafters())
-            :Component.translatable("message.mycraft.crafting_grid.fed",n,n,refinery.crafters(),next-refinery.crafters(),n+1,n+1),true);
+        p.displayClientMessage(n>=CopperlineConfig.gridMax()?Component.translatable("message.coppermine.crafting_grid.max",n,n,refinery.crafters())
+            :Component.translatable("message.coppermine.crafting_grid.fed",n,n,refinery.crafters(),next-refinery.crafters(),n+1,n+1),true);
     }
 }

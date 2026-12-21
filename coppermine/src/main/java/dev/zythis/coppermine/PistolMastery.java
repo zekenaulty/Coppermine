@@ -39,12 +39,12 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * Slaying belongs to the particular pistol, alongside its existing general rank and the player's skills.
  * Separate item and projectile data keep this independent of materials, ammunition, fittings and their recipes.
  */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class PistolMastery {
     public static final int MAX_RANK = 10, PERCENT_PER_RANK = 2, MAX_KILLS = 1_000_000, MAX_SPECIES = 256;
     private static final int MAX_SHOT_TARGETS = 16, PAGE_SIZE = 8;
-    private static final String ITEM_DATA = "FlintlockMastery", SHOT_DATA = "MycraftPistolMasteryShot";
-    private static final String KILL_CREDIT = "MycraftPistolSlayingCredited";
+    private static final String ITEM_DATA = "FlintlockMastery", SHOT_DATA = "CopperminePistolMasteryShot";
+    private static final String KILL_CREDIT = "CopperminePistolSlayingCredited";
     private static final Map<LivingEntity, PendingKill> PENDING_KILLS = new IdentityHashMap<>();
 
     public record Entry(ResourceLocation type, int kills) {
@@ -207,7 +207,7 @@ public final class PistolMastery {
             credited.putBoolean(victim, true);
             shot.snapshot().put("Credited", credited);
             int after = rank(stack, target.getType());
-            if (after > before) shot.player().sendSystemMessage(Component.translatable("pistol.mycraft.slaying.level_up",
+            if (after > before) shot.player().sendSystemMessage(Component.translatable("pistol.coppermine.slaying.level_up",
                 stack.getHoverName(), target.getType().getDescription(), after, MAX_RANK, after * PERCENT_PER_RANK)
                 .withStyle(ChatFormatting.GOLD));
             FlintlockPistol.sync(shot.player());
@@ -218,40 +218,40 @@ public final class PistolMastery {
 
     private static Component entryLine(Entry entry, boolean detailed) {
         int rank = entry.rank();
-        if (!detailed) return Component.translatable("pistol.mycraft.slaying.entry", entry.label(), rank, MAX_RANK,
+        if (!detailed) return Component.translatable("pistol.coppermine.slaying.entry", entry.label(), rank, MAX_RANK,
             rank * PERCENT_PER_RANK).withStyle(ChatFormatting.DARK_AQUA);
-        return Component.translatable(rank == MAX_RANK ? "pistol.mycraft.slaying.mastered" : "pistol.mycraft.slaying.progress",
+        return Component.translatable(rank == MAX_RANK ? "pistol.coppermine.slaying.mastered" : "pistol.coppermine.slaying.progress",
             entry.label(), rank, MAX_RANK, rank * PERCENT_PER_RANK, entry.kills(), threshold(rank + 1))
             .withStyle(ChatFormatting.DARK_AQUA);
     }
 
     public static void tooltip(ItemStack stack, List<Component> lines, boolean detailed) {
         var entries = entries(stack);
-        lines.add(Component.translatable("pistol.mycraft.slaying.heading", entries.size()).withStyle(ChatFormatting.GOLD));
-        if (entries.isEmpty()) lines.add(Component.translatable("pistol.mycraft.slaying.first").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("pistol.coppermine.slaying.heading", entries.size()).withStyle(ChatFormatting.GOLD));
+        if (entries.isEmpty()) lines.add(Component.translatable("pistol.coppermine.slaying.first").withStyle(ChatFormatting.GRAY));
         else for (var entry : entries.subList(0, Math.min(detailed ? 6 : 3, entries.size()))) lines.add(entryLine(entry, detailed));
-        lines.add(Component.translatable(detailed ? "pistol.mycraft.slaying.rules" : "pistol.mycraft.slaying.expand")
+        lines.add(Component.translatable(detailed ? "pistol.coppermine.slaying.rules" : "pistol.coppermine.slaying.expand")
             .withStyle(ChatFormatting.GRAY));
-        lines.add(Component.translatable("pistol.mycraft.slaying.inspect").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("pistol.coppermine.slaying.inspect").withStyle(ChatFormatting.GRAY));
     }
 
     private static int ledger(ServerPlayer player, int page) {
         var stack = player.getMainHandItem();
         if (!FlintlockPistol.is(stack)) stack = player.getOffhandItem();
         if (!FlintlockPistol.is(stack)) {
-            player.sendSystemMessage(Component.translatable("pistol.mycraft.slaying.hold").withStyle(ChatFormatting.RED));
+            player.sendSystemMessage(Component.translatable("pistol.coppermine.slaying.hold").withStyle(ChatFormatting.RED));
             return 0;
         }
         var entries = entries(stack);
         int pages = Math.max(1, (entries.size() + PAGE_SIZE - 1) / PAGE_SIZE);
         int current = Math.clamp(page, 1, pages);
-        player.sendSystemMessage(Component.translatable("pistol.mycraft.slaying.ledger", stack.getHoverName(), current, pages)
+        player.sendSystemMessage(Component.translatable("pistol.coppermine.slaying.ledger", stack.getHoverName(), current, pages)
             .withStyle(ChatFormatting.GOLD));
-        if (entries.isEmpty()) player.sendSystemMessage(Component.translatable("pistol.mycraft.slaying.first"));
+        if (entries.isEmpty()) player.sendSystemMessage(Component.translatable("pistol.coppermine.slaying.first"));
         for (var entry : entries.subList((current - 1) * PAGE_SIZE, Math.min(current * PAGE_SIZE, entries.size())))
             player.sendSystemMessage(entryLine(entry, true));
-        player.sendSystemMessage(Component.translatable("pistol.mycraft.slaying.rules").withStyle(ChatFormatting.GRAY));
-        player.sendSystemMessage(Component.translatable("pistol.mycraft.slaying.skills")
+        player.sendSystemMessage(Component.translatable("pistol.coppermine.slaying.rules").withStyle(ChatFormatting.GRAY));
+        player.sendSystemMessage(Component.translatable("pistol.coppermine.slaying.skills")
             .withStyle(style -> style.withColor(ChatFormatting.AQUA)
                 .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/coppermine skills marksmanship"))));
         if (current > 1) player.sendSystemMessage(pageLink(current - 1));
@@ -260,7 +260,7 @@ public final class PistolMastery {
     }
 
     private static Component pageLink(int page) {
-        return Component.translatable("pistol.mycraft.slaying.page", page).withStyle(style -> style
+        return Component.translatable("pistol.coppermine.slaying.page", page).withStyle(style -> style
             .withColor(ChatFormatting.AQUA).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/coppermine pistol " + page)));
     }
 

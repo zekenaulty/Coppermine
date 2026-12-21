@@ -17,12 +17,12 @@ import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 /** A read-only inventory palette. Button packets select a server-owned inventory index, never a client item. */
-@EventBusSubscriber(modid="mycraft",bus=EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid="coppermine",bus=EventBusSubscriber.Bus.MOD)
 public final class MillingOutletMenu extends AbstractContainerMenu {
     public static final MenuType<MillingOutletMenu> TYPE=IMenuTypeExtension.create(MillingOutletMenu::new);
     public static final int CLEAR=6,SAMPLE=16;
     @SubscribeEvent public static void register(RegisterEvent event){
-        event.register(Registries.MENU,ResourceLocation.fromNamespaceAndPath("mycraft","milling_outlet"),()->TYPE);
+        event.register(Registries.MENU,ResourceLocation.fromNamespaceAndPath("coppermine","milling_outlet"),()->TYPE);
     }
     private final MillingColumnEntity mill;
     private final Inventory inv;

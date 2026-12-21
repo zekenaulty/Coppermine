@@ -17,7 +17,7 @@ final class IndustrialParts {
     private IndustrialParts() {}
 
     static void register(IEventBus bus) {
-        var items = DeferredRegister.create(Registries.ITEM, "mycraft");
+        var items = DeferredRegister.create(Registries.ITEM, "coppermine");
         for (var name : List.of("pressure_frame", "mill_bushing", "ceramic_seal", "thermal_regulator",
                 "frame_bank", "regulator_bank")) {
             items.register(name, Part::new);

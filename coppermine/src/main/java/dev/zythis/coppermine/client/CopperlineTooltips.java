@@ -32,7 +32,7 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
  * what a packed machine is carrying, and how fast a garden pot grows. The first line of each is short; details wait
  * for Shift so ordinary ingots stay readable.
  */
-@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT)
+@EventBusSubscriber(modid="coppermine",value=Dist.CLIENT)
 public final class CopperlineTooltips {
     private CopperlineTooltips(){}
     /** How many kinds of packed stock to name before summing up the rest. */
@@ -79,28 +79,28 @@ public final class CopperlineTooltips {
     }
 
     private static void hint(List<Component> lines,String key){
-        var hint=Component.translatable("tooltip.mycraft."+key).withStyle(ChatFormatting.DARK_GRAY);
+        var hint=Component.translatable("tooltip.coppermine."+key).withStyle(ChatFormatting.DARK_GRAY);
         if(!lines.contains(hint))lines.add(hint);
     }
 
     private static void controls(ItemStack stack,List<Component> lines){
         var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
-        if(!id.getNamespace().equals("mycraft"))return;
+        if(!id.getNamespace().equals("coppermine"))return;
         String path=id.getPath();
         if(List.of("sky_gate","stone_gate","ocean_gate","wilds_home_gate","hub_gate","dungeon_gate").contains(path)){
             if(Screen.hasShiftDown()){
-                lines.add(Component.translatable("guide.mycraft.gate.use"));
-                lines.add(Component.translatable("guide.mycraft.gate.move"));
+                lines.add(Component.translatable("guide.coppermine.gate.use"));
+                lines.add(Component.translatable("guide.coppermine.gate.move"));
             }else hint(lines,"shift");
             return;
         }
         if(path.equals("hearthstone")){
-            if(Screen.hasShiftDown())lines.add(Component.translatable("item.mycraft.hearthstone.passage"));
+            if(Screen.hasShiftDown())lines.add(Component.translatable("item.coppermine.hearthstone.passage"));
             else hint(lines,"shift");
             return;
         }
         if(!List.of("project_table","advanced_refinery","freight_station","transit_node").contains(path))return;
-        String key="tooltip.mycraft."+path;
+        String key="tooltip.coppermine."+path;
         if(Screen.hasShiftDown())lines.add(Component.translatable(key+".controls").withStyle(ChatFormatting.GRAY));
         else hint(lines,"shift");
         if(Screen.hasControlDown())lines.add(Component.translatable(key+".ports").withStyle(ChatFormatting.GRAY));
@@ -168,21 +168,21 @@ public final class CopperlineTooltips {
     }
 
     static void packed(ItemStack s,List<Component> lines,net.minecraft.core.HolderLookup.Provider regs){
-        if(!"mycraft".equals(BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace()))return;
+        if(!"coppermine".equals(BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace()))return;
         if(regs==null&&Minecraft.getInstance().level!=null)regs=Minecraft.getInstance().level.registryAccess();
         var stock=PackedContents.of(s,regs);if(stock.isEmpty())return;
-        lines.add(Component.translatable("tooltip.mycraft.packed_summary",stock.size()).withStyle(ChatFormatting.GOLD));
+        lines.add(Component.translatable("tooltip.coppermine.packed_summary",stock.size()).withStyle(ChatFormatting.GOLD));
         if(!Screen.hasShiftDown()&&!Screen.hasControlDown()){hint(lines,"control");return;}
         int shown=Screen.hasControlDown()?stock.size():Math.min(PACKED_SHOWN,stock.size());
         for(int i=0;i<shown;i++){var it=stock.get(i);
             lines.add(Component.literal("  "+it.getCount()+" × ").append(it.getHoverName()).withStyle(ChatFormatting.GRAY));}
-        if(shown<stock.size())lines.add(Component.translatable("tooltip.mycraft.packed_more",stock.size()-shown).withStyle(ChatFormatting.DARK_GRAY));
+        if(shown<stock.size())lines.add(Component.translatable("tooltip.coppermine.packed_more",stock.size()-shown).withStyle(ChatFormatting.DARK_GRAY));
     }
 
     static void pots(ItemStack s,List<Component> lines){
         boolean crop=s.is(GardenContent.CROP_POT_ITEM.get()),tree=s.is(GardenContent.TREE_POT_ITEM.get());
         if(!crop&&!tree)return;
-        lines.add(Component.translatable(tree?"tooltip.mycraft.tree_pot.rate":"tooltip.mycraft.crop_pot.rate",
+        lines.add(Component.translatable(tree?"tooltip.coppermine.tree_pot.rate":"tooltip.coppermine.crop_pot.rate",
             seconds(GardenPotEntity.ripenTicks(tree,1,false)),seconds(GardenPotEntity.ripenTicks(tree,2,false)),
             seconds(GardenPotEntity.ripenTicks(tree,2,true))).withStyle(ChatFormatting.GRAY));
     }

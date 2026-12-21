@@ -21,7 +21,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** WorldEdit brushes: binding, strokes through the real right-click, surface paint, smoothing, trees and undo. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class BrushGameTests {
     /** A painter with the wand in the inventory and a stick in hand, looking straight down at {@code (4, 1, 4)}. */

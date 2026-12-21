@@ -26,7 +26,7 @@ import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 
 /** Personal, deliberate field actions. No periodic item search, chunk tickets or moving markers. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 final class GeneralUtility {
     private GeneralUtility() {}
 
@@ -52,7 +52,7 @@ final class GeneralUtility {
     }
 
     private static Component text(String key, String fallback, Object... args) {
-        return Component.translatableWithFallback("message.mycraft.general." + key, fallback, args);
+        return Component.translatableWithFallback("message.coppermine.general." + key, fallback, args);
     }
 
     private static int deny(ServerPlayer player, Component message) {

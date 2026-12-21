@@ -22,7 +22,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 /** Short-lived personal cues. Never store an entity or chunk reference in the player's save. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class CombatTactics {
     private record Opening(UUID attacker, long until) {}
     private static final Map<ServerPlayer, Opening> OPENINGS = new WeakHashMap<>();
@@ -49,14 +49,14 @@ public final class CombatTactics {
         long now = player.server.overworld().getGameTime();
         if (event.getNewDamage() > 0) {
             if (SkillTrees.value(player, "combat_outnumbered") > 0 && warn(player, now))
-                player.displayClientMessage(Component.translatable("message.mycraft.combat.outnumbered", "3+")
+                player.displayClientMessage(Component.translatable("message.coppermine.combat.outnumbered", "3+")
                     .withStyle(ChatFormatting.GOLD), true);
         } else if (event.getBlockedDamage() > 0 && event.getReduction(DamageContainer.Reduction.ABSORPTION) <= 0
             && event.getSource().getDirectEntity() == attacker
             && (event.getSource().is(DamageTypes.MOB_ATTACK) || event.getSource().is(DamageTypes.MOB_ATTACK_NO_AGGRO))
             && SkillTrees.value(player, "sword_riposte") > 0) {
             OPENINGS.put(player, new Opening(attacker.getUUID(), now + RIPOSTE_TICKS));
-            player.displayClientMessage(Component.translatable("message.mycraft.sword.riposte").withStyle(ChatFormatting.AQUA), true);
+            player.displayClientMessage(Component.translatable("message.coppermine.sword.riposte").withStyle(ChatFormatting.AQUA), true);
         }
     }
 

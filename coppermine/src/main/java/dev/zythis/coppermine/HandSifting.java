@@ -40,17 +40,17 @@ final class HandSifting {
         var hit=level.clip(new ClipContext(eye,end,ClipContext.Block.OUTLINE,ClipContext.Fluid.ANY,player));
         var pos=hit.getBlockPos();var water=level.getFluidState(pos);
         if(hit.getType()!=HitResult.Type.BLOCK||!water.is(FluidTags.WATER)||water.isSource()||water.getFlow(level,pos).horizontalDistanceSqr()<0.01){
-            if(!level.isClientSide)player.displayClientMessage(Component.translatable("message.mycraft.sifting.running_water"),true);
+            if(!level.isClientSide)player.displayClientMessage(Component.translatable("message.coppermine.sifting.running_water"),true);
             return InteractionResultHolder.fail(tool);
         }
         Item material=selectedFeed(player);
         if(material==Items.AIR||!feed(player,material,false)){
-            if(!level.isClientSide)player.displayClientMessage(Component.translatable("message.mycraft.sifting.four_feed"),true);
+            if(!level.isClientSide)player.displayClientMessage(Component.translatable("message.coppermine.sifting.four_feed"),true);
             return InteractionResultHolder.fail(tool);
         }
         var recipe=SiftingRecipe.find(level,new ItemStack(material),tool);
         if(recipe.isEmpty()){
-            if(!level.isClientSide)player.displayClientMessage(Component.translatable("message.mycraft.sifting.no_recipe",new ItemStack(material).getHoverName()),true);
+            if(!level.isClientSide)player.displayClientMessage(Component.translatable("message.coppermine.sifting.no_recipe",new ItemStack(material).getHoverName()),true);
             return InteractionResultHolder.fail(tool);
         }
         if(!level.isClientSide){
@@ -67,7 +67,7 @@ final class HandSifting {
                 sp.getCooldowns().addCooldown(kind.sample().getItem(),COOLDOWN);
             boolean firstSift=!Copperline.has(sp,"quarry/first_hand_sift");
             if(firstSift)Copperline.record(sp,"quarry/first_hand_sift");
-            sp.displayClientMessage(Component.translatable("message.mycraft.sifting.hand_yield",HANDFUL,new ItemStack(material).getHoverName(),tool.getHoverName()),true);
+            sp.displayClientMessage(Component.translatable("message.coppermine.sifting.hand_yield",HANDFUL,new ItemStack(material).getHoverName(),tool.getHoverName()),true);
             MiningSkill.onHandSift(sp,pos);
         }
         return InteractionResultHolder.sidedSuccess(tool,level.isClientSide);

@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ServerPlayer.class)
 abstract class StartSpawnMixin {
     @Inject(method="adjustSpawnLocation",at=@At("HEAD"),cancellable=true)
-    private void mycraft$exactStartSpawn(ServerLevel level,BlockPos pos,CallbackInfoReturnable<BlockPos> cir){
+    private void coppermine$exactStartSpawn(ServerLevel level,BlockPos pos,CallbackInfoReturnable<BlockPos> cir){
         if(WorldStarts.exactSpawn(level))cir.setReturnValue(pos);
     }
 }

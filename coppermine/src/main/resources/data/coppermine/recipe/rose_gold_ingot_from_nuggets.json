@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "coppermine:rose_gold_nugget"
+    }
+  },
+  "result": {
+    "id": "coppermine:rose_gold_ingot"
+  }
+}

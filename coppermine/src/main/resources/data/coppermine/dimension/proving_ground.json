@@ -1,0 +1,30 @@
+{
+  "type": "coppermine:proving_ground",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "coppermine:proving_ground",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        {
+          "height": 1,
+          "block": "minecraft:bedrock"
+        },
+        {
+          "height": 60,
+          "block": "minecraft:stone"
+        },
+        {
+          "height": 3,
+          "block": "minecraft:dirt"
+        },
+        {
+          "height": 1,
+          "block": "minecraft:grass_block"
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

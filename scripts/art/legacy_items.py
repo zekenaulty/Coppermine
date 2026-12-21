@@ -17,8 +17,8 @@ from texture_tiers import render
 
 
 ROOT = Path(__file__).resolve().parents[2]
-TEXTURES = "coppermine/src/main/resources/assets/mycraft/textures/"
-PREFIX = "assets/mycraft/textures/"
+TEXTURES = "coppermine/src/main/resources/assets/coppermine/textures/"
+PREFIX = "assets/coppermine/textures/"
 # Parent of the defaults bake (#160). Restore only the measured records from
 # this snapshot. The later Order Ledger never baked to its shipped silhouette.
 REVISION = "6c35fc094d4a11af1838fe3bead96669162aa009"
@@ -106,7 +106,7 @@ def _pair(name, models):
     mask = base + "_metal"
     model = base + ("_gui" if name.startswith("item/omni/") else "") + ".json"
     layers = _read((models / model).read_bytes())["textures"]
-    if (layers.get("layer0"), layers.get("layer1")) != ("mycraft:" + name, "mycraft:" + mask):
+    if (layers.get("layer0"), layers.get("layer1")) != ("coppermine:" + name, "coppermine:" + mask):
         raise ValueError(f"Changed fixed and tint assignment: {name}")
     return mask
 

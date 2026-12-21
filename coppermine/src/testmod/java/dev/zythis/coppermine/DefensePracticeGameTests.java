@@ -18,7 +18,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Native damage and player saves exercise source-independent, cumulative Defense practice. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class DefensePracticeGameTests {
     static ServerPlayer actor(GameTestHelper h) {
         var p=CopperlineGameTests.actor(h.getLevel(),new GameProfile(UUID.randomUUID(),"DefensePractice"));

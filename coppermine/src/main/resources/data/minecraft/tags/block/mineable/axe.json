@@ -1,12 +1,12 @@
 {
   "replace": false,
   "values": [
-    "mycraft:project_table",
-    "mycraft:freight_station",
-    "mycraft:fitters_vise",
-    "mycraft:wash_tub",
-    "mycraft:presswrights_bench",
-    "mycraft:sawbench",
-    "mycraft:village_noticeboard"
+    "coppermine:project_table",
+    "coppermine:freight_station",
+    "coppermine:fitters_vise",
+    "coppermine:wash_tub",
+    "coppermine:presswrights_bench",
+    "coppermine:sawbench",
+    "coppermine:village_noticeboard"
   ]
 }

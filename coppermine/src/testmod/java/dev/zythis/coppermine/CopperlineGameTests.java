@@ -29,7 +29,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.nio.file.Files;
 import java.util.UUID;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class CopperlineGameTests {
     // A regular ServerPlayer has a real PlayerAdvancements. NeoForge FakePlayer intentionally discards advancements.
@@ -203,7 +203,7 @@ public class CopperlineGameTests {
             p.getAdvancements().save();
             var path=l.getServer().getWorldPath(LevelResource.PLAYER_ADVANCEMENTS_DIR).resolve(profile.getId()+".json");
             try {
-                h.assertTrue(Files.readString(path).contains("mycraft:resonance/delivery"),"saved advancements lack delivery");
+                h.assertTrue(Files.readString(path).contains("coppermine:resonance/delivery"),"saved advancements lack delivery");
             } catch(java.io.IOException ex) {throw new IllegalStateException("could not inspect test player's saved advancements",ex);}
             p.getAdvancements().reload(l.getServer().getAdvancements());
             h.assertTrue(has(p,"field/age_two")&&has(p,"resonance/delivery")&&has(p,Copperline.RETURN_FREIGHT),

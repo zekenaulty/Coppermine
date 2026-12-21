@@ -11,7 +11,7 @@ enum StationArt {
     TABLE, TOOLING, GRID, DRAWER, COORDINATOR, NAVIGATION, PORTS, WATCH, PARCHMENT;
 
     private final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(
-            "mycraft", "textures/gui/station/" + name().toLowerCase(Locale.ROOT) + ".png");
+            "coppermine", "textures/gui/station/" + name().toLowerCase(Locale.ROOT) + ".png");
 
     int sparkColor() {
         return switch (this) {

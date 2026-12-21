@@ -1,0 +1,28 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "HDH",
+      "DLD",
+      "HDH"
+    ],
+    "key": {
+      "H": {
+        "item": "coppermine:radiant_glowstone_core_generator"
+      },
+      "D": {
+        "item": "minecraft:diamond"
+      },
+      "L": {
+        "item": "minecraft:lapis_block"
+      }
+    },
+    "result": {
+      "id": "coppermine:master_glowstone_core_generator"
+    }
+  },
+  "requires": [
+    "solar_array"
+  ],
+  "receipt": "coppermine:quarry/made_master_glowstone_core_generator"
+}

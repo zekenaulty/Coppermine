@@ -19,7 +19,7 @@ public final class ProvingGroundBooks {
     private ProvingGroundBooks() {}
 
     static final String AUTHOR = "Coppermine QA";
-    static final String LUMBER_MILL = "mycraft:village/works/lumber_mill";
+    static final String LUMBER_MILL = "coppermine:village/works/lumber_mill";
     static final String GO = "/coppermine qa go", LEAVE = "/coppermine qa leave", STATUS = "/coppermine qa",
         VILLAGE = "/coppermine qa village", HALL = "/coppermine qa hall", DUNGEONS = "/coppermine qa dungeons",
         GOTO = "/coppermine qa goto " + LUMBER_MILL,
@@ -27,7 +27,7 @@ public final class ProvingGroundBooks {
         RESTYLE_VILLAGE = "/coppermine qa rebuild village sky", REBUILD_SHOWCASE = "/coppermine qa rebuild showcase",
         REBUILD_PLOT = "/coppermine qa rebuild plot " + LUMBER_MILL,
         SELECT = "/coppermine qa select", SELECT_NAMED = "/coppermine qa select " + LUMBER_MILL,
-        EXPORT = "/coppermine qa export", EXPORT_NEW = "/coppermine qa export mycraft:village/homes/my_cottage",
+        EXPORT = "/coppermine qa export", EXPORT_NEW = "/coppermine qa export coppermine:village/homes/my_cottage",
         LIVE = "/coppermine qa live", LIVE_NAMED = "/coppermine qa live " + LUMBER_MILL, OVERRIDES = "/coppermine qa overrides",
         REVERT = "/coppermine qa revert " + LUMBER_MILL, IMPORT = "/coppermine qa import",
         WAND = "/we wand", POS1 = "/we sel pos1", POS2 = "/we sel pos2", EXPAND = "/we sel expand 2 up", SHOW = "/we sel show",
@@ -81,7 +81,7 @@ public final class ProvingGroundBooks {
             {"Scripts", "Most Coppermine buildings are written by Python scripts. A changed nbt alone is lost the next time its script runs, so the agent folds your block changes into the script."},
             {"Vanilla houses", "Plains houses are Minecraft's own. The agent can ship your version as an override, or copy it into Coppermine's pools."},
             {"History", "Every export is also copied to qa/history/<time>/, so an older version is never lost."},
-            {"Also", SAVE + " still saves a WorldEdit template under mycraft:. The qa commands add the ledger, the diff and the plot's id."}}),
+            {"Also", SAVE + " still saves a WorldEdit template under coppermine:. The qa commands add the ledger, the diff and the plot's id."}}),
         new Guide("Live Templates", new String[] {"Guide 5", "Live Templates", "no restart"}, new String[][] {
             {"Live", LIVE + " exports and publishes: the template in this world save is replaced at once. Villages generated after that use your version, with no restart and no new jar."},
             {"Where", "Live templates live in the world save's generated folder and apply in every dimension of this save. Other saves keep the shipped buildings."},
@@ -96,7 +96,7 @@ public final class ProvingGroundBooks {
             {"The box", "Linked markers frame the space strictly between them, so the markers are never saved. They must span both directions with at least one block between them."},
             {"Down", "Down is how many layers below the markers the box starts: foundations, cellars, the dirt under a path. 0 starts at the markers' own layer; a negative Down starts above it."},
             {"Height", "Height counts layers from the markers' own layer up. Auto height reaches the tallest block inside instead, and grows as you build. A white line at each marker shows Down and Height."},
-            {"One name", "A linked group shares one schematic name: its template id, such as village/homes/my_cottage. The default namespace is mycraft. Use minecraft: for vanilla houses. Save on any marker sets the whole group."},
+            {"One name", "A linked group shares one schematic name: its template id, such as village/homes/my_cottage. The default namespace is coppermine. Use minecraft: for vanilla houses. Save on any marker sets the whole group."},
             {"The table", "A Schematic Table, from a crafting table, paper and lapis lazuli, frames the marker group nearest it when placed. Its screen shows the box and holds the buttons. Link markers picks the nearest group again."},
             {"Buttons", "Select makes the box your WorldEdit selection. Export writes it to qa/exports with its diff and the ledger notes, like " + EXPORT + ". Go live also publishes it, like " + LIVE + ". Revert drops the live version. Rebuild resets a showcase plot."},
             {"The showcase", "Every showcase plot has its four markers and a table beside the ledger, named after the template. Edit the building, then press Export or Go live on its table."},

@@ -67,8 +67,8 @@ class Lot(Site):
             self.blocks.pop((x,y,z),None)
 
     def socket(self,x,y,z,d,style=None):
-        name="mycraft:curtain" if style else "minecraft:building_entrance"
-        fields=dict(id="minecraft:jigsaw",pool="mycraft:citadel/"+style if style else "minecraft:empty",
+        name="coppermine:curtain" if style else "minecraft:building_entrance"
+        fields=dict(id="minecraft:jigsaw",pool="coppermine:citadel/"+style if style else "minecraft:empty",
                     name=name,target=name,final_state="minecraft:stone_bricks",joint="aligned")
         self.put(x,y,z,"jigsaw",n.Compound({k:n.String(v) for k,v in fields.items()}),
                  orientation=FACE[d]+"_up")
@@ -284,7 +284,7 @@ class Lot(Site):
                             p(a,1,z,self.plan["crop"] if stage==2 else "wheat",age=7)
             if stage==5:
                 f(17,1,12,17,1,14,"composter")
-                p(26,1,14,"mycraft:project_table")
+                p(26,1,14,"coppermine:project_table")
                 p(27,1,14,"create:depot")
             return
         if stage==2:
@@ -309,7 +309,7 @@ class Lot(Site):
             if k=="barracks":
                 f(15,1,26,18,2,26,"barrel",facing="north")
                 f(15,1,25,18,1,25,"create:depot")
-                p(19,1,25,"mycraft:project_table")
+                p(19,1,25,"coppermine:project_table")
                 f(19,1,9,19,3,9,self.log)
                 f(25,1,9,25,3,9,self.log)
                 f(18,4,9,26,4,9,self.log,axis="x")
@@ -482,7 +482,7 @@ def wall_upgrades(pack,out,style,design,parts):
     for base,branches in WALL_PATHS.items():
         first = "timber_"+base
         parts[first] = timber(parts[base],design)
-        pack.writestr(f"data/mycraft/structure/wards/{style}/wall/{first}.nbt",structure(parts[first],13,13))
+        pack.writestr(f"data/coppermine/structure/wards/{style}/wall/{first}.nbt",structure(parts[first],13,13))
         for before,after in [(first,base)]+[(base,b) for b in branches]:
             a,b = parts[before],parts[after]
             def digest(blocks):
@@ -534,7 +534,7 @@ def circuit(style,parts,keep):
             out[13*x+a,y,13*z+b]=cell
     seams=0
     for (x,y,z),(state,tag) in list(out.items()):
-        if not tag or tag.get("name")!="mycraft:curtain":
+        if not tag or tag.get("name")!="coppermine:curtain":
             continue
         d=state["Properties"]["orientation"].split("_")[0][0]
         dx,dz=DIR[d]
@@ -580,7 +580,7 @@ def build(plan,out):
                     lot.phase(step)
                     stops=lot.audit()
                     data=structure(lot.blocks,45,39)
-                    pack.writestr(f"data/mycraft/structure/wards/{key}.nbt",data)
+                    pack.writestr(f"data/coppermine/structure/wards/{key}.nbt",data)
                     target=hashlib.sha256(gzip.decompress(data)).hexdigest()
                     write_json(out/(key.replace("/","_")+".json"),dict(stage=label,source=previous,
                             target=target,stops=stops,**changes(old,lot.blocks)))
@@ -592,16 +592,16 @@ def build(plan,out):
             entries=[]
             for key,blocks in parts.items():
                 location=f"wards/{style}/wall/{key}"
-                pack.writestr(f"data/mycraft/structure/{location}.nbt",structure(blocks,13,13))
+                pack.writestr(f"data/coppermine/structure/{location}.nbt",structure(blocks,13,13))
                 entries.append(dict(weight=3 if key in ("plain","buttress","gallery") else 1,
-                    element=dict(element_type="minecraft:single_pool_element",location="mycraft:"+location,
+                    element=dict(element_type="minecraft:single_pool_element",location="coppermine:"+location,
                                  projection="rigid",processors="minecraft:empty")))
-            pack.writestr(f"data/mycraft/worldgen/template_pool/citadel/{style}.json",
+            pack.writestr(f"data/coppermine/worldgen/template_pool/citadel/{style}.json",
                           json.dumps(dict(fallback="minecraft:empty",elements=entries)))
             wall_upgrades(pack,out,style,design,parts)
             blocks,layout=circuit(style,parts,keep)
             write_json(out/(style+"_circuit.json"),layout)
-            pack.writestr(f"data/mycraft/structure/wards/{style}/circuit.nbt",structure(blocks,91,91))
+            pack.writestr(f"data/coppermine/structure/wards/{style}/circuit.nbt",structure(blocks,91,91))
 
 
 if __name__=="__main__":

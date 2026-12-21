@@ -16,9 +16,9 @@ import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /** A gate reserves one new address. Travel and publication wait for a verified, inhabited home. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 final class VillageLandfall {
-    private static final TicketType<ChunkPos> TICKET=TicketType.create("mycraft_landfall",
+    private static final TicketType<ChunkPos> TICKET=TicketType.create("coppermine_landfall",
         Comparator.comparingLong(ChunkPos::toLong),1400);
     private record Key(UUID owner,HubContent.Home home) {}
     private record Arrival(ServerLevel source,BlockPos at) {}

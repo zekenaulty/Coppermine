@@ -156,7 +156,7 @@ public final class ChannelSwitchBlock extends FaceAttachedHorizontalDirectionalB
         var color = ChannelSwitchEntity.color(panel.channel(socket));
         player.displayClientMessage(Component.translatable(getDescriptionId() + ".status", socket + 1,
                 Component.translatable("color.minecraft." + color.getName()), panel.channel(socket),
-                Component.translatable(panel.isOn(socket) ? "block.mycraft.channel_switch.on" : "block.mycraft.channel_switch.off"))
+                Component.translatable(panel.isOn(socket) ? "block.coppermine.channel_switch.on" : "block.coppermine.channel_switch.off"))
                 .withColor(color.getTextColor()), true);
     }
 

@@ -17,7 +17,7 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public class CountedDrawerMenuGameTests {
     static int slot(int ord){return ProjectTableMenu.drawerMenuSlot(ord);}
     static void add(GameTestHelper h,ProjectTableEntity t,int ord,ItemStack s,int count){

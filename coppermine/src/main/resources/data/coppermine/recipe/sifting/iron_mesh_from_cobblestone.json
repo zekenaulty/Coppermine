@@ -1,0 +1,20 @@
+{
+  "type": "coppermine:refinery_sifting",
+  "input": "minecraft:cobblestone",
+  "mesh": "coppermine:iron_mesh",
+  "results": [
+    {
+      "item": "minecraft:andesite"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "coppermine:tin_fines"
+    },
+    {
+      "item": "coppermine:coal_dust",
+      "chance_percent": 25
+    }
+  ]
+}

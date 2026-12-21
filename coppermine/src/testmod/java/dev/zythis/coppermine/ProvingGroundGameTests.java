@@ -30,7 +30,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** The Proving Ground: its gate, separate inventory, showcase plots, export round trip, live templates and guides. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class ProvingGroundGameTests {
     private ProvingGroundGameTests() {}

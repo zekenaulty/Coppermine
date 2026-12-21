@@ -17,9 +17,9 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
-@EventBusSubscriber(modid="mycraft", value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid="coppermine", value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
 public final class DungeonBestiaryClient {
-    private static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath("mycraft", path); }
+    private static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath("coppermine", path); }
     private static final ModelLayerLocation BOSS = new ModelLayerLocation(id("escapement_colossus"), "body");
     private static final ModelLayerLocation GOBLIN = new ModelLayerLocation(id("rivet_goblin"), "body");
     private static final ResourceLocation PALETTE = id("textures/entity/dungeon_bestiary.png");

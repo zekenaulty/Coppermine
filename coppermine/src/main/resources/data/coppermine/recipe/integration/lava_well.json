@@ -1,0 +1,48 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "BTB",
+      "PCP",
+      "BHB"
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:bricks"
+      },
+      "T": {
+        "item": "create:fluid_tank"
+      },
+      "P": {
+        "item": "create:fluid_pipe"
+      },
+      "C": {
+        "item": "coppermine:cobble_crucible"
+      },
+      "H": [
+        {
+          "item": "create:blaze_burner"
+        },
+        {
+          "item": "coppermine:solar_hearth"
+        },
+        {
+          "item": "coppermine:concentrated_solar_hearth"
+        },
+        {
+          "item": "coppermine:radiant_solar_hearth"
+        },
+        {
+          "item": "coppermine:master_solar_hearth"
+        }
+      ]
+    },
+    "result": {
+      "id": "coppermine:lava_well"
+    }
+  },
+  "requires": [
+    "kiln"
+  ],
+  "receipt": "coppermine:quarry/made_lava_well"
+}

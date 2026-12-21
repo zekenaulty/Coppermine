@@ -11,7 +11,7 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class PlacedBeltCraftGameTests {
     private static ItemStack belt(ServerPlayer player){
         var belt=new ItemStack(BeltContent.BELT.get());BeltContent.identify(belt);

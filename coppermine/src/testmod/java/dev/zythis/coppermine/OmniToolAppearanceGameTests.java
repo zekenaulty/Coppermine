@@ -13,7 +13,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Appearance reads persisted gameplay state; it must never mint, repair, develop or rename the tool. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class OmniToolAppearanceGameTests {
     @GameTest(template="test_room",timeoutTicks=20)
     public static void defaultAndLegacyLooksDoNotWriteAnItemOrInventFittings(GameTestHelper h) {

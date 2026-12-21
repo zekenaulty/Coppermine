@@ -12,7 +12,7 @@
       "x": 5.8,
       "y": -3.7,
       "icon": {
-        "id": "mycraft:freight_station",
+        "id": "coppermine:freight_station",
         "count": 1
       },
       "dependencies": [
@@ -25,7 +25,7 @@
         {
           "id": "70B2F08BA156F6ED",
           "type": "advancement",
-          "advancement": "mycraft:integration/made_station"
+          "advancement": "coppermine:integration/made_station"
         }
       ]
     },
@@ -122,7 +122,7 @@
         {
           "id": "2CCFAE83D91357F6",
           "type": "advancement",
-          "advancement": "mycraft:resonance/pressed"
+          "advancement": "coppermine:resonance/pressed"
         }
       ]
     },
@@ -144,7 +144,7 @@
         {
           "id": "4588D4B4B68080B8",
           "type": "advancement",
-          "advancement": "mycraft:resonance/return_freight"
+          "advancement": "coppermine:resonance/return_freight"
         }
       ]
     },
@@ -166,7 +166,7 @@
         {
           "id": "251C818AA36B0588",
           "type": "advancement",
-          "advancement": "mycraft:resonance/passage"
+          "advancement": "coppermine:resonance/passage"
         }
       ]
     },
@@ -187,7 +187,7 @@
         {
           "id": "04654AEA2AC86273",
           "type": "advancement",
-          "advancement": "mycraft:resonance/pressed"
+          "advancement": "coppermine:resonance/pressed"
         }
       ]
     },
@@ -208,7 +208,7 @@
         {
           "id": "6817D005C22BB56A",
           "type": "advancement",
-          "advancement": "mycraft:resonance/tuned"
+          "advancement": "coppermine:resonance/tuned"
         }
       ]
     },
@@ -229,7 +229,7 @@
         {
           "id": "6905769CD436D99A",
           "type": "advancement",
-          "advancement": "mycraft:resonance/delivery"
+          "advancement": "coppermine:resonance/delivery"
         }
       ]
     },
@@ -259,7 +259,7 @@
       "x": 0,
       "y": 2,
       "icon": {
-        "id": "mycraft:transit_node",
+        "id": "coppermine:transit_node",
         "count": 1
       },
       "dependencies": [
@@ -272,7 +272,7 @@
         {
           "id": "58796D977DE445F4",
           "type": "advancement",
-          "advancement": "mycraft:resonance/interworld_freight"
+          "advancement": "coppermine:resonance/interworld_freight"
         }
       ]
     },
@@ -306,7 +306,7 @@
         {
           "id": "034155FF2D5A81DF",
           "type": "advancement",
-          "advancement": "mycraft:resonance/tuned"
+          "advancement": "coppermine:resonance/tuned"
         }
       ]
     },

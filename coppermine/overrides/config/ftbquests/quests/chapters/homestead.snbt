@@ -3,7 +3,7 @@
   "filename": "homestead",
   "order_index": -1,
   "icon": {
-    "id": "mycraft:stone_hammer",
+    "id": "coppermine:stone_hammer",
     "count": 1
   },
   "quests": [
@@ -12,7 +12,7 @@
       "x": -3,
       "y": -2,
       "icon": {
-        "id": "mycraft:stone_hammer",
+        "id": "coppermine:stone_hammer",
         "count": 1
       },
       "tasks": [
@@ -161,7 +161,7 @@
       "x": 3,
       "y": 0,
       "icon": {
-        "id": "mycraft:spring",
+        "id": "coppermine:spring",
         "count": 1
       },
       "tasks": [
@@ -169,7 +169,7 @@
           "id": "093437BEE8399A5B",
           "type": "item",
           "item": {
-            "id": "mycraft:spring",
+            "id": "coppermine:spring",
             "count": 1
           },
           "count": 2
@@ -181,7 +181,7 @@
       "x": -3,
       "y": 2,
       "icon": {
-        "id": "mycraft:companion_golem",
+        "id": "coppermine:companion_golem",
         "count": 1
       },
       "optional": true,
@@ -189,7 +189,7 @@
         {
           "id": "3870696CF1152084",
           "type": "advancement",
-          "advancement": "mycraft:homestead/companion_lost"
+          "advancement": "coppermine:homestead/companion_lost"
         }
       ]
     },
@@ -198,7 +198,7 @@
       "x": -1,
       "y": 2,
       "icon": {
-        "id": "mycraft:companion_golem",
+        "id": "coppermine:companion_golem",
         "count": 1
       },
       "dependencies": [
@@ -211,7 +211,7 @@
         {
           "id": "21B7344F4391BB22",
           "type": "advancement",
-          "advancement": "mycraft:homestead/companion_reclaimed"
+          "advancement": "coppermine:homestead/companion_reclaimed"
         }
       ]
     },
@@ -220,7 +220,7 @@
       "x": 1,
       "y": 2,
       "icon": {
-        "id": "mycraft:crop_pot",
+        "id": "coppermine:crop_pot",
         "count": 1
       },
       "tasks": [
@@ -228,7 +228,7 @@
           "id": "164EC0CB6426A0EF",
           "type": "item",
           "item": {
-            "id": "mycraft:crop_pot",
+            "id": "coppermine:crop_pot",
             "count": 1
           }
         },
@@ -236,7 +236,7 @@
           "id": "2F81FD95CCD1B9C2",
           "type": "item",
           "item": {
-            "id": "mycraft:tree_pot",
+            "id": "coppermine:tree_pot",
             "count": 1
           }
         }
@@ -247,7 +247,7 @@
       "x": 3,
       "y": 2,
       "icon": {
-        "id": "mycraft:gardener_golem",
+        "id": "coppermine:gardener_golem",
         "count": 1
       },
       "dependencies": [
@@ -260,7 +260,7 @@
           "id": "76064C38FA311529",
           "type": "item",
           "item": {
-            "id": "mycraft:gardener_golem",
+            "id": "coppermine:gardener_golem",
             "count": 1
           }
         }

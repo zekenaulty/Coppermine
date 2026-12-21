@@ -6,7 +6,7 @@ import net.minecraft.world.item.*;
 import net.neoforged.neoforge.gametest.*;
 
 /** Ordinary furnace recipes a golem plans through its refinery's kiln: one stage, two stages, Refine on or off. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class GolemKilnGameTests {
     private static AdvancedRefineryEntity refinery(GameTestHelper h){var e=AdvancedWorksGameTests.plant(h,new BlockPos(4,3,4),128);e.cobbleEnabled=e.deepslateEnabled=false;return e;}
     private static void put(ProjectTableEntity t,net.minecraft.world.item.Item item,int count){

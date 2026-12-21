@@ -33,7 +33,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
  * property are required. Commands never click a transfer control or place an item in its dock.
  * Use OmniEquipmentReviewCapture for unchanged framebuffer/native-input receipts.
  */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class TransferDockPlayReview {
     private static final BlockPos TABLE=new BlockPos(20,201,1), ADVANCED=TABLE.east(2),
         QUARRY=TABLE.east(4), ARTISAN=TABLE.east(6), COMPANION=TABLE.east(8);

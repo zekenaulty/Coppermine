@@ -28,7 +28,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * Stock (grid, drawer groups, fitted Barrel Drawers, a paid craft) is kept. Configuration (pinned pattern,
  * side outputs, golem leases, name and lock) resets. Anything that cannot be carried blocks the change.
  */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class RefineryUpgrade {
     private RefineryUpgrade(){}
     private static final List<String> CONFIG=List.of("TableItemSides","PinnedPlan","GolemLeases","CustomName","Lock");
@@ -130,5 +130,5 @@ public final class RefineryUpgrade {
         level.playSound(null,pos,net.minecraft.sounds.SoundEvents.SMITHING_TABLE_USE,net.minecraft.sounds.SoundSource.BLOCKS,.8f,1f);
         hint(sp,"converted");
     }
-    private static void hint(ServerPlayer p,String key){p.displayClientMessage(Component.translatable("message.mycraft.refinery_upgrade."+key),true);}
+    private static void hint(ServerPlayer p,String key){p.displayClientMessage(Component.translatable("message.coppermine.refinery_upgrade."+key),true);}
 }

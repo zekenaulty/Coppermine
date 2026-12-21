@@ -36,7 +36,7 @@ public record WorkshopRecipePolicy(List<ResourceLocation> recipes, List<Resource
         if(rank>=0)return policy.recipes.size()+rank;
         // A one-slot unpack otherwise wins the planner's "fewest inputs" tie-break for every compressed tier.
         // Prefer making the requested item from raw supplies. Keep unpacking as a payable fallback or manual choice.
-        boolean unpack=id.getNamespace().equals("mycraft")&&id.getPath().startsWith("compression/unpack/");
+        boolean unpack=id.getNamespace().equals("coppermine")&&id.getPath().startsWith("compression/unpack/");
         return policy.recipes.size()+policy.types.size()+(unpack?1:0);
     }
     static boolean consumesGoal(WorkshopPlanner.Producer producer,ItemStack goal) {

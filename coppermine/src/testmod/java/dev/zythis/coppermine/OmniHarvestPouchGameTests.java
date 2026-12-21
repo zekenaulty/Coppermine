@@ -33,7 +33,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Real right-click harvests conserve their produce and teach the player and the function being used. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class OmniHarvestPouchGameTests {
     private static final InteractionHand MAIN = InteractionHand.MAIN_HAND;
 

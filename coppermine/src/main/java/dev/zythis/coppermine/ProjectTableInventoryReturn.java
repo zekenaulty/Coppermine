@@ -19,7 +19,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import top.theillusivec4.curios.api.type.ICuriosMenu;
 
 /** An inventory visit can include personal-menu detours; its source remains the same server-verified table. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class ProjectTableInventoryReturn {
     enum Result { AVAILABLE, OPENED, BLOCKED, INVALID }
     private record Target(UUID ticket, ResourceKey<Level> dimension, ProjectTableEntity table) { }

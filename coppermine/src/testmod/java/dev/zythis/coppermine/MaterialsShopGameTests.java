@@ -26,7 +26,7 @@ import top.theillusivec4.curios.api.CuriosApi;
 import static dev.zythis.coppermine.CommissionRewardGameTests.*;
 
 /** Discovery is personal and permanent; the shop still charges actual XP and respects real inventory room. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class MaterialsShopGameTests {
     private static ServerPlayer actor(GameTestHelper h,String name){
         return CopperlineGameTests.actor(h.getLevel(),new GameProfile(UUID.randomUUID(),name));
@@ -81,8 +81,8 @@ public final class MaterialsShopGameTests {
 
     @GameTest(template="test_room",timeoutTicks=20)
     public static void exactNativeIngotAndSheetDiscoveriesPersistAfterConsumptionAndSavedReload(GameTestHelper h){
-        var player=actor(h,"MetalHistory");var ingot=offer("mycraft:bronze_ingot");var sheet=offer("mycraft:bronze_sheet");
-        acquire(player,"mycraft:bronze_ingot");
+        var player=actor(h,"MetalHistory");var ingot=offer("coppermine:bronze_ingot");var sheet=offer("coppermine:bronze_sheet");
+        acquire(player,"coppermine:bronze_ingot");
         h.assertTrue(ingot.unlocked(player)&&!sheet.unlocked(player)&&Copperline.has(player,MiningShop.stockFact(ingot)),
             "native ingot criterion failed, unlocked its sheet, or missed quest-book stock");
         player.getInventory().clearContent();player.getAdvancements().save();
@@ -91,10 +91,10 @@ public final class MaterialsShopGameTests {
         restored.getAdvancements().reload(player.server.getAdvancements());
         h.assertTrue(ingot.unlocked(restored)&&!sheet.unlocked(restored)&&restored.getInventory().isEmpty(),
             "consumption or saved reload lost discovery or inferred a sheet");
-        acquire(restored,"mycraft:bronze_sheet");restored.getInventory().clearContent();
+        acquire(restored,"coppermine:bronze_sheet");restored.getInventory().clearContent();
         h.assertTrue(sheet.unlocked(restored)&&Copperline.has(restored,MiningShop.stockFact(sheet)),"native sheet acquisition did not persist");
-        var independent=actor(h,"SheetFirst");acquire(independent,"mycraft:steel_sheet");
-        h.assertTrue(offer("mycraft:steel_sheet").unlocked(independent)&&!offer("mycraft:steel_ingot").unlocked(independent),
+        var independent=actor(h,"SheetFirst");acquire(independent,"coppermine:steel_sheet");
+        h.assertTrue(offer("coppermine:steel_sheet").unlocked(independent)&&!offer("coppermine:steel_ingot").unlocked(independent),
             "getting a sheet implicitly unlocked its ingot");h.succeed();
     }
 
@@ -115,32 +115,32 @@ public final class MaterialsShopGameTests {
     public static void refusedAndPartialBeltDeliveriesOnlyWitnessActuallyOwnedStock(GameTestHelper h){
         var refused=actor(h,"RefusedMetal");var full=belt();refused.setItemInHand(InteractionHand.OFF_HAND,full);fill(refused,full);
         for(int i=0;i<refused.getInventory().items.size();i++)refused.getInventory().setItem(i,new ItemStack(Items.DIRT,64));
-        var reward=item("mycraft:bronze_ingot");var before=full.copy();
+        var reward=item("coppermine:bronze_ingot");var before=full.copy();
         h.assertTrue(ItemStack.matches(reward,RewardDelivery.offerToBelt(refused,reward))
-            &&!RewardDelivery.giveToBackpack(refused,reward)&&!offer("mycraft:bronze_ingot").unlocked(refused)
+            &&!RewardDelivery.giveToBackpack(refused,reward)&&!offer("coppermine:bronze_ingot").unlocked(refused)
             &&ItemStack.matches(before,full),"refused reward changed storage or granted acquisition");
         var partial=actor(h,"PartialMetal");var belt=belt();partial.setItemInHand(InteractionHand.OFF_HAND,belt);
         int capacity=stock(partial,belt).capacity(reward);seed(partial,belt,reward.copyWithCount(capacity-1));
         var left=RewardDelivery.offerToBelt(partial,reward.copyWithCount(2));
         h.assertTrue(left.getCount()==1&&stock(partial,belt).exactCount(reward)==capacity
-            &&offer("mycraft:bronze_ingot").unlocked(partial)&&partial.getInventory().countItem(reward.getItem())==0,
+            &&offer("coppermine:bronze_ingot").unlocked(partial)&&partial.getInventory().countItem(reward.getItem())==0,
             "partial belt acceptance lost units or missed the real acquisition");h.succeed();
     }
 
     @GameTest(template="test_room",timeoutTicks=20)
     public static void reconciliationUsesLiveHandsCursorAndBeltWithoutOpeningNestedOrForeignCopies(GameTestHelper h){
-        var player=actor(h,"LegacyMetal");var carried=belt();seed(player,carried,item("mycraft:steel_ingot"));
+        var player=actor(h,"LegacyMetal");var carried=belt();seed(player,carried,item("coppermine:steel_ingot"));
         player.getInventory().setItem(9,carried);ShopDiscovery.reconcile(player);
-        h.assertTrue(!offer("mycraft:steel_ingot").unlocked(player)&&ShopDiscovery.observeBelt(player,carried.copy())==0,
+        h.assertTrue(!offer("coppermine:steel_ingot").unlocked(player)&&ShopDiscovery.observeBelt(player,carried.copy())==0,
             "backpack carrier or preview copy was treated as an equipped supply inventory");
         player.getInventory().setItem(9,ItemStack.EMPTY);player.setItemInHand(InteractionHand.OFF_HAND,carried);
         var before=carried.copy();ShopDiscovery.reconcile(player);
-        h.assertTrue(offer("mycraft:steel_ingot").unlocked(player)&&ItemStack.matches(before,carried),"legacy worn stock was consumed or missed");
-        player.containerMenu.setCarried(item("mycraft:rose_gold_sheet"));ShopDiscovery.reconcile(player);
-        h.assertTrue(offer("mycraft:rose_gold_sheet").unlocked(player)&&!offer("mycraft:rose_gold_ingot").unlocked(player),
+        h.assertTrue(offer("coppermine:steel_ingot").unlocked(player)&&ItemStack.matches(before,carried),"legacy worn stock was consumed or missed");
+        player.containerMenu.setCarried(item("coppermine:rose_gold_sheet"));ShopDiscovery.reconcile(player);
+        h.assertTrue(offer("coppermine:rose_gold_sheet").unlocked(player)&&!offer("coppermine:rose_gold_ingot").unlocked(player),
             "real cursor stock failed exact-form acquisition");
         var other=actor(h,"ForeignMetal");
-        h.assertTrue(ShopDiscovery.observeBelt(other,carried)==0&&!offer("mycraft:steel_ingot").unlocked(other),"foreign belt granted discovery");
+        h.assertTrue(ShopDiscovery.observeBelt(other,carried)==0&&!offer("coppermine:steel_ingot").unlocked(other),"foreign belt granted discovery");
         other.setGameMode(GameType.SPECTATOR);
         h.assertTrue(!ShopDiscovery.observe(other,item("minecraft:diamond")),"spectator earned discovery from the service");
         var fake=FakePlayerFactory.getMinecraft(h.getLevel());
@@ -169,8 +169,8 @@ public final class MaterialsShopGameTests {
 
     @GameTest(template="test_room",timeoutTicks=20)
     public static void materialPurchasesKeepExactXpChargesCapacityAndPermanentSkillMarks(GameTestHelper h) throws Exception {
-        var player=actor(h,"MaterialCosts");acquire(player,"mycraft:bronze_ingot");player.getInventory().clearContent();
-        var bronze=offer("mycraft:bronze_ingot");player.giveExperiencePoints(bronze.cost()*2+1);
+        var player=actor(h,"MaterialCosts");acquire(player,"coppermine:bronze_ingot");player.getInventory().clearContent();
+        var bronze=offer("coppermine:bronze_ingot");player.giveExperiencePoints(bronze.cost()*2+1);
         Copperline.child(Copperline.data(player),"Mining").putLong("Marks",128);
         long marks=MiningSkill.marks(player);var command=player.server.getCommands().getDispatcher();var source=player.createCommandSourceStack().withPermission(0);
         h.assertTrue(command.execute("coppermine shop buy "+bronze.id()+" 4",source)==2

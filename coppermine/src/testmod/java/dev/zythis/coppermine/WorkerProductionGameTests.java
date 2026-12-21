@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class WorkerProductionGameTests {
     private static ProductionSettings keep(int count){return new ProductionSettings(ProductionPolicy.KEEP_STOCK,count);}
 

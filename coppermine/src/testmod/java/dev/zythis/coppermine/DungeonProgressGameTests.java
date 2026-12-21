@@ -10,7 +10,7 @@ import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class DungeonProgressGameTests {
     @GameTest(template = "test_room")
@@ -18,15 +18,15 @@ public final class DungeonProgressGameTests {
         var atlas = new CompoundTag();
         var seal = new BlockPos(-193, -31, 65);
         for (int event : new int[]{DungeonProgress.ENTRY, DungeonProgress.SOLVED, DungeonProgress.CLEARED}) {
-            h.assertTrue(DungeonProgress.remember(atlas, "mycraft:dungeon", seal, event), "first event not recorded");
-            h.assertTrue(!DungeonProgress.remember(atlas, "mycraft:dungeon", seal, event), "repeat event counted");
+            h.assertTrue(DungeonProgress.remember(atlas, "coppermine:dungeon", seal, event), "first event not recorded");
+            h.assertTrue(!DungeonProgress.remember(atlas, "coppermine:dungeon", seal, event), "repeat event counted");
         }
         var saved = atlas.copy();
-        h.assertTrue(!DungeonProgress.remember(saved, "mycraft:dungeon", seal, DungeonProgress.CLEARED),
+        h.assertTrue(!DungeonProgress.remember(saved, "coppermine:dungeon", seal, DungeonProgress.CLEARED),
             "reload forgot conquest");
-        h.assertTrue(DungeonProgress.remember(saved, "mycraft:home_stone", seal, DungeonProgress.CLEARED),
+        h.assertTrue(DungeonProgress.remember(saved, "coppermine:home_stone", seal, DungeonProgress.CLEARED),
             "identical coordinates in another dimension were mistaken for the same vault");
-        h.assertTrue(DungeonProgress.remember(saved, "mycraft:dungeon", seal.above(16), DungeonProgress.ENTRY),
+        h.assertTrue(DungeonProgress.remember(saved, "coppermine:dungeon", seal.above(16), DungeonProgress.ENTRY),
             "a different deck was mistaken for the same vault");
         h.assertTrue(saved.getLong("VaultsEntered") == 2 && saved.getLong("MechanismsSolved") == 1
             && saved.getLong("VaultsConquered") == 2, "independent observations changed unrelated counters");

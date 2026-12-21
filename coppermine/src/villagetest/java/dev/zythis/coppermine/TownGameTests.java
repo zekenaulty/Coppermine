@@ -18,7 +18,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class TownGameTests {
     @GameTest(template="test_room", timeoutTicks=1300)
@@ -31,7 +31,7 @@ public final class TownGameTests {
             var at=new BlockPos(16000+512*i,66,16000);
             var settings=new StructurePlaceSettings().addProcessor(JigsawReplacementProcessor.INSTANCE);
             for (int age=1;age<=4;age++) {
-                var key=ResourceLocation.parse("mycraft:towns/"+style+"/"+age);
+                var key=ResourceLocation.parse("coppermine:towns/"+style+"/"+age);
                 var site=FortTownReview.terrain(at,i*4+age-1);
                 var center=site.site().center();
                 var bounds=site.getBoundingBox();
@@ -44,7 +44,7 @@ public final class TownGameTests {
                 var town=level.getStructureManager().get(key).orElseThrow();
                 h.assertTrue(town.getSize().getX()==195,key.toString());
                 var revision=age==1 ? town : level.getStructureManager().get(
-                        ResourceLocation.parse("mycraft:towns/"+style+"/upgrade_"+age)).orElseThrow();
+                        ResourceLocation.parse("coppermine:towns/"+style+"/upgrade_"+age)).orElseThrow();
                 h.assertTrue(revision.placeInWorld(level,at,at,settings,RandomSource.create(i),3),style+" "+age);
                 if (age!=4) continue;
                 for (var pos:List.of(at.offset(19,4,72),at.offset(45,4,72),at.offset(33,4,36),at.offset(43,4,36))) {

@@ -20,7 +20,7 @@ public final class MachineItemSidePanel<R> {
     public record Role<R>(R id,Component label,Component flow,Component help,int color){}
     static final Face[] ORDER={Face.RIGHT,Face.FRONT,Face.LEFT,Face.TOP,Face.BACK,Face.BOTTOM};
     private static final int[] ITEM_COLORS={0xff655b53,0xff387459,0xffad622e,0xff426f9a};
-    private static Component text(String key,Object... args){return Component.translatable("gui.mycraft.machine_sides."+key,args);}
+    private static Component text(String key,Object... args){return Component.translatable("gui.coppermine.machine_sides."+key,args);}
     // Saved roles use the machine's own left and right. The player looks toward its front.
     static Component faceName(Face face){
         var viewed = face == Face.RIGHT ? Face.LEFT : face == Face.LEFT ? Face.RIGHT : face;

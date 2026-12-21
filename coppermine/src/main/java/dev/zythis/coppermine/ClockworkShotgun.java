@@ -145,10 +145,10 @@ public final class ClockworkShotgun extends FlintlockPistol {
     }
 
     @Override protected void details(ItemStack stack, List<Component> lines) {
-        lines.add(Component.translatable("item.mycraft.clockwork_shotgun.pattern", PELLETS,
+        lines.add(Component.translatable("item.coppermine.clockwork_shotgun.pattern", PELLETS,
             String.format(Locale.ROOT, "%.1f", PistolProgression.damage(stack) * PELLET_SHARE), (int) RANGE).withStyle(ChatFormatting.GRAY));
-        lines.add(Component.translatable("item.mycraft.clockwork_shotgun.rounds", (int) FUSE).withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("item.coppermine.clockwork_shotgun.rounds", (int) FUSE).withStyle(ChatFormatting.GRAY));
         if (PistolProgression.chamberSize(stack) >= PistolProgression.DOUBLE_ROUNDS)
-            lines.add(Component.translatable("item.mycraft.clockwork_shotgun.double").withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable("item.coppermine.clockwork_shotgun.double").withStyle(ChatFormatting.GRAY));
     }
 }

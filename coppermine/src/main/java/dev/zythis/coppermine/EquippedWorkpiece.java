@@ -44,7 +44,7 @@ public final class EquippedWorkpiece {
         Source(String label, EquipmentSlot equipment, String curios) {
             this.label = label; this.equipment = equipment; this.curios = curios;
         }
-        public Component label() { return Component.translatableWithFallback("gui.mycraft.toolmaking.source."+name().toLowerCase(Locale.ROOT),label); }
+        public Component label() { return Component.translatableWithFallback("gui.coppermine.toolmaking.source."+name().toLowerCase(Locale.ROOT),label); }
         public ItemStack stack(Player player) {
             if (player == null || this == PLACED || this == STATION) return ItemStack.EMPTY;
             if (equipment != null) return player.getItemBySlot(equipment);

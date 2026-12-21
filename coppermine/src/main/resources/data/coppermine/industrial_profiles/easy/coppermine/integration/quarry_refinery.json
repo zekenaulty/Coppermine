@@ -1,0 +1,17 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": ["MCM", " R "],
+    "key": {
+      "M": { "item": "create:millstone" },
+      "C": { "item": "create:chute" },
+      "R": { "item": "coppermine:paired_roll_crusher" }
+    },
+    "result": { "id": "coppermine:quarry_refinery" }
+  },
+  "requires": [
+    "quarry_mill",
+    "quarry_rolls"
+  ],
+  "receipt": "coppermine:quarry/made_refinery"
+}

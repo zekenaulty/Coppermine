@@ -64,8 +64,8 @@ public final class EquipmentGuide {
         lines.add(Component.literal("Unit costs "+Metalwork.cost(0)+", "+Metalwork.cost(1)+", "+Metalwork.cost(2)+", "+Metalwork.cost(3)+"… • Repeats "+Metalwork.falloffPercent()+"%"));
         lines.add(Component.literal((omni?"Omni":pistol?"Flintlock":"Armor")+" • "+gains(m,1,omni,pistol)));
         if(omni)m.trait().ifPresent(t->lines.add(Component.literal(OmniMaterial.TRAIT_UNITS+" units • ")
-            .append(Component.translatable("trait.mycraft."+t.getSerializedName())).append(" • ")
-            .append(Component.translatable("trait.mycraft."+t.getSerializedName()+".hint"))));
+            .append(Component.translatable("trait.coppermine."+t.getSerializedName())).append(" • ")
+            .append(Component.translatable("trait.coppermine."+t.getSerializedName()+".hint"))));
         m.core().filter(c->c.units()>0).ifPresent(c->{
             int total=0;
             for(int i=0;i<Math.min(c.units(),128);i++)total+=Metalwork.cost(i);
@@ -88,7 +88,7 @@ public final class EquipmentGuide {
         var spec=OmniTreatment.of(input);var t=spec.treatment();
         boolean module=ToolmakingMenu.requiresModule(new ItemStack(ToolmakingContent.OMNI_TOOL.get()),input,true);
         var lines=new ArrayList<Component>();
-        lines.add(Component.translatable("treatment.mycraft."+t.getSerializedName()).append(" • "+spec.count()+" per level • Max "+t.maxLevel));
+        lines.add(Component.translatable("treatment.coppermine."+t.getSerializedName()).append(" • "+spec.count()+" per level • Max "+t.maxLevel));
         lines.add(Component.literal("Project Table → Equipment"+(module?" • Toolmaking Module":"")));
         if(pistol){
             lines.add(Component.literal("Flintlock • "+switch(t){
@@ -99,7 +99,7 @@ public final class EquipmentGuide {
             }));
             lines.add(Component.literal("1 slot per level • 2 + 2 per core tier"));
         }else{
-            lines.add(Component.translatable("treatment.mycraft."+t.getSerializedName()+".hint"));
+            lines.add(Component.translatable("treatment.coppermine."+t.getSerializedName()+".hint"));
             lines.add(Component.literal("1 slot per level • Gain 1 every "+Metalwork.levelsPerSlot()+" levels (1–10 per function)"));
         }
         return lines;
@@ -194,14 +194,14 @@ public final class EquipmentGuide {
                 if(rankRequired>have)lines.add(Component.literal("Core needs "+(omni?"Mining ":"rank ")+rankRequired+" • Have "+have).withStyle(ChatFormatting.YELLOW));
             }
             if(omni)for(var trait:OmniTool.traits(after))if(!OmniTool.traits(before).contains(trait))
-                lines.add(Component.translatable("trait.mycraft."+trait.getSerializedName()).append(" unlocks").withStyle(ChatFormatting.GOLD));
+                lines.add(Component.translatable("trait.coppermine."+trait.getSerializedName()).append(" unlocks").withStyle(ChatFormatting.GOLD));
         }
         var spec=OmniTreatment.of(input);
         if(spec!=null&&(omni||pistol)){
             var treatment=spec.treatment();
             int from=omni?OmniTool.treatment(before,treatment):PistolProgression.treatment(before,treatment);
             int to=omni?OmniTool.treatment(after,treatment):PistolProgression.treatment(after,treatment);
-            lines.add(Component.translatable("treatment.mycraft."+treatment.getSerializedName()).append("  "+from+" → "+to+"/"+treatment.maxLevel));
+            lines.add(Component.translatable("treatment.coppermine."+treatment.getSerializedName()).append("  "+from+" → "+to+"/"+treatment.maxLevel));
         }
         if(repair)delta(lines,"Repair",before.getMaxDamage()-before.getDamageValue(),after.getMaxDamage()-after.getDamageValue());
         delta(lines,"Max durability",before.getMaxDamage(),after.getMaxDamage());

@@ -24,7 +24,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 /** Decorative rotating parts. This class reads existing state and never changes a kinetic network. */
-@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid="coppermine",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
 public final class MachineDetailClient {
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){
         e.registerBlockEntityRenderer(RefinerContent.COLUMN_ENTITY.get(),c->new DetailRenderer<>(c,Kind.COLUMN));

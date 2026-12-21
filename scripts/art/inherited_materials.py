@@ -23,7 +23,7 @@ def inherited_step(namespace, name, reason):
         return "Keep transparent placeholder"
     if name in _UNREFERENCED.get(namespace, ()):
         return "Keep unreferenced in locked game"
-    if namespace == "mycraft" and name == "block/conduit_shaft" and reason == "native 64x mechanism":
+    if namespace == "coppermine" and name == "block/conduit_shaft" and reason == "native 64x mechanism":
         return "Keep shipped 64x artwork"
     if namespace in {"minecraft", "create"} and name.startswith("trims/"):
         return "Keep trim masks and palettes"

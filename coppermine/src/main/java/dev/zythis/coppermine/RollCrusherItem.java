@@ -14,9 +14,9 @@ public final class RollCrusherItem extends BlockItem {
     @Override public int getMaxStackSize(ItemStack s){return s.has(FanModuleContent.CARGO.get())?1:super.getMaxStackSize(s);}
     @Override public void appendHoverText(ItemStack s,TooltipContext c,java.util.List<Component> tips,TooltipFlag flag){
         super.appendHoverText(s,c,tips,flag);tips.add(Component.literal("Two rolls in one block. Drive either side shaft in either direction. Feed from above and collect below."));
-        tips.add(Component.translatable("integration.mycraft.mastery.crusher_grit"));
-        tips.add(Component.translatable("item.mycraft.works.observe"));
-        if(s.has(FanModuleContent.CARGO.get()))tips.add(Component.translatable("item.mycraft.workshop.packed"));
+        tips.add(Component.translatable("integration.coppermine.mastery.crusher_grit"));
+        tips.add(Component.translatable("item.coppermine.works.observe"));
+        if(s.has(FanModuleContent.CARGO.get()))tips.add(Component.translatable("item.coppermine.workshop.packed"));
     }
     private boolean space(BlockPlaceContext ctx,BlockPos pos,BlockState next){
         var l=ctx.getLevel();var p=ctx.getPlayer();if(!RollCrusherEntity.ready(l,pos)||l.isOutsideBuildHeight(pos)||!l.getWorldBorder().isWithinBounds(pos))return false;

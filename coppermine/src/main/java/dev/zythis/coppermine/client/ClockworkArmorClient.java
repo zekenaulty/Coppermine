@@ -18,7 +18,7 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 /** Native armor rendering keeps armor visibility, player poses, held-item poses, glint and armor stands. */
-@EventBusSubscriber(modid="mycraft", value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid="coppermine", value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
 public final class ClockworkArmorClient {
     private ClockworkArmorClient() {}
 
@@ -42,7 +42,7 @@ public final class ClockworkArmorClient {
     }
 
     @SubscribeEvent static void itemModels(ModelEvent.RegisterGeometryLoaders event) {
-        event.register(ResourceLocation.fromNamespaceAndPath("mycraft", "clockwork_armor"), ClockworkArmorItemModel.LOADER);
+        event.register(ResourceLocation.fromNamespaceAndPath("coppermine", "clockwork_armor"), ClockworkArmorItemModel.LOADER);
     }
 
     @SubscribeEvent static void colors(RegisterColorHandlersEvent.Item event) {

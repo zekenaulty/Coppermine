@@ -39,8 +39,8 @@ class ProfileCostTest(unittest.TestCase):
 
     def test_master_panel_reuses_top_level_leftovers(self):
         for order in self.orders["master_solar_panel"].values():
-            self.assertEqual(order.batches["mycraft:solar_thermal_panel"], 22)
-            self.assertEqual(order.stock["mycraft:solar_thermal_panel"], 2)
+            self.assertEqual(order.batches["coppermine:solar_thermal_panel"], 22)
+            self.assertEqual(order.stock["coppermine:solar_thermal_panel"], 2)
 
     def test_master_hearth_pays_for_every_upgrade(self):
         for mode, order in self.orders["master_solar_hearth"].items():
@@ -50,8 +50,8 @@ class ProfileCostTest(unittest.TestCase):
                     "solar_thermal_panel": 64 * 6 // 3, "insulated_thermal_cell": 64,
                     "solar_heat_receiver": 64, "glowstone_core": 64 + 16 * 2 + 4 * 2,
                 }.items():
-                    self.assertEqual(order.batches["mycraft:" + part], batches)
-                self.assertEqual(order.stock["mycraft:solar_thermal_panel"], 0)
+                    self.assertEqual(order.batches["coppermine:" + part], batches)
+                self.assertEqual(order.stock["coppermine:solar_thermal_panel"], 0)
                 self.assertEqual(order.materials["minecraft:glowstone_dust"], 104 * 4 + 4 * 4)
                 self.assertEqual(order.materials["minecraft:lapis_lazuli"], 17 * 9)
                 self.assertEqual(order.materials["minecraft:quartz"], 8 * 4)
@@ -61,8 +61,8 @@ class ProfileCostTest(unittest.TestCase):
     def test_extreme_hearth_uses_single_regulators(self):
         order = self.orders["master_solar_hearth"]["extreme"]
         for part in ("thermal_regulator", "frame_bank"):
-            self.assertEqual(order.batches["mycraft:" + part], 64 + 128)
-        self.assertEqual(order.batches["mycraft:regulator_bank"], 0)
+            self.assertEqual(order.batches["coppermine:" + part], 64 + 128)
+        self.assertEqual(order.batches["coppermine:regulator_bank"], 0)
         self.assertEqual(order.runs["smelting"], 2664)
         self.assertEqual(order.ticks["Furnace"], 2664 * 200)
         self.assertLess(order.ticks["Furnace"] / 5, order.ticks["Press"])
@@ -75,8 +75,8 @@ class ProfileCostTest(unittest.TestCase):
         self.assertEqual(pumps["extreme"].runs["cutting"], 1)
         routes = costs.recipes(costs.ROOT, "expert")
         book = costs.producers(routes)
-        direct = book["mycraft:compound_gearbox"]
-        del direct.need["mycraft:mill_bushing"]
+        direct = book["coppermine:compound_gearbox"]
+        del direct.need["coppermine:mill_bushing"]
         with self.assertRaisesRegex(ValueError, "Unequal stage payment"):
             costs.check_gears(routes, book)
 

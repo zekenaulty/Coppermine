@@ -17,9 +17,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.*;
 
 /** Native portals and credits stay in charge. Only a missing or unsafe respawn needs a home fallback. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class EndJourney {
-    private static final String RETURN="mycraft_end_home",NOTICE="mycraft_end_return_notice";
+    private static final String RETURN="coppermine_end_home",NOTICE="coppermine_end_return_notice";
     record HomeAddress(ResourceKey<Level> dimension,BlockPos pos){}
     private EndJourney(){}
 

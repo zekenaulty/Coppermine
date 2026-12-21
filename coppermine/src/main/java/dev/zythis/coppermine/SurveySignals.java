@@ -50,7 +50,7 @@ final class SurveySignals {
     }
     private static final Set<String> MOBS=Set.of("minecraft:zombie","minecraft:husk","minecraft:drowned",
         "minecraft:skeleton","minecraft:stray","minecraft:pillager","minecraft:vindicator","minecraft:blaze",
-        "mycraft:rivet_goblin","mycraft:rivet_axeman","mycraft:ratchet_marksman","mycraft:slag_warden","mycraft:escapement_colossus");
+        "coppermine:rivet_goblin","coppermine:rivet_axeman","coppermine:ratchet_marksman","coppermine:slag_warden","coppermine:escapement_colossus");
     private SurveySignals() {}
 
     static Definition read(String text) {

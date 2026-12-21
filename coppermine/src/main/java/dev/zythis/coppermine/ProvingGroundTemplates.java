@@ -100,8 +100,8 @@ public final class ProvingGroundTemplates {
         String shipped = "coppermine/src/main/resources/data/" + id.getNamespace() + "/structure/" + path + ".nbt";
         if (id.getNamespace().equals("minecraft"))
             return new Owner("vanilla", null, null, "Minecraft's own template. Ship the change as " + shipped
-                + " (it then replaces the vanilla building everywhere), or save it under mycraft: and point the pool at the copy.");
-        if (!id.getNamespace().equals("mycraft"))
+                + " (it then replaces the vanilla building everywhere), or save it under coppermine: and point the pool at the copy.");
+        if (!id.getNamespace().equals("coppermine"))
             return new Owner("other", null, null, "Another mod's template.");
         if (DungeonLibrary.isRoom(id))
             return new Owner("library", "scripts/dungeon_library.py", shipped,

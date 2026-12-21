@@ -22,15 +22,15 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 
 /** Explicit disposable-world architecture fixtures; excluded from the ordinary release. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class VillageWorkshopPlayReview {
-    private static final boolean PILOT = Boolean.getBoolean("mycraft.villagePilot");
-    private static final boolean LANDMARKS = Boolean.getBoolean("mycraft.landmarks");
-    static final boolean ASTRA = Boolean.getBoolean("mycraft.astraReview");
-    static final boolean TOWNS = Boolean.getBoolean("mycraft.towns");
-    static final boolean WARDS = Boolean.getBoolean("mycraft.wards");
-    static final boolean SURVEY = ASTRA && Boolean.getBoolean("mycraft.astraSurvey");
-    static final String WORLD_NAME = SURVEY ? "Astra Isles"+System.getProperty("mycraft.landfall","") : ASTRA ? "Astra" : TOWNS ? "Copperline Fort Towns II" : WARDS ? "Copperline Three Wards" : LANDMARKS ? "Copperline Landmark District" : PILOT ? "Copperline Pilot Street" : "Copperline Village Workshop Review";
+    private static final boolean PILOT = Boolean.getBoolean("coppermine.villagePilot");
+    private static final boolean LANDMARKS = Boolean.getBoolean("coppermine.landmarks");
+    static final boolean ASTRA = Boolean.getBoolean("coppermine.astraReview");
+    static final boolean TOWNS = Boolean.getBoolean("coppermine.towns");
+    static final boolean WARDS = Boolean.getBoolean("coppermine.wards");
+    static final boolean SURVEY = ASTRA && Boolean.getBoolean("coppermine.astraSurvey");
+    static final String WORLD_NAME = SURVEY ? "Astra Isles"+System.getProperty("coppermine.landfall","") : ASTRA ? "Astra" : TOWNS ? "Copperline Fort Towns II" : WARDS ? "Copperline Three Wards" : LANDMARKS ? "Copperline Landmark District" : PILOT ? "Copperline Pilot Street" : "Copperline Village Workshop Review";
     static final List<String> TEMPLATES = ASTRA ? astra() : TOWNS ?
         List.of("highland","river","crown").stream().flatMap(style -> java.util.stream.IntStream.rangeClosed(1,4)
             .mapToObj(age -> style+"/"+age)).toList() : WARDS ? wards() : LANDMARKS ?
@@ -88,7 +88,7 @@ public final class VillageWorkshopPlayReview {
         return new BlockPos((index % 4) * 48, 80, (index / 4) * 48);
     }
     private static ResourceLocation template(int index) {
-        return ResourceLocation.fromNamespaceAndPath("mycraft", (TOWNS ? "towns/" : WARDS ? "wards/" : LANDMARKS ? "landmarks/" : PILOT && index < 3 ? "village_pilot/" : "village/") + TEMPLATES.get(index));
+        return ResourceLocation.fromNamespaceAndPath("coppermine", (TOWNS ? "towns/" : WARDS ? "wards/" : LANDMARKS ? "landmarks/" : PILOT && index < 3 ? "village_pilot/" : "village/") + TEMPLATES.get(index));
     }
 
     private static int display(ServerPlayer player) throws CommandSyntaxException {

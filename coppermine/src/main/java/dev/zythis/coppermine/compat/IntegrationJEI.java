@@ -24,8 +24,8 @@ import java.util.Optional;
 
 @JeiPlugin
 public final class IntegrationJEI implements IModPlugin {
-    public static final RecipeType<IntegrationPlan> TYPE=RecipeType.create("mycraft","integration",IntegrationPlan.class);
-    @Override public ResourceLocation getPluginUid(){return ResourceLocation.fromNamespaceAndPath("mycraft","integration_plans");}
+    public static final RecipeType<IntegrationPlan> TYPE=RecipeType.create("coppermine","integration",IntegrationPlan.class);
+    @Override public ResourceLocation getPluginUid(){return ResourceLocation.fromNamespaceAndPath("coppermine","integration_plans");}
     @Override public void registerCategories(IRecipeCategoryRegistration registration){
         registration.addRecipeCategories(new Category(registration.getJeiHelpers().getGuiHelper()));
     }
@@ -45,9 +45,9 @@ public final class IntegrationJEI implements IModPlugin {
             public RecipeType<IntegrationPlan> getRecipeType(){return TYPE;}
             public boolean canHandle(ProjectTableMenu menu,IntegrationPlan recipe){return !menu.isPinned()&&recipe.missing(menu.mastery())==0;}
             public IRecipeTransferError getHandlingError(ProjectTableMenu menu,IntegrationPlan recipe){
-                var msg=menu.isPinned()?Component.translatable("gui.mycraft.project_table.unpin_for_jei"):
+                var msg=menu.isPinned()?Component.translatable("gui.coppermine.project_table.unpin_for_jei"):
                         recipe.requires().stream().filter(m->!m.in(menu.mastery())).findFirst()
-                                .map(IntegrationPlan.Mastery::description).orElse(Component.translatable("integration.mycraft.workbench"));
+                                .map(IntegrationPlan.Mastery::description).orElse(Component.translatable("integration.coppermine.workbench"));
                 return helper.createUserErrorWithTooltip(msg);
             }
             public List<Slot> getRecipeSlots(ProjectTableMenu menu,IntegrationPlan recipe){return List.copyOf(menu.slots.subList(1,10));}
@@ -58,7 +58,7 @@ public final class IntegrationJEI implements IModPlugin {
         private final IDrawable icon,arrow;
         Category(IGuiHelper gui){icon=gui.createDrawableItemStack(new ItemStack(ProjectTableContent.ITEM.get()));arrow=gui.getRecipeArrow();}
         public RecipeType<IntegrationPlan> getRecipeType(){return TYPE;}
-        public Component getTitle(){return Component.translatable("integration.mycraft.title");}
+        public Component getTitle(){return Component.translatable("integration.coppermine.title");}
         public IDrawable getIcon(){return icon;}
         public int getWidth(){return 174;} public int getHeight(){return 126;}
         public void setRecipe(IRecipeLayoutBuilder layout,IntegrationPlan plan,IFocusGroup focuses){
@@ -72,7 +72,7 @@ public final class IntegrationJEI implements IModPlugin {
         }
         public void draw(IntegrationPlan plan,IRecipeSlotsView slots,GuiGraphics gg,double mx,double my){
             var font=Minecraft.getInstance().font;
-            gg.drawString(font,Component.translatable("integration.mycraft.workbench"),5,3,0xff3a3026,false);
+            gg.drawString(font,Component.translatable("integration.coppermine.workbench"),5,3,0xff3a3026,false);
             arrow.draw(gg,75,39);
             int y=81;
             for(var m:plan.requires()){

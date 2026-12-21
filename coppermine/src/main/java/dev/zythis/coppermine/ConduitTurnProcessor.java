@@ -14,7 +14,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import org.jetbrains.annotations.Nullable;
 
 /**
- * {@code "processor_type": "mycraft:conduit_turn"}. A conduit saves its ports and closed sides by face, and a template
+ * {@code "processor_type": "coppermine:conduit_turn"}. A conduit saves its ports and closed sides by face, and a template
  * copies block entity data as it is, so a turned building would point every port the wrong way. This turns the saved
  * faces with the template, the way the template turns block states: mirror first, then rotation.
  */

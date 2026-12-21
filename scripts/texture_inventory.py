@@ -14,7 +14,7 @@ from art.mod_sources import resource
 from art.texture_sheets import digest
 
 HEADER = ("Namespace", "Category", "Texture", "Width", "Height", "Animated", "Review", "Source", "SHA-256")
-ASSETS = guidance.ROOT / "coppermine/src/main/resources/assets/mycraft/textures"
+ASSETS = guidance.ROOT / "coppermine/src/main/resources/assets/coppermine/textures"
 
 
 def review(category, width, height, animated):
@@ -79,7 +79,7 @@ def source_records(minecraft_jar, mod_cache, assets, version, mods):
     for path in sources:
         sidecar = path.with_suffix(".png.mcmeta")
         name = path.relative_to(assets).with_suffix("").as_posix()
-        add("mycraft", name, "Coppermine source", path.read_bytes(), sidecar.read_bytes() if sidecar.exists() else None)
+        add("coppermine", name, "Coppermine source", path.read_bytes(), sidecar.read_bytes() if sidecar.exists() else None)
     return [rows[key] for key in sorted(rows)]
 
 

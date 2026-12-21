@@ -22,7 +22,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * Golem bench dividends (#259). They are off on the GameTest server ({@link GolemDividendFixture}) so other golem tests
  * keep exact drawer counts; this batch turns them on for its own tests, which run apart from every other batch.
  */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class GolemDividendGameTests {
     private static final String BATCH = "golem_dividends";

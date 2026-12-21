@@ -24,7 +24,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 /** One inventory navigation visit can span accessories, recipes and the belt's fitted stations. */
-@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT)
+@EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT)
 public final class ProjectTableInventoryClient {
     private record Visit(UUID ticket) { }
     private static Visit visit;

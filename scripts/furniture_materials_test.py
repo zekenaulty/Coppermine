@@ -53,7 +53,7 @@ class FurnitureTests(unittest.TestCase):
         self.assertEqual(output, self.render(name, data)[0])
         self.assertEqual(len(furniture.SUPPORTED), 107)
         self.assertNotIn(("minecraft", "entity/shulker/spark"), furniture.SUPPORTED)
-        for change in ({"Animated": "True"}, {"Namespace": "mycraft"}, {"Texture": "entity/chest/normal_left"}):
+        for change in ({"Animated": "True"}, {"Namespace": "coppermine"}, {"Texture": "entity/chest/normal_left"}):
             self.assertIsNone(self.render(name, data, **change)[0])
         self.assertIsNone(self.render(name, data, b"{}")[0])
         self.assertIsNone(self.render(name, output[64])[0])

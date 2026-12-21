@@ -12,7 +12,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** FE generators also turn shafts, and water dynamos make FE beside their rotation. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class KineticPowerGameTests {
     private static void shaftBelow(GameTestHelper h, BlockPos local) {

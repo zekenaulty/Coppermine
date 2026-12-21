@@ -35,7 +35,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Native retrieval and final event cancellation guard rod practice and its separate, safe Harvest finds. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class HarvestFishingGameTests {
     private static ServerPlayer actor(GameTestHelper h) {
         var player = CopperlineGameTests.actor(h.getLevel(), new GameProfile(UUID.randomUUID(), "FishingTester"));

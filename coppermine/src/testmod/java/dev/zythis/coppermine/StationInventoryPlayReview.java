@@ -26,7 +26,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 
 /** Disposable supplies and observation only. All tabs, item moves and equipment changes use native input. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class StationInventoryPlayReview {
     static final String WORLD="Station Inventory Review";
     private static final BlockPos TABLE=new BlockPos(0,201,2),PLANT=new BlockPos(4,201,2);

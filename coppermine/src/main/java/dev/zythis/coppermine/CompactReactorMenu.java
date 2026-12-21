@@ -22,7 +22,7 @@ public final class CompactReactorMenu extends AbstractContainerMenu {
         if (!reactor.canViewChannels(player) || !player.containerMenu.getCarried().isEmpty()
                 || !player.inventoryMenu.getCarried().isEmpty()) return false;
         return player.openMenu(new StationMenuProvider((id, inv, user) -> new CompactReactorMenu(id, inv, reactor),
-                Component.translatable("block.mycraft.compact_reactor")), reactor.getBlockPos()).isPresent();
+                Component.translatable("block.coppermine.compact_reactor")), reactor.getBlockPos()).isPresent();
     }
 
     public CompactReactorMenu(int id, Inventory inventory, RegistryFriendlyByteBuf buffer) {

@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "coppermine:block/precision_chute"
+    },
+    "facing=up": {
+      "model": "coppermine:block/precision_chute",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "coppermine:block/precision_chute",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "coppermine:block/precision_chute",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "coppermine:block/precision_chute",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "coppermine:block/precision_chute",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

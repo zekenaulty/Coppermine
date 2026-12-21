@@ -16,7 +16,7 @@ import net.neoforged.neoforge.gametest.*;
 import java.util.*;
 import static dev.zythis.coppermine.OreAssayMachineGameTests.id;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class HydraulicQuestGameTests {
     @GameTest(template="test_room",timeoutTicks=100)
@@ -35,7 +35,7 @@ public class HydraulicQuestGameTests {
             steps.thenExecute(()->{
                 var layout=new ArrayList<ItemStack>(9);
                 for(String s:List.of("create:shaft","create:"+wheel,"create:shaft","create:"+wheel,
-                        "mycraft:"+(heavy?"six":"five")+"_stage_gear_train","create:"+wheel,"create:andesite_casing","create:"+wheel,"create:gearbox")){
+                        "coppermine:"+(heavy?"six":"five")+"_stage_gear_train","create:"+wheel,"create:andesite_casing","create:"+wheel,"create:gearbox")){
                     var stack=new ItemStack(id(s));table.setItem(layout.size(),stack);layout.add(stack);
                 }
                 h.assertTrue(l.getRecipeManager().getRecipeFor(RecipeType.CRAFTING,CraftingInput.of(3,3,layout),l).isEmpty(),"ordinary workbench exposed "+product);
@@ -47,7 +47,7 @@ public class HydraulicQuestGameTests {
             }).thenIdle(1).thenExecute(()->{
                 menu.broadcastChanges();
                 menu.clicked(0,0,ClickType.PICKUP,p);
-                h.assertTrue(menu.getCarried().is(id("mycraft:"+product))&&menu.getCarried().getCount()==1&&table.isEmpty()
+                h.assertTrue(menu.getCarried().is(id("coppermine:"+product))&&menu.getCarried().getCount()==1&&table.isEmpty()
                     &&Copperline.has(p,"hydraulics/"+(heavy?"heavy_mill":"compact_mill")),"fabrication failed or didn't consume its entire bill");
                 menu.setCarried(ItemStack.EMPTY);
             });

@@ -26,7 +26,7 @@ import org.slf4j.Logger;
  * What the server sends a player who is using a workbench (#250). Clicks go through the real click packet
  * handler, and a synchronizer that mirrors the player's own counts the packets instead of sending them.
  */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public class InventorySyncGameTests {
     private static final Logger LOG = LogUtils.getLogger();
 

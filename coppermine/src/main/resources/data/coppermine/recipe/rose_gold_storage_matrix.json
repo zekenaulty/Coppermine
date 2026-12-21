@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DMD",
+    "MPM",
+    "DMD"
+  ],
+  "key": {
+    "D": {
+      "item": "coppermine:rose_gold_ingot"
+    },
+    "M": {
+      "item": "coppermine:steel_storage_matrix"
+    },
+    "P": {
+      "item": "coppermine:compound_cog_core"
+    }
+  },
+  "result": {
+    "id": "coppermine:rose_gold_storage_matrix",
+    "count": 1
+  }
+}

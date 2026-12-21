@@ -36,7 +36,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Real Equipment progression, treatments, tiered/effect cartridges, belt cycling, Solar Focus and background auto-loading. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class FlintlockTiersAndUpgradesGameTests {
     private static final InteractionHand MAIN = InteractionHand.MAIN_HAND;
@@ -139,8 +139,8 @@ public final class FlintlockTiersAndUpgradesGameTests {
     @GameTest(template = "test_room", timeoutTicks = 40)
     public static void metalCoreTiersUpgradeStatsAppearancesAndCoreRepair(GameTestHelper h) {
         var bench = new ProjectTableGameTests.Bench(h);
-        var bronze = item("mycraft", "bronze_ingot");
-        var steel = item("mycraft", "steel_ingot");
+        var bronze = item("coppermine", "bronze_ingot");
+        var steel = item("coppermine", "steel_ingot");
 
         // Investing a new metal core requires the Toolmaking Module.
         var pistol = pistolWithHits(0);
@@ -319,8 +319,8 @@ public final class FlintlockTiersAndUpgradesGameTests {
 
         // Check crafting of tiered cartridges (copper, bronze, steel, diamond, netherite).
         var copperCraft = CraftingInput.of(2, 1, List.of(new ItemStack(AllItems.COPPER_NUGGET.get()), new ItemStack(Items.GUNPOWDER)));
-        var bronzeCraft = CraftingInput.of(2, 1, List.of(new ItemStack(item("mycraft", "bronze_nugget")), new ItemStack(Items.GUNPOWDER)));
-        var steelCraft = CraftingInput.of(2, 1, List.of(new ItemStack(item("mycraft", "steel_nugget")), new ItemStack(Items.GUNPOWDER)));
+        var bronzeCraft = CraftingInput.of(2, 1, List.of(new ItemStack(item("coppermine", "bronze_nugget")), new ItemStack(Items.GUNPOWDER)));
+        var steelCraft = CraftingInput.of(2, 1, List.of(new ItemStack(item("coppermine", "steel_nugget")), new ItemStack(Items.GUNPOWDER)));
         var diamondCraft = CraftingInput.of(3, 2, List.of(
             new ItemStack(Items.DIAMOND), new ItemStack(Items.GUNPOWDER), new ItemStack(Items.GUNPOWDER),
             new ItemStack(Items.IRON_NUGGET), new ItemStack(Items.IRON_NUGGET), ItemStack.EMPTY));
@@ -354,12 +354,12 @@ public final class FlintlockTiersAndUpgradesGameTests {
             new ItemStack(AllItems.BRASS_SHEET.get()), new ItemStack(AllItems.PRECISION_MECHANISM.get()), new ItemStack(AllItems.BRASS_SHEET.get()),
             ItemStack.EMPTY, new ItemStack(Items.HOPPER), ItemStack.EMPTY));
         var magCraft = CraftingInput.of(3, 2, List.of(
-            new ItemStack(item("mycraft", "steel_sheet")), new ItemStack(AllBlocks.COGWHEEL.asItem()), new ItemStack(item("mycraft", "steel_sheet")),
-            new ItemStack(item("mycraft", "steel_sheet")), new ItemStack(item("mycraft", "bronze_ingot")), new ItemStack(item("mycraft", "steel_sheet"))));
+            new ItemStack(item("coppermine", "steel_sheet")), new ItemStack(AllBlocks.COGWHEEL.asItem()), new ItemStack(item("coppermine", "steel_sheet")),
+            new ItemStack(item("coppermine", "steel_sheet")), new ItemStack(item("coppermine", "bronze_ingot")), new ItemStack(item("coppermine", "steel_sheet"))));
         var focusCraft = CraftingInput.of(3, 3, List.of(
             new ItemStack(Items.DIAMOND), new ItemStack(SolarThermalContent.CONCENTRATED_PANEL.get()), new ItemStack(Items.DIAMOND),
-            ItemStack.EMPTY, new ItemStack(item("mycraft", "glowstone_core")), ItemStack.EMPTY,
-            ItemStack.EMPTY, new ItemStack(item("mycraft", "steel_sheet")), ItemStack.EMPTY));
+            ItemStack.EMPTY, new ItemStack(item("coppermine", "glowstone_core")), ItemStack.EMPTY,
+            ItemStack.EMPTY, new ItemStack(item("coppermine", "steel_sheet")), ItemStack.EMPTY));
         for (var check : List.of(
             java.util.Map.entry(repairKitCraft, FlintlockContent.REPAIR_KIT.get()),
             java.util.Map.entry(loaderCraft, FlintlockContent.LOADER.get()),

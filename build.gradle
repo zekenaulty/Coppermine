@@ -30,12 +30,10 @@ if (exportCheck != null) {
 if (copperTests && !shippingGame) throw new GradleException('-PcopperTests requires -Pcoppermine.')
 if (copperTests) layout.buildDirectory = file('build/copper-tests')
 if (shippingGame && providers.gradleProperty('guidance').isPresent()) throw new GradleException('Choose either -Pcoppermine or -Pguidance.')
-// The existing run directory owns the player's saves, controls, settings and quest backups.
+// The registry break requires a new instance. Never select legacy demo worlds automatically.
 def runPath = { String side ->
     if (!shippingGame) return "runs/" + (providers.gradleProperty('guidance').isPresent() ? 'guidance-' : '') + side
-    def current = "runs/coppermine-" + side
-    def legacy = "runs/demo-" + side
-    return file(legacy).isDirectory() && !file(current).exists() ? legacy : current
+    return "runs/coppermine-" + side
 }
 if (shippingGame) {
     version = new JsonSlurper().parse(file('coppermine/pack.json')).version
@@ -64,7 +62,7 @@ if (shippingGame) {
         // Test builds also load the GameTest server mixin. Release builds never list it.
         tasks.named('processResources') {
             filesMatching('META-INF/neoforge.mods.toml') {
-                filter { line -> line == 'config="mycraft.mixins.json"' ? line + '\n[[mixins]]\nconfig="mycraft.gametest.mixins.json"' : line }
+                filter { line -> line == 'config="coppermine.mixins.json"' ? line + '\n[[mixins]]\nconfig="coppermine.gametest.mixins.json"' : line }
             }
         }
     }
@@ -75,16 +73,16 @@ neoForge {
         version = pack.neoforge
         disableRecompilation = !providers.gradleProperty('fullSources').isPresent()
     }
-    if (shippingGame && playDigest == null) { mods { mycraft { sourceSet(sourceSets.main) } } }
+    if (shippingGame && playDigest == null) { mods { coppermine { sourceSet(sourceSets.main) } } }
     runs {
         if (shippingGame && providers.gradleProperty('copperTests').isPresent()) {
             gameTestServer {
                 type = 'gameTestServer'
                 gameDirectory = file('runs/coppermine-gametest')
-                systemProperty 'neoforge.enabledGameTestNamespaces', 'mycraft'
+                systemProperty 'neoforge.enabledGameTestNamespaces', 'coppermine'
                 // -PgameTests=word,word runs only the tests whose name or batch contains a word.
                 def selected = providers.gradleProperty('gameTests').orNull
-                if (selected != null) systemProperty 'mycraft.gameTests', selected
+                if (selected != null) systemProperty 'coppermine.gameTests', selected
             }
         }
         client {

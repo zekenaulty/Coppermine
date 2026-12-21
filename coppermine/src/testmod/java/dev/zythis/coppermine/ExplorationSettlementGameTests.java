@@ -12,7 +12,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class ExplorationSettlementGameTests {
     @GameTest(template="test_room", timeoutTicks=40)
@@ -58,7 +58,7 @@ public final class ExplorationSettlementGameTests {
                             // A plaza street's open side mirrors its doorway across the three-wide road.
                             if (p.getElement().toString().contains("streets/straight_02"))
                                 frontages.add(j.pos().relative(front.getOpposite(), 3));
-                        } else if (p.getElement().toString().contains("mycraft:village/v1/")) {
+                        } else if (p.getElement().toString().contains("coppermine:village/v1/")) {
                             industry.add(j.pos());
                             building = true;
                         } else {

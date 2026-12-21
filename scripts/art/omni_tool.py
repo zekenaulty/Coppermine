@@ -16,7 +16,7 @@ from pathlib import Path
 import project_table
 from project_table import Pixels
 
-ASSETS = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/mycraft"
+ASSETS = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/coppermine"
 # Each active head uses the same upright profile for the icon and both sides of the held tool.
 # (horizontal bounds, vertical bounds, tilt, finish)
 HEADS = {
@@ -476,8 +476,8 @@ def geometry(name):
 
 
 def models():
-    root={"parent":"minecraft:item/handheld","loader":"mycraft:omni_tool","gui_light":"front",
-          "textures":{"particle":"mycraft:item/omni/base_0_fixed"},
+    root={"parent":"minecraft:item/handheld","loader":"coppermine:omni_tool","gui_light":"front",
+          "textures":{"particle":"coppermine:item/omni/base_0_fixed"},
           "display":{
               "gui":{"rotation":[0,0,0],"translation":[0,0,0],"scale":[1,1,1]},
               "firstperson_righthand":{"rotation":[0,-66,24],"translation":[.5,3,.5],"scale":[.73,.73,.73]},
@@ -488,18 +488,18 @@ def models():
               "fixed":{"rotation":[0,180,-35],"translation":[0,0,0],"scale":[.9,.9,.9]}}}
     yield ASSETS/"models/item/omni_tool.json",root
     # Keep the former resource path as an alias for resource packs, not an item.
-    yield ASSETS/"models/item/omni_tool_broken.json",{"parent":"mycraft:item/omni_tool"}
+    yield ASSETS/"models/item/omni_tool_broken.json",{"parent":"coppermine:item/omni_tool"}
     for name in PARTS:
         yield ASSETS/f"models/item/omni/{name}_gui.json",{
             "parent":"minecraft:item/generated","gui_light":"front",
-            "textures":{"layer0":f"mycraft:item/omni/{name}_fixed",
-                        "layer1":f"mycraft:item/omni/{name}_metal"}}
+            "textures":{"layer0":f"coppermine:item/omni/{name}_fixed",
+                        "layer1":f"coppermine:item/omni/{name}_metal"}}
         elements=geometry(name)
-        textures={"particle":"mycraft:item/omni/chassis","chassis":"mycraft:item/omni/chassis",
-                  "bearing":"mycraft:item/omni/drive_bearing"}
-        if name=="mode_wrench": textures["cog"]="mycraft:item/omni/wrench_cog"
+        textures={"particle":"coppermine:item/omni/chassis","chassis":"coppermine:item/omni/chassis",
+                  "bearing":"coppermine:item/omni/drive_bearing"}
+        if name=="mode_wrench": textures["cog"]="coppermine:item/omni/wrench_cog"
         if any(face["texture"]=="#hammer" for element in elements for face in element["faces"].values()):
-            textures["hammer"]="mycraft:item/omni/hammer"
+            textures["hammer"]="coppermine:item/omni/hammer"
         yield ASSETS/f"models/item/omni/{name}_held.json",{"textures":textures,"elements":elements}
 
 

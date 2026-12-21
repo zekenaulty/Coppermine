@@ -193,25 +193,25 @@ public abstract class AbstractMechanicalGolemBlock extends HorizontalKineticBloc
         if (stack.is(Items.NAME_TAG)) {
             Component name = stack.get(DataComponents.CUSTOM_NAME);
             if (name == null) {
-                sp.displayClientMessage(Component.translatable("mycraft.golem.blank_name_tag"), true);
+                sp.displayClientMessage(Component.translatable("coppermine.golem.blank_name_tag"), true);
                 return ItemInteractionResult.CONSUME;
             }
             if (!name.equals(golem.getCustomName())) {
                 golem.rename(name);
                 stack.consume(1, player);
             }
-            sp.displayClientMessage(Component.translatable("mycraft.golem.named", name), true);
+            sp.displayClientMessage(Component.translatable("coppermine.golem.named", name), true);
         } else if (stack.getItem() instanceof DyeItem dye) {
             var color = dye.getDyeColor();
             if (color != golem.paintColor()) {
                 golem.repaint(color);
                 stack.consume(1, player);
             }
-            sp.displayClientMessage(Component.translatable("mycraft.golem.painted", golem.getName(),
+            sp.displayClientMessage(Component.translatable("coppermine.golem.painted", golem.getName(),
                     Component.translatable("color.minecraft." + color.getSerializedName())), true);
         } else {
             if (golem.paintColor() != null) golem.repaint(null);
-            sp.displayClientMessage(Component.translatable("mycraft.golem.unpainted", golem.getName()), true);
+            sp.displayClientMessage(Component.translatable("coppermine.golem.unpainted", golem.getName()), true);
         }
         return ItemInteractionResult.CONSUME;
     }

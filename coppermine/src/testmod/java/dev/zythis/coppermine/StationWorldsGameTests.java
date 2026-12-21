@@ -15,7 +15,7 @@ import net.neoforged.neoforge.gametest.*;
  * the Wilds, the Nether or the Overworld. The Nether stands in for a hub home here, since the home and Wilds
  * dimensions only exist in worlds created with them.
  */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class StationWorldsGameTests {
     @GameTest(template="test_room",timeoutTicks=20)
     public static void stationsSignAndPairOutsideTheOverworld(GameTestHelper h){

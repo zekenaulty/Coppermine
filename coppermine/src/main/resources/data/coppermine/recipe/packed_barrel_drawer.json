@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "coppermine:barrel_drawer"
+    },
+    {
+      "item": "coppermine:barrel_drawer"
+    },
+    {
+      "item": "coppermine:barrel_drawer"
+    },
+    {
+      "item": "coppermine:barrel_drawer"
+    }
+  ],
+  "result": {
+    "id": "coppermine:packed_barrel_drawer",
+    "count": 1
+  }
+}

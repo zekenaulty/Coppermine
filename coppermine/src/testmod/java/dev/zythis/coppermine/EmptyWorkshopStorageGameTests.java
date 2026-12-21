@@ -27,7 +27,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Empty inventory blocks are building supplies; packed contents retain their separate carrier identity. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class EmptyWorkshopStorageGameTests {
     private static ItemStack belt(ServerPlayer player){
         var belt=new ItemStack(BeltContent.BELT.get());BeltContent.identify(belt);

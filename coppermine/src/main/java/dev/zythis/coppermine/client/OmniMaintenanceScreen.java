@@ -25,7 +25,7 @@ final class OmniMaintenanceScreen extends Screen {
     private int left, top, panelWidth;
 
     OmniMaintenanceScreen(OmniFunctionScreen parent, UUID toolId) {
-        super(Component.translatable("gui.mycraft.omni.maintenance"));
+        super(Component.translatable("gui.coppermine.omni.maintenance"));
         this.parent = parent;
         this.toolId = toolId;
     }
@@ -59,7 +59,7 @@ final class OmniMaintenanceScreen extends Screen {
         allowance.setValue(allowanceDraft);
         reserve.setValue(reserveDraft);
         allowance.setResponder(value -> allowanceEdited = true);
-        save = addRenderableWidget(StationUi.button(Component.translatable("gui.mycraft.omni.save"), ignored -> save())
+        save = addRenderableWidget(StationUi.button(Component.translatable("gui.coppermine.omni.save"), ignored -> save())
             .bounds(left + 8, top + 208, half, 20).primary().build());
         addRenderableWidget(StationUi.button(Component.translatable("gui.cancel"), ignored -> onClose())
             .bounds(left + 12 + half, top + 208, half, 20).build());
@@ -67,7 +67,7 @@ final class OmniMaintenanceScreen extends Screen {
     }
 
     private static Component label(String key, String fallback, Object... args) {
-        return Component.translatableWithFallback("gui.mycraft.omni." + key, fallback, args);
+        return Component.translatableWithFallback("gui.coppermine.omni." + key, fallback, args);
     }
 
     private static Component modeHelp(OmniMaintenance.Mode mode) {
@@ -81,7 +81,7 @@ final class OmniMaintenanceScreen extends Screen {
 
     private EditBox field(String name, int y, int value, int length) {
         var field = new EditBox(font, left + panelWidth - 124, top + y, 116, 18,
-            Component.translatable("gui.mycraft.omni." + name));
+            Component.translatable("gui.coppermine.omni." + name));
         field.setMaxLength(length);
         field.setFilter(text -> text.matches("[0-9]*"));
         field.setValue(Integer.toString(value));
@@ -90,7 +90,7 @@ final class OmniMaintenanceScreen extends Screen {
             case "xp_allowance" -> OmniMaintenance.MAX_XP_ALLOWANCE;
             default -> OmniMaintenance.MAX_MATERIAL_RESERVE;
         };
-        field.setTooltip(Tooltip.create(Component.translatable("gui.mycraft.omni." + name + "_help")
+        field.setTooltip(Tooltip.create(Component.translatable("gui.coppermine.omni." + name + "_help")
             .append(Component.literal("\n")).append(label("field_range", "Range: 0–%s", maximum))));
         return addRenderableWidget(field);
     }
@@ -126,15 +126,15 @@ final class OmniMaintenanceScreen extends Screen {
         super.renderBackground(graphics, mouseX, mouseY, partialTick);
         StationUi.frame(graphics, left, top, panelWidth, 236, StationArt.TOOLING);
         StationUi.line(graphics, font, title, left + 8, top + 7, panelWidth - 16, StationUi.INK);
-        StationUi.line(graphics, font, Component.translatable("gui.mycraft.omni.link_required"),
+        StationUi.line(graphics, font, Component.translatable("gui.coppermine.omni.link_required"),
             left + 8, top + 19, panelWidth - 16, StationUi.MUTED);
         StationUi.panel(graphics, left + 6, top + 32, panelWidth - 12, 61);
-        StationUi.line(graphics, font, Component.translatable("gui.mycraft.omni.repair_source"),
+        StationUi.line(graphics, font, Component.translatable("gui.coppermine.omni.repair_source"),
             left + 10, top + 36, panelWidth - 20, StationUi.PANEL_TEXT);
         graphics.fill(left + 6, top + 98, left + panelWidth - 6, top + 173, StationUi.PAPER_LIGHT);
         for (int index = 0; index < 3; index++) {
             String key = new String[]{"xp_floor", "xp_allowance", "material_reserve"}[index];
-            StationUi.line(graphics, font, Component.translatable("gui.mycraft.omni." + key),
+            StationUi.line(graphics, font, Component.translatable("gui.coppermine.omni." + key),
                 left + 10, top + 106 + index * 25, panelWidth - 142, StationUi.INK);
         }
         Component status = label("budget_preserved", "Untouched budget keeps its live remainder.");
@@ -144,11 +144,11 @@ final class OmniMaintenanceScreen extends Screen {
             status = label("invalid_limits", "Enter valid whole numbers within each field's limits.");
             color = StationUi.ERROR;
         } else if (xp && minecraft.player != null && !OmniMaintenance.hasMending(parent.tool(), minecraft.player.registryAccess())) {
-            status = Component.translatable("gui.mycraft.omni.mending_required");
+            status = Component.translatable("gui.coppermine.omni.mending_required");
             color = StationUi.ERROR;
         } else if (xp && minecraft.player != null && number(allowance) > 0 && !allowanceEdited
                 && !OmniMaintenance.xpAuthorized(parent.tool(), minecraft.player.getUUID())) {
-            status = Component.translatable("gui.mycraft.omni.xp_authorization_required");
+            status = Component.translatable("gui.coppermine.omni.xp_authorization_required");
             color = StationUi.ERROR;
         } else if (allowanceEdited) {
             status = number(allowance) > 0

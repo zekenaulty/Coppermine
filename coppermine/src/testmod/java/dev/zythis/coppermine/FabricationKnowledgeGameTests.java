@@ -6,7 +6,7 @@ import net.minecraft.gametest.framework.*;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.gametest.*;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class FabricationKnowledgeGameTests {
     @GameTest(template="test_room",timeoutTicks=80)
     public static void oldFabricationReceiptsRecoverLostTrialFlagsAndKeepBothRefineryAndGolemRecipesCraftable(GameTestHelper h){

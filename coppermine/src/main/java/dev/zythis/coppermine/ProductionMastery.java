@@ -25,7 +25,7 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 /** Actual units manufactured for a player. The shared world ledger can receive a paid order while its author is offline. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class ProductionMastery extends SavedData {
     private static final Factory<ProductionMastery> FACTORY = new Factory<>(ProductionMastery::new, ProductionMastery::load, null);
     private static final ResourceLocation CUT_SHAFTS = ResourceLocation.parse("create:cutting/andesite_alloy");
@@ -41,7 +41,7 @@ public final class ProductionMastery extends SavedData {
     static boolean tracks(ResourceLocation item) { return Catalog.ITEMS.contains(item); }
 
     static ProductionMastery of(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(FACTORY, "mycraft_production_mastery");
+        return server.overworld().getDataStorage().computeIfAbsent(FACTORY, "coppermine_production_mastery");
     }
 
     static int count(ServerPlayer player, ResourceLocation item) {

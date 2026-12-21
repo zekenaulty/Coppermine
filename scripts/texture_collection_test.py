@@ -77,7 +77,7 @@ class FinishTests(unittest.TestCase):
                     self.assertNotEqual(im.getpixel((5, 5)), im.getpixel((5, 5+n)))
 
     def test_restored_layer_preserves_shipped_pixels_masks_and_timing(self):
-        path = "assets/mycraft/textures/block/mill.png"
+        path = "assets/coppermine/textures/block/mill.png"
         row, data, meta = sample(animation=True)
         with Image.open(BytesIO(data)) as source:
             outputs = {n: png(source.resize((n, 2*n), Image.Resampling.NEAREST)) for n in tiers.CORE}

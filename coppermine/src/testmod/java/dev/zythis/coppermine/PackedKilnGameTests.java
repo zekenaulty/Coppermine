@@ -23,7 +23,7 @@ import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.gametest.*;
 import java.util.List;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class PackedKilnGameTests {
     private static List<ItemEntity> drops(ServerLevel l,BlockPos at){

@@ -14,7 +14,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.*;
 
 /** The Mechanical Crafting Module: a refinery crafting grid sized by the crafters fed into it, for players and golems. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class GridCraftingGameTests {
     private static Item item(String id){return AdvancedWorksGameTests.item(id);}
     private static AdvancedRefineryEntity refinery(GameTestHelper h,int crafters){

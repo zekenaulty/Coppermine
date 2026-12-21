@@ -1,6 +1,0 @@
-{
-  "parent": "mycraft:block/lava_well",
-  "textures": {
-    "heat": "minecraft:block/magma"
-  }
-}

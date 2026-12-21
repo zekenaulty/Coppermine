@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.*;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class GroupedDrawerUpgradeGameTests {
     @GameTest(template="test_room")
@@ -22,7 +22,7 @@ public final class GroupedDrawerUpgradeGameTests {
         var b=new ProjectTableGameTests.Bench(h);var l=h.getLevel();var dest=b.at.east(2);var floor=dest.below();
         l.setBlockAndUpdate(floor,Blocks.STONE.defaultBlockState());ItemStack old;
         // Captured from a pickup in a clean 0.20.0 survival world. The fixture contains only the item.
-        try(var stream=GroupedDrawerUpgradeGameTests.class.getResourceAsStream("/fixtures/mycraft/project_table_0_20_0.nbt")){
+        try(var stream=GroupedDrawerUpgradeGameTests.class.getResourceAsStream("/fixtures/coppermine/project_table_0_20_0.nbt")){
             if(stream==null)throw new IllegalStateException("missing old packed table fixture");
             old=ItemStack.parseOptional(l.registryAccess(),net.minecraft.nbt.NbtIo.readCompressed(stream,net.minecraft.nbt.NbtAccounter.create(1024*1024)));
         }

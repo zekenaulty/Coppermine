@@ -46,7 +46,7 @@
         {
           "id": "1052DDEC176B5F48",
           "type": "advancement",
-          "advancement": "mycraft:assay/dry_receipt"
+          "advancement": "coppermine:assay/dry_receipt"
         }
       ]
     },
@@ -55,7 +55,7 @@
       "x": 1,
       "y": -1.5,
       "icon": {
-        "id": "mycraft:washed_iron_grain",
+        "id": "coppermine:washed_iron_grain",
         "count": 1
       },
       "dependencies": [
@@ -67,7 +67,7 @@
         {
           "id": "31AD03EB7B4DEDFD",
           "type": "advancement",
-          "advancement": "mycraft:assay/wash_receipt"
+          "advancement": "coppermine:assay/wash_receipt"
         }
       ]
     },
@@ -76,14 +76,14 @@
       "x": -5,
       "y": 0,
       "icon": {
-        "id": "mycraft:iron_fines",
+        "id": "coppermine:iron_fines",
         "count": 1
       },
       "tasks": [
         {
           "id": "71F0571B97D12ECB",
           "type": "advancement",
-          "advancement": "mycraft:assay/first_sample"
+          "advancement": "coppermine:assay/first_sample"
         }
       ]
     },
@@ -118,7 +118,7 @@
         {
           "id": "15267735E12429DB",
           "type": "advancement",
-          "advancement": "mycraft:assay/sample_delivered"
+          "advancement": "coppermine:assay/sample_delivered"
         }
       ]
     },
@@ -151,7 +151,7 @@
         {
           "id": "06CC7CB014D14C7B",
           "type": "advancement",
-          "advancement": "mycraft:assay/mill_batch"
+          "advancement": "coppermine:assay/mill_batch"
         }
       ]
     },
@@ -160,7 +160,7 @@
       "x": 1,
       "y": 1.5,
       "icon": {
-        "id": "mycraft:zinc_fines",
+        "id": "coppermine:zinc_fines",
         "count": 1
       },
       "dependencies": [
@@ -172,7 +172,7 @@
         {
           "id": "20F77499D63443EB",
           "type": "advancement",
-          "advancement": "mycraft:assay/wheel_trial"
+          "advancement": "coppermine:assay/wheel_trial"
         }
       ]
     },
@@ -206,7 +206,7 @@
         {
           "id": "58C16CFEB3B9F3F1",
           "type": "advancement",
-          "advancement": "mycraft:assay/quarry_postage"
+          "advancement": "coppermine:assay/quarry_postage"
         }
       ]
     }

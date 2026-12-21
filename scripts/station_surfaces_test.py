@@ -13,13 +13,13 @@ except ModuleNotFoundError:
 from art import station_surfaces as surfaces
 from art.texture_sheets import digest, png
 
-ROOT = Path(__file__).resolve().parents[1] / "coppermine/src/main/resources/assets/mycraft/textures"
+ROOT = Path(__file__).resolve().parents[1] / "coppermine/src/main/resources/assets/coppermine/textures"
 SWATCHES = [Image.new("RGB", (16, 16), "gray")] * 9
 
 
 def draw(name, data, meta=None, **changes):
     with Image.open(BytesIO(data)) as source:
-        row = {"Texture": name, "Namespace": "mycraft" if name.startswith("gui/station/") else "minecraft",
+        row = {"Texture": name, "Namespace": "coppermine" if name.startswith("gui/station/") else "minecraft",
                "Category": "gui", "Animated": "False", "Width": str(source.width), "Height": str(source.height),
                "SHA-256": digest(data)}
     return surfaces.render({**row, **changes}, data, meta, SWATCHES)
@@ -29,7 +29,7 @@ class SurfaceTests(unittest.TestCase):
     def test_native_station_portraits_and_reviewed_crop_rows(self):
         methods = Counter()
         for namespace, name in sorted(surfaces.SUPPORTED):
-            if namespace != "mycraft":
+            if namespace != "coppermine":
                 continue
             data = (ROOT / (name + ".png")).read_bytes()
             outputs, method = draw(name, data)

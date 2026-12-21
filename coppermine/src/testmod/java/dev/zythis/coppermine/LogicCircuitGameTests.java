@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class LogicCircuitGameTests {
     private static void step(GameTestHelper h, LogicCircuit part, boolean a, boolean b, int mask) {
         part.step(a, b);

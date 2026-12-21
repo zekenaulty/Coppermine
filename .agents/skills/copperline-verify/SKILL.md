@@ -69,7 +69,7 @@ Only with a stated reason or owner approval, as above.
 - **Clean up afterwards.** A run re-stages the quest files and rewrites about 130 generated files with LF endings. Commit anything you meant to change first, then restore:
 
 ```bash
-git checkout -- coppermine/overrides/config/ftbquests coppermine/src/main/resources/data/mycraft/advancement coppermine/src/main/resources/data/mycraft/copperline/journal.json
+git checkout -- coppermine/overrides/config/ftbquests coppermine/src/main/resources/data/coppermine/advancement coppermine/src/main/resources/data/coppermine/copperline/journal.json
 ```
 
 ## Keep claims distinct

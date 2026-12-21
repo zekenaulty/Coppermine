@@ -59,11 +59,11 @@ class SourceTests(unittest.TestCase):
 
     def test_full_preflight_before_first_yield(self):
         self.sidecar.write_bytes(self.animation)
-        with self.assertRaisesRegex(ValueError, "Animated mismatch for mycraft:part"):
+        with self.assertRaisesRegex(ValueError, "Animated mismatch for coppermine:part"):
             next(self.sources())
         self.sidecar.unlink()
         (self.assets / "part.png").write_bytes(png(Image.new("RGB", (8, 8), "green")))
-        with self.assertRaisesRegex(ValueError, "SHA-256 mismatch for mycraft:part"):
+        with self.assertRaisesRegex(ValueError, "SHA-256 mismatch for coppermine:part"):
             next(self.sources())
 
     def test_reject_duplicate_incomplete_and_stale_snapshots(self):

@@ -90,7 +90,7 @@ def build(library: Path, workshop: Path):
             if not loose and method not in JOBS:
                 continue
             rel = resource(name[6:])
-            target = "assets/mycraft/textures/" + name + ".png"
+            target = "assets/coppermine/textures/" + name + ".png"
             path = library / "textures" / (rel + ".png")
             receipt = json.loads(path.with_suffix(".json").read_bytes())
             if loose:
@@ -123,7 +123,7 @@ def build(library: Path, workshop: Path):
                 raise ValueError(f"Changed animation timing for {name}")
             outputs = _outputs(data, dated.read(target), entry["size"], animated)
             record = dict(method="restored workshop animation" if animated else "restored workshop block",
-                          parent="mycraft:" + parent, job=ticket, sheet=sheet, cell=cell, legacy_output=entry["output"])
+                          parent="coppermine:" + parent, job=ticket, sheet=sheet, cell=cell, legacy_output=entry["output"])
             restored[target] = outputs, metadata, record
             audit[name] = [ticket, sheet, entry["output"], entry.get("metadata")]
     if digest(json.dumps(audit, sort_keys=True).encode()) != APPROVED:

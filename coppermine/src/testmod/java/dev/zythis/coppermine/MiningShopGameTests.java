@@ -22,7 +22,7 @@ import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public class MiningShopGameTests {
     @GameTest(template="test_room")
     public static void supplyShelfChargesCurrentBarAndChecksWitness(GameTestHelper h) throws Exception {
@@ -389,7 +389,7 @@ public class MiningShopGameTests {
     @GameTest(template="test_room",timeoutTicks=40)
     public static void everyNewPriceMatchesTheLoadedRecipeAndItsActualReturnedContainers(GameTestHelper h) throws Exception {
         com.google.gson.JsonObject pricing;
-        try(var stream=MiningShop.class.getResourceAsStream("/data/mycraft/copperline/shop_pricing.json")){
+        try(var stream=MiningShop.class.getResourceAsStream("/data/coppermine/copperline/shop_pricing.json")){
             if(stream==null)throw new IllegalStateException("Missing recipe pricing audit");
             pricing=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(stream,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
         }

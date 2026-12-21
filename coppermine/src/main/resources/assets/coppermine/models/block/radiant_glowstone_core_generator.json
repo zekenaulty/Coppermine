@@ -1,0 +1,12 @@
+{
+  "parent": "coppermine:block/solar_hearth_base",
+  "textures": {
+    "shell": "coppermine:block/power/radiant_glowstone_core_generator_shell",
+    "band": "coppermine:block/power/radiant_glowstone_core_generator_band",
+    "mirror": "coppermine:block/power/power_trim",
+    "trim": "coppermine:block/power/power_trim",
+    "core": "coppermine:block/power/glow_core",
+    "glow": "coppermine:block/power/glow_window",
+    "particle": "coppermine:block/power/radiant_glowstone_core_generator_shell"
+  }
+}

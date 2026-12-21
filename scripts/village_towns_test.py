@@ -20,12 +20,12 @@ def read(data):
 def check(out):
     with ZipFile(out/"towns.zip") as pack:
         for style in STYLES:
-            root=f"data/mycraft/structure/towns/{style}/"
-            pool=json.loads(pack.read(f"data/mycraft/worldgen/template_pool/towns/{style}.json"))
+            root=f"data/coppermine/structure/towns/{style}/"
+            pool=json.loads(pack.read(f"data/coppermine/worldgen/template_pool/towns/{style}.json"))
             for entry in pool["elements"]:
                 tile=entry["element"]["location"].split("/")[-1]
                 part=read(pack.read(root+"wall/"+tile+".nbt"))
-                assert all(not tag or tag["pool"]=="mycraft:towns/"+style for _,tag in part.values())
+                assert all(not tag or tag["pool"]=="coppermine:towns/"+style for _,tag in part.values())
             old={}
             previous=None
             for age in range(1,5):

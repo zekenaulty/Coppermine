@@ -17,7 +17,7 @@ class Authoring(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.data = Path(self.temp.name)
-        self.fact = "mycraft:field/survey"
+        self.fact = "coppermine:field/survey"
         p = quests.data_path(self.data, self.fact)
         p.parent.mkdir(parents=True)
         p.write_text(json.dumps({"criteria": {"fixture": {"trigger": "minecraft:impossible"}}}))
@@ -135,7 +135,7 @@ class Authoring(unittest.TestCase):
         self.q["rewards"] = ["survey_compass"]
         node = json.loads(self.build()[0]["chapters/survey.snbt"])["quests"][0]
         reward = node["rewards"][0]
-        self.assertEqual(reward["item"]["id"], "mycraft:survey_compass")
+        self.assertEqual(reward["item"]["id"], "coppermine:survey_compass")
         name = json.loads(reward["item"]["components"]["minecraft:custom_name"])
         self.assertEqual(name["text"], "Ada’s Survey Compass")
         self.assertEqual(reward["count"], 1)
@@ -169,18 +169,21 @@ class Authoring(unittest.TestCase):
             return Counter((recipe["key"][c].get("item") or "#" + recipe["key"][c]["tag"])
                            for row in recipe["pattern"] for c in row if c != " ")
 
-        bench = issued("fieldwork.bench_commission", "fieldwork.origin", "mycraft:field/origin")
+        bench = issued("fieldwork.bench_commission", "fieldwork.origin", "coppermine:field/origin")
         bench += Counter({"minecraft:crafting_table": 1, "#minecraft:planks": 2})
-        self.assertEqual(bench, bill(quests.load(quests.RES / "mycraft/recipe/project_table.json")))
-        drawer = issued("fieldwork.drawer_fittings", "fieldwork.project_table", "mycraft:field/project_table")
-        self.assertEqual(drawer + Counter({"minecraft:barrel": 1}), bill(quests.load(quests.RES / "mycraft/recipe/barrel_drawer.json")))
-        kiln = issued("fieldwork.kiln_commission", "fieldwork.kiln", "mycraft:field/kiln")
-        plan = quests.load(quests.RES / "mycraft/recipe/integration/integrated_kiln.json")
+        self.assertEqual(bench, bill(quests.load(quests.RES / "coppermine/recipe/project_table.json")))
+        drawer = issued("fieldwork.drawer_fittings", "fieldwork.project_table", "coppermine:field/project_table")
+        self.assertEqual(drawer + Counter({"minecraft:barrel": 1}), bill(quests.load(quests.RES / "coppermine/recipe/barrel_drawer.json")))
+        kiln = issued("fieldwork.kiln_commission", "fieldwork.kiln", "coppermine:field/kiln")
+        plan = quests.load(quests.RES / "coppermine/recipe/integration/integrated_kiln.json")
         self.assertEqual(kiln, bill(plan["assembly"]))
-        notes = issued("resonance.tuning_commission", "resonance.pressed", "mycraft:resonance/pressed")
+        notes = issued("resonance.tuning_commission", "resonance.pressed", "coppermine:resonance/pressed")
         self.assertEqual(notes, Counter({"minecraft:paper": 3}))
+        self.assertEqual(nodes["52B79795A7F5FAD1"]["tasks"], [{
+            "id": "329957D809398118", "type": "advancement", "advancement": "coppermine:field/survey"
+        }])
         compass = nodes["52B79795A7F5FAD1"]["rewards"]
-        self.assertEqual([(r["id"],r["item"]["id"]) for r in compass], [("526FF64504FD033A","mycraft:survey_compass")])
+        self.assertEqual([(r["id"],r["item"]["id"]) for r in compass], [("526FF64504FD033A","coppermine:survey_compass")])
         intro = node("fieldwork.project_table")
         self.assertFalse(intro.get("hide_until_deps_complete",False))
         self.assertFalse(intro.get("dependencies",[]))
@@ -229,11 +232,11 @@ class Authoring(unittest.TestCase):
         check("power_line.more_cells", "quarryworks.solar_foundry")
         for milestone in ("dragon", "gateway", "returned", "resummoned"):
             check("end_journey." + milestone, "end_journey.entered")
-            self.assertEqual(journal["end_journey." + milestone], ["mycraft:journey/" + milestone])
+            self.assertEqual(journal["end_journey." + milestone], ["coppermine:journey/" + milestone])
         gate = nodes[quests.stable_id("quest/end_journey.wild_gate")]
-        self.assertEqual(gate["tasks"][0]["advancement"], "mycraft:journey/wild_gate")
+        self.assertEqual(gate["tasks"][0]["advancement"], "coppermine:journey/wild_gate")
         self.assertEqual({r["item"]["id"]: (r["count"], r["team_reward"]) for r in gate["rewards"]},
-                         {"mycraft:toasted_seedcake": (6, True), "minecraft:torch": (16, True)})
+                         {"coppermine:toasted_seedcake": (6, True), "minecraft:torch": (16, True)})
 
     def test_chapter_lines_clear_other_cards(self):
         for chapter in quests.approved(quests.CHAPTERS):

@@ -48,8 +48,8 @@ public final class GardenPotScreen extends StationScreen<GardenPotMenu> {
         StationUi.progress(g,wx,gy,GAUGE_W,5,menu.progress(),StationUi.SUCCESS);
         var feedback=menu.plantFeedback();
         var status=switch(feedback){
-            case WRONG_PLANT->Component.translatable("gui.mycraft.pot.wrong_plant");
-            case TRAY_FULL->Component.translatable("gui.mycraft.pot.tray_full");
+            case WRONG_PLANT->Component.translatable("gui.coppermine.pot.wrong_plant");
+            case TRAY_FULL->Component.translatable("gui.coppermine.pot.tray_full");
             default->Component.literal(pot.status());
         };
         StationUi.status(g,font,status,wx,topPos+84,imageWidth-16,2,
@@ -62,21 +62,21 @@ public final class GardenPotScreen extends StationScreen<GardenPotMenu> {
         slotLabel(g,"soil",GardenPotMenu.SOIL_X);
         slotLabel(g,"feed",GardenPotMenu.FEED_X);
         slotLabel(g,"tray",GardenPotMenu.OUT_X);
-        g.drawString(font,Component.translatable("gui.mycraft.pot.water",menu.water()),WATER_X,WATER_Y-10,StationUi.PANEL_TEXT,false);
-        g.drawString(font,Component.translatable("gui.mycraft.pot.growth"),WATER_X,WATER_Y+6,StationUi.PANEL_TEXT,false);
+        g.drawString(font,Component.translatable("gui.coppermine.pot.water",menu.water()),WATER_X,WATER_Y-10,StationUi.PANEL_TEXT,false);
+        g.drawString(font,Component.translatable("gui.coppermine.pot.growth"),WATER_X,WATER_Y+6,StationUi.PANEL_TEXT,false);
     }
     private void slotLabel(GuiGraphics g,String key,int x){
-        g.drawString(font,Component.translatable("gui.mycraft.pot."+key),x,GardenPotMenu.ROW_Y-10,StationUi.PANEL_TEXT,false);
+        g.drawString(font,Component.translatable("gui.coppermine.pot."+key),x,GardenPotMenu.ROW_Y-10,StationUi.PANEL_TEXT,false);
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
         super.render(g,mx,my,dt);renderTooltip(g,mx,my);
         if(overLock(mx,my)&&menu.getCarried().isEmpty()){
             var lock=menu.pot()==null?ItemStack.EMPTY:menu.pot().lock();
             g.renderComponentTooltip(font,java.util.List.of(
-                    lock.isEmpty()?Component.translatable("gui.mycraft.pot.no_request"):Component.translatable("gui.mycraft.pot.request",lock.getHoverName()),
-                    Component.translatable("gui.mycraft.pot.choose"),
-                    Component.translatable("gui.mycraft.pot.replace"),
-                    Component.translatable("gui.mycraft.pot.clear")),mx,my);
+                    lock.isEmpty()?Component.translatable("gui.coppermine.pot.no_request"):Component.translatable("gui.coppermine.pot.request",lock.getHoverName()),
+                    Component.translatable("gui.coppermine.pot.choose"),
+                    Component.translatable("gui.coppermine.pot.replace"),
+                    Component.translatable("gui.coppermine.pot.clear")),mx,my);
         }
     }
 }

@@ -20,7 +20,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Real menus and the pinned button codec; no client clicks or socket transport are simulated here. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class RefineryMenuControlGameTests {
     private static boolean action(GameTestHelper h,AbstractContainerMenu menu,ServerPlayer player,int action){
         var bytes=new FriendlyByteBuf(Unpooled.buffer());

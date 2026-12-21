@@ -91,14 +91,14 @@ public final class ProvingGroundSite {
     static final long DEFAULT_SEED = 0x50A7E5L;
     private static final long BUDGET_NANOS = 30_000_000L;
     private static final int TICKET_WINDOW = 48;
-    private static final TicketType<ChunkPos> TICKET = TicketType.create("mycraft_proving_ground", Comparator.comparingLong(ChunkPos::toLong));
+    private static final TicketType<ChunkPos> TICKET = TicketType.create("coppermine_proving_ground", Comparator.comparingLong(ChunkPos::toLong));
 
     // Village rows retain their saved layout. The Underworks has a separate, additive wing.
     static final List<String> GROUPS = List.of("squares", "homes", "workshops", "jobs", "works", "yards", "greens", "decor");
     // Pieces the settlement places by name rather than from a pool.
     static final List<String> PIECES = List.of("minecraft:village/plains/streets/straight_02", "minecraft:village/plains/streets/straight_06",
-        "mycraft:village/works/works_street", "mycraft:village/works/works_road", "mycraft:village/v1/industrial_road",
-        "mycraft:expedition/v1/street_lamp", "mycraft:expedition/v1/farm_lights", "mycraft:expedition/v1/fitters_shop");
+        "coppermine:village/works/works_street", "coppermine:village/works/works_road", "coppermine:village/v1/industrial_road",
+        "coppermine:expedition/v1/street_lamp", "coppermine:expedition/v1/farm_lights", "coppermine:expedition/v1/fitters_shop");
 
     // ---------------------------------------------------------------- the catalog
 
@@ -193,7 +193,7 @@ public final class ProvingGroundSite {
         }
         for (var piece : PIECES) groups.putIfAbsent(ResourceLocation.parse(piece), "pieces");
         templates.listTemplates()
-            .filter(id -> id.getNamespace().equals("mycraft") && (id.getPath().startsWith("village/") || id.getPath().startsWith("expedition/v1/")))
+            .filter(id -> id.getNamespace().equals("coppermine") && (id.getPath().startsWith("village/") || id.getPath().startsWith("expedition/v1/")))
             .filter(id -> !dungeon.contains(id) && !groups.containsKey(id))
             .sorted(Comparator.comparing(ResourceLocation::toString))
             .forEach(id -> groups.put(id, "other"));
@@ -507,7 +507,7 @@ public final class ProvingGroundSite {
 
     /** What has been built in this Proving Ground and where its plots stand. Kept in the Proving Ground's own level. */
     public static final class State extends SavedData {
-        static final String NAME = "mycraft_proving_ground_site";
+        static final String NAME = "coppermine_proving_ground_site";
         boolean hallReady, villageReady, showcaseReady;
         int rehearsalBays;
         String style = "plain";

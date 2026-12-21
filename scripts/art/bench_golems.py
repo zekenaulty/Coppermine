@@ -12,7 +12,7 @@ Each model box samples one zone, so every part gets a clean material:
 import struct, zlib
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/mycraft/textures/entity/bench_golem.png"
+OUT = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/coppermine/textures/entity/bench_golem.png"
 W = H = 64
 px = [[(0, 0, 0, 0)] * W for _ in range(H)]
 

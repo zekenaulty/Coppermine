@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "gui_light": "front",
-  "textures": {
-    "layer0": "mycraft:item/omni/base_4_fixed",
-    "layer1": "mycraft:item/omni/base_4_metal"
-  }
-}

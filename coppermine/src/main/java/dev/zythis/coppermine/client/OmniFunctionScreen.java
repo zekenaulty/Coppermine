@@ -28,7 +28,7 @@ public final class OmniFunctionScreen extends Screen {
     private int workspaceY;
 
     public OmniFunctionScreen(UUID toolId) {
-        super(Component.translatable("gui.mycraft.omni.functions"));
+        super(Component.translatable("gui.coppermine.omni.functions"));
         this.toolId = toolId;
     }
 
@@ -61,16 +61,16 @@ public final class OmniFunctionScreen extends Screen {
         int inner = panelWidth - 16, buttonWidth = (inner - (columns - 1) * 4) / columns;
         for (int index = 0; index < modes.size(); index++) {
             var mode = modes.get(index);
-            var button = StationUi.button(Component.translatable("omni.mycraft.mode." + mode.getSerializedName()),
+            var button = StationUi.button(Component.translatable("omni.coppermine.mode." + mode.getSerializedName()),
                 ignored -> send(OmniActionPayload.select(toolId, mode)))
                 .bounds(left + 8 + (index % columns) * (buttonWidth + 4), top + 80 + (index / columns) * 22, buttonWidth, 20)
-                .tooltip(Tooltip.create(Component.translatable("gui.mycraft.omni.mode_help." + mode.getSerializedName()))).build();
+                .tooltip(Tooltip.create(Component.translatable("gui.coppermine.omni.mode_help." + mode.getSerializedName()))).build();
             StationUi.select(button, OmniTool.mode(tool) == mode);
             choices.put(mode, addRenderableWidget(button));
         }
         int y = top + workspaceY + 36;
         if (maintenance) {
-            addRenderableWidget(StationUi.button(Component.translatable("gui.mycraft.omni.maintenance"),
+            addRenderableWidget(StationUi.button(Component.translatable("gui.coppermine.omni.maintenance"),
                 ignored -> minecraft.setScreen(new OmniMaintenanceScreen(this, toolId)))
                 .bounds(left + 8, y, inner, 20)
                 .tooltip(Tooltip.create(label("maintenance_help", "Choose repair materials and protect your XP with a floor and a finite budget."))).build());
@@ -82,7 +82,7 @@ public final class OmniFunctionScreen extends Screen {
     }
 
     private static Component label(String key, String fallback, Object... args) {
-        return Component.translatableWithFallback("gui.mycraft.omni." + key, fallback, args);
+        return Component.translatableWithFallback("gui.coppermine.omni." + key, fallback, args);
     }
 
     private void sync() {
@@ -111,7 +111,7 @@ public final class OmniFunctionScreen extends Screen {
         StationUi.slot(graphics, left + 15, top + 34);
         graphics.renderFakeItem(tool, left + 15, top + 34);
 
-        var mode = Component.translatable("omni.mycraft.mode." + OmniTool.mode(tool).getSerializedName());
+        var mode = Component.translatable("omni.coppermine.mode." + OmniTool.mode(tool).getSerializedName());
         int remaining = Math.max(0, tool.getMaxDamage() - tool.getDamageValue());
         int percentage = tool.getMaxDamage() > 0 ? (int)(100L * remaining / tool.getMaxDamage()) : 100;
         StationUi.line(graphics, font, EquipmentGuide.durability(tool).copy().append(" • ").append(mode),
@@ -124,7 +124,7 @@ public final class OmniFunctionScreen extends Screen {
             StationUi.line(graphics, font, label("tool_modes", "Survey instruments"), left + 8, top + 69, panelWidth - 16, StationUi.INK);
         }
         StationUi.line(graphics, font, Component.translatable(shownBelt
-                ? "gui.mycraft.omni.belt_auto" : "gui.mycraft.omni.belt_absent"),
+                ? "gui.coppermine.omni.belt_auto" : "gui.coppermine.omni.belt_absent"),
             left+8,top+workspaceY+17,panelWidth-16,StationUi.MUTED);
         StationUi.line(graphics, font, label("utilities", "Tool utilities"),
             left + 8, top + workspaceY, panelWidth - 16, StationUi.INK);

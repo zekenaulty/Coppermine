@@ -30,7 +30,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /** Move offline respawns on login, using the live player and the normal cancellable spawn hook. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 final class OfflineHomeRespawns extends SavedData {
     static final int LIMIT = 64;
     private record Trail(UUID owner, List<Shift> steps) {}
@@ -51,7 +51,7 @@ final class OfflineHomeRespawns extends SavedData {
 
     static OfflineHomeRespawns of(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
-            new Factory<>(OfflineHomeRespawns::new, OfflineHomeRespawns::load, null), "mycraft_offline_home_respawns");
+            new Factory<>(OfflineHomeRespawns::new, OfflineHomeRespawns::load, null), "coppermine_offline_home_respawns");
     }
 
     /** No team lookups, external callbacks or saved data loads after either site changes. */

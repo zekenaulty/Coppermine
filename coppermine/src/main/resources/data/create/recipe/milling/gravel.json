@@ -8,13 +8,13 @@
   "processing_time": 250,
   "results": [
     {
-      "id": "mycraft:iron_fines"
+      "id": "coppermine:iron_fines"
     },
     {
       "id": "minecraft:flint"
     },
     {
-      "id": "mycraft:coal_dust",
+      "id": "coppermine:coal_dust",
       "chance": 0.1875
     }
   ]

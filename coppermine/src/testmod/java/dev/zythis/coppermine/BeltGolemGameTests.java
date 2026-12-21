@@ -11,7 +11,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import static dev.zythis.coppermine.AdvancedWorksGameTests.item;
 import static dev.zythis.coppermine.AdvancedWorksGameTests.put;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class BeltGolemGameTests {
     @GameTest(template="test_room",timeoutTicks=800)
     public static void singleArtisanOrderFiresOnlyItsOwnStoneWithRefineOff(GameTestHelper h){
@@ -99,7 +99,7 @@ public final class BeltGolemGameTests {
         var updated=BeltWorkshop.live(p,belt);
         h.assertTrue(!worker.stillValid(p)&&!worker.clickMenuButton(p,0)&&!menu.stillValid(p)
             &&updated.table().coordinator().limit()==WorkshopCoordinator.BASE&&id.equals(updated.docks.worker(2).workerId()),"stale menu or crew lost on upgrade");
-        var product=new ItemStack(item("mycraft:steel_sheet"));
+        var product=new ItemStack(item("coppermine:steel_sheet"));
         var recipe=Copperline.id("pressing/steel_sheet");
         var orders=new CoordinatorMenu(19,p.getInventory(),updated.table().getBlockPos(),updated.table(),true,product);
         p.containerMenu=orders;
@@ -203,8 +203,8 @@ public final class BeltGolemGameTests {
         var work=workshop(h);var p=work.player();var belt=work.belt();var table=work.table();
         h.assertTrue(work.docks.mount(-1,0,new ItemStack(artisan?ArtisanGolemContent.ITEM.get():ProcessGolemContent.PRESS_ITEM.get())),"dock refused");
         if(!artisan)h.assertTrue(work.docks.mount(-1,1,new ItemStack(ProcessGolemContent.MIXER_ITEM.get())),"no mixer");
-        put(table,"minecraft:iron_ingot",10);put(table,"mycraft:coal_dust",20);put(table,"mycraft:steel_sheet",4);
-        var output=new ItemStack(item("mycraft:steel_sheet"));
+        put(table,"minecraft:iron_ingot",10);put(table,"coppermine:coal_dust",20);put(table,"coppermine:steel_sheet",4);
+        var output=new ItemStack(item("coppermine:steel_sheet"));
         var id=table.coordinator().add(h.getLevel(),output,Copperline.id("pressing/steel_sheet"),false,3,0,true);
         h.assertTrue(id>0,"request refused");
         h.assertTrue(table.coordinator().add(h.getLevel(),output,Copperline.id("pressing/steel_sheet"),true,8,0)==0,"second free order");
@@ -224,7 +224,7 @@ public final class BeltGolemGameTests {
         }).thenExecute(()->{
             var live=BeltWorkshop.live(p,belt);var t=live.table();
             h.assertTrue(reloaded[0]&&t.countItem(output.getItem())==7&&t.countItem(Items.IRON_INGOT)==7
-                    &&t.countItem(item("mycraft:coal_dust"))==14&&t.coordinator().orders(live.refinery()).isEmpty(),
+                    &&t.countItem(item("coppermine:coal_dust"))==14&&t.coordinator().orders(live.refinery()).isEmpty(),
                 "finite steel job failed. sheets="+t.countItem(output.getItem())+" iron="+t.countItem(Items.IRON_INGOT)
                 +" rpm="+live.docks.rpm+" "+t.coordinator().orders(live.refinery())+" "+t.coordinator().workers(live.refinery()));
             h.assertTrue(live.docks.worker(0).skillExperience(GolemSkills.Discipline.PRESSING)>0,"no worker practice");

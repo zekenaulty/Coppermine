@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.*;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class KilnSideGameTests {
     static IntegratedKilnMenu open(ServerPlayer p,IntegratedKilnEntity k,int id){

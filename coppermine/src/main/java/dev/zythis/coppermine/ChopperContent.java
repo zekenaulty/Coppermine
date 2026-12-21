@@ -25,12 +25,12 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ChopperContent {
-    private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE,"mycraft");
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM,"mycraft");
+    private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE,"coppermine");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM,"coppermine");
     public static final Supplier<EntityType<ClockworkChopper>> TYPE = ENTITIES.register("clockwork_chopper", () ->
         EntityType.Builder.<ClockworkChopper>of(ClockworkChopper::new,MobCategory.MISC)
             .sized(1.45f,2.05f).eyeHeight(.5f).passengerAttachments(new Vec3(0,.38,.27))
-            .clientTrackingRange(10).updateInterval(2).build("mycraft:clockwork_chopper"));
+            .clientTrackingRange(10).updateInterval(2).build("coppermine:clockwork_chopper"));
     public static final Supplier<Item> ITEM = ITEMS.register("clockwork_chopper", ChopperItem::new);
 
     static void register(IEventBus bus) {
@@ -49,7 +49,7 @@ public final class ChopperContent {
 
     /** Only button state is sent. The server owns movement, collision, speed limits and gear selection. */
     public record Controls(int vehicle, byte keys) implements CustomPacketPayload {
-        public static final Type<Controls> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("mycraft","flight_controls"));
+        public static final Type<Controls> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("coppermine","flight_controls"));
         public static final StreamCodec<io.netty.buffer.ByteBuf,Controls> CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT,Controls::vehicle,ByteBufCodecs.BYTE,Controls::keys,Controls::new);
         @Override public Type<Controls> type(){return TYPE;}
@@ -58,7 +58,7 @@ public final class ChopperContent {
     private static final class ChopperItem extends Item {
         ChopperItem(){super(new Properties().stacksTo(1));}
         @Override public void appendHoverText(ItemStack stack,TooltipContext ctx,List<Component> lines,TooltipFlag flag){
-            lines.add(Component.translatable("item.mycraft.clockwork_chopper.hint").withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable("item.coppermine.clockwork_chopper.hint").withStyle(ChatFormatting.GRAY));
         }
         @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
             var stack=player.getItemInHand(hand);

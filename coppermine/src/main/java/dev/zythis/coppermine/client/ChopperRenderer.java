@@ -14,8 +14,8 @@ import net.minecraft.world.entity.vehicle.Boat;
 
 /** The oak hull uses Minecraft's boat mesh. The sealed engine, gearbox, articulated rotors and instruments sit on its gunwales. */
 public final class ChopperRenderer extends EntityRenderer<ClockworkChopper> {
-    static final ModelLayerLocation RIG=new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("mycraft","clockwork_chopper"),"flight_rig");
-    private static final ResourceLocation METAL=ResourceLocation.fromNamespaceAndPath("mycraft","textures/entity/clockwork_chopper.png");
+    static final ModelLayerLocation RIG=new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("coppermine","clockwork_chopper"),"flight_rig");
+    private static final ResourceLocation METAL=ResourceLocation.fromNamespaceAndPath("coppermine","textures/entity/clockwork_chopper.png");
     private static final ResourceLocation OAK=ResourceLocation.withDefaultNamespace("textures/entity/boat/oak.png");
     private static final int BRASS=0,IRON=1,TEAL=2,SAIL=3,COPPER=4,TIMBER=5,GLASS=6,RUBBER=7;
     private final ModelPart hull,rig,rotor,tail,gear;

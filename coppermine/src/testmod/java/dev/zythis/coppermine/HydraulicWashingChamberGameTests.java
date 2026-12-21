@@ -35,10 +35,10 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class HydraulicWashingChamberGameTests {
-    static Item item(String path){return BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath("mycraft",path)).orElseThrow();}
+    static Item item(String path){return BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath("coppermine",path)).orElseThrow();}
     static final String FINE="iron_fines", GRAIN="washed_iron_grain";
     static void motor(ServerLevel l,BlockPos at,Direction d,int rpm){
         l.setBlockAndUpdate(at,AllBlocks.CREATIVE_MOTOR.getDefaultState().setValue(BlockStateProperties.FACING,d));

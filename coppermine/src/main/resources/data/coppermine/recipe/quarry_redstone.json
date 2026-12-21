@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {"item": "coppermine:redstone_grit"},
+    {"item": "coppermine:redstone_grit"},
+    {"item": "coppermine:redstone_grit"},
+    {"item": "coppermine:redstone_grit"}
+  ],
+  "result": {
+    "id": "minecraft:redstone",
+    "components": {
+      "minecraft:item_name": "{\"translate\":\"item.coppermine.quarry_redstone\"}",
+      "minecraft:lore": [
+        "{\"translate\":\"item.coppermine.quarry_redstone.postage\",\"color\":\"gray\",\"italic\":false}",
+        "{\"translate\":\"item.coppermine.quarry_redstone.wire\",\"color\":\"gray\",\"italic\":false}"
+      ],
+      "minecraft:custom_data": {"coppermine:quarry_redstone": true}
+    }
+  }
+}

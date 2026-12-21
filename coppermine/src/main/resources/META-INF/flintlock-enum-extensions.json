@@ -2,7 +2,7 @@
   "entries": [
     {
       "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
-      "name": "MYCRAFT_FLINTLOCK",
+      "name": "COPPERMINE_FLINTLOCK",
       "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
       "parameters": {
         "class": "dev/zythis/coppermine/client/FlintlockArmPose",

@@ -16,9 +16,9 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /** Successful rod catches join Harvesting; native fishing loot and rod costs retain their own transaction. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class HarvestFishing {
-    private static final String CREDITED = "MycraftHarvestCatchCredited";
+    private static final String CREDITED = "CoppermineHarvestCatchCredited";
     private record Catch(ServerPlayer player, BlockPos position, ItemFishedEvent event, List<ItemStack> loot) { }
     private static final Map<FishingHook, Catch> PENDING = new IdentityHashMap<>();
 

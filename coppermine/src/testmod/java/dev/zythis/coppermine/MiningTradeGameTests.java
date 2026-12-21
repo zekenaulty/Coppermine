@@ -12,7 +12,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.*;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class MiningTradeGameTests {
     private static ServerPlayer miner(GameTestHelper h,BlockPos a){
         var p=RollCrusherGameTests.actor(h.getLevel());

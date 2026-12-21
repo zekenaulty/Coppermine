@@ -10,7 +10,7 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.*;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class RefineryHearthGameTests {
     @GameTest(template="test_room",timeoutTicks=500)
     public static void lavaCanFireTheKilnWithoutBypassingBasinHeatProgression(GameTestHelper h){

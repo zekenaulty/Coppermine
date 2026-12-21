@@ -14,7 +14,7 @@ import net.neoforged.neoforge.common.IOUtilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class DungeonCourtHistoryGameTests {
     private static byte[] header(int x, int z) {
@@ -71,7 +71,7 @@ public final class DungeonCourtHistoryGameTests {
             var v2 = new CompoundTag();
             v2.putInt("Version", 2);
             v2.putLongArray("Regions", new long[]{ChunkPos.asLong(0,0), 1L << 2});
-            var oldFile = data.resolve("mycraft_underworks_courts_v2.dat");
+            var oldFile = data.resolve("coppermine_underworks_courts_v2.dat");
             IOUtilities.writeNbtCompressed(v2, oldFile);
             var before = Files.readAllBytes(oldFile);
             // A single saved protochunk at (-1,-1) protects all 16 chunks of that 64-block cell.

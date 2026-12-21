@@ -4,15 +4,15 @@ import json
 from pathlib import Path
 
 RES = Path(__file__).resolve().parents[1] / "coppermine/src/main/resources"
-DATA = RES / "data/mycraft"
+DATA = RES / "data/coppermine"
 INGOTS = {"iron": "minecraft:iron_ingot", "copper": "minecraft:copper_ingot",
           "zinc": "create:zinc_ingot", "gold": "minecraft:gold_ingot",
-          "tin": "mycraft:tin_ingot"}
+          "tin": "coppermine:tin_ingot"}
 
 
 def washed_results(metal, *, pile):
     suffix = "_pile" if pile else ""
-    results = [{"id": f"mycraft:washed_{metal}_grain{suffix}", "count": 2}]
+    results = [{"id": f"coppermine:washed_{metal}_grain{suffix}", "count": 2}]
     if metal == "zinc":
         # Native Create washes one crushed zinc into nine nuggets plus 25% powder.
         # One fine finishes as two nuggets; nine fines keep the same expected bonus
@@ -40,9 +40,9 @@ def files():
         dry, washed = f"{metal}_fines", f"washed_{metal}_grain"
         for stage in (dry, washed):
             pile = stage + "_pile"
-            loose_id, pile_id = "mycraft:" + stage, "mycraft:" + pile
-            yield RES / f"assets/mycraft/models/item/{pile}.json", {
-                "parent": "minecraft:item/generated", "textures": {"layer0": "mycraft:item/" + pile}}
+            loose_id, pile_id = "coppermine:" + stage, "coppermine:" + pile
+            yield RES / f"assets/coppermine/models/item/{pile}.json", {
+                "parent": "minecraft:item/generated", "textures": {"layer0": "coppermine:item/" + pile}}
             recipes = [
                 ("packing", loose_id, {"type": "minecraft:crafting_shaped", "category": "misc",
                                       "pattern": ["###", "###", "###"], "key": {"#": {"item": loose_id}},
@@ -59,15 +59,15 @@ def files():
             for kind, ingredient, recipe in recipes:
                 path = f"{kind}/{pile}"
                 yield DATA / f"recipe/{path}.json", recipe
-                yield DATA / f"advancement/recipes/misc/{path}.json", unlock("mycraft:" + path, ingredient)
+                yield DATA / f"advancement/recipes/misc/{path}.json", unlock("coppermine:" + path, ingredient)
         yield DATA / f"recipe/splashing/{dry}_pile.json", {
-            "type": "create:splashing", "ingredients": [{"item": f"mycraft:{dry}_pile"}],
+            "type": "create:splashing", "ingredients": [{"item": f"coppermine:{dry}_pile"}],
             "results": washed_results(metal, pile=True)}
         if metal == "zinc":
             # Own both zinc forms so a bulk-regeneration pass cannot erase or
             # de-normalize its byproduct while the hand washing recipe survives.
             yield DATA / f"recipe/splashing/{dry}.json", {
-                "type": "create:splashing", "ingredients": [{"item": f"mycraft:{dry}"}],
+                "type": "create:splashing", "ingredients": [{"item": f"coppermine:{dry}"}],
                 "results": washed_results(metal, pile=False)}
 
 

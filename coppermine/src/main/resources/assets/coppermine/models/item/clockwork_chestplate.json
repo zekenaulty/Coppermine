@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "loader": "coppermine:clockwork_armor",
+  "piece": "chestplate",
+  "textures": {
+    "particle": "coppermine:item/armor/chestplate/base_0"
+  }
+}

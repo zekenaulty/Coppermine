@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.*;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class QuarryWorksGameTests{
     @GameTest(template="test_room",timeoutTicks=950)
@@ -114,7 +114,7 @@ public class QuarryWorksGameTests{
             h.assertTrue(first.networkDemand()==768 && second.networkDemand()==1024,"unexpected shaft demand "+first.networkDemand()+"/"+second.networkDemand());
             inlet.setItem(0,new ItemStack(Items.COBBLESTONE,4));
         }).thenWaitUntil(()->h.assertTrue(bin.countItem(OreAssayMachineGameTests.fines("iron"))==4&&bin.countItem(OreAssayMachineGameTests.fines("copper"))==4
-                    &&bin.countItem(OreAssayMachineGameTests.fines("zinc"))==4&&bin.countItem(OreAssayMachineGameTests.id("mycraft:clay_dust"))==4,"waiting for four full cobble lots in bottom barrel"))
+                    &&bin.countItem(OreAssayMachineGameTests.fines("zinc"))==4&&bin.countItem(OreAssayMachineGameTests.id("coppermine:clay_dust"))==4,"waiting for four full cobble lots in bottom barrel"))
         .thenExecute(()->LogUtils.getLogger().info("QUARRY_LINE two water mills at 64 RPM, column {} SU and crusher {} SU; four cobble via two passes, hopper, both rolls and collection barrel paid four of each fine and Clay Dust",first.networkDemand(),second.networkDemand())).thenSucceed();
     }
 }

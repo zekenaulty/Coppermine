@@ -12,7 +12,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Common-side appearance contracts: previews cannot develop, identify, repair or rename equipment. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class ArmorAppearanceGameTests {
     @GameTest(template="test_room",timeoutTicks=20)
     public static void creativeAndJeiAppearanceReadsNeverWriteEquipment(GameTestHelper h) {

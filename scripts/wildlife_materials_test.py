@@ -64,7 +64,7 @@ class WildlifeTests(unittest.TestCase):
         data = png(Image.new("RGBA", (64, 64), "yellow"))
         for name in ("bee/bee", "bee/bee_stinger", "fish/cod"):
             self.assertIsNone(self.render(name, data)[0])
-        self.assertIsNone(self.render("bee/bee", data, Namespace="mycraft")[0])
+        self.assertIsNone(self.render("bee/bee", data, Namespace="coppermine")[0])
         self.assertIsNone(self.render("bee/bee", data, Animated="True")[0])
 
     @unittest.skipUnless(CLIENT.is_file(), "No cached 1.21.1 Minecraft client")

@@ -1,0 +1,6 @@
+{
+  "parent": "coppermine:block/concentrated_solar_panel",
+  "textures": {
+    "absorber": "minecraft:block/lava_still"
+  }
+}

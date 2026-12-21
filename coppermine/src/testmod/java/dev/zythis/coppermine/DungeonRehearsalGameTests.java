@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class DungeonRehearsalGameTests {
     @GameTest(template="test_room", batch="world_starts", timeoutTicks=500)
     public static void rehearsalCopiesPendingEditsAndFindsWalkableEntriesForEveryRoom(GameTestHelper h) {

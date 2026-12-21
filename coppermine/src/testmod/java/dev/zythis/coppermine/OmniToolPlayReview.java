@@ -31,7 +31,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
  * supplies XP, investments and fittings and replaces the nine hotbar slots; this is not a natural
  * Survival progression test. It operates only for the owner of the exact integrated review world.
  */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class OmniToolPlayReview {
     static final String WORLD_NAME="Omni Tool Review";
     private static final String DISPLAY_TAG="CopperlineOmniReviewDisplay", WORN_FRAME_TAG="CopperlineOmniReviewWorn";

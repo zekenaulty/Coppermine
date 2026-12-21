@@ -8,18 +8,18 @@
     {
       "id": "wild_gate",
       "title": "A road off the charter",
-      "icon": "mycraft:wild_gate",
+      "icon": "coppermine:wild_gate",
       "x": -4,
       "y": -1,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:journey/wild_gate"
+          "value": "coppermine:journey/wild_gate"
         }
       ],
       "facts": [
-        "mycraft:journey/wild_gate"
+        "coppermine:journey/wild_gate"
       ],
       "journal": "A Wild Gate fits in my pack. There is ordinary ground beyond the charter, and an address to mark before I leave it.",
       "text": [
@@ -44,11 +44,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:journey/eye_supply"
+          "value": "coppermine:journey/eye_supply"
         }
       ],
       "facts": [
-        "mycraft:journey/eye_supply"
+        "coppermine:journey/eye_supply"
       ],
       "journal": "Twelve Eyes are packed. I saved a few more spaces in my bag for the long walk.",
       "text": [
@@ -68,11 +68,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:journey/entered"
+          "value": "coppermine:journey/entered"
         }
       ],
       "facts": [
-        "mycraft:journey/entered"
+        "coppermine:journey/entered"
       ],
       "journal": "I reached the End. The next address is the one that gets me home.",
       "text": [
@@ -94,11 +94,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:journey/dragon"
+          "value": "coppermine:journey/dragon"
         }
       ],
       "facts": [
-        "mycraft:journey/dragon"
+        "coppermine:journey/dragon"
       ],
       "journal": "The dragon fell. There is a way onward now, and a way back.",
       "text": [
@@ -119,11 +119,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:journey/returned"
+          "value": "coppermine:journey/returned"
         }
       ],
       "facts": [
-        "mycraft:journey/returned"
+        "coppermine:journey/returned"
       ],
       "journal": "I came back from the End. The address on the first page still meant home.",
       "text": [
@@ -145,11 +145,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:journey/gateway"
+          "value": "coppermine:journey/gateway"
         }
       ],
       "facts": [
-        "mycraft:journey/gateway"
+        "coppermine:journey/gateway"
       ],
       "journal": "A small gateway opened onto a much larger country.",
       "text": [
@@ -170,11 +170,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:journey/resummoned"
+          "value": "coppermine:journey/resummoned"
         }
       ],
       "facts": [
-        "mycraft:journey/resummoned"
+        "coppermine:journey/resummoned"
       ],
       "journal": "The central ring answered four crystals. The journey can be made again.",
       "text": [

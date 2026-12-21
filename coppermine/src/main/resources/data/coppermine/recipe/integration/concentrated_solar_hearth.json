@@ -1,0 +1,31 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "HEH",
+      "RLR",
+      "HEH"
+    ],
+    "key": {
+      "H": {
+        "item": "coppermine:solar_hearth"
+      },
+      "E": {
+        "item": "coppermine:glowstone_core"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      },
+      "L": {
+        "item": "minecraft:lapis_block"
+      }
+    },
+    "result": {
+      "id": "coppermine:concentrated_solar_hearth"
+    }
+  },
+  "requires": [
+    "solar_array"
+  ],
+  "receipt": "coppermine:quarry/made_concentrated_solar_hearth"
+}

@@ -12,9 +12,9 @@ from pathlib import Path
 
 import nbtlib as n
 
-ROOT = Path(__file__).resolve().parents[1] / "coppermine/src/main/resources/data/mycraft"
+ROOT = Path(__file__).resolve().parents[1] / "coppermine/src/main/resources/data/coppermine"
 
-# Template -> (position, chest facing, loot table under mycraft:chests/).
+# Template -> (position, chest facing, loot table under coppermine:chests/).
 DUNGEON = [((12, 1, 1), "south", "expedition/workroom"),
            ((14, 1, 28), "north", "expedition/gallery"),
            ((24, 1, 25), "west", "expedition/hidden_cache")]
@@ -43,7 +43,7 @@ TABLES = {
         item("create:copper_sheet", 20, 2, 6), item("create:andesite_alloy", 20, 2, 5),
         item("create:cogwheel", 12, 1, 3), item("create:shaft", 12, 2, 6),
         item("minecraft:iron_nugget", 10, 3, 9), item("create:zinc_ingot", 10, 1, 3),
-        item("mycraft:red_alloy_wire", 8, 2, 6), item("create:brass_ingot", 5, 1, 2),
+        item("coppermine:red_alloy_wire", 8, 2, 6), item("create:brass_ingot", 5, 1, 2),
         item("create:electron_tube", 4), item("create:precision_mechanism", 1))],
     # The service gallery's stores: food, light and raw stock for the trip home.
     "expedition/gallery": [pool(3, 6,
@@ -51,14 +51,14 @@ TABLES = {
         item("minecraft:torch", 12, 4, 10), item("minecraft:coal", 12, 3, 8),
         item("minecraft:raw_iron", 10, 1, 4), item("minecraft:cooked_beef", 8, 1, 3),
         item("minecraft:string", 8, 2, 5), item("minecraft:leather", 8, 1, 3),
-        item("minecraft:glowstone_dust", 8, 2, 6), item("mycraft:red_alloy_wire", 6, 2, 5))],
+        item("minecraft:glowstone_dust", 8, 2, 6), item("coppermine:red_alloy_wire", 6, 2, 5))],
     # Tucked away off the maintenance loop, for crews who explore every passage.
     "expedition/hidden_cache": [
         pool(2, 3,
              item("create:brass_ingot", 15, 2, 5), item("create:electron_tube", 12, 1, 2),
              item("minecraft:emerald", 8, 2, 4), item("create:precision_mechanism", 6),
-             item("minecraft:diamond", 5, 1, 2), item("mycraft:storage_matrix", 4),
-             item("mycraft:barrel_drawer", 4), item("mycraft:belt_magnet", 3),
+             item("minecraft:diamond", 5, 1, 2), item("coppermine:storage_matrix", 4),
+             item("coppermine:barrel_drawer", 4), item("coppermine:belt_magnet", 3),
              item("minecraft:golden_apple", 2)),
         pool(1, 1, item("minecraft:experience_bottle", 1, 2, 5))],
     # The expedition fitter's spare parts.
@@ -90,7 +90,7 @@ def place_into(data, placements):
     changed = False
     for pos, facing, table in placements:
         index = state_index(palette, facing)
-        nbt = n.Compound({"id": n.String("minecraft:chest"), "LootTable": n.String("mycraft:chests/" + table)})
+        nbt = n.Compound({"id": n.String("minecraft:chest"), "LootTable": n.String("coppermine:chests/" + table)})
         current = next((b for b in blocks if [int(v) for v in b["pos"]] == list(pos)), None)
         if current is not None:
             name = str(palette[int(current["state"])]["Name"])

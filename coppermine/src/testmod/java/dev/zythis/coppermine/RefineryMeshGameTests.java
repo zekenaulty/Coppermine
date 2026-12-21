@@ -20,10 +20,10 @@ import net.neoforged.neoforge.gametest.*;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /** A single shared cobble route is measured at the physical discharge as screens inherit earlier finds. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class RefineryMeshGameTests {
     private static Item item(String id) {
-        return BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath("mycraft",id)).orElseThrow();
+        return BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath("coppermine",id)).orElseThrow();
     }
     private static QuarryRefineryEntity install(ServerLevel l,BlockPos at) {
         l.setBlockAndUpdate(at,RefinerContent.QUARRY_REFINERY.get().defaultBlockState());

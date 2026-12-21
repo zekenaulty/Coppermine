@@ -14,7 +14,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
-@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class CompactReactorScreen extends StationScreen<CompactReactorMenu> {
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent event) {
         event.register(CompactReactorContent.MENU.get(), CompactReactorScreen::new);
@@ -29,7 +29,7 @@ public final class CompactReactorScreen extends StationScreen<CompactReactorMenu
     }
 
     private static Component text(String key, Object... args) {
-        return Component.translatable("gui.mycraft.reactor." + key, args);
+        return Component.translatable("gui.coppermine.reactor." + key, args);
     }
 
     @Override protected void init() {

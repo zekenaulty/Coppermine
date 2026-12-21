@@ -3,7 +3,7 @@
   "filename": "village_industry",
   "order_index": 11,
   "icon": {
-    "id": "mycraft:workshop_coordinator",
+    "id": "coppermine:workshop_coordinator",
     "count": 1
   },
   "quests": [
@@ -12,7 +12,7 @@
       "x": -3,
       "y": -4,
       "icon": {
-        "id": "mycraft:milling_column",
+        "id": "coppermine:milling_column",
         "count": 1
       },
       "dependencies": [
@@ -25,7 +25,7 @@
         {
           "id": "3773B852D8E7818E",
           "type": "advancement",
-          "advancement": "mycraft:village_industry/ore_mill"
+          "advancement": "coppermine:village_industry/ore_mill"
         }
       ]
     },
@@ -34,7 +34,7 @@
       "x": -1,
       "y": -4,
       "icon": {
-        "id": "mycraft:paired_roll_crusher",
+        "id": "coppermine:paired_roll_crusher",
         "count": 1
       },
       "dependencies": [
@@ -47,7 +47,7 @@
         {
           "id": "0D1F885DAA25778D",
           "type": "advancement",
-          "advancement": "mycraft:village_industry/ore_crusher"
+          "advancement": "coppermine:village_industry/ore_crusher"
         }
       ]
     },
@@ -56,7 +56,7 @@
       "x": 1,
       "y": -4,
       "icon": {
-        "id": "mycraft:hydraulic_washing_chamber",
+        "id": "coppermine:hydraulic_washing_chamber",
         "count": 1
       },
       "dependencies": [
@@ -69,7 +69,7 @@
         {
           "id": "74B3A937CAEF8F64",
           "type": "advancement",
-          "advancement": "mycraft:village_industry/wash_mill"
+          "advancement": "coppermine:village_industry/wash_mill"
         }
       ]
     },
@@ -78,7 +78,7 @@
       "x": 3,
       "y": -4,
       "icon": {
-        "id": "mycraft:integrated_kiln",
+        "id": "coppermine:integrated_kiln",
         "count": 1
       },
       "dependencies": [
@@ -91,7 +91,7 @@
         {
           "id": "670DC00EBC16F2C1",
           "type": "advancement",
-          "advancement": "mycraft:village_industry/wash_crusher"
+          "advancement": "coppermine:village_industry/wash_crusher"
         }
       ]
     },
@@ -100,7 +100,7 @@
       "x": -5,
       "y": -2,
       "icon": {
-        "id": "mycraft:quarry_refinery",
+        "id": "coppermine:quarry_refinery",
         "count": 1
       },
       "dependencies": [
@@ -113,7 +113,7 @@
         {
           "id": "27C39588B5E9AF62",
           "type": "advancement",
-          "advancement": "mycraft:village_industry/quarry_station"
+          "advancement": "coppermine:village_industry/quarry_station"
         }
       ]
     },
@@ -122,7 +122,7 @@
       "x": 5,
       "y": -2,
       "icon": {
-        "id": "mycraft:press_golem",
+        "id": "coppermine:press_golem",
         "count": 1
       },
       "dependencies": [
@@ -135,7 +135,7 @@
         {
           "id": "7E39BB0008DF1FB4",
           "type": "advancement",
-          "advancement": "mycraft:village_industry/press_shed"
+          "advancement": "coppermine:village_industry/press_shed"
         }
       ]
     },
@@ -144,7 +144,7 @@
       "x": -5,
       "y": 0,
       "icon": {
-        "id": "mycraft:advanced_refinery",
+        "id": "coppermine:advanced_refinery",
         "count": 1
       },
       "dependencies": [
@@ -157,7 +157,7 @@
         {
           "id": "412EB6B50CCD3DF5",
           "type": "advancement",
-          "advancement": "mycraft:village_industry/refinery_crew"
+          "advancement": "coppermine:village_industry/refinery_crew"
         }
       ]
     },
@@ -166,7 +166,7 @@
       "x": 0,
       "y": 0,
       "icon": {
-        "id": "mycraft:survey_compass",
+        "id": "coppermine:survey_compass",
         "count": 1
       },
       "optional": true,
@@ -182,7 +182,7 @@
       "x": 5,
       "y": 0,
       "icon": {
-        "id": "mycraft:mixer_golem",
+        "id": "coppermine:mixer_golem",
         "count": 1
       },
       "dependencies": [
@@ -195,7 +195,7 @@
         {
           "id": "652F21442B374D85",
           "type": "advancement",
-          "advancement": "mycraft:village_industry/mixer_shed"
+          "advancement": "coppermine:village_industry/mixer_shed"
         }
       ]
     },
@@ -204,7 +204,7 @@
       "x": -5,
       "y": 2,
       "icon": {
-        "id": "mycraft:dressers_buddle",
+        "id": "coppermine:dressers_buddle",
         "count": 1
       },
       "dependencies": [
@@ -217,7 +217,7 @@
         {
           "id": "1FD1A2C1823AEB0C",
           "type": "advancement",
-          "advancement": "mycraft:village_industry/dressing_works"
+          "advancement": "coppermine:village_industry/dressing_works"
         }
       ]
     },
@@ -226,7 +226,7 @@
       "x": 5,
       "y": 2,
       "icon": {
-        "id": "mycraft:gardener_golem",
+        "id": "coppermine:gardener_golem",
         "count": 1
       },
       "dependencies": [
@@ -239,7 +239,7 @@
         {
           "id": "523AAB5757163039",
           "type": "advancement",
-          "advancement": "mycraft:village_industry/gardener_yard"
+          "advancement": "coppermine:village_industry/gardener_yard"
         }
       ]
     },
@@ -248,7 +248,7 @@
       "x": -3,
       "y": 4,
       "icon": {
-        "id": "mycraft:sawbench",
+        "id": "coppermine:sawbench",
         "count": 1
       },
       "dependencies": [
@@ -261,7 +261,7 @@
         {
           "id": "333C8134997FE61B",
           "type": "advancement",
-          "advancement": "mycraft:village_industry/lumber_mill"
+          "advancement": "coppermine:village_industry/lumber_mill"
         }
       ]
     },
@@ -270,7 +270,7 @@
       "x": -1,
       "y": 4,
       "icon": {
-        "id": "mycraft:workshop_coordinator",
+        "id": "coppermine:workshop_coordinator",
         "count": 1
       },
       "dependencies": [
@@ -283,7 +283,7 @@
         {
           "id": "4847156F1D8ADADE",
           "type": "advancement",
-          "advancement": "mycraft:village_industry/dispatch_post"
+          "advancement": "coppermine:village_industry/dispatch_post"
         }
       ]
     },
@@ -292,7 +292,7 @@
       "x": 1,
       "y": 4,
       "icon": {
-        "id": "mycraft:freight_station",
+        "id": "coppermine:freight_station",
         "count": 1
       },
       "dependencies": [
@@ -305,7 +305,7 @@
         {
           "id": "7C466A57F89BB341",
           "type": "advancement",
-          "advancement": "mycraft:village_industry/freight_yard"
+          "advancement": "coppermine:village_industry/freight_yard"
         }
       ]
     },
@@ -327,7 +327,7 @@
         {
           "id": "7EFDE018D1009CD6",
           "type": "advancement",
-          "advancement": "mycraft:village_industry/watch_store"
+          "advancement": "coppermine:village_industry/watch_store"
         }
       ]
     }

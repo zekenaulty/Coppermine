@@ -14,7 +14,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Station channel endpoints (#171): 6 faces × 16 channels, isolated per network, one source per station. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class StationChannelGameTests {
     private StationChannelGameTests() {}
 

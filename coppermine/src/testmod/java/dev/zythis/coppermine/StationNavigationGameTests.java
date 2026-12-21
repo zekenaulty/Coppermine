@@ -14,7 +14,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Navigation must return the physical tool and supplies, never a result preview or a fresh replacement tool. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class StationNavigationGameTests {
     @GameTest(template="test_room",timeoutTicks=40)

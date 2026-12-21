@@ -11,7 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 @JeiPlugin
 public final class LegacyFieldBagJEI implements IModPlugin {
     @Override public ResourceLocation getPluginUid() {
-        return ResourceLocation.fromNamespaceAndPath("mycraft", "legacy_field_bag");
+        return ResourceLocation.fromNamespaceAndPath("coppermine", "legacy_field_bag");
     }
 
     @Override public void onRuntimeAvailable(IJeiRuntime runtime) {

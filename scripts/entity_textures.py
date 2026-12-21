@@ -48,7 +48,7 @@ def classify(namespace, texture):
     """Return family, layer, variant, consumer and inspection note. Keep unknown paths visible."""
     name = texture.rsplit("/", 1)[-1]
     if texture.startswith("models/armor/"):
-        if namespace == "mycraft" and re.fullmatch(r"clockwork_[0-4]", name):
+        if namespace == "coppermine" and re.fullmatch(r"clockwork_[0-4]", name):
             return "clockwork armor", "tier", name[-1], "EquipmentContent.Armor + ArmorAppearance", DYNAMIC
         match = re.fullmatch(r"(.+)_layer_([12])(_overlay)?", name)
         if namespace == "minecraft" and match:
@@ -60,10 +60,10 @@ def classify(namespace, texture):
     path = texture.removeprefix("entity/")
     family = path.split("/")[0]
     villager = re.fullmatch(r"(villager|zombie_villager)/(type|profession|profession_level)/([^/]+)", path)
-    if villager and namespace in {"minecraft", "mycraft"}:
+    if villager and namespace in {"minecraft", "coppermine"}:
         family, layer, variant = villager.groups()
         return family, "biome" if layer == "type" else layer, variant, "VillagerProfessionLayer", DYNAMIC
-    if namespace == "mycraft" and path in COPPERLINE:
+    if namespace == "coppermine" and path in COPPERLINE:
         family, layer, consumer, note = COPPERLINE[path]
         return family, layer, name, consumer, note
     if namespace != "minecraft":

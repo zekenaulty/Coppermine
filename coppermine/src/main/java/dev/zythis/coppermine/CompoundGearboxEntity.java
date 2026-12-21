@@ -54,11 +54,11 @@ public final class CompoundGearboxEntity extends SplitShaftBlockEntity {
     public boolean addToGoggleTooltip(List<Component> lines, boolean crouching) {
         super.addToGoggleTooltip(lines, crouching);
         var block = gearbox();
-        lines.add(Component.translatable("block.mycraft.compound_gearbox.ratio", block.stages(), block.ratio())
+        lines.add(Component.translatable("block.coppermine.compound_gearbox.ratio", block.stages(), block.ratio())
                 .withStyle(ChatFormatting.AQUA));
-        lines.add(Component.translatable("block.mycraft.compound_gearbox.low_speed",
+        lines.add(Component.translatable("block.coppermine.compound_gearbox.low_speed",
                 rpm(shaftSpeed(block.lowSpeedFace(getBlockState())))).withStyle(ChatFormatting.GRAY));
-        lines.add(Component.translatable("block.mycraft.compound_gearbox.high_speed",
+        lines.add(Component.translatable("block.coppermine.compound_gearbox.high_speed",
                 rpm(shaftSpeed(block.highSpeedFace(getBlockState())))).withStyle(ChatFormatting.GRAY));
         return true;
     }

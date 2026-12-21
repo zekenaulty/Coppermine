@@ -14,7 +14,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class WardGameTests {
     @GameTest(template="test_room", timeoutTicks=1500)
@@ -46,9 +46,9 @@ public final class WardGameTests {
             for (int z=0;z<38;z++) for (int y=1;y<=2;y++)
                 h.assertTrue(level.isEmptyBlock(ring.offset(45,y,z)),style+" gate blocked at "+z);
             var pool = pools.getHolderOrThrow(ResourceKey.create(Registries.TEMPLATE_POOL,
-                    ResourceLocation.parse("mycraft:citadel/"+style)));
+                    ResourceLocation.parse("coppermine:citadel/"+style)));
             h.assertTrue(pool.value().size()==20,style+" missing weighted wall pieces");
-            h.assertTrue(JigsawPlacement.generateJigsaw(level,pool,ResourceLocation.parse("mycraft:curtain"),
+            h.assertTrue(JigsawPlacement.generateJigsaw(level,pool,ResourceLocation.parse("coppermine:curtain"),
                     3,at.offset(320,0,0),false),style+" failed to grow wall");
             at = at.offset(0,0,128);
         }
@@ -57,7 +57,7 @@ public final class WardGameTests {
 
     private static void place(GameTestHelper h,String key,BlockPos at,int index) {
         var level = h.getLevel();
-        var template = level.getStructureManager().get(ResourceLocation.parse("mycraft:wards/"+key)).orElseThrow();
+        var template = level.getStructureManager().get(ResourceLocation.parse("coppermine:wards/"+key)).orElseThrow();
         var size = template.getSize();
         // Sparse templates share a disposable plot. Clear it between stages and server runs.
         for (var pos:BlockPos.betweenClosed(at,at.offset(size.getX()-1,47,size.getZ()-1)))

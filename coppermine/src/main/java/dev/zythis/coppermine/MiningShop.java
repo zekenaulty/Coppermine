@@ -21,7 +21,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class MiningShop {
     private MiningShop() {}
 
@@ -117,10 +117,10 @@ public final class MiningShop {
         };
     }
 
-    /** Anchored to 1 Cobblestone = 1.5 XP. The list lives in data/mycraft/copperline/shop.json, which also builds the quest-book shelf. */
+    /** Anchored to 1 Cobblestone = 1.5 XP. The list lives in data/coppermine/copperline/shop.json, which also builds the quest-book shelf. */
     static final List<Offer> STOCK=load();
     private static List<Offer> load(){
-        try(var in=MiningShop.class.getResourceAsStream("/data/mycraft/copperline/shop.json")){
+        try(var in=MiningShop.class.getResourceAsStream("/data/coppermine/copperline/shop.json")){
             if(in==null)throw new IllegalStateException("shop.json is missing from the mod");
             var root=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
             var shelves=root.getAsJsonArray("shelves");

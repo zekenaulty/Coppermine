@@ -121,7 +121,7 @@ public class FlintlockPistol extends Item {
         if (!is(stack) || !player.isAlive() || player.isSpectator() || player.isUsingItem()
                 || player.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.fail(stack);
         if (broken(stack)) {
-            message(player, "message.mycraft.flintlock.worn");
+            message(player, "message.coppermine.flintlock.worn");
             return InteractionResultHolder.fail(stack);
         }
         if (!level.isClientSide) {
@@ -163,7 +163,7 @@ public class FlintlockPistol extends Item {
         if (elapsed == duration) {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.IRON_TRAPDOOR_CLOSE,
                 SoundSource.PLAYERS, .4f, 1.4f);
-            message(player, "message.mycraft.flintlock.ready");
+            message(player, "message.coppermine.flintlock.ready");
         }
     }
 
@@ -179,7 +179,7 @@ public class FlintlockPistol extends Item {
         PistolProgression.identify(stack);
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.CROSSBOW_LOADING_END,
             SoundSource.PLAYERS, .6f, 1.1f);
-        message(player, full(stack) || rounds(stack) == 1 ? "message.mycraft.flintlock.loaded" : "message.mycraft.flintlock.loaded_more");
+        message(player, full(stack) || rounds(stack) == 1 ? "message.coppermine.flintlock.loaded" : "message.coppermine.flintlock.loaded_more");
         sync(player);
     }
 
@@ -213,10 +213,10 @@ public class FlintlockPistol extends Item {
             .add(-Math.cos(yaw) * side, -.24, -Math.sin(yaw) * side);
         report(level, player, muzzle, round, fired);
         level.gameEvent(player, GameEvent.PROJECTILE_SHOOT, player.position());
-        if (broken(stack)) message(player, "message.mycraft.flintlock.worn");
-        else if (CartridgeConservation.waiting(player)) message(player, "message.mycraft.flintlock.waiting");
-        else if (loaded(stack)) player.displayClientMessage(Component.translatable("message.mycraft.flintlock.rounds_left", rounds(stack)), true);
-        else message(player, autoLoading(stack) ? "message.mycraft.flintlock.autoloading" : "message.mycraft.flintlock.unloaded");
+        if (broken(stack)) message(player, "message.coppermine.flintlock.worn");
+        else if (CartridgeConservation.waiting(player)) message(player, "message.coppermine.flintlock.waiting");
+        else if (loaded(stack)) player.displayClientMessage(Component.translatable("message.coppermine.flintlock.rounds_left", rounds(stack)), true);
+        else message(player, autoLoading(stack) ? "message.coppermine.flintlock.autoloading" : "message.coppermine.flintlock.unloaded");
         sync(player);
         return true;
     }
@@ -338,7 +338,7 @@ public class FlintlockPistol extends Item {
         if (!is(stack) || direction == 0 || player.isSpectator()) return;
         var choices = choices(player, stack);
         if (choices.isEmpty()) {
-            player.displayClientMessage(Component.translatable("message.mycraft.flintlock.no_rounds"), true);
+            player.displayClientMessage(Component.translatable("message.coppermine.flintlock.no_rounds"), true);
             return;
         }
         int at = choices.indexOf(PistolProgression.selected(stack));
@@ -347,8 +347,8 @@ public class FlintlockPistol extends Item {
         // A reload in progress for the old round starts again for the new one.
         if (loadingSince(stack) >= 0 || dry(stack)) action(stack, data -> { data.remove("LoadingSince"); data.remove("Dry"); });
         player.displayClientMessage(next.laser()
-            ? Component.translatable("message.mycraft.flintlock.selected_beam", PistolProgression.charge(stack) / PistolProgression.BEAM_COST)
-            : Component.translatable("message.mycraft.flintlock.selected", next.label(), count(player, next)), true);
+            ? Component.translatable("message.coppermine.flintlock.selected_beam", PistolProgression.charge(stack) / PistolProgression.BEAM_COST)
+            : Component.translatable("message.coppermine.flintlock.selected", next.label(), count(player, next)), true);
         player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.UI_BUTTON_CLICK.value(),
             SoundSource.PLAYERS, .25f, 1.6f);
         sync(player);
@@ -447,7 +447,7 @@ public class FlintlockPistol extends Item {
         long room = PistolProgression.CHARGE_CAPACITY - PistolProgression.charge(stack);
         long drawn = room <= 0 ? 0 : store.extractJoules(room);
         PistolProgression.addCharge(stack, drawn);
-        player.displayClientMessage(Component.translatable(drawn > 0 ? "message.mycraft.flintlock.drew" : "message.mycraft.flintlock.drew_nothing",
+        player.displayClientMessage(Component.translatable(drawn > 0 ? "message.coppermine.flintlock.drew" : "message.coppermine.flintlock.drew_nothing",
             drawn / 1000, PistolProgression.charge(stack) / 1000), true);
         if (drawn > 0) context.getLevel().playSound(null, context.getClickedPos(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, .4f, 1.8f);
         if (player instanceof ServerPlayer server) sync(server);
@@ -458,16 +458,16 @@ public class FlintlockPistol extends Item {
 
     private static void noAmmunition(Player player, ItemStack stack) {
         var want = PistolProgression.selected(stack);
-        if (want == FlintlockRound.SOLAR) message(player, "message.mycraft.flintlock.no_charge");
+        if (want == FlintlockRound.SOLAR) message(player, "message.coppermine.flintlock.no_charge");
         else if (want != null)
             player.displayClientMessage(Component.translatable(PistolProgression.canFire(stack, want)
-                ? "message.mycraft.flintlock.no_selected" : "message.mycraft.flintlock.too_heavy", want.label()), true);
-        else message(player, "message.mycraft.flintlock.no_ammunition");
+                ? "message.coppermine.flintlock.no_selected" : "message.coppermine.flintlock.too_heavy", want.label()), true);
+        else message(player, "message.coppermine.flintlock.no_ammunition");
     }
 
     private static void loaderStatus(Player player, ItemStack stack) {
         float progress = loadingProgress(stack, player.level().getGameTime());
-        if (progress >= 0) player.displayClientMessage(Component.translatable("message.mycraft.flintlock.autoload_progress", Math.round(progress * 100)), true);
+        if (progress >= 0) player.displayClientMessage(Component.translatable("message.coppermine.flintlock.autoload_progress", Math.round(progress * 100)), true);
         else noAmmunition(player, stack);
     }
 
@@ -515,13 +515,13 @@ public class FlintlockPistol extends Item {
 
     @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         EquipmentGuide.condition(stack,lines);
-        var state = loaded(stack) ? Component.translatable(PistolProgression.chamberSize(stack) > 1 ? "item.mycraft.flintlock_pistol.magazine"
-                : "item.mycraft.flintlock_pistol.loaded", rounds(stack), PistolProgression.chamberSize(stack))
-            : Component.translatable("item.mycraft.flintlock_pistol.unloaded");
+        var state = loaded(stack) ? Component.translatable(PistolProgression.chamberSize(stack) > 1 ? "item.coppermine.flintlock_pistol.magazine"
+                : "item.coppermine.flintlock_pistol.loaded", rounds(stack), PistolProgression.chamberSize(stack))
+            : Component.translatable("item.coppermine.flintlock_pistol.unloaded");
         lines.add(state.withStyle(loaded(stack) ? ChatFormatting.GOLD : ChatFormatting.GRAY));
-        lines.add(Component.translatable(autoLoading(stack) ? "item.mycraft.flintlock_pistol.controls_auto"
-            : "item.mycraft.flintlock_pistol.controls").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.translatable("item.mycraft.flintlock_pistol.stats",
+        lines.add(Component.translatable(autoLoading(stack) ? "item.coppermine.flintlock_pistol.controls_auto"
+            : "item.coppermine.flintlock_pistol.controls").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("item.coppermine.flintlock_pistol.stats",
             String.format(Locale.ROOT, "%.1f", PistolProgression.damage(stack)),
             String.format(Locale.ROOT, "%.2f", reloadTicks(stack) / 20.0)).withStyle(ChatFormatting.GRAY));
         details(stack, lines);

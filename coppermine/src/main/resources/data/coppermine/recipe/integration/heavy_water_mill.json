@@ -1,0 +1,34 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "SWS",
+      "WGW",
+      "CWB"
+    ],
+    "key": {
+      "W": {
+        "item": "create:large_water_wheel"
+      },
+      "S": {
+        "item": "create:shaft"
+      },
+      "G": {
+        "item": "coppermine:six_stage_gear_train"
+      },
+      "C": {
+        "item": "create:andesite_casing"
+      },
+      "B": {
+        "item": "create:gearbox"
+      }
+    },
+    "result": {
+      "id": "coppermine:heavy_water_mill"
+    }
+  },
+  "requires": [
+    "heavy_line"
+  ],
+  "receipt": "coppermine:hydraulics/heavy_mill"
+}

@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mycraft:rose_gold_block",
-    "mycraft:steel_block"
+    "coppermine:rose_gold_block",
+    "coppermine:steel_block"
   ]
 }

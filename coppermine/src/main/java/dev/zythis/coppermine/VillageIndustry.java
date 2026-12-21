@@ -58,20 +58,20 @@ final class VillageIndustry {
     static final int[] JOB_XP = {0, 40, 100, 220, 400, 700, 1100, 1800};
     static final int DELIVERY = 8;
     static final List<Contract> CONTRACTS = List.of(
-        new Contract("ore_mill", Role.LINE_FITTER, "Mining", 1, 1, 0, 768, 768, "mycraft:fiber_mesh", 1, ""),
+        new Contract("ore_mill", Role.LINE_FITTER, "Mining", 1, 1, 0, 768, 768, "coppermine:fiber_mesh", 1, ""),
         new Contract("ore_crusher", Role.LINE_FITTER, "Mining", 2, 2, 100, 1536, 1536, "create:chute", 8, ""),
         new Contract("wash_mill", Role.ARMORER, "Mining", 3, 1, 180, 2048, 2048, "create:fluid_pipe", 8, ""),
-        new Contract("wash_crusher", Role.ARMORER, "Mining", 5, 3, 500, 4096, 4096, "mycraft:iron_mesh", 1, ""),
-        new Contract("quarry_station", Role.LINE_FITTER, "Mining", 2, 2, 100, 1536, 1536, "mycraft:copper_mesh", 1, ""),
-        new Contract("refinery_crew", Role.TOOLSMITH, "Building", 4, 2, 350, 3072, 3072, "mycraft:andesite_storage_matrix", 1, ""),
+        new Contract("wash_crusher", Role.ARMORER, "Mining", 5, 3, 500, 4096, 4096, "coppermine:iron_mesh", 1, ""),
+        new Contract("quarry_station", Role.LINE_FITTER, "Mining", 2, 2, 100, 1536, 1536, "coppermine:copper_mesh", 1, ""),
+        new Contract("refinery_crew", Role.TOOLSMITH, "Building", 4, 2, 350, 3072, 3072, "coppermine:andesite_storage_matrix", 1, ""),
         new Contract("press_shed", Role.ARMORER, "Building", 1, 1, 0, 1024, 1024, "create:iron_sheet", 8, ""),
         new Contract("mixer_shed", Role.TOOLSMITH, "Building", 1, 1, 0, 1024, 1024, "create:basin", 1, ""),
-        new Contract("gardener_yard", Role.FARMER, "Harvest", 1, 1, 0, 1024, 1536, "mycraft:crop_pot", 1, ""),
-        new Contract("dispatch_post", Role.CARTOGRAPHER, "Building", 1, 1, 0, 1024, 1024, "mycraft:spring_cell", 1, "create:shaft"),
-        new Contract("freight_yard", Role.CARTOGRAPHER, "Building", 3, 2, 200, 2048, 2048, "mycraft:copperline_conduit", 8, "minecraft:copper_ingot"),
+        new Contract("gardener_yard", Role.FARMER, "Harvest", 1, 1, 0, 1024, 1536, "coppermine:crop_pot", 1, ""),
+        new Contract("dispatch_post", Role.CARTOGRAPHER, "Building", 1, 1, 0, 1024, 1024, "coppermine:spring_cell", 1, "create:shaft"),
+        new Contract("freight_yard", Role.CARTOGRAPHER, "Building", 3, 2, 200, 2048, 2048, "coppermine:copperline_conduit", 8, "minecraft:copper_ingot"),
         new Contract("watch_store", Role.MASON, "Building", 1, 1, 0, 768, 768, "minecraft:lantern", 12, ""),
         // The works quarter. A generated works building is commissioned where it stands.
-        new Contract("lumber_mill", Role.SAWYER, "Harvest", 1, 1, 0, 1024, 1024, "mycraft:tree_pot", 1, "minecraft:bone_meal"),
+        new Contract("lumber_mill", Role.SAWYER, "Harvest", 1, 1, 0, 1024, 1024, "coppermine:tree_pot", 1, "minecraft:bone_meal"),
         new Contract("dressing_works", Role.ORE_DRESSER, "Mining", 2, 1, 100, 2048, 2048, "create:millstone", 2, "")
     );
 

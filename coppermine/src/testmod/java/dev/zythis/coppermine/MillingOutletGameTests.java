@@ -35,7 +35,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class MillingOutletGameTests {
     private static MillingColumnEntity place(ServerLevel l,BlockPos at){
@@ -91,7 +91,7 @@ public class MillingOutletGameTests {
     @GameTest(template="test_room",timeoutTicks=120)
     public static void blockedPaidByproductDoesNotHideMatchAndPackedOutletSurvives(GameTestHelper h){
         var l=h.getLevel();var at=h.absolutePos(new BlockPos(3,5,3));var dest=at.south(3);var mill=place(l,at);var p=actor(l,at);
-        var iron=BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("mycraft","iron_fines"));
+        var iron=BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("coppermine","iron_fines"));
         // Model a saved full line in exactly the old schema: first paid lot is blocked, later one has an existing pocket.
         var save=mill.saveWithFullMetadata(l.registryAccess());var cargo=save.getCompound("CopperlineRefiner");
         var bins=NonNullList.withSize(9,ItemStack.EMPTY);for(int i=0;i<8;i++)bins.set(i,new ItemStack(Items.DIRT,64));

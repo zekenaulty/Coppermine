@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * {@code "processor_type": "mycraft:biome_palette"}: ordered cases, each a palette for a set of biomes. The first case
+ * {@code "processor_type": "coppermine:biome_palette"}: ordered cases, each a palette for a set of biomes. The first case
  * whose biomes contain the biome at the piece's origin repaints the whole piece, so a building never splits at a border.
  */
 public final class BiomePaletteProcessor extends StructureProcessor implements StyleProcessor {

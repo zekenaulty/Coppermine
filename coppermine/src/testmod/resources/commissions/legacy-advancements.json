@@ -1,47 +1,47 @@
 {
-  "mycraft:field/survey": {
+  "coppermine:field/survey": {
     "criteria": {
       "witnessed": "2026-12-06 10:28:39 -0600"
     },
     "done": true
   },
-  "mycraft:field/origin": {
+  "coppermine:field/origin": {
     "criteria": {
       "witnessed": "2026-12-06 10:28:39 -0600"
     },
     "done": true
   },
-  "mycraft:field/age_two": {
+  "coppermine:field/age_two": {
     "criteria": {
       "witnessed": "2026-12-06 10:29:25 -0600"
     },
     "done": true
   },
-  "mycraft:field/kiln": {
+  "coppermine:field/kiln": {
     "criteria": {
       "witnessed": "2026-12-06 10:29:25 -0600"
     },
     "done": true
   },
-  "mycraft:resonance/delivery": {
+  "coppermine:resonance/delivery": {
     "criteria": {
       "witnessed": "2026-12-06 10:30:44 -0600"
     },
     "done": true
   },
-  "mycraft:resonance/pressed": {
+  "coppermine:resonance/pressed": {
     "criteria": {
       "witnessed": "2026-12-06 10:30:44 -0600"
     },
     "done": true
   },
-  "mycraft:resonance/tuned": {
+  "coppermine:resonance/tuned": {
     "criteria": {
       "witnessed": "2026-12-06 10:30:44 -0600"
     },
     "done": true
   },
-  "mycraft:resonance/return_freight": {
+  "coppermine:resonance/return_freight": {
     "criteria": {
       "witnessed": "2026-12-06 10:35:08 -0600"
     },

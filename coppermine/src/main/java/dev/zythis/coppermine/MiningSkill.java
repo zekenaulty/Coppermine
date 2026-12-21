@@ -39,7 +39,7 @@ public final class MiningSkill {
         "Prospector","Stoneworker","Quarry Hand","Assayer","Master Miner",
         "Seam Cutter","Pit Foreman","Deep Delver","Lode Master","Ironmaster"
     };
-    private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS=DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES,"mycraft");
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS=DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES,"coppermine");
     // Only chunks with eligible player-placed blocks pay storage: one local integer per occupied position.
     private static final java.util.function.Supplier<AttachmentType<IntOpenHashSet>> PLACED=ATTACHMENTS.register("placed_quarry_rock",()->AttachmentType
         .builder(()->new IntOpenHashSet()).serialize(Codec.INT_STREAM.xmap(s->new IntOpenHashSet(s.toArray()),s->java.util.Arrays.stream(s.toIntArray())),s->!s.isEmpty()).build());

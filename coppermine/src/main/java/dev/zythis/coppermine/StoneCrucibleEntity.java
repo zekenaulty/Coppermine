@@ -32,7 +32,7 @@ public final class StoneCrucibleEntity extends BlockEntity implements PackedWork
         for(int i=a;i<b&&n<available;i++)if(stock.get(i).isEmpty()){stock.set(i,held.copyWithCount(1));n++;}
         held.consume(n,p);setChanged();
     }
-    private void cue(ServerPlayer p,String key,Object... args){p.displayClientMessage(Component.translatable("message.mycraft.crucible."+key,args),true);}
+    private void cue(ServerPlayer p,String key,Object... args){p.displayClientMessage(Component.translatable("message.coppermine.crucible."+key,args),true);}
     void inspect(ServerPlayer p,boolean withdraw){
         if(ready){cue(p,"ready");return;}
         if(remaining>0){cue(p,"firing",(remaining+19)/20);return;}

@@ -27,7 +27,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** The Builder's Wand (#222): one chosen block, paid from the belt first and placed as a hand would place it. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class BuildersWandGameTests {
     private BuildersWandGameTests() {}
 

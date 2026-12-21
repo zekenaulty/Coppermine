@@ -16,7 +16,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-@EventBusSubscriber(modid="mycraft", value=Dist.CLIENT)
+@EventBusSubscriber(modid="coppermine", value=Dist.CLIENT)
 public final class CraftingGridButtons {
     private CraftingGridButtons() {}
 
@@ -30,7 +30,7 @@ public final class CraftingGridButtons {
     private static final class GridButton extends Button {
         private final AbstractContainerScreen<?> screen;
         private final CraftingGridAction action;
-        private static final String PREFIX = "gui.mycraft.grid_action.";
+        private static final String PREFIX = "gui.coppermine.grid_action.";
 
         GridButton(AbstractContainerScreen<?> screen, CraftingGridAction action) {
             super(0, 0, 12, 12, Component.translatable(PREFIX + action.name().toLowerCase(Locale.ROOT)),

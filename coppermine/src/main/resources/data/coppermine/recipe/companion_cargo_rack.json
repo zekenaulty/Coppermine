@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "C C",
+    "BDB",
+    "CCC"
+  ],
+  "key": {
+    "C": {"item": "minecraft:copper_ingot"},
+    "B": {"item": "minecraft:barrel"},
+    "D": {"item": "coppermine:barrel_drawer"}
+  },
+  "result": {"id": "coppermine:companion_cargo_rack"}
+}

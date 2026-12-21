@@ -1,0 +1,23 @@
+{
+  "type": "coppermine:equipment_assembly",
+  "category": "equipment",
+  "pattern": [
+    "BCB",
+    "CGC",
+    "BCB"
+  ],
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "C": {
+      "item": "coppermine:spring_cell"
+    },
+    "G": {
+      "item": "create:large_cogwheel"
+    }
+  },
+  "result": {
+    "id": "coppermine:spring_cell_matrix"
+  }
+}

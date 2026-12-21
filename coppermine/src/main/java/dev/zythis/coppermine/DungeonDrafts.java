@@ -25,13 +25,13 @@ final class DungeonDrafts {
     private DungeonDrafts() {}
 
     static boolean isDraft(ResourceLocation id) {
-        return id.getNamespace().equals("mycraft") && id.getPath().startsWith(PREFIX)
+        return id.getNamespace().equals("coppermine") && id.getPath().startsWith(PREFIX)
             && NAME.matcher(id.getPath().substring(PREFIX.length())).matches();
     }
 
     // Discover only enabled packs. A live override left behind in generated/ cannot add a plot.
     static List<ResourceLocation> candidates(Collection<ResourceLocation> files) {
-        return files.stream().filter(file -> file.getNamespace().equals("mycraft")
+        return files.stream().filter(file -> file.getNamespace().equals("coppermine")
                 && file.getPath().startsWith(DIRECTORY + "/") && file.getPath().endsWith(".nbt"))
             .map(file -> Copperline.id(file.getPath().substring("structure/".length(), file.getPath().length() - 4)))
             .filter(DungeonDrafts::isDraft).distinct().sorted(Comparator.comparing(ResourceLocation::getPath))

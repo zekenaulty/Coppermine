@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "coppermine:omni_gearbox"
+    },
+    {
+      "item": "create:gearshift"
+    }
+  ],
+  "result": {
+    "id": "coppermine:omni_gearshift_gearbox"
+  }
+}

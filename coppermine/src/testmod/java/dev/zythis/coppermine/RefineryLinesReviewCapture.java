@@ -17,7 +17,7 @@ import net.neoforged.neoforge.client.event.InputEvent;
 import org.lwjgl.glfw.GLFW;
 
 /** View/viewport fixtures and compact native evidence. Never dispatches route or side menu actions. */
-@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT)
+@EventBusSubscriber(modid="coppermine",value=Dist.CLIENT)
 public final class RefineryLinesReviewCapture {
     private static String last="",pending="",action="";
     private static int settle,ticks;

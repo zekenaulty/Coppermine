@@ -19,7 +19,7 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /** Finish an equipped-host pickup after its native click packet has completed against the old menu. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 final class BeltCursorInventoryTransition {
     private record Pending(AbstractContainerMenu source,ItemStack cursor) {}
     private static final Map<ServerPlayer,Pending> PENDING=new IdentityHashMap<>();

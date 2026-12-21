@@ -101,7 +101,7 @@ public final class BuildersWand extends Item {
     public static boolean choose(Player player, ItemStack wand, ItemStack item) {
         if (!is(wand) || !select(wand, item)) return false;
         if (!player.level().isClientSide)
-            player.displayClientMessage(Component.translatable("item.mycraft.builders_wand.chose", item.getHoverName()), true);
+            player.displayClientMessage(Component.translatable("item.coppermine.builders_wand.chose", item.getHoverName()), true);
         return true;
     }
 
@@ -127,7 +127,7 @@ public final class BuildersWand extends Item {
             var pick = state.getCloneItemStack(new BlockHitResult(context.getClickLocation(), context.getClickedFace(), pos, false),
                 level, pos, player);
             if (!placeable(pick)) {
-                if (!level.isClientSide) player.displayClientMessage(Component.translatable("item.mycraft.builders_wand.cannot_choose",
+                if (!level.isClientSide) player.displayClientMessage(Component.translatable("item.coppermine.builders_wand.cannot_choose",
                     state.getBlock().getName()), true);
                 return InteractionResult.FAIL;
             }
@@ -135,7 +135,7 @@ public final class BuildersWand extends Item {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         if (selected(wand).isEmpty()) {
-            if (!level.isClientSide) player.displayClientMessage(Component.translatable("item.mycraft.builders_wand.none"), true);
+            if (!level.isClientSide) player.displayClientMessage(Component.translatable("item.coppermine.builders_wand.none"), true);
             return InteractionResult.FAIL;
         }
         if (level.isClientSide) return InteractionResult.SUCCESS;
@@ -154,8 +154,8 @@ public final class BuildersWand extends Item {
             if (!choose(player, wand, other)) {
                 var next = mode(wand).next();
                 wand.set(BuildersWandContent.MODE.get(), next);
-                player.displayClientMessage(Component.translatable("item.mycraft.builders_wand.mode",
-                    Component.translatable("item.mycraft.builders_wand.mode." + next.getSerializedName())), true);
+                player.displayClientMessage(Component.translatable("item.coppermine.builders_wand.mode",
+                    Component.translatable("item.coppermine.builders_wand.mode." + next.getSerializedName())), true);
             }
         }
         return InteractionResultHolder.sidedSuccess(wand, level.isClientSide);
@@ -234,7 +234,7 @@ public final class BuildersWand extends Item {
         if (placed > 0 && !player.getAbilities().instabuild)
             wand.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
         if (short_ || placed == 0 && Supply.find(player, item) == null)
-            player.displayClientMessage(Component.translatable("item.mycraft.builders_wand.out", item.getHoverName())
+            player.displayClientMessage(Component.translatable("item.coppermine.builders_wand.out", item.getHoverName())
                 .withStyle(ChatFormatting.GOLD), true);
         else if (first != null) {
             // The item's own placement plays its sound to everyone but the player, whose client placed nothing itself.
@@ -304,16 +304,16 @@ public final class BuildersWand extends Item {
 
     @Override public void appendHoverText(ItemStack wand, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         var item = selected(wand);
-        lines.add(Component.translatable("item.mycraft.builders_wand.mode",
-            Component.translatable("item.mycraft.builders_wand.mode." + mode(wand).getSerializedName())).withStyle(ChatFormatting.GRAY));
-        if (item.isEmpty()) lines.add(Component.translatable("item.mycraft.builders_wand.none").withStyle(ChatFormatting.DARK_GRAY));
+        lines.add(Component.translatable("item.coppermine.builders_wand.mode",
+            Component.translatable("item.coppermine.builders_wand.mode." + mode(wand).getSerializedName())).withStyle(ChatFormatting.GRAY));
+        if (item.isEmpty()) lines.add(Component.translatable("item.coppermine.builders_wand.none").withStyle(ChatFormatting.DARK_GRAY));
         else {
-            lines.add(Component.translatable("item.mycraft.builders_wand.block", item.getHoverName()).withStyle(ChatFormatting.GOLD));
+            lines.add(Component.translatable("item.coppermine.builders_wand.block", item.getHoverName()).withStyle(ChatFormatting.GOLD));
             var player = net.neoforged.fml.loading.FMLEnvironment.dist.isClient() ? ClientAccess.player() : null;
-            if (player != null) lines.add(Component.translatable("item.mycraft.builders_wand.available",
+            if (player != null) lines.add(Component.translatable("item.coppermine.builders_wand.available",
                 String.format(Locale.ROOT, "%,d", available(player, item))).withStyle(ChatFormatting.GRAY));
         }
-        lines.add(Component.translatable("item.mycraft.builders_wand.hint").withStyle(ChatFormatting.DARK_GRAY));
+        lines.add(Component.translatable("item.coppermine.builders_wand.hint").withStyle(ChatFormatting.DARK_GRAY));
     }
 
     /** The client's player, kept apart so the server never loads client classes. */

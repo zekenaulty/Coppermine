@@ -11,7 +11,7 @@
     "y": -4,
     "optional": true,
     "requires": ["fieldwork.survey"],
-    "facts": ["mycraft:field/survey"],
+    "facts": ["coppermine:field/survey"],
     "tasks": [{"type": "checkmark", "title": "I chose a place to mark the route."}],
     "journal": "The survey reached the far site. A line of torches could make the return journey easier. Which bend would you mark first?"
   }

@@ -27,10 +27,10 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class GravelCoalGameTests {
-    private static Item dust(){return OreAssayMachineGameTests.id("mycraft:coal_dust");}
+    private static Item dust(){return OreAssayMachineGameTests.id("coppermine:coal_dust");}
     private static CraftingInput grid(Item item,int empty,int secondEmpty){
         var cells=new ArrayList<ItemStack>();
         for(int i=0;i<9;i++)cells.add(i==empty||i==secondEmpty?ItemStack.EMPTY:new ItemStack(item));
@@ -45,7 +45,7 @@ public class GravelCoalGameTests {
         var level=h.getLevel();var manager=level.getRecipeManager();var dust=dust();
         for(int empty=0;empty<9;empty++){
             var input=grid(dust,empty,-1);var matches=manager.getRecipesFor(RecipeType.CRAFTING,input,level);
-            h.assertTrue(matches.size()==1&&matches.getFirst().id().equals(ResourceLocation.parse("mycraft:coal_from_dust"))
+            h.assertTrue(matches.size()==1&&matches.getFirst().id().equals(ResourceLocation.parse("coppermine:coal_from_dust"))
                     &&matches.getFirst().value() instanceof ShapelessRecipe,"wrong eight-dust recipe with empty cell "+empty);
             var recipe=matches.getFirst().value();var out=recipe.assemble(input,level.registryAccess());
             h.assertTrue(ItemStack.matches(out,new ItemStack(Items.COAL))&&recipe.getRemainingItems(input).stream().allMatch(ItemStack::isEmpty),

@@ -9,7 +9,7 @@ import argparse
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT=Path(__file__).resolve().parents[2]
-TEX=ROOT/"coppermine/src/main/resources/assets/mycraft/textures/item/omni"
+TEX=ROOT/"coppermine/src/main/resources/assets/coppermine/textures/item/omni"
 CORES={"Copper":"e07a4a","Bronze":"c8873e","Iron":"d8d8d8",
        "Steel":"8d99a6","Diamond":"4ee2d6","Netherite":"4d4246"}
 

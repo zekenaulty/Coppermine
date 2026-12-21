@@ -25,13 +25,13 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import top.theillusivec4.curios.api.CuriosApi;
 
 /** Real paid hand use, material selection, tier inheritance and shared throughput. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class CumulativeHandSiftingGameTests {
     private static final InteractionHand MAIN=InteractionHand.MAIN_HAND, OFF=InteractionHand.OFF_HAND;
     private static final List<RefineryMesh> TIERS=List.of(RefineryMesh.FIBER,RefineryMesh.IRON,
             RefineryMesh.COPPER,RefineryMesh.BRASS,RefineryMesh.GOLD,RefineryMesh.DIAMOND);
     private static final List<Item> FEEDS=List.of(Items.COBBLESTONE,Items.SAND,Items.GRAVEL);
-    private static Item item(String id){return AdvancedWorksGameTests.item("mycraft:"+id);}
+    private static Item item(String id){return AdvancedWorksGameTests.item("coppermine:"+id);}
     private static void use(ServerPlayer p){p.gameMode.useItem(p,p.serverLevel(),p.getMainHandItem(),MAIN);}
     private static void ready(ServerPlayer p){for(int i=0;i<40;i++)p.getCooldowns().tick();}
     private static ServerPlayer actor(GameTestHelper h,BlockPos stream){

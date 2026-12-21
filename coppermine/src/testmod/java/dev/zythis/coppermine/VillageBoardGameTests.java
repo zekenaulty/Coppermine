@@ -28,7 +28,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** The village noticeboard (#258) reads the commissions' own records and accepts through their own paths. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class VillageBoardGameTests {
     /** A bell, a noticeboard beside it and a player standing on the plot floor, facing south. */

@@ -38,7 +38,7 @@ final class OmniToolItemModel implements IUnbakedGeometry<OmniToolItemModel> {
     private static final int CACHE_LIMIT = 256;
 
     private static ResourceLocation part(String name, boolean gui) {
-        return ResourceLocation.fromNamespaceAndPath("mycraft", "item/omni/" + name + (gui ? "_gui" : "_held"));
+        return ResourceLocation.fromNamespaceAndPath("coppermine", "item/omni/" + name + (gui ? "_gui" : "_held"));
     }
 
     @Override

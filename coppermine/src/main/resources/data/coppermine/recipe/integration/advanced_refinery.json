@@ -1,0 +1,34 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "WTK",
+      "HP "
+    ],
+    "key": {
+      "W": {
+        "item": "coppermine:refinery_works"
+      },
+      "T": {
+        "item": "coppermine:thermal_exchanger"
+      },
+      "K": {
+        "item": "coppermine:integrated_kiln"
+      },
+      "H": {
+        "item": "coppermine:hydraulic_washing_chamber"
+      },
+      "P": {
+        "item": "coppermine:project_table"
+      }
+    },
+    "result": {
+      "id": "coppermine:advanced_refinery"
+    }
+  },
+  "requires": [
+    "fan_wash",
+    "fan_blast"
+  ],
+  "receipt": "coppermine:quarry/made_advanced_refinery"
+}

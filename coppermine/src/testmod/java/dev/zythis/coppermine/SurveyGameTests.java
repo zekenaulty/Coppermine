@@ -20,7 +20,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Survey markers and the Schematic Table: recipes, linking, the framed box, the screen's actions and the showcase frame. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class SurveyGameTests {
     private SurveyGameTests() {}

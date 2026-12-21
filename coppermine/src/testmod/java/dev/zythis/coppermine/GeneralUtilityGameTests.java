@@ -21,7 +21,7 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class GeneralUtilityGameTests {
     private static ServerPlayer actor(GameTestHelper h, int rank) {
         var p = CopperlineGameTests.actor(h.getLevel(), new GameProfile(UUID.randomUUID(), "FieldWorker"));

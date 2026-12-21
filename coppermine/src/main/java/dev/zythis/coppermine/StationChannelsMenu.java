@@ -37,7 +37,7 @@ public final class StationChannelsMenu extends StationInventoryMenu implements S
         if (station == null || !station.canViewChannels(player)
                 || !player.containerMenu.getCarried().isEmpty() || !player.inventoryMenu.getCarried().isEmpty()) return false;
         return player.openMenu(new StationMenuProvider((id, inv, p) -> new StationChannelsMenu(id, inv, station),
-            Component.translatable("gui.mycraft.station_channels.title")), buf -> {
+            Component.translatable("gui.coppermine.station_channels.title")), buf -> {
                 buf.writeBlockPos(station.getBlockPos());
                 if (station instanceof CompactReactorEntity) buf.writeBoolean(true);
             }).isPresent();
@@ -189,7 +189,7 @@ public final class StationChannelsMenu extends StationInventoryMenu implements S
     boolean rename(ServerPlayer sp, int endpoint, String text) {
         if (station == null || endpoint < 0 || endpoint >= StationChannels.ENDPOINTS || !canModify(sp)) {
             if (station != null && sp.containerMenu == this && stillValid(sp))
-                sp.displayClientMessage(Component.translatable("gui.mycraft.project_table.no_edit"), true);
+                sp.displayClientMessage(Component.translatable("gui.coppermine.project_table.no_edit"), true);
             return false;
         }
         if (!station.channels().setLabel(StationChannels.face(endpoint), endpoint & 15, text)) return false;
@@ -212,7 +212,7 @@ public final class StationChannelsMenu extends StationInventoryMenu implements S
         boolean known = code == -1 || signal != null && station != null && station.signals().offers(signal) || control != null;
         if (station == null || endpoint < 0 || endpoint >= StationChannels.ENDPOINTS || !known || !canModify(sp)) {
             if (station != null && sp.containerMenu == this && stillValid(sp))
-                sp.displayClientMessage(Component.translatable("gui.mycraft.project_table.no_edit"), true);
+                sp.displayClientMessage(Component.translatable("gui.coppermine.project_table.no_edit"), true);
             return false;
         }
         boolean changed = code == -1 ? station.signals().unbindAt(endpoint) | (modules != null && modules.unbindAt(endpoint))
@@ -236,7 +236,7 @@ public final class StationChannelsMenu extends StationInventoryMenu implements S
         }
         if (timer == null || !canModify(sp)) {
             if (station != null && sp.containerMenu == this && stillValid(sp))
-                sp.displayClientMessage(Component.translatable("gui.mycraft.project_table.no_edit"), true);
+                sp.displayClientMessage(Component.translatable("gui.coppermine.project_table.no_edit"), true);
             return false;
         }
         if (expected != -1 && expected != timer.id) return false;
@@ -252,7 +252,7 @@ public final class StationChannelsMenu extends StationInventoryMenu implements S
     boolean operate(ServerPlayer sp, int id) {
         if (modules == null || !stillValid(sp) || sp.containerMenu != this || !sp.isAlive() || sp.isSpectator()) return false;
         if (station.portable()) {
-            sp.displayClientMessage(Component.translatable("gui.mycraft.station_channels.portable_refused"), true);
+            sp.displayClientMessage(Component.translatable("gui.coppermine.station_channels.portable_refused"), true);
             return false;
         }
         var control = modules.byId(id);

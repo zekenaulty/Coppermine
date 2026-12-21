@@ -12,7 +12,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import static dev.zythis.coppermine.AdvancedWorksGameTests.*;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class WorkshopSupplyGameTests {
     @GameTest(template="test_room",timeoutTicks=400)
     public static void anIngotOrderCannotFundItsOwnNuggets(GameTestHelper h) {
@@ -67,7 +67,7 @@ public final class WorkshopSupplyGameTests {
     public static void anAutomaticAlloyTargetSelectsMixingFirst(GameTestHelper h) {
         var table=WorkshopPlanningGameTests.table(h,new BlockPos(4,3,4));
         var artisan=ArtisanGolemGameTests.artisan(h,table,Direction.NORTH);
-        var bronze=new ItemStack(item("mycraft:bronze_ingot"));
+        var bronze=new ItemStack(item("coppermine:bronze_ingot"));
         artisan.select(bronze,null);
         h.assertTrue(artisan.mode()==ArtisanGolemEntity.Mode.PROCESS
                 && artisan.selected().equals(Copperline.id("mixing/bronze_ingot")),"automatic alloy selected a packing recipe");

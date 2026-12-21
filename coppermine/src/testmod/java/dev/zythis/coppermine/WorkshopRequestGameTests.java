@@ -14,7 +14,7 @@ import static dev.zythis.coppermine.AdvancedWorksGameTests.item;
 import static dev.zythis.coppermine.AdvancedWorksGameTests.put;
 
 /** Item requests from the Advanced Refinery workbench (#165): a read-only plan, then an ordinary finite order. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class WorkshopRequestGameTests {
     private static final WorkshopRequest.Status STOCK = WorkshopRequest.Status.STOCK, MAKE = WorkshopRequest.Status.MAKE,
         MISSING = WorkshopRequest.Status.MISSING, BLOCKED = WorkshopRequest.Status.BLOCKED;

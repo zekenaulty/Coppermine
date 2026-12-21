@@ -22,7 +22,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** The Clockwork Shotgun through native item use: paid rounds, real pellets and blasts, fittings and the bench. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class ClockworkShotgunGameTests {
     private static final InteractionHand MAIN = InteractionHand.MAIN_HAND;

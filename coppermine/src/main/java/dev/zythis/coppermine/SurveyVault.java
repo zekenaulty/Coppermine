@@ -38,7 +38,7 @@ import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 
 /** One shared expedition cache and a fixed roster. Only using a generated vault can commission its guards. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public class SurveyVault extends BaseEntityBlock {
     private static final MapCodec<SurveyVault> CODEC=simpleCodec(SurveyVault::new);
     static final DirectionProperty FACING=BlockStateProperties.HORIZONTAL_FACING;
@@ -71,7 +71,7 @@ public class SurveyVault extends BaseEntityBlock {
     static class Ledger extends SavedData {
         final Map<Long,Encounter> sites = new HashMap<>();
         static Ledger of(ServerLevel level) {
-            return level.getDataStorage().computeIfAbsent(new Factory<>(Ledger::new, Ledger::load), "mycraft_survey_vaults");
+            return level.getDataStorage().computeIfAbsent(new Factory<>(Ledger::new, Ledger::load), "coppermine_survey_vaults");
         }
         static Ledger load(CompoundTag tag, HolderLookup.Provider registries) {
             var ledger = new Ledger();
@@ -135,8 +135,8 @@ public class SurveyVault extends BaseEntityBlock {
         if(encounter.trial.getBoolean("Scripted") && level.getBlockEntity(pos) instanceof SurveyVaultEntity vault
                 && vault.definition()!=null) {
             String table=switch(vault.definition().id()) {
-                case "mycraft:bellfoundry_ring" -> "chests/bellfoundry_hoard";
-                case "mycraft:cinder_exchange" -> "chests/cinder_hoard";
+                case "coppermine:bellfoundry_ring" -> "chests/bellfoundry_hoard";
+                case "coppermine:cinder_exchange" -> "chests/cinder_hoard";
                 default -> null;
             };
             if(table!=null)loot=ResourceKey.create(Registries.LOOT_TABLE,Copperline.id(table));

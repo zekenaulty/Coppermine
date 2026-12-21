@@ -13,14 +13,14 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class VillagePilotGameTests {
     @GameTest(template = "village_lot")
     public static void dispatchRetainsTableAndDeliveryBarrels(GameTestHelper h) {
         var level = h.getLevel();
         var origin = h.absolutePos(new BlockPos(0, 1, 0));
-        var template = level.getStructureManager().get(ResourceLocation.parse("mycraft:village_pilot/dispatch_post")).orElseThrow();
+        var template = level.getStructureManager().get(ResourceLocation.parse("coppermine:village_pilot/dispatch_post")).orElseThrow();
         var settings = new StructurePlaceSettings().addProcessor(JigsawReplacementProcessor.INSTANCE);
         h.assertTrue(template.placeInWorld(level, origin, origin, settings, RandomSource.create(17), 3), "placement failed");
         h.assertTrue(level.getBlockEntity(origin.offset(4,1,4)) instanceof ProjectTableEntity, "missing Project Table");

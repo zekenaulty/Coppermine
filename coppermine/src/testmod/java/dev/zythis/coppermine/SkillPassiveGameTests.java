@@ -32,7 +32,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Native attacks, launches, breaks and surveys verify the effects behind the purchasable tree. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class SkillPassiveGameTests {
     private static ServerPlayer actor(GameTestHelper h) {
         var player = CopperlineGameTests.actor(h.getLevel(), new GameProfile(UUID.randomUUID(), "PassiveTester"));

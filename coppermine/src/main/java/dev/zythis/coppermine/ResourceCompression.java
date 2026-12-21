@@ -60,7 +60,7 @@ public final class ResourceCompression {
     private record Family(List<String> base, List<String> tiers) {}
 
     private static Family[] families() {
-        try (var in = ResourceCompression.class.getResourceAsStream("/data/mycraft/copperline/compression.json")) {
+        try (var in = ResourceCompression.class.getResourceAsStream("/data/coppermine/copperline/compression.json")) {
             if (in == null) throw new IllegalStateException("Missing generated compression registry");
             return new Gson().fromJson(new InputStreamReader(in, StandardCharsets.UTF_8), Family[].class);
         } catch (IOException e) {
@@ -69,9 +69,9 @@ public final class ResourceCompression {
     }
 
     static void register(IEventBus bus) {
-        var blocks = DeferredRegister.create(Registries.BLOCK, "mycraft");
-        var items = DeferredRegister.create(Registries.ITEM, "mycraft");
-        var tabs = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "mycraft");
+        var blocks = DeferredRegister.create(Registries.BLOCK, "coppermine");
+        var items = DeferredRegister.create(Registries.ITEM, "coppermine");
+        var tabs = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "coppermine");
         var display = new ArrayList<DeferredHolder<Item, ? extends Item>>();
         for (var family : families()) {
             var previous = ResourceLocation.parse(family.base.getFirst());
@@ -94,7 +94,7 @@ public final class ResourceCompression {
             }
         }
         tabs.register("compressed_resources", () -> CreativeModeTab.builder()
-                .title(Component.translatable("itemGroup.mycraft.compressed_resources"))
+                .title(Component.translatable("itemGroup.coppermine.compressed_resources"))
                 .withSearchBar()
                 .icon(() -> display.getFirst().get().getDefaultInstance())
                 .displayItems((parameters, output) -> display.forEach(item -> output.accept(item.get())))
@@ -110,7 +110,7 @@ public final class ResourceCompression {
         }
 
         MutableComponent name() {
-            return Component.translatable("block.mycraft.compression.name", tier, material());
+            return Component.translatable("block.coppermine.compression.name", tier, material());
         }
     }
 
@@ -140,10 +140,10 @@ public final class ResourceCompression {
         public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flags) {
             super.appendHoverText(stack, context, lines, flags);
             var previous = BuiltInRegistries.ITEM.get(grade.previous).getDefaultInstance().getHoverName();
-            lines.add(Component.translatable("block.mycraft.compression.contents", grade.units, grade.material()).withStyle(ChatFormatting.GOLD));
-            lines.add(Component.translatable("block.mycraft.compression.unpack", previous).withStyle(ChatFormatting.AQUA));
+            lines.add(Component.translatable("block.coppermine.compression.contents", grade.units, grade.material()).withStyle(ChatFormatting.GOLD));
+            lines.add(Component.translatable("block.coppermine.compression.unpack", previous).withStyle(ChatFormatting.AQUA));
             if (PACK.containsKey(BuiltInRegistries.ITEM.getKey(this)))
-                lines.add(Component.translatable("block.mycraft.compression.more").withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable("block.coppermine.compression.more").withStyle(ChatFormatting.GRAY));
         }
     }
 }

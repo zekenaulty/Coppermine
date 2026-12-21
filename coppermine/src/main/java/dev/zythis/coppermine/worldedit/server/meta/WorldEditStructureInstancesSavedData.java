@@ -21,7 +21,7 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.world.level.saveddata.SavedData;
 
 public final class WorldEditStructureInstancesSavedData extends SavedData {
-    public static final String DATA_NAME = "mycraft_worldedit_instances";
+    public static final String DATA_NAME = "coppermine_worldedit_instances";
 
     private static final Codec<InstanceData> INSTANCE_CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.STRING.fieldOf("templateId").forGetter(InstanceData::templateId),

@@ -21,14 +21,14 @@ import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.client.settings.KeyModifier;
 import org.lwjgl.glfw.GLFW;
 
-@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT)
+@EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT)
 public final class SortShortcut {
     private SortShortcut() {}
 
-    static final KeyMapping SORT = new KeyMapping("key.mycraft.sort_hovered",
+    static final KeyMapping SORT = new KeyMapping("key.coppermine.sort_hovered",
             KeyConflictContext.GUI, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, "key.categories.invtweaks");
 
-    @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+    @EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
     public static final class Bindings {
         @SubscribeEvent
         public static void register(RegisterKeyMappingsEvent e) { e.register(SORT); }

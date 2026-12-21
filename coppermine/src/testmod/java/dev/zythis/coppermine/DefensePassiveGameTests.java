@@ -16,7 +16,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Real damage, purchases, attribute removal and item saves exercise the armor/Defense tree boundary. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class DefensePassiveGameTests {
     private static ServerPlayer actor(GameTestHelper helper) {
         var player = CopperlineGameTests.actor(helper.getLevel(), new GameProfile(UUID.randomUUID(), "DefenseLearner"));

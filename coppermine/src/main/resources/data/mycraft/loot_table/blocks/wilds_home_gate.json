@@ -1,4 +1,0 @@
-{
-  "type":"minecraft:block",
-  "pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"mycraft:wilds_home_gate"}]}]
-}

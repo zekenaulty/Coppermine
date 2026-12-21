@@ -31,7 +31,7 @@ import net.neoforged.neoforge.gametest.*;
  * mends with its core material anywhere, develops at the Toolmaking Module, and keeps all of it through repair,
  * storage, packing and golems.
  */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class OmniToolGameTests {
     static ItemStack fresh(){var s=new ItemStack(ToolmakingContent.OMNI_TOOL.get());OmniTool.identify(s);OmniTool.refresh(s);return s;}
     static ServerPlayer smith(GameTestHelper h){
@@ -52,7 +52,7 @@ public final class OmniToolGameTests {
         h.assertTrue(s.canPerformAction(ItemAbilities.PICKAXE_DIG)&&s.canPerformAction(ItemAbilities.AXE_STRIP)
             &&s.canPerformAction(ItemAbilities.SHOVEL_FLATTEN)&&!s.canPerformAction(ItemAbilities.HOE_TILL)
             &&!s.canPerformAction(ItemAbilities.SHEARS_HARVEST),"smart right-click enables built-in strip/path and waits for added till/shear");
-        h.assertTrue(s.getHoverName().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc&&tc.getKey().equals("item.mycraft.omni_tool.named"),"name "+s.getHoverName());
+        h.assertTrue(s.getHoverName().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc&&tc.getKey().equals("item.coppermine.omni_tool.named"),"name "+s.getHoverName());
         var l=h.getLevel();var enchantments=l.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
         for(var e:List.of(Enchantments.EFFICIENCY,Enchantments.UNBREAKING,Enchantments.FORTUNE,Enchantments.SILK_TOUCH,Enchantments.MENDING))
             h.assertTrue(s.supportsEnchantment(enchantments.getOrThrow(e)),"cannot take "+e.location());

@@ -47,7 +47,7 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:resonance/pressed"
+          "value": "coppermine:resonance/pressed"
         }
       ],
       "hints": [
@@ -73,7 +73,7 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:resonance/pressed"
+          "value": "coppermine:resonance/pressed"
         }
       ],
       "rewards": [
@@ -102,7 +102,7 @@
       ],
       "optional": true,
       "facts": [
-        "mycraft:resonance/pressed"
+        "coppermine:resonance/pressed"
       ],
       "journal": "I registered a turning press with a copper sheet on its depot. Now the copper ticket in Ada’s notebook feels like something I could actually make."
     },
@@ -123,7 +123,7 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:resonance/tuned"
+          "value": "coppermine:resonance/tuned"
         }
       ]
     },
@@ -178,7 +178,7 @@
       "x": 2, "y": 2,
       "optional": true,
       "requires": ["resonance.tuned"],
-      "tasks": [{"type": "advancement", "value": "mycraft:resonance/tuned", "title": "Hear the tuned line answer"}],
+      "tasks": [{"type": "advancement", "value": "coppermine:resonance/tuned", "title": "Hear the tuned line answer"}],
       "rewards": ["first_fares_dust"]
     },
     {
@@ -198,7 +198,7 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:resonance/delivery"
+          "value": "coppermine:resonance/delivery"
         }
       ],
       "hints": [
@@ -224,12 +224,12 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:resonance/return_freight"
+          "value": "coppermine:resonance/return_freight"
         }
       ],
       "optional": true,
       "facts": [
-        "mycraft:resonance/return_freight"
+        "coppermine:resonance/return_freight"
       ],
       "journal": "Both freight columns on my ticket carry a stamp. The last page of Ada’s timetable has a crease right down the middle, between the outward and return journeys."
     },
@@ -255,7 +255,7 @@
       ],
       "optional": true,
       "facts": [
-        "mycraft:resonance/delivery"
+        "coppermine:resonance/delivery"
       ],
       "journal": "The line carried its first load between my two stations. Ada left the next entry blank. I know where the next crate could go, and what I would put inside."
     },
@@ -267,13 +267,13 @@
         "After personally sending a return load, open a Project Table. Place a lightning rod above a barrel and redstone dust below it. Put a copper ingot to the left and right of the barrel. Take the finished station to record its fabrication.",
         "To refit a working stop, hold the new station, crouch and use it on your signed barrel with its upright rod still in place. Its cargo, address and tuning stay put. You get the old barrel and rod back in survival. Its partner can stay as it is."
       ],
-      "icon": "mycraft:freight_station",
+      "icon": "coppermine:freight_station",
       "x": 5.8,
       "y": -3.7,
       "requires": ["resonance.return_trip"],
-      "tasks": [{"type": "advancement", "value": "mycraft:integration/made_station"}],
+      "tasks": [{"type": "advancement", "value": "coppermine:integration/made_station"}],
       "optional": true,
-      "facts": ["mycraft:integration/made_station"],
+      "facts": ["coppermine:integration/made_station"],
       "journal": "I made a whole freight stop small enough to fit under a low ceiling. If I refit one of my stops, the old address can stay on the timetable."
     },
     {
@@ -284,13 +284,13 @@
         "Use /coppermine release node at your old node if you have one. Sign the new node with copper while the home chunk is loaded. Keep both chunks loaded, then commission the pair with a copper sheet at home.",
         "Crouch-use redstone dust at either address to send up to eight items. A workshop sends from and receives into its supply drawer. The Transit Node fits without using a machine face."
       ],
-      "icon": "mycraft:transit_node",
+      "icon": "coppermine:transit_node",
       "x": 0,
       "y": 2,
       "optional": true,
       "requires": ["resonance.tuned"],
-      "tasks": [{"type": "advancement", "value": "mycraft:resonance/interworld_freight"}],
-      "facts": ["mycraft:resonance/interworld_freight"],
+      "tasks": [{"type": "advancement", "value": "coppermine:resonance/interworld_freight"}],
+      "facts": ["coppermine:resonance/interworld_freight"],
       "journal": "A freight batch reached a node in another world. The two fitted stations stayed loaded while the cargo crossed."
     },
     {
@@ -311,11 +311,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:resonance/passage"
+          "value": "coppermine:resonance/passage"
         }
       ],
       "facts": [
-        "mycraft:resonance/passage"
+        "coppermine:resonance/passage"
       ],
       "journal": "I boarded at a signed station and stepped off beside the other one. All those tickets for crates, and now there is one in the ledger for me."
     }

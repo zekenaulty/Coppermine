@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {"item": "coppermine:clay_dust"},
+    {"item": "coppermine:clay_dust"},
+    {"item": "coppermine:clay_dust"},
+    {"item": "coppermine:clay_dust"}
+  ],
+  "result": {"id": "minecraft:clay_ball"}
+}

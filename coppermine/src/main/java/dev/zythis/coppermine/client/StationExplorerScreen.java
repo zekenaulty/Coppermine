@@ -45,7 +45,7 @@ final class StationExplorerScreen extends Screen {
     private boolean moved, waiting = true;
 
     private static Component text(String key, Object... args) {
-        return Component.translatable("gui.mycraft.explorer." + key, args);
+        return Component.translatable("gui.coppermine.explorer." + key, args);
     }
 
     StationExplorerScreen(ProjectTableMenu menu, Direction branch) {
@@ -197,7 +197,7 @@ final class StationExplorerScreen extends Screen {
     }
 
     private static Component shortName(Direction side) {
-        return Component.translatable("gui.mycraft.machine_sides.short." + side.getName());
+        return Component.translatable("gui.coppermine.machine_sides.short." + side.getName());
     }
 
     @Override public void render(GuiGraphics g, int mx, int my, float partial) {

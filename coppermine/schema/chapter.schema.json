@@ -48,7 +48,7 @@
         "facts": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/resource"}},
         "journal": {"$ref": "#/$defs/text"},
         "rewards": {
-          "description": "References into the pack-owned rewards catalog. A milestone-bound reward can appear once, on a card with the required advancement as a direct task. The survey_compass is awarded for mycraft:field/survey.",
+          "description": "References into the pack-owned rewards catalog. A milestone-bound reward can appear once, on a card with the required advancement as a direct task. The survey_compass is awarded for coppermine:field/survey.",
           "type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}
         }
       }

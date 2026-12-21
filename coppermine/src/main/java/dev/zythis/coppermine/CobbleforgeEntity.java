@@ -31,7 +31,7 @@ public final class CobbleforgeEntity extends BlockEntity {
         FORGING("forging"), SCREENING("screening"), HONING("honing"), FLYWHEEL("flywheel");
         final String key;
         Track(String key) { this.key = key; }
-        Component title() { return Component.translatable("block.mycraft.cobbleforge." + key); }
+        Component title() { return Component.translatable("block.coppermine.cobbleforge." + key); }
     }
 
     private static final Track[] TRACKS = Track.values();
@@ -48,7 +48,7 @@ public final class CobbleforgeEntity extends BlockEntity {
         long next = Math.min(Long.MAX_VALUE - 1, old) + 1;
         work[track.ordinal()] = next;
         if (player != null && OmniTool.level(old) != OmniTool.level(next))
-            player.displayClientMessage(Component.translatable("block.mycraft.cobbleforge.level",
+            player.displayClientMessage(Component.translatable("block.coppermine.cobbleforge.level",
                     track.title(), OmniTool.level(next)).withStyle(ChatFormatting.GOLD), false);
         return next;
     }
@@ -172,7 +172,7 @@ public final class CobbleforgeEntity extends BlockEntity {
     private static Component line(Track track, long xp) {
         int level = OmniTool.level(xp);
         String next = level == OmniTool.MAX_LEVEL ? "MAX" : xp + "/" + OmniTool.LEVELS[level + 1];
-        return Component.translatable("block.mycraft.cobbleforge.progress", track.title(), level, next,
-                Component.translatable("block.mycraft.cobbleforge." + track.key + ".effect")).withStyle(ChatFormatting.AQUA);
+        return Component.translatable("block.coppermine.cobbleforge.progress", track.title(), level, next,
+                Component.translatable("block.coppermine.cobbleforge." + track.key + ".effect")).withStyle(ChatFormatting.AQUA);
     }
 }

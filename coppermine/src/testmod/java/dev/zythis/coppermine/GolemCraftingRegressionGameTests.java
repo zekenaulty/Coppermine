@@ -17,7 +17,7 @@ import net.neoforged.neoforge.gametest.*;
  * Regressions from the golem crafting audit (docs/audits/golem-crafting-audit-2026-12-13.md) and its implementation
  * review (PR #27). Each case drives a worker's real preparation entry point and compares against a live control.
  */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class GolemCraftingRegressionGameTests {
 

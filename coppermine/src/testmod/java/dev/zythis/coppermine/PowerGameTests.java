@@ -14,7 +14,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** FE generators, batteries, the conduit's energy channel and the refinery power plant. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class PowerGameTests {
     private static PowerBatteryEntity battery(GameTestHelper h, BlockPos local, int tier) {

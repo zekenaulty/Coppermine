@@ -30,16 +30,16 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class CompanionContent {
-    private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, "mycraft");
-    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("mycraft");
-    private static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU,"mycraft");
+    private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, "coppermine");
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("coppermine");
+    private static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU,"coppermine");
     public static final Supplier<net.minecraft.world.inventory.MenuType<CompanionMenu>> MENU = MENUS.register("companion",
             () -> net.neoforged.neoforge.common.extensions.IMenuTypeExtension.create(CompanionMenu::new));
     public static final Supplier<EntityType<CompanionGolem>> TYPE = ENTITIES.register("companion_golem",
             () -> EntityType.Builder.<CompanionGolem>of(CompanionGolem::new, MobCategory.MISC)
-                    .sized(.55f, .78f).clientTrackingRange(8).updateInterval(2).build("mycraft:companion_golem"));
+                    .sized(.55f, .78f).clientTrackingRange(8).updateInterval(2).build("coppermine:companion_golem"));
     public static final Supplier<Item> COMPANION = ITEMS.register("companion_golem", CompanionItem::new);
     public static final Supplier<Item> RADIO = ITEMS.register("golem_radio", RadioItem::new);
     public static final Supplier<Item> RECEIVER = ITEMS.register("survey_receiver",
@@ -120,8 +120,8 @@ public final class CompanionContent {
         }
 
         @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-            lines.add(Component.translatable("item.mycraft.companion_golem.hint"));
-            lines.add(Component.translatable("item.mycraft.companion_golem.controls"));
+            lines.add(Component.translatable("item.coppermine.companion_golem.hint"));
+            lines.add(Component.translatable("item.coppermine.companion_golem.controls"));
         }
     }
 
@@ -129,10 +129,10 @@ public final class CompanionContent {
         private RadioItem() { super(new Item.Properties().stacksTo(1)); }
 
         @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-            lines.add(Component.translatable("item.mycraft.golem_radio.hint"));
+            lines.add(Component.translatable("item.coppermine.golem_radio.hint"));
             var data = stack.get(DataComponents.CUSTOM_DATA);
             if (data != null && data.copyTag().hasUUID("Receiver"))
-                lines.add(Component.translatable("item.mycraft.golem_radio.paired"));
+                lines.add(Component.translatable("item.coppermine.golem_radio.paired"));
         }
     }
 
@@ -140,7 +140,7 @@ public final class CompanionContent {
         private RotorItem() { super(new Item.Properties().stacksTo(1)); }
 
         @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-            lines.add(Component.translatable("item.mycraft.companion_rotor.hint"));
+            lines.add(Component.translatable("item.coppermine.companion_rotor.hint"));
         }
     }
 }

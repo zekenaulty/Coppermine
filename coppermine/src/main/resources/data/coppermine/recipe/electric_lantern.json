@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "S",
+    "L",
+    "W"
+  ],
+  "key": {
+    "S": {
+      "item": "create:copper_sheet"
+    },
+    "L": {
+      "item": "minecraft:lantern"
+    },
+    "W": {
+      "item": "coppermine:red_alloy_wire"
+    }
+  },
+  "result": {
+    "id": "coppermine:electric_lantern",
+    "count": 1
+  }
+}

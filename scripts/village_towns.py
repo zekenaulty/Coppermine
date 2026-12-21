@@ -69,7 +69,7 @@ def tower(style,plan,spec,key):
         f(8,1,5,8,2,7,"barrel",facing="west")
         p(6,1,8,"composter")
     elif role=="workshop":
-        p(4,1,6,"mycraft:project_table")
+        p(4,1,6,"coppermine:project_table")
         p(4,1,7,"create:depot")
         p(8,1,6,"stonecutter")
         p(8,1,7,"crafting_table")
@@ -113,7 +113,7 @@ def mill_span(style,plan):
     f(3,5,3,9,5,3,lot.log,axis="x")
     f(3,6,2,9,6,3,lot.wood)
     p(4,1,7,"create:depot")
-    p(8,1,7,"mycraft:project_table")
+    p(8,1,7,"coppermine:project_table")
     return lot.blocks
 
 
@@ -134,7 +134,7 @@ def catalog(style,plan,design):
     for part in parts.values():
         for _,tag in part.values():
             if tag:
-                tag["pool"]=n.String("mycraft:towns/"+style)
+                tag["pool"]=n.String("coppermine:towns/"+style)
     return parts
 
 
@@ -208,7 +208,7 @@ def house(kind,level,plan,design):
             site.phase(step)
         if kind=="barracks" and level>=3:
             kit={"mess":("smoker","crafting_table","barrel"),"library":("bookshelf","lectern","cartography_table"),
-                 "guild":("create:depot","stonecutter","mycraft:project_table")}[design["commons"]]
+                 "guild":("create:depot","stonecutter","coppermine:project_table")}[design["commons"]]
             for x,block in enumerate(kit,24):
                 site.put(x,1,24,block)
             site.fill(24,1,21,26,1,21,site.wood)
@@ -318,7 +318,7 @@ def verify(blocks,layout):
     if decks and not decks<=reach((97,71),6):
         raise ValueError(f"Broken deck {decks-reach((97,71),6)}")
     for (x,y,z),(state,tag) in blocks.items():
-        if tag and tag.get("name")=="mycraft:curtain":
+        if tag and tag.get("name")=="coppermine:curtain":
             d=state["Properties"]["orientation"][0]
             a,b=DIR[d]
             other,peer=blocks[x+a,y,z+b]
@@ -338,12 +338,12 @@ def build(out,designs):
             plan=dict(palette[style],forecourt="market")
             parts=catalog(style,plan,design)
             for key,part in parts.items():
-                pack.writestr(f"data/mycraft/structure/towns/{style}/wall/{key}.nbt",structure(part,13,13))
+                pack.writestr(f"data/coppermine/structure/towns/{style}/wall/{key}.nbt",structure(part,13,13))
             entries=[dict(weight=3 if key in ("plain",design["curtain"]) else 1,
-                      element=dict(element_type="minecraft:single_pool_element",location=f"mycraft:towns/{style}/wall/{key}",
+                      element=dict(element_type="minecraft:single_pool_element",location=f"coppermine:towns/{style}/wall/{key}",
                                    projection="rigid",processors="minecraft:empty"))
                      for key in parts if not key.startswith("wood_")]
-            pack.writestr(f"data/mycraft/worldgen/template_pool/towns/{style}.json",
+            pack.writestr(f"data/coppermine/worldgen/template_pool/towns/{style}.json",
                           json.dumps(dict(fallback="minecraft:empty",elements=entries)))
             previous={}
             old={}
@@ -352,7 +352,7 @@ def build(out,designs):
                 blocks,layout=town(style,age,plan,design,parts)
                 print(style,age,len(blocks),flush=True)
                 data=structure(blocks,195,195)
-                pack.writestr(f"data/mycraft/structure/towns/{style}/{age}.nbt",data)
+                pack.writestr(f"data/coppermine/structure/towns/{style}/{age}.nbt",data)
                 digest=hashlib.sha256(gzip.decompress(data)).hexdigest()
                 patch={pos:cell for pos,cell in blocks.items() if old.get(pos)!=cell}
                 removed=old.keys()-blocks.keys()
@@ -360,7 +360,7 @@ def build(out,designs):
                     # Retire only cells owned by the previous blueprint. Restore the common ground datum.
                     for pos in removed:
                         patch[pos]=material("grass_block" if pos[1]==0 else "air",()),None
-                    pack.writestr(f"data/mycraft/structure/towns/{style}/upgrade_{age}.nbt",structure(patch,195,195))
+                    pack.writestr(f"data/coppermine/structure/towns/{style}/upgrade_{age}.nbt",structure(patch,195,195))
                 write_json(out/f"{style}_{age}.json",dict(source=source,target=digest,
                            changed=len(patch),removed=len(removed),preserved=len(old.keys()-patch.keys()),
                            name=design["name"],age=design["ages"]["abcd"[age-1]].split(" — ")[0],

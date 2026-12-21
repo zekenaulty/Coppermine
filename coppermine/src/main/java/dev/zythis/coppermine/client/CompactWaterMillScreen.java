@@ -19,7 +19,7 @@ public final class CompactWaterMillScreen extends StationScreen<CompactWaterMill
     public CompactWaterMillScreen(CompactWaterMillMenu menu,Inventory inv,Component title){
         super(menu,inv,title);imageWidth=WIDTH;imageHeight=HEIGHT;digits.setMaximumFractionDigits(2);
     }
-    private static Component key(String k,Object...args){return Component.translatable("gui.mycraft.water_mill."+k,args);}
+    private static Component key(String k,Object...args){return Component.translatable("gui.coppermine.water_mill."+k,args);}
     @Override protected void init(){
         super.init();
         for(int i=0;i<GEARS.length;i++){

@@ -1,0 +1,18 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "coppermine:zinc_fines_pile"
+    }
+  ],
+  "results": [
+    {
+      "id": "coppermine:washed_zinc_grain_pile",
+      "count": 2
+    },
+    {
+      "id": "minecraft:gunpowder",
+      "chance": 0.5
+    }
+  ]
+}

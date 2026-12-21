@@ -133,7 +133,7 @@ public final class BuilderSkill {
         if(s.isAir()||s.is(Blocks.MOVING_PISTON)||s.getBlock() instanceof CobbleforgeBlock)return 0;
         var key=BuiltInRegistries.BLOCK.getKey(s.getBlock());
         String ns=key.getNamespace();
-        if(ns.equals("create")||ns.equals("mycraft"))return 3;
+        if(ns.equals("create")||ns.equals("coppermine"))return 3;
         if(s.hasBlockEntity()||s.is(Blocks.PISTON)||s.is(Blocks.STICKY_PISTON)||s.is(Blocks.OBSERVER)
             ||s.is(Blocks.REPEATER)||s.is(Blocks.COMPARATOR)||s.is(Blocks.REDSTONE_LAMP)||s.is(Blocks.NOTE_BLOCK)
             ||s.is(Blocks.LIGHTNING_ROD)||s.is(Blocks.CRAFTING_TABLE)||s.is(Blocks.STONECUTTER)
@@ -160,7 +160,7 @@ public final class BuilderSkill {
     private static boolean isMechanismItem(ItemStack s){
         var item=s.getItem();
         var key=BuiltInRegistries.ITEM.getKey(item);
-        if(key.getNamespace().equals("create")||key.getNamespace().equals("mycraft")){
+        if(key.getNamespace().equals("create")||key.getNamespace().equals("coppermine")){
             String p=key.getPath();
             return !p.endsWith("_nugget")&&!p.endsWith("_ingot")&&!p.endsWith("_fines")&&!p.endsWith("_grain")
                 &&!p.endsWith("_dust")&&!p.endsWith("_grit")&&!p.endsWith("_chips")&&!p.endsWith("_concentrate")
@@ -332,7 +332,7 @@ public final class BuilderSkill {
         if(e.getProgressType()!=AdvancementProgressEvent.ProgressType.GRANT||!e.getAdvancementProgress().isDone()
             ||!(e.getEntity() instanceof ServerPlayer p)||p instanceof FakePlayer)return;
         var id=e.getAdvancement().id();
-        if(!id.getNamespace().equals("mycraft"))return;
+        if(!id.getNamespace().equals("coppermine"))return;
         Integer bonusMarks=MILESTONES.get(id.getPath());
         if(bonusMarks==null)return;
         creditMilestone(p,id.getPath(),bonusMarks,e.getAdvancement().value().rewards().experience()==0,true);

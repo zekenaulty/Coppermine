@@ -14,7 +14,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-ASSETS = ROOT / "coppermine/src/main/resources/assets/mycraft"
+ASSETS = ROOT / "coppermine/src/main/resources/assets/coppermine"
 FACES = ("north", "south", "west", "east", "up", "down")
 
 
@@ -236,9 +236,9 @@ def item_gears(count):
 def generate():
     write("models/block", "omni_gearbox_off", omni_frame())
     for name in ("omni_gearbox_on", "omni_gearshift_gearbox_off"):
-        write("models/block", name, {"parent": "mycraft:block/omni_gearbox_off"})
+        write("models/block", name, {"parent": "coppermine:block/omni_gearbox_off"})
     write("models/block", "omni_gearshift_gearbox_on", {
-        "parent": "mycraft:block/omni_gearbox_off",
+        "parent": "coppermine:block/omni_gearbox_off",
         "textures": {"panel": "create:block/gearshift_on"},
     })
     rotations = {"north": {}, "east": {"y": 90}, "south": {"y": 180}, "west": {"y": 270},
@@ -249,11 +249,11 @@ def generate():
         model = {"parent": "minecraft:block/block", "textures": TEXTURES, "elements": elements}
         write("models/block", name, model)
         write("blockstates", name, {"variants": {
-            f"facing={f}": {"model": f"mycraft:block/{name}", **rotation}
+            f"facing={f}": {"model": f"coppermine:block/{name}", **rotation}
             for f, rotation in rotations.items()
         }})
         write("models/item", name, {
-            "parent": f"mycraft:block/{name}",
+            "parent": f"coppermine:block/{name}",
             "elements": elements + item_gears(count),
         })
 
@@ -262,7 +262,7 @@ def resolve_model(identifier, chain=()):
     """Resolve this generator's local parents and merged texture aliases."""
     if identifier == "minecraft:block/block":
         return {"textures": {}, "elements": []}
-    if not identifier.startswith("mycraft:") or identifier in chain:
+    if not identifier.startswith("coppermine:") or identifier in chain:
         raise ValueError(f"Unsupported or cyclic model parent: {identifier}")
     path = ASSETS / "models" / (identifier.split(":", 1)[1] + ".json")
     model = json.loads(path.read_text())
@@ -305,12 +305,12 @@ def check(baseline=None):
         commit = subprocess.check_output(
             ["git", "rev-parse", "--verify", "--end-of-options", f"{baseline}^{{commit}}"],
             cwd=ROOT, text=True).strip()
-        path = "coppermine/src/main/resources/assets/mycraft/models/block/omni_gearbox_off.json"
+        path = "coppermine/src/main/resources/assets/coppermine/models/block/omni_gearbox_off.json"
         old = json.loads(subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=ROOT, text=True))
         print(f"Baseline {commit}: omni_gearbox_off has {len(coplanar_overlaps(old['elements']))} coplanar face overlaps")
     failures = []
     for name in ("omni_gearbox_off", "omni_gearbox_on", "omni_gearshift_gearbox_off", "omni_gearshift_gearbox_on"):
-        model = resolve_model(f"mycraft:block/{name}")
+        model = resolve_model(f"coppermine:block/{name}")
         overlaps = coplanar_overlaps(model["elements"])
         print(f"{name}: inherited geometry and texture aliases resolved; {len(overlaps)} coplanar overlaps")
         if overlaps:
@@ -321,12 +321,12 @@ def check(baseline=None):
         if set(state["variants"]) != {f"facing={face}" for face in FACES}:
             raise ValueError(f"Missing or unexpected facing variants in {name}")
         for variant in state["variants"].values():
-            if variant["model"] != f"mycraft:block/{name}":
+            if variant["model"] != f"coppermine:block/{name}":
                 raise ValueError(f"Wrong model in {name}: {variant['model']}")
             resolve_model(variant["model"])
         totals = []
         for kind in ("block", "item"):
-            model = resolve_model(f"mycraft:{kind}/{name}")
+            model = resolve_model(f"coppermine:{kind}/{name}")
             overlaps = coplanar_overlaps(model["elements"])
             totals.append(f"{kind} {len(overlaps)} overlaps")
             if overlaps:

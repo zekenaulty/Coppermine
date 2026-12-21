@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class BulkAssayGameTests {
     private static final List<String> METALS = List.of("iron","copper","zinc","gold");
@@ -41,7 +41,7 @@ public class BulkAssayGameTests {
     private static ItemStack craft(GameTestHelper h,CraftingInput input,String recipe,Item result,int count) {
         var level=h.getLevel();
         var matches=level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING,input,level);
-        h.assertTrue(matches.size()==1&&matches.getFirst().id().equals(ResourceLocation.parse("mycraft:"+recipe)),
+        h.assertTrue(matches.size()==1&&matches.getFirst().id().equals(ResourceLocation.parse("coppermine:"+recipe)),
                 "expected only "+recipe+"; matched "+matches.stream().map(RecipeHolder::id).toList());
         var selected=matches.getFirst().value();var out=selected.assemble(input,level.registryAccess());
         h.assertTrue(stack(out,result,count)&&selected.getRemainingItems(input).stream().allMatch(ItemStack::isEmpty),
@@ -56,7 +56,7 @@ public class BulkAssayGameTests {
             Item ingredient,String recipe,Item result,int time,float xp) {
         var level=h.getLevel();var input=new SingleRecipeInput(new ItemStack(ingredient));
         var matches=level.getRecipeManager().getRecipesFor(type,input,level);
-        h.assertTrue(matches.size()==1&&matches.getFirst().id().equals(ResourceLocation.parse("mycraft:"+recipe)),
+        h.assertTrue(matches.size()==1&&matches.getFirst().id().equals(ResourceLocation.parse("coppermine:"+recipe)),
                 "expected only "+recipe+"; matched "+matches.stream().map(RecipeHolder::id).toList());
         var selected=matches.getFirst().value();
         h.assertTrue(stack(selected.assemble(input,level.registryAccess()),result,1)
@@ -75,23 +75,23 @@ public class BulkAssayGameTests {
                     "the "+metal+" ingot does not split into nine matching nuggets");
             for(boolean washed:List.of(false,true)) {
                 String piece=path(metal,washed),bundle=piece+"_pile";
-                var loose=id("mycraft:"+piece);var pile=id("mycraft:"+bundle);
+                var loose=id("coppermine:"+piece);var pile=id("coppermine:"+bundle);
                 var packed=craft(h,grid(loose,new ItemStack(loose)),"packing/"+bundle,pile,1);
                 craft(h,single(packed),"unpacking/"+bundle,loose,9);
                 rejects(h,single(new ItemStack(loose,9)),"nine loose pieces in one cell");
                 rejects(h,grid(loose,ItemStack.EMPTY),"eight matching pieces");
-                rejects(h,grid(loose,new ItemStack(id("mycraft:"+path(metal,!washed)))),"mixed processing stages");
+                rejects(h,grid(loose,new ItemStack(id("coppermine:"+path(metal,!washed)))),"mixed processing stages");
                 for(String other:METALS)if(!other.equals(metal))
-                    rejects(h,grid(loose,new ItemStack(id("mycraft:"+path(other,washed)))),"mixed "+metal+" and "+other);
+                    rejects(h,grid(loose,new ItemStack(id("coppermine:"+path(other,washed)))),"mixed "+metal+" and "+other);
                 cook(h,RecipeType.SMELTING,loose,"smelting/"+piece,nugget,200,.05f);
                 cook(h,RecipeType.SMELTING,pile,"smelting/"+bundle,bar,200,9*.05f);
                 cook(h,RecipeType.BLASTING,pile,"blasting/"+bundle,bar,100,9*.05f);
             }
-            var dry=id("mycraft:"+path(metal,false)+"_pile");var wet=id("mycraft:"+path(metal,true)+"_pile");
+            var dry=id("coppermine:"+path(metal,false)+"_pile");var wet=id("coppermine:"+path(metal,true)+"_pile");
             if(metal.equals("zinc"))
-                OreAssayMachineGameTests.route(h,AllRecipeTypes.SPLASHING,dry,"mycraft:splashing/"+path(metal,false)+"_pile",
+                OreAssayMachineGameTests.route(h,AllRecipeTypes.SPLASHING,dry,"coppermine:splashing/"+path(metal,false)+"_pile",
                         -1,new OreAssayMachineGameTests.Out(wet,2,1),new OreAssayMachineGameTests.Out(Items.GUNPOWDER,1,.5f));
-            else OreAssayMachineGameTests.route(h,AllRecipeTypes.SPLASHING,dry,"mycraft:splashing/"+path(metal,false)+"_pile",
+            else OreAssayMachineGameTests.route(h,AllRecipeTypes.SPLASHING,dry,"coppermine:splashing/"+path(metal,false)+"_pile",
                     -1,new OreAssayMachineGameTests.Out(wet,2,1));
             h.assertTrue(OreAssayMachineGameTests.createMatches(h,AllRecipeTypes.SPLASHING,wet).isEmpty(),
                     "washed "+metal+" pile can be washed again");
@@ -103,8 +103,8 @@ public class BulkAssayGameTests {
     @GameTest(template="test_room",timeoutTicks=1840)
     public static void pinnedTableFeedsAFurnaceAndOneCoalSmeltsEightPiles(GameTestHelper h) {
         var bench=new ProjectTableGameTests.Bench(h);var level=h.getLevel();var table=bench.table;
-        var loose=OreAssayMachineGameTests.fines("iron");var dry=id("mycraft:iron_fines_pile");
-        var wet=id("mycraft:washed_zinc_grain_pile");var copper=id("mycraft:washed_copper_grain_pile");
+        var loose=OreAssayMachineGameTests.fines("iron");var dry=id("coppermine:iron_fines_pile");
+        var wet=id("coppermine:washed_zinc_grain_pile");var copper=id("coppermine:washed_copper_grain_pile");
         var menu=bench.open(bench.p);for(int s=0;s<9;s++)bench.item(s,loose,1);
         bench.pin(menu);bench.item(9,loose,64);bench.item(10,loose,8);
         h.assertTrue(table.setSideMode(MachineItemSides.Face.BOTTOM,ProjectTableEntity.PortMode.CRAFTED_OUTPUT),

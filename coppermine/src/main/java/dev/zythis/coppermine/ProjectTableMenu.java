@@ -539,7 +539,7 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
         if(button==TAKE_BUFFER||button==RESET_SIDES||sideButton(button)||transferButton(button)){
             if(sp.containerMenu!=this || button!=TAKE_BUFFER&&(portable()||!showingSides()||!getCarried().isEmpty()))return false;
             if(!portable()&&!IntegrationContent.mayModify(sp,table.getBlockPos(),InteractionHand.MAIN_HAND)){
-                sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("gui.mycraft.project_table.no_edit"),true);
+                sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("gui.coppermine.project_table.no_edit"),true);
                 return false;
             }
             if(button==TAKE_BUFFER){

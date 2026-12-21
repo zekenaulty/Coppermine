@@ -13,7 +13,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Assay materials do not join common raw ore, dust, nugget or crushed metal ingredient tags. */
 public final class AssayContent {
-    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"mycraft");
+    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"coppermine");
     private static final List<DeferredHolder<Item,Item>> MATERIALS=new ArrayList<>();
     private AssayContent(){}
     static void register(IEventBus bus){
@@ -37,7 +37,7 @@ public final class AssayContent {
             @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flag){
                 super.appendHoverText(stack,context,lines,flag);
                 for(String hint:hints)
-                    lines.add(Component.translatable("item.mycraft.assay."+hint).withStyle(ChatFormatting.GRAY));
+                    lines.add(Component.translatable("item.coppermine.assay."+hint).withStyle(ChatFormatting.GRAY));
             }
         });
     }

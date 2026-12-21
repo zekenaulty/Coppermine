@@ -42,15 +42,15 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** The retrofitted Copperline job houses: their residents, their job sites, their machines and their place in a village. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class VillageJobGameTests {
     /** Builds a job house the way a settlement does: a rigid legacy element in a world's village style. */
     static BoundingBox build(GameTestHelper h, VillageJobs.Job job, WorldStarts.Kind kind, Rotation rotation) {
         var level = h.getLevel();
         var templates = level.getStructureManager();
-        String template = Boolean.getBoolean("mycraft.villagePilot") && (job == VillageJobs.MILLER || job == VillageJobs.WASHER)
-            ? "mycraft:village_pilot/" + job.house() : job.template().toString();
+        String template = Boolean.getBoolean("coppermine.villagePilot") && (job == VillageJobs.MILLER || job == VillageJobs.WASHER)
+            ? "coppermine:village_pilot/" + job.house() : job.template().toString();
         StructurePoolElement element = StructurePoolElement.legacy(template).apply(StructureTemplatePool.Projection.RIGID);
         var style = Palettes.style(level.registryAccess(), ExplorationSettlements.villageStyle(kind)).orElseThrow();
         element = Palettes.styled(element, style);
@@ -137,13 +137,13 @@ public final class VillageJobGameTests {
     @GameTest(template = "village_lot", timeoutTicks = 900)
     public static void washhouseWashesFinesSetOnItsDepot(GameTestHelper h) {
         fanLine(h, VillageJobs.WASHER, WorldStarts.Kind.STONE, Rotation.CLOCKWISE_90,
-            AllFanProcessingTypes.SPLASHING, "mycraft:iron_fines", "mycraft:washed_iron_grain", 2);
+            AllFanProcessingTypes.SPLASHING, "coppermine:iron_fines", "coppermine:washed_iron_grain", 2);
     }
 
     @GameTest(template = "village_lot", timeoutTicks = 900)
     public static void blastHouseSmeltsWashedGrainThroughItsForgeLava(GameTestHelper h) {
         fanLine(h, VillageJobs.SMELTER, WorldStarts.Kind.SKY, Rotation.COUNTERCLOCKWISE_90,
-            AllFanProcessingTypes.BLASTING, "mycraft:washed_iron_grain", "minecraft:iron_nugget", 1);
+            AllFanProcessingTypes.BLASTING, "coppermine:washed_iron_grain", "minecraft:iron_nugget", 1);
     }
 
     @GameTest(template = "village_lot", timeoutTicks = 2400)
@@ -200,7 +200,7 @@ public final class VillageJobGameTests {
             .thenWaitUntil(() -> {
                 var output = (BarrelBlockEntity)level.getBlockEntity(barrel);
                 for (String name : new String[]{"iron_fines", "copper_fines", "zinc_fines", "clay_dust"})
-                    h.assertTrue(output.countItem(item("mycraft:" + name)) == 2, "waiting for two retained " + name);
+                    h.assertTrue(output.countItem(item("coppermine:" + name)) == 2, "waiting for two retained " + name);
             })
             .thenExecute(() -> LogUtils.getLogger().info("VILLAGE_JOB crushing_house: two gravel became retained iron, copper, zinc and clay at {} ticks", h.getTick()))
             .thenSucceed();

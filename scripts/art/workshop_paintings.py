@@ -33,7 +33,7 @@ def paintings(path) -> dict[str, bytes]:
             if (not isinstance(name, str) or not name.startswith(("block/", "item/"))
                     or name.endswith((".png", ".mcmeta")) or name in result):
                 raise ValueError(f"Invalid or repeated Workshop painting: {name!r}")
-            member = f"assets/mycraft/textures/{resource(name)}.png"
+            member = f"assets/coppermine/textures/{resource(name)}.png"
             record = manifest["textures"].get(name)
             if not isinstance(record, dict) or record.get("method") != "painting":
                 raise ValueError(f"No original painting record for {name}")

@@ -47,7 +47,7 @@ public final class CompanionGolem extends MobileGolem {
             SynchedEntityData.defineId(CompanionGolem.class,EntityDataSerializers.ITEM_STACK);
     private static final TagKey<net.minecraft.world.level.block.Block> KEY_BLOCKS =
             TagKey.create(Registries.BLOCK, Copperline.id("companion_survey"));
-    static final String ASSIST_DROP = "mycraft:companion_assist";
+    static final String ASSIST_DROP = "coppermine:companion_assist";
     static final List<BlockPos> SCAN = BlockPos.withinManhattanStream(BlockPos.ZERO, 6, 3, 6)
             .map(BlockPos::immutable).filter(pos -> pos.distSqr(BlockPos.ZERO) <= 36).toList();
 

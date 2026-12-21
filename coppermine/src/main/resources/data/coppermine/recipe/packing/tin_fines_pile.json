@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "coppermine:tin_fines"
+    }
+  },
+  "result": {
+    "id": "coppermine:tin_fines_pile",
+    "count": 1
+  }
+}

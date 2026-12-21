@@ -25,9 +25,9 @@ public final class FirstLavaContent {
     static final String FITTED_CRUCIBLE_CORE = "quarry/fitted_crucible_core";
     static final String MADE_LAVA_WELL = "quarry/made_lava_well";
     private FirstLavaContent() {}
-    private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"mycraft");
-    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"mycraft");
-    private static final DeferredRegister<BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"mycraft");
+    private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"coppermine");
+    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"coppermine");
+    private static final DeferredRegister<BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"coppermine");
     public static final DeferredHolder<Block,StoneCrucibleBlock> CRUCIBLE=BLOCKS.register("stone_crucible",
         ()->new StoneCrucibleBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.FURNACE).noOcclusion().lightLevel(s->switch(s.getValue(StoneCrucibleBlock.PHASE)){case 1->8; case 2->12; default->0;})));
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<StoneCrucibleEntity>> ENTITY=ENTITIES.register("stone_crucible",
@@ -44,14 +44,14 @@ public final class FirstLavaContent {
         @Override public int getMaxStackSize(ItemStack s){return s.has(FanModuleContent.CARGO.get())?1:super.getMaxStackSize(s);}
         @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag f){
             super.appendHoverText(s,c,lines,f);
-            lines.add(Component.translatable("block.mycraft.cobble_crucible.hint").withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable("block.coppermine.cobble_crucible.hint").withStyle(ChatFormatting.GRAY));
             if(s.has(FanModuleContent.CARGO.get())){
                 var tag=s.get(FanModuleContent.CARGO.get()).copyTag();
                 CrucibleCore core=CrucibleCore.fromName(tag.getString("Core"));
                 if(core!=CrucibleCore.NONE){
                     lines.add(Component.literal("Fitted Core · ").append(core.coreStack().getHoverName()).withStyle(ChatFormatting.AQUA));
                 }
-                lines.add(Component.translatable("item.mycraft.workshop.packed").withStyle(ChatFormatting.GOLD));
+                lines.add(Component.translatable("item.coppermine.workshop.packed").withStyle(ChatFormatting.GOLD));
             }
         }
     });
@@ -64,16 +64,16 @@ public final class FirstLavaContent {
         @Override public int getMaxStackSize(ItemStack s){return s.has(FanModuleContent.CARGO.get())?1:super.getMaxStackSize(s);}
         @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag f){
             super.appendHoverText(s,c,lines,f);
-            lines.add(Component.translatable("block.mycraft.lava_well.hint").withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable("block.coppermine.lava_well.hint").withStyle(ChatFormatting.GRAY));
             var tag=s.has(FanModuleContent.CARGO.get())?s.get(FanModuleContent.CARGO.get()).copyTag():new net.minecraft.nbt.CompoundTag();
             var core=CrucibleCore.fromName(tag.getString("Core"));
             String heat=LavaWellEntity.HEAT.containsKey(tag.getString("Heat"))?tag.getString("Heat"):LavaWellEntity.DEFAULT_HEAT;
             var heatItem=BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(heat));
-            lines.add(Component.translatable("goggles.mycraft.lava_well.source",new ItemStack(core.product()).getHoverName(),new ItemStack(heatItem).getHoverName()).withStyle(ChatFormatting.AQUA));
-            lines.add(Component.translatable("tooltip.mycraft.lava_well.rate",
+            lines.add(Component.translatable("goggles.coppermine.lava_well.source",new ItemStack(core.product()).getHoverName(),new ItemStack(heatItem).getHoverName()).withStyle(ChatFormatting.AQUA));
+            lines.add(Component.translatable("tooltip.coppermine.lava_well.rate",
                 String.format(java.util.Locale.ROOT,"%.1f",LavaWellEntity.ticksPerBucket(core,heat,64)/20),
                 String.format(java.util.Locale.ROOT,"%.1f",LavaWellEntity.ticksPerBucket(core,heat,256)/20)).withStyle(ChatFormatting.GOLD));
-            if(tag.getInt("Lava")>0)lines.add(Component.translatable("tooltip.mycraft.lava_well.lava",tag.getInt("Lava")).withStyle(ChatFormatting.GOLD));
+            if(tag.getInt("Lava")>0)lines.add(Component.translatable("tooltip.coppermine.lava_well.lava",tag.getInt("Lava")).withStyle(ChatFormatting.GOLD));
         }
     });
     public static final DeferredHolder<Item,CrucibleCore.CoreItem> DEEPSLATE_CORE=ITEMS.register("deepslate_crucible_core",
@@ -84,7 +84,7 @@ public final class FirstLavaContent {
         ()->new CrucibleCore.CoreItem(CrucibleCore.OBSIDIAN));
     public static final DeferredHolder<Item,Item> STARTER=ITEMS.register("fire_starter",()->new Item(new Item.Properties()){
         @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag f){
-            lines.add(Component.translatable("item.mycraft.fire_starter.hint").withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable("item.coppermine.fire_starter.hint").withStyle(ChatFormatting.GRAY));
         }
     });
     public static void register(IEventBus bus){

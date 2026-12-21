@@ -22,9 +22,9 @@ import net.neoforged.neoforge.gametest.*;
 import net.neoforged.neoforge.items.*;
 
 /** Mesh upgrades remain physical parts across live machines, saved bays and portable workshops. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class MeshIntegrationGameTests {
-    private static Item item(String id){return AdvancedWorksGameTests.item("mycraft:"+id);}
+    private static Item item(String id){return AdvancedWorksGameTests.item("coppermine:"+id);}
     /** Native block use may open a menu; only its absent client transport is replaced. */
     private static ServerPlayer actor(ServerLevel level){
         var player=RollCrusherGameTests.actor(level);var wire=player.connection.getConnection();
@@ -135,7 +135,7 @@ public final class MeshIntegrationGameTests {
         var be=(QuarryRefineryEntity)level.getBlockEntity(at);
         var minerals=List.of(Items.STONE,Items.ANDESITE,Items.GRANITE,Items.DIORITE,Items.FLINT,Items.CLAY_BALL,Items.QUARTZ,Items.AMETHYST_SHARD,
                 Items.IRON_NUGGET,Items.COPPER_INGOT,Items.GOLD_NUGGET,Items.REDSTONE,Items.GLOWSTONE_DUST,Items.LAPIS_LAZULI,Items.COAL,Items.CHARCOAL);
-        var json=new JsonObject();json.addProperty("input","minecraft:gravel");json.addProperty("mesh","mycraft:diamond_mesh");var rows=new JsonArray();
+        var json=new JsonObject();json.addProperty("input","minecraft:gravel");json.addProperty("mesh","coppermine:diamond_mesh");var rows=new JsonArray();
         for(var mineral:minerals){var row=new JsonObject();row.addProperty("item",BuiltInRegistries.ITEM.getKey(mineral).toString());rows.add(row);}json.add("results",rows);
         var loaded=new SiftingRecipe.Serializer().codec().codec().parse(RegistryOps.create(JsonOps.INSTANCE,level.registryAccess()),json).getOrThrow();
         h.assertTrue(loaded.results().size()==16,"valid inherited result list did not load");

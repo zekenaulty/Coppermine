@@ -48,7 +48,7 @@ public final class ExplorationSites {
         if (permittedDimension(level.dimension(), environment(flat))) return true;
         if (level.dimension() != Level.OVERWORLD || !trialLayers(flat, seed)) return false;
         Path data = level.getServer().getWorldPath(LevelResource.ROOT).resolve("data");
-        var marker = data.resolve("mycraft_last_siding_v1.txt");
+        var marker = data.resolve("coppermine_last_siding_v1.txt");
         if (Files.isRegularFile(marker)) {
             try (var input = Files.newInputStream(marker)) {
                 if (new String(input.readNBytes(128), StandardCharsets.UTF_8).strip().equals(SIDING_MARKER)) return true;

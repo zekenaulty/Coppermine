@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "coppermine:rose_gold_ingot"
+    }
+  },
+  "result": {
+    "id": "coppermine:rose_gold_block"
+  }
+}

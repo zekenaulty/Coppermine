@@ -15,7 +15,7 @@ from underworks.proof import compile_room
 from underworks.provider import generate, write_json
 
 REPO = Path(__file__).resolve().parents[1]
-DATA = Path("coppermine/src/main/resources/data/mycraft")
+DATA = Path("coppermine/src/main/resources/data/coppermine")
 LIBRARY = Path("underworks_library/v1")
 MANIFEST = DATA / LIBRARY / "rooms.json"
 PLANS = Path("coppermine/content/underworks")

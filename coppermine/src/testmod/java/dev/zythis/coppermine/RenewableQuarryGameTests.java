@@ -29,7 +29,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import static dev.zythis.coppermine.OreAssayMachineGameTests.*;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class RenewableQuarryGameTests {
     static int output(List<ItemStack> stacks,Item item){return stacks.stream().filter(s->s.is(item)).mapToInt(ItemStack::getCount).sum();}
@@ -44,7 +44,7 @@ public class RenewableQuarryGameTests {
     public static void wheelsRollFuelSeparatelyFromClayAndFlint(GameTestHelper h){
         var matches=createMatches(h,AllRecipeTypes.CRUSHING,Items.GRAVEL);
         h.assertTrue(matches.size()==1&&matches.getFirst().id().equals(ResourceLocation.parse("create:crushing/gravel")),"ambiguous gravel wheel recipe");
-        var recipe=(ProcessingRecipe<?,?>)matches.getFirst().value();var dust=id("mycraft:coal_dust");
+        var recipe=(ProcessingRecipe<?,?>)matches.getFirst().value();var dust=id("coppermine:coal_dust");
         var optional=recipe.getRollableResults().stream().filter(s->s.getChance()<1).toList();
         h.assertTrue(optional.size()==3&&optional.stream().anyMatch(s->s.getStack().is(dust)&&s.getChance()==.7f),"wrong gravel fuel roll");
         var real=RandomSource.create(7894);var oracle=RandomSource.create(7894);int hits=0,overlaps=0;
@@ -55,7 +55,7 @@ public class RenewableQuarryGameTests {
                 h.assertTrue(output(rolls,product.getStack().getItem())==expected,"optional results did not use independent rolls");
             }
             if(output(rolls,dust)>0){hits++;if(output(rolls,Items.FLINT)+output(rolls,Items.CLAY_BALL)>0)overlaps++;}
-            for(var type:List.of(fines("iron"),fines("copper"),fines("zinc"),id("mycraft:clay_dust")))
+            for(var type:List.of(fines("iron"),fines("copper"),fines("zinc"),id("coppermine:clay_dust")))
                 h.assertTrue(output(rolls,type)==1,"gravel lost guaranteed material");
         }
         h.assertTrue(hits>0&&hits<256&&overlaps>0,"fixed random sequence did not exercise both fuel outcomes and co-products");
@@ -84,8 +84,8 @@ public class RenewableQuarryGameTests {
         var mid=quarry.above(21);var wheel=AllBlocks.CRUSHING_WHEEL.getDefaultState().setValue(BlockStateProperties.AXIS,Direction.Axis.Z);
         l.setBlockAndUpdate(mid.west(),wheel);l.setBlockAndUpdate(mid.east(),wheel);motor(l,mid.west().south(),Direction.NORTH);motor(l,mid.east().north(),Direction.SOUTH);
         l.setBlockAndUpdate(mid.below(2),Blocks.BARREL.defaultBlockState());l.setBlockAndUpdate(mid.below(),Blocks.HOPPER.defaultBlockState());l.setBlockAndUpdate(mid.above(),Blocks.HOPPER.defaultBlockState());
-        var feed=(Container)l.getBlockEntity(mid.above());var barrel=(Container)l.getBlockEntity(mid.below(2));var grit=id("mycraft:redstone_grit");
-        var collected=new ArrayList<ItemStack>();var expected=ResourceLocation.parse("mycraft:compacting/cobbled_deepslate");
+        var feed=(Container)l.getBlockEntity(mid.above());var barrel=(Container)l.getBlockEntity(mid.below(2));var grit=id("coppermine:redstone_grit");
+        var collected=new ArrayList<ItemStack>();var expected=ResourceLocation.parse("coppermine:compacting/cobbled_deepslate");
         var seq=h.startSequence().thenIdle(15).thenExecute(()->l.setBlockAndUpdate(quarry.east(),Blocks.LAVA.defaultBlockState()));
         for(int i=0;i<9;i++)seq.thenWaitUntil(()->h.assertTrue(l.getBlockState(quarry).is(Blocks.COBBLESTONE),"waiting for naturally regenerated cobblestone"))
             .thenExecute(()->{
@@ -131,7 +131,7 @@ public class RenewableQuarryGameTests {
             var cells=new ArrayList<ItemStack>();for(int i=0;i<4;i++)cells.add(take(barrel,grit,1));
             var input=CraftingInput.of(2,2,cells);var r=l.getRecipeManager().getRecipeFor(RecipeType.CRAFTING,input,l).orElseThrow();
             var product=r.value().assemble(input,l.registryAccess());var stamp=product.get(DataComponents.CUSTOM_DATA);
-            h.assertTrue(r.id().equals(Copperline.id("quarry_redstone"))&&product.is(Items.REDSTONE)&&product.getCount()==1&&stamp!=null&&stamp.copyTag().getBoolean("mycraft:quarry_redstone"),"renewable line did not produce quarry-signed redstone");
+            h.assertTrue(r.id().equals(Copperline.id("quarry_redstone"))&&product.is(Items.REDSTONE)&&product.getCount()==1&&stamp!=null&&stamp.copyTag().getBoolean("coppermine:quarry_redstone"),"renewable line did not produce quarry-signed redstone");
             h.assertTrue(stove.isEmpty()&&barrel.countItem(grit)==bonus&&barrel.countItem(Items.GRAVEL)==1,"remaining stone, fuel, surplus grit or changed gravel balance");
             LogUtils.getLogger().info("QUARRY_BASIN nine naturally regenerated cobble, eight plain stone smelts, four unheated strokes, four opposed wheel passes, one signed redstone and exactly one returned gravel");
         }).thenSucceed();

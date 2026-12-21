@@ -59,10 +59,10 @@ import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /** Personal survival encounters. Defeat keeps the live player, not an inventory snapshot. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class MonsterArena {
     public static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION, Copperline.id("monster_arena"));
-    static final String DATA = "mycraft_monster_arena", MOB_DATA = "MycraftArenaMonster";
+    static final String DATA = "coppermine_monster_arena", MOB_DATA = "CoppermineArenaMonster";
     static final int ARRIVAL_TICKS = 200, REST_TICKS = 100, MAX_MOBS = 24;
     private static final Map<UUID, Session> SESSIONS = new HashMap<>();
     private static final Map<UUID, ServerPlayer> RETURNS = new HashMap<>();
@@ -77,7 +77,7 @@ public final class MonsterArena {
         private final Set<UUID> built = new HashSet<>();
         private int next;
         static Homes of(MinecraftServer server) {
-            return server.overworld().getDataStorage().computeIfAbsent(new Factory<>(Homes::new, Homes::load, null), "mycraft_monster_arenas");
+            return server.overworld().getDataStorage().computeIfAbsent(new Factory<>(Homes::new, Homes::load, null), "coppermine_monster_arenas");
         }
         BlockPos get(UUID owner) { return sites.get(owner); }
         BlockPos claim(UUID owner) {
@@ -165,7 +165,7 @@ public final class MonsterArena {
         player.changeDimension(new DimensionTransition(level, Vec3.atBottomCenterOf(landing), Vec3.ZERO, 180, 0, DimensionTransition.PLAY_PORTAL_SOUND));
         if (!inside(player)) { stop(player); clearTrip(data); return fail(player, "travel_blocked"); }
         player.fallDistance = 0; player.setDeltaMovement(Vec3.ZERO);
-        player.sendSystemMessage(Component.translatable("message.mycraft.monster_arena.entered", ARRIVAL_TICKS / 20).withStyle(ChatFormatting.GOLD));
+        player.sendSystemMessage(Component.translatable("message.coppermine.monster_arena.entered", ARRIVAL_TICKS / 20).withStyle(ChatFormatting.GOLD));
         updateBar(attempt); return true;
     }
 
@@ -174,7 +174,7 @@ public final class MonsterArena {
         requestReturn(player, "left"); return true;
     }
     private static boolean fail(ServerPlayer player, String reason) {
-        player.sendSystemMessage(Component.translatable("message.mycraft.monster_arena." + reason).withStyle(ChatFormatting.RED)); return false;
+        player.sendSystemMessage(Component.translatable("message.coppermine.monster_arena." + reason).withStyle(ChatFormatting.RED)); return false;
     }
     static BlockPos arrival(ServerLevel level, BlockPos center) {
         var preferred = MonsterArenaSite.arrival(center);
@@ -237,10 +237,10 @@ public final class MonsterArena {
         var data = saved(player); String reason = data.getString("Reason"); int cleared = data.getInt("Cleared");
         clearTrip(data); RETURNS.remove(player.getUUID()); RETRY.remove(player.getUUID());
         MonsterArenaInventory.recover(player);
-        player.sendSystemMessage(Component.translatable("message.mycraft.monster_arena.returned", cleared, data.getInt("Best")).withStyle(ChatFormatting.GOLD));
-        if (reason.equals("interrupted")) player.sendSystemMessage(Component.translatable("message.mycraft.monster_arena.interrupted"));
-        if (to.fallback()) player.sendSystemMessage(Component.translatable("message.mycraft.monster_arena.fallback"));
-        if (MonsterArenaInventory.pending(player) > 0) player.sendSystemMessage(Component.translatable("message.mycraft.monster_arena.recovery_pending"));
+        player.sendSystemMessage(Component.translatable("message.coppermine.monster_arena.returned", cleared, data.getInt("Best")).withStyle(ChatFormatting.GOLD));
+        if (reason.equals("interrupted")) player.sendSystemMessage(Component.translatable("message.coppermine.monster_arena.interrupted"));
+        if (to.fallback()) player.sendSystemMessage(Component.translatable("message.coppermine.monster_arena.fallback"));
+        if (MonsterArenaInventory.pending(player) > 0) player.sendSystemMessage(Component.translatable("message.coppermine.monster_arena.recovery_pending"));
         return true;
     }
 
@@ -341,7 +341,7 @@ public final class MonsterArena {
             if (attempt.spawned == waveSize(attempt.wave) && attempt.monsters.isEmpty()) {
                 attempt.cleared = attempt.wave; attempt.countdown = REST_TICKS;
                 var data = saved(player); data.putInt("Cleared", attempt.cleared); data.putInt("Best", Math.max(data.getInt("Best"), attempt.cleared));
-                player.sendSystemMessage(Component.translatable("message.mycraft.monster_arena.cleared", attempt.cleared, REST_TICKS / 20).withStyle(ChatFormatting.GREEN));
+                player.sendSystemMessage(Component.translatable("message.coppermine.monster_arena.cleared", attempt.cleared, REST_TICKS / 20).withStyle(ChatFormatting.GREEN));
             }
             if (server.getTickCount() % 20 == 0) {
                 for (var id : attempt.monsters) if (level.getEntity(id) instanceof Mob mob) {
@@ -362,18 +362,18 @@ public final class MonsterArena {
     private static void updateBar(Session attempt) {
         if (attempt.countdown > 0) {
             attempt.bar.setColor(BossEvent.BossBarColor.YELLOW);
-            attempt.bar.setName(Component.translatable("message.mycraft.monster_arena.countdown", attempt.wave + 1, (attempt.countdown + 19) / 20));
+            attempt.bar.setName(Component.translatable("message.coppermine.monster_arena.countdown", attempt.wave + 1, (attempt.countdown + 19) / 20));
             attempt.bar.setProgress(attempt.countdown / (float) (attempt.wave == 0 ? ARRIVAL_TICKS : REST_TICKS));
         } else {
             int remaining = waveSize(attempt.wave) - attempt.spawned + attempt.monsters.size();
             attempt.bar.setColor(BossEvent.BossBarColor.RED);
-            attempt.bar.setName(Component.translatable("message.mycraft.monster_arena.wave", attempt.wave, remaining));
+            attempt.bar.setName(Component.translatable("message.coppermine.monster_arena.wave", attempt.wave, remaining));
             attempt.bar.setProgress(remaining / (float) waveSize(attempt.wave));
         }
     }
     static void status(ServerPlayer player) {
         var data = saved(player); var attempt = session(player);
-        player.sendSystemMessage(Component.translatable("message.mycraft.monster_arena.status", attempt == null ? 0 : attempt.wave,
+        player.sendSystemMessage(Component.translatable("message.coppermine.monster_arena.status", attempt == null ? 0 : attempt.wave,
                 attempt == null ? 0 : attempt.monsters.size(), data.getInt("Best"), MonsterArenaInventory.pending(player)));
     }
 
@@ -458,7 +458,7 @@ public final class MonsterArena {
                 .then(Commands.literal("status").executes(c -> { status(c.getSource().getPlayerOrException()); return 1; }))
                 .then(Commands.literal("recover").executes(c -> {
                     var player = c.getSource().getPlayerOrException(); int amount = MonsterArenaInventory.recover(player);
-                    player.sendSystemMessage(Component.translatable("message.mycraft.monster_arena.recovered", amount, MonsterArenaInventory.pending(player))); return 1;
+                    player.sendSystemMessage(Component.translatable("message.coppermine.monster_arena.recovered", amount, MonsterArenaInventory.pending(player))); return 1;
                 }));
         event.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(Commands.literal("monster").then(arena))
                 .then(Commands.literal("home").then(Commands.literal("arena").executes(c -> enter(c.getSource().getPlayerOrException()) ? 1 : 0))));

@@ -3,7 +3,7 @@
   "title": "The Quarry Works",
   "description": "Make your first lava, run a mill and a crushing shed, then fit a whole cobble line into one crate.",
   "order": 6,
-  "icon": "mycraft:milling_column",
+  "icon": "coppermine:milling_column",
   "quests": [
     {
       "id": "first_lava",
@@ -16,11 +16,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:field/first_lava"
+          "value": "coppermine:field/first_lava"
         }
       ],
       "facts": [
-        "mycraft:field/first_lava"
+        "coppermine:field/first_lava"
       ],
       "journal": "I drew one bucket of lava from the stone crucible. The map can keep its missing pool.",
       "text": [
@@ -33,18 +33,18 @@
       "id": "made_cobble_crucible",
       "title": "A spring in a stone pot",
       "subtitle": "Seal the trench, the drill and the barrel into one crucible",
-      "icon": "mycraft:cobble_crucible",
+      "icon": "coppermine:cobble_crucible",
       "x": -4,
       "y": 4,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/made_cobble_crucible"
+          "value": "coppermine:quarry/made_cobble_crucible"
         }
       ],
       "facts": [
-        "mycraft:quarry/made_cobble_crucible"
+        "coppermine:quarry/made_cobble_crucible"
       ],
       "journal": "The open stone trench is inside one crucible now. One side shaft keeps its twenty-seven barrel slots full and drops fresh cobble straight into the mill below.",
       "text": [
@@ -60,18 +60,18 @@
       "id": "nether_crucibles",
       "title": "Stone from the under-line",
       "subtitle": "Refit a Cobble Crucible for deepslate, netherrack or obsidian",
-      "icon": "mycraft:nether_crucible_core",
+      "icon": "coppermine:nether_crucible_core",
       "x": -4,
       "y": 6,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/fitted_crucible_core"
+          "value": "coppermine:quarry/fitted_crucible_core"
         }
       ],
       "facts": [
-        "mycraft:quarry/fitted_crucible_core"
+        "coppermine:quarry/fitted_crucible_core"
       ],
       "journal": "I have a new bed core for the Cobble Crucible. Ada’s drawing shows how to change the stone under the drill.",
       "text": [
@@ -88,18 +88,18 @@
       "id": "solar_foundry",
       "title": "Skyfire in the basin",
       "subtitle": "Bring a Solar Heat Receiver to Kindled heat",
-      "icon": "mycraft:solar_heat_receiver",
+      "icon": "coppermine:solar_heat_receiver",
       "x": -4,
       "y": -6,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/solar_kindled"
+          "value": "coppermine:quarry/solar_kindled"
         }
       ],
       "facts": [
-        "mycraft:quarry/solar_kindled"
+        "coppermine:quarry/solar_kindled"
       ],
       "journal": "The receiver reached brass heat. Ada has opened the drawings for the next set of solar upgrades.",
       "text": [
@@ -114,18 +114,18 @@
       "id": "solar_reserve",
       "title": "Heat after sundown",
       "subtitle": "Bank surplus daylight in an Insulated Thermal Cell",
-      "icon": "mycraft:insulated_thermal_cell",
+      "icon": "coppermine:insulated_thermal_cell",
       "x": -2,
       "y": -4,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/made_thermal_cell"
+          "value": "coppermine:quarry/made_thermal_cell"
         }
       ],
       "facts": [
-        "mycraft:quarry/made_thermal_cell"
+        "coppermine:quarry/made_thermal_cell"
       ],
       "journal": "We lagged a copper core in masonry beside the conduit. Long after the mirrors went dark, the basin kept pouring brass.",
       "text": [
@@ -147,11 +147,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/mill_trial"
+          "value": "coppermine:quarry/mill_trial"
         }
       ],
       "facts": [
-        "mycraft:quarry/mill_trial"
+        "coppermine:quarry/mill_trial"
       ],
       "journal": "The stone made gravel from sand. I filed the middle sample before anyone ran it through again.",
       "text": [
@@ -168,18 +168,18 @@
       "id": "made_column",
       "title": "Leave the gravel whole",
       "subtitle": "Send the right grade down the chute",
-      "icon": "mycraft:milling_column",
+      "icon": "coppermine:milling_column",
       "x": -4,
       "y": -2,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/made_column"
+          "value": "coppermine:quarry/made_column"
         }
       ],
       "facts": [
-        "mycraft:quarry/made_column"
+        "coppermine:quarry/made_column"
       ],
       "journal": "The road crew can have its gravel. The same column can supply the glaze house tomorrow.",
       "text": [
@@ -202,11 +202,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/roll_trial"
+          "value": "coppermine:quarry/roll_trial"
         }
       ],
       "facts": [
-        "mycraft:quarry/roll_trial"
+        "coppermine:quarry/roll_trial"
       ],
       "journal": "I read the copper streak on the crushing shed’s wheel. The mill has its own mark.",
       "text": [
@@ -222,18 +222,18 @@
       "id": "made_crusher",
       "title": "Two rolls, one descent",
       "subtitle": "Bring one shaft to the crushing shed",
-      "icon": "mycraft:paired_roll_crusher",
+      "icon": "coppermine:paired_roll_crusher",
       "x": -4,
       "y": 2,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/made_crusher"
+          "value": "coppermine:quarry/made_crusher"
         }
       ],
       "facts": [
-        "mycraft:quarry/made_crusher"
+        "coppermine:quarry/made_crusher"
       ],
       "journal": "I collected the crusher kit. Its gearbox fits between the two rolls, leaving the crew room to reach the hopper.",
       "text": [
@@ -250,18 +250,18 @@
       "id": "made_refinery",
       "title": "The shed that came by rail",
       "subtitle": "Fit a mill and a crushing shed into one crate",
-      "icon": "mycraft:quarry_refinery",
+      "icon": "coppermine:quarry_refinery",
       "x": -2,
       "y": 0,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/made_refinery"
+          "value": "coppermine:quarry/made_refinery"
         }
       ],
       "facts": [
-        "mycraft:quarry/made_refinery"
+        "coppermine:quarry/made_refinery"
       ],
       "journal": "The crate on the morning train held two millstones and the rolls. By supper the siding had sent back copper, iron, zinc and clay.",
       "text": [
@@ -281,18 +281,18 @@
       "id": "coarse_sample",
       "title": "A glint in the ballast",
       "subtitle": "Collect Quartz Chips by hand or from a machine",
-      "icon": "mycraft:quartz_chips",
+      "icon": "coppermine:quartz_chips",
       "x": -9,
       "y": -2,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:assay/first_quartz_chips"
+          "value": "coppermine:assay/first_quartz_chips"
         }
       ],
       "facts": [
-        "mycraft:assay/first_quartz_chips"
+        "coppermine:assay/first_quartz_chips"
       ],
       "journal": "I collected the first Quartz Chips. Four portions will make one Nether Quartz.",
       "text": [
@@ -309,18 +309,18 @@
       "id": "lamp_sample",
       "title": "A light for the landing",
       "subtitle": "Recover the luminous fraction for a dock lamp",
-      "icon": "mycraft:luminous_grit",
+      "icon": "coppermine:luminous_grit",
       "x": -10,
       "y": -4,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:assay/first_luminous_grit"
+          "value": "coppermine:assay/first_luminous_grit"
         }
       ],
       "facts": [
-        "mycraft:assay/first_luminous_grit"
+        "coppermine:assay/first_luminous_grit"
       ],
       "journal": "I set aside the first grains of Luminous Grit to light the landing.",
       "text": [
@@ -339,18 +339,18 @@
       "id": "first_hand_sift",
       "title": "Four stones in a stream",
       "subtitle": "Recover the minerals for your first moving axle",
-      "icon": "mycraft:fiber_mesh",
+      "icon": "coppermine:fiber_mesh",
       "x": -8,
       "y": 0,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/first_hand_sift"
+          "value": "coppermine:quarry/first_hand_sift"
         }
       ],
       "facts": [
-        "mycraft:quarry/first_hand_sift"
+        "coppermine:quarry/first_hand_sift"
       ],
       "journal": "The water carried off the dust. My first handful left a sample in the mesh.",
       "text": [
@@ -365,18 +365,18 @@
       "id": "blue_sample",
       "title": "Blue beneath the cut",
       "subtitle": "Collect Lapis Concentrate with a Brass Mesh",
-      "icon": "mycraft:lapis_concentrate",
+      "icon": "coppermine:lapis_concentrate",
       "x": -8,
       "y": -4,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:assay/first_lapis_concentrate"
+          "value": "coppermine:assay/first_lapis_concentrate"
         }
       ],
       "facts": [
-        "mycraft:assay/first_lapis_concentrate"
+        "coppermine:assay/first_lapis_concentrate"
       ],
       "journal": "The geologist polished one piece blue. We put it aside for the enchanting desk.",
       "text": [
@@ -394,18 +394,18 @@
       "id": "carbon_sample",
       "title": "A stone the quarry never found",
       "subtitle": "Fire a pressed pellet and prepare a diamond charge",
-      "icon": "mycraft:fired_carbon_pellet",
+      "icon": "coppermine:fired_carbon_pellet",
       "x": 0,
       "y": 0,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:assay/first_fired_carbon"
+          "value": "coppermine:assay/first_fired_carbon"
         }
       ],
       "facts": [
-        "mycraft:assay/first_fired_carbon"
+        "coppermine:assay/first_fired_carbon"
       ],
       "journal": "Ada split a fired pellet in two and inspected the center. The next charge would take eight sound pellets and a quartz seed.",
       "text": [
@@ -420,18 +420,18 @@
       "id": "advanced_refinery",
       "title": "A works beneath one bench",
       "subtitle": "Integrated machinery, shared workshop supplies",
-      "icon": "mycraft:advanced_refinery",
+      "icon": "coppermine:advanced_refinery",
       "x": 0,
       "y": 3,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/made_advanced_refinery"
+          "value": "coppermine:quarry/made_advanced_refinery"
         }
       ],
       "facts": [
-        "mycraft:quarry/made_advanced_refinery"
+        "coppermine:quarry/made_advanced_refinery"
       ],
       "journal": "The old quarry fits under a single work surface. Ada has stopped counting belts and started counting orders.",
       "text": [
@@ -454,18 +454,18 @@
       "id": "lava_well",
       "title": "A well that never runs dry",
       "subtitle": "Seal the drill over a fire that needs no logs",
-      "icon": "mycraft:lava_well",
+      "icon": "coppermine:lava_well",
       "x": -2,
       "y": 6,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/made_lava_well"
+          "value": "coppermine:quarry/made_lava_well"
         }
       ],
       "facts": [
-        "mycraft:quarry/made_lava_well"
+        "coppermine:quarry/made_lava_well"
       ],
       "journal": "The crucible and the fire are one block now. The shaft drills the stone and melts it, and the lava comes out of a pipe.",
       "text": [
@@ -481,18 +481,18 @@
       "id": "concentrated_hearth",
       "title": "Four fires in one",
       "subtitle": "Compress four Solar Hearths",
-      "icon": "mycraft:concentrated_solar_hearth",
+      "icon": "coppermine:concentrated_solar_hearth",
       "x": -2,
       "y": -6,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/made_concentrated_solar_hearth"
+          "value": "coppermine:quarry/made_concentrated_solar_hearth"
         }
       ],
       "facts": [
-        "mycraft:quarry/made_concentrated_solar_hearth"
+        "coppermine:quarry/made_concentrated_solar_hearth"
       ],
       "text": [
         "At a Project Table, pack four Solar Hearths, two Glowstone Cores, two redstone and a lapis block into a Concentrated Solar Hearth. It needs the Solar array lesson.",
@@ -506,18 +506,18 @@
       "id": "radiant_hearth",
       "title": "A hearth for a foundry",
       "subtitle": "Compress four Concentrated Solar Hearths",
-      "icon": "mycraft:radiant_solar_hearth",
+      "icon": "coppermine:radiant_solar_hearth",
       "x": 0,
       "y": -6,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/made_radiant_solar_hearth"
+          "value": "coppermine:quarry/made_radiant_solar_hearth"
         }
       ],
       "facts": [
-        "mycraft:quarry/made_radiant_solar_hearth"
+        "coppermine:quarry/made_radiant_solar_hearth"
       ],
       "text": [
         "Pack four Concentrated Solar Hearths, two Glowstone Cores, two quartz blocks and a glowstone at a Project Table.",
@@ -531,18 +531,18 @@
       "id": "master_hearth",
       "title": "The sun in a box",
       "subtitle": "Compress four Radiant Solar Hearths",
-      "icon": "mycraft:master_solar_hearth",
+      "icon": "coppermine:master_solar_hearth",
       "x": 2,
       "y": -6,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/made_master_solar_hearth"
+          "value": "coppermine:quarry/made_master_solar_hearth"
         }
       ],
       "facts": [
-        "mycraft:quarry/made_master_solar_hearth"
+        "coppermine:quarry/made_master_solar_hearth"
       ],
       "text": [
         "Pack four Radiant Solar Hearths, four diamonds and a lapis block at a Project Table.",
@@ -556,18 +556,18 @@
       "id": "concentrated_panel",
       "title": "Four panels in one",
       "subtitle": "Compress four Solar Thermal Panels",
-      "icon": "mycraft:concentrated_solar_panel",
+      "icon": "coppermine:concentrated_solar_panel",
       "x": -2,
       "y": -8,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/made_concentrated_solar_panel"
+          "value": "coppermine:quarry/made_concentrated_solar_panel"
         }
       ],
       "facts": [
-        "mycraft:quarry/made_concentrated_solar_panel"
+        "coppermine:quarry/made_concentrated_solar_panel"
       ],
       "text": [
         "At a Project Table, pack four Solar Thermal Panels, two quartz, two redstone and a lapis block into a Concentrated Solar Panel. It needs the Solar array lesson.",
@@ -581,18 +581,18 @@
       "id": "radiant_panel",
       "title": "A field of mirrors",
       "subtitle": "Compress four Concentrated Solar Panels",
-      "icon": "mycraft:radiant_solar_panel",
+      "icon": "coppermine:radiant_solar_panel",
       "x": 0,
       "y": -8,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/made_radiant_solar_panel"
+          "value": "coppermine:quarry/made_radiant_solar_panel"
         }
       ],
       "facts": [
-        "mycraft:quarry/made_radiant_solar_panel"
+        "coppermine:quarry/made_radiant_solar_panel"
       ],
       "text": [
         "Pack four Concentrated Solar Panels, two quartz blocks, two redstone blocks and a glowstone at a Project Table.",
@@ -606,18 +606,18 @@
       "id": "master_panel",
       "title": "Noon on demand",
       "subtitle": "Compress four Radiant Solar Panels",
-      "icon": "mycraft:master_solar_panel",
+      "icon": "coppermine:master_solar_panel",
       "x": 2,
       "y": -8,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/made_master_solar_panel"
+          "value": "coppermine:quarry/made_master_solar_panel"
         }
       ],
       "facts": [
-        "mycraft:quarry/made_master_solar_panel"
+        "coppermine:quarry/made_master_solar_panel"
       ],
       "text": [
         "Pack four Radiant Solar Panels, four diamonds and a lapis block at a Project Table.",
@@ -631,18 +631,18 @@
       "id": "reinforced_cell",
       "title": "Keep the night warm",
       "subtitle": "Compress five thermal cells",
-      "icon": "mycraft:reinforced_thermal_cell",
+      "icon": "coppermine:reinforced_thermal_cell",
       "x": 0,
       "y": -4,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/made_reinforced_thermal_cell"
+          "value": "coppermine:quarry/made_reinforced_thermal_cell"
         }
       ],
       "facts": [
-        "mycraft:quarry/made_reinforced_thermal_cell"
+        "coppermine:quarry/made_reinforced_thermal_cell"
       ],
       "text": [
         "At a Project Table, pack five Insulated Thermal Cells, two redstone and two quartz into a Reinforced Thermal Cell. It needs the Solar array lesson.",
@@ -656,18 +656,18 @@
       "id": "industrial_cell",
       "title": "A week of cloud",
       "subtitle": "Compress five Reinforced cells",
-      "icon": "mycraft:industrial_thermal_cell",
+      "icon": "coppermine:industrial_thermal_cell",
       "x": 2,
       "y": -4,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/made_industrial_thermal_cell"
+          "value": "coppermine:quarry/made_industrial_thermal_cell"
         }
       ],
       "facts": [
-        "mycraft:quarry/made_industrial_thermal_cell"
+        "coppermine:quarry/made_industrial_thermal_cell"
       ],
       "text": [
         "Pack five Reinforced Thermal Cells, two redstone blocks and two lapis blocks at a Project Table.",
@@ -681,18 +681,18 @@
       "id": "master_cell",
       "title": "The heat bank",
       "subtitle": "Compress five Industrial cells",
-      "icon": "mycraft:master_thermal_cell",
+      "icon": "coppermine:master_thermal_cell",
       "x": 4,
       "y": -4,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/made_master_thermal_cell"
+          "value": "coppermine:quarry/made_master_thermal_cell"
         }
       ],
       "facts": [
-        "mycraft:quarry/made_master_thermal_cell"
+        "coppermine:quarry/made_master_thermal_cell"
       ],
       "text": [
         "Pack five Industrial Thermal Cells, two diamonds and two obsidian at a Project Table.",
@@ -706,18 +706,18 @@
       "id": "refinery_works",
       "title": "Two springs, one works",
       "subtitle": "Fabricate the Twin-source Refinery Works",
-      "icon": "mycraft:refinery_works",
+      "icon": "coppermine:refinery_works",
       "x": -2,
       "y": 3,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:quarry/made_refinery_works"
+          "value": "coppermine:quarry/made_refinery_works"
         }
       ],
       "facts": [
-        "mycraft:quarry/made_refinery_works"
+        "coppermine:quarry/made_refinery_works"
       ],
       "text": [
         "At a Project Table, fabricate the Twin-source Refinery Works from two empty Cobble Crucibles, a Deepslate Crucible Core, a Gearbox, a Paired Roll Crusher and a Quarry Refinery. It needs the milling and crushing lessons.",
@@ -735,14 +735,14 @@
         "Use four sticks and four wheat or string to craft a Fiber Mesh. Keep seeds for replanting.",
         "Next, collect four cobblestone and find flowing water."
       ],
-      "icon": "mycraft:fiber_mesh",
+      "icon": "coppermine:fiber_mesh",
       "x": -10,
       "y": 0,
       "optional": true,
       "tasks": [
         {
           "type": "item",
-          "value": "mycraft:fiber_mesh"
+          "value": "coppermine:fiber_mesh"
         }
       ]
     }

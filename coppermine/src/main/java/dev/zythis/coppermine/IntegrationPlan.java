@@ -37,7 +37,7 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
         final String key, advancement; final int bit;
         Mastery(String key,String advancement,int bit){ this.key=key;this.advancement=advancement;this.bit=bit; }
         public String getSerializedName(){return key;}
-        public Component description(){return Component.translatable("integration.mycraft.mastery."+key);}
+        public Component description(){return Component.translatable("integration.coppermine.mastery."+key);}
         public static int earned(ServerPlayer player){
             var data=Copperline.data(player);int mask=data.getInt("FabricationKnowledge");
             mask |= WorksCommission.previousMaker(player);
@@ -62,10 +62,10 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
     boolean carriesStock(){return RefineryUpgrade.isRefinery(shape.getResultItem(net.minecraft.core.RegistryAccess.EMPTY));}
     private boolean carriesCrew(){return shape.getResultItem(net.minecraft.core.RegistryAccess.EMPTY).is(ArtisanGolemContent.ITEM.get());}
     public static Component transferProblem(int flags) {
-        if ((flags & ArtisanInheritance.BUSY)!=0) return Component.translatable("integration.mycraft.busy_parts");
-        if ((flags & ArtisanInheritance.FLUID)!=0) return Component.translatable("integration.mycraft.incompatible_fluids");
-        if ((flags & ArtisanInheritance.IDENTITY)!=0) return Component.translatable("integration.mycraft.conflicting_finishes");
-        return (flags & STORED_CONTENTS)!=0 ? Component.translatable("integration.mycraft.empty_parts") : null;
+        if ((flags & ArtisanInheritance.BUSY)!=0) return Component.translatable("integration.coppermine.busy_parts");
+        if ((flags & ArtisanInheritance.FLUID)!=0) return Component.translatable("integration.coppermine.incompatible_fluids");
+        if ((flags & ArtisanInheritance.IDENTITY)!=0) return Component.translatable("integration.coppermine.conflicting_finishes");
+        return (flags & STORED_CONTENTS)!=0 ? Component.translatable("integration.coppermine.empty_parts") : null;
     }
     /** Thermal cell and Solar Hearth plans carry the heat stored in the cells or hearths they compress. */
     boolean carriesCharge(){return isCell(shape.getResultItem(net.minecraft.core.RegistryAccess.EMPTY));}

@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 RES = Path(__file__).resolve().parents[1] / "coppermine/src/main/resources"
-DATA = RES / "data/mycraft"
+DATA = RES / "data/coppermine"
 # Progression order is independent of the Java enum's persistent machine-bay order.
 MESHES = ("fiber", "iron", "copper", "brass", "gold", "diamond")
 FEEDS = ("cobblestone", "sand", "gravel")
@@ -25,16 +25,16 @@ def sift_results(feed, mesh):
     """Each new tier appends to the exact earlier-tier rolls for the same feed."""
     base = {
         "cobblestone": [drop("minecraft:andesite"), drop("minecraft:iron_nugget")],
-        "sand": [drop("mycraft:quartz_chips", 2), drop("mycraft:clay_dust")],
-        "gravel": [drop("mycraft:quartz_chips"), drop("minecraft:flint", chance=25)],
+        "sand": [drop("coppermine:quartz_chips", 2), drop("coppermine:clay_dust")],
+        "gravel": [drop("coppermine:quartz_chips"), drop("minecraft:flint", chance=25)],
     }
     additions = {
-        "iron": [drop("mycraft:tin_fines"), drop("mycraft:coal_dust", chance=25)],
-        "copper": [drop("mycraft:luminous_grit", 2 if feed == "sand" else 1),
-                   drop("mycraft:gold_fines", chance=30)],
-        "brass": [drop("mycraft:lapis_concentrate"), drop("mycraft:lapis_concentrate", chance=20),
+        "iron": [drop("coppermine:tin_fines"), drop("coppermine:coal_dust", chance=25)],
+        "copper": [drop("coppermine:luminous_grit", 2 if feed == "sand" else 1),
+                   drop("coppermine:gold_fines", chance=30)],
+        "brass": [drop("coppermine:lapis_concentrate"), drop("coppermine:lapis_concentrate", chance=20),
                   drop("minecraft:amethyst_shard", chance=25)],
-        "gold": [drop("mycraft:gold_fines")],
+        "gold": [drop("coppermine:gold_fines")],
         "diamond": [drop("minecraft:amethyst_shard")],
     }
     results = list(base[feed])
@@ -46,11 +46,11 @@ def sift_results(feed, mesh):
 def shaped(pattern, key, mesh):
     return {"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": pattern,
             "key": {letter: {"tag": item[1:]} if item.startswith("#") else {"item": item}
-                    for letter, item in key.items()}, "result": {"id": f"mycraft:{mesh}_mesh"}}
+                    for letter, item in key.items()}, "result": {"id": f"coppermine:{mesh}_mesh"}}
 
 
 def unlock(recipe, component):
-    recipe = "mycraft:" + recipe
+    recipe = "coppermine:" + recipe
     return {"parent": "minecraft:recipes/root", "criteria": {
         "has_recipe": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipe": recipe}},
         "has_component": {"trigger": "minecraft:inventory_changed", "conditions": {
@@ -63,16 +63,16 @@ def files():
     for recipe_id, fiber in (("fiber_mesh", "minecraft:string"),
                             ("fiber_mesh_from_straw", "minecraft:wheat")):
         recipe = shaped(["SFS", "F F", "SFS"], {"S": "minecraft:stick", "F": fiber}, "fiber")
-        recipe["group"] = "mycraft_fiber_mesh"
+        recipe["group"] = "coppermine_fiber_mesh"
         yield recipes / f"{recipe_id}.json", recipe
         yield DATA / f"advancement/recipes/misc/{recipe_id}.json", unlock(recipe_id, fiber)
     upgrades = {
-        "iron": ([" I ", " M ", " I "], {"I": "#c:plates/iron", "M": "mycraft:fiber_mesh"}),
-        "copper": ([" C ", " M ", " C "], {"C": "create:copper_sheet", "M": "mycraft:iron_mesh"}),
-        "brass": ([" B ", "QMQ", " B "], {"B": "create:brass_sheet", "M": "mycraft:copper_mesh",
+        "iron": ([" I ", " M ", " I "], {"I": "#c:plates/iron", "M": "coppermine:fiber_mesh"}),
+        "copper": ([" C ", " M ", " C "], {"C": "create:copper_sheet", "M": "coppermine:iron_mesh"}),
+        "brass": ([" B ", "QMQ", " B "], {"B": "create:brass_sheet", "M": "coppermine:copper_mesh",
                                            "Q": "minecraft:quartz"}),
-        "gold": ([" G ", " M ", " G "], {"G": "create:golden_sheet", "M": "mycraft:brass_mesh"}),
-        "diamond": ([" D ", "DMD", " D "], {"D": "minecraft:diamond", "M": "mycraft:gold_mesh"}),
+        "gold": ([" G ", " M ", " G "], {"G": "create:golden_sheet", "M": "coppermine:brass_mesh"}),
+        "diamond": ([" D ", "DMD", " D "], {"D": "minecraft:diamond", "M": "coppermine:gold_mesh"}),
     }
     for mesh, (pattern, key) in upgrades.items():
         recipe_id = f"{mesh}_mesh"
@@ -83,8 +83,8 @@ def files():
             # Existing machine charges store this ID and a definition signature.
             suffix = "" if feed == "gravel" else f"_from_{feed}"
             yield recipes / f"sifting/{mesh}_mesh{suffix}.json", {
-                "type": "mycraft:refinery_sifting", "input": f"minecraft:{feed}",
-                "mesh": f"mycraft:{mesh}_mesh", "results": sift_results(feed, mesh)}
+                "type": "coppermine:refinery_sifting", "input": f"minecraft:{feed}",
+                "mesh": f"coppermine:{mesh}_mesh", "results": sift_results(feed, mesh)}
 
 
 def main():

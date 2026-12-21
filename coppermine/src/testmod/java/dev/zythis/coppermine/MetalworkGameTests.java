@@ -10,9 +10,9 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class MetalworkGameTests {
-    private static Item item(String name){return BuiltInRegistries.ITEM.get(ResourceLocation.parse("mycraft:"+name));}
+    private static Item item(String name){return BuiltInRegistries.ITEM.get(ResourceLocation.parse("coppermine:"+name));}
     private static ItemStack armor(){return new ItemStack(EquipmentContent.CHEST.get());}
     private static ToolmakingMenu.Plan bulk(ItemStack gear,Item item,int count){
         return ToolmakingMenu.quote(gear,new ItemStack(item,count),null,true,true,true);

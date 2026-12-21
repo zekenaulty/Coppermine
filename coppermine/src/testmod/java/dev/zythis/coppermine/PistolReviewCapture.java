@@ -34,7 +34,7 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 import org.lwjgl.glfw.GLFW;
 
 /** Native-input observation and rendered-frame evidence; never loads or fires the weapon itself. */
-@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT)
+@EventBusSubscriber(modid="coppermine",value=Dist.CLIENT)
 public final class PistolReviewCapture {
     private record Capture(String nonce,boolean image) {}
     private static final ArrayDeque<JsonObject> INPUT=new ArrayDeque<>();
@@ -191,7 +191,7 @@ public final class PistolReviewCapture {
                 .getTransform(net.minecraft.world.item.ItemDisplayContext.FIRST_PERSON_RIGHT_HAND);
             var model=new JsonObject();model.addProperty("firstPersonRotation",transform.rotation.toString());
             model.addProperty("firstPersonTranslation",transform.translation.toString());model.addProperty("firstPersonScale",transform.scale.toString());
-            var resource=mc.getResourceManager().getResource(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("mycraft","models/item/flintlock_pistol.json"));
+            var resource=mc.getResourceManager().getResource(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("coppermine","models/item/flintlock_pistol.json"));
             if(resource.isPresent())try(var input=resource.get().open()) {
                 model.addProperty("sourcePack",resource.get().sourcePackId());
                 model.addProperty("rootJson",new String(input.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8));

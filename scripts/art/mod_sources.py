@@ -84,7 +84,7 @@ def mod_jars(client):
         with zipfile.ZipFile(path) as jar:
             namespaces = {n.split("/")[1] for n in jar.namelist()
                           if re.fullmatch(r"assets/[a-z0-9_.-]+/models/block/.+\.json", n)}
-            for ns in namespaces - {"minecraft", "mycraft"}:
+            for ns in namespaces - {"minecraft", "coppermine"}:
                 if ns in result:
                     raise ValueError(f"Multiple JARs supply {ns} block models: {path}, {result[ns]}")
                 result[ns] = path

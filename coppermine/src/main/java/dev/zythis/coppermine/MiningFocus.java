@@ -9,7 +9,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /** Changes the distribution within a paid Mineral Discoveries roll, never the number of rolls. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class MiningFocus {
     // Same bit order as SkillTrees.activeDiscoveries and MiningSkill.specimen.
     private static final List<String> NAMES = List.of("quartz", "luminous", "lapis", "tin");

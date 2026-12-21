@@ -36,7 +36,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class NetherCrucibleGameTests {
     private static Item item(String id) {
@@ -140,7 +140,7 @@ public class NetherCrucibleGameTests {
                             && offer("nether_core").unlocked(p)
                             && !offer("obsidian_core").unlocked(p),
                             "shop unlock state wrong after fitting first Crucible Core");
-                    ItemStack firedPellet = new ItemStack(item("mycraft:fired_carbon_pellet"));
+                    ItemStack firedPellet = new ItemStack(item("coppermine:fired_carbon_pellet"));
                     p.getInventory().add(firedPellet.copy());
                     net.minecraft.advancements.CriteriaTriggers.INVENTORY_CHANGED.trigger(p, p.getInventory(), firedPellet);
                     h.assertTrue(offer("obsidian_core").unlocked(p),
@@ -228,9 +228,9 @@ public class NetherCrucibleGameTests {
     @GameTest(template = "test_room", timeoutTicks = 550)
     public static void basinSynthesizesObsidianMagmaNetherrackAndNetherResources(GameTestHelper h) {
         var level = h.getLevel();
-        Item redstoneGrit = item("mycraft:redstone_grit");
-        Item coalDust = item("mycraft:coal_dust");
-        Item luminousGrit = item("mycraft:luminous_grit");
+        Item redstoneGrit = item("coppermine:redstone_grit");
+        Item coalDust = item("coppermine:coal_dust");
+        Item luminousGrit = item("coppermine:luminous_grit");
         Item cinderFlour = item("create:cinder_flour");
 
         // Rig 1: Press Basin at (2, 2, 3) -> strictly inside 8x7x8 test_room
@@ -353,7 +353,7 @@ public class NetherCrucibleGameTests {
         var level = h.getLevel();
         Item cinderFlour = item("create:cinder_flour");
         Item powderedObsidian = item("create:powdered_obsidian");
-        Item quartzChips = item("mycraft:quartz_chips");
+        Item quartzChips = item("coppermine:quartz_chips");
 
         // 1. Powered Create Millstone at (1, 3, 4) driven by vertical Cogwheel at 128 RPM
         BlockPos millPos = h.absolutePos(new BlockPos(1, 3, 4));

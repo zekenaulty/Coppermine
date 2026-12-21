@@ -40,16 +40,16 @@ public final class DungeonContent {
     private static final String ENTRY = "DungeonEntry";
     private static final int MAX_PLOTS = 32 * 7000;
     private static final DeferredRegister<MapCodec<? extends net.minecraft.world.level.chunk.ChunkGenerator>> GENERATORS =
-        DeferredRegister.create(Registries.CHUNK_GENERATOR, "mycraft");
-    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "mycraft");
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "mycraft");
+        DeferredRegister.create(Registries.CHUNK_GENERATOR, "coppermine");
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "coppermine");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "coppermine");
 
     public static final java.util.function.Supplier<DungeonGate> GATE = BLOCKS.register("dungeon_gate", () ->
         new DungeonGate(BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_BRICKS).strength(8, 1200).lightLevel(state -> 12)));
     public static final java.util.function.Supplier<Item> GATE_ITEM = ITEMS.register("dungeon_gate", () ->
         new BlockItem(GATE.get(), new Item.Properties()) {
             @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-                lines.add(Component.translatable("guide.mycraft.gate.dungeon_gate"));
+                lines.add(Component.translatable("guide.coppermine.gate.dungeon_gate"));
             }
         });
     public static final java.util.function.Supplier<Item> HEARTHSTONE = ITEMS.register("hearthstone", () ->
@@ -62,7 +62,7 @@ public final class DungeonContent {
                 return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
             }
             @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-                lines.add(Component.translatable("item.mycraft.hearthstone.hint"));
+                lines.add(Component.translatable("item.coppermine.hearthstone.hint"));
             }
         });
 
@@ -86,7 +86,7 @@ public final class DungeonContent {
         int next;
 
         static Homes of(ServerLevel dungeon) {
-            return dungeon.getDataStorage().computeIfAbsent(new Factory<>(Homes::new, Homes::load, null), "mycraft_dungeon_homes");
+            return dungeon.getDataStorage().computeIfAbsent(new Factory<>(Homes::new, Homes::load, null), "coppermine_dungeon_homes");
         }
         static Homes load(CompoundTag tag, HolderLookup.Provider registries) {
             var result = new Homes();

@@ -23,7 +23,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  * explicit preference; machines never bridge two conduit networks. Work is bounded per tick, not by a
  * silently truncated network size. Unloaded chunks reconcile on load rather than being forced open.
  */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class ConduitVisualization {
     static final int WORK_PER_TICK = 256;
     private static final Map<ServerLevel, LinkedHashSet<BlockPos>> PENDING = new IdentityHashMap<>();
@@ -146,7 +146,7 @@ public final class ConduitVisualization {
         private long value;
         static Revisions of(ServerLevel level) {
             return level.getDataStorage().computeIfAbsent(new Factory<>(Revisions::new, Revisions::load, null),
-                    "mycraft_conduit_display");
+                    "coppermine_conduit_display");
         }
         void observe(long revision) { if (revision > value) { value = revision; setDirty(); } }
         long next() { if (value == Long.MAX_VALUE) return 0; setDirty(); return ++value; }

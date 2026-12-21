@@ -3,7 +3,7 @@
   "filename": "power_line",
   "order_index": 12,
   "icon": {
-    "id": "mycraft:solar_generator",
+    "id": "coppermine:solar_generator",
     "count": 1
   },
   "quests": [
@@ -12,7 +12,7 @@
       "x": -1,
       "y": -2,
       "icon": {
-        "id": "mycraft:concentrated_solar_generator",
+        "id": "coppermine:concentrated_solar_generator",
         "count": 1
       },
       "dependencies": [
@@ -26,7 +26,7 @@
         {
           "id": "7B1F1DB1748DA969",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_concentrated_solar_generator"
+          "advancement": "coppermine:quarry/made_concentrated_solar_generator"
         }
       ]
     },
@@ -35,7 +35,7 @@
       "x": 1,
       "y": -2,
       "icon": {
-        "id": "mycraft:red_alloy_wire",
+        "id": "coppermine:red_alloy_wire",
         "count": 1
       },
       "optional": true,
@@ -44,7 +44,7 @@
           "id": "1E233A10D9DD7833",
           "type": "item",
           "item": {
-            "id": "mycraft:red_alloy_wire",
+            "id": "coppermine:red_alloy_wire",
             "count": 1
           },
           "count": 16
@@ -56,7 +56,7 @@
       "x": 3,
       "y": -2,
       "icon": {
-        "id": "mycraft:electric_lamp",
+        "id": "coppermine:electric_lamp",
         "count": 1
       },
       "optional": true,
@@ -64,7 +64,7 @@
         {
           "id": "121EABF041A772A3",
           "type": "advancement",
-          "advancement": "mycraft:power/first_light"
+          "advancement": "coppermine:power/first_light"
         }
       ]
     },
@@ -73,7 +73,7 @@
       "x": -3,
       "y": -1,
       "icon": {
-        "id": "mycraft:solar_generator",
+        "id": "coppermine:solar_generator",
         "count": 1
       },
       "optional": true,
@@ -82,7 +82,7 @@
           "id": "0F6247A82AD8C5F7",
           "type": "item",
           "item": {
-            "id": "mycraft:solar_generator",
+            "id": "coppermine:solar_generator",
             "count": 1
           }
         }
@@ -93,7 +93,7 @@
       "x": -1,
       "y": 0,
       "icon": {
-        "id": "mycraft:glowstone_core_generator",
+        "id": "coppermine:glowstone_core_generator",
         "count": 1
       },
       "dependencies": [
@@ -107,7 +107,7 @@
           "id": "0911E3CCCE371933",
           "type": "item",
           "item": {
-            "id": "mycraft:glowstone_core_generator",
+            "id": "coppermine:glowstone_core_generator",
             "count": 1
           }
         }
@@ -118,7 +118,7 @@
       "x": 1,
       "y": 0,
       "icon": {
-        "id": "mycraft:battery",
+        "id": "coppermine:battery",
         "count": 1
       },
       "optional": true,
@@ -126,7 +126,7 @@
         {
           "id": "0968E32D96DCE9C1",
           "type": "advancement",
-          "advancement": "mycraft:power/stored_charge"
+          "advancement": "coppermine:power/stored_charge"
         }
       ]
     },
@@ -135,7 +135,7 @@
       "x": 3,
       "y": 0,
       "icon": {
-        "id": "mycraft:reinforced_battery",
+        "id": "coppermine:reinforced_battery",
         "count": 1
       },
       "dependencies": [
@@ -148,7 +148,7 @@
         {
           "id": "5C53C22E40986BB4",
           "type": "advancement",
-          "advancement": "mycraft:quarry/made_reinforced_battery"
+          "advancement": "coppermine:quarry/made_reinforced_battery"
         }
       ]
     },
@@ -157,7 +157,7 @@
       "x": -3,
       "y": 2,
       "icon": {
-        "id": "mycraft:compact_water_dynamo",
+        "id": "coppermine:compact_water_dynamo",
         "count": 1
       },
       "optional": true,
@@ -165,7 +165,7 @@
         {
           "id": "364512531025D465",
           "type": "advancement",
-          "advancement": "mycraft:power/dynamo_running"
+          "advancement": "coppermine:power/dynamo_running"
         }
       ]
     },
@@ -182,7 +182,7 @@
         {
           "id": "2558C15B91FAF222",
           "type": "advancement",
-          "advancement": "mycraft:power/turned_shaft"
+          "advancement": "coppermine:power/turned_shaft"
         }
       ]
     },
@@ -191,7 +191,7 @@
       "x": 1,
       "y": 2,
       "icon": {
-        "id": "mycraft:advanced_refinery",
+        "id": "coppermine:advanced_refinery",
         "count": 1
       },
       "optional": true,
@@ -199,7 +199,7 @@
         {
           "id": "2621C22ED0117F0D",
           "type": "advancement",
-          "advancement": "mycraft:power/refinery_plant"
+          "advancement": "coppermine:power/refinery_plant"
         }
       ]
     }

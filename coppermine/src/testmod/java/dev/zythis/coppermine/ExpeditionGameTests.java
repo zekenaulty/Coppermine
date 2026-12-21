@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class ExpeditionGameTests {
     private static ServerPlayer actor(GameTestHelper h, String name) {
@@ -40,7 +40,7 @@ public class ExpeditionGameTests {
         for (int i=7;i>=-8;i--) ExplorationSkill.travel(p,i,-1);
         var saved = atlas.copy();
         h.assertTrue(!ExplorationSkill.visit(saved,p.level().dimension().location().toString(),-1,-1)
-            && ExplorationSkill.visit(saved,"mycraft:home_sky",-1,-1) && saved.getLong("Charted")==17
+            && ExplorationSkill.visit(saved,"coppermine:home_sky",-1,-1) && saved.getLong("Charted")==17
             && p.totalExperience==2,"dimensions, negatives or revisits were counted incorrectly");
         h.succeed();
     }

@@ -1,0 +1,6 @@
+{
+  "parent": "coppermine:block/bench_golem_dock",
+  "textures": {
+    "role": "create:block/brass_block"
+  }
+}

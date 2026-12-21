@@ -6,7 +6,7 @@ from field_kit import sprite
 from project_table import Pixels
 
 
-A = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/mycraft"
+A = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/coppermine"
 
 
 def write(path, data):
@@ -123,9 +123,9 @@ def models():
     def cube_model(name, textures, elements):
         write(f"models/block/{name}.json", {
             "parent":"minecraft:block/block", "textures":{"particle":"#side",**textures},"elements":elements})
-        write(f"models/item/{name}.json", {"parent":f"mycraft:block/{name}"})
+        write(f"models/item/{name}.json", {"parent":f"coppermine:block/{name}"})
     def materials(basename):
-        return {key:f"mycraft:block/{basename}_{key}" for key in ('side','front','top')}
+        return {key:f"coppermine:block/{basename}_{key}" for key in ('side','front','top')}
 
     k='integrated_kiln'
     cube_model(k,materials(k),[
@@ -134,11 +134,11 @@ def models():
         cuboid([2,2,0],[14,10,1],"side","front"),
         cuboid([0,13,0],[16,15,16],"side","front","top"),
         cuboid([2,15,2],[14,16,14],"side",top="top")])
-    write(f"models/block/{k}_lit.json",{"parent":f"mycraft:block/{k}",
-          "textures":{"front":f"mycraft:block/{k}_front_lit"}})
+    write(f"models/block/{k}_lit.json",{"parent":f"coppermine:block/{k}",
+          "textures":{"front":f"coppermine:block/{k}_front_lit"}})
 
     s='freight_station'; ts=materials(s)
-    ts["copper"]="mycraft:block/project_table_copper"
+    ts["copper"]="coppermine:block/project_table_copper"
     cube_model(s,ts,[
         cuboid([1,0,1],[15,2,15],"side"),
         cuboid([1,2,1],[15,10,15],"side","front","top"),
@@ -152,7 +152,7 @@ def models():
         for i,d in enumerate(("north","east","south","west")):
             for lit in ((False,True) if block==k else (None,)):
                 prop=f"facing={d}"+(",lit="+str(lit).lower() if lit is not None else "")
-                variants[prop]={"model":f"mycraft:block/{block}"+("_lit" if lit else ""),**({"y":i*90} if i else {})}
+                variants[prop]={"model":f"coppermine:block/{block}"+("_lit" if lit else ""),**({"y":i*90} if i else {})}
         write(f"blockstates/{block}.json",{"variants":variants})
 
 

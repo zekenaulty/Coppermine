@@ -1,0 +1,6 @@
+{
+  "parent": "coppermine:block/master_solar_generator",
+  "textures": {
+    "top": "coppermine:block/power/master_solar_generator_top_lit"
+  }
+}

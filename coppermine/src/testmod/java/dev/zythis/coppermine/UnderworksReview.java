@@ -17,7 +17,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 
 /** Exercises the real client/server boundary while keeping test commands out of the shipped jar. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class UnderworksReview {
     @SubscribeEvent static void register(net.neoforged.neoforge.event.RegisterCommandsEvent event) {
         var command = Commands.literal("underworksreview").requires(source -> source.hasPermission(2));

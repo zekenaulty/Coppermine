@@ -24,7 +24,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import java.util.List;
 import java.util.Optional;
 
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class SurveyCompass extends CompassItem {
     enum Mode {
         POSTMARK("Postmarks", null), LANDFORM("Landforms and caverns", ExplorationSites.Type.LANDFORM),
@@ -135,6 +135,6 @@ public final class SurveyCompass extends CompassItem {
     }
     @Override public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flags) {
         lines.add(Component.literal("Mode · " + mode(stack).title).withStyle(ChatFormatting.GOLD));
-        lines.add(Component.translatable("item.mycraft.survey_compass.hint").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("item.coppermine.survey_compass.hint").withStyle(ChatFormatting.GRAY));
     }
 }

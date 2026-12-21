@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "id": "mycraft:cinder_exchange",
+  "id": "coppermine:cinder_exchange",
   "title": "Cinder Exchange",
   "bounds": [-35, -3, -14, 5, 9, 16],
   "trigger": [-33, -2, -3, -28, 1, 4],
@@ -25,17 +25,17 @@
       "delay": 80,
       "guards": [
         {
-          "mob": "mycraft:rivet_goblin",
+          "mob": "coppermine:rivet_goblin",
           "offset": [-19, -2, -2],
           "name": "Lot Runner"
         },
         {
-          "mob": "mycraft:rivet_goblin",
+          "mob": "coppermine:rivet_goblin",
           "offset": [-14, -2, 4],
           "name": "Hammer Thief"
         },
         {
-          "mob": "mycraft:rivet_goblin",
+          "mob": "coppermine:rivet_goblin",
           "offset": [-11, -2, -2],
           "name": "Coal Counter"
         }
@@ -55,7 +55,7 @@
           "name": "South Kiln Flame"
         },
         {
-          "mob": "mycraft:ratchet_marksman",
+          "mob": "coppermine:ratchet_marksman",
           "offset": [-9, -2, 2],
           "name": "The Underbidder"
         }
@@ -65,12 +65,12 @@
       "delay": 120,
       "guards": [
         {
-          "mob": "mycraft:slag_warden",
+          "mob": "coppermine:slag_warden",
           "offset": [-14, -2, 1],
           "name": "The Gilt Bailiff"
         },
         {
-          "mob": "mycraft:rivet_axeman",
+          "mob": "coppermine:rivet_axeman",
           "offset": [-9, -2, 5],
           "name": "Debt Collector"
         }

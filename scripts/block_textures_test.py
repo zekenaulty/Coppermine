@@ -28,12 +28,12 @@ class TextureTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         root = Path(temp.name)
-        self.assets, self.work, self.client = root / "assets/mycraft", root / "out", root / "client"
+        self.assets, self.work, self.client = root / "assets/coppermine", root / "out", root / "client"
         self.models = self.assets / "models/block"
         self.sprites = self.assets / "textures/block"
         for path in (self.models, self.sprites, self.client / "mods", self.client / "resourcepacks"):
             path.mkdir(parents=True)
-        self.model("plate", {"textures": {"all": "mycraft:block/plate", "particle": "#all"}})
+        self.model("plate", {"textures": {"all": "coppermine:block/plate", "particle": "#all"}})
         Image.new("RGB", (16, 16), "red").save(self.sprites / "plate.png")
         for mock in (patch.dict(os.environ, OPENAI_API_KEY="test-only"), patch.object(bt, "palette", return_value="")):
             mock.start()
@@ -77,7 +77,7 @@ class TextureTests(unittest.TestCase):
         self.run_tool("scan", *flags)
         page = (self.work / "original/index.html").read_text(encoding="utf-8")
         self.assertIn("--minecraft-jar", page)
-        self.assertIn("mycraft:wheel", page)
+        self.assertIn("coppermine:wheel", page)
         self.assertIn("minecraft:steps", page)
         self.assertIn("No block model reference", page)
         self.assertFalse((self.work / "index.html").exists())
@@ -92,7 +92,7 @@ class TextureTests(unittest.TestCase):
         output = self.work / "original/Copperline-Original-64x.zip"
         snapshot = output.read_bytes()
         with zipfile.ZipFile(output) as pack:
-            self.assertEqual(set(pack.namelist()), {"pack.mcmeta", "assets/mycraft/textures/block/plate.png",
+            self.assertEqual(set(pack.namelist()), {"pack.mcmeta", "assets/coppermine/textures/block/plate.png",
                                                     "assets/minecraft/textures/block/shared.png"})
         with self.assertRaisesRegex(ValueError, "--minecraft-jar"):
             self.run_tool("pack", "--mode", "original")
@@ -104,7 +104,7 @@ class TextureTests(unittest.TestCase):
     def test_offline_shared_sheet_keeps_order_and_resumes_without_requests(self):
         self.add_mod()
         recipe = self.client / "materials.json"
-        names = ["minecraft:stone", "minecraft:end", "mycraft:plate", "factory:pump/plate"]
+        names = ["minecraft:stone", "minecraft:end", "coppermine:plate", "factory:pump/plate"]
         recipe.write_bytes(bt.encode(dict(textures=names, brief="A working mill.")))
         flags = ["--mode", "original", "--minecraft-jar", self.minecraft(), "--sheet-plan", str(recipe)]
         summary = self.run_tool("plan", *flags)
@@ -160,10 +160,10 @@ class TextureTests(unittest.TestCase):
         source = self.client / "sheet.png"
         recipe = self.client / "sheet.json"
         flags = ["--mode", "original", "--sheet-plan", str(recipe)]
-        recipe.write_bytes(bt.encode(dict(textures=["mycraft:plate"] * 2, brief="Iron")))
+        recipe.write_bytes(bt.encode(dict(textures=["coppermine:plate"] * 2, brief="Iron")))
         with self.assertRaisesRegex(ValueError, "unique"):
             self.run_tool("plan", *flags)
-        recipe.write_bytes(bt.encode(dict(textures=["mycraft:plate"], brief="Iron")))
+        recipe.write_bytes(bt.encode(dict(textures=["coppermine:plate"], brief="Iron")))
         Image.new("RGBA", (1024, 1024)).save(source)
         with self.assertRaisesRegex(ValueError, "opaque"):
             self.run_tool("pack", *flags, "--sheet-art", str(source))
@@ -181,8 +181,8 @@ class TextureTests(unittest.TestCase):
         self.run_tool("pack", "--mode", "original")
         self.assertEqual(path.read_bytes(), first)
         with zipfile.ZipFile(path) as pack:
-            self.assertEqual(pack.read("assets/mycraft/textures/item/key.png"), item)
-            self.assertEqual(pack.read("assets/mycraft/textures/block/plate.png"), block)
+            self.assertEqual(pack.read("assets/coppermine/textures/item/key.png"), item)
+            self.assertEqual(pack.read("assets/coppermine/textures/block/plate.png"), block)
             self.assertEqual(len(pack.namelist()), 3)
         self.request.assert_not_called()
 
@@ -217,13 +217,13 @@ class TextureTests(unittest.TestCase):
         self.assertEqual(snapshot, path.read_bytes())
         with Image.open(self.sprites / "plate.png") as original:
             self.assertEqual(original.size, (16, 16))
-        self.model("added", {"textures": {"side": "mycraft:block/power/side"}})
+        self.model("added", {"textures": {"side": "coppermine:block/power/side"}})
         self.run_tool("build", "--max-requests", "1")
         self.assertIsNone(self.request.call_args.args[1])
         with zipfile.ZipFile(self.work / bt.PACK) as pack:
             self.assertEqual(json.loads(pack.read("pack.mcmeta"))["pack"]["pack_format"], 34)
-            self.assertEqual(set(pack.namelist()), {"pack.mcmeta", "assets/mycraft/textures/block/plate.png",
-                                                    "assets/mycraft/textures/block/power/side.png"})
+            self.assertEqual(set(pack.namelist()), {"pack.mcmeta", "assets/coppermine/textures/block/plate.png",
+                                                    "assets/coppermine/textures/block/power/side.png"})
             self.assertIsNone(pack.testzip())
 
     def test_incremental_pack_keeps_full_collection_across_checkout_versions(self):
@@ -247,10 +247,10 @@ class TextureTests(unittest.TestCase):
         with zipfile.ZipFile(installed) as pack:
             self.assertEqual(len(pack.namelist()), 6)
             self.assertEqual(pack.read("pack.png"), badge)
-            self.assertEqual(pack.read("assets/mycraft/textures/item/bearing.png"), item)
-            self.assertEqual(pack.read("assets/mycraft/textures/block/newer.png"), newer)
-            self.assertEqual(pack.read("assets/mycraft/textures/block/newer.png.mcmeta"), meta)
-            self.assertIn("assets/mycraft/textures/block/plate.png", pack.namelist())
+            self.assertEqual(pack.read("assets/coppermine/textures/item/bearing.png"), item)
+            self.assertEqual(pack.read("assets/coppermine/textures/block/newer.png"), newer)
+            self.assertEqual(pack.read("assets/coppermine/textures/block/newer.png.mcmeta"), meta)
+            self.assertIn("assets/coppermine/textures/block/plate.png", pack.namelist())
         previous = installed.read_bytes()
         bt.save(collection / "pack.png", b"corrupt")
         with self.assertRaisesRegex(ValueError, "Collection asset changed"):
@@ -265,9 +265,9 @@ class TextureTests(unittest.TestCase):
         self.run_tool("build", "--namespace", "all", "--max-requests", "1")
         with zipfile.ZipFile(self.work / bt.PACK) as pack:
             self.assertIn("assets/factory/textures/block/pump/plate.png", pack.namelist())
-            self.assertIn("assets/mycraft/textures/block/plate.png", pack.namelist())
+            self.assertIn("assets/coppermine/textures/block/plate.png", pack.namelist())
             self.assertNotIn("assets/factory/textures/block/virtual.png", pack.namelist())
-        self.assertIn("mycraft:shared", (self.work / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("coppermine:shared", (self.work / "index.html").read_text(encoding="utf-8"))
         with zipfile.ZipFile(self.client / "resourcepacks/style.zip", "w") as pack:
             pack.writestr("pack.mcmeta", "{}")
             pack.writestr("assets/factory/models/block/pump.json",
@@ -290,18 +290,18 @@ class TextureTests(unittest.TestCase):
         self.assertIn("house palette", self.request.call_args.args[0]["prompt"])
 
     def test_effective_parent_slots_multipart_direct_faces_and_path_guards(self):
-        models = {"base": {"textures": {"x": "mycraft:block/a", "other": "minecraft:block/stone"},
-                           "elements": [{"faces": {"up": {"texture": "mycraft:block/c"}}}]},
-                  "lit": {"parent": "mycraft:block/base", "textures": {"x": "mycraft:block/b"}}}
-        states = {"machine": {"multipart": [{"apply": [{"model": "mycraft:block/base"},
-                                                       {"model": "mycraft:block/lit"}]}]}}
-        by_model, blocks = catalog(models, states, "mycraft")
+        models = {"base": {"textures": {"x": "coppermine:block/a", "other": "minecraft:block/stone"},
+                           "elements": [{"faces": {"up": {"texture": "coppermine:block/c"}}}]},
+                  "lit": {"parent": "coppermine:block/base", "textures": {"x": "coppermine:block/b"}}}
+        states = {"machine": {"multipart": [{"apply": [{"model": "coppermine:block/base"},
+                                                       {"model": "coppermine:block/lit"}]}]}}
+        by_model, blocks = catalog(models, states, "coppermine")
         self.assertEqual(by_model["lit"], {"b", "c"})
         self.assertEqual(blocks["machine"], {"a", "b", "c"})
-        models["base"]["parent"] = "mycraft:block/lit"
+        models["base"]["parent"] = "coppermine:block/lit"
         with self.assertRaises(ValueError):
-            catalog(models, states, "mycraft")
-        self.model("escape", {"textures": {"x": "mycraft:block/../../bad"}})
+            catalog(models, states, "coppermine")
+        self.model("escape", {"textures": {"x": "coppermine:block/../../bad"}})
         with self.assertRaises(ValueError):
             self.run_tool("build", "--max-requests", "5")
         self.request.assert_not_called()
@@ -318,7 +318,7 @@ class TextureTests(unittest.TestCase):
         self.request.assert_called_once()
         with zipfile.ZipFile(self.work / bt.PACK) as pack:
             self.assertIn("assets/factory/textures/block/foreign_only.png", pack.namelist())
-            self.assertNotIn("assets/mycraft/textures/block/foreign_only.png", pack.namelist())
+            self.assertNotIn("assets/coppermine/textures/block/foreign_only.png", pack.namelist())
 
     def test_alpha_order_and_animation_metadata_round_trip(self):
         strip = Image.new("RGBA", (16, 32), "red")
@@ -329,7 +329,7 @@ class TextureTests(unittest.TestCase):
         (self.sprites / "plate.png.mcmeta").write_bytes(meta)
         self.run_tool("build", "--max-requests", "1")
         with zipfile.ZipFile(self.work / bt.PACK) as pack:
-            entry = "assets/mycraft/textures/block/plate.png"
+            entry = "assets/coppermine/textures/block/plate.png"
             self.assertEqual(pack.read(entry + ".mcmeta"), meta)
             image = Image.open(io.BytesIO(pack.read(entry)))
             self.assertEqual(image.size, (64, 128))

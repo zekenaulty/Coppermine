@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 public final class ArmorAppearance {
     private static final State NONE = new State(-1, 0, 0, 0, false);
     private static final List<ResourceLocation> TEXTURES = java.util.stream.IntStream.range(0, 5)
-        .mapToObj(tier -> ResourceLocation.fromNamespaceAndPath("mycraft", "textures/models/armor/clockwork_" + tier + ".png"))
+        .mapToObj(tier -> ResourceLocation.fromNamespaceAndPath("coppermine", "textures/models/armor/clockwork_" + tier + ".png"))
         .toList();
 
     private ArmorAppearance() {}

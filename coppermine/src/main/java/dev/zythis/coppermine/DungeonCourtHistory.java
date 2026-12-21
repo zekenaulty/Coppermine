@@ -28,11 +28,11 @@ import net.neoforged.neoforge.common.IOUtilities;
 import net.neoforged.neoforge.event.level.LevelEvent;
 
 /** A partially generated cell finishes with the court pool and terrain rules in effect at their respective cutovers. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 final class DungeonCourtHistory {
-    private static final String COURTS = "mycraft_underworks_courts_v2.dat";
-    private static final String TERRAIN = "mycraft_underworks_terrain_v3.dat";
-    private static final Pattern LIBRARY = Pattern.compile("mycraft_underworks_library_(\\d+)\\.dat");
+    private static final String COURTS = "coppermine_underworks_courts_v2.dat";
+    private static final String TERRAIN = "coppermine_underworks_terrain_v3.dat";
+    private static final Pattern LIBRARY = Pattern.compile("coppermine_underworks_library_(\\d+)\\.dat");
     private static final Pattern REGION = Pattern.compile("r\\.(-?\\d+)\\.(-?\\d+)\\.mca");
     private static final LoadingCache<ServerLevel, DungeonCourtHistory> LEVELS = CacheBuilder.newBuilder()
         .weakKeys().build(new CacheLoader<>() {
@@ -127,7 +127,7 @@ final class DungeonCourtHistory {
         }
         var cutovers = new TreeMap<Integer, Map<Long, Long>>();
         if (!library.isEmpty()) {
-            try (var paths = Files.newDirectoryStream(data, "mycraft_underworks_library_*.dat")) {
+            try (var paths = Files.newDirectoryStream(data, "coppermine_underworks_library_*.dat")) {
                 for (var file : paths) {
                     var match = LIBRARY.matcher(file.getFileName().toString());
                     if (!match.matches()) continue;
@@ -139,7 +139,7 @@ final class DungeonCourtHistory {
             }
             if (!cutovers.containsKey(library.size())) {
                 var occupied = scanRegions(dimension.resolve("region"));
-                writeSnapshot(data.resolve("mycraft_underworks_library_" + library.size() + ".dat"), 4, occupied);
+                writeSnapshot(data.resolve("coppermine_underworks_library_" + library.size() + ".dat"), 4, occupied);
                 cutovers.put(library.size(), occupied);
             }
         }

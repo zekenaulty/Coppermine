@@ -27,9 +27,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** The same weapons are developed at the ordinary Equipment bench; their rounds and fittings are ordinary crafted items. */
 public final class FlintlockContent {
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "mycraft");
-    private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, "mycraft");
-    private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, "mycraft");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "coppermine");
+    private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, "coppermine");
+    private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, "coppermine");
 
     public static final Supplier<Item> PISTOL = ITEMS.register("flintlock_pistol", FlintlockPistol::new);
     public static final Supplier<Item> SHOTGUN = ITEMS.register("clockwork_shotgun", ClockworkShotgun::new);
@@ -51,7 +51,7 @@ public final class FlintlockContent {
     public static final List<Supplier<Item>> FITTINGS = List.of(BARREL, ACTION, SIGHT, REPAIR_KIT, LOADER, MAGAZINE, FOCUS, DOUBLE_BARREL);
     public static final Supplier<EntityType<FlintlockShot>> SHOT = ENTITIES.register("flintlock_shot", () ->
         EntityType.Builder.<FlintlockShot>of(FlintlockShot::new, MobCategory.MISC)
-            .sized(.18f, .18f).clientTrackingRange(8).updateInterval(1).build("mycraft:flintlock_shot"));
+            .sized(.18f, .18f).clientTrackingRange(8).updateInterval(1).build("coppermine:flintlock_shot"));
     public static final Supplier<RecipeSerializer<PistolRepairRecipe>> REPAIR = SERIALIZERS.register("flintlock_repair",
         () -> new SimpleCraftingRecipeSerializer<>(PistolRepairRecipe::new));
 

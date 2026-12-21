@@ -18,7 +18,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class IntegratedKilnBlock extends AbstractFurnaceBlock {
     private static final MapCodec<IntegratedKilnBlock> CODEC=simpleCodec(IntegratedKilnBlock::new);
     public IntegratedKilnBlock(Properties props){super(props);}

@@ -1,7 +1,7 @@
 from PIL import Image,ImageDraw
 from pathlib import Path
 import json
-r=Path('coppermine/src/main/resources/assets/mycraft');(r/'textures/item').mkdir(parents=True,exist_ok=True)
+r=Path('coppermine/src/main/resources/assets/coppermine');(r/'textures/item').mkdir(parents=True,exist_ok=True)
 for name in ['spring_cell','spring_cell_matrix','spring_cell_core','spring_anklet','survey_lens','armor_laminate','flight_governor','spring_expander','rotor_harness']:
  im=Image.new('RGBA',(16,16));d=ImageDraw.Draw(im);edge='#292c2b';steel='#6c7e83';brass='#c69341';light='#f2d18b';copper='#bb744b'
  if name.startswith('spring_cell'):
@@ -18,7 +18,7 @@ for name in ['spring_cell','spring_cell_matrix','spring_cell_core','spring_ankle
   d.polygon([(3,11),(5,13),(12,6),(10,4)],fill=brass);d.ellipse((7,1,15,9),fill=edge);d.ellipse((8,2,14,8),fill=light);d.ellipse((9,3,13,7),fill='#74cad0');d.point((10,4),fill='white')
  else:
   d.polygon([(7,1),(14,4),(13,12),(7,15),(1,11),(2,4)],fill=edge);d.polygon([(7,2),(13,5),(12,11),(7,13),(2,10),(3,5)],fill=copper if name=='armor_laminate' else brass);d.rectangle((5,5,10,10),fill=steel);d.rectangle((6,6,9,9),fill=light)
- im.save(r/'textures/item'/f'{name}.png');(r/'models/item'/f'{name}.json').write_text(json.dumps({'parent':'minecraft:item/generated','textures':{'layer0':f'mycraft:item/{name}'}},indent=2)+'\n')
+ im.save(r/'textures/item'/f'{name}.png');(r/'models/item'/f'{name}.json').write_text(json.dumps({'parent':'minecraft:item/generated','textures':{'layer0':f'coppermine:item/{name}'}},indent=2)+'\n')
 
 # Fittings have their own editable silhouettes; keep a full equipment rebuild consistent.
 import runpy

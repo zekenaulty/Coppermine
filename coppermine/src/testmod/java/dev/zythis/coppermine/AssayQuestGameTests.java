@@ -21,7 +21,7 @@ import net.neoforged.neoforge.gametest.*;
 import java.util.Objects;
 import java.util.UUID;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class AssayQuestGameTests {
     private static Item item(String resource) {
@@ -60,12 +60,12 @@ public final class AssayQuestGameTests {
     @GameTest(template="test_room",timeoutTicks=265)
     public static void eitherFurnaceCanSignAPileReceiptOnlyWhenThePlayerCollectsIt(GameTestHelper h) {
         var level=h.getLevel();
-        var dry=item("mycraft:iron_fines_pile");var washed=item("mycraft:washed_iron_grain_pile");
+        var dry=item("coppermine:iron_fines_pile");var washed=item("coppermine:washed_iron_grain_pile");
         var players=new ServerPlayer[2]; var regular=new AbstractFurnaceBlockEntity[2];var blast=new AbstractFurnaceBlockEntity[2];
         for(int i=0;i<2;i++){
             var p=players[i]=CopperlineGameTests.actor(level,new GameProfile(UUID.randomUUID(),"PileClerk"+i));
             hold(p,11,dry,1);hold(p,12,washed,1);
-            hold(p,13,item("mycraft:copper_fines"),1);hold(p,14,item("mycraft:zinc_fines_pile"),1);
+            hold(p,13,item("coppermine:copper_fines"),1);hold(p,14,item("coppermine:zinc_fines_pile"),1);
             h.assertTrue(has(p,"first_sample")&&has(p,"wheel_trial")&&!has(p,"mill_batch"),"dry piles and loose grades must count while mill credit remains independent");
             var milestone=level.getServer().getAdvancements().get(Copperline.id("assay/mill_batch"));
             h.assertTrue(p.getAdvancements().getOrStartProgress(milestone).getCriterion("held_dry_pile").isDone(),"packed lot failed the weigh-in");
@@ -108,7 +108,7 @@ public final class AssayQuestGameTests {
         var prop=new CommissionRewardGameTests.Supply("assay.dry_receipt","assay_fan_propeller",item("create:propeller"),1);
         var bucket=new CommissionRewardGameTests.Supply("assay.dry_receipt","assay_water_bucket",Items.BUCKET,1);
         var hopper=new CommissionRewardGameTests.Supply("assay.dispatch","assay_receiving_hopper",Items.HOPPER,1);
-        var fine=item("mycraft:iron_fines");var grain=item("mycraft:washed_iron_grain");
+        var fine=item("coppermine:iron_fines");var grain=item("coppermine:washed_iron_grain");
         var chapter=CommissionRewardGameTests.quest("assay.wheel_commission").getChapter();
         hold(p,11,Items.IRON_INGOT,1);hold(p,12,Items.IRON_NUGGET,2);
         CommissionRewardGameTests.claim(p,wheel.reward());CommissionRewardGameTests.claim(p,prop.reward());
@@ -160,9 +160,9 @@ public final class AssayQuestGameTests {
             collect(h,p,wet,Items.IRON_NUGGET,2);
             h.assertTrue(has(p,"wash_receipt")&&folioContains(p,"I handled two clean iron grains"),"wet recipe and two grains failed to sign the native folio");
             h.assertTrue(!has(p,"wheel_trial"),"iron grades by themselves logged copper and zinc");
-            hold(p,16,item("mycraft:copper_fines"),1);
+            hold(p,16,item("coppermine:copper_fines"),1);
             h.assertTrue(!has(p,"wheel_trial"),"wheel trial accepted missing zinc");
-            hold(p,17,item("mycraft:zinc_fines"),1);
+            hold(p,17,item("coppermine:zinc_fines"),1);
             h.assertTrue(has(p,"wheel_trial")&&folioContains(p,"I held iron, copper and zinc fines together"),"holding all three outputs failed to record the wheel trial");
         });
         h.runAtTickTime(466,()->{

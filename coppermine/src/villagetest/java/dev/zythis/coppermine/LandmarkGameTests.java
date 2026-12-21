@@ -13,7 +13,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class LandmarkGameTests {
     @GameTest(template="test_room", timeoutTicks=1500)
@@ -35,7 +35,7 @@ public final class LandmarkGameTests {
                 for (var pos:BlockPos.betweenClosed(at,at.offset(44,43,38)))
                     if (!level.isEmptyBlock(pos)) level.setBlock(pos,Blocks.AIR.defaultBlockState(),2|16);
                 var name = family+"_"+step;
-                var t = level.getStructureManager().get(ResourceLocation.parse("mycraft:landmarks/"+name)).orElseThrow();
+                var t = level.getStructureManager().get(ResourceLocation.parse("coppermine:landmarks/"+name)).orElseThrow();
                 var settings = new StructurePlaceSettings().addProcessor(JigsawReplacementProcessor.INSTANCE);
                 h.assertTrue(t.placeInWorld(level,at,at,settings,RandomSource.create(index++),3),name);
                 h.assertTrue(level.getBlockState(at.offset(22,0,0)).is(Blocks.STONE_BRICKS),name+" missing entrance");

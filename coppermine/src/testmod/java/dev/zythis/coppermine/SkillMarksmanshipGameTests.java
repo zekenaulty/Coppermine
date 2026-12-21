@@ -25,7 +25,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Native bow releases bridge the shared practice ledger and its purchased passives without depending on the pistol. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class SkillMarksmanshipGameTests {
     private static final InteractionHand MAIN = InteractionHand.MAIN_HAND;
     private static ServerPlayer actor(GameTestHelper h) {

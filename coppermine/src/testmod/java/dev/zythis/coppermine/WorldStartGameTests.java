@@ -44,7 +44,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.*;
 
 /** World types, the start kit, the peaceful Overworld and the Wild Gate. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class WorldStartGameTests {
     @GameTest(template="test_room",timeoutTicks=20)

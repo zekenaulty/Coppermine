@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class VerticalShiftGearboxItem extends BlockItem {
     private final String id;
     public VerticalShiftGearboxItem(Block b,Properties p,String id){super(b,p);this.id=id;}
-    @Override public String getDescriptionId(){return "item.mycraft."+id;}
+    @Override public String getDescriptionId(){return "item.coppermine."+id;}
     @Override public void registerBlocks(Map<Block,Item> map,Item item){} // Keep the horizontal item as Block.asItem().
     @Override protected BlockState getPlacementState(BlockPlaceContext c){
         var state=super.getPlacementState(c);if(state==null)return null;

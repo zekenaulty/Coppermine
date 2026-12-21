@@ -21,7 +21,7 @@ class WorkshopMetadata(unittest.TestCase):
             archive = root / "workshop.zip"
             image = io.BytesIO()
             Image.new("RGBA", (64, 128), "red").save(image, format="PNG")
-            path = "assets/mycraft/textures/block/wheel.png"
+            path = "assets/coppermine/textures/block/wheel.png"
             timing = b'{"animation":{"frametime":3}}\n'
             with ZipFile(archive, "w") as pack:
                 pack.writestr(path, image.getvalue())

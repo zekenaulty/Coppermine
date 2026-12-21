@@ -160,7 +160,7 @@ public final class WorldEditPaletteCommands {
         var registry = source.registryAccess().registryOrThrow(Registries.PROCESSOR_LIST);
         var style = registry.get(raw);
         if (style == null && raw.getNamespace().equals("minecraft"))
-            style = registry.get(ResourceLocation.fromNamespaceAndPath("mycraft", raw.getPath()));
+            style = registry.get(ResourceLocation.fromNamespaceAndPath("coppermine", raw.getPath()));
         if (style == null) {
             source.sendFailure(Component.literal("Unknown style: " + raw + ". See /worldedit palette list."));
             return null;

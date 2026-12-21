@@ -33,12 +33,12 @@ public final class GolemContent {
     public static final String MADE_ASSEMBLY_GOLEM = "quarry/made_assembly_golem";
     public static final double ASSEMBLY_GOLEM_STRESS = 12.0;
 
-    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "mycraft");
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "mycraft");
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "coppermine");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "coppermine");
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
-            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "mycraft");
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "coppermine");
     private static final DeferredRegister<MenuType<?>> MENUS =
-            DeferredRegister.create(Registries.MENU, "mycraft");
+            DeferredRegister.create(Registries.MENU, "coppermine");
     public static final DeferredHolder<MenuType<?>,MenuType<WorkerProductionMenu>> PRODUCTION_MENU =
             MENUS.register("worker_production",()-> IMenuTypeExtension.create(WorkerProductionMenu::new));
 
@@ -56,7 +56,7 @@ public final class GolemContent {
                         @Override
                         public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flags) {
                             super.appendHoverText(stack, ctx, lines, flags);
-                            lines.add(Component.translatable("block.mycraft.mechanical_assembly_golem.hint")
+                            lines.add(Component.translatable("block.coppermine.mechanical_assembly_golem.hint")
                                     .withStyle(ChatFormatting.GRAY));
                             var packed = stack.getOrDefault(FanModuleContent.CARGO.get(), CustomData.EMPTY);
                             if (!packed.isEmpty() && ctx.registries() != null) {

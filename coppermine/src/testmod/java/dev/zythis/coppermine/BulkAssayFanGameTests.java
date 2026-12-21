@@ -24,12 +24,12 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class BulkAssayFanGameTests {
     private static Item item(String id) {return BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(id)).orElseThrow();}
-    private static Item dry(String metal){return item("mycraft:"+metal+"_fines_pile");}
-    private static Item washed(String metal){return item("mycraft:washed_"+metal+"_grain_pile");}
+    private static Item dry(String metal){return item("coppermine:"+metal+"_fines_pile");}
+    private static Item washed(String metal){return item("coppermine:washed_"+metal+"_grain_pile");}
     private static Item ingot(String metal){return item((metal.equals("zinc")?"create:":"minecraft:")+metal+"_ingot");}
     private static boolean stack(ItemStack s,Item item,int n){return s.is(item)&&s.getCount()==n;}
     static final class Lane {
@@ -82,7 +82,7 @@ public class BulkAssayFanGameTests {
     @GameTest(template="test_room",timeoutTicks=1200) public static void lavaAndWaterProcessGoldPiles(GameTestHelper h){compare(h,"gold");}
     @GameTest(template="test_room",timeoutTicks=880) public static void droppedUnpackedFinesKeepTheirOrdinaryNuggetAndGrainRoutes(GameTestHelper h){
         var hot=new Lane(h,2,true);var wet=new Lane(h,5,false);var hotDepot=hot.depot(3);var freshIngot=hot.depot(4);
-        Item fine=item("mycraft:iron_fines"),grain=item("mycraft:washed_iron_grain");var entities=new ItemEntity[2];
+        Item fine=item("coppermine:iron_fines"),grain=item("coppermine:washed_iron_grain");var entities=new ItemEntity[2];
         long[] start={-1},dry={-1},wash={-1},onDepot={-1};
         h.startSequence().thenWaitUntil(()->h.assertTrue(hot.ready()&&wet.ready(),"waiting for lava and washing airflow"))
           .thenExecute(()->{

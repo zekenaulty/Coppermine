@@ -37,7 +37,7 @@ import top.theillusivec4.curios.common.inventory.container.CuriosContainer;
 import top.theillusivec4.curios.common.inventory.container.CuriosContainerProvider;
 
 /** Validate navigation authority and cursor conservation independently of the native client click review. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class ProjectTableReturnGameTests {
     private static final class Viewer extends ServerPlayer {
         final List<MenuProvider> opened = new ArrayList<>();

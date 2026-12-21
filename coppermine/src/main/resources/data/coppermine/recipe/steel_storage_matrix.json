@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DMD",
+    "MPM",
+    "DMD"
+  ],
+  "key": {
+    "D": {
+      "item": "coppermine:steel_ingot"
+    },
+    "M": {
+      "item": "coppermine:precision_storage_matrix"
+    },
+    "P": {
+      "item": "coppermine:drive_cog_core"
+    }
+  },
+  "result": {
+    "id": "coppermine:steel_storage_matrix",
+    "count": 1
+  }
+}

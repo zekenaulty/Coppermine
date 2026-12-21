@@ -46,7 +46,7 @@ import net.minecraft.world.level.block.EntityBlock;
  * Display-only inventory filters (#243). A view (a station drawer, a belt's drawer) keeps its own choices per player,
  * so they survive closing the screen, logging out and restarting, and never follow another player. Filters only
  * choose which groups a grid shows: crafting, reserves, logistics and stored counts never see them, and Reset brings
- * every item back. The client keeps its store in {@code config/copperline-view-filters.json}.
+ * every item back. The client keeps its store in {@code config/coppermine-view-filters.json}.
  */
 public final class ItemFilters {
     private ItemFilters() {}
@@ -64,8 +64,8 @@ public final class ItemFilters {
     public enum Category {
         BUILDING, ORES_METALS, MACHINERY, COMPONENTS, SEEDS_CROPS, FOOD, TOOLS, EQUIPMENT, MISC;
         public String key() { return name().toLowerCase(Locale.ROOT); }
-        public Component label() { return Component.translatable("gui.mycraft.filters.category." + key()); }
-        public Component help() { return Component.translatable("gui.mycraft.filters.category." + key() + ".help"); }
+        public Component label() { return Component.translatable("gui.coppermine.filters.category." + key()); }
+        public Component help() { return Component.translatable("gui.coppermine.filters.category." + key() + ".help"); }
     }
 
     private static TagKey<Item> tag(String id) { return ItemTags.create(ResourceLocation.parse(id)); }
@@ -81,7 +81,7 @@ public final class ItemFilters {
     private static final List<TagKey<Item>> TOOL_TAGS = List.of(tag("c:tools"));
     private static final List<TagKey<Item>> EQUIPMENT_TAGS = List.of(tag("c:armors"), tag("minecraft:swords"), tag("c:tools/shield"));
     /** Mods whose loose parts count as machine parts when nothing more specific claims them. */
-    private static final List<String> MACHINE_MODS = List.of("create", "mycraft");
+    private static final List<String> MACHINE_MODS = List.of("create", "coppermine");
 
     private static boolean any(ItemStack stack, List<TagKey<Item>> tags) {
         for (var tag : tags) if (stack.is(tag)) return true;
@@ -283,7 +283,7 @@ public final class ItemFilters {
     }
     /** Tags changed: rebuild on next use. */
     public static void forgetServer() { synchronized (ItemFilters.class) { dedicated = null; } }
-    @net.neoforged.fml.common.EventBusSubscriber(modid = "mycraft")
+    @net.neoforged.fml.common.EventBusSubscriber(modid = "coppermine")
     public static final class ServerRefresh {
         private ServerRefresh() {}
         @net.neoforged.bus.api.SubscribeEvent

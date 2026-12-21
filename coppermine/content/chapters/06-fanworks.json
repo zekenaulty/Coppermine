@@ -16,7 +16,7 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:fanworks/water_trial"
+          "value": "coppermine:fanworks/water_trial"
         }
       ],
       "rewards": [
@@ -29,7 +29,7 @@
         "The same washing machinery gives new supply choices: gravel keeps its flint and iron-nugget chances and adds a 25% Tin Fines chance; sand keeps its clay chance and adds a 10% Gold Fines chance. Zinc Fines still double into washed grains and now give a 1/18 Gunpowder chance. Nine-fines zinc piles double into washed piles with a 50% Gunpowder chance, preserving the same average powder yield per fine."
       ],
       "facts": [
-        "mycraft:fanworks/water_trial"
+        "coppermine:fanworks/water_trial"
       ],
       "journal": "I read the wash-house plate. The depot returned two washed measures for the dry measure we put on it."
     },
@@ -37,14 +37,14 @@
       "id": "made_chamber",
       "title": "A wash house at the mine",
       "subtitle": "Four fans in a single case",
-      "icon": "mycraft:hydraulic_washing_chamber",
+      "icon": "coppermine:hydraulic_washing_chamber",
       "x": 1,
       "y": -1,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:fanworks/made_chamber"
+          "value": "coppermine:fanworks/made_chamber"
         }
       ],
       "requires": [
@@ -56,7 +56,7 @@
         "Try a dry iron pile. Take both washed piles down to the kiln. One bucket stays in the chamber while work continues. A pipe and mechanical pump can fill or drain the same front port."
       ],
       "facts": [
-        "mycraft:fanworks/made_chamber"
+        "coppermine:fanworks/made_chamber"
       ],
       "journal": "The four fans came down the mine in one crate. We kept the wash-house depot in service."
     },
@@ -71,7 +71,7 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:fanworks/lava_trial"
+          "value": "coppermine:fanworks/lava_trial"
         }
       ],
       "rewards": [
@@ -83,7 +83,7 @@
         "The crew gets two fluid pipes. This mark and the earlier four-stone kiln trial unlock the Thermal Exchanger drawing at the Project Table."
       ],
       "facts": [
-        "mycraft:fanworks/lava_trial"
+        "coppermine:fanworks/lava_trial"
       ],
       "journal": "The glaze-house depot recorded the sand turning into glass. The shaft was running and the furnace fire was out."
     },
@@ -91,14 +91,14 @@
       "id": "made_exchanger",
       "title": "Keep the old kiln",
       "subtitle": "Give the kiln a second heat source",
-      "icon": "mycraft:thermal_exchanger",
+      "icon": "coppermine:thermal_exchanger",
       "x": 1,
       "y": 1,
       "optional": true,
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:fanworks/made_exchanger"
+          "value": "coppermine:fanworks/made_exchanger"
         }
       ],
       "requires": [
@@ -111,7 +111,7 @@
         "Try sand or assay stock with the fuel reserve empty. End the shift by reclaiming the lava with an empty bucket. Food still needs fuel. Keep the kiln’s feed and outlet clear of the exchanger."
       ],
       "facts": [
-        "mycraft:fanworks/made_exchanger"
+        "coppermine:fanworks/made_exchanger"
       ],
       "journal": "The fitter delivered the exchanger. The old kiln can keep its hinges and drawers."
     }

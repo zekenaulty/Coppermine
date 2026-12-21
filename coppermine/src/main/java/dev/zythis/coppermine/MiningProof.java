@@ -27,7 +27,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 
 /** A personal, profile-specific operation. Possession, including a pocket reward, cannot sign it. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class MiningProof {
     // Keep proof separate from the shop's accounting for manufactured items, even for the same material.
     static final ResourceLocation GOLD = Copperline.id("mining_proof/gold");
@@ -88,7 +88,7 @@ public final class MiningProof {
         if (FIRING.equals(recipe) && matches(CARBON, output)) return CARBON;
         if (output.is(Items.GOLD_INGOT)) return GOLD;
         // Smelting an old tool down to a nugget is recycling.
-        if (output.is(Items.GOLD_NUGGET) && recipe.getNamespace().equals("mycraft")
+        if (output.is(Items.GOLD_NUGGET) && recipe.getNamespace().equals("coppermine")
                 && (recipe.getPath().equals("smelting/gold_fines") || recipe.getPath().equals("smelting/washed_gold_grain")))
             return GOLD;
         return null;

@@ -67,7 +67,7 @@ class LivestockTests(unittest.TestCase):
     def test_uncertain_inputs_are_inherited(self):
         layer = fixture("fleece")
         info, data = row("sheep/sheep_fur"), lm.png(layer)
-        for change in ({"Namespace": "mycraft"}, {"Texture": "entity/sheep/sheep"}, {"Animated": "True"}):
+        for change in ({"Namespace": "coppermine"}, {"Texture": "entity/sheep/sheep"}, {"Animated": "True"}):
             self.assertIsNone(lm.render(info | change, data, None, self.swatches)[0])
         self.assertIsNone(lm.render(info, data, b"{}", self.swatches)[0])
         self.assertIsNone(lm.render(info, lm.png(layer.resize((128, 64))), None, self.swatches)[0])

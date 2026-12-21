@@ -45,7 +45,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Village styles: family repaints, the shipped world styles, styled generation and WorldEdit's palette apply. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class PaletteGameTests {
     @GameTest(template = "test_room")
@@ -129,7 +129,7 @@ public final class PaletteGameTests {
             var tag = p.createTag(context);
             var reloaded = new PoolElementStructurePiece(context, tag);
             h.assertTrue(reloaded.getElement().toString().equals(p.getElement().toString()), "a styled piece did not reload: " + p.getElement());
-            if (tag.toString().contains("mycraft:village_style/sky")) styledSaves++;
+            if (tag.toString().contains("coppermine:village_style/sky")) styledSaves++;
         }
         h.assertTrue(styledSaves > 0, "no saved piece names the Sky Island style");
         var bounds = BoundingBox.encapsulatingBoxes(pieces.stream().map(p -> p.getBoundingBox()).toList()).orElseThrow();
@@ -146,9 +146,9 @@ public final class PaletteGameTests {
         for (var piece : pieces) {
             if (!(piece instanceof PoolElementStructurePiece p)) continue;
             String element = p.getElement().toString();
-            if (element.contains("/villagers/") || element.contains("mycraft:astra")) continue;
+            if (element.contains("/villagers/") || element.contains("coppermine:astra")) continue;
             // Industry and the works quarter keep their commissioned palettes, so they still match their plans.
-            boolean industry = element.contains("mycraft:village/v1/") || element.contains("mycraft:village/works/");
+            boolean industry = element.contains("coppermine:village/v1/") || element.contains("coppermine:village/works/");
             var box = p.getBoundingBox();
             for (var at : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
                 String path = BuiltInRegistries.BLOCK.getKey(level.getBlockState(at).getBlock()).getPath();
@@ -218,19 +218,19 @@ public final class PaletteGameTests {
 
     @GameTest(template = "test_room")
     public static void biomeCasesPickTheFirstMatchingBiome(GameTestHelper h) {
-        h.assertTrue(paint(h, "mycraft:biome_style", "minecraft:cherry_grove", Blocks.OAK_PLANKS.defaultBlockState()).is(Blocks.CHERRY_PLANKS), "cherry grove");
-        h.assertTrue(paint(h, "mycraft:biome_style", "minecraft:snowy_taiga", Blocks.YELLOW_WOOL.defaultBlockState()).is(Blocks.BLUE_WOOL), "snowy must come before taiga");
-        h.assertTrue(paint(h, "mycraft:biome_style", "minecraft:taiga", Blocks.YELLOW_WOOL.defaultBlockState()).is(Blocks.BROWN_WOOL), "taiga");
-        h.assertTrue(paint(h, "mycraft:biome_style", "minecraft:crimson_forest", Blocks.OAK_LOG.defaultBlockState()).is(Blocks.CRIMSON_STEM), "nether logs are stems");
-        h.assertTrue(paint(h, "mycraft:biome_style", "minecraft:mangrove_swamp", Blocks.COBBLESTONE.defaultBlockState()).is(Blocks.MUD_BRICKS), "plural counterpart");
-        h.assertTrue(paint(h, "mycraft:biome_style", "minecraft:plains", Blocks.OAK_PLANKS.defaultBlockState()).is(Blocks.OAK_PLANKS), "plains has no biome case");
-        h.assertTrue(paint(h, "mycraft:biome_style", "minecraft:plains", Blocks.FURNACE.defaultBlockState()).is(Blocks.FURNACE), "unmapped blocks never change");
+        h.assertTrue(paint(h, "coppermine:biome_style", "minecraft:cherry_grove", Blocks.OAK_PLANKS.defaultBlockState()).is(Blocks.CHERRY_PLANKS), "cherry grove");
+        h.assertTrue(paint(h, "coppermine:biome_style", "minecraft:snowy_taiga", Blocks.YELLOW_WOOL.defaultBlockState()).is(Blocks.BLUE_WOOL), "snowy must come before taiga");
+        h.assertTrue(paint(h, "coppermine:biome_style", "minecraft:taiga", Blocks.YELLOW_WOOL.defaultBlockState()).is(Blocks.BROWN_WOOL), "taiga");
+        h.assertTrue(paint(h, "coppermine:biome_style", "minecraft:crimson_forest", Blocks.OAK_LOG.defaultBlockState()).is(Blocks.CRIMSON_STEM), "nether logs are stems");
+        h.assertTrue(paint(h, "coppermine:biome_style", "minecraft:mangrove_swamp", Blocks.COBBLESTONE.defaultBlockState()).is(Blocks.MUD_BRICKS), "plural counterpart");
+        h.assertTrue(paint(h, "coppermine:biome_style", "minecraft:plains", Blocks.OAK_PLANKS.defaultBlockState()).is(Blocks.OAK_PLANKS), "plains has no biome case");
+        h.assertTrue(paint(h, "coppermine:biome_style", "minecraft:plains", Blocks.FURNACE.defaultBlockState()).is(Blocks.FURNACE), "unmapped blocks never change");
         h.succeed();
     }
 
     @GameTest(template = "test_room")
     public static void theBiomeLayerWinsAndTheWorldStyleFillsTheRest(GameTestHelper h) {
-        var sky = "mycraft:village_style/sky";
+        var sky = "coppermine:village_style/sky";
         h.assertTrue(paint(h, sky, "minecraft:jungle", Blocks.COBBLESTONE.defaultBlockState()).is(Blocks.MOSSY_COBBLESTONE),
             "the world style repainted the jungle's mossy cobblestone");
         h.assertTrue(paint(h, sky, "minecraft:jungle", Blocks.OAK_PLANKS.defaultBlockState()).is(Blocks.JUNGLE_PLANKS), "jungle wood");

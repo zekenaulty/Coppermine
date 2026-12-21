@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 
 /**
- * Material effects shared by the Omni-Tool, Clockwork Armor and Clockwork Flintlock: the item data map {@code mycraft:omni_material}
+ * Material effects shared by the Omni-Tool, Clockwork Armor and Clockwork Flintlock: the item data map {@code coppermine:omni_material}
  * ({@code data/<ns>/data_maps/item/omni_material.json}). Any item listed there can be invested in a tool at a
  * Toolmaking Module; a datapack can rebalance a material or add another mod's metal without code.
  *

@@ -38,7 +38,7 @@ import net.neoforged.neoforge.client.event.InputEvent;
  * are bootstrap, equipment, portable, refinery, table, state and capture. It never synthesizes keys or selector screens:
  * native input must exercise the production controls, and receipts report the resulting live state.
  */
-@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT)
+@EventBusSubscriber(modid="coppermine",value=Dist.CLIENT)
 public final class OmniEquipmentReviewCapture {
     private static final String REQUEST="omni-equipment-review.request";
     private static final ArrayDeque<JsonObject> INPUTS=new ArrayDeque<>();

@@ -20,7 +20,7 @@ import java.util.List;
 
 /** Kitchen supplies work in an ordinary survival world, independent of the station ledger. */
 public final class FieldKitContent {
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "mycraft");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "coppermine");
     private static final ResourceLocation FIRST_SUPPER = Copperline.id("field/first_supper");
     public static final DeferredHolder<Item, Item> SEED_PATTY = ITEMS.register("seed_patty", () ->
             supply("seed_patty", new Item.Properties().food(new FoodProperties.Builder()
@@ -40,7 +40,7 @@ public final class FieldKitContent {
     private static Item supply(String key, Item.Properties props) {
         return new Item(props) {
             @Override public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
-                lines.add(Component.translatable("item.mycraft." + key + ".hint").withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable("item.coppermine." + key + ".hint").withStyle(ChatFormatting.GRAY));
             }
         };
     }

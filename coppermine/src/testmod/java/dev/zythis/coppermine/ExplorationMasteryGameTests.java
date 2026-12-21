@@ -14,7 +14,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Native travel attributes and unique-site payouts verify all four parts of Wayfarer's Mastery. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class ExplorationMasteryGameTests {
     private record Travel(double movement, double landing, double swimming) {}
 

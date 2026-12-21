@@ -99,7 +99,7 @@ public final class WorldEditMetaTemplateUtil {
         return WorldEditTemplates.resolve(manager, parsedId);
     }
 
-    /** The folders above the template name, for example {@code village/homes} for mycraft:village/homes/cottage. */
+    /** The folders above the template name, for example {@code village/homes} for coppermine:village/homes/cottage. */
     public static String extractCategory(ResourceLocation id) {
         String path = id.getPath();
         int last = path.lastIndexOf('/');

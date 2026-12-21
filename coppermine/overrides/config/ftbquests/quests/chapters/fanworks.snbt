@@ -32,7 +32,7 @@
         {
           "id": "4E9BADD99BDF2891",
           "type": "advancement",
-          "advancement": "mycraft:fanworks/water_trial"
+          "advancement": "coppermine:fanworks/water_trial"
         }
       ]
     },
@@ -41,7 +41,7 @@
       "x": 1,
       "y": -1,
       "icon": {
-        "id": "mycraft:hydraulic_washing_chamber",
+        "id": "coppermine:hydraulic_washing_chamber",
         "count": 1
       },
       "dependencies": [
@@ -54,7 +54,7 @@
         {
           "id": "0A7DFFB1DE9820BB",
           "type": "advancement",
-          "advancement": "mycraft:fanworks/made_chamber"
+          "advancement": "coppermine:fanworks/made_chamber"
         }
       ]
     },
@@ -83,7 +83,7 @@
         {
           "id": "79DE3C786B003EAF",
           "type": "advancement",
-          "advancement": "mycraft:fanworks/lava_trial"
+          "advancement": "coppermine:fanworks/lava_trial"
         }
       ]
     },
@@ -92,7 +92,7 @@
       "x": 1,
       "y": 1,
       "icon": {
-        "id": "mycraft:thermal_exchanger",
+        "id": "coppermine:thermal_exchanger",
         "count": 1
       },
       "dependencies": [
@@ -106,7 +106,7 @@
         {
           "id": "1246A7BBA26C9F16",
           "type": "advancement",
-          "advancement": "mycraft:fanworks/made_exchanger"
+          "advancement": "coppermine:fanworks/made_exchanger"
         }
       ]
     }

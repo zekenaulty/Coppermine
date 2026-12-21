@@ -26,7 +26,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Permanent vanilla-XP purchases with opt-out effects; there is no General practice or refund balance. */
 public final class GeneralSkills {
-    private static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(Registries.ATTRIBUTE, "mycraft");
+    private static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(Registries.ATTRIBUTE, "coppermine");
     /** Native attribute packets keep underwater fog correct without opening the skill menu. */
     public static final Holder<Attribute> CLARITY = attribute("general_water_clarity", .7);
     /** Food-use prediction needs the same duration on both logical sides. */
@@ -41,7 +41,7 @@ public final class GeneralSkills {
     private GeneralSkills() {}
 
     private static Holder<Attribute> attribute(String name, double maximum) {
-        return ATTRIBUTES.register(name, () -> new RangedAttribute("attribute.mycraft." + name, 0, 0, maximum).setSyncable(true));
+        return ATTRIBUTES.register(name, () -> new RangedAttribute("attribute.coppermine." + name, 0, 0, maximum).setSyncable(true));
     }
 
     public static void register(IEventBus bus) {

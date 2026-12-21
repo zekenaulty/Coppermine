@@ -35,7 +35,7 @@ class RaiderTests(unittest.TestCase):
 
     def test_declines_unreviewed_layers(self):
         self.assertEqual(raid.SUPPORTED, {("minecraft", name) for name in NAMES.values()})
-        for changes in ({"Animated": "True"}, {"Namespace": "mycraft"}, {"Texture": "entity/illager/witch"}):
+        for changes in ({"Animated": "True"}, {"Namespace": "coppermine"}, {"Texture": "entity/illager/witch"}):
             self.assertIsNone(self.render("vex", b"", **changes)[0])
         self.assertIsNone(self.render("vex", b"", b"{}")[0])
         for size in ((32, 32), (64, 64)):

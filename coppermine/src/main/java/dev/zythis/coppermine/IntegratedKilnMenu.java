@@ -90,7 +90,7 @@ public final class IntegratedKilnMenu extends AbstractContainerMenu {
         else if(sidePanel && (button==RESET_SIDES || button>=SET_BASE&&button<SET_BASE+FACES.length*MODES.length)){
             if(!(p instanceof ServerPlayer sp)||sp.containerMenu!=this)return false;
             if(!IntegrationContent.mayModify(sp,kiln.getBlockPos(),InteractionHand.MAIN_HAND)){
-                sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("gui.mycraft.kiln.no_edit"),true);
+                sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("gui.coppermine.kiln.no_edit"),true);
                 return false;
             }
             if(button==RESET_SIDES)kiln.resetSides();

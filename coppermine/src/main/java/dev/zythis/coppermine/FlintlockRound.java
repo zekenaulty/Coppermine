@@ -46,7 +46,7 @@ public enum FlintlockRound {
     public boolean laser(){return effect==Effect.LASER;}
     /** Rounds a player can carry; the solar charge exists only inside a pistol. */
     public boolean carried(){return !laser();}
-    public Component label(){return Component.translatable("item.mycraft."+path);}
+    public Component label(){return Component.translatable("item.coppermine."+path);}
 
     public static FlintlockRound of(ItemStack stack){
         if(stack.isEmpty())return null;
@@ -60,10 +60,10 @@ public enum FlintlockRound {
 
     void tooltip(java.util.List<Component> lines){
         // The iron round keeps the hint it has always had.
-        lines.add(Component.translatable(this==IRON?"item.mycraft.flintlock_cartridge.hint":"round.mycraft."+key()+".hint")
+        lines.add(Component.translatable(this==IRON?"item.coppermine.flintlock_cartridge.hint":"round.coppermine."+key()+".hint")
             .withStyle(ChatFormatting.GRAY));
         String sign=bonus>0?"+":"";
-        lines.add(Component.translatable("round.mycraft.stats",sign+(bonus==(int)bonus?String.valueOf((int)bonus):String.valueOf(bonus)),
-            Component.translatable("round.mycraft.tier."+tier)).withStyle(ChatFormatting.DARK_AQUA));
+        lines.add(Component.translatable("round.coppermine.stats",sign+(bonus==(int)bonus?String.valueOf((int)bonus):String.valueOf(bonus)),
+            Component.translatable("round.coppermine.tier."+tier)).withStyle(ChatFormatting.DARK_AQUA));
     }
 }

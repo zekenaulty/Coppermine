@@ -9,10 +9,10 @@ description: Builds or changes Underworks dungeon content. Covers the dungeon di
 
 | Term | Meaning | Owned by |
 | --- | --- | --- |
-| **The Underworks** | The dungeon dimension, `mycraft:dungeon`. It has 23 decks, with floors from Y −48 to 304, each a grid of 64 × 64 rooms. | [docs/dungeon-world.md](../../../docs/dungeon-world.md) |
+| **The Underworks** | The dungeon dimension, `coppermine:dungeon`. It has 23 decks, with floors from Y −48 to 304, each a grid of 64 × 64 rooms. | [docs/dungeon-world.md](../../../docs/dungeon-world.md) |
 | **Room purpose** | Hold, stairwell, vault court, junction, gallery, cistern, crypt or workhall. | `DungeonLayout`, which owns room selection and compass predictions |
 | **Dungeon Hold** | A team's claimed base, reached by Dungeon Gate or Hearthstone. | FTB team claims |
-| **Vault court / survey vault** | A room with one `mycraft:survey_vault` seal. Its encounter has logic inputs, finite guardian waves, a gate and a one-time outlet. | The placed structure owns the encounter. The encounter runtime and shared ledger own its state. `DungeonProgress` grants personal advancements. |
+| **Vault court / survey vault** | A room with one `coppermine:survey_vault` seal. Its encounter has logic inputs, finite guardian waves, a gate and a one-time outlet. | The placed structure owns the encounter. The encounter runtime and shared ledger own its state. `DungeonProgress` grants personal advancements. |
 | **Encounter definition** | Schema-1 JSON in `coppermine/content/dungeons/`: Boolean logic, latches, delays, sequences, waves, gate and indicators. No commands or scripts. | The validator bounds the graph, geometry and allowed guardians |
 | **Room studio draft** | One authored room and encounter from a design JSON. | `scripts/dungeon_studio.py`, [docs/dungeon-studio/README.md](../../../docs/dungeon-studio/README.md) |
 | **Room library** | Append-only batches of rooms that new Underworks cells draw from. Cells keep the catalog version they started with. | `scripts/dungeon_library.py` |
@@ -42,7 +42,7 @@ python scripts/dungeon_studio.py build docs/dungeon-studio/last-shift-bellworks.
 
 ## Rules
 
-- **One seal per encounter.** Exactly one `mycraft:survey_vault`, with the entry at the floor plane, a walking route to the final room in every rotation, and dry floor for guardians.
+- **One seal per encounter.** Exactly one `coppermine:survey_vault`, with the entry at the floor plane, a walking route to the final room in every rotation, and dry floor for guardians.
 - **Inputs must hold state.** Encounter inputs are sampled every five ticks. Use levers and stone buttons, not one-tick pulses.
 - **Loot.** Loot containers hold a loot table and no items, so Lootr gives each player their own share. An opened survey vault keeps its loot table.
 - **Existing worlds keep their rooms.** Explored courts keep their original layout and claims. Only fresh courts use a changed pool, so a change can't fix rooms that are already generated.

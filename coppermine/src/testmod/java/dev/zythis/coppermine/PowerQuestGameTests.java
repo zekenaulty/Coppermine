@@ -27,7 +27,7 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 /** The Power Line chapter's witnessed facts: each is earned by looking at working power, never by an idle block. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class PowerQuestGameTests {
     private static ServerPlayer looker(GameTestHelper h, BlockPos local) {

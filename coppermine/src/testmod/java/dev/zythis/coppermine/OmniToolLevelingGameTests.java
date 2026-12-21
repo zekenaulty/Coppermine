@@ -25,7 +25,7 @@ import static dev.zythis.coppermine.OmniToolGameTests.withXp;
  * What levelling an Omni-Tool brings beyond speed and wear: room for treatments, grades from Common to Legendary, and
  * seasoned and mastered functions that bring the skills' finds sooner. Also the alloys a tool is built from.
  */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class OmniToolLevelingGameTests {
     @GameTest(template="test_room")
     public static void craftedFittingsChangeTheHeldToolAndOnlyToolDrivenWork(GameTestHelper h){
@@ -89,7 +89,7 @@ public final class OmniToolLevelingGameTests {
         var rose=(com.simibubi.create.content.processing.recipe.ProcessingRecipe<?,?>)rm.byKey(Copperline.id("mixing/rose_gold_ingot")).get().value();
         h.assertTrue(steel.getRequiredHeat()==com.simibubi.create.content.processing.recipe.HeatCondition.SUPERHEATED,"steel should need superheat");
         h.assertTrue(rose.getRequiredHeat()==com.simibubi.create.content.processing.recipe.HeatCondition.HEATED,"rose gold should need heat");
-        h.assertTrue(steel.getIngredients().stream().anyMatch(i->i.test(new ItemStack(AdvancedWorksGameTests.item("mycraft:coal_dust")))),"steel takes coal dust");
+        h.assertTrue(steel.getIngredients().stream().anyMatch(i->i.test(new ItemStack(AdvancedWorksGameTests.item("coppermine:coal_dust")))),"steel takes coal dust");
         var steelIngot=MetallurgyContent.STEEL_INGOT.get();
         var core=OmniMaterial.of(steelIngot).core().orElseThrow();
         h.assertTrue(core.tier()==1&&core.durability()>OmniMaterial.of(Items.IRON_INGOT).core().get().durability()&&core.miningLevel()==4,"steel core "+core);
@@ -154,7 +154,7 @@ public final class OmniToolLevelingGameTests {
         s=withXp(s,OmniTool.Function.DIGGING,30);
         h.assertTrue(OmniTool.totalLevels(s)==5&&OmniTool.grade(s)==1&&s.get(DataComponents.RARITY)==Rarity.UNCOMMON,"five levels should be uncommon");
         h.assertTrue(s.getMaxDamage()==198&&OmniTool.enchantability(s)==14&&Math.abs(OmniTool.baseSpeed(s)-4.5f*1.05f)<1e-4,"+1: durability "+s.getMaxDamage()+", enchantability "+OmniTool.enchantability(s));
-        h.assertTrue(s.getHoverName().getContents() instanceof TranslatableContents tc&&tc.getKey().equals("item.mycraft.omni_tool.graded")&&tc.getArgs()[1].equals(1),"name should read +1: "+s.getHoverName());
+        h.assertTrue(s.getHoverName().getContents() instanceof TranslatableContents tc&&tc.getKey().equals("item.coppermine.omni_tool.graded")&&tc.getArgs()[1].equals(1),"name should read +1: "+s.getHoverName());
         var legend=fresh();
         for(var f:OmniTool.Function.values())legend=withXp(legend,f,14000);
         h.assertTrue(OmniTool.grade(legend)==4&&legend.get(DataComponents.RARITY)==Rarity.EPIC,"fifty levels should be legendary");

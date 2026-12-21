@@ -41,11 +41,11 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  */
 public final class LavaWellEntity extends KineticBlockEntity {
     public static final int TANK = 4000, STONE_BUFFER = 16, MELT_WORK = 4096, PUSH_COOLDOWN = 10, PUSH_AMOUNT = 1000;
-    public static final String DEFAULT_HEAT = "mycraft:solar_hearth";
+    public static final String DEFAULT_HEAT = "coppermine:solar_hearth";
     /** Melt speed of each heat source that can be built into a well, relative to a Solar Hearth. */
     public static final Map<String, Integer> HEAT = Map.of(
-            "create:blaze_burner", 1, "mycraft:solar_hearth", 1, "mycraft:concentrated_solar_hearth", 2,
-            "mycraft:radiant_solar_hearth", 4, "mycraft:master_solar_hearth", 8);
+            "create:blaze_burner", 1, "coppermine:solar_hearth", 1, "coppermine:concentrated_solar_hearth", 2,
+            "coppermine:radiant_solar_hearth", 4, "coppermine:master_solar_hearth", 8);
 
     private CrucibleCore core = CrucibleCore.NONE;
     private String heat = DEFAULT_HEAT;
@@ -146,14 +146,14 @@ public final class LavaWellEntity extends KineticBlockEntity {
         ItemStack held = player.getItemInHand(hand);
         CrucibleCore incoming = remove ? CrucibleCore.NONE : CrucibleCore.of(held);
         if (remove ? core == CrucibleCore.NONE || !held.isEmpty() : incoming == CrucibleCore.NONE || held.getCount() != 1) return false;
-        if (incoming == core) { player.displayClientMessage(Component.translatable("message.mycraft.lava_well.same_core"), true); return true; }
+        if (incoming == core) { player.displayClientMessage(Component.translatable("message.coppermine.lava_well.same_core"), true); return true; }
         ItemStack returned = core.coreStack();
         core = incoming;
         drill = 0; melt = 0; stone = 0; // the old stone bed is cleared with the old core
         player.setItemInHand(hand, returned);
         setChanged(); sendData();
         level.playSound(null, worldPosition, remove ? SoundEvents.ANVIL_STEP : SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, .45f, remove ? 1.1f : 1.25f);
-        player.displayClientMessage(Component.translatable("message.mycraft.lava_well.core", new ItemStack(core.product()).getHoverName()), true);
+        player.displayClientMessage(Component.translatable("message.coppermine.lava_well.core", new ItemStack(core.product()).getHoverName()), true);
         return true;
     }
 
@@ -161,17 +161,17 @@ public final class LavaWellEntity extends KineticBlockEntity {
         int rpm = Math.round(Math.abs(getSpeed()));
         String condition = isPaused() ? "paused" : isOverStressed() ? "overstressed" : rpm == 0 ? "stopped"
                 : lava + lavaPerStone(core) > TANK ? "full" : "working";
-        return Component.translatable("message.mycraft.lava_well.status", new ItemStack(core.product()).getHoverName(), heatName(), rpm,
-                stone, STONE_BUFFER, lava, TANK, Component.translatable("message.mycraft.lava_well." + condition));
+        return Component.translatable("message.coppermine.lava_well.status", new ItemStack(core.product()).getHoverName(), heatName(), rpm,
+                stone, STONE_BUFFER, lava, TANK, Component.translatable("message.coppermine.lava_well." + condition));
     }
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
-        tooltip.add(Component.literal("    ").append(Component.translatable("goggles.mycraft.lava_well.source", new ItemStack(core.product()).getHoverName(), heatName())).withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.literal("    ").append(Component.translatable("goggles.mycraft.lava_well.stored", stone, STONE_BUFFER, lava, TANK)).withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.literal("    ").append(Component.translatable("goggles.coppermine.lava_well.source", new ItemStack(core.product()).getHoverName(), heatName())).withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal("    ").append(Component.translatable("goggles.coppermine.lava_well.stored", stone, STONE_BUFFER, lava, TANK)).withStyle(ChatFormatting.GOLD));
         int rpm = Math.round(Math.abs(getSpeed()));
-        if (rpm > 0) tooltip.add(Component.literal("    ").append(Component.translatable("goggles.mycraft.lava_well.rate",
+        if (rpm > 0) tooltip.add(Component.literal("    ").append(Component.translatable("goggles.coppermine.lava_well.rate",
                 String.format(java.util.Locale.ROOT, "%.1f", ticksPerBucket(core, heat, rpm) / 20))).withStyle(ChatFormatting.AQUA));
         return true;
     }

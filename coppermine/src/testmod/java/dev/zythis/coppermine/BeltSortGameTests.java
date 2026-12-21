@@ -11,7 +11,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** The Work Belt's Sort button packs its groups in the Project Table's orders without losing a single item. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class BeltSortGameTests {
     @GameTest(template = "test_room", timeoutTicks = 20)

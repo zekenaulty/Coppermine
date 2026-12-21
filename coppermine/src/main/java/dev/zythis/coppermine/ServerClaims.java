@@ -39,10 +39,10 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 
 /** Persistent FTB server ownership for public Copperline sites; visitors keep their own teams and quotas. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class ServerClaims {
-    static final UUID TEAM_ID = UUID.nameUUIDFromBytes("mycraft:protected_sites".getBytes(StandardCharsets.UTF_8));
-    static final String MARKER = "mycraft:protected_sites";
+    static final UUID TEAM_ID = UUID.nameUUIDFromBytes("coppermine:protected_sites".getBytes(StandardCharsets.UTF_8));
+    static final String MARKER = "coppermine:protected_sites";
     private static final int MAX_SITE_CHUNKS = 256;
 
     private ServerClaims() { }

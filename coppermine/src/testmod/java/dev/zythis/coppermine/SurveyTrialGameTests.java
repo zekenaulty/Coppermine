@@ -42,7 +42,7 @@ import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.neoforged.neoforge.network.registration.NetworkRegistry;
 
 /** Native templates, redstone ticks and server-owned encounters; no puzzle/defeat flags are injected. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class SurveyTrialGameTests {
     private static final String[] NAMES={"tide_pump","relay_archive","lost_foundry"};

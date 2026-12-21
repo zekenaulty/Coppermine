@@ -12,7 +12,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
-@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid="coppermine",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
 public final class AdvancedWorksClient {
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent e){e.register(AdvancedWorksContent.PLANT_MENU.get(),PlantScreen::new);}
     public static final class PlantScreen extends TransferDockScreen<AdvancedRefineryMenu> {
@@ -20,7 +20,7 @@ public final class AdvancedWorksClient {
         private static final String[] LANE_HELP={"Generate and process cobblestone on the selected line.","Generate and process deepslate.",
                 "Pack and wash mineral fines, then fire their washed piles in the kiln.","Produce andesite using spare lava above the operating reserve."};
         private static final AdvancedRefineryEntity.CobbleRoute[] ROUTES=AdvancedRefineryEntity.CobbleRoute.values();
-        private static final String ROUTE_KEY="gui.mycraft.refinery.route.";
+        private static final String ROUTE_KEY="gui.coppermine.refinery.route.";
         private final Button[] toggles = new Button[4];
         private final int[] toggleStates={-1,-1,-1,-1};
         private StationNavigation capabilities;
@@ -281,7 +281,7 @@ public final class AdvancedWorksClient {
                 else if(menu.activeMesh()==kind)status="active";
                 else status=menu.activeMesh().tier()<kind.tier()?"missing_recipe":"standby";
                 g.renderComponentTooltip(font,java.util.List.of(kind.sample().getHoverName(),
-                        Component.translatable("gui.mycraft.refinery.mesh."+status,kind.label())),mx,my);return;
+                        Component.translatable("gui.coppermine.refinery.mesh."+status,kind.label())),mx,my);return;
             }
         }
         private AdvancedRefineryEntity.CobbleRoute nextRoute(){return ROUTES[(menu.cobbleRoute().ordinal()+1)%ROUTES.length];}

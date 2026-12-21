@@ -15,7 +15,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Paid native Equipment and entity interactions, including capability changes after preview. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class PortableEquipmentGameTests {
     private static ToolmakingMenu equipment(ProjectTableGameTests.Bench bench,ServerPlayer player){
         var menu=new ToolmakingMenu(9,player.getInventory(),bench.table);

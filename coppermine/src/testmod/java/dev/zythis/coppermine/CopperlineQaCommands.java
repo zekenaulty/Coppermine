@@ -30,7 +30,7 @@ import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import java.util.*;
 
 /** Operator fixture for the isolated QA world; never packaged into the normal game. No direct grants. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class CopperlineQaCommands {
     static final BlockPos HOME=new BlockPos(800,274,800), FAR=HOME.east(112);
     static final BlockPos KILN=HOME.offset(-4,2,3), DEPOT=HOME.offset(3,0,3), PRESS=DEPOT.above(2), WHEEL=PRESS.east();
@@ -76,7 +76,7 @@ public final class CopperlineQaCommands {
         Set<String> matching=new LinkedHashSet<>(),present=new HashSet<>();
         for(var task:file.getAllTasks())if(task instanceof AdvancementTask){
             var tag=new CompoundTag();task.writeData(tag,p.registryAccess());String key=tag.getString("advancement");
-            if(!key.startsWith("mycraft:"))continue;
+            if(!key.startsWith("coppermine:"))continue;
             String fact=key.substring(8); if(!FACTS.contains(fact))continue;
             present.add(fact);
             boolean actual=done(p,fact),taskDone=team.isCompleted(task),questDone=team.isCompleted(task.getQuest());

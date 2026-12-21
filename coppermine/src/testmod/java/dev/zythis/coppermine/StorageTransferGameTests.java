@@ -26,7 +26,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Packed storage moves real counted supplies; grids, jobs, paid fittings and companion custody stay put. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class StorageTransferGameTests {
     /** Keep native close/return behavior while replacing the absent network transport. */
     private static void localConnection(ServerPlayer player) {

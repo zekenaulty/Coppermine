@@ -67,7 +67,7 @@ final class RequestedIngredientSmelting {
                 int before=flow(needs,1,supply);if(before==needs.size())break;
                 var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(raw.getItem());
                 // Preserve the refinery's washing upgrade instead of firing dry piles for half the yield.
-                if(id.getNamespace().equals("mycraft")&&id.getPath().endsWith("_fines_pile"))continue;
+                if(id.getNamespace().equals("coppermine")&&id.getPath().endsWith("_fines_pile"))continue;
                 int avail=count(supply,raw);if(avail<=0)continue;
                 var job=KilnFanHeat.find(level,raw);if(job==null||needs.stream().noneMatch(in->in.test(job.output())))continue;
                 // A conversion must improve the complete order. Raw inputs needed by that same order are protected.

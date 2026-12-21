@@ -27,7 +27,7 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
  * The village noticeboard (#258): pinned notices on the left, the chosen notice on the right. It filters by tier, type
  * and status and draws what the server listed; every action goes back to the server.
  */
-@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class VillageBoardScreen extends AbstractContainerScreen<VillageBoardMenu> {
     private static final int WOOD_DARK = 0xff3b2817, WOOD = 0xff7a5434, WOOD_LIGHT = 0xff946a43, PIN = 0xffb84f3e;
     private static final int LIST_X = 8, LIST_Y = 50, LIST_W = 140, ROW_H = 15, ROWS = 10;

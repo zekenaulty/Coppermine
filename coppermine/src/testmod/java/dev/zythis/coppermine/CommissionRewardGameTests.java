@@ -35,7 +35,7 @@ import java.nio.file.Files;
 import java.security.MessageDigest;
 import java.util.*;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class CommissionRewardGameTests {
     static final String BENCH="fieldwork.bench_commission", KILN="fieldwork.kiln_commission", NOTES="resonance.tuning_commission";

@@ -20,7 +20,7 @@ import static dev.zythis.coppermine.AdvancedWorksGameTests.put;
  * The refinery as a kiln for players, feeding a four-golem station, station modules, tin and bronze. The Omni-Tool
  * has its own tests ({@link OmniToolGameTests}).
  */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class MetallurgyToolingGameTests {
     /** The first drawer stack of {@code item}, looked at without taking it. */
@@ -106,7 +106,7 @@ public class MetallurgyToolingGameTests {
         h.assertTrue(RefineryMesh.SLOTS==6&&e.meshes.getSlots()==RefineryMesh.SLOTS,"a slot for every weave");
         h.assertTrue(e.meshes.insertItem(RefineryMesh.IRON.ordinal()-1,RefineryMesh.IRON.sample(),false).isEmpty(),"iron mesh refused its slot");
         h.assertTrue(!e.meshes.insertItem(0,RefineryMesh.IRON.sample(),true).isEmpty(),"iron mesh fit the fiber slot");
-        var tin=AdvancedWorksGameTests.item("mycraft:tin_ingot");
+        var tin=AdvancedWorksGameTests.item("coppermine:tin_ingot");
         h.succeedWhen(()->h.assertTrue(e.table().countItem(tin)>0,"waiting for tin ingots · "+e.status()));
     }
 
@@ -118,7 +118,7 @@ public class MetallurgyToolingGameTests {
             h.assertTrue(rm.byKey(Copperline.id(id)).isPresent(),"recipe missing: "+id);
         var mix=(com.simibubi.create.content.processing.recipe.ProcessingRecipe<?,?>)rm.byKey(Copperline.id("mixing/bronze_ingot")).get().value();
         h.assertTrue(mix.getRequiredHeat()==com.simibubi.create.content.processing.recipe.HeatCondition.HEATED,"bronze should need heat");
-        for(var i:new String[]{"minecraft:copper_ingot","minecraft:iron_ingot","mycraft:bronze_ingot","mycraft:tin_ingot","minecraft:diamond","minecraft:netherite_ingot"})
+        for(var i:new String[]{"minecraft:copper_ingot","minecraft:iron_ingot","coppermine:bronze_ingot","coppermine:tin_ingot","minecraft:diamond","minecraft:netherite_ingot"})
             h.assertTrue(OmniMaterial.of(AdvancedWorksGameTests.item(i))!=null,"no tool material data for "+i);
         h.assertTrue(OmniMaterial.of(Items.COPPER_INGOT).equals(OmniMaterial.COPPER),"the copper data and the built-in copper core differ: "+OmniMaterial.of(Items.COPPER_INGOT));
         h.succeed();

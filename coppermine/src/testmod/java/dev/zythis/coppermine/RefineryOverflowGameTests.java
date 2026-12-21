@@ -12,12 +12,12 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class RefineryOverflowGameTests {
     private static final BlockPos AT=new BlockPos(3,3,3);
     private static ItemStack[] batch(){
         return new ItemStack[]{new ItemStack(Items.GRAVEL,12),new ItemStack(Items.DIAMOND),
-                new ItemStack(AdvancedWorksGameTests.item("mycraft:iron_fines"),2)};
+                new ItemStack(AdvancedWorksGameTests.item("coppermine:iron_fines"),2)};
     }
     private static CompoundTag save(AdvancedRefineryEntity plant){
         var data=new CompoundTag();plant.writeModule(data,plant.getLevel().registryAccess());return data;

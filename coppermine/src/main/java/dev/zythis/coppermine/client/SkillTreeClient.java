@@ -23,16 +23,16 @@ import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import org.lwjgl.glfw.GLFW;
 
 /** Skill entry points and safe inventory shortcuts for the source table, skills and the equipped Work Belt. */
-@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT)
+@EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT)
 public final class SkillTreeClient {
-    public static final KeyMapping OPEN = new KeyMapping("key.mycraft.skills", KeyConflictContext.IN_GAME,
-            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, "key.categories.mycraft.progression");
+    public static final KeyMapping OPEN = new KeyMapping("key.coppermine.skills", KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, "key.categories.coppermine.progression");
     private record InventoryGesture(AbstractContainerScreen<?> screen, boolean startedInInventory) {}
     private static final Map<Integer, InventoryGesture> GESTURES = new HashMap<>();
 
     private SkillTreeClient() {}
 
-    @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+    @EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
     public static final class Registration {
         @SubscribeEvent public static void keys(RegisterKeyMappingsEvent event) { event.register(OPEN); }
     }
@@ -67,9 +67,9 @@ public final class SkillTreeClient {
         private final Shortcut shortcut;
         InventoryButton(AbstractContainerScreen<?> screen, Shortcut shortcut) {
             super(0, 0, shortcut == Shortcut.BACK ? 40 : 60, 18, switch (shortcut) {
-                case BACK -> Component.translatableWithFallback("gui.mycraft.project_table.inventory_back", "Back");
-                case BELT -> Component.translatableWithFallback("gui.mycraft.belt.open", "Belt");
-                case SKILLS -> Component.translatableWithFallback("gui.mycraft.skills.open", "Skills");
+                case BACK -> Component.translatableWithFallback("gui.coppermine.project_table.inventory_back", "Back");
+                case BELT -> Component.translatableWithFallback("gui.coppermine.belt.open", "Belt");
+                case SKILLS -> Component.translatableWithFallback("gui.coppermine.skills.open", "Skills");
             }, button -> {
                 switch (shortcut) {
                     case BACK -> ProjectTableInventoryClient.back(screen);
@@ -80,10 +80,10 @@ public final class SkillTreeClient {
             this.screen = screen;
             this.shortcut = shortcut;
             setTooltip(Tooltip.create(switch (shortcut) {
-                case BACK -> Component.translatableWithFallback("gui.mycraft.project_table.inventory_back_hint",
+                case BACK -> Component.translatableWithFallback("gui.coppermine.project_table.inventory_back_hint",
                     "Return to the Project Table you opened Inventory from. Shortcut: Backspace.");
-                case BELT -> Component.translatableWithFallback("gui.mycraft.belt.open_hint", "Open your equipped Work Belt.");
-                case SKILLS -> Component.translatableWithFallback("gui.mycraft.skills.open_hint",
+                case BELT -> Component.translatableWithFallback("gui.coppermine.belt.open_hint", "Open your equipped Work Belt.");
+                case SKILLS -> Component.translatableWithFallback("gui.coppermine.skills.open_hint",
                     "Spend practice XP on talents or Minecraft XP on General abilities. Shortcut: %s", OPEN.getTranslatedKeyMessage());
             }));
             updatePlacement();

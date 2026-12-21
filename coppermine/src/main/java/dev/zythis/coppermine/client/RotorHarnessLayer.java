@@ -17,7 +17,7 @@ import net.minecraft.util.Mth;
 
 /** Two skin variants each bake one lightweight wearable rig. The player's body owns its pose. */
 public final class RotorHarnessLayer extends RenderLayer<AbstractClientPlayer,PlayerModel<AbstractClientPlayer>> {
-    private static final ResourceLocation TEXTURE=ResourceLocation.fromNamespaceAndPath("mycraft","textures/entity/bench_golem.png");
+    private static final ResourceLocation TEXTURE=ResourceLocation.fromNamespaceAndPath("coppermine","textures/entity/bench_golem.png");
     private final ModelPart root,rotor,gear;
     RotorHarnessLayer(PlayerRenderer renderer){
         super(renderer);var mesh=new MeshDefinition();var body=mesh.getRoot();

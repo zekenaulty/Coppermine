@@ -7,7 +7,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 /** The missing metal sheets share the native Create plate outline with their material colors. */
-@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid="coppermine",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
 public final class MetallurgyClient {
     private MetallurgyClient(){}
     @SubscribeEvent public static void colors(RegisterColorHandlersEvent.Item event){

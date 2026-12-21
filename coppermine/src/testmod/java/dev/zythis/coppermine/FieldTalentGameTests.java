@@ -21,7 +21,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class FieldTalentGameTests {
     private static ServerPlayer actor(GameTestHelper h) {
         var player = IntegratedKilnGameTests.actor(h, h.absolutePos(new BlockPos(2, 15, 2)));

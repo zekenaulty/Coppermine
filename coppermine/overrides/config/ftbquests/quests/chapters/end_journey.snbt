@@ -25,7 +25,7 @@
         {
           "id": "2012EB0CB91E3CC9",
           "type": "advancement",
-          "advancement": "mycraft:journey/dragon"
+          "advancement": "coppermine:journey/dragon"
         }
       ]
     },
@@ -34,7 +34,7 @@
       "x": -4,
       "y": -1,
       "icon": {
-        "id": "mycraft:wild_gate",
+        "id": "coppermine:wild_gate",
         "count": 1
       },
       "optional": true,
@@ -43,7 +43,7 @@
           "id": "328131344C976F16",
           "type": "item",
           "item": {
-            "id": "mycraft:toasted_seedcake",
+            "id": "coppermine:toasted_seedcake",
             "count": 1
           },
           "count": 6,
@@ -64,7 +64,7 @@
         {
           "id": "65AB76DB1477AEBF",
           "type": "advancement",
-          "advancement": "mycraft:journey/wild_gate"
+          "advancement": "coppermine:journey/wild_gate"
         }
       ]
     },
@@ -86,7 +86,7 @@
         {
           "id": "0E90C1EAC72DF4AD",
           "type": "advancement",
-          "advancement": "mycraft:journey/returned"
+          "advancement": "coppermine:journey/returned"
         }
       ]
     },
@@ -103,7 +103,7 @@
         {
           "id": "629F864772843447",
           "type": "advancement",
-          "advancement": "mycraft:journey/entered"
+          "advancement": "coppermine:journey/entered"
         }
       ]
     },
@@ -120,7 +120,7 @@
         {
           "id": "772E705E834BA38C",
           "type": "advancement",
-          "advancement": "mycraft:journey/eye_supply"
+          "advancement": "coppermine:journey/eye_supply"
         }
       ]
     },
@@ -142,7 +142,7 @@
         {
           "id": "4AEEAC2B182774DD",
           "type": "advancement",
-          "advancement": "mycraft:journey/gateway"
+          "advancement": "coppermine:journey/gateway"
         }
       ]
     },
@@ -164,7 +164,7 @@
         {
           "id": "643445F613190AF3",
           "type": "advancement",
-          "advancement": "mycraft:journey/resummoned"
+          "advancement": "coppermine:journey/resummoned"
         }
       ]
     }

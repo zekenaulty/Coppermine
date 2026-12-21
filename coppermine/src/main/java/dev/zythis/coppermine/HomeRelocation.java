@@ -54,9 +54,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  * ground fills the old site. The team's claims, home address, respawn points, nearby-village record and the
  * team's players inside the base move with it. Mobile golems must be docked first.
  */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 final class HomeRelocation {
-    private static final TicketType<ChunkPos> TICKET = TicketType.create("mycraft_home_move",
+    private static final TicketType<ChunkPos> TICKET = TicketType.create("coppermine_home_move",
         Comparator.comparingLong(ChunkPos::toLong), 1400);
     private static final int TICKETS_PER_TICK = 8;
     private static final int REVERT_TICKS = 2400;
@@ -217,7 +217,7 @@ final class HomeRelocation {
     }
 
     static Path file(MinecraftServer server, UUID owner) {
-        return server.getWorldPath(LevelResource.ROOT).resolve("data").resolve("mycraft_home_moves").resolve(owner + ".dat");
+        return server.getWorldPath(LevelResource.ROOT).resolve("data").resolve("coppermine_home_moves").resolve(owner + ".dat");
     }
 
     static boolean hasRecord(MinecraftServer server, UUID owner) {

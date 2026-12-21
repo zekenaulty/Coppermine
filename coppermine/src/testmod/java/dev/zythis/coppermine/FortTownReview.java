@@ -42,7 +42,7 @@ final class FortTownReview {
         if (start==null || !start.isValid()) throw new IllegalStateException("Missing native survey start");
         var terrain=(SurveyTerrainPiece)start.getPieces().getFirst();
         long lots=start.getPieces().stream().filter(p -> p instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece part
-            && part.getElement().toString().contains("mycraft:astra/")).count();
+            && part.getElement().toString().contains("coppermine:astra/")).count();
         if(town && lots==0) throw new IllegalStateException("Missing Astra estate");
         player.setGameMode(net.minecraft.world.level.GameType.SPECTATOR);
         level.setDayTime(3000);

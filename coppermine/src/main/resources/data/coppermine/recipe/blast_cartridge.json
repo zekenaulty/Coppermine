@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "coppermine:flintlock_cartridge"
+    },
+    {
+      "item": "coppermine:flintlock_cartridge"
+    },
+    {
+      "item": "coppermine:flintlock_cartridge"
+    },
+    {
+      "item": "coppermine:flintlock_cartridge"
+    },
+    {
+      "item": "minecraft:tnt"
+    }
+  ],
+  "result": {
+    "id": "coppermine:blast_cartridge",
+    "count": 4
+  }
+}

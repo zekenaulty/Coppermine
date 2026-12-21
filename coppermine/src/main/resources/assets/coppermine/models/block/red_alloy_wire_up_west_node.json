@@ -1,0 +1,74 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "coppermine:block/power/red_alloy_wire",
+    "wire": "coppermine:block/power/red_alloy_wire",
+    "terminal": "coppermine:block/power/power_trim"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        14.25,
+        5.5
+      ],
+      "to": [
+        1.4,
+        16.0,
+        10.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#terminal"
+        },
+        "up": {
+          "texture": "#terminal"
+        },
+        "north": {
+          "texture": "#terminal"
+        },
+        "south": {
+          "texture": "#terminal"
+        },
+        "west": {
+          "texture": "#terminal"
+        },
+        "east": {
+          "texture": "#terminal"
+        }
+      }
+    },
+    {
+      "from": [
+        1.4,
+        14.65,
+        6.25
+      ],
+      "to": [
+        2.2,
+        16.0,
+        9.75
+      ],
+      "faces": {
+        "down": {
+          "texture": "#wire"
+        },
+        "up": {
+          "texture": "#wire"
+        },
+        "north": {
+          "texture": "#wire"
+        },
+        "south": {
+          "texture": "#wire"
+        },
+        "west": {
+          "texture": "#wire"
+        },
+        "east": {
+          "texture": "#wire"
+        }
+      }
+    }
+  ]
+}

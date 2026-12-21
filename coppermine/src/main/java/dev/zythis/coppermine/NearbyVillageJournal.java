@@ -25,7 +25,7 @@ final class NearbyVillageJournal {
             NbtUtils.addCurrentDataVersion(root);
             var snapshot = root.copy();
             var path = DimensionType.getStorageFolder(level.dimension(), level.getServer().getWorldPath(LevelResource.ROOT))
-                .resolve("data").resolve("mycraft_nearby_villages.dat");
+                .resolve("data").resolve("coppermine_nearby_villages.dat");
             IOUtilities.withIOWorker(() -> {
                 try {
                     Files.createDirectories(path.getParent());

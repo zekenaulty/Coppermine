@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "coppermine:washed_gold_grain"
+    }
+  },
+  "result": {
+    "id": "coppermine:washed_gold_grain_pile",
+    "count": 1
+  }
+}

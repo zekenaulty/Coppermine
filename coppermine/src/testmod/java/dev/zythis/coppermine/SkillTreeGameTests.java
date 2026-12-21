@@ -18,7 +18,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Purchases exercise old-save migration, native player persistence, menu transport and server-owned payment. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class SkillTreeGameTests {
     /** Keep all eight practice-funded disciplines under the original allocation/refund contract. */
     private static java.util.List<SkillTrees.Skill> disciplines() {

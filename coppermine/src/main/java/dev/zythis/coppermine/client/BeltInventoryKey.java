@@ -15,7 +15,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * Project Table is fitted, otherwise its supplies. Creative mode keeps its item tabs. The belt screens offer an
  * Inventory button for armor, curios and the 2×2 grid.
  */
-@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT)
+@EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT)
 public final class BeltInventoryKey {
     private static boolean bypass;
     private static int closedStationMenu = -1;

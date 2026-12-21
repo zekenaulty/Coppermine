@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.RenderType;
 
 /** Line render types for selection overlays; the see-through type draws over terrain like a structure block. */
 abstract class WorldEditRenderTypes extends RenderType {
-    static final RenderType SEE_THROUGH_LINES = create("mycraft_worldedit_lines",
+    static final RenderType SEE_THROUGH_LINES = create("coppermine_worldedit_lines",
             DefaultVertexFormat.POSITION_COLOR_NORMAL, VertexFormat.Mode.LINES, 1536, false, false,
             CompositeState.builder()
                     .setShaderState(RENDERTYPE_LINES_SHADER)

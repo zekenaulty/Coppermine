@@ -11,7 +11,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
-@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid="coppermine",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
 public final class GridCraftingClient {
     private GridCraftingClient(){}
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent e){e.register(GridCraftingContent.MENU.get(),GridScreen::new);}
@@ -29,12 +29,12 @@ public final class GridCraftingClient {
             capabilities=StationNavigation.forStation(leftPos-StationNavigation.WIDTH-StationNavigation.GAP,topPos,
                 this::addRenderableWidget,()->menu.getCarried().isEmpty(),menu.navigation(),this::send);
             addRenderableWidget(StationUi.button(Component.literal("Craft"),w->send(Screen.hasShiftDown()?GridCraftingMenu.CRAFT_ALL:GridCraftingMenu.CRAFT)).bounds(leftPos+178,topPos+18,64,16)
-                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("gui.mycraft.crafting_grid.craft_hint"))).primary().build());
+                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("gui.coppermine.crafting_grid.craft_hint"))).primary().build());
             addRenderableWidget(StationUi.button(Component.literal("Craft all"),w->send(GridCraftingMenu.CRAFT_ALL)).bounds(leftPos+178,topPos+36,64,16).build());
             installCrafter=addRenderableWidget(StationUi.button(Component.literal("Fit"),w->send(Screen.hasShiftDown()?GridCraftingMenu.INSTALL_CRAFTER_BULK:GridCraftingMenu.INSTALL_CRAFTER)).bounds(leftPos+178,topPos+130,31,14)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Pick up Mechanical Crafters and click to install (hold Shift to fit stack)."))).build());
             removeCrafter=addRenderableWidget(StationUi.button(Component.literal("Eject"),w->send(GridCraftingMenu.REMOVE_CRAFTER)).bounds(leftPos+211,topPos+130,31,14)
-                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("gui.mycraft.crafting_grid.remove_hint"))).build());
+                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("gui.coppermine.crafting_grid.remove_hint"))).build());
             sync();
         }
         private void sync(){

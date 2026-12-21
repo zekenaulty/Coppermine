@@ -69,7 +69,7 @@ public final class CompactWaterMillMenu extends AbstractContainerMenu {
     }
     @Override public boolean clickMenuButton(Player p,int id){
         if(mill==null||!(p instanceof ServerPlayer sp)||sp.containerMenu!=this||!stillValid(sp)||id<2||id>REVERSE_BUTTON)return false;
-        if(!canEdit(sp)){sp.displayClientMessage(Component.translatable("gui.mycraft.water_mill.denied"),true);return false;}
+        if(!canEdit(sp)){sp.displayClientMessage(Component.translatable("gui.coppermine.water_mill.denied"),true);return false;}
         if(id==REVERSE_BUTTON){
             boolean applied=mill.sealed()&&mill.setReversed(!mill.reversed());
             if(applied)broadcastChanges();

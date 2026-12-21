@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.*;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public class CompanionTravelGameTests {
     @GameTest(template="test_room")
     public static void rotorWaitsAboveDivesAndLandsOnShore(GameTestHelper h){

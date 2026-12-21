@@ -32,7 +32,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import static dev.zythis.coppermine.MillingGradeGameTests.count;
 import static dev.zythis.coppermine.RenewableQuarryGameTests.put;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class IndustrialRecipeGameTests {
     private static Item part(String path) {
@@ -77,7 +77,7 @@ public final class IndustrialRecipeGameTests {
         for (var mode : List.of("easy", "expert", "extreme")) {
             var changes = new HashMap<ResourceLocation, CraftingRecipe>();
             String folder = "industrial_profiles/" + mode;
-            var files = resources.listResources(folder, file -> file.getNamespace().equals("mycraft")
+            var files = resources.listResources(folder, file -> file.getNamespace().equals("coppermine")
                     && file.getPath().endsWith(".json"));
             for (var entry : files.entrySet()) {
                 var path = entry.getKey().getPath();
@@ -111,7 +111,7 @@ public final class IndustrialRecipeGameTests {
             checkCraft(h, "common", Map.of(), id, recipe);
         }
         OreAssayMachineGameTests.route(h, AllRecipeTypes.CUTTING, part("pressure_frame"),
-                "mycraft:industry/mill_bushing", 200, new OreAssayMachineGameTests.Out(part("mill_bushing"), 8, 1));
+                "coppermine:industry/mill_bushing", 200, new OreAssayMachineGameTests.Out(part("mill_bushing"), 8, 1));
         h.succeed();
     }
 

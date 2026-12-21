@@ -9,7 +9,7 @@ import net.minecraft.world.entity.Mob;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class DungeonBestiaryGameTests {
     @GameTest(template="test_room")

@@ -26,7 +26,7 @@ import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 /** One bond survives packing, travel and recovery. Each issued packed item has a revocable ticket. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 final class CompanionRecovery extends SavedData {
     static final String LOST = "homestead/companion_lost", RECLAIMED = "homestead/companion_reclaimed";
     static final String BOND = "Bond", TICKET = "BondTicket";
@@ -39,7 +39,7 @@ final class CompanionRecovery extends SavedData {
 
     static CompanionRecovery of(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
-                new Factory<>(CompanionRecovery::new, CompanionRecovery::load, null), "mycraft_companions");
+                new Factory<>(CompanionRecovery::new, CompanionRecovery::load, null), "coppermine_companions");
     }
 
     static CompanionRecovery load(CompoundTag root, HolderLookup.Provider registries) {

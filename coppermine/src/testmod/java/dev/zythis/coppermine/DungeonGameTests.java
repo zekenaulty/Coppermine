@@ -6,7 +6,7 @@ import net.minecraft.gametest.framework.*;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.*;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class DungeonGameTests {
     @GameTest(template="test_room")
     public static void dungeonDoorSeamsJoinEveryRoomAndStairsConnectBothDecks(GameTestHelper h) {

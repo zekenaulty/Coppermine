@@ -16,7 +16,7 @@ import net.neoforged.neoforge.gametest.*;
  * The shared logic behind Copperline's JEI pages, Jade panel and tooltips: what a packed machine carries, what Ada's
  * shelf sells, and how long a garden pot takes. The pages themselves are client-only; these check the facts they show.
  */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class IntegrationSurfaceGameTests {
     private static CompoundTag stack(String id,int count){var t=new CompoundTag();t.putString("id",id);t.putInt("count",count);return t;}
 
@@ -34,7 +34,7 @@ public final class IntegrationSurfaceGameTests {
         h.assertTrue(count(stock,Items.DIRT)==1&&count(stock,Items.BONE_MEAL)==20,"pot stock should list soil and bone meal: "+stock);
 
         // Saved shapes beyond item stacks: a counted drawer, an oversized stack, a fluid, and sample keys.
-        var tag=new CompoundTag();tag.putString("id","mycraft:project_table");
+        var tag=new CompoundTag();tag.putString("id","coppermine:project_table");
         var drawers=new ListTag();var entry=new CompoundTag();entry.putInt("Slot",0);entry.putInt("Quantity",500);entry.put("Type",stack("minecraft:cobblestone",1));drawers.add(entry);
         tag.put("Drawers",drawers);
         tag.put("Big",stack("minecraft:andesite",250));
@@ -64,7 +64,7 @@ public final class IntegrationSurfaceGameTests {
             h.assertTrue((l.requirement()==null)==o.unlock().isEmpty(),"listing "+o.id()+" should say what unlocks it");
             h.assertTrue(seen.add(o.id()),"duplicate shop id "+o.id());
             for(var all:o.unlock())for(var c:all)if(c.startsWith("fact:"))
-                h.assertTrue(h.getLevel().getServer().getAdvancements().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("mycraft",c.substring(5)))!=null,
+                h.assertTrue(h.getLevel().getServer().getAdvancements().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("coppermine",c.substring(5)))!=null,
                         "offer "+o.id()+" waits on a fact no advancement records: "+c);
         }
         h.succeed();

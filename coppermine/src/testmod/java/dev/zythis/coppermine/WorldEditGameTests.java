@@ -42,7 +42,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** WorldEdit: the wand gate, block-entity-safe edits, rotation, templates and the village pool hand-off. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class WorldEditGameTests {
     private static final ResourceLocation HOMES = Copperline.id("expedition/v1/homes");
@@ -214,12 +214,12 @@ public class WorldEditGameTests {
 
         // A scratch resources folder: tests never write into the source checkout.
         Path root = Files.createTempDirectory("worldedit-pool");
-        Path pool = root.resolve("data/mycraft/worldgen/template_pool/expedition/v1/homes.json");
+        Path pool = root.resolve("data/coppermine/worldgen/template_pool/expedition/v1/homes.json");
         Files.createDirectories(pool.getParent());
         Files.writeString(pool, "{\"fallback\": \"minecraft:empty\", \"elements\": []}", StandardCharsets.UTF_8);
         for (String name : List.of("good", "bad")) {
             var id = Copperline.id("worldedit_test/pool/" + name);
-            Path file = root.resolve("data/mycraft/structure/worldedit_test/pool/" + name + ".nbt");
+            Path file = root.resolve("data/coppermine/structure/worldedit_test/pool/" + name + ".nbt");
             Files.createDirectories(file.getParent());
             try (OutputStream out = Files.newOutputStream(file)) {
                 NbtIo.writeCompressed(h.getLevel().getStructureManager().get(id).orElseThrow().save(new CompoundTag()), out);
@@ -242,10 +242,10 @@ public class WorldEditGameTests {
 
         h.assertTrue(WorldEditTemplates.safePath("../evil").isEmpty() && WorldEditTemplates.safePath("village/./x").isEmpty()
                 && WorldEditTemplates.safePath("village/homes/cottage").isPresent()
-                && WorldEditTemplates.resourceFile(root, ResourceLocation.fromNamespaceAndPath("mycraft", "a/../../evil"),
+                && WorldEditTemplates.resourceFile(root, ResourceLocation.fromNamespaceAndPath("coppermine", "a/../../evil"),
                         "structure", ".nbt").isEmpty()
                 && WorldEditTemplates.resourceFile(root, ResourceLocation.withDefaultNamespace("village/x"),
-                        "structure", ".nbt").isEmpty(), "export paths must stay inside data/mycraft");
+                        "structure", ".nbt").isEmpty(), "export paths must stay inside data/coppermine");
         h.succeed();
     }
 

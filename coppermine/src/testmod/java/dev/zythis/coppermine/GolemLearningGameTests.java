@@ -15,7 +15,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Exercise real worker transactions, output backpressure, relocation and the identity of the tool that worked. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class GolemLearningGameTests {
     private static void fillDrawer(ProjectTableEntity table) {
         for (int i = 0; i < table.drawerSlots(); i++) {

@@ -129,7 +129,7 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
         }
     }
     @Override public int getContainerSize(){return INVENTORY;}
-    @Override protected Component getDefaultName(){return Component.translatable("block.mycraft.integrated_kiln");}
+    @Override protected Component getDefaultName(){return Component.translatable("block.coppermine.integrated_kiln");}
     @Override protected AbstractContainerMenu createMenu(int id, Inventory inv){return new IntegratedKilnMenu(id,inv,this);}
     @Override public void setChanged(){changed=true;super.setChanged();}
     @Override public void setItem(int slot,ItemStack stack){super.setItem(slot,stack);if(slot!=0)setChanged();}

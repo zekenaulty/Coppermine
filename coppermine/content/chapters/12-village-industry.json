@@ -3,12 +3,12 @@
   "title": "The Village on the Clock",
   "description": "Develop village industry, train its specialist residents, and send real work to a mobile crew.",
   "order": 11,
-  "icon": "mycraft:workshop_coordinator",
+  "icon": "coppermine:workshop_coordinator",
   "quests": [
     {
       "id": "charter",
       "title": "The specialist’s noticeboard",
-      "icon": "mycraft:survey_compass",
+      "icon": "coppermine:survey_compass",
       "x": 0,
       "y": 0,
       "optional": true,
@@ -26,7 +26,7 @@
     {
       "id": "ore_mill",
       "title": "A mill on the village payroll",
-      "icon": "mycraft:milling_column",
+      "icon": "coppermine:milling_column",
       "x": -3,
       "y": -4,
       "optional": true,
@@ -36,11 +36,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:village_industry/ore_mill"
+          "value": "coppermine:village_industry/ore_mill"
         }
       ],
       "facts": [
-        "mycraft:village_industry/ore_mill"
+        "coppermine:village_industry/ore_mill"
       ],
       "journal": "The Line Fitter accepted a mill on the village payroll.",
       "text": [
@@ -52,7 +52,7 @@
     {
       "id": "ore_crusher",
       "title": "A pair of working rolls",
-      "icon": "mycraft:paired_roll_crusher",
+      "icon": "coppermine:paired_roll_crusher",
       "x": -1,
       "y": -4,
       "optional": true,
@@ -62,11 +62,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:village_industry/ore_crusher"
+          "value": "coppermine:village_industry/ore_crusher"
         }
       ],
       "facts": [
-        "mycraft:village_industry/ore_crusher"
+        "coppermine:village_industry/ore_crusher"
       ],
       "journal": "The Line Fitter accepted a pair of working rolls.",
       "text": [
@@ -78,7 +78,7 @@
     {
       "id": "wash_mill",
       "title": "Clean iron by the barrel",
-      "icon": "mycraft:hydraulic_washing_chamber",
+      "icon": "coppermine:hydraulic_washing_chamber",
       "x": 1,
       "y": -4,
       "optional": true,
@@ -88,11 +88,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:village_industry/wash_mill"
+          "value": "coppermine:village_industry/wash_mill"
         }
       ],
       "facts": [
-        "mycraft:village_industry/wash_mill"
+        "coppermine:village_industry/wash_mill"
       ],
       "journal": "The Armorer accepted clean iron by the barrel.",
       "text": [
@@ -104,7 +104,7 @@
     {
       "id": "wash_crusher",
       "title": "Three metals for the settlement",
-      "icon": "mycraft:integrated_kiln",
+      "icon": "coppermine:integrated_kiln",
       "x": 3,
       "y": -4,
       "optional": true,
@@ -114,11 +114,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:village_industry/wash_crusher"
+          "value": "coppermine:village_industry/wash_crusher"
         }
       ],
       "facts": [
-        "mycraft:village_industry/wash_crusher"
+        "coppermine:village_industry/wash_crusher"
       ],
       "journal": "The Armorer accepted three metals for the settlement.",
       "text": [
@@ -130,7 +130,7 @@
     {
       "id": "quarry_station",
       "title": "Stone through an integrated line",
-      "icon": "mycraft:quarry_refinery",
+      "icon": "coppermine:quarry_refinery",
       "x": -5,
       "y": -2,
       "optional": true,
@@ -140,11 +140,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:village_industry/quarry_station"
+          "value": "coppermine:village_industry/quarry_station"
         }
       ],
       "facts": [
-        "mycraft:village_industry/quarry_station"
+        "coppermine:village_industry/quarry_station"
       ],
       "journal": "The Line Fitter accepted stone through an integrated line.",
       "text": [
@@ -156,7 +156,7 @@
     {
       "id": "refinery_crew",
       "title": "The refinery crew reports in",
-      "icon": "mycraft:advanced_refinery",
+      "icon": "coppermine:advanced_refinery",
       "x": -5,
       "y": 0,
       "optional": true,
@@ -166,11 +166,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:village_industry/refinery_crew"
+          "value": "coppermine:village_industry/refinery_crew"
         }
       ],
       "facts": [
-        "mycraft:village_industry/refinery_crew"
+        "coppermine:village_industry/refinery_crew"
       ],
       "journal": "The Toolsmith accepted the refinery crew reports in.",
       "text": [
@@ -182,7 +182,7 @@
     {
       "id": "press_shed",
       "title": "A shed for the press crew",
-      "icon": "mycraft:press_golem",
+      "icon": "coppermine:press_golem",
       "x": 5,
       "y": -2,
       "optional": true,
@@ -192,11 +192,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:village_industry/press_shed"
+          "value": "coppermine:village_industry/press_shed"
         }
       ],
       "facts": [
-        "mycraft:village_industry/press_shed"
+        "coppermine:village_industry/press_shed"
       ],
       "journal": "The Armorer accepted a shed for the press crew.",
       "text": [
@@ -208,7 +208,7 @@
     {
       "id": "mixer_shed",
       "title": "Room for the mixing crew",
-      "icon": "mycraft:mixer_golem",
+      "icon": "coppermine:mixer_golem",
       "x": 5,
       "y": 0,
       "optional": true,
@@ -218,11 +218,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:village_industry/mixer_shed"
+          "value": "coppermine:village_industry/mixer_shed"
         }
       ],
       "facts": [
-        "mycraft:village_industry/mixer_shed"
+        "coppermine:village_industry/mixer_shed"
       ],
       "journal": "The Toolsmith accepted room for the mixing crew.",
       "text": [
@@ -234,7 +234,7 @@
     {
       "id": "gardener_yard",
       "title": "The village harvest shift",
-      "icon": "mycraft:gardener_golem",
+      "icon": "coppermine:gardener_golem",
       "x": 5,
       "y": 2,
       "optional": true,
@@ -244,11 +244,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:village_industry/gardener_yard"
+          "value": "coppermine:village_industry/gardener_yard"
         }
       ],
       "facts": [
-        "mycraft:village_industry/gardener_yard"
+        "coppermine:village_industry/gardener_yard"
       ],
       "journal": "The Farmer accepted the village harvest shift.",
       "text": [
@@ -260,7 +260,7 @@
     {
       "id": "dispatch_post",
       "title": "Orders at the dispatch post",
-      "icon": "mycraft:workshop_coordinator",
+      "icon": "coppermine:workshop_coordinator",
       "x": -1,
       "y": 4,
       "optional": true,
@@ -270,11 +270,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:village_industry/dispatch_post"
+          "value": "coppermine:village_industry/dispatch_post"
         }
       ],
       "facts": [
-        "mycraft:village_industry/dispatch_post"
+        "coppermine:village_industry/dispatch_post"
       ],
       "journal": "The Cartographer accepted orders at the dispatch post.",
       "text": [
@@ -286,7 +286,7 @@
     {
       "id": "freight_yard",
       "title": "A receiving yard with a customer",
-      "icon": "mycraft:freight_station",
+      "icon": "coppermine:freight_station",
       "x": 1,
       "y": 4,
       "optional": true,
@@ -296,11 +296,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:village_industry/freight_yard"
+          "value": "coppermine:village_industry/freight_yard"
         }
       ],
       "facts": [
-        "mycraft:village_industry/freight_yard"
+        "coppermine:village_industry/freight_yard"
       ],
       "journal": "The Cartographer accepted a receiving yard with a customer.",
       "text": [
@@ -322,11 +322,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:village_industry/watch_store"
+          "value": "coppermine:village_industry/watch_store"
         }
       ],
       "facts": [
-        "mycraft:village_industry/watch_store"
+        "coppermine:village_industry/watch_store"
       ],
       "journal": "The Mason accepted a store for the watch.",
       "text": [
@@ -338,7 +338,7 @@
     {
       "id": "lumber_mill",
       "title": "Timber for the works quarter",
-      "icon": "mycraft:sawbench",
+      "icon": "coppermine:sawbench",
       "x": -3,
       "y": 4,
       "optional": true,
@@ -348,11 +348,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:village_industry/lumber_mill"
+          "value": "coppermine:village_industry/lumber_mill"
         }
       ],
       "facts": [
-        "mycraft:village_industry/lumber_mill"
+        "coppermine:village_industry/lumber_mill"
       ],
       "journal": "The Sawyer accepted my lumber mill.",
       "text": [
@@ -364,7 +364,7 @@
     {
       "id": "dressing_works",
       "title": "Ore dressed and washed",
-      "icon": "mycraft:dressers_buddle",
+      "icon": "coppermine:dressers_buddle",
       "x": -5,
       "y": 2,
       "optional": true,
@@ -374,11 +374,11 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:village_industry/dressing_works"
+          "value": "coppermine:village_industry/dressing_works"
         }
       ],
       "facts": [
-        "mycraft:village_industry/dressing_works"
+        "coppermine:village_industry/dressing_works"
       ],
       "journal": "The Ore Dresser accepted my dressing works.",
       "text": [

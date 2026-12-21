@@ -32,11 +32,11 @@ import java.util.Optional;
 
 /**
  * A style is an ordinary processor list ({@code data/<ns>/worldgen/processor_list/...}), usually holding one
- * {@code mycraft:palette} processor. World generation, pool files and WorldEdit all read the same lists.
+ * {@code coppermine:palette} processor. World generation, pool files and WorldEdit all read the same lists.
  */
 public final class Palettes {
     private static final DeferredRegister<StructureProcessorType<?>> TYPES =
-        DeferredRegister.create(Registries.STRUCTURE_PROCESSOR, "mycraft");
+        DeferredRegister.create(Registries.STRUCTURE_PROCESSOR, "coppermine");
     public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<PaletteProcessor>> PALETTE =
         TYPES.register("palette", () -> () -> PaletteProcessor.CODEC);
     public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<BiomePaletteProcessor>> BIOME_PALETTE =

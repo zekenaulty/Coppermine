@@ -20,10 +20,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ProjectTableContent {
     private static final String NAME = "project_table";
-    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "mycraft");
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "mycraft");
-    private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "mycraft");
-    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, "mycraft");
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "coppermine");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "coppermine");
+    private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "coppermine");
+    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, "coppermine");
     public static final DeferredHolder<Block, ProjectTableBlock> BLOCK = BLOCKS.register(NAME,
             () -> new ProjectTableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE).noOcclusion()));
     public static final DeferredHolder<Item, BlockItem> ITEM = ITEMS.register(NAME,
@@ -68,7 +68,7 @@ public final class ProjectTableContent {
         @Override public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context,
                 java.util.List<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
             super.appendHoverText(stack,context,lines,flag);
-            lines.add(net.minecraft.network.chat.Component.translatable("item.mycraft.drawer_fitting.hint",slots)
+            lines.add(net.minecraft.network.chat.Component.translatable("item.coppermine.drawer_fitting.hint",slots)
                     .withStyle(net.minecraft.ChatFormatting.GRAY));
         }
     }

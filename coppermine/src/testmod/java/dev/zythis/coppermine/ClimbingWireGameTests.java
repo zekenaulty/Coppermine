@@ -17,7 +17,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Red alloy wire on walls and ceilings, joined around inner corners. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class ClimbingWireGameTests {
     @GameTest(template = "test_room", timeoutTicks = 60)

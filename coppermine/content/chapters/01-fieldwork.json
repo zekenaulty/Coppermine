@@ -39,13 +39,13 @@
         "A little heat goes further. Use a patty on a lit campfire and pick up the Toasted Seedcake when it pops off. A fueled furnace or smoker cooks it too. Eat the seedcake when you’re hungry to recover one and a half drumsticks and record your first supper.",
         "For the long walk, combine a copper ingot and a wooden bowl to make a Mess Tin. Mix the tin with a seedcake and one baked potato, cooked cod, cooked salmon, cooked chicken or cooked rabbit. Porter’s Supper restores four and a half drumsticks. You get the empty tin back."
       ],
-      "icon": "mycraft:toasted_seedcake",
+      "icon": "coppermine:toasted_seedcake",
       "x": -5,
       "y": -2,
       "requires": [],
-      "tasks": [{"type": "advancement", "value": "mycraft:field/first_supper"}],
+      "tasks": [{"type": "advancement", "value": "coppermine:field/first_supper"}],
       "optional": true,
-      "facts": ["mycraft:field/first_supper"],
+      "facts": ["coppermine:field/first_supper"],
       "journal": "There’s room between departures for a supper break. I’ve eaten my first seedcake, and now I know what a handful of seeds is worth when home is still a long walk away."
     },
     {
@@ -56,13 +56,13 @@
         "Craft two string with a stick. Use the cord on a block to mark your start. Use it on another block to see the straight-line distance across the map and the change in height. You can check several sites from one mark. Crouch and use it on a block to move the mark.",
         "Measure at least 96 horizontal blocks between two points in the same world, in any dimension. A climb changes the height reading. Only the span across the ground counts for this page. When you choose a site, register its station separately."
       ],
-      "icon": "mycraft:survey_cord",
+      "icon": "coppermine:survey_cord",
       "x": -3,
       "y": -3,
       "requires": [],
-      "tasks": [{"type": "advancement", "value": "mycraft:field/measure_route"}],
+      "tasks": [{"type": "advancement", "value": "coppermine:field/measure_route"}],
       "optional": true,
-      "facts": ["mycraft:field/measure_route"],
+      "facts": ["coppermine:field/measure_route"],
       "journal": "I measured a span long enough for two station addresses. A line that fits on paper can still have a ridge, a bend in the river, or a very good reason to take the long way around."
     },
     {
@@ -74,13 +74,13 @@
         "Use the Project Table already placed in your starting workshop if available. Otherwise, at a regular crafting table, put a spare crafting table in the center, a copper ingot above it, a barrel below it, and a plank on either side. Keep a loose copper ingot to sign the table as home.",
         "Open the Project Table. Put one coal above one stick in its grid. Choose Pin grid, put spare coal and sticks in the Supply drawer, then take the torches twice. The second batch uses the drawer. Come back with fresh stock and the pattern will still be there. Crafting at a Project Table—especially with a pinned recipe or a Machine Integration drawing—earns extra builder marks, tighter bench dividend odds and +50% dividend XP."
       ],
-      "icon": "mycraft:project_table",
+      "icon": "coppermine:project_table",
       "x": -4,
       "y": 2,
       "requires": [],
-      "tasks": [{"type": "advancement", "value": "mycraft:field/project_table"}],
+      "tasks": [{"type": "advancement", "value": "coppermine:field/project_table"}],
       "optional": true,
-      "facts": ["mycraft:field/project_table"],
+      "facts": ["coppermine:field/project_table"],
       "journal": "Ada's bench had a pale patch where her coal tin stood. Mine has a project of its own now. I can leave it halfway through and pick up where I left off."
     },
     {
@@ -92,10 +92,10 @@
         "Crouch and use the drawer on your placed Project Table to add 27 supply slots. A full bench keeps its grid, pattern and supplies. Scroll over the drawer or use the arrows to turn a page. Use Find to locate an item across all pages. Pinned recipes can draw from every page.",
         "Four loose drawers craft into a Packed Barrel Drawer worth four pages. You can unpack it before fitting. The page limit grows with the number of items in your modpack, with at least nine spare pages for variants. You can make more drawers at any time. This parts allowance is once per crew."
       ],
-      "icon": "mycraft:barrel_drawer",
+      "icon": "coppermine:barrel_drawer",
       "x": -6, "y": 2.6,
       "requires": ["fieldwork.project_table"],
-      "tasks": [{"type":"advancement","value":"mycraft:field/project_table"}],
+      "tasks": [{"type":"advancement","value":"coppermine:field/project_table"}],
       "rewards": ["drawer_pull", "drawer_runners"],
       "optional": true
     },
@@ -107,14 +107,14 @@
         "Place a Project Table. Crouch and use a copper ingot or your Omni-Tool on it to sign your freight home. The supply drawer is where home receives cargo.",
         "The default name is its coordinates. Stand beside the table and use /coppermine name home followed by the name you want. Your crew can now claim “Parts for your bench” for a spare workshop."
       ],
-      "icon": "mycraft:project_table",
+      "icon": "coppermine:project_table",
       "x": -2,
       "y": -1,
       "requires": [],
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:field/origin"
+          "value": "coppermine:field/origin"
         }
       ],
       "hints": [
@@ -132,7 +132,7 @@
       "icon": "minecraft:barrel",
       "x": -4.3, "y": -1,
       "requires": ["fieldwork.origin"],
-      "tasks": [{"type": "advancement", "value": "mycraft:field/origin"}],
+      "tasks": [{"type": "advancement", "value": "coppermine:field/origin"}],
       "rewards": ["bench_commission_barrel", "bench_commission_copper"],
       "optional": true
     },
@@ -152,7 +152,7 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:field/kiln"
+          "value": "coppermine:field/kiln"
         }
       ],
       "hints": [
@@ -172,7 +172,7 @@
       "icon": "minecraft:hopper",
       "x": -3.8, "y": 3.5,
       "requires": ["fieldwork.kiln"],
-      "tasks": [{"type": "advancement", "value": "mycraft:field/kiln"}],
+      "tasks": [{"type": "advancement", "value": "coppermine:field/kiln"}],
       "rewards": ["kiln_commission_chests", "kiln_commission_hoppers", "kiln_commission_furnace", "kiln_commission_copper"],
       "optional": true
     },
@@ -185,13 +185,13 @@
         "Open the kiln to stock Intake and Fuel or collect from Output. Each bay holds 32 stacks in all. Page one holds a chest’s 27 stacks and page two holds a hopper’s five. The three working slots belong to the furnace. It cooks at its usual speed.",
         "A hopper above the kiln feeds its intake. The walls accept fuel and the bottom supplies finished goods. If your workshop needs an outlet on a wall, open Sides, select that face and set it to Output. A hopper or a Create funnel can move the goods from there."
       ],
-      "icon": "mycraft:integrated_kiln",
+      "icon": "coppermine:integrated_kiln",
       "x": -2,
       "y": 3.4,
       "requires": ["fieldwork.kiln"],
-      "tasks": [{"type": "advancement", "value": "mycraft:integration/made_kiln"}],
+      "tasks": [{"type": "advancement", "value": "coppermine:integration/made_kiln"}],
       "optional": true,
-      "facts": ["mycraft:integration/made_kiln"],
+      "facts": ["coppermine:integration/made_kiln"],
       "journal": "I made a kiln small enough to put where the stone comes out. The first one taught me where to feed the furnace and where to leave room for the next batch."
     },
     {
@@ -202,13 +202,13 @@
         "At a Project Table, set a copper sheet, a chest and a copper sheet across the top. Put a chest at each side of the middle row and one more copper sheet in the bottom center. Leave the other squares empty.",
         "Take the liner to record its fabrication, then crouch and use it on an Integrated Kiln to install it. Each reserve gains 27 slots, growing from 32 to 59. Two full pages and a last page of five hold the lot. The same furnace does the firing. If you dismantle the kiln, you get the liner back."
       ],
-      "icon": "mycraft:kiln_liner",
+      "icon": "coppermine:kiln_liner",
       "x": -2,
       "y": 5.2,
       "requires": ["fieldwork.made_kiln"],
-      "tasks": [{"type": "advancement", "value": "mycraft:integration/made_liner"}],
+      "tasks": [{"type": "advancement", "value": "coppermine:integration/made_liner"}],
       "optional": true,
-      "facts": ["mycraft:integration/made_liner"],
+      "facts": ["coppermine:integration/made_liner"],
       "journal": "I folded the copper sheets into a liner. It takes up less room in my pack than the three chests that went into it. I know where the next big batch can go."
     },
     {
@@ -229,7 +229,7 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:field/survey"
+          "value": "coppermine:field/survey"
         }
       ],
       "hints": [
@@ -281,7 +281,7 @@
       ],
       "optional": true,
       "facts": [
-        "mycraft:field/kiln"
+        "coppermine:field/kiln"
       ],
       "journal": "Four stone came through my kiln and into storage. Ada sketched a chair beside the furnace. I could put my chair somewhere with a view."
     },
@@ -305,7 +305,7 @@
       ],
       "optional": true,
       "facts": [
-        "mycraft:field/survey"
+        "coppermine:field/survey"
       ],
       "journal": "My second station has an address. The test of a good address, Ada reckoned, was whether someone carrying a full load could find it on the way back."
     },
@@ -328,12 +328,12 @@
       "tasks": [
         {
           "type": "advancement",
-          "value": "mycraft:field/age_two"
+          "value": "coppermine:field/age_two"
         }
       ],
       "facts": [
-        "mycraft:field/kiln",
-        "mycraft:field/survey"
+        "coppermine:field/kiln",
+        "coppermine:field/survey"
       ]
     }
   ]

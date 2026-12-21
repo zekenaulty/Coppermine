@@ -21,7 +21,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Disposable union fixture: the independently staged paid pistol uses the shipped passive-tree ownership contract. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class SkillPistolIntegrationGameTests {
     @GameTest(template="test_room", timeoutTicks=80)
     public static void integratedPaidPistolRetainsLaunchTalentsAcrossRefundAndTrainsEachOwnerOnce(GameTestHelper h) {

@@ -17,7 +17,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * #299: a pasted Create machine starts its own network. Kinetic data saved at the source carries the old
  * network id and absolute source positions; keeping them tied the copy to the original's network.
  */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class KineticPasteGameTests {
     private static KineticBlockEntity kinetic(ServerLevel level, BlockPos pos) {

@@ -13,7 +13,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class DungeonArenaGameTests {
     @GameTest(template="test_room", batch="world_starts", timeoutTicks=1600)
     public static void bellfoundryContractPaysOnceAfterAllThreeRounds(GameTestHelper h) {

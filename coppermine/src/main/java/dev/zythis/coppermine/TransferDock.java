@@ -58,8 +58,8 @@ public final class TransferDock {
             case 2->"moved";case 3->"empty";case 4->"full";
             case 5->"unsupported";case 6->"denied";default->"insert";
         };
-        return state.get(STATUS)==2?Component.translatable("gui.mycraft.transfer."+key,moved())
-            :Component.translatable("gui.mycraft.transfer."+key);
+        return state.get(STATUS)==2?Component.translatable("gui.coppermine.transfer."+key,moved())
+            :Component.translatable("gui.coppermine.transfer."+key);
     }
     public static boolean handles(int button){return button==TOGGLE_DIRECTION||button==TRANSFER;}
 

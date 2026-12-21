@@ -21,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.*;
 
 /** The Omni-Tool as the first wrench and as the line's inspector, in place of a copper ingot or paper. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class OmniWrenchGameTests {
     static ItemStack wrench(){return OmniToolGameTests.fresh();}
     static net.minecraft.world.InteractionResult turn(ServerPlayer p,BlockPos at,boolean crouch){

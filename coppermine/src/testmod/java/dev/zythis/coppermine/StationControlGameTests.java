@@ -21,7 +21,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * Controls installed in a station (#212): levers, buttons and Create's brass logic parts. Lossless install and eject,
  * endpoint drive, each part's timing, saving and the view.
  */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class StationControlGameTests {
     private StationControlGameTests() {}
 

@@ -52,10 +52,10 @@ import org.slf4j.Logger;
 @JeiPlugin
 public final class CopperlineJEI implements IModPlugin {
     private static final Logger LOG=LogUtils.getLogger();
-    public static final RecipeType<Note> FIELD_WORKS=RecipeType.create("mycraft","field_works",Note.class);
-    public static final RecipeType<Note> SUPPLY_SHELF=RecipeType.create("mycraft","supply_shelf",Note.class);
-    public static final RecipeType<Note> GARDEN=RecipeType.create("mycraft","garden_pot",Note.class);
-    public static final RecipeType<Note> OMNI=RecipeType.create("mycraft","omni_tool",Note.class);
+    public static final RecipeType<Note> FIELD_WORKS=RecipeType.create("coppermine","field_works",Note.class);
+    public static final RecipeType<Note> SUPPLY_SHELF=RecipeType.create("coppermine","supply_shelf",Note.class);
+    public static final RecipeType<Note> GARDEN=RecipeType.create("coppermine","garden_pot",Note.class);
+    public static final RecipeType<Note> OMNI=RecipeType.create("coppermine","omni_tool",Note.class);
     /** Create pages we register catalysts for; checked against JEI's own list at runtime. */
     private static final Map<String,RecipeType<?>> CREATE=new LinkedHashMap<>();
     private static RecipeType<?> create(String page){
@@ -68,15 +68,15 @@ public final class CopperlineJEI implements IModPlugin {
      */
     public record Note(List<List<ItemStack>> inputs,List<ItemStack> catalysts,List<List<ItemStack>> outputs,List<Component> lines){}
 
-    @Override public ResourceLocation getPluginUid(){return ResourceLocation.fromNamespaceAndPath("mycraft","copperline");}
+    @Override public ResourceLocation getPluginUid(){return ResourceLocation.fromNamespaceAndPath("coppermine","copperline");}
 
     @Override public void registerCategories(IRecipeCategoryRegistration r){
         var gui=r.getJeiHelpers().getGuiHelper();
         r.addRecipeCategories(
-            new NoteCategory(gui,FIELD_WORKS,"jei.mycraft.field_works",new ItemStack(FirstLavaContent.CRUCIBLE_ITEM.get()),4),
-            new NoteCategory(gui,SUPPLY_SHELF,"jei.mycraft.supply_shelf",new ItemStack(Items.EXPERIENCE_BOTTLE),8),
-            new NoteCategory(gui,GARDEN,"jei.mycraft.garden_pot",new ItemStack(GardenContent.CROP_POT_ITEM.get()),3),
-            new NoteCategory(gui,OMNI,"jei.mycraft.omni_tool",new ItemStack(ToolmakingContent.OMNI_TOOL.get()),13));
+            new NoteCategory(gui,FIELD_WORKS,"jei.coppermine.field_works",new ItemStack(FirstLavaContent.CRUCIBLE_ITEM.get()),4),
+            new NoteCategory(gui,SUPPLY_SHELF,"jei.coppermine.supply_shelf",new ItemStack(Items.EXPERIENCE_BOTTLE),8),
+            new NoteCategory(gui,GARDEN,"jei.coppermine.garden_pot",new ItemStack(GardenContent.CROP_POT_ITEM.get()),3),
+            new NoteCategory(gui,OMNI,"jei.coppermine.omni_tool",new ItemStack(ToolmakingContent.OMNI_TOOL.get()),13));
     }
 
     @Override public void registerRecipes(IRecipeRegistration r){
@@ -86,28 +86,28 @@ public final class CopperlineJEI implements IModPlugin {
         r.addRecipes(OMNI,omni());
         r.addRecipes(RecipeTypes.CRAFTING,repairs());
         for(var gate:List.of(HubContent.SKY_GATE,HubContent.STONE_GATE,HubContent.OCEAN_GATE,HubContent.WILDS_GATE,HubContent.HUB_GATE))
-            r.addItemStackInfo(new ItemStack(gate.get()),Component.translatable("guide.mycraft.gate."+gate.getId().getPath()),Component.translatable("jei.mycraft.gates"));
+            r.addItemStackInfo(new ItemStack(gate.get()),Component.translatable("guide.coppermine.gate."+gate.getId().getPath()),Component.translatable("jei.coppermine.gates"));
         r.addItemStackInfo(new ItemStack(DungeonContent.GATE_ITEM.get()),Component.literal("The Underworks. Empty-hand the gate to found or visit your team's FTB-claimed hold. The return gate remembers where you entered."));
-        r.addItemStackInfo(new ItemStack(HubContent.WILDS_GATE.get()),Component.translatable("jei.mycraft.wilds_home_gate"));
+        r.addItemStackInfo(new ItemStack(HubContent.WILDS_GATE.get()),Component.translatable("jei.coppermine.wilds_home_gate"));
         r.addItemStackInfo(new ItemStack(dev.zythis.coppermine.LightingContent.SWITCH_ITEM.get()),
-            Component.translatable("block.mycraft.channel_switch.hint"),Component.translatable("jei.mycraft.channel_switch"));
+            Component.translatable("block.coppermine.channel_switch.hint"),Component.translatable("jei.coppermine.channel_switch"));
         r.addItemStackInfo(new ItemStack(dev.zythis.coppermine.LightingContent.BUTTON_ITEM.get()),
-            Component.translatable("block.mycraft.channel_button.hint"),Component.translatable("jei.mycraft.channel_button"));
+            Component.translatable("block.coppermine.channel_button.hint"),Component.translatable("jei.coppermine.channel_button"));
         r.addItemStackInfo(new ItemStack(dev.zythis.coppermine.SolarThermalContent.COVER_TOOL.get()),
-            Component.translatable("item.mycraft.cover_tool.hint"),Component.translatable("jei.mycraft.cover_tool"));
+            Component.translatable("item.coppermine.cover_tool.hint"),Component.translatable("jei.coppermine.cover_tool"));
         r.addItemStackInfo(new ItemStack(dev.zythis.coppermine.BuildersWandContent.WAND.get()),
-            Component.translatable("item.mycraft.builders_wand.hint"),Component.translatable("jei.mycraft.builders_wand"));
-        r.addItemStackInfo(new ItemStack(DungeonContent.HEARTHSTONE.get()),Component.translatable("item.mycraft.hearthstone.hint"),
-            Component.translatable("item.mycraft.hearthstone.passage"));
-        r.addItemStackInfo(new ItemStack(IntegrationContent.TRANSIT_NODE.get()),Component.translatable("tooltip.mycraft.transit_node.controls"),
-            Component.translatable("tooltip.mycraft.transit_node.ports"));
-        r.addItemStackInfo(new ItemStack(WildsContent.GATE.get()),Component.translatable("jei.mycraft.wild_gate"));
-        r.addItemStackInfo(new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),Component.translatable("jei.mycraft.refinery.in_place"));
+            Component.translatable("item.coppermine.builders_wand.hint"),Component.translatable("jei.coppermine.builders_wand"));
+        r.addItemStackInfo(new ItemStack(DungeonContent.HEARTHSTONE.get()),Component.translatable("item.coppermine.hearthstone.hint"),
+            Component.translatable("item.coppermine.hearthstone.passage"));
+        r.addItemStackInfo(new ItemStack(IntegrationContent.TRANSIT_NODE.get()),Component.translatable("tooltip.coppermine.transit_node.controls"),
+            Component.translatable("tooltip.coppermine.transit_node.ports"));
+        r.addItemStackInfo(new ItemStack(WildsContent.GATE.get()),Component.translatable("jei.coppermine.wild_gate"));
+        r.addItemStackInfo(new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),Component.translatable("jei.coppermine.refinery.in_place"));
         for(var gearbox:CompoundGearboxContent.TIERS)
             r.addItemStackInfo(new ItemStack(gearbox.get()),
-                Component.translatable("jei.mycraft.compound_gearbox"),
-                Component.translatable("jei.mycraft.compound_gearbox.crafting"),
-                Component.translatable("jei.mycraft.compound_gearbox.limits"));
+                Component.translatable("jei.coppermine.compound_gearbox"),
+                Component.translatable("jei.coppermine.compound_gearbox.crafting"),
+                Component.translatable("jei.coppermine.compound_gearbox.limits"));
     }
 
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration r){
@@ -158,15 +158,15 @@ public final class CopperlineJEI implements IModPlugin {
         return List.of(
             new Note(List.of(one(Items.COBBLESTONE,8),tag(ItemTags.LOGS_THAT_BURN,4),one(FirstLavaContent.STARTER.get(),1),one(Items.BUCKET,1)),
                 List.of(new ItemStack(FirstLavaContent.CRUCIBLE_ITEM.get())),List.of(one(Items.LAVA_BUCKET,1)),
-                List.of(line("jei.mycraft.field_works.crucible"),line("jei.mycraft.field_works.crucible.time"))),
+                List.of(line("jei.coppermine.field_works.crucible"),line("jei.coppermine.field_works.crucible.time"))),
             new Note(List.of(one(Items.COBBLESTONE,4)),List.of(new ItemStack(RefinerContent.FIBER_MESH.get())),
                 List.of(one(Items.ANDESITE,1),one(Items.IRON_NUGGET,1)),
-                List.of(line("jei.mycraft.field_works.sifting"),line("jei.mycraft.field_works.sifting.how"))),
+                List.of(line("jei.coppermine.field_works.sifting"),line("jei.coppermine.field_works.sifting.how"))),
             new Note(List.of(),List.of(new ItemStack(FirstLavaContent.LAVA_WELL_ITEM.get())),List.of(one(Items.LAVA_BUCKET,1)),
-                List.of(line("jei.mycraft.field_works.lava_well"),
-                    line("jei.mycraft.field_works.lava_well.rate",secs(dev.zythis.coppermine.CrucibleCore.NONE,"mycraft:solar_hearth",64),
-                        secs(dev.zythis.coppermine.CrucibleCore.NONE,"mycraft:master_solar_hearth",256),secs(dev.zythis.coppermine.CrucibleCore.NETHER,"mycraft:master_solar_hearth",256)),
-                    line("jei.mycraft.field_works.lava_well.heat"))));
+                List.of(line("jei.coppermine.field_works.lava_well"),
+                    line("jei.coppermine.field_works.lava_well.rate",secs(dev.zythis.coppermine.CrucibleCore.NONE,"coppermine:solar_hearth",64),
+                        secs(dev.zythis.coppermine.CrucibleCore.NONE,"coppermine:master_solar_hearth",256),secs(dev.zythis.coppermine.CrucibleCore.NETHER,"coppermine:master_solar_hearth",256)),
+                    line("jei.coppermine.field_works.lava_well.heat"))));
     }
     private static String secs(dev.zythis.coppermine.CrucibleCore core,String heat,int rpm){
         return String.format(java.util.Locale.ROOT,"%.1f",dev.zythis.coppermine.LavaWellEntity.ticksPerBucket(core,heat,rpm)/20);
@@ -181,8 +181,8 @@ public final class CopperlineJEI implements IModPlugin {
             if(l.cost()==0)lines.add(Component.literal(l.requirement()));
             else{
                 lines.add(Component.literal(l.cost()+" XP"));
-                lines.add(l.requirement()==null?line("jei.mycraft.supply_shelf.open"):line("jei.mycraft.supply_shelf.locked",l.requirement()));
-                lines.add(line("jei.mycraft.supply_shelf.how"));
+                lines.add(l.requirement()==null?line("jei.coppermine.supply_shelf.open"):line("jei.coppermine.supply_shelf.locked",l.requirement()));
+                lines.add(line("jei.coppermine.supply_shelf.how"));
             }
             out.add(new Note(List.of(),List.of(),List.of(List.of(l.stack())),lines));
         }
@@ -203,12 +203,12 @@ public final class CopperlineJEI implements IModPlugin {
             var lines=new ArrayList<Component>();
             int dry=GardenPotEntity.ripenTicks(tree,1,false),wet=GardenPotEntity.ripenTicks(tree,2,false);
             lines.add(switch(needs.water()){
-                case HELPS->line("jei.mycraft.garden_pot.helps",seconds(dry),seconds(wet));
-                case REQUIRED->line("jei.mycraft.garden_pot.required",seconds(dry));
-                case NONE->line("jei.mycraft.garden_pot.dry",seconds(dry));
+                case HELPS->line("jei.coppermine.garden_pot.helps",seconds(dry),seconds(wet));
+                case REQUIRED->line("jei.coppermine.garden_pot.required",seconds(dry));
+                case NONE->line("jei.coppermine.garden_pot.dry",seconds(dry));
             });
-            lines.add(line("jei.mycraft.garden_pot.fed",seconds(GardenPotEntity.ripenTicks(tree,needs.water()==GardenPotEntity.Water.HELPS?2:1,true))));
-            lines.add(line(tree?"jei.mycraft.garden_pot.tree":"jei.mycraft.garden_pot.crop"));
+            lines.add(line("jei.coppermine.garden_pot.fed",seconds(GardenPotEntity.ripenTicks(tree,needs.water()==GardenPotEntity.Water.HELPS?2:1,true))));
+            lines.add(line(tree?"jei.coppermine.garden_pot.tree":"jei.coppermine.garden_pot.crop"));
             out.add(new Note(inputs,List.of(new ItemStack(tree?GardenContent.TREE_POT_ITEM.get():GardenContent.CROP_POT_ITEM.get())),List.of(),lines));
         }
         return out;
@@ -233,7 +233,7 @@ public final class CopperlineJEI implements IModPlugin {
                 var lines=new ArrayList<Component>();
                 if(payment!=null){
                     var m=OmniMaterial.of(payment.item());
-                    lines.add(line("material.mycraft."+m.material()));
+                    lines.add(line("material.coppermine."+m.material()));
                     lines.addAll(EquipmentGuide.material(input,sample));
                     lines.add(Component.literal(EquipmentGuide.source(m)));
                 }else lines.addAll(EquipmentGuide.treatment(input,pistol));
@@ -261,7 +261,7 @@ public final class CopperlineJEI implements IModPlugin {
             worn.setDamageValue(worn.getMaxDamage()/2);
             var mended=worn.copy();
             mended.setDamageValue(Math.max(0,worn.getDamageValue()-OmniTool.repairPer(worn)));
-            var id=ResourceLocation.fromNamespaceAndPath("mycraft","jei/omni_repair/"+BuiltInRegistries.ITEM.getKey(item).getPath());
+            var id=ResourceLocation.fromNamespaceAndPath("coppermine","jei/omni_repair/"+BuiltInRegistries.ITEM.getKey(item).getPath());
             out.add(new RecipeHolder<>(id,new ShapelessRecipe("",CraftingBookCategory.EQUIPMENT,mended,
                 NonNullList.of(Ingredient.EMPTY,Ingredient.of(worn),Ingredient.of(item)))));
         }

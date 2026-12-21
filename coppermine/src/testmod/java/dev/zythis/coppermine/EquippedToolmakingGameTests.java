@@ -42,7 +42,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import top.theillusivec4.curios.api.CuriosApi;
 
 /** Real equipped addresses, native menu gestures and paid host-session replacement. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class EquippedToolmakingGameTests {
     private static final class Viewer extends ServerPlayer {
         private int nextMenu=20;

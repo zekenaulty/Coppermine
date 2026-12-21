@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMenu> {
-    private static final String KEY = "gui.mycraft.project_table.";
+    private static final String KEY = "gui.coppermine.project_table.";
     private static final int INK = StationUi.INK;
     private static final int CREAM = StationUi.PANEL_TEXT;
     private static final int GRID_START = 1; // menu slot 0 is the result

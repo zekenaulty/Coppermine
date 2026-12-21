@@ -12,7 +12,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.gametest.*;
 
 /** GameTestServer bakes the flat test world plus the pack's datapack dimensions. World presets and Hub homes still need the exported-server trial. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class EndJourneyGameTests {
     private static BlockPos previousSpawn;private static float previousAngle;
     @BeforeBatch(batch="end_journey") public static void rememberSpawn(ServerLevel level){previousSpawn=level.getSharedSpawnPos();previousAngle=level.getSharedSpawnAngle();}

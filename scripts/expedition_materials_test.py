@@ -42,7 +42,7 @@ class ExpeditionTests(unittest.TestCase):
         self.assertEqual(expedition.SUPPORTED, {("minecraft", "entity/" + name) for name in NAMES})
         for role in ("bee/bee_stinger", "fishing_hook", "breeze/breeze_eyes", "breeze/breeze_wind"):
             self.assertIsNone(self.render(role, b"")[0])
-        for changes in ({"Namespace": "mycraft"}, {"Animated": "True"}):
+        for changes in ({"Namespace": "coppermine"}, {"Animated": "True"}):
             self.assertIsNone(self.render("elytra", b"", **changes)[0])
         self.assertIsNone(self.render("elytra", b"", b"{}")[0])
         for size in ((64, 32), (64, 64)):

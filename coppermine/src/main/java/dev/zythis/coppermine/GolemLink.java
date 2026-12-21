@@ -41,7 +41,7 @@ public final class GolemLink {
     public static boolean trigger(ServerPlayer player,ItemStack tool,boolean shift){
         if(player==null||!OmniTool.is(tool))return false;
         if(OmniTool.broken(tool)){
-            player.displayClientMessage(Component.translatable("message.mycraft.omni_tool.worn",
+            player.displayClientMessage(Component.translatable("message.coppermine.omni_tool.worn",
                 tool.getHoverName(),OmniTool.core(tool).getDescription()).withStyle(ChatFormatting.RED),true);
             return false;
         }
@@ -67,7 +67,7 @@ public final class GolemLink {
             }
             var worker=linked(player,tool);
             if(worker==null){
-                if(!hasLink(tool))player.displayClientMessage(Component.translatable("message.mycraft.omni_tool.golem_link_none"),true);
+                if(!hasLink(tool))player.displayClientMessage(Component.translatable("message.coppermine.omni_tool.golem_link_none"),true);
                 else inspect(player,tool);
                 return false;
             }
@@ -84,7 +84,7 @@ public final class GolemLink {
             }
         }
         if(!hasLink(tool)){
-            player.displayClientMessage(Component.translatable("message.mycraft.omni_tool.golem_link_none"),true);
+            player.displayClientMessage(Component.translatable("message.coppermine.omni_tool.golem_link_none"),true);
             return false;
         }
         var worker=linked(player,tool);

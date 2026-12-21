@@ -13,7 +13,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public class DispatchAvailabilityGameTests {
     @GameTest(template="test_room",timeoutTicks=350)
     public static void stationNamesPowerAndFluidShortagesAndSelectsTheSuppliedPress(GameTestHelper h) {

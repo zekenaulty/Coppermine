@@ -13,9 +13,9 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.*;
 import net.neoforged.neoforge.items.*;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class PrecisionExtractionGameTests {
-    private static Item dust(){return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("mycraft:coal_dust"));}
+    private static Item dust(){return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("coppermine:coal_dust"));}
     private static ExtractionPolicy ratio(){
         var p=new ExtractionPolicy();p.mode=ExtractionPolicy.Mode.RECIPE_RATIO;
         p.ghosts[0]=new ItemStack(dust(),8);p.ghosts[1]=new ItemStack(Items.FLINT,1);return p;

@@ -12,7 +12,7 @@ import net.minecraft.network.chat.ClickEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class CoppermineCommandGameTests {
     private static final List<String> ROOTS = List.of("coppermine", "copperline");
 

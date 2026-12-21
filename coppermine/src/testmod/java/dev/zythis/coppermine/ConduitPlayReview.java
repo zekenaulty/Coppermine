@@ -25,7 +25,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 
 /** Supplied disposable fixture only; tested edits use ordinary mouse, keyboard and production menus. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class ConduitPlayReview {
     static final String WORLD="Conduit Visual Review";
     static final BlockPos SOURCE=new BlockPos(0,202,2), FIRST=new BlockPos(1,202,2), HUB=new BlockPos(4,202,2),

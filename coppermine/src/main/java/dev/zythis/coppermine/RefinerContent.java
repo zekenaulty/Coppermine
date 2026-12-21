@@ -15,9 +15,9 @@ import net.neoforged.neoforge.registries.*;
 
 public final class RefinerContent{
     private RefinerContent(){}
-    private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"mycraft");
-    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"mycraft");
-    private static final DeferredRegister<BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"mycraft");
+    private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"coppermine");
+    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"coppermine");
+    private static final DeferredRegister<BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"coppermine");
     static BlockBehaviour.Properties caseProperties(){return BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).strength(3).noOcclusion();}
     public static final DeferredHolder<Block,MillingColumnBlock> MILLING_COLUMN=BLOCKS.register("milling_column",()->new MillingColumnBlock(caseProperties()));
     public static final DeferredHolder<Block,RollCrusherBlock> ROLL_CRUSHER=BLOCKS.register("paired_roll_crusher",()->new RollCrusherBlock(caseProperties()));
@@ -33,8 +33,8 @@ public final class RefinerContent{
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<QuarryRefineryEntity>> REFINERY_ENTITY=ENTITIES.register("quarry_refinery",()->BlockEntityType.Builder.of(QuarryRefineryEntity::new,QUARRY_REFINERY.get()).build(null));
     static{
         ITEMS.register("paired_roll_crusher",()->new RollCrusherItem(ROLL_CRUSHER.get(),new Item.Properties()));
-        ITEMS.register("milling_column",()->housingItem(MILLING_COLUMN.get(),"item.mycraft.milling_column.hint"));
-        ITEMS.register("quarry_refinery",()->housingItem(QUARRY_REFINERY.get(),"item.mycraft.quarry_refinery.hint"));
+        ITEMS.register("milling_column",()->housingItem(MILLING_COLUMN.get(),"item.coppermine.milling_column.hint"));
+        ITEMS.register("quarry_refinery",()->housingItem(QUARRY_REFINERY.get(),"item.coppermine.quarry_refinery.hint"));
     }
     private static BlockItem housingItem(Block block,String hint){
         return new BlockItem(block,new Item.Properties()){
@@ -42,10 +42,10 @@ public final class RefinerContent{
             @Override public void appendHoverText(ItemStack s,TooltipContext ctx,List<Component> lines,TooltipFlag f){
                 super.appendHoverText(s,ctx,lines,f);lines.add(Component.translatable(hint));
                 if(getBlock() instanceof QuarryRefineryBlock){
-                    lines.add(Component.translatable("integration.mycraft.mastery.quarry_fines"));
-                    lines.add(Component.translatable("item.mycraft.works.observe"));
+                    lines.add(Component.translatable("integration.coppermine.mastery.quarry_fines"));
+                    lines.add(Component.translatable("item.coppermine.works.observe"));
                 }
-                if(s.has(FanModuleContent.CARGO.get()))lines.add(Component.translatable("item.mycraft.workshop.packed"));
+                if(s.has(FanModuleContent.CARGO.get()))lines.add(Component.translatable("item.coppermine.workshop.packed"));
             }
         };
     }

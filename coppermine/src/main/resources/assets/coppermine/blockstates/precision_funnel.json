@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "coppermine:block/precision_funnel"
+    },
+    "facing=east": {
+      "model": "coppermine:block/precision_funnel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "coppermine:block/precision_funnel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "coppermine:block/precision_funnel",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "coppermine:block/precision_funnel",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "coppermine:block/precision_funnel",
+      "x": 90
+    }
+  }
+}

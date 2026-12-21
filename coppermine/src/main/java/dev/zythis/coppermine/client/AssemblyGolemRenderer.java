@@ -34,9 +34,9 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class AssemblyGolemRenderer<T extends AbstractMechanicalGolemEntity> implements BlockEntityRenderer<T> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(
-            ResourceLocation.fromNamespaceAndPath("mycraft", "assembly_golem"), "main");
+            ResourceLocation.fromNamespaceAndPath("coppermine", "assembly_golem"), "main");
     private static final ResourceLocation TEXTURE =
-            ResourceLocation.fromNamespaceAndPath("mycraft", "textures/entity/assembly_golem.png");
+            ResourceLocation.fromNamespaceAndPath("coppermine", "textures/entity/assembly_golem.png");
 
     private final ItemRenderer itemRenderer;
     private final ModelPart waist;

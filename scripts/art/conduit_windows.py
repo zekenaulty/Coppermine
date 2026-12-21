@@ -104,7 +104,7 @@ def axle_plate():
         casting("Axle", x, .18, .18, 4.55, 5.15, [10.1, 4.1, 10.9, 4.9])
     json_file("models/block/conduit_axle_plate.json", {
         "parent": "minecraft:block/block",
-        "textures": {"mark": "mycraft:block/conduit_hallmark", "edge": "mycraft:block/conduit_forged"},
+        "textures": {"mark": "coppermine:block/conduit_hallmark", "edge": "coppermine:block/conduit_forged"},
         "elements": parts})
 
 
@@ -128,8 +128,8 @@ def conduit_models():
                         side: {"texture": "#edge", "uv": [0, 0, 2, 16]}}})
             json_file(f"models/block/copperline_conduit_{name}{suffix}.json", {
                 "parent": "minecraft:block/block",
-                "textures": {"particle": "mycraft:block/project_table_copper",
-                             "edge": "mycraft:block/conduit_forged"},
+                "textures": {"particle": "coppermine:block/project_table_copper",
+                             "edge": "coppermine:block/conduit_forged"},
                 "elements": elements})
 
         # The renderer supplies the exposed end bearing and junction faces.
@@ -151,7 +151,7 @@ def conduit_models():
                 face: {"texture": "#edge"} for face, _ in SIDES}})
     json_file("models/block/copperline_conduit_endpoint_port.json", {
         "parent": "minecraft:block/block",
-        "textures": {"particle": "mycraft:block/conduit_forged", "edge": "mycraft:block/conduit_forged"},
+        "textures": {"particle": "coppermine:block/conduit_forged", "edge": "coppermine:block/conduit_forged"},
         "elements": collar})
     # The bundled inventory model and corner profiles are built together by conduit_rails.mjs.
 
@@ -231,15 +231,15 @@ def blockstate():
                 face = {"transparent": flag, f"{side}_link": "none"}
                 when = {"AND": [face, *condition["AND"]]} if "AND" in condition else {**face, **condition}
                 pieces.append({"when": when,
-                               "apply": {"model": f"mycraft:block/copperline_conduit_{model}{name}", **rotation}})
+                               "apply": {"model": f"coppermine:block/copperline_conduit_{model}{name}", **rotation}})
             pieces.append({"when": {"transparent": flag, f"{side}_link": CONNECTED},
-                           "apply": {"model": f"mycraft:block/copperline_conduit_arm{name}", **rotation}})
+                           "apply": {"model": f"coppermine:block/copperline_conduit_arm{name}", **rotation}})
     check_casing(pieces)
     # The extraction gear is rendered dynamically. Only static endpoint parts go here.
     for side, rotation in SIDES:
         for mode in ("endpoint", "insert"):
             pieces.append({"when": {f"{side}_link": mode},
-                           "apply": {"model": f"mycraft:block/copperline_conduit_{mode}_port", **rotation}})
+                           "apply": {"model": f"coppermine:block/copperline_conduit_{mode}_port", **rotation}})
     assert len(pieces) == 60
     json_file("blockstates/copperline_conduit.json", {"multipart": pieces})
 

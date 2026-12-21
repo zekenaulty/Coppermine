@@ -27,7 +27,7 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Native item registration, a one-handed stance, round selection on Shift and the wheel, and a compact loading cue. */
-@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT)
+@EventBusSubscriber(modid="coppermine",value=Dist.CLIENT)
 public final class FlintlockClient {
     private FlintlockClient() {}
 
@@ -35,14 +35,14 @@ public final class FlintlockClient {
     private static FlintlockRound nextRound;
     private static long nextCount;
 
-    @EventBusSubscriber(modid="mycraft",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
+    @EventBusSubscriber(modid="coppermine",value=Dist.CLIENT,bus=EventBusSubscriber.Bus.MOD)
     public static final class Registration {
         @SubscribeEvent static void setup(FMLClientSetupEvent event) {
             FlintlockPistol.clientClock=()->{var level=Minecraft.getInstance().level;return level==null?-1:level.getGameTime();};
         }
         @SubscribeEvent static void models(ModelEvent.RegisterGeometryLoaders event) {
-            event.register(ResourceLocation.fromNamespaceAndPath("mycraft","flintlock_pistol"),FlintlockItemModel.LOADER);
-            event.register(ResourceLocation.fromNamespaceAndPath("mycraft","clockwork_shotgun"),FlintlockItemModel.SHOTGUN);
+            event.register(ResourceLocation.fromNamespaceAndPath("coppermine","flintlock_pistol"),FlintlockItemModel.LOADER);
+            event.register(ResourceLocation.fromNamespaceAndPath("coppermine","clockwork_shotgun"),FlintlockItemModel.SHOTGUN);
         }
         @SubscribeEvent static void entities(EntityRenderersEvent.RegisterRenderers event) {
             event.registerEntityRenderer(FlintlockContent.SHOT.get(),context->new ThrownItemRenderer<>(context,.4f,false));
@@ -101,18 +101,18 @@ public final class FlintlockClient {
         long now=mc.level==null?-1:mc.level.getGameTime();
         float auto=FlintlockPistol.loadingProgress(stack,now);
         var seated=FlintlockPistol.loaded(stack)?FlintlockRound.of(FlintlockPistol.chamber(stack).getFirst()):null;
-        if(FlintlockPistol.broken(stack)){text=Component.translatable("hud.mycraft.flintlock.worn");color=0xffe7a38e;}
+        if(FlintlockPistol.broken(stack)){text=Component.translatable("hud.coppermine.flintlock.worn");color=0xffe7a38e;}
         else if(mc.player.isUsingItem()&&mc.player.getUseItem()==stack&&!FlintlockPistol.full(stack)) {
             int percent=Math.min(100,100*mc.player.getTicksUsingItem()/Math.max(1,FlintlockPistol.reloadTicks(stack)));
-            text=Component.translatable(percent>=100?"hud.mycraft.flintlock.seat":"hud.mycraft.flintlock.loading",percent);
+            text=Component.translatable(percent>=100?"hud.coppermine.flintlock.seat":"hud.coppermine.flintlock.loading",percent);
         } else if(seated!=null) {
-            text=size>1?Component.translatable("hud.mycraft.flintlock.loaded_rounds",FlintlockPistol.rounds(stack),size,seated.label())
-                :Component.translatable("hud.mycraft.flintlock.loaded_round",seated.label());
+            text=size>1?Component.translatable("hud.coppermine.flintlock.loaded_rounds",FlintlockPistol.rounds(stack),size,seated.label())
+                :Component.translatable("hud.coppermine.flintlock.loaded_round",seated.label());
             color=0xffecd69b;
-        } else if(auto>=0){text=Component.translatable("hud.mycraft.flintlock.autoloading",Math.round(auto*100));color=0xff9fdcf0;}
-        else if(FlintlockPistol.dry(stack)){text=Component.translatable("hud.mycraft.flintlock.dry");color=0xffe7a38e;}
+        } else if(auto>=0){text=Component.translatable("hud.coppermine.flintlock.autoloading",Math.round(auto*100));color=0xff9fdcf0;}
+        else if(FlintlockPistol.dry(stack)){text=Component.translatable("hud.coppermine.flintlock.dry");color=0xffe7a38e;}
         else {
-            text=Component.translatable(FlintlockPistol.autoLoading(stack)?"hud.mycraft.flintlock.empty_auto":"hud.mycraft.flintlock.empty");
+            text=Component.translatable(FlintlockPistol.autoLoading(stack)?"hud.coppermine.flintlock.empty_auto":"hud.coppermine.flintlock.empty");
             color=0xffb9c5c4;
         }
         var graphics=event.getGuiGraphics();
@@ -120,10 +120,10 @@ public final class FlintlockClient {
         graphics.drawString(mc.font,text,(graphics.guiWidth()-mc.font.width(text))/2,y,color,true);
         Component next=null;
         if(nextRound!=null)next=nextRound.laser()
-            ?Component.translatable("hud.mycraft.flintlock.next_beam",nextCount,PistolProgression.charge(stack)/1000)
-            :Component.translatable("hud.mycraft.flintlock.next",nextRound.label(),nextCount);
+            ?Component.translatable("hud.coppermine.flintlock.next_beam",nextCount,PistolProgression.charge(stack)/1000)
+            :Component.translatable("hud.coppermine.flintlock.next",nextRound.label(),nextCount);
         else if(PistolProgression.laser(stack))
-            next=Component.translatable("hud.mycraft.flintlock.charge",PistolProgression.charge(stack)/1000,PistolProgression.CHARGE_CAPACITY/1000);
+            next=Component.translatable("hud.coppermine.flintlock.charge",PistolProgression.charge(stack)/1000,PistolProgression.CHARGE_CAPACITY/1000);
         if(next!=null)graphics.drawString(mc.font,next,(graphics.guiWidth()-mc.font.width(next))/2,y-10,0xffa9b8b6,true);
     }
 }

@@ -17,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 
 @JeiPlugin
 public final class CoordinatorJEI implements IModPlugin {
-    @Override public ResourceLocation getPluginUid() { return ResourceLocation.fromNamespaceAndPath("mycraft","workshop_coordinator"); }
+    @Override public ResourceLocation getPluginUid() { return ResourceLocation.fromNamespaceAndPath("coppermine","workshop_coordinator"); }
     @Override public void registerGuiHandlers(IGuiHandlerRegistration registration) {
         registration.addGuiContainerHandler(BeltDockScreen.class,new IGuiContainerHandler<BeltDockScreen>(){
             @Override public List<Rect2i> getGuiExtraAreas(BeltDockScreen screen){return screen.capabilityAreas();}

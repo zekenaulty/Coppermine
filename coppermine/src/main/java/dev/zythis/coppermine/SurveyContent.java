@@ -83,9 +83,9 @@ public final class SurveyContent {
     public static final int MIN_DOWN = -16, MAX_DOWN = 64, MAX_HEIGHT = 64;
     static final int MAX_GROUP = 32;
 
-    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "mycraft");
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "mycraft");
-    private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "mycraft");
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, "coppermine");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "coppermine");
+    private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "coppermine");
 
     public static final DeferredHolder<Block, MarkerBlock> MARKER = BLOCKS.register("survey_marker", () -> new MarkerBlock(
         BlockBehaviour.Properties.of().mapColor(MapColor.LAPIS).instabreak().noOcclusion().noCollission().sound(SoundType.WOOD)
@@ -103,7 +103,7 @@ public final class SurveyContent {
         return new BlockItem(block, new Item.Properties()) {
             @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
                 super.appendHoverText(stack, context, lines, flag);
-                lines.add(Component.translatable("guide.mycraft." + key).withStyle(ChatFormatting.AQUA));
+                lines.add(Component.translatable("guide.coppermine." + key).withStyle(ChatFormatting.AQUA));
             }
         };
     }
@@ -473,7 +473,7 @@ public final class SurveyContent {
     public static Optional<ResourceLocation> templateId(String name) {
         var text = name.trim().toLowerCase(java.util.Locale.ROOT);
         if (text.isEmpty()) return Optional.empty();
-        var id = text.contains(":") ? ResourceLocation.tryParse(text) : ResourceLocation.tryBuild("mycraft", text);
+        var id = text.contains(":") ? ResourceLocation.tryParse(text) : ResourceLocation.tryBuild("coppermine", text);
         if (id == null || WorldEditTemplates.safePath(id.getPath()).isEmpty()) return Optional.empty();
         return Optional.of(id);
     }

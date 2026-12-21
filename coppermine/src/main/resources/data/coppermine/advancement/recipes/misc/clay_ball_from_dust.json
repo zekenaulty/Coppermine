@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_dust": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": "coppermine:clay_dust"}]}
+    },
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {"recipe": "coppermine:clay_ball_from_dust"}
+    }
+  },
+  "requirements": [["has_dust", "has_recipe"]],
+  "rewards": {"recipes": ["coppermine:clay_ball_from_dust"]}
+}

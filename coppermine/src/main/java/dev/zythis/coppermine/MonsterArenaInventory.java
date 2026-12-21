@@ -20,9 +20,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
 
 /** Retains only real menu overflow during an arena return; never restores an inventory snapshot. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 final class MonsterArenaInventory {
-    static final String DATA = "MycraftMonsterArenaRecovery";
+    static final String DATA = "CoppermineMonsterArenaRecovery";
     static final int MAX_RECOVERY_STACKS = 1024;
     private static final Map<ServerPlayer, Capture> ACTIVE = new IdentityHashMap<>();
 

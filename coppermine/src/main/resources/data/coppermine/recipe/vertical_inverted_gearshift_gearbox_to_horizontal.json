@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "coppermine:vertical_inverted_gearshift_gearbox"
+    }
+  ],
+  "result": {
+    "id": "coppermine:inverted_gearshift_gearbox",
+    "count": 1
+  }
+}

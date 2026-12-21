@@ -19,7 +19,7 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 import static dev.zythis.coppermine.IntegrationPlan.Mastery.*;
 
 /** A player watches a real run at one installed machine. Only the earned lesson travels. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 final class WorksCommission {
     private static final String PREVIOUS_MAKER = "WorksBeforeCommissioning";
     private static final int WAITING = -1, IRON = 1, COPPER = 2, ZINC = 4;
@@ -116,7 +116,7 @@ final class WorksCommission {
     int fraction(ItemStack product) {
         if (crew.isEmpty()) return 0;
         var id = BuiltInRegistries.ITEM.getKey(product.getItem());
-        if (!id.getNamespace().equals("mycraft")) return 0;
+        if (!id.getNamespace().equals("coppermine")) return 0;
         return switch (id.getPath()) {
             case "iron_fines" -> IRON;
             case "copper_fines" -> COPPER;

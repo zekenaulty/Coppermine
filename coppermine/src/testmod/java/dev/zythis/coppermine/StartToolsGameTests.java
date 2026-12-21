@@ -25,7 +25,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.*;
 
 /** Pot plants beyond wheat, the Stone Hammer, loam and the Spring. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class StartToolsGameTests {
     @GameTest(template="test_room",timeoutTicks=20)

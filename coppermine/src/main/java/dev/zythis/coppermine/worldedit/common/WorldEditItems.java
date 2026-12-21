@@ -58,8 +58,8 @@ public final class WorldEditItems {
 
         @Override
         public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-            lines.add(Component.translatable("item.mycraft.worldedit_wand.hint").withStyle(ChatFormatting.GRAY));
-            lines.add(Component.translatable("item.mycraft.worldedit_wand.commands").withStyle(ChatFormatting.DARK_GRAY));
+            lines.add(Component.translatable("item.coppermine.worldedit_wand.hint").withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable("item.coppermine.worldedit_wand.commands").withStyle(ChatFormatting.DARK_GRAY));
         }
     }
 }

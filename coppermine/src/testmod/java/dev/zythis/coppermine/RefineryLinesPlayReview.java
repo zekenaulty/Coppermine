@@ -29,7 +29,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 /** Supplied QA fixtures and readback only; route and side changes require native menu input. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class RefineryLinesPlayReview {
     private static final BlockPos PLANT=new BlockPos(60,201,1),TABLE=PLANT.east(4);
     private static final String READY="RefineryLinesReviewReady";

@@ -21,7 +21,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Real menu transactions for the early Equipment bench, including payment and changing table capabilities. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class EquipmentWorkbenchGameTests {
     private static ToolmakingMenu equipment(ProjectTableGameTests.Bench bench) {
         var menu=new ToolmakingMenu(7,bench.p.getInventory(),bench.table);

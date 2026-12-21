@@ -37,12 +37,12 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /** A bounded first-entry guarantee. Ordinary survey placement and density remain unchanged. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class NearbyVillages {
     static final int RADIUS = 192;
     private static final int HOME_CLEARANCE = 48;
     private static final int CANDIDATES = 16;
-    private static final TicketType<ChunkPos> TICKET = TicketType.create("mycraft_nearby_village",
+    private static final TicketType<ChunkPos> TICKET = TicketType.create("coppermine_nearby_village",
         Comparator.comparingLong(ChunkPos::toLong), 1400);
     private static final Map<MinecraftServer, Job> JOBS = new WeakHashMap<>();
 
@@ -171,7 +171,7 @@ public final class NearbyVillages {
 
     static Registry registry(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Registry::new, Registry::load, null),
-            "mycraft_nearby_villages");
+            "coppermine_nearby_villages");
     }
 
     static boolean within(BlockPos anchor, BlockPos center) {

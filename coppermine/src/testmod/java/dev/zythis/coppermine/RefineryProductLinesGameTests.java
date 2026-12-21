@@ -29,7 +29,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /** Native recipes, paid-result persistence, and physical output consumers use the same production stock. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class RefineryProductLinesGameTests {
     private static Item item(String id){return AdvancedWorksGameTests.item(id);}
     private static ItemStack named(Item item,int count,String name){var s=new ItemStack(item,count);s.set(DataComponents.CUSTOM_NAME,Component.literal(name));return s;}
@@ -56,19 +56,19 @@ public final class RefineryProductLinesGameTests {
             e.meshes.setStackInSlot(RefineryMesh.BRASS.ordinal()-1,RefineryMesh.BRASS.sample());
         }
         h.onEachTick(()->{for(int i=0;i<plants.length;i++){
-            var e=plants[i];var fine=i==1?item("mycraft:tin_fines"):item("mycraft:gold_fines");
+            var e=plants[i];var fine=i==1?item("coppermine:tin_fines"):item("coppermine:gold_fines");
             if(e.cobbleEnabled&&e.sourceCharges()>=160&&(i==0||e.table().countItem(fine)>=18))e.cobbleEnabled=false;
         }});
         h.startSequence().thenWaitUntil(()->{for(var e:plants)h.assertTrue(!e.cobbleEnabled,"waiting for route sample: "+e.cobbleRoute()+" / "+e.status());})
         .thenExecute(()->{
-            h.assertTrue(plants[0].table().countItem(item("mycraft:iron_fines"))>0&&plants[0].table().countItem(item("mycraft:lapis_concentrate"))>0,"default crushing route or fitted mesh stopped producing");
-            for(int i=1;i<plants.length;i++)h.assertTrue(plants[i].table().countItem(item("mycraft:lapis_concentrate"))==0&&plants[i].table().countItem(item("mycraft:copper_fines"))==0,"alternate route silently ran gravel crushing or a mesh");
+            h.assertTrue(plants[0].table().countItem(item("coppermine:iron_fines"))>0&&plants[0].table().countItem(item("coppermine:lapis_concentrate"))>0,"default crushing route or fitted mesh stopped producing");
+            for(int i=1;i<plants.length;i++)h.assertTrue(plants[i].table().countItem(item("coppermine:lapis_concentrate"))==0&&plants[i].table().countItem(item("coppermine:copper_fines"))==0,"alternate route silently ran gravel crushing or a mesh");
             h.assertTrue(plants[1].table().countItem(Items.FLINT)>0&&plants[1].table().countItem(Items.IRON_NUGGET)>0,"gravel washing lost native side results");
             h.assertTrue(plants[2].table().countItem(Items.CLAY_BALL)==plants[2].sourceCharges(),"sand crushing lost its guaranteed clay or charged twice");
             h.assertTrue(plants[3].table().countItem(Items.CLAY_BALL)>0,"sand washing lost native clay");
             for(var e:plants)e.refiningEnabled=true;
         }).thenWaitUntil(()->{
-            h.assertTrue(plants[1].table().countItem(item("mycraft:tin_ingot"))>=2,"gravel-wash tin did not finish through packing, washing and the kiln");
+            h.assertTrue(plants[1].table().countItem(item("coppermine:tin_ingot"))>=2,"gravel-wash tin did not finish through packing, washing and the kiln");
             h.assertTrue(plants[2].table().countItem(Items.GOLD_INGOT)>=2&&plants[3].table().countItem(Items.GOLD_INGOT)>=2,"sand-route gold did not finish through the existing packed line");
         }).thenExecute(()->{for(var e:plants)h.assertTrue(e.meshes.getStackInSlot(RefineryMesh.BRASS.ordinal()-1).is(RefinerContent.BRASS_MESH.get()),"route consumed a fitted mesh");}).thenSucceed();
     }
@@ -109,22 +109,22 @@ public final class RefineryProductLinesGameTests {
         h.assertTrue(p.getSlots()==0&&p.extractItem(0,64,false).isEmpty(),"stale physical handler extracted from a packed host");
         h.getLevel().setBlockAndUpdate(at,AdvancedWorksContent.REFINERY.get().defaultBlockState());var restored=(AdvancedRefineryEntity)h.getLevel().getBlockEntity(at);restored.applyComponentsFromItemStack(kit);
         var restoredPort=products(h,restored,MachineItemSides.Face.BACK,Direction.SOUTH);h.assertTrue(visible(restoredPort,Items.GUNPOWDER)==0&&state(h,restored).getLong("GridCrafts")==3,"packed completed outputs or craft counters replayed");
-        restored.table().setItem(ProjectTableEntity.GRID,new ItemStack(item("mycraft:tin_fines"),9));restored.table().setItem(ProjectTableEntity.GRID+1,new ItemStack(item("mycraft:washed_tin_grain_pile"),2));restored.refiningEnabled=true;
-        h.assertTrue(visible(restoredPort,item("mycraft:tin_fines"))==0&&visible(restoredPort,item("mycraft:washed_tin_grain_pile"))==0,"Products stole automatic consolidation or kiln inputs");
-        restored.refiningEnabled=false;h.assertTrue(visible(restoredPort,item("mycraft:tin_fines"))==9&&visible(restoredPort,item("mycraft:washed_tin_grain_pile"))==2,"Refine off did not release intermediates");h.succeed();
+        restored.table().setItem(ProjectTableEntity.GRID,new ItemStack(item("coppermine:tin_fines"),9));restored.table().setItem(ProjectTableEntity.GRID+1,new ItemStack(item("coppermine:washed_tin_grain_pile"),2));restored.refiningEnabled=true;
+        h.assertTrue(visible(restoredPort,item("coppermine:tin_fines"))==0&&visible(restoredPort,item("coppermine:washed_tin_grain_pile"))==0,"Products stole automatic consolidation or kiln inputs");
+        restored.refiningEnabled=false;h.assertTrue(visible(restoredPort,item("coppermine:tin_fines"))==9&&visible(restoredPort,item("coppermine:washed_tin_grain_pile"))==2,"Refine off did not release intermediates");h.succeed();
     }
 
     @GameTest(template="test_room",timeoutTicks=900)
     public static void actualZincWashKeepsRolledPowderThroughFullDrawerPackingAndFilteredFunnel(GameTestHelper h){
         var e=AdvancedWorksGameTests.plant(h,new BlockPos(3,4,3),32);cores(h,e);e.cobbleEnabled=e.deepslateEnabled=false;e.setCobbleRoute(AdvancedRefineryEntity.CobbleRoute.SAND_WASH);
-        e.table().setItem(ProjectTableEntity.GRID,new ItemStack(item("mycraft:zinc_fines_pile"),32));
+        e.table().setItem(ProjectTableEntity.GRID,new ItemStack(item("coppermine:zinc_fines_pile"),32));
         for(int i=1;i<27;i++)e.table().setItem(ProjectTableEntity.GRID+i,named(Items.BOOK,64,"Blocked "+i));
         var oldPort=products(h,e,MachineItemSides.Face.BACK,Direction.SOUTH);var restored=new AdvancedRefineryEntity[1];var depot=new DepotBlockEntity[1];int[] powder={0};var paidBefore=new CompoundTag[1];
         h.startSequence().thenWaitUntil(()->h.assertTrue(state(h,e).getFloat("WashWork")>0,"waiting for a real paid zinc wash"))
         .thenExecute(()->{
-            h.assertTrue(e.table().countItem(item("mycraft:zinc_fines_pile"))==0,"real wash did not pay its whole batch");
+            h.assertTrue(e.table().countItem(item("coppermine:zinc_fines_pile"))==0,"real wash did not pay its whole batch");
             e.table().setItem(ProjectTableEntity.GRID,named(Items.BOOK,64,"Blocked 0"));e.refiningEnabled=false;
-            var saved=state(h,e);powder[0]=paid(h,saved,"Wash",Items.GUNPOWDER);h.assertTrue(powder[0]>0&&paid(h,saved,"Wash",item("mycraft:washed_zinc_grain_pile"))==64,"native zinc wash did not retain all rolled results");
+            var saved=state(h,e);powder[0]=paid(h,saved,"Wash",Items.GUNPOWDER);h.assertTrue(powder[0]>0&&paid(h,saved,"Wash",item("coppermine:washed_zinc_grain_pile"))==64,"native zinc wash did not retain all rolled results");
             h.assertTrue(visible(oldPort,Items.GUNPOWDER)==0,"powder escaped before washing finished");
             var kit=new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get());kit.applyComponents(e.collectComponents());var at=e.getBlockPos();h.getLevel().setBlockAndUpdate(at.west(),Blocks.AIR.defaultBlockState());h.getLevel().setBlockAndUpdate(at,Blocks.AIR.defaultBlockState());
             h.getLevel().setBlockAndUpdate(at,AdvancedWorksContent.REFINERY.get().defaultBlockState());restored[0]=(AdvancedRefineryEntity)h.getLevel().getBlockEntity(at);restored[0].applyComponentsFromItemStack(kit);
@@ -138,8 +138,8 @@ public final class RefineryProductLinesGameTests {
             var now=state(h,restored[0]);h.assertTrue(now.getList("WashProducts",Tag.TAG_COMPOUND).equals(paidBefore[0].getList("WashProducts",Tag.TAG_COMPOUND))&&restored[0].table().countItem(Items.BOOK)==27*64,"backpressure rerolled results or overwrote shared stock");depot[0].setHeldItem(ItemStack.EMPTY);
         }).thenWaitUntil(()->h.assertTrue(depot[0].getHeldItem().is(Items.GUNPOWDER)&&depot[0].getHeldItem().getCount()==powder[0],"filtered physical funnel could not reach powder behind washed metal"))
         .thenIdle(25).thenExecute(()->{
-            var now=state(h,restored[0]);h.assertTrue(paid(h,now,"Wash",Items.GUNPOWDER)==0&&paid(h,now,"Wash",item("mycraft:washed_zinc_grain_pile"))==64&&restored[0].sourceCharges()==0,"filtered export duplicated powder or consumed other paid results");
-            var port=products(h,restored[0],MachineItemSides.Face.BACK,Direction.SOUTH);int n=0;for(int i=0;i<port.getSlots();i++)if(port.getStackInSlot(i).is(item("mycraft:washed_zinc_grain_pile")))n+=port.extractItem(i,64,false).getCount();h.assertTrue(n==64&&paid(h,state(h,restored[0]),"Wash",item("mycraft:washed_zinc_grain_pile"))==0,"finished metal remainder could not be completely exported");
+            var now=state(h,restored[0]);h.assertTrue(paid(h,now,"Wash",Items.GUNPOWDER)==0&&paid(h,now,"Wash",item("coppermine:washed_zinc_grain_pile"))==64&&restored[0].sourceCharges()==0,"filtered export duplicated powder or consumed other paid results");
+            var port=products(h,restored[0],MachineItemSides.Face.BACK,Direction.SOUTH);int n=0;for(int i=0;i<port.getSlots();i++)if(port.getStackInSlot(i).is(item("coppermine:washed_zinc_grain_pile")))n+=port.extractItem(i,64,false).getCount();h.assertTrue(n==64&&paid(h,state(h,restored[0]),"Wash",item("coppermine:washed_zinc_grain_pile"))==0,"finished metal remainder could not be completely exported");
         }).thenSucceed();
     }
 
@@ -150,7 +150,7 @@ public final class RefineryProductLinesGameTests {
         h.setBlock(new BlockPos(2,3,2),Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING,Direction.DOWN));h.setBlock(new BlockPos(2,2,2),Blocks.BARREL);h.setBlock(new BlockPos(6,4,4),Blocks.BARREL);h.setBlock(new BlockPos(6,4,3),SolarThermalContent.CONDUIT.get());
         var hopper=(Container)h.getBlockEntity(new BlockPos(2,3,2));var a=(Container)h.getBlockEntity(new BlockPos(2,2,2));var b=(Container)h.getBlockEntity(new BlockPos(6,4,4));
         var conduit=(CopperlineConduitEntity)h.getBlockEntity(new BlockPos(6,4,3));conduit.setItemMode(Direction.NORTH,CopperlineConduitEntity.ItemMode.EXTRACT);conduit.setItemMode(Direction.SOUTH,CopperlineConduitEntity.ItemMode.INSERT);
-        var expected=Map.of(Items.COAL,8,Items.GUNPOWDER,5,item("mycraft:tin_ingot"),3,Items.GOLD_INGOT,2,Items.CLAY_BALL,10,Items.BREAD,2,Items.REDSTONE,4);
+        var expected=Map.of(Items.COAL,8,Items.GUNPOWDER,5,item("coppermine:tin_ingot"),3,Items.GOLD_INGOT,2,Items.CLAY_BALL,10,Items.BREAD,2,Items.REDSTONE,4);
         for(var e:List.of(first,second)){
             int i=ProjectTableEntity.GRID;for(var pair:expected.entrySet())if(pair.getKey()!=Items.BREAD&&pair.getKey()!=Items.REDSTONE)e.table().setItem(i++,new ItemStack(pair.getKey(),pair.getValue()));
             e.trayOut.setStackInSlot(0,new ItemStack(Items.BREAD,2));e.table().setItem(0,new ItemStack(Items.DIAMOND_BLOCK));var tag=state(h,e);job(h,tag,"Deep",new ItemStack(Items.REDSTONE,4));e.readModule(tag,h.getLevel().registryAccess());
@@ -177,9 +177,9 @@ public final class RefineryProductLinesGameTests {
         for(int i=0;i<8;i++)workshop.refinery().portableTick(32);saved=workshop.save();workshop.load(saved);for(int i=0;i<10;i++)workshop.refinery().portableTick(32);
         h.assertTrue(workshop.refinery().table().countItem(Items.GUNPOWDER)==3&&workshop.refinery().cobbleRoute()==AdvancedRefineryEntity.CobbleRoute.SAND_WASH,"companion reload replayed or lost paid output");
         // A valid probabilistic recipe may pay for an empty result list. Its timer is still a busy job.
-        var empty=state(h,workshop.refinery());empty.remove("WashProducts");empty.putFloat("WashWork",64);empty.remove("NoRefining");workshop.refinery().readModule(empty,h.getLevel().registryAccess());workshop.refinery().table().setItem(ProjectTableEntity.GRID+1,new ItemStack(item("mycraft:zinc_fines_pile")));
-        workshop.refinery().portableTick(32);h.assertTrue(state(h,workshop.refinery()).getFloat("WashWork")==60&&workshop.refinery().table().countItem(item("mycraft:zinc_fines_pile"))==1,"zero-result paid timer bought another wash charge");
+        var empty=state(h,workshop.refinery());empty.remove("WashProducts");empty.putFloat("WashWork",64);empty.remove("NoRefining");workshop.refinery().readModule(empty,h.getLevel().registryAccess());workshop.refinery().table().setItem(ProjectTableEntity.GRID+1,new ItemStack(item("coppermine:zinc_fines_pile")));
+        workshop.refinery().portableTick(32);h.assertTrue(state(h,workshop.refinery()).getFloat("WashWork")==60&&workshop.refinery().table().countItem(item("coppermine:zinc_fines_pile"))==1,"zero-result paid timer bought another wash charge");
         workshop.refinery().refiningEnabled=false;saved=workshop.save();workshop.load(saved);h.assertTrue(workshop.refinery().portableNeedsDrive(),"empty paid wash stopped requesting drive");for(int i=0;i<16;i++)workshop.refinery().portableTick(32);
-        h.assertTrue(state(h,workshop.refinery()).getFloat("WashWork")==0&&workshop.refinery().table().countItem(item("mycraft:zinc_fines_pile"))==1&&workshop.refinery().table().countItem(Items.GUNPOWDER)==3,"empty paid job rerolled, paid again or failed to finish");BeltWorkshop.forget(player);h.succeed();
+        h.assertTrue(state(h,workshop.refinery()).getFloat("WashWork")==0&&workshop.refinery().table().countItem(item("coppermine:zinc_fines_pile"))==1&&workshop.refinery().table().countItem(Items.GUNPOWDER)==3,"empty paid job rerolled, paid again or failed to finish");BeltWorkshop.forget(player);h.succeed();
     }
 }

@@ -15,7 +15,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Paid Gathering fittings use the actual early Equipment menu and keep existing capacity and duplicate guards. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class GatheringEquipmentGameTests {
     private static ToolmakingMenu equipment(ProjectTableGameTests.Bench bench) {
         var menu=new ToolmakingMenu(7,bench.p.getInventory(),bench.table);

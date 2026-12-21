@@ -86,7 +86,7 @@ public final class GridCraftingMenu extends StationInventoryMenu implements Stat
         if(button==REMOVE_CRAFTER){
             if(!getCarried().isEmpty())return false;
             if(refinery.removeCrafter())sp.getInventory().placeItemBackInInventory(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.asStack());
-            else sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.mycraft.crafting_grid.clear_edge"),true);
+            else sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.coppermine.crafting_grid.clear_edge"),true);
             broadcastChanges();return true;
         }
         if(!getCarried().isEmpty())return false;

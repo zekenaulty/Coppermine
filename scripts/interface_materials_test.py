@@ -101,12 +101,12 @@ class InterfaceTests(unittest.TestCase):
 
     def test_station_paper_contrast_and_unreviewed_portrait(self):
         tile = Image.new("RGBA", (192, 192), "#f8d397")
-        paper, method = self.paint("station/parchment", tile, ns="mycraft")
+        paper, method = self.paint("station/parchment", tile, ns="coppermine")
         self.assertEqual("workshop-panel", method)
         self.assertGreater(min(Image.open(BytesIO(paper[16])).getpixel((64, 64))[:3]), 150)
-        self.assertIsNone(self.paint("station/drawer", tile, ns="mycraft")[0])
+        self.assertIsNone(self.paint("station/drawer", tile, ns="coppermine")[0])
         tile.putpixel((12, 12), (200, 140, 92, 125))
-        self.assertIsNone(self.paint("station/parchment", tile, ns="mycraft")[0])
+        self.assertIsNone(self.paint("station/parchment", tile, ns="coppermine")[0])
 
     def test_inherit_unsupported_metadata_paths_and_geometry(self):
         button = "sprites/widget/button"

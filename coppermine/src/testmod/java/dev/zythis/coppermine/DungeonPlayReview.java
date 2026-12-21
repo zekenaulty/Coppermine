@@ -33,7 +33,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 
 /** Disposable integrated-client checks only. This testmod source is excluded from the ordinary demo jar. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class DungeonPlayReview {
     private static final String WORLD_NAME = "Underworks Trial Review";
     private DungeonPlayReview() {}
@@ -121,7 +121,7 @@ public final class DungeonPlayReview {
         require(vault != null, "No loaded survey seal within 64 blocks. A claimed seal may already be a barrel.");
         // Read an existing ledger only. Never call encounter(), which creates or pins a trial record.
         var ledger = level.getDataStorage().get(new SavedData.Factory<>(SurveyVault.Ledger::new, SurveyVault.Ledger::load),
-            "mycraft_survey_vaults");
+            "coppermine_survey_vaults");
         var encounter = ledger == null ? null : ledger.sites.get(vault.getBlockPos().asLong());
         var definition = vault.definition();
         String id = definition == null ? "unconfigured" : definition.id();
@@ -218,7 +218,7 @@ public final class DungeonPlayReview {
         var level=dungeon(player);var api=FTBChunksAPI.api();
         require(api.isManagerLoaded(),"FTB claim data is unavailable.");
         var homes=level.getDataStorage().get(new SavedData.Factory<>(DungeonContent.Homes::new,DungeonContent.Homes::load,null),
-            "mycraft_dungeon_homes");
+            "coppermine_dungeon_homes");
         Integer index=homes==null?null:homes.plots.get(HubContent.owner(player));
         require(index!=null,"Enter through the real Hub Dungeon Gate to found the team's Hold first.");
         var at=DungeonContent.plot(index);var claim=api.getManager().getChunk(new ChunkDimPos(level,at));

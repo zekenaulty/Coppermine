@@ -8,7 +8,7 @@ import mezz.jei.api.registration.IGuiHandlerRegistration;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.resources.ResourceLocation;
 @JeiPlugin public final class MobileGolemJEI implements IModPlugin {
-    public ResourceLocation getPluginUid(){return ResourceLocation.fromNamespaceAndPath("mycraft","mobile_golem");}
+    public ResourceLocation getPluginUid(){return ResourceLocation.fromNamespaceAndPath("coppermine","mobile_golem");}
     public void registerGuiHandlers(IGuiHandlerRegistration r){r.addGhostIngredientHandler(GolemMobilityScreen.class,new IGhostIngredientHandler<GolemMobilityScreen>(){
         public <I> List<Target<I>> getTargetsTyped(GolemMobilityScreen s,ITypedIngredient<I> in,boolean start){
             if(in.getItemStack().isEmpty())return List.of();return List.of(new Target<>(){

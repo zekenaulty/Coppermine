@@ -38,7 +38,7 @@ public final class CombatSkills {
     static final int RECOVERY_COOLDOWN = 100;
     private static final double GUARD_CAP = .50;
     private static final int MAX_ATTACKERS = 16, MAX_PROJECTILE_TARGETS = 16;
-    private static final String PROJECTILE = "MycraftPassiveShot", PRACTICE = "MycraftCombatPractice";
+    private static final String PROJECTILE = "CopperminePassiveShot", PRACTICE = "CoppermineCombatPractice";
     private static final Map<ServerPlayer, Swing> SWINGS = new WeakHashMap<>();
     private static final Map<LivingEntity, PendingKill> PENDING_KILLS = new IdentityHashMap<>();
 

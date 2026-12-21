@@ -10,7 +10,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** The conduit port screen and the packet that drops JEI samples into its filters. */
 public final class ConduitContent {
-    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, "mycraft");
+    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, "coppermine");
     public static final DeferredHolder<MenuType<?>, MenuType<ConduitMenu>> MENU = MENUS.register("copperline_conduit",
             () -> IMenuTypeExtension.create(ConduitMenu::new));
 

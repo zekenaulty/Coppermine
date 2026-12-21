@@ -25,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
  * tests that visit them can only run in a client world. A dedicated server bakes
  * against the datapack registry. The test server now does the same.
  *
- * -PgameTests=a,b (system property mycraft.gameTests) keeps only the tests whose
+ * -PgameTests=a,b (system property coppermine.gameTests) keeps only the tests whose
  * name or batch contains one of the given words, for quick focused runs.
  */
 @Mixin(GameTestServer.class)
@@ -39,7 +39,7 @@ public abstract class GameTestServerMixin {
 
     @ModifyVariable(method = "create", at = @At("HEAD"), argsOnly = true)
     private static Collection<TestFunction> copperline$selectTests(Collection<TestFunction> all) {
-        String wanted = System.getProperty("mycraft.gameTests", "").trim().toLowerCase(Locale.ROOT);
+        String wanted = System.getProperty("coppermine.gameTests", "").trim().toLowerCase(Locale.ROOT);
         if (wanted.isEmpty()) return all;
         var words = wanted.split("\\s*,\\s*");
         var kept = new ArrayList<TestFunction>();

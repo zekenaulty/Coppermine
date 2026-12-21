@@ -1,0 +1,7 @@
+{
+  "parent": "coppermine:block/pulse_former",
+  "textures": {
+    "lamp": "minecraft:block/sea_lantern",
+    "glyph": "minecraft:block/oxidized_copper"
+  }
+}

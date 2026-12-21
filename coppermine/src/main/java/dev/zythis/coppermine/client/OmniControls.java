@@ -28,7 +28,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 /** Held Omni-Tool controls: utility/survey popup, dedicated Golem Link keybind, and Ctrl wrench-override sync. */
-@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT)
+@EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT)
 public final class OmniControls {
     static {
         OmniWrench.bindClientCtrl(Screen::hasControlDown);
@@ -40,10 +40,10 @@ public final class OmniControls {
             return other == this || other == KeyConflictContext.IN_GAME;
         }
     };
-    public static final KeyMapping SELECTOR = new KeyMapping("key.mycraft.omni_functions", HELD_OMNI,
-        KeyModifier.SHIFT, InputConstants.Type.MOUSE, GLFW.GLFW_MOUSE_BUTTON_MIDDLE, "key.categories.mycraft.equipment");
-    public static final KeyMapping GOLEM_LINK = new KeyMapping("key.mycraft.omni_golem_link", HELD_OMNI,
-        InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, "key.categories.mycraft.equipment");
+    public static final KeyMapping SELECTOR = new KeyMapping("key.coppermine.omni_functions", HELD_OMNI,
+        KeyModifier.SHIFT, InputConstants.Type.MOUSE, GLFW.GLFW_MOUSE_BUTTON_MIDDLE, "key.categories.coppermine.equipment");
+    public static final KeyMapping GOLEM_LINK = new KeyMapping("key.coppermine.omni_golem_link", HELD_OMNI,
+        InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, "key.categories.coppermine.equipment");
     private static boolean sentCtrl;
 
     private OmniControls() {}
@@ -67,7 +67,7 @@ public final class OmniControls {
         }
     }
 
-    @EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+    @EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
     public static final class Registration {
         @SubscribeEvent static void keys(RegisterKeyMappingsEvent event) {
             OmniWrench.bindClientCtrl(Screen::hasControlDown);
@@ -102,7 +102,7 @@ public final class OmniControls {
             var minecraft = Minecraft.getInstance();
             var id = OmniTool.id(minecraft.player.getMainHandItem());
             if (id != null) minecraft.setScreen(new OmniFunctionScreen(id));
-            else minecraft.player.displayClientMessage(Component.translatable("message.mycraft.omni_tool.initializing"), true);
+            else minecraft.player.displayClientMessage(Component.translatable("message.coppermine.omni_tool.initializing"), true);
         }
         while (GOLEM_LINK.consumeClick()) {
             if (!available()) continue;
@@ -112,7 +112,7 @@ public final class OmniControls {
                 PacketDistributor.sendToServer(OmniActionPayload.golemLink(id,
                     Screen.hasShiftDown() || minecraft.player.isShiftKeyDown()));
             } else {
-                minecraft.player.displayClientMessage(Component.translatable("message.mycraft.omni_tool.initializing"), true);
+                minecraft.player.displayClientMessage(Component.translatable("message.coppermine.omni_tool.initializing"), true);
             }
         }
     }
@@ -121,17 +121,17 @@ public final class OmniControls {
     public static void tooltip(ItemTooltipEvent event) {
         var tool = event.getItemStack();
         if (!OmniTool.is(tool)) return;
-        event.getToolTip().add(Component.translatable("item.mycraft.omni_tool.selector_hint", SELECTOR.getTranslatedKeyMessage())
+        event.getToolTip().add(Component.translatable("item.coppermine.omni_tool.selector_hint", SELECTOR.getTranslatedKeyMessage())
             .withStyle(ChatFormatting.GRAY));
         if (GolemLink.hasLink(tool)) {
-            event.getToolTip().add(Component.translatable("item.mycraft.omni_tool.golem_linked",
+            event.getToolTip().add(Component.translatable("item.coppermine.omni_tool.golem_linked",
                 GOLEM_LINK.getTranslatedKeyMessage(), GolemLink.summary(tool)).withStyle(ChatFormatting.GRAY));
         } else {
-            event.getToolTip().add(Component.translatable("item.mycraft.omni_tool.golem_link_hint",
+            event.getToolTip().add(Component.translatable("item.coppermine.omni_tool.golem_link_hint",
                 GOLEM_LINK.getTranslatedKeyMessage()).withStyle(ChatFormatting.DARK_GRAY));
         }
         for (var type : OmniAttachments.Type.values()) if (OmniAttachments.has(tool, type))
-            event.getToolTip().add(Component.translatable("item.mycraft.omni_tool.attachment", OmniAttachments.label(type))
+            event.getToolTip().add(Component.translatable("item.coppermine.omni_tool.attachment", OmniAttachments.label(type))
                 .withStyle(ChatFormatting.DARK_GRAY));
     }
 }

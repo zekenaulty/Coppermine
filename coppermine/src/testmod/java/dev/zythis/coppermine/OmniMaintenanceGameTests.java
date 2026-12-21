@@ -16,7 +16,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class OmniMaintenanceGameTests {
     private record Worker(ServerPlayer player,ItemStack belt) {
         ItemStack tool(){return player.getMainHandItem();}

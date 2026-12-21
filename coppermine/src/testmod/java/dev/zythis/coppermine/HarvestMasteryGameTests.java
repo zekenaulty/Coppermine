@@ -19,7 +19,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Real harvest actions keep their original products and practice while mastery enriches guarded finds. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class HarvestMasteryGameTests {
     private static final InteractionHand MAIN = InteractionHand.MAIN_HAND;
 

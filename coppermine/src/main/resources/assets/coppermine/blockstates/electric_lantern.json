@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "coppermine:block/electric_lantern"
+    },
+    "hanging=true": {
+      "model": "coppermine:block/electric_lantern_hanging"
+    }
+  }
+}

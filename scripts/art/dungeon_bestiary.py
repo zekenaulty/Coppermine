@@ -3,7 +3,7 @@ from pathlib import Path
 from random import Random
 from PIL import Image, ImageDraw
 
-OUT = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/mycraft/textures/entity"
+OUT = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/coppermine/textures/entity"
 
 
 def palette():

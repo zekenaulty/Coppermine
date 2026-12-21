@@ -13,7 +13,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProc
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import org.jetbrains.annotations.Nullable;
 
-/** {@code "processor_type": "mycraft:include", "list": "<processor list>"}: shares one list, such as the biome style, among many. */
+/** {@code "processor_type": "coppermine:include", "list": "<processor list>"}: shares one list, such as the biome style, among many. */
 public final class IncludeProcessor extends StructureProcessor implements StyleProcessor {
     public static final MapCodec<IncludeProcessor> CODEC = StructureProcessorType.LIST_CODEC.fieldOf("list")
         .xmap(IncludeProcessor::new, IncludeProcessor::list);

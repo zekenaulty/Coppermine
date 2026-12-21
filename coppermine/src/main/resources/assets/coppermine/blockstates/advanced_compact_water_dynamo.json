@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "coppermine:block/advanced_compact_water_dynamo"
+    },
+    "axis=x": {
+      "model": "coppermine:block/advanced_compact_water_dynamo",
+      "y": 90
+    }
+  }
+}

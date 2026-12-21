@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " G ",
+    "WMW",
+    " O "
+  ],
+  "key": {
+    "G": {
+      "item": "create:cogwheel"
+    },
+    "O": {
+      "item": "create:content_observer"
+    },
+    "M": {
+      "item": "minecraft:comparator"
+    },
+    "W": {
+      "item": "coppermine:red_alloy_wire"
+    }
+  },
+  "result": {
+    "id": "coppermine:batch_counter",
+    "count": 1
+  }
+}

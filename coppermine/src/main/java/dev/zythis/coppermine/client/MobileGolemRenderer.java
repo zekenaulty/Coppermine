@@ -16,7 +16,7 @@ public final class MobileGolemRenderer<T extends MobileGolem> extends EntityRend
     private final BenchGolemRenderer.Part geometry;
     private final net.minecraft.client.renderer.entity.ItemRenderer items;
     public MobileGolemRenderer(EntityRendererProvider.Context ctx){super(ctx);items=ctx.getItemRenderer();model=new ClockworkGolemModel(ctx.bakeLayer(BenchGolemRenderer.LAYER));geometry=BenchGolemRenderer.Part.bake(model);shadowRadius=.26f;}
-    @Override public ResourceLocation getTextureLocation(T golem){return ResourceLocation.fromNamespaceAndPath("mycraft","textures/entity/bench_golem.png");}
+    @Override public ResourceLocation getTextureLocation(T golem){return ResourceLocation.fromNamespaceAndPath("coppermine","textures/entity/bench_golem.png");}
     @Override public void render(T golem,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
         var role=switch(golem.role()){case "mixing"->BenchGolemRenderer.Role.MIXER;case "pressing"->BenchGolemRenderer.Role.PRESS;case "gardening"->BenchGolemRenderer.Role.GARDENER;case "sequenced_assembly"->BenchGolemRenderer.Role.ASSEMBLY;default->BenchGolemRenderer.Role.ARTISAN;};
         float time=golem.tickCount+partial;

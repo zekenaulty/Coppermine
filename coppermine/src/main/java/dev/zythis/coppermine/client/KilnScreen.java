@@ -34,7 +34,7 @@ public final class KilnScreen extends StationScreen<IntegratedKilnMenu> {
         lastState=Integer.MIN_VALUE;sync();
     }
     private void send(int id){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
-    private static Component key(String path,Object...args){return Component.translatable("gui.mycraft.kiln."+path,args);}
+    private static Component key(String path,Object...args){return Component.translatable("gui.coppermine.kiln."+path,args);}
     private void sync(){
         if(tabs[0]==null)return;
         boolean side=menu.showingSides();

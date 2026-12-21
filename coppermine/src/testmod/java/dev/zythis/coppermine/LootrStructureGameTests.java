@@ -20,7 +20,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Copperline's generated structures hold loot chests that the treasure mod Lootr turns into per-player chests. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class LootrStructureGameTests {
     private static final Map<String, Integer> CHESTS = Map.of(
@@ -37,7 +37,7 @@ public final class LootrStructureGameTests {
         for (var entry : CHESTS.entrySet()) {
             var template = level.getStructureManager().get(Copperline.id(entry.getKey())).orElseThrow();
             var chests = template.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), Blocks.CHEST).stream()
-                    .filter(info -> info.nbt() != null && info.nbt().getString("LootTable").startsWith("mycraft:chests/")).toList();
+                    .filter(info -> info.nbt() != null && info.nbt().getString("LootTable").startsWith("coppermine:chests/")).toList();
             h.assertTrue(chests.size() == entry.getValue(), entry.getKey() + " has " + chests.size() + " loot chests");
             for (var info : chests) {
                 h.assertTrue(!info.nbt().contains("Items"), entry.getKey() + " pre-fills a chest, which Lootr cannot share out");

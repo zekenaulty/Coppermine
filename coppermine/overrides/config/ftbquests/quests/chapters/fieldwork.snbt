@@ -12,7 +12,7 @@
       "x": -3,
       "y": -3,
       "icon": {
-        "id": "mycraft:survey_cord",
+        "id": "coppermine:survey_cord",
         "count": 1
       },
       "optional": true,
@@ -20,7 +20,7 @@
         {
           "id": "53F9A081CCD0B55A",
           "type": "advancement",
-          "advancement": "mycraft:field/measure_route"
+          "advancement": "coppermine:field/measure_route"
         }
       ]
     },
@@ -71,7 +71,7 @@
       "x": -5,
       "y": -2,
       "icon": {
-        "id": "mycraft:toasted_seedcake",
+        "id": "coppermine:toasted_seedcake",
         "count": 1
       },
       "optional": true,
@@ -79,7 +79,7 @@
         {
           "id": "3ED70ABCE0CFACA7",
           "type": "advancement",
-          "advancement": "mycraft:field/first_supper"
+          "advancement": "coppermine:field/first_supper"
         }
       ]
     },
@@ -123,7 +123,7 @@
         {
           "id": "68035FC9A43491EA",
           "type": "advancement",
-          "advancement": "mycraft:field/origin"
+          "advancement": "coppermine:field/origin"
         }
       ]
     },
@@ -132,14 +132,14 @@
       "x": -2,
       "y": -1,
       "icon": {
-        "id": "mycraft:project_table",
+        "id": "coppermine:project_table",
         "count": 1
       },
       "tasks": [
         {
           "id": "779D2276954259EF",
           "type": "advancement",
-          "advancement": "mycraft:field/origin"
+          "advancement": "coppermine:field/origin"
         }
       ]
     },
@@ -161,7 +161,7 @@
           "id": "526FF64504FD033A",
           "type": "item",
           "item": {
-            "id": "mycraft:survey_compass",
+            "id": "coppermine:survey_compass",
             "count": 1,
             "components": {
               "minecraft:custom_name": "{\"text\": \"Ada’s Survey Compass\", \"italic\": false}"
@@ -175,7 +175,7 @@
         {
           "id": "329957D809398118",
           "type": "advancement",
-          "advancement": "mycraft:field/survey"
+          "advancement": "coppermine:field/survey"
         }
       ]
     },
@@ -213,7 +213,7 @@
         {
           "id": "4B707507CACF5195",
           "type": "advancement",
-          "advancement": "mycraft:field/age_two"
+          "advancement": "coppermine:field/age_two"
         }
       ]
     },
@@ -229,7 +229,7 @@
         {
           "id": "62A7B1C144213F4C",
           "type": "advancement",
-          "advancement": "mycraft:field/kiln"
+          "advancement": "coppermine:field/kiln"
         }
       ]
     },
@@ -238,7 +238,7 @@
       "x": -4,
       "y": 2,
       "icon": {
-        "id": "mycraft:project_table",
+        "id": "coppermine:project_table",
         "count": 1
       },
       "optional": true,
@@ -246,7 +246,7 @@
         {
           "id": "7F4E64EC41D2EA27",
           "type": "advancement",
-          "advancement": "mycraft:field/project_table"
+          "advancement": "coppermine:field/project_table"
         }
       ]
     },
@@ -255,7 +255,7 @@
       "x": -6,
       "y": 2.6,
       "icon": {
-        "id": "mycraft:barrel_drawer",
+        "id": "coppermine:barrel_drawer",
         "count": 1
       },
       "dependencies": [
@@ -290,7 +290,7 @@
         {
           "id": "2E623B0167F6CFE2",
           "type": "advancement",
-          "advancement": "mycraft:field/project_table"
+          "advancement": "coppermine:field/project_table"
         }
       ]
     },
@@ -320,7 +320,7 @@
       "x": -2,
       "y": 3.4,
       "icon": {
-        "id": "mycraft:integrated_kiln",
+        "id": "coppermine:integrated_kiln",
         "count": 1
       },
       "dependencies": [
@@ -333,7 +333,7 @@
         {
           "id": "08503E86514F7A78",
           "type": "advancement",
-          "advancement": "mycraft:integration/made_kiln"
+          "advancement": "coppermine:integration/made_kiln"
         }
       ]
     },
@@ -397,7 +397,7 @@
         {
           "id": "095D4D903AC0892A",
           "type": "advancement",
-          "advancement": "mycraft:field/kiln"
+          "advancement": "coppermine:field/kiln"
         }
       ]
     },
@@ -406,7 +406,7 @@
       "x": -2,
       "y": 5.2,
       "icon": {
-        "id": "mycraft:kiln_liner",
+        "id": "coppermine:kiln_liner",
         "count": 1
       },
       "dependencies": [
@@ -419,7 +419,7 @@
         {
           "id": "4E3CBC9BD3E0969B",
           "type": "advancement",
-          "advancement": "mycraft:integration/made_liner"
+          "advancement": "coppermine:integration/made_liner"
         }
       ]
     }

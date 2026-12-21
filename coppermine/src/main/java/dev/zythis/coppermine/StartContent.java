@@ -36,11 +36,11 @@ import net.neoforged.neoforge.registries.*;
  * Early tools for the Copperline starts: the Stone Hammer, which breaks stone and cobble down to gravel and gravel
  * down to sand (the first step towards dirt), and the Spring, an infinite water source for worlds without one.
  */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class StartContent {
-    private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"mycraft");
-    private static final DeferredRegister<BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"mycraft");
-    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"mycraft");
+    private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"coppermine");
+    private static final DeferredRegister<BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"coppermine");
+    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"coppermine");
     public static final TagKey<Block> HAMMER_MINEABLE=TagKey.create(Registries.BLOCK,Copperline.id("mineable/hammer"));
 
     public static final DeferredHolder<Item,DiggerItem> STONE_HAMMER=ITEMS.register("stone_hammer",

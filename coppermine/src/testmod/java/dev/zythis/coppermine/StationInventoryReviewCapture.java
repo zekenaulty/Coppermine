@@ -34,7 +34,7 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 import org.lwjgl.glfw.GLFW;
 
 /** Opt-in disposable review world, untouched framebuffer and observed native input. No menu clicks are synthesized. */
-@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT)
+@EventBusSubscriber(modid="coppermine",value=Dist.CLIENT)
 public final class StationInventoryReviewCapture {
     private record Capture(String nonce,String action) {}
     private static final ArrayDeque<JsonObject> INPUT=new ArrayDeque<>();

@@ -17,7 +17,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 
 /** The personal atlas records travel. The dimension counter measures new terrain admitted by the server. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class ExplorationSkill {
     private static final int[] THRESHOLDS = {0, 32, 128, 384, 1024};
     private static final String[] TITLES = {"Walker", "Scout", "Wayfinder", "Surveyor", "Cartographer"};
@@ -103,7 +103,7 @@ public final class ExplorationSkill {
     static final class GenerationCount extends SavedData {
         long count;
         static GenerationCount of(ServerLevel level) {
-            return level.getDataStorage().computeIfAbsent(new Factory<>(GenerationCount::new, GenerationCount::load), "mycraft_generation_count");
+            return level.getDataStorage().computeIfAbsent(new Factory<>(GenerationCount::new, GenerationCount::load), "coppermine_generation_count");
         }
         private static GenerationCount load(CompoundTag tag, HolderLookup.Provider ignored) {
             var value = new GenerationCount();

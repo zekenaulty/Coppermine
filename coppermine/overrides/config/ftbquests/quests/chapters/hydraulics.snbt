@@ -12,7 +12,7 @@
       "x": 4,
       "y": -3,
       "icon": {
-        "id": "mycraft:advanced_compact_water_mill",
+        "id": "coppermine:advanced_compact_water_mill",
         "count": 1
       },
       "dependencies": [
@@ -25,7 +25,7 @@
         {
           "id": "4D6D876FC1BFAC90",
           "type": "advancement",
-          "advancement": "mycraft:hydraulics/advanced_compact_mill"
+          "advancement": "coppermine:hydraulics/advanced_compact_mill"
         }
       ]
     },
@@ -34,7 +34,7 @@
       "x": 6.5,
       "y": -3,
       "icon": {
-        "id": "mycraft:industrial_compact_water_mill",
+        "id": "coppermine:industrial_compact_water_mill",
         "count": 1
       },
       "dependencies": [
@@ -47,7 +47,7 @@
         {
           "id": "603E6AF616AA9FE8",
           "type": "advancement",
-          "advancement": "mycraft:hydraulics/industrial_compact_mill"
+          "advancement": "coppermine:hydraulics/industrial_compact_mill"
         }
       ]
     },
@@ -56,7 +56,7 @@
       "x": 1.5,
       "y": -1.5,
       "icon": {
-        "id": "mycraft:compact_water_mill",
+        "id": "coppermine:compact_water_mill",
         "count": 1
       },
       "dependencies": [
@@ -69,7 +69,7 @@
         {
           "id": "1DADBB046D9E406B",
           "type": "advancement",
-          "advancement": "mycraft:hydraulics/compact_mill"
+          "advancement": "coppermine:hydraulics/compact_mill"
         }
       ]
     },
@@ -107,7 +107,7 @@
         {
           "id": "0BB179CFE7FE5A96",
           "type": "advancement",
-          "advancement": "mycraft:hydraulics/first_turn"
+          "advancement": "coppermine:hydraulics/first_turn"
         }
       ]
     },
@@ -128,7 +128,7 @@
         {
           "id": "6F7EEA8869F7EE64",
           "type": "advancement",
-          "advancement": "mycraft:hydraulics/geared_line"
+          "advancement": "coppermine:hydraulics/geared_line"
         }
       ]
     },
@@ -149,7 +149,7 @@
         {
           "id": "28FD2ACF5CD18916",
           "type": "advancement",
-          "advancement": "mycraft:hydraulics/field_work"
+          "advancement": "coppermine:hydraulics/field_work"
         }
       ]
     },
@@ -171,7 +171,7 @@
         {
           "id": "6045306B030F9AF1",
           "type": "advancement",
-          "advancement": "mycraft:hydraulics/heavy_line"
+          "advancement": "coppermine:hydraulics/heavy_line"
         }
       ]
     },
@@ -180,7 +180,7 @@
       "x": 1.5,
       "y": 2.5,
       "icon": {
-        "id": "mycraft:heavy_water_mill",
+        "id": "coppermine:heavy_water_mill",
         "count": 1
       },
       "dependencies": [
@@ -193,7 +193,7 @@
         {
           "id": "0EE7AE1C3762C367",
           "type": "advancement",
-          "advancement": "mycraft:hydraulics/heavy_mill"
+          "advancement": "coppermine:hydraulics/heavy_mill"
         }
       ]
     },
@@ -202,7 +202,7 @@
       "x": 4,
       "y": 2.5,
       "icon": {
-        "id": "mycraft:advanced_heavy_water_mill",
+        "id": "coppermine:advanced_heavy_water_mill",
         "count": 1
       },
       "dependencies": [
@@ -215,7 +215,7 @@
         {
           "id": "32E0C5D2624465F9",
           "type": "advancement",
-          "advancement": "mycraft:hydraulics/advanced_heavy_mill"
+          "advancement": "coppermine:hydraulics/advanced_heavy_mill"
         }
       ]
     },
@@ -224,7 +224,7 @@
       "x": 6.5,
       "y": 2.5,
       "icon": {
-        "id": "mycraft:industrial_heavy_water_mill",
+        "id": "coppermine:industrial_heavy_water_mill",
         "count": 1
       },
       "dependencies": [
@@ -237,7 +237,7 @@
         {
           "id": "5A72F027248968DC",
           "type": "advancement",
-          "advancement": "mycraft:hydraulics/industrial_heavy_mill"
+          "advancement": "coppermine:hydraulics/industrial_heavy_mill"
         }
       ]
     }

@@ -1,0 +1,28 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "CXC",
+      "YCY",
+      "CXC"
+    ],
+    "key": {
+      "C": {
+        "item": "coppermine:industrial_thermal_cell"
+      },
+      "X": {
+        "item": "minecraft:diamond"
+      },
+      "Y": {
+        "item": "minecraft:obsidian"
+      }
+    },
+    "result": {
+      "id": "coppermine:master_thermal_cell"
+    }
+  },
+  "requires": [
+    "solar_array"
+  ],
+  "receipt": "coppermine:quarry/made_master_thermal_cell"
+}

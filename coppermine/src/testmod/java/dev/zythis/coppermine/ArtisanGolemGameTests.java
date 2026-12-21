@@ -14,7 +14,7 @@ import static dev.zythis.coppermine.AdvancedWorksGameTests.item;
 import static dev.zythis.coppermine.AdvancedWorksGameTests.put;
 
 /** The refinery's andesite lane and the Artisan Golem. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class ArtisanGolemGameTests {
     static ArtisanGolemEntity artisan(GameTestHelper h,ProjectTableEntity table,Direction face){
@@ -35,7 +35,7 @@ public class ArtisanGolemGameTests {
             h.assertTrue(made>=3,"waiting for andesite · "+e.status()+" · made "+made);
             int andesite=e.table().countItem(Items.ANDESITE);
             h.assertTrue(andesite==made&&e.lava.getFluidAmount()==2000-100*made,"andesite "+andesite+" / lava "+e.lava.getFluidAmount()+" for "+made+" charges");
-            h.assertTrue(e.table().countItem(item("mycraft:iron_fines"))==2*made,"gravel milling byproducts missing");
+            h.assertTrue(e.table().countItem(item("coppermine:iron_fines"))==2*made,"gravel milling byproducts missing");
         });
     }
 

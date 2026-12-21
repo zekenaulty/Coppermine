@@ -4,15 +4,15 @@ models, material stats and treatments.
 Run from anywhere: python scripts/metallurgy_tooling.py [--check]
 The tin pile/wash/kiln chain itself comes from assay_piles.py, like every other assay metal.
 The reusable meshes and their cumulative recipes come from refinery_meshes.py.
-Player-facing language is maintained in assets/mycraft/lang/en_us.json; this generator does not rewrite it.
+Player-facing language is maintained in assets/coppermine/lang/en_us.json; this generator does not rewrite it.
 """
 import argparse
 import json
 from pathlib import Path
 
 RES = Path(__file__).resolve().parents[1] / "coppermine/src/main/resources"
-DATA, ASSETS = RES / "data", RES / "assets/mycraft"
-# What each material does for an Omni-Tool: the mycraft:omni_material data map (see OmniMaterial.java).
+DATA, ASSETS = RES / "data", RES / "assets/coppermine"
+# What each material does for an Omni-Tool: the coppermine:omni_material data map (see OmniMaterial.java).
 # Per invested unit: durability, speed, enchantability (each further unit of one material adds a little less). A trait
 # comes with four units. A core can become the tool's core: it sets the harvest tier, base stats and repair material.
 # The copper core must match OmniMaterial.COPPER, the fallback when the data map is missing.
@@ -21,8 +21,8 @@ MATERIALS = {
     "minecraft:copper_ingot": dict(material="copper", damage=0.1, armor=0.05, color="#e07a4a", durability=12, speed=0.05, enchantability=1,
                                    core=dict(tier=0, incorrect_for=STONE, durability=180, speed=4.5, attack=2.5,
                                              enchantability=12, units=0, mining_level=0)),
-    "mycraft:tin_ingot": dict(material="tin", damage=0.08, color="#cfd8da", durability=10, enchantability=2),
-    "mycraft:bronze_ingot": dict(material="bronze", damage=0.2, color="#c8873e", durability=30, speed=0.05, trait="enduring",
+    "coppermine:tin_ingot": dict(material="tin", damage=0.08, color="#cfd8da", durability=10, enchantability=2),
+    "coppermine:bronze_ingot": dict(material="bronze", damage=0.2, color="#c8873e", durability=30, speed=0.05, trait="enduring",
                                  core=dict(tier=1, incorrect_for=IRON, durability=420, speed=5.5, attack=3.0,
                                            enchantability=15, units=4, mining_level=2)),
     "minecraft:iron_ingot": dict(material="iron", damage=0.25, armor=0.25, color="#d8d8d8", durability=15, speed=0.2, trait="keen",
@@ -30,10 +30,10 @@ MATERIALS = {
                                            enchantability=13, units=4, mining_level=3)),
     "minecraft:gold_ingot": dict(material="gold", damage=0.12, color="#fad64a", speed=0.4, enchantability=4),
     # Steel sits between iron and diamond: iron's harvest tier, much longer-lived, and a step up before diamond.
-    "mycraft:steel_ingot": dict(material="steel", damage=0.35, toughness=0.2, color="#8d99a6", durability=35, speed=0.15,
+    "coppermine:steel_ingot": dict(material="steel", damage=0.35, toughness=0.2, color="#8d99a6", durability=35, speed=0.15,
                                 core=dict(tier=1, incorrect_for=IRON, durability=650, speed=7.0, attack=4.0,
                                           enchantability=11, units=4, mining_level=4)),
-    "mycraft:rose_gold_ingot": dict(material="rose_gold", damage=0.15, color="#e8a08a", durability=10, speed=0.35, enchantability=6,
+    "coppermine:rose_gold_ingot": dict(material="rose_gold", damage=0.15, color="#e8a08a", durability=10, speed=0.35, enchantability=6,
                                     trait="attuned"),
     "create:zinc_ingot": dict(material="zinc", damage=0.1, color="#b8c4bd", durability=6, speed=0.1, enchantability=2),
     "create:brass_ingot": dict(material="brass", damage=0.15, color="#e5b748", durability=8, speed=0.3),
@@ -47,7 +47,7 @@ MATERIALS = {
                                       core=dict(tier=3, incorrect_for=NETHERITE, durability=1800, speed=9.0, attack=5.5,
                                                 enchantability=15, units=1, mining_level=7)),
 }
-# Treatments worked into a tool in the Project Table's Equipment view: the mycraft:omni_treatment data map.
+# Treatments worked into a tool in the Project Table's Equipment view: the coppermine:omni_treatment data map.
 # Basic treatments need only the table; ToolmakingMenu gates Searing and precision fittings behind its module.
 # Items for one level of the treatment; several items can give the same treatment.
 TREATMENTS = {
@@ -58,11 +58,11 @@ TREATMENTS = {
     "create:chute": ("gathering", 1),
     "minecraft:hopper": ("gathering", 1),
     "create:blaze_cake": ("searing", 1),
-    "mycraft:impact_head": ("impact", 1),
-    "mycraft:counterweight_grip": ("counterbalance", 1),
-    "mycraft:tool_drive_bearing": ("geared_drive", 1),
-    "mycraft:clockwork_blade": ("clockwork_blade", 1),
-    "mycraft:saw_arbor": ("saw_arbor", 1),
+    "coppermine:impact_head": ("impact", 1),
+    "coppermine:counterweight_grip": ("counterbalance", 1),
+    "coppermine:tool_drive_bearing": ("geared_drive", 1),
+    "coppermine:clockwork_blade": ("clockwork_blade", 1),
+    "coppermine:saw_arbor": ("saw_arbor", 1),
 }
 # Metals with an ingot, nugget and storage block, and the tool tier that mines the block.
 METALS = {"tin": "stone", "bronze": "stone", "rose_gold": "iron", "steel": "iron"}
@@ -71,20 +71,20 @@ METALS = {"tin": "stone", "bronze": "stone", "rose_gold": "iron", "steel": "iron
 SHEETS = ("bronze", "tin", "zinc", "rose_gold", "steel", "netherite")
 # Files from the retired head/handle/binding tools: removed when the generator runs, reported by --check.
 OBSOLETE = [
-    "data/mycraft/data_maps/item/tool_part.json",
-    "data/mycraft/recipe/cutting/wooden_tool_handle.json",
-    "data/mycraft/recipe/cutting/copper_binding.json",
-    "data/mycraft/recipe/cutting/bronze_binding.json",
+    "data/coppermine/data_maps/item/tool_part.json",
+    "data/coppermine/recipe/cutting/wooden_tool_handle.json",
+    "data/coppermine/recipe/cutting/copper_binding.json",
+    "data/coppermine/recipe/cutting/bronze_binding.json",
     "data/minecraft/tags/item/hoes.json",
-    "assets/mycraft/models/item/unfinished_tool_head.json",
-    "assets/mycraft/models/item/wooden_tool_handle.json",
-    "assets/mycraft/models/item/copper_binding.json",
-    "assets/mycraft/models/item/bronze_binding.json",
-    "assets/mycraft/textures/item/unfinished_tool_head.png",
-] + [f"data/mycraft/recipe/sequenced_assembly/{m}_{k}_head.json" for m in ("iron", "bronze") for k in ("pickaxe", "axe", "hoe")] \
-  + [f"assets/mycraft/models/item/{m}_{k}_head.json" for m in ("iron", "bronze") for k in ("pickaxe", "axe", "hoe")] \
-  + [f"assets/mycraft/models/item/modular_{k}.json" for k in ("pickaxe", "axe", "hoe")] \
-  + [f"assets/mycraft/textures/item/tool/{t}.png" for t in ("pickaxe", "axe", "hoe", "handle", "binding", "handle_part", "binding_part")]
+    "assets/coppermine/models/item/unfinished_tool_head.json",
+    "assets/coppermine/models/item/wooden_tool_handle.json",
+    "assets/coppermine/models/item/copper_binding.json",
+    "assets/coppermine/models/item/bronze_binding.json",
+    "assets/coppermine/textures/item/unfinished_tool_head.png",
+] + [f"data/coppermine/recipe/sequenced_assembly/{m}_{k}_head.json" for m in ("iron", "bronze") for k in ("pickaxe", "axe", "hoe")] \
+  + [f"assets/coppermine/models/item/{m}_{k}_head.json" for m in ("iron", "bronze") for k in ("pickaxe", "axe", "hoe")] \
+  + [f"assets/coppermine/models/item/modular_{k}.json" for k in ("pickaxe", "axe", "hoe")] \
+  + [f"assets/coppermine/textures/item/tool/{t}.png" for t in ("pickaxe", "axe", "hoe", "handle", "binding", "handle_part", "binding_part")]
 
 
 def item(i, count=None):
@@ -115,15 +115,15 @@ def tag(values):
 
 
 def files():
-    r = DATA / "mycraft/recipe"
+    r = DATA / "coppermine/recipe"
     # ---- Tin: the loose fines, like the other assay metals (piles come from assay_piles.py) ----
-    yield r / "smelting/tin_fines.json", cooking("smelting", "mycraft:tin_fines", "mycraft:tin_nugget", 200, 0.05)
-    yield r / "smelting/washed_tin_grain.json", cooking("smelting", "mycraft:washed_tin_grain", "mycraft:tin_nugget", 200, 0.05)
-    yield r / "splashing/tin_fines.json", {"type": "create:splashing", "ingredients": [ing("mycraft:tin_fines")],
-                                           "results": [item("mycraft:washed_tin_grain", 2)]}
+    yield r / "smelting/tin_fines.json", cooking("smelting", "coppermine:tin_fines", "coppermine:tin_nugget", 200, 0.05)
+    yield r / "smelting/washed_tin_grain.json", cooking("smelting", "coppermine:washed_tin_grain", "coppermine:tin_nugget", 200, 0.05)
+    yield r / "splashing/tin_fines.json", {"type": "create:splashing", "ingredients": [ing("coppermine:tin_fines")],
+                                           "results": [item("coppermine:washed_tin_grain", 2)]}
     # ---- Ingots, nuggets and blocks ----
     for metal in METALS:
-        ingot, nugget, block = f"mycraft:{metal}_ingot", f"mycraft:{metal}_nugget", f"mycraft:{metal}_block"
+        ingot, nugget, block = f"coppermine:{metal}_ingot", f"coppermine:{metal}_nugget", f"coppermine:{metal}_block"
         yield r / f"{metal}_ingot_from_nuggets.json", shaped(["###", "###", "###"], {"#": nugget}, ingot)
         yield r / f"{metal}_nugget.json", shapeless([ingot], nugget, 9)
         yield r / f"{metal}_block.json", shaped(["###", "###", "###"], {"#": ingot}, block, category="building")
@@ -132,29 +132,29 @@ def files():
     yield r / "mixing/bronze_ingot.json", {
         "type": "create:mixing", "heat_requirement": "heated",
         "ingredients": [ing("#c:ingots/copper")] * 3 + [ing("#c:ingots/tin")],
-        "results": [item("mycraft:bronze_ingot", 4)]}
+        "results": [item("coppermine:bronze_ingot", 4)]}
     # ---- Rose gold: three gold to one copper, heated. Steel: iron and carbon, superheated (a blaze burner on blaze cake) ----
     yield r / "mixing/rose_gold_ingot.json", {
         "type": "create:mixing", "heat_requirement": "heated",
         "ingredients": [ing("#c:ingots/gold")] * 3 + [ing("#c:ingots/copper")],
-        "results": [item("mycraft:rose_gold_ingot", 4)]}
+        "results": [item("coppermine:rose_gold_ingot", 4)]}
     yield r / "mixing/steel_ingot.json", {
         "type": "create:mixing", "heat_requirement": "superheated",
-        "ingredients": [ing("#c:ingots/iron"), ing("#mycraft:carbon_flux"), ing("#mycraft:carbon_flux")],
-        "results": [item("mycraft:steel_ingot")]}
+        "ingredients": [ing("#c:ingots/iron"), ing("#coppermine:carbon_flux"), ing("#coppermine:carbon_flux")],
+        "results": [item("coppermine:steel_ingot")]}
     for metal in SHEETS:
         yield r / f"pressing/{metal}_sheet.json", {"type": "create:pressing", "ingredients": [ing(f"#c:ingots/{metal}")],
-                                                  "results": [item(f"mycraft:{metal}_sheet")]}
+                                                  "results": [item(f"coppermine:{metal}_sheet")]}
     # ---- The Omni-Tool: a copper core on a stick; mended in any crafting grid with its core material ----
     yield r / "omni_tool.json", shaped(["CFC", " S ", " S "], {"C": "#c:ingots/copper", "F": "minecraft:flint",
-                                       "S": "#c:rods/wooden"}, "mycraft:omni_tool",
+                                       "S": "#c:rods/wooden"}, "coppermine:omni_tool",
                                        category="equipment")
-    yield r / "omni_tool_repair.json", {"type": "mycraft:omni_tool_repair", "category": "equipment"}
+    yield r / "omni_tool_repair.json", {"type": "coppermine:omni_tool_repair", "category": "equipment"}
     yield r / "toolmaking_module.json", shaped(
         ["BGB", "ISI", " C "],
         {"B": "#c:plates/iron", "G": "minecraft:grindstone", "I": "#c:ingots/iron",
-         "S": "minecraft:smithing_table", "C": "create:andesite_casing"}, "mycraft:toolmaking_module", category="equipment")
-    # ---- What each material does: the mycraft:omni_material data map ----
+         "S": "minecraft:smithing_table", "C": "create:andesite_casing"}, "coppermine:toolmaking_module", category="equipment")
+    # ---- What each material does: the coppermine:omni_material data map ----
     values = {}
     for i, d in MATERIALS.items():
         v = {"material": d["material"], "color": d["color"]}
@@ -164,39 +164,39 @@ def files():
         if "core" in d:
             v["core"] = d["core"]
         values[i] = v
-    yield DATA / "mycraft/data_maps/item/omni_material.json", {"values": values}
-    yield DATA / "mycraft/data_maps/item/omni_treatment.json", {"values": {
+    yield DATA / "coppermine/data_maps/item/omni_material.json", {"values": values}
+    yield DATA / "coppermine/data_maps/item/omni_treatment.json", {"values": {
         i: {"treatment": t, "count": n} for i, (t, n) in TREATMENTS.items()}}
     # ---- Tags ----
     c = DATA / "c/tags"
     for metal in METALS:
-        yield c / f"item/ingots/{metal}.json", tag([f"mycraft:{metal}_ingot"])
-        yield c / f"item/nuggets/{metal}.json", tag([f"mycraft:{metal}_nugget"])
-        yield c / f"item/storage_blocks/{metal}.json", tag([f"mycraft:{metal}_block"])
-        yield c / f"block/storage_blocks/{metal}.json", tag([f"mycraft:{metal}_block"])
+        yield c / f"item/ingots/{metal}.json", tag([f"coppermine:{metal}_ingot"])
+        yield c / f"item/nuggets/{metal}.json", tag([f"coppermine:{metal}_nugget"])
+        yield c / f"item/storage_blocks/{metal}.json", tag([f"coppermine:{metal}_block"])
+        yield c / f"block/storage_blocks/{metal}.json", tag([f"coppermine:{metal}_block"])
     for metal in SHEETS:
-        yield c / f"item/plates/{metal}.json", tag([f"mycraft:{metal}_sheet"])
+        yield c / f"item/plates/{metal}.json", tag([f"coppermine:{metal}_sheet"])
     yield c / "item/plates.json", tag([f"#c:plates/{metal}" for metal in ("copper", "iron", "gold", "brass", *SHEETS)])
     # Mines as all three, so enchantments, skills and other mods treat it as each.
     for kind in ("pickaxes", "axes", "shovels"):
-        yield DATA / f"minecraft/tags/item/{kind}.json", tag(["mycraft:omni_tool"])
-    yield c / "item/tools/mining_tool.json", tag(["mycraft:omni_tool"])
+        yield DATA / f"minecraft/tags/item/{kind}.json", tag(["coppermine:omni_tool"])
+    yield c / "item/tools/mining_tool.json", tag(["coppermine:omni_tool"])
     for tier in ("stone", "iron"):
-        yield DATA / f"minecraft/tags/block/needs_{tier}_tool.json", tag([f"mycraft:{m}_block" for m, t in METALS.items() if t == tier])
+        yield DATA / f"minecraft/tags/block/needs_{tier}_tool.json", tag([f"coppermine:{m}_block" for m, t in METALS.items() if t == tier])
     # ---- Blocks: loot, states, models ----
     for metal in METALS:
         b = f"{metal}_block"
-        yield DATA / f"mycraft/loot_table/blocks/{b}.json", {"type": "minecraft:block", "pools": [{
+        yield DATA / f"coppermine/loot_table/blocks/{b}.json", {"type": "minecraft:block", "pools": [{
             "rolls": 1, "conditions": [{"condition": "minecraft:survives_explosion"}],
-            "entries": [{"type": "minecraft:item", "name": "mycraft:" + b}]}]}
-        yield ASSETS / f"blockstates/{b}.json", {"variants": {"": {"model": "mycraft:block/" + b}}}
-        yield ASSETS / f"models/block/{b}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": "mycraft:block/" + b}}
-        yield ASSETS / f"models/item/{b}.json", {"parent": "mycraft:block/" + b}
+            "entries": [{"type": "minecraft:item", "name": "coppermine:" + b}]}]}
+        yield ASSETS / f"blockstates/{b}.json", {"variants": {"": {"model": "coppermine:block/" + b}}}
+        yield ASSETS / f"models/block/{b}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": "coppermine:block/" + b}}
+        yield ASSETS / f"models/item/{b}.json", {"parent": "coppermine:block/" + b}
     # ---- Item models ----
     gen = lambda tex: {"parent": "minecraft:item/generated", "textures": {"layer0": tex}}
     for i in [f"{m}_{k}" for m in METALS for k in ("ingot", "nugget")] + [
             "bronze_sheet", "tin_fines", "washed_tin_grain", "toolmaking_module", "iron_mesh"]:
-        yield ASSETS / f"models/item/{i}.json", gen("mycraft:item/" + i)
+        yield ASSETS / f"models/item/{i}.json", gen("coppermine:item/" + i)
     for metal in SHEETS:
         if metal != "bronze":
             yield ASSETS / f"models/item/{metal}_sheet.json", gen("create:item/iron_sheet")
@@ -212,7 +212,7 @@ def merge_pickaxe_tag(check):
     """The pickaxe tag already exists with other blocks: add ours without rewriting it."""
     path = DATA / "minecraft/tags/block/mineable/pickaxe.json"
     d = json.loads(path.read_text())
-    missing = [f"mycraft:{m}_block" for m in METALS if f"mycraft:{m}_block" not in d["values"]]
+    missing = [f"coppermine:{m}_block" for m in METALS if f"coppermine:{m}_block" not in d["values"]]
     if missing and not check:
         d["values"] += missing
         path.write_text(json.dumps(d, indent=2) + "\n")

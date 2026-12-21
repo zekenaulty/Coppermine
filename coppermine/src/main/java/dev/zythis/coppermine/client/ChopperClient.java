@@ -12,12 +12,12 @@ import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
-@EventBusSubscriber(modid="mycraft", value=Dist.CLIENT)
+@EventBusSubscriber(modid="coppermine", value=Dist.CLIENT)
 public final class ChopperClient {
-    private static final KeyMapping DESCEND=new KeyMapping("key.mycraft.descend",GLFW.GLFW_KEY_X,"key.categories.mycraft.flight");
-    private static final KeyMapping GOVERNOR=new KeyMapping("key.mycraft.governor",GLFW.GLFW_KEY_V,"key.categories.mycraft.flight");
+    private static final KeyMapping DESCEND=new KeyMapping("key.coppermine.descend",GLFW.GLFW_KEY_X,"key.categories.coppermine.flight");
+    private static final KeyMapping GOVERNOR=new KeyMapping("key.coppermine.governor",GLFW.GLFW_KEY_V,"key.categories.coppermine.flight");
     private static int vehicle=-1, lastKeys=-1;
-    @EventBusSubscriber(modid="mycraft", value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
+    @EventBusSubscriber(modid="coppermine", value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
     public static final class Registration {
         @SubscribeEvent public static void keys(RegisterKeyMappingsEvent e){e.register(DESCEND);e.register(GOVERNOR);}
         @SubscribeEvent public static void layers(EntityRenderersEvent.RegisterLayerDefinitions e){
@@ -34,7 +34,7 @@ public final class ChopperClient {
         }
         if (vehicle!=chopper.getId()){
             vehicle=chopper.getId(); lastKeys=-1;
-            mc.player.displayClientMessage(Component.translatable("chopper.mycraft.pilot",mc.options.keyJump.getTranslatedKeyMessage(),
+            mc.player.displayClientMessage(Component.translatable("chopper.coppermine.pilot",mc.options.keyJump.getTranslatedKeyMessage(),
                 DESCEND.getTranslatedKeyMessage(),GOVERNOR.getTranslatedKeyMessage()),true);
         }
         int keys=0;

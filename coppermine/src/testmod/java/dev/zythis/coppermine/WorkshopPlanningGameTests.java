@@ -22,7 +22,7 @@ import static dev.zythis.coppermine.AdvancedWorksGameTests.item;
 import static dev.zythis.coppermine.AdvancedWorksGameTests.put;
 
 /** In-place refinery upgrades and golems that make their own missing parts. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class WorkshopPlanningGameTests {
     static ProjectTableEntity table(GameTestHelper h,BlockPos rel){
@@ -136,11 +136,11 @@ public class WorkshopPlanningGameTests {
         l.setBlockAndUpdate(below,AllBlocks.BLAZE_BURNER.getDefaultState().setValue(BlazeBurnerBlock.HEAT_LEVEL,HeatLevel.SMOULDERING));
         BlazeBurnerBlock.tryInsert(l.getBlockState(below),l,below,new ItemStack(Items.LAVA_BUCKET),false,false,false);
         var press=AdvancedWorksGameTests.golem(h,t,false,Direction.NORTH);
-        put(t,"mycraft:coal_dust",64);put(t,"minecraft:flint",8);put(t,"minecraft:quartz",1);
+        put(t,"coppermine:coal_dust",64);put(t,"minecraft:flint",8);put(t,"minecraft:quartz",1);
         press.select(new ItemStack(Items.DIAMOND),null);
         h.succeedWhen(()->{
-            h.assertTrue(t.countItem(Items.DIAMOND)==1,"waiting for a diamond · "+press.status()+" · pellets "+t.countItem(item("mycraft:carbon_pellet"))+" fired "+t.countItem(item("mycraft:fired_carbon_pellet")));
-            h.assertTrue(t.countItem(item("mycraft:coal_dust"))==0&&t.countItem(Items.FLINT)==0&&t.countItem(Items.QUARTZ)==0,"wrong material balance");
+            h.assertTrue(t.countItem(Items.DIAMOND)==1,"waiting for a diamond · "+press.status()+" · pellets "+t.countItem(item("coppermine:carbon_pellet"))+" fired "+t.countItem(item("coppermine:fired_carbon_pellet")));
+            h.assertTrue(t.countItem(item("coppermine:coal_dust"))==0&&t.countItem(Items.FLINT)==0&&t.countItem(Items.QUARTZ)==0,"wrong material balance");
             h.assertTrue(press.subCrafts()==8,"expected eight pellet sub-crafts, got "+press.subCrafts());
         });
     }

@@ -27,7 +27,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /** Use the same component round trip as vanilla container block items. Fittings, recipes and furnace
  * timers load from block entity data before BlockItem restores inventory slots and the container lock. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class PackedWorkshop {
     private PackedWorkshop() {}
 
@@ -47,9 +47,9 @@ public final class PackedWorkshop {
         }
         @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
             super.appendHoverText(stack, context, lines, flag);
-            lines.add(Component.translatable(isPacked(stack) ? "item.mycraft.workshop.packed" : "item.mycraft.workshop.move")
+            lines.add(Component.translatable(isPacked(stack) ? "item.coppermine.workshop.packed" : "item.coppermine.workshop.move")
                     .withStyle(isPacked(stack) ? ChatFormatting.GOLD : ChatFormatting.GRAY));
-            if (flag.isAdvanced()) lines.add(Component.translatable("item.mycraft.workshop.reset_hint").withStyle(ChatFormatting.GRAY));
+            if (flag.isAdvanced()) lines.add(Component.translatable("item.coppermine.workshop.reset_hint").withStyle(ChatFormatting.GRAY));
         }
     }
 
@@ -135,6 +135,6 @@ public final class PackedWorkshop {
     }
 
     private static void hint(ServerPlayer player, String key) {
-        player.displayClientMessage(Component.translatable("message.mycraft.workshop." + key), true);
+        player.displayClientMessage(Component.translatable("message.coppermine.workshop." + key), true);
     }
 }

@@ -24,7 +24,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 /** Native render-target captures, enabled only in an explicitly selected disposable review session. */
-@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT)
+@EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT)
 public final class VillageWorkshopReviewCapture {
     private static String last = "", nonce = "", action = "";
     private static int settle, remaining;
@@ -56,7 +56,7 @@ public final class VillageWorkshopReviewCapture {
                     else if (action.equals("display")) mc.player.connection.sendCommand("village_workshop_review display");
                     else if (action.equals("ponder")) {
                         var ponder = net.createmod.ponder.foundation.ui.PonderUI.of(
-                            ResourceLocation.fromNamespaceAndPath("mycraft", "milling_column"));
+                            ResourceLocation.fromNamespaceAndPath("coppermine", "milling_column"));
                         mc.options.hideGui = false;
                         mc.setScreen(ponder);
                         ponder.seekToTime(200);
@@ -104,7 +104,7 @@ public final class VillageWorkshopReviewCapture {
             mc.createWorldOpenFlows().createFreshLevel(name, settings, new WorldOptions(20261214L, VillageWorkshopPlayReview.SURVEY, false),
                 registries -> registries.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(
                     VillageWorkshopPlayReview.SURVEY ? net.minecraft.resources.ResourceKey.create(
-                        Registries.WORLD_PRESET, Copperline.id(System.getProperty("mycraft.landfall","hub"))) : WorldPresets.FLAT)
+                        Registries.WORLD_PRESET, Copperline.id(System.getProperty("coppermine.landfall","hub"))) : WorldPresets.FLAT)
                     .value().createWorldDimensions(), mc.screen);
         }
     }

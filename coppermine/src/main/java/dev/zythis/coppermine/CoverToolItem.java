@@ -19,6 +19,6 @@ public final class CoverToolItem extends Item {
     }
 
     @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.translatable("item.mycraft.cover_tool.hint").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("item.coppermine.cover_tool.hint").withStyle(ChatFormatting.GRAY));
     }
 }

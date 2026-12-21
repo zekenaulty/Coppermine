@@ -12,7 +12,7 @@ import net.minecraft.server.packs.resources.MultiPackResourceManager;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class IndustrialProfileGameTests {
     @GameTest(template = "test_room")
@@ -107,13 +107,13 @@ public final class IndustrialProfileGameTests {
     @GameTest(template = "test_room")
     public static void profileRejectsSubstitutedOutputOrReceipt(GameTestHelper h) {
         var base = JsonParser.parseString("""
-                {"type":"mycraft:integration","receipt":"mycraft:old","assembly":{"result":{"id":"mycraft:integrated_kiln"}}}
+                {"type":"coppermine:integration","receipt":"coppermine:old","assembly":{"result":{"id":"coppermine:integrated_kiln"}}}
                 """).getAsJsonObject();
         ResourceLocation id = Copperline.id("integration/integrated_kiln");
         for (var field : List.of("type", "receipt", "count")) {
             var bad = base.deepCopy();
             if (field.equals("count")) bad.getAsJsonObject("assembly").getAsJsonObject("result").addProperty("count", 2);
-            else bad.addProperty(field, "mycraft:other");
+            else bad.addProperty(field, "coppermine:other");
             try {
                 IndustrialRecipePack.checkReplacement(id, base, bad);
                 h.fail("accepted changed " + field);

@@ -15,7 +15,7 @@ import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 /** Production order and explicit supplies transfer; running jobs remain owned by the refinery. */
-@EventBusSubscriber(modid="mycraft",bus=EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid="coppermine",bus=EventBusSubscriber.Bus.MOD)
 public final class QuarryOrderMenu extends AbstractContainerMenu implements StorageTransferMenu {
     public static final MenuType<QuarryOrderMenu> TYPE=IMenuTypeExtension.create(QuarryOrderMenu::new);
     @SubscribeEvent public static void register(RegisterEvent event){event.register(Registries.MENU,Copperline.id("quarry_order"),()->TYPE);}

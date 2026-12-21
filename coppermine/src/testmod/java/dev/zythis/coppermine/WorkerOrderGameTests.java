@@ -10,7 +10,7 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class WorkerOrderGameTests {
     @GameTest(template="test_room")
     public static void productionModeButtonReachesEveryModeFromEitherDefault(GameTestHelper h) {

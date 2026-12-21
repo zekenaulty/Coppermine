@@ -21,7 +21,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 /** Selecting a node explains it; only the explicit Learn action spends its displayed practice or Minecraft XP. */
-@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTreeMenu> {
     private final SkillTreeMenu menu;
     private int imageWidth, imageHeight, leftPos, topPos;
@@ -67,7 +67,7 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
     }
 
     private static Component text(String id, String fallback, Object... args) {
-        return Component.translatableWithFallback("gui.mycraft.skills." + id, fallback, args);
+        return Component.translatableWithFallback("gui.coppermine.skills." + id, fallback, args);
     }
 
     @Override protected void init() {

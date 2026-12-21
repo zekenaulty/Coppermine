@@ -16,7 +16,7 @@ import net.neoforged.neoforge.gametest.*;
 import static dev.zythis.coppermine.SolarTierGameTests.charged;
 
 /** Solar Hearths: glowstone-lit panels, a thermal cell and an emitter in one block, in four tiers, with no sky needed. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class SolarHearthGameTests {
     /** A hearth sealed in stone on every side, with a Basin on top. */

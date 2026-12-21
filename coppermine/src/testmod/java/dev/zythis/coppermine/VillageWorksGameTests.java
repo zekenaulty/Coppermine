@@ -40,7 +40,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** The works quarter: whole production buildings that villages lay out on their own works streets. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class VillageWorksGameTests {
     /** A works building placed the way a village places it, from its pool element, turned and slid back into the lot. */
@@ -141,7 +141,7 @@ public final class VillageWorksGameTests {
             })
             .thenWaitUntil(() -> {
                 proven(h, plan, origin, rotation);
-                h.assertTrue(barrel(h, origin, rotation, 11, 1, 13).countItem(item("mycraft:washed_iron_grain")) > 0,
+                h.assertTrue(barrel(h, origin, rotation, 11, 1, 13).countItem(item("coppermine:washed_iron_grain")) > 0,
                     "no washed iron grain in the grain barrel");
             })
             .thenExecute(() -> {
@@ -198,7 +198,7 @@ public final class VillageWorksGameTests {
                     for (var piece : pieces) {
                         var p = (PoolElementStructurePiece) piece;
                         var name = p.getElement().toString();
-                        if (name.contains("mycraft:village/works/") || name.contains("mycraft:village/v1/"))
+                        if (name.contains("coppermine:village/works/") || name.contains("coppermine:village/v1/"))
                             h.assertTrue(p.getPosition().getY() == origin.getY(), name + " is off street level at " + p.getPosition());
                         if (name.contains("works_street") || name.contains("works_road")) {
                             streets++;

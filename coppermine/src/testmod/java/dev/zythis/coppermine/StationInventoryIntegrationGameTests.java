@@ -17,7 +17,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Paid transfers through the personal section while its host machine or another belt also changes. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class StationInventoryIntegrationGameTests {
     private static ItemStack belt(){
         var item=new ItemStack(BeltContent.BELT.get());BeltContent.identify(item);

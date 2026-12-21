@@ -22,7 +22,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Real portable inventory, native menu payments and right-click dispatch, with one persisted owner of stock. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class BeltWorkshopGameTests {
     private static ItemStack belt(ServerPlayer player){
         var belt=new ItemStack(BeltContent.BELT.get());BeltContent.identify(belt);

@@ -14,7 +14,7 @@ import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.gametest.*;
 import java.util.UUID;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class MillGearSettingGameTests {
     @GameTest(template="test_room",timeoutTicks=340)

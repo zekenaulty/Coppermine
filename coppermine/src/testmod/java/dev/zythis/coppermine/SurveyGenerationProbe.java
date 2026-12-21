@@ -21,7 +21,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /** Disposable hub profiling fixture. Restricted to the test mod, never shipped with the player jar. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class SurveyGenerationProbe {
     @SubscribeEvent public static void register(RegisterCommandsEvent e) {
         e.getDispatcher().register(Commands.literal("copper_survey_siding").requires(s->s.hasPermission(4))
@@ -63,7 +63,7 @@ public final class SurveyGenerationProbe {
                 var home=HubContent.Home.valueOf(StringArgumentType.getString(c,"home").toUpperCase(Locale.ROOT));
                 var level=c.getSource().getServer().getLevel(home.dimension);
                 var type=ExplorationSites.Type.valueOf(StringArgumentType.getString(c,"type").toUpperCase(Locale.ROOT));
-                if(level==null)throw new IllegalStateException("Use a disposable mycraft:hub world for this probe");
+                if(level==null)throw new IllegalStateException("Use a disposable coppermine:hub world for this probe");
                 String result=probe(level,home.kind,type,IntegerArgumentType.getInteger(c,"size"),BoolArgumentType.getBool(c,"reverse"));
                 c.getSource().sendSuccess(()->Component.literal("SURVEY_PROBE "+result),false);return 1;
             }))))));

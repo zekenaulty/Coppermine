@@ -41,7 +41,7 @@ public final class VillageBoardMenu extends AbstractContainerMenu {
     static boolean open(ServerPlayer player, BlockPos board) {
         if (!VillageBoard.near(player, board)) return false;
         var opened = player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new VillageBoardMenu(id, inventory, board),
-            Component.translatable("block.mycraft.village_noticeboard")), buf -> buf.writeBlockPos(board)).isPresent();
+            Component.translatable("block.coppermine.village_noticeboard")), buf -> buf.writeBlockPos(board)).isPresent();
         if (opened && player.containerMenu instanceof VillageBoardMenu menu) {
             menu.refresh(player);
             if (menu.snapshot.getString("Problem").isEmpty()) Copperline.record(player, "village/noticeboard");

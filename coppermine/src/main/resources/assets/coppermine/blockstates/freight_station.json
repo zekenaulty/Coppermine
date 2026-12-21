@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "coppermine:block/freight_station"
+    },
+    "facing=east": {
+      "model": "coppermine:block/freight_station",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "coppermine:block/freight_station",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "coppermine:block/freight_station",
+      "y": 270
+    }
+  }
+}

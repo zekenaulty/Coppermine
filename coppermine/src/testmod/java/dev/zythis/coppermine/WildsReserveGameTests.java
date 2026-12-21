@@ -18,7 +18,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * one only after its village and clearing are checked again. These tests cover what can be checked without
  * generating Wilds terrain: the saved reserve, the search slot rules, and refusing a clearing that has changed.
  */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class WildsReserveGameTests {
     @GameTest(template = "test_room")

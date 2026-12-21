@@ -29,7 +29,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import top.theillusivec4.curios.api.CuriosApi;
 
 /** Retired bundles must become the one Work Belt without discarding their history or supplies. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class WorkBeltConsolidationGameTests {
     private static ServerPlayer actor(GameTestHelper helper) {

@@ -4,7 +4,7 @@ from pathlib import Path
 from project_table import Pixels
 
 R=Path(__file__).resolve().parents[2]/"coppermine/src/main/resources"
-A=R/"assets/mycraft"
+A=R/"assets/coppermine"
 def put(rel,data):
     p=R/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
 def cuboid(name,lo,hi,mat):
@@ -57,16 +57,16 @@ def draw(block):
 # reuse those refined models, swapping only their textures and names, so this script never writes them.
 BASES={"advanced_compact_water_mill":"compact_water_mill","advanced_heavy_water_mill":"heavy_water_mill",
        "industrial_compact_water_mill":"compact_water_mill","industrial_heavy_water_mill":"heavy_water_mill"}
-CARRIED=["mycraft:mill_output_rpm","mycraft:mill_reversed"]
+CARRIED=["coppermine:mill_output_rpm","coppermine:mill_reversed"]
 def derive(block,base):
-    for rel in ("assets/mycraft/models/block/{}.json","assets/mycraft/models/item/{}.json","assets/mycraft/blockstates/{}.json",
-                "data/mycraft/loot_table/blocks/{}.json"):
+    for rel in ("assets/coppermine/models/block/{}.json","assets/coppermine/models/item/{}.json","assets/coppermine/blockstates/{}.json",
+                "data/coppermine/loot_table/blocks/{}.json"):
         text=(R/rel.format(base)).read_text(encoding="utf-8")
-        text=text.replace("mycraft:block/"+base,"mycraft:block/"+block).replace("mycraft:"+base+'"',"mycraft:"+block+'"')
+        text=text.replace("coppermine:block/"+base,"coppermine:block/"+block).replace("coppermine:"+base+'"',"coppermine:"+block+'"')
         put(rel.format(block),json.loads(text))
 def carry_settings(block):
     """A mined mill keeps its gear and, for sealed tiers, its direction."""
-    rel="data/mycraft/loot_table/blocks/"+block+".json"
+    rel="data/coppermine/loot_table/blocks/"+block+".json"
     table=json.loads((R/rel).read_text(encoding="utf-8"))
     for pool in table["pools"]:
         for entry in pool["entries"]:
@@ -101,6 +101,6 @@ def main():
                 im.dot(x,y,"f0ca89");im.dot(x+1,11-(i%2),"866640")
             im.box(2,13,13,14,"465352");im.box(3,13,12,13,"85948d")
         im.save("item/"+part+".png")
-        put("assets/mycraft/models/item/"+part+".json",{"parent":"minecraft:item/generated",
-            "textures":{"layer0":"mycraft:item/"+part}})
+        put("assets/coppermine/models/item/"+part+".json",{"parent":"minecraft:item/generated",
+            "textures":{"layer0":"coppermine:item/"+part}})
 if __name__=="__main__":main()

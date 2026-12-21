@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "id": "mycraft:lost_foundry",
+  "id": "coppermine:lost_foundry",
   "title": "Lost Foundry",
   "bounds": [-35, -3, -14, 5, 9, 16],
   "trigger": [-31, -2, -1, -29, 1, 1],

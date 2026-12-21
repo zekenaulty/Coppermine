@@ -15,7 +15,7 @@ import java.util.List;
 
 /** Written under the server's world lock. The next server confirms a request only after a successful start. */
 record ProfileJournal(int schema, String active, String pending, List<Entry> history) {
-    static final String FILE = "copperline-industrial.json";
+    static final String FILE = "coppermine-industrial.json";
     private static final Gson JSON = new GsonBuilder().setPrettyPrinting().create();
 
     record Entry(String time, String actor, String action, String from, String to) {

@@ -14,7 +14,7 @@ import net.neoforged.neoforge.gametest.*;
 import static dev.zythis.coppermine.AdvancedWorksGameTests.put;
 
 /** Crop and Tree Pots, the Gardener Golem, and bone meal from crushed deepslate. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class GardenGameTests {
     static GardenPotEntity pot(GameTestHelper h,BlockPos rel,boolean tree){

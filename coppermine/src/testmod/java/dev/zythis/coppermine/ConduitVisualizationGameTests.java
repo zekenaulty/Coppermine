@@ -42,7 +42,7 @@ import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.neoforged.neoforge.network.registration.NetworkRegistry;
 
 /** Real conduit blocks, inventory capabilities, wrench interactions, packet recipients and saved preferences. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class ConduitVisualizationGameTests {
     private static CopperlineConduitEntity conduit(GameTestHelper h, BlockPos local) {

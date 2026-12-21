@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.neoforged.neoforge.gametest.*;
 import java.util.List;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class MobileGolemGameTests {
     private static final java.util.Set<Long> FIXTURE_TICKETS=new java.util.HashSet<>();
     @AfterBatch(batch="mobile")

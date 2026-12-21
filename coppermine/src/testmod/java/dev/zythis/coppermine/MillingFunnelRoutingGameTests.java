@@ -22,7 +22,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class MillingFunnelRoutingGameTests {
     private static int count(IItemHandler port,Item item){
@@ -41,7 +41,7 @@ public final class MillingFunnelRoutingGameTests {
                 .setValue(AbstractHorizontalFunnelBlock.HORIZONTAL_FACING,Direction.SOUTH).setValue(BeltFunnelBlock.SHAPE,BeltFunnelBlock.Shape.PUSHING));
         var depot=(DepotBlockEntity)l.getBlockEntity(rear.below());
         var filter=BlockEntityBehaviour.get(l,rear,FilteringBehaviour.TYPE);
-        var iron=BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("mycraft:iron_fines")).orElseThrow();
+        var iron=BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("coppermine:iron_fines")).orElseThrow();
         var top=l.getCapability(Capabilities.ItemHandler.BLOCK,at,Direction.UP);
         var bottom=l.getCapability(Capabilities.ItemHandler.BLOCK,at,Direction.DOWN);
         h.assertTrue(l.getCapability(Capabilities.ItemHandler.BLOCK,at,Direction.SOUTH)==null,"plain column advertised a rear outlet");

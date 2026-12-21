@@ -20,7 +20,7 @@
       "text": ["One dent has a curl of green and orange in it. Look for the metal while it still lies flecked through grey stone. Deep dark rock can keep the same pattern.", "Crouch and touch the block with the compass. Your personal folio will keep the exact place of your first reading."],
       "icon": "minecraft:spyglass", "x": 0, "y": -1.5,
       "requires": ["postmarks.envelope"], "optional": true,
-      "tasks": [{"type": "advancement", "value": "mycraft:postmark/copper"}]
+      "tasks": [{"type": "advancement", "value": "coppermine:postmark/copper"}]
     },
     {
       "id": "purple_seam",
@@ -28,7 +28,7 @@
       "text": ["The other dent is violet. Ada pencilled a little bell beside it. A geode wall keeps that colour even where its crystals have stopped growing.", "Touch the purple wall or a fully grown cluster with the compass. Small buds and loose shards have no broad face to stamp. Either mark can be your first."],
       "icon": "minecraft:bell", "x": 0, "y": 1.5,
       "requires": ["postmarks.envelope"], "optional": true,
-      "tasks": [{"type": "advancement", "value": "mycraft:postmark/amethyst"}]
+      "tasks": [{"type": "advancement", "value": "coppermine:postmark/amethyst"}]
     },
     {
       "id": "return_address",
@@ -36,8 +36,8 @@
       "text": ["Both mineral rubbings unlock the compass signal reading and complete this entry. To try the capability, bring the compass to either of your own signed station barrels. Crouch-use it to ask how many receiving slots are empty at the other end. A registered pair is enough; tuning is not required.", "The compass reads a live receiver. An unloaded destination gives no answer. You can keep exploring without waking that chunk, spending dust or moving any cargo."],
       "icon": "minecraft:compass", "x": 3, "y": 0, "optional": true,
       "requires": ["postmarks.green_fleck", "postmarks.purple_seam"],
-      "tasks": [{"type": "advancement", "value": "mycraft:postmark/signal"}],
-      "facts": ["mycraft:postmark/copper", "mycraft:postmark/amethyst", "mycraft:postmark/signal"],
+      "tasks": [{"type": "advancement", "value": "coppermine:postmark/signal"}],
+      "facts": ["coppermine:postmark/copper", "coppermine:postmark/amethyst", "coppermine:postmark/signal"],
       "journal": "My compass read both halves of Ada’s postmark. At a signed station it can ask the paired barrel how much room it has. An unanswered call tells me no more."
     }
   ]

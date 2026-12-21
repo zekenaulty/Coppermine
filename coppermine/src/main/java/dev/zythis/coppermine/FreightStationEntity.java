@@ -20,7 +20,7 @@ public final class FreightStationEntity extends RandomizableContainerBlockEntity
     @Override public int getContainerSize(){return 27;}
     @Override protected NonNullList<ItemStack> getItems(){return cargo;}
     @Override protected void setItems(NonNullList<ItemStack> value){cargo=value;}
-    @Override protected Component getDefaultName(){return Component.translatable("block.mycraft.freight_station");}
+    @Override protected Component getDefaultName(){return Component.translatable("block.coppermine.freight_station");}
     @Override protected AbstractContainerMenu createMenu(int id,Inventory inventory){return ChestMenu.threeRows(id,inventory,this);}
     @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider access){
         super.saveAdditional(tag,access);if(!trySaveLootTable(tag))ContainerHelper.saveAllItems(tag,cargo,access);

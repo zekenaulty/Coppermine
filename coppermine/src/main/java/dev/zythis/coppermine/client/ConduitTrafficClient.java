@@ -29,7 +29,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
 /** Small, short-lived pictures of committed item moves; they own no items and never tick a conduit. */
-@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT)
+@EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT)
 public final class ConduitTrafficClient {
     private static final int MAX_TRACES = 64, MAX_TICKS = 160;
     private static final double RANGE_SQUARED = 64 * 64;

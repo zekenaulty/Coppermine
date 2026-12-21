@@ -1,0 +1,14 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "coppermine:iron_fines"
+    }
+  ],
+  "results": [
+    {
+      "id": "coppermine:washed_iron_grain",
+      "count": 2
+    }
+  ]
+}

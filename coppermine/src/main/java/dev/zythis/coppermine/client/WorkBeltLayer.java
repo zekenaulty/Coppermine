@@ -19,7 +19,7 @@ import net.minecraft.util.Mth;
 
 /** Linen hip pouches, a mechanical buckle, and the fitted magnet follow the player's body pose. */
 public final class WorkBeltLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("mycraft", "textures/entity/work_belt.png");
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("coppermine", "textures/entity/work_belt.png");
     private static final int[] MAGNET_COLORS = {0xffffffff, 0xffa4b7be, 0xffefc267, 0xffad8de0};
     private static final int[] POLE_COLORS = {0xffffffff, 0xffd25c4b, 0xff6cb9e6, 0xff64dfcc};
     private final ModelPart belt, magnet, magnetBody, poles, field;

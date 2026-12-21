@@ -21,7 +21,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 /** The belt uses the same station vocabulary while keeping the menu's real inventory slots intact. */
-@EventBusSubscriber(modid = "mycraft", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class BeltScreen extends TransferDockScreen<BeltMenu> {
     private StationNavigation capabilities;
     @Override protected StationNavigation navigation() { return capabilities; }
@@ -47,7 +47,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
     }
 
     private static Component label(String key, String fallback, Object... args) {
-        return Component.translatableWithFallback("gui.mycraft.belt." + key, fallback, args);
+        return Component.translatableWithFallback("gui.coppermine.belt." + key, fallback, args);
     }
 
     @Override protected void init() {

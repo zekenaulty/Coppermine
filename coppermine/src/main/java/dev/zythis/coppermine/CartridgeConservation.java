@@ -16,7 +16,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /** One chance per paid physical chamber, owned by the shooter at discharge. */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 final class CartridgeConservation {
     private static final String RECEIPTS = "PaidCartridges";
     private static final String PENDING = "SavedCartridges";

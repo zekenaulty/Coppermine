@@ -14,7 +14,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class DrawerReserveGameTests {
     @GameTest(template="test_room")
     public static void reserveSearchKeepsExactTargetsAcrossPagesAndSorts(GameTestHelper h){
@@ -109,9 +109,9 @@ public final class DrawerReserveGameTests {
         var plant=AdvancedWorksGameTests.plant(h,new BlockPos(3,2,3),128);
         plant.cobbleEnabled=false;plant.deepslateEnabled=false;
         var table=plant.table();
-        var fines=new ItemStack(AdvancedWorksGameTests.item("mycraft:iron_fines"));
-        var piles=new ItemStack(AdvancedWorksGameTests.item("mycraft:iron_fines_pile"));
-        var washed=new ItemStack(AdvancedWorksGameTests.item("mycraft:washed_iron_grain_pile"));
+        var fines=new ItemStack(AdvancedWorksGameTests.item("coppermine:iron_fines"));
+        var piles=new ItemStack(AdvancedWorksGameTests.item("coppermine:iron_fines_pile"));
+        var washed=new ItemStack(AdvancedWorksGameTests.item("coppermine:washed_iron_grain_pile"));
         for(var s:List.of(fines,piles,washed)){
             table.depositDrawer(-1,s.copyWithCount(64),false);
             table.setReserveStacks(s,1);

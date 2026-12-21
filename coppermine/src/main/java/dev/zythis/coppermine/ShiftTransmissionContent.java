@@ -15,9 +15,9 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.*;
 
 public final class ShiftTransmissionContent {
-    private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"mycraft");
-    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"mycraft");
-    private static final DeferredRegister<BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"mycraft");
+    private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"coppermine");
+    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"coppermine");
+    private static final DeferredRegister<BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"coppermine");
     public static final DeferredHolder<Block,ShiftTransmissionBlock> INVERTED=part("inverted_gearshift",false,true);
     public static final DeferredHolder<Block,ShiftTransmissionBlock> GEARBOX=part("gearshift_gearbox",true,false);
     public static final DeferredHolder<Block,ShiftTransmissionBlock> INVERTED_GEARBOX=part("inverted_gearshift_gearbox",true,true);
@@ -37,8 +37,8 @@ public final class ShiftTransmissionContent {
         ITEMS.register(id,()->new BlockItem(b.get(),new Item.Properties()){
             @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag f){
                 super.appendHoverText(s,c,lines,f);
-                lines.add(Component.translatable("block.mycraft."+id+".hint").withStyle(ChatFormatting.GRAY));
-                if(box)lines.add(Component.translatable(omni?"block.mycraft.omni_gearbox.ports":"block.mycraft.gearshift_gearbox.ports").withStyle(ChatFormatting.AQUA));
+                lines.add(Component.translatable("block.coppermine."+id+".hint").withStyle(ChatFormatting.GRAY));
+                if(box)lines.add(Component.translatable(omni?"block.coppermine.omni_gearbox.ports":"block.coppermine.gearshift_gearbox.ports").withStyle(ChatFormatting.AQUA));
             }
         });
         return b;

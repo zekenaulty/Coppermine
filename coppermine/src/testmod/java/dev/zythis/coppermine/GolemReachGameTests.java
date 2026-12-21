@@ -13,7 +13,7 @@ import net.neoforged.neoforge.gametest.*;
 import static dev.zythis.coppermine.AdvancedWorksGameTests.put;
 
 /** What golems reach besides their workstation: tagged storage and fluid sources (see GolemReach). */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class GolemReachGameTests {
     static ChestBlockEntity chest(GameTestHelper h,BlockPos at){

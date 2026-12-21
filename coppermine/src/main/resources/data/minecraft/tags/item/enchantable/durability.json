@@ -1,12 +1,12 @@
 {
   "replace": false,
   "values": [
-    "mycraft:clockwork_helmet",
-    "mycraft:clockwork_chestplate",
-    "mycraft:clockwork_leggings",
-    "mycraft:clockwork_boots",
-    "mycraft:rotor_harness",
-    "mycraft:flintlock_pistol",
-    "mycraft:clockwork_shotgun"
+    "coppermine:clockwork_helmet",
+    "coppermine:clockwork_chestplate",
+    "coppermine:clockwork_leggings",
+    "coppermine:clockwork_boots",
+    "coppermine:rotor_harness",
+    "coppermine:flintlock_pistol",
+    "coppermine:clockwork_shotgun"
   ]
 }

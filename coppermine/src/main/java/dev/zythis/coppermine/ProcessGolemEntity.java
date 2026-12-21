@@ -35,7 +35,7 @@ public final class ProcessGolemEntity extends AbstractMechanicalGolemEntity {
     public ProcessGolemEntity(BlockPos p,BlockState s){super(ProcessGolemContent.ENTITY.get(),p,s);}
     public boolean mixer(){return getBlockState().is(ProcessGolemContent.MIXER.get());}
     @Override public String workerRole(){return mixer()?"mixing":"pressing";}
-    public Component menuTitle(){return Component.translatable(mixer()?"block.mycraft.mixer_golem":"block.mycraft.press_golem");}
+    public Component menuTitle(){return Component.translatable(mixer()?"block.coppermine.mixer_golem":"block.coppermine.press_golem");}
     public ItemStack target(){return target.copy();}
     @Override protected boolean dispatchPaid(){return committed;}
     @Override protected boolean hasPersonalOrder(){return !target.isEmpty();}

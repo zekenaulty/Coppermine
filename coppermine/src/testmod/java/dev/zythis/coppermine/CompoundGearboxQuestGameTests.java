@@ -17,7 +17,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** The existing hydraulic drawings still require four actual water-driven sources. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class CompoundGearboxQuestGameTests {
     private static void verifyBank(GameTestHelper helper, BlockPos first, BlockPos box, BlockPos gauge,

@@ -4,7 +4,7 @@ import struct
 import zlib
 
 
-ASSETS = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/mycraft/textures"
+ASSETS = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/coppermine/textures"
 
 
 def rgba(color):

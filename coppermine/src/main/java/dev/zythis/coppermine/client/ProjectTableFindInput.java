@@ -7,7 +7,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 
 /** Claim only Find text and genuine drawer-wheel gestures before other inventory shortcuts. */
-@EventBusSubscriber(modid="mycraft",value=Dist.CLIENT)
+@EventBusSubscriber(modid="coppermine",value=Dist.CLIENT)
 public final class ProjectTableFindInput {
     private ProjectTableFindInput(){}
     @SubscribeEvent(priority=EventPriority.HIGHEST)

@@ -13,7 +13,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 /** Real health loss trains the player once per tick, separately from each armor piece's experience. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class DefenseSkill {
     public static final int MAX_HIT_PRACTICE=16;
     static final int HAZARD_ALLOWANCE=24;

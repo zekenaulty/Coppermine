@@ -32,7 +32,7 @@ final class OverflowPanel {
         int[] widths={26,64,88};
         for(var mode:Mode.values()){
             int i=mode.ordinal();
-            var help=Component.translatable("gui.mycraft.overflow."+mode.name().toLowerCase(java.util.Locale.ROOT)+".help");
+            var help=Component.translatable("gui.coppermine.overflow."+mode.name().toLowerCase(java.util.Locale.ROOT)+".help");
             choices[i]=StationUi.button(mode.label(),b->send.accept(mode.button()))
                     .bounds(left,y,widths[i],16).tooltip(Tooltip.create(help)).build();
             add.accept(choices[i]);left+=widths[i]+1;

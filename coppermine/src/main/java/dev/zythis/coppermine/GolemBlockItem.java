@@ -29,9 +29,9 @@ class GolemBlockItem extends BlockItem {
         super.appendHoverText(stack, context, lines, flags);
         var color = stack.get(DataComponents.BASE_COLOR);
         if (color != null) {
-            lines.add(Component.translatable("mycraft.golem.paint_finish",
+            lines.add(Component.translatable("coppermine.golem.paint_finish",
                     Component.translatable("color.minecraft." + color.getSerializedName())));
         }
-        lines.add(Component.translatable("mycraft.golem.customize_hint").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("coppermine.golem.customize_hint").withStyle(ChatFormatting.GRAY));
     }
 }

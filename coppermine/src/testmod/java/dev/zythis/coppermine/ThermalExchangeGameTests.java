@@ -24,7 +24,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class ThermalExchangeGameTests {
     static class Rig {
@@ -56,7 +56,7 @@ public class ThermalExchangeGameTests {
     private static Item item(String id){return BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(id)).orElseThrow();}
     @GameTest(template="test_room",timeoutTicks=850)
     public static void fanHeatCooksKelpAndCarbonPelletsWithoutFuelAndSurvivesDriveLoss(GameTestHelper h){
-        var r=new Rig(h);var k=r.kiln;var raw=item("mycraft:carbon_pellet");var fired=item("mycraft:fired_carbon_pellet");
+        var r=new Rig(h);var k=r.kiln;var raw=item("coppermine:carbon_pellet");var fired=item("coppermine:fired_carbon_pellet");
         k.setHeatMode(IntegratedKilnEntity.HeatMode.MECHANICAL_ONLY);r.charge(1000);
         r.in(Items.KELP,2);r.fuel(Items.COAL,1);
         h.startSequence().thenWaitUntil(()->h.assertTrue(k.countItem(Items.DRIED_KELP)==2,"fan heat did not dry both kelp"))
@@ -121,7 +121,7 @@ public class ThermalExchangeGameTests {
     @GameTest(template="test_room",timeoutTicks=800)
     public static void blockedOutputsAndNonRecipesNeverDestroyStock(GameTestHelper h){
         var r=new Rig(h);var k=r.kiln;r.charge(1000);k.setHeatMode(IntegratedKilnEntity.HeatMode.MECHANICAL_ONLY);
-        var metal=item("mycraft:washed_zinc_grain_pile");var zinc=item("create:zinc_ingot");
+        var metal=item("coppermine:washed_zinc_grain_pile");var zinc=item("create:zinc_ingot");
         r.in(metal,1);r.fuel(Items.COAL,2);
         h.startSequence().thenWaitUntil(()->h.assertTrue(k.fanProgress()>=10,"zinc pile did not begin"))
          .thenExecute(()->{
@@ -179,13 +179,13 @@ public class ThermalExchangeGameTests {
         var level=h.getLevel();
         for(var metal:new String[]{"iron","copper","zinc","gold"})for(var id:new String[]{metal+"_fines","washed_"+metal+"_grain"})
             for(var pile:new String[]{"","_pile"}){
-                var job=KilnFanHeat.find(level,new ItemStack(item("mycraft:"+id+pile)));
+                var job=KilnFanHeat.find(level,new ItemStack(item("coppermine:"+id+pile)));
                 h.assertTrue(job!=null&&job.recipe().getPath().equals("smelting/"+id+pile),"assay eligibility "+id+pile);
             }
         for(var bad:new Item[]{Items.BOOK,Items.GLASS,Items.DIAMOND})h.assertTrue(KilnFanHeat.find(level,new ItemStack(bad))==null,"non-recipe input "+bad);
         for(var food:new Item[]{Items.KELP,Items.PORKCHOP,Items.COD})h.assertTrue(KilnFanHeat.find(level,new ItemStack(food))!=null,"ordinary furnace food was rejected "+food);
-        var pellet=KilnFanHeat.find(level,new ItemStack(item("mycraft:carbon_pellet")));
-        h.assertTrue(pellet!=null&&pellet.output().is(item("mycraft:fired_carbon_pellet")),"carbon pellet was rejected");
+        var pellet=KilnFanHeat.find(level,new ItemStack(item("coppermine:carbon_pellet")));
+        h.assertTrue(pellet!=null&&pellet.output().is(item("coppermine:fired_carbon_pellet")),"carbon pellet was rejected");
         var stone=KilnFanHeat.find(level,new ItemStack(Items.COBBLESTONE));
         h.assertTrue(stone!=null&&stone.output().is(Items.STONE),"safe vanilla stone unavailable");
         h.succeed();

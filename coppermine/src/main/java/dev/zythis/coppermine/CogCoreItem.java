@@ -16,7 +16,7 @@ public final class CogCoreItem extends Item {
     }
     public int driveCredits() { return credits; }
     @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flags) {
-        lines.add(Component.translatable("item.mycraft.cog_core.rating",credits).withStyle(ChatFormatting.GOLD));
-        lines.add(Component.translatable("item.mycraft.cog_core.fit").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("item.coppermine.cog_core.rating",credits).withStyle(ChatFormatting.GOLD));
+        lines.add(Component.translatable("item.coppermine.cog_core.fit").withStyle(ChatFormatting.GRAY));
     }
 }

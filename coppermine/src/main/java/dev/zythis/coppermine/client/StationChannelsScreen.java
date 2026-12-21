@@ -42,7 +42,7 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
     private String shownLabel;
 
     private static Component text(String key, Object... args) {
-        return Component.translatable("gui.mycraft.station_channels." + key, args);
+        return Component.translatable("gui.coppermine.station_channels." + key, args);
     }
     private static Component colour(int channel) {
         return Component.translatable("color.minecraft." + DyeColor.byId(channel).getName());

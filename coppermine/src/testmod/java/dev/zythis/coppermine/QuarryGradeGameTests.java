@@ -16,9 +16,9 @@ import net.neoforged.neoforge.gametest.*;
 import static dev.zythis.coppermine.MillingGradeGameTests.*;
 
 /** Outdoor vertical hopper fixture with an installed mesh and a live, repacked production order. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class QuarryGradeGameTests {
-    private static Item item(String name){return BuiltInRegistries.ITEM.get(ResourceLocation.parse("mycraft:"+name));}
+    private static Item item(String name){return BuiltInRegistries.ITEM.get(ResourceLocation.parse("coppermine:"+name));}
     private static void choose(GameTestHelper h,ServerPlayer p,BlockPos at,int mode){
         FanWorksGameTests.click(p,at,Direction.SOUTH,false);
         h.assertTrue(p.containerMenu.getClass().getSimpleName().equals("QuarryOrderMenu"),"ordinary empty rear click did not open refinery orders");

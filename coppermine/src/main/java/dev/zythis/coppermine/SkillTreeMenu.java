@@ -28,7 +28,7 @@ public final class SkillTreeMenu extends AbstractContainerMenu {
     private static final int GENERAL_ENABLED_SLOT = MINECRAFT_XP_SLOTS + 4;
     private static final java.util.List<SkillTrees.Node> GENERAL = SkillTrees.nodes(SkillTrees.Skill.GENERAL);
     public static final int DATA_SLOTS = GENERAL_ENABLED_SLOT + (GENERAL.size() + 15) / 16;
-    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, "mycraft");
+    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, "coppermine");
     public static final Supplier<MenuType<SkillTreeMenu>> TYPE = MENUS.register("skill_trees", () -> IMenuTypeExtension.create(SkillTreeMenu::new));
     private final Player owner;
     private final ContainerData data;

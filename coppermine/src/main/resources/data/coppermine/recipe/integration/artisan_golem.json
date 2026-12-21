@@ -1,0 +1,33 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "AMP",
+      "CB "
+    ],
+    "key": {
+      "A": {
+        "item": "coppermine:mechanical_assembly_golem"
+      },
+      "M": {
+        "item": "coppermine:mixer_golem"
+      },
+      "P": {
+        "item": "coppermine:press_golem"
+      },
+      "C": {
+        "item": "coppermine:stone_crucible"
+      },
+      "B": {
+        "item": "coppermine:barrel_drawer"
+      }
+    },
+    "result": {
+      "id": "coppermine:artisan_golem"
+    }
+  },
+  "requires": [
+    "golemwork"
+  ],
+  "receipt": "coppermine:quarry/made_artisan_golem"
+}

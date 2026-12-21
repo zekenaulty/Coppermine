@@ -16,7 +16,7 @@ import java.util.*;
 
 final class Journal {
     private Journal() {}
-    static final String MARK="mycraft_copperline_folio";
+    static final String MARK="coppermine_copperline_folio";
     static boolean isFolio(ItemStack s) {
         return s.is(Items.WRITTEN_BOOK) && s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).contains(MARK);
     }

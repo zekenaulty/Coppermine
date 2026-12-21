@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class DungeonCompassGameTests {
     @GameTest(template="test_room", batch="dungeon_compass", timeoutTicks=600)
     public static void oldEmptyCourtsAreSkippedOnlyAfterEveryChunkIsAvailable(GameTestHelper h) {

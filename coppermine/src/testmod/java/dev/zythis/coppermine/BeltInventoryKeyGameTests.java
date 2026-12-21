@@ -24,7 +24,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** The inventory key opens a worn Work Belt, preferring its fitted Project Table. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class BeltInventoryKeyGameTests {
     /** A detached player cannot open a real screen, so it records what it was asked to open. */

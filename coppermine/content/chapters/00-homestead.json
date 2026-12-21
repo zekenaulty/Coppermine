@@ -3,7 +3,7 @@
   "title": "The Homestead",
   "description": "Make a home from stone and living trees: fell and replant your first oak, harvest the field, hammer gravel and sand into the ingredients for soil, then work toward fired-clay pots.",
   "order": -1,
-  "icon": "mycraft:stone_hammer",
+  "icon": "coppermine:stone_hammer",
   "quests": [
     {
       "id": "hammer",
@@ -15,7 +15,7 @@
         "Use an empty hand to read its four levels. Forging adds gravel, sand and XP as you mine. Screening adds sand to hammer strikes. Honing helps your Omni-Tool learn Mining. A stationary Mechanical Drill trains the Flywheel for extra cobble. Put a hopper under the block to catch it.",
         "In Stone Block, the surrounding cave walls are a quarry too: dig out useful space while collecting stone or hammering gravel. You can craft another hammer from seven cobblestone and two sticks."
       ],
-      "icon": "mycraft:stone_hammer",
+      "icon": "coppermine:stone_hammer",
       "x": -3,
       "y": -2,
       "tasks": [{"type": "item", "value": "minecraft:gravel", "count": 8, "title": "Collect 8 gravel"}]
@@ -111,10 +111,10 @@
         "The springs by the farms never run dry. Buckets, bottles and Create pipes can draw from them forever.",
         "If you have a homestead barrel, keep its spare Spring. Craft another from four stone bricks, four cobblestone and a water bucket. Hold two Springs together before placing them. On Sky and Ocean starts, try the northwest workyard for a water wheel."
       ],
-      "icon": "mycraft:spring",
+      "icon": "coppermine:spring",
       "x": 3,
       "y": 0,
-      "tasks": [{"type": "item", "value": "mycraft:spring", "count": 2, "title": "Hold 2 Springs"}]
+      "tasks": [{"type": "item", "value": "coppermine:spring", "count": 2, "title": "Hold 2 Springs"}]
     },
     {
       "id": "pots",
@@ -125,12 +125,12 @@
         "Run dirt through a Create Millstone for Clay Dust: each dirt gives two, with a chance of a wheat seed. Four dust make a clay ball. Later, Crushing Wheels turn sand straight into clay balls.",
         "Four clay balls make a clay block, and a furnace fires it into terracotta. A Crop Pot takes three terracotta, a flower pot and one dirt. A Tree Pot takes six terracotta and two dirt."
       ],
-      "icon": "mycraft:crop_pot",
+      "icon": "coppermine:crop_pot",
       "x": 1,
       "y": 2,
       "tasks": [
-        {"type": "item", "value": "mycraft:crop_pot", "title": "Craft a Crop Pot"},
-        {"type": "item", "value": "mycraft:tree_pot", "title": "Craft a Tree Pot"}
+        {"type": "item", "value": "coppermine:crop_pot", "title": "Craft a Crop Pot"},
+        {"type": "item", "value": "coppermine:tree_pot", "title": "Craft a Tree Pot"}
       ]
     },
     {
@@ -140,11 +140,11 @@
         "Place your companion to bind it to you. Sneak and use an empty hand to pack it. A fitted rotor lets it catch itself if a fall carries it over an edge.",
         "A destroyed companion normally drops its packed body. If that packed body is destroyed or falls into the void, its bond opens a recovery entry in The Homestead. A companion resting in storage or in an unloaded chunk can still be found where it was left."
       ],
-      "icon": "mycraft:companion_golem",
+      "icon": "coppermine:companion_golem",
       "x": -3,
       "y": 2,
       "optional": true,
-      "tasks": [{"type":"advancement","value":"mycraft:homestead/companion_lost","title":"A soulbound companion was lost"}]
+      "tasks": [{"type":"advancement","value":"coppermine:homestead/companion_lost","title":"A soulbound companion was lost"}]
     },
     {
       "id": "companion_reclaimed",
@@ -153,12 +153,12 @@
         "Make one slot available and run /coppermine companion reclaim. If you have several lost companions, /coppermine companion lists their names and reclaim commands.",
         "The same companion returns in packed form with its last recorded workshop, supplies and fitted equipment. Bound companions can be reclaimed by their operator and each loss has one recovery. You can return after a server restart."
       ],
-      "icon": "mycraft:companion_golem",
+      "icon": "coppermine:companion_golem",
       "x": -1,
       "y": 2,
       "optional": true,
       "requires": ["homestead.companion_bond"],
-      "tasks": [{"type":"advancement","value":"mycraft:homestead/companion_reclaimed","title":"Reclaim one lost companion"}]
+      "tasks": [{"type":"advancement","value":"coppermine:homestead/companion_reclaimed","title":"Reclaim one lost companion"}]
     },
     {
       "id": "gardener",
@@ -168,11 +168,11 @@
         "Learn the kiln lesson in Fieldwork, then take a Crop Pot, a Tree Pot, an andesite casing, two shafts and a cogwheel to a Project Table. Taking the finished Gardener teaches you the Mixer, Press and Artisan plans. Mechanical Assembly has its own crafting recipe.",
         "Face the Gardener toward a Project Table or Advanced Refinery and power its dock with rotation. Keep each pot within one block of the golem on every axis. Pick a plant in each Grow slot, stock the matching seeds or saplings and leave room in the drawer for harvests. The Gardener can also use bone meal and turn surplus greens and gravel into dirt."
       ],
-      "icon": "mycraft:gardener_golem",
+      "icon": "coppermine:gardener_golem",
       "x": 3,
       "y": 2,
       "requires": ["homestead.pots"],
-      "tasks": [{"type": "item", "value": "mycraft:gardener_golem", "title": "Fabricate a Gardener Golem"}]
+      "tasks": [{"type": "item", "value": "coppermine:gardener_golem", "title": "Fabricate a Gardener Golem"}]
     }
   ]
 }

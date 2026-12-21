@@ -10,7 +10,7 @@ import json
 import random
 import sys
 
-ROOT = Path('coppermine/src/main/resources/assets/mycraft')
+ROOT = Path('coppermine/src/main/resources/assets/coppermine')
 BLOCK = ROOT / 'textures/block/power'
 ITEM = ROOT / 'textures/item'
 MODELS = ROOT / 'models/block'
@@ -456,7 +456,7 @@ def textures():
 
 def wire_models():
     """Smooth 2x1 red alloy wire ribbons across all 6 faces; terminal nodes appear only at FE/conduit connection points."""
-    p = 'mycraft:block/power/'
+    p = 'coppermine:block/power/'
     wire_tex = {'particle': f'{p}red_alloy_wire', 'wire': f'{p}red_alloy_wire'}
     node_tex = {'particle': f'{p}red_alloy_wire', 'wire': f'{p}red_alloy_wire', 'terminal': f'{p}power_trim'}
     all_faces = {'down': {'texture': '#wire'}, 'up': {'texture': '#wire'},
@@ -500,7 +500,7 @@ def wire_models():
             'elements': [{**center, 'faces': all_faces}],
         })
         multipart.append({'when': {f'face_{face}': 'true'},
-                          'apply': {'model': f'mycraft:block/red_alloy_wire_{face}'}})
+                          'apply': {'model': f'coppermine:block/red_alloy_wire_{face}'}})
 
         # 2. Support-face terminal node: shown only when the block behind this support face is an FE endpoint/conduit.
         pad = span_box(face, 0.0, 1.75, {other_axes[0]: (5.5, 10.5), other_axes[1]: (5.5, 10.5)})
@@ -514,7 +514,7 @@ def wire_models():
             ],
         })
         multipart.append({'when': {f'face_{face}': 'true', face: 'node'},
-                          'apply': {'model': f'mycraft:block/red_alloy_wire_{face}_node'}})
+                          'apply': {'model': f'coppermine:block/red_alloy_wire_{face}_node'}})
 
         # 3. Smooth tangential arms + edge terminal nodes only at external FE/conduit connections.
         for d in dirs:
@@ -532,7 +532,7 @@ def wire_models():
                     {f'face_{face}': 'true', d: 'wire|node'},
                     {f'face_{face}': 'true', f'face_{d}': 'true'},
                 ]},
-                'apply': {'model': f'mycraft:block/red_alloy_wire_{face}_{d}'},
+                'apply': {'model': f'coppermine:block/red_alloy_wire_{face}_{d}'},
             })
 
             lug_range = (14.6, 16.0) if pos_dir[d] else (0.0, 1.4)
@@ -549,7 +549,7 @@ def wire_models():
             })
             multipart.append({
                 'when': {f'face_{face}': 'true', d: 'node'},
-                'apply': {'model': f'mycraft:block/red_alloy_wire_{face}_{d}_node'},
+                'apply': {'model': f'coppermine:block/red_alloy_wire_{face}_{d}_node'},
             })
 
     blockstates = ROOT / 'blockstates'
@@ -559,25 +559,25 @@ def wire_models():
 
 
 def models():
-    p = 'mycraft:block/power/'
+    p = 'coppermine:block/power/'
     write_model('power/solar_generator_base', SOLAR_MODEL)
     for tier in TIERS:
         name = f'{tier}solar_generator'
-        write_model(name, {'parent': 'mycraft:block/power/solar_generator_base', 'textures': {
+        write_model(name, {'parent': 'coppermine:block/power/solar_generator_base', 'textures': {
             'top': f'{p}{name}_top', 'side': f'{p}{name}_side', 'bottom': f'{p}power_base',
             'terminal': f'{p}power_trim', 'particle': f'{p}{name}_side'}})
-        write_model(f'{name}_lit', {'parent': f'mycraft:block/{name}', 'textures': {'top': f'{p}{name}_top_lit'}})
+        write_model(f'{name}_lit', {'parent': f'coppermine:block/{name}', 'textures': {'top': f'{p}{name}_top_lit'}})
         name = f'{tier}glowstone_core_generator'
-        write_model(name, {'parent': 'mycraft:block/solar_hearth_base', 'textures': {
+        write_model(name, {'parent': 'coppermine:block/solar_hearth_base', 'textures': {
             'shell': f'{p}{name}_shell', 'band': f'{p}{name}_band', 'mirror': f'{p}power_trim',
             'trim': f'{p}power_trim', 'core': f'{p}glow_core', 'glow': f'{p}glow_window',
             'particle': f'{p}{name}_shell'}})
-        write_model(f'{name}_lit', {'parent': f'mycraft:block/{name}', 'textures': {
+        write_model(f'{name}_lit', {'parent': f'coppermine:block/{name}', 'textures': {
             'core': f'{p}glow_core_lit', 'glow': f'{p}glow_window_lit'}})
     cells = {'': 'insulated', 'reinforced_': 'reinforced', 'industrial_': 'industrial', 'master_': 'master'}
     for tier, cell in cells.items():
         for level in range(4):
-            write_model(f'{tier}battery_{level}', {'parent': f'mycraft:block/{cell}_thermal_cell_0', 'textures': {
+            write_model(f'{tier}battery_{level}', {'parent': f'coppermine:block/{cell}_thermal_cell_0', 'textures': {
                 'shell': f'{p}{tier}battery_shell', 'band': f'{p}{tier}battery_band', 'copper': f'{p}battery_coil',
                 'detail_copper': f'{p}power_trim', 'detail_iron': f'{p}power_trim',
                 'gauge': f'{p}battery_gauge_{level}', 'particle': f'{p}{tier}battery_shell'}})
@@ -597,9 +597,9 @@ def models():
         model['textures'] = {**model['textures'], 'lid': f'{p}dynamo_lid', 'detail_copper': f'{p}power_trim'}
         f.write_text(json.dumps(model, indent=2) + '\n', encoding='utf-8')
     items = ROOT / 'models/item'
-    for name, layer in [('electric_torch', 'mycraft:block/power/electric_torch_lit'),
-                        ('electric_lantern', 'mycraft:item/electric_lantern'),
-                        ('red_alloy_wire', 'mycraft:item/red_alloy_wire')]:
+    for name, layer in [('electric_torch', 'coppermine:block/power/electric_torch_lit'),
+                        ('electric_lantern', 'coppermine:item/electric_lantern'),
+                        ('red_alloy_wire', 'coppermine:item/red_alloy_wire')]:
         (items / f'{name}.json').write_text(json.dumps(
             {'parent': 'minecraft:item/generated', 'textures': {'layer0': layer}}, indent=2) + '\n', encoding='utf-8')
 

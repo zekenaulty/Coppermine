@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["SAS", "RHP", "FAQ"],
+  "key": {
+    "A": { "item": "create:andesite_alloy" },
+    "S": { "item": "create:copper_sheet" },
+    "R": { "item": "minecraft:redstone" },
+    "H": { "item": "create:shaft" },
+    "P": { "item": "create:fluid_pipe" },
+    "F": { "item": "coppermine:frame_bank" },
+    "Q": { "item": "coppermine:thermal_regulator" }
+  },
+  "result": {
+    "id": "coppermine:copperline_conduit",
+    "count": 8
+  }
+}

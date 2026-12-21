@@ -9,7 +9,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.gametest.*;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class BrassFoundryYardGameTests {
     @GameTest(template="test_room",timeoutTicks=600)

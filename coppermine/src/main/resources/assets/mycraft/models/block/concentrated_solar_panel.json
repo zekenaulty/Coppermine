@@ -1,8 +1,0 @@
-{
-  "parent": "mycraft:block/solar_thermal_panel",
-  "textures": {
-    "frame": "minecraft:block/lapis_block",
-    "mirror": "minecraft:block/quartz_block_top",
-    "particle": "minecraft:block/lapis_block"
-  }
-}

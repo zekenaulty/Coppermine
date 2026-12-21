@@ -12,8 +12,8 @@ def context(around=None):
     chapters = quests.approved(quests.CHAPTERS)
     quests.compile_book(chapters)
     nodes = {c["id"]+"."+q["id"]: {**q, "chapter": c["id"]} for c in chapters for q in c["quests"]}
-    facts = sorted("mycraft:"+p.relative_to(quests.RES/"mycraft/advancement").with_suffix("").as_posix()
-                   for p in (quests.RES/"mycraft/advancement").rglob("*.json"))
+    facts = sorted("coppermine:"+p.relative_to(quests.RES/"coppermine/advancement").with_suffix("").as_posix()
+                   for p in (quests.RES/"coppermine/advancement").rglob("*.json"))
     rewards = quests.load(quests.REWARDS)
     if around and around not in nodes:
         raise ValueError("Unknown quest ID " + around)

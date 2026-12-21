@@ -79,18 +79,18 @@ public final class ConduitFacade {
         var old = conduit.facade();
         if (material.isEmpty()) {
             if (old == null) {
-                sp.displayClientMessage(Component.translatable("item.mycraft.cover_tool.needs_block"), true);
+                sp.displayClientMessage(Component.translatable("item.coppermine.cover_tool.needs_block"), true);
                 return InteractionResult.FAIL;
             }
             conduit.setFacade(null);
             if (!sp.isCreative()) sp.getInventory().placeItemBackInInventory(stack(old));
             sound(sp, pos, old);
-            sp.displayClientMessage(Component.translatable("item.mycraft.cover_tool.removed", old.getBlock().getName()), true);
+            sp.displayClientMessage(Component.translatable("item.coppermine.cover_tool.removed", old.getBlock().getName()), true);
             return InteractionResult.CONSUME;
         }
         var next = placement(use, materialHand, material);
         if (next == null) {
-            sp.displayClientMessage(Component.translatable("item.mycraft.cover_tool.unsuitable", material.getHoverName()), true);
+            sp.displayClientMessage(Component.translatable("item.coppermine.cover_tool.unsuitable", material.getHoverName()), true);
             return InteractionResult.FAIL;
         }
         if (next == old) return InteractionResult.CONSUME;
@@ -101,7 +101,7 @@ public final class ConduitFacade {
         }
         use.getItemInHand().hurtAndBreak(1, sp, LivingEntity.getSlotForHand(toolHand));
         sound(sp, pos, next);
-        sp.displayClientMessage(Component.translatable("item.mycraft.cover_tool.covered", next.getBlock().getName()), true);
+        sp.displayClientMessage(Component.translatable("item.coppermine.cover_tool.covered", next.getBlock().getName()), true);
         return InteractionResult.CONSUME;
     }
 

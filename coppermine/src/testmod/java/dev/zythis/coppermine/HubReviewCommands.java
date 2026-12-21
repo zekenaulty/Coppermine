@@ -16,7 +16,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /** Disposable real-dimension review harness. Not part of the shipped mod. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class HubReviewCommands {
     static void check(boolean okay,String why){if(!okay)throw new IllegalStateException(why);}
     @SubscribeEvent public static void commands(RegisterCommandsEvent e){

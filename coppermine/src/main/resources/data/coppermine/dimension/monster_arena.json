@@ -1,0 +1,13 @@
+{
+  "type": "coppermine:monster_arena",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "coppermine:monster_arena",
+      "features": false,
+      "lakes": false,
+      "layers": [],
+      "structure_overrides": []
+    }
+  }
+}

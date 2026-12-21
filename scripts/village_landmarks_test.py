@@ -24,7 +24,7 @@ class FourAges(unittest.TestCase):
                     prior, old, stops = None, {}, {}
                     for step in range(1, 5):
                         key = f"{family}_{step}"
-                        raw = gzip.decompress(pack.read(f"data/mycraft/structure/landmarks/{key}.nbt"))
+                        raw = gzip.decompress(pack.read(f"data/coppermine/structure/landmarks/{key}.nbt"))
                         t = lm.n.File.parse(io.BytesIO(raw))
                         blocks = lm.cells(t)
                         report = json.loads((out / (key + ".json")).read_text())
@@ -46,7 +46,7 @@ class FourAges(unittest.TestCase):
                             for x in (17,27):
                                 self.assertEqual(blocks[x,3,12][0]["Name"], "create:large_water_wheel")
                                 self.assertEqual(blocks[x,3,17][0]["Name"], "create:chute")
-                            self.assertEqual((6,3,14) in blocks and blocks[6,3,14][0]["Name"] == "mycraft:milling_column", step > 1)
+                            self.assertEqual((6,3,14) in blocks and blocks[6,3,14][0]["Name"] == "coppermine:milling_column", step > 1)
 
     def test_doorway_cannot_be_bypassed_by_routing_around_a_post(self):
         site = lm.Site("inn", self.plan["inn"])

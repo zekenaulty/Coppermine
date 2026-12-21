@@ -23,7 +23,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Real menu lifecycles and signed native actions across one station's available views. */
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class StationNavigationConsolidationGameTests {
     private static void socketless(ServerPlayer player){
         var wire=player.connection.getConnection();new io.netty.channel.embedded.EmbeddedChannel(wire);

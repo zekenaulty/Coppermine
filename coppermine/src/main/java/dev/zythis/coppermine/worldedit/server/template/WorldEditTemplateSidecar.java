@@ -30,7 +30,7 @@ public final class WorldEditTemplateSidecar {
     private WorldEditTemplateSidecar() {
     }
 
-    /** {@code <world>/generated/mycraft/metadata/templates/<namespace>/<path>.json}. */
+    /** {@code <world>/generated/coppermine/metadata/templates/<namespace>/<path>.json}. */
     public static Path generatedSidecarPath(Path generatedDir, ResourceLocation templateId) {
         return generatedDir.resolve(WorldEditConstants.MODID).resolve("metadata").resolve("templates")
                 .resolve(templateId.getNamespace()).resolve(templateId.getPath() + ".json");

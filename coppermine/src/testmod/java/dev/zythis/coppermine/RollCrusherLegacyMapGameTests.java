@@ -25,14 +25,14 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.gametest.*;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class RollCrusherLegacyMapGameTests {
     // Extracted from the two palette records and entities at (29,74,22) and (28,74,22)
     // in dist/Copperline-Quarry-Works-0.21.0-world.zip, Overworld region/r.0.0.mca.
     // Keep only the identity/ownership fields of the entities. Create rebuilds the shafts at this fixture's position.
-    private static final String LEFT_STATE="{Properties:{right_head:'false',facing:'north',active:'false'},Name:'mycraft:paired_roll_crusher'}";
-    private static final String RIGHT_STATE="{Properties:{right_head:'true',facing:'north',active:'false'},Name:'mycraft:paired_roll_crusher'}";
+    private static final String LEFT_STATE="{Properties:{right_head:'false',facing:'north',active:'false'},Name:'coppermine:paired_roll_crusher'}";
+    private static final String RIGHT_STATE="{Properties:{right_head:'true',facing:'north',active:'false'},Name:'coppermine:paired_roll_crusher'}";
     private static final String HISTORICAL_PAIR="[I;-2048337457,-339325744,-1602951283,-1503288332]";
     private static CompoundTag snbt(String text){
         try{return TagParser.parseTag(text);}catch(com.mojang.brigadier.exceptions.CommandSyntaxException bad){throw new AssertionError(bad);}
@@ -45,7 +45,7 @@ public class RollCrusherLegacyMapGameTests {
         var decoded=codec.parse(l.registryAccess().createSerializationContext(NbtOps.INSTANCE),uniformSection).getOrThrow().get(0,0,0);
         h.assertTrue(decoded.is(RefinerContent.ROLL_CRUSHER.get())&&!decoded.getValue(RollCrusherBlock.INTEGRATED)&&decoded.getValue(RollCrusherBlock.RIGHT)==right,"missing-property old state did not decode as a paired head");
         l.setBlockAndUpdate(at,decoded);var e=(RollCrusherEntity)l.getBlockEntity(at);
-        var data=snbt("{id:'mycraft:paired_roll_crusher',x:"+(right?28:29)+",y:74,z:22,RollPair:"+HISTORICAL_PAIR+(right?"":",RollStock:{}")+"}");
+        var data=snbt("{id:'coppermine:paired_roll_crusher',x:"+(right?28:29)+",y:74,z:22,RollPair:"+HISTORICAL_PAIR+(right?"":",RollStock:{}")+"}");
         e.loadWithComponents(data,l.registryAccess());
         h.assertTrue(!BlockMovementChecks.isMovementAllowed(decoded,l,at)&&decoded.getPistonPushReaction()==PushReaction.BLOCK,"loaded old housing could be moved without packing");
         return e;

@@ -107,7 +107,7 @@ def generate(Template, room, content):
         for guard in wave["guards"]:
             x, y, z = at_offset(guard["offset"])
             t.at(x, y - 1, z, "chiseled_tuff")
-    data = n.Compound({"id": n.String("mycraft:survey_vault"),
+    data = n.Compound({"id": n.String("coppermine:survey_vault"),
                        "Schematic": n.String(json.dumps(definition, separators=(",", ":")))})
-    t.at(*seal, "mycraft:survey_vault", data, facing="north")
+    t.at(*seal, "coppermine:survey_vault", data, facing="north")
     t.save(name)

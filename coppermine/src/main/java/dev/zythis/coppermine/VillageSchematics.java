@@ -127,7 +127,7 @@ public final class VillageSchematics {
     }
 
     private static Map<String, Plan> load(String resource) {
-        try (var stream = VillageSchematics.class.getResourceAsStream("/data/mycraft/copperline/" + resource)) {
+        try (var stream = VillageSchematics.class.getResourceAsStream("/data/coppermine/copperline/" + resource)) {
             if (stream == null) throw new IllegalStateException("Missing village schematic dictionary " + resource);
             var root = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
             if (root.get("version").getAsInt() != version()) throw new IllegalStateException("Unsupported schematic version");

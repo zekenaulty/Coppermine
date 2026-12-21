@@ -28,20 +28,20 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import static dev.zythis.coppermine.OreAssayMachineGameTests.*;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class QuarryWheelGameTests {
     static boolean stamped(ItemStack stack){
         var data=stack.get(DataComponents.CUSTOM_DATA);
         if(!stack.is(Items.REDSTONE)||data==null)return false;
         var nbt=data.copyTag();
-        return nbt.contains("mycraft:quarry_redstone",Tag.TAG_BYTE)&&nbt.getBoolean("mycraft:quarry_redstone");
+        return nbt.contains("coppermine:quarry_redstone",Tag.TAG_BYTE)&&nbt.getBoolean("coppermine:quarry_redstone");
     }
 
     @GameTest(template="test_room",timeoutTicks=45)
     public static void quarryRecipeBelongsOnlyToCobbledDeepslate(GameTestHelper h){
-        var grit=id("mycraft:redstone_grit");
-        route(h,AllRecipeTypes.CRUSHING,Items.COBBLED_DEEPSLATE,"mycraft:crushing/cobbled_deepslate",250,new Out(grit),new Out(grit,1,.2f),new Out(Items.GRAVEL),new Out(Items.BONE_MEAL,1,.25f));
+        var grit=id("coppermine:redstone_grit");
+        route(h,AllRecipeTypes.CRUSHING,Items.COBBLED_DEEPSLATE,"coppermine:crushing/cobbled_deepslate",250,new Out(grit),new Out(grit,1,.2f),new Out(Items.GRAVEL),new Out(Items.BONE_MEAL,1,.25f));
         h.assertTrue(createMatches(h,AllRecipeTypes.MILLING,Items.COBBLED_DEEPSLATE).isEmpty(),"the millstone can quarry");
         h.assertTrue(createMatches(h,AllRecipeTypes.CRUSHING,Items.DEEPSLATE).isEmpty(),"ordinary deepslate unexpectedly gained crushing");
         for(var raw:List.of(Items.IRON_ORE,Items.DEEPSLATE_IRON_ORE,Items.REDSTONE_ORE,Items.DEEPSLATE_REDSTONE_ORE)){
@@ -50,8 +50,8 @@ public class QuarryWheelGameTests {
             var recipe=(com.simibubi.create.content.processing.recipe.ProcessingRecipe<?,?>)recipes.getFirst().value();
             h.assertTrue(recipe.getRollableResults().stream().noneMatch(o->o.getStack().is(grit)||stamped(o.getStack())),"ore pays quarry output");
         }
-        route(h,AllRecipeTypes.MILLING,Items.GRAVEL,"create:milling/gravel",250,new Out(fines("iron")),new Out(Items.FLINT),new Out(id("mycraft:coal_dust"),1,.1875f));
-        route(h,AllRecipeTypes.CRUSHING,Items.GRAVEL,"create:crushing/gravel",250,new Out(fines("iron")),new Out(fines("copper")),new Out(fines("zinc")),new Out(id("mycraft:clay_dust")),new Out(Items.FLINT,1,.1f),new Out(Items.CLAY_BALL,1,.05f),new Out(id("mycraft:coal_dust"),1,.7f));
+        route(h,AllRecipeTypes.MILLING,Items.GRAVEL,"create:milling/gravel",250,new Out(fines("iron")),new Out(Items.FLINT),new Out(id("coppermine:coal_dust"),1,.1875f));
+        route(h,AllRecipeTypes.CRUSHING,Items.GRAVEL,"create:crushing/gravel",250,new Out(fines("iron")),new Out(fines("copper")),new Out(fines("zinc")),new Out(id("coppermine:clay_dust")),new Out(Items.FLINT,1,.1f),new Out(Items.CLAY_BALL,1,.05f),new Out(id("coppermine:coal_dust"),1,.7f));
         h.succeed();
     }
 
@@ -67,7 +67,7 @@ public class QuarryWheelGameTests {
         level.setBlockAndUpdate(mid.below(),Blocks.HOPPER.defaultBlockState());
         level.setBlockAndUpdate(mid.above(),Blocks.HOPPER.defaultBlockState());
         var hopper=(Container)level.getBlockEntity(mid.above());
-        var barrel=(Container)level.getBlockEntity(mid.below(2));var grit=id("mycraft:redstone_grit");
+        var barrel=(Container)level.getBlockEntity(mid.below(2));var grit=id("coppermine:redstone_grit");
         h.startSequence().thenWaitUntil(()->{
             var cs=level.getBlockState(mid);h.assertTrue(AllBlocks.CRUSHING_WHEEL_CONTROLLER.has(cs)&&cs.getValue(CrushingWheelControllerBlock.VALID)&&cs.getValue(CrushingWheelControllerBlock.FACING)==Direction.DOWN,"waiting for opposed wheels");
         }).thenExecute(()->hopper.setItem(0,new ItemStack(Items.COBBLED_DEEPSLATE,4)))

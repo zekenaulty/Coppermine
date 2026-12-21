@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.gametest.*;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class HubWorkshopGameTests {
     @GameTest(template="test_room",timeoutTicks=60)
     public static void theWildsStartKeepsTheSharedHomesteadAndHostileSpawns(GameTestHelper h){
@@ -297,7 +297,7 @@ public final class HubWorkshopGameTests {
             var column=(MillingColumnEntity)level.getBlockEntity(crusher.above(3));
             var crucible=(CobbleCrucibleEntity)level.getBlockEntity(crusher.above(5));
             h.assertTrue(table!=null&&table.drawerSlots()>=200,"assay exhibit lacks expanded storage");
-            h.assertTrue(table.countItem(AdvancedWorksGameTests.item("mycraft:iron_fines"))>0,
+            h.assertTrue(table.countItem(AdvancedWorksGameTests.item("coppermine:iron_fines"))>0,
                 "no native assay reached table. Source "+crucible.getSpeed()+"/"+crucible.totalCobble()
                 +", column "+column.getSpeed()+", wheels "+level.getBlockState(crusher)+", belt "+(belt==null?"missing":belt.getMovementFacing()));
             h.assertTrue(kiln!=null&&kiln.countItem(Items.STONE)>0&&kiln.heatMode()==IntegratedKilnEntity.HeatMode.MECHANICAL_ONLY,"fuel-free fan kiln did not smelt native cobble");

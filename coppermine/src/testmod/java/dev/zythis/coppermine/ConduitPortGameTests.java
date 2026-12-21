@@ -20,7 +20,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Conduit ports in the manner of Ender IO: fluids, channels, filters, priority, stock levels, redstone and energy. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class ConduitPortGameTests {
     private static ChestBlockEntity chest(GameTestHelper h, BlockPos local) {

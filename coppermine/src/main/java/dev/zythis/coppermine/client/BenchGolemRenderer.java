@@ -40,9 +40,9 @@ import net.minecraft.world.phys.BlockHitResult;
 /** The dock supplies rotation to the common chassis. Work gestures belong to the fitted trade. */
 public final class BenchGolemRenderer<T extends AbstractMechanicalGolemEntity> implements BlockEntityRenderer<T> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(
-            ResourceLocation.fromNamespaceAndPath("mycraft", "bench_golem"), "main");
+            ResourceLocation.fromNamespaceAndPath("coppermine", "bench_golem"), "main");
     static final RenderType METAL = RenderType.entityCutoutNoCull(
-            ResourceLocation.fromNamespaceAndPath("mycraft", "textures/entity/bench_golem.png"));
+            ResourceLocation.fromNamespaceAndPath("coppermine", "textures/entity/bench_golem.png"));
     private static final float DOCKED_SCALE = .72f;
     // Rig feet are at y=5 model pixels. Seat the bogies on the 2.1-pixel rails, forward of the upper drive.
     private static final float SEAT_HEIGHT = (2.1f - 5f * DOCKED_SCALE) / 16f;

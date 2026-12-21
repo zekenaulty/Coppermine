@@ -31,13 +31,13 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class QuarryPostageGameTests {
     static final String FACT="assay/quarry_postage", CARD="assay.quarry_postage", MANIFEST="quarryPostageManifest";
     static final String ENTRY="I paid the fare from Field to Home";
     static final InteractionHand HAND=InteractionHand.MAIN_HAND;
-    private static Item grit(){return OreAssayMachineGameTests.id("mycraft:redstone_grit");}
+    private static Item grit(){return OreAssayMachineGameTests.id("coppermine:redstone_grit");}
     private record Line(BlockPos home,BlockPos field,BarrelBlockEntity a,BarrelBlockEntity b){}
     private static Line signedLine(GameTestHelper h,ServerPlayer p){
         var l=h.getLevel();var home=h.absolutePos(new BlockPos(1,2,5));var field=h.absolutePos(new BlockPos(5,2,5));
@@ -71,7 +71,7 @@ public class QuarryPostageGameTests {
         menu.broadcastChanges();menu.clicked(0,0,ClickType.PICKUP,p);
         var output=menu.getCarried();menu.setCarried(ItemStack.EMPTY);
         h.assertTrue(output.is(Items.REDSTONE)&&output.getCount()==1&&
-                output.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getBoolean("mycraft:quarry_redstone"),
+                output.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getBoolean("coppermine:quarry_redstone"),
                 "the real player 2x2 did not produce a marked vanilla redstone dust");
         for(int i=1;i<=4;i++)h.assertTrue(menu.getSlot(i).getItem().isEmpty(),"an input remained after taking the fare");
         return output;
@@ -95,7 +95,7 @@ public class QuarryPostageGameTests {
         level.setBlockAndUpdate(mid.above(),Blocks.HOPPER.defaultBlockState());
         var feed=(Container)level.getBlockEntity(mid.above());var bin=(Container)level.getBlockEntity(mid.below(2));
         var p=CopperlineGameTests.actor(level,new GameProfile(UUID.randomUUID(),"Potter"));
-        var route=signedLine(h,p);var dust=OreAssayMachineGameTests.id("mycraft:clay_dust");
+        var route=signedLine(h,p);var dust=OreAssayMachineGameTests.id("coppermine:clay_dust");
         var fare=new ItemStack[]{ItemStack.EMPTY};
         h.startSequence().thenWaitUntil(()->{
             var cs=level.getBlockState(mid);

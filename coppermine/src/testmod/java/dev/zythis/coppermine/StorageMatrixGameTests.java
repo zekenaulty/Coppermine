@@ -12,7 +12,7 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.gametest.*;
 
 /** Drawer depth: four stacks per slot, deepened by graded Storage Matrices; older overfull slots are kept. */
-@GameTestHolder("mycraft")
+@GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class StorageMatrixGameTests {
     /** Fixtures: fill matrix grades until one slot of {@code s} has room for {@code more}. */
@@ -137,7 +137,7 @@ public class StorageMatrixGameTests {
     @GameTest(template="test_room",timeoutTicks=20)
     public static void theLateMatrixGradesCraftFromSpareMatricesAndRealCogCores(GameTestHelper h){
         var level=h.getLevel();
-        var corners=java.util.List.of("mycraft:steel_ingot","mycraft:rose_gold_ingot","minecraft:amethyst_block","minecraft:diamond_block","mycraft:steel_block");
+        var corners=java.util.List.of("coppermine:steel_ingot","coppermine:rose_gold_ingot","minecraft:amethyst_block","minecraft:diamond_block","coppermine:steel_block");
         int[] cores={0,1,2,3,3};
         for(int i=0;i<corners.size();i++){
             var outer=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(corners.get(i)));

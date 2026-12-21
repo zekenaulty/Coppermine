@@ -37,7 +37,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  *       sneak-wrench / 6-way step rotation) overrides block inventories, inspections, tree stripping and soil actions.</li>
  * </ul>
  */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class OmniWrench {
     private OmniWrench(){}
     static final double XP_PER_ACTION=1/3d;
@@ -104,7 +104,7 @@ public final class OmniWrench {
     static InteractionResult wrenchCreate(UseOnContext ctx,BlockState state,IWrenchable wrenchable){
         var level=ctx.getLevel();var pos=ctx.getClickedPos();var player=ctx.getPlayer();var tool=ctx.getItemInHand();
         if(!OmniTool.has(tool,OmniTool.Function.ENGINEERING)){
-            if(player instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("message.mycraft.omni_tool.needs_engineering").withStyle(ChatFormatting.YELLOW),true);
+            if(player instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("message.coppermine.omni_tool.needs_engineering").withStyle(ChatFormatting.YELLOW),true);
             return InteractionResult.FAIL;
         }
         boolean shift=player!=null&&player.isShiftKeyDown();

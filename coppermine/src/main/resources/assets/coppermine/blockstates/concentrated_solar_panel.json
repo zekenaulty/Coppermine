@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "coppermine:block/concentrated_solar_panel"
+    },
+    "lit=true": {
+      "model": "coppermine:block/concentrated_solar_panel_lit"
+    }
+  }
+}

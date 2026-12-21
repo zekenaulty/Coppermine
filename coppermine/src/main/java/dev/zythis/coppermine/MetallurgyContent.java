@@ -22,8 +22,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * can stand in. Zinc and netherite sheets complete the forms absent from Create and vanilla.
  */
 public final class MetallurgyContent {
-    private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"mycraft");
-    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"mycraft");
+    private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"coppermine");
+    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"coppermine");
     private static final List<DeferredHolder<Item,? extends Item>> TAB=new ArrayList<>();
     private MetallurgyContent(){}
 

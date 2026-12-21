@@ -16,7 +16,7 @@ import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 /** Personal first-possession facts. Discovery never spends, removes, or manufactures the witnessed item. */
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class ShopDiscovery {
     private static final String PREFIX="obtained:";
     private static final Set<ResourceLocation> TRACKED=MiningShop.STOCK.stream()
@@ -86,7 +86,7 @@ public final class ShopDiscovery {
     @SubscribeEvent static void discovered(AdvancementProgressEvent event){
         var id=event.getAdvancement().id();
         if(event.getProgressType()==AdvancementProgressEvent.ProgressType.GRANT&&event.getAdvancementProgress().isDone()
-                &&id.getNamespace().equals("mycraft")&&id.getPath().startsWith("shop/discovered/")
+                &&id.getNamespace().equals("coppermine")&&id.getPath().startsWith("shop/discovered/")
                 &&event.getEntity() instanceof ServerPlayer player&&eligible(player))MiningShop.restock(player);
     }
 }

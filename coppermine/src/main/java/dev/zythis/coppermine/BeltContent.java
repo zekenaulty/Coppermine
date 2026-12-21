@@ -40,13 +40,13 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class BeltContent {
     static final int[] RADII = {0, 3, 6, 10};
     private static final int FORMAT = 1;
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "mycraft");
-    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, "mycraft");
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "coppermine");
+    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, "coppermine");
     public static final Supplier<Item> BELT = ITEMS.register("work_belt", () -> new AccessItem(false));
     public static final Supplier<Item> TERMINAL = ITEMS.register("belt_terminal", () -> new AccessItem(true));
     public static final Supplier<Item> RECLAMATION = ITEMS.register("reclamation_module", () -> new Item(new Item.Properties()){
         @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag){
-            lines.add(Component.translatable("item.mycraft.reclamation_module.hint"));
+            lines.add(Component.translatable("item.coppermine.reclamation_module.hint"));
         }
     });
     static final Supplier<Item> MAGNET = ITEMS.register("belt_magnet", () -> new Item(new Item.Properties()));
@@ -339,7 +339,7 @@ public final class BeltContent {
         if (player.getMainHandItem() != tool || !OmniTool.is(tool)) return false;
         var belt = equipped(player);
         if (belt.isEmpty()) {
-            player.displayClientMessage(Component.translatable("message.mycraft.omni_tool.no_belt"),true);
+            player.displayClientMessage(Component.translatable("message.coppermine.omni_tool.no_belt"),true);
             return false;
         }
         UUID beltId = identify(belt), toolId = OmniTool.identify(tool);

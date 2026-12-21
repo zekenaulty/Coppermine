@@ -36,9 +36,9 @@ import net.neoforged.neoforge.registries.*;
  */
 public final class WildsContent {
     public static final ResourceKey<Level> WILDS=ResourceKey.create(Registries.DIMENSION,Copperline.id("wilds"));
-    private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"mycraft");
-    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"mycraft");
-    private static final DeferredRegister<BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"mycraft");
+    private static final DeferredRegister<Block> BLOCKS=DeferredRegister.create(Registries.BLOCK,"coppermine");
+    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,"coppermine");
+    private static final DeferredRegister<BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,"coppermine");
     public static final DeferredHolder<Block,GateBlock> GATE=BLOCKS.register("wild_gate",
         ()->new GateBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRYING_OBSIDIAN).strength(8f,1200f).lightLevel(s->10)));
     public static final DeferredHolder<Item,BlockItem> GATE_ITEM=ITEMS.register("wild_gate",()->new BlockItem(GATE.get(),new Item.Properties()));
@@ -113,10 +113,10 @@ public final class WildsContent {
             if(!player.getMainHandItem().isEmpty())return InteractionResult.PASS;
             if(level.isClientSide)return InteractionResult.SUCCESS;
             if(!(player instanceof ServerPlayer sp)||!(level instanceof ServerLevel sl))return InteractionResult.PASS;
-            if(!travel(sp,sl,pos)){sp.displayClientMessage(Component.translatable("message.mycraft.wild_gate.wrong_world"),true);return InteractionResult.CONSUME;}
+            if(!travel(sp,sl,pos)){sp.displayClientMessage(Component.translatable("message.coppermine.wild_gate.wrong_world"),true);return InteractionResult.CONSUME;}
             var dim=sp.level().dimension();
             var name=Component.translatable(dim==Level.OVERWORLD?"dimension.minecraft.overworld":"dimension."+dim.location().getNamespace()+"."+dim.location().getPath());
-            sp.displayClientMessage(Component.translatable("message.mycraft.wild_gate.arrived",name),true);
+            sp.displayClientMessage(Component.translatable("message.coppermine.wild_gate.arrived",name),true);
             return InteractionResult.CONSUME;
         }
     }

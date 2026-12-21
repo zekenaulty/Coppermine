@@ -9,7 +9,7 @@ import net.neoforged.neoforge.event.server.ServerStartedEvent;
  * Golem crafts roll random bench dividends (#259), which would land in the drawers that many golem GameTests count
  * exactly. The GameTest server turns them off; the {@code golem_dividends} batch turns them on for its own tests.
  */
-@EventBusSubscriber(modid = "mycraft")
+@EventBusSubscriber(modid = "coppermine")
 public final class GolemDividendFixture {
     private GolemDividendFixture() {}
 

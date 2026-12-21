@@ -66,7 +66,7 @@ final class StationPlayerInventoryUi {
     }
 
     static Component label(String key, String fallback, Object... args) {
-        return Component.translatableWithFallback("gui.mycraft.personal." + key, fallback, args);
+        return Component.translatableWithFallback("gui.coppermine.personal." + key, fallback, args);
     }
 
     private Button button(String key, String text, int offset, int width, int action, String helpKey, String help) {

@@ -25,11 +25,11 @@ import net.minecraft.world.item.ItemStack;
 /** Displays Cobble Crucible stone generation modes and swappable Crucible Core upgrades in JEI. */
 @JeiPlugin
 public final class CrucibleDrillingJEI implements IModPlugin {
-    public static final RecipeType<CrucibleCore> TYPE = RecipeType.create("mycraft", "crucible_drilling", CrucibleCore.class);
+    public static final RecipeType<CrucibleCore> TYPE = RecipeType.create("coppermine", "crucible_drilling", CrucibleCore.class);
 
     @Override
     public ResourceLocation getPluginUid() {
-        return ResourceLocation.fromNamespaceAndPath("mycraft", "crucible_drilling");
+        return ResourceLocation.fromNamespaceAndPath("coppermine", "crucible_drilling");
     }
 
     @Override
@@ -63,7 +63,7 @@ public final class CrucibleDrillingJEI implements IModPlugin {
 
         @Override
         public Component getTitle() {
-            return Component.translatable("jei.mycraft.crucible_drilling");
+            return Component.translatable("jei.coppermine.crucible_drilling");
         }
 
         @Override

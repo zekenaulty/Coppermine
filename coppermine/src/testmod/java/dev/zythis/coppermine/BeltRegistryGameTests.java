@@ -18,7 +18,7 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-@GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class BeltRegistryGameTests {
     private record Stage(String name, Item fitting, int count, boolean fresh) {
         Stage(String name, Item fitting, int count){this(name,fitting,count,false);}

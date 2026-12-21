@@ -29,7 +29,7 @@ public final class StationUi {
     private StationUi() {}
 
     public static Component text(String key, String fallback, Object... args) {
-        return Component.translatableWithFallback("gui.mycraft.station." + key, fallback, args);
+        return Component.translatableWithFallback("gui.coppermine.station." + key, fallback, args);
     }
 
     static void frame(GuiGraphics g, int x, int y, int w, int h, StationArt art) {

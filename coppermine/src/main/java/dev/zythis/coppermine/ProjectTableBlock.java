@@ -22,7 +22,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
-@EventBusSubscriber(modid="mycraft")
+@EventBusSubscriber(modid="coppermine")
 public final class ProjectTableBlock extends BaseEntityBlock {
     private static final MapCodec<ProjectTableBlock> CODEC = simpleCodec(ProjectTableBlock::new);
     public ProjectTableBlock(Properties properties) {
@@ -52,7 +52,7 @@ public final class ProjectTableBlock extends BaseEntityBlock {
     @Override public void appendHoverText(net.minecraft.world.item.ItemStack stack, net.minecraft.world.item.Item.TooltipContext ctx,
             java.util.List<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
         super.appendHoverText(stack, ctx, lines, flag);
-        lines.add(net.minecraft.network.chat.Component.translatable("block.mycraft.project_table.tooltip")
+        lines.add(net.minecraft.network.chat.Component.translatable("block.coppermine.project_table.tooltip")
                 .withStyle(net.minecraft.ChatFormatting.GRAY));
     }
     @Override protected InteractionResult useWithoutItem(BlockState s, Level level, BlockPos pos, Player player, BlockHitResult hit) {
