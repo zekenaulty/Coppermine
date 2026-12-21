@@ -259,9 +259,19 @@ public final class BuilderSkill {
         advance(p,p.blockPosition(),rank,bench!=null,false,limit);
     }
 
+    // Removing the support can return the item without triggering a player break on the paid block.
+    // Keep craft recognition separate so making the part still teaches its usual skill.
+    static int stablePlacement(BlockState state){
+        if(state.is(Blocks.REPEATER)||state.is(Blocks.COMPARATOR)||state.is(Blocks.LADDER)
+            ||state.is(BlockTags.RAILS)||state.is(BlockTags.ALL_SIGNS)||state.is(BlockTags.DOORS)
+            ||state.is(Blocks.LANTERN)||state.is(Blocks.SOUL_LANTERN)||state.is(BlockTags.BANNERS)
+            ||state.is(Blocks.BELL))return 0;
+        return placementValue(state);
+    }
+
     private static void dismantled(BlockEvent.BreakEvent e){
         if(!(e.getPlayer() instanceof ServerPlayer p)||p instanceof FakePlayer||p.isCreative()||p.isSpectator())return;
-        int v=placementValue(e.getState());
+        int v=stablePlacement(e.getState());
         if(v<=0)return;
         BuilderRewards.dismantle(data(p),e.getState());
     }
@@ -269,7 +279,7 @@ public final class BuilderSkill {
     private static void placed(BlockEvent.EntityPlaceEvent e){
         if(!(e.getEntity() instanceof ServerPlayer p)||p instanceof FakePlayer||p.isCreative()||p.isSpectator())return;
         var state=e.getPlacedBlock();
-        int v=placementValue(state);
+        int v=stablePlacement(state);
         if(v<=0)return;
         int fresh=BuilderRewards.newPlacement(data(p),state,v);
         if(fresh==0)return;

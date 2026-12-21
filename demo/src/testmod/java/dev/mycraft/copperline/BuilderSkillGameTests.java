@@ -40,6 +40,18 @@ public final class BuilderSkillGameTests {
         return p;
     }
 
+    @GameTest(template="test_room")
+    public static void removingSupportsCannotCycleFreePlacementDividends(GameTestHelper h){
+        for(var block:new net.minecraft.world.level.block.Block[]{Blocks.REPEATER,Blocks.COMPARATOR,Blocks.LADDER,
+                Blocks.RAIL,Blocks.OAK_DOOR,Blocks.LANTERN,Blocks.OAK_SIGN,Blocks.OAK_HANGING_SIGN}){
+            var state=block.defaultBlockState();
+            h.assertTrue(BuilderSkill.stablePlacement(state)==0, "Support removal could recycle "+block);
+        }
+        h.assertTrue(BuilderSkill.placementValue(Blocks.REPEATER.defaultBlockState())==3
+            &&BuilderSkill.stablePlacement(Blocks.FURNACE.defaultBlockState())==3,"Paid manufacturing or stable work was lost");
+        h.succeed();
+    }
+
     private static void turnCrank(ServerPlayer p,BlockPos pos,InteractionHand hand){
         p.gameMode.useItemOn(p,p.serverLevel(),p.getItemInHand(hand),hand,
             new BlockHitResult(Vec3.atCenterOf(pos),Direction.UP,pos,false));

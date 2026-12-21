@@ -42,3 +42,5 @@ Previously, a rank 10 player placing 100 eligible blocks could expect about 159 
 Now each new eligible block funds a fraction of that same item on that profile. From an empty reserve, even perfect luck and full talents can return at most **50, 35, 25 or 25** matching blocks per 100 placements. The balance holds up to 12 blocks. Delivery spends whole units only after the parcel fits. Each delivered parcel pays one XP. Construction has its own guarantee counter and cannot prime a workshop gift.
 
 Breaking a qualifying block records a unit against that player’s next placement of the same item. A double slab records two. The counter persists across saves and has no 32-mark cutoff. Old saves use up their existing untyped balance once. Other players’ actions and non-player destruction are outside this personal accounting.
+
+Making a repeater or other support-dependent component still counts as before. Placing rails, ladders, signs, doors, lanterns, repeaters, comparators, bells or banners gives no placement payout. Breaking the support can return these parts without a player break on the part itself.
