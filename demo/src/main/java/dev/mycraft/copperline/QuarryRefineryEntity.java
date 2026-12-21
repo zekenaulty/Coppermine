@@ -62,8 +62,21 @@ public final class QuarryRefineryEntity extends DryRefinerEntity {
         if(mode==null||mode==overflow.mode||!live()||level.isClientSide)return false;
         overflow.mode=mode;setChanged();sendData();return true;
     }
+    // The Works has no disposal log. Only an idle, otherwise pristine Quarry may erase its own log.
+    private boolean canClearLog(){
+        if(order!=FULL||overflow.mode!=RefineryOverflow.Mode.EXCESS||overflow.last==null||overflow.credited!=0
+                ||!mesh.isEmpty()||output.stream().anyMatch(stack->!stack.isEmpty()))return false;
+        for(var stage:stages)
+            if(!stage.waiting.isEmpty()||!stage.working.isEmpty()||stage.rolled||!stage.products.isEmpty())return false;
+        return true;
+    }
+    boolean clearLog(){
+        if(!live()||level.isClientSide||!canClearLog())return false;
+        overflow.reset();setChanged();sendData();return true;
+    }
     CompoundTag overflowView(){
         var view=overflow.view(false,false);
+        if(canClearLog())view.putBoolean("CanClearLog",true);
         for(int i=0;i<stages.length;i++){
             var stage=stages[i];
             if(stage.rolled||stage.products.isEmpty())continue;

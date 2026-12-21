@@ -16,7 +16,7 @@ clicked, and leaves the smelting tray and active processing with the plant.
 
 ## Fabrication and installation
 
-1. In JEI, find **Twin-source Refinery Works**. Fabricate it at a Project Table from **two empty Cobble Crucibles**, a **Deepslate Crucible Core**, **Gearbox**, **Paired Roll Crusher** and **Quarry Refinery**. It requires the existing milling and crushing lessons.
+1. In JEI, find **Twin-source Refinery Works**. Fabricate it at a Project Table from **two empty Cobble Crucibles**, a **Deepslate Crucible Core**, **Gearbox**, **Paired Roll Crusher** and **Quarry Refinery**. Those are the Normal parts. Check the active drawing in JEI for your world. Bring the existing milling and crushing lessons. On Normal, Expert and Extreme, [commission both production lines](quarry-compaction.md#commission-the-twin-source-works) before packing them up.
 2. Combine the works with a **Project Table**, **Integrated Kiln**, **Thermal Exchanger** and **Hydraulic Washing Chamber** in the second Project Table fabrication plan. It requires the washing and fan-heat lessons. A packed Project Table or Integrated Kiln is accepted: their items, and the table's fitted Barrel Drawers, move into the new refinery's drawer, and their settings reset. Any other part that still holds something (fluid, crucible stock) is refused, so nothing can silently disappear.
 
 **Upgrade a table where it stands.** Crouch-use an empty Advanced Refinery on a placed Project Table. The refinery takes the table's place and facing, keeps its grid, drawer stock and fitted Barrel Drawers, and resets its pinned pattern, side outputs and name. You get the empty Project Table back. Golems in front of it switch to the refinery on their own.

@@ -3,6 +3,7 @@ package dev.mycraft.copperline.client;
 import dev.mycraft.copperline.QuarryOrderMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.api.distmarker.Dist;
@@ -17,7 +18,8 @@ public final class QuarryOrderScreen extends TransferDockScreen<QuarryOrderMenu>
     private static final String[] NOTES={"One millstone","Two millstones","Two mills, then rolls"};
     private boolean showing;
     private OverflowPanel overflow;
-    private Button overflowButton;
+    private Button overflowButton,clearLog;
+    private int confirmTicks;
     private final Button[] buttons=new Button[3];
     public QuarryOrderScreen(QuarryOrderMenu menu,Inventory inv,Component title){super(menu,inv,title);imageWidth=W;imageHeight=H;inventoryLabelY=137;}
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent e){e.register(QuarryOrderMenu.TYPE,QuarryOrderScreen::new);}
@@ -30,15 +32,29 @@ public final class QuarryOrderScreen extends TransferDockScreen<QuarryOrderMenu>
         }).bounds(leftPos+9,topPos+27+23*i,59,18).build());}
         overflowButton=addRenderableWidget(StationUi.button(Component.empty(),b->{showing=!showing;sync();})
                 .bounds(leftPos+140,topPos+5,72,14).build());
+        confirmTicks=0;
+        clearLog=addRenderableWidget(StationUi.button(Component.literal("Clear log"),b->{
+            if(confirmTicks==0)confirmTicks=60;
+            else {
+                confirmTicks=0;
+                if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,QuarryOrderMenu.CLEAR_LOG);
+            }
+            sync();
+        }).bounds(leftPos+126,topPos+113,83,16).build());
+        clearLog.setTooltip(Tooltip.create(Component.literal("Erase disposal history for Works fabrication. Empty the line, remove the mesh and select Full line and Void Excess first.")));
         overflow=new OverflowPanel(leftPos+21,topPos+26,true,menu.overflow,this::addRenderableWidget,
                 action->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action));
         sync();
     }
     private void sync(){
+        clearLog.visible=!showing&&menu.order()==3&&menu.overflow.data().contains("Discarded");
+        clearLog.active=clearLog.visible&&menu.mayEdit()&&menu.getCarried().isEmpty()&&menu.overflow.data().getBoolean("CanClearLog");
+        if(!clearLog.active)confirmTicks=0;
+        clearLog.setMessage(Component.literal(confirmTicks>0?"Confirm?":"Clear log"));
         overflowButton.setMessage(Component.literal(showing?"< Order":menu.overflow.data().contains("Blocked")?"Overflow !":"Overflow"));
         overflow.sync(showing,menu.mayEdit()&&menu.getCarried().isEmpty());
         for(int i=0;i<3;i++){buttons[i].visible=!showing;buttons[i].active=menu.mayEdit()&&menu.order()!=i+1;StationUi.select(buttons[i],menu.order()==i+1);}}
-    @Override protected void containerTick(){super.containerTick();sync();}
+    @Override protected void containerTick(){super.containerTick();if(confirmTicks>0)confirmTicks--;sync();}
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         int x=leftPos,y=topPos;
         stationFrame(g, StationArt.QUARRY);

@@ -136,7 +136,8 @@ final class WorksCommission {
     }
 
     private void complete(ServerPlayer player) {
-        if (!permitted(player) || lesson.in(earned(player))) return;
+        if (!permitted(player) || lesson.in(earned(player))
+                || player.server.getAdvancements().get(Copperline.id(lesson.advancement)) == null) return;
         Copperline.record(player, lesson.advancement);
         Copperline.say(player, lesson == CRUSHER_GRIT
                 ? "Works trial signed · Redstone grit from the Paired Roll Crusher."

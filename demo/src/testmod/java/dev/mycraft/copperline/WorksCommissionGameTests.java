@@ -1,6 +1,11 @@
 package dev.mycraft.copperline;
 
+import io.netty.buffer.Unpooled;
 import java.util.Arrays;
+import net.minecraft.core.NonNullList;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerSynchronizer;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,6 +23,22 @@ import static dev.mycraft.copperline.IntegrationPlan.Mastery.*;
 @GameTestHolder("mycraft")
 @PrefixGameTestTemplate(false)
 public final class WorksCommissionGameTests {
+    private static ProjectTableMenu mirror(ProjectTableMenu server, ServerPlayer player) {
+        var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(),player.registryAccess());
+        buffer.writeBlockPos(server.pos());
+        var client = new ProjectTableMenu(server.containerId,player.getInventory(),buffer);
+        buffer.release();
+        server.setSynchronizer(new ContainerSynchronizer() {
+            public void sendInitialData(AbstractContainerMenu menu, NonNullList<ItemStack> items, ItemStack cursor, int[] values) {
+                for (int i=0;i<values.length;i++) client.setData(i,(short)values[i]);
+            }
+            public void sendDataChange(AbstractContainerMenu menu,int index,int value) { client.setData(index,(short)value); }
+            public void sendSlotChange(AbstractContainerMenu menu,int index,ItemStack stack) {}
+            public void sendCarriedChange(AbstractContainerMenu menu,ItemStack stack) {}
+        });
+        return client;
+    }
+
     private static void watch(ServerPlayer p, BlockPos at) {
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.PAPER));
         FanWorksGameTests.click(p,at,Direction.NORTH,true);
@@ -45,6 +66,7 @@ public final class WorksCommissionGameTests {
         int both = CRUSHER_GRIT.bit | QUARRY_FINES.bit;
         Copperline.record(maker,RefinerCommission.MILL);
         Copperline.record(maker,RefinerCommission.ROLLS);
+        Copperline.record(maker,Copperline.SURVEY); // set the sign bit of the lower packet
         var before = earned(maker);
         for (int i=0;i<plan.getIngredients().size();i++) {
             var ingredient = plan.getIngredients().get(i);
@@ -55,6 +77,8 @@ public final class WorksCommissionGameTests {
             h.assertTrue(table.depositDrawer(-1,sample,false).isEmpty(),"fixture could not stock the worker");
         }
         var preview = new ProjectTableMenu(1,maker.getInventory(),table);
+        var client = mirror(preview,maker);
+        h.assertTrue(client.missingMastery()==both && client.mastery()==before,"signed slot sync lost a missing trial");
         h.assertTrue(preview.missingMastery()==both && preview.getSlot(0).getItem().isEmpty()
                 && !WorksCommission.qualified(maker), "a complete stockpile bypassed the Works trials");
         h.assertTrue(!GolemFabrication.run(level,plan,before,List.of(table),false,false).blocker().isEmpty(),
@@ -89,6 +113,8 @@ public final class WorksCommissionGameTests {
                         "an authorized co-worker missed the witnessed run or spent their paper");
                 h.assertTrue((earned(departed)&both)==0 && (earned(refused)&both)==0,
                         "an absent or newly forbidden witness got credit");
+                preview.broadcastChanges();
+                h.assertTrue(client.mastery()==earned(maker) && client.missingMastery()==0,"client lost high knowledge bits");
                 h.assertTrue(WorksCommission.qualified(maker) && ProjectCrafting.plan(maker,table)!=null,
                         "both completed trials did not unlock the stocked drawing");
                 h.assertTrue(GolemFabrication.run(level,plan,earned(maker),List.of(table),false,false)
@@ -128,6 +154,19 @@ public final class WorksCommissionGameTests {
                 watch(late,pos);
                 line.itemPort(Direction.DOWN).extractItem(0,64,false);
                 h.assertTrue(!QUARRY_FINES.in(earned(late)),"a late reader learned from old output");
+                var menu = new QuarryOrderMenu(43, player.getInventory(),line);
+                player.containerMenu=menu;
+                h.assertTrue(!menu.clickMenuButton(player,QuarryOrderMenu.CLEAR_LOG),"reset changed a custom setting");
+                line.setOverflow(RefineryOverflow.Mode.EXCESS);
+                h.assertTrue(!menu.clickMenuButton(player,QuarryOrderMenu.CLEAR_LOG),"reset allowed with delivered stock");
+                var out = line.itemPort(Direction.DOWN);
+                for (int i=0;i<out.getSlots();i++) out.extractItem(i,64,false);
+                h.assertTrue(menu.clickMenuButton(player,QuarryOrderMenu.CLEAR_LOG) && line.overflow.pristine(),
+                        "an empty quarry could not clear its disposal log");
+                var kit = new ItemStack(RefinerContent.QUARRY_REFINERY.get());
+                kit.applyComponents(line.collectComponents());
+                h.assertTrue(!kit.has(FanModuleContent.CARGO.get()),"a past discard still blocked compaction");
+                player.containerMenu=player.inventoryMenu;
             }).thenSucceed();
     }
 
