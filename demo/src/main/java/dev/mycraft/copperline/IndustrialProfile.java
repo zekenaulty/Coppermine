@@ -8,13 +8,16 @@ import java.util.Collections;
 import java.util.Locale;
 import java.util.Map;
 import java.util.WeakHashMap;
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.bus.api.IEventBus;
@@ -89,6 +92,17 @@ public enum IndustrialProfile {
         return server.getWorldPath(LevelResource.ROOT).normalize();
     }
 
+    static void welcome(ServerPlayer player) {
+        var profile = active(player.server);
+        var data = Copperline.data(player);
+        if (profile.id().equals(data.getString("IndustryGuide"))) return;
+        data.putString("IndustryGuide", profile.id());
+        player.sendSystemMessage(Component.literal("Industry • " + profile.id() + " • " + profile.description + " ")
+                .withStyle(ChatFormatting.GOLD)
+                .append(Component.literal("[Recipe and shop guide]").withStyle(style -> style.withColor(ChatFormatting.AQUA)
+                        .withUnderlined(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/copperline difficulty")))));
+    }
+
     static LiteralArgumentBuilder<CommandSourceStack> command() {
         var set = Commands.literal("set").requires(s -> s.hasPermission(2));
         for (var profile : values()) set.then(Commands.literal(profile.id()).executes(c -> change(c.getSource(), profile)));
@@ -98,6 +112,10 @@ public enum IndustrialProfile {
             var live = active(source.getServer());
             source.sendSuccess(() -> Component.literal("Industry • " + live.id() + " — " + live.description
                     + (journal.pending() == null ? "" : "\nAfter restart • " + journal.pending())), false);
+            source.sendSuccess(() -> Component.literal("Use JEI and the Project Table for current recipes. Quest examples use Normal."
+                    + " Check /copperline shop parts for live prices and production counts."), false);
+            if (live != EASY) source.sendSuccess(() -> Component.literal("Before Refinery Works, run cobbled deepslate through the rolls"
+                    + " and cobble through an unmeshed Quarry on Full line. Crouch-use paper to observe an automated run."), false);
             for (var p : values()) if (p != live)
                 source.sendSuccess(() -> Component.literal(p.id() + " — " + p.description), false);
             if (source.hasPermission(2))
