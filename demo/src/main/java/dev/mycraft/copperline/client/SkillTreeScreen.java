@@ -31,6 +31,25 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
     private Button learn, refund, toggle, talentsView, masteriesView, sideView;
     private int view; // 0: finite talents, 1: repeatable masteries, 2: optional side skills
     private int disciplineView;
+    private int generalBranch;
+    private static final String[] BRANCHES = {"Aquatics", "Footwork", "Endurance", "Field utility", "Awareness"};
+
+    private Component branchTitle(int page) {
+        return text("branch_" + page, BRANCHES[page]);
+    }
+
+    private void changeBranch(int delta) {
+        generalBranch = Math.floorMod(generalBranch + delta, BRANCHES.length);
+        selected = firstVisibleNode(menu.selected());
+        rebuildWidgets();
+    }
+
+    private Button branchButton(int delta, int x) {
+        var title = branchTitle(Math.floorMod(generalBranch + delta, BRANCHES.length));
+        return StationUi.button(Component.literal(delta < 0 ? "<" : ">"), b -> changeBranch(delta))
+            .bounds(x, topPos + 48, 23, 18)
+            .tooltip(Tooltip.create(title)).build();
+    }
     private boolean confirmingRefund;
     private boolean pendingToggle, pendingEnabled;
     private int pendingTicks, pendingRank;
@@ -60,8 +79,8 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
         treeX = leftPos + 100;
         treeWidth = imageWidth - 110;
         boolean general = general();
-        firstRow = topPos + (general ? 62 : 70);
-        cardHeight = imageHeight < 266 ? 24 : 28;
+        firstRow = topPos + 70;
+        cardHeight = imageHeight < 266 ? (general ? 22 : 24) : 28;
         rowGap = cardHeight + (imageHeight < 266 ? 3 : 6);
         detailY = firstRow + 2 * rowGap + cardHeight + 7;
         buttonY = topPos + imageHeight - 24;
@@ -76,7 +95,10 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
             tabs.add(addRenderableWidget(button));
         }
         talentsView = masteriesView = sideView = null;
-        if (!general) {
+        if (general) {
+            addRenderableWidget(branchButton(-1, treeX));
+            addRenderableWidget(branchButton(1, treeX + treeWidth - 23));
+        } else {
             boolean hasSide = SkillTrees.nodes(menu.selected()).stream().anyMatch(SkillTrees::sideTalent);
             int viewCount = hasSide ? 3 : 2;
             int viewWidth = (treeWidth - (viewCount - 1) * 5) / viewCount;
@@ -87,20 +109,20 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
                     .bounds(treeX + viewWidth + 5, topPos + 48, viewWidth, 18)
                     .tooltip(Tooltip.create(text("masteries_hint", "Independent long-term investments share this skill's available XP."))).build());
             if (hasSide) sideView = addRenderableWidget(StationUi.button(
-                    menu.selected() == SkillTrees.Skill.COMBAT ? text("technique_view", "Technique") : text("discoveries_view", "Discoveries"),
+                    menu.selected() == SkillTrees.Skill.MINING ? text("discoveries_view", "Discoveries") : text("technique_view", "Technique"),
                     b -> chooseView(2)).bounds(treeX + (viewWidth + 5) * 2, topPos + 48,
                             treeWidth - (viewWidth + 5) * 2, 18)
-                    .tooltip(Tooltip.create(text("side_hint", "An optional side investment available with the mastery tier. Other masteries never require it."))).build());
+                    .tooltip(Tooltip.create(text("side_hint", "Optional talents. Hover a card for costs and requirements."))).build());
         }
         int masteryRow = 0;
         for (var node : SkillTrees.nodes(menu.selected())) {
             if (!visibleNode(node)) continue;
-            int cardWidth = view != 0 ? treeWidth : (treeWidth - 18) / 2;
-            int x = view != 0 || node.column() == 0 ? treeX : treeX + treeWidth - cardWidth;
+            int cardWidth = general || view != 0 ? treeWidth : (treeWidth - 18) / 2;
+            int x = general || view != 0 || node.column() == 0 ? treeX : treeX + treeWidth - cardWidth;
             int row = view != 0 ? masteryRow++ : node.row();
             nodeButtons.add(addRenderableWidget(new NodeButton(x, firstRow + row * rowGap, cardWidth, node)));
         }
-        if (view == 0) detailY = firstRow + (general || menu.selected() == SkillTrees.Skill.COMBAT ? 2 : 1) * rowGap + cardHeight + 7;
+        if (view == 0) detailY = firstRow + (general ? nodeButtons.size() - 1 : menu.selected() == SkillTrees.Skill.COMBAT ? 2 : 1) * rowGap + cardHeight + 7;
         else detailY = firstRow + Math.max(0, masteryRow - 1) * rowGap + cardHeight + 7;
         int actionWidth = (treeWidth - 6) / 2;
         learn = addRenderableWidget(StationUi.button(text("learn", "Learn"), b -> purchase())
@@ -127,7 +149,8 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
     }
 
     private boolean visibleNode(SkillTrees.Node node) {
-        return node.skill() == SkillTrees.Skill.GENERAL || (view == 2 ? SkillTrees.sideTalent(node) : view == 1 ? node.mastery()
+        if (node.skill() == SkillTrees.Skill.GENERAL) return node.column() == generalBranch;
+        return (view == 2 ? SkillTrees.sideTalent(node) : view == 1 ? node.mastery()
                 : !node.mastery() && !SkillTrees.sideTalent(node));
     }
 
@@ -235,8 +258,10 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
         if (menu.selected() == SkillTrees.Skill.MINING || menu.selected() == SkillTrees.Skill.HARVEST)
             available += "  ·  Level " + SkillTrees.tradeRank(menu.earned(menu.selected())) + "/" + SkillTrees.tradeMaxRank();
         StationUi.line(graphics, font, Component.literal(available), treeX, topPos + 37, treeWidth, 0xff356048);
-        if (general()) StationUi.line(graphics, font, text("permanent", "Permanent abilities · No XP refunds"),
-                treeX, topPos + 50, treeWidth, StationUi.MUTED);
+        if (general()) {
+            var label = Component.literal((generalBranch + 1) + " / " + BRANCHES.length + "  ·  ").append(branchTitle(generalBranch));
+            graphics.drawString(font, label, treeX + (treeWidth - font.width(label)) / 2, topPos + 53, StationUi.INK, false);
+        }
         // Edges are always visible; a learned prerequisite changes their color. Labels and ranks also show state.
         for (var child : nodeButtons) for (var requirement : child.node.prerequisites()) {
             var parent = nodeButtons.stream().filter(b -> b.node.id().equals(requirement.nodeId())).findFirst().orElse(null);
@@ -316,22 +341,26 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
     private void renderGeneralDetails(GuiGraphics graphics) {
         int rank = menu.rank(selected);
         boolean hasNext = rank < selected.maxRank();
-        StationUi.line(graphics, font, Component.literal(generalSummary(selected)),
-                treeX, detailY, treeWidth, StationUi.INK);
-        String preview = generalBonus(selected, rank);
+        int rows = (buttonY - 47 - detailY) / 10;
+        if (rows > 1 && font.split(Component.literal(selected.description()), treeWidth).size() <= rows)
+            StationUi.status(graphics, font, Component.literal(selected.description()), treeX, detailY, treeWidth, rows, StationUi.INK);
+        else StationUi.line(graphics, font, Component.literal(generalSummary(selected)), treeX, detailY, treeWidth, StationUi.INK);
+        String preview = !hasNext && !menu.enabled(selected) ? "Off" : generalBonus(selected, rank);
         if (hasNext) preview += " → " + generalBonus(selected, rank + 1);
         StationUi.line(graphics, font, Component.literal(generalBonusLabel(selected) + ": " + preview),
                 treeX, buttonY - 45, treeWidth, 0xff356048);
         long cost = menu.nextCost(selected), wallet = menu.minecraftXp();
-        String price = hasNext ? "Price: " + number(cost) + " Minecraft XP" : "All ranks purchased.";
+        long total = 0;
+        for (int i = 0; i < selected.maxRank(); i++) total += selected.nextCost(i);
+        String price = (hasNext ? "Next " + number(cost) : "Fully learned") + " · All ranks " + number(total) + " XP";
         String after = hasNext ? cost <= wallet ? "After: " + shortNumber(wallet - cost) + " Minecraft XP"
                 : "After: — · need " + number(cost - wallet) + " more XP"
-                : "Purchased ranks stay when disabled.";
+                : "Toggling costs no XP.";
         StationUi.line(graphics, font, Component.literal(price), treeX, buttonY - 33, treeWidth, StationUi.INK);
         StationUi.line(graphics, font, Component.literal(after), treeX, buttonY - 23, treeWidth, StationUi.MUTED);
         String lock = menu.lockReason(selected);
-        String status = !hasNext ? menu.enabled(selected) ? "Effect enabled." : "Effect disabled; ranks kept."
-                : lock.isEmpty() ? "Learn spends Minecraft XP permanently." : lock;
+        String status = !hasNext ? menu.enabled(selected) ? "Effect enabled." : "Effect off. Ranks kept."
+                : lock.isEmpty() ? "Permanent purchase. No refunds." : lock;
         StationUi.line(graphics, font, Component.literal(status), treeX, buttonY - 12, treeWidth,
                 !hasNext || lock.isEmpty() ? StationUi.MUTED : 0xff7c4537);
     }
@@ -344,6 +373,13 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
             case "general_conditioning" -> "Less hunger while moving.";
             case "general_gentle_steps" -> "Prevents farmland trampling.";
             case "general_quick_meal" -> "Finish eating food sooner.";
+            case "general_step" -> "Step up one block. Sneak to pause.";
+            case "general_ladder" -> "Hold Jump on a ladder.";
+            case "general_mobile_meal" -> "Walk faster while eating.";
+            case "general_gather" -> "/copperline gather · Recent drops";
+            case "general_familiar" -> "Gather only items you carry.";
+            case "general_trail" -> "/copperline trail · Last toss";
+            case "general_wayback" -> "/copperline trail mark or back";
             default -> node.description();
         };
     }
@@ -356,11 +392,19 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
             case "general_conditioning" -> "Movement exhaustion";
             case "general_gentle_steps" -> "Farmland";
             case "general_quick_meal" -> "Eating time";
+            case "general_gather" -> "Radius";
+            case "general_mobile_meal" -> "Movement input";
+            case "general_ladder" -> "Climb speed";
+            case "general_trail" -> "Memory";
             default -> "Bonus";
         };
     }
 
     private static String generalBonus(SkillTrees.Node node, int rank) {
+        if (node.id().equals("general_gather")) return rank == 0 ? "Off" : (1 + rank) + " blocks";
+        if (node.id().equals("general_mobile_meal")) return rank == 0 ? "20%" : "50%";
+        if (node.id().equals("general_ladder")) return rank == 0 ? "100%" : "125%";
+        if (node.id().equals("general_trail")) return rank == 0 ? "Off" : "5 minutes";
         if (node.id().equals("general_water_breathing")) return rank > 0 ? "Unlimited" : "Normal";
         if (node.id().equals("general_gentle_steps")) return rank > 0 ? "Protected" : "Normal";
         if (node.id().equals("general_conditioning") || node.id().equals("general_quick_meal"))
@@ -369,19 +413,26 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
     }
 
     private void renderDiscoveries(GuiGraphics graphics, SkillTrees.Node node, int rank) {
-        StationUi.line(graphics, font, text("optional_rewards", "Optional reward types; no mastery requires this."),
+        StationUi.line(graphics, font, text("rewards_short", "Optional rewards by level"),
                 treeX, detailY, treeWidth, StationUi.INK);
+        boolean compact = buttonY - detailY < 104;
         int y = detailY + 14;
         for (var milestone : SkillTrees.rewardMilestones(node, rank, menu.earned(node.skill()))) {
             boolean known = (menu.discoveryMask(node.skill()) & (1 << (milestone.rank() - 1))) != 0;
             String state = milestone.unlocked() ? known ? "Active" : "Awaiting discovery" : "Locked";
             int color = milestone.unlocked() && known ? 0xff356048 : StationUi.MUTED;
-            StationUi.line(graphics, font, Component.literal(milestone.rank() + ". " + milestone.reward() + "  ·  " + state), treeX, y, treeWidth, color);
+            StationUi.line(graphics, font, Component.literal((compact ? "L" + milestone.tradeRank() + " " : milestone.rank() + ". ") + milestone.reward() + "  ·  " + state), treeX, y, treeWidth, color);
+            if (compact) { y += 12; continue; }
             String gate = "Level " + milestone.tradeRank() + " · " + milestone.requirement();
             StationUi.line(graphics, font, Component.literal(gate), treeX + 5, y + 9, treeWidth - 5, StationUi.MUTED);
             y += 19;
         }
         String lock = menu.lockReason(node);
+        if (rank < node.maxRank() && !lock.isEmpty() && font.width(lock) > treeWidth) {
+            var goal = SkillTrees.rewardMilestones(node, rank, menu.earned(node.skill())).get(rank);
+            if (menu.earned(node.skill()) < node.requiredEarned() || SkillTrees.tradeRank(menu.earned(node.skill())) < goal.tradeRank())
+                lock = "Requires level " + goal.tradeRank() + " · " + number(node.nextCost(rank)) + " XP";
+        }
         StationUi.line(graphics, font, Component.literal(lock.isEmpty() ? "Learn the next reward type below." : lock),
                 treeX, buttonY - 12, treeWidth, lock.isEmpty() ? StationUi.MUTED : 0xff7c4537);
     }
@@ -399,6 +450,10 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
     @Override public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (minecraft != null && (minecraft.options.keyInventory.matches(keyCode, scanCode)
                 || SkillTreeClient.OPEN.matches(keyCode, scanCode))) { onClose(); return true; }
+        if (general() && (keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_UP || keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_DOWN)) {
+            changeBranch(keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_UP ? -1 : 1);
+            return true;
+        }
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
@@ -406,9 +461,10 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
         super.render(graphics, mouseX, mouseY, delta);
         var hovered = nodeButtons.stream().filter(button -> button.isMouseOver(mouseX, mouseY)).findFirst();
         if (hovered.isPresent()) showDetails(graphics, details(hovered.get().node), mouseX, mouseY);
-        else if (mouseX >= treeX && mouseX < treeX + treeWidth && mouseY >= topPos + 25 && mouseY < topPos + (general() ? 61 : 47))
+        else if (mouseX >= treeX && mouseX < treeX + treeWidth && mouseY >= topPos + 25 && mouseY < topPos + 47)
             showDetails(graphics, general() ? List.of(Component.literal(menu.selected().description()),
                     Component.literal("Wallet: " + number(menu.minecraftXp()) + " Minecraft XP points, not levels."),
+                    text("pages", "Change branches with the arrows or Page Up and Page Down."),
                     Component.literal("Uses the same XP as shops and enchanting."),
                     Component.literal("Permanent purchases. Disable an owned ability for free; its ranks stay."),
                     Component.literal("The other eight skills use their own earned practice XP."))
@@ -579,6 +635,7 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
             StationUi.line(graphics, font, Component.literal(node.name()), x + textOffset, y + (h <= 24 ? 3 : 5), w - textOffset - 4, StationUi.PANEL_TEXT);
             String status = rank + (node.mastery() ? " / ∞" : " / " + node.maxRank());
             if (general && rank > 0) status += menu.enabled(node) ? "  · On" : "  · Off";
+            if (general && rank < node.maxRank()) status += "  ·  " + number(node.nextCost(rank)) + " XP";
             if (node.id().equals(HeartProgress.STRENGTH)) status = "Tier " + rank + "  ·  " + (rank + 2) + " HP/heart";
             else if (node.mastery()) status += "  ·  " + (node.benefits(rank).size() > 1 ? "Combined benefits" : node.formatValue(rank));
             if (rank == 0 && !canLearn) status += "  Locked";
@@ -609,6 +666,13 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
                 case "general_conditioning" -> Items.LEATHER_BOOTS;
                 case "general_gentle_steps" -> Items.WHEAT_SEEDS;
                 case "general_quick_meal" -> Items.APPLE;
+                case "general_step" -> Items.OAK_STAIRS;
+                case "general_ladder" -> Items.LADDER;
+                case "general_mobile_meal" -> Items.BREAD;
+                case "general_gather" -> Items.HOPPER;
+                case "general_familiar" -> Items.CHEST;
+                case "general_trail" -> Items.FEATHER;
+                case "general_wayback" -> Items.COMPASS;
                 default -> Items.EXPERIENCE_BOTTLE;
             };
         });

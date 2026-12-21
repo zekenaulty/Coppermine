@@ -20,7 +20,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /** Native damage and player saves exercise source-independent, cumulative Defense practice. */
 @GameTestHolder("mycraft") @PrefixGameTestTemplate(false)
 public final class DefensePracticeGameTests {
-    private static ServerPlayer actor(GameTestHelper h) {
+    static ServerPlayer actor(GameTestHelper h) {
         var p=CopperlineGameTests.actor(h.getLevel(),new GameProfile(UUID.randomUUID(),"DefensePractice"));
         var wire=p.connection.getConnection();new io.netty.channel.embedded.EmbeddedChannel(wire);
         p.connection=new net.minecraft.server.network.ServerGamePacketListenerImpl(p.server,wire,p,

@@ -36,6 +36,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class CombatSkills {
     static final int HIT_MARKS = 4, KILL_MARKS = 8, MAX_PRACTICE_HITS = 8;
     static final int RECOVERY_COOLDOWN = 100;
+    private static final double GUARD_CAP = .50;
     private static final int MAX_ATTACKERS = 16, MAX_PROJECTILE_TARGETS = 16;
     private static final String PROJECTILE = "MycraftPassiveShot", PRACTICE = "MycraftCombatPractice";
     private static final Map<ServerPlayer, Swing> SWINGS = new WeakHashMap<>();
@@ -86,9 +87,13 @@ public final class CombatSkills {
         var snapshot = bonuses(player);
         boolean sword = PassiveSkillEffects.sword(player.getMainHandItem());
         snapshot.putBoolean("Sword", sword);
-        if (sword) snapshot.putDouble("Power", snapshot.getDouble("Power") + talent(player, "sword_edge")
-            + (player.getAttackStrengthScale(.5f) >= .9f
-                ? talent(player, "sword_precision") + talent(player, "sword_precision_mastery") : 0));
+        if (sword) {
+            boolean charged = player.getAttackStrengthScale(.5f) >= .9f;
+            snapshot.putDouble("Power", snapshot.getDouble("Power") + talent(player, "sword_edge")
+                + (charged ? talent(player, "sword_precision") + talent(player, "sword_precision_mastery") : 0));
+            if (charged && CombatTactics.ready(player, event.getTarget()))
+                snapshot.putUUID("Riposte", event.getTarget().getUUID());
+        }
         SWINGS.put(player, new Swing(player.server.overworld().getGameTime(), snapshot));
     }
 
@@ -159,7 +164,7 @@ public final class CombatSkills {
             && event.getSource().getEntity() instanceof LivingEntity enemy && hostile(enemy, player)) {
             double reduction = talent(player, "combat_guard") + talent(player, "defense_guard") + talent(player, "combat_endurance_mastery")
                 + (PassiveSkillEffects.sword(player.getMainHandItem()) ? talent(player, "sword_guard") : 0);
-            if (reduction > 0) event.setAmount((float) (event.getAmount() * (1 - Math.min(.5, reduction))));
+            if (reduction > 0) event.setAmount((float) (event.getAmount() * (1 - Math.min(GUARD_CAP, reduction))));
         }
     }
 
@@ -183,6 +188,9 @@ public final class CombatSkills {
         if (!(event.getNewDamage() > 0 || event.getReduction(DamageContainer.Reduction.ABSORPTION) > 0)) return;
         var attack = attack(event.getSource(), event.getEntity());
         if (attack == null || !consumeProjectileHit(attack, event.getEntity())) return;
+        if (attack.sword && attack.bonuses.hasUUID("Riposte")
+            && attack.bonuses.getUUID("Riposte").equals(event.getEntity().getUUID()))
+            CombatTactics.riposte(attack.player, event.getEntity());
         var credit = credit(event.getEntity(), attack.player);
         if (credit == null || credit.getInt("Hits") >= MAX_PRACTICE_HITS) return;
         // Several damage callbacks from the same swing still constitute only one credited hit per victim.

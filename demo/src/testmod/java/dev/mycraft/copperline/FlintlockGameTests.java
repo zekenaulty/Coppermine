@@ -36,7 +36,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class FlintlockGameTests {
     private static final InteractionHand MAIN = InteractionHand.MAIN_HAND;
 
-    private static ServerPlayer actor(GameTestHelper h, String prefix) {
+    static ServerPlayer actor(GameTestHelper h, String prefix) {
         var player = CopperlineGameTests.actor(h.getLevel(), new GameProfile(UUID.randomUUID(),
             prefix + UUID.randomUUID().toString().substring(0, 5)));
         var at = h.absolutePos(new BlockPos(3, 4, 3));
@@ -49,7 +49,7 @@ public final class FlintlockGameTests {
         return player;
     }
 
-    private static ItemStack equip(ServerPlayer player) {
+    static ItemStack equip(ServerPlayer player) {
         var pistol = new ItemStack(FlintlockContent.PISTOL.get());
         PistolProgression.identify(pistol);
         player.setItemInHand(MAIN, pistol);
@@ -65,7 +65,7 @@ public final class FlintlockGameTests {
         for (int tick = 0; tick < ticks; tick++) player.doTick();
     }
 
-    private static void reload(GameTestHelper h, ServerPlayer player) {
+    static void reload(GameTestHelper h, ServerPlayer player) {
         begin(h, player);
         useTicks(player, FlintlockPistol.reloadTicks(player.getMainHandItem()));
         player.releaseUsingItem();
@@ -81,7 +81,7 @@ public final class FlintlockGameTests {
             player.getBoundingBox().inflate(80), shot -> shot.getOwner() == player && !shot.isRemoved());
     }
 
-    private static FlintlockShot fire(GameTestHelper h, ServerPlayer player) {
+    static FlintlockShot fire(GameTestHelper h, ServerPlayer player) {
         h.assertTrue(FlintlockPistol.loaded(player.getMainHandItem()), "fixture is not loaded");
         int previous = shots(player).size();
         var result = player.gameMode.useItem(player, player.level(), player.getMainHandItem(), MAIN);
@@ -92,7 +92,7 @@ public final class FlintlockGameTests {
         return shots.getLast();
     }
 
-    private static ItemStack belt(GameTestHelper h, ServerPlayer player, ItemStack ammunition) {
+    static ItemStack belt(GameTestHelper h, ServerPlayer player, ItemStack ammunition) {
         var belt = new ItemStack(BeltContent.BELT.get());
         var data = BeltContent.read(belt);
         data.putInt("Pages", 1);

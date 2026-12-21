@@ -80,7 +80,7 @@ public final class GeneralSkillGameTests {
             "general_gentle_steps", "general_quick_meal"};
         int[] ranks = {3, 1, 2, 3, 1, 3};
         long[] firstPrices = {64, 1536, 128, 96, 128, 96};
-        h.assertTrue(SkillTrees.nodes().size() == 62 && GENERAL.ordinal() == 8, "General moved legacy skill or purchase IDs");
+        h.assertTrue(SkillTrees.nodes().size() == 75 && GENERAL.ordinal() == 8, "General moved legacy skill or purchase IDs");
         for (int i = 0; i < ids.length; i++) {
             var node = SkillTrees.node(55 + i);
             h.assertTrue(node.id().equals(ids[i]) && node.skill() == GENERAL && node.maxRank() == ranks[i]
@@ -129,12 +129,12 @@ public final class GeneralSkillGameTests {
 
     @GameTest(template = "test_room")
     public static void nativeSaveAndDeathKeepPermanentRanksSpendingAndIndependentEffectToggles(GameTestHelper h) {
-        var player = actor(h); player.giveExperiencePoints(4096);
+        var player = actor(h); player.giveExperiencePoints(9728);
         Copperline.child(Copperline.data(player), "Mining").putLong("Marks", 2000);
         buy(h, player, "mining_rhythm", 1);
         for (var node : SkillTrees.nodes(GENERAL)) buy(h, player, node.id(), node.maxRank());
-        h.assertTrue(MiningShop.points(player) == 512 && SkillTrees.spent(player, GENERAL) == 3584,
-            "fully learning the six finite perks charged the wrong total");
+        h.assertTrue(MiningShop.points(player) == 512 && SkillTrees.spent(player, GENERAL) == 9216,
+            "fully learning all finite perks charged the wrong total");
         h.assertTrue(GeneralSkills.CLARITY.value().isClientSyncable() && GeneralSkills.QUICK_MEAL.value().isClientSyncable(),
             "fog and food prediction attributes do not use native client synchronization");
         close(h, GeneralSkills.clarity(player), .7, "two Clear Water ranks did not sync their 70% benefit");
@@ -148,7 +148,7 @@ public final class GeneralSkillGameTests {
         var clone = CopperlineGameTests.actor(h.getLevel(), player.getGameProfile()); clone.restoreFrom(player, false);
         for (var restored : new ServerPlayer[]{loaded, clone}) {
             GeneralSkills.refresh(restored);
-            h.assertTrue(SkillTrees.earned(restored, GENERAL) == 0 && SkillTrees.spent(restored, GENERAL) == 3584
+            h.assertTrue(SkillTrees.earned(restored, GENERAL) == 0 && SkillTrees.spent(restored, GENERAL) == 9216
                 && SkillTrees.earned(restored, SkillTrees.Skill.MINING) == 2000
                 && SkillTrees.spent(restored, SkillTrees.Skill.MINING) == 24,
                 "native player persistence lost or crossed a General/discipline ledger");
@@ -160,7 +160,7 @@ public final class GeneralSkillGameTests {
             h.assertTrue(!SkillTrees.reset(restored, GENERAL).success() && MiningShop.points(restored) == wallet,
                 "a restored General allocation cashed out into Minecraft XP");
             h.assertTrue(GeneralSkills.toggle(restored, "general_clear_water").success()
-                && MiningShop.points(restored) == wallet && SkillTrees.spent(restored, GENERAL) == 3584,
+                && MiningShop.points(restored) == wallet && SkillTrees.spent(restored, GENERAL) == 9216,
                 "re-enabling an owned effect charged or refunded currency");
             close(h, GeneralSkills.clarity(restored), .7, "restored clarity did not re-enable immediately");
         }
@@ -326,6 +326,71 @@ public final class GeneralSkillGameTests {
         return player.getUseItemRemainingTicks();
     }
 
+    @GameTest(template = "test_room")
+    public static void strideUsesNaturalCollisionsAndOnlyHelpsOnTheWayUpALadder(GameTestHelper h) {
+        var player = actor(h);
+        var ranks = Copperline.child(SkillTrees.allocation(player, GENERAL), "Ranks");
+        ranks.putInt("general_step", 1);
+        ranks.putInt("general_ladder", 1);
+        GeneralSkills.refresh(player);
+        var step = player.getAttribute(Attributes.STEP_HEIGHT);
+        double ordinary = step.getValue();
+        close(h, player.maxUpStep(), 1, "step is not one block");
+        player.setShiftKeyDown(true);
+        close(h, player.maxUpStep(), ordinary, "sneaking did not restore precision");
+        player.setShiftKeyDown(false);
+        var id = Copperline.id("spring_anklet");
+        step.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(id, .5,
+            net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+        close(h, player.maxUpStep(), ordinary + .5, "step stacked with or clipped the anklet");
+        step.removeModifier(id);
+        var feet = new BlockPos(3, 4, 3);
+        var start = player.position();
+        h.setBlock(feet.below(), Blocks.STONE);
+        h.setBlock(feet.east(), Blocks.STONE);
+        player.setOnGround(true);
+        player.move(MoverType.SELF, new Vec3(.8, 0, 0));
+        close(h, player.getY(), start.y + 1, "native collision failed to climb a full ledge");
+        GeneralSkills.toggle(player, "general_step");
+        close(h, player.maxUpStep(), ordinary, "disabled step kept changing height");
+        h.setBlock(feet.south(), Blocks.STONE);
+        h.setBlock(feet, Blocks.LADDER);
+        player.setPos(start);
+        player.setNoGravity(false);
+        player.setDeltaMovement(Vec3.ZERO);
+        player.setJumping(true);
+        double impulse = player.handleRelativeFrictionAndCalculateMovement(Vec3.ZERO, .6f).y;
+        close(h, impulse - player.getGravity(), (.2 - player.getGravity()) * 1.25, "wrong net ladder ascent");
+        player.setShiftKeyDown(true);
+        close(h, player.handleRelativeFrictionAndCalculateMovement(Vec3.ZERO, .6f).y, .2, "sneak ladder override");
+        player.setShiftKeyDown(false);
+        GeneralSkills.toggle(player, "general_ladder");
+        close(h, player.handleRelativeFrictionAndCalculateMovement(Vec3.ZERO, .6f).y, .2, "disabled ladder still boosted ascent");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void mobileMealsOnlyRestoreFoodMovementAndKeepTheUseTimer(GameTestHelper h) {
+        var player = actor(h);
+        Copperline.child(SkillTrees.allocation(player, GENERAL), "Ranks").putInt("general_mobile_meal", 1);
+        GeneralSkills.refresh(player);
+        var bread = new ItemStack(Items.BREAD, 2);
+        int duration = beginUse(h, player, bread);
+        close(h, duration, bread.getUseDuration(player), "walking perk shortened eating");
+        close(h, GeneralSkills.mealInputScale(player) * .2, .5, "meal input");
+        GeneralSkills.toggle(player, "general_mobile_meal");
+        close(h, GeneralSkills.mealInputScale(player), 1, "disabled perk boosted eating");
+        player.stopUsingItem();
+        GeneralSkills.toggle(player, "general_mobile_meal");
+        player.getInventory().setItem(1, new ItemStack(Items.ARROW, 3));
+        for (var item : new net.minecraft.world.item.Item[]{Items.SHIELD, Items.BOW, Items.CROSSBOW, Items.POTION, Items.HONEY_BOTTLE}) {
+            beginUse(h, player, new ItemStack(item));
+            close(h, GeneralSkills.mealInputScale(player), 1, "movement increased while using " + item);
+            player.stopUsingItem();
+        }
+        h.succeed();
+    }
+
     @GameTest(template = "test_room", timeoutTicks = 160)
     public static void quickMealChangesActualFoodDurationWithoutChangingNutritionOrNonFoodUse(GameTestHelper h) {
         var player = actor(h); player.giveExperiencePoints(4096);
@@ -389,11 +454,18 @@ public final class GeneralSkillGameTests {
         h.assertTrue(mirror.rank(breath) == 1 && !mirror.enabled(breath) && mirror.value(breath) == 0
             && mirror.minecraftXp() == wallet - 64, "native toggle packet charged XP or erased its rank");
         var saved = Copperline.data(player).copy();
-        for (int bad : new int[]{-1, 62, 63, 73, 95, 102, Integer.MAX_VALUE})
+        for (int bad : new int[]{-1, SkillTrees.nodes().size(), SkillTreeMenu.RESET_BASE - 1, 95, 102, SkillTreeMenu.TOGGLE_BASE + 13, Integer.MAX_VALUE})
             h.assertTrue(!server.clickMenuButton(player, bad), "out-of-range General action was accepted: " + bad);
         h.assertTrue(!server.clickMenuButton(player, SkillTreeMenu.resetButton(GENERAL))
             && saved.equals(Copperline.data(player)) && MiningShop.points(player) == wallet - 64,
             "a reset or malformed action changed the permanent purchase ledger");
+        var wayback = SkillTrees.node("general_wayback").orElseThrow();
+        wireButton(19, wayback.index()).handle(player.connection); server.broadcastChanges();
+        h.assertTrue(wayback.index() > 63 && mirror.enabled(wayback) && !mirror.enabled(breath)
+            && mirror.minecraftXp() == wallet - 1088, "extended catalog ID changed a reset action or earlier enabled bit");
+        wireButton(19, SkillTreeMenu.toggleButton(wayback)).handle(player.connection); server.broadcastChanges();
+        h.assertTrue(!mirror.enabled(wayback) && mirror.rank(wayback) == 1 && mirror.spent(GENERAL) == 1088,
+            "upper toggle bit was lost or charged again");
         var other = actor(h); other.containerMenu = server;
         h.assertTrue(!server.clickMenuButton(other, SkillTreeMenu.toggleButton(breath)), "a different player toggled the owner's perk");
         player.containerMenu = player.inventoryMenu;

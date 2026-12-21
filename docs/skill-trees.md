@@ -1,17 +1,17 @@
 # Passive skill trees
 
 Copperline's earned skill experience funds passive choices in eight practice disciplines, and ordinary
-Minecraft XP funds six permanent everyday perks in **General**. Open **Skill Trees** with **K**
+Minecraft XP funds thirteen permanent everyday perks in **General**. Open **Skill Trees** with **K**
 (rebindable under Copperline Progression), the **Skills** button above the ordinary inventory, or
 `/copperline skills`. Select a discipline, select a talent, then choose **Learn**. Selecting a node alone
 never spends anything. The visible arrows show which purchased ranks unlock the next row.
 
-There are eight practice disciplines with 55 choices, plus General's six perks: 61 choices altogether.
-Mining, Harvesting, Building, Exploration, Combat and
-Swordsmanship each offer four finite foundation talents and three independently ranked masteries.
-Mining and Harvesting also have an optional Discoveries side skill; Combat has an optional critical-hit
-Technique. Marksmanship and Defense keep their existing four foundations and one mastery. Building
-and crafting remain one shared discipline. None adds an ability hotbar or a new machine.
+The 75 choices include **62 practice choices across eight disciplines** and **13 General perks**.
+Open **Technique** for optional specializations, including [Second Sowing and Survey Bearing](field-talents.md),
+[Cartridge Care](clockwork-flintlock.md#save-cartridges-with-marksmanship) and [combat tactics](combat-tactics.md).
+Harvest Discoveries shares its tab with Second Sowing. Mining's Discoveries tab unlocks
+[specimen preferences](field-talents.md#mining). These choices leave masteries independent.
+Check [practice prices and breakpoints](discipline-audit.md) and the [four-mode economy trial](skill-economy.md).
 
 ## Experience you keep and experience you spend
 
@@ -47,9 +47,18 @@ consume any of the eight discipline budgets. Selecting a card only previews it; 
 | **Conditioning** | 3 ranks: 5%, 10%, then 15% less hunger exhaustion from sprinting, swimming and sprint-jumping | 96, 192, 288 XP | None |
 | **Gentle Steps** | Your jumps and landings no longer trample farmland | 128 XP | None |
 | **Quick Meal** | 3 ranks: 10%, 20%, then 30% shorter food use time, rounded up to whole game ticks | 96, 192, 288 XP | None |
+| **High Step** | Step up one block while standing. Sneak to pause. | 1,024 XP | None |
+| **Ladder Grip** | Hold Jump for 25% faster climbing | 512 XP | None |
+| **Trail Meal** | Keep 50% of normal movement input while eating | 1,024 XP | Quick Meal rank 1 |
+| **Gather** | Call recent personal harvest drops from 2, 3 or 4 blocks | 192, 384, 576 XP | None |
+| **Familiar** | Restrict Gather to matching items in your inventory or belt | 384 XP | Gather rank 1 |
+| **Trail** | Get a bearing to your last toss within five minutes | 512 XP | None |
+| **Wayback** | Mark a personal point and get a bearing back to it | 1,024 XP | None |
 
-These are first-playtest prices and strengths. All purchases are finite. Buying every rank currently
-costs **3,584 Minecraft XP**, including the Long Breath prerequisites. The screen shows the next price
+Use the arrows or **Page Up** and **Page Down** to move between Aquatics (2,304 XP), Footwork (1,664), Endurance (2,176),
+Field utility (1,536) and Awareness (1,536). See [personal commands and safeguards](general-utility.md).
+Buying all thirteen perks costs **9,216 Minecraft XP** in every mode, including prerequisites once.
+The six original perks still cost 3,584. The screen shows the next price, the total for that perk
 and the wallet remaining after that purchase. An unavailable prerequisite or insufficient balance blocks
 the purchase without taking XP.
 
@@ -64,6 +73,15 @@ Clear Water extends underwater visibility without adding night vision or changin
 Conditioning leaves hunger from mining, attacks, damage, natural regeneration and ordinary jumps alone.
 Gentle Steps protects farmland from the player who bought it, without changing mob behavior. Quick Meal
 keeps food nutrition and saturation intact and applies only to food use, not weapon charging or potion drinking.
+
+For precision building, hold **Sneak** to suspend the one-block step and faster ladder ascent.
+Stepping respects headroom and keeps the greater height of an equipped Spring Anklet. Hold **Jump**
+on a ladder to climb 25% faster. A 12-block climb at ordinary gravity takes about 4.1 seconds
+instead of 5.1 seconds once moving. The perk leaves vines, scaffolds, jumps and descents alone.
+
+With the mobile eating perk, walking input during a bite rises from 20% to 50% of normal.
+Crouching still slows you down. Only eating counts. Drinking, blocking and drawing a bow keep their
+usual slowdown. Quick Meal controls how long a bite takes independently.
 
 Existing swimming and travel speed remain in Exploration. Mining retains Deep Work; Defense, equipment
 and the belt retain their respective health, protection, movement and collection roles. General supplies
@@ -304,24 +322,18 @@ Small repeatable increments are also shown separately, so rounding the total doe
 
 ## Combat practice and parallel marksmanship work
 
-Actual health loss from **any damage source** earns **2 Defense XP per damage point** (4 per heart),
-up to 16 XP from the first qualifying damage event in a world tick. This includes environmental damage,
-such as falling, fire, lava, drowning and poison, as well as attacks. Fractional XP accumulates in the
-player's saved ledger, so small armor-reduced injuries contribute their actual amount rather than a
-whole point per hit. Absorption, prevented damage and lethal overkill do not count as health lost.
-Cap overflow is discarded rather than banked. The once-per-tick guard also covers fractional awards.
+Each HP actually lost can earn **2 Defense practice** (4 per heart), up to 16 practice on one hit per
+world tick. Health lost to hostile monsters trains you in every mode. On Normal, Expert and Extreme
+other sources share an allowance of 24 practice, recovering one point every 100 server ticks by default.
+Easy keeps the original rate. See [combat tactics](combat-tactics.md) for the three situational choices,
+the shield timing window and a comparison of repeated injuries across modes.
 
-The player receives one award; each usable Clockwork armor piece worn for that damage receives the
-same whole-XP amount in its own protection ledger. A hit that wears out the armor still trains that
-piece, but gaining a rank does not repair worn equipment. Blocked, canceled, fully absorbed, creative,
-spectator and fake-player damage grants no Defense XP. Defense's talent effects and mastery are
-unchanged: broadening practice does not broaden Steady Guard's hostile-only damage reduction. Use
-`/copperline defense` for the practice summary or `/copperline skills defense` for its tree.
-
-For ordinary 1–8-point injuries, the previous rate required 64 cumulative hearts of health loss for
-128 Defense XP and 512 hearts for the 1,024-XP mastery gate. The new rate requires 32 and 256 hearts,
-respectively, with normal healing between injuries. This arithmetic describes the rate, not a timed
-playthrough; available damage sources and the player's equipment also affect real pacing.
+Each usable Clockwork armor piece worn for the hit receives the same whole points as its wearer. Even
+a hit that exhausts an armor piece counts. The player keeps fractional practice through a save.
+Absorption, prevented damage, lethal overkill and excess above the limits grant no practice.
+Creative, spectator and fake players earn none. The 128 and 1,024 lifetime milestones correspond to
+32 and 256 hearts of qualifying health loss across encounters. Check `/copperline defense` for the
+active rules and `/copperline skills defense` for the tree.
 
 A confirmed eligible player hit on a hostile monster earns **4 Combat skill XP**. A qualifying sword or Clockwork Blade hit
 also earns **4 Swordsmanship skill XP**. A personal qualifying monster kill adds **8 Combat skill XP**.
@@ -441,3 +453,5 @@ These are design influences, not a claim that Copperline duplicates another game
 The initial numbers are design choices for playtesting. Automated fixtures and native UI checks establish
 the tested behavior; they do not establish long-term survival pacing or a universally optimal build.
 See the [validation receipt](evidence/skill-trees/README.md) for the actual source, commands and limits.
+
+See the [five-branch client check](evidence/376-skills/README.md) for compact layouts, purchases and a save/reopen check.

@@ -194,7 +194,7 @@ public final class SkillTreeGameTests {
         h.assertTrue(!menu.clickMenuButton(other, 0), "a different player controlled the owner's skill menu");
         h.assertTrue(!menu.clickMenuButton(player, 0), "a stale menu accepted a purchase after closing");
         player.containerMenu = menu;
-        for (int button : new int[]{-1, SkillTrees.nodes().size(), 63, SkillTreeMenu.RESET_BASE + SkillTrees.Skill.values().length, Integer.MAX_VALUE})
+        for (int button : new int[]{-1, SkillTrees.nodes().size(), SkillTreeMenu.RESET_BASE - 1, SkillTreeMenu.RESET_BASE + SkillTrees.Skill.values().length, Integer.MAX_VALUE})
             h.assertTrue(!menu.clickMenuButton(player, button), "an unknown button mutated a skill");
         h.assertTrue(SkillTrees.spent(player, SkillTrees.Skill.MINING) == 0, "rejected menu requests changed expenditure");
         h.assertTrue(menu.clickMenuButton(player, node("mining_rhythm").index())

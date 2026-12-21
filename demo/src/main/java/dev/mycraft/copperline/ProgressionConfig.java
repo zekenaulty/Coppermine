@@ -45,13 +45,16 @@ final class ProgressionConfig {
 
     private static final class Options {
         final ModConfigSpec.BooleanValue classic, cap, proof, onePair, restrict;
-        final ModConfigSpec.IntValue raw, mineral, gold, diamond, goldOdds, diamondOdds, dustOdds, bench, reserve;
+        final ModConfigSpec.IntValue raw, mineral, gold, diamond, goldOdds, diamondOdds, dustOdds, bench, reserve, defenseTicks;
 
         Options(ModConfigSpec.Builder b, IndustrialProfile mode) {
             var m = defaults(mode);
             boolean easy = mode == IndustrialProfile.EASY;
             onePair = b.comment("Grant one starter companion and Omni-Tool per founding team across Hub homes.")
                     .define("oneStarterPair", !easy);
+            defenseTicks = b.comment("Game ticks to restore one of 24 Defense practice points for non-hostile damage.",
+                    "Zero allows unlimited training. Hostile monsters always give full practice.")
+                    .defineInRange("defenseRefillTicks", easy ? 0 : 100, 0, 72000);
             b.push("mining");
             classic = b.comment("Original pocket tables and stack sizes. Overrides rank and rarity settings below.",
                     "Set false to use tuned pockets. The operator limit is independent.").define("classicPockets", m.classic);
@@ -93,6 +96,7 @@ final class ProgressionConfig {
                 read(o.gold), read(o.diamond), read(o.goldOdds), read(o.diamondOdds), read(o.dustOdds));
     }
 
+    static int defenseRefillTicks(MinecraftServer server) { return read(current(server).defenseTicks); }
     static boolean oneStarterPair(MinecraftServer server) { return read(current(server).onePair); }
     static boolean capByOperator(MinecraftServer server) { return read(current(server).cap); }
 

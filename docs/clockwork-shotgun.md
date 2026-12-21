@@ -8,6 +8,10 @@ Three iron ingots, a copper ingot, flint, a cogwheel and two wooden planks make 
 
 Hold use to load and release when ready, then click to fire, as with the pistol. An equipped Work Belt supplies rounds first. Shift and the mouse wheel choose the next round. The shotgun is held in both hands: braced while you load it, shouldered while it's loaded.
 
+[Cartridge Care](clockwork-flintlock.md#save-cartridges-with-marksmanship)
+gives one chance per paid barrel fired. A six-pellet shot gets one chance.
+Firing both barrels together gets two, even when their blasts merge.
+
 ## What each round does
 
 | Round | In the shotgun |

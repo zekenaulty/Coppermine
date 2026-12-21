@@ -124,6 +124,7 @@ public final class HarvestSkill {
         }
         boolean wasPlaced=tracksPlacement(state)&&MiningSkill.clearPlacedPlantOrBlock(e.getLevel(),e.getPos(),state);
         if(wasPlaced||!(e.getBreaker() instanceof ServerPlayer p)||p instanceof FakePlayer||p.isCreative()||p.isSpectator())return;
+        HarvestReplant.onBreak(e,p);
         award(e.getLevel(),e.getPos(),state,p,v);
     }
 
@@ -364,7 +365,7 @@ public final class HarvestSkill {
 
     private static void commands(RegisterCommandsEvent e){
         e.getDispatcher().register(Commands.literal("copperline")
-            .then(Commands.literal("harvest").executes(ctx->{
+            .then(Commands.literal("harvest").then(HarvestReplant.command()).executes(ctx->{
                 var p=ctx.getSource().getPlayerOrException();
                 Copperline.say(p,summary(p)+". Trees, gourds, ripe crops and successful fishing catches earn 2 marks; grass, leaves, cane, kelp and berries earn 1. Each harvest can yield extra timber, produce or shore supplies and vanilla XP.");
                 return 1;

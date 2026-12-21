@@ -76,6 +76,8 @@ public final class ExplorationSkill {
         if (player.isSpectator() || player.isCreative() || player instanceof FakePlayer) return false;
         var atlas = atlas(player);
         var sites = Copperline.child(Copperline.child(atlas,"Landmarks"),player.level().dimension().location().toString());
+        // Revisits change the return bearing without paying a second discovery reward.
+        Copperline.child(atlas, "LastSurvey").putLong(player.level().dimension().location().toString(), center.asLong());
         String key = Long.toString(center.asLong());
         if (sites.contains(key)) return false;
         sites.putString(key,type.name());
@@ -130,6 +132,8 @@ public final class ExplorationSkill {
             + DungeonProgress.summary(player);
     }
     @SubscribeEvent static void commands(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("survey")
+            .then(Commands.literal("back").executes(ctx -> SurveyReturn.back(ctx.getSource().getPlayerOrException())))));
         event.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("exploration").executes(ctx -> {
             var player = ctx.getSource().getPlayerOrException();
             Copperline.say(player, summary(player));

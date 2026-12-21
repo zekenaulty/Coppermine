@@ -172,23 +172,15 @@ public class FlintlockPistol extends Item {
                 || !player.isAlive() || player.isSpectator() || broken(stack) || full(stack)
                 || player.getItemInHand(player.getUsedItemHand()) != stack
                 || USE_DURATION - remaining < reloadTicks(stack) || player.getTicksUsingItem() < reloadTicks(stack)) return;
-        var paid = nextRound(player, stack, true);
-        if (paid.isEmpty()) {
+        if (!CartridgeConservation.load(player, stack)) {
             noAmmunition(player, stack);
             return;
         }
-        seat(stack, paid);
         PistolProgression.identify(stack);
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.CROSSBOW_LOADING_END,
             SoundSource.PLAYERS, .6f, 1.1f);
         message(player, full(stack) || rounds(stack) == 1 ? "message.mycraft.flintlock.loaded" : "message.mycraft.flintlock.loaded_more");
         sync(player);
-    }
-
-    private static void seat(ItemStack stack, ItemStack round) {
-        var rounds = new ArrayList<>(loaded(stack) ? chamber(stack) : List.of());
-        rounds.add(round.copyWithCount(1));
-        stack.set(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.of(rounds));
     }
 
     /**
@@ -203,12 +195,13 @@ public class FlintlockPistol extends Item {
         var volley = new ArrayList<FlintlockRound>();
         for (int i = 0; i < Math.clamp(volley(player, stack), 1, rounds.size()); i++)
             volley.add(Objects.requireNonNullElse(FlintlockRound.of(rounds.get(i)), FlintlockRound.IRON));
+        double conservation = SkillTrees.value(player, "marksmanship_conservation");
         int fired = Math.clamp(launch(player, stack, volley), 0, volley.size());
         if (fired == 0) return false;
         var round = volley.get(fired - 1);
         for (int i = 0; i < fired; i++)
             if (player.getRandom().nextFloat() >= PistolProgression.wearSkip(stack)) stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
-        stack.set(DataComponents.CHARGED_PROJECTILES, rounds.size() > fired ? ChargedProjectiles.of(rounds.subList(fired, rounds.size())) : ChargedProjectiles.EMPTY);
+        CartridgeConservation.discharge(player, stack, fired, conservation);
         action(stack, data -> data.putLong("LastFiredAt", level.getGameTime()));
         player.getCooldowns().addCooldown(this, SHOT_ANIMATION_TICKS);
         player.awardStat(Stats.ITEM_USED.get(this));
@@ -221,6 +214,7 @@ public class FlintlockPistol extends Item {
         report(level, player, muzzle, round, fired);
         level.gameEvent(player, GameEvent.PROJECTILE_SHOOT, player.position());
         if (broken(stack)) message(player, "message.mycraft.flintlock.worn");
+        else if (CartridgeConservation.waiting(player)) message(player, "message.mycraft.flintlock.waiting");
         else if (loaded(stack)) player.displayClientMessage(Component.translatable("message.mycraft.flintlock.rounds_left", rounds(stack)), true);
         else message(player, autoLoading(stack) ? "message.mycraft.flintlock.autoloading" : "message.mycraft.flintlock.unloaded");
         sync(player);
@@ -392,12 +386,10 @@ public class FlintlockPistol extends Item {
             return;
         }
         if (now - since < reloadTicks(stack)) return;
-        var paid = nextRound(player, stack, true);
-        if (paid.isEmpty()) {
+        if (!CartridgeConservation.load(player, stack)) {
             action(stack, data -> { data.remove("LoadingSince"); data.putBoolean("Dry", true); });
             return;
         }
-        seat(stack, paid);
         action(stack, data -> data.remove("LoadingSince"));
         if (player.getMainHandItem() == stack || player.getOffhandItem() == stack)
             player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.CROSSBOW_LOADING_END,
