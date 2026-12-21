@@ -13,6 +13,8 @@ The screenshots show the same recipe and six stock parts in a seeded client test
 
 ## Trying the routes
 
+[Mining and starter gear](mining-profiles.md) also follow these profiles. Check the companion’s effective Mining rank before leaving it at a forge.
+
 * Run the original mill and wheel lessons. From Normal upward, also feed cobbled deepslate to working rolls for redstone grit. Run one cobblestone through a **Full line** Quarry without a mesh and receive all three metal fines. On a shared or automated line crouch-use paper before each run and stay within eight blocks. The [Works guide](quarry-compaction.md#commission-the-twin-source-works) covers credit, older builders and packing.
 * For Expert or Extreme, start with the standard Create press and saw. Use a depot for sheets and a basin for seals. The [parts guide](industrial-recipes.md) shows where to send the output. Plan for the pump, crafter, speed controller and steam engine to take additional parts.
 * Run `/copperline shop parts` and `/copperline shop machines` for your own progress and prices. On Easy and Normal, obtain a brass casing to discover the replacement parcel. On Expert, make eight. On Extreme, make 256. Each pair costs 20, 24, 36 or 48 XP respectively. Public factories can help through [commissioned orders](production-mastery.md). Gifts, purchases and standalone deployers give no personal production credit.

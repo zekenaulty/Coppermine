@@ -19,11 +19,13 @@ Take a pickaxe to the generator or an ore vein, or pan four cobblestone in flowi
 | 9 | Lode Master | 14,336 | 1 in 6 | 13 | 23 | 1 in 3 for +4 |
 | 10 | Ironmaster | 24,576 | 1 in 5 | 12 | 25 | 1 in 3 for +4 |
 
-Your first pocket arrives within 12 strokes. Right from **Prospector** (Rank 1), stone pockets can hold coal, andesite, flint, iron nuggets, **Create copper nuggets**, or **Create zinc nuggets** (starting at 3 coal/andesite/flint or 4 nuggets and scaling upward with rank). From **Quarry Hand** (Rank 3) onward, raw iron, raw copper, and raw zinc join stone pockets; from **Seam Cutter** (Rank 6) onward, redstone, lapis, quartz, and gold nuggets join, with rare diamonds at **Lode Master** (Rank 9+).
+Your first pocket arrives within 12 strokes. Right from **Prospector** (Rank 1), stone pockets can hold coal, andesite, flint, iron nuggets, **Create copper nuggets**, or **Create zinc nuggets** (starting at 3 coal/andesite/flint or 4 nuggets and scaling upward with rank). On Easy, from **Quarry Hand** (Rank 3) onward, raw iron, raw copper, and raw zinc join stone pockets; from **Seam Cutter** (Rank 6) onward, redstone, lapis, quartz, and gold nuggets join, with rare diamonds at **Lode Master** (Rank 9+).
+
+See [mining profiles and tuning](mining-profiles.md) for Normal, Expert and Extreme. Their rare bonus finds pay a single item regardless of yield talents.
 
 Hand-sifting cobble with a Fiber Mesh always delivers at least 1 andesite and 1 iron nugget, advances your pocket counter toward stream-panning mineral pockets, and from **Stoneworker** (Rank 2) onward has a `25%–65%` chance on a rinse without a pocket to pan bonus copper nuggets, zinc nuggets, flint, or coal dust.
 
-The Mining tree's **Quarry Mastery** increases materials from all mineral pockets and mesh hand-sifting, including those guaranteed minerals and optional stream finds. Its bonus is `50% × mastery rank / (mastery rank + 20)`: +2.38% at rank 1, +10% at rank 5, and +25% at rank 20, on average. Fractional gains become chances of an extra item, so even a one-nugget sift benefits. **Rich Seams** adds to this bonus for pockets only. **Quarry Rhythm** remains the pickaxe-speed talent. See [skill trees](skill-trees.md) for mastery costs and prerequisites.
+The Mining tree's **Quarry Mastery** increases ordinary mineral pocket materials and mesh hand-sifting, including those guaranteed minerals and optional stream finds. Its bonus is `50% × mastery rank / (mastery rank + 20)`: +2.38% at rank 1, +10% at rank 5, and +25% at rank 20, on average. Fractional gains become chances of an extra item, so even a one-nugget sift benefits. **Rich Seams** adds to this bonus for pockets only. **Quarry Rhythm** remains the pickaxe-speed talent. See [skill trees](skill-trees.md) for mastery costs and prerequisites.
 
 Pockets in ore give extra pieces of what your pick actually harvested (1 extra at Ranks 1–3, scaling to 2–3 at higher ranks). Diamond and emerald join ore pockets at **Assayer** (Rank 4). With Silk Touch you receive stone pocket supplies instead. Ultimine credits every eligible block in the vein while sharing one bonus roll per server tick.
 
