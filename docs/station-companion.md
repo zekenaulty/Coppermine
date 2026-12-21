@@ -10,9 +10,9 @@ That small distinction gives the character a reason to pay attention. Give them 
 
 ## What we already tried elsewhere
 
-- **MazeQuest / MazeEdit** has an actual Minecraft villager subclass with a persistent identity, a home anchor and a chat interaction. The source separates chat from the anchor behavior. Ordinary villager AI is explicitly disabled and the anchor returns a displaced character home. Reuse the identity and conversation pattern. Walking to a barrel and following the player would need their own behavior and playtest. This was a 1.21.11 project. Copperline runs on 1.21.1.
+- **MazeQuest / MazeEdit** has an actual Minecraft villager subclass with a persistent identity, a home anchor and a chat interaction. The source separates chat from the anchor behavior. Ordinary villager AI is explicitly disabled and the anchor returns a displaced character home. Reuse the identity and conversation pattern. Walking to a barrel and following the player would need their own behavior and playtest. This was a 1.21.11 project. Coppermine runs on 1.21.1.
 - **TurtleQuest** has the complementary example. Greg acted in a live Minecraft world through CC:Tweaked. One recorded job requested 256 logs and gathered 106. Finishing one tree did not finish the player's request. Reuse that distinction for a porter: an intention to inspect a chest, arrival at the chest, and a verified observation of its contents are three different events.
-- **Copperline** already remembers personal station names and locations, first cargo, and the latest actual freight receipt. Those facts can give a companion something particular to say. The [authoring scaffold](authoring.md) can also accept a reviewed story draft today. A live Terra character would be a separate integration.
+- **Coppermine** already remembers personal station names and locations, first cargo, and the latest actual freight receipt. Those facts can give a companion something particular to say. The [authoring scaffold](authoring.md) can also accept a reviewed story draft today. A live Terra character would be a separate integration.
 
 ## Division of work
 

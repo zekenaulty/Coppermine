@@ -1,20 +1,20 @@
-# Steam in Copperline
+# Steam in Coppermine
 
 Discovery for #157 on main caa4110, Minecraft 1.21.1 and Create 6.0.10. The recommendation is to keep the early Create boiler intact and introduce transferable steam only when a second machine needs to receive it.
 
 ## What works today
 
-The demo GameTest server's fluid registry contained minecraft water, lava and milk plus Create honey, tea, chocolate and potion, their registered flowing variants and the empty sentinel. No steam ID was present. A scan of recipe JSON in the 17 pinned demo dependency jars found only Create's steam engine and steam whistle crafting recipes mentioning steam. No Copperline data recipe names steam. These findings cover the tested pack. A server with extra mods or datapacks needs its own check.
+The Coppermine GameTest server's fluid registry contained minecraft water, lava and milk plus Create honey, tea, chocolate and potion, their registered flowing variants and the empty sentinel. No steam ID was present. A scan of recipe JSON in the 17 pinned Coppermine dependency jars found only Create's steam engine and steam whistle crafting recipes mentioning steam. No Coppermine data recipe names steam. These findings cover the tested pack. A server with extra mods or datapacks needs its own check.
 
 To repeat, log the sorted keys of `BuiltInRegistries.FLUID` after server startup. Search the contents of `data/*/recipe/*.json` recursively in the actual loaded jars and server datapacks. Inspect fluid ingredients and results separately from item names. Check JEI and try simulated fills and drains on both the controller and its exposed ports before claiming pipe compatibility.
 
 | Boundary | Finding and consequence |
 | --- | --- |
-| Create | [BoilerData](https://github.com/Creators-of-Create/Create/blob/mc1.21.1/dev/src/main/java/com/simibubi/create/content/fluids/tank/BoilerData.java) calculates boiler performance from size, heat, water supply and engines. The [existing quest](../demo/content/chapters/07-quarryworks.json) already teaches solar heat. Feed water and take shaft power. There is no tankful of steam here to drain. The upstream link tracks the development branch. |
-| Heat | [SolarThermalContent](../demo/src/main/java/dev/mycraft/copperline/SolarThermalContent.java) registers receivers and hearths with Create's BoilerHeater. [SolarThermalNetwork](../demo/src/main/java/dev/mycraft/copperline/SolarThermalNetwork.java) budgets watts and stored joules every ten ticks. A displayed heat tier or summary is not permission to spend the same heat again. |
-| Storage | [AdvancedWorksContent](../demo/src/main/java/dev/mycraft/copperline/AdvancedWorksContent.java) exposes [two restricted tanks](../demo/src/main/java/dev/mycraft/copperline/AdvancedRefineryEntity.java) through [WorkshopFluidPort](../demo/src/main/java/dev/mycraft/copperline/WorkshopFluidPort.java). Water and lava have dedicated roles. Keep them separate from any future expansion pool in #149. |
-| Transfer | [ConduitTransfer](../demo/src/main/java/dev/mycraft/copperline/ConduitTransfer.java) queries NeoForge FluidHandler.BLOCK on configured faces, simulates, moves accepted volume and attempts to return excess. A compatible registered FluidStack can use this path. There is no separate gas or pressure network. |
-| Output | [FeNetwork](../demo/src/main/java/dev/mycraft/copperline/FeNetwork.java) distributes accepted FE. [Existing generators](fe-power.md) supply the comparison baseline for shaft conversion. |
+| Create | [BoilerData](https://github.com/Creators-of-Create/Create/blob/mc1.21.1/dev/src/main/java/com/simibubi/create/content/fluids/tank/BoilerData.java) calculates boiler performance from size, heat, water supply and engines. The [existing quest](../coppermine/content/chapters/07-quarryworks.json) already teaches solar heat. Feed water and take shaft power. There is no tankful of steam here to drain. The upstream link tracks the development branch. |
+| Heat | [SolarThermalContent](../coppermine/src/main/java/dev/zythis/coppermine/SolarThermalContent.java) registers receivers and hearths with Create's BoilerHeater. [SolarThermalNetwork](../coppermine/src/main/java/dev/zythis/coppermine/SolarThermalNetwork.java) budgets watts and stored joules every ten ticks. A displayed heat tier or summary is not permission to spend the same heat again. |
+| Storage | [AdvancedWorksContent](../coppermine/src/main/java/dev/zythis/coppermine/AdvancedWorksContent.java) exposes [two restricted tanks](../coppermine/src/main/java/dev/zythis/coppermine/AdvancedRefineryEntity.java) through [WorkshopFluidPort](../coppermine/src/main/java/dev/zythis/coppermine/WorkshopFluidPort.java). Water and lava have dedicated roles. Keep them separate from any future expansion pool in #149. |
+| Transfer | [ConduitTransfer](../coppermine/src/main/java/dev/zythis/coppermine/ConduitTransfer.java) queries NeoForge FluidHandler.BLOCK on configured faces, simulates, moves accepted volume and attempts to return excess. A compatible registered FluidStack can use this path. There is no separate gas or pressure network. |
+| Output | [FeNetwork](../coppermine/src/main/java/dev/zythis/coppermine/FeNetwork.java) distributes accepted FE. [Existing generators](fe-power.md) supply the comparison baseline for shaft conversion. |
 
 ## Proposed sequence
 

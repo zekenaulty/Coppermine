@@ -1,6 +1,6 @@
-# Which mods earn a place in Mycraft?
+# Which mods earn a place in Create: Coppermine?
 
-**Copperline 0.3.0 update.** Create 6.0.10 is now in the playable [two-age demo](../demo/PLAY.md). Its press prepares the sheet that commissions a freight route between the player's own two sites. JEI, FTB Chunks, FTB Quests and their libraries remain installed. Ender IO is still a later logistics trial. The original selection rationale follows.
+**Copperline 0.3.0 update.** Create 6.0.10 is now in the [playable pack](../coppermine/PLAY.md). Its press prepares the sheet that commissions a freight route between the player's own two sites. JEI, FTB Chunks, FTB Quests and their libraries remain installed. Ender IO is still a later logistics trial. The original selection rationale follows.
  
 ## What to try first
 

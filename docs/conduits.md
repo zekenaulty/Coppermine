@@ -1,6 +1,6 @@
-# Copperline Conduits
+# Coppermine Conduits
 
-One Copperline Conduit carries heat, items, fluids, FE, redstone and optional Create rotation. See [Running a shaft through a conduit](conduit-shafts.md). Items, fluids, FE and redstone have independent settings on each face. Heat shares the open network automatically. Every setting and filter is free: you need no upgrades, filter items or extra conduit types.
+One Coppermine Conduit carries heat, items, fluids, FE, redstone and optional Create rotation. See [Running a shaft through a conduit](conduit-shafts.md). Items, fluids, FE and redstone have independent settings on each face. Heat shares the open network automatically. Every setting and filter is free: you need no upgrades, filter items or extra conduit types.
 
 Create boilers accept water and heat and drive steam engines. This pack has no registered steam fluid. Route water to a boiler and take rotation from its engine. A fluid pipe can only move a fluid exposed by a compatible tank.
 
@@ -23,7 +23,7 @@ Earlier casing reference · [Copper casing](evidence/conduit-bundle/copper.png) 
 
 ## Linking distant ends
 
-Craft two **Ender Conduits** with two Copperline Conduits on either side of an ender pearl, a brass ingot above and an amethyst shard below. For two **Ender Cogs**, use two Create cogwheels in place of the conduits. Combine an Ender Cog with a brass casing to make an **Ender Drive**. This enclosed version accepts the same shaft power as an exposed cog.
+Craft two **Ender Conduits** with two Coppermine Conduits on either side of an ender pearl, a brass ingot above and an amethyst shard below. For two **Ender Cogs**, use two Create cogwheels in place of the conduits. Combine an Ender Cog with a brass casing to make an **Ender Drive**. This enclosed version accepts the same shaft power as an exposed cog.
 
 1. Place two conduits or two rotational ends in one dimension. A drive and a cog work together. Keep both chunks loaded.
 2. Crouch-use the Omni Tool on the first end and then the second. Select the same block twice to cancel.
@@ -129,7 +129,7 @@ Right-click a sample to remove it. On the fluid tab, clicking a bucket or tank i
 Energy works without any setup, as before. A generator or battery touching a conduit sends FE through it to every machine and light on an open face. Batteries take what is left. Each face has:
 
 - **Insert** starts on for the contact face and off for extra faces. Turn it off to stop delivery through the selected face. FE still crosses the face from a generator that pushes into the conduit.
-- **Extract** pulls FE from storage that does not push by itself, such as another mod's battery or machine buffer. FE pulled from a Copperline battery serves only machines and lights, so batteries never trade charge.
+- **Extract** pulls FE from storage that does not push by itself, such as another mod's battery or machine buffer. FE pulled from a Coppermine battery serves only machines and lights, so batteries never trade charge.
 - The redstone rule and signal source control extraction, as for items.
 - The available rates are 64, 256, 1,024 (the default), 4,096, 16,384 or 65,536 FE a tick.
 

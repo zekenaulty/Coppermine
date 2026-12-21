@@ -39,13 +39,13 @@ The MazeEdit roadmap labels its archive-derived mechanics as **source proposals*
 
 ## External Minecraft references
 
-These official project and author pages are design references. The takeaways below are our interpretation for Copperline, not claims that these projects implement the Underworks contract. This change does not bundle their code, structures, textures or mod dependencies; the templates, mechanism definitions and quest text are Copperline content.
+These official project and author pages are design references. The takeaways below are our interpretation for Coppermine, not claims that these projects implement the Underworks contract. This change does not bundle their code, structures, textures or mod dependencies; the templates, mechanism definitions and quest text are Coppermine content.
 
 | Reference | Design takeaway |
 | --- | --- |
 | [YUNG's Better Dungeons — official project repository](https://github.com/YUNG-GANG/YUNGs-Better-Dungeons), now part of [YUNG's Mods](https://github.com/YUNG-GANG/YUNGs-Mods) | Treat the dungeon as a recognizable built place with an architectural identity and a route worth exploring. |
 | [When Dungeons Arise — official project page by Aureljz](https://www.curseforge.com/minecraft/mc-mods/when-dungeons-arise) | Use distinctive silhouettes and spatial variety to make destinations memorable. Size alone is not the design goal. |
-| [Draylar's Battle Towers — official author repository](https://github.com/Draylar/battle-towers) | Keep an encounter's approach, escalation and useful endpoint legible. Copperline expresses that progression through its own connected rooms and mechanisms. |
+| [Draylar's Battle Towers — official author repository](https://github.com/Draylar/battle-towers) | Keep an encounter's approach, escalation and useful endpoint legible. Coppermine expresses that progression through its own connected rooms and mechanisms. |
 | [Mojang — Visit the Nether!](https://www.minecraft.net/en-us/article/visit-nether-) | Preserve preparation, food and equipment choices, player-marked routes and deliberate return travel as part of the adventure. This is an expedition reference, not a technical specification for current Minecraft behavior. |
 
 ## Scope retained for later work

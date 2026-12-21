@@ -44,12 +44,12 @@ that the tool is currently doing work.
 
 ## Rendering and compatibility
 
-[`OmniToolAppearance`](../demo/src/main/java/dev/mycraft/copperline/OmniToolAppearance.java)
+[`OmniToolAppearance`](../coppermine/src/main/java/dev/zythis/coppermine/OmniToolAppearance.java)
 is a read-only projection of the existing components. Its bounded value excludes
 UUID, name, exact experience, core color and entities. A creative/JEI example
 can therefore be rendered without assigning it an identity or refreshing stats.
 
-[`OmniToolItemModel`](../demo/src/main/java/dev/mycraft/copperline/client/OmniToolItemModel.java)
+[`OmniToolItemModel`](../coppermine/src/main/java/dev/zythis/coppermine/client/OmniToolItemModel.java)
 bakes sixteen reusable GUI/held part pairs when resources load. Immutable
 perspective wrappers select the authored icon in GUI and physical geometry in
 hands, item frames and dropped items. Each view keeps at most 256 immutable
@@ -68,7 +68,7 @@ fittings instead of replacing an advanced tool with the original basic sprite.
 
 ## Authoring and verification
 
-The hammer's original Copperline assets are generated with stock Python. Its
+The hammer's original Coppermine assets are generated with stock Python. Its
 striking faces take the tool's core tint, and its exposed gear faces and handle
 details have their own fixed palettes.
 

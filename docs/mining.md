@@ -1,8 +1,8 @@
 # Ada’s trade ledgers
 
-Working the quarry, woods, fields and workshop yourself builds persistent trade ranks that stay with you when you die. Type `/copperline skills` to inspect all active trades together, or check `/copperline mining`, `/copperline harvest` and `/copperline build` (`/copperline craft`) individually.
+Working the quarry, woods, fields and workshop yourself builds persistent trade ranks that stay with you when you die. Type `/coppermine skills` to inspect all active trades together, or check `/coppermine mining`, `/coppermine harvest` and `/coppermine build` (`/coppermine craft`) individually.
 
-## Mining (`/copperline mining`)
+## Mining (`/coppermine mining`)
 
 Take a pickaxe to the generator or an ore vein, or pan four cobblestone in flowing water with a Fiber Mesh. Every eligible unplaced stone you mine earns **1 mark**, hand-sifting four cobble earns **2 marks**, and mining ore or ancient debris earns **3 marks**.
 
@@ -29,7 +29,7 @@ The Mining tree's **Quarry Mastery** increases ordinary mineral pocket materials
 
 Pockets in ore give extra pieces of what your pick actually harvested (1 extra at Ranks 1–3, scaling to 2–3 at higher ranks). Diamond and emerald join ore pockets at **Assayer** (Rank 4). With Silk Touch you receive stone pocket supplies instead. Ultimine credits every eligible block in the vein while sharing one bonus roll per server tick.
 
-## Harvesting (`/copperline harvest`)
+## Harvesting (`/coppermine harvest`)
 
 Fell grown trees, clear wild grass and foliage, or harvest ripe crops by hand, tool, right-click, or Ultimine. Logs, stems, mushroom caps, gourds (melon and pumpkin), torchflowers, chorus flowers, and ripe crops earn **2 marks**. Natural leaves, wart blocks, mangrove roots, wild grass, ferns, dead bushes, vines, sugar cane, kelp, bamboo, cactus, chorus stems, and ripe berries earn **1 mark**. Re-placed blocks and unripe crops do not award marks.
 
@@ -50,7 +50,7 @@ Your first harvest find arrives within 10 harvests, awarding extra matching logs
 
 **Woodland Mastery** increases materials from timber, crop, forage and shearing finds by `40% × mastery rank / (mastery rank + 20)`, adding to Timbercraft or Field Bounty once per reward stack. That is +8% at mastery rank 5 and +20% at rank 20 on average. Fractional gains can add an item even to a one-item find. **Woodland Rhythm** remains the axe-speed talent; ordinary harvested drops, find chances, marks and XP are unchanged.
 
-## Building & Engineering (`/copperline build` or `/copperline craft`)
+## Building & Engineering (`/coppermine build` or `/coppermine craft`)
 
 Craft multi-part recipes, work at a Project Table, build structures and bridges, install machinery, fit workshop drawers or liners, and complete witnessed machine commissions.
 
@@ -59,7 +59,7 @@ Craft multi-part recipes, work at a Project Table, build structures and bridges,
 - **Fittings** earn **6 marks** for a Barrel Drawer, **16** for a Packed Barrel Drawer and **8** per Crucible Core type on your first installation of each kind. A Kiln Liner still earns **10 marks**.
 - **Placement** earns **1 mark** for architectural blocks and **3 marks** for workshop blocks and machines. Moving the same block type uses up reclaimed units first. Eligible structures return matching supplies up to 50% on Easy, 35% on Normal or 25% on Expert and Extreme. Each delivered reserve parcel earns **1 XP**.
 - **Hand Cranking** earns **1 Builder mark** per second of active use. Reverse turns count. Both hands and all cranks share the interval. Cranking alone grants no Minecraft XP, supplies or progress toward the next dividend.
-- **Machine Milestones:** Completing Copperline’s witnessed machine trials, drawings, and compact fabrications awards **12–22 marks** once per milestone plus an immediate engineering supply dividend (and bonus XP on milestones without built-in advancement XP).
+- **Machine Milestones:** Completing Coppermine’s witnessed machine trials, drawings, and compact fabrications awards **12–22 marks** once per milestone plus an immediate engineering supply dividend (and bonus XP on milestones without built-in advancement XP).
 
 The table shows base amounts before mode and price limits. See [Building balance](building-balance.md) for examples, including the craft and placement limits.
 
@@ -78,7 +78,7 @@ The table shows base amounts before mode and price limits. See [Building balance
 
 ## What to do with the XP
 
-Open the **Ada’s Supply Shelf** chapter in the quest book. Each shelf is a row of parcel icons; hover for the price, click one, then click **[Buy]**, **[×4]** or **[Stack]**. **[Stack]** buys up to a full stack of the item, or as many parcels as you can afford short of that (`/copperline shop buy <id> stack`, or `<id> <1–64>` for a count). A locked parcel stays off the book's shelf until you unlock it, and chat says “New on Ada’s shelf: …” when it arrives (the game grants a hidden `mycraft:shop/offer/<id>` advancement, checked every five seconds; in an FTB team, a teammate's unlock shows the parcel to everyone, but only players who meet the unlock can buy it). Or open `/copperline shop` in chat and click a shelf tab (`[Supplies & Parts]`, `[Wheels & Tools]`, `[Machines]`, `[Metals & Gems]`, or `[All]`), or buy directly with `/copperline shop buy <id>`. All three run the same purchase: it checks the unlock, your balance and your inventory room each time. A sale plays the experience chime and a refusal plays a villager’s “no”, so you hear the result with the book open; the receipt goes to chat and the action bar. The book can’t show your balance, so each shelf page links the chat shelf, which does. These prices come out of the same XP bar you use for enchanting. Spending leaves all of your trade ranks intact.
+Open the **Ada’s Supply Shelf** chapter in the quest book. Each shelf is a row of parcel icons; hover for the price, click one, then click **[Buy]**, **[×4]** or **[Stack]**. **[Stack]** buys up to a full stack of the item, or as many parcels as you can afford short of that (`/coppermine shop buy <id> stack`, or `<id> <1–64>` for a count). A locked parcel stays off the book's shelf until you unlock it, and chat says “New on Ada’s shelf: …” when it arrives (the game grants a hidden `mycraft:shop/offer/<id>` advancement, checked every five seconds; in an FTB team, a teammate's unlock shows the parcel to everyone, but only players who meet the unlock can buy it). Or open `/coppermine shop` in chat and click a shelf tab (`[Supplies & Parts]`, `[Wheels & Tools]`, `[Machines]`, `[Metals & Gems]`, or `[All]`), or buy directly with `/coppermine shop buy <id>`. All three run the same purchase: it checks the unlock, your balance and your inventory room each time. A sale plays the experience chime and a refusal plays a villager’s “no”, so you hear the result with the book open; the receipt goes to chat and the action bar. The book can’t show your balance, so each shelf page links the chat shelf, which does. These prices come out of the same XP bar you use for enchanting. Spending leaves all of your trade ranks intact.
 
 The offers live in `data/mycraft/copperline/shop.json`. The game reads it for the command and JEI, and `scripts/quests.py build` writes the quest-book shelf from it, so the two can’t disagree.
 
@@ -86,7 +86,7 @@ Prices are anchored around **1 Cobblestone = 1.5 XP** (`16 × Cobblestone` for `
 
 **Tuning (this pass).** Deepslate and netherrack fell from 3 XP a block to 2, closer to cobble’s 1.5, since a crucible core makes both renewable. Obsidian fell from 12 to 10 a block. New: bone meal for the garden (2 XP each), fluid pipes for plumbing a Lava Well, and the Lava Well itself once you’ve built one. A shop-bought Lava Well has no core and a Solar Hearth’s heat.
 
-### Shelf 1 · Supplies & Parts (`/copperline shop supplies`)
+### Shelf 1 · Supplies & Parts (`/coppermine shop supplies`)
 
 | Parcel | Command ID | XP points | Available |
 | --- | --- | ---: | --- |
@@ -104,9 +104,9 @@ Prices are anchored around **1 Cobblestone = 1.5 XP** (`16 × Cobblestone` for `
 | 2 × Andesite Casing | `casing` | 18 | Building 3 · **Mason** |
 | 4 × Andesite Alloy | `alloy` | 20 | Building 3 · **Mason** |
 | 8 × Create Fluid Pipe | `fluid_pipe` | 24 | Fabricate a **Lava Well** |
-| 8 × Copperline Conduit | `conduit` | 28 | Focus a Kindled **Solar Heat Receiver** |
+| 8 × Coppermine Conduit | `conduit` | 28 | Focus a Kindled **Solar Heat Receiver** |
 
-### Shelf 2 · Wheels & Tools (`/copperline shop tools`)
+### Shelf 2 · Wheels & Tools (`/coppermine shop tools`)
 
 | Parcel | Command ID | XP points | Available |
 | --- | --- | ---: | --- |
@@ -121,7 +121,7 @@ Prices are anchored around **1 Cobblestone = 1.5 XP** (`16 × Cobblestone` for `
 | 1 × Obsidian Crucible Core | `obsidian_core` | 144 | Fit a **Crucible Core** and fire a **Carbon Pellet** |
 | 2 × Create Crushing Wheel | `crushing_wheels` | 160 | File **The copper streak** |
 
-### Shelf 3 · Unlocked Machines (`/copperline shop machines`)
+### Shelf 3 · Unlocked Machines (`/coppermine shop machines`)
 
 | Parcel | Command ID | XP points | Available |
 | --- | --- | ---: | --- |
@@ -141,7 +141,7 @@ Prices are anchored around **1 Cobblestone = 1.5 XP** (`16 × Cobblestone` for `
 | 1 × Mechanical Assembly Golem | `assembly_golem` | 240 | Craft a **Mechanical Assembly Golem** |
 | 1 × Quarry Refinery | `quarry_refinery` | 256 | Fabricate a Quarry Refinery |
 
-### Shelf 4 · Metals & Gems (`/copperline shop materials`)
+### Shelf 4 · Metals & Gems (`/coppermine shop materials`)
 
 The [materials shelf](materials-shelf.md) offers ingots and sheets for all ten
 metal families, plus diamonds and emeralds. Obtain each exact form once to

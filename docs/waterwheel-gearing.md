@@ -22,7 +22,7 @@ This drive folds back and forth across **two rows**. It takes five pairs of cogw
 
 If the shaft is shared, set each mill separately and align the direction of rotation. Check actual RPM after changing gears. A faster connected drive may keep the shaft above your selection. Once the shaft slows, its machines draw less stress while the water-driven mills keep their four-wheel capacity. A standard mill can run a Mechanical Press at 128 RPM.
 
-The [server readings](evidence/hydraulics.md) include this [reference rig](../demo/src/testmod/java/dev/mycraft/copperline/HydraulicRigGameTests.java) and a separate flat-wheel test. A flat wheel needs a current passing along its rim. Water straight underneath its hub did not turn it.
+The [server readings](evidence/hydraulics.md) include this [reference rig](../coppermine/src/testmod/java/dev/zythis/coppermine/HydraulicRigGameTests.java) and a separate flat-wheel test. A flat wheel needs a current passing along its rim. Water straight underneath its hub did not turn it.
 
 ## Seal the water in: Advanced and Industrial mills
 

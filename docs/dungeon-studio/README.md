@@ -22,11 +22,11 @@ The folder contains the editable plan, the encounter embedded in the seal, compr
 
 ## Run a native trial
 
-On a configured Copperline development checkout with Java 21 and the demo mod cache, use the isolated test profile. Keep the ZIP's original name. The profile admits only its named structure resource and puts test data under `runs/underworks-studio`.
+On a configured Coppermine development checkout with Java 21 and the Coppermine mod cache, use the isolated test profile. Keep the ZIP's original name. The profile admits only its named structure resource and puts test data under `runs/underworks-studio`.
 
 ```powershell
 $pack = (Get-Item .local/rooms/bellworks-01/*.zip).FullName
-.\gradlew.bat --offline --console=plain -Pdemo -PcopperTests -I gradle/dungeon-studio.gradle "-PstudioPack=$pack" runGameTestServer
+.\gradlew.bat --offline --console=plain -Pcoppermine -PcopperTests -I gradle/dungeon-studio.gradle "-PstudioPack=$pack" runGameTestServer
 ```
 
 Look for the `studio_draft` batch and a successful GameTest summary. The dedicated trial resolves the enabled draft, places it in the server, checks the compass sightline, uses native levers, waits for every formation, removes the guardians through their normal death handling, and checks the gate, outlet and unclaimed cache. It moves the test player between interactions. It measures neither pathfinding nor combat balance. Native results belong to the run log. The offline bundle stays marked pending.
@@ -61,8 +61,8 @@ Each request allows 3,200 output tokens. The default is one request. `--repairs 
 
 ## Rehearse and revise
 
-1. Enable the generated ZIP as a data pack in a disposable Copperline QA world. For an existing QA world, put the ZIP in its `datapacks` folder and reopen that world. The studio never installs anything. Only load packs you trust.
-2. Run `/copperline qa dungeons`. Wait for the installation announcement and run it again if needed. Pick the draft by name or use the exact `/copperline qa goto` command printed by the builder. Up to 16 sorted draft resources appear after the six standard courts. The directory lists installed plots too, preserving manual edits across pack removal.
+1. Enable the generated ZIP as a data pack in a disposable Coppermine QA world. For an existing QA world, put the ZIP in its `datapacks` folder and reopen that world. The studio never installs anything. Only load packs you trust.
+2. Run `/coppermine qa dungeons`. Wait for the installation announcement and run it again if needed. Pick the draft by name or use the exact `/coppermine qa goto` command printed by the builder. Up to 16 sorted draft resources appear after the six standard courts. The directory lists installed plots too, preserving manual edits across pack removal.
 3. Look at the entrance from eye level before opening the preview. Can a fresh player read the rule, spot the central landmark and decide where to go? Stand at the lookout and check whether it has a useful line of sight. See whether both sides of the loop offer cover.
 4. Use **Try room** at the Schematic Table. Walk the wrong order, reset the levers, then solve it. Verify the warning gives time to reposition, the second wave has room to arrive, the bars open only at victory, and the return is obvious. On Peaceful, test the survey compass through the slit. Creative rehearsal does not measure survival difficulty. Use the chat links to restart or return.
 5. Save a ledger note with a bay, observation and desired change. For example, *C2. From the west aisle the bell is above my view. Lower it while preserving the warden's path.* Export any hand edits before resetting that plot. A bulk dungeon rebuild skips installed drafts. A new compiled structure gets a separate plot.
@@ -75,9 +75,9 @@ py -3.13 scripts/dungeon_studio.py prompt --brief .local/rooms/notes.txt --revis
 
 ## Play and publish the shipped library
 
-The library ships the eight Terra rooms from Mara's Dark Seed through Borrowedday Exchange. Open `/copperline qa library` to browse them by page. Click a name to build its plot on demand. Once chat announces that the plot is ready, click the announcement to visit and use **Try room** at its Schematic Table.
+The library ships the eight Terra rooms from Mara's Dark Seed through Borrowedday Exchange. Open `/coppermine qa library` to browse them by page. Click a name to build its plot on demand. Once chat announces that the plot is ready, click the announcement to visit and use **Try room** at its Schematic Table.
 
-Fresh Underworks cells draw a library room at about half of their court sites. Earlier cells, including partially generated ones, keep access to the catalog version they started with. The list is append-only. The authoring JSON lives under `demo/content/underworks` and the game ships only the compressed structures and manifest. Run `py -3.13 scripts/dungeon_library.py check` to verify that rebuilding the blueprints reproduces the shipped structures.
+Fresh Underworks cells draw a library room at about half of their court sites. Earlier cells, including partially generated ones, keep access to the catalog version they started with. The list is append-only. The authoring JSON lives under `coppermine/content/underworks` and the game ships only the compressed structures and manifest. Run `py -3.13 scripts/dungeon_library.py check` to verify that rebuilding the blueprints reproduces the shipped structures.
 
 From a synced checkout, install the studio Python dependencies and use the usual Java 21 setup. Authenticate Git and GitHub CLI for Coppermine, then set `OPENAI_API_KEY` in the process environment. This makes eight paid Terra requests, compiles the results, runs the native trials in a new worktree and creates and merges a PR on success.
 
@@ -91,7 +91,7 @@ Give `--brief` a directory of text files to cycle through different briefs. Remo
 py -3.13 scripts/dungeon_library.py publish .local/rooms/next-01
 ```
 
-If the native tests fail, inspect the worktree and log printed by the command. If main advances or GitHub blocks the merge, the PR stays open. Sync main locally and use **Play Copperline.cmd** to launch with merged rooms. Screenshots, HTML previews and API receipts stay in the local batch folder.
+If the native tests fail, inspect the worktree and log printed by the command. If main advances or GitHub blocks the merge, the PR stays open. Sync main locally and use **Play Coppermine.cmd** to launch with merged rooms. Screenshots, HTML previews and API receipts stay in the local batch folder.
 
 ## What the compiler owns
 

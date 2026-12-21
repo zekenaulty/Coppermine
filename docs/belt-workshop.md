@@ -2,7 +2,7 @@
 
 Wear a Work Belt in its Curios belt slot and press **E** to open it. You can also use a held belt or its separate terminal. Opening the belt does not require a Belt Terminal fitting. The Omni-Tool’s **Shift + middle-click** selector shows belt status and maintenance controls.
 
-The selector shows the held tool, its selected mode and condition, and its available functions. Choosing a mode retains the existing sneak-use alternate. The selector key remains rebindable in Minecraft's Copperline Equipment controls.
+The selector shows the held tool, its selected mode and condition, and its available functions. Choosing a mode retains the existing sneak-use alternate. The selector key remains rebindable in Minecraft's Coppermine Equipment controls.
 
 ## Open the belt with the inventory key
 
@@ -185,7 +185,7 @@ Maintenance settings retain the existing protected XP floor, finite allowance an
 
 In the Work Belt’s integrated Project Table or refinery workbench, Shift-click moves items between the hotbar and main inventory. A full destination leaves the remainder in place. Ctrl+Shift-click sends player items to supplies. From supplies either gesture extracts to the player inventory. Placed stations keep their usual shortcuts.
 
-In both kinds of station, **Alt-click** an ingredient to put it into the crafting grid, and **Ctrl+Shift-click** a grid square to send it to the other inventory than Shift would (#243). The full table is in [PLAY.md](../demo/PLAY.md).
+In both kinds of station, **Alt-click** an ingredient to put it into the crafting grid, and **Ctrl+Shift-click** a grid square to send it to the other inventory than Shift would (#243). The full table is in [PLAY.md](../coppermine/PLAY.md).
 
 ### Diagnosing slow inventory clicks
 

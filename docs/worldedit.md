@@ -1,6 +1,6 @@
 # WorldEdit
 
-WorldEdit is Copperline's in-game building tool. Use it to select regions, fill and reshape them, copy and paste with an
+WorldEdit is Coppermine's in-game building tool. Use it to select regions, fill and reshape them, copy and paste with an
 adjustable preview, and save **structure templates** for village and dungeon generation. It began as MazeQuest's
 MazeEdit editor, ported to Minecraft 1.21.1 and renamed.
 
@@ -19,11 +19,11 @@ The server config `serverconfig/mycraft-server.toml` has a `[worldEdit]` section
 | `permissionLevel` | `0` | Command permission level a wand holder also needs. Set `2` to restrict WorldEdit to operators who also carry the wand. |
 | `maxBlocks` | `1048576` | Largest selection, clipboard, shape, stack or move a single operation may use. Larger requests are refused before any block changes. |
 | `export` | `true` | Allows `template save --export` and `template pool add` to write into a source checkout. |
-| `exportRoot` | empty | Absolute path to a resources folder for exports. When empty, the first `demo/src/main/resources` found above the game directory is used. |
+| `exportRoot` | empty | Absolute path to a resources folder for exports. When empty, the first `coppermine/src/main/resources` found above the game directory is used. |
 
 Commands run from the server console or a function need operator level 2. `/we wand` gives a wand holder a spare wand.
 
-To edit the shipped village buildings, use [the Proving Ground](proving-ground.md). It is a flat Creative dimension that shows every building on its own plot, and its `/copperline qa` commands select, export and publish templates.
+To edit the shipped village buildings, use [the Proving Ground](proving-ground.md). It is a flat Creative dimension that shows every building on its own plot, and its `/coppermine qa` commands select, export and publish templates.
 
 ## Selecting
 
@@ -165,7 +165,7 @@ A template is a vanilla structure `.nbt` file. Any size works.
 | `/we template pool add <pool> <id> [weight]` | Adds an exported building to a survey-village pool, described in the next section. |
 
 The category can contain folders, for example `village/homes`. Template paths use lowercase letters, digits, `_`, `-` and
-`.`. An id typed without a namespace finds the Copperline template first. Prefix `minecraft:` to load a vanilla piece,
+`.`. An id typed without a namespace finds the Coppermine template first. Prefix `minecraft:` to load a vanilla piece,
 such as `minecraft:village/plains/houses/plains_small_house_1`.
 
 Save flags:
@@ -246,7 +246,7 @@ A style has two layers:
 2. **The world layer,** which fills in whatever the biome case left alone.
 
 Each block is repainted by the first layer that maps it. In a jungle, Sky Island cobblestone turns mossy. On the plains it becomes stone bricks. Both retain white terracotta. Blocks that no layer maps never change. These
-include machines, chests, plain glass and other Copperline blocks.
+include machines, chests, plain glass and other Coppermine blocks.
 
 | Biome case | Biomes | Main changes |
 | --- | --- | --- |
@@ -310,7 +310,7 @@ style as well, for example a `minecraft:rule` processor for random mossy blocks.
 | `/we palette show <style>` | Shows a style's family and block mappings. |
 | `/we palette apply <style> [--biome <biome>]` | Repaints the selection in place, as one building, in the biome at the selection's center or the named biome. One undo reverts it. |
 
-Style ids without a namespace find Copperline's, so `/we palette apply village_style/ocean` works. To preview a
+Style ids without a namespace find Coppermine's, so `/we palette apply village_style/ocean` works. To preview a
 building in each world's look, paste it three times and apply a different style to each copy. Add `--biome` to see
 a biome's look without traveling there, for example `/we palette apply village_style/sky --biome minecraft:cherry_grove`. Changes to a style apply
 to villages generated after the next build and restart.

@@ -1,6 +1,6 @@
 # Touring the Astra towns
 
-After pulling main, restart with **Play Copperline.cmd**. Make a new **singleplayer** world named exactly **Astra**, choose **Creative**, turn commands on and select **Superflat** under World. In the Overworld, type `/astra`. Leave flight on while the town builds. Wait for the ready message before switching towns. The first load can briefly stall while Minecraft places the fort.
+After pulling main, restart with **Play Coppermine.cmd**. Make a new **singleplayer** world named exactly **Astra**, choose **Creative**, turn commands on and select **Superflat** under World. In the Overworld, type `/astra`. Leave flight on while the town builds. Wait for the ready message before switching towns. The first load can briefly stall while Minecraft places the fort.
 
 ![Inkspire from the first arrival point](inkspire.png)
 
@@ -34,8 +34,8 @@ With Python and nbtlib installed, run from the repository root on Windows.
 python scripts/village_astra.py list
 python scripts/village_astra_build.py
 python scripts/village_astra_test.py
-.\gradlew.bat -Pdemo -PcopperTests -I gradle/astra-review.gradle runGameTestServer
-.\gradlew.bat -Pdemo jar
+.\gradlew.bat -Pcoppermine -PcopperTests -I gradle/astra-review.gradle runGameTestServer
+.\gradlew.bat -Pcoppermine jar
 ```
 
 None of these steps needs a provider key. Only `python scripts/village_astra.py run --out .local/fresh-astra` starts a new paid edition in an empty directory using OPENAI_API_KEY. It allows eight sequential calls capped at 12,000 output tokens each. An incomplete submission needs reconciliation before resume. Review the resulting decisions and receipts before replacing the numbered files here. Rebuild and test before shipping.

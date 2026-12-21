@@ -21,7 +21,7 @@ Precision Funnels now use Create's thin horizontal funnel geometry. Precision Ch
 | Stone Crucible | Reinforcing hoop, pouring lip and carry handle across fill states |
 | Freight Station | Manifest clip, relay hinge and dispatch latch |
 | Solar Panel, Heat Receiver and Thermal Cell | Absorber clamps, heat fins and gauge guards |
-| Copperline Conduit | Junction seam on the core |
+| Coppermine Conduit | Junction seam on the core |
 | Assembly Golem | Pedestal maker plate and fasteners, preserving its articulated craftsman |
 
 The decorative moving parts read the machine's actual shaft speed. They reverse with the drive and stop at zero RPM. Shaft motion does not necessarily mean material is currently being processed. Active casing textures continue to show that distinction. Unpowered equipment receives static fittings rather than an imaginary motor.
@@ -34,7 +34,7 @@ These renderers reuse cached Create partial models. They add no server ticks, in
 
 ## Kiln fan-heat correction
 
-An enclosed kiln now accepts ordinary furnace and blasting recipes under fan heat, including kelp, food and Copperline carbon pellets. The old eligibility helper excluded smoking-compatible foods and pack items outside a narrow assay list. That was why kelp and carbon pellets stalled despite having furnace recipes.
+An enclosed kiln now accepts ordinary furnace and blasting recipes under fan heat, including kelp, food and Coppermine carbon pellets. The old eligibility helper excluded smoking-compatible foods and pack items outside a narrow assay list. That was why kelp and carbon pellets stalled despite having furnace recipes.
 
 The correction keeps the existing fan interval, drive requirements, fuel fallback and fan-work XP rules. Filled or packed containers, specialized cooking serializers, nonrecipes and invalid output quantities remain excluded. An exposed Create lava fan retains Create's own processing rules.
 
@@ -48,7 +48,7 @@ The correction keeps the existing fan interval, drive requirements, fuel fallbac
 - Native screenshots inspected fitting profiles against Create counterparts, the crusher and refinery gears, the four washer fans, the thermal retrofit, the workbench/golem, solar fittings and gearbox cover. The original water-mill shaft remained visible with Flywheel enabled. See [workbench](evidence/workbench-details-035.png), [refinery](evidence/refinery-details-035.png), [thermal retrofit](evidence/kiln-exchanger-035.png), [solar fittings](evidence/solar-details-035.png) and [gearbox](evidence/transmission-gears-035.png).
 - A [409-file hash comparison](evidence/machine-visuals-035-behavior.json) covers existing common Java, recipes, tags, quests and overrides. Only `KilnFanHeat.java` changed among those files. The visual work is confined to client rendering and assets. Runtime version metadata is now 0.35.0.
 
-The release is `dist/mycraft-demo-0.35.0.zip`, SHA-256 `d6337cbde01fa0f7a0f4cdd89a391d5ca2fc2f803c5e03263585ec5c51c53a6d`. Restart the development client to load the compiled changes. Existing machines need no migration or replacement.
+This check used `dist/mycraft-demo-0.35.0.zip`, SHA-256 `d6337cbde01fa0f7a0f4cdd89a391d5ca2fc2f803c5e03263585ec5c51c53a6d`. Restart the development client to load the compiled changes. Existing machines need no migration or replacement.
 
 ## Notes for later visual work
 

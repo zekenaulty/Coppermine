@@ -1,4 +1,4 @@
-# Recover a Copperline workstream
+# Recover a Coppermine workstream
 
 Start with the [project rules](../../AGENTS.md). A new agent should be able to continue from a single issue number with no private chat history.
 

@@ -1,4 +1,4 @@
-# Transfer stored supplies — Copperline 0.36.3
+# Transfer stored supplies — Coppermine
 
 The **Transfer** card adds one temporary item slot beside your workshop.
 Use it to move supplies between a placed or portable workstation and a

@@ -1,8 +1,8 @@
 # FE power from the solar line
 
-Copperline makes Forge Energy (FE) from the same solar parts as its heat. The generators and batteries compress in the same tiers as the panels, cells and hearths. Copperline Conduits carry FE on the same segments as heat and items.
+Coppermine makes Forge Energy (FE) from the same solar parts as its heat. The generators and batteries compress in the same tiers as the panels, cells and hearths. Coppermine Conduits carry FE on the same segments as heat and items.
 
-The pack has no other FE mod. Copperline's electric lights are its FE consumers.
+The pack has no other FE mod. Coppermine's electric lights are its FE consumers.
 
 ## Generators (4× a tier)
 
@@ -51,9 +51,9 @@ A battery is a rewired thermal cell with brass trim. Its lamp gauge brightens as
 
 ## Connecting
 
-A generator sends FE into a battery or machine it touches, and into any Copperline Conduit it touches. A solar generator connects on its sides and bottom, never through its face to the sky. Conduits draw an arm to every block with an FE port.
+A generator sends FE into a battery or machine it touches, and into any Coppermine Conduit it touches. A solar generator connects on its sides and bottom, never through its face to the sky. Conduits draw an arm to every block with an FE port.
 
-Generators serve **machines and lights first**, and batteries take what is left. Batteries discharge only into machines and lights, never into another battery. That way, two batteries on one line keep their own charge. Wrench a conduit arm, or crouch-use an Omni Tool on it, to close that face to everything at once. To stop FE at one face only, use an Omni Tool on it and switch its energy **Insert** off. An energy face can also **Extract** from storage that does not push by itself. See [Copperline Conduits](conduits.md).
+Generators serve **machines and lights first**, and batteries take what is left. Batteries discharge only into machines and lights, never into another battery. That way, two batteries on one line keep their own charge. Wrench a conduit arm, or crouch-use an Omni Tool on it, to close that face to everything at once. To stop FE at one face only, use an Omni Tool on it and switch its energy **Insert** off. An energy face can also **Extract** from storage that does not push by itself. See [Coppermine Conduits](conduits.md).
 
 ## Red alloy wire and electric lights
 
@@ -65,7 +65,7 @@ Red alloy wire also carries redstone while it carries FE. The first segment take
 
 - FE still travels through every connected strip, regardless of color. A color boundary never adds a second power path.
 - Redstone passes between two bare wires or two wires of the same color. A bare strip next to a covered strip is a signal break. Vanilla components have no color and can deliberately bridge circuits.
-- A covered run taps one matching redstone channel on a Copperline conduit. Match the port color at both input and output. An inverted output on a different color stays off. Bare wire still uses the port's selected color. The conduit carries all 16 channels, so separate station signals can share the trunk. The jacket does not configure station logic.
+- A covered run taps one matching redstone channel on a Coppermine conduit. Match the port color at both input and output. An inverted output on a different color stays off. Bare wire still uses the port's selected color. The conduit carries all 16 channels, so separate station signals can share the trunk. The jacket does not configure station logic.
 - A [Channel Switch](conduits.md#channel-switches) or [Channel Button](conduits.md#channel-buttons) powers covered wire only on its own color. One panel can drive several covered runs.
 - Fit carpet to the conduit itself for a route label in either casing mode. A yellow band can mark a trunk that carries red, blue and every other channel together. Shears remove the band without changing ports or links.
 

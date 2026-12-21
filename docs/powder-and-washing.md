@@ -43,7 +43,7 @@ powder by changing the unit of the recipe. These are independent probability
 rolls, so a particular batch can differ from the average.
 
 This calibration follows finished zinc yield: native Create washes crushed
-raw zinc into nine nuggets with a 25% powder chance, while a Copperline fine
+raw zinc into nine nuggets with a 25% powder chance, while a Coppermine fine
 washes into grains worth two nuggets. The new byproduct connects the pack's
 actual cobblestone-derived fines to that existing industrial supply idea.
 
@@ -140,9 +140,9 @@ spending; they do not prevent a configured hopper or funnel from taking goods.
 
 ## Source records
 
-- [Manual and processing recipes](../demo/src/main/resources/data/mycraft/recipe/)
-- [Native-ID washing overrides](../demo/src/main/resources/data/create/recipe/splashing/)
+- [Manual and processing recipes](../coppermine/src/main/resources/data/mycraft/recipe/)
+- [Native-ID washing overrides](../coppermine/src/main/resources/data/create/recipe/splashing/)
 - [Bulk assay generator](../scripts/assay_piles.py)
-- [Advanced Refinery](../demo/src/main/java/dev/mycraft/copperline/AdvancedRefineryEntity.java)
+- [Advanced Refinery](../coppermine/src/main/java/dev/zythis/coppermine/AdvancedRefineryEntity.java)
 - [Pinned Create zinc washing](https://github.com/Creators-of-Create/Create/blob/mc1.21.1-6.0.10/src/generated/resources/data/create/recipe/splashing/crushed_raw_zinc.json)
 - [Pinned Create gunpowder filling](https://github.com/Creators-of-Create/Create/blob/mc1.21.1-6.0.10/src/generated/resources/data/create/recipe/filling/gunpowder.json)

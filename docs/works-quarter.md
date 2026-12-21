@@ -1,8 +1,8 @@
 # The works quarter
 
-Every new Copperline settlement now has a works quarter: a street of large production buildings past the last houses. The [job houses](village-jobs.md) are vanilla homes refitted around one machine. A works building is drawn from an empty lot, with a whole production line built in. Each one is also a home with its own resident specialist, bed, crafting table and job site. Each is also an industry plan, so a village specialist can commission one from you.
+Every new Coppermine settlement now has a works quarter: a street of large production buildings past the last houses. The [job houses](village-jobs.md) are vanilla homes refitted around one machine. A works building is drawn from an empty lot, with a whole production line built in. Each one is also a home with its own resident specialist, bed, crafting table and job site. Each is also an industry plan, so a village specialist can commission one from you.
 
-The quarter has two buildings: the **lumber mill** and the **ore dressing works**. Like the job houses, they appear only in newly generated or placed Copperline settlements. Existing chunks are not rebuilt on update. Like the village industry, they keep their own materials in every world style, so a generated building still matches its plan.
+The quarter has two buildings: the **lumber mill** and the **ore dressing works**. Like the job houses, they appear only in newly generated or placed Coppermine settlements. Existing chunks are not rebuilt on update. Like the village industry, they keep their own materials in every world style, so a generated building still matches its plan.
 
 ## Finding it
 
@@ -46,7 +46,7 @@ Both buildings are on the [industry board](village-industry.md), under the **wor
 | Lumber mill | Sawyer | The plank saw cuts planks | Eight bone meal to the barrel inside the door | A tree pot |
 | Ore dressing works | Ore Dresser (village rank 2, 100 reputation) | The last millstone grinds, and the wash depot washes | None | Two millstones |
 
-The lumber mill's cargo is useful: the delivered bone meal feeds the pot through the ceiling conduit. Both commissions appear in the quest book under **The Village on the Clock**. `/copperline village industry dictionary` lists both plans with their materials. A Ponder scene for each is on the Survey Compass and on the building's own job site.
+The lumber mill's cargo is useful: the delivered bone meal feeds the pot through the ceiling conduit. Both commissions appear in the quest book under **The Village on the Clock**. `/coppermine village industry dictionary` lists both plans with their materials. A Ponder scene for each is on the Survey Compass and on the building's own job site.
 
 ## How a village places them
 

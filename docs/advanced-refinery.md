@@ -1,4 +1,4 @@
-# Advanced Refinery and benchhands · Copperline 0.36.5
+# Advanced Refinery and benchhands · Coppermine
 
 For automatic diamonds, alloy priorities, shared ingredient requests and the server activity events, see [Workshop recipe preferences](workshop-planning.md). The refinery's coal and carbon route is the default diamond route.
 
@@ -34,7 +34,7 @@ The kiln bay, personal smelting tray and golem-requested ingredient smelting req
 
 Use a **Solar Hearth of any tier** on the refinery to install one. Crouch-use also works. The installed hearth retains its paid item, thermal store and heat cap. It takes priority over external sources for **both the kiln and processing golems** using that station. A capped or paused internal hearth cannot be bypassed by putting a hotter block below a worker. With no hearth installed, heat under the station or worker works as before.
 
-The installed hearth is a source, store and receiver in the existing heat graph. Connect Copperline Conduits at its sides or bottom to share heat with panels, receivers and thermal cells. The graph divides the real watt budget across receivers; installing the hearth does not duplicate heat for every connection. Redstone pauses delivery and holds the stored reserve while allowing it to charge.
+The installed hearth is a source, store and receiver in the existing heat graph. Connect Coppermine Conduits at its sides or bottom to share heat with panels, receivers and thermal cells. The graph divides the real watt budget across receivers; installing the hearth does not duplicate heat for every connection. Redstone pauses delivery and holds the stored reserve while allowing it to charge.
 
 **Refine** reports the heat level and whether it comes from inside or below. The **Hearth** button returns the installed hearth, including its heat and cap, so another tier can be fitted. Packing the refinery preserves it too; resetting an otherwise empty refinery returns it with the other fittings. Freeing the bottom makes room for a shaft, hopper or precision extraction connection.
 
@@ -235,7 +235,7 @@ The Precision Funnel and Precision Chute retain their Create geometry. Selected 
 
 See [drawer](evidence/demand-drawer-0361.png), [workshop](evidence/demand-workshop-0361.png), [recovered drawing](evidence/restored-blueprint-0361.png), [crafted result](evidence/restored-fabrication-0361.png), [native receipt](evidence/demand-0361-client.txt) and [verification record](evidence/demand-0361-verification.json). Local logs and the reproducible disposable client live under `.local/demand-0361/`.
 
-Current import: `dist/mycraft-demo-0.36.1.zip`, SHA-256 `6aece2d7f4f39db56b62b753a22897d4d5179dfbac7e0d921eef28d69a8218da`. Restart the development client to load it. No player save was edited.
+The 0.36.1 test used `dist/mycraft-demo-0.36.1.zip`, SHA-256 `6aece2d7f4f39db56b62b753a22897d4d5179dfbac7e0d921eef28d69a8218da`. Restart the development client to load it. No player save was edited.
 
 ## Earlier 0.36.0 verification
 

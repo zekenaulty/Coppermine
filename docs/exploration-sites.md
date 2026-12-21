@@ -10,13 +10,13 @@ In [The Underworks](dungeon-world.md#find-a-place-worth-exploring), **Vaults** m
 
 Sign the far station in Fieldwork to earn Ada’s compass. Crouch-right-click **in the air** to change mode. Right-click the air to refresh the bearing. Postmark mode still lets you take rubbings by crouch-using the marked block. An older named quest compass calibrates on its first use after the lesson. If you lose it, the Project Table can build a replacement from a regular compass, paper and two copper ingots.
 
-Use `/copperline exploration` to read your personal atlas. Every sixteen distinct Survival chunks visited earn 2–6 vanilla XP, depending on your rank. Walker, Scout, Wayfinder, Surveyor and Cartographer begin at 0, 32, 128, 384 and 1,024 chunks. At Scout your bearings gain an elevation, handy when tunnelling toward a village. Entering a new survey site earns 8 XP once per explorer. The dimension generation count is a separate server-wide figure measured since installation. A friend's charted territory and old chunks can still be new to you.
+Use `/coppermine exploration` to read your personal atlas. Every sixteen distinct Survival chunks visited earn 2–6 vanilla XP, depending on your rank. Walker, Scout, Wayfinder, Surveyor and Cartographer begin at 0, 32, 128, 384 and 1,024 chunks. At Scout your bearings gain an elevation, handy when tunnelling toward a village. Entering a new survey site earns 8 XP once per explorer. The dimension generation count is a separate server-wide figure measured since installation. A friend's charted territory and old chunks can still be new to you.
 
 For supplies and encounters see [settlements and vaults](expedition-settlements.md). For the flight controls see [Flying the Clockwork Chopper](clockwork-chopper.md).
 
 For an End expedition, use the [Wilds stronghold route](end-journey.md). Eyes find native strongholds in the Wilds; peaceful home worlds keep their survey settlements and do not generate strongholds.
 
-For a reproducible tour, create a **Copperline Hub** with seed **672941**. Coordinates give the floor in the corresponding dimension. Each standalone preset with that seed uses its home dimension's placement pattern. Allow for the protected starting area before setting out.
+For a reproducible tour, create a **Coppermine Hub** with seed **672941**. Coordinates give the floor in the corresponding dimension. Each standalone preset with that seed uses its home dimension's placement pattern. Allow for the protected starting area before setting out.
 
 | Expedition | X | Y | Z | What to look for |
 | --- | ---: | ---: | ---: | --- |

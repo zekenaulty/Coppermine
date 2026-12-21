@@ -48,7 +48,7 @@ Ponder first assembles the finished building, lifts away its walls and roof to e
 
 ## Existing worlds and commissions
 
-These templates govern newly generated Copperline expedition and placed settlements; they are not injected into every vanilla Wilds village pool. Existing chunks are not demolished, moved or rebuilt when the mod updates. Existing residents and player changes stay in place. To see the new exteriors, explore a new Copperline settlement or use the templates in a disposable creative world.
+These templates govern newly generated Coppermine expedition and placed settlements; they are not injected into every vanilla Wilds village pool. Existing chunks are not demolished, moved or rebuilt when the mod updates. Existing residents and player changes stay in place. To see the new exteriors, explore a new Coppermine settlement or use the templates in a disposable creative world.
 
 Industrial commission inspection retains the complete older layout alongside the current layout. A previously built workshop can still qualify when it matches the older plan and meets the existing production or delivery requirements. An unfinished commission already accepted before this update keeps its original plan and material requirements. The compatibility path accepts a complete layout, rather than combining convenient fragments from both designs. New unbuilt commissions present the current design by default.
 

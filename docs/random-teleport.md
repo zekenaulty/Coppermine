@@ -1,6 +1,6 @@
 # Random travel
 
-Use `/copperline rtp` to look for a safe landing **in your current world**. Use `/copperline rtp cancel` to stop. You can start another search five seconds after the previous request or its completed trip. Cancelling immediately leaves the original cooldown in place.
+Use `/coppermine rtp` to look for a safe landing **in your current world**. Use `/coppermine rtp cancel` to stop. You can start another search five seconds after the previous request or its completed trip. Cancelling immediately leaves the original cooldown in place.
 
 You can travel in a normal Overworld, Sky, Ocean, Stone or Wilds. The Hub, Nether, End and other restricted dimensions are excluded. Stand up and dismount first. Travellers must be alive, able to build and outside spectator mode. No operator permission is needed. These commands do not move your home, respawn point, claims or belongings.
 

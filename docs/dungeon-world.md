@@ -12,9 +12,9 @@ Food, torches, tools, armor and weapons retain their ordinary Minecraft uses. Pl
 
 ### Keep the existing Copperline route useful
 
-Name signed stops with `/copperline name home <name>` and `/copperline name node <name>`. After the press lesson, commission a new line by loading both stops and crouch-using a copper sheet at home. Transit Nodes let the line carry freight between worlds. Passenger service uses two stops in the same world. Existing commissioned lines remain open.
+Name signed stops with `/coppermine name home <name>` and `/coppermine name node <name>`. After the press lesson, commission a new line by loading both stops and crouch-using a copper sheet at home. Transit Nodes let the line carry freight between worlds. Passenger service uses two stops in the same world. Existing commissioned lines remain open.
 
-Once freight has travelled both ways, hold a Hearthstone in the main hand and sneak-right-click either signed station. One paper from the inventory pays for the ride to the other stop. Both stations must be loaded and the destination needs a clear landing. `/copperline waypoint` lists the two stop names; `/copperline waypoint <name>` also works from the departure station. Ordinary Hearthstone use in the air returns to the Dungeon Hold without spending paper.
+Once freight has travelled both ways, hold a Hearthstone in the main hand and sneak-right-click either signed station. One paper from the inventory pays for the ride to the other stop. Both stations must be loaded and the destination needs a clear landing. `/coppermine waypoint` lists the two stop names; `/coppermine waypoint <name>` also works from the departure station. Ordinary Hearthstone use in the air returns to the Dungeon Hold without spending paper.
 
 ## Find a place worth exploring
 
@@ -99,7 +99,7 @@ The shared encounter ledger remembers defeated guardians and completion. The gat
 
 ## Quest and journal evidence
 
-[The authored Underworks chapter](../demo/content/chapters/09-underworks.json) compiles into the FTB quest book and native Copperline journal. FTB progress belongs to the team; native advancements and journal entries belong to the individual player.
+[The authored Underworks chapter](../coppermine/content/chapters/09-underworks.json) compiles into the FTB quest book and native Copperline journal. FTB progress belongs to the team; native advancements and journal entries belong to the individual player.
 
 | Fact | Recorded only after |
 | --- | --- |
@@ -110,17 +110,17 @@ The shared encounter ledger remembers defeated guardians and completion. The gat
 | `mycraft:underworks/signal` | The encounter reports the accepted mechanism state witnessed by the player. |
 | `mycraft:underworks/conquered` | The encounter reports its completed finite challenge. This does not claim the cache. |
 
-`DungeonProgress` stores entry, mechanism and conquest notes in the existing personal `TravelAtlas`. A site's key includes its dimension and seal position. Repeating a callback or revisiting after reload does not increment its counter again. `/copperline exploration` includes these counts alongside existing exploration rank and chunk discoveries.
+`DungeonProgress` stores entry, mechanism and conquest notes in the existing personal `TravelAtlas`. A site's key includes its dimension and seal position. Repeating a callback or revisiting after reload does not increment its counter again. `/coppermine exploration` includes these counts alongside existing exploration rank and chunk discoveries.
 
 Actual Underworks entries use the existing site-discovery XP award. Surface survey structures retain their existing persisted-center discovery award; the additional seal note does not pay a second discovery. Taking a bearing, solving a signal or receiving conquest credit grants no extra items or mastery. Creative and spectator inspection do not earn these survival notes.
 
 ## Authoring and implementation
 
-You can edit all six courts in Minecraft. Use a Proving Gate or run `/copperline qa dungeons`, visit a marked room, and use its Schematic Table and ledger to return a draft for review. The [dungeon review walkthrough](proving-ground.md#review-an-underworks-court) covers room selection, mechanism edits, export and publication in a test save.
+You can edit all six courts in Minecraft. Use a Proving Gate or run `/coppermine qa dungeons`, visit a marked room, and use its Schematic Table and ledger to return a draft for review. The [dungeon review walkthrough](proving-ground.md#review-an-underworks-court) covers room selection, mechanism edits, export and publication in a test save.
 
-The source definitions are in [demo/content/dungeons](../demo/content/dungeons). `scripts/expedition_templates.py` places native geometry, signs, controls and feedback, then embeds each accepted source definition in its survey-seal block entity under `Schematic`. The generated native structures live in `data/mycraft/structure/expedition/v1`.
+The source definitions are in [coppermine/content/dungeons](../coppermine/content/dungeons). `scripts/expedition_templates.py` places native geometry, signs, controls and feedback, then embeds each accepted source definition in its survey-seal block entity under `Schematic`. The generated native structures live in `data/mycraft/structure/expedition/v1`.
 
-New Underworks cells also draw from the [Underworks studio library](dungeon-studio/README.md#play-and-publish-the-shipped-library). Use `/copperline qa library` for on-demand review plots. Existing cells keep the room selection they had when they were first generated.
+New Underworks cells also draw from the [Underworks studio library](dungeon-studio/README.md#play-and-publish-the-shipped-library). Use `/coppermine qa library` for on-demand review plots. Existing cells keep the room selection they had when they were first generated.
 
 The schema describes identity, encounter bounds, entry region, named native inputs, typed logic nodes, solution signal, finite waves, gate volume, indicators and a completion outlet. Positions are local to the seal. Rotation of the structure must rotate all of these together. The source does not contain arbitrary commands or executable player scripts.
 

@@ -39,7 +39,7 @@ Workers finish whole recipes. A target of seven oak planks takes two logs in Cra
 
 Look at the dock with Jade or Engineer’s Goggles, or hover over the status in the worker’s screen. The report shows the current order, what the worker is doing, and the workshop coordinates. For a blocked order it shows the elapsed wait and what to change. A Press making Carbon Pellets can tell you how many Coal Dust are missing. An Artisan preparing a stripped log can ask for the axe or Mechanical Saw it needs for that step. Work with a predictable finish shows an estimated time remaining. A missing supply has to arrive before the clock can predict a finish.
 
-To commission a Copperline fabrication plan, choose the output on a Mixer or an Artisan after learning the plan yourself. If an older order asks for a lesson you already know, select the output again at that worker. Give it the same constituents you would put in a Project Table. If a donor machine holds cargo that its plan cannot carry, the worker will ask you to unpack it.
+To commission a Coppermine fabrication plan, choose the output on a Mixer or an Artisan after learning the plan yourself. If an older order asks for a lesson you already know, select the output again at that worker. Give it the same constituents you would put in a Project Table. If a donor machine holds cargo that its plan cannot carry, the worker will ask you to unpack it.
 
 Golems leave solid metal storage blocks in reserve when an order needs ingots. A Press making an iron sheet can use an iron ingot or prepare one from nine nuggets. At a refinery it can request an ingot from ore. To spend an iron block on the job, unpack it yourself in the crafting grid. Workers can still turn a full set of ingots into a block when you order one.
 

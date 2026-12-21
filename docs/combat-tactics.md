@@ -39,9 +39,9 @@ in hand (15%), Steady Guard (10%) and Battle Endurance (10% × rank / (rank + 20
 A 10 HP hostile hit before armor becomes 6 HP with all three guards, or 5.5 HP with
 20 Battle Endurance ranks. The new techniques leave that calculation alone.
 
-[Extra Hearts](../demo/src/main/java/dev/mycraft/copperline/SkillTrees.java) costs
+[Extra Hearts](../coppermine/src/main/java/dev/zythis/coppermine/SkillTrees.java) costs
 64 × rank. All 20 purchases cost 13,440 Combat and raise base health from 20 to 60 HP.
-The last purchase buys 2 HP for 1,280. The first [Heart Strength](../demo/src/main/java/dev/mycraft/copperline/HeartProgress.java)
+The last purchase buys 2 HP for 1,280. The first [Heart Strength](../coppermine/src/main/java/dev/zythis/coppermine/HeartProgress.java)
 purchase buys **30 HP for 128** because it upgrades all 30 hearts at once. That is 150
 times the HP per point of the preceding purchase. At full health with 40% guard and
 no other mitigation, this changes the incoming hostile damage needed to defeat a

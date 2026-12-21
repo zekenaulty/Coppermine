@@ -1,6 +1,6 @@
 # Building rewards and production costs
 
-Building marks still advance rank and skill training. Minecraft XP funds Ada’s shelf, enchanting and other expenses. These are different rewards. Use `/copperline build` to see the active rates.
+Building marks still advance rank and skill training. Minecraft XP funds Ada’s shelf, enchanting and other expenses. These are different rewards. Use `/coppermine build` to see the active rates.
 
 Each industrial profile has three server settings under `building`.
 

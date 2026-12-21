@@ -46,9 +46,9 @@ A new tool has a **copper core**. It mines at stone tier, has 180 durability and
 | Other rotatable blocks (stairs, glazed terracotta, pillars, observers, pistons) | Turns 90° clockwise about the vertical | **Shift + right-click** steps through all valid facings or axes |
 | Non-rotatable blocks (stone, ores, planks) | Leaves right-click unused for offhand torches, blocks or food | — |
 
-**Omni Functions & Survey Instruments.** Press **Shift + middle mouse** (`Omni Functions` under **Copperline Equipment** in Controls) to check your equipped Work Belt, adjust Maintenance settings, or switch into a fitted **Survey Cord** (`Measure`) or **Survey Compass** and back to **Smart** mode. When no survey instruments are fitted, the mode grid is hidden.
+**Omni Functions & Survey Instruments.** Press **Shift + middle mouse** (`Omni Functions` under **Coppermine Equipment** in Controls) to check your equipped Work Belt, adjust Maintenance settings, or switch into a fitted **Survey Cord** (`Measure`) or **Survey Compass** and back to **Smart** mode. When no survey instruments are fitted, the mode grid is hidden.
 
-**Golem Link.** Press **R** (`Golem Link` under **Copperline Equipment**) while holding the Omni-Tool and looking at a golem dock or walking worker to pair it, press **Shift + R** on a golem to open its Power and Routes menu, press **R** on a storage or fluid block face to toggle port registration, or press **R** in the open to inspect the linked worker.
+**Golem Link.** Press **R** (`Golem Link` under **Coppermine Equipment**) while holding the Omni-Tool and looking at a golem dock or walking worker to pair it, press **Shift + R** on a golem to open its Power and Routes menu, press **R** on a storage or fluid block face to toggle port registration, or press **R** in the open to inspect the linked worker.
 
 **Wrench rules.** Halves of multi-block structures (doors, beds, tall plants, double chests and extended pistons) and turns that would leave a block unable to stand are refused. Without **Engineering**, Create machines decline rotation and explain how to fit a Create Wrench at a Project Table.
 

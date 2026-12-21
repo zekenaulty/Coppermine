@@ -89,7 +89,7 @@ The trial covers the early workshop and routes to the main tech and enchanting i
 
 ## Design and authoring
 
-[Create Sifting](https://wiki.mechanicalmods.net/mods/create-sifter/) provided the precedent for using the feed and mesh together. The [Ex Nihilo sieve](https://ex-nihilo-sequentia.readthedocs.io/en/1.16/sieve/) offered a useful progression from simple weaves. Copperline implements its own meshes on the existing refinery and uses the eleven existing external mod pins.
+[Create Sifting](https://wiki.mechanicalmods.net/mods/create-sifter/) provided the precedent for using the feed and mesh together. The [Ex Nihilo sieve](https://ex-nihilo-sequentia.readthedocs.io/en/1.16/sieve/) offered a useful progression from simple weaves. Coppermine implements its own meshes on the existing refinery and uses the eleven existing external mod pins.
 
 Run `python scripts/refinery_meshes.py` to regenerate the mesh crafts, recipe-book discoveries, and all 18 feed/mesh recipes; use `--check` to verify authored data. `scripts/metallurgy_tooling.py` no longer owns a separate Iron Mesh yield. The icon and mounted-screen pipeline remains in `scripts/art/refinery_meshes.py`.
 

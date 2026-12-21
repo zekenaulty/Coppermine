@@ -1,6 +1,6 @@
 # Station and Advanced Refinery Component Coverage Matrix
 
-Copperline workshops share one authoritative component management contract (`RefineryComponents`, `StationComponentsMenu` and `StationComponentsScreen`) across placed Project Tables, Project Tables upgraded in place to Advanced Refineries, placed Advanced Refineries, Work Belt workshops and Companion workshops.
+Coppermine workshops share one authoritative component management contract (`RefineryComponents`, `StationComponentsMenu` and `StationComponentsScreen`) across placed Project Tables, Project Tables upgraded in place to Advanced Refineries, placed Advanced Refineries, Work Belt workshops and Companion workshops.
 
 Open **Components** from any station's rail (**Station → More… → Components**) or directly from the Advanced Refinery's **Refine → Components** button.
 

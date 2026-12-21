@@ -1,6 +1,6 @@
 # Tuning the Cobbleforge
 
-Run `/copperline difficulty` for the world's active profile and `/copperline mining` for your next pocket tier. Open a linked companion's controls to compare its Mining practice with yours. On Normal, Expert and Extreme the **lower Mining trade rank** determines the available supplies. A worker's speed level is a separate 0–20 scale. Letting a helper mine earns it experience and leaves your Mining and Minecraft XP unchanged.
+Run `/coppermine difficulty` for the world's active profile and `/coppermine mining` for your next pocket tier. Open a linked companion's controls to compare its Mining practice with yours. On Normal, Expert and Extreme the **lower Mining trade rank** determines the available supplies. A worker's speed level is a separate 0–20 scale. Letting a helper mine earns it experience and leaves your Mining and Minecraft XP unchanged.
 
 | Bonus | Easy | Normal | Expert | Extreme |
 |---|---:|---:|---:|---|

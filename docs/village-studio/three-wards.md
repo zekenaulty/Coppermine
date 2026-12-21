@@ -13,8 +13,8 @@ Run the commands below in the repository root with the village scripts' Python d
 ```powershell
 python scripts/village_citadel.py build docs/village-studio/citadel.json .local/wards
 python scripts/village_citadel_test.py
-.\gradlew.bat --offline -Pdemo -PcopperTests -Pwards -I gradle/village-pilot.gradle "-PvillagePack=.local/wards/citadel.zip" runGameTestServer
-.\gradlew.bat --offline -Pdemo -PcopperTests -Pwards -I gradle/village-pilot.gradle "-PvillagePack=.local/wards/citadel.zip" runClient
+.\gradlew.bat --offline -Pcoppermine -PcopperTests -Pwards -I gradle/village-pilot.gradle "-PvillagePack=.local/wards/citadel.zip" runGameTestServer
+.\gradlew.bat --offline -Pcoppermine -PcopperTests -Pwards -I gradle/village-pilot.gradle "-PvillagePack=.local/wards/citadel.zip" runClient
 ```
 
 Use a disposable superflat save named **Copperline Three Wards** with commands enabled. Run `/village_workshop_review display` then `/village_workshop_review view 107`. Append `back` for the reverse angle. Each visit places a plot once. Use a fresh save when changing the pack.

@@ -1,9 +1,9 @@
 # Passive skill trees
 
-Copperline's earned skill experience funds passive choices in eight practice disciplines, and ordinary
+Coppermine's earned skill experience funds passive choices in eight practice disciplines, and ordinary
 Minecraft XP funds thirteen permanent everyday perks in **General**. Open **Skill Trees** with **K**
-(rebindable under Copperline Progression), the **Skills** button above the ordinary inventory, or
-`/copperline skills`. Select a discipline, select a talent, then choose **Learn**. Selecting a node alone
+(rebindable under Coppermine Progression), the **Skills** button above the ordinary inventory, or
+`/coppermine skills`. Select a discipline, select a talent, then choose **Learn**. Selecting a node alone
 never spends anything. The visible arrows show which purchased ranks unlock the next row.
 
 The 75 choices include **62 practice choices across eight disciplines** and **13 General perks**.
@@ -34,7 +34,7 @@ playtesting period; there is no consumable respec item.
 
 ## General: everyday perks bought with Minecraft XP
 
-Choose **General** in the same screen, or use `/copperline skills general`. The wallet is labeled
+Choose **General** in the same screen, or use `/coppermine skills general`. The wallet is labeled
 **Minecraft XP**: it is the spendable experience in the player's current level and progress bar, shared
 with Ada's shop and enchanting. Prices are **points, not levels**. General does not earn practice or
 consume any of the eight discipline budgets. Selecting a card only previews it; **Learn** makes the purchase.
@@ -332,8 +332,8 @@ Each usable Clockwork armor piece worn for the hit receives the same whole point
 a hit that exhausts an armor piece counts. The player keeps fractional practice through a save.
 Absorption, prevented damage, lethal overkill and excess above the limits grant no practice.
 Creative, spectator and fake players earn none. The 128 and 1,024 lifetime milestones correspond to
-32 and 256 hearts of qualifying health loss across encounters. Check `/copperline defense` for the
-active rules and `/copperline skills defense` for the tree.
+32 and 256 hearts of qualifying health loss across encounters. Check `/coppermine defense` for the
+active rules and `/coppermine skills defense` for the tree.
 
 A confirmed eligible player hit on a hostile monster earns **4 Combat skill XP**. A qualifying sword or Clockwork Blade hit
 also earns **4 Swordsmanship skill XP**. A personal qualifying monster kill adds **8 Combat skill XP**.
@@ -386,7 +386,7 @@ its station screen list each tree with its earned, spent and available XP, the r
 For the companion, hover over the skills line in its controls to see its node ranks. A golem keeps its bought ranks when saved or packed. Golems from saves made before the trees
 buy ranks with their earlier practice when they load. When workers combine their practice, the trees are bought again
 from the combined XP, so two donors' ranks are never simply added together.
-[GolemTalentGameTests](../demo/src/testmod/java/dev/mycraft/copperline/GolemTalentGameTests.java) covers the order,
+[GolemTalentGameTests](../coppermine/src/testmod/java/dev/zythis/coppermine/GolemTalentGameTests.java) covers the order,
 gates and leftovers, persistence, migration and inheritance, and the effect on real companion work. It also checks
 the pocket and harvest-find nodes' order, values and summary lines, the seeded find rates against the player's formulas,
 Rich Seams' and Field Bounty's yields, and Harvest Discoveries' share of field finds.
@@ -433,21 +433,21 @@ golem.
 
 ## Design research
 
-These are design influences, not a claim that Copperline duplicates another game's balance:
+These are design influences, not a claim that Coppermine duplicates another game's balance:
 
 - Blizzard's [Diablo II basic skill guide](https://classic.battle.net/diablo2exp/skills/basics.shtml)
-  documents explicit prerequisite arrows, level gates, and finite direct investment. Copperline adopts
+  documents explicit prerequisite arrows, level gates, and finite direct investment. Coppermine adopts
   readable paths and purchased-rank prerequisites, with its own prices and passive effects.
 - Blizzard's [Dragonflight talent preview](https://news.blizzard.com/en-us/article/23797209/world-of-warcraft-dragonflight-talent-preview)
   explains how visible dependency trees communicate meaningful choices and deeper specialization.
   Its [talent interface guide](https://news.blizzard.com/en-us/article/23865972/let-your-new-talents-shine-in-dragonflight)
   informed explicit rank/cost feedback and coherent refunds.
 - Blizzard's [Diablo III Paragon 2.0 notes](https://news.blizzard.com/en-us/article/12671560/patch-2-0-1-now-live)
-  provide an example of a continuing progression layer. Copperline uses repeatable terminal talents
+  provide an example of a continuing progression layer. Coppermine uses repeatable terminal talents
   within the same small tree, with bounded power, rather than adding a Paragon board.
 - [Pufferfish's Skills creator documentation](https://puffish.net/skillsmod/docs/creators/tutorials/creating-skill-trees)
   separates node definitions, connections, XP sources, and rewards. [Project MMO's perk documentation](https://github.com/Caltinor/Project-MMO-2.0/blob/main/wiki/docs/core/perks.mdx)
-  shows event- and condition-based passive effects. Copperline follows that separation inside its existing
+  shows event- and condition-based passive effects. Coppermine follows that separation inside its existing
   mod; neither mod becomes a new dependency.
 
 The initial numbers are design choices for playtesting. Automated fixtures and native UI checks establish

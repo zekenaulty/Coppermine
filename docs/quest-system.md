@@ -1,12 +1,12 @@
 # Quests that leave something behind
 
-**Playable in 0.3.0.** The [Copperline demo](../demo/PLAY.md) implements the two-site test in a survival Overworld. The kiln now verifies four actual hopper deliveries. The [authoring guide](authoring.md) describes the current quest and reward format. The following was the original design proposal.
+**Playable in 0.3.0.** The [playable pack](../coppermine/PLAY.md) implements the two-site test in a survival Overworld. The kiln now verifies four actual hopper deliveries. The [authoring guide](authoring.md) describes the current quest and reward format. The following was the original design proposal.
 
 **Workshop commissions in 0.7.1.** A useful physical reward can pay for the player's next idea. Witnessing the kiln earns the exact components for a second kiln in a compact casing. The original stays available to smelt glass while the new one goes to the mine. Price these first builds once per crew and leave later copies at their normal cost.
 
 **Give the player a reason to return to a second worksite.** The workshop teaches them to process a batch while they do something else. A survey gives them a choice of destinations. Later, their first field notes help them decide where a freight route would pay off. Each part is useful on its own, even if the pack never adopts a particular machine, quest mod, or age system.
 
-This is a content plan. The only part already in the [guidance pilot](utilities.md) is **First Workshop**. Its final checkbox records the player's observation. The [existing test](../README.md#verified-on-this-machine) exercised the furnace and hopper separately from that checkbox.
+This is a content plan. The only part already in the [guidance pilot](utilities.md) is **First Workshop**. Its final checkbox records the player's observation. The [existing test](../README.md#pilot-verification-history) exercised the furnace and hopper separately from that checkbox.
 
 ## What the pack owns
 

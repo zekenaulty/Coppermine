@@ -32,7 +32,7 @@ Use a crafting grid or enable companion compression. Create presses leave these 
 
 ## Adding a material
 
-Edit [the registry](../demo/content/compression.json) and rebuild the demo. A block such as basalt with a nonstandard face can supply its sprite explicitly.
+Edit [the registry](../coppermine/content/compression.json) and rebuild the mod. A block such as basalt with a nonstandard face can supply its sprite explicitly.
 
 ```json
 {
@@ -46,6 +46,6 @@ The default texture for `namespace:id` is `namespace:block/id`. Item mode draws 
 
 Use `from` only for **existing**, exactly reversible nine-to-one steps. For instance, the iron block lists iron nuggets and ingots, smallest first. This tells companion storage about the native paths and leaves the original recipes in charge. Check the material has a normal stack size of at least nine and no container remainder. Avoid tools, machines and other items that store state.
 
-[The resource generator](../scripts/resource_compression.py) creates the registration data, recipes, recipe-book unlocks, loot tables, mining tag and models during Gradle resource processing. Run `bash gradlew -Pdemo processResources` to inspect the files in `build/generated/compression`. Only the nine shared frames are generated textures. No vanilla or pack pixels are copied. Change the manifest and rebuild both client and server to add registry entries. A resource-pack reload is enough to change an existing face.
+[The resource generator](../scripts/resource_compression.py) creates the registration data, recipes, recipe-book unlocks, loot tables, mining tag and models during Gradle resource processing. Run `bash gradlew -Pcoppermine processResources` to inspect the files in `build/generated/compression`. Only the nine shared frames are generated textures. No vanilla or pack pixels are copied. Change the manifest and rebuild both client and server to add registry entries. A resource-pack reload is enough to change an existing face.
 
-[GameTests](../demo/src/testmod/java/dev/mycraft/copperline/ResourceCompressionGameTests.java) check both directions of every registered step against the live recipes, block loot, tool tags and component safety. For a visual check place tiers 1, 5 and 9 of dirt and Ender Pearls in a wall, compare them in the Creative tab and reload the active resource pack. Check the numerals, material faces, held models and particle sprites.
+[GameTests](../coppermine/src/testmod/java/dev/zythis/coppermine/ResourceCompressionGameTests.java) check both directions of every registered step against the live recipes, block loot, tool tags and component safety. For a visual check place tiers 1, 5 and 9 of dirt and Ender Pearls in a wall, compare them in the Creative tab and reload the active resource pack. Check the numerals, material faces, held models and particle sprites.

@@ -43,16 +43,16 @@ Hover the pistol to see its strongest three slaying records. Hold **Shift** to s
 Hold the pistol in either hand and run:
 
 ```text
-/copperline pistol
+/coppermine pistol
 ```
 
-The full ledger shows eight records per page, with clickable page navigation. `/copperline pistol 2` opens page two directly. It also links to the player's Marksmanship tree and explains that hostile hits continue training both Marksmanship and Combat. If both hands hold pistols, the ledger inspects the main-hand pistol.
+The full ledger shows eight records per page, with clickable page navigation. `/coppermine pistol 2` opens page two directly. It also links to the player's Marksmanship tree and explains that hostile hits continue training both Marksmanship and Combat. If both hands hold pistols, the ledger inspects the main-hand pistol.
 
 A new slaying rank produces one gold chat notice naming the pistol, mob type, rank and earned bonus. It does not announce every kill. An empty ledger explains the first-kill reward.
 
 ## Which kills count
 
-Hostile, neutral and passive **mob entities** can develop their own species record. Wild animals do not fund the player's hostile-only Combat or Marksmanship progression. Players, allied mobs, owned pets, armor stands and Copperline mobile workers are excluded from slaying mastery and its bonus.
+Hostile, neutral and passive **mob entities** can develop their own species record. Wild animals do not fund the player's hostile-only Combat or Marksmanship progression. Players, allied mobs, owned pets, armor stands and Coppermine mobile workers are excluded from slaying mastery and its bonus.
 
 The pistol shot must deal real health or absorption damage and directly cause a confirmed death. A blocked or canceled shot earns nothing. A nonlethal absorption hit earns no kill. An enemy saved by a totem, another resurrection mechanism or a canceled death earns no slaying reward. A shot followed by environmental damage or a different weapon's finishing blow does not count as a pistol kill.
 

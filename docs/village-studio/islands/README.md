@@ -25,8 +25,8 @@ Run these commands from the repository root with Python and nbtlib. They use com
 ```powershell
 python scripts/village_astra_revise.py --plans docs/village-studio/revision-2 --out .local/edition2
 python scripts/village_astra_revision_test.py .local/edition2
-.\gradlew.bat -Pdemo -PcopperTests "-PastraOverlay=.local/edition2" -I gradle/astra-review.gradle runGameTestServer
-.\gradlew.bat -Pdemo -PcopperTests "-PastraOverlay=.local/edition2" -I gradle/astra-review.gradle runClient
+.\gradlew.bat -Pcoppermine -PcopperTests "-PastraOverlay=.local/edition2" -I gradle/astra-review.gradle runGameTestServer
+.\gradlew.bat -Pcoppermine -PcopperTests "-PastraOverlay=.local/edition2" -I gradle/astra-review.gradle runClient
 ```
 
 The overlay is a candidate. The ordinary game uses the approved buildings. In a fresh Creative Superflat save named Astra with commands on, use `/astra crown washhouse` or `/astra highland barracks`. The revision changes entry structures, street lighting and displays. The script checks parent hashes and protects the original cell and resident data. Each future pass can replace the last pass's additions. It does not guarantee an improvement or automatically promote the candidate.
@@ -45,7 +45,7 @@ The model receives measurements, design data, trade links, prior decisions and r
 
 ## Native review
 
-Run `.\gradlew.bat -Pdemo -PcopperTests -PastraSurvey -I gradle/astra-review.gradle runClient` for the isolated survey profile. In its disposable Creative hub world named Astra Isles with commands on, use `/village_workshop_review view 0` for Sky or `/village_workshop_review view 1` for Ocean. Indices 2–5 visit open landforms, 6–7 visit more villages. These review commands are excluded from the release jar.
+Run `.\gradlew.bat -Pcoppermine -PcopperTests -PastraSurvey -I gradle/astra-review.gradle runClient` for the isolated survey profile. In its disposable Creative hub world named Astra Isles with commands on, use `/village_workshop_review view 0` for Sky or `/village_workshop_review view 1` for Ocean. Indices 2–5 visit open landforms, 6–7 visit more villages. These review commands are excluded from the release jar.
 
 The native island comparison exposed two issues a plot preview missed. Protecting a rectangular deck left broad empty corners, so the planner now places gardens only within unused ground after paths are reserved. The original birch and diorite village palette also stood out beside the workshops. Sky now retains oak plank walls and uses spruce trim and stone bricks. Allow distant chunks to load before comparing the same seed and camera position.
 

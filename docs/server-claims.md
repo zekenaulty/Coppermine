@@ -1,14 +1,15 @@
 # Server-owned arena and hub protection
 
-Copperline automatically claims the public hub and each personal monster arena
-using one dedicated FTB server team named **Copperline Server**. FTB Teams owns
+Coppermine automatically claims the public hub and each personal monster arena
+using one dedicated FTB server team named **Coppermine Server**. Existing worlds may still show
+**Copperline Server**. The same team UUID keeps its claims. FTB Teams owns
 the team identity; FTB Chunks stores and enforces the claims. Players keep their
 own teams, memberships, homes, claim allowance and force-loading allowance.
 There is no player claiming step and no additional mod to install.
 
 ## Which places are claimed
 
-The actual Copperline Hub preset receives claims around its public Exchange at
+The actual Coppermine Hub preset receives claims around its public Exchange at
 server startup, including existing saves. The footprint follows `HubBuilder.RADIUS`
 and covers 36 chunks at the current hub size. A normal Overworld or a player's
 Sky, Stone, Ocean, Wilds or Underworks home is not treated as the public hub.

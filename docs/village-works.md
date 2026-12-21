@@ -2,7 +2,7 @@
 
 Crouch-use an adult villager near a meeting bell to open commissions. A normal right-click opens its native trade menu. The villager keeps its profession, regular offers and work schedule. Working residents carry an additional parcel. Farmers sell flax seeds, leatherworkers and cartographers sell Work Belts, and masons and toolsmiths sell Barrel Drawers. Existing cartographer Field Bag offers become Work Belt offers without changing their prices, demand or remaining trades.
 
-Stand at the near left corner of an available plot and face into it before accepting a commission from chat. The plan gives its coordinates, orientation, materials and reward. Use `/copperline village plan` to recall it. The rows extend away from the corner, and the columns extend to your right. Dots leave the cell to your design.
+Stand at the near left corner of an available plot and face into it before accepting a commission from chat. The plan gives its coordinates, orientation, materials and reward. Use `/coppermine village plan` to recall it. The rows extend away from the corner, and the columns extend to your right. Dots leave the cell to your design.
 
 | Commission | Matching supply | Vanilla XP | Base skill marks | Village reputation / resident trust |
 | --- | --- | ---: | --- | ---: |
@@ -13,7 +13,7 @@ Stand at the near left corner of an available plot and face into it before accep
 
 Return to a resident of that village and select **Inspect and claim**. Inspection checks the built blocks and reports the coordinates of mismatches. Make space for the matching supply before claiming. The village and the inspecting resident remember your contribution. The receiving depot becomes available at 180 village reputation.
 
-The commission system uses meeting bells in existing vanilla villages and the expedition settlements of Sky Island, Ocean World and Stone Block, including their Hub home dimensions. In an area without residents, build a safe room with an available bed, a Fitter's Vise and a bell nearby. Stand inside with two clear blocks directly in front of you and four emeralds in one stack. Run `/copperline village recruit` to invite a native Line Fitter. This is also the way to found a settlement in the Nether or End. In ultrawarm worlds the garden uses mature Nether wart on soul sand. From the protected Exchange, take a gate to a home world to build.
+The commission system uses meeting bells in existing vanilla villages and the expedition settlements of Sky Island, Ocean World and Stone Block, including their Hub home dimensions. In an area without residents, build a safe room with an available bed, a Fitter's Vise and a bell nearby. Stand inside with two clear blocks directly in front of you and four emeralds in one stack. Run `/coppermine village recruit` to invite a native Line Fitter. This is also the way to found a settlement in the Nether or End. In ultrawarm worlds the garden uses mature Nether wart on soul sand. From the protected Exchange, take a gate to a home world to build.
 
 Mining, Harvest and Building now run to rank 40. The first ten ranks retain their bonuses. Each further rank adds one percentage point to that trade's commission marks. Omni-Tool functions and golem disciplines have 20 levels. Beyond level 10, each level adds one quarter of the earlier speed increase. Golem work speed also follows the server's configured maximum. Existing worlds with an explicit 40% maximum retain that setting.
 
@@ -39,7 +39,7 @@ Filter the notices by tier, kind and status. Scroll the list, and the chosen not
 - For a Village Works commission, stand at its near left corner facing into it.
 - For a contract, stand at one corner of the site facing its length.
 
-Select **[Start the plot here]** in chat, or run `/copperline village board start`. The commission then starts exactly as it would from the resident, with the same plot checks. Your contact must be within 40 blocks (48 for a contract). Speaking to another resident in between doesn't change who issued the job. **Set aside** forgets an accepted job before its plot is started.
+Select **[Start the plot here]** in chat, or run `/coppermine village board start`. The commission then starts exactly as it would from the resident, with the same plot checks. Your contact must be within 40 blocks (48 for a contract). Speaking to another resident in between doesn't change who issued the job. **Set aside** forgets an accepted job before its plot is started.
 
 While a commission is active, its notice shows the plot and how much of it matches the plan. **Show plan** prints the plan in chat and marks the plot. **Cancel job**, clicked twice, cancels it. As before, you show the finished work to a resident of the village (for a contract, the specialist who commissioned it), and they inspect it and pay you once.
 

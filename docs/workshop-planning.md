@@ -6,7 +6,7 @@ Earlier saved Artisan orders are treated as automatic when first opened with thi
 
 ## Editing the preferences
 
-The shipped rules live in `demo/src/main/resources/data/mycraft/data_maps/item/workshop_recipe_policy.json`. A data pack can override them using the same `data/mycraft/data_maps/item/workshop_recipe_policy.json` path. Item IDs and `#item_tags` accept materials from other mods.
+The shipped rules live in `coppermine/src/main/resources/data/mycraft/data_maps/item/workshop_recipe_policy.json`. A data pack can override them using the same `data/mycraft/data_maps/item/workshop_recipe_policy.json` path. Item IDs and `#item_tags` accept materials from other mods.
 
 ```json
 {

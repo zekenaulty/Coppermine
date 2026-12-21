@@ -72,6 +72,6 @@ When moving the installation, mine the column or crusher and place the recovered
 
 On an existing save, both heads and their old drives keep working in place. No block is removed when the chunk loads. When you are ready to convert, load both heads, mine either one, then use the recovered kit where you want the new one-block housing. Use the cell that lines up with your feed and output hoppers. Keep one drive and remove the external reversing connection. The original recipe, earned drawing and gearbox reward still apply.
 
-See [native recipe yields](evidence/ore-processing-recipes.md), [the player guide](../demo/PLAY.md) and [quarry checks](evidence/quarryworks-release.md).
+See [native recipe yields](evidence/ore-processing-recipes.md), [the player guide](../coppermine/PLAY.md) and [quarry checks](evidence/quarryworks-release.md).
 
 See [the refinery meshes and island resource paths](refinery-meshes.md) for hand sifting, quartz, glowstone, lapis and the carbon press.

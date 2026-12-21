@@ -14,12 +14,12 @@ Use the outside stairs to reach each loft. In spectator mode you can fly through
 
 ## Rebuild offline
 
-Use the repository's Java 21 demo setup and Python with the dependencies in [requirements.txt](../../scripts/underworks/requirements.txt). Choose an unused output folder.
+Use the repository's Java 21 Coppermine setup and Python with the dependencies in [requirements.txt](../../scripts/underworks/requirements.txt). Choose an unused output folder.
 
 ~~~powershell
 python scripts/village_studio.py build docs/village-studio/pilot.json .local/street
 python scripts/village_studio_test.py
-$review = @('--offline','-Pdemo','-PcopperTests','-I','gradle/village-pilot.gradle','-PvillagePack=.local/street/village-pilot.zip')
+$review = @('--offline','-Pcoppermine','-PcopperTests','-I','gradle/village-pilot.gradle','-PvillagePack=.local/street/village-pilot.zip')
 .\gradlew.bat @review runGameTestServer
 .\gradlew.bat @review runClient
 ~~~

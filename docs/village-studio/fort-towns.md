@@ -23,7 +23,7 @@ The native GameTest builds from stage one, applies three sparse upgrades in sequ
 
 ## Island sizing
 
-Leave the 28-block starter radius intact. Plan a neighboring site with a permanent center. The review exercises Copperline's actual survey terrain piece at Y=66. The first ground reservation is 169 × 45, then 169 × 121, then 195 × 195 for both outer-wall stages. The River study uses the ocean shore and landing profile in a disposable flat world without a surrounding sea. Highland and Crown use guarded sky decks.
+Leave the 28-block starter radius intact. Plan a neighboring site with a permanent center. The review exercises Coppermine's actual survey terrain piece at Y=66. The first ground reservation is 169 × 45, then 169 × 121, then 195 × 195 for both outer-wall stages. The River study uses the ocean shore and landing profile in a disposable flat world without a surrounding sea. Highland and Crown use guarded sky decks.
 
 The existing automatic village layout has a 78-block reach. Use the larger plot only on an explicitly surveyed site. The largest footprint extends 97 blocks from the center. With the 29-block terrain margin this reaches 126 blocks, inside eight chunks. A site 191 blocks due east has 65 blocks left to the home center, enough to clear the 48-block reserve. A diagonal offset of (135, 135) fails. Reserve for the final envelope up front, recheck claims, existing builds and borders before each phase, and leave a compact village in place if expansion cannot fit. No production save, automatic village generator, quest or claim policy changes in this study.
 
@@ -35,8 +35,8 @@ Use a fresh output folder. The build reads checked-in plans and needs no provide
 python scripts/village_towns.py build .local/town3
 python scripts/village_towns_test.py .local/town3
 python scripts/village_towns_gallery.py .local/town3
-.\gradlew.bat --offline --project-cache-dir .local/town-gt-cache -Pdemo -PcopperTests -Ptowns -I gradle/village-pilot.gradle "-PvillagePack=.local/town3/towns.zip" runGameTestServer
-.\gradlew.bat --offline -Pdemo -PcopperTests -Ptowns -I gradle/village-pilot.gradle "-PvillagePack=.local/town3/towns.zip" runClient
+.\gradlew.bat --offline --project-cache-dir .local/town-gt-cache -Pcoppermine -PcopperTests -Ptowns -I gradle/village-pilot.gradle "-PvillagePack=.local/town3/towns.zip" runGameTestServer
+.\gradlew.bat --offline -Pcoppermine -PcopperTests -Ptowns -I gradle/village-pilot.gradle "-PvillagePack=.local/town3/towns.zip" runClient
 ```
 
 Use a fresh flat save named **Copperline Fort Towns II**, enable commands and run `/village_workshop_review display`. Run `/village_workshop_review view 11` for the completed Crown town. Views 0–3 are Highland, 4–7 River and 8–11 Crown. Append `back` for the barracks approach. Allow the island to finish building before moving to another plot.

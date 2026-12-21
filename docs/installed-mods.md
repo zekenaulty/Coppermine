@@ -1,10 +1,15 @@
-# Mods in Copperline 0.36.1
+# Mods in Create: Coppermine 0.41.0
 
-Minecraft Java 1.21.1 with NeoForge 21.1.268. The [download lock](../demo/mods.lock.json) records the twelve external files. Copperline is built in this workspace and two additional mods load from inside Create. The 0.32.0 change adds the Precision-Age **Mechanical Assembly Golem** (`mycraft:mechanical_assembly_golem`), a directional shaft-powered brass craftsman that stands behind a **Project Table**, accepts JEI ghost-slot target dragging, and executes any Create **Sequenced Assembly** recipe directly against the Project Table's supply drawer. The 0.33.0 change fixes the golem display size and adds Precision Funnels, Precision Chutes and opt-in item outlets on Copperline Conduits. The 0.34.0 change adds inverted and combined gearshift gearboxes. Version 0.34.1 supplies dedicated upright placement items for both combined cases. Version 0.35.0 adds cosmetic mechanical details and fixes ordinary furnace recipes on the fan-heated kiln. Version 0.36.0 adds the Advanced Refinery and Mixer/Press Golems, with the existing external dependency pins. Version 0.36.1 adds golem-requested ingredient heating and permanent fabrication knowledge.
+Minecraft Java 1.21.1 with NeoForge 21.1.268. The [download lock](../coppermine/mods.lock.json) records 17 external files, including the required Create dependency. This project builds Coppermine. Flywheel and Ponder come bundled with Create.
 
 | Mod | Version | What it provides |
 | --- | --- | --- |
-| The Copperline | 0.36.1 | The journal, freight stations, Project Table, Mechanical Assembly Golem, Integrated Kiln, compact water mills, Cobble Crucible & swappable Crucible Cores, solar thermal array & multi-domain conduit bus, quarry machines, field equipment, assay & Nether synthesis recipes, mining/harvest/building skills, and 3-shelf XP shop |
+| Coppermine | 0.41.0 | The Copperline freight network, Ada’s journal and shop, industrial profiles, workshop machines, skills, companions and starting worlds |
+| Controlling | 19.0.7 | Key binding search and conflict display |
+| Searchables | 1.0.2 | Search support for Controlling |
+| Default Options | 21.1.8 | Initial client settings and controls |
+| Balm | 21.0.68 | Shared library for Default Options |
+| Lootr | 1.21.1-1.11.38.127 | Per-player loot in treasure containers |
 | Curios API | 9.6.1+1.21.1 | Back, Feet and Charm equipment slots alongside Create goggles |
 | Create | 6.0.10 | Mechanical power, presses, chutes, funnels and more |
 | FTB Quests | 2101.1.39 | The guided quest book and claimable rewards |
@@ -20,4 +25,4 @@ Minecraft Java 1.21.1 with NeoForge 21.1.268. The [download lock](../demo/mods.l
 | Flywheel | 1.0.6 | Rendering support bundled with Create |
 | Ponder | 1.0.82+mc1.21.1 | Create’s interactive in-game demonstrations |
 
-Ender IO, Powah and the Thermal mods remain outside this release. The kiln’s side configuration is part of Copperline.
+Ender IO, Powah and the Thermal mods remain outside this release. The kiln’s side configuration is part of Coppermine.

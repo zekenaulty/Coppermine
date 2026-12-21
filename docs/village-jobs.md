@@ -1,8 +1,8 @@
 # Village job houses
 
-Fresh Copperline expedition and placed settlements have five Copperline job houses. Each starts from a vanilla plains building, refitted around a small Create line. Each house is a home: one bed, a crafting table, the job site and a resident who already holds the job. Each line has its own small water wheel, driven by a contained trough sunk into the floor.
+Fresh Coppermine expedition and placed settlements have five Coppermine job houses. Each starts from a vanilla plains building, refitted around a small Create line. Each house is a home: one bed, a crafting table, the job site and a resident who already holds the job. Each line has its own small water wheel, driven by a contained trough sunk into the floor.
 
-These houses belong to Copperline's settlement layouts; they are not added to every ordinary vanilla village in the Wilds. Existing chunks and player buildings are not rebuilt on update. Explore a newly generated Copperline settlement to find the renovated houses. See [village workshop houses](village-workshop-houses.md) for the architecture changes and older industrial commission compatibility.
+These houses belong to Coppermine's settlement layouts; they are not added to every ordinary vanilla village in the Wilds. Existing chunks and player buildings are not rebuilt on update. Explore a newly generated Coppermine settlement to find the renovated houses. See [village workshop houses](village-workshop-houses.md) for the architecture changes and older industrial commission compatibility.
 
 | House | Built from | Machine | Resident and job site |
 | --- | --- | --- | --- |
@@ -36,7 +36,7 @@ Each job site is a real villager workstation. A crafted one at your base can emp
 | Smelter | Buys 15 coal; sells 8 glass | Sells a depot; sells 10 bricks | Sells 2 iron ingots | Sells a casting bench | Fills a bucket with lava |
 | Presswright | Buys 12 copper ingots; sells 3 copper sheets | Buys 8 iron ingots; sells 2 iron sheets | Sells a depot | Sells a Presswright's Bench | Sells 2 golden sheets |
 
-The Crusher does not sell crushing wheels. Trade quantities and stock levels are defined in [VillageJobs.java](../demo/src/main/java/dev/mycraft/copperline/VillageJobs.java).
+The Crusher does not sell crushing wheels. Trade quantities and stock levels are defined in [VillageJobs.java](../coppermine/src/main/java/dev/zythis/coppermine/VillageJobs.java).
 
 ## How a village places them
 
