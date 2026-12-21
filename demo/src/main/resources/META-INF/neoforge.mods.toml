@@ -3,9 +3,10 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="mycraft"
-version="0.40.0"
-displayName="The Copperline"
-description="A field journal, a forgotten freight line and two ages of workshop engineering."
+version="0.41.0"
+displayName="Coppermine"
+displayURL="https://github.com/zekenaulty/Coppermine"
+description="From a single stone to an industrial civilization. Build workshops, guide companions and restore The Copperline freight network. Coppermine is an independent project for Create."
 enumExtensions="META-INF/flintlock-enum-extensions.json"
 [[dependencies.mycraft]]
 modId="curios"

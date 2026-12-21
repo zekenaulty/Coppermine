@@ -1,23 +1,25 @@
-"""Start the normal NeoForge client with one immutable Copperline build for this session."""
+"""Start the normal NeoForge client with one immutable Create: Coppermine build for this session."""
 import hashlib
-import json
+import io
 import os
-from pathlib import Path
 import subprocess
 import tempfile
+from pathlib import Path
+import zipfile
 
-ROOT = Path(__file__).resolve().parents[1]
-GRADLE = str(ROOT / ("gradlew.bat" if os.name == "nt" else "gradlew"))
+import guidance
 
 
 def stage():
-    subprocess.run([GRADLE, "--project-cache-dir", ".gradle/copper-release", "-Pdemo",
-                    "-PcopperRelease", "jar", "--console=plain"], cwd=ROOT, check=True)
-    version = json.loads((ROOT / "demo/pack.json").read_text(encoding="utf-8"))["version"]
-    name = f"mycraft-copperline-{version}.jar"
-    data = (ROOT / "build/copper-release/libs" / name).read_bytes()
+    subprocess.run(guidance.gradle() + ["--project-cache-dir", ".gradle/copper-release", "-Pcoppermine",
+                                        "-PcopperRelease", "jar", "--console=plain"], cwd=guidance.ROOT, check=True)
+    base, _ = guidance.lock_data()
+    name = guidance.runtime_name(base)
+    data = (guidance.ROOT / "build/copper-release/libs" / name).read_bytes()
+    with zipfile.ZipFile(io.BytesIO(data)) as jar:
+        guidance.verify_runtime(jar, base)
     digest = hashlib.sha256(data).hexdigest()
-    target = ROOT / ".local/play-runtime" / digest / name
+    target = guidance.ROOT / ".local/play-runtime" / digest / name
     target.parent.mkdir(parents=True, exist_ok=True)
     if not target.exists():
         with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as temp:
@@ -38,8 +40,10 @@ def stage():
 if __name__ == "__main__":
     try:
         build = stage()
-        print(f"Starting Copperline build {build[:12]}", flush=True)
-        subprocess.run([GRADLE, "-Pdemo", f"-PcopperPlay={build}", "runClient", "--console=plain"],
-                       cwd=ROOT, check=True)
+        print(f"Starting Create: Coppermine build {build[:12]}", flush=True)
+        subprocess.run(guidance.gradle() + ["-Pcoppermine", f"-PcopperPlay={build}", "runClient", "--console=plain"],
+                       cwd=guidance.ROOT, check=True)
+    except (OSError, ValueError, KeyError, zipfile.BadZipFile) as exc:
+        raise SystemExit(f"Coppermine: {exc}") from exc
     except subprocess.CalledProcessError as exc:
         raise SystemExit(exc.returncode)

@@ -1,0 +1,107 @@
+"""Verify profile aliases, the exported identity and launcher handoff without downloads or a client."""
+import contextlib
+import io
+import json
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+from unittest.mock import patch
+
+import guidance
+import play_client
+
+
+class CoppermineReleaseTests(unittest.TestCase):
+    def setUp(self):
+        self.base, self.mods = guidance.lock_data()
+        self.game = guidance.PROFILES[guidance.GAME]
+        self.meta = (self.game / "src/main/resources/META-INF/neoforge.mods.toml").read_text(encoding="utf-8")
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+
+    def runtime(self, metadata=None):
+        jar = self.root / "build/copper-release/libs" / guidance.runtime_name(self.base)
+        jar.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(jar, "w") as archive:
+            archive.writestr("META-INF/neoforge.mods.toml", metadata or self.meta)
+            archive.writestr("dev/zythis/coppermine/Copperline.class", b"fixture")
+            archive.writestr("mycraft.mixins.json", b"{}")
+        return jar
+
+    def test_alias_and_default_choose_the_same_game_without_selecting_the_pilot(self):
+        self.assertEqual(self.base["name"], "Create: Coppermine")
+        self.assertEqual(guidance.lock_data("demo"), guidance.lock_data("coppermine"))
+        self.assertEqual(guidance.lock_data("demo"), (self.base, self.mods))
+        self.assertNotEqual(self.base["name"], guidance.lock_data("guidance")[0]["name"])
+        for args in ([], ["--profile", "demo"], ["--profile", "coppermine"]):
+            with patch.object(sys, "argv", ["guidance.py", "verify", *args]), patch.object(guidance, "verify") as verify:
+                guidance.main()
+                verify.assert_called_once_with(self.base, self.mods, guidance.ROOT / ".local/mod-cache/coppermine", strict=False)
+
+    @patch.dict("os.environ", COPPERMINE_OFFLINE="1")
+    def test_offline_profile_never_fetches_a_missing_pin(self):
+        self.assertEqual(guidance.gradle().count("--offline"), 1)
+        self.assertEqual(guidance.gradle(offline=True).count("--offline"), 1)
+        with patch("subprocess.run") as network, self.assertRaisesRegex(ValueError, "missing.jar"):
+            guidance.sync(self.base, [dict(filename="missing.jar")], self.root)
+        network.assert_not_called()
+
+    def test_old_cache_is_read_only_and_extra_files_are_ignored(self):
+        old = self.root / "demo"
+        new = self.root / "coppermine"
+        old.mkdir()
+        (old / "extra.jar").write_bytes(b"unlocked")
+        pin = old / "pinned.jar"
+        pin.write_bytes(b"pinned")
+        mods = [dict(filename=pin.name, sha256=guidance.digest(pin))]
+        with patch.object(guidance, "verify"), patch("subprocess.run") as network:
+            guidance.sync(self.base, mods, new, legacy_cache=old)
+            network.assert_not_called()
+        self.assertEqual([p.name for p in new.iterdir()], [pin.name])
+        self.assertEqual((new / pin.name).read_bytes(), b"pinned")
+        (new / pin.name).write_bytes(b"modified")
+        self.assertEqual(pin.read_bytes(), b"pinned")
+        self.assertTrue((old / "extra.jar").exists())
+
+    def test_export_and_immutable_launch_use_same_runtime_and_version(self):
+        source = self.root / "coppermine"
+        overrides = source / "overrides/config"
+        overrides.mkdir(parents=True)
+        (overrides / "defaults.toml").write_text("enabled=true")
+        jar = self.runtime()
+        version = self.base["version"]
+        self.assertEqual(jar.name, f"coppermine-{version}.jar")
+        with patch.object(guidance, "ROOT", self.root), patch.dict(guidance.PROFILES, coppermine=source), \
+                patch("subprocess.run") as run, patch.object(guidance, "lock_data", return_value=(self.base, self.mods)), \
+                contextlib.redirect_stdout(io.StringIO()):
+            guidance.build(self.base, self.mods, "demo")
+            digest = play_client.stage()
+            self.assertEqual(digest, play_client.stage())
+            self.assertEqual(digest, guidance.digest(jar))
+            self.assertTrue(all("-Pcoppermine" in call.args[0] for call in run.call_args_list[1:]))
+            staged = self.root / ".local/play-runtime" / digest / jar.name
+            self.assertEqual(staged.read_bytes(), jar.read_bytes())
+            with zipfile.ZipFile(self.root / "dist" / f"create-coppermine-{version}.zip") as archive:
+                manifest = json.loads(archive.read("manifest.json"))
+                self.assertEqual((manifest["name"], manifest["version"]), ("Create: Coppermine", version))
+                self.assertEqual([n for n in archive.namelist() if n.endswith(".jar")], ["overrides/mods/" + jar.name])
+                self.assertEqual(archive.read("overrides/mods/" + jar.name), staged.read_bytes())
+            (overrides.parent / "mods").mkdir()
+            (overrides.parent / "mods/previous.jar").write_bytes(b"old")
+            with self.assertRaisesRegex(ValueError, "overrides/mods"):
+                guidance.build(self.base, self.mods)
+
+    def test_stale_identity_and_optional_create_are_rejected(self):
+        for change in ('displayName="Coppermine"', 'modId="mycraft"', f'version="{self.base["version"]}"',
+                       'modId="create"\ntype="required"'):
+            bad = self.meta.replace(change, change[:-1] + '-invalid"')
+            with self.subTest(change=change), zipfile.ZipFile(self.runtime(bad)) as jar:
+                with self.assertRaises(ValueError):
+                    guidance.verify_runtime(jar, self.base)
+
+
+if __name__ == "__main__":
+    unittest.main()

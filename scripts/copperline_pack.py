@@ -1,4 +1,4 @@
-"""Produce the full Copperline overlay from the installed or development texture tree.
+"""Produce the full Coppermine overlay from the installed or development texture tree.
 
 Plan is offline. Paint requests the missing sheets. Assemble uses only saved artwork,
 checks against the selected mod JAR, then builds the same ZIP as block_textures. Update
@@ -270,7 +270,7 @@ def main(argv=None):
     parser.add_argument("--out", default=bt.WORK, type=Path)
     parser.add_argument("--assets", default=bt.ASSETS, type=Path)
     parser.add_argument("--client", type=Path)
-    parser.add_argument("--jar", type=Path, help="Compare all source textures with this Copperline JAR")
+    parser.add_argument("--jar", type=Path, help="Compare all source textures with this Coppermine JAR")
     parser.add_argument("--max-requests", type=int, default=0)
     parser.add_argument("--install", action="store_true")
     parser.add_argument("--style-pack", type=Path)
