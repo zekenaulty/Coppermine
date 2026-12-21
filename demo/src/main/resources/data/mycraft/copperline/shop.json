@@ -1,5 +1,5 @@
 {
-  "_comment": "Ada's supply shelf. Read by MiningShop (server and JEI) and by scripts/quests.py for the quest-book shelf. Prices are experience points; anchor 1 cobblestone = 1.5 XP. unlock: any one entry opens the offer; '+' joins conditions that must all hold. Gates: mining:N, harvest:N, building:N, fact:<mycraft advancement path>, obtained:<namespace:item>. Existing offer IDs, counts, prices and gates are preserved. Recovery supplies are immediately available. New parts and mill prices exactly match recipe ingredients minus returned container value; see shop_pricing.json and docs/supply-shelf.md. Material price rationale: docs/materials-shelf.md.",
+  "_comment": "Ada's Supply Shelf. Keep existing IDs for saved advancement and FTB quest identity. Costs are Normal XP per parcel. Unlock alternatives are OR, conditions joined by + are AND. The industrial rules add profile-specific requirements and price the finished parcel once. A number is the personal production target in that profile (0 uses base gates), 'make' means factory only.",
   "shelves": [
     {
       "id": "supplies",
@@ -249,9 +249,45 @@
       "count": 2,
       "cost": 18,
       "unlock": [
-        "building:3"
+        "building:3+obtained:create:andesite_casing"
       ],
-      "requirement": "Reach Building 3 · Mason"
+      "requirement": "Reach Building 3 and obtain this item"
+    },
+    {
+      "id": "copper_casing",
+      "shelf": "parts",
+      "item": "create:copper_casing",
+      "name": "Copper Casing",
+      "count": 2,
+      "cost": 20,
+      "unlock": [
+        "obtained:create:copper_casing"
+      ],
+      "requirement": "Obtain this item"
+    },
+    {
+      "id": "brass_casing",
+      "shelf": "parts",
+      "item": "create:brass_casing",
+      "name": "Brass Casing",
+      "count": 2,
+      "cost": 24,
+      "unlock": [
+        "obtained:create:brass_casing"
+      ],
+      "requirement": "Obtain this item"
+    },
+    {
+      "id": "tool_drive_bearing",
+      "shelf": "parts",
+      "item": "mycraft:tool_drive_bearing",
+      "name": "Tool Drive Bearing",
+      "count": 2,
+      "cost": 55,
+      "unlock": [
+        "obtained:mycraft:tool_drive_bearing"
+      ],
+      "requirement": "Obtain this item"
     },
     {
       "id": "alloy",
@@ -285,9 +321,9 @@
       "count": 1,
       "cost": 19,
       "unlock": [
-        "building:3"
+        "building:3+obtained:mycraft:compound_gearbox"
       ],
-      "requirement": "Reach Building 3 · Mason"
+      "requirement": "Reach Building 3 and obtain this item"
     },
     {
       "id": "compound_gearbox_2",
@@ -297,9 +333,9 @@
       "count": 2,
       "cost": 55,
       "unlock": [
-        "building:3"
+        "building:3+obtained:mycraft:compound_gearbox_2"
       ],
-      "requirement": "Reach Building 3 · Mason"
+      "requirement": "Reach Building 3 and obtain this item"
     },
     {
       "id": "compound_gearbox_3",
@@ -309,9 +345,9 @@
       "count": 1,
       "cost": 36,
       "unlock": [
-        "building:3"
+        "building:3+obtained:mycraft:compound_gearbox_3"
       ],
-      "requirement": "Reach Building 3 · Mason"
+      "requirement": "Reach Building 3 and obtain this item"
     },
     {
       "id": "compound_gearbox_4",
@@ -321,9 +357,9 @@
       "count": 2,
       "cost": 89,
       "unlock": [
-        "building:3"
+        "building:3+obtained:mycraft:compound_gearbox_4"
       ],
-      "requirement": "Reach Building 3 · Mason"
+      "requirement": "Reach Building 3 and obtain this item"
     },
     {
       "id": "compound_gearbox_5",
@@ -333,9 +369,9 @@
       "count": 1,
       "cost": 53,
       "unlock": [
-        "building:3"
+        "building:3+obtained:mycraft:compound_gearbox_5"
       ],
-      "requirement": "Reach Building 3 · Mason"
+      "requirement": "Reach Building 3 and obtain this item"
     },
     {
       "id": "compound_gearbox_6",
@@ -345,9 +381,9 @@
       "count": 2,
       "cost": 123,
       "unlock": [
-        "building:3"
+        "building:3+obtained:mycraft:compound_gearbox_6"
       ],
-      "requirement": "Reach Building 3 · Mason"
+      "requirement": "Reach Building 3 and obtain this item"
     },
     {
       "id": "omni_gearbox",
@@ -357,9 +393,9 @@
       "count": 1,
       "cost": 48,
       "unlock": [
-        "fact:hydraulics/geared_line"
+        "fact:hydraulics/geared_line+obtained:mycraft:omni_gearbox"
       ],
-      "requirement": "Measure a geared waterwheel line"
+      "requirement": "Measure a geared waterwheel line and obtain this item"
     },
     {
       "id": "mill_gear_stage",
@@ -369,9 +405,9 @@
       "count": 2,
       "cost": 17,
       "unlock": [
-        "building:2"
+        "building:2+obtained:mycraft:mill_gear_stage"
       ],
-      "requirement": "Reach Building 2 · Joiner"
+      "requirement": "Reach Building 2 and obtain this item"
     },
     {
       "id": "five_stage_gear_train",
@@ -381,9 +417,9 @@
       "count": 2,
       "cost": 85,
       "unlock": [
-        "building:2"
+        "building:2+obtained:mycraft:five_stage_gear_train"
       ],
-      "requirement": "Reach Building 2 · Joiner"
+      "requirement": "Reach Building 2 and obtain this item"
     },
     {
       "id": "six_stage_gear_train",
@@ -393,9 +429,9 @@
       "count": 1,
       "cost": 51,
       "unlock": [
-        "building:2"
+        "building:2+obtained:mycraft:six_stage_gear_train"
       ],
-      "requirement": "Reach Building 2 · Joiner"
+      "requirement": "Reach Building 2 and obtain this item"
     },
     {
       "id": "fluid_pipe",
@@ -403,7 +439,7 @@
       "item": "create:fluid_pipe",
       "name": "Fluid Pipe",
       "count": 8,
-      "cost": 24,
+      "cost": 44,
       "unlock": [
         "fact:quarry/made_lava_well"
       ],
@@ -415,11 +451,11 @@
       "item": "mycraft:copperline_conduit",
       "name": "Copperline Conduit",
       "count": 8,
-      "cost": 28,
+      "cost": 56,
       "unlock": [
-        "fact:quarry/solar_kindled"
+        "fact:quarry/solar_kindled+obtained:mycraft:copperline_conduit"
       ],
-      "requirement": "Focus a Kindled Solar Heat Receiver"
+      "requirement": "Focus a Kindled Solar Heat Receiver and obtain this item"
     },
     {
       "shelf": "parts",
@@ -427,7 +463,7 @@
       "item": "create:chute",
       "name": "Chute",
       "count": 8,
-      "cost": 16,
+      "cost": 56,
       "unlock": [
         "fact:quarry/mill_trial"
       ],
@@ -730,9 +766,9 @@
       "count": 2,
       "cost": 160,
       "unlock": [
-        "fact:quarry/roll_trial"
+        "fact:quarry/roll_trial+obtained:create:crushing_wheel"
       ],
-      "requirement": "File the open Crushing Wheel trial"
+      "requirement": "File the open Crushing Wheel trial and obtain this item"
     },
     {
       "id": "kiln",
@@ -804,7 +840,7 @@
       "unlock": [
         "fact:quarry/made_advanced_refinery"
       ],
-      "requirement": "Personally fabricate an Advanced Refinery"
+      "requirement": "Personally fabricate an Advanced Refinery and complete the Works production trials (except Easy or recognized older factories)"
     },
     {
       "shelf": "machines",
@@ -816,7 +852,7 @@
       "unlock": [
         "fact:quarry/made_refinery_works"
       ],
-      "requirement": "Personally fabricate Refinery Works"
+      "requirement": "Personally fabricate Refinery Works and complete the Works production trials (except Easy or recognized older factories)"
     },
     {
       "id": "solar_panel",
@@ -826,9 +862,9 @@
       "count": 3,
       "cost": 64,
       "unlock": [
-        "fact:quarry/solar_kindled"
+        "fact:quarry/solar_kindled+obtained:mycraft:solar_thermal_panel"
       ],
-      "requirement": "Focus a Kindled Solar Heat Receiver"
+      "requirement": "Focus a Kindled Solar Heat Receiver and obtain this item"
     },
     {
       "id": "solar_receiver",
@@ -838,9 +874,9 @@
       "count": 1,
       "cost": 96,
       "unlock": [
-        "fact:quarry/solar_kindled"
+        "fact:quarry/solar_kindled+obtained:mycraft:solar_heat_receiver"
       ],
-      "requirement": "Focus a Kindled Solar Heat Receiver"
+      "requirement": "Focus a Kindled Solar Heat Receiver and obtain this item"
     },
     {
       "id": "thermal_cell",
@@ -1198,5 +1234,165 @@
       ],
       "requirement": "Obtain your first Diamond"
     }
-  ]
+  ],
+  "industrial": {
+    "percent": {
+      "easy": 80,
+      "normal": 100,
+      "expert": 150,
+      "extreme": 200
+    },
+    "rules": [
+      {
+        "expert": 8,
+        "extreme": 256,
+        "offers": [
+          "casing",
+          "copper_casing",
+          "brass_casing"
+        ]
+      },
+      {
+        "expert": 24,
+        "extreme": 192,
+        "offers": [
+          "solar_panel"
+        ],
+        "basis": {
+          "easy": 50,
+          "expert": 86,
+          "extreme": 173
+        }
+      },
+      {
+        "expert": 64,
+        "extreme": 512,
+        "offers": [
+          "conduit"
+        ],
+        "basis": {
+          "easy": 40,
+          "expert": 68,
+          "extreme": 165
+        }
+      },
+      {
+        "expert": 16,
+        "extreme": 128,
+        "offers": [
+          "shaft",
+          "cogwheel",
+          "large_cogwheel",
+          "alloy",
+          "chute",
+          "fluid_pipe",
+          "andesite_funnel"
+        ]
+      },
+      {
+        "expert": 2,
+        "extreme": 16,
+        "offers": [
+          "gearbox",
+          "depot",
+          "basin",
+          "tool_drive_bearing"
+        ]
+      },
+      {
+        "expert": 1,
+        "extreme": 8,
+        "offers": [
+          "water_wheel",
+          "large_water_wheel"
+        ]
+      },
+      {
+        "expert": 1,
+        "extreme": "make",
+        "offers": [
+          "drill",
+          "saw"
+        ]
+      },
+      {
+        "expert": 0,
+        "extreme": "make",
+        "offers": [
+          "survey_cord",
+          "fiber_mesh",
+          "drawer",
+          "work_belt",
+          "belt_terminal",
+          "copper_ingot",
+          "zinc_ingot",
+          "iron_ingot",
+          "tin_ingot",
+          "gold_ingot",
+          "diamond",
+          "emerald"
+        ]
+      },
+      {
+        "expert": "make",
+        "extreme": "make",
+        "offers": [
+          "compound_gearbox",
+          "compound_gearbox_2",
+          "compound_gearbox_3",
+          "compound_gearbox_4",
+          "compound_gearbox_5",
+          "compound_gearbox_6",
+          "omni_gearbox",
+          "mill_gear_stage",
+          "five_stage_gear_train",
+          "six_stage_gear_train",
+          "deepslate_core",
+          "nether_core",
+          "obsidian_core",
+          "compact_mill",
+          "heavy_mill",
+          "advanced_compact_water_mill",
+          "advanced_heavy_water_mill",
+          "industrial_compact_water_mill",
+          "industrial_heavy_water_mill",
+          "crucible",
+          "cobble_crucible",
+          "lava_well",
+          "crushing_wheels",
+          "kiln",
+          "milling_column",
+          "washing_chamber",
+          "roll_crusher",
+          "quarry_refinery",
+          "advanced_refinery",
+          "refinery_works",
+          "solar_receiver",
+          "thermal_cell",
+          "thermal_exchanger",
+          "freight_station",
+          "assembly_golem",
+          "gardener_golem",
+          "mixer_golem",
+          "press_golem",
+          "artisan_golem",
+          "copper_sheet",
+          "iron_sheet",
+          "zinc_sheet",
+          "tin_sheet",
+          "bronze_ingot",
+          "bronze_sheet",
+          "brass_ingot",
+          "brass_sheet",
+          "gold_sheet",
+          "rose_gold_ingot",
+          "rose_gold_sheet",
+          "steel_ingot",
+          "steel_sheet",
+          "netherite_ingot",
+          "netherite_sheet"
+        ]
+      }
+    ]
+  }
 }

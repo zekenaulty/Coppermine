@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "witnessed": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mycraft:six_stage_gear_train"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

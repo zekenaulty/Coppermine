@@ -177,6 +177,33 @@ def shop_advancements(shop):
     return output
 
 
+def shop_terms(shop):
+    """Static FTB cards show all profiles. The server quotes the active world and checks every purchase."""
+    industrial = shop.get("industrial")
+    if not industrial:
+        return {}
+    profiles = ("easy", "normal", "expert", "extreme")
+    rates = industrial["percent"]
+    need(set(rates) == set(profiles) and all(type(v) is int and v > 0 for v in rates.values()),
+         "shop: invalid industrial price rates")
+    offers = {o["id"]: o for o in shop["offers"] if o["shelf"] in ("parts", "tools", "machines", "golems", "materials")}
+    prices = {}
+    for rule in industrial["rules"]:
+        for key in rule["offers"]:
+            need(key in offers and key not in prices, f"shop: unknown or repeated industrial rule for {key}")
+            terms = prices[key] = {}
+            for profile in profiles:
+                units = rule[profile] if profile in ("expert", "extreme") else 0
+                base = rule.get("basis", {}).get(profile, offers[key]["cost"])
+                need(type(base) is int and base > 0 and (units == "make" or type(units) is int and units >= 0),
+                     f"shop: invalid {profile} production rule for {key}")
+                price = (base * rates[profile] + 99) // 100
+                need(price <= 2_147_483_647 // 64, f"shop: overflowing {profile} price for {key}")
+                terms[profile] = (0, 0) if units == "make" else (price, units)
+    need(set(prices) == set(offers), f"shop: missing industrial rules for {set(offers) - set(prices)}")
+    return prices
+
+
 def shelf_chapter(shop, ident, lang):
     """Ada's supply shelf as a quest-book chapter: a row of parcel icons per shelf, each opening to a [Buy] link.
 
@@ -185,6 +212,7 @@ def shelf_chapter(shop, ident, lang):
     chat shelf, which checks the unlock, the price and inventory room on every click. The book cannot know a
     player's balance, so each page links the chat shelf, which shows it.
     """
+    prices = shop_terms(shop)
     c_id = ident("chapter/supply_shelf")
     lang[f"chapter.{c_id}.title"] = "Ada’s Supply Shelf"
     lang[f"chapter.{c_id}.chapter_subtitle"] = ["Eight sections for supplies, growing, building, parts, equipment, machines, golems and materials."]
@@ -205,8 +233,8 @@ def shelf_chapter(shop, ident, lang):
         lang[f"quest.{q_id}.quest_subtitle"] = "Click a parcel to buy it"
         lang[f"quest.{q_id}.quest_desc"] = [
             shelf.get("description", "Spend experience points on this section's supplies."),
-            "Each icon in this section is a parcel. Hover for its price, click it, then click [Buy], [×4] or [Stack]. "
-            "A teammate can reveal a parcel here. Check the chat shelf for your own unlocks before spending XP.",
+            "Open a parcel for its prices. The chat shelf shows this world's profile, your price and your own progress. "
+            "A teammate or an earlier profile can reveal a card. Only your own current unlocks let you buy.",
             f"Prices are experience points: {levels}.",
             line(chat, {"text": " shows your balance.", "color": "gray"}),
         ]
@@ -220,22 +248,32 @@ def shelf_chapter(shop, ident, lang):
             o_id = ident("quest/" + okey)
             what = f"{o['count']} × {o['name']}"
             buy = "/copperline shop buy " + o["id"]
-            text = [line({"text": f"[Buy {what} · {o['cost']} XP]", "color": "aqua", "underlined": True,
+            terms = prices.get(o["id"])
+            price = "Mode prices below" if terms else f"{o['cost']} XP"
+            hint = "Check this profile’s price below" if terms else f"Spend {o['cost']} XP"
+            four = "Stops early if you run short" if terms else f"{4 * o['cost']} XP"
+            text = [line({"text": f"[Buy {what}]", "color": "aqua", "underlined": True,
                           "clickEvent": {"action": "run_command", "value": buy},
-                          "hoverEvent": {"action": "show_text", "contents": f"Spend {o['cost']} XP"}},
+                          "hoverEvent": {"action": "show_text", "contents": hint}},
                          {"text": "   ", "underlined": False},
                          {"text": "[×4]", "color": "aqua", "underlined": True,
                           "clickEvent": {"action": "run_command", "value": buy + " 4"},
-                          "hoverEvent": {"action": "show_text", "contents": f"Buy four parcels ({4 * o['count']} × {o['name']}), {4 * o['cost']} XP; stops early if you run short"}},
+                          "hoverEvent": {"action": "show_text", "contents": f"Buy {4 * o['count']} × {o['name']} · {four}"}},
                          {"text": "   ", "underlined": False},
                          {"text": "[Stack]", "color": "aqua", "underlined": True,
                           "clickEvent": {"action": "run_command", "value": buy + " stack"},
-                          "hoverEvent": {"action": "show_text", "contents": "Buy up to a full stack; if you can't afford one, buys as many as you can"}})]
+                          "hoverEvent": {"action": "show_text", "contents": "Buy up to a full stack. Stops early if you run short."}})]
+            if terms:
+                for mode, (cost, units) in terms.items():
+                    label = f"{cost} XP" if cost else "Factory only"
+                    if units:
+                        label += f" · produce {units} in this mode first"
+                    text.append(f"{mode.title()} · {label}")
             if o.get("requirement"):
-                text.append(f"Unlocked by: {o['requirement']}.")
-            text.append(line(chat, {"text": " shows your balance.", "color": "gray"}))
+                text.append(f"{o['requirement']}.")
+            text.append(line(chat, {"text": " for your balance and unlocks.", "color": "gray"}))
             lang[f"quest.{o_id}.title"] = what
-            lang[f"quest.{o_id}.quest_subtitle"] = f"{o['cost']} XP"
+            lang[f"quest.{o_id}.quest_subtitle"] = price
             lang[f"quest.{o_id}.quest_desc"] = text
             entry = {"id": o_id, "x": 1.5 + i % SHELF_COLUMNS, "y": y + i // SHELF_COLUMNS,
                      "icon": {"id": o["item"], "count": o["count"]}, "optional": True, "disable_toast": True,

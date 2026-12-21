@@ -73,7 +73,7 @@ class MaterialsShelf(unittest.TestCase):
             base = "/copperline shop buy " + offer["id"]
             self.assertEqual(commands, [base, base + " 4", base + " stack"])
 
-    def test_all_81_existing_offers_keep_every_field_except_their_section(self):
+    def test_all_81_offer_identities_retained_and_targeted_regating_and_repricing_only(self):
         fixture = quests.ROOT / "scripts/fixtures/shop-baseline-11607c8.json"
         baseline = quests.load(fixture)
         identities = quests.load(quests.ROOT / "scripts/fixtures/shop-identities-11607c8.json")
@@ -84,8 +84,40 @@ class MaterialsShelf(unittest.TestCase):
         for old in baseline["offers"]:
             with self.subTest(offer=old["id"]):
                 self.assertIn(old["id"], current)
-                self.assertEqual({k: v for k, v in current[old["id"]].items() if k != "shelf"},
-                                 {k: v for k, v in old.items() if k != "shelf"})
+                expected = dict(old)
+                key = old["id"]
+                if key in {"casing", "conduit", "solar_panel", "solar_receiver", "crushing_wheels"}:
+                    expected["unlock"] = [c + "+obtained:" + expected["item"] for c in old["unlock"]]
+                    expected["requirement"] = old["requirement"].split(" · ")[0] + " and obtain this item"
+                if key in {"refinery_works", "advanced_refinery"}:
+                    expected["requirement"] += " and complete the Works production trials (except Easy or recognized older factories)"
+                expected["cost"] = {"conduit": 56, "fluid_pipe": 44, "chute": 56}.get(key, expected["cost"])
+                self.assertEqual({k: v for k, v in current[key].items() if k != "shelf"},
+                                 {k: v for k, v in expected.items() if k != "shelf"})
+
+    def test_industrial_cards_use_each_profile_once_and_factory_only_items_have_no_price(self):
+        prices = quests.shop_terms(self.shop)
+        self.assertEqual(prices["brass_casing"], {"easy": (20, 0), "normal": (24, 0),
+                                                  "expert": (36, 8), "extreme": (48, 256)})
+        self.assertNotIn("water_bucket", prices)
+        for key in ("refinery_works", "crushing_wheels", "six_stage_gear_train", "brass_sheet"):
+            self.assertEqual(prices[key]["expert"], (0, 0))
+            self.assertEqual(prices[key]["extreme"], (0, 0))
+        language = {}
+        quests.shelf_chapter(self.shop, quests.stable_id, language)
+        key = quests.stable_id("quest/supply_shelf.offer.brass_casing")
+        self.assertIn("Extreme · 48 XP · produce 256 in this mode first", language[f"quest.{key}.quest_desc"])
+        for delta in ("missing", "duplicate", "typo"):
+            bad = copy.deepcopy(self.shop)
+            rules = bad["industrial"]["rules"]
+            if delta == "missing":
+                rules.pop()
+            elif delta == "duplicate":
+                rules.append(rules[0])
+            else:
+                rules[0]["offers"].append("unknown")
+            with self.assertRaises(quests.Invalid):
+                quests.shop_terms(bad)
 
     def test_reorganizing_keeps_old_quest_task_and_persistent_stock_identity(self):
         old = quests.load(quests.ROOT / "scripts/fixtures/shop-identities-11607c8.json")

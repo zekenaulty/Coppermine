@@ -87,6 +87,8 @@ public class MiningShopGameTests {
         // Unlock Mining 3 (128 marks) and Building 3 (128 marks) for deepslate and kinetic parts.
         Copperline.child(Copperline.data(p),"Mining").putLong("Marks",128);
         Copperline.child(Copperline.data(p),"Building").putLong("Marks",128);
+        h.assertTrue(!offer("casing").unlocked(p),"a building rank alone revealed an industrial casing");
+        discover(p,"casing");
         long beforeParts=MiningShop.points(p);
         h.assertTrue(cmd.execute("copperline shop buy deepslate",src)==1
             &&cmd.execute("copperline shop buy shaft",src)==1
@@ -105,6 +107,8 @@ public class MiningShopGameTests {
         Copperline.record(p,RefinerCommission.ROLLS);
         Copperline.record(p,"integration/made_kiln");
         Copperline.record(p,"quarry/made_refinery");
+        h.assertTrue(!offer("crushing_wheels").unlocked(p),"a public demonstration alone unlocked wheel sets");
+        discover(p,"crushing_wheels");
         long beforeMachines=MiningShop.points(p);
         h.assertTrue(cmd.execute("copperline shop buy water_wheel",src)==1
             &&cmd.execute("copperline shop buy large_water_wheel",src)==1
@@ -167,6 +171,13 @@ public class MiningShopGameTests {
     private static MiningShop.Offer offer(String id){
         return MiningShop.STOCK.stream().filter(o->o.id().equals(id)).findFirst().orElseThrow();
     }
+    private static void discover(ServerPlayer p,String id){
+        var item = new ItemStack(offer(id).item());
+        p.getInventory().setItem(9,item);
+        CriteriaTriggers.INVENTORY_CHANGED.trigger(p,p.getInventory(),item);
+        p.getInventory().setItem(9,ItemStack.EMPTY);
+    }
+
     private static ServerPlayer buyer(GameTestHelper h,String name){
         return CopperlineGameTests.actor(h.getLevel(),new GameProfile(UUID.randomUUID(),name));
     }
@@ -259,10 +270,19 @@ public class MiningShopGameTests {
             h.assertTrue(MiningShop.buy(p,offer(id))==0&&MiningShop.points(p)==before,"new gearing bypassed component access: "+id);
         }
         Copperline.child(Copperline.data(p),"Building").putLong("Marks",32);
-        h.assertTrue(offer("mill_gear_stage").unlocked(p)&&offer("five_stage_gear_train").unlocked(p)
-            &&offer("six_stage_gear_train").unlocked(p)&&!offer("compound_gearbox").unlocked(p),"Building 2 gating differed from kinetic inputs");
+        for(String id:List.of("mill_gear_stage","five_stage_gear_train","six_stage_gear_train")){
+            h.assertTrue(!offer(id).unlocked(p),"Building 2 skipped the first "+id);
+            discover(p,id);
+            h.assertTrue(offer(id).unlocked(p),"a discovered gear was missing from Building 2");
+        }
         Copperline.child(Copperline.data(p),"Building").putLong("Marks",128);
-        for(int stage=1;stage<=6;stage++)h.assertTrue(offer("compound_gearbox"+(stage>1?"_"+stage:"")).unlocked(p),"Building 3 did not open a compound tier");
+        for(int stage=1;stage<=6;stage++){
+            String id="compound_gearbox"+(stage>1?"_"+stage:"");
+            h.assertTrue(!offer(id).unlocked(p),"Building 3 unlocked an unbuilt ratio");
+            discover(p,id);
+            h.assertTrue(offer(id).unlocked(p),"Building 3 did not open a discovered compound tier");
+        }
+        discover(p,"omni_gearbox");
         h.assertTrue(!offer("omni_gearbox").unlocked(p),"Omni gearbox skipped the existing gearbox witness");
         Copperline.record(p,"hydraulics/geared_line");
         h.assertTrue(offer("omni_gearbox").unlocked(p),"gearbox witness did not unlock the Omni Shaft Gearbox");
@@ -290,6 +310,70 @@ public class MiningShopGameTests {
         restored.getAdvancements().reload(p.server.getAdvancements());
         for(String id:ids)h.assertTrue(offer(id).unlocked(restored)&&Copperline.has(restored,MiningShop.stockFact(offer(id))),
             "saved reload lost the exact mill discovery or its stable stock ID: "+id);
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void aSolarLessonCannotBuyTheFirstConduitPanelOrReceiver(GameTestHelper h) throws Exception {
+        var p=buyer(h,"SunShop");
+        Copperline.record(p,SolarThermalContent.SOLAR_KINDLED);
+        balance(p,2000);
+        var cmd=p.server.getCommands().getDispatcher();
+        var source=p.createCommandSourceStack().withPermission(0);
+        for(String id:List.of("conduit","solar_panel","solar_receiver","tool_drive_bearing","brass_casing","copper_casing")){
+            var o=offer(id);
+            long before=MiningShop.points(p);
+            Copperline.record(p,MiningShop.stockFact(o));
+            h.assertTrue(cmd.execute("copperline shop buy "+id+" stack",source)==0 && MiningShop.points(p)==before,
+                    "a stale stock fact bypassed discovery for "+id);
+            discover(p,id);
+            h.assertTrue(cmd.execute("copperline shop buy "+id+" 2",source)==2 && MiningShop.points(p)==before-2L*o.cost()
+                    && p.getInventory().countItem(o.item())==2*o.count(),"bad parcel or charge for "+id);
+            h.assertTrue(ProductionMastery.count(p,o.itemId())==0,"XP purchases or discovery counted as production");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void industrialPricesAndVisibilityMatchAllFourServerPolicies(GameTestHelper h){
+        var p=buyer(h,"ProfileShop");
+        var profiles=IndustrialProfile.values();
+        for(var mode:profiles){
+            var pages=MiningShop.listings(mode);
+            for(int i=0;i<MiningShop.STOCK.size();i++){
+                var o=MiningShop.STOCK.get(i);
+                var terms=o.prices().get(mode);
+                h.assertTrue(pages.get(i).cost()==terms.price(),"JEI differs from server for "+o.id());
+                if(terms.units()>0)h.assertTrue(ProductionMastery.tracks(o.itemId()),"no proof source "+o.id());
+                if(!terms.sold())h.assertTrue(o.denial(p,mode)!=null,"could buy a factory-only item "+o.id());
+                if(!o.shelf().industrial())h.assertTrue(terms.price()==o.cost() && terms.units()==0,
+                        "profile changed a recovery or bulk parcel "+o.id());
+            }
+        }
+        for(String id:List.of("crushing_wheels","advanced_refinery","refinery_works","quarry_refinery","mill_gear_stage",
+                "six_stage_gear_train","compound_gearbox_6","solar_receiver","brass_sheet")){
+            var o=offer(id);
+            for(var hard:List.of(IndustrialProfile.EXPERT,IndustrialProfile.EXTREME))
+                h.assertTrue(!o.prices().get(hard).sold(),"assembly bypass available on "+hard+" for "+id);
+        }
+        var casing=offer("brass_casing");
+        discover(p,casing.id());
+        h.assertTrue(casing.denial(p,IndustrialProfile.NORMAL)==null && casing.denial(p,IndustrialProfile.EASY)==null,
+                "Easy and Normal still gated this known casing");
+        for(var hard:List.of(IndustrialProfile.EXPERT,IndustrialProfile.EXTREME)){
+            int threshold=hard==IndustrialProfile.EXPERT?8:256;
+            var credit=new ProductionMastery.Credit(p.getUUID(),hard,casing.itemId());
+            var product=List.of(new ItemStack(casing.item()));
+            credit.delivered(h.getLevel(),product,threshold-1);
+            h.assertTrue(casing.denial(p,hard).contains((threshold-1)+"/"+threshold),
+                    "wrong profile or threshold for "+hard);
+            credit.delivered(h.getLevel(),product,1);
+            h.assertTrue(casing.denial(p,hard)==null,"reached threshold but failed to open "+hard);
+        }
+        h.assertTrue(casing.prices().get(IndustrialProfile.EASY).price()==20
+                && casing.prices().get(IndustrialProfile.NORMAL).price()==24
+                && casing.prices().get(IndustrialProfile.EXPERT).price()==36
+                && casing.prices().get(IndustrialProfile.EXTREME).price()==48, "unexpected brass casing price");
         h.succeed();
     }
 
