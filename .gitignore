@@ -40,3 +40,43 @@ crash-reports/
 /.local*/
 *.class
 /.eclipse/
+
+# Windows installations are siblings of the checkout, never source.
+# Also protect an accidental install at the root or beside the launcher.
+/client/
+/server/
+/source/
+/recent-player data/
+/icons/
+/launcher/windows/client/
+/launcher/windows/server/
+/launcher/windows/source/
+/launcher/windows/icons/
+.state/
+backups/
+*.exe
+*.lnk
+*.pfx
+*.key
+.env
+.env.*
+!.env.example
+/server.properties
+/eula.txt
+/servers.dat*
+/launcher/windows/*.pending
+/launcher/windows/*.ico
+/launcher/windows/*.png
+
+# World folders, archives and player state outside a standard run tree.
+worlds/
+/world-*/
+/world_*/
+**/saves.zip
+**/world.zip
+**/world-*.zip
+**/world_*.zip
+**/worlds.zip
+**/world.tar*
+level.dat_*
+*.mcc

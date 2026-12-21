@@ -1,0 +1,41 @@
+import groovy.json.JsonOutput
+
+// Installation-specific paths stay outside the Git checkout.
+gradle.beforeProject { p ->
+    p.afterEvaluate {
+        if (p != p.rootProject || p.extensions.findByName('neoForge') == null) return
+        def home = new File(System.getenv('COPPERMINE_HOME'))
+        p.neoForge.runs.named('client') {
+            gameDirectory = new File(home, 'client')
+            jvmArgument '-Xmx6G'
+            programArgument '--username'
+            programArgument 'CoppermineQA'
+        }
+        p.neoForge.runs.named('server') {
+            gameDirectory = new File(home, 'server')
+            jvmArgument '-Xmx4G'
+        }
+        // That task captures the repository's default run path during evaluation.
+        // The installation manager owns and checks the actual server properties.
+        p.tasks.named('prepareLocalServer').configure { enabled = false }
+        p.tasks.register('prepareCoppermineInstallation') {
+            dependsOn 'prepareClientRun', 'prepareServerRun', 'prepareGuidanceClient', 'prepareGuidanceServer'
+            dependsOn p.tasks.named('runClient').get().classpathProvider
+            dependsOn p.tasks.named('runServer').get().classpathProvider
+            doLast {
+                def result = [moddev: new File(p.layout.buildDirectory.get().asFile, 'moddev').absolutePath]
+                ['client', 'server'].each { side ->
+                    def launch = p.tasks.named('run' + side.capitalize()).get()
+                    result[side] = [
+                        command: [new File(System.getenv('JAVA_HOME'), 'bin/java.exe').absolutePath] + launch.allJvmArgs +
+                            ['-cp', launch.classpathProvider.asPath, launch.mainClass.get()] + launch.args,
+                        environment: launch.environmentProperty.get()
+                    ]
+                }
+                def dest = new File(home, '.state/prepared.json')
+                dest.parentFile.mkdirs()
+                dest.setText(JsonOutput.prettyPrint(JsonOutput.toJson(result)), 'UTF-8')
+            }
+        }
+    }
+}
