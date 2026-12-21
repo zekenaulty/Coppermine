@@ -9,7 +9,7 @@ import argparse
 import json
 from pathlib import Path
 
-RES = Path(__file__).resolve().parents[1] / "demo/src/main/resources"
+RES = Path(__file__).resolve().parents[1] / "coppermine/src/main/resources"
 DATA = RES / "data/mycraft"
 # Progression order is independent of the Java enum's persistent machine-bay order.
 MESHES = ("fiber", "iron", "copper", "brass", "gold", "diamond")

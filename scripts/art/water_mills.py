@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from project_table import Pixels
 
-R=Path(__file__).resolve().parents[2]/"demo/src/main/resources"
+R=Path(__file__).resolve().parents[2]/"coppermine/src/main/resources"
 A=R/"assets/mycraft"
 def put(rel,data):
     p=R/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")

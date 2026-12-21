@@ -12,7 +12,7 @@ import nbtlib as n
 from underworks.provider import respond, write_json, MODELS
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "demo/src/main/resources/data/mycraft/structure/village"
+BASE = ROOT / "coppermine/src/main/resources/data/mycraft/structure/village"
 # Target lot, floor datum, limits of the replaceable roof, and preserved trade.
 LOTS = {
     "sand_mill": (15, 11, 1, 7, "Miller. Preserve the east drill, enclosed lava, gears, millstone and collection barrel."),

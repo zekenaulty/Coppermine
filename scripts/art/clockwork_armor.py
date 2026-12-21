@@ -17,7 +17,7 @@ import project_table
 from project_table import Pixels
 from omni_tool import polygon, line
 
-ASSETS = Path(__file__).resolve().parents[2] / "demo/src/main/resources/assets/mycraft"
+ASSETS = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/mycraft"
 PIECES = ("helmet", "chestplate", "leggings", "boots")
 PARTS = tuple(f"base_{i}" for i in range(5)) + tuple(
     f"{kind}_{i}" for kind in ("laminate", "lining", "damper") for i in range(1, 4)) + ("worn",)

@@ -10,7 +10,7 @@ import json
 import random
 import sys
 
-ROOT = Path('demo/src/main/resources/assets/mycraft')
+ROOT = Path('coppermine/src/main/resources/assets/mycraft')
 BLOCK = ROOT / 'textures/block/power'
 ITEM = ROOT / 'textures/item'
 MODELS = ROOT / 'models/block'

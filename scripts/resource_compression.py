@@ -167,4 +167,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    generate(Path(__file__).resolve().parents[1] / "demo/content/compression.json", args.output)
+    generate(Path(__file__).resolve().parents[1] / "coppermine/content/compression.json", args.output)

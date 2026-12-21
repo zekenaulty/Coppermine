@@ -6,7 +6,7 @@ from pathlib import Path
 from zipfile import ZipFile
 from PIL import Image, ImageFilter
 
-ROOT = Path(__file__).resolve().parents[2] / "demo/src/main/resources/assets/mycraft/textures"
+ROOT = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/mycraft/textures"
 
 
 def bake(source, size):

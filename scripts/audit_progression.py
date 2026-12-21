@@ -19,8 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BASELINE = "4f52bac6aaa4cbddd823b8a57274d4a3a60bab33"
 PREFIX = "progression-2026-12-12"
 MESH_ORDER = ("fiber", "iron", "copper", "brass", "gold", "diamond")
-DATA = "demo/src/main/resources/data/"
-JAVA = "demo/src/main/java/dev/mycraft/copperline/"
+DATA = "coppermine/src/main/resources/data/"
+JAVA = "coppermine/src/main/java/dev/zythis/coppermine/"
 REPO = "https://github.com/zekenaulty/Coppermine/blob/"
 MASTERY = {
     "kiln": "mycraft:field/kiln", "press": "mycraft:resonance/pressed",
@@ -136,7 +136,7 @@ def rate_model(recipes: list[dict], advanced_source: str, config_source: str) ->
     def add(machine, mode, rpm, output, rate, formula, source, notes=""):
         rates.append(dict(machine=machine, mode=mode, rpm=rpm, output=output,
                           expected_per_minute=round(rate, 8), formula=formula,
-                          source=source if source.startswith("demo/") else JAVA+source, notes=notes))
+                          source=source if source.startswith("coppermine/") else JAVA+source, notes=notes))
     by_id = {row["id"]: row["raw"] for row in recipes}
     sifting = [row for row in recipes if row["type"] == "mycraft:refinery_sifting"]
     def tier(row):
@@ -249,7 +249,7 @@ def main():
     def url(path): return REPO+ref+"/"+path
     chapters=[]; quests=[]; recipes=[]; plans=[]
     for path in tree:
-        if path.startswith("demo/content/chapters/") and path.endswith(".json"):
+        if path.startswith("coppermine/content/chapters/") and path.endswith(".json"):
             chapter=read(path);chapters.append({k:v for k,v in chapter.items() if k!="quests"}|{"source":path})
             for q in chapter["quests"]:
                 quests.append(dict(id=chapter["id"]+"."+q["id"], chapter=chapter["id"],title=q["title"],

@@ -38,7 +38,7 @@ The owner edits buildings in the Proving Ground and exports them. Follow "Pickin
 - **`new`:** add the file and a pool entry;
 - **`vanilla`:** ship an override or a copy.
 
-To hand a fixed template back before a release, write it to `qa/inbox/` and ask the owner to run `/copperline qa import`.
+To hand a fixed template back before a release, write it to `qa/inbox/` and ask the owner to run `/coppermine qa import`.
 
 ## Verify
 

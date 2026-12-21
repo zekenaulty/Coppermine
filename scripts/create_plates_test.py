@@ -19,8 +19,8 @@ except ModuleNotFoundError as error:
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCK = next(m for m in json.loads((ROOT / "demo/mods.lock.json").read_text())["mods"] if m["id"] == "create")
-CREATE = Path(os.environ.get("CREATE_JAR", ROOT / ".local/mod-cache/demo" / LOCK["filename"]))
+LOCK = next(m for m in json.loads((ROOT / "coppermine/mods.lock.json").read_text())["mods"] if m["id"] == "create")
+CREATE = Path(os.environ.get("CREATE_JAR", ROOT / ".local/mod-cache/coppermine" / LOCK["filename"]))
 ARCHIVE = ROOT / "art-and-assets/2026-12-19/Copperline-art-sources.zip"
 
 
@@ -71,7 +71,7 @@ class LockedPlatesTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         if sha256(CREATE.read_bytes()).hexdigest() != LOCK["sha256"]:
-            raise AssertionError("Create JAR no longer matches demo/mods.lock.json")
+            raise AssertionError("Create JAR no longer matches coppermine/mods.lock.json")
         cls.swatches, _ = entity_materials.materials(ARCHIVE)
         with ZipFile(CREATE) as jar:
             cls.models = {n: json.loads(jar.read(f"assets/create/models/entity/{n}.json"))

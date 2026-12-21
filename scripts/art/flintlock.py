@@ -15,7 +15,7 @@ from pathlib import Path
 import project_table
 from project_table import Pixels
 
-ASSETS = Path(__file__).resolve().parents[2] / "demo/src/main/resources/assets/mycraft"
+ASSETS = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/mycraft"
 CORES = ("bronze", "iron", "steel", "diamond", "netherite")
 # Draw order: trims sit under the fittings, the turning gear and hammer stay on top.
 PARTS = ("body", "mastery_3", "mastery_7", *(f"core_{m}" for m in CORES), "repair",

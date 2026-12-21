@@ -268,7 +268,7 @@ class Site:
 
     def ore_line(self,z):
         # Reuse the shipping plant's inventory tags, power and hopper order.
-        t = n.load(ROOT/"demo/src/main/resources/data/mycraft/structure/village/v1/ore_mill.nbt")
+        t = n.load(ROOT/"coppermine/src/main/resources/data/mycraft/structure/village/v1/ore_mill.nbt")
         for (x,y,k),cell in cells(t).items():
             if k==4 and (x==4 and 4<=y<=8 or x==5 and y in (6,8)):
                 self.blocks[6+x-4,y-3,z+4] = cell

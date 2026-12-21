@@ -63,7 +63,7 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual("Review inherited resource", action("example", "entity/banner/flower", "entity"))
         self.assertEqual("Review map scale and orientation", action("create", "map/decorations/station", "map"))
         self.assertEqual("Keep map renderer inputs", action("ftbchunks", "circle_mask", "mask"))
-        self.assertEqual("Keep unreferenced in locked demo", action("ftbchunks", "waypoint_home", "icon"))
+        self.assertEqual("Keep unreferenced in locked game", action("ftbchunks", "waypoint_home", "icon"))
         self.assertEqual("Confirm active model or icon consumer", action("ftbteams", "future", "icon"))
         self.assertEqual("Keep connected barrier animation", action("ftbquests", "block/barrier_open_ctm", "block"))
         self.assertEqual("Keep neutral fallback icons", action("minecraft", "misc/unknown_pack", "misc"))

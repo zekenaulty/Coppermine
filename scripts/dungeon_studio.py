@@ -85,7 +85,7 @@ def main(argv=None):
                                       previous=previous)
         draft = emit(args.out, plan, compiled)
         print(f"Review candidate: {plan['title']}\n{args.out.resolve() / 'preview.html'}")
-        print(f"After enabling the ZIP in a QA world: /copperline qa dungeons\n/copperline qa goto {draft}")
+        print(f"After enabling the ZIP in a QA world: /coppermine qa dungeons\n/coppermine qa goto {draft}")
     except (ValueError, RuntimeError, OSError, RecursionError) as exc:
         parser.exit(1, f"Studio stopped: {exc}\n")
 

@@ -1,4 +1,4 @@
-"""Build or verify a local Copperline maintainer snapshot. No game processes or saves are opened."""
+"""Build or verify a local Coppermine maintainer snapshot. No game processes or saves are opened."""
 import argparse
 import hashlib
 import json
@@ -7,10 +7,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = "HANDOFF-CONTENTS.json"
-ROOT_FILES = ("ANTIGRAVITY-HANDOFF.md", "README.md", "Play Copperline.cmd", "TEMPLATE_LICENSE.txt",
+ROOT_FILES = ("ANTIGRAVITY-HANDOFF.md", "README.md", "Play Coppermine.cmd", "Play Copperline.cmd", "Coppermine Textures.cmd", "Copperline Textures.cmd", "TEMPLATE_LICENSE.txt",
               ".gitattributes", ".gitignore", "build.gradle", "settings.gradle", "gradle.properties",
               "pack.lock.json", "gradlew", "gradlew.bat")
-TREES = ("demo", "docs", "gradle", "scripts", "pilots")
+TREES = ("coppermine", "docs", "gradle", "scripts", "pilots")
 
 
 def digest(data):
@@ -18,12 +18,12 @@ def digest(data):
 
 
 def inputs():
-    version = json.loads((ROOT/"demo/pack.json").read_text(encoding="utf-8"))["version"]
+    version = json.loads((ROOT/"coppermine/pack.json").read_text(encoding="utf-8"))["version"]
     files = [ROOT/p for p in ROOT_FILES]
     for tree in TREES:
         files.extend(p for p in (ROOT/tree).rglob("*") if p.is_file()
                      and "__pycache__" not in p.parts and p.suffix.lower() not in (".pyc", ".pyo"))
-    files.extend([ROOT/f"dist/mycraft-demo-{version}.zip", ROOT/"dist/Copperline-The-Last-Siding-Void-Trial.zip"])
+    files.extend([ROOT/f"dist/create-coppermine-{version}.zip", ROOT/"dist/Copperline-The-Last-Siding-Void-Trial.zip"])
     for p in files:
         if p.resolve() != p or not p.is_file():
             raise ValueError(f"Missing or linked snapshot input: {p}")
@@ -40,7 +40,7 @@ def verify(archive):
         for name, wanted in hashes.items():
             if digest(z.read(name)) != wanted:
                 raise ValueError(f"Checksum mismatch: {name}")
-    print(f"Verified {len(hashes)} files for Copperline {index['version']} in {archive}")
+    print(f"Verified {len(hashes)} files for Coppermine {index['version']} in {archive}")
     print(f"Archive SHA-256 {digest(archive.read_bytes())}")
 
 

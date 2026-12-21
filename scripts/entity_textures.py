@@ -12,7 +12,7 @@ COLUMNS = (*HEADER, "Family", "Layer", "Variant", "Consumer", "Inspection", "Sam
 UNKNOWN = "Unknown"
 DYNAMIC = "Dynamic layers or states; inspect together on the model"
 MANUAL = "Manual UV and renderer review"
-# Consumers in demo/.../client/GolemClient, DungeonBestiaryClient and individual renderers.
+# Consumers in coppermine/.../client/GolemClient, DungeonBestiaryClient and individual renderers.
 COPPERLINE = {
     "assembly_golem": ("clockwork golem", "body", "AssemblyGolemRenderer",
                        "Usage unconfirmed; GolemClient registers BenchGolemRenderer for assembly"),

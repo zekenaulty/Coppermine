@@ -13,7 +13,7 @@ except ModuleNotFoundError:
 from art import station_surfaces as surfaces
 from art.texture_sheets import digest, png
 
-ROOT = Path(__file__).resolve().parents[1] / "demo/src/main/resources/assets/mycraft/textures"
+ROOT = Path(__file__).resolve().parents[1] / "coppermine/src/main/resources/assets/mycraft/textures"
 SWATCHES = [Image.new("RGB", (16, 16), "gray")] * 9
 
 

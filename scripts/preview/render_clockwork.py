@@ -2,7 +2,7 @@
 """Render the actual Minecraft-baked cuboids exported by ClockworkModelExport.
 
 This is a geometry inspection plate, not an in-game screenshot. Run the Java
-exporter with the demo runtime classpath first, then pass its JSON and output PNG.
+exporter with the Coppermine runtime classpath first, then pass its JSON and output PNG.
 """
 from __future__ import annotations
 

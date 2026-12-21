@@ -6,7 +6,7 @@ from pathlib import Path
 import json
 from PIL import Image, ImageDraw
 
-ROOT = Path('demo/src/main/resources/assets/mycraft')
+ROOT = Path('coppermine/src/main/resources/assets/mycraft')
 CLEAR = (0, 0, 0, 0)
 INK = '#2a1d14'
 LEATHER, LEATHER_LIGHT, LEATHER_DARK = '#8a5530', '#b07444', '#5c351c'

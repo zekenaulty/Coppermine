@@ -73,12 +73,12 @@ def mod_jars(client):
     if not (client / "resourcepacks").is_dir():
         raise ValueError(f"Missing resourcepacks folder in {client}")
     paths = list((client / "mods").glob("*.jar"))
-    # The Copperline launcher keeps the locked demo dependencies outside client/mods.
+    # The Coppermine launcher keeps the locked game dependencies outside client/mods.
     source = client.parent / "source"
-    lock = source / "demo/mods.lock.json"
+    lock = source / "coppermine/mods.lock.json"
     if lock.is_file():
         files = {m["filename"] for m in json.loads(lock.read_bytes())["mods"]}
-        paths.extend(p for p in (source / ".local/mod-cache/demo").glob("*.jar") if p.name in files)
+        paths.extend(p for p in (source / ".local/mod-cache/coppermine").glob("*.jar") if p.name in files)
     result = {}
     for path in sorted(paths):
         with zipfile.ZipFile(path) as jar:

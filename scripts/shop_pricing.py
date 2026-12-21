@@ -15,7 +15,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RES = ROOT / "demo/src/main/resources/data"
+RES = ROOT / "coppermine/src/main/resources/data"
 CATALOG = RES / "mycraft/copperline/shop.json"
 POLICY = RES / "mycraft/copperline/shop_pricing.json"
 
@@ -213,7 +213,7 @@ class Pricing:
                 terms = [f"{quantity} × {names.get(item, item)} ({xp(self.unit(item))})"
                          for item, quantity in cost.ingredients.items()]
                 namespace, path = recipe_id.split(":", 1)
-                source = f"../demo/src/main/resources/data/{namespace}/recipe/{path}.json"
+                source = f"../coppermine/src/main/resources/data/{namespace}/recipe/{path}.json"
                 yield (f"| {offer['name']} · [{path}]({source}) | {' + '.join(terms)} = **{xp(cost.gross)}** | "
                        f"{xp(cost.credit)} | {cost.output_count} | **{offer['count']} for {offer['cost']} XP** | "
                        f"{offer['requirement']} |")

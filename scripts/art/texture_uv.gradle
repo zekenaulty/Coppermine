@@ -12,7 +12,7 @@ rootProject { project ->
         project.tasks.register('textureUV', JavaExec) {
             dependsOn probe
             classpath = project.files(probe.flatMap { it.destinationDirectory }) + main.output.classesDirs + main.compileClasspath
-            mainClass = 'dev.mycraft.copperline.client.TextureProbe'
+            mainClass = 'dev.zythis.coppermine.client.TextureProbe'
             args project.file(project.findProperty('textureCsv') ?: '.local/pilot-uv.csv').absolutePath
         }
     }

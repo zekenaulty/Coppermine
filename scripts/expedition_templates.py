@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw
 
 import structure_loot
 
-ROOT = Path(__file__).resolve().parents[1] / "demo/src/main/resources"
+ROOT = Path(__file__).resolve().parents[1] / "coppermine/src/main/resources"
 DATA = ROOT / "data/mycraft"
 ASSETS = ROOT / "assets/mycraft"
 VERSION = "expedition/v1"

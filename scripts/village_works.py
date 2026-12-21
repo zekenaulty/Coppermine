@@ -22,9 +22,9 @@ import nbtlib as n
 from PIL import Image, ImageDraw
 
 REPO = Path(__file__).resolve().parents[1]
-ROOT = REPO / "demo/src/main/resources"
+ROOT = REPO / "coppermine/src/main/resources"
 PUBLISHED = ROOT  # shared tags are read from the committed resources, also under --check
-TESTS = REPO / "demo/src/testmod/resources"
+TESTS = REPO / "coppermine/src/testmod/resources"
 FOLDER = "village/works"
 WORKS = ("lumber_mill", "dressing_works")
 

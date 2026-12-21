@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync, writeFileSync} from 'node:fs';
 
 const check = process.argv.includes('--check');
-const root = 'demo/src/main/resources/assets/mycraft';
+const root = 'coppermine/src/main/resources/assets/mycraft';
 const profiles = {
     signal: '130e18 371724 6a111e a90e1e d61b27 ff4545 f12b34 e11723 d21221 c10d1c a70917 910719 730e1e 520f1d 301523 130e18',
     energy: '0c111b 455867 233140 091322 15aabe 63f9ff 116479 14232c 09151e 0a6474 36ebff 0b99b0 07111c 233443 32454c 0c111b',

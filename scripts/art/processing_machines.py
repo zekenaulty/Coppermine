@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from project_table import Pixels
 
-A = Path(__file__).resolve().parents[2] / "demo/src/main/resources/assets/mycraft"
+A = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/mycraft"
 WASH, HEAT = "hydraulic_washing_chamber", "thermal_exchanger"
 COPPER, LIGHT, DARK = "a66d48", "dfa770", "674a3c"
 RIM, GLINT, IRON = "475956", "a3b1a0", "313e3e"

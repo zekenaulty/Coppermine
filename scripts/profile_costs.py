@@ -98,7 +98,7 @@ def step(recipe: dict) -> Step:
 
 
 def lock(root: Path):
-    mods = json.loads((root / "demo/mods.lock.json").read_text())["mods"]
+    mods = json.loads((root / "coppermine/mods.lock.json").read_text())["mods"]
     create = next(m for m in mods if m["id"] == "create")
     return {"minecraft": json.loads((root / "pack.lock.json").read_text())["minecraft"],
             "create": create["version"], "sha256": create["sha256"]}
@@ -107,7 +107,7 @@ def lock(root: Path):
 def refresh(root: Path, minecraft: Path, create: Path):
     info = lock(root)
     if sha256(create.read_bytes()).hexdigest() != info["sha256"]:
-        raise ValueError("Create jar does not match demo/mods.lock.json")
+        raise ValueError("Create jar does not match coppermine/mods.lock.json")
     facts = {}
     with ZipFile(minecraft) as jar:
         if json.loads(jar.read("version.json"))["id"] != info["minecraft"]:
@@ -118,7 +118,7 @@ def refresh(root: Path, minecraft: Path, create: Path):
                 recipe = json.loads(jar.read(f"data/{namespace}/recipe/{name}.json"))
                 facts[f"{namespace}:{name}"] = asdict(step(recipe))
             # A second installed native route would be unaffected by the chosen overlay.
-            replaced = {key for mode in PROFILES for key, _ in overrides(root / "demo/src/main/resources/data", mode)
+            replaced = {key for mode in PROFILES for key, _ in overrides(root / "coppermine/src/main/resources/data", mode)
                         if key.startswith(namespace + ":")}
             protected = {item for key in replaced for item in facts[key]["make"]}
             prefix = "data/" + namespace + "/recipe/"
@@ -147,7 +147,7 @@ def overrides(data: Path, mode: str):
 
 
 def recipes(root: Path, mode: str) -> dict[str, Step]:
-    data = root / "demo/src/main/resources/data"
+    data = root / "coppermine/src/main/resources/data"
     sources = json.loads(SOURCES.read_text(encoding="utf-8"))
     if sources.pop("lock") != lock(root):
         raise ValueError("Native dependencies changed. Refresh and review the selected routes.")
@@ -409,7 +409,7 @@ def tables(orders):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--root", type=Path, default=ROOT, help="Source checkout containing demo/src/main/resources")
+    cli.add_argument("--root", type=Path, default=ROOT, help="Source checkout containing coppermine/src/main/resources")
     cli.add_argument("--refresh", type=Path, nargs=2, metavar=("MINECRAFT_JAR", "CREATE_JAR"),
                      help="Rebuild the native quantity table from the pinned client and Create jars")
     mode = cli.add_mutually_exclusive_group()

@@ -6,7 +6,7 @@ from field_kit import sprite
 from project_table import Pixels
 
 
-A = Path(__file__).resolve().parents[2] / "demo/src/main/resources/assets/mycraft"
+A = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/mycraft"
 
 
 def write(path, data):

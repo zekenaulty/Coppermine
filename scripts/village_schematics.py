@@ -12,7 +12,7 @@ import json
 import struct
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1] / "demo/src/main/resources"
+ROOT = Path(__file__).resolve().parents[1] / "coppermine/src/main/resources"
 DOMAIN = "mycraft"
 VERSION = "village/v1"
 

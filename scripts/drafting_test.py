@@ -99,7 +99,7 @@ class DraftingTests(unittest.TestCase):
 
     def test_quest_heading_is_the_only_theme_override(self):
         self.assertEqual(d.TASK_LABEL.decode().splitlines(), ["[*]", "tasks_text_color: #78CFFF"])
-        root = Path(__file__).resolve().parents[1] / ".local/mod-cache/demo"
+        root = Path(__file__).resolve().parents[1] / ".local/mod-cache/coppermine"
         jars = list(root.glob("ftb-quests-*.jar"))
         if not jars:
             self.skipTest("Needs the locked FTB Quests JAR")
@@ -108,9 +108,9 @@ class DraftingTests(unittest.TestCase):
         self.assertRegex(theme, r"(?m)^tasks_text_color:\s+#5555FF\s*$")
 
     def test_locked_board_uv_and_station_flag(self):
-        jars = list((Path(__file__).resolve().parents[1] / ".local/mod-cache/demo").glob("create-1.21.1-*.jar"))
+        jars = list((Path(__file__).resolve().parents[1] / ".local/mod-cache/coppermine").glob("create-1.21.1-*.jar"))
         if not jars:
-            self.skipTest("Needs the locked demo Create JAR")
+            self.skipTest("Needs the locked game Create JAR")
         with ZipFile(jars[0]) as jar:
             for key, (edge, blocks, sha) in d.BOARDS.items():
                 self.assertEqual(digest(jar.read(key)), sha)

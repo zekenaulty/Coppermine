@@ -19,8 +19,8 @@ except ModuleNotFoundError as error:
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CACHE = Path(os.environ.get("COPPERLINE_MOD_CACHE", ROOT / ".local/mod-cache/demo"))
-MODS = {m["id"]: m for m in json.loads((ROOT / "demo/mods.lock.json").read_text())["mods"]
+CACHE = Path(os.environ.get("COPPERLINE_MOD_CACHE", ROOT / ".local/mod-cache/coppermine"))
+MODS = {m["id"]: m for m in json.loads((ROOT / "coppermine/mods.lock.json").read_text())["mods"]
         if m["id"] in ("ftbchunks", "ftbquests", "jade")}
 ARCHIVE = ROOT / "art-and-assets/2026-12-19/Copperline-art-sources.zip"
 

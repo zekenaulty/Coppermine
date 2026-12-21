@@ -23,7 +23,7 @@ import nbtlib as n
 from PIL import Image, ImageDraw
 
 REPO = Path(__file__).resolve().parents[1]
-ROOT = REPO / "demo/src/main/resources"
+ROOT = REPO / "coppermine/src/main/resources"
 DATA = ROOT / "data/mycraft"
 ASSETS = ROOT / "assets/mycraft"
 CLIENT_NAME = "neoforge-21.1.268-client-extra-aka-minecraft-resources.jar"

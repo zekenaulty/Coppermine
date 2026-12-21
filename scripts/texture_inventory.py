@@ -1,4 +1,4 @@
-"""Inventory original PNGs in Minecraft, Copperline source and the locked demo mods, offline."""
+"""Inventory original PNGs in Minecraft, Copperline source and the locked game mods, offline."""
 import argparse
 import csv
 from io import BytesIO
@@ -14,7 +14,7 @@ from art.mod_sources import resource
 from art.texture_sheets import digest
 
 HEADER = ("Namespace", "Category", "Texture", "Width", "Height", "Animated", "Review", "Source", "SHA-256")
-ASSETS = guidance.ROOT / "demo/src/main/resources/assets/mycraft/textures"
+ASSETS = guidance.ROOT / "coppermine/src/main/resources/assets/mycraft/textures"
 
 
 def review(category, width, height, animated):
@@ -90,11 +90,11 @@ def inventory(minecraft_jar, mod_cache, assets, version, mods):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--minecraft-jar", required=True, type=Path, help="Minecraft Java client JAR for the locked version")
-    parser.add_argument("--mod-cache", type=Path, default=guidance.ROOT / ".local/mod-cache/demo",
-                        help="Folder containing the JARs named by demo/mods.lock.json")
+    parser.add_argument("--mod-cache", type=Path, default=guidance.ROOT / ".local/mod-cache/coppermine",
+                        help="Folder containing the JARs named by coppermine/mods.lock.json")
     parser.add_argument("--out", type=Path, required=True, help="New CSV path. Existing files are preserved.")
     args = parser.parse_args(argv)
-    base, mods = guidance.lock_data("demo")
+    base, mods = guidance.lock_data("coppermine")
     rows = inventory(args.minecraft_jar, args.mod_cache, ASSETS, base["minecraft"], mods)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("x", encoding="utf-8-sig", newline="") as output:

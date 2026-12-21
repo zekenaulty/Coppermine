@@ -34,13 +34,13 @@ def context(around=None):
         "reward_catalog": rewards,
         "nodes": {k: nodes[k] for k in sorted(selected)},
         "authoring": {
-            "schema": "demo/schema/chapter.schema.json",
-            "candidate_example": "demo/schema/examples/terra-draft.json",
+            "schema": "coppermine/schema/chapter.schema.json",
+            "candidate_example": "coppermine/schema/examples/terra-draft.json",
             "review": "py -3 scripts/quests.py review-draft <candidate.json>",
             "team_progress": "requires and opens describe quest links. Each task states what the team presents or acknowledges.",
             "workshop_rewards": "Use approved reward_catalog keys. Say what the crew can build next, which parts the claim pays for and what the player still supplies. A team may collect each physical reward once. Personal machine mastery is earned separately.",
             "personal_journal": "facts lists the personal advancements required for this card's native journal text. A checkmark records a player's report.",
-            "publication": "Review has no side effects. An author can place an accepted card in demo/content/chapters and rebuild."
+            "publication": "Review has no side effects. An author can place an accepted card in coppermine/content/chapters and rebuild."
         }
     }
 

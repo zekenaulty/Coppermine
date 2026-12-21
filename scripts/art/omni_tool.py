@@ -16,7 +16,7 @@ from pathlib import Path
 import project_table
 from project_table import Pixels
 
-ASSETS = Path(__file__).resolve().parents[2] / "demo/src/main/resources/assets/mycraft"
+ASSETS = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/mycraft"
 # Each active head uses the same upright profile for the icon and both sides of the held tool.
 # (horizontal bounds, vertical bounds, tilt, finish)
 HEADS = {

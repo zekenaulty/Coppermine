@@ -6,7 +6,7 @@ from pathlib import Path
 import json
 from PIL import Image, ImageDraw
 
-ROOT = Path('demo/src/main/resources/assets/mycraft')
+ROOT = Path('coppermine/src/main/resources/assets/mycraft')
 INK = '#17252b'
 STEEL, EDGE, SHADOW = '#788f98', '#d7e6df', '#344a55'
 COPPER, COPPER_LIGHT, COPPER_DARK = '#b9653e', '#eda36a', '#703d2c'

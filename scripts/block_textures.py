@@ -21,7 +21,7 @@ from art.texture_sheets import Tile, digest, palette, prepare, request_image, sp
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / "demo/src/main/resources/assets/mycraft"
+ASSETS = ROOT / "coppermine/src/main/resources/assets/mycraft"
 WORK = ROOT / ".local/copperline-64x"
 PACK = "Copperline-64x.zip"
 

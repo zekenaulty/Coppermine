@@ -10,7 +10,7 @@ import argparse
 import json
 from pathlib import Path
 
-RES = Path(__file__).resolve().parents[1] / "demo/src/main/resources"
+RES = Path(__file__).resolve().parents[1] / "coppermine/src/main/resources"
 DATA, ASSETS = RES / "data", RES / "assets/mycraft"
 # What each material does for an Omni-Tool: the mycraft:omni_material data map (see OmniMaterial.java).
 # Per invested unit: durability, speed, enchantability (each further unit of one material adds a little less). A trait

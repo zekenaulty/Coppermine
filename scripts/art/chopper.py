@@ -3,7 +3,7 @@ from pathlib import Path
 from random import Random
 from PIL import Image, ImageDraw
 
-ASSETS = Path(__file__).resolve().parents[2] / "demo/src/main/resources/assets/mycraft"
+ASSETS = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/mycraft"
 
 def materials():
     bands = [(170,120,60),(77,85,82),(56,112,102),(216,195,146),

@@ -14,7 +14,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-ASSETS = ROOT / "demo/src/main/resources/assets/mycraft"
+ASSETS = ROOT / "coppermine/src/main/resources/assets/mycraft"
 FACES = ("north", "south", "west", "east", "up", "down")
 
 
@@ -305,7 +305,7 @@ def check(baseline=None):
         commit = subprocess.check_output(
             ["git", "rev-parse", "--verify", "--end-of-options", f"{baseline}^{{commit}}"],
             cwd=ROOT, text=True).strip()
-        path = "demo/src/main/resources/assets/mycraft/models/block/omni_gearbox_off.json"
+        path = "coppermine/src/main/resources/assets/mycraft/models/block/omni_gearbox_off.json"
         old = json.loads(subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=ROOT, text=True))
         print(f"Baseline {commit}: omni_gearbox_off has {len(coplanar_overlaps(old['elements']))} coplanar face overlaps")
     failures = []

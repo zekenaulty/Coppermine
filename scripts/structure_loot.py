@@ -12,7 +12,7 @@ from pathlib import Path
 
 import nbtlib as n
 
-ROOT = Path(__file__).resolve().parents[1] / "demo/src/main/resources/data/mycraft"
+ROOT = Path(__file__).resolve().parents[1] / "coppermine/src/main/resources/data/mycraft"
 
 # Template -> (position, chest facing, loot table under mycraft:chests/).
 DUNGEON = [((12, 1, 1), "south", "expedition/workroom"),

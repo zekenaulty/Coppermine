@@ -42,7 +42,7 @@ This is owner policy, set on issue #262 (December 18, 2026):
 
 - **Java 21, set explicitly.** On the owner's workstation the default `java` is newer: use `JAVA_HOME="C:/Program Files/Java/jdk-21"` (Git Bash) or `$env:JAVA_HOME = "$env:ProgramFiles\Java\jdk-21"` (PowerShell).
 - **Use the test cache, offline.** Run from the checkout root with `--offline --project-cache-dir .gradle/copper-tests`, so test builds stay out of the play and release builds' way.
-- **A new worktree needs the mod jars.** First copy `.local/mod-cache/demo` and `.local/mod-cache/guidance` from an existing checkout. Otherwise the first build downloads every pinned jar and can stall for minutes. `scripts/guidance.py` checks each cached jar's SHA-256 against `demo/mods.lock.json`, so copying is safe.
+- **A new worktree needs the mod jars.** First copy `.local/mod-cache/coppermine` and `.local/mod-cache/guidance` from an existing checkout. Otherwise the first build downloads every pinned jar and can stall for minutes. `scripts/guidance.py` checks each cached jar's SHA-256 against `coppermine/mods.lock.json`, so copying is safe.
 
 ## Local checks
 
@@ -50,7 +50,7 @@ These run locally because CI doesn't cover them, or because they are builds and 
 
 | Claim | Command (Git Bash; prefix the `JAVA_HOME` above) |
 | --- | --- |
-| Java compiles (main and test sources) | `./gradlew.bat --offline --project-cache-dir .gradle/copper-tests -Pdemo -PcopperTests compileJava --console=plain -q` |
+| Java compiles (main and test sources) | `./gradlew.bat --offline --project-cache-dir .gradle/copper-tests -Pcoppermine -PcopperTests compileJava --console=plain -q` |
 | Quest chapters, journal or shop | `py -3 scripts/quests.py check` (procedure in [copperline-quests](../copperline-quests/SKILL.md)) |
 | Skill files | `py -3 scripts/agent_skills.py check` |
 | Python authoring scripts you changed | That script's own test file, for example `python -m unittest discover -s scripts -p 'village_studio_test.py'`. Needs `scripts/underworks/requirements.txt`; on the owner's workstation only `python` has those packages, and under `py -3` the village tests fail to import `nbtlib`. |
@@ -62,14 +62,14 @@ These run locally because CI doesn't cover them, or because they are builds and 
 
 Only with a stated reason or owner approval, as above.
 
-- **Focused:** add `runGameTestServer -PgameTests=word,word` to the compile command's flags. It keeps only tests whose lowercased method name or batch name contains one of the words. Class names don't count, so `shotgun` misses tests named `pelletsLand…`. Check the `Running test batch '…' (N tests)` lines: a filter that matches nothing runs nothing, and that is not a pass. The filter lives in `demo/src/testmixin/java/dev/mycraft/copperline/testmixin/GameTestServerMixin.java`.
+- **Focused:** add `runGameTestServer -PgameTests=word,word` to the compile command's flags. It keeps only tests whose lowercased method name or batch name contains one of the words. Class names don't count, so `shotgun` misses tests named `pelletsLand…`. Check the `Running test batch '…' (N tests)` lines: a filter that matches nothing runs nothing, and that is not a pass. The filter lives in `coppermine/src/testmixin/java/dev/zythis/coppermine/testmixin/GameTestServerMixin.java`.
 - **Full:** `runGameTestServer` with no filter.
 - **Trust only the summary line:** `All N required tests passed` or `N required tests failed`.
-- **Allow one Gradle run per checkout.** Don't compile, switch branches or edit sources in that checkout while a run is going, and leave `runs/demo-gametest` to the active run.
+- **Allow one Gradle run per checkout.** Don't compile, switch branches or edit sources in that checkout while a run is going, and leave `runs/coppermine-gametest` to the active run.
 - **Clean up afterwards.** A run re-stages the quest files and rewrites about 130 generated files with LF endings. Commit anything you meant to change first, then restore:
 
 ```bash
-git checkout -- demo/overrides/config/ftbquests demo/src/main/resources/data/mycraft/advancement demo/src/main/resources/data/mycraft/copperline/journal.json
+git checkout -- coppermine/overrides/config/ftbquests coppermine/src/main/resources/data/mycraft/advancement coppermine/src/main/resources/data/mycraft/copperline/journal.json
 ```
 
 ## Keep claims distinct

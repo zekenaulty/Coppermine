@@ -17,7 +17,7 @@ from texture_tiers import render
 
 
 ROOT = Path(__file__).resolve().parents[2]
-TEXTURES = "demo/src/main/resources/assets/mycraft/textures/"
+TEXTURES = "coppermine/src/main/resources/assets/mycraft/textures/"
 PREFIX = "assets/mycraft/textures/"
 # Parent of the defaults bake (#160). Restore only the measured records from
 # this snapshot. The later Order Ledger never baked to its shipped silhouette.

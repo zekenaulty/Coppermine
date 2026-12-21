@@ -1,7 +1,7 @@
 from PIL import Image,ImageDraw
 from pathlib import Path
 import json
-r=Path('demo/src/main/resources/assets/mycraft');(r/'textures/item').mkdir(parents=True,exist_ok=True)
+r=Path('coppermine/src/main/resources/assets/mycraft');(r/'textures/item').mkdir(parents=True,exist_ok=True)
 for name in ['spring_cell','spring_cell_matrix','spring_cell_core','spring_anklet','survey_lens','armor_laminate','flight_governor','spring_expander','rotor_harness']:
  im=Image.new('RGBA',(16,16));d=ImageDraw.Draw(im);edge='#292c2b';steel='#6c7e83';brass='#c69341';light='#f2d18b';copper='#bb744b'
  if name.startswith('spring_cell'):

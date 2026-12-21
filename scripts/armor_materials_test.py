@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "art-and-assets/2026-12-19/Copperline-art-sources.zip"
 CLIENT = Path(os.environ.get("GRADLE_USER_HOME", Path.home() / ".gradle")) / (
     "caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar")
-CREATE = Path(os.environ.get("CREATE_JAR", ROOT / ".local/mod-cache/demo/create-1.21.1-6.0.10.jar"))
+CREATE = Path(os.environ.get("CREATE_JAR", ROOT / ".local/mod-cache/coppermine/create-1.21.1-6.0.10.jar"))
 FOLDERS = ("models/armor/", "entity/cat/", "entity/wolf/", "entity/iron_golem/", "entity/skeleton/", "entity/zombie/")
 DAMAGE = ("entity/iron_golem/iron_golem", "entity/wolf/wolf_armor")
 DYE = {"entity/cat/cat_collar", "entity/wolf/wolf_collar", "entity/wolf/wolf_armor_overlay",

@@ -20,7 +20,7 @@ TICKED = re.compile(r"`([^`\n]+)`")
 FENCE = re.compile(r"^```.*?^```", re.S | re.M)
 # Repository-relative paths an instruction may name. Machine-local folders (.local, runs, build)
 # and other drives are deliberately not checked.
-ROOTS = ("docs/", "scripts/", "demo/", "gradle/", ".github/", ".agents/", ".claude/")
+ROOTS = ("docs/", "scripts/", "coppermine/", "gradle/", ".github/", ".agents/", ".claude/")
 ENTRY_DOCS = ("CLAUDE.md", "docs/agents")
 
 

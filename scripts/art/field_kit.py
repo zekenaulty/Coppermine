@@ -5,7 +5,7 @@ import json
 from project_table import Pixels
 
 
-ROOT = Path(__file__).resolve().parents[2] / "demo/src/main/resources/assets/mycraft"
+ROOT = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/mycraft"
 
 
 def sprite(name, colors, rows):

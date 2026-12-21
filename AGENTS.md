@@ -1,4 +1,4 @@
-# Copperline
+# Create: Coppermine
 
 Build a Create-centered industrial game where players can keep physical machines or compact them without losing their investment. Start with [README](README.md), the [engineering runbook](docs/handoff/engineering.md) and the [project skills](docs/agents/README.md). Read the procedures relevant to the task.
 

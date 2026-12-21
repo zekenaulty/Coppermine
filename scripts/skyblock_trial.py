@@ -26,7 +26,7 @@ GENERATOR = {"biome":"minecraft:plains","features":False,"lakes":False,
 
 
 def stage(pack, run):
-    pinned = json.loads((ROOT/"demo/mods.lock.json").read_text())["mods"]
+    pinned = json.loads((ROOT/"coppermine/mods.lock.json").read_text())["mods"]
     with zipfile.ZipFile(pack) as z:
         m=json.loads(z.read("manifest.json"))
         assert {(r["projectID"],r["fileID"]) for r in m["files"]}=={(r["projectID"],r["fileID"]) for r in pinned}
@@ -36,7 +36,7 @@ def stage(pack, run):
             if not rel.parts or rel.is_absolute() or ".." in rel.parts or "\\" in n or ":" in n:raise ValueError(n)
             dest=run/rel;dest.parent.mkdir(exist_ok=True,parents=True);dest.write_bytes(z.read(n))
     for r in pinned:
-        p=ROOT/".local/mod-cache/demo"/r["filename"]
+        p=ROOT/".local/mod-cache/coppermine"/r["filename"]
         if DIG(p)!=r["sha256"]:raise RuntimeError("Mod digest mismatch: "+p.name)
         shutil.copy2(p,run/"mods"/p.name)
     return m["version"]
