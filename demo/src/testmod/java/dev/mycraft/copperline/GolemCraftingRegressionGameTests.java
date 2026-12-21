@@ -37,6 +37,27 @@ public class GolemCraftingRegressionGameTests {
     }
 
     @GameTest(template="test_room")
+    public static void changedProfileReplansUnpaidNestedDemandBeforeSpending(GameTestHelper h){
+        var l=h.getLevel();
+        var table=WorkshopPlanningGameTests.table(h,new BlockPos(3,2,3));
+        var original=nestedPreparation(h,table);
+        var saved=original.saveWithFullMetadata(l.registryAccess());
+        var profile=IndustrialProfile.active(l.getServer());
+        h.assertTrue(saved.getString("PrepProfile").equals(profile.id()),"missing preparation profile");
+        // Simulate a save from a different profile. The planks recipe still exists, but the new
+        // parent requires a diamond. Paying against the saved stick demand would waste the log.
+        saved.putString("PrepProfile",profile==IndustrialProfile.EASY?"normal":"easy");
+        var restored=new ProcessGolemEntity(original.getBlockPos(),original.getBlockState());
+        restored.setLevel(l);
+        restored.loadWithComponents(saved,l.registryAccess());
+        restored.prepare(table,List.of(Ingredient.of(Items.DIAMOND)),1_000_000,false);
+        h.assertTrue(restored.preparing().isEmpty() && restored.subCrafts()==0
+                && table.countItem(Items.OAK_LOG)==1 && table.countItem(Items.OAK_PLANKS)==0,
+                "stale nested demand spent the saved log");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
     public static void aReloadedGolemFinishesItsNestedPreparation(GameTestHelper h){
         var l=h.getLevel();
         // Live control: the same order and inputs, never interrupted.

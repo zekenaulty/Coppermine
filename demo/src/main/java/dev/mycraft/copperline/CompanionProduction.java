@@ -26,6 +26,7 @@ final class CompanionProduction {
     private final CompanionWorkshop kit;
     private ItemStack target=ItemStack.EMPTY, paidTarget=ItemStack.EMPTY;
     private ResourceLocation selected;
+    private ProductionMastery.Credit paidCredit;
     private boolean recipePinned;
     private ProductionSettings settings=ProductionSettings.ALWAYS_WORK;
     private long remaining=ProductionSettings.ALWAYS_WORK.quantity(), revision, paidRevision;
@@ -370,6 +371,10 @@ final class CompanionProduction {
             if(outputBlocked){status="Output full · clear cargo or drawer";return;}
             if(mainBatch&&revision==paidRevision&&settings.policy()==ProductionPolicy.CRAFT_COUNT)
                 remaining=Math.max(0,remaining-products.stream().filter(s->!paidTarget.isEmpty()&&s.is(paidTarget.getItem())).mapToLong(ItemStack::getCount).sum());
+            if(paidCredit!=null){
+                paidCredit.delivered(level,products,1);
+                paidCredit=null;
+            }
             kit.skills.award(discipline, units);
             if (paysDividend && CopperlineConfig.golemCraftDividends()
                     && BuilderSkill.golemDividend(kit.skills, level.random, gift -> kit.store(List.of(gift))))
@@ -407,6 +412,7 @@ final class CompanionProduction {
         }
         drain(batch.liquids());
         kit.drive(); // The paid batch has acquired every item and fluid on this server tick.
+        paidCredit = ProductionMastery.paid(level,kit.golem().operator(),job.producer());
         paysDividend = BuilderSkill.golemCraftCounts(level, job.producer());
         if(job.producer().kind()==WorkshopPlanner.Kind.STRIP||job.producer().holder()!=null&&job.producer().holder().value().getType()==AllRecipeTypes.CUTTING.getType())
             kit.gear.setStackInSlot(CompanionWorkshop.TOOL,OmniTool.golemUse(kit.tool(),level,OmniTool.Function.WOODCUTTING,1));
@@ -420,6 +426,7 @@ final class CompanionProduction {
         tag.putLong("Remaining",remaining);tag.putLong("Revision",revision);tag.putInt("Knowledge",knowledge);
         tag.putBoolean("Paid",paid);tag.putBoolean("Dividend",paysDividend);tag.putBoolean("Main",mainBatch);tag.putLong("PaidRevision",paidRevision);tag.putFloat("Work",work);
         if(!paidTarget.isEmpty())tag.put("PaidTarget",paidTarget.save(regs));
+        if(paidCredit!=null)tag.put("PaidProduction",paidCredit.save());
         tag.putString("Discipline",discipline.id());tag.putInt("Units",units);tag.putInt("StoredWater",storedWater);tag.putInt("StoredLava",storedLava);
         var outputs=new ListTag();for(var item:products)if(!item.isEmpty())outputs.add(item.save(regs));tag.put("Products",outputs);
         return tag;
@@ -431,6 +438,7 @@ final class CompanionProduction {
         remaining=tag.contains("Remaining")?Math.max(0,tag.getLong("Remaining")):settings.quantity();revision=tag.getLong("Revision");knowledge=tag.getInt("Knowledge");
         requested=null;outputBlocked=false;paysDividend=tag.getBoolean("Dividend");
         paid=tag.getBoolean("Paid");mainBatch=tag.getBoolean("Main");paidRevision=tag.getLong("PaidRevision");work=Math.max(0,tag.getFloat("Work"));
+        paidCredit=paid?ProductionMastery.Credit.read(tag.getCompound("PaidProduction")):null;
         paidTarget=ItemStack.parseOptional(regs,tag.getCompound("PaidTarget"));discipline=GolemSkills.Discipline.read(tag.getString("Discipline"),GolemSkills.Discipline.CRAFTING);
         storedWater=Math.clamp(tag.getInt("StoredWater"),0,999);storedLava=Math.clamp(tag.getInt("StoredLava"),0,999);
         units=Math.max(1,tag.getInt("Units"));products.clear();for(var output:tag.getList("Products",10))products.add(ItemStack.parseOptional(regs,(CompoundTag)output));

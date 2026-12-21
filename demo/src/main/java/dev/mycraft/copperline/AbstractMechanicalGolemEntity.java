@@ -48,6 +48,9 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     @Override public void sendData(){if(!beltMounted())super.sendData();}
     @Override public void tick(){if(beltMounted())return;super.tick();if(level instanceof net.minecraft.server.level.ServerLevel)mobility.tick();}
     private int orderKnowledge;
+    private UUID orderIssuer;
+    private ProductionMastery.Credit paidCredit;
+    final UUID productionIssuer(){return stationJob==null?orderIssuer:stationJob.issuer();}
     private String observedReadiness="";
     protected final void activity(WorkshopActivityEvent.Kind kind,String detail){
         WorkshopActivityEvent.post(this,leasedWorkstationPos,kind,stockTarget(),stationJob==null?null:stationJob.recipe(),detail);
@@ -82,6 +85,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     /** Called by the three manufacturing ticks. Personal settings stay intact even during a station job. */
     protected final void checkStationDispatch(GolemWorkstation ws) {
         if(!(level instanceof net.minecraft.server.level.ServerLevel sl))return;
+        reconcilePreparation(sl);
         var table=ws==null?null:ws.drawer(sl);
         var coordinator=table==null?null:table.coordinator();
         String readiness=dispatchReadiness();
@@ -115,6 +119,10 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         }
     }
     protected final void finishStationBatch(GolemWorkstation ws,java.util.List<ItemStack> outputs) {
+        if(paidCredit!=null && level instanceof net.minecraft.server.level.ServerLevel server){
+            paidCredit.delivered(server,outputs,1);
+            paidCredit=null;
+        }
         if(stationJob!=null&&stationJob.once())ws.drawer(level).coordinator().delivered(stationJob,outputs);
         if(!beltMounted())VillageSchematics.produced(this, "workshop", 1);
         activity(WorkshopActivityEvent.Kind.COMPLETED,"Paid outputs delivered");
@@ -126,6 +134,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     final void commission(net.minecraft.server.level.ServerPlayer player){
         mobility.owner(player);
         orderKnowledge=IntegrationPlan.Mastery.earned(player);
+        orderIssuer=ProductionMastery.issuer(player);
         setChanged();
     }
     protected java.util.List<ProjectTableEntity> fabricationStores(GolemWorkstation ws){
@@ -258,10 +267,13 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         var amounts=new java.util.HashMap<net.minecraft.resources.ResourceLocation,Long>();
         for(var item:paidOutputs())if(!item.isEmpty())amounts.merge(
             net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item.getItem()),(long)item.getCount(),Long::sum);
-        table.rememberPaidOutput(workerId(),amounts);
+        table.rememberPaidOutput(workerId(),amounts,dispatchPaid()?stationJob:null);
     }
     protected final void beginStockCharge(GolemWorkstation station){
         mobility.request(java.util.List.of());
+        var issuer=productionIssuer();
+        paidCredit=issuer!=null && paidRecipe!=null && level instanceof net.minecraft.server.level.ServerLevel server
+                ? ProductionMastery.paid(server,issuer,WorkshopPlanner.producer(server,paidRecipe)) : null;
         countedBatch=productionSettings().policy()==ProductionPolicy.CRAFT_COUNT;
         // A paid one-time batch no longer needs kiln inputs, even during the demand renewal grace period.
         if(countedBatch||stationJob!=null&&stationJob.once())station.requestIngredientSmelting(workerId(),java.util.List.of());
@@ -553,6 +565,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
 
     // ---- Sub-crafting toward the current order (see WorkshopPlanner). Nothing is paid until a step finishes. ----
     private net.minecraft.resources.ResourceLocation prepRecipe;
+    private String prepProfile;
     private java.util.List<net.minecraft.world.item.crafting.Ingredient> prepDemand=java.util.List.of();
     private ItemStack prepProduct=ItemStack.EMPTY;
     private float prepRemaining,prepTotal;
@@ -563,6 +576,16 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     private long planRevision=Long.MIN_VALUE,planTick=Long.MIN_VALUE;
     private long subCrafts;
     private boolean waitingOnKiln;
+
+    // A saved nested step can still match even when its parent no longer requires that part. Replan
+    // from the order before spending any stock. Paid batches and the order book survive unchanged.
+    private void reconcilePreparation(net.minecraft.server.level.ServerLevel sl){
+        if(prepRecipe==null || IndustrialProfile.active(sl.getServer()).id().equals(prepProfile))return;
+        if(!dispatchPaid())stationJob=null;
+        clearIngredientPreparation();
+        setChanged();
+    }
+
     protected final boolean preparingWork(){return !waitingOnKiln;}
     protected final void showPreparation(String description){
         if(waitingOnKiln)waitingFor(description);
@@ -606,6 +629,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     protected final String prepare(GolemWorkstation ws,java.util.List<net.minecraft.world.item.crafting.Ingredient> order,float rpm,boolean fetch){
         waitingOnKiln=false;
         if(!(level instanceof net.minecraft.server.level.ServerLevel sl)||rpm<=0)return null;
+        reconcilePreparation(sl);
         var stock=stock(ws);if(stock==null)return null;
         if(prepRecipe==null&&fetch)fetchFromReach(ws,order);
         if(prepRecipe!=null){
@@ -618,6 +642,11 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             int runs=paid?1:0;
             // The rest of the batch: each run is paid on its own, and only while it still helps the repeated order.
             if(paid&&prepBatch>1){var many=WorkshopPlanner.repeated(demand);while(runs<prepBatch&&commitStep(sl,ws,stock,producer,many))runs++;}
+            // Each successful commitStep both paid for and deposited the guaranteed intermediate.
+            if(runs>0){
+                var credit=ProductionMastery.paid(sl,productionIssuer(),producer);
+                if(credit!=null)credit.delivered(sl,producer.outputs(),runs);
+            }
             recipes.finish(prepRecipe,runs);
             if(runs>0){completedWork(GolemSkills.forProducer(producer),(long)runs*GolemSkills.workUnits(producer));craftDividend(sl,ws,producer);}
             if(paid)WorkshopActivityEvent.post(this,ws.workstationPos(),WorkshopActivityEvent.Kind.MATERIAL_READY,
@@ -667,6 +696,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             return "Waiting for the refinery kiln to deliver "+target;
         }
         prepRecipe=step.recipe();prepDemand=step.demand();prepProduct=step.product().copy();
+        prepProfile=IndustrialProfile.active(sl.getServer()).id();
         practicing(GolemSkills.forProducer(step.producer()));
         var ins=new java.util.ArrayList<>(step.inputs());ins.addAll(step.extra());
         prepBatch=step.extra().isEmpty()&&(stationJob==null||!stationJob.once())&&productionSettings().policy()==ProductionPolicy.CONTINUOUS
@@ -790,7 +820,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
             docks.host.table().coordinator().cancelSupply(workerId());
             docks.host.refinery().requestIngredientSmelting(workerId(),java.util.List.of());
         }
-        if(level!=null && !level.isClientSide && leasedWorkstationPos!=null){
+        if(level!=null && !level.isClientSide && leasedWorkstationPos!=null && level.isLoaded(leasedWorkstationPos)){
             var table=ProjectTableEntity.at(level,leasedWorkstationPos);
             if(table!=null)table.coordinator().cancelSupply(workerId());
         }
@@ -891,6 +921,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         if(drawerDelivery&&dispatchPaid())tag.putBoolean("DrawerDelivery",true);
         if (prepRecipe != null) {
             tag.putString("PrepRecipe", prepRecipe.toString());
+            if(durable)tag.putString("PrepProfile",prepProfile);
             tag.putFloat("PrepRemaining", prepRemaining);
             tag.putFloat("PrepTotal", prepTotal);
             if (prepBatch > 1) tag.putInt("PrepBatch", prepBatch);
@@ -946,6 +977,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         drawerDelivery=tag.getBoolean("DrawerDelivery");
         prepRecipe = net.minecraft.resources.ResourceLocation.tryParse(tag.getString("PrepRecipe"));
         if (tag.getString("PrepRecipe").isEmpty()) prepRecipe = null;
+        if(prepRecipe!=null)prepProfile=tag.contains("PrepProfile")?tag.getString("PrepProfile"):IndustrialProfile.NORMAL.id();
         prepRemaining = Math.max(0, tag.getFloat("PrepRemaining"));
         prepTotal = Math.max(0, tag.getFloat("PrepTotal"));
         prepBatch = Math.max(1, tag.getInt("PrepBatch"));
@@ -1019,6 +1051,8 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         recipes.write(tag);
         if(paidRecipe!=null)tag.putString("PaidRecipe",paidRecipe.toString());
         if(orderKnowledge!=0)tag.putInt("OrderFabricationKnowledge",orderKnowledge);
+        if(orderIssuer!=null)tag.putUUID("OrderIssuer",orderIssuer);
+        if(paidCredit!=null)tag.put("PaidProduction",paidCredit.save());
         if (!skills.isEmpty()) tag.put("GolemSkills", skills.save());
         if (practicedSkill != null) tag.putString("PracticedSkill", practicedSkill.id());
     }
@@ -1026,6 +1060,8 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         recipes.read(tag);
         paidRecipe=ResourceLocation.tryParse(tag.getString("PaidRecipe"));
         orderKnowledge=tag.getInt("OrderFabricationKnowledge");
+        orderIssuer=tag.hasUUID("OrderIssuer")?tag.getUUID("OrderIssuer"):null;
+        paidCredit=ProductionMastery.Credit.read(tag.getCompound("PaidProduction"));
         skills.load(tag.getCompound("GolemSkills"));
         practicedSkill = GolemSkills.Discipline.read(tag.getString("PracticedSkill"), null);
     }

@@ -20,7 +20,13 @@ public interface GolemWorkstation {
         INVALID
     }
 
-    record Lease(UUID workerId, BlockPos workerPos, String role, java.util.Map<net.minecraft.resources.ResourceLocation,Long> pending) {
+    /** A paid finite order stays reserved even when only the station chunk is loaded.
+     * paidOrder is zero for ordinary stock, or -1 for a legacy promise without an order ID. */
+    record Lease(UUID workerId, BlockPos workerPos, String role, java.util.Map<net.minecraft.resources.ResourceLocation,Long> pending,
+                 long paidOrder, long paidVersion) {
+        public Lease(UUID workerId, BlockPos workerPos, String role, java.util.Map<net.minecraft.resources.ResourceLocation,Long> pending) {
+            this(workerId,workerPos,role,pending,0,0);
+        }
         public Lease(UUID workerId, BlockPos workerPos, String role) {
             this(workerId,workerPos,role,java.util.Map.of());
         }

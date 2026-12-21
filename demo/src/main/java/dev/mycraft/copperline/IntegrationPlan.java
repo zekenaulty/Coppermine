@@ -31,18 +31,24 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
         SOLAR("solar_array",SolarThermalContent.SOLAR_KINDLED,1024),
         /** The first Gardener Golem taught golemwork: the Mixer, Press and Artisan Golem plans. */
         GOLEMWORK("golemwork","quarry/made_gardener_golem",2048),
-        SURVEY("survey",Copperline.SURVEY,0x8000);
+        SURVEY("survey",Copperline.SURVEY,0x8000),
+        CRUSHER_GRIT("crusher_grit","quarry/crusher_grit",1<<16),
+        QUARRY_FINES("quarry_fines","quarry/quarry_fines",1<<17);
         final String key, advancement; final int bit;
         Mastery(String key,String advancement,int bit){ this.key=key;this.advancement=advancement;this.bit=bit; }
         public String getSerializedName(){return key;}
         public Component description(){return Component.translatable("integration.mycraft.mastery."+key);}
         public static int earned(ServerPlayer player){
             var data=Copperline.data(player);int mask=data.getInt("FabricationKnowledge");
+            mask |= WorksCommission.previousMaker(player);
             for(var m:values())if(Copperline.has(player,m.advancement))mask|=m.bit;
             // Upgrade existing saves from real fabrication receipts, without repeating their demonstrations.
             for(var holder:player.serverLevel().getRecipeManager().getAllRecipesFor(IntegrationContent.PLANS.get())){
                 var plan=(IntegrationPlan)holder.value();var receipt=player.server.getAdvancements().get(plan.receipt());
-                if(receipt!=null&&player.getAdvancements().getOrStartProgress(receipt).isDone())for(var requirement:plan.requires())mask|=requirement.bit;
+                if(receipt!=null&&player.getAdvancements().getOrStartProgress(receipt).isDone())
+                    for(var requirement:plan.requires())
+                        // Changing a world's recipes must not turn an Easy receipt into a machine trial.
+                        if(requirement!=CRUSHER_GRIT&&requirement!=QUARRY_FINES)mask|=requirement.bit;
             }
             if(mask!=data.getInt("FabricationKnowledge"))data.putInt("FabricationKnowledge",mask);
             return mask;

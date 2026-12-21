@@ -86,7 +86,11 @@ public final class RollCrusherBlock extends HorizontalKineticBlock implements IB
         if(l.isClientSide)return ItemInteractionResult.SUCCESS;
         if(!(p instanceof ServerPlayer sp)||!permitted(sp,e,hand))return ItemInteractionResult.FAIL;
         var rest=e.itemPort(Direction.UP).insertItem(0,s,false);
-        if(rest.getCount()==s.getCount())sp.displayClientMessage(e.readout(),true);else p.setItemInHand(hand,rest);
+        if(rest.getCount()==s.getCount())sp.displayClientMessage(e.readout(),true);
+        else {
+            if(s.is(net.minecraft.world.item.Items.COBBLED_DEEPSLATE)) e.watch(sp,false);
+            p.setItemInHand(hand,rest);
+        }
         return ItemInteractionResult.CONSUME;
     }
     @Override protected InteractionResult useWithoutItem(BlockState state,Level l,BlockPos pos,Player p,BlockHitResult hit){

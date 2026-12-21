@@ -1,6 +1,6 @@
 # Industrial difficulty as a world recipe selection
 
-Feasibility review for [#219](https://github.com/zekenaulty/Coppermine/issues/219), pinned to `77588aa4de83a607f0c9b416a8b8cec015a6dd25`. **Owner decision pending.** Review [the machine-use baseline](machine-paths-217.md) and [the factory capability study](factory-capabilities-221.md) together first. Reconcile the selected stations, accepted components, operational lessons and prerequisite changes before setting any costs. [#216](https://github.com/zekenaulty/Coppermine/issues/216) may add electrical consumers. Keep the mechanical path independently viable. This document changes no recipe, command, config or save.
+Feasibility review for [#219](https://github.com/zekenaulty/Coppermine/issues/219), pinned to `77588aa4de83a607f0c9b416a8b8cec015a6dd25`. **Historical proposal.** The December 21 decision is reflected in the [player and operator guide](../industrial-difficulty.md) and [measured recipe totals](industrial-costs.md). Review [the machine-use baseline](machine-paths-217.md) and [the factory capability study](factory-capabilities-221.md) together first. Reconcile the selected stations, accepted components, operational lessons and prerequisite changes before setting any costs. [#216](https://github.com/zekenaulty/Coppermine/issues/216) may add electrical consumers. Keep the mechanical path independently viable. This document changes no recipe, command, config or save.
 
 ## Recommended boundaries
 

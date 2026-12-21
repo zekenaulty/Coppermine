@@ -57,12 +57,26 @@ public final class QuarryRefineryEntity extends DryRefinerEntity {
     private final java.util.EnumMap<Direction,Port> ports=new java.util.EnumMap<>(Direction.class);
     private int order=FULL;
     final RefineryOverflow overflow=new RefineryOverflow();
+    final WorksCommission commission = new WorksCommission(this, IntegrationPlan.Mastery.QUARRY_FINES);
     boolean setOverflow(RefineryOverflow.Mode mode){
         if(mode==null||mode==overflow.mode||!live()||level.isClientSide)return false;
         overflow.mode=mode;setChanged();sendData();return true;
     }
+    // The Works has no disposal log. Only an idle, otherwise pristine Quarry may erase its own log.
+    private boolean canClearLog(){
+        if(order!=FULL||overflow.mode!=RefineryOverflow.Mode.EXCESS||overflow.last==null||overflow.credited!=0
+                ||!mesh.isEmpty()||output.stream().anyMatch(stack->!stack.isEmpty()))return false;
+        for(var stage:stages)
+            if(!stage.waiting.isEmpty()||!stage.working.isEmpty()||stage.rolled||!stage.products.isEmpty())return false;
+        return true;
+    }
+    boolean clearLog(){
+        if(!live()||level.isClientSide||!canClearLog())return false;
+        overflow.reset();setChanged();sendData();return true;
+    }
     CompoundTag overflowView(){
         var view=overflow.view(false,false);
+        if(canClearLog())view.putBoolean("CanClearLog",true);
         for(int i=0;i<stages.length;i++){
             var stage=stages[i];
             if(stage.rolled||stage.products.isEmpty())continue;
@@ -207,7 +221,10 @@ public final class QuarryRefineryEntity extends DryRefinerEntity {
         var held=p.getItemInHand(hand);if(!acceptsManual(held))return false;
         var rest=ports.get(Direction.UP).insertItem(0,held,false);
         if(rest.getCount()==held.getCount())p.displayClientMessage(Component.literal("The refinery intake is full or holds a different cobblestone stack."),true);
-        else p.setItemInHand(hand,rest);
+        else {
+            p.setItemInHand(hand,rest);
+            if(order == FULL && mesh.isEmpty()) commission.watch(p,false);
+        }
         return true;
     }
     @Override public void onEmptyHand(ServerPlayer p){
@@ -306,7 +323,10 @@ public final class QuarryRefineryEntity extends DryRefinerEntity {
                 if(s.remaining>=20f)continue;
             }
             var chosen=recipe(i,s.working);
-            if(chosen==null||!chosen.id().equals(s.recipe)||chosen.value().getProcessingDuration()!=s.duration){
+            boolean valid = chosen != null && chosen.id().equals(s.recipe)
+                    && chosen.value().getProcessingDuration() == s.duration;
+            if(i==2) commission.finalRoll(valid && s.meshOrder.isEmpty() && s.job==FULL);
+            if(!valid){
                 s.products.add(Product.refund(s.working)); // changed datapack: return the still unpaid item
             }else if(i==2&&!s.meshOrder.isEmpty()){
                 var sample=RefineryMesh.fromName(s.meshOrder).sample();
@@ -352,6 +372,7 @@ public final class QuarryRefineryEntity extends DryRefinerEntity {
         var retained=new ArrayDeque<Product>();
         var lost=new ArrayList<ItemStack>();
         boolean changed=false;
+        int delivered=0;
         for(var lot:s.products){
             if(overflow.mode==RefineryOverflow.Mode.STOP&&!retained.isEmpty()){retained.add(lot);continue;}
             var src=lot.stack().copy();
@@ -371,6 +392,7 @@ public final class QuarryRefineryEntity extends DryRefinerEntity {
                     int n=room(dest,src);
                     if(n==0)continue;
                     if(dest.isEmpty())planned[j]=src.copyWithCount(n);else dest.grow(n);
+                    if(i==2 && !lot.refund()) delivered |= commission.fraction(src);
                     src.shrink(n);represented=true;
                 }
                 if(!src.isEmpty()&&!lot.refund()&&overflow.mode.discards(represented)){
@@ -384,6 +406,7 @@ public final class QuarryRefineryEntity extends DryRefinerEntity {
         for(int j=0;j<OUTPUTS;j++)output.set(j,planned[j]);
         if(next!=null){next.waiting=waiting;next.waitingOrder=order;}
         s.products.clear();s.products.addAll(retained);
+        commission.delivered(delivered);
         if(overflow.record(lost)>0){
             overflow.lastStored=overflow.lastCapacity=0;
             for(var stack:output)if(CountedTableDrawer.same(stack,lost.getLast())){

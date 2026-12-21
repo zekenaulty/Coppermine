@@ -1,5 +1,6 @@
 """The shared catalog must produce exact personal gates and identical quest-book purchases."""
 
+from collections import Counter
 import copy
 import hashlib
 import json
@@ -73,7 +74,7 @@ class MaterialsShelf(unittest.TestCase):
             base = "/copperline shop buy " + offer["id"]
             self.assertEqual(commands, [base, base + " 4", base + " stack"])
 
-    def test_all_81_existing_offers_keep_every_field_except_their_section(self):
+    def test_all_81_offer_identities_retained_and_targeted_regating_and_repricing_only(self):
         fixture = quests.ROOT / "scripts/fixtures/shop-baseline-11607c8.json"
         baseline = quests.load(fixture)
         identities = quests.load(quests.ROOT / "scripts/fixtures/shop-identities-11607c8.json")
@@ -84,8 +85,76 @@ class MaterialsShelf(unittest.TestCase):
         for old in baseline["offers"]:
             with self.subTest(offer=old["id"]):
                 self.assertIn(old["id"], current)
-                self.assertEqual({k: v for k, v in current[old["id"]].items() if k != "shelf"},
-                                 {k: v for k, v in old.items() if k != "shelf"})
+                expected = dict(old)
+                key = old["id"]
+                if key in {"casing", "conduit", "solar_panel", "solar_receiver", "crushing_wheels"}:
+                    expected["unlock"] = [c + "+obtained:" + expected["item"] for c in old["unlock"]]
+                    expected["requirement"] = old["requirement"].split(" · ")[0] + " and obtain this item"
+                if key in {"refinery_works", "advanced_refinery"}:
+                    expected["requirement"] += " and complete the Works production trials (except Easy or recognized older factories)"
+                expected["cost"] = {"conduit": 56, "fluid_pipe": 44, "chute": 56}.get(key, expected["cost"])
+                self.assertEqual({k: v for k, v in current[key].items() if k != "shelf"},
+                                 {k: v for k, v in expected.items() if k != "shelf"})
+
+    def test_replacement_prices_track_ingredient_and_recipe_costs(self):
+        unit = {o["id"]: o["cost"] / o["count"] for o in self.shop["offers"]}
+        substrate = unit["casing"] - unit["alloy"]
+        for metal in ("brass", "copper"):
+            self.assertEqual(unit[metal + "_casing"], substrate + unit[metal + "_ingot"])
+        self.assertEqual(unit["tool_drive_bearing"], 2 * (unit["brass_sheet"] + unit["cogwheel"]) + unit["shaft"])
+        for part, metal in (("chute", "iron"), ("fluid_pipe", "copper")):
+            self.assertEqual(4 * unit[part], 2 * unit[metal + "_sheet"] + unit[metal + "_ingot"])
+
+        prices = quests.shop_terms(self.shop)
+        self.assertEqual(prices["conduit"], {"easy": (32, 0), "normal": (56, 0),
+                                             "expert": (102, 64), "extreme": (330, 512)})
+        self.assertEqual(prices["solar_panel"], {"easy": (40, 0), "normal": (64, 0),
+                                                "expert": (129, 24), "extreme": (346, 192)})
+
+    def test_parcel_basis_tracks_live_assembly_recipes(self):
+        unit = {o["item"]: o["cost"] / o["count"] for o in self.shop["offers"]}
+        # Cobblestone to stone to smooth stone. Exclude fuel, glass, redstone and unpriced seals.
+        unit.update({"minecraft:smooth_stone": unit["minecraft:cobblestone"], "minecraft:glass": 0,
+                     "minecraft:redstone": 0, "mycraft:ceramic_seal": 0})
+
+        def batch(path, smooth=None):
+            recipe = quests.load(quests.RES / "mycraft" / (path + ".json"))
+            items = Counter(recipe["key"][c]["item"] for row in recipe["pattern"] for c in row if c != " ")
+            if smooth is not None:
+                self.assertEqual(items["minecraft:smooth_stone"], smooth)
+            return sum(unit[key] * count for key, count in items.items())
+
+        for part, smooth in (("pressure_frame", 0), ("frame_bank", 2), ("thermal_regulator", 1)):
+            unit["mycraft:" + part] = batch("recipe/industry/" + part, smooth)
+        for item, expected in (("copperline_conduit", [33, 49, 61, 157.5]),
+                               ("solar_thermal_panel", [26, 40, 61.5, 148.5])):
+            paths = ("industrial_profiles/easy/mycraft", "recipe",
+                     "industrial_profiles/expert/mycraft", "industrial_profiles/extreme/mycraft")
+            self.assertEqual([batch(path + "/" + item) for path in paths], expected)
+
+    def test_industrial_cards_use_each_profile_once_and_factory_only_items_have_no_price(self):
+        prices = quests.shop_terms(self.shop)
+        self.assertEqual(prices["brass_casing"], {"easy": (20, 0), "normal": (24, 0),
+                                                  "expert": (36, 8), "extreme": (48, 256)})
+        self.assertNotIn("water_bucket", prices)
+        for key in ("refinery_works", "crushing_wheels", "six_stage_gear_train", "brass_sheet"):
+            self.assertEqual(prices[key]["expert"], (0, 0))
+            self.assertEqual(prices[key]["extreme"], (0, 0))
+        language = {}
+        quests.shelf_chapter(self.shop, quests.stable_id, language)
+        key = quests.stable_id("quest/supply_shelf.offer.brass_casing")
+        self.assertIn("Extreme · 48 XP · produce 256 in this mode first", language[f"quest.{key}.quest_desc"])
+        for delta in ("missing", "duplicate", "typo"):
+            bad = copy.deepcopy(self.shop)
+            rules = bad["industrial"]["rules"]
+            if delta == "missing":
+                rules.pop()
+            elif delta == "duplicate":
+                rules.append(rules[0])
+            else:
+                rules[0]["offers"].append("unknown")
+            with self.assertRaises(quests.Invalid):
+                quests.shop_terms(bad)
 
     def test_reorganizing_keeps_old_quest_task_and_persistent_stock_identity(self):
         old = quests.load(quests.ROOT / "scripts/fixtures/shop-identities-11607c8.json")

@@ -74,7 +74,7 @@ public final class CopperlineJEI implements IModPlugin {
         var gui=r.getJeiHelpers().getGuiHelper();
         r.addRecipeCategories(
             new NoteCategory(gui,FIELD_WORKS,"jei.mycraft.field_works",new ItemStack(FirstLavaContent.CRUCIBLE_ITEM.get()),4),
-            new NoteCategory(gui,SUPPLY_SHELF,"jei.mycraft.supply_shelf",new ItemStack(Items.EXPERIENCE_BOTTLE),3),
+            new NoteCategory(gui,SUPPLY_SHELF,"jei.mycraft.supply_shelf",new ItemStack(Items.EXPERIENCE_BOTTLE),8),
             new NoteCategory(gui,GARDEN,"jei.mycraft.garden_pot",new ItemStack(GardenContent.CROP_POT_ITEM.get()),3),
             new NoteCategory(gui,OMNI,"jei.mycraft.omni_tool",new ItemStack(ToolmakingContent.OMNI_TOOL.get()),13));
     }
@@ -174,11 +174,16 @@ public final class CopperlineJEI implements IModPlugin {
 
     static List<Note> shelf(){
         var out=new ArrayList<Note>();
-        for(var l:MiningShop.listings()){
+        var profile=IndustrialProfile.client();
+        for(var l:MiningShop.listings(profile)){
             var lines=new ArrayList<Component>();
-            lines.add(line("jei.mycraft.supply_shelf.price",l.shelf(),l.cost()));
-            lines.add(l.requirement()==null?line("jei.mycraft.supply_shelf.open"):line("jei.mycraft.supply_shelf.locked",l.requirement()));
-            lines.add(line("jei.mycraft.supply_shelf.how"));
+            lines.add(Component.literal(l.shelf()+" · "+profile.id()));
+            if(l.cost()==0)lines.add(Component.literal(l.requirement()));
+            else{
+                lines.add(Component.literal(l.cost()+" XP"));
+                lines.add(l.requirement()==null?line("jei.mycraft.supply_shelf.open"):line("jei.mycraft.supply_shelf.locked",l.requirement()));
+                lines.add(line("jei.mycraft.supply_shelf.how"));
+            }
             out.add(new Note(List.of(),List.of(),List.of(List.of(l.stack())),lines));
         }
         return out;

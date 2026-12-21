@@ -10,6 +10,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.PoiTypeTags;
 import net.minecraft.util.RandomSource;
@@ -20,6 +22,8 @@ import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.trading.ItemCost;
+import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
@@ -29,6 +33,9 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilde
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingConversionEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -215,6 +222,49 @@ public final class VillageWorksGameTests {
             }
         }
         LogUtils.getLogger().info("VILLAGE_WORKS layouts: {} villages, every works building once in each, {} works road pieces", villages, streets);
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void newSavedAndCuredMasterSawyersSellTimberWithoutRerollingTrades(GameTestHelper h) {
+        var resident = EntityType.VILLAGER.create(h.getLevel());
+        var sawyer = VillageJobs.SAWYER.profession().get();
+        resident.setVillagerData(resident.getVillagerData().setProfession(sawyer).setLevel(5));
+        var timber = new ItemStack(Items.STRIPPED_OAK_LOG, 32);
+        var retired = new ItemStack(SolarThermalContent.CONDUIT_ITEM.get(), 4);
+        boolean found = false;
+        for (var listing : VillagerTrades.TRADES.get(sawyer).get(5)) {
+            var offer = listing.getOffer(resident, h.getLevel().random);
+            h.assertFalse(offer.getResult().is(retired.getItem()), "new Sawyer still sells finished conduits");
+            if (ItemStack.matches(offer.getResult(), timber) && offer.getBaseCostA().is(Items.EMERALD)
+                    && offer.getBaseCostA().getCount() == 5 && offer.getMaxUses() == 4) found = true;
+        }
+        h.assertTrue(found, "missing the master timber bundle");
+        var ops = resident.registryAccess().createSerializationContext(NbtOps.INSTANCE);
+        var legacy = new MerchantOffer(new ItemCost(Items.EMERALD, 5), retired, 4, 20, .05f);
+        var saved = (CompoundTag) MerchantOffer.CODEC.encodeStart(ops, legacy).getOrThrow();
+        saved.putInt("uses", 3);
+        saved.putInt("specialPrice", -2);
+        saved.putInt("demand", 6);
+        saved.putBoolean("rewardExp", false);
+        var offers = resident.getOffers();
+        offers.clear();
+        offers.add(MerchantOffer.CODEC.parse(ops, saved).getOrThrow());
+        var neighbor = new MerchantOffer(new ItemCost(Items.EMERALD), new ItemStack(Items.OAK_PLANKS, 16), 16, 1, .05f);
+        offers.add(neighbor);
+        NeoForge.EVENT_BUS.post(new EntityJoinLevelEvent(resident, h.getLevel(), true));
+        NeoForge.EVENT_BUS.post(new EntityJoinLevelEvent(resident, h.getLevel(), true));
+        h.assertTrue(offers.size() == 2 && offers.get(1) == neighbor && ItemStack.matches(offers.getFirst().getResult(), timber),
+                "repeat load rerolled a neighboring trade or exposed the legacy conduit parcel");
+        var after = (CompoundTag) MerchantOffer.CODEC.encodeStart(ops, offers.getFirst()).getOrThrow();
+        saved.put("sell", timber.save(resident.registryAccess()));
+        h.assertTrue(saved.equals(after), "migration changed demand, discount, uses or rewards");
+        offers.set(0, legacy);
+        var zombie = EntityType.ZOMBIE_VILLAGER.create(h.getLevel());
+        NeoForge.EVENT_BUS.post(new LivingConversionEvent.Post(zombie, resident));
+        h.assertTrue(ItemStack.matches(offers.getFirst().getResult(), timber), "curing recovered retired stock");
+        zombie.discard();
+        resident.discard();
         h.succeed();
     }
 

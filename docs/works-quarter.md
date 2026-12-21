@@ -29,7 +29,7 @@ The **Sawyer** works at a **Sawbench** and the **Ore Dresser** at a **Dresser's 
 
 | Profession | Novice | Apprentice | Journeyman | Expert | Master |
 | --- | --- | --- | --- | --- | --- |
-| Sawyer | Buys 16 oak logs; sells 16 oak planks | Sells 6 stripped oak logs; buys 8 oak saplings | Sells a tree pot | Sells a Sawbench; sells a mechanical saw | Sells 4 Copperline Conduits |
+| Sawyer | Buys 16 oak logs; sells 16 oak planks | Sells 6 stripped oak logs; buys 8 oak saplings | Sells a tree pot | Sells a Sawbench; sells a mechanical saw | Sells 32 stripped oak logs for 5 emeralds |
 | Ore Dresser | Buys 24 cobblestone; sells 4 flint | Sells 6 iron fines; sells a millstone | Sells 6 washed iron grain; sells 6 coal dust | Sells a Dresser's Buddle | Sells 6 washed copper grain; sells 6 washed zinc grain |
 
 | Job site | Recipe |

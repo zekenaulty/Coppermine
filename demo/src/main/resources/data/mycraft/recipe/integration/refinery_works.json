@@ -28,7 +28,9 @@
   },
   "requires": [
     "quarry_mill",
-    "quarry_rolls"
+    "quarry_rolls",
+    "crusher_grit",
+    "quarry_fines"
   ],
   "receipt": "mycraft:quarry/made_refinery_works"
 }

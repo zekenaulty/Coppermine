@@ -1,0 +1,17 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": ["MCM", " R "],
+    "key": {
+      "M": { "item": "create:millstone" },
+      "C": { "item": "create:chute" },
+      "R": { "item": "mycraft:paired_roll_crusher" }
+    },
+    "result": { "id": "mycraft:quarry_refinery" }
+  },
+  "requires": [
+    "quarry_mill",
+    "quarry_rolls"
+  ],
+  "receipt": "mycraft:quarry/made_refinery"
+}

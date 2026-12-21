@@ -37,7 +37,8 @@ class SupplyShelfPricing(unittest.TestCase):
                 self.assertEqual(pricing.unit(offer["item"]), Fraction(offer["cost"], offer["count"]))
         baseline = shop_pricing.load(shop_pricing.ROOT / "scripts/fixtures/shop-baseline-11607c8.json")
         additions = set(pricing.offers) - {o["id"] for o in baseline["offers"]}
-        self.assertEqual(additions, set(expected) | {"oak_sapling", "wheat_seeds", "dirt", "water_bucket"})
+        self.assertEqual(additions, set(expected) | {"oak_sapling", "wheat_seeds", "dirt", "water_bucket",
+                                                       "brass_casing", "copper_casing", "tool_drive_bearing"})
         self.assertEqual(len(pricing.costs), 23)
 
     def test_water_mills_credit_only_the_actual_returned_bucket_value(self):

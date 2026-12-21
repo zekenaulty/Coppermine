@@ -1,7 +1,9 @@
 # Ada’s supply shelf
 
-Ada now has **99 offers in eight sections**: all 81 existing offers, four
-immediate recovery supplies, and 14 recipe-priced parts and water mills.
+Ada lists **102 parcels in eight sections**. Easy and Normal can unlock
+all of them. Expert offers 48 and Extreme offers 34. See
+[shop difficulty](shop-difficulty.md) for production requirements and
+mode prices. This page gives the **Normal** price basis.
 Open **Ada’s Supply Shelf** in the quest book or `/copperline shop` in chat.
 The book, chat commands, and JEI listings read the same
 [catalog](../demo/src/main/resources/data/mycraft/copperline/shop.json).
@@ -16,7 +18,7 @@ for preserved identities, purchase checks, exact recipe accounting and rendered 
 | Essentials & Recovery | `/copperline shop supplies` | 4 | Bread, torches, a water bucket, and the Mess Tin |
 | Growing & Forestry | `/copperline shop growing` | 7 | Saplings, seeds, dirt, bone meal, and growing pots |
 | Building & Bulk | `/copperline shop building` | 5 | Cobblestone, andesite, deepslate, netherrack, and obsidian |
-| Parts & Kinetics | `/copperline shop parts` | 25 | Shafts, cogs, cases, alloys, gearboxes, gear trains, pipes, transfer fittings, and crucible cores |
+| Parts & Kinetics | `/copperline shop parts` | 28 | Shafts, cogs, cases, alloys, gearboxes, gear trains, pipes, transfer fittings, and crucible cores |
 | Equipment & Storage | `/copperline shop tools` | 5 | Survey Cord, Fiber Mesh, Barrel Drawer, Work Belt, and Belt Terminal |
 | Machines & Power | `/copperline shop machines` | 26 | Water power, processing machines, thermal equipment, and freight |
 | Golems & Automation | `/copperline shop golems` | 5 | Assembly, Gardener, Mixer, Press, and Artisan Golems |
@@ -26,14 +28,11 @@ The old `supplies`, `tools`, `machines`, and `materials` command names remain
 valid. `/copperline shop all` lists the entire catalog. Purchase routes still
 use `/copperline shop buy <offer-id>` independently of section placement.
 
-Every preexisting item, offer ID, parcel count, XP cost, unlock alternative,
-requirement, and persistent stock/quest identity is preserved. The baseline
-is commit `11607c87f8ca39d47570225b0627b8f0192536da`; the
-[81-offer snapshot](../scripts/fixtures/shop-baseline-11607c8.json) and
-[original identity snapshot](../scripts/fixtures/shop-identities-11607c8.json)
-make that preservation executable. Moving a parcel does not reset discovery
-or quest completion. The old prices retain their established balancing,
-including the 16-cobblestone-for-24-XP anchor.
+Existing item IDs, parcel sizes, commands, stock facts and quest IDs survive
+a profile change. The [81-offer snapshot](../scripts/fixtures/shop-baseline-11607c8.json)
+and [original identity snapshot](../scripts/fixtures/shop-identities-11607c8.json)
+protect those identities. The current server checks the buyer's own gates
+and price for every transaction. A previously revealed card stays visible.
 
 ## Immediate recovery supplies
 
@@ -48,8 +47,8 @@ These parcels require no discovery, rank, or advancement:
 
 A player can replace a lost last sapling, seed, soil block, or water source
 with spendable XP. Existing bread, torch, cobblestone, and andesite offers
-also retain their original immediate access; emerald remains immediate on
-Metals & Gems. Lava buckets are not added. The Stone Crucible and all old
+also retain immediate access. Emerald remains immediate on Metals & Gems
+except in Extreme. Lava buckets are not added. The Stone Crucible and all old
 lava-production witnesses retain their existing progression.
 
 Prices are ordinary Minecraft experience **points**, shared with enchanting
@@ -67,7 +66,8 @@ The additions are all six Compound Gearbox ratios, the Omni Shaft Gearbox,
 Mill Gear Stage, Five-Stage Gear Train, Six-Stage Gear Train, and the advanced
 and industrial tiers of both compact and heavy water mills.
 
-Gear stages and gear trains require **Building 2**, matching their shaft and
+These parts and replacement mills now require acquisition of each exact
+item. Gear stages and trains also require **Building 2**, matching their shaft and
 cogwheel inputs. Compound Gearboxes require **Building 3**, matching access
 to the Andesite Casing. The Omni Shaft Gearbox uses the existing **geared
 waterwheel line** witness required for its two ordinary Gearbox inputs.
@@ -84,7 +84,7 @@ It is not added to the shop in this change because its Create Gearshift
 requires redstone, which has no established shop XP value. No reagent price
 or wood value is invented to fill more catalog rows.
 
-## Exact recipe prices
+## Exact Normal prices for gears and mills
 
 The new machine and component prices obey:
 
@@ -153,30 +153,30 @@ or a sell-back payment.
 ### Complete recipe audit
 
 The following table includes every actual recipe alternative for all 14
-new priced offers. Numbers in parentheses are ingredient unit XP. Gross
+gear and mill offers. Numbers in parentheses are ingredient unit XP. Gross
 input XP minus the returned bucket credit, divided by recipe output,
 always equals the listed shop parcel’s unit price.
 
 | Offer / actual recipe | Ingredient XP sum | Returned bucket credit | Recipe output | Shop parcel | Gate |
 |---|---|---:|---:|---|---|
-| Mill Gear Stage · [mill_gear_stage](../demo/src/main/resources/data/mycraft/recipe/mill_gear_stage.json) | 1 × Cogwheel (3) + 1 × Large Cogwheel (4) + 1 × Shaft (1.5) = **8.5** | 0 | 1 | **2 for 17 XP** | Reach Building 2 · Joiner |
-| Five-Stage Gear Train · [five_stage_gear_train](../demo/src/main/resources/data/mycraft/recipe/five_stage_gear_train.json) | 5 × Mill Gear Stage (8.5) = **42.5** | 0 | 1 | **2 for 85 XP** | Reach Building 2 · Joiner |
-| Six-Stage Gear Train · [six_stage_gear_train](../demo/src/main/resources/data/mycraft/recipe/six_stage_gear_train.json) | 1 × Five-Stage Gear Train (42.5) + 1 × Mill Gear Stage (8.5) = **51** | 0 | 1 | **1 for 51 XP** | Reach Building 2 · Joiner |
-| Compound Gearbox (2×) · [compound_gearbox](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox.json) | 1 × Andesite Casing (9) + 2 × Shaft (1.5) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) = **19** | 0 | 1 | **1 for 19 XP** | Reach Building 3 · Mason |
-| Compound Gearbox (2×) · [compound_gearbox_from_stage](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_from_stage.json) | 1 × Andesite Casing (9) + 1 × Shaft (1.5) + 1 × Mill Gear Stage (8.5) = **19** | 0 | 1 | **1 for 19 XP** | Reach Building 3 · Mason |
-| Compound Gearbox (4×) · [compound_gearbox_2](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_2.json) | 1 × Compound Gearbox (2×) (19) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) + 1 × Shaft (1.5) = **27.5** | 0 | 1 | **2 for 55 XP** | Reach Building 3 · Mason |
-| Compound Gearbox (4×) · [compound_gearbox_2_from_stage](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_2_from_stage.json) | 1 × Compound Gearbox (2×) (19) + 1 × Mill Gear Stage (8.5) = **27.5** | 0 | 1 | **2 for 55 XP** | Reach Building 3 · Mason |
-| Compound Gearbox (8×) · [compound_gearbox_3](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_3.json) | 1 × Compound Gearbox (4×) (27.5) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) + 1 × Shaft (1.5) = **36** | 0 | 1 | **1 for 36 XP** | Reach Building 3 · Mason |
-| Compound Gearbox (8×) · [compound_gearbox_3_from_stage](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_3_from_stage.json) | 1 × Compound Gearbox (4×) (27.5) + 1 × Mill Gear Stage (8.5) = **36** | 0 | 1 | **1 for 36 XP** | Reach Building 3 · Mason |
-| Compound Gearbox (16×) · [compound_gearbox_4](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_4.json) | 1 × Compound Gearbox (8×) (36) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) + 1 × Shaft (1.5) = **44.5** | 0 | 1 | **2 for 89 XP** | Reach Building 3 · Mason |
-| Compound Gearbox (16×) · [compound_gearbox_4_from_stage](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_4_from_stage.json) | 1 × Compound Gearbox (8×) (36) + 1 × Mill Gear Stage (8.5) = **44.5** | 0 | 1 | **2 for 89 XP** | Reach Building 3 · Mason |
-| Compound Gearbox (32×) · [compound_gearbox_5](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_5.json) | 1 × Compound Gearbox (16×) (44.5) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) + 1 × Shaft (1.5) = **53** | 0 | 1 | **1 for 53 XP** | Reach Building 3 · Mason |
-| Compound Gearbox (32×) · [compound_gearbox_5_from_stage](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_5_from_stage.json) | 1 × Compound Gearbox (16×) (44.5) + 1 × Mill Gear Stage (8.5) = **53** | 0 | 1 | **1 for 53 XP** | Reach Building 3 · Mason |
-| Compound Gearbox (32×) · [compound_gearbox_5_from_train](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_5_from_train.json) | 1 × Five-Stage Gear Train (42.5) + 1 × Andesite Casing (9) + 1 × Shaft (1.5) = **53** | 0 | 1 | **1 for 53 XP** | Reach Building 3 · Mason |
-| Compound Gearbox (64×) · [compound_gearbox_6](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_6.json) | 1 × Compound Gearbox (32×) (53) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) + 1 × Shaft (1.5) = **61.5** | 0 | 1 | **2 for 123 XP** | Reach Building 3 · Mason |
-| Compound Gearbox (64×) · [compound_gearbox_6_from_stage](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_6_from_stage.json) | 1 × Compound Gearbox (32×) (53) + 1 × Mill Gear Stage (8.5) = **61.5** | 0 | 1 | **2 for 123 XP** | Reach Building 3 · Mason |
-| Compound Gearbox (64×) · [compound_gearbox_6_from_train](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_6_from_train.json) | 1 × Six-Stage Gear Train (51) + 1 × Andesite Casing (9) + 1 × Shaft (1.5) = **61.5** | 0 | 1 | **2 for 123 XP** | Reach Building 3 · Mason |
-| Omni Shaft Gearbox · [omni_gearbox](../demo/src/main/resources/data/mycraft/recipe/omni_gearbox.json) | 2 × Gearbox (24) = **48** | 0 | 1 | **1 for 48 XP** | Measure a geared waterwheel line |
+| Mill Gear Stage · [mill_gear_stage](../demo/src/main/resources/data/mycraft/recipe/mill_gear_stage.json) | 1 × Cogwheel (3) + 1 × Large Cogwheel (4) + 1 × Shaft (1.5) = **8.5** | 0 | 1 | **2 for 17 XP** | Reach Building 2 and obtain this item |
+| Five-Stage Gear Train · [five_stage_gear_train](../demo/src/main/resources/data/mycraft/recipe/five_stage_gear_train.json) | 5 × Mill Gear Stage (8.5) = **42.5** | 0 | 1 | **2 for 85 XP** | Reach Building 2 and obtain this item |
+| Six-Stage Gear Train · [six_stage_gear_train](../demo/src/main/resources/data/mycraft/recipe/six_stage_gear_train.json) | 1 × Five-Stage Gear Train (42.5) + 1 × Mill Gear Stage (8.5) = **51** | 0 | 1 | **1 for 51 XP** | Reach Building 2 and obtain this item |
+| Compound Gearbox (2×) · [compound_gearbox](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox.json) | 1 × Andesite Casing (9) + 2 × Shaft (1.5) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) = **19** | 0 | 1 | **1 for 19 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (2×) · [compound_gearbox_from_stage](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_from_stage.json) | 1 × Andesite Casing (9) + 1 × Shaft (1.5) + 1 × Mill Gear Stage (8.5) = **19** | 0 | 1 | **1 for 19 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (4×) · [compound_gearbox_2](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_2.json) | 1 × Compound Gearbox (2×) (19) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) + 1 × Shaft (1.5) = **27.5** | 0 | 1 | **2 for 55 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (4×) · [compound_gearbox_2_from_stage](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_2_from_stage.json) | 1 × Compound Gearbox (2×) (19) + 1 × Mill Gear Stage (8.5) = **27.5** | 0 | 1 | **2 for 55 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (8×) · [compound_gearbox_3](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_3.json) | 1 × Compound Gearbox (4×) (27.5) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) + 1 × Shaft (1.5) = **36** | 0 | 1 | **1 for 36 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (8×) · [compound_gearbox_3_from_stage](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_3_from_stage.json) | 1 × Compound Gearbox (4×) (27.5) + 1 × Mill Gear Stage (8.5) = **36** | 0 | 1 | **1 for 36 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (16×) · [compound_gearbox_4](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_4.json) | 1 × Compound Gearbox (8×) (36) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) + 1 × Shaft (1.5) = **44.5** | 0 | 1 | **2 for 89 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (16×) · [compound_gearbox_4_from_stage](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_4_from_stage.json) | 1 × Compound Gearbox (8×) (36) + 1 × Mill Gear Stage (8.5) = **44.5** | 0 | 1 | **2 for 89 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (32×) · [compound_gearbox_5](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_5.json) | 1 × Compound Gearbox (16×) (44.5) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) + 1 × Shaft (1.5) = **53** | 0 | 1 | **1 for 53 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (32×) · [compound_gearbox_5_from_stage](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_5_from_stage.json) | 1 × Compound Gearbox (16×) (44.5) + 1 × Mill Gear Stage (8.5) = **53** | 0 | 1 | **1 for 53 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (32×) · [compound_gearbox_5_from_train](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_5_from_train.json) | 1 × Five-Stage Gear Train (42.5) + 1 × Andesite Casing (9) + 1 × Shaft (1.5) = **53** | 0 | 1 | **1 for 53 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (64×) · [compound_gearbox_6](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_6.json) | 1 × Compound Gearbox (32×) (53) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) + 1 × Shaft (1.5) = **61.5** | 0 | 1 | **2 for 123 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (64×) · [compound_gearbox_6_from_stage](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_6_from_stage.json) | 1 × Compound Gearbox (32×) (53) + 1 × Mill Gear Stage (8.5) = **61.5** | 0 | 1 | **2 for 123 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (64×) · [compound_gearbox_6_from_train](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_6_from_train.json) | 1 × Six-Stage Gear Train (51) + 1 × Andesite Casing (9) + 1 × Shaft (1.5) = **61.5** | 0 | 1 | **2 for 123 XP** | Reach Building 3 and obtain this item |
+| Omni Shaft Gearbox · [omni_gearbox](../demo/src/main/resources/data/mycraft/recipe/omni_gearbox.json) | 2 × Gearbox (24) = **48** | 0 | 1 | **1 for 48 XP** | Measure a geared waterwheel line and obtain this item |
 | Advanced Compact Water Mill · [integration/advanced_compact_water_mill](../demo/src/main/resources/data/mycraft/recipe/integration/advanced_compact_water_mill.json) | 4 × Compact Water Mill (144) + 4 × Gearbox (24) + 1 × Water Bucket (32) = **704** | 24 | 1 | **1 for 680 XP** | Obtain your first Advanced Compact Water Mill |
 | Advanced Heavy Water Mill · [integration/advanced_heavy_water_mill](../demo/src/main/resources/data/mycraft/recipe/integration/advanced_heavy_water_mill.json) | 4 × Heavy Water Mill (200) + 3 × Water Bucket (32) + 2 × Gearbox (24) = **944** | 72 | 1 | **1 for 872 XP** | Obtain your first Advanced Heavy Water Mill |
 | Industrial Compact Water Mill · [integration/industrial_compact_water_mill](../demo/src/main/resources/data/mycraft/recipe/integration/industrial_compact_water_mill.json) | 4 × Advanced Compact Water Mill (680) + 4 × Gearbox (24) + 1 × Water Bucket (32) = **2848** | 24 | 1 | **1 for 2824 XP** | Obtain your first Industrial Compact Water Mill |

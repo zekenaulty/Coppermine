@@ -29,13 +29,17 @@ public final class WorkshopCoordinator {
                             boolean paused, long stock, long pending, String status, boolean once) {}
     public record WorkerView(BlockPos pos, String name, String role, String status, long orderId) {}
     public record Job(UUID station, long orderId, ItemStack target, ResourceLocation recipe, boolean keepStock,
-                      int quantity, int knowledge, long version, boolean once) {
+                      int quantity, int knowledge, long version, boolean once, UUID issuer) {
+        public Job(UUID station,long orderId,ItemStack target,ResourceLocation recipe,boolean keepStock,int quantity,int knowledge,long version,boolean once){
+            this(station,orderId,target,recipe,keepStock,quantity,knowledge,version,once,null);
+        }
         public Job(UUID station,long orderId,ItemStack target,ResourceLocation recipe,boolean keepStock,int quantity,int knowledge,long version){
             this(station,orderId,target,recipe,keepStock,quantity,knowledge,version,false);
         }
         CompoundTag save(HolderLookup.Provider regs) {
             var tag = new CompoundTag();
             tag.putUUID("Station", station);
+            if (issuer != null) tag.putUUID("Issuer", issuer);
             tag.putLong("Order", orderId); tag.putLong("Version",version);
             tag.put("Target", target.save(regs));
             tag.putString("Recipe", recipe.toString());
@@ -51,7 +55,8 @@ public final class WorkshopCoordinator {
             var recipe = ResourceLocation.tryParse(tag.getString("Recipe"));
             if (item.isEmpty() || recipe == null || tag.getLong("Order") <= 0) return null;
             return new Job(tag.getUUID("Station"), tag.getLong("Order"), item.copyWithCount(1), recipe,
-                tag.getBoolean("Keep"), Math.max(1, tag.getInt("Quantity")), tag.getInt("Knowledge"),tag.getLong("Version"),tag.getBoolean("Once"));
+                tag.getBoolean("Keep"), Math.max(1, tag.getInt("Quantity")), tag.getInt("Knowledge"),tag.getLong("Version"),tag.getBoolean("Once"),
+                tag.hasUUID("Issuer") ? tag.getUUID("Issuer") : null);
         }
     }
     private record Entry(Job job, boolean paused) {}
@@ -73,7 +78,7 @@ public final class WorkshopCoordinator {
         var previous=supplies.get(worker.workerId());
         if(previous==null && supplies.size()>=16)return;
         long id=previous==null?nextSupply--:previous.order.orderId;
-        var order=new Job(stationId,id,target.copyWithCount(1),Copperline.id("workshop/supply"),true,1,knowledge,1);
+        var order=new Job(stationId,id,target.copyWithCount(1),Copperline.id("workshop/supply"),true,1,knowledge,1,false,worker.productionIssuer());
         supplies.put(worker.workerId(),new SupplyRequest(worker.workerId(),order,List.copyOf(inputs),table.getLevel().getGameTime()+80));
         if(previous==null || !previous.inputs.equals(inputs))
             WorkshopActivityEvent.post(worker,table.getBlockPos(),WorkshopActivityEvent.Kind.SUPPLY_REQUESTED,
@@ -157,21 +162,24 @@ public final class WorkshopCoordinator {
         long count=outputs.stream().filter(s->s.is(j.target.getItem())).mapToLong(ItemStack::getCount).sum();
         if(count==0)return;
         if(count>=j.quantity){remove(j.orderId);return;}
-        var next=new Job(j.station,j.orderId,j.target,j.recipe,false,j.quantity-(int)count,j.knowledge,j.version,true);
+        var next=new Job(j.station,j.orderId,j.target,j.recipe,false,j.quantity-(int)count,j.knowledge,j.version,true,j.issuer);
         queue.set(i,new Entry(next,entry.paused));table.setChanged();
     }
-    private Job validated(ServerLevel level, long id, ItemStack target, ResourceLocation recipe, boolean keep, int qty, int knowledge, long version, boolean once) {
+    private Job validated(ServerLevel level, long id, ItemStack target, ResourceLocation recipe, boolean keep, int qty, int knowledge, long version, boolean once, UUID issuer) {
         // A finite request delivers once and then leaves the book: belt docks and Advanced Refineries take them (#165).
         if (!enabled() || once&&(keep||table.docks()==null&&RefineryComponents.refinery(table)==null) || qty < 1 || recipe == null
                 || !variants(level,target).contains(recipe)) return null;
-        return new Job(stationId,id,target.getItem().getDefaultInstance(),recipe,keep,qty,knowledge,version,once);
+        return new Job(stationId,id,target.getItem().getDefaultInstance(),recipe,keep,qty,knowledge,version,once,issuer);
     }
     public long add(ServerLevel level, ItemStack target, ResourceLocation recipe, boolean keep, int qty, int knowledge) {
         return add(level,target,recipe,keep,qty,knowledge,false);
     }
     public long add(ServerLevel level,ItemStack target,ResourceLocation recipe,boolean keep,int qty,int knowledge,boolean once){
+        return add(level,target,recipe,keep,qty,knowledge,once,null);
+    }
+    long add(ServerLevel level,ItemStack target,ResourceLocation recipe,boolean keep,int qty,int knowledge,boolean once,UUID issuer){
         if (queue.size() >= limit() || nextId == Long.MAX_VALUE) return 0;
-        Job job = validated(level,nextId,target,recipe,keep,qty,knowledge,1,once);
+        Job job = validated(level,nextId,target,recipe,keep,qty,knowledge,1,once,issuer);
         if (job == null) return 0;
         nextId++;
         queue.add(new Entry(job,false));
@@ -186,9 +194,12 @@ public final class WorkshopCoordinator {
         return edit(level,id,target,recipe,keep,qty,knowledge,false);
     }
     public boolean edit(ServerLevel level,long id,ItemStack target,ResourceLocation recipe,boolean keep,int qty,int knowledge,boolean once){
+        return edit(level,id,target,recipe,keep,qty,knowledge,once,null);
+    }
+    boolean edit(ServerLevel level,long id,ItemStack target,ResourceLocation recipe,boolean keep,int qty,int knowledge,boolean once,UUID issuer){
         int i = index(id);
         if (i < 0) return false;
-        Job job = validated(level,id,target,recipe,keep,qty,knowledge,queue.get(i).job.version+1,once);
+        Job job = validated(level,id,target,recipe,keep,qty,knowledge,queue.get(i).job.version+1,once,issuer);
         if (job == null) return false;
         queue.set(i,new Entry(job,queue.get(i).paused));
         reasons.remove(id);
@@ -395,6 +406,23 @@ public final class WorkshopCoordinator {
         return crew.stream().noneMatch(other->other!=candidate && eligible(other,task,ws,order)
                 && (rank(other,task)<rank || rank(other,task)==rank && other.getBlockPos().asLong()<candidate.getBlockPos().asLong()));
     }
+    // A worker can load later than its station, including after a profile change. The live job takes
+    // precedence. Legacy leases only recorded promised items, so wait for their owner on a matching target.
+    private boolean finalBatchInFlight(Job order,List<GolemWorkstation.Lease> leases){
+        var level=table.getLevel();
+        if(level==null)return false;
+        for(var lease:leases){
+            var worker=table.worker(level,lease);
+            if(worker!=null){
+                var job=worker.stationJob();
+                if(job!=null && job.once && job.station.equals(order.station) && job.orderId==order.orderId
+                        && job.version==order.version && worker.dispatchPaid())return true;
+            }else if(lease.paidOrder()==order.orderId && lease.paidVersion()==order.version)return true;
+            else if(lease.paidOrder()<0 && lease.pending().containsKey(
+                    net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(order.target.getItem())))return true;
+        }
+        return false;
+    }
     /** Whether an unpaid assignment can continue against the current settings. Paid work belongs to the worker. */
     boolean valid(Job j) {
         if(j.orderId<0){
@@ -403,7 +431,8 @@ public final class WorkshopCoordinator {
                     && !table.missingIngredients(request.inputs).isEmpty();
         }
         int i=index(j.orderId);
-        return stationId.equals(j.station) && enabled() && i>=0 && !queue.get(i).paused && queue.get(i).job.version==j.version;
+        return stationId.equals(j.station) && enabled() && i>=0 && !queue.get(i).paused && queue.get(i).job.version==j.version
+                && (!j.once || !finalBatchInFlight(j,table.activeWorkerLeases()));
     }
     Job claim(AbstractMechanicalGolemEntity worker,GolemWorkstation ws,ServerLevel level) {
         if(!worker.dispatchAvailability().equals("Ready"))return null;
@@ -415,6 +444,7 @@ public final class WorkshopCoordinator {
             if(help!=null)return help;
         }
         if(queue.isEmpty() || !enabled())return null;
+        var leases=ws.activeWorkerLeases();
         // Keep recipe planning bounded to two attempts per worker poll, regardless of board size.
         int start=worker.dispatchCursor<0?cursor:worker.dispatchCursor;
         int attempts=0;
@@ -442,9 +472,10 @@ public final class WorkshopCoordinator {
             }
             if(helped)attempts++;
             // A finite request can have helpers, but only one worker pays the next final batch.
-            if(order.once&&crew.stream().anyMatch(w->w.stationJob()!=null&&w.stationJob().once
-                    &&w.stationJob().station.equals(stationId)&&w.stationJob().orderId==order.orderId
-                    &&w.stationJob().version==order.version&&w.dispatchPaid()))continue;
+            if(order.once && finalBatchInFlight(order,leases)){
+                reasons.put(order.orderId,"Waiting for paid delivery");
+                continue;
+            }
             if(attempts>=2 || order.keepStock && new ProductionSettings(ProductionPolicy.KEEP_STOCK,order.quantity).deficit(ws,level,order.target)<=0)continue;
             attempts++;
             var job=choose(worker,ws,level,crew,order,t,t.inputs,true);
@@ -516,7 +547,7 @@ public final class WorkshopCoordinator {
             var product=step.product(); long current=ProductionSettings.physical(ws,level,product);
             int shortage=(int)projected.missingIngredients(step.demand()).stream().filter(in->in.test(product)).count();
             long target=current+ProductionSettings.pending(ws,level,product)+Math.max(1,shortage);
-            return new Job(stationId,order.orderId,product.copyWithCount(1),step.recipe(),true,(int)Math.min(Integer.MAX_VALUE,target),order.knowledge,order.version);
+            return new Job(stationId,order.orderId,product.copyWithCount(1),step.recipe(),true,(int)Math.min(Integer.MAX_VALUE,target),order.knowledge,order.version,false,order.issuer);
         }
         if(projected.missingIngredients(inputs).isEmpty()){
             reasons.put(order.orderId,"Waiting for paid ingredients");return null;

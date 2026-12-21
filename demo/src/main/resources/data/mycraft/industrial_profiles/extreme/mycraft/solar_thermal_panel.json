@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["GGG", "BZR", "AIA"],
+  "key": {
+    "G": { "item": "minecraft:glass" },
+    "Z": { "item": "create:zinc_ingot" },
+    "A": { "item": "create:andesite_alloy" },
+    "I": { "item": "minecraft:iron_ingot" },
+    "B": { "item": "mycraft:frame_bank" },
+    "R": { "item": "mycraft:thermal_regulator" }
+  },
+  "result": {
+    "id": "mycraft:solar_thermal_panel",
+    "count": 3
+  }
+}

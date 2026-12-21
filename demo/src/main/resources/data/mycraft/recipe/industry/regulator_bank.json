@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["RGR", "F F", "RGR"],
+  "key": {
+    "R": { "item": "mycraft:thermal_regulator" },
+    "G": { "item": "minecraft:glass" },
+    "F": { "item": "mycraft:pressure_frame" }
+  },
+  "result": { "id": "mycraft:regulator_bank" }
+}

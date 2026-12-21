@@ -781,6 +781,10 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
                     lease.pending().forEach((item,count)->pending.putLong(item.toString(),count));
                     entry.put("PaidOutput",pending);
                 }
+                if(!lease.pending().isEmpty() || lease.paidOrder()!=0){
+                    entry.putLong("PaidOrder",lease.paidOrder());
+                    entry.putLong("PaidVersion",lease.paidVersion());
+                }
                 leasesTag.add(entry);
             }
             tag.put("GolemLeases", leasesTag);
@@ -854,7 +858,9 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
                     workerLeases.add(new GolemWorkstation.Lease(
                             entry.getUUID("Id"),
                             BlockPos.of(entry.getLong("Pos")),
-                            entry.getString("Role"),java.util.Map.copyOf(pending)));
+                            entry.getString("Role"),java.util.Map.copyOf(pending),
+                            entry.contains("PaidOrder")?entry.getLong("PaidOrder"):pending.isEmpty()?0:-1,
+                            entry.getLong("PaidVersion")));
                 }
             }
         }
@@ -868,12 +874,14 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         }
     }
 
-    void rememberPaidOutput(UUID id,java.util.Map<net.minecraft.resources.ResourceLocation,Long> pending) {
+    void rememberPaidOutput(UUID id,java.util.Map<net.minecraft.resources.ResourceLocation,Long> pending,WorkshopCoordinator.Job job) {
+        boolean finite=job!=null && job.once() && coordinator.owns(job);
+        long order=finite?job.orderId():0,version=finite?job.version():0;
         for(int i=0;i<workerLeases.size();i++){
             var lease=workerLeases.get(i);
             if(!lease.workerId().equals(id))continue;
-            if(!lease.pending().equals(pending)){
-                workerLeases.set(i,new Lease(id,lease.workerPos(),lease.role(),java.util.Map.copyOf(pending)));
+            if(!lease.pending().equals(pending) || lease.paidOrder()!=order || lease.paidVersion()!=version){
+                workerLeases.set(i,new Lease(id,lease.workerPos(),lease.role(),java.util.Map.copyOf(pending),order,version));
                 setChanged();
             }
             return;

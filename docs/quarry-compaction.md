@@ -6,11 +6,24 @@ Choose a Milling Column and a Paired Roll Crusher for flexible feeds, or put two
 
 Open **The Quarry Works** in the quest book. For **The gravel measure**, run sand through a powered Create Millstone and crouch-use paper on the Millstone once it makes gravel. For **The copper streak**, put gravel through an ordinary working pair of Create Crushing Wheels and crouch-use paper on either wheel. You keep the paper. You can read both machines after their outputs have left. On a world upgraded from an older version, run one fresh sample through each.
 
-| Project Table drawing | Parts | Crew reward towards the first build |
+| Project Table drawing | Normal parts | Crew reward towards the first build |
 | --- | --- | --- |
 | Milling Column | 3 Millstones, 2 chutes, 1 andesite casing | 2 chutes |
 | Paired Roll Crusher | 2 Crushing Wheels, 1 gearbox, 1 chute, 1 andesite casing | 1 gearbox |
 | Quarry Refinery | 2 Millstones, 1 chute, 1 empty Paired Roll Crusher, 1 andesite casing | 2 hoppers after fabrication |
+
+## Commission the twin-source Works
+
+Check the Project Table drawing in JEI for your world's parts. Easy lets you build **Twin-source Refinery Works** from the two original lessons and the listed parts. On Normal, Expert and Extreme you also need to see each of these machines deliver one useful charge. Either order works.
+
+1. **Paired Roll Crusher**. Start the rolls turning inward. Feed one cobbled deepslate by hand and wait for redstone grit. Four deepslate give you enough grit for one redstone.
+2. **Quarry Refinery**. Choose **Full line**, remove the mesh and leave room in the trays. Hand-feed one cobblestone and wait for the iron, copper and zinc fines from the same charge to arrive. Nine charges give a pile of each metal for washing. A mesh, a refunded charge or a discarded metal cannot sign this trial.
+
+Those larger batches are optional. Keep the products. For an automated or shared line, **crouch-use paper before the next run** on each machine. Each builder can watch the same working line. Keep permission to work there and stay within eight blocks until delivery. Paper is reusable. If you reconnect or unload the machine before delivery, watch again. Reading a stockpile, moving old outputs and owning a packed machine do not teach the operation.
+
+Once signed, both lessons stay with you. You can use the same Crusher first in the Quarry drawing, then another in Works. You can also leave a shared line running and build from spare kits. Before packing a part for fabrication, stop feeding, let the last charge finish and empty every tray. Remove the Quarry mesh and restore **Full line** and **Void Excess**. If the Quarry has a disposal history, use **Clear log** and confirm in the order panel. This erases only the disposal record of an otherwise empty, idle Quarry.
+
+Builders who already made Works or an Advanced Refinery before this update keep credit. An Easy craft after the update leaves the trials open if the world later changes difficulty. If an unpaid golem or station order still reports a missing lesson, select the recipe again or edit and save the order to give it your new knowledge. Paid outputs keep their place. Friends can still share a finished Works assembly. The recipient needs the fan lessons to build an Advanced Refinery from it.
 
 ## Run the Quarry Refinery
 

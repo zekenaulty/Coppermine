@@ -75,6 +75,8 @@ public class Copperline {
         AssayContent.register(modBus);
         MetallurgyContent.register(modBus);
         ResourceCompression.register(modBus);
+        IndustrialProfile.register(modBus);
+        IndustrialParts.register(modBus);
         ToolmakingContent.register(modBus);
         OmniAttachments.register(modBus);
         OmniMaintenance.register(modBus);
@@ -515,10 +517,11 @@ public class Copperline {
         d.remove(k);d.remove(k+"Dim");d.remove(k+"Biome");d.remove(k+"Label");d.putBoolean("attuned",false);Journal.refresh(p);say(p,"Station released. History is kept, and a new pair will need tuning.");return Command.SINGLE_SUCCESS;
     }
     static void login(PlayerEvent.PlayerLoggedInEvent e) {
-        if(e.getEntity() instanceof ServerPlayer p){IntegrationPlan.creditLesserMills(p);IntegrationPlan.Mastery.earned(p);if(!data(p).getBoolean("issued")){Journal.issue(p);say(p,"Ada Pike left a ledger in your pack. Read it, then open your inventory's quest book to begin Fieldwork.");}else Journal.refresh(p);}
+        if(e.getEntity() instanceof ServerPlayer p){IntegrationPlan.creditLesserMills(p);IntegrationPlan.Mastery.earned(p);IndustrialProfile.welcome(p);if(!data(p).getBoolean("issued")){Journal.issue(p);say(p,"Ada Pike left a ledger in your pack. Read it, then open your inventory's quest book to begin Fieldwork.");}else Journal.refresh(p);}
     }
     static void commands(RegisterCommandsEvent e) {
         var root=Commands.literal("copperline");
+        root.then(IndustrialProfile.command());
         root.executes(c->{var p=c.getSource().getPlayerOrException();say(p,Journal.status(p));return 1;});
         root.then(Commands.literal("status").executes(c->{var p=c.getSource().getPlayerOrException();say(p,Journal.status(p));return 1;}));
         root.then(Commands.literal("journal").executes(c->{Journal.issue(c.getSource().getPlayerOrException());return 1;}));

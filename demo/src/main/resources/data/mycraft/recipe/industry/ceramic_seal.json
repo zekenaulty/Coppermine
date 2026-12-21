@@ -1,0 +1,14 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    { "item": "mycraft:quartz_chips" },
+    { "item": "mycraft:quartz_chips" },
+    { "item": "mycraft:clay_dust" }
+  ],
+  "results": [
+    {
+      "id": "mycraft:ceramic_seal",
+      "count": 1
+    }
+  ]
+}

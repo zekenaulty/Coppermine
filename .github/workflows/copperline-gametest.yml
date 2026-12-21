@@ -25,6 +25,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Check rejection of incomplete and failed GameTest logs
         run: python -m unittest discover -s scripts -p check_gametest_log_test.py
+      - name: Check industrial recipes, shop pricing and quest integration
+        run: |
+          python scripts/profile_costs.py --check
+          PYTHONPATH=scripts python -m unittest profile_costs_test shop_pricing_test materials_shop_test quests_test
+          python scripts/quests.py check
       - name: Run required headless tests
         shell: bash
         run: |

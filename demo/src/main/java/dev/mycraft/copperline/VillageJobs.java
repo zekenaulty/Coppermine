@@ -12,7 +12,10 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.VillagerData;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.item.BlockItem;
@@ -33,6 +36,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingConversionEvent;
 import net.neoforged.neoforge.event.village.VillagerTradesEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -113,6 +118,9 @@ final class VillageJobs {
         PROFESSIONS.register(bus);
         bus.addListener(VillageJobs::creative);
         NeoForge.EVENT_BUS.addListener(VillageJobs::trades);
+        NeoForge.EVENT_BUS.addListener((EntityJoinLevelEvent e) -> updateSawyer(e.getEntity()));
+        // A cured villager joins before its profession and persisted offers are restored.
+        NeoForge.EVENT_BUS.addListener((LivingConversionEvent.Post e) -> updateSawyer(e.getOutcome()));
     }
 
     private static void creative(BuildCreativeModeTabContentsEvent event) {
@@ -125,6 +133,23 @@ final class VillageJobs {
 
     private static VillagerTrades.ItemListing exchange(ItemLike input, int cost, ItemLike output, int count, int uses, int xp) {
         return (trader, random) -> new MerchantOffer(new ItemCost(input, cost), new ItemStack(output, count), uses, xp, .05f);
+    }
+
+    private static final int TIMBER_PARCEL = 32;
+
+    /** A resident's saved stock is shared by every buyer and survives profile changes. */
+    private static void updateSawyer(Entity entity) {
+        if (!(entity instanceof Villager villager) || villager.level().isClientSide()
+                || villager.getVillagerData().getProfession() != SAWYER.profession().get()
+                || villager.getVillagerData().getLevel() != VillagerData.MAX_VILLAGER_LEVEL) return;
+        var retired = new ItemStack(SolarThermalContent.CONDUIT_ITEM.get(), 4);
+        var offers = villager.getOffers();
+        for (int index = 0; index < offers.size(); index++) {
+            var offer = offers.get(index);
+            if (offer.getBaseCostA().is(Items.EMERALD) && offer.getBaseCostA().getCount() == 5
+                    && offer.getCostB().isEmpty() && ItemStack.matches(offer.getResult(), retired))
+                offers.set(index, VillageCommissions.replaceResult(villager, offer, new ItemStack(Items.STRIPPED_OAK_LOG, TIMBER_PARCEL)));
+        }
     }
 
     private static void trades(VillagerTradesEvent event) {
@@ -177,7 +202,7 @@ final class VillageJobs {
             tiers.get(3).add(exchange(Items.EMERALD, 4, mycraft("tree_pot"), 1, 4, 10));
             tiers.get(4).add(exchange(Items.EMERALD, 4, SAWYER.item().get(), 1, 4, 15));
             tiers.get(4).add(exchange(Items.EMERALD, 5, AllBlocks.MECHANICAL_SAW.get(), 1, 4, 15));
-            tiers.get(5).add(exchange(Items.EMERALD, 5, mycraft("copperline_conduit"), 4, 4, 20));
+            tiers.get(5).add(exchange(Items.EMERALD, 5, Items.STRIPPED_OAK_LOG, TIMBER_PARCEL, 4, 20));
         } else if (event.getType() == ORE_DRESSER.profession().get()) {
             tiers.get(1).add(exchange(Items.COBBLESTONE, 24, Items.EMERALD, 1, 16, 2));
             tiers.get(1).add(exchange(Items.EMERALD, 1, Items.FLINT, 4, 12, 1));

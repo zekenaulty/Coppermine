@@ -2,7 +2,21 @@
 
 Decision brief for [#217](https://github.com/zekenaulty/Coppermine/issues/217) at `77588aa4de83a607f0c9b416a8b8cec015a6dd25`. No recipe, XP or unlock changes. **Keep the forge, public lessons and existing productivity curve. Test a real production handoff before the Works drawing.** The strongest evidence is a fast path even on a server with no Hub.
 
-## What can be skipped today
+## Commissioning update
+
+The rest of this brief records the original baseline. The current [Works drawing and operating instructions](../quarry-compaction.md#commission-the-twin-source-works) require a powered Crusher payout and an unmeshed Quarry payout on Normal, Expert and Extreme. Easy retains the direct route. A fresh workshop can run its first Crusher before folding it into the Quarry. A builder with six hours of forge stock or a chest of kits can shorten gathering, but needs the same two payouts or a permitted visit to a working crew. The minimum extra feed for either builder is **one cobbled deepslate and one cobblestone**, returned as useful products. No XP or FE is charged. Existing makers keep credit.
+
+At 20 TPS, with a free outlet and the default 250-work recipes, each mill needs `M = 1 + ceil(250 / clamp(floor(abs(RPM)/16), 1, 512))` ticks. A single roll charge takes 12 ticks and one ejection stroke. The two mills pipeline different cobbles, so first delivery takes `2M + 13` ticks and delivery nine takes `10M + 13`. The standalone single deepslate takes 13 ticks. These are modeled processing windows, excluding setup and transport.
+
+| RPM | Crusher SU | Quarry SU | First Quarry delivery | Nine deliveries | Warm charges/min |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 32 | 512 | 768 | 13.25 s | 63.65 s | 9.52 |
+| 64 | 1,024 | 1,536 | 7.05 s | 32.65 s | 18.75 |
+| 256 | 4,096 | 6,144 | 2.35 s | 9.15 s | 70.59 |
+
+Running the machines sequentially at 32 RPM fits one 1,024 SU mill. Running both together costs 1,280 SU. Higher difficulty adds no timer to this handoff. [WorksCommissionGameTests](../../demo/src/testmod/java/dev/mycraft/copperline/WorksCommissionGameTests.java) covers the stocked drawing, payment by a worker, shared observation, discarded output, loss of permission, previous makers and a later Easy receipt.
+
+## What could be skipped before commissioning
 
 [QuarryWorksGameTests](https://github.com/zekenaulty/Coppermine/blob/77588aa4de83a607f0c9b416a8b8cec015a6dd25/demo/src/testmod/java/dev/mycraft/copperline/QuarryWorksGameTests.java#L42-L82) has a particularly useful reproduction. Read a working mill and pair, fabricate an empty Paired Roll Crusher at the table and use that exact result immediately in the Quarry plan. The loaded negative control fails. The empty one succeeds and earns the receipt. The crusher never has to run. Inspecting the remaining drawings shows **zero required standalone production cycles** for the Column, Crusher, Quarry, Crucibles, Integrated Kiln, Chamber or Exchanger. The Column isn't even consumed. [Refinery Works](https://github.com/zekenaulty/Coppermine/blob/77588aa4de83a607f0c9b416a8b8cec015a6dd25/demo/src/main/java/dev/mycraft/copperline/AdvancedWorksContent.java#L22-L24) is a component, so asking the player to place it would be impossible.
 

@@ -1,0 +1,13 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    { "item": "mycraft:pressure_frame" }
+  ],
+  "results": [
+    {
+      "id": "mycraft:mill_bushing",
+      "count": 8
+    }
+  ],
+  "processing_time": 200
+}

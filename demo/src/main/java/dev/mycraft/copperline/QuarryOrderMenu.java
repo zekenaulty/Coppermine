@@ -19,6 +19,7 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 public final class QuarryOrderMenu extends AbstractContainerMenu implements StorageTransferMenu {
     public static final MenuType<QuarryOrderMenu> TYPE=IMenuTypeExtension.create(QuarryOrderMenu::new);
     @SubscribeEvent public static void register(RegisterEvent event){event.register(Registries.MENU,Copperline.id("quarry_order"),()->TYPE);}
+    public static final int CLEAR_LOG=43;
     private final QuarryRefineryEntity refinery;
     public final RefineryOverflow.View overflow=new RefineryOverflow.View();
     private final Player owner;
@@ -60,7 +61,9 @@ public final class QuarryOrderMenu extends AbstractContainerMenu implements Stor
         if(TransferDock.handles(id))return transferDock.click(p,id);
         if(refinery==null||!(p instanceof ServerPlayer sp)||p.containerMenu!=this||!stillValid(p)||!editable(sp))return false;
         var mode=RefineryOverflow.Mode.button(id);
-        if(mode!=null&&(!getCarried().isEmpty()||sp.isSpectator()||!sp.isAlive()))return false;
-        if(mode!=null?refinery.setOverflow(mode):refinery.setOrder(id)){broadcastChanges();return true;}return false;
+        if((mode!=null||id==CLEAR_LOG)&&(!getCarried().isEmpty()||sp.isSpectator()||!sp.isAlive()))return false;
+        boolean changed=id==CLEAR_LOG ? refinery.clearLog() : mode!=null ? refinery.setOverflow(mode) : refinery.setOrder(id);
+        if(changed)broadcastChanges();
+        return changed;
     }
 }

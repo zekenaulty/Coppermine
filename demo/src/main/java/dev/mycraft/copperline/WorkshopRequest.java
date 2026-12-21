@@ -150,7 +150,7 @@ final class WorkshopRequest {
         int knowledge = IntegrationPlan.Mastery.earned(player);
         var plan = explain(level, table, target, quantity, knowledge);
         if (!plan.actionable()) return new Result(0, plan.verdict());
-        long id = table.coordinator().add(level, plan.target(), plan.recipe(), false, plan.quantity(), knowledge, true);
+        long id = table.coordinator().add(level, plan.target(), plan.recipe(), false, plan.quantity(), knowledge, true, ProductionMastery.issuer(player));
         if (id <= 0) {
             String full = table.coordinator().capacityBlock();
             return new Result(0, full.isEmpty() ? "The order book refused this request." : full);

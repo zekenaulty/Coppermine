@@ -1,7 +1,11 @@
 package dev.mycraft.copperline;
 
+import com.google.gson.JsonObject;
+import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -33,6 +37,7 @@ public final class MiningShop {
         final String label;
         Shelf(String label){this.label=label;}
         String commandName(){return name().toLowerCase(Locale.ROOT);}
+        boolean industrial(){return this!=SUPPLIES && this!=GROWING && this!=BUILDING;}
     }
 
     /**
@@ -40,11 +45,63 @@ public final class MiningShop {
      * of conditions that must all hold: {@code mining:N}, {@code harvest:N}, {@code building:N}, {@code fact:<path>}
      * or {@code obtained:<namespace:item>}. Each exact obtained item has its own permanent personal fact.
      */
-    record Offer(Shelf shelf, String id, ResourceLocation itemId, String name, int count, int cost, List<List<String>> unlock, String requirement) {
+    record Offer(Shelf shelf, String id, ResourceLocation itemId, String name, int count, int cost,
+                 List<List<String>> unlock, String requirement, Map<IndustrialProfile, Terms> prices) {
         Item item(){return BuiltInRegistries.ITEM.get(itemId);}
-        boolean unlocked(ServerPlayer p){return unlock.isEmpty()||unlock.stream().anyMatch(all->all.stream().allMatch(c->holds(p,c)));}
+        boolean unlocked(ServerPlayer p){return denial(p, IndustrialProfile.active(p.server)) == null;}
+
+        /** A card, a previous mode's stock fact and a team reveal never confer permission to buy. */
+        String denial(ServerPlayer p, IndustrialProfile profile){
+            var terms = prices.get(profile);
+            if (!terms.sold()) return "Factory only on " + profile.id() + ". Check JEI for production routes.";
+            boolean eligible = unlock.isEmpty() || unlock.stream().anyMatch(all -> all.stream().allMatch(c -> holds(p,c,profile)));
+            if (eligible && profile != IndustrialProfile.EASY && (id.equals("refinery_works") || id.equals("advanced_refinery"))
+                    && !WorksCommission.qualified(p))
+                return "Run cobbled deepslate in a Paired Roll Crusher and a full-line cobble batch in an unmeshed Quarry.";
+            if (terms.units() > 0) {
+                int made = ProductionMastery.count(p,itemId,profile);
+                if (made < terms.units()) return (eligible ? "" : requirement + ". ") + "Made on " + profile.id()
+                        + " · " + made + "/" + terms.units() + ". Craft personally or use a paid golem order.";
+            }
+            return eligible ? null : requirement + ".";
+        }
     }
-    static boolean holds(ServerPlayer p,String condition){
+
+    /** A workshop-only product has no offer, even when old quest data reveals its card. */
+    record Terms(int price, int units) {
+        boolean sold(){return price > 0;}
+    }
+
+    /** Price one complete parcel after choosing the production path. Never multiply its ingredients again. */
+    private static Map<IndustrialProfile,Terms> terms(JsonObject industrial,JsonObject rule,int cost) {
+        var prices = new EnumMap<IndustrialProfile,Terms>(IndustrialProfile.class);
+        for (var profile : IndustrialProfile.values()) {
+            if (rule == null) {
+                prices.put(profile,new Terms(cost,0));
+                continue;
+            }
+            String key = profile.id();
+            int units = 0;
+            if (profile == IndustrialProfile.EXPERT || profile == IndustrialProfile.EXTREME) {
+                if (rule.get(key).getAsString().equals("make")) {
+                    prices.put(profile,new Terms(0,0));
+                    continue;
+                }
+                units = rule.get(key).getAsInt();
+            }
+            var basis = rule.getAsJsonObject("basis");
+            int parcel = basis != null && basis.has(key) ? basis.get(key).getAsInt() : cost;
+            int percent = industrial.getAsJsonObject("percent").get(key).getAsInt();
+            long price = Math.ceilDiv((long)parcel * percent, 100L);
+            if (units < 0 || parcel <= 0 || percent <= 0 || price > Integer.MAX_VALUE/64)
+                throw new IllegalStateException("Invalid shop terms for " + key);
+            prices.put(profile,new Terms((int)price,units));
+        }
+        return Map.copyOf(prices);
+    }
+
+    static boolean holds(ServerPlayer p,String condition){return holds(p,condition,IndustrialProfile.active(p.server));}
+    private static boolean holds(ServerPlayer p,String condition,IndustrialProfile profile){
         int colon=condition.indexOf(':');
         String kind=condition.substring(0,colon), value=condition.substring(colon+1);
         return switch(kind){
@@ -52,7 +109,10 @@ public final class MiningShop {
             case "harvest"->HarvestSkill.rank(p)>=Integer.parseInt(value);
             case "building"->BuilderSkill.rank(p)>=Integer.parseInt(value);
             case "fact"->Copperline.has(p,value);
-            case "obtained"->ShopDiscovery.known(p,ResourceLocation.parse(value));
+            case "obtained"->{
+                var item = ResourceLocation.parse(value);
+                yield ShopDiscovery.known(p,item) || ProductionMastery.tracks(item) && ProductionMastery.count(p,item,profile)>0;
+            }
             default->throw new IllegalStateException("Unknown shop condition "+condition);
         };
     }
@@ -70,6 +130,13 @@ public final class MiningShop {
                 if(!shelf.commandName().equals(declared.get("id").getAsString())||!shelf.label.equals(declared.get("label").getAsString()))
                     throw new IllegalStateException("Shop shelf labels/order differ between chat, JEI and the quest book: "+shelf);
             }
+            var industrial = root.getAsJsonObject("industrial");
+            var rules = new HashMap<String,JsonObject>();
+            for (var group : industrial.getAsJsonArray("rules")) {
+                var rule = group.getAsJsonObject();
+                for (var key : rule.getAsJsonArray("offers"))
+                    if (rules.put(key.getAsString(),rule) != null) throw new IllegalStateException("Duplicate shop rule " + key);
+            }
             var out=new java.util.ArrayList<Offer>();var ids=new java.util.HashSet<String>();
             for(var e:root.getAsJsonArray("offers")){
                 var o=e.getAsJsonObject();
@@ -79,21 +146,35 @@ public final class MiningShop {
                     for(var c:all)if(!c.matches("(mining|harvest|building):\\d+|fact:[a-z0-9_/]+|obtained:[a-z0-9_.-]+:[a-z0-9_./-]+"))throw new IllegalStateException("Bad shop condition "+c);
                     unlock.add(all);
                 }
-                var offer=new Offer(Shelf.valueOf(o.get("shelf").getAsString().toUpperCase(Locale.ROOT)),o.get("id").getAsString(),
-                        ResourceLocation.parse(o.get("item").getAsString()),o.get("name").getAsString(),o.get("count").getAsInt(),o.get("cost").getAsInt(),
-                        List.copyOf(unlock),o.has("requirement")?o.get("requirement").getAsString():null);
+                var shelf = Shelf.valueOf(o.get("shelf").getAsString().toUpperCase(Locale.ROOT));
+                String id = o.get("id").getAsString();
+                int cost = o.get("cost").getAsInt();
+                var rule = rules.remove(id);
+                if (shelf.industrial() != (rule != null)) throw new IllegalStateException("Check industrial shop rule " + id);
+                var offer=new Offer(shelf,id,ResourceLocation.parse(o.get("item").getAsString()),o.get("name").getAsString(),
+                        o.get("count").getAsInt(),cost,List.copyOf(unlock),o.has("requirement")?o.get("requirement").getAsString():null,
+                        terms(industrial,rule,cost));
                 if(!ids.add(offer.id())||offer.count()<1||offer.cost()<1||unlock.isEmpty()!=(offer.requirement()==null))
                     throw new IllegalStateException("Bad shop offer "+offer.id());
                 out.add(offer);
             }
+            if (!rules.isEmpty()) throw new IllegalStateException("Unknown offers in industrial rules " + rules.keySet());
             return List.copyOf(out);
         }catch(java.io.IOException e){throw new java.io.UncheckedIOException(e);}
     }
 
     /** One offer as JEI shows it: the shelf, what it sells, its price in experience points and what unlocks it. */
     public record Listing(String shelf,ItemStack stack,int cost,String requirement){}
-    public static List<Listing> listings(){
-        return STOCK.stream().map(o->new Listing(o.shelf().label,new ItemStack(o.item(),o.count()),o.cost(),o.requirement())).toList();
+    public static List<Listing> listings(){return listings(IndustrialProfile.NORMAL);}
+    public static List<Listing> listings(IndustrialProfile profile){
+        return STOCK.stream().map(o -> {
+            var terms = o.prices().get(profile);
+            String requirement = o.requirement();
+            if (!terms.sold()) requirement = "Factory only on " + profile.id();
+            else if (terms.units() > 0) requirement = (requirement == null ? "" : requirement + ". ")
+                    + "Produce " + terms.units() + " on " + profile.id() + ".";
+            return new Listing(o.shelf().label,new ItemStack(o.item(),o.count()),terms.price(),requirement);
+        }).toList();
     }
 
     @SubscribeEvent public static void register(RegisterCommandsEvent e){
@@ -120,7 +201,8 @@ public final class MiningShop {
     private static int show(CommandSourceStack source,Shelf filter) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         var p=source.getPlayerOrException();
         ShopDiscovery.reconcile(p);restock(p);
-        p.sendSystemMessage(Component.literal("Ada’s supply shelf · "+points(p)+" XP available").withStyle(ChatFormatting.GOLD));
+        var profile = IndustrialProfile.active(p.server);
+        p.sendSystemMessage(Component.literal("Ada’s supply shelf · "+profile.id()+" · "+points(p)+" XP available").withStyle(ChatFormatting.GOLD));
         p.sendSystemMessage(Component.literal("Shelves: ").withStyle(ChatFormatting.GRAY)
             .append(tab("All","/copperline shop all",filter==null)));
         // Two sections per line keep the full eight-section navigation readable in ordinary chat widths.
@@ -134,20 +216,37 @@ public final class MiningShop {
             }
             p.sendSystemMessage(nav);
         }
+        var make = new java.util.ArrayList<Component>();
         for(var o:STOCK){
             if(filter!=null&&o.shelf()!=filter)continue;
-            var row=Component.literal((o.unlocked(p)?"  [Buy] ":"  [Locked] ")+o.count()+" × ")
-                    .append(o.item().getDescription()).append("  ·  "+o.cost()+" XP");
-            if(o.unlocked(p)){
+            var terms = o.prices().get(profile);
+            if(!terms.sold()){
+                make.add(o.item().getDescription());
+                continue;
+            }
+            var denied = o.denial(p,profile);
+            var row=Component.literal((denied==null?"  [Buy] ":"  [Locked] ")+o.count()+" × ")
+                    .append(o.item().getDescription()).append("  ·  "+terms.price()+" XP");
+            if(denied==null){
                 row.withStyle(s->s.withColor(ChatFormatting.AQUA).withUnderlined(true)
                     .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/copperline shop buy "+o.id())));
                 row.append(Component.literal("  [Stack]").withStyle(s->s.withColor(ChatFormatting.DARK_AQUA)
                     .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/copperline shop buy "+o.id()+" stack"))
                     .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT,
-                        Component.literal("Up to "+parcelsPerStack(o)*o.count()+" for "+parcelsPerStack(o)*o.cost()+" XP · buys what you can afford")))));
+                        Component.literal("Up to "+parcelsPerStack(o)*o.count()+" for "+parcelsPerStack(o)*terms.price()+" XP · buys what you can afford")))));
             }
-            else row.append("  ·  "+o.requirement()).withStyle(ChatFormatting.GRAY);
+            else row.append("  ·  "+denied).withStyle(ChatFormatting.GRAY);
             p.sendSystemMessage(row);
+        }
+        if(!make.isEmpty()){
+            var notice=Component.literal("Factory only · hover for "+make.size()+" items").withStyle(ChatFormatting.GOLD);
+            var list=Component.empty();
+            for(int i=0;i<make.size();i++){
+                if(i>0)list.append(", ");
+                list.append(make.get(i));
+            }
+            p.sendSystemMessage(notice.withStyle(s->s.withHoverEvent(new net.minecraft.network.chat.HoverEvent(
+                    net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT,list))));
         }
         return 1;
     }
@@ -189,19 +288,22 @@ public final class MiningShop {
      */
     static int buy(ServerPlayer p,Offer offer,int times){
         ShopDiscovery.reconcile(p);
-        if(!offer.unlocked(p))return refuse(p,offer.requirement()+" to unlock this parcel.");
+        var profile = IndustrialProfile.active(p.server);
+        var denied = offer.denial(p,profile);
+        if(denied!=null)return refuse(p,denied);
+        int price = offer.prices().get(profile).price();
         int bought=0;String stop=null;
         while(bought<times){
-            if(p.isSpectator()||points(p)<offer.cost()){stop="This parcel costs "+offer.cost()+" XP. Your balance is "+points(p)+" XP.";break;}
+            if(p.isSpectator()||points(p)<price){stop="This parcel costs "+price+" XP. Your balance is "+points(p)+" XP.";break;}
             var packageStack=new ItemStack(offer.item(),offer.count());
             if(!fits(p,packageStack)){stop="Make room for the whole parcel. Your XP is untouched.";break;}
-            if(!spendPoints(p,offer.cost(),0)){stop="Not enough spendable XP.";break;}
+            if(!spendPoints(p,price,0)){stop="Not enough spendable XP.";break;}
             p.getInventory().add(packageStack);
             bought++;
         }
         if(bought==0)return refuse(p,stop);
         var receipt=Component.literal("Received "+(bought*offer.count())+" × ").append(offer.item().getDescription())
-                .append(" for "+(bought*offer.cost())+" XP. You have "+points(p)+" XP left.");
+                .append(" for "+(bought*price)+" XP. You have "+points(p)+" XP left.");
         if(stop!=null)receipt.append(" Stopped after "+bought+": "+stop);
         // The quest book covers chat, so the receipt also goes to the action bar and the till rings.
         p.sendSystemMessage(receipt);p.displayClientMessage(receipt.copy().withStyle(ChatFormatting.GREEN),true);
@@ -222,7 +324,7 @@ public final class MiningShop {
 
     /**
      * The quest-book shelf shows a locked parcel only once its "in stock" advancement ({@code shop/offer/<id>}) is
-     * earned. Unlocks never close, so the shelf grows as the player progresses. Checked every five seconds.
+     * earned. Cards stay visible after profile changes. The server still checks every sale in the current profile.
      */
     static String stockFact(Offer o){return "shop/offer/"+o.id();}
     @SubscribeEvent public static void watchStock(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e){
@@ -234,9 +336,9 @@ public final class MiningShop {
     static int restock(ServerPlayer p){
         var fresh=new java.util.ArrayList<Component>();
         for(var o:STOCK){
-            if(o.unlock().isEmpty()||!o.unlocked(p))continue;
+            if(o.unlock().isEmpty())continue;
             var a=p.server.getAdvancements().get(Copperline.id(stockFact(o)));
-            if(a==null||p.getAdvancements().getOrStartProgress(a).isDone())continue;
+            if(a==null||p.getAdvancements().getOrStartProgress(a).isDone()||!o.unlocked(p))continue;
             if(p.getAdvancements().award(a,"witnessed"))fresh.add(o.item().getDescription());
         }
         if(!fresh.isEmpty()){
