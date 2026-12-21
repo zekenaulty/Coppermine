@@ -19,6 +19,7 @@ class InstallationTests(unittest.TestCase):
     def setUp(self):
         base = Path(self.enterContext(tempfile.TemporaryDirectory(prefix='coppermine-qa-'))).resolve()
         self.root = install.new_home(base / 'QA instance')
+        install.create_directories(self.root)
         self.source = self.root / 'source'
         self.source.mkdir()
         self.state = self.root / '.state'

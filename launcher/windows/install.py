@@ -29,9 +29,26 @@ def new_home(target):
     if any(item != bootstrap or item != ROOT or item.is_junction() or item.is_symlink()
            for item in home.iterdir()):
         raise FileExistsError('Choose a new or empty installation folder. Existing files were left untouched.')
+    return home
+
+
+def create_directories(home):
     for name in ('tools', 'icons', 'server', 'client', '.state'):
         (home / name).mkdir()
-    return home
+
+
+def clone_game(source, repository, branch):
+    # Quest generation writes LF. CRLF conversion would dirty the fresh checkout.
+    # Keep the shipping build inputs and skip large documentation and art archives.
+    github = repository == REPOSITORY
+    options = ['--depth', '1', '--filter=blob:none', '--sparse'] if github else []
+    print(f'Downloading game source from {branch}...', flush=True)
+    subprocess.run(['git', 'clone', '-c', 'core.autocrlf=false', *options,
+                    '--no-hardlinks', '--single-branch', '--branch', branch,
+                    '--', repository, source], check=True)
+    if github:
+        subprocess.run(['git', '-C', source, 'sparse-checkout', 'set',
+                        'coppermine', 'gradle', 'scripts'], check=True)
 
 
 def build_launchers(home):
@@ -80,27 +97,26 @@ def seed_cache(source, cache):
 
 
 def install(args):
-    subprocess.run(['git', 'check-ref-format', '--branch', args.branch], check=True)
+    subprocess.run(['git', 'check-ref-format', '--branch', args.branch], check=True,
+                   stdout=subprocess.DEVNULL)
     try:
         import PIL
     except ImportError:
         raise ValueError('Install the icon dependency with python -m pip install Pillow and retry.')
     if args.repository == REPOSITORY:
-        subprocess.run(['git', 'ls-remote', '--exit-code', '--heads', '--quiet', args.repository,
-                        'refs/heads/' + args.branch], check=True, stdout=subprocess.DEVNULL)
+        found = subprocess.run(['git', 'ls-remote', '--exit-code', '--heads', '--quiet', args.repository,
+                                'refs/heads/' + args.branch], stdout=subprocess.DEVNULL)
+        if found.returncode == 2:
+            raise ValueError(f'Game branch {args.branch} was not found on GitHub. Check --branch and retry.')
+        found.check_returncode()
     if not 1024 <= args.port <= 65535:
         raise ValueError('Specify a port between 1024 and 65535.')
     if args.eula_file and 'eula=true' not in args.eula_file.read_text(encoding='utf-8').splitlines():
         raise ValueError('The supplied EULA file does not record acceptance.')
     home = new_home(args.destination)
     source = home / 'source'
-    # Quest generation writes LF. A CRLF checkout otherwise looks dirty after a clean
-    # build, which would prevent the next fast-forward. CMD files use .gitattributes.
-    # A fresh GitHub install downloads only the selected game's current revision.
-    depth = ['--depth', '1'] if args.repository == REPOSITORY else []
-    subprocess.run(['git', 'clone', '-q', '-c', 'core.autocrlf=false', *depth,
-                    '--no-hardlinks', '--single-branch', '--branch',
-                    args.branch, '--', args.repository, source], check=True)
+    clone_game(source, args.repository, args.branch)
+    create_directories(home)
     (home / 'Branch.txt').write_text(args.branch + '\n', encoding='utf-8')
     (home / 'Port.txt').write_text(str(args.port) + '\n', encoding='ascii')
     (home / 'Server Address.txt').write_text(f'127.0.0.1:{args.port}\n', encoding='ascii')

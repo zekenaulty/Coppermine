@@ -31,7 +31,7 @@ Run **Edit Port.cmd**, change the one number in **Port.txt** (1024 through 65535
 
 ## Change the game source
 
-The first command downloads the Windows launcher from **codex/qa-test-build** into **.launcher**. Setup builds the installed tools in **tools** and clones the selected game branch into **source**. **--branch** defaults to **main**. The game branch need not contain a launcher.
+The first command downloads the Windows launcher from **codex/qa-test-build** into **.launcher**. Setup builds the installed tools in **tools** and clones the selected game branch into **source**. **--branch** defaults to **main**. The game branch need not contain a launcher. The GitHub checkout includes root files, coppermine, gradle and scripts. To include all artwork and documentation, run **git -C source sparse-checkout disable**.
 
 1. Run **Edit Branch.cmd** or open **Branch.txt** in the installation folder.
 2. Enter one trusted remote game branch, such as **main** or **dev** if published. Omit origin/. Save the file. The build runs scripts from that branch.
