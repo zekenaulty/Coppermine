@@ -92,6 +92,24 @@ class InstallationTests(unittest.TestCase):
             stop.assert_not_called()
         self.assertEqual('work in progress', (self.source / 'owner.txt').read_text())
 
+    def test_control_file_from_another_install_cannot_stop_its_server(self):
+        app.write_json(self.state / 'server.json', dict(home=str(self.source), port=12345, token='fixture'))
+        with patch.object(app.socket, 'create_connection') as connect:
+            self.assertIsNone(app.control('stop'))
+            connect.assert_not_called()
+
+    def test_join_is_scoped_to_qa_loopback_and_does_not_mutate_launch_commands(self):
+        command = ['java', 'Client']
+        release = dict(commit='test', version='0.41.0', branch=install.BRANCH, jar='test.jar',
+                       digest='digest', launch={'client': dict(command=command, environment={})})
+        with patch.object(app, 'installed', return_value=release), patch.object(app, 'verify_jar'), \
+                patch.object(subprocess, 'call', return_value=0) as launch:
+            app.run_game('client', use_installed=True, join=True)
+            self.assertEqual(launch.call_args.args[0], ['java', 'Client', '--quickPlayMultiplayer',
+                                                      '127.0.0.1:25567'])
+            self.assertEqual(launch.call_args.kwargs['cwd'], self.root / 'client')
+            self.assertEqual(command, ['java', 'Client'])
+
     def test_wrong_release_or_moved_directory_is_rejected(self):
         app.write_json(self.state / 'installed.json', dict(branch='main', namespace='coppermine'))
         with self.assertRaisesRegex(RuntimeError, 'does not belong'):

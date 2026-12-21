@@ -17,7 +17,7 @@ Optional switches include `--mod-cache PATH` for an existing directory of depend
 
 ## Play or update
 
-Use **Start Server.cmd** and **Start Client.cmd**, or the two per-install shortcuts. The QA player is CoppermineQA. Connect by direct connection to **127.0.0.1:25566** unless a different port was specified. Only loopback is allowed. No Start menu entries or pins are replaced.
+Use **Start Server.cmd** and **Start Client.cmd**, or the two per-install shortcuts. The QA player is CoppermineQA. Connect by direct connection to **127.0.0.1:25566** unless a different port was specified. For a direct join, run `"Start Client.cmd" --join` after the server finishes starting. Only loopback is allowed. No Start menu entries or pins are replaced.
 
 **Stop Server.cmd** requests a save and graceful stop. **Restart Server.cmd** starts the prepared server again. Close the client before **Update Coppermine.cmd**. The updater checks for a clean branch and a fast-forward, validates the new source, saves and stops a managed server, stages both sides and reopens a previously running server. A failed preparation keeps the last published launch manifest. An update rebuilds the game and leaves the installed launcher code in place. To qualify a new launcher revision, build a fresh installation alongside the old one.
 
@@ -33,6 +33,6 @@ The game writes its saves locally. Only source/ is a Git checkout. client/, serv
 
 ## Build contract and checks
 
-The source of truth is coppermine/pack.json, coppermine/mods.lock.json and scripts/play_client.py. Staging uses the shipping -Pcoppermine profile, the repository's -PcopperRelease JAR build and -PcopperPlay digest. The launcher verifies coppermine-<version>.jar in both classpaths. It does not consume the create-coppermine-<version>.zip distribution. The Gradle init script extracts both NeoForge commands, then exits before either Java process runs. The overrides task preserves local edits. Hub, dungeon, resources and mod ID must all use coppermine.
+The source of truth is coppermine/pack.json, coppermine/mods.lock.json and scripts/play_client.py. Staging uses the shipping -Pcoppermine profile, the repository's -PcopperRelease JAR build and -PcopperPlay digest. The launcher verifies `coppermine-<version>.jar` in both classpaths. It does not consume the `create-coppermine-<version>.zip` distribution. The Gradle init script extracts both NeoForge commands, then exits before either Java process runs. The overrides task preserves local edits. Hub, dungeon, resources and mod ID must all use coppermine.
 
 The installer regenerates both EXEs, shortcuts and original copper icons. No installed binary, world, local asset or credential is required from another installation. From the repository root run `py -3 -m unittest discover -s launcher/windows -p "test_*.py" -v`. The Windows lock and junction tests use temporary fixtures. Smoke-test startup only in a separate new install on an unused port.

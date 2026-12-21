@@ -34,7 +34,8 @@ internal static class CoppermineLauncher
             {
                 var start = new ProcessStartInfo("py.exe",
                     "-3 \"" + Path.Combine(home, "tools", "coppermine.py") + "\" " + side +
-                    (Array.IndexOf(args, "--installed") >= 0 ? " --installed" : ""));
+                    (Array.IndexOf(args, "--installed") >= 0 ? " --installed" : "") +
+                    (Array.IndexOf(args, "--join") >= 0 ? " --join" : ""));
                 start.WorkingDirectory = home;
                 start.UseShellExecute = false;
                 using (Process process = Process.Start(start))

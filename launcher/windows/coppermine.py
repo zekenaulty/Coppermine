@@ -184,6 +184,7 @@ def stage():
         prepared[side]['command'] = [rewrite(arg) for arg in prepared[side]['command']]
     manifest = dict(commit=commit, digest=digest, version=version, branch=branch,
                     namespace=MOD, jar=str(jar), launch=prepared)
+    ensure_properties()
     write_json(release / 'release.json', manifest)
     write_json(STATE / 'installed.json', manifest)
     print(f'Coppermine {version} ready: {branch} {commit[:12]}, build {digest[:12]}', flush=True)
@@ -200,18 +201,23 @@ def installed():
     return release
 
 
-def check_server():
+def ensure_properties():
     folder = HOME / 'server'
     folder.mkdir(exist_ok=True)
-    eula = folder / 'eula.txt'
-    if not eula.exists() or 'eula=true' not in eula.read_text(encoding='utf-8').splitlines():
-        raise RuntimeError('Read https://www.minecraft.net/eula and set eula=true in server/eula.txt before starting.')
     props = folder / 'server.properties'
     if not props.exists():
         props.write_text(f"server-ip=127.0.0.1\nserver-port={settings()['port']}\nonline-mode=false\n"
                          'motd=Coppermine - local server\nview-distance=8\nsimulation-distance=6\n'
                          'level-name=world\nlevel-type=coppermine\\:hub\ngenerator-settings={}\n'
                          'spawn-protection=0\n', encoding='utf-8')
+
+
+def check_server():
+    folder = HOME / 'server'
+    eula = folder / 'eula.txt'
+    if not eula.exists() or 'eula=true' not in eula.read_text(encoding='utf-8').splitlines():
+        raise RuntimeError('Read https://www.minecraft.net/eula and set eula=true in server/eula.txt before starting.')
+    ensure_properties()
     _, _, values = server_properties()
     if values.get('server-ip') != '127.0.0.1' or values.get('server-port') != str(settings()['port']):
         raise RuntimeError('The QA server must use its configured loopback address and port.')
@@ -219,9 +225,8 @@ def check_server():
         raise RuntimeError('Expected a fresh Coppermine Hub preset. Existing settings were left intact.')
     world, _ = world_reset_paths(values)
     checked_directory(world / 'dimensions')
-    if world.exists() and any(world.iterdir()):
-        if not (world / '.coppermine-qa').is_file() or (world / 'dimensions/mycraft').exists():
-            raise RuntimeError('Refusing an unrecognized or legacy save. Use a new QA directory.')
+    if world_is_foreign(world) and any(world.iterdir()):
+        raise RuntimeError('Refusing an unrecognized or legacy save. Use a new QA directory.')
     world.mkdir(exist_ok=True)
     (world / '.coppermine-qa').touch(exist_ok=True)
 
@@ -239,6 +244,8 @@ def check_client():
 def control(action):
     try:
         record = read_json(STATE / 'server.json')
+        if record.get('home') != str(HOME):
+            return None
         with socket.create_connection(('127.0.0.1', record['port']), timeout=3) as connection:
             connection.sendall((json.dumps(dict(token=record['token'], action=action)) + '\n').encode())
             result = json.loads(connection.makefile('rb').readline(4096))
@@ -300,6 +307,11 @@ def world_reset_paths(values):
     return world, backups / ('world-' + stamp)
 
 
+def world_is_foreign(world):
+    return world.exists() and (not (world / '.coppermine-qa').is_file()
+                               or (world / 'dimensions/mycraft').exists())
+
+
 def reset_world(confirmed=False, preview=False):
     _, _, values = server_properties()
     requested, backup = world_reset_paths(values)
@@ -307,6 +319,8 @@ def reset_world(confirmed=False, preview=False):
     if preview:
         print('Preview only: no server or world was changed.')
         return
+    if world_is_foreign(requested):
+        raise RuntimeError('Refusing to reset a world not created by this QA installation.')
     if not confirmed:
         print('This resets terrain, player inventories, quests, team homes and ALL dimensions.\n'
               'The complete previous world is kept in the backup folder.\n'
@@ -325,7 +339,7 @@ def reset_world(confirmed=False, preview=False):
             # A Windows handle inside a directory prevents its rename. Probe the lock,
             # then close our handle before the move under the launcher server lock.
             with unlocked_world(world):
-                if world.exists() and not (world / '.coppermine-qa').is_file():
+                if world_is_foreign(world):
                     raise RuntimeError('Refusing to reset a world not created by this QA installation.')
             backup.mkdir(parents=True, exist_ok=False)
             saved_properties = backup / 'server.properties.before-reset'
@@ -404,7 +418,7 @@ def dungeon_reset_paths(values):
             raise RuntimeError('Dungeon reset refused a linked or external dimension folder.')
         if dungeon.exists() and not dungeon.is_dir():
             raise RuntimeError('Dungeon reset expected directories along the dimension path.')
-    if world.exists() and not (world / '.coppermine-qa').is_file():
+    if world_is_foreign(world):
         raise RuntimeError('Refusing a dungeon in an unrecognized save.')
     return world, dungeon, backup.with_name(backup.name.replace('world-', 'dungeon-', 1))
 
@@ -492,7 +506,7 @@ def reset_dungeon(confirmed=False, preview=False):
         print('Run Start Server.cmd to regenerate the dungeon.')
 
 
-def run_game(side, use_installed=False):
+def run_game(side, use_installed=False, join=False):
     with lock(side):
         with lock('update', timeout=30):
             release = installed()
@@ -509,7 +523,10 @@ def run_game(side, use_installed=False):
               'Type stop to save and shut down. Restart Server.cmd also saves before restarting.', flush=True)
         environment = dict(os.environ, **launch['environment'])
         if side == 'client':
-            return subprocess.call(launch['command'], cwd=HOME / side, env=environment)
+            command = list(launch['command'])
+            if join:
+                command.extend(['--quickPlayMultiplayer', f"127.0.0.1:{settings()['port']}"])
+            return subprocess.call(command, cwd=HOME / side, env=environment)
         with socket.socket() as listener:
             listener.bind(('127.0.0.1', 0))
             listener.listen(4)
@@ -517,7 +534,7 @@ def run_game(side, use_installed=False):
             token = secrets.token_hex(24)
             child = subprocess.Popen(launch['command'], cwd=HOME / side, env=environment,
                                      stdin=subprocess.PIPE, text=True, bufsize=1)
-            write_json(STATE / 'server.json', dict(port=listener.getsockname()[1], token=token,
+            write_json(STATE / 'server.json', dict(home=str(HOME), port=listener.getsockname()[1], token=token,
                                                  pid=os.getpid(), java_pid=child.pid))
             input_lock = threading.Lock()
 
@@ -603,7 +620,7 @@ def main():
     configure()
     action = sys.argv[1] if len(sys.argv) > 1 else ''
     if action in ('client', 'server'):
-        return run_game(action, '--installed' in sys.argv)
+        return run_game(action, '--installed' in sys.argv, '--join' in sys.argv)
     if action == 'update':
         update()
     elif action == 'prepare':

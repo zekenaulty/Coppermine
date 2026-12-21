@@ -225,7 +225,6 @@ class DungeonResetTests(unittest.TestCase):
         self.assert_unchanged()
         self.stop.assert_not_called()
 
-
     def test_whole_world_preview_cancel_and_backup(self):
         coppermine.reset_world(preview=True)
         with patch('builtins.input', return_value='NO'):
