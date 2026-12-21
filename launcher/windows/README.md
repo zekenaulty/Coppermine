@@ -2,49 +2,51 @@
 
 This QA launcher uses a **new, empty instance** for the Coppermine registry break in [#382](https://github.com/zekenaulty/Coppermine/issues/382). Keep the previous installation and its worlds intact. Never copy a played save, old mods, prepared launch commands or server properties into QA. There is no save conversion.
 
-## Install in an empty folder from Command Prompt
+## Install from GitHub in an empty folder
 
-On this PC, open Command Prompt in an empty folder outside any checkout, game or save. The dot means the current folder. This example builds a second instance on port 25567 using the existing QA installer's source and the previously accepted QA EULA file.
+Use Windows x64 with Git, Python 3.13 and the Windows py launcher, the .NET Framework 4.x C# compiler and JDK 21. Set COPPERMINE_JAVA_HOME to the JDK directory if it is outside the default Program Files Java location. Install Pillow once with **python -m pip install Pillow**. Git needs read access to the repository. The first build downloads Gradle and mod dependencies.
 
-~~~bat
-mkdir D:\Coppermine-Test
-cd /d D:\Coppermine-Test
-python "D:\Coppermine-QA\source\launcher\windows\install.py" . --port 25567 --eula-file "D:\Coppermine-QA\server\eula.txt"
-~~~
-
-The installer refuses a nonempty folder. By default it clones the published **codex/qa-test-build** branch from GitHub. It can reuse local Git objects and verified mod downloads but the new installation is independent. Do not put your QA folder inside the old installation. Use --port with a free port for each additional instance.
-
-### First installation without an existing launcher
-
-Use Windows x64, Git, Python 3.13 with the Windows py launcher, Pillow, the .NET Framework 4.x C# compiler, Java 21 and the project's Gradle prerequisites. Set COPPERMINE_JAVA_HOME if the JDK is outside the default Program Files Java directory. Use a separate checkout of the launcher source and a new or empty installation folder.
+Open Command Prompt in a new, empty folder outside any checkout, installation or world. Run these two commands. No existing game or launcher is needed.
 
 ~~~bat
-git clone --branch codex/qa-test-build --single-branch https://github.com/zekenaulty/Coppermine.git D:\Coppermine-Source
-python -m pip install Pillow
-python "D:\Coppermine-Source\launcher\windows\install.py" D:\Coppermine-QA
+git clone --depth 1 --filter=blob:none --sparse -b codex/qa-test-build https://github.com/zekenaulty/Coppermine.git .launcher
+.launcher\Setup.cmd --branch main --port 25566
 ~~~
 
-Use --repository PATH for a trusted local Git repository instead of GitHub and --branch NAME to choose the initial game branch. The launcher executes build scripts from that source.
+To create the folder first, run **mkdir D:\Coppermine-QA** and **cd /d D:\Coppermine-QA** before the two commands. Pick a different empty folder and a different port, such as 25567, for a second installation. Setup accepts only its own .launcher checkout in the destination. It refuses to overwrite other files.
 
-Optional switches include `--mod-cache PATH` for an existing directory of dependency JARs checked against the Coppermine lockfile and `--launcher-only` for compiling and inspecting the launchers without building the game. Set COPPERMINE_OFFLINE=1 with a populated Java and mod cache. Read the [Minecraft EULA](https://www.minecraft.net/eula) before starting the server. If you agree, put eula=true on its own line in server/eula.txt, or supply an already accepted test server file with `--eula-file PATH`. The installer never accepts it for you.
+Read the [Minecraft EULA](https://www.minecraft.net/eula). If you agree, run **notepad server\eula.txt**, change the line to **eula=true** and save. Setup leaves acceptance to you. The optional **--eula-file PATH** reuses your previously accepted test server file.
 
-## Change the game branch
+## Start and join
 
-1. Double-click **Edit Branch.cmd**, or open **Branch.txt** at the top of the installation.
-2. Replace the one line with a trusted remote branch name, such as **codex/qa-test-build**. Omit origin/. Save and close the file.
-3. Close the client and run **Update Coppermine.cmd**. The launcher validates the branch and Coppermine metadata before stopping a managed server. Missing or incompatible branches, local edits and non-fast-forward updates are refused. The selected name stays in the text file on failure. Fix it and retry.
+1. Run **Start Server.cmd**. Wait for **Done** in the console.
+2. Run **Join Server.cmd** in the same folder. It opens the matching client and connects automatically.
+3. If the client is already open, use **Multiplayer → Direct Connection** and paste the one line from **Server Address.txt**. **Show Server Address.cmd** also shows the address and whether the server is stopped. Ignore the LAN discovery entry. The server accepts connections only from this PC on 127.0.0.1.
 
-Changing branches keeps the same QA game directories. Use a separate empty folder for incompatible changes. A switch back cannot undo changes a game made to a save. Check the selected branch, prepared branch, commit and running server with **py -3 tools/coppermine.py status** from the installation.
+Use **Start Client.cmd** or the client shortcut to open the menu without joining. The QA player is CoppermineQA. Both shortcuts are local to this folder.
 
-## Play or update
+## Change the port
 
-Use **Start Server.cmd** and **Start Client.cmd**, or the two per-install shortcuts. The QA player is CoppermineQA. Connect by direct connection to **127.0.0.1:25566** unless a different port was specified. For a direct join, run `"Start Client.cmd" --join` after the server finishes starting. Only loopback is allowed. No Start menu entries or pins are replaced.
+Run **Edit Port.cmd**, change the one number in **Port.txt** (1024 through 65535), save and close. Start or restart this server to apply it. The default is **25566**. The launcher reports a conflict if the port is busy and never selects a different one silently. While the server is running, **Join Server.cmd** and **Show Server Address.cmd** use the active port. After a change, update any manually saved Minecraft server entry or use **Join Server.cmd**.
 
-**Stop Server.cmd** requests a save and graceful stop. **Restart Server.cmd** starts the prepared server again. Close the client before **Update Coppermine.cmd**. The updater checks for a clean branch and a fast-forward, validates the new source, saves and stops a managed server, stages both sides and reopens a previously running server. A failed preparation keeps the last published launch manifest. An update rebuilds the game and leaves the installed launcher code in place. To qualify a new launcher revision, build a fresh installation alongside the old one.
+## Change the game source
+
+The first command downloads the Windows launcher from **codex/qa-test-build** into **.launcher**. Setup builds the installed tools in **tools** and clones the selected game branch into **source**. **--branch** defaults to **main**. The game branch need not contain a launcher.
+
+1. Run **Edit Branch.cmd** or open **Branch.txt** in the installation folder.
+2. Enter one trusted remote game branch, such as **main** or **dev** if published. Omit origin/. Save the file. The build runs scripts from that branch.
+3. Close the client and run **Update Coppermine.cmd**. Only the game checkout changes. The installed launcher and its checkout stay in place. A missing or incompatible branch, local source edits or a non-fast-forward update will stop the update. Fix the selection and retry.
+
+Switching branches keeps the same game directories. Use a separate empty folder for incompatible builds. Switching back cannot undo changes a game made to a save. Run **py -3 tools\coppermine.py status** to check the selected branch, prepared branch, commit, address and server process.
+
+**Stop Server.cmd** saves and stops the server gracefully. **Restart Server.cmd** starts the prepared server again. The updater validates source before stopping a managed server, stages both sides and reopens a previously running server. A failed preparation keeps the last published launch manifest. To try a different launcher revision, build a fresh installation alongside the old one.
+
+For development, **--repository PATH** selects a trusted game repository. **--mod-cache PATH** seeds dependencies matching the Coppermine lockfile. **--launcher-only** builds the Windows tools and leaves game preparation to **Update Coppermine.cmd**. Use COPPERMINE_OFFLINE=1 only with populated Java and mod caches.
+
 
 ## Worlds and rollback
 
-The game writes its saves locally. Only source/ is a Git checkout. client/, server/, .state/, icons/, tools/, shortcuts and backups/ are outside it. Never publish .state, which contains local launch arguments and the running server's control token. Keep the whole install in its original location. The launch manifests contain absolute paths.
+The game writes its saves locally. Git checkouts are confined to source/ and, for a GitHub setup, .launcher/. client/, server/, .state/, icons/, tools/, shortcuts and backups/ are outside it. Never publish .state, which contains local launch arguments and the running server's control token. Keep the whole install in its original location. The launch manifests contain absolute paths.
 
 - **Show World Folders.cmd** lists the active save and all dimensions. **Preview Server Reset.cmd** and **Preview Dungeon Reset.cmd** show the target without stopping anything.
 - **Reset Server World.cmd** requires RESET. It archives the entire marked QA save, including players and team data, and the previous properties under backups/world-*. A new server generates coppermine:hub.

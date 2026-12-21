@@ -5,6 +5,7 @@ import io
 import json
 from pathlib import Path
 import subprocess
+import socket
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -23,7 +24,10 @@ class InstallationTests(unittest.TestCase):
         self.state = self.root / '.state'
         self.enterContext(patch.multiple(app, HOME=self.root, STATE=self.state, SOURCE=self.source))
         self.enterContext(redirect_stdout(io.StringIO()))
-        app.write_json(self.state / 'qa.json', dict(home=str(self.root), branch=install.BRANCH, port=25567))
+        with socket.socket() as probe:
+            probe.bind(('127.0.0.1', 0))
+            self.port = probe.getsockname()[1]
+        app.write_json(self.state / 'qa.json', dict(home=str(self.root), branch=install.BRANCH, port=self.port))
 
     def test_empty_folder_allowed_but_hidden_files_preserved(self):
         target = self.root.parent / 'empty'
@@ -44,7 +48,7 @@ class InstallationTests(unittest.TestCase):
             with self.assertRaises((RuntimeError, subprocess.CalledProcessError)):
                 app.selected_branch()
         path.write_text('codex/qa-test-build\n', encoding='utf-8-sig')
-        self.assertEqual(install.BRANCH, app.selected_branch())
+        self.assertEqual('codex/qa-test-build', app.selected_branch())
 
     def test_switch_branch_return_and_failed_build_rollback(self):
         # Exercise actual Git refs, including a tracking clone with only one initial branch.
@@ -56,11 +60,11 @@ class InstallationTests(unittest.TestCase):
         (remote / 'fixture.txt').write_text('base')
         upstream('add', '.')
         upstream('commit', '-m', 'base')
-        upstream('branch', 'test/candidate')
+        upstream('branch', 'dev')
         upstream('branch', 'old')
         subprocess.run(['git', 'clone', '-q', '--single-branch', remote, self.source], check=True)
         path = self.root / 'Branch.txt'
-        path.write_text('test/candidate')
+        path.write_text('dev')
         def publish(branch):
             self.assertEqual(app.check_source(branch), branch)
             app.write_json(self.state / 'installed.json', dict(home=str(self.root), branch=branch,
@@ -71,11 +75,11 @@ class InstallationTests(unittest.TestCase):
             stop.assert_not_called()
             with patch.object(app, 'require_coppermine'), patch.object(app, 'stage', side_effect=publish):
                 app.update()
-                self.assertEqual('test/candidate', app.check_source())
+                self.assertEqual('dev', app.check_source())
                 path.write_text(install.BRANCH)
                 app.update()
                 self.assertEqual(install.BRANCH, app.check_source())
-            path.write_text('test/candidate')
+            path.write_text('dev')
             with patch.object(app, 'require_coppermine'), patch.object(app, 'stage', side_effect=RuntimeError('build')):
                 with self.assertRaisesRegex(RuntimeError, 'build'):
                     app.update()
@@ -89,6 +93,78 @@ class InstallationTests(unittest.TestCase):
             install.new_home(self.root / 'server/another')
         self.assertFalse((self.root / 'server/another').exists())
 
+    def test_bootstrap_only_allows_own_checkout_in_destination(self):
+        target = self.root.parent / 'fresh'
+        bootstrap = target / '.launcher'
+        bootstrap.mkdir(parents=True)
+        with self.assertRaises(FileExistsError):
+            install.new_home(target)
+        with patch.object(install, 'ROOT', bootstrap):
+            self.assertEqual(target, install.new_home(target))
+        self.assertEqual(install.BRANCH, 'main')
+
+    def test_port_file_can_override_initial_value_preserving_other_settings(self):
+        (self.root / 'server/eula.txt').write_text('eula=true\n')
+        app.ensure_properties()
+        props = self.root / 'server/server.properties'
+        before = props.read_bytes() + b'# untouched\r\nmotd=keep this custom setting\r\n'
+        props.write_bytes(before)
+        with socket.socket() as probe:
+            probe.bind(('127.0.0.1', 0))
+            port = probe.getsockname()[1]
+        (self.root / 'Port.txt').write_text(str(port), encoding='utf-8-sig')
+        self.assertEqual(app.check_server(), port)
+        self.assertEqual(before.replace(f'server-port={self.port}'.encode(), f'server-port={port}'.encode()),
+                         props.read_bytes())
+        self.assertEqual(app.connection_address(), f'127.0.0.1:{port}')
+        self.assertEqual((self.root / 'Server Address.txt').read_text().strip(), app.connection_address())
+
+    def test_port_change_does_not_redirect_a_running_game(self):
+        (self.root / 'Port.txt').write_text('25568')
+        with patch.object(app, 'control', return_value={'game_port': 25567}):
+            self.assertEqual('127.0.0.1:25567', app.connection_address(join=True))
+        self.assertEqual('127.0.0.1:25568', app.connection_address())
+        with self.assertRaisesRegex(RuntimeError, 'Start Server.cmd'):
+            app.connection_address(join=True)
+
+    def test_bad_pending_port_does_not_interrupt_active_server(self):
+        path = self.root / 'Port.txt'
+        with socket.socket() as other, patch.object(app, 'stop_server') as stop, \
+                patch.object(app, 'control', return_value={'game_port': self.port}):
+            path.write_text('bad')
+            with self.assertRaisesRegex(RuntimeError, 'Port.txt'):
+                app.stop_for_restart()
+            other.bind(('127.0.0.1', 0))
+            other.listen()
+            path.write_text(str(other.getsockname()[1]))
+            with self.assertRaisesRegex(RuntimeError, 'in use or unavailable'):
+                app.stop_for_restart()
+            stop.assert_not_called()
+            path.write_text(str(self.port))
+            app.stop_for_restart()
+            stop.assert_called_once()
+
+    def test_previous_launcher_uses_actual_game_port_during_upgrade(self):
+        app.ensure_properties()
+        (self.root / 'Port.txt').write_text('25568')
+        with patch.object(app, 'control', return_value={'java_pid': 123}):
+            self.assertEqual(f'127.0.0.1:{self.port}', app.connection_address(join=True))
+
+    def test_invalid_and_busy_ports_do_not_generate_world_or_fall_back(self):
+        (self.root / 'server/eula.txt').write_text('eula=true\n')
+        path = self.root / 'Port.txt'
+        for bad in ('', '0', '80', '1023', '65536', '25567\n25568', 'port=25565'):
+            path.write_text(bad)
+            with self.assertRaisesRegex(RuntimeError, 'Port.txt'):
+                app.check_server()
+        with socket.socket() as other:
+            other.bind(('127.0.0.1', 0))
+            other.listen()
+            path.write_text(str(other.getsockname()[1]))
+            with self.assertRaisesRegex(RuntimeError, 'in use or unavailable'):
+                app.check_server()
+        self.assertFalse((self.root / 'server/world').exists())
+
     def test_loopback_and_fresh_world_only(self):
         with self.assertRaisesRegex(RuntimeError, 'eula'):
             app.check_server()
@@ -96,7 +172,7 @@ class InstallationTests(unittest.TestCase):
         app.check_server()
         props, text, values = app.server_properties()
         self.assertEqual('127.0.0.1', values['server-ip'])
-        self.assertEqual('25567', values['server-port'])
+        self.assertEqual(str(self.port), values['server-port'])
         self.assertEqual(r'coppermine\:hub', values['level-type'])
         app.check_server()
         props.write_text(text.replace('127.0.0.1', '0.0.0.0'))
@@ -159,7 +235,8 @@ class InstallationTests(unittest.TestCase):
         command = ['java', 'Client']
         release = dict(commit='test', version='0.41.0', branch=install.BRANCH, jar='test.jar',
                        digest='digest', launch={'client': dict(command=command, environment={})})
-        with patch.object(app, 'installed', return_value=release), patch.object(app, 'verify_jar'), \
+        with patch.object(app, 'control', return_value={'game_port': 25567}), \
+                patch.object(app, 'installed', return_value=release), patch.object(app, 'verify_jar'), \
                 patch.object(subprocess, 'call', return_value=0) as launch:
             app.run_game('client', use_installed=True, join=True)
             self.assertEqual(launch.call_args.args[0], ['java', 'Client', '--quickPlayMultiplayer',
@@ -192,7 +269,7 @@ class InstallationTests(unittest.TestCase):
         self.assertEqual(['correct.jar'], [p.name for p in dest.iterdir()])
 
     def test_repository_ignores_runtime_and_keeps_sources(self):
-        paths = ['server/Custom Save/data/file.dat', 'client/saves/Single Player/level.dat',
+        paths = ['Port.txt', 'Branch.txt', 'Server Address.txt', '.launcher/Setup.cmd', 'server/Custom Save/data/file.dat', 'client/saves/Single Player/level.dat',
                  'world/dimensions/coppermine/dungeon/data/foo.dat', 'saves/Some World/icon.png',
                  'backups/world-2026/world/level.dat', '.state/server.json', 'icons/client.ico',
                  'recent-player data/players.txt', 'tools/Coppermine Client.exe', 'server/eula.txt',

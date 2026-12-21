@@ -10,7 +10,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-BRANCH = 'codex/qa-test-build'
+BRANCH = 'main'
 REPOSITORY = 'https://github.com/zekenaulty/Coppermine.git'
 
 
@@ -23,7 +23,11 @@ def new_home(target):
                 or (parent / 'level.dat').is_file()):
             raise ValueError('Choose a new directory outside any checkout, installation or world.')
     home.mkdir(parents=True, exist_ok=True)
-    if any(home.iterdir()):
+    # Setup.cmd lives in its own sparse Git checkout. The game never uses that
+    # checkout as its source, and no other pre-existing entry is accepted.
+    bootstrap = home / '.launcher'
+    if any(item != bootstrap or item != ROOT or item.is_junction() or item.is_symlink()
+           for item in home.iterdir()):
         raise FileExistsError('Choose a new or empty installation folder. Existing files were left untouched.')
     for name in ('tools', 'icons', 'server', 'client', '.state'):
         (home / name).mkdir()
@@ -77,6 +81,13 @@ def seed_cache(source, cache):
 
 def install(args):
     subprocess.run(['git', 'check-ref-format', '--branch', args.branch], check=True)
+    try:
+        import PIL
+    except ImportError:
+        raise ValueError('Install the icon dependency with python -m pip install Pillow and retry.')
+    if args.repository == REPOSITORY:
+        subprocess.run(['git', 'ls-remote', '--exit-code', '--heads', '--quiet', args.repository,
+                        'refs/heads/' + args.branch], check=True, stdout=subprocess.DEVNULL)
     if not 1024 <= args.port <= 65535:
         raise ValueError('Specify a port between 1024 and 65535.')
     if args.eula_file and 'eula=true' not in args.eula_file.read_text(encoding='utf-8').splitlines():
@@ -85,37 +96,40 @@ def install(args):
     source = home / 'source'
     # Quest generation writes LF. A CRLF checkout otherwise looks dirty after a clean
     # build, which would prevent the next fast-forward. CMD files use .gitattributes.
-    reuse = []
-    if args.repository == REPOSITORY and (ROOT / '.git').exists():
-        # Negotiate against the local checkout, then make the new clone independent.
-        common = subprocess.check_output(['git', '-C', ROOT, 'rev-parse', '--path-format=absolute',
-                                          '--git-common-dir'], text=True).strip()
-        reuse = ['--reference-if-able', common, '--dissociate']
-    subprocess.run(['git', 'clone', '-q', '-c', 'core.autocrlf=false', *reuse,
+    # A fresh GitHub install downloads only the selected game's current revision.
+    depth = ['--depth', '1'] if args.repository == REPOSITORY else []
+    subprocess.run(['git', 'clone', '-q', '-c', 'core.autocrlf=false', *depth,
                     '--no-hardlinks', '--single-branch', '--branch',
                     args.branch, '--', args.repository, source], check=True)
     (home / 'Branch.txt').write_text(args.branch + '\n', encoding='utf-8')
-    config = dict(home=str(home), branch=args.branch, port=args.port)
+    (home / 'Port.txt').write_text(str(args.port) + '\n', encoding='ascii')
+    (home / 'Server Address.txt').write_text(f'127.0.0.1:{args.port}\n', encoding='ascii')
+    config = dict(home=str(home), branch=args.branch)
     (home / '.state/qa.json').write_text(json.dumps(config, indent=2), encoding='utf-8')
     build_launchers(home)
     if args.eula_file:
         shutil.copyfile(args.eula_file, home / 'server/eula.txt')
+    else:
+        (home / 'server/eula.txt').write_text('# https://www.minecraft.net/eula\neula=false\n', encoding='ascii')
     if not args.launcher_only:
         cache = args.mod_cache or ROOT / '.local/mod-cache/coppermine'
         if cache.is_dir():
             seed_cache(source, cache)
         subprocess.run([sys.executable, home / 'tools/coppermine.py', 'prepare'], check=True)
-    print(f'QA launcher installed at {home} for {args.branch} on 127.0.0.1:{args.port}.')
+    print(f'Installed at {home}. Game branch: {args.branch}. Server: 127.0.0.1:{args.port}')
+    if not args.eula_file:
+        print('Read https://www.minecraft.net/eula. If you agree, put eula=true in server/eula.txt.')
     if args.launcher_only:
-        print('No game prepared. Use Update Coppermine.cmd after the Coppermine build lands.')
+        print('No game prepared. Run Update Coppermine.cmd before starting.')
+    print('Run Start Server.cmd, then Join Server.cmd. See Server Address.txt for Direct Connection.')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('destination', type=Path, help='A new or empty directory outside any checkout or game.')
-    parser.add_argument('--branch', default=BRANCH)
+    parser.add_argument('--branch', '--game-branch', default=BRANCH, help='Game source branch (default main).')
     parser.add_argument('--repository', default=REPOSITORY, help='Trusted Git URL or path, default the Coppermine GitHub repository.')
-    parser.add_argument('--port', type=int, default=25566)
+    parser.add_argument('--port', type=int, default=25566, help='Fixed game port (default 25566), editable in Port.txt.')
     parser.add_argument('--mod-cache', type=Path, help='Optional directory of previously downloaded JARs.')
     parser.add_argument('--eula-file', type=Path, help='Existing accepted test server eula.txt.')
     parser.add_argument('--launcher-only', action='store_true', help='Build the Windows tools without staging a game.')

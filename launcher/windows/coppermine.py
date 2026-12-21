@@ -99,7 +99,7 @@ def selected_branch():
     path = HOME / 'Branch.txt'
     name = path.read_text(encoding='utf-8-sig').strip()
     if not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_./-]*', name) or name.startswith('refs/'):
-        raise RuntimeError('Branch.txt must contain one short Git branch name, such as codex/qa-test-build.')
+        raise RuntimeError('Branch.txt must contain one short Git branch name, such as main or dev.')
     git('check-ref-format', 'refs/heads/' + name)
     return name
 
@@ -201,6 +201,7 @@ def stage(branch=None):
     manifest = dict(commit=commit, digest=digest, version=version, branch=branch,
                     namespace=MOD, home=str(HOME), jar=str(jar), launch=prepared)
     ensure_properties()
+    publish_address(configured_port())
     write_json(release / 'release.json', manifest)
     write_json(STATE / 'installed.json', manifest)
     print(f'Coppermine {version} ready: {branch} {commit[:12]}, build {digest[:12]}', flush=True)
@@ -217,12 +218,82 @@ def installed():
     return release
 
 
+def configured_port():
+    path = HOME / 'Port.txt'
+    # Installations predating Port.txt retain their original port.
+    raw = (path.read_text(encoding='utf-8-sig').strip() if path.exists()
+           else str(settings().get('port', '')))
+    if not re.fullmatch(r'[0-9]{4,5}', raw) or not 1024 <= int(raw) <= 65535:
+        raise RuntimeError('Port.txt must contain one port number between 1024 and 65535.')
+    return int(raw)
+
+
+def check_port_available(port):
+    with socket.socket() as probe:
+        probe.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        try:
+            probe.bind(('127.0.0.1', port))
+        except OSError as exc:
+            raise RuntimeError(f'127.0.0.1:{port} is in use or unavailable. '
+                               'Choose another port with Edit Port.cmd, then start the server.') from exc
+
+
+def publish_address(port):
+    address = f'127.0.0.1:{port}'
+    path = HOME / 'Server Address.txt'
+    if not path.exists() or path.read_bytes().strip() != address.encode('ascii'):
+        if path.is_symlink():
+            raise RuntimeError('Refusing to overwrite a linked address file.')
+        path.write_text(address + '\n', encoding='ascii')
+    return address
+
+
+def active_game_port():
+    running = control('status')
+    if not running:
+        return None
+    # Older launchers only reported the Java PID. The control port in
+    # .state/server.json is unrelated to the Minecraft listener.
+    if 'game_port' in running:
+        return running['game_port']
+    return int(server_properties()[2]['server-port'])
+
+
+def connection_address(join=False):
+    active = active_game_port()
+    address = publish_address(active or configured_port())
+    if join and active is None:
+        raise RuntimeError(f'Start Server.cmd in {HOME} first, then join {address}.')
+    return address
+
+
+def show_address():
+    active = active_game_port()
+    desired = configured_port()
+    print(f'Direct Connection: {publish_address(active or desired)}')
+    if active is None:
+        print('Server stopped. Use Start Server.cmd in this folder.')
+    elif active != desired:
+        print(f'Port {desired} will take effect on the next server start.')
+    print('After startup, use Join Server.cmd to connect automatically. Ignore the LAN discovery address.')
+
+
+def stop_for_restart():
+    active = active_game_port()
+    if active is not None:
+        desired = configured_port()
+        if desired != active:
+            check_port_available(desired)
+    return stop_server()
+
+
 def ensure_properties():
     folder = HOME / 'server'
     folder.mkdir(exist_ok=True)
     props = folder / 'server.properties'
+    port = configured_port()
     if not props.exists():
-        props.write_text(f"server-ip=127.0.0.1\nserver-port={settings()['port']}\nonline-mode=false\n"
+        props.write_text(f"server-ip=127.0.0.1\nserver-port={port}\nonline-mode=false\n"
                          'motd=Coppermine - local server\nview-distance=8\nsimulation-distance=6\n'
                          'level-name=world\nlevel-type=coppermine\\:hub\ngenerator-settings={}\n'
                          'spawn-protection=0\n', encoding='utf-8')
@@ -234,17 +305,29 @@ def check_server():
     if not eula.exists() or 'eula=true' not in eula.read_text(encoding='utf-8').splitlines():
         raise RuntimeError('Read https://www.minecraft.net/eula and set eula=true in server/eula.txt before starting.')
     ensure_properties()
-    _, _, values = server_properties()
-    if values.get('server-ip') != '127.0.0.1' or values.get('server-port') != str(settings()['port']):
-        raise RuntimeError('The QA server must use its configured loopback address and port.')
+    props, _, values = server_properties()
+    if values.get('server-ip') != '127.0.0.1':
+        raise RuntimeError('The QA server must use its configured loopback address.')
+    port = configured_port()
+    check_port_available(port)
     if values.get('level-type', '').replace(r'\:', ':') != 'coppermine:hub':
         raise RuntimeError('Expected a fresh Coppermine Hub preset. Existing settings were left intact.')
     world, _ = world_reset_paths(values)
     checked_directory(world / 'dimensions')
     if world_is_foreign(world) and any(world.iterdir()):
         raise RuntimeError('Refusing an unrecognized or legacy save. Use a new QA directory.')
+    if values.get('server-port') != str(port):
+        # Only change the managed port, preserving comments, settings and line endings.
+        updated, count = re.subn(rb'(?m)^server-port=[^\r\n]*', f'server-port={port}'.encode(),
+                                 props.read_bytes())
+        if count != 1 or props.is_symlink():
+            raise RuntimeError('Expected one server-port entry in a local server.properties.')
+        pending = props.with_suffix('.port-pending')
+        pending.write_bytes(updated)
+        pending.replace(props)
     world.mkdir(exist_ok=True)
     (world / '.coppermine-qa').touch(exist_ok=True)
+    return port
 
 
 def check_client():
@@ -346,7 +429,7 @@ def reset_world(confirmed=False, preview=False):
             return
     with lock('update'):
         # Re-read after confirmation; the running server also writes its properties.
-        restart = stop_server()
+        restart = stop_for_restart()
         with lock('server'):
             properties, old_text, values = server_properties()
             world, _ = world_reset_paths(values)
@@ -485,7 +568,7 @@ def reset_dungeon(confirmed=False, preview=False):
     restart = False
     try:
         with lock('update'):
-            restart = stop_server()
+            restart = stop_for_restart()
             with lock('server'):
                 _, _, values = server_properties()
                 world, dungeon, _ = dungeon_reset_paths(values)
@@ -531,18 +614,21 @@ def run_game(side, use_installed=False, join=False):
                 raise RuntimeError('Source changed. Run Update Coppermine.cmd to rebuild both sides.')
             verify_jar(Path(release['jar']), release['digest'])
             if side == 'server':
-                check_server()
+                port = check_server()
+                address = publish_address(port)
             else:
                 check_client()
+                address = connection_address(join)
             launch = release['launch'][side]
         print(f'Coppermine {side}: {release["version"]}, {release["branch"]} {release["commit"][:12]}', flush=True)
-        print(f"Server address: 127.0.0.1:{settings()['port']}" if side == 'client' else
-              'Type stop to save and shut down. Restart Server.cmd also saves before restarting.', flush=True)
+        print(f'Server address: {address} (see Server Address.txt)', flush=True)
+        if side == 'server':
+            print('Type stop to save and shut down. Restart Server.cmd also saves before restarting.', flush=True)
         environment = dict(os.environ, **launch['environment'])
         if side == 'client':
             command = list(launch['command'])
             if join:
-                command.extend(['--quickPlayMultiplayer', f"127.0.0.1:{settings()['port']}"])
+                command.extend(['--quickPlayMultiplayer', address])
             return subprocess.call(command, cwd=HOME / side, env=environment)
         with socket.socket() as listener:
             listener.bind(('127.0.0.1', 0))
@@ -586,7 +672,7 @@ def run_game(side, use_installed=False, join=False):
                             if action == 'stop':
                                 send('save-all flush\nstop\n')
                             connection.sendall((json.dumps(dict(ok=action in ('status', 'stop'),
-                                                               java_pid=child.pid)) + '\n').encode())
+                                                               game_port=port, java_pid=child.pid)) + '\n').encode())
                         except (OSError, ValueError):
                             pass
 
@@ -610,6 +696,7 @@ def update():
         except RuntimeError:
             raise RuntimeError('Close the Coppermine client, then run Update Coppermine.cmd again.') from None
         current = check_source()
+        configured_port()  # Reject invalid settings before touching the checkout.
         branch = selected_branch()
         print(f'Current branch: {current}. Checking origin/{branch}...', flush=True)
         remote_ref = 'refs/remotes/origin/' + branch
@@ -621,7 +708,7 @@ def update():
             git('merge-base', '--is-ancestor', local_ref, candidate)
         require_coppermine(candidate)
         check_source(current)
-        restart = stop_server()
+        restart = stop_for_restart()
         try:
             with lock('server'):
                 if branch != current:
@@ -662,7 +749,7 @@ def main():
             stage()
     elif action == 'restart':
         with lock('update'):
-            stop_server()
+            stop_for_restart()
         start_server_window()
     elif action == 'stop':
         if not stop_server():
@@ -673,11 +760,14 @@ def main():
         reset_dungeon(confirmed='--yes' in sys.argv, preview='--preview' in sys.argv)
     elif action == 'worlds':
         list_worlds()
+    elif action == 'address':
+        show_address()
     elif action == 'status':
-        print(json.dumps(dict(server=control('status'), active=active_branch(),
+        print(json.dumps(dict(server=control('status'), address=connection_address(),
+                              configured_port=configured_port(), active=active_branch(),
                               selected=selected_branch(), installed=installed()['commit']), indent=2))
     else:
-        raise RuntimeError('Expected client, server, update, restart, stop, reset, reset-dungeon, worlds, status or prepare.')
+        raise RuntimeError('Expected client, server, update, restart, stop, reset, reset-dungeon, worlds, address, status or prepare.')
     return 0
 
 

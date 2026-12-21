@@ -7,3 +7,4 @@ art-and-assets/**/ART-SHA256SUMS.txt text eol=lf
 art-and-assets/**/*.html -text
 art-and-assets/**/Workshop.html binary
 launcher/windows/commands/*.cmd text eol=crlf
+/Setup.cmd text eol=crlf
