@@ -2,18 +2,39 @@
 
 This QA launcher uses a **new, empty instance** for the Coppermine registry break in [#382](https://github.com/zekenaulty/Coppermine/issues/382). Keep the previous installation and its worlds intact. Never copy a played save, old mods, prepared launch commands or server properties into QA. There is no save conversion.
 
-## Install from a clean branch
+## Install in an empty folder from Command Prompt
 
-Use Windows x64, Git, Python 3.13 with the Windows py launcher, Pillow, the .NET Framework 4.x C# compiler, Java 21 and the repository's Gradle prerequisites. Set COPPERMINE_JAVA_HOME if the JDK is outside the default Program Files Java directory. In a clean checkout of codex/qa-test-build run
+On this PC, open Command Prompt in an empty folder outside any checkout, game or save. The dot means the current folder. This example builds a second instance on port 25567 using the existing QA installer's source and the previously accepted QA EULA file.
 
-```powershell
+~~~bat
+mkdir D:\Coppermine-Test
+cd /d D:\Coppermine-Test
+python "D:\Coppermine-QA\source\launcher\windows\install.py" . --port 25567 --eula-file "D:\Coppermine-QA\server\eula.txt"
+~~~
+
+The installer refuses a nonempty folder. By default it clones the published **codex/qa-test-build** branch from GitHub. It can reuse local Git objects and verified mod downloads but the new installation is independent. Do not put your QA folder inside the old installation. Use --port with a free port for each additional instance.
+
+### First installation without an existing launcher
+
+Use Windows x64, Git, Python 3.13 with the Windows py launcher, Pillow, the .NET Framework 4.x C# compiler, Java 21 and the project's Gradle prerequisites. Set COPPERMINE_JAVA_HOME if the JDK is outside the default Program Files Java directory. Use a separate checkout of the launcher source and a new or empty installation folder.
+
+~~~bat
+git clone --branch codex/qa-test-build --single-branch https://github.com/zekenaulty/Coppermine.git D:\Coppermine-Source
 python -m pip install Pillow
-python launcher/windows/install.py D:\Coppermine-QA
-```
+python "D:\Coppermine-Source\launcher\windows\install.py" D:\Coppermine-QA
+~~~
 
-The destination must be new and outside any checkout, installation or world. The installer clones the committed QA branch from this checkout by default. Local updates follow commits on that branch in that checkout, including when its working directory is on another branch. To follow the published branch directly, supply `--repository https://github.com/zekenaulty/Coppermine.git`. Use only trusted repositories. The launcher executes their build scripts. Use `--branch NAME` for a different Coppermine branch and `--port NUMBER` for a second test instance. The updater never switches branches.
+Use --repository PATH for a trusted local Git repository instead of GitHub and --branch NAME to choose the initial game branch. The launcher executes build scripts from that source.
 
 Optional switches include `--mod-cache PATH` for an existing directory of dependency JARs checked against the Coppermine lockfile and `--launcher-only` for compiling and inspecting the launchers without building the game. Set COPPERMINE_OFFLINE=1 with a populated Java and mod cache. Read the [Minecraft EULA](https://www.minecraft.net/eula) before starting the server. If you agree, put eula=true on its own line in server/eula.txt, or supply an already accepted test server file with `--eula-file PATH`. The installer never accepts it for you.
+
+## Change the game branch
+
+1. Double-click **Edit Branch.cmd**, or open **Branch.txt** at the top of the installation.
+2. Replace the one line with a trusted remote branch name, such as **codex/qa-test-build**. Omit origin/. Save and close the file.
+3. Close the client and run **Update Coppermine.cmd**. The launcher validates the branch and Coppermine metadata before stopping a managed server. Missing or incompatible branches, local edits and non-fast-forward updates are refused. The selected name stays in the text file on failure. Fix it and retry.
+
+Changing branches keeps the same QA game directories. Use a separate empty folder for incompatible changes. A switch back cannot undo changes a game made to a save. Check the selected branch, prepared branch, commit and running server with **py -3 tools/coppermine.py status** from the installation.
 
 ## Play or update
 

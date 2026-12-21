@@ -25,6 +25,63 @@ class InstallationTests(unittest.TestCase):
         self.enterContext(redirect_stdout(io.StringIO()))
         app.write_json(self.state / 'qa.json', dict(home=str(self.root), branch=install.BRANCH, port=25567))
 
+    def test_empty_folder_allowed_but_hidden_files_preserved(self):
+        target = self.root.parent / 'empty'
+        target.mkdir()
+        self.assertEqual(install.new_home(target), target)
+        other = self.root.parent / 'occupied'
+        other.mkdir()
+        data = other / '.personal'
+        data.write_text('keep')
+        with self.assertRaises(FileExistsError):
+            install.new_home(other)
+        self.assertEqual('keep', data.read_text())
+
+    def test_branch_file_validation(self):
+        path = self.root / 'Branch.txt'
+        for value in ('', 'main\nother', '-c', '../branch', 'refs/heads/main', 'name:dest', 'x & del'):
+            path.write_text(value)
+            with self.assertRaises((RuntimeError, subprocess.CalledProcessError)):
+                app.selected_branch()
+        path.write_text('codex/qa-test-build\n', encoding='utf-8-sig')
+        self.assertEqual(install.BRANCH, app.selected_branch())
+
+    def test_switch_branch_return_and_failed_build_rollback(self):
+        # Exercise actual Git refs, including a tracking clone with only one initial branch.
+        remote = self.root.parent / 'origin'
+        subprocess.run(['git', 'init', '-q', '-b', install.BRANCH, remote], check=True)
+        def upstream(*args):
+            subprocess.run(['git', '-C', remote, '-c', 'user.name=QA', '-c', 'user.email=qa@example.invalid',
+                            *args], check=True, capture_output=True)
+        (remote / 'fixture.txt').write_text('base')
+        upstream('add', '.')
+        upstream('commit', '-m', 'base')
+        upstream('branch', 'test/candidate')
+        upstream('branch', 'old')
+        subprocess.run(['git', 'clone', '-q', '--single-branch', remote, self.source], check=True)
+        path = self.root / 'Branch.txt'
+        path.write_text('test/candidate')
+        def publish(branch):
+            self.assertEqual(app.check_source(branch), branch)
+            app.write_json(self.state / 'installed.json', dict(home=str(self.root), branch=branch,
+                           namespace=app.MOD, commit=app.git('rev-parse', 'HEAD', capture=True)))
+        with patch.object(app, 'stop_server', return_value=False) as stop:
+            with self.assertRaisesRegex(RuntimeError, '#382'):
+                app.update()
+            stop.assert_not_called()
+            with patch.object(app, 'require_coppermine'), patch.object(app, 'stage', side_effect=publish):
+                app.update()
+                self.assertEqual('test/candidate', app.check_source())
+                path.write_text(install.BRANCH)
+                app.update()
+                self.assertEqual(install.BRANCH, app.check_source())
+            path.write_text('test/candidate')
+            with patch.object(app, 'require_coppermine'), patch.object(app, 'stage', side_effect=RuntimeError('build')):
+                with self.assertRaisesRegex(RuntimeError, 'build'):
+                    app.update()
+            self.assertEqual(install.BRANCH, app.check_source())
+            self.assertEqual(install.BRANCH, app.installed()['branch'])
+
     def test_no_existing_or_nested_installation(self):
         with self.assertRaises(FileExistsError):
             install.new_home(self.root)

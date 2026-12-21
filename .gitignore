@@ -47,6 +47,8 @@ crash-reports/
 /server/
 /source/
 /recent-player data/
+/Branch.txt
+/launcher/windows/Branch.txt
 /icons/
 /launcher/windows/client/
 /launcher/windows/server/

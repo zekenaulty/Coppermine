@@ -10,6 +10,7 @@ import json
 import msvcrt
 import os
 from pathlib import Path
+import re
 import secrets
 import shutil
 import socket
@@ -94,8 +95,23 @@ def git(*args, capture=False):
     return result.stdout.strip() if capture else None
 
 
-def check_source():
-    branch = settings()['branch']
+def selected_branch():
+    path = HOME / 'Branch.txt'
+    name = path.read_text(encoding='utf-8-sig').strip()
+    if not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_./-]*', name) or name.startswith('refs/'):
+        raise RuntimeError('Branch.txt must contain one short Git branch name, such as codex/qa-test-build.')
+    git('check-ref-format', 'refs/heads/' + name)
+    return name
+
+
+def active_branch():
+    if (STATE / 'installed.json').exists():
+        return installed()['branch']
+    return settings()['branch']
+
+
+def check_source(branch=None):
+    branch = branch or active_branch()
     if git('branch', '--show-current', capture=True) != branch:
         raise RuntimeError(f'The source checkout must be on {branch}. No branch was changed.')
     if git('status', '--porcelain', '--untracked-files=all', capture=True):
@@ -136,8 +152,8 @@ def verify_jar(jar, digest):
             archive.getinfo('data/coppermine/' + name)
 
 
-def stage():
-    branch = check_source()
+def stage(branch=None):
+    branch = check_source(branch)
     commit = git('rev-parse', 'HEAD', capture=True)
     require_coppermine(commit)
     version = read_json(SOURCE / 'coppermine/pack.json')['version']
@@ -162,7 +178,7 @@ def stage():
         classpath = command[command.index('-cp') + 1].split(os.pathsep)
         if jar not in map(Path, classpath):
             raise RuntimeError(f'The {side} classpath lacks the verified Coppermine JAR.')
-    check_source()
+    check_source(branch)
     if git('rev-parse', 'HEAD', capture=True) != commit:
         raise RuntimeError('The source changed during preparation.')
     # Never overwrite a previously working snapshot, including same-commit repairs.
@@ -183,7 +199,7 @@ def stage():
     for side in ('client', 'server'):
         prepared[side]['command'] = [rewrite(arg) for arg in prepared[side]['command']]
     manifest = dict(commit=commit, digest=digest, version=version, branch=branch,
-                    namespace=MOD, jar=str(jar), launch=prepared)
+                    namespace=MOD, home=str(HOME), jar=str(jar), launch=prepared)
     ensure_properties()
     write_json(release / 'release.json', manifest)
     write_json(STATE / 'installed.json', manifest)
@@ -196,7 +212,7 @@ def installed():
     if not path.is_file():
         raise RuntimeError('Run Update Coppermine.cmd to prepare the installation.')
     release = read_json(path)
-    if release.get('namespace') != MOD or release.get('branch') != settings()['branch']:
+    if release.get('namespace') != MOD or release.get('home') != str(HOME) or not release.get('branch'):
         raise RuntimeError('The prepared build does not belong to this Coppermine installation.')
     return release
 
@@ -333,7 +349,7 @@ def reset_world(confirmed=False, preview=False):
         restart = stop_server()
         with lock('server'):
             properties, old_text, values = server_properties()
-            world, backup = world_reset_paths(values)
+            world, _ = world_reset_paths(values)
             if world != requested:
                 raise RuntimeError('World changed after preview. Server remains stopped.')
             # A Windows handle inside a directory prevents its rename. Probe the lock,
@@ -472,7 +488,7 @@ def reset_dungeon(confirmed=False, preview=False):
             restart = stop_server()
             with lock('server'):
                 _, _, values = server_properties()
-                world, dungeon, backup = dungeon_reset_paths(values)
+                world, dungeon, _ = dungeon_reset_paths(values)
                 if dungeon != requested:
                     raise RuntimeError('Dungeon changed after preview. Nothing was archived.')
                 with unlocked_world(world):
@@ -510,7 +526,8 @@ def run_game(side, use_installed=False, join=False):
     with lock(side):
         with lock('update', timeout=30):
             release = installed()
-            if not use_installed and release['commit'] != git('rev-parse', 'HEAD', capture=True):
+            if not use_installed and (release['commit'] != git('rev-parse', 'HEAD', capture=True)
+                                      or release['branch'] != git('branch', '--show-current', capture=True)):
                 raise RuntimeError('Source changed. Run Update Coppermine.cmd to rebuild both sides.')
             verify_jar(Path(release['jar']), release['digest'])
             if side == 'server':
@@ -592,19 +609,36 @@ def update():
             stack.enter_context(lock('client'))
         except RuntimeError:
             raise RuntimeError('Close the Coppermine client, then run Update Coppermine.cmd again.') from None
-        branch = check_source()
-        print(f'Checking origin/{branch}...', flush=True)
-        git('fetch', '--no-tags', 'origin', 'refs/heads/' + branch)
-        candidate = git('rev-parse', 'FETCH_HEAD', capture=True)
-        git('merge-base', '--is-ancestor', 'HEAD', candidate)
+        current = check_source()
+        branch = selected_branch()
+        print(f'Current branch: {current}. Checking origin/{branch}...', flush=True)
+        remote_ref = 'refs/remotes/origin/' + branch
+        git('fetch', '--no-tags', 'origin', 'refs/heads/' + branch + ':' + remote_ref)
+        candidate = git('rev-parse', remote_ref, capture=True)
+        local_ref = 'refs/heads/' + branch
+        exists = local_ref in git('for-each-ref', '--format=%(refname)', local_ref, capture=True).splitlines()
+        if exists:
+            git('merge-base', '--is-ancestor', local_ref, candidate)
         require_coppermine(candidate)
-        check_source()
+        check_source(current)
         restart = stop_server()
         try:
             with lock('server'):
-                git('merge', '--ff-only', candidate)
-                stage()
+                if branch != current:
+                    if exists:
+                        git('switch', '--no-overwrite-ignore', '--no-guess', branch)
+                    else:
+                        git('switch', '--no-overwrite-ignore', '--no-track', '-c', branch, candidate)
+                git('merge', '--ff-only', '--no-overwrite-ignore', candidate)
+                stage(branch)
         except Exception:
+            if branch != current and git('branch', '--show-current', capture=True) == branch:
+                # Leave unexpected edits for inspection, never reset or discard them.
+                try:
+                    check_source(branch)
+                    git('switch', '--no-overwrite-ignore', '--no-guess', current)
+                except (RuntimeError, subprocess.CalledProcessError):
+                    print(f'Source kept on {branch}. Preserve any edits before returning to {current}.')
             if restart and (STATE / 'installed.json').exists():
                 print('Update failed; reopening the previous prepared build.', flush=True)
                 # Release the update lock before the server opens.
@@ -640,7 +674,8 @@ def main():
     elif action == 'worlds':
         list_worlds()
     elif action == 'status':
-        print(json.dumps(dict(server=control('status'), installed=installed()['commit']), indent=2))
+        print(json.dumps(dict(server=control('status'), active=active_branch(),
+                              selected=selected_branch(), installed=installed()['commit']), indent=2))
     else:
         raise RuntimeError('Expected client, server, update, restart, stop, reset, reset-dungeon, worlds, status or prepare.')
     return 0
