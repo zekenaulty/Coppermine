@@ -97,10 +97,10 @@ public final class CoordinatorMenu extends AbstractContainerMenu implements Stat
                 int knowledge = IntegrationPlan.Mastery.earned(player);
                 String full = change.id == 0 ? queue.capacityBlock() : "";
                 if (change.id == 0) {
-                    savedId = queue.add(player.serverLevel(), product, change.recipe, change.keep, change.quantity, knowledge,change.once);
+                    savedId = queue.add(player.serverLevel(), product, change.recipe, change.keep, change.quantity, knowledge,change.once,ProductionMastery.issuer(player));
                 } else {
                     savedId = queue.edit(player.serverLevel(), change.id, product, change.recipe,
-                        change.keep, change.quantity, knowledge,change.once) ? change.id : 0;
+                        change.keep, change.quantity, knowledge,change.once,ProductionMastery.issuer(player)) ? change.id : 0;
                 }
                 saveReceipt++;
                 notice = savedId > 0 ? "Order saved" : !full.isEmpty() ? full : "Check recipe or queue";
