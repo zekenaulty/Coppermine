@@ -16,7 +16,9 @@ On the Press, select Iron Sheet, open **Order**, choose **Maintain stock**, ente
 
 ## Request items from the workbench
 
-An Advanced Refinery with a Workshop Coordinator and at least one attached or docked golem shows a **Request** button on its workbench, in the drawer toolbar where **Supplies** normally appears. This works on placed refineries and on refineries carried on a Work Belt. Click **Request**, or drag an item from JEI onto the button to open the request view with that item already chosen.
+Fit a **Workshop Coordinator** to an **Advanced Refinery** and attach or dock at least one golem. Open **Station → Workbench** and close **Filters** or **Item sides**. [**Request** replaces **Supplies** above the drawer](evidence/376-transfer/request-crew.png). A plain Project Table keeps **Supplies** at every level, even with a Coordinator.
+
+This works on placed and belt-mounted refineries. With an empty cursor, click **Request** or drag an item from JEI onto the button to choose it immediately. To try [three Iron Sheets](evidence/376-transfer/request-ready.png), power a Press Golem facing the refinery, clear its personal recipe and put three unreserved Iron Ingots in the drawer.
 
 1. Choose the item. Drag it from JEI into the outlined square, or click the square while holding a sample. The sample stays on your cursor and nothing is stored. Right-click the square to clear it.
 2. Enter a quantity from 1 to 999, or click **1** or **Stack**.

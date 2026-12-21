@@ -23,6 +23,8 @@ import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.nbt.CompoundTag;
 
 public final class BeltMenu extends StationInventoryMenu implements StorageTransferMenu, StationNavigationMenu {
+    // Includes the scrollbar gutter, so the Transfer and worn gear slots share one column.
+    public static final StationPlayerInventory.Layout LAYOUT = new StationPlayerInventory.Layout(184, 8, 142, 200, 92);
     public static final int GROUPS = 27;
     private static final int PLAYER_END=GROUPS+36;
     public static final int OPEN_WORKBENCH=5,OPEN_REFINERY=6,TOGGLE_REFINERY=7,TRANSFER_FLUID=8;
@@ -88,7 +90,7 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
         addDataSlots(state);
         addDataSlot(hiddenGroups);
         transferDock=new TransferDock(this,owner,()->owner instanceof ServerPlayer server&&!belt().isEmpty()
-            ?StorageTransfer.belt(server,belt()):null,()->!belt().isEmpty()&&BeltContent.pages(BeltContent.read(belt()))>0,176);
+            ?StorageTransfer.belt(server,belt()):null,()->!belt().isEmpty()&&BeltContent.pages(BeltContent.read(belt()))>0,LAYOUT.mainWidth());
         addSlot(transferDock.slot());addDataSlots(transferDock.data());
         for(int i=0;i<4;i++)addSlot(new Slot(grid,i,8+18*(i%2),94+18*(i/2)){
             @Override public boolean isActive(){return !hasWorkbench();}
@@ -98,7 +100,7 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
             @Override public boolean isActive(){return !hasWorkbench();}
         });
         playerInventory = new StationPlayerInventory(this, inventory, GROUPS,
-            new StationPlayerInventory.Layout(184, 8, 142, 200, 92), this::belt, this::storeInHost);
+            LAYOUT, this::belt, this::storeInHost);
         for (var slot : playerInventory.slots()) addSlot(slot);
         addDataSlots(playerInventory.data());
         navigation=new StationNavigationState(this,owner,this::navigationTable,this::belt,

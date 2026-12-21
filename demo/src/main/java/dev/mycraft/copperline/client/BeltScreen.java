@@ -37,7 +37,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
 
     public BeltScreen(BeltMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
-        imageWidth = 184; // 176 plus a gutter for the supplies scrollbar (#242)
+        imageWidth = BeltMenu.LAYOUT.mainWidth();
         imageHeight = 224;
         inventoryLabelY = 130;
     }

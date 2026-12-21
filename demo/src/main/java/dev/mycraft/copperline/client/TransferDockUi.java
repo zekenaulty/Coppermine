@@ -15,16 +15,22 @@ import net.minecraft.network.chat.Component;
 /** One compact, shared card for moving supplies between a station and a packed storage item. */
 public final class TransferDockUi {
     public static final int WIDTH = 66, MIN_WIDTH = 56, HEIGHT = 88;
-    private final int x, y, width;
+    private final int x, y, width, slotX, slotY;
     private final TransferDock dock;
     private final BooleanSupplier emptyCursor;
     private final Button direction, transfer;
     private String shownStatus = "";
     private boolean shownExport;
 
-    public TransferDockUi(int x, int y, int width, TransferDock dock, BooleanSupplier emptyCursor,
+    public TransferDockUi(int left, int top, int screenWidth, TransferDock dock, BooleanSupplier emptyCursor,
                           Consumer<Button> add, IntConsumer send) {
-        this.x = x; this.y = y; this.width = width; this.dock = dock; this.emptyCursor = emptyCursor;
+        this.dock = dock; this.emptyCursor = emptyCursor;
+        // Let the native slot position the artwork and controls, even after a layout change.
+        slotX = left + dock.slot().x;
+        slotY = top + dock.slot().y;
+        x = slotX - TransferDock.SLOT_INSET;
+        y = top;
+        width = Math.clamp(screenWidth - x - 2, MIN_WIDTH, WIDTH);
         direction = StationUi.button(label("import", "Import"), b -> send.accept(TransferDock.TOGGLE_DIRECTION))
             .bounds(x + 3, y + 44, width - 6, 16).build();
         transfer = StationUi.button(label("move", "Transfer"), b -> send.accept(TransferDock.TRANSFER))
@@ -61,6 +67,10 @@ public final class TransferDockUi {
     public boolean contains(double mouseX, double mouseY) {
         return visible() && mouseX >= x && mouseX < x + width && mouseY >= y && mouseY < y + HEIGHT;
     }
+    boolean overSlot(double mouseX, double mouseY) {
+        return dock.slot().isActive() && mouseX >= slotX - 1 && mouseX < slotX + 17
+            && mouseY >= slotY - 1 && mouseY < slotY + 17;
+    }
     public Button controlAt(double mouseX, double mouseY) {
         for (var button : List.of(direction, transfer)) if (button.visible
             && mouseX >= button.getX() && mouseX < button.getX() + button.getWidth()
@@ -72,9 +82,9 @@ public final class TransferDockUi {
         if (!visible()) return;
         StationUi.frame(graphics, x, y, width, HEIGHT, StationArt.FUNNEL);
         StationUi.line(graphics, font, label("title", "Transfer"), x + 5, y + 6, width - 10, StationUi.INK);
-        StationUi.slot(graphics, x + 6, y + 22);
+        StationUi.slot(graphics, slotX, slotY);
         // The arrow reinforces the words without relying on a colour-only direction indicator.
-        int ax = x + 32, ay = y + 29;
+        int ax = x + 32, ay = slotY + 7;
         int sign = dock.exporting() ? 1 : -1;
         graphics.fill(ax - 5, ay, ax + 6, ay + 2, StationUi.MUTED);
         for (int i = 0; i < 4; i++) {
@@ -85,7 +95,7 @@ public final class TransferDockUi {
 
     public void renderTooltip(GuiGraphics graphics, Font font, int mouseX, int mouseY, boolean emptySlot) {
         if (!contains(mouseX, mouseY)) return;
-        if (mouseY < y + 18 || emptySlot && mouseX >= x + 4 && mouseX < x + 24 && mouseY >= y + 20 && mouseY < y + 40)
+        if (mouseY < y + 18 || emptySlot && overSlot(mouseX, mouseY))
             graphics.renderComponentTooltip(font, List.of(
                 label("slot_help", "Insert a packed Project Table, refinery, upgraded Work Belt or golem."),
                 label("slot_hint", "Choose a direction, then click Transfer. The item itself stays in the slot.")), mouseX, mouseY);
