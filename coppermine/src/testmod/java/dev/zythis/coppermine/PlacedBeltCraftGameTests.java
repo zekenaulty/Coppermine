@@ -39,19 +39,22 @@ public final class PlacedBeltCraftGameTests {
     @GameTest(template="test_room")
     public static void placedTablePaysOneRecipeFromGridDrawerBackpackAndBelt(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var p=b.p;var table=b.table;var belt=belt(p);
-        for(int i:new int[]{0,1,2,3,5,6,7,8})table.setItem(i,new ItemStack(Items.COBBLESTONE));
+        // A Building dividend can return cobblestone to the belt during this click (#275).
+        // Blackstone uses the same furnace recipe and stays separate from any reward.
+        var ingredient=Items.BLACKSTONE;
+        for(int i:new int[]{0,1,2,3,5,6,7,8})table.setItem(i,new ItemStack(ingredient));
         table.setPinned(true);clearGrid(table);
-        table.setItem(0,new ItemStack(Items.COBBLESTONE));
-        table.depositDrawer(9,new ItemStack(Items.COBBLESTONE),false);
-        p.getInventory().setItem(9,new ItemStack(Items.COBBLESTONE));
-        stock(p,belt,27,Items.COBBLESTONE,300);
+        table.setItem(0,new ItemStack(ingredient));
+        table.depositDrawer(9,new ItemStack(ingredient),false);
+        p.getInventory().setItem(9,new ItemStack(ingredient));
+        stock(p,belt,27,ingredient,300);
         var m=menu(p,table);
         h.assertTrue(m.getSlot(0).getItem().is(Items.FURNACE),"placed table did not combine its stock, backpack and off-page belt ingredients");
         h.assertTrue(ProjectAutoCraft.peek(table).isEmpty(),"unattended crafting borrowed the viewer's personal ingredients");
         m.clicked(0,0,ClickType.PICKUP,p);
         h.assertTrue(m.getCarried().is(Items.FURNACE)&&m.getCarried().getCount()==1
-                &&table.countItem(Items.COBBLESTONE)==0&&p.getInventory().countItem(Items.COBBLESTONE)==0
-                &&count(p,belt,Items.COBBLESTONE)==295,"manual craft did not pay exactly eight cobble in station/backpack/belt order");
+                &&table.countItem(ingredient)==0&&p.getInventory().countItem(ingredient)==0
+                &&count(p,belt,ingredient)==295,"manual craft did not pay exactly eight blackstone in station/backpack/belt order");
         var data=BeltContent.read(belt);
         h.assertTrue(!data.getBoolean("Pickup")&&data.getInt("FilterMode")==1&&data.getInt("Pages")==2,
                 "ingredient payment changed belt controls or capacity");
