@@ -1,8 +1,8 @@
 // Run one experimental village pack outside normal worlds and template pools.
 gradle.projectsEvaluated {
     def p = gradle.rootProject
-    if (!p.hasProperty('demo') || !p.hasProperty('copperTests') || !p.hasProperty('villagePack'))
-        throw new GradleException('Supply -Pdemo -PcopperTests -PvillagePack=<path to village-pilot.zip>')
+    if (!p.shippingGame || !p.hasProperty('copperTests') || !p.hasProperty('villagePack'))
+        throw new GradleException('Supply -Pcoppermine -PcopperTests -PvillagePack=<path to village-pilot.zip>')
     def pack = p.file(p.property('villagePack'))
     if (!pack.isFile()) throw new GradleException('Missing village trial pack')
     def towns = p.hasProperty('towns')
@@ -23,7 +23,7 @@ gradle.projectsEvaluated {
             }
         }
     }
-    p.sourceSets.main.java.srcDir('demo/src/villagetest/java')
+    p.sourceSets.main.java.srcDir('coppermine/src/villagetest/java')
     p.sourceSets.main.java.exclude { e ->
         e.file.path.replace(File.separatorChar, '/' as char).contains('/src/testmod/java/') &&
             e.name.endsWith('.java') && !(e.name in ['VillageJobGameTests.java', 'VillageWorkshopPlayReview.java', 'VillageWorkshopReviewCapture.java', 'FortTownReview.java'])

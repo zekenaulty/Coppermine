@@ -1,4 +1,4 @@
-name: Copperline GameTests
+name: Coppermine GameTests
 on:
   pull_request:
   push:
@@ -35,15 +35,15 @@ jobs:
         run: |
           set -o pipefail
           chmod +x gradlew
-          ./gradlew -Pdemo -PcopperTests runGameTestServer --console=plain 2>&1 | tee gametest-ci.log
+          ./gradlew -Pcoppermine -PcopperTests runGameTestServer --console=plain 2>&1 | tee gametest-ci.log
           python scripts/check_gametest_log.py gametest-ci.log
       - name: Retain verification logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: copperline-gametest-logs
+          name: coppermine-gametest-logs
           path: |
             gametest-ci.log
-            runs/demo-gametest/logs/
-            runs/demo-gametest/crash-reports/
+            runs/coppermine-gametest/logs/
+            runs/coppermine-gametest/crash-reports/
           if-no-files-found: warn

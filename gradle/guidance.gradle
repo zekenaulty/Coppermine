@@ -5,28 +5,26 @@ import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
 
 // The clean MDK runs work without Python or any gameplay mods.
-def demo = providers.gradleProperty('demo').isPresent()
-if (!demo && !providers.gradleProperty('guidance').isPresent()) return
-def profileName = demo ? 'demo' : 'guidance'
-
-def pilot = file(demo ? 'demo' : 'pilots/guidance')
+if (!shippingGame && !providers.gradleProperty('guidance').isPresent()) return
+def profileName = shippingGame ? 'coppermine' : 'guidance'
+def pilot = file(shippingGame ? 'coppermine' : 'pilots/guidance')
 def mods = new JsonSlurper().parse(new File(pilot, 'mods.lock.json')).mods
 def cache = file('.local/mod-cache/' + profileName)
 def questCompiler = null
-if (demo) {
+if (shippingGame) {
     questCompiler = tasks.register('compileCopperlineQuests', Exec) {
         group = 'mod development'
         description = 'Compile the approved quest chapters into FTB cards and native journal pages.'
         def python = System.getProperty('os.name').startsWith('Windows') ? ['py', '-3'] : ['python3']
         commandLine(python + ['scripts/quests.py', 'build'])
-        inputs.files(file('scripts/quests.py'), file('demo/src/main/resources/data/mycraft/copperline/shop.json'),
-                     fileTree('demo/content/chapters'), fileTree('demo/schema'),
-                     fileTree('demo/src/main/resources/data/mycraft/data_maps/item'),
-                     fileTree('demo/src/main/resources/data/mycraft/advancement'))
-        outputs.dir(file('demo/overrides/config/ftbquests/quests'))
-        outputs.file(file('demo/src/main/resources/data/mycraft/copperline/journal.json'))
-        outputs.dir(file('demo/src/main/resources/data/mycraft/advancement/shop/offer'))
-        outputs.dir(file('demo/src/main/resources/data/mycraft/advancement/shop/discovered'))
+        inputs.files(file('scripts/quests.py'), file('coppermine/src/main/resources/data/mycraft/copperline/shop.json'),
+                     fileTree('coppermine/content/chapters'), fileTree('coppermine/schema'),
+                     fileTree('coppermine/src/main/resources/data/mycraft/data_maps/item'),
+                     fileTree('coppermine/src/main/resources/data/mycraft/advancement'))
+        outputs.dir(file('coppermine/overrides/config/ftbquests/quests'))
+        outputs.file(file('coppermine/src/main/resources/data/mycraft/copperline/journal.json'))
+        outputs.dir(file('coppermine/src/main/resources/data/mycraft/advancement/shop/offer'))
+        outputs.dir(file('coppermine/src/main/resources/data/mycraft/advancement/shop/discovered'))
     }
     tasks.named('processResources') { dependsOn(questCompiler) }
 }
@@ -37,7 +35,7 @@ def fetch = tasks.register('syncGuidanceMods', Exec) {
     commandLine(python + ['scripts/guidance.py', 'sync', '--profile', profileName])
 }
 // Only the named files enter the classpath. Old cached versions can stay on disk.
-if (demo) {
+if (shippingGame) {
     def apiDir = layout.buildDirectory.dir('copperline/embedded-apis')
     def createJar = new File(cache, mods.find { it.id == 'create' }.filename)
     def unpack = tasks.register('unpackCopperlineCompileApis', Sync) {
@@ -51,20 +49,27 @@ if (demo) {
     }
     dependencies.add('compileOnly', files(fileTree(apiDir)).builtBy(unpack))
 }
-if (demo) dependencies.add('compileOnly', files(mods.findAll { it.id in ['create', 'ftbchunks', 'ftblibrary', 'ftbteams', 'invtweaks', 'jade', 'jei', 'curios'] || (providers.gradleProperty('copperTests').isPresent() && it.id in ['ftbquests', 'architectury', 'ftbultimine']) }.collect { new File(cache, it.filename) }).builtBy(fetch))
+if (shippingGame) dependencies.add('compileOnly', files(mods.findAll { it.id in ['create', 'ftbchunks', 'ftblibrary', 'ftbteams', 'invtweaks', 'jade', 'jei', 'curios'] || (providers.gradleProperty('copperTests').isPresent() && it.id in ['ftbquests', 'architectury', 'ftbultimine']) }.collect { new File(cache, it.filename) }).builtBy(fetch))
 dependencies.add('runtimeOnly', files(mods.findAll { !providers.gradleProperty('copperNoCurios').isPresent() || it.id != 'curios' }.collect { new File(cache, it.filename) }).builtBy(fetch))
 
 def questRuns = ['client', 'server']
-if (demo && providers.gradleProperty('copperTests').isPresent()) questRuns += 'gameTestServer'
+if (shippingGame && providers.gradleProperty('copperTests').isPresent()) questRuns += 'gameTestServer'
 questRuns.each { side ->
     def gameDirectory = neoForge.runs.named(side).flatMap { it.gameDirectory }
     def prepare = tasks.register("prepareGuidance${side.capitalize()}") {
         group = 'mod development'
         description = "Seed the ${side} quest book while preserving in-game edits."
         dependsOn(fetch)
-        if (demo) dependsOn(questCompiler)
+        if (shippingGame) dependsOn(questCompiler)
         doLast {
             def runDir = gameDirectory.get().asFile
+            if (shippingGame) {
+                // The runtime comes from the source set or the immutable play copy. Never delete a user's JAR.
+                def duplicates = fileTree(new File(runDir, 'mods')).matching {
+                    include 'mycraft-copperline-*.jar', 'coppermine-*.jar'
+                }.files
+                if (duplicates) throw new GradleException("Duplicate Coppermine runtime. Move these JARs out of mods before launch: ${duplicates}")
+            }
             if (side == 'gameTestServer') {
                 // Architectury 13's S2C codec maps are ordinary HashMaps written by parallel FTB mod constructors.
                 // Keep real packet encoding and party login intact. Only this disposable test server loads mods serially.
@@ -96,7 +101,7 @@ questRuns.each { side ->
                         Files.copy(src.toPath(), dest.toPath(), StandardCopyOption.REPLACE_EXISTING)
                     }
                     previous[path] = wanted
-                } else if (demo && !clientDefaults && !providers.gradleProperty('keepQuestEdits').isPresent()) {
+                } else if (shippingGame && !clientDefaults && !providers.gradleProperty('keepQuestEdits').isPresent()) {
                     // FTB also rewrites SNBT on normal shutdown. Byte differences alone do not
                     // distinguish an editor change from serialization of identical content.
                     def backup = new File(runDir, ".mycraft-quest-backups/${actual}/${path}")

@@ -7,37 +7,45 @@ plugins {
 
 def pack = new JsonSlurper().parse(file('pack.lock.json'))
 version = pack.version
+group = 'dev.zythis'
 java.toolchain.languageVersion = JavaLanguageVersion.of(pack.java as int)
-def demo = providers.gradleProperty('demo').isPresent()
+// -Pdemo remains a command-line alias, never a second set of sources or a different game.
+ext.shippingGame = providers.gradleProperty('coppermine').isPresent() || providers.gradleProperty('demo').isPresent()
 def copperTests = providers.gradleProperty('copperTests').isPresent()
 def copperRelease = providers.gradleProperty('copperRelease').isPresent()
 def playDigest = providers.gradleProperty('copperPlay').orNull
 if (playDigest != null) {
-    if (!demo || copperTests || copperRelease || !(playDigest ==~ /[a-f0-9]{64}/))
-        throw new GradleException('Play Copperline needs a packaged demo build.')
+    if (!shippingGame || copperTests || copperRelease || !(playDigest ==~ /[a-f0-9]{64}/))
+        throw new GradleException('Play Coppermine needs a packaged game build.')
     layout.buildDirectory = file('build/copper-play')
 }
-if (copperRelease && (!demo || copperTests)) throw new GradleException('A release build requires the ordinary -Pdemo profile.')
+if (copperRelease && (!shippingGame || copperTests)) throw new GradleException('A release build requires the ordinary -Pcoppermine profile.')
 if (copperRelease) layout.buildDirectory = file('build/copper-release')
 def exportCheck = providers.gradleProperty('copperExportRun').orNull
 if (exportCheck != null) {
-    if (demo || providers.gradleProperty('guidance').isPresent() || !(exportCheck ==~ /export-[a-zA-Z0-9_-]+/))
+    if (shippingGame || providers.gradleProperty('guidance').isPresent() || !(exportCheck ==~ /export-[a-zA-Z0-9_-]+/))
         throw new GradleException('Use a fresh export-* directory with the plain MDK for a package check.')
     layout.buildDirectory = file('build/export-check')
 }
-if (copperTests && !demo) throw new GradleException('-PcopperTests requires -Pdemo.')
+if (copperTests && !shippingGame) throw new GradleException('-PcopperTests requires -Pcoppermine.')
 if (copperTests) layout.buildDirectory = file('build/copper-tests')
-if (demo && providers.gradleProperty('guidance').isPresent()) throw new GradleException('Choose either -Pdemo or -Pguidance.')
-def runPrefix = demo ? 'demo-' : providers.gradleProperty('guidance').isPresent() ? 'guidance-' : ''
-if (demo) {
-    version = new JsonSlurper().parse(file('demo/pack.json')).version
-    base.archivesName = 'mycraft-copperline'
+if (shippingGame && providers.gradleProperty('guidance').isPresent()) throw new GradleException('Choose either -Pcoppermine or -Pguidance.')
+// The existing run directory owns the player's saves, controls, settings and quest backups.
+def runPath = { String side ->
+    if (!shippingGame) return "runs/" + (providers.gradleProperty('guidance').isPresent() ? 'guidance-' : '') + side
+    def current = "runs/coppermine-" + side
+    def legacy = "runs/demo-" + side
+    return file(legacy).isDirectory() && !file(current).exists() ? legacy : current
+}
+if (shippingGame) {
+    version = new JsonSlurper().parse(file('coppermine/pack.json')).version
+    base.archivesName = 'coppermine'
     if (playDigest == null) {
-        sourceSets.main.java.srcDir('demo/src/main/java')
-        sourceSets.main.resources.srcDir('demo/src/main/resources')
+        sourceSets.main.java.srcDir('coppermine/src/main/java')
+        sourceSets.main.resources.srcDir('coppermine/src/main/resources')
         def compression = tasks.register('generateCopperlineCompression', Exec) {
             def output = layout.buildDirectory.dir('generated/compression')
-            inputs.files('scripts/resource_compression.py', 'demo/content/compression.json')
+            inputs.files('scripts/resource_compression.py', 'coppermine/content/compression.json')
             outputs.dir(output)
             doFirst { delete output.get().asFile }
             def python = System.getProperty('os.name').startsWith('Windows') ? ['py', '-3'] : ['python3']
@@ -45,14 +53,14 @@ if (demo) {
         }
         sourceSets.main.resources.srcDir(compression)
     } else {
-        def runtimeJar = file(".local/play-runtime/${playDigest}/mycraft-copperline-${version}.jar")
+        def runtimeJar = file(".local/play-runtime/${playDigest}/coppermine-${version}.jar")
         if (!runtimeJar.isFile()) throw new GradleException("Missing play build: ${runtimeJar}")
         dependencies.add('runtimeOnly', files(runtimeJar))
     }
     if (providers.gradleProperty('copperTests').isPresent()) {
-        sourceSets.main.java.srcDir('demo/src/testmod/java')
-        sourceSets.main.java.srcDir('demo/src/testmixin/java')
-        sourceSets.main.resources.srcDir('demo/src/testmod/resources')
+        sourceSets.main.java.srcDir('coppermine/src/testmod/java')
+        sourceSets.main.java.srcDir('coppermine/src/testmixin/java')
+        sourceSets.main.resources.srcDir('coppermine/src/testmod/resources')
         // Test builds also load the GameTest server mixin. Release builds never list it.
         tasks.named('processResources') {
             filesMatching('META-INF/neoforge.mods.toml') {
@@ -67,12 +75,12 @@ neoForge {
         version = pack.neoforge
         disableRecompilation = !providers.gradleProperty('fullSources').isPresent()
     }
-    if (demo && playDigest == null) { mods { mycraft { sourceSet(sourceSets.main) } } }
+    if (shippingGame && playDigest == null) { mods { mycraft { sourceSet(sourceSets.main) } } }
     runs {
-        if (demo && providers.gradleProperty('copperTests').isPresent()) {
+        if (shippingGame && providers.gradleProperty('copperTests').isPresent()) {
             gameTestServer {
                 type = 'gameTestServer'
-                gameDirectory = file('runs/demo-gametest')
+                gameDirectory = file('runs/coppermine-gametest')
                 systemProperty 'neoforge.enabledGameTestNamespaces', 'mycraft'
                 // -PgameTests=word,word runs only the tests whose name or batch contains a word.
                 def selected = providers.gradleProperty('gameTests').orNull
@@ -81,11 +89,11 @@ neoForge {
         }
         client {
             client()
-            gameDirectory = file("runs/${runPrefix}client")
+            gameDirectory = file(runPath('client'))
         }
         server {
             server()
-            gameDirectory = file(exportCheck != null ? "runs/${exportCheck}" : copperTests ? "runs/demo-qa-server" : "runs/${runPrefix}server")
+            gameDirectory = file(exportCheck != null ? "runs/${exportCheck}" : copperTests ? "runs/coppermine-qa-server" : runPath('server'))
             if (exportCheck != null) jvmArgument '-Xmx1024m'
             programArgument '--nogui'
         }
@@ -94,7 +102,7 @@ neoForge {
 
 if (file('gradle/guidance.gradle').exists()) {
     apply from: 'gradle/guidance.gradle'
-} else if (runPrefix) {
+} else if (shippingGame || providers.gradleProperty('guidance').isPresent()) {
     throw new GradleException('The guidance profile requires gradle/guidance.gradle.')
 }
 

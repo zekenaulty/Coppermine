@@ -4,8 +4,8 @@ gradle.projectsEvaluated {
     def p = gradle.rootProject
     def library = p.findProperty('studioLibrary')
     def draft = p.findProperty('studioPack')
-    if (!p.hasProperty('demo') || !p.hasProperty('copperTests') || (library == null) == (draft == null))
-        throw new GradleException('Supply -Pdemo -PcopperTests and either -PstudioPack or -PstudioLibrary')
+    if (!p.shippingGame || !p.hasProperty('copperTests') || (library == null) == (draft == null))
+        throw new GradleException('Supply -Pcoppermine -PcopperTests and either -PstudioPack or -PstudioLibrary')
     def id = null
     if (draft != null) {
         def archive = p.file(draft)
@@ -19,7 +19,7 @@ gradle.projectsEvaluated {
     }
     def selected = ['CopperlineGameTests', 'ProvingGroundGameTests', 'SurveyGameTests',
                     'SurveyTrialGameTests', 'UnderworksCourtGameTests'] as Set
-    p.sourceSets.main.java.srcDir('demo/src/studiotest/java')
+    p.sourceSets.main.java.srcDir('coppermine/src/studiotest/java')
     p.sourceSets.main.java.exclude { e ->
         e.file.path.replace(File.separatorChar, '/' as char).contains('/src/testmod/java/') &&
             e.name.endsWith('.java') && !(e.name.startsWith('Dungeon') && e.name.endsWith('GameTests.java')) &&

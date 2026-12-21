@@ -1,8 +1,8 @@
-// The shipping demo contains the structures. This profile adds only isolated tests and capture controls.
+// The shipping game contains the structures. This profile adds only isolated tests and capture controls.
 gradle.projectsEvaluated {
     def p = gradle.rootProject
-    if (!p.hasProperty('demo') || !p.hasProperty('copperTests')) throw new GradleException('Use -Pdemo -PcopperTests')
-    p.sourceSets.main.java.srcDir('demo/src/villagetest/java')
+    if (!p.shippingGame || !p.hasProperty('copperTests')) throw new GradleException('Use -Pcoppermine -PcopperTests')
+    p.sourceSets.main.java.srcDir('coppermine/src/villagetest/java')
     p.sourceSets.main.java.exclude { entry ->
         def path = entry.file.path.replace(File.separatorChar, '/' as char)
         (path.contains('/src/testmod/java/') || path.contains('/src/villagetest/java/')) &&
