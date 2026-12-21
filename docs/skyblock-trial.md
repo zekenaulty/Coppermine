@@ -2,7 +2,7 @@
 
 A tree, four heads of wheat and a stone trench sit on a piece of the old railway. Across 104 blocks of open sky, a lamp marks the second siding. Ada left the sites. You have to build the line.
 
-The initial save appears in **Singleplayer** as **Copperline - The Last Siding**. A played copy keeps the name you chose. This separate survival world uses normal difficulty with cheats off. If you have the separate trial archive, extract `dist/Copperline-The-Last-Siding-Void-Trial.zip` inside the new profile's saves folder. The folder named *Copperline - The Last Siding* should contain level.dat directly. Keep existing worlds separate.
+Use a **new trial map** built for your installed pack. The [server runbook](handoff/engineering.md#build-and-release) covers map creation and testing. Extract the fresh archive into an unused saves folder, with `level.dat` directly inside the world directory. Keep old test maps in their original installations. For the regular sky start, choose [Sky Island](world-starts.md) in a new world.
 
 Ada's compass can now find natural islands, inhabited villages and vaults in fresh chunks beyond the old railway. Its bearing skips old chunks that were generated without a site. See [Survey sites and new terrain](exploration-sites.md).
 

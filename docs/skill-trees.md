@@ -401,7 +401,7 @@ A golem's craft rolls the bench dividend your own craft at a Project Table rolls
 - **Its own talents.** It buys Workshop Insight, Workshop Reserve and Workshop Mastery with its own Building practice.
 - **Where the gift goes.** It lands in the workstation's drawer, or storage in reach when the drawer is full. A gift with no room is held as yours is: its next craft's roll is a sure find.
 
-A golem earns no Minecraft XP from dividends. Its Building practice comes from all its Building disciplines, including mixing and pressing, so its rank can rise faster than yours would from the same crafts. The server setting `golems.craftDividends`, in the world's `serverconfig/mycraft-server.toml`, turns golem dividends off. These deviations are open for review on #259.
+A golem earns no Minecraft XP from dividends. Its Building practice comes from all its Building disciplines, including mixing and pressing, so its rank can rise faster than yours would from the same crafts. The server setting `golems.craftDividends`, in the world's `serverconfig/coppermine-server.toml`, turns golem dividends off. These deviations are open for review on #259.
 
 ### Player rewards golems don't earn
 

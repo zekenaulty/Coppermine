@@ -6,7 +6,7 @@ Design proposal for #168. Start with a late-game convenience for buying an exact
 
 [MiningShop](../coppermine/src/main/java/dev/zythis/coppermine/MiningShop.java) computes spendable points from the current level and bar. Use points and spendPoints with a protected floor. Neither totalExperience nor mining, equipment, worker or tablet mastery is a wallet. Reuse [ShopDiscovery](../coppermine/src/main/java/dev/zythis/coppermine/ShopDiscovery.java) and every current server offer condition. A discovered recipe is not proof of obtaining its result.
 
-The [shop catalog](../coppermine/src/main/resources/data/mycraft/copperline/shop.json) on caa4110 gives the following single-item anchors. Proposed starting prices include a 25% convenience premium rounded up. The final column is a lower bound on cost, never a promise that an offer will be enabled.
+The [shop catalog](../coppermine/src/main/resources/data/coppermine/copperline/shop.json) on caa4110 gives the following single-item anchors. Proposed starting prices include a 25% convenience premium rounded up. The final column is a lower bound on cost, never a promise that an offer will be enabled.
 
 | Material | Current XP | Starting XP | Minimum XP | Additional tablet gate |
 | --- | ---: | ---: | ---: | --- |

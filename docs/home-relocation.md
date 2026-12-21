@@ -16,7 +16,7 @@ The location recorded when your team founds a base stays at its center. Running 
 
 Start a preview or move within 32 blocks of the **base center**. If you set the arrival outside the area, move it back inside before starting. Its floor and both blocks of standing space have to fit. A permission, team or address change during a search cancels placement.
 
-Older saves have just one address. On upgrade, that address becomes both center and arrival. If you changed it before upgrading, check the bounds on a backup first. An older save has no record of where the base originally stood.
+The earlier single-address format predates 0.41.0. Use the original installation for those worlds. The [current release](coppermine-migration.md) requires a fresh save.
 
 ## Checking a preview
 

@@ -18,7 +18,7 @@ These commands are available to ordinary players. Enter in Survival or Adventure
 
 ## Your arena home
 
-Each player receives an independent plot, including players who share an FTB team. Plots are 4,096 blocks apart in `mycraft:monster_arena`; the allocation persists in the Overworld's saved data. This follows the existing home-world pattern of separated locations in one dimension.
+Each player receives an independent plot, including players who share an FTB team. Plots are 4,096 blocks apart in `coppermine:monster_arena`; the allocation persists in the Overworld's saved data. This follows the existing home-world pattern of separated locations in one dimension.
 
 The arena is an enclosed octagonal hall with a tuff fighting floor, deepslate foundations, recessed barred archways, copper trim, hanging lights, and a glass-and-copper roof. Twelve copper floor marks identify the monster approaches. The south entrance faces across the floor. Monsters never appear within four blocks of the player.
 

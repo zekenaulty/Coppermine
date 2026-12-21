@@ -26,7 +26,7 @@ Keep one short, versioned card per quest in the pack workspace. The proposed fie
 
 | Field | What the author writes |
 | --- | --- |
-| Identity and place | A permanent pack ID such as `mycraft:survey/choose_a_site`, the arc it belongs to, and whether a player, a team, or the world owns its progress and physical site. |
+| Identity and place | A permanent pack ID such as `coppermine:survey/choose_a_site`, the arc it belongs to, and whether a player, a team, or the world owns its progress and physical site. |
 | Player brief | A title, a reason to care, an observable finish condition and one optional hint for a likely failure. Reveal a suggested solution only on request. |
 | When it becomes available | The prior discovery or capability it actually needs, any allowed alternatives, and what to do if the player already achieved it. |
 | Evidence | What the book can detect automatically, what a player or playtester must witness, and a plausible false positive to test. |

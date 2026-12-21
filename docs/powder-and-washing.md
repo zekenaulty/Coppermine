@@ -140,7 +140,7 @@ spending; they do not prevent a configured hopper or funnel from taking goods.
 
 ## Source records
 
-- [Manual and processing recipes](../coppermine/src/main/resources/data/mycraft/recipe/)
+- [Manual and processing recipes](../coppermine/src/main/resources/data/coppermine/recipe/)
 - [Native-ID washing overrides](../coppermine/src/main/resources/data/create/recipe/splashing/)
 - [Bulk assay generator](../scripts/assay_piles.py)
 - [Advanced Refinery](../coppermine/src/main/java/dev/zythis/coppermine/AdvancedRefineryEntity.java)

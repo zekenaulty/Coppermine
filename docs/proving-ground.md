@@ -1,6 +1,6 @@
 # The Proving Ground
 
-The Proving Ground is a flat Creative dimension, `mycraft:proving_ground`, for testing village buildings and Underworks courts.
+The Proving Ground is a flat Creative dimension, `coppermine:proving_ground`, for testing village buildings and Underworks courts.
 
 - **One village of the largest size (2)** at the origin, on flat grass, so you can see how each foundation, path and
   lamp meets the ground.
@@ -39,7 +39,7 @@ A bed in the Proving Ground never becomes a respawn point.
 On your first visit you arrive in the Drafting Hall. The village and the showcase are built a few chunks at a time, and
 the chat tells you when each is ready. After that you arrive on the village plaza. The Proving Ground stays at noon with no weather, raids or natural monster spawns.
 
-The server config `serverconfig/mycraft-server.toml` has two settings in `[playtesting]`:
+The server config `serverconfig/coppermine-server.toml` has two settings in `[playtesting]`:
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ A rebuild clears a 273-block square back to flat ground. It also removes the vil
 - decor
 - industry (the village industry plans)
 - pieces (streets, roads, lamps and the fitter's shop)
-- other (any further `mycraft:village/` or `mycraft:expedition/v1/` template)
+- other (any further `coppermine:village/` or `coppermine:expedition/v1/` template)
 
 Each village building is placed exactly as its template stores it:
 
@@ -145,7 +145,7 @@ marker screen and the table screen both edit them, and **Save** applies them to 
 
 | Setting | Meaning |
 | --- | --- |
-| Schematic name | The template id, such as `village/homes/my_cottage`. The `mycraft` namespace is assumed; write `minecraft:` in front for a vanilla house. |
+| Schematic name | The template id, such as `village/homes/my_cottage`. The `coppermine` namespace is assumed; write `minecraft:` in front for a vanilla house. |
 | Down | Layers below the markers' own layer that the box includes: foundations, cellars, the dirt under a path. `0` starts at the markers' layer. A negative value starts above it. Range -16 to 64. |
 | Height | Layers counted up from the markers' own layer. Range 0 to 64. |
 | Height: auto | Ignore Height and reach the tallest block inside the frame, up to 64 layers. The box grows as you build. |
@@ -239,10 +239,10 @@ When the user asks you to pick up Proving Ground exports:
        changing it.
    - **`hand`.** Replace `owner.shipped` with the exported nbt.
    - **`new`.** Copy the nbt to `owner.shipped`. Add it to a pool in
-     `data/mycraft/worldgen/template_pool/expedition/v1/`, or use the steps in [WorldEdit](worldedit.md#building-for-villages).
+     `data/coppermine/worldgen/template_pool/expedition/v1/`, or use the steps in [WorldEdit](worldedit.md#building-for-villages).
      A building needs a `minecraft:building_entrance` jigsaw.
    - **`vanilla`.** This is a Minecraft plains template. You can ship the change as an override under
-     `data/minecraft/structure/`, which also changes vanilla villages. Or copy it under `mycraft:` and point the pool
+     `data/minecraft/structure/`, which also changes vanilla villages. Or copy it under `coppermine:` and point the pool
      at the copy.
 3. Run the GameTest suite and open the pull request as usual.
 4. To give the user a fixed template before a release, write it to `qa/inbox/<namespace>/<path>.nbt`. Then ask them to
@@ -264,7 +264,7 @@ data pack, so:
 - **A half-built village can mix versions.** It may place the new template into an area sized for the old one. Change
   live templates away from half-explored villages.
 
-`/we template save` also writes into the same folder, as `mycraft:<category>/<name>`.
+`/we template save` also writes into the same folder, as `coppermine:<category>/<name>`.
 
 `/coppermine qa overrides` lists every live template. It marks one as safe to revert when it matches the shipped
 template block for block.

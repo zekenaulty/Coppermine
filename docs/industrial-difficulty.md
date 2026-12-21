@@ -1,6 +1,6 @@
 # Choosing an industrial difficulty
 
-Run `/coppermine difficulty` to see the active mode and any pending change. Everyone in a save shares the same recipes, commissioning requirements and shop policy. Fresh saves and older saves with no recorded mode default to **Normal**. Minecraft's combat difficulty, basic wood conversion, ore yields and machine speeds are independent of this setting.
+Run `/coppermine difficulty` to see the active mode and any pending change. Everyone in a save shares the same recipes, commissioning requirements and shop policy. Fresh worlds default to **Normal**. Minecraft's combat difficulty, basic wood conversion, ore yields and machine speeds are independent of this setting.
 
 | Mode | What to build | What Ada can sell after unlocks | Solar Heat Receiver in the Project Table |
 |---|---|---|---|
@@ -24,13 +24,13 @@ The screenshots show the same recipe and six stock parts in a seeded client test
 
 1. Back up the save. With operator permission level 2, run `/coppermine difficulty set expert`. The accepted values are `easy`, `normal`, `expert` and `extreme`. Use `/coppermine difficulty cancel` to withdraw a pending change.
 2. In singleplayer, save and reopen the world. For multiplayer, restart the dedicated server. Until then the old rules remain active, including through `/reload`.
-3. Check `/coppermine difficulty` again. Operators can see the last ten events with `/coppermine difficulty history`. The save stores its selection and history in `copperline-industrial.json`.
+3. Check `/coppermine difficulty` again. Operators can see the last ten events with `/coppermine difficulty history`. The save stores its selection and history in `coppermine-industrial.json`.
 
 Installed equipment, existing stock and earned lessons stay. Unpaid work replans. Already paid deliveries retain their materials, destination and production attribution. Production counters are separate for each player and mode. Changing modes cannot turn a stockpile into proof of Expert or Extreme production. See the [transition and reward review](audits/industrial-transitions-219.md) for details on outstanding orders.
 
 ### Fresh dedicated server or reset
 
-Each world has its own industrial mode. After a reset, configure the **new save**. A selection on the previous world stays with that save.
+Start 0.41.0 in a [fresh installation](coppermine-migration.md) with a new world. Each world has its own industrial mode. After a reset, configure the **new save**. A selection on the previous world stays with that save.
 
 1. With the server stopped, back up any world you want to keep. Check `level-name` in `server.properties`. Start the dedicated server on the intended world and wait for `Done`. Keep players out until the second start so their first visit uses the right starter gear.
 2. In the **server console**, enter these commands without a leading slash. The console needs no logged-in player or operator account.
@@ -50,7 +50,7 @@ Each world has its own industrial mode. After a reset, configure the **new save*
    coppermine difficulty history
    ```
 
-   Expect **Expert** active with no pending change. The history should show the request and activation. If the selection is missing, check the server working directory, `level-name` and that world’s `copperline-industrial.json` before changing anything else.
+   Expect **Expert** active with no pending change. The history should show the request and activation. If the selection is missing, check the server working directory, `level-name` and that world’s `coppermine-industrial.json` before changing anything else.
 
 In chat, use the slash-prefixed commands above. Existing scripts can still use `copperline` as an alias for `coppermine`. The vanilla `difficulty` command only changes Minecraft’s combat difficulty.
 
@@ -60,7 +60,7 @@ The [cost report](audits/industrial-costs.md#full-orders) expands 16 orders acro
 
 For example, one Advanced Refinery costs 213 input units and 258 operations on Normal, or 543 and 656 on Extreme. The Extreme line needs 93 furnace operations. A second furnace reduces that bottleneck until the mixer limits output. The [Master Solar Hearth calculation](audits/industrial-costs.md#where-the-extra-work-goes) includes 64 receivers, which is why each receiver uses only one regulator even on Extreme.
 
-To change an installed mod's recipe, add its full replacement to the matching [profile folder](../coppermine/src/main/resources/data/mycraft/industrial_profiles). For example, [the Extreme steam engine](../coppermine/src/main/resources/data/mycraft/industrial_profiles/extreme/create/crafting/kinetics/steam_engine.json) targets `create:crafting/kinetics/steam_engine`. Normal uses the underlying recipe. The loader supports vanilla shaped and shapeless recipes and Coppermine integration recipes. Keep the original identifier, serializer, product, count and receipt. Review equivalent shortcuts and update the cost fixtures and tests when adding new dependencies. Rebuild the pack for server and clients.
+To change an installed mod's recipe, add its full replacement to the matching [profile folder](../coppermine/src/main/resources/data/coppermine/industrial_profiles). For example, [the Extreme steam engine](../coppermine/src/main/resources/data/coppermine/industrial_profiles/extreme/create/crafting/kinetics/steam_engine.json) targets `create:crafting/kinetics/steam_engine`. Normal uses the underlying recipe. The loader supports vanilla shaped and shapeless recipes and Coppermine integration recipes. Keep the original identifier, serializer, product, count and receipt. Review equivalent shortcuts and update the cost fixtures and tests when adding new dependencies. Rebuild the pack for server and clients.
 
 A missing or conflicting selected recipe can stop a world from opening. Check the log for its ID, resolve the conflicting data and retry with matching builds. Restore the complete backup if necessary. Keep the journal with the rest of its save.
 

@@ -23,10 +23,10 @@ normal movement and building mechanics.
 | Standalone Sky Island | The placed Overworld spawn |
 | Standalone Ocean World | The placed Overworld spawn |
 | Standalone Stone Block | The placed Overworld spawn |
-| Hub Sky home, `mycraft:home_sky` | The team's registered Sky homestead |
-| Hub Ocean home, `mycraft:home_ocean` | The team's registered Ocean homestead |
-| Hub Stone home, `mycraft:home_stone` | The team's registered Stone homestead |
-| Hub Wilds home, `mycraft:wilds` | The team's registered Wilds homestead |
+| Hub Sky home, `coppermine:home_sky` | The team's registered Sky homestead |
+| Hub Ocean home, `coppermine:home_ocean` | The team's registered Ocean homestead |
+| Hub Stone home, `coppermine:home_stone` | The team's registered Stone homestead |
+| Hub Wilds home, `coppermine:wilds` | The team's registered Wilds homestead |
 
 The protected Hub plaza, ordinary terrain Overworlds, Nether, End and Underworks
 are outside this feature's coverage. An ordinary Wild Gate crossing without a

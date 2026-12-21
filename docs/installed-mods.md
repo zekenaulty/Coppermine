@@ -1,6 +1,6 @@
 # Mods in Create: Coppermine 0.41.0
 
-Minecraft Java 1.21.1 with NeoForge 21.1.268. The [download lock](../coppermine/mods.lock.json) records 17 external files, including the required Create dependency. This project builds Coppermine. Flywheel and Ponder come bundled with Create.
+Minecraft Java 1.21.1 with NeoForge 21.1.268. The [download lock](../coppermine/mods.lock.json) records 17 external files, including the required Create dependency. This project builds Coppermine. Create bundles Flywheel and Ponder. Balm bundles KumaAPI.
 
 | Mod | Version | What it provides |
 | --- | --- | --- |
@@ -22,6 +22,7 @@ Minecraft Java 1.21.1 with NeoForge 21.1.268. The [download lock](../coppermine/
 | FTB Library | 2101.1.40 | Shared FTB UI and utilities |
 | Architectury API | 13.0.12 | Shared mod API |
 | MezzConfig | 0.7.1 | Configuration support for JEI |
+| KumaAPI | 21.0.8 | Input bindings bundled with Balm |
 | Flywheel | 1.0.6 | Rendering support bundled with Create |
 | Ponder | 1.0.82+mc1.21.1 | Create’s interactive in-game demonstrations |
 

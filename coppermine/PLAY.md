@@ -4,6 +4,8 @@
 
 Build your workshop and restore **The Copperline**, Ada Pike’s freight network. The pack combines Create with the **Coppermine** mod and other independently maintained mods. Use `/coppermine status` to check your route. The original `/copperline` command still works.
 
+**Create a new world for 0.41.0.** Keep previous playtest worlds with their original client and server. The new IDs require a fresh save. Follow the [install and rollback guide](../docs/coppermine-migration.md) before changing an existing setup.
+
 New [Sky and Ocean islands](../docs/village-studio/islands/README.md) include Astra estates in ordinary village generation. Follow a village bearing to unexplored terrain.
 
 **[Tour the three Astra castle towns](../docs/village-studio/astra/README.md)** in a fresh Creative Superflat world named **Astra** with commands enabled. Enter `/astra` to begin.
@@ -16,11 +18,9 @@ A freight ledger has survived. Both addresses are blank. Ada Pike, the porter wh
 
 **Start in an ordinary survival Overworld.** You decide where the stations belong and what makes the trip between them worth taking. No seed, generated ruin, command privileges or second player is required.
 
-**If you have the original playtest saves**, look for **Copperline - First Departure**. It starts beside a birch forest and water, with normal difficulty, commands off, and Ada’s field copy as the only inventory item. The workshop used for testing is a different save.
+For workshop ideas, compare the [one-block crusher](../docs/evidence/single-block-crusher.md) with the [two-head installation](../docs/quarry-works-tour.md). Both feed a mill, sorter, washer and kiln, with a separate foundry for the first brass.
 
-With those saves installed, visit **The Quarry Works - Compact Crusher** in Singleplayer for the [current one-block installation](../docs/evidence/single-block-crusher.md). **The Quarry Works** is the [original two-head installation](../docs/quarry-works-tour.md). Both have a cobble drill, mill, sorter, washer and kiln, plus a foundry with a captured Blaze Burner and supplies for your first brass.
-
-**For a void start in the original saves**, choose **Singleplayer → Copperline - The Last Siding**. [Read the island field guide](../docs/skyblock-trial.md) for the first food, lava and hand-worked shaft. [The mesh guide](../docs/refinery-meshes.md) covers the later mineral lines.
+For a sky start, create a new [Sky Island](../docs/world-starts.md). The [mesh guide](../docs/refinery-meshes.md) covers mineral lines. The original Last Siding and Quarry Works saves belong to older installations.
 
 **Controls and display.** Open **Options → Controls → Key Binds** to search for a binding or show conflicts using Controlling. New client profiles use the Coppermine playtest bindings and start fullscreen, with view bobbing off and GUI scale set to 5. Minecraft may use a smaller scale when the display requires it. Existing profiles keep their saved preferences.
 
@@ -351,7 +351,7 @@ For a playtest recap, save and quit, then run `py -3 scripts/recap.py "runs/copp
 - `/coppermine status` reports your next operation. `/coppermine journal` replaces a lost folio if you have a free inventory slot. Neither requires cheats.
 - A machine or destination outside simulation distance needs its chunk ticking. Open **M**, then **C** to manage chunks. Left-click to claim and Shift + left-click to force-load. Shift + right-click releases the ticket. Keep the world running. If a destination cannot receive a delivery, its cargo and dust stay with you.
 - You can solve the sound puzzle with the volume off. Inspect the home station to read the current values. The quest book contains two increasingly direct hints.
-- Close the game and back up your saves before experimenting. The source launcher uses `runs/coppermine-client/saves` for fresh installations. If you already use `runs/demo-client/saves`, check that folder for your old worlds and use it for the recap. Launcher imports keep separate saves.
+- Close the game and back up your saves before experimenting. The source launcher uses `runs/coppermine-client/saves/`. Launcher imports keep separate saves. To revisit an older world, launch its original installation.
 
 [Workshop and freight photographs](../docs/evidence/integrated-machines.md) · [Claim and spend the kiln parts](../docs/evidence/workshop-rewards.md) · [Server checks](../docs/evidence/demo-server.md) · [Author a quest or review a Terra draft](../docs/authoring.md) · [Walkthrough with puzzle spoilers](content/PLAYTEST-SPOILERS.md)
 

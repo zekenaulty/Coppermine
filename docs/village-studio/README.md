@@ -33,7 +33,7 @@ Set-Content $request 'first bootstrap' -Encoding ascii
 Set-Content $request 'second display' -Encoding ascii
 ~~~
 
-Use /village_workshop_review view 0 through 2 for renovations, 3 through 5 for the originals. Append back to the command for the rear view. The ZIP adds only mycraft:village_pilot templates. On a fresh empty plot use /place template mycraft:village_pilot/sand_mill with the origin one block below paving. The washhouse also has a buried trough. Dispatch starts at paving height. Placing a whole template over a working base can overwrite inventory and spawn an extra resident.
+Use /village_workshop_review view 0 through 2 for renovations, 3 through 5 for the originals. Append back to the command for the rear view. The ZIP adds only coppermine:village_pilot templates. On a fresh empty plot use /place template coppermine:village_pilot/sand_mill with the origin one block below paving. The washhouse also has a buried trough. Dispatch starts at paving height. Placing a whole template over a working base can overwrite inventory and spawn an extra resident.
 
 ## Authorship and construction
 

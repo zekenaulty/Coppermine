@@ -5,7 +5,7 @@ exposed brass gearbox, turquoise inserts, and a dark timber grip. Its 32px hotba
 icon and 3D model share that silhouette. Earned grades add collars, sleeves,
 braces and head hardware. Fitted capabilities add their own working parts.
 
-There is still one registered `mycraft:omni_tool`. Presentation parts are model
+There is still one registered `coppermine:omni_tool`. Presentation parts are model
 and texture resources, not inventory items, crafting ingredients or JEI entries.
 Existing tool identities, materials, experience, treatments, names and
 enchantments continue to drive the same item. No upgrade is awarded by this

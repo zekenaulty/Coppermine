@@ -48,7 +48,7 @@ The correction keeps the existing fan interval, drive requirements, fuel fallbac
 - Native screenshots inspected fitting profiles against Create counterparts, the crusher and refinery gears, the four washer fans, the thermal retrofit, the workbench/golem, solar fittings and gearbox cover. The original water-mill shaft remained visible with Flywheel enabled. See [workbench](evidence/workbench-details-035.png), [refinery](evidence/refinery-details-035.png), [thermal retrofit](evidence/kiln-exchanger-035.png), [solar fittings](evidence/solar-details-035.png) and [gearbox](evidence/transmission-gears-035.png).
 - A [409-file hash comparison](evidence/machine-visuals-035-behavior.json) covers existing common Java, recipes, tags, quests and overrides. Only `KilnFanHeat.java` changed among those files. The visual work is confined to client rendering and assets. Runtime version metadata is now 0.35.0.
 
-This check used `dist/mycraft-demo-0.35.0.zip`, SHA-256 `d6337cbde01fa0f7a0f4cdd89a391d5ca2fc2f803c5e03263585ec5c51c53a6d`. Restart the development client to load the compiled changes. Existing machines need no migration or replacement.
+This check used `dist/mycraft-demo-0.35.0.zip`, SHA-256 `d6337cbde01fa0f7a0f4cdd89a391d5ca2fc2f803c5e03263585ec5c51c53a6d`. The visual change preserved existing machines within that release. For 0.41.0, [start a fresh world](coppermine-migration.md).
 
 ## Notes for later visual work
 

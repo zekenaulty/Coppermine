@@ -20,7 +20,7 @@ These are **bonus** rules. Mine real ore, wash gravel, sift with a Copper Mesh o
 ## Trying a variant
 
 1. Open the world once so NeoForge writes the server configuration. Check the current profile. Save and close the world or stop its dedicated server.
-2. Find `config/mycraft-server.toml` in the instance or server. For one save only, copy it to that world's `serverconfig/mycraft-server.toml` if the override does not already exist. Back up the chosen file, then edit its existing profile section. A world override takes precedence over the instance file.
+2. Find `config/coppermine-server.toml` in the instance or server. For one save only, copy it to that world's `serverconfig/coppermine-server.toml` if the override does not already exist. Back up the chosen file, then edit its existing profile section. A world override takes precedence over the instance file.
 3. Reopen and check the rank hints. For a clean comparison, keep the operator, worker, tool and storage identical. Changing the active mode takes a restart or reopen. See [profile commands](industrial-difficulty.md#changing-a-world).
 
 Example of a **custom Normal** trial with gold at 8 and half as many personal diamonds as stock Normal. Change keys in place and avoid duplicate TOML tables.

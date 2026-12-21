@@ -86,6 +86,6 @@ Stations start at level 1, earn one level per 128 total XP and stop leveling at 
 
 Each paid recipe run earns 1 XP, including automated Project Table crafting and refinery mechanical crafting. A player crafting manually adds 1 XP for every 10 ranks in the matching skill, up to 4 extra XP. Turning one log into four planks counts once. Previews, simulated pulls and collecting the rest of an already paid batch earn nothing.
 
-Data packs can classify modded outputs with the item tags `mycraft:station/mining`, `mycraft:station/harvest` and `mycraft:station/building`, in that priority order. Untagged food counts toward Harvest. Other untagged items count toward Building.
+Data packs can classify modded outputs with the item tags `coppermine:station/mining`, `coppermine:station/harvest` and `coppermine:station/building`, in that priority order. Untagged food counts toward Harvest. Other untagged items count toward Building.
 
 At **level 5 with 128 Mining XP**, each mineral fines pile consumed by the refinery wash line has a **0.01%** chance to add one diamond by default. Set `advancedRefinery.masteryDiamondChance` between 0 and 1 to change the probability or use 0 to disable it. If the drawer lacks space, the whole wash batch waits for room, including any diamond. Reloading or retrying delivery keeps the original roll. Washing gives no crafting XP.
