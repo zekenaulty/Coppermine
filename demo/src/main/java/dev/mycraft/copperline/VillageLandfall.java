@@ -104,6 +104,9 @@ final class VillageLandfall {
             tell("Village plot unavailable. "+reason+". The gate can reserve another plot.");
             return true;
         }
+        var party=HubContent.Founders.current(server.getPlayerList().getPlayer(waiting.keySet().iterator().next()))
+            .filter(founders->key.owner.equals(founders.owner()));
+        if(party.isEmpty())return false;
         NearbyVillagePlacement.place(level,plan);
         HubContent.found(level,spawn,key.home);
         connect(level,spawn);
@@ -111,7 +114,10 @@ final class VillageLandfall {
             tell("The new landing could not be verified. Travel cancelled.");
             return true;
         }
-        HubContent.Registry.of(server).register(key.owner,key.home,spawn);
+        if(!HubContent.Registry.of(server).settle(level,party.get(),key.home,spawn)){
+            tell("The starter barrel could not be verified. Travel cancelled.");
+            return true;
+        }
         var nearby=NearbyVillages.registry(level);
         nearby.request(key.owner,spawn);
         nearby.complete(key.owner,spawn.below(),true);

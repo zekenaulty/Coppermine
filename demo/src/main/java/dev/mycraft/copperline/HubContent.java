@@ -128,10 +128,29 @@ public final class HubContent {
                 && pos.getY() > min.getY() && pos.getY() < max.getY();
         }
     }
+    /** Snapshot the roster on the tick a home is built. Never grant a pair to a temporary login fallback. */
+    record Founders(UUID owner,Set<UUID> members){
+        static Optional<Founders> current(ServerPlayer player){
+            if(player==null)return Optional.empty();
+            if(!ModList.get().isLoaded("ftbteams"))
+                return Optional.of(new Founders(player.getUUID(),Set.of(player.getUUID())));
+            try{
+                return dev.ftb.mods.ftbteams.api.FTBTeamsAPI.api().getManager().getTeamForPlayer(player).map(team->{
+                    var members=new HashSet<>(team.getMembers());
+                    members.add(player.getUUID());
+                    return new Founders(team.getId(),Set.copyOf(members));
+                });
+            }catch(RuntimeException|LinkageError notReady){
+                return Optional.empty();
+            }
+        }
+    }
+
     /** Which homes exist and how many plots each home world has handed out. Kept with the Overworld's data. */
     public static final class Registry extends SavedData {
         private final Map<UUID,EnumMap<Home,Homestead>> homes=new LinkedHashMap<>();
         private final Map<UUID,Home> active=new LinkedHashMap<>();
+        private final Set<UUID> equipped=new LinkedHashSet<>();
         private final int[] next=new int[Home.values().length];
         public static Registry of(MinecraftServer server){
             return server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(Registry::new,Registry::load,null),"mycraft_homes");
@@ -158,6 +177,22 @@ public final class HubContent {
             return register(owner,home,plot(index));
         }
         int reservePlot(Home home){setDirty();return next[home.ordinal()]++;}
+        boolean settle(ServerLevel level,Founders party,Home home,BlockPos spawn){
+            var server=level.getServer();
+            return settle(level,party,home,spawn,ProgressionConfig.oneStarterPair(server),
+                WorldStarts.kindOf(server.overworld())!=null);
+        }
+        /** Reservations never spend an allowance. Only stock a new, verified plot once. */
+        boolean settle(ServerLevel level,Founders party,Home home,BlockPos spawn,boolean limited,boolean directStart){
+            if(get(party.owner(),home)!=null)return false;
+            // Older saves have addresses but no roster. A personal address also counts after joining a party.
+            boolean pair=!limited || (!directStart && !homes.containsKey(party.owner())
+                && party.members().stream().anyMatch(id->!equipped.contains(id)&&!homes.containsKey(id)));
+            if(!StartBuilder.stock(level,spawn,pair))return false;
+            if(pair)equipped.addAll(party.members());
+            register(party.owner(),home,spawn);
+            return true;
+        }
         Homestead register(UUID owner,Home home,BlockPos pos){
             var h=new Homestead(home,pos.immutable());
             homes.computeIfAbsent(owner,k->new EnumMap<>(Home.class)).put(home,h);
@@ -179,10 +214,16 @@ public final class HubContent {
                 e.putLong("Origin",h.origin().asLong());
                 e.putBoolean("Active",active.get(id)==kind);list.add(e);
             }));
+            var recipients=new ListTag();
+            for(var id:equipped)recipients.add(net.minecraft.nbt.NbtUtils.createUUID(id));
+            t.put("StarterMembers",recipients);
             t.put("Homes",list);t.putIntArray("Next",next.clone());return t;
         }
         static Registry load(CompoundTag t,HolderLookup.Provider r){
             var reg=new Registry();
+            for(var tag:t.getList("StarterMembers",net.minecraft.nbt.Tag.TAG_INT_ARRAY)){
+                if(((net.minecraft.nbt.IntArrayTag)tag).size()==4)reg.equipped.add(net.minecraft.nbt.NbtUtils.loadUUID(tag));
+            }
             for(var tag:t.getList("Homes",10)){
                 var e=(CompoundTag)tag;
                 try{
@@ -233,7 +274,17 @@ public final class HubContent {
             }else{
                 if((wanted==Home.SKY||wanted==Home.OCEAN) && level.structureManager().shouldGenerateStructures())
                     return VillageLandfall.request(player,level,wanted);
-                h=reg.claim(owner(player),wanted);found(level,h.pos(),wanted);
+                var party=Founders.current(player);
+                if(party.isEmpty()){
+                    Copperline.say(player,"Waiting for your team. Try the gate again shortly.");
+                    return false;
+                }
+                var spawn=found(level,plot(reg.reservePlot(wanted)),wanted);
+                if(!safeHome(level,spawn)||!reg.settle(level,party.get(),wanted,spawn)){
+                    Copperline.say(player,"Could not verify the new landing and its starter barrel. Try the gate again.");
+                    return false;
+                }
+                h=reg.get(party.get().owner(),wanted);
             }
             founded=true;
         }
@@ -285,9 +336,9 @@ public final class HubContent {
                     var spawn=HubBuilder.build(l,new BlockPos(0,WorldStarts.START_Y,0));l.setDefaultSpawnPos(spawn,180f);return 1;}))));
     }
 
-    /** Builds a homestead at {@code pos} and its way back to the hub. */
+    /** Build a landing and return gate. Registry.settle stocks the workshop after verification. */
     public static BlockPos found(ServerLevel level,BlockPos pos,Home home){
-        var spawn=WorldStarts.build(level,pos,home.kind);
+        var spawn=StartBuilder.buildPlot(level,pos,home.kind);
         level.setBlockAndUpdate(spawn.offset(StartBuilder.HUB_GATE),HUB_GATE.get().defaultBlockState());
         return spawn;
     }

@@ -5,6 +5,7 @@ import com.simibubi.create.content.kinetics.waterwheel.WaterWheelBlockEntity;
 import com.simibubi.create.content.kinetics.gauge.StressGaugeBlockEntity;
 import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.*;
@@ -18,6 +19,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.*;
 import net.neoforged.neoforge.gametest.*;
@@ -38,6 +40,10 @@ public final class HubWorkshopGameTests {
         h.assertTrue(!WildsHomestead.suitable(level,at),"the search accepted an existing storage block");
         level.setBlockAndUpdate(at.offset(2,0,2),Blocks.AIR.defaultBlockState());
         var spawn=HubContent.found(level,at,HubContent.Home.WILDS);
+        var founder=UUID.randomUUID();
+        h.assertTrue(new HubContent.Registry().settle(level,new HubContent.Founders(founder,Set.of(founder)),
+            HubContent.Home.WILDS,spawn,true,false),"the verified Wilds landing could not be stocked");
+        checkKit(h,(BarrelBlockEntity)level.getBlockEntity(spawn.offset(StartBuilder.BARREL)),true);
         h.assertTrue(spawn.equals(at)&&HubContent.safeHome(level,at),"wilds arrival is unsafe");
         h.assertTrue(level.getBlockState(at.offset(StartBuilder.HUB_GATE)).is(HubContent.HUB_GATE.get())
                 &&level.getBlockState(at.offset(-1,0,6)).is(ProjectTableContent.BLOCK.get())
@@ -46,6 +52,86 @@ public final class HubWorkshopGameTests {
         WorldStartGameTests.checkWildsFort(h,spawn);
         h.assertTrue(!WorldStarts.peacefulDimension(WildsContent.WILDS)&&WorldStarts.peacefulDimension(HubContent.Home.SKY.dimension)
                 &&WildsContent.otherSide(WildsContent.WILDS)==net.minecraft.world.level.Level.OVERWORLD,"the Wilds became peaceful or linked to itself");
+        h.succeed();
+    }
+    private static void checkKit(GameTestHelper h,BarrelBlockEntity barrel,boolean pair){
+        int count=pair?1:0;
+        h.assertTrue(barrel.countItem(CompanionContent.COMPANION.get())==count
+            && barrel.countItem(ToolmakingContent.OMNI_TOOL.get())==count,"wrong number of starter pairs");
+        h.assertTrue(barrel.countItem(Items.STONE_PICKAXE)==1 && barrel.countItem(StartContent.STONE_HAMMER.get())==1
+            && barrel.countItem(Items.STONE_AXE)==1 && barrel.countItem(Items.BUCKET)==1
+            && barrel.countItem(Items.WHEAT_SEEDS)==8 && barrel.countItem(Items.BREAD)==12
+            && barrel.countItem(StartContent.SPRING_ITEM.get())==1,"starter essentials changed");
+    }
+
+    @GameTest(template="test_room")
+    public static void starterPairSurvivesModeChangesRegroupingAndDelayedLandings(GameTestHelper h){
+        var level=h.getLevel();
+        var at=h.absolutePos(new BlockPos(3,2,3));
+        var spawn=at.subtract(StartBuilder.BARREL);
+        level.setBlockAndUpdate(at,Blocks.BARREL.defaultBlockState());
+        var barrel=(BarrelBlockEntity)level.getBlockEntity(at);
+        var registry=new HubContent.Registry();
+        var a=UUID.randomUUID();
+        var b=UUID.randomUUID();
+        var party=new HubContent.Founders(UUID.randomUUID(),Set.of(a,b));
+        registry.reservePlot(HubContent.Home.OCEAN);
+        barrel.setItem(0,new ItemStack(Items.APPLE));
+        h.assertFalse(registry.settle(level,party,HubContent.Home.OCEAN,spawn,true,false),"overwrote a changed barrel");
+        h.assertTrue(registry.get(party.owner())==null && barrel.countItem(Items.APPLE)==1,"failed landing spent the kit");
+        barrel.clearContent();
+        h.assertTrue(registry.settle(level,party,HubContent.Home.SKY,spawn,true,false),"first founding failed");
+        checkKit(h,barrel,true);
+        barrel.clearContent();
+        registry=HubContent.Registry.load(registry.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+        h.assertFalse(registry.settle(level,party,HubContent.Home.SKY,spawn,false,false),"Easy refilled a visited home");
+        h.assertTrue(barrel.isEmpty(),"repeat visit restocked the home");
+        h.assertTrue(registry.settle(level,party,HubContent.Home.OCEAN,spawn,true,false),"second founding failed");
+        checkKit(h,barrel,false);
+        barrel.clearContent();
+        var split=new HubContent.Founders(UUID.randomUUID(),Set.of(b));
+        h.assertTrue(registry.settle(level,split,HubContent.Home.STONE,spawn,true,false),"split party could not found a home");
+        checkKit(h,barrel,false);
+        barrel.clearContent();
+        var newcomer=new HubContent.Founders(UUID.randomUUID(),Set.of(a,UUID.randomUUID()));
+        h.assertTrue(registry.settle(level,newcomer,HubContent.Home.STONE,spawn,true,false),"new party could not found a home");
+        checkKit(h,barrel,true);
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void legacyAndDirectStartsCountWhileEasyKeepsAPairPerNewHome(GameTestHelper h){
+        var level=h.getLevel();
+        var at=h.absolutePos(new BlockPos(3,2,3));
+        var spawn=at.subtract(StartBuilder.BARREL);
+        level.setBlockAndUpdate(at,Blocks.BARREL.defaultBlockState());
+        var barrel=(BarrelBlockEntity)level.getBlockEntity(at);
+        var owner=UUID.randomUUID();
+        var party=new HubContent.Founders(owner,Set.of(owner));
+        var legacy=new CompoundTag();
+        var homes=new ListTag();
+        var entry=new CompoundTag();
+        entry.putUUID("Owner",owner);
+        entry.putString("Home","STONE");
+        entry.putLong("Pos",HubContent.plot(0).asLong());
+        homes.add(entry);
+        legacy.put("Homes",homes);
+        var registry=HubContent.Registry.load(legacy,level.registryAccess());
+        h.assertTrue(registry.settle(level,party,HubContent.Home.SKY,spawn,true,false),"legacy team could not expand");
+        checkKit(h,barrel,false);
+        barrel.clearContent();
+        var fresh=new HubContent.Founders(UUID.randomUUID(),Set.of(UUID.randomUUID()));
+        h.assertTrue(new HubContent.Registry().settle(level,fresh,HubContent.Home.WILDS,spawn,true,true),"direct start blocked travel");
+        checkKit(h,barrel,false);
+        for(var home:List.of(HubContent.Home.OCEAN,HubContent.Home.WILDS)){
+            barrel.clearContent();
+            h.assertTrue(registry.settle(level,fresh,home,spawn,false,false),"Easy founding failed");
+            checkKit(h,barrel,true);
+        }
+        barrel.clearContent();
+        var regrouped=new HubContent.Founders(UUID.randomUUID(),fresh.members());
+        h.assertTrue(registry.settle(level,regrouped,HubContent.Home.SKY,spawn,true,false),"profile change blocked expansion");
+        checkKit(h,barrel,false);
         h.succeed();
     }
 

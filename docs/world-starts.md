@@ -18,6 +18,12 @@ For a server, or a single-player world you may open to friends later, choose **C
 
 Each FTB team can found **one base in each of four home worlds**. A solo player's FTB personal team works the same way. Use a destination gate with an empty hand to found or revisit that team's home in that world. The moss-edged gate beside the oak founds a Wilds homestead in a dry clearing. A pair of lanterns marks the spruce door south of the arrival path. Inside the stone fort you’ll find the workshop, starter barrel and a red bed for the first night. The Cobbleforge, open wheat field, cane and Hub Gate are just outside. Hostile mobs spawn according to the world's difficulty. Teams receive widely separated plots and each world keeps its own address.
 
+### Sharing the first workshop
+
+On **Normal, Expert and Extreme**, your team's first Hub homestead supplies **one packed Companion Golem and one Omni-Tool**. Take them along when you move between home worlds. Later homes have the same food, hand tools, farms, water and workstations. On **Easy**, each newly founded home includes its own pair. Check [industrial difficulty](industrial-difficulty.md) before using the first gate. The active mode at founding determines the kit.
+
+The game records the founding members when it supplies the pair, including on Easy. Regrouping the same players cannot earn another pair on the harder settings. A new team qualifies if at least one founder has yet to receive a kit. A team with an existing home has already had its first start, including in older saves. A direct Sky, Stone or Ocean start supplies the pair at spawn and counts as the first start for gates in that save. Revisiting a home or changing modes leaves every existing barrel alone. Server owners can adjust `oneStarterPair` for each mode.
+
 In the Wilds, close the door and use the bed to set your respawn point. With the daylight cycle enabled, meeting the sleep threshold in either the Wilds or the Overworld brings morning to both. Sleepers in both worlds wake together. Existing homes keep their buildings and fields.
 
 Craft Sky, Stone, Ocean and Wilds Homestead Gates to connect your bases directly. The gates work in ordinary single-world saves too, when those home dimensions are available. A Hub Gate returns to the protected plaza in a Hub save, or to the Overworld arrival in a single-world save.
@@ -51,7 +57,7 @@ Players cannot take exhibits or change the hub. Lecterns open a read-only copy, 
 * **North: the Cobbleforge.** Look for the copper rivet and blue and orange seams between the two lanterns. Hold mine with a pick or Omni-Tool for cobblestone, or a Stone Hammer for gravel. The block stays solid between strikes, so you can keep aiming at the same face. Crouch-use an Omni-Tool to pick it up, unless you have [selected a companion](companion.md#work-assignments) to work it.
 * **East: the wheat field.** An open field of wheat at mixed ages around a water source, with a **Spring** at its corner.
 * **West: the cane farm.** Sugar cane on sand along a water channel, with a second Spring at its end.
-* **South: the workshop.** A Project Table, a furnace and the starter barrel, sheltered by an open masonry canopy on the islands, a rock-cut alcove in Stone Block or a small fort in the Wilds. The barrel includes a packed Companion Golem and an Omni-Tool.
+* **South: the workshop.** A Project Table, a furnace and the starter barrel, sheltered by an open masonry canopy on the islands, a rock-cut alcove in Stone Block or a small fort in the Wilds. See [Sharing the first workshop](#sharing-the-first-workshop) for the companion and Omni-Tool.
 * **Around it all:** paths, lanterns, flowers and an oak tree.
 
 The barrel holds a stone pickaxe, axe, shovel, hoe and **Stone Hammer**, oak, birch and spruce saplings, bread, wheat seeds, sugar cane, kelp, bamboo, cactus, sweet berries, melon and pumpkin seeds, torches, a bucket, eight dirt, four sand, Expedition Seeds and a spare Spring. Every start has **eight bone meal, no loose logs and no pots**. Take the axe, fell the living oak, and replant. The masonry shelter supplies no log posts to dismantle. The **Homestead** chapter of the quest book walks through what to do next.
