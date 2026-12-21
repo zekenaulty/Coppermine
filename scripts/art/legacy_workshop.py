@@ -6,6 +6,7 @@ from zipfile import ZipFile
 
 from PIL import Image
 
+from .bake_collection import COPPERLINE, COPPERMINE
 from .mod_sources import resource
 from .texture_sheets import digest, layout, png
 from texture_tiers import CORE, render
@@ -90,7 +91,7 @@ def build(library: Path, workshop: Path):
             if not loose and method not in JOBS:
                 continue
             rel = resource(name[6:])
-            target = "assets/coppermine/textures/" + name + ".png"
+            archived = COPPERLINE + name + ".png"
             path = library / "textures" / (rel + ".png")
             receipt = json.loads(path.with_suffix(".json").read_bytes())
             if loose:
@@ -108,10 +109,10 @@ def build(library: Path, workshop: Path):
             parent = DERIVED.get(rel, rel)
             cell = names.index("block/" + parent)
             data = path.read_bytes()
-            if (digest(data) != entry["output"] or data != exported.read(target)
+            if (digest(data) != entry["output"] or data != exported.read(archived)
                     or receipt["output"] != entry["output"] or receipt["source"] != entry["source"]):
                 raise ValueError(f"Changed block export for {name}")
-            sidecar = target + ".mcmeta"
+            sidecar = archived + ".mcmeta"
             animated = entry["method"].endswith(" + source motion")
             meta = path.with_suffix(".png.mcmeta")
             if any(flag != animated for flag in (meta.exists(), sidecar in exported.NameToInfo,
@@ -121,10 +122,10 @@ def build(library: Path, workshop: Path):
             if animated and (digest(metadata) != entry["metadata"] or exported.read(sidecar) != metadata
                              or metadata.replace(b"\r\n", b"\n") != dated.read(sidecar).replace(b"\r\n", b"\n")):
                 raise ValueError(f"Changed animation timing for {name}")
-            outputs = _outputs(data, dated.read(target), entry["size"], animated)
+            outputs = _outputs(data, dated.read(archived), entry["size"], animated)
             record = dict(method="restored workshop animation" if animated else "restored workshop block",
                           parent="coppermine:" + parent, job=ticket, sheet=sheet, cell=cell, legacy_output=entry["output"])
-            restored[target] = outputs, metadata, record
+            restored[COPPERMINE + name + ".png"] = outputs, metadata, record
             audit[name] = [ticket, sheet, entry["output"], entry.get("metadata")]
     if digest(json.dumps(audit, sort_keys=True).encode()) != APPROVED:
         raise ValueError("Legacy Workshop receipts differ from the audited selection")

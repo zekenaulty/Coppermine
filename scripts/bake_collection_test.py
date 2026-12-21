@@ -12,6 +12,26 @@ from art import bake_collection
 
 
 class WorkshopMetadata(unittest.TestCase):
+    def test_historical_bake_targets_current_sprites_and_rejects_mixed_exports(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            sprite = root / "item" / "part.png"
+            sprite.parent.mkdir()
+            Image.new("RGBA", (16, 16), "red").save(sprite)
+            archive = root / "old.zip"
+            image = io.BytesIO()
+            Image.new("RGBA", (64, 64), "blue").save(image, format="PNG")
+            with ZipFile(archive, "w") as pack:
+                pack.writestr("assets/mycraft/textures/item/part.png", image.getvalue())
+            with patch.object(bake_collection, "ROOT", root), patch.object(sys, "argv", ["bake", str(archive), "--write"]):
+                bake_collection.main()
+                with Image.open(sprite) as baked:
+                    self.assertEqual(baked.getpixel((0, 0)), (0, 0, 255, 255))
+                with ZipFile(archive, "a") as pack:
+                    pack.writestr("assets/coppermine/textures/item/part.png", image.getvalue())
+                with self.assertRaisesRegex(ValueError, "namespace"):
+                    bake_collection.main()
+
     def test_line_endings_do_not_hide_changed_timing(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

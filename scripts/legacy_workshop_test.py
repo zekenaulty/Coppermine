@@ -15,7 +15,7 @@ from art import legacy_workshop as legacy
 from art.texture_sheets import digest, png
 
 WORKSHOP = Path(__file__).resolve().parents[1] / "art-and-assets/2026-12-19/Copperline-64x.zip"
-PREFIX = "assets/coppermine/textures/block/"
+PREFIX = "assets/mycraft/textures/block/"
 
 
 class LegacyTests(unittest.TestCase):
@@ -71,6 +71,7 @@ class LegacyTests(unittest.TestCase):
         result = self.restore()
         self.assertEqual(3, len(result))
         for key, (outputs, metadata, record) in result.items():
+            self.assertTrue(key.startswith("assets/coppermine/textures/block/"))
             self.assertEqual("coppermine:crusher_flutes_east", record["parent"])
             self.assertEqual(0, record["cell"])
             self.assertEqual({16, 32, 64}, set(outputs))

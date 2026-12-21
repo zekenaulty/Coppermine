@@ -1,4 +1,4 @@
-"""Bake the private Copperline collection into the mod. No other pack namespaces are read."""
+"""Bake an original Copperline or Coppermine collection into the current mod."""
 import json
 from argparse import ArgumentParser
 from io import BytesIO
@@ -7,6 +7,19 @@ from zipfile import ZipFile
 from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/coppermine/textures"
+
+
+COPPERLINE = "assets/mycraft/textures/"
+COPPERMINE = "assets/coppermine/textures/"
+
+
+def collection_prefix(archive):
+    # Choose once per pack. Never mix a stale partial export with its replacement.
+    roots = [prefix for prefix in (COPPERLINE, COPPERMINE)
+             if any(name.startswith(prefix) and name.endswith(".png") for name in archive.NameToInfo)]
+    if len(roots) != 1:
+        raise ValueError("Expected exactly one Copperline or Coppermine texture namespace")
+    return roots[0]
 
 
 def bake(source, size):
@@ -41,6 +54,7 @@ def main():
     args = parser.parse_args()
     changes = {}
     with ZipFile(args.collection) as archive:
+        prefix = collection_prefix(archive)
         # Registration uses the installed UVs and colors. Never feed that detail pass
         # back into the defaults. Only original paintings may replace them.
         paintings = None
@@ -50,7 +64,7 @@ def main():
             rel = path.relative_to(ROOT)
             if rel.parts[0] not in ("block", "item"):
                 continue
-            name = "assets/coppermine/textures/" + rel.as_posix()
+            name = prefix + rel.as_posix()
             with Image.open(path) as original:
                 w, h = original.size
             with Image.open(BytesIO(archive.read(name))) as image:
