@@ -21,7 +21,8 @@ ORDERS = {
     "create:mechanical_crafter": 21, "mill_gear_stage": 8, "compact_water_mill": 1, "industrial_compact_water_mill": 1,
     "create:mechanical_pump": 1, "create:steam_engine": 1,
     "integrated_kiln": 1, "solar_heat_receiver": 1, "solar_thermal_panel": 3,
-    "master_solar_panel": 1, "copperline_conduit": 8, "paired_roll_crusher": 1, "quarry_refinery": 1,
+    "master_solar_panel": 1, "master_solar_hearth": 1, "copperline_conduit": 8,
+    "paired_roll_crusher": 1, "quarry_refinery": 1,
     "refinery_works": 1, "advanced_refinery": 1,
 }
 RAW = set("minecraft:" + s for s in """
@@ -201,6 +202,7 @@ def check_recycling(recipes, protected):
 SUPPLY_CHAIN = {"mycraft:" + key for key in set(ORDERS) | {
     "tool_drive_bearing", "cobble_crucible", "deepslate_crucible_core", "project_table", "five_stage_gear_train",
     "remote_cog", "remote_conduit", "concentrated_solar_panel", "radiant_solar_panel",
+    "solar_hearth", "concentrated_solar_hearth", "radiant_solar_hearth", "glowstone_core", "insulated_thermal_cell",
     "six_stage_gear_train", "advanced_compact_water_mill", "hydraulic_washing_chamber", "thermal_exchanger",
 } if ":" not in key}
 
@@ -322,7 +324,8 @@ def check_gears(routes, book):
 
 def check_growth(orders):
     # Review thresholds on complete installations. Never generate a price or edit a recipe here.
-    limits = {"advanced_refinery": 3, "master_solar_panel": 4, "industrial_compact_water_mill": 2}
+    limits = {"advanced_refinery": 3, "master_solar_panel": 4, "master_solar_hearth": 3,
+              "industrial_compact_water_mill": 2}
     for name, factors in orders.items():
         for metric in ("materials", "runs"):
             values = [getattr(factors[m], metric).total() for m in PROFILES]
@@ -381,7 +384,7 @@ def tables(orders):
     lines += ["", "## Material lists", "", "Each row starts with empty intermediate storage.",
               "", row("Order", "Mode", "From stock"), row("---", "---", "---")]
     details = ["integrated_kiln", "solar_thermal_panel", "copperline_conduit", "create:mechanical_crafter",
-               "quarry_refinery", "advanced_refinery", "master_solar_panel", "industrial_compact_water_mill"]
+               "quarry_refinery", "advanced_refinery", "master_solar_panel", "master_solar_hearth", "industrial_compact_water_mill"]
     for name in details:
         for mode, order in orders[name].items():
             text = ", ".join(f"{n} × {part.split(':')[1].replace('_', ' ')}"
@@ -396,10 +399,11 @@ def tables(orders):
             continue  # Crafter setup includes manual polishing.
         for mode, order in orders[name].items():
             su, lane, rate, faster = capacity(order)
+            digits = 5 if rate < 0.01 else 3
             lines.append(row(name.replace("_", " "), mode.title(), order.depth,
                              order.runs["pressing"] + order.runs["compacting"], order.runs["smelting"],
                              order.batches["create:brass_ingot"], order.runs["refinery_sifting"], su, lane,
-                             f"{rate:.3f}", f"{faster:.3f}"))
+                             f"{rate:.{digits}f}", f"{faster:.{digits}f}"))
     return "\n".join(lines) + "\n"
 
 

@@ -42,6 +42,32 @@ class ProfileCostTest(unittest.TestCase):
             self.assertEqual(order.batches["mycraft:solar_thermal_panel"], 22)
             self.assertEqual(order.stock["mycraft:solar_thermal_panel"], 2)
 
+    def test_master_hearth_pays_for_every_upgrade(self):
+        for mode, order in self.orders["master_solar_hearth"].items():
+            with self.subTest(mode=mode):
+                for part, batches in {
+                    "radiant_solar_hearth": 4, "concentrated_solar_hearth": 16, "solar_hearth": 64,
+                    "solar_thermal_panel": 64 * 6 // 3, "insulated_thermal_cell": 64,
+                    "solar_heat_receiver": 64, "glowstone_core": 64 + 16 * 2 + 4 * 2,
+                }.items():
+                    self.assertEqual(order.batches["mycraft:" + part], batches)
+                self.assertEqual(order.stock["mycraft:solar_thermal_panel"], 0)
+                self.assertEqual(order.materials["minecraft:glowstone_dust"], 104 * 4 + 4 * 4)
+                self.assertEqual(order.materials["minecraft:lapis_lazuli"], 17 * 9)
+                self.assertEqual(order.materials["minecraft:quartz"], 8 * 4)
+                self.assertEqual(order.materials["minecraft:redstone"], 16 * 2)
+                self.assertEqual(order.materials["minecraft:diamond"], 4)
+
+    def test_extreme_hearth_uses_single_regulators(self):
+        order = self.orders["master_solar_hearth"]["extreme"]
+        for part in ("thermal_regulator", "frame_bank"):
+            self.assertEqual(order.batches["mycraft:" + part], 64 + 128)
+        self.assertEqual(order.batches["mycraft:regulator_bank"], 0)
+        self.assertEqual(order.runs["smelting"], 2664)
+        self.assertEqual(order.ticks["Furnace"], 2664 * 200)
+        self.assertLess(order.ticks["Furnace"] / 5, order.ticks["Press"])
+        self.assertGreater(order.ticks["Furnace"] / 4, order.ticks["Press"])
+
     def test_external_recipe_and_unrolled_stage_costs(self):
         pumps = self.orders["create:mechanical_pump"]
         self.assertEqual(pumps["normal"].runs["compacting"], 0)

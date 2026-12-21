@@ -7,7 +7,9 @@ This comparison uses the shipped recipes. It replaces the hypothetical costs in 
 ## Where the extra work goes
 
 * **Refining.** The Advanced order pays for a Works, Exchanger, Kiln, Washing Chamber and Project Table. The Works consumes a Crusher and a Quarry. The Quarry itself consumes another Crusher. That means four crushing wheels in two batches. The wash and heat paths together need five fans. Expert adds pressing and compaction, then Extreme repeats the reusable frames, seals and regulators in banks.
-* **Solar.** One Master consumes 4 × 4 × 4 ordinary panels. Pay for 22 batches of three and keep two spares. The Extreme design uses one frame bank and one regulator per batch of three. Using a whole regulator bank there would have cost 66 inputs and 71 operations per batch, compared with 37 and 39 now. The receiver still takes both banks. Watch the **receiver and steam engine** in playtests. They start at just ten and five operations on Normal, so even one set of subassemblies makes their individual ratios particularly high.
+* **Panels.** One Master Solar Panel consumes 4 × 4 × 4 ordinary panels. Pay for 22 batches of three and keep two spares. The Extreme design uses one frame bank and one regulator per batch of three. Using a whole regulator bank there would have cost 66 inputs and 71 operations per batch, compared with 37 and 39 now.
+* **Hearths.** One Master Solar Hearth packs four Radiant Hearths, made from sixteen Concentrated Hearths and ultimately 64 ordinary Hearths. This consumes 64 receivers, 64 insulated cells and 384 ordinary panels in 128 batches. Count one glowstone core per base Hearth, two per Concentrated and two per Radiant. Those 104 cores and four glowstone blocks take 432 dust. The upgrades also consume 17 lapis blocks, eight quartz blocks, 32 redstone and four diamonds.
+* **Receiver tuning.** The Extreme receiver also takes one frame bank and one regulator. With a regulator bank instead, a Master Solar Hearth would have cost 11,513 inputs and 11,142 operations. The change saves 1,856 inputs, 704 firings, 768 press or compaction jobs and 192 hand rinses. Total operations fall to 9,094, or 2.73× Normal. The steam engine remains a playtest priority at 37 operations against five on Normal.
 * **Gearing.** Eight stages share one cut of a pressure frame into eight bushings on Expert, two cuts on Extreme. The industrial mill packs sixteen compact mills containing eighty stages. Its total operation count rises by only 9% from Normal to Extreme. Direct gearbox recipes have to pay the same materials and leave the same spares as assembled stages and trains.
 
 ## What the numbers include
@@ -29,6 +31,8 @@ The rates are **steady-state estimates** for independent, buffered workstations 
 * Shaft demand for the first rate is 64 times the active impacts in SU/RPM. The mixer costs 4, press 8 and Artisan 24. Large recipes add a turning Advanced Refinery at 58 plus 25 crafters at 2 each. Together that is 9,216 SU, within one [Industrial Compact Water Mill](../waterwheel-gearing.md) at 16,384 SU. Reserve extra for transport, other stations and duplicated workers. This mechanical route requires no FE.
 * Divide 1,200 ticks per minute by the busiest lane's ticks per order. The second rate splits that lane's work evenly in two, leaving the other loads intact. The Extreme refinery needs 18,600 furnace ticks, 9,476 mixer ticks and 7,128 press ticks. Adding a furnace cuts the furnace load to 9,300 per unit, making the mixer the next constraint. Rates are **orders** per minute, so multiply the conduit rate by eight for individual conduits.
 
+For an Extreme Master Solar Hearth, 2,664 firings use 333 coal equivalents at full utilization. The furnace needs 444 minutes of work against 220 on Normal. Four furnaces reduce that load to 111 minutes each. With five furnaces the press becomes the limit at 123,552 ticks, or about 103 minutes per Hearth. This is sustained production with work in progress across orders. A first build from empty stock takes additional time.
+
 Timing references include [process golems](../../demo/src/main/java/dev/mycraft/copperline/ProcessGolemEntity.java), [work planning](../../demo/src/main/java/dev/mycraft/copperline/WorkshopPlanner.java), [mechanical grids](../../demo/src/main/java/dev/mycraft/copperline/GridCrafting.java) and [hand rinses](../../demo/src/main/java/dev/mycraft/copperline/HandSifting.java).
 
 ## Verify and retune
@@ -46,7 +50,7 @@ The [script](../../scripts/profile_costs.py) selects each profile's replacements
 
 The audit rejects missing or cyclic inputs on the selected routes, changed yields, unequal gear paths, unexpected alternative producers and authored recycling paths back to protected parts. It uses explicit ingredient choices and known recipe formats. Review additional packs, dynamic recipes and other tag substitutions separately. Remote machinery outside the tables treats a precision mechanism as acquired stock because its assembly has chance outcomes.
 
-A drop in either total between tiers prompts review. Extreme compared with Normal also prompts review above 2× for the industrial mill, 3× for the Advanced Refinery or 4× for the Master panel, for either material units or operation count. These limits catch compounding during development. They never change a recipe in game.
+A drop in either total between tiers prompts review. Extreme compared with Normal also prompts review above 2× for the industrial mill, 3× for the Advanced Refinery or Master Solar Hearth and 4× for the Master Solar Panel, for either material units or operation count. These limits catch compounding during development. They never change a recipe in game.
 
 <!-- generated by scripts/profile_costs.py -->
 ## Full orders
@@ -62,9 +66,10 @@ Cells show **inputs / operations**. The last column divides Extreme by Normal fo
 | 1 × Mechanical Pump | 7 / 10 | 7 / 10 | 11 / 12 | 14 / 17 | 2.00× / 1.70× |
 | 1 × Steam Engine | 12 / 5 | 12 / 5 | 19 / 11 | 41 / 37 | 3.42× / 7.40× |
 | 1 × Integrated Kiln | 21 / 12 | 37 / 23 | 45 / 34 | 93 / 87 | 2.51× / 3.78× |
-| 1 × Solar Heat Receiver | 13 / 5 | 16 / 10 | 24 / 19 | 72 / 72 | 4.50× / 7.20× |
+| 1 × Solar Heat Receiver | 13 / 5 | 16 / 10 | 24 / 19 | 43 / 40 | 2.69× / 4.00× |
 | 3 × Solar Thermal Panel | 7 / 4 | 10 / 9 | 18 / 18 | 37 / 39 | 3.70× / 4.33× |
 | 1 × Master Solar Panel | 495 / 146 | 544 / 239 | 720 / 437 | 1138 / 899 | 2.09× / 3.76× |
+| 1 × Master Solar Hearth | 3997 / 2474 | 4473 / 3334 | 6009 / 5062 | 9657 / 9094 | 2.16× / 2.73× |
 | 8 × Copperline Conduit | 11 / 12 | 13 / 14 | 18 / 18 | 40 / 44 | 3.08× / 3.14× |
 | 1 × Paired Roll Crusher | 25 / 28 | 31 / 41 | 37 / 49 | 82 / 107 | 2.65× / 2.61× |
 | 1 × Quarry Refinery | 35 / 46 | 40 / 58 | 52 / 74 | 142 / 190 | 3.55× / 3.28× |
@@ -105,6 +110,10 @@ Each row starts with empty intermediate storage.
 | master solar panel | Normal | 22 × zinc ingot, 44 × andesite, 44 × copper ingot, 4 × diamond, 16 × glowstone dust, 27 × iron ingot, 153 × lapis lazuli, 64 × quartz, 104 × redstone, 66 × sand |
 | master solar panel | Expert | 22 × zinc ingot, 44 × andesite, 22 × cobblestone, 44 × copper ingot, 4 × diamond, 16 × glowstone dust, 71 × iron ingot, 153 × lapis lazuli, 64 × quartz, 104 × redstone, 176 × sand |
 | master solar panel | Extreme | 22 × zinc ingot, 44 × andesite, 66 × cobblestone, 110 × copper ingot, 4 × diamond, 16 × glowstone dust, 203 × iron ingot, 153 × lapis lazuli, 64 × quartz, 104 × redstone, 352 × sand |
+| master solar hearth | Easy | 128 × zinc ingot, 64 × andesite, 896 × cobblestone, 1504 × copper ingot, 4 × diamond, 432 × glowstone dust, 200 × iron ingot, 153 × lapis lazuli, 32 × quartz, 32 × redstone, 552 × sand |
+| master solar hearth | Normal | 128 × zinc ingot, 320 × andesite, 896 × cobblestone, 1632 × copper ingot, 4 × diamond, 432 × glowstone dust, 292 × iron ingot, 153 × lapis lazuli, 32 × quartz, 32 × redstone, 552 × sand |
+| master solar hearth | Expert | 128 × zinc ingot, 320 × andesite, 1088 × cobblestone, 1632 × copper ingot, 4 × diamond, 432 × glowstone dust, 676 × iron ingot, 153 × lapis lazuli, 32 × quartz, 32 × redstone, 1512 × sand |
+| master solar hearth | Extreme | 128 × zinc ingot, 320 × andesite, 1472 × cobblestone, 2208 × copper ingot, 4 × diamond, 432 × glowstone dust, 1828 × iron ingot, 153 × lapis lazuli, 32 × quartz, 32 × redstone, 3048 × sand |
 | industrial compact water mill | Easy | 152 × andesite, 17 × iron ingot, 276 × oak log, 5 × water bucket |
 | industrial compact water mill | Normal | 172 × andesite, 20 × iron ingot, 276 × oak log, 5 × water bucket |
 | industrial compact water mill | Expert | 172 × andesite, 10 × copper ingot, 40 × iron ingot, 276 × oak log, 5 × water bucket |
@@ -140,6 +149,10 @@ Orders per minute with one of each lane, then two of the busiest lane. The press
 | master solar panel | Normal | 6 | 44 | 66 | 0 | 0 | 768 | Furnace | 0.091 | 0.182 |
 | master solar panel | Expert | 7 | 110 | 132 | 0 | 22 | 768 | Furnace | 0.045 | 0.091 |
 | master solar panel | Extreme | 7 | 352 | 220 | 0 | 66 | 768 | Furnace | 0.027 | 0.055 |
+| master solar hearth | Easy | 7 | 608 | 1192 | 0 | 0 | 768 | Furnace | 0.00503 | 0.01007 |
+| master solar hearth | Normal | 7 | 1056 | 1320 | 0 | 0 | 768 | Furnace | 0.00455 | 0.00909 |
+| master solar hearth | Expert | 8 | 1632 | 1896 | 0 | 192 | 768 | Furnace | 0.00316 | 0.00633 |
+| master solar hearth | Extreme | 8 | 3744 | 2664 | 0 | 576 | 768 | Furnace | 0.00225 | 0.00450 |
 | industrial compact water mill | Easy | 9 | 0 | 0 | 0 | 0 | 1792 | Mixer | 0.038 | 0.075 |
 | industrial compact water mill | Normal | 9 | 0 | 0 | 0 | 0 | 1792 | Mixer | 0.036 | 0.073 |
 | industrial compact water mill | Expert | 9 | 30 | 0 | 0 | 0 | 2304 | Mixer | 0.036 | 0.072 |
