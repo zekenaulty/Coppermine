@@ -191,7 +191,7 @@ class MaterialsShelf(unittest.TestCase):
         expected = ["supplies", "growing", "building", "parts", "tools", "machines", "golems", "materials"]
         self.assertEqual([s["id"] for s in self.shop["shelves"]], expected)
         self.assertEqual({o["shelf"] for o in self.shop["offers"]}, set(expected))
-        java = (quests.ROOT / "demo/src/main/java/dev/mycraft/copperline/MiningShop.java").read_text()
+        java = (quests.ROOT / "coppermine/src/main/java/dev/zythis/coppermine/MiningShop.java").read_text()
         enum = java.split("enum Shelf {", 1)[1].split(";", 1)[0]
         navigation = [(name.lower(), label) for name, label in re.findall(r'([A-Z]+)\("([^"]+)"\)', enum)]
         self.assertEqual(navigation, [(s["id"], s["label"]) for s in self.shop["shelves"]])

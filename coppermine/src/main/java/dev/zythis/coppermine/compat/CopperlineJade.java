@@ -1,0 +1,95 @@
+package dev.zythis.coppermine.compat;
+
+import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
+import com.simibubi.create.content.equipment.goggles.GogglesItem;
+import dev.zythis.coppermine.GardenPotBlock;
+import dev.zythis.coppermine.GardenPotEntity;
+import java.util.ArrayList;
+import java.util.Locale;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.contents.PlainTextContents;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
+import snownee.jade.api.BlockAccessor;
+import snownee.jade.api.IBlockComponentProvider;
+import snownee.jade.api.ITooltip;
+import snownee.jade.api.IWailaClientRegistration;
+import snownee.jade.api.IWailaPlugin;
+import snownee.jade.api.WailaPlugin;
+import snownee.jade.api.config.IPluginConfig;
+
+/**
+ * Jade's crosshair panel for Copperline blocks. Garden pots show their plant, how fast it grows and how long it has
+ * left; our machines show the same readout Create's goggles give, for a player not wearing goggles (with goggles on,
+ * Create's own panel already shows it). Inventories come from Jade itself through the blocks' item handlers.
+ * Everything here reads the client's copy of the block entity, so it needs nothing from the server.
+ */
+@WailaPlugin
+public final class CopperlineJade implements IWailaPlugin {
+    @Override public void registerClient(IWailaClientRegistration r){
+        r.registerBlockComponent(Pot.INSTANCE,GardenPotBlock.class);
+        r.registerBlockComponent(Readout.INSTANCE,Block.class);
+        r.registerBlockComponent(Gates.INSTANCE,Block.class);
+    }
+
+    enum Gates implements IBlockComponentProvider{
+        INSTANCE;
+        @Override public ResourceLocation getUid(){return ResourceLocation.fromNamespaceAndPath("mycraft","gate_guide");}
+        @Override public void appendTooltip(ITooltip tip,BlockAccessor at,IPluginConfig config){
+            var block=at.getBlockState().getBlock();
+            if(!(block instanceof dev.zythis.coppermine.HubContent.GateBlock)&&!(block instanceof dev.zythis.coppermine.WildsContent.GateBlock)&&block!=dev.zythis.coppermine.DungeonContent.GATE.get())return;
+            String id=BuiltInRegistries.BLOCK.getKey(block).getPath();
+            tip.add(Component.translatable("guide.mycraft.gate."+id).withStyle(ChatFormatting.AQUA));
+            tip.add(Component.translatable("guide.mycraft.gate.use"));
+            if(at.showDetails())tip.add(Component.translatable("guide.mycraft.gate.move").withStyle(ChatFormatting.GRAY));
+        }
+    }
+
+    enum Pot implements IBlockComponentProvider{
+        INSTANCE;
+        final ResourceLocation id=ResourceLocation.fromNamespaceAndPath("mycraft","garden_pot");
+        @Override public ResourceLocation getUid(){return id;}
+        @Override public void appendTooltip(ITooltip tip,BlockAccessor at,IPluginConfig config){
+            if(!(at.getBlockEntity() instanceof GardenPotEntity pot))return;
+            if(pot.planted())tip.add(Component.translatable("jade.mycraft.pot.plant",pot.plant().getHoverName()));
+            tip.add(Component.literal(pot.status()).withStyle(pot.ready()?ChatFormatting.GREEN:pot.canGrow()||!pot.planted()?ChatFormatting.GRAY:ChatFormatting.RED));
+            if(!pot.planted()||pot.ready()||!pot.canGrow())return;
+            float perSecond=Math.max(1,at.tickRate());
+            int left=pot.ticksLeft();
+            tip.add(Component.translatable("jade.mycraft.pot.left",duration((int)Math.ceil(left/perSecond))));
+            MutableComponent rate=Component.translatable(pot.rate()>1?"jade.mycraft.pot.rate_watered":"jade.mycraft.pot.rate",
+                duration((int)Math.ceil(GardenPotEntity.ripenTicks(pot.tree(),pot.rate(),false)/perSecond)));
+            if(pot.fed())rate.append(Component.translatable("jade.mycraft.pot.fed"));
+            tip.add(rate.withStyle(ChatFormatting.DARK_GRAY));
+            if(pot.water()>0)tip.add(Component.translatable("jade.mycraft.pot.water",pot.water(),GardenPotEntity.WATER_CAPACITY).withStyle(ChatFormatting.DARK_AQUA));
+        }
+    }
+    static String duration(int seconds){
+        return seconds<60?seconds+" s":String.format(Locale.ROOT,"%d:%02d",seconds/60,seconds%60);
+    }
+
+    /** Our machines' goggle readout. Lines are indented for Create's goggle icon; Jade lays its own lines out. */
+    enum Readout implements IBlockComponentProvider{
+        INSTANCE;
+        final ResourceLocation id=ResourceLocation.fromNamespaceAndPath("mycraft","machine_readout");
+        @Override public ResourceLocation getUid(){return id;}
+        @Override public void appendTooltip(ITooltip tip,BlockAccessor at,IPluginConfig config){
+            var be=at.getBlockEntity();
+            if(!(be instanceof IHaveGoggleInformation goggles)||at.getPlayer()==null||GogglesItem.isWearingGoggles(at.getPlayer()))return;
+            var type=BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(be.getType());
+            if(type==null||!type.getNamespace().equals("mycraft"))return;
+            var lines=new ArrayList<Component>();
+            try{goggles.addToGoggleTooltip(lines,at.showDetails());}catch(RuntimeException e){return;} // a half-synced machine must not break the panel
+            for(var line:lines)if(!line.getString().isBlank())tip.add(trimmed(line));
+        }
+    }
+    static Component trimmed(Component line){
+        if(!(line.getContents() instanceof PlainTextContents.LiteralContents text)||!text.text().startsWith(" "))return line;
+        var out=Component.literal(text.text().stripLeading()).setStyle(line.getStyle());
+        for(var part:line.getSiblings())out.append(part);
+        return out;
+    }
+}

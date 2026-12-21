@@ -1,0 +1,67 @@
+package dev.zythis.coppermine.client;
+
+import dev.zythis.coppermine.StorageTransferMenu;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.Rect2i;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
+
+/** Keeps a real external item slot and its controls inside the native container interaction boundary. */
+public abstract class TransferDockScreen<T extends AbstractContainerMenu & StorageTransferMenu> extends StationInventoryScreen<T> {
+    private TransferDockUi transferUi;
+
+    protected TransferDockScreen(T menu, Inventory inventory, Component title) { super(menu, inventory, title); }
+
+    /** Called after the screen has positioned its existing content and navigation rail. */
+    protected final void initTransferDock() {
+        initStationInventory();
+        transferUi = new TransferDockUi(leftPos, topPos, width, menu.transferDock(),
+            () -> menu.getCarried().isEmpty(), this::addRenderableWidget, this::stationButton);
+    }
+
+    protected final void renderTransferDock(GuiGraphics graphics) {
+        renderStationInventory(graphics);
+        if (transferUi != null) transferUi.render(graphics, font);
+    }
+
+    protected final List<Rect2i> withTransferArea(List<Rect2i> areas) {
+        areas = withStationInventoryArea(areas);
+        if (transferUi == null || !transferUi.visible()) return areas;
+        var result = new ArrayList<>(areas); result.add(transferUi.area()); return List.copyOf(result);
+    }
+
+    public List<Rect2i> capabilityAreas() { return withTransferArea(List.of()); }
+
+    private boolean overTransfer(double x, double y) { return transferUi != null && transferUi.contains(x, y); }
+
+    @Override protected boolean overStationControls(double x, double y) {
+        return super.overStationControls(x, y) || overTransfer(x, y) && !transferUi.overSlot(x, y);
+    }
+
+    @Override protected boolean hasClickedOutside(double x, double y, int left, int top, int button) {
+        return !overTransfer(x, y) && super.hasClickedOutside(x, y, left, top, button);
+    }
+
+    @Override protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
+        var lines = super.getTooltipFromContainerItem(stack);
+        if (hoveredSlot == null || hoveredSlot.index != menu.transferDock().slotIndex()) return lines;
+        var result = new ArrayList<>(lines);
+        result.add(menu.transferDock().status());
+        return result;
+    }
+
+    @Override protected void containerTick() {
+        super.containerTick(); if (transferUi != null) transferUi.sync();
+    }
+
+    @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        if (transferUi != null) transferUi.sync();
+        super.render(graphics, mouseX, mouseY, partialTick);
+        if (transferUi != null) transferUi.renderTooltip(graphics, font, mouseX, mouseY,
+            !menu.getSlot(menu.transferDock().slotIndex()).hasItem());
+    }
+}

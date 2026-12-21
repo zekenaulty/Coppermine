@@ -1,0 +1,130 @@
+package dev.zythis.coppermine;
+
+import com.google.gson.JsonParser;
+import com.mojang.logging.LogUtils;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.Filterable;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.WrittenBookContent;
+import java.util.*;
+
+final class Journal {
+    private Journal() {}
+    static final String MARK="mycraft_copperline_folio";
+    static boolean isFolio(ItemStack s) {
+        return s.is(Items.WRITTEN_BOOK) && s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).contains(MARK);
+    }
+    static String service(ServerPlayer p) {
+        var d=Copperline.data(p);
+        String line;
+        if (!d.contains(Copperline.HOME)) line="Choose a home address. Crouch-use a copper ingot on your Project Table.";
+        else if (!d.contains(Copperline.FIELD)) line="Home is signed. Sign a freight node 96 horizontal blocks away, or fit both ends with Transit Nodes to span worlds.";
+        else if (!Copperline.has(p,Copperline.AGE)) line="Both addresses are signed. The barrels still store items separately. Witness four stone reaching the kiln chest to open Resonance.";
+        else if (!Copperline.has(p,Copperline.PRESS)) line="Both addresses are signed. Freight is closed. Leave a copper sheet on the depot under a turning press. Crouch-use a copper ingot or an Omni-Tool on the depot.";
+        else if (!d.getBoolean("attuned")) line="Freight is closed. Load both signed stations, then crouch-use a copper sheet at home to open the line.";
+        else if (!Copperline.has(p,Copperline.DELIVERY)) line="Freight is open. Crouch-use redstone dust on a station to send up to eight items from the first available storage slot.";
+        else if (!Copperline.has(p,Copperline.RETURN_FREIGHT)) {
+            String reverse=switch(d.getString("firstDirection")) {
+                case Copperline.HOME -> " from the node to home";
+                case Copperline.FIELD -> " from home to the node";
+                default -> " in the opposite direction";
+            };
+            line="Freight is open. To open passenger service, send a return load"+reverse+" using one redstone dust.";
+        } else line="Freight is open. Crouch-use redstone dust to send cargo. At a same-world stop, crouch-use a Hearthstone and carry one sheet of paper to ride.";
+        return line;
+    }
+    static String status(ServerPlayer p) {
+        var d=Copperline.data(p);
+        String line=service(p);
+        if(d.contains("batch"))line+=" Kiln witness active.";
+        return line;
+    }
+    static String stationStatus(ServerPlayer p,String here) {
+        var d=Copperline.data(p);
+        String there=here.equals(Copperline.HOME)?Copperline.FIELD:Copperline.HOME;
+        String line=Copperline.label(d,here)+(d.contains(there)?" → "+Copperline.label(d,there):"")+". "+status(p);
+        if(Copperline.inSiteWorld(p,d,there)&&d.getBoolean("attuned")&&!Postmark.loaded(p.serverLevel(),Copperline.site(d,there)))
+            line+=" The far chunk is unloaded. Use the FTB map (M, then C) to claim and force-load the station chunk.";
+        return line;
+    }
+    static void page(List<Filterable<Component>> pages,String title,String body) {
+        // Player data such as custom cargo names can be long. Keep pages comfortably within vanilla's book viewport.
+        StringBuilder b=new StringBuilder(title+"\n\n");int limit=175;
+        for(String word:body.split("\\s+")){
+            if(b.length()+word.length()+1>limit){pages.add(Filterable.passThrough(Component.literal(b.toString().stripTrailing())));b.setLength(0);}
+            b.append(word.length()>45?word.substring(0,44)+"…":word).append(' ');
+        }
+        if(!b.isEmpty())pages.add(Filterable.passThrough(Component.literal(b.toString().stripTrailing())));
+    }
+    static WrittenBookContent content(ServerPlayer p) {
+        var d=Copperline.data(p);var pages=new ArrayList<Filterable<Component>>();
+        page(pages,"THE COPPERLINE","Ada Pike • field copy. Two addresses left blank. “If the far end can answer, the line is still there.” Press E. Open the quest book to I · Fieldwork.");
+        page(pages,"AT THE WORKSHOP","Open “Your first Project Table” in Fieldwork. Set out a torch recipe and pin it. When you return from a shift, the next batch is already laid out.");
+        page(pages,"HOW TO READ THE LINE","Crouch and use a copper ingot or a working Omni-Tool on a furnace, station barrel or press depot to inspect it. Both are kept. Ordinary use still opens containers.");
+        if(d.contains(Copperline.HOME)||d.contains(Copperline.FIELD))page(pages,"STATION SERVICE",service(p));
+        var res=p.server.getResourceManager().getResource(Copperline.id("copperline/journal.json"));
+        if(res.isPresent())try(var reader=res.get().openAsReader()){
+            for(var json:JsonParser.parseReader(reader).getAsJsonArray()){
+                var entry=json.getAsJsonObject();boolean visible=true;
+                for(var req:entry.getAsJsonArray("requires")){
+                    var id=net.minecraft.resources.ResourceLocation.parse(req.getAsString());
+                    var a=p.server.getAdvancements().get(id);
+                    visible &= a!=null && p.getAdvancements().getOrStartProgress(a).isDone();
+                }
+                if(visible) {
+                    String body=entry.get("text").getAsString();
+                    if (entry.get("id").getAsString().equals("assay.quarry_postage") && d.contains(Copperline.QUARRY_MANIFEST))
+                        body+=" "+d.getString(Copperline.QUARRY_MANIFEST);
+                    page(pages,entry.get("title").getAsString(),body);
+                }
+            }
+        }catch(Exception ex){LogUtils.getLogger().warn("Cannot read the Copperline journal entries",ex);}
+        Postmark.appendPages(p,pages);
+        for(String k:List.of("home","field"))if(d.contains(k)){
+            BlockPos pos=Copperline.site(d,k);
+            page(pages,k.equals("home")?"HOME REGISTER":"FIELD REGISTER",Copperline.label(d,k)+" · "+Copperline.worldName(Copperline.siteDimension(d,k))+" · "+d.getString(k+"Biome")+". Recorded at "+Copperline.coords(pos)+". The place you chose can be found again without a map marker.");
+        }
+        if(d.contains("home")&&d.contains("field")&&Copperline.siteDimension(d,"home").equals(Copperline.siteDimension(d,"field"))){
+            var h=Copperline.site(d,"home");var f=Copperline.site(d,"field");
+            int dx=f.getX()-h.getX(), dz=f.getZ()-h.getZ();
+            page(pages,"ROUTE SKETCH","Home to field: "+Math.abs(dx)+(dx<0?" west":" east")+", "+Math.abs(dz)+(dz<0?" north":" south")+". Straight-line distance "+Math.round(Math.hypot(dx,dz))+" blocks. The safe path is yours to find.");
+        }
+        if(d.contains("firstCargo"))page(pages,"FIRST POSTMARK",d.getString("firstCargo")+" travelled from "+d.getString("firstFrom")+" to "+d.getString("firstTo")+" at "+Copperline.coords(BlockPos.of(d.getLong("firstDestination")))+". "+firstCargoLine(d.getString("firstCargoKind")));
+        if(d.getInt("trips")>0)page(pages,"FREIGHT RECEIPT","Last received at "+d.getString("arrival")+": "+d.getString("cargo")+". Successful dispatches: "+d.getInt("trips")+".");
+        if(d.getInt("rides")>0)page(pages,"PASSENGER REGISTER","Last arrival at "+d.getString("lastPassengerArrival")+" · "+Copperline.coords(BlockPos.of(d.getLong("lastPassengerSite")))+". Journeys taken: "+d.getInt("rides")+".");
+        StationEntry.appendPages(p,pages);
+        page(pages,"LOOSE LEAF","/coppermine status shows the next operation. /coppermine journal restores a lost copy.");
+        page(pages,"STATION LABELS","Stand at the address and use /coppermine name home NAME or /coppermine name node NAME. Use /coppermine release home or node to relocate it.");
+        return new WrittenBookContent(Filterable.passThrough("The Copperline"),"Ada Pike",0,pages,true);
+    }
+    static String firstCargoLine(String kind) {
+        return switch(kind){
+            case "light" -> "Light, on the very first ticket. Ada drew a little flame beside that column.";
+            case "provisions" -> "Provisions on the first ticket. There is a crumb pressed into Ada’s copy.";
+            case "building" -> "Building stock on the first ticket. Ada ruled the margin like the outline of a window.";
+            default -> "Ada left two blank addresses because the next keeper would choose where the line went.";
+        };
+    }
+    static void issue(ServerPlayer p) {
+        var inventory=p.getInventory();
+        for(int i=0;i<inventory.getContainerSize();i++)if(isFolio(inventory.getItem(i))){refresh(p);Copperline.say(p,"Your Copperline folio is up to date.");return;}
+        ItemStack s=new ItemStack(Items.WRITTEN_BOOK);var tag=new CompoundTag();tag.putBoolean(MARK,true);
+        s.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
+        s.set(DataComponents.WRITTEN_BOOK_CONTENT,content(p));
+        // A full inventory should never throw a book on the ground or grant an endless stream of drops.
+        if(inventory.add(s)){Copperline.data(p).putBoolean("issued",true);p.inventoryMenu.broadcastChanges();}
+        else Copperline.say(p,"Make one inventory slot available, then use /coppermine journal.");
+    }
+    static void refresh(ServerPlayer p) {
+        WrittenBookContent c=null;var inv=p.getInventory();for(int i=0;i<inv.getContainerSize();i++){
+            var s=inv.getItem(i);if(isFolio(s)){if(c==null)c=content(p);s.set(DataComponents.WRITTEN_BOOK_CONTENT,c);}
+        }
+        if(c!=null){inv.setChanged();p.inventoryMenu.broadcastChanges();}
+    }
+}

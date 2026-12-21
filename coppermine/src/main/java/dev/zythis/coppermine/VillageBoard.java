@@ -1,0 +1,355 @@
+package dev.zythis.coppermine;
+
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * The village noticeboard (#258): every Village Works and Village on the Clock commission of one settlement, read
+ * from the records those systems already keep. The board keeps no quest state of its own. Accepting a job here picks
+ * its requester as crouch-using that resident would, and remembers which job you chose until you start its plot,
+ * where the commission's own accept, inspection, claim and payout run unchanged.
+ */
+final class VillageBoard {
+    /** The ledger key of a job accepted at a board whose plot isn't started yet. */
+    static final String PENDING = "BoardJob";
+    /** How close a player stands to use a board. */
+    static final int USE_RANGE = 8;
+
+    /** A job's standing for this player, in the order the client reads them. */
+    enum Status { AVAILABLE, LOCKED, BUSY, ACCEPTED, ACTIVE, DONE }
+
+    /** One listing. {@code contact} is the resident who would issue it, or null. */
+    record Job(String id, String title, String type, int tier, String requester, Villager contact, String objective,
+               ItemStack parcel, List<String> rewards, Status status, List<String> notes, String progress) {}
+
+    /** A board's whole view: its settlement, or why it has none, and the jobs. */
+    record Listing(String village, String label, String standing, int reputation, List<Job> jobs, String problem) {
+        Job find(String id) { return jobs.stream().filter(job -> job.id.equals(id)).findFirst().orElse(null); }
+    }
+
+    private static final Map<String, String> OBJECTIVES = Map.ofEntries(
+        Map.entry("walk", "Build a lit footpath from the plan on a fresh plot."),
+        Map.entry("canopy", "Raise a roof over an open meeting space from the plan."),
+        Map.entry("garden", "Lay out the growing beds from the plan and raise their crops."),
+        Map.entry("depot", "Build the covered public receiving depot from the plan."),
+        Map.entry("ore_mill", "Build the ore mill. A powered Cobble Crucible must supply all three milling passes."),
+        Map.entry("ore_crusher", "Build the crushing plant. The two-pass gravel column must supply the paired rolls."),
+        Map.entry("wash_mill", "Build the wash and kiln mill. Iron fines must reach the washer, and the kiln must make metal."),
+        Map.entry("wash_crusher", "Build the wash and kiln crushing plant. Mixed fines must be filtered, washed and turned into metal."),
+        Map.entry("quarry_station", "Build the quarry refinery station and finish a real roll batch."),
+        Map.entry("refinery_crew", "Build the crew hall. A coupled Artisan must finish and deposit its ordered batch."),
+        Map.entry("press_shed", "Build the press crew shed. A powered Press Golem must deliver its requested batch."),
+        Map.entry("mixer_shed", "Build the mixer crew shed. A powered Mixer Golem must deliver its requested batch."),
+        Map.entry("gardener_yard", "Build the crew yard. A Gardener must keep a crop or tree harvest from a local or registered pot."),
+        Map.entry("dispatch_post", "Build the dispatch post. A mobile golem must deliver eight shafts to it."),
+        Map.entry("freight_yard", "Build the receiving yard. A mobile golem must deliver eight copper ingots to it."),
+        Map.entry("watch_store", "Build the watch store so it matches the inspected blueprint."),
+        Map.entry("lumber_mill", "Commission the works quarter's lumber mill: its saw cuts planks, and a mobile golem delivers eight bone meal to the pot's barrel."),
+        Map.entry("dressing_works", "Commission the works quarter's ore dressing works: its last millstone grinds, and its wash depot washes iron fines."));
+
+    private VillageBoard() {}
+
+    /** Every job id in board order: the Village Works, then the specialists' contracts. */
+    static List<String> ids() {
+        var out = new ArrayList<String>();
+        for (var plan : VillageBlueprint.values()) out.add(id(plan));
+        for (var contract : VillageIndustry.CONTRACTS) out.add(contract.key());
+        return out;
+    }
+
+    private static String id(VillageBlueprint plan) { return plan.name().toLowerCase(Locale.ROOT); }
+
+    private static VillageBlueprint works(String id) {
+        for (var plan : VillageBlueprint.values()) if (id(plan).equals(id)) return plan;
+        return null;
+    }
+
+    /** The adult residents of {@code village} near the board. */
+    static List<Villager> residents(ServerLevel level, BlockPos board, String village) {
+        var box = new AABB(board).inflate(VillageCommissions.REACH * 2);
+        return level.getEntitiesOfClass(Villager.class, box, villager -> villager.isAlive() && !villager.isBaby()
+            && village.equals(VillageCommissions.settlement(level, villager)));
+    }
+
+    private static double distance(Villager villager, BlockPos board) {
+        return villager.distanceToSqr(Vec3.atCenterOf(board));
+    }
+
+    private static String where(Villager villager, BlockPos board) {
+        return villager.getName().getString() + ", " + Math.round(Math.sqrt(distance(villager, board))) + " blocks away";
+    }
+
+    private static int marks(ServerPlayer player, String skill, int base) {
+        return base + TradeRanks.commissionBonus(switch (skill) {
+            case "Mining" -> MiningSkill.rank(player);
+            case "Harvest" -> HarvestSkill.rank(player);
+            default -> BuilderSkill.rank(player);
+        }, base);
+    }
+
+    private static String article(String noun) {
+        return ("AEIOU".indexOf(Character.toUpperCase(noun.charAt(0))) >= 0 ? "An " : "A ") + noun;
+    }
+
+    private static String title(String district) {
+        return district.isEmpty() ? "Industry" : district.substring(0, 1).toUpperCase(Locale.ROOT) + district.substring(1);
+    }
+
+    /** What the board at {@code board} shows {@code player}. */
+    static Listing listing(ServerPlayer player, BlockPos board) {
+        var level = player.serverLevel();
+        var village = VillageCommissions.settlementAt(level, board);
+        if (village.isEmpty())
+            return new Listing("", "", "", 0, List.of(), "This noticeboard needs a village meeting bell within "
+                + VillageCommissions.REACH + " blocks.");
+        var registry = VillageCommissions.Villages.in(level);
+        var site = registry.site(village);
+        var ledger = VillageCommissions.ledger(player);
+        VillageCommissions.adoptRecords(ledger, site, village);
+        int reputation = ledger.getCompound("Reputation").getInt(village);
+        var center = BlockPos.of(site.contains("Island") ? site.getLong("Island") : site.getLong("Center"));
+        String label = (site.contains("Island") ? "Island village at " : "Village at ") + center.getX() + ", " + center.getZ();
+        String standing = VillageIndustry.progress(site);
+
+        var residents = residents(level, board, village);
+        var anyone = residents.stream().min(Comparator.comparingDouble(villager -> distance(villager, board))).orElse(null);
+        var worksProject = ledger.getCompound(VillageCommissions.PROJECT);
+        var industryProject = ledger.getCompound(VillageIndustry.ACTIVE);
+        var pending = ledger.getCompound(PENDING);
+        String dimension = level.dimension().location().toString();
+        // One commission at a time across both systems, as their own accept paths require.
+        String busy = !worksProject.isEmpty() ? VillageBlueprint.valueOf(worksProject.getString("Plan")).title
+            : !industryProject.isEmpty() && VillageIndustry.contract(industryProject.getString("Plan")) != null
+                ? VillageIndustry.contract(industryProject.getString("Plan")).plan().title() : "";
+        boolean canBuild = VillageCommissions.mayBuild(player);
+
+        var jobs = new ArrayList<Job>();
+        for (var plan : VillageBlueprint.values()) {
+            String id = id(plan);
+            var notes = new ArrayList<String>();
+            String progress = "";
+            Status status;
+            if (VillageCommissions.paid(ledger, village, plan)) status = Status.DONE;
+            else if (!worksProject.isEmpty() && worksProject.getString("Plan").equals(plan.name())
+                    && worksProject.getString("Village").equals(village)) {
+                status = Status.ACTIVE;
+                progress = worksProgress(level, worksProject);
+            } else {
+                if (plan == VillageBlueprint.DEPOT && reputation < 180)
+                    notes.add("180 village reputation (you have " + reputation + ")");
+                if (anyone == null) notes.add("An adult resident near this board");
+                status = !notes.isEmpty() ? Status.LOCKED : accepted(pending, id, village, dimension) ? Status.ACCEPTED
+                    : !busy.isEmpty() ? Status.BUSY : !canBuild ? Status.BUSY : Status.AVAILABLE;
+                if (status == Status.BUSY) notes.add(busy.isEmpty() ? "Commissions are built in survival"
+                    : "Finish or cancel your " + busy + " commission first");
+            }
+            var parcel = plan.reward.get();
+            var rewards = List.of(parcel.getCount() + " × " + parcel.getHoverName().getString(), "+" + plan.xp + " XP",
+                "+" + marks(player, plan.skill, plan.marks) + " " + plan.skill + " marks",
+                "+" + plan.reputation + " village reputation", "+" + plan.trust + " trust with your contact");
+            jobs.add(new Job(id, plan.title, "Public works", plan == VillageBlueprint.DEPOT ? 2 : 1, "Any resident",
+                status == Status.ACTIVE || status == Status.DONE ? null : anyone, OBJECTIVES.get(id), parcel, rewards,
+                status, notes, progress));
+        }
+        var villageXp = site.getInt("VillageXp");
+        int villageLevel = VillageIndustry.rank(villageXp, VillageIndustry.VILLAGE_XP);
+        for (var contract : VillageIndustry.CONTRACTS) {
+            String id = contract.key();
+            var notes = new ArrayList<String>();
+            String progress = "";
+            var giver = residents.stream().filter(contract.role()::matches)
+                .max(Comparator.comparingInt(VillageIndustry::jobXp)
+                    .thenComparing(Comparator.comparingDouble((Villager villager) -> distance(villager, board)).reversed()))
+                .orElse(null);
+            Status status;
+            if (VillageIndustry.paid(player, village, contract)) status = Status.DONE;
+            else if (!industryProject.isEmpty() && industryProject.getString("Plan").equals(id)
+                    && industryProject.getString("Village").equals(village)) {
+                status = Status.ACTIVE;
+                progress = industryProgress(contract, industryProject);
+            } else {
+                if (villageLevel < contract.villageRank())
+                    notes.add("Village level " + contract.villageRank() + " (now " + villageLevel + ")");
+                if (giver == null) notes.add(article(contract.role().title) + " living in this village");
+                else {
+                    int job = VillageIndustry.rank(VillageIndustry.jobXp(giver), VillageIndustry.JOB_XP);
+                    if (job < contract.jobRank())
+                        notes.add(contract.role().title + " level " + contract.jobRank() + " (best here: " + job + ")");
+                }
+                if (reputation < contract.reputation())
+                    notes.add(contract.reputation() + " village reputation (you have " + reputation + ")");
+                status = !notes.isEmpty() ? Status.LOCKED : accepted(pending, id, village, dimension) ? Status.ACCEPTED
+                    : !busy.isEmpty() || !canBuild ? Status.BUSY : Status.AVAILABLE;
+                if (status == Status.BUSY) notes.add(busy.isEmpty() ? "Commissions are built in survival"
+                    : "Finish or cancel your " + busy + " commission first");
+            }
+            var parcel = contract.parcel();
+            int civic = Math.max(150, contract.xp() / 5), job = Math.max(45, contract.xp() / 16);
+            var rewards = new ArrayList<>(List.of(parcel.getCount() + " × " + parcel.getHoverName().getString(),
+                "+" + contract.xp() + " XP", "+" + marks(player, contract.skill(), contract.marks()) + " " + contract.skill() + " marks",
+                "+" + civic + " village XP and reputation", "+" + job + " job XP and trust for the " + contract.role().title));
+            var plan = contract.plan();
+            jobs.add(new Job(id, plan == null ? id : plan.title(), title(plan == null ? "" : plan.district()),
+                contract.villageRank(), contract.role().title,
+                status == Status.ACTIVE || status == Status.DONE ? null : giver, OBJECTIVES.getOrDefault(id, ""), parcel,
+                rewards, status, notes, progress));
+        }
+        return new Listing(village, label, standing, reputation, jobs, "");
+    }
+
+    private static boolean accepted(CompoundTag pending, String id, String village, String dimension) {
+        return pending.getString("Job").equals(id) && pending.getString("Village").equals(village)
+            && pending.getString("Dimension").equals(dimension);
+    }
+
+    private static String worksProgress(ServerLevel level, CompoundTag project) {
+        var plan = VillageBlueprint.valueOf(project.getString("Plan"));
+        var anchor = BlockPos.of(project.getLong("Anchor"));
+        String place = "Plot at " + anchor.toShortString() + " facing " + project.getString("Facing");
+        if (!project.getString("Dimension").equals(level.dimension().location().toString())) return place + " · in another world";
+        var cells = plan.cells(anchor, Direction.byName(project.getString("Facing")));
+        if (cells.stream().anyMatch(cell -> !level.hasChunkAt(cell.pos()))) return place;
+        long done = cells.stream().filter(cell -> VillageBlueprint.matches(level, cell)).count();
+        return place + " · " + done + " of " + cells.size() + " blocks match. Show it to a resident here to claim it.";
+    }
+
+    private static String industryProgress(VillageIndustry.Contract contract, CompoundTag project) {
+        var corner = BlockPos.of(project.getLong("Origin"));
+        String text = "Floor corner " + corner.toShortString() + " · " + project.getString("Rotation").toLowerCase(Locale.ROOT).replace('_', ' ');
+        if (!contract.cargo().isEmpty())
+            text += " · Delivered " + project.getInt("Delivered") + "/" + VillageIndustry.DELIVERY;
+        return text + ". Show it to the " + contract.role().title + " who commissioned it to claim it.";
+    }
+
+    /** The listing as the client reads it. */
+    static CompoundTag snapshot(ServerPlayer player, BlockPos board) {
+        var listing = listing(player, board);
+        var tag = new CompoundTag();
+        tag.putString("Problem", listing.problem());
+        tag.putString("Village", listing.label());
+        tag.putString("Standing", listing.standing());
+        tag.putInt("Reputation", listing.reputation());
+        var jobs = new ListTag();
+        for (var job : listing.jobs()) {
+            var entry = new CompoundTag();
+            entry.putString("Id", job.id());
+            entry.putString("Title", job.title());
+            entry.putString("Type", job.type());
+            entry.putInt("Tier", job.tier());
+            entry.putString("Requester", job.requester());
+            entry.putString("Contact", job.contact() == null ? "" : where(job.contact(), board));
+            entry.putString("Objective", job.objective());
+            if (!job.parcel().isEmpty()) entry.put("Icon", job.parcel().save(player.registryAccess()));
+            entry.put("Rewards", strings(job.rewards()));
+            entry.putInt("Status", job.status().ordinal());
+            entry.put("Notes", strings(job.notes()));
+            entry.putString("Progress", job.progress());
+            jobs.add(entry);
+        }
+        tag.put("Jobs", jobs);
+        return tag;
+    }
+
+    private static ListTag strings(List<String> lines) {
+        var list = new ListTag();
+        for (var line : lines) list.add(StringTag.valueOf(line));
+        return list;
+    }
+
+    static boolean near(ServerPlayer player, BlockPos board) {
+        return player.level().getBlockState(board).is(VillageBoardContent.BOARD.get())
+            && player.distanceToSqr(Vec3.atCenterOf(board)) <= USE_RANGE * USE_RANGE;
+    }
+
+    /**
+     * Accept a job at the board: its requester becomes your contact, as crouch-using that resident would make it, and
+     * the board remembers the job until you start its plot. Nothing is claimed or built yet.
+     */
+    static boolean accept(ServerPlayer player, BlockPos board, String id) {
+        if (!near(player, board)) return false;
+        var listing = listing(player, board);
+        var job = listing.find(id);
+        if (job == null) return false;
+        if (job.status() != Status.AVAILABLE && job.status() != Status.ACCEPTED || job.contact() == null) {
+            Copperline.say(player, job.title() + (job.notes().isEmpty() ? " isn't open to you." : " needs " + String.join(" · ", job.notes()) + "."));
+            return false;
+        }
+        var ledger = VillageCommissions.ledger(player);
+        String dimension = player.level().dimension().location().toString();
+        ledger.putUUID("Contact", job.contact().getUUID());
+        ledger.putString("ContactDimension", dimension);
+        var pending = new CompoundTag();
+        pending.putString("Job", id);
+        pending.putString("Village", listing.village());
+        pending.putString("Dimension", dimension);
+        pending.putUUID("Requester", job.contact().getUUID());
+        pending.putLong("Board", board.asLong());
+        ledger.put(PENDING, pending);
+        Copperline.say(player, job.title() + " accepted at the noticeboard. Your contact is " + where(job.contact(), board) + ".");
+        Copperline.say(player, works(id) != null
+            ? "Stand at the near left corner of a clear plot within " + VillageCommissions.REACH + " blocks of them, face into it, then:"
+            : "Stand at one corner of the build site facing its length, within 48 blocks of them. The block under your feet is the floor origin. Then:");
+        VillageCommissions.action(player, "[Start the plot here]", "board start");
+        VillageCommissions.action(player, "[Cancel]", "board cancel");
+        return true;
+    }
+
+    /** Start the plot of the job accepted at a board, through the commission's own accept. */
+    static int start(ServerPlayer player) {
+        var ledger = VillageCommissions.ledger(player);
+        var pending = ledger.getCompound(PENDING);
+        if (pending.isEmpty()) {
+            Copperline.say(player, "Accept a job at a village noticeboard first.");
+            return 0;
+        }
+        if (!pending.getString("Dimension").equals(player.level().dimension().location().toString())
+                || !(player.serverLevel().getEntity(pending.getUUID("Requester")) instanceof Villager contact) || !contact.isAlive()) {
+            Copperline.say(player, "Your contact for this job isn't nearby. Go back to the village, or accept the job again at its noticeboard.");
+            return 0;
+        }
+        // Your contact is the job's requester again, even if you have spoken to someone else since.
+        ledger.putUUID("Contact", contact.getUUID());
+        ledger.putString("ContactDimension", pending.getString("Dimension"));
+        String id = pending.getString("Job");
+        var plan = works(id);
+        var contract = plan == null ? VillageIndustry.contract(id) : null;
+        if (plan == null && contract == null) {
+            ledger.remove(PENDING);
+            return 0;
+        }
+        int started = plan != null ? VillageCommissions.accept(player, plan) : VillageIndustry.accept(player, contract);
+        if (started > 0) ledger.remove(PENDING);
+        return started;
+    }
+
+    static int cancel(ServerPlayer player) {
+        var ledger = VillageCommissions.ledger(player);
+        if (ledger.getCompound(PENDING).isEmpty()) return 0;
+        ledger.remove(PENDING);
+        Copperline.say(player, "The noticeboard job is set aside. Its notice stays on the board.");
+        return 1;
+    }
+
+    static LiteralArgumentBuilder<CommandSourceStack> commands() {
+        return Commands.literal("board")
+            .then(Commands.literal("start").executes(ctx -> start(ctx.getSource().getPlayerOrException())))
+            .then(Commands.literal("cancel").executes(ctx -> cancel(ctx.getSource().getPlayerOrException())));
+    }
+}

@@ -10,12 +10,12 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CHAPTERS = ROOT / "demo/content/chapters"
-QUESTS = ROOT / "demo/overrides/config/ftbquests/quests"
-RES = ROOT / "demo/src/main/resources/data"
+CHAPTERS = ROOT / "coppermine/content/chapters"
+QUESTS = ROOT / "coppermine/overrides/config/ftbquests/quests"
+RES = ROOT / "coppermine/src/main/resources/data"
 JOURNAL = RES / "mycraft/copperline/journal.json"
-SCHEMA = ROOT / "demo/schema/chapter.schema.json"
-REWARDS = ROOT / "demo/schema/rewards.json"
+SCHEMA = ROOT / "coppermine/schema/chapter.schema.json"
+REWARDS = ROOT / "coppermine/schema/rewards.json"
 
 
 class Invalid(ValueError):

@@ -1,0 +1,261 @@
+package dev.zythis.coppermine;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.WeakHashMap;
+import java.util.function.Predicate;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+
+/** A single station viewer's read-only projection. No block targets, NBT or routes are accepted from the client. */
+public final class StationExplorer {
+    static final int MAX_NODES = 32, MAX_RULES = 24;
+    private static final Direction[] SIDES = Direction.values();
+    private static final WeakHashMap<MinecraftServer, Budget> BUDGETS = new WeakHashMap<>();
+    private long nextScan;
+    private int serial;
+    private Snapshot received;
+
+    // Server thread only. Discard excess work instead of building a queue of obsolete snapshots.
+    private static final class Budget {
+        int tick, scans;
+        boolean allow(int now) {
+            if (tick != now) { tick = now; scans = 0; }
+            return scans++ < 4;
+        }
+    }
+
+    public Request request(ProjectTableMenu menu, Direction branch) {
+        received = null;
+        return new Request(menu.containerId, ++serial, menu.front(), branch);
+    }
+
+    public Snapshot received() { return received; }
+
+    public record Request(int menuId, int serial, Direction front, Direction branch) implements CustomPacketPayload {
+        static final Type<Request> TYPE = new Type<>(Copperline.id("station_explore"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Request> CODEC = StreamCodec.of(
+            (b, r) -> { b.writeVarInt(r.menuId); b.writeInt(r.serial); b.writeEnum(r.front); b.writeEnum(r.branch); },
+            b -> new Request(b.readVarInt(), b.readInt(), b.readEnum(Direction.class), b.readEnum(Direction.class)));
+        @Override public Type<Request> type() { return TYPE; }
+
+        static void handle(Request r, IPayloadContext ctx) {
+            ctx.enqueueWork(() -> {
+                if (!(ctx.player() instanceof ServerPlayer player)
+                        || !(player.containerMenu instanceof ProjectTableMenu menu) || menu.containerId != r.menuId) return;
+                var level = player.serverLevel();
+                if (menu.explorer.nextScan > level.getGameTime()) return;
+                menu.explorer.nextScan = level.getGameTime() + 10;
+                if (!menu.canExplore(player) || menu.front() != r.front) {
+                    ctx.reply(new Snapshot(r, Scene.empty(Stop.UNAVAILABLE)));
+                    return;
+                }
+                var server = level.getServer();
+                if (!BUDGETS.computeIfAbsent(server, key -> new Budget()).allow(server.getTickCount())) {
+                    ctx.reply(new Snapshot(r, Scene.empty(Stop.BUSY)));
+                    return;
+                }
+                ctx.reply(new Snapshot(r, scan(level, menu.pos(), r.branch, pos ->
+                    player.getChunkTrackingView().contains(pos.getX() >> 4, pos.getZ() >> 4)
+                    && !player.connection.chunkSender.isPending(ChunkPos.asLong(pos)),
+                    pos -> Copperline.canUse(player, pos, InteractionHand.MAIN_HAND))));
+            });
+        }
+    }
+
+    public enum Stop { COMPLETE, UNAVAILABLE, UNLOADED, LIMIT, BUSY, DISCONNECTED }
+    public enum Kind { STATION, CONDUIT, ENDPOINT }
+    public enum Filter {
+        NONE, ALLOW, DENY, STOCK;
+        static Filter of(ConduitDomain domain, ConduitFilter filter) {
+            boolean used = domain == ConduitDomain.ITEM && !filter.emptyItems()
+                    || domain == ConduitDomain.FLUID && !filter.emptyFluids();
+            return !used ? NONE : filter.deny ? DENY : filter.limit ? STOCK : ALLOW;
+        }
+    }
+
+    /** A physical arm may address several different faces on the same machine. -1 means disabled. */
+    public record Rule(Direction arm, ConduitDomain domain, Direction target, int number,
+                       int insert, Filter inFilter, int extract, Filter outFilter) {
+        static Rule of(Direction arm, ConduitPort port) {
+            boolean extract = port.extract && !(port.domain == ConduitDomain.REDSTONE && port.insert);
+            return new Rule(arm, port.domain, port.target, port.rule,
+                    port.insert ? port.insertChannel : -1, Filter.of(port.domain, port.insertFilter),
+                    extract ? port.extractChannel : -1, Filter.of(port.domain, port.extractFilter));
+        }
+    }
+
+    public record Node(BlockPos offset, BlockState model, Kind kind, int links, int closed, int boundary,
+                       List<Rule> rules, boolean clipped) {
+        public Node { rules = List.copyOf(rules); }
+        public boolean linked(Direction side) { return (links & bit(side)) != 0; }
+        public boolean closed(Direction side) { return (closed & bit(side)) != 0; }
+        public boolean boundary(Direction side) { return (boundary & bit(side)) != 0; }
+    }
+
+    public record Scene(List<Node> nodes, Stop stop) {
+        public Scene { nodes = List.copyOf(nodes); }
+        static Scene empty(Stop stop) { return new Scene(List.of(), stop); }
+        public Node at(BlockPos pos) {
+            for (var node : nodes) if (node.offset.equals(pos)) return node;
+            return null;
+        }
+    }
+
+    /** At most 32 * (16 + 24 * 8) bytes plus the request header. Validate both counts before allocation. */
+    public record Snapshot(Request request, Scene scene) implements CustomPacketPayload {
+        static final Type<Snapshot> TYPE = new Type<>(Copperline.id("station_scene"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Snapshot> CODEC = StreamCodec.of(
+            (b, s) -> {
+                Request.CODEC.encode(b, s.request);
+                b.writeEnum(s.scene.stop);
+                b.writeCollection(s.scene.nodes, (buf, node) -> {
+                    buf.writeByte(node.offset.getX()).writeByte(node.offset.getY()).writeByte(node.offset.getZ());
+                    buf.writeVarInt(Block.getId(node.model));
+                    buf.writeEnum(node.kind);
+                    buf.writeByte(node.links).writeByte(node.closed).writeByte(node.boundary).writeBoolean(node.clipped);
+                    buf.writeCollection(node.rules, (out, rule) -> {
+                        out.writeEnum(rule.arm);
+                        out.writeEnum(rule.domain);
+                        out.writeEnum(rule.target);
+                        out.writeByte(rule.number).writeByte(rule.insert);
+                        out.writeEnum(rule.inFilter);
+                        out.writeByte(rule.extract);
+                        out.writeEnum(rule.outFilter);
+                    });
+                });
+            },
+            b -> {
+                var request = Request.CODEC.decode(b);
+                var stop = b.readEnum(Stop.class);
+                List<Node> nodes = b.readCollection(n -> bounded(n, MAX_NODES), buf -> {
+                    var pos = new BlockPos(buf.readByte(), buf.readByte(), buf.readByte());
+                    var model = Block.stateById(buf.readVarInt());
+                    var kind = buf.readEnum(Kind.class);
+                    int links = buf.readByte(), closed = buf.readByte(), boundary = buf.readByte();
+                    boolean clipped = buf.readBoolean();
+                    List<Rule> rules = buf.readCollection(n -> bounded(n, MAX_RULES), in -> new Rule(
+                            in.readEnum(Direction.class), in.readEnum(ConduitDomain.class), in.readEnum(Direction.class),
+                            in.readByte(), in.readByte(), in.readEnum(Filter.class), in.readByte(), in.readEnum(Filter.class)));
+                    return new Node(pos, model, kind, links, closed, boundary, rules, clipped);
+                });
+                return new Snapshot(request, new Scene(nodes, stop));
+            });
+
+        private static <T> ArrayList<T> bounded(int count, int max) {
+            if (count < 0 || count > max) throw new IllegalArgumentException("Invalid station scene count");
+            return new ArrayList<>(count);
+        }
+
+        @Override public Type<Snapshot> type() { return TYPE; }
+        static void handle(Snapshot s, IPayloadContext ctx) {
+            ctx.enqueueWork(() -> {
+                if (ctx.player().containerMenu instanceof ProjectTableMenu menu
+                        && menu.containerId == s.request.menuId && menu.explorer.serial == s.request.serial)
+                    menu.explorer.received = s;
+            });
+        }
+    }
+
+    private static int bit(Direction side) { return 1 << side.ordinal(); }
+
+    private static Stop access(ServerLevel level, BlockPos pos, Predicate<BlockPos> tracked, Predicate<BlockPos> permitted) {
+        if (level.isOutsideBuildHeight(pos) || !level.getWorldBorder().isWithinBounds(pos) || !tracked.test(pos))
+            return Stop.UNAVAILABLE;
+        if (!level.hasChunkAt(pos)) return Stop.UNLOADED;
+        return permitted.test(pos) ? Stop.COMPLETE : Stop.UNAVAILABLE;
+    }
+
+    // Expose orientation, never inventory-dependent properties such as fullness, power or machine progress.
+    private static BlockState model(BlockState state) {
+        var safe = state.getBlock().defaultBlockState();
+        for (var property : List.of(BlockStateProperties.FACING, BlockStateProperties.HORIZONTAL_FACING))
+            if (state.hasProperty(property)) safe = safe.setValue(property, state.getValue(property));
+        if (state.hasProperty(BlockStateProperties.AXIS))
+            safe = safe.setValue(BlockStateProperties.AXIS, state.getValue(BlockStateProperties.AXIS));
+        return safe;
+    }
+
+    /** Breadth-first across saved physical arms only. Never walk through a machine or a wireless link. */
+    static Scene scan(ServerLevel level, BlockPos station, Direction branch,
+                      Predicate<BlockPos> tracked, Predicate<BlockPos> permitted) {
+        var first = station.relative(branch);
+        for (var pos : List.of(station, first)) {
+            var stop = access(level, pos, tracked, permitted);
+            if (stop != Stop.COMPLETE) return Scene.empty(stop);
+        }
+        var back = branch.getOpposite();
+        if (!(level.getBlockEntity(first) instanceof CopperlineConduitEntity root)
+                || root.isSideClosed(back) || !CopperlineConduitBlock.connected(root.getBlockState(), back))
+            return Scene.empty(Stop.DISCONNECTED);
+
+        var nodes = new ArrayList<Node>();
+        nodes.add(new Node(BlockPos.ZERO, model(level.getBlockState(station)), Kind.STATION,
+                bit(branch), 0, 0, List.of(), false));
+        Set<BlockPos> admitted = new HashSet<>(List.of(station, first));
+        var queue = new ArrayList<CopperlineConduitEntity>();
+        queue.add(root);
+        var stop = Stop.COMPLETE;
+        for (int i = 0; i < queue.size(); i++) {
+            var conduit = queue.get(i);
+            var pos = conduit.getBlockPos();
+            var state = conduit.getBlockState();
+            var shape = state.getBlock().defaultBlockState();
+            var rules = new ArrayList<Rule>();
+            boolean clipped = false;
+            int links = 0, closed = 0, boundary = 0;
+            for (var arm : SIDES) {
+                if (conduit.isSideClosed(arm)) { closed |= bit(arm); continue; }
+                if (!CopperlineConduitBlock.connected(state, arm)) continue;
+                var next = pos.relative(arm);
+                if (next.equals(station) && conduit != root) continue;
+                var end = admitted.contains(next) ? Stop.COMPLETE : admitted.size() >= MAX_NODES
+                        ? Stop.LIMIT : access(level, next, tracked, permitted);
+                if (end != Stop.COMPLETE) {
+                    boundary |= bit(arm);
+                    if (stop.ordinal() < end.ordinal()) stop = end;
+                    continue;
+                }
+                var other = level.getBlockState(next);
+                if (other.isAir()) continue;
+                if (other.getBlock() instanceof CopperlineConduitBlock) {
+                    var reverse = arm.getOpposite();
+                    if (!(level.getBlockEntity(next) instanceof CopperlineConduitEntity peer)
+                            || peer.isSideClosed(reverse) || !CopperlineConduitBlock.connected(other, reverse)) continue;
+                    if (admitted.add(next)) queue.add(peer);
+                } else {
+                    if (admitted.add(next)) nodes.add(new Node(next.subtract(station), model(other), Kind.ENDPOINT,
+                            0, 0, 0, List.of(), false));
+                    for (var domain : CopperlineConduitEntity.PORTS) {
+                        for (var port : conduit.routes(domain, arm)) {
+                            if (!port.active()) continue;
+                            if (rules.size() == MAX_RULES) { clipped = true; break; }
+                            rules.add(Rule.of(arm, port));
+                        }
+                    }
+                }
+                links |= bit(arm);
+                var property = CopperlineConduitBlock.ARM_BY_DIR.get(arm);
+                shape = shape.setValue(property, state.getValue(property));
+            }
+            var facade = conduit.facade();
+            nodes.add(new Node(pos.subtract(station), facade == null ? shape : model(facade),
+                    Kind.CONDUIT, links, closed, boundary, rules, clipped));
+        }
+        return new Scene(nodes, stop);
+    }
+}
