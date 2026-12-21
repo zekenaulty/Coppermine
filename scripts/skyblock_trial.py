@@ -1,4 +1,4 @@
-"""Build or rehearse The Last Siding with the exported Copperline pack and a real server.
+"""Build or rehearse The Last Siding with the exported Create: Coppermine pack and a real server.
 
 Each invocation gets a new disposable game directory. No existing save is edited.
 """
@@ -213,7 +213,7 @@ def main():
                 if entry.is_dir():continue
                 dest=run/rel;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(z.read(entry))
     with Server(run) as s:
-        print("Running",a.mode,"on exported Copperline",version,flush=True)
+        print("Running",a.mode,"on exported Create: Coppermine",version,flush=True)
         if a.mode=="build":build(s)
         else:test(s)
     if a.mode=="build":archive(run/NAME,a.world)

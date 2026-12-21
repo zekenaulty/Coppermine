@@ -20,7 +20,7 @@ Recovery, growing and building prices hold steady. A water bucket costs
 at checkout. A fixed budget buys roughly five Easy, four Normal, two
 and two-thirds Expert or two Extreme parcels when their basis is equal.
 The percentages are tuning choices. Each group in
-[shop.json](../coppermine/src/main/resources/data/mycraft/copperline/shop.json)
+[shop.json](../coppermine/src/main/resources/data/coppermine/copperline/shop.json)
 declares both hard-mode policies. Zero keeps the ordinary gates, a positive
 number requires that many units, and `make` removes the purchase route.
 A missing or duplicate industrial rule fails validation.

@@ -240,6 +240,6 @@ destruction and loss still apply; this release does not add a pistol soulbond.
 - [Progression and workshop costs](../coppermine/src/main/java/dev/zythis/coppermine/PistolProgression.java)
 - [Shared Marksmanship](../coppermine/src/main/java/dev/zythis/coppermine/MarksmanshipSkill.java)
 - [Equipment bench](../coppermine/src/main/java/dev/zythis/coppermine/ToolmakingMenu.java)
-- [Recipes](../coppermine/src/main/resources/data/mycraft/recipe/)
+- [Recipes](../coppermine/src/main/resources/data/coppermine/recipe/)
 - [Authored quest cards](../coppermine/content/chapters/08-toolmaking.json)
 - [Issue #58](https://github.com/zekenaulty/Coppermine/issues/58)

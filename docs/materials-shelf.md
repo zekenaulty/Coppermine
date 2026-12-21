@@ -34,7 +34,7 @@ gold, steel, and netherite complete the set with their own sheet items.
 The shop therefore becomes a repeat supply source after the player has
 obtained a working example of that exact form.
 
-The [catalog](../coppermine/src/main/resources/data/mycraft/copperline/shop.json)
+The [catalog](../coppermine/src/main/resources/data/coppermine/copperline/shop.json)
 is authoritative for prices and gates. It also generates the quest-book
 cards, and the chat purchase checks the same gate on every click. The
 [eight-section supply shelf](supply-shelf.md) preserves all **81 offers**
@@ -169,7 +169,7 @@ ProjectE's `mc1.21.1` source was read at commit
   provide cobblestone, coal, diamond, emerald, and netherite-scrap references.
 - [Metal values and conversions](https://github.com/sinkillerj/ProjectE/blob/f432b0c66837759fb0731c9144dc53176b949c5d/src/datagen/generated/data/projecte/pe_custom_conversions/metals.json)
   provide iron, copper, tin, gold, and the bronze ingredient relation.
-- [Coppermine alloy recipes](../coppermine/src/main/resources/data/mycraft/recipe/mixing/)
+- [Coppermine alloy recipes](../coppermine/src/main/resources/data/coppermine/recipe/mixing/)
   supply the bronze, rose-gold, and steel quantities and heat requirements.
 - [The pinned mod lock](../coppermine/mods.lock.json) identifies Create 6.0.10.
   Its native `data/create/recipe/mixing/brass_ingot.json`,

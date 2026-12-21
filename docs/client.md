@@ -6,7 +6,7 @@ Use the Gradle wrapper in the repository root. The project follows the [official
 
 Use [Play Coppermine.cmd](../Play%20Coppermine.cmd) for ordinary play on Windows. For a development run, select Java 21 and run `.\gradlew.bat -Pcoppermine runClient` in PowerShell or `bash gradlew -Pcoppermine runClient` on Linux or macOS. The [shipping profile](../coppermine/pack.json) loads Create, Coppermine and the [locked dependencies](installed-mods.md).
 
-New clients use `runs/coppermine-client/`. Existing checkouts may still be using `runs/demo-client/`. Confirm the active instance and back up your save before an [upgrade](coppermine-migration.md). Use a separate instance for experiments. For the headless server, see the [engineering guide](handoff/engineering.md#build-and-release).
+The game uses `runs/coppermine-client/` and `runs/coppermine-server/`. Start new worlds in these directories. Preserve earlier installs and their saves separately. The launcher does not convert them. See the [fresh install and rollback guide](coppermine-migration.md) and the [server runbook](handoff/engineering.md#build-and-release).
 
 ## Run the baseline
 

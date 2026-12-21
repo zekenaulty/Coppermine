@@ -107,7 +107,7 @@ Activation needs a repaired equipped harness, enough charge and a living player 
 
 ## Implementation and authoring
 
-`EquipmentProgress` owns identity, investments, discipline XP and fittings in `CopperEquipment` custom data. Operations copy the original stack and mutate their own keys, retaining enchantments and other mods' components. `EquipmentAssemblyRecipe` wraps native shaped crafting with constituent records and aggregate-charge overflow refusal. Use serializer `mycraft:equipment_assembly` for recipes consuming charged equipment. Ordinary shaped crafting loses input state.
+`EquipmentProgress` owns identity, investments, discipline XP and fittings in `CopperEquipment` custom data. Operations copy the original stack and mutate their own keys, retaining enchantments and other mods' components. `EquipmentAssemblyRecipe` wraps native shaped crafting with constituent records and aggregate-charge overflow refusal. Use serializer `coppermine:equipment_assembly` for recipes consuming charged equipment. Ordinary shaped crafting loses input state.
 
 `DriveBattery` accounts for stored work. `EquipmentCurios` loads only when Curios is present and reads the live designated slot directly. This avoids a stale lookup keeping an unequipped ability active. Server tests also run without Curios. `ClockworkFlight` is shared with the Chopper. The server owns activation, validation, mode and charge. The client predicts the same course and suppresses vanilla flight acceleration while the harness is active. Tracking packets animate the rotor for nearby players.
 

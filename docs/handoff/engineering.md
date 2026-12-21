@@ -1,6 +1,6 @@
 # Keeping Create: Coppermine running
 
-The shipping game uses the [Coppermine profile](../../coppermine/pack.json) and custom mod **Coppermine**. Its in-world freight network is **The Copperline**. See the [migration and rollback guide](../coppermine-migration.md) before changing a live installation.
+The shipping game uses the [Coppermine profile](../../coppermine/pack.json) and custom mod **Coppermine**. Its in-world freight network is **The Copperline**. See the [fresh install and rollback guide](../coppermine-migration.md) before changing a live installation.
 
 ## Verify a pull request
 
@@ -21,13 +21,13 @@ for those checks.
 | What | Where | What to check |
 | --- | --- | --- |
 | Everyday launcher | [Play Coppermine.cmd](../../Play%20Coppermine.cmd) | Launches NeoForge with a fixed copy of the release JAR. The direct development profile reads mutable build outputs. Check for an active client first. |
-| Local client | `runs/coppermine-client/` | Player worlds are under `saves/`. A directory named `Copperline - The Last Siding` or `Copperline QA Workshop` can contain real player progress. |
+| Local client | `runs/coppermine-client/` | Check the active instance before using `saves/`. Use a new world when switching to 0.41.0. |
 | Dedicated development server | `runs/coppermine-server/` | Check `level-name` in the active `server.properties`. [Set industrial difficulty](../industrial-difficulty.md#fresh-dedicated-server-or-reset) on that save before first login. |
 | Launcher import | `dist/create-coppermine-0.41.0.zip` | The manifest references 17 external files. Overrides include `coppermine-0.41.0.jar` and the generated quest book. |
 
-For each side, Gradle reuses an existing `runs/demo-client/` or `runs/demo-server/` if its corresponding new directory does not exist. Inspect the actual game directory and log before treating any save as missing. **`-PcopperTests runClient` shares the normal client directory.** Use a separate instance for client reproductions.
+**0.41.0 requires fresh worlds.** Stop both sides and back up any installation you need to keep, including its entire save directory. The game uses only the new Coppermine directories. Leave earlier saves, server configs and overrides with the old build. To roll back, return to that original installation. **`-PcopperTests runClient` shares the normal client directory.** Use a separate instance for client reproductions.
 
-Stop the game or server before copying the **entire world directory** to a fresh location. Preserve the original and test a copy. This keeps player inventory, FTB teams, machine state, advancements and the industrial profile together. Never unpack a trial island over the played folder.
+The active profile stages quest overrides using `.coppermine-override-hashes.json` and keeps divergent quest files in `.coppermine-quest-backups/`. For server tuning see [coppermine-server.toml](../mining-profiles.md). The [industrial mode](../industrial-difficulty.md) and its history live in each new world’s `coppermine-industrial.json`.
 
 ## Build and release
 
@@ -45,18 +45,19 @@ py -3 scripts/guidance.py build --profile coppermine
 
 GameTests use `runs/coppermine-gametest` and `build/copper-tests`. A manual QA server uses `.\gradlew.bat -Pcoppermine -PcopperTests runServer` and `runs/coppermine-qa-server`. Ordinary development servers use `.\gradlew.bat -Pcoppermine runServer`. Keep offline development identities on loopback. Type `stop` for an orderly shutdown.
 
-The release helper uses `build/copper-release`. To check the resulting ZIP and an optional trial map, point `--eula-file` at the operator’s already accepted [Minecraft EULA](https://www.minecraft.net/eula) file. The export helper opens a fresh loopback `runs/export-*` instance, checks manifest pins and packaged resources, starts the server from the shipped JAR, checks FTB quest counts and shuts down.
+The release helper uses `build/copper-release`. To check the resulting ZIP and a freshly generated trial map, point `--eula-file` at the operator’s already accepted [Minecraft EULA](https://www.minecraft.net/eula) file. The export helper opens a fresh loopback `runs/export-*` instance, checks manifest pins and packaged resources, starts the server from the shipped JAR, checks FTB quest counts and shuts down.
 
 ```powershell
 py -3 scripts/check_demo_export.py --eula-file runs/coppermine-qa-server/eula.txt
-py -3 scripts/skyblock_trial.py test --pack dist/create-coppermine-0.41.0.zip --world dist/Copperline-The-Last-Siding-Void-Trial.zip --eula-file runs/coppermine-qa-server/eula.txt
+py -3 scripts/skyblock_trial.py build --pack dist/create-coppermine-0.41.0.zip --world dist/last-siding-0.41.0.zip --eula-file runs/coppermine-qa-server/eula.txt
+py -3 scripts/skyblock_trial.py test --pack dist/create-coppermine-0.41.0.zip --world dist/last-siding-0.41.0.zip --eula-file runs/coppermine-qa-server/eula.txt
 ```
 
-The [island script](../../scripts/skyblock_trial.py) also has a `build` mode that requires a new archive name. Test the resulting copy before proposing a replacement. Bare `runClient` opens the clean MDK and `-Pguidance` opens the older quest pilot.
+Choose an unused archive name for the [island script](../../scripts/skyblock_trial.py). Never reuse a map from the old namespace. Bare `runClient` opens the clean MDK and `-Pguidance` opens the older quest pilot.
 
 ## Where a change belongs
 
-The [runtime sources](../../coppermine/src/main/java/dev/zythis/coppermine) use the registry namespace `mycraft`. [Copperline.java](../../coppermine/src/main/java/dev/zythis/coppermine/Copperline.java) wires content and player events. Some commands use NeoForge event subscribers and register outside this class. [GameTests](../../coppermine/src/testmod/java/dev/zythis/coppermine) live in a separate source tree which the release build excludes.
+The [runtime sources](../../coppermine/src/main/java/dev/zythis/coppermine) use the registry namespace `coppermine`. [Copperline.java](../../coppermine/src/main/java/dev/zythis/coppermine/Copperline.java) wires content and player events. Some commands use NeoForge event subscribers and register outside this class. [GameTests](../../coppermine/src/testmod/java/dev/zythis/coppermine) live in a separate source tree which the release build excludes.
 
 | Work area | Start here | What to protect |
 | --- | --- | --- |
@@ -64,13 +65,13 @@ The [runtime sources](../../coppermine/src/main/java/dev/zythis/coppermine) use 
 | Refinery and hydraulics | `DryRefinerEntity`, `MillingColumnEntity`, `RollCrusherEntity`, `QuarryRefineryEntity`, `SiftingRecipe`, `CompactWaterMillEntity`, `HydraulicWashingChamberEntity`, `ThermalExchangeEntity` | Check the bottom outlet with an actual hopper after changing grade mid-batch. Previous mixed stock must remain retrievable. Check recipes, stress, signs of rotation, fluid and backpressure on the pinned Create release. [Mesh and outlet evidence](../evidence/refinery-meshes/README.md) |
 | Mining, shop and early hand actions | `MiningSkill`, `MiningShop`, `HandSifting`, `mixin/MiningPistonMixin` | Exercise both hands, Ultimine's real connected harvest, re-placed stone, and a purchase across an XP-level boundary. Tests are `HandSiftingGameTests`, `MiningTradeGameTests`, `MiningShopGameTests`, and `MiningUltimineGameTests`. [Rates and prices](../mining.md) |
 | Freight, travel and player guidance | `StationEndpoint`, `FreightStationEntity`, `PassengerService`, `Journal`, `IntegrationPlan` and [authored chapters](../../coppermine/content/chapters) | Separate crew quest completion from each player's native proof. Use a real shipment or processing event when a quest claims one. Check pinning, loaded destinations, inventory room and ownership. [Authoring procedure](../authoring.md) |
-| Recipes and client behavior | [Pack recipes](../../coppermine/src/main/resources/data/mycraft/recipe), [Create namespace overrides](../../coppermine/src/main/resources/data/create/recipe), [JEI](../../coppermine/src/main/java/dev/zythis/coppermine/compat), [screens](../../coppermine/src/main/java/dev/zythis/coppermine/client), [mixins](../../coppermine/src/main/java/dev/zythis/coppermine/mixin) | A recipe collision can change what is actually processed. Compare loaded recipes with both JEI and a real machine. Screen layout, wheel gestures, container buttons and click behavior need a real client check. |
+| Recipes and client behavior | [Pack recipes](../../coppermine/src/main/resources/data/coppermine/recipe), [Create namespace overrides](../../coppermine/src/main/resources/data/create/recipe), [JEI](../../coppermine/src/main/java/dev/zythis/coppermine/compat), [screens](../../coppermine/src/main/java/dev/zythis/coppermine/client), [mixins](../../coppermine/src/main/java/dev/zythis/coppermine/mixin) | A recipe collision can change what is actually processed. Compare loaded recipes with both JEI and a real machine. Screen layout, wheel gestures, container buttons and click behavior need a real client check. |
 
 The [shipping mod lock](../../coppermine/mods.lock.json) supplies filenames, source links, SHA-256 and exact versions. See the [installed mod list](../installed-mods.md) for bundled libraries. Extra JARs in `.local/mod-cache/coppermine` are excluded unless named in the lock. The [profile wiring](../../gradle/guidance.gradle) selects compile APIs and runtime jars and stages the quest files. Gradle's `--offline` uses its cache; the separate sync helper can still fetch missing pinned mod files.
 
 ## Triage from what the player saw
 
-* **A quest changed back or disappeared.** Compare the approved JSON, its native advancement and the generated SNBT and journal. Run the quest compiler and `check`. The launcher backs up divergent in-game FTB files under the instance's `.mycraft-quest-backups` before staging approved content. `-PkeepQuestEdits` helps reconcile an intentional editor change. Keep published quest identifiers stable so existing progress still resolves.
+* **A quest changed back or disappeared.** Compare the approved JSON, its native advancement and the generated SNBT and journal. Run the quest compiler and `check`. The launcher backs up divergent in-game FTB files under the instance's `.coppermine-quest-backups` before staging approved content. `-PkeepQuestEdits` helps reconcile an intentional editor change. Keep published quest identifiers stable so existing progress still resolves.
 * **The play session behaves differently from the suite.** Check the actual instance, runtime version and recipe load errors in its `logs/latest.log`. Use a copy to reproduce the exact stack, face, tool, previous order and extraction path. For a hand action, include the offhand fallback and cooldown. A server fixture calling one item method will miss a client's second interaction.
 * **A test fails, then unrelated item drops vanish.** Read the *first* exception. In the initial 0.25.0 Ultimine fixture, sending a shape/cooldown packet through a player with no channel interrupted FTB's batch and poisoned later tests in that JVM. The final test supplies an in-memory endpoint for HUD packets and runs the real harvest. A separate [FTB codec diagnostic](../evidence/ftb-gametest-bootstrap.md) explains the GameTest-only serial initialization setting. Ordinary gameplay configs were left unchanged.
 * **Crash or unexpected item loss.** Capture the exact reproduction, version, stack and instance log/crash report. Keep before and after copies of the affected world if the player can provide them. Use a disposable copy for commands, survival reruns and rollback checks. A ZIP built from source cannot recover a player's table inventory.

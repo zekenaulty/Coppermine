@@ -1,4 +1,4 @@
-# Copperline art and assets
+# Coppermine art and assets
 
 ![Copper and walnut Project Table with the 64× pack](2026-12-19/bench.png)
 
@@ -18,7 +18,20 @@ On GitHub, open a file and choose **Download raw file**. To see the original pai
 
 After pulling the repository, double-click **Save Copperline Assets.cmd** in this folder. It uses the same Python 3 installation as the texture tools. It checks the files, saves them under `D:\Copperline Assets\2026-12-19` and opens the assets folder. Run it again after future pulls. It skips matching files and stops if an existing file differs. You can also copy the [dated folder](2026-12-19/) by hand.
 
-The tool leaves the installed packs in `D:\Copperline\client\resourcepacks` alone. To try the Workshop overlay, copy the pack there **under a distinct name** such as `Copperline-Workshop-64x.zip`. Select it above **Mod Resources** before entering a world. Keep your original pack.
+The backup tool leaves the installed packs in `D:\Copperline\client\resourcepacks` alone.
+
+## Use Copperline packs in Coppermine 0.41.0 and later
+
+The historical packs still use `assets/mycraft`. From the repository root, run the following commands in PowerShell to create separate copies for `assets/coppermine`. Use the second command only if you have the local compatibility folder.
+
+```powershell
+py -3 art-and-assets\convert_pack.py art-and-assets\2026-12-19\Copperline-64x.zip Coppermine-Workshop-64x.zip
+py -3 art-and-assets\convert_pack.py "D:\Copperline\client\resourcepacks\Copperline Local Compatibility" Coppermine-Compatibility.zip
+```
+
+Choose a single resource pack ZIP or folder with `pack.mcmeta` at its root. If you have a bundle, unpack it first and convert each pack separately. The tool preserves image bytes, updates resource IDs, FTB faces and Jade labels, and refuses to overwrite an existing file. It leaves the original pack intact. It does not convert worlds.
+
+Copy the new ZIPs into the client's `resourcepacks` folder. Select them above **Mod Resources** and disable their older copies. The Workshop snapshot only covers textures that existed when it was made.
 
 ## In the client
 
@@ -30,4 +43,4 @@ The tool leaves the installed packs in `D:\Copperline\client\resourcepacks` alon
 
 ## Future artwork
 
-Put approved Copperline exports in a new dated folder. Keep each snapshot flat and list the files in `ART-SHA256SUMS.txt` using `sha256sum` with two spaces between each digest and filename. Check the copies before publishing. Keep the private painting library, client directories, third-party packs and game builds out of this folder. See the [texture build guide](../docs/copperline-art.md) for the overlay workflow.
+Put approved Coppermine exports in a new dated folder. Keep each snapshot flat and list the files in `ART-SHA256SUMS.txt` using `sha256sum` with two spaces between each digest and filename. Check the copies before publishing. Keep the private painting library, client directories, third-party packs and game builds out of this folder. See the [texture build guide](../docs/copperline-art.md) for the overlay workflow.

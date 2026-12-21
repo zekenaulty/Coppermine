@@ -15,7 +15,7 @@ The [Three Wards](three-wards.md) kit now has a settlement-scale study. One boun
 | Emberford | Inn, hall, stables | Guild workshop | Arcades | Bakehouse |
 | Verdigris Reach | Hall, stables, inn | Library | Covered gallery | Workshop |
 
-Each finished town has nine lots and 80 joined modules including 28 inhabited towers. Each style has six designated tower jobs and a 13 × 13 wall kit. Walls use the existing curtain socket convention. The village compiler resolves both sides of the junctions and tests walking clearance across the deck. Vanilla jigsaw growth can also sample the finished tiles from e.g. `mycraft:towns/river` using `mycraft:curtain`. Random jigsaw runs alone do not guarantee a closed court.
+Each finished town has nine lots and 80 joined modules including 28 inhabited towers. Each style has six designated tower jobs and a 13 × 13 wall kit. Walls use the existing curtain socket convention. The village compiler resolves both sides of the junctions and tests walking clearance across the deck. Vanilla jigsaw growth can also sample the finished tiles from e.g. `coppermine:towns/river` using `coppermine:curtain`. Random jigsaw runs alone do not guarantee a closed court.
 
 ![Verdigris Reach barracks link](fort-annex.png)
 

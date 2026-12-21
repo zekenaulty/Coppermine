@@ -1,8 +1,7 @@
 # Server-owned arena and hub protection
 
 Coppermine automatically claims the public hub and each personal monster arena
-using one dedicated FTB server team named **Coppermine Server**. Existing worlds may still show
-**Copperline Server**. The same team UUID keeps its claims. FTB Teams owns
+using one dedicated FTB server team named **Coppermine Server**. FTB Teams owns
 the team identity; FTB Chunks stores and enforces the claims. Players keep their
 own teams, memberships, homes, claim allowance and force-loading allowance.
 There is no player claiming step and no additional mod to install.

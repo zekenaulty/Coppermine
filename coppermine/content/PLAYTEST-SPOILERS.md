@@ -1,6 +1,6 @@
-# The Copperline — playtest walkthrough and spoilers
+# Restoring The Copperline in Create: Coppermine
 
-**This includes the chord solution.** For discovery play, close this page and follow the in-game book. You can restore The Copperline on your own in a fresh survival Overworld. No particular seed, generated building, village, second player, operator command or quest reward is necessary.
+**This includes the chord solution.** For discovery play, close this page and follow the in-game book. You can restore The Copperline on your own in a fresh survival Overworld. For 0.41.0, create a new world in the [current installation](../../docs/coppermine-migration.md). No particular seed, generated building, village, second player, operator command or quest reward is necessary.
 
 ## Timing to test
 

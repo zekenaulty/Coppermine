@@ -12,7 +12,7 @@ Carry the wand anywhere in your inventory to use `/worldedit`, or the short alia
 are absent from your suggestions and the server rejects them. Selection clicks, preview buttons and the commands all
 check access the same way.
 
-The server config `serverconfig/mycraft-server.toml` has a `[worldEdit]` section:
+The server config `serverconfig/coppermine-server.toml` has a `[worldEdit]` section:
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
@@ -159,7 +159,7 @@ A template is a vanilla structure `.nbt` file. Any size works.
 
 | Command | Effect |
 | --- | --- |
-| `/we template save <category> <name> [flags]` | Saves the cuboid selection as `mycraft:<category>/<name>`. `capture` is an alias. |
+| `/we template save <category> <name> [flags]` | Saves the cuboid selection as `coppermine:<category>/<name>`. `capture` is an alias. |
 | `/we template load <id>` | Loads a template into the clipboard, including its jigsaws and block entities. |
 | `/we template paste <id> [--preview] [--snap chunk\|grid16] [--at [pos] <x y z>]` | Loads and pastes. `chunk` snaps X and Z to the chunk grid; `grid16` also snaps Y. |
 | `/we template pool add <pool> <id> [weight]` | Adds an exported building to a survey-village pool, described in the next section. |
@@ -172,7 +172,7 @@ Save flags:
 
 | Flag | Effect |
 | --- | --- |
-| `--export` | Also writes `data/mycraft/structure/<category>/<name>.nbt` and its metadata into the source tree, so the template ships with the next build. |
+| `--export` | Also writes `data/coppermine/structure/<category>/<name>.nbt` and its metadata into the source tree, so the template ships with the next build. |
 | `--entities` | Includes entities such as item frames and armor stands. |
 | `--slice16` | Rejects the save unless the selection is exactly 16×16×16. |
 | `--allowAny` | Accepted for compatibility with MazeEdit. Any size is allowed. |
@@ -180,7 +180,7 @@ Save flags:
 Saving works like a structure block. Air is saved, so a pasted building clears its footprint. **Structure Void** blocks
 are left out, so the terrain there stays as it is. Every save writes the template into the world's
 `generated` folder, which takes precedence over shipped templates of the same id in that world. It
-also writes a metadata file to `generated/mycraft/metadata/templates/`.
+also writes a metadata file to `generated/coppermine/metadata/templates/`.
 
 | Command | Report |
 | --- | --- |
@@ -197,8 +197,8 @@ Every command in this group accepts `--format json`.
 Survey villages in Sky Island, Ocean World and Stone Block, and the village placed near a team's first home, choose
 their houses and workshops from two template pools:
 
-* `mycraft:expedition/v1/homes`
-* `mycraft:expedition/v1/workshops`
+* `coppermine:expedition/v1/homes`
+* `coppermine:expedition/v1/workshops`
 
 The layout attaches each building to a street through a **jigsaw block**. To make a building for those pools:
 
@@ -213,7 +213,7 @@ The layout attaches each building to a street through a **jigsaw block**. To mak
 4. Select the building with its entrance and run `/we template save village/homes <name> --export`. Use
    `village/workshops` for a workshop.
 5. Run `/we meta template connectors <id>` to confirm `village_building_ready=true`.
-6. Run `/we template pool add mycraft:expedition/v1/homes <id> [weight]`. The default weight is 1, the same as each
+6. Run `/we template pool add coppermine:expedition/v1/homes <id> [weight]`. The default weight is 1, the same as each
    vanilla house in the pool. This command refuses a building without a horizontal `minecraft:building_entrance`
    jigsaw: an element without the entrance would stop the village layout from generating.
 
@@ -241,7 +241,7 @@ terracotta, glass panes, and yellow and white wool. The style turns that palette
 
 A style has two layers:
 
-1. **The biome layer:** one shared list, `mycraft:biome_style`, used by every world. Its first case that matches the
+1. **The biome layer:** one shared list, `coppermine:biome_style`, used by every world. Its first case that matches the
    biome at a building's origin repaints that building, so a building never splits along a biome border.
 2. **The world layer,** which fills in whatever the biome case left alone.
 
@@ -271,19 +271,19 @@ Plains and oceans have no case, so they fall through to the world layer. The hom
 Sky Island and Stone Block are plains, and Ocean World is deep ocean. Their survey villages therefore show only the
 world layer for now. The biome layer takes effect in worlds and dimensions with mixed biomes, and in WorldEdit previews.
 
-The biome layer is `data/mycraft/worldgen/processor_list/biome_style.json`, a `mycraft:biome_palette` processor with
+The biome layer is `data/coppermine/worldgen/processor_list/biome_style.json`, a `coppermine:biome_palette` processor with
 ordered `cases`. Each case has a `name`, `biomes` (a biome, a list, or a `#tag`), and `families` and `blocks` like a
-palette. A world style includes it with `{"processor_type": "mycraft:include", "list": "mycraft:biome_style"}` ahead of
+palette. A world style includes it with `{"processor_type": "coppermine:include", "list": "coppermine:biome_style"}` ahead of
 its own palette.
 
-The world layer of each world is a processor list at `data/mycraft/worldgen/processor_list/village_style/<world>.json`. Edit the
-file to change a world's look. Its `mycraft:palette` processor has two maps:
+The world layer of each world is a processor list at `data/coppermine/worldgen/processor_list/village_style/<world>.json`. Edit the
+file to change a world's look. Its `coppermine:palette` processor has two maps:
 
 ```json
 {
   "processors": [
     {
-      "processor_type": "mycraft:palette",
+      "processor_type": "coppermine:palette",
       "families": { "oak": "birch", "stone_brick": "polished_diorite", "yellow": "light_blue" },
       "blocks": { "minecraft:white_terracotta": "minecraft:white_concrete" }
     }

@@ -23,7 +23,7 @@ This is owner policy, set on issue #262 (December 18, 2026):
 1. **Compile locally before you push.** Compiling is a build, not a test run, and it catches most mistakes in seconds (setup below).
 2. **Push and open the pull request.** CI starts on its own. Keep working on something else meanwhile.
 3. **Check the result:** `gh pr checks N`. The job fails unless its log holds `All N required tests passed`.
-4. **Read a red run's log before you change anything:** `gh run view RUN --log-failed`, or download the artifact with `gh run download RUN -n copperline-gametest-logs`.
+4. **Read a red run's log before you change anything:** `gh run view RUN --log-failed`, or download the artifact with `gh run download RUN -n coppermine-gametest-logs`.
    - Each failure is a `LogTestReporter` line with the lowercased method name and the assertion message.
    - A crash (`Game test server crashed`) lists no failures. Read the first exception in the log, not the last.
    - CI downloads dependencies itself, with no `--offline`, so a network or cache failure there isn't a test failure.

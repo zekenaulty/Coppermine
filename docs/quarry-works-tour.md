@@ -1,6 +1,6 @@
 # The Quarry Works
 
-This tour follows the original two-head installation in **Singleplayer → The Quarry Works**. Copperline 0.22 also has a [one-block crusher](evidence/single-block-crusher.md) that can use the same feed, washer and sorting setup. The normal survival adventure is still **Copperline - First Departure**. If you have the original workshop archive, unpack `dist/Copperline-Quarry-Works-0.21.0-world.zip` in your profile's `saves` folder. Keep the single enclosing folder, with `level.dat` immediately inside it.
+These photographs document the original two-head installation in **The Quarry Works**. Rebuild it in a fresh world or use the [one-block crusher](evidence/single-block-crusher.md) with the same feed, washer and sorting setup. Open old workshop archives only with their original installation.
 
 ## Follow one cobblestone
 

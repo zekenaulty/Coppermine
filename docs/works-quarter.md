@@ -68,7 +68,7 @@ python scripts/village_works.py --check
 - Every empty cell is written as air, so a building clears the ground it stands in.
 - Templates keep the block shapes they are given. The script joins panes, bars and fences itself. Lanterns stand on a full block or a fence, or hang under a full block.
 - A plan compares only stable properties. It ignores the ones a neighbor, a hand or the world rewrites: pane and fence sides, stair shapes, doors, bed occupancy, hopper and barrel state, chute shape, and fluids.
-- Conduit ports and closed sides are saved by face, and a template copies block entity data unturned. The `works` pool therefore places its buildings through the `mycraft:works` processor list. That list's `mycraft:conduit_turn` processor turns the saved faces with the building. Any new structure with configured conduits needs the same list.
+- Conduit ports and closed sides are saved by face, and a template copies block entity data unturned. The `works` pool therefore places its buildings through the `coppermine:works` processor list. That list's `coppermine:conduit_turn` processor turns the saved faces with the building. Any new structure with configured conduits needs the same list.
 - Each building needs exactly one job site, crafting table, bed and resident, and one entrance jigsaw on the street face. Its proofs must name real cells, and a drop-off must be a barrel. The script checks all of these.
 
 ## Tests

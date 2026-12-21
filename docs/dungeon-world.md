@@ -103,12 +103,12 @@ The shared encounter ledger remembers defeated guardians and completion. The gat
 
 | Fact | Recorded only after |
 | --- | --- |
-| `mycraft:underworks/hold` | Successful Dungeon Gate travel to the claimed Hold, or a successful Hearthstone return there. |
-| `mycraft:underworks/return_hold` | Successful Hearthstone return. Carrying the item alone does not qualify. |
-| `mycraft:underworks/bearing` | A Survey Compass successfully returns a bounded Underworks vault bearing. Visiting the site is a separate fact. |
-| `mycraft:underworks/entered` | The encounter reports a real player entry at its seal. |
-| `mycraft:underworks/signal` | The encounter reports the accepted mechanism state witnessed by the player. |
-| `mycraft:underworks/conquered` | The encounter reports its completed finite challenge. This does not claim the cache. |
+| `coppermine:underworks/hold` | Successful Dungeon Gate travel to the claimed Hold, or a successful Hearthstone return there. |
+| `coppermine:underworks/return_hold` | Successful Hearthstone return. Carrying the item alone does not qualify. |
+| `coppermine:underworks/bearing` | A Survey Compass successfully returns a bounded Underworks vault bearing. Visiting the site is a separate fact. |
+| `coppermine:underworks/entered` | The encounter reports a real player entry at its seal. |
+| `coppermine:underworks/signal` | The encounter reports the accepted mechanism state witnessed by the player. |
+| `coppermine:underworks/conquered` | The encounter reports its completed finite challenge. This does not claim the cache. |
 
 `DungeonProgress` stores entry, mechanism and conquest notes in the existing personal `TravelAtlas`. A site's key includes its dimension and seal position. Repeating a callback or revisiting after reload does not increment its counter again. `/coppermine exploration` includes these counts alongside existing exploration rank and chunk discoveries.
 
@@ -118,7 +118,7 @@ Actual Underworks entries use the existing site-discovery XP award. Surface surv
 
 You can edit all six courts in Minecraft. Use a Proving Gate or run `/coppermine qa dungeons`, visit a marked room, and use its Schematic Table and ledger to return a draft for review. The [dungeon review walkthrough](proving-ground.md#review-an-underworks-court) covers room selection, mechanism edits, export and publication in a test save.
 
-The source definitions are in [coppermine/content/dungeons](../coppermine/content/dungeons). `scripts/expedition_templates.py` places native geometry, signs, controls and feedback, then embeds each accepted source definition in its survey-seal block entity under `Schematic`. The generated native structures live in `data/mycraft/structure/expedition/v1`.
+The source definitions are in [coppermine/content/dungeons](../coppermine/content/dungeons). `scripts/expedition_templates.py` places native geometry, signs, controls and feedback, then embeds each accepted source definition in its survey-seal block entity under `Schematic`. The generated native structures live in `data/coppermine/structure/expedition/v1`.
 
 New Underworks cells also draw from the [Underworks studio library](dungeon-studio/README.md#play-and-publish-the-shipped-library). Use `/coppermine qa library` for on-demand review plots. Existing cells keep the room selection they had when they were first generated.
 

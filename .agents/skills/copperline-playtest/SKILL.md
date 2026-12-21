@@ -18,8 +18,8 @@ Headless GameTests ([copperline-verify](../copperline-verify/SKILL.md)) can't se
 
 | Instance | What it is |
 | --- | --- |
-| `D:\Copperline` (owner's shared test instance) | A loopback dedicated server (`server/`) and a development client (`client/`), built from an independent clone in `source/`. Its `README.txt` documents the helpers. **Update Copperline.cmd** fast-forwards that clone to GitHub `main` and rebuilds, so a merged PR reaches the owner only after they update. |
-| `Play Coppermine.cmd` in a checkout | Runs `scripts/play_client.py`. It builds the release jar, copies it immutably to `.local/play-runtime/<sha256>/` and starts `runClient` with it. The saves are in `runs/coppermine-client/saves/`, which holds the owner's older worlds. |
+| `D:\Copperline` (owner's shared test instance) | A loopback dedicated server (`server/`) and a development client (`client/`), built from an independent clone in `source/`. Its `README.txt` documents the helpers. **Update Copperline.cmd** fast-forwards that clone to GitHub `main` and rebuilds. For 0.41.0 keep that install separate. Check the external helper for old JAR patterns and start in a new instance. |
+| `Play Coppermine.cmd` in a checkout | Runs `scripts/play_client.py`. It builds the release jar, copies it immutably to `.local/play-runtime/<sha256>/` and starts `runClient` with it. The saves are in `runs/coppermine-client/saves/`, which is separate from pre-0.41 worlds under `runs/demo-client/saves/`. Use fresh worlds only. |
 | `-Pcoppermine -PcopperTests runServer` | Disposable QA server in `runs/coppermine-qa-server`, loopback, with RCON. Good for world presets, Hub homes and command smoke tests that GameTests can't load. Send `stop` when done. |
 
 When the owner reports something, find out which instance it came from. Read the version and the first exception from that instance's `logs/latest.log`.

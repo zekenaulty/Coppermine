@@ -1,6 +1,6 @@
 # Coppermine texture library
 
-Double-click **Coppermine Textures.cmd** to scan the current checkout and the client at `D:\Copperline\client`. The launcher opens a local gallery. It uses the `COPPERLINE_CLIENT` environment variable if you keep the client elsewhere. Scanning is offline. The gallery is a private snapshot that includes previews from local packs.
+Open **Coppermine Textures.cmd** to scan the checkout and launch a private offline gallery that includes previews from local packs. Set `COPPERMINE_CLIENT` to your client directory. The launcher also accepts `COPPERLINE_CLIENT` for existing setups. Otherwise it checks `D:\Coppermine\client` and falls back to `D:\Copperline\client`. The examples below use the original Windows workspace. Substitute your own paths.
 
 Use Python 3.10 or newer with Pillow and Requests. On this Windows setup, `python` and `py -3` can select different interpreters. Install dependencies into the interpreter you use for this tool.
 
@@ -19,7 +19,7 @@ Search by texture or model name. **Shared across mods** finds assets such as Cre
 
 ## Add a block
 
-Declare a named resource such as `mycraft:block/power/charge_plate` in an ordinary block model. Keep the low-resolution PNG in the mod when possible. The tool can generate an opaque face from the name and `--brief` when a new Coppermine reference has no PNG. A missing base file remains missing for players without the overlay. Provide a base silhouette for cutouts or custom UV layouts.
+Declare a named resource such as `coppermine:block/power/charge_plate` in an ordinary block model. Keep the low-resolution PNG in the mod when possible. The tool can generate an opaque face from the name and `--brief` when a new Coppermine reference has no PNG. A missing base file remains missing for players without the overlay. Provide a base silhouette for cutouts or custom UV layouts.
 
 From the repository root, substitute your block ID for `integrated_kiln`.
 
@@ -30,7 +30,7 @@ python scripts/block_textures.py build --client $client --block integrated_kiln 
 python scripts/block_textures.py pack --client $client --install
 ```
 
-The default namespace is `mycraft`. Block selection follows variants, multipart states, local parent models and texture slots. Multiple models can share a texture. Editing it affects all users. To target one resource, use `--texture 'power/battery_shell'`. A quoted glob such as `--texture '*_block'` selects a family.
+The default namespace is `coppermine`. Block selection follows variants, multipart states, local parent models and texture slots. Multiple models can share a texture. Editing it affects all users. To target one resource, use `--texture 'power/battery_shell'`. A quoted glob such as `--texture '*_block'` selects a family.
 
 ## Add items to the overlay
 
@@ -54,7 +54,7 @@ For the full collection, use the asset tree and JAR from the same build. This ex
 ```powershell
 python -m pip install numpy
 $client = 'D:\Copperline\client'
-$assets = 'D:\Copperline\source\coppermine\src\main\resources\assets\mycraft'
+$assets = 'D:\Copperline\source\coppermine\src\main\resources\assets\coppermine'
 $jar = (Get-ChildItem 'D:\Copperline\source\.local\play-runtime' -Recurse -Filter 'coppermine-0.41.0.jar' | Select-Object -First 1).FullName
 python scripts/copperline_pack.py plan --assets $assets --jar $jar --client $client
 python scripts/copperline_pack.py assemble --assets $assets --jar $jar --client $client

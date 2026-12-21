@@ -6,6 +6,8 @@ Start a workshop, power a quarry and decide what the next town needs. Ada Pike�
 
 This community modpack runs on Minecraft Java **1.21.1** and NeoForge **21.1.268**. Its custom mod, **Coppermine**, requires **Create**. The project is independent of the Create team.
 
+**Start a fresh world in 0.41.0.** The mod and its saved identifiers now use `coppermine`. Keep earlier worlds in their original installation. Opening an old save with the new build can lose blocks, inventories and progression. See the [fresh install and rollback guide](docs/coppermine-migration.md).
+
 ## Play
 
 * **[Start your first world](coppermine/PLAY.md)** or [choose a starting home](docs/world-starts.md). On Windows, open [Play Coppermine.cmd](Play%20Coppermine.cmd) from a checkout with Java 21 and Python 3.11+. The launcher builds a fixed copy of the mod for the session and opens the save picker.
@@ -13,11 +15,11 @@ This community modpack runs on Minecraft Java **1.21.1** and NeoForge **21.1.268
 * Press **K** to invest practice XP across eight [skill trees](docs/skill-trees.md). Spend ordinary Minecraft XP on thirteen [General perks](docs/skill-trees.md#general-everyday-perks-bought-with-minecraft-xp) or at Ada’s [Supply Shelf](docs/supply-shelf.md).
 * **[Tour the Astra castle towns](docs/village-studio/astra/README.md)** in a fresh Creative Superflat world named **Astra** with commands enabled. Enter `/astra` to begin.
 
-## Install or upgrade 0.41.0
+## Install 0.41.0
 
 For a launcher import, build `dist/create-coppermine-0.41.0.zip` with `py -3 scripts/guidance.py build --profile coppermine` and import the ZIP into a separate CurseForge instance. The archive includes `coppermine-0.41.0.jar` and references the [locked dependencies](docs/installed-mods.md). The mod JAR alone cannot install the pack.
 
-Before upgrading, close the world and back up its entire directory. Follow the [migration and rollback guide](docs/coppermine-migration.md) to test a copy. The release keeps the saved `mycraft` identifiers and supports existing `/copperline` commands. Use `/coppermine` for new commands.
+The source launcher uses `runs/coppermine-client/`. Dedicated development servers use `runs/coppermine-server/`. Neither imports previous worlds. Use `/coppermine` for commands. The old `/copperline` spelling still works.
 
 * [Build, verify and diagnose a release](docs/handoff/engineering.md) or [run the development client](docs/client.md).
 * [Browse Workshop art and assets](art-and-assets/README.md) or open [Coppermine Textures.cmd](Coppermine%20Textures.cmd) to inspect the local 64× library. The [texture manager guide](docs/block-textures.md) covers original collections and missing textures.
@@ -73,7 +75,7 @@ The [docked golem guide](docs/docked-golems.md) covers naming, paint and the fiv
 
 **[Precision extraction](docs/precision-extraction.md)** adds a Precision Funnel and Chute with JEI ghost samples, fair selection and complete recipe orders. Feed belts and Mechanical Arms in exact ratios, or point the same inlet into Coppermine Conduits and enable insertion faces at your destinations.
 
-**[Play The Last Siding](docs/skyblock-trial.md)** for a separate survival skyblock start. Work your first minerals out of the stream, build a Create Millstone, and earn the crushing wheels. [Six cumulative mesh tiers](docs/refinery-meshes.md) sift cobblestone, sand and gravel by hand and fit the existing refinery line, opening quartz, glowstone, lapis, amethyst, tin and reliable gold. Concentrated **Solar Thermal Panels**, **Coppermine Conduits**, **Insulated Thermal Cells**, and a **Solar Heat Receiver** let you focus nine mirrors into Kindled heat to alloy **Brass**, press **Diamonds**, boil steam, or fire an **Integrated Kiln** without hunting a Blaze. Once you enter the Precision Age and build a Mechanical Arm, a shaft-powered **Mechanical Assembly Golem** stationed behind your **Project Table** lets you drag any Sequenced Assembly product from JEI into its ghost target slot and assemble Precision Mechanisms, Train Tracks, and Sturdy Sheets directly out of the Project Table's supply drawer.
+**[The Last Siding](docs/skyblock-trial.md)** is a separate skyblock trial. Use a map built for this release or choose a new [Sky Island](docs/world-starts.md). Work your first minerals out of the stream, build a Create Millstone, and earn the crushing wheels. [Six cumulative mesh tiers](docs/refinery-meshes.md) sift cobblestone, sand and gravel by hand and fit the existing refinery line, opening quartz, glowstone, lapis, amethyst, tin and reliable gold. Concentrated **Solar Thermal Panels**, **Coppermine Conduits**, **Insulated Thermal Cells**, and a **Solar Heat Receiver** let you focus nine mirrors into Kindled heat to alloy **Brass**, press **Diamonds**, boil steam, or fire an **Integrated Kiln** without hunting a Blaze. Once you enter the Precision Age and build a Mechanical Arm, a shaft-powered **Mechanical Assembly Golem** stationed behind your **Project Table** lets you drag any Sequenced Assembly product from JEI into its ghost target slot and assemble Precision Mechanisms, Train Tracks, and Sturdy Sheets directly out of the Project Table's supply drawer.
 
 [The Quarry Works](coppermine/PLAY.md#compact-your-existing-quarry) adds a three-pass Milling Column and a [single-block Paired Roll Crusher](docs/evidence/single-block-crusher.md). Earn the drawings on your existing Create machines. Set the column to two passes for pure gravel. Feed that gravel into the crusher for mixed metals and clay. The crusher's gearbox drives both rolls from either side collar. Older paired installations keep working in place. If you have yet to find lava, a [two-stick Fire Starter and Stone Crucible](coppermine/PLAY.md#make-your-first-bucket-of-lava) will make your first bucket from cobble and logs. Once you have a Mechanical Drill, you can seal a drill, lava bucket, water bucket, hopper or chute, and barrel into a one-block **Cobble Crucible** that buffers 27 stacks and feeds machines below automaticallyâ€”and fit swappable **Deepslate**, **Nether**, or **Obsidian Crucible Cores** once you press your first Basin samples of Netherrack and Obsidian to supply Cinder Flour, Nether Quartz, Soul Sand, Blaze Powder, and Sturdy Sheets on a Sky Island.
 
@@ -122,7 +124,7 @@ $env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
 .\gradlew.bat runClient -Pguidance
 ```
 
-Open your existing world or create a survival world, open the inventory, click the quest book and select **First Workshop**. The book walks through making a furnace, feeding its output into a chest, and checking a batch of four stone. The final checkbox records the player's observation. The kiln stays useful afterward for stone, glass and other furnace recipes.
+Create a survival world in the pilot, open the inventory, click the quest book and select **First Workshop**. The book walks through making a furnace, feeding its output into a chest, and checking a batch of four stone. The final checkbox records the player's observation. The kiln stays useful afterward for stone, glass and other furnace recipes.
 
 | For this session | Gradle command |
 | --- | --- |
