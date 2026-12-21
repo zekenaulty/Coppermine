@@ -155,18 +155,25 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
         }
     }
     /** Practice also buys player skill-tree nodes, automatically and in a fixed order. */
-    private List<Component> talents(){
-        var lines=new java.util.ArrayList<Component>();
-        lines.add(Component.literal("Skill trees · bought automatically from practice"));
+    private List<net.minecraft.util.FormattedCharSequence> talents(){
+        var lines=new java.util.ArrayList<net.minecraft.util.FormattedCharSequence>();
+        int wrap=Math.min(width-28,226);
+        lines.add(Component.literal("Cobbleforge pockets · Rank "+menu.pocketRank()+"/40")
+                .withStyle(net.minecraft.ChatFormatting.GOLD).getVisualOrderText());
+        lines.addAll(font.split(Component.literal(menu.capped()?"The lower Mining rank sets the reward tier."
+                :"Only the golem's Mining rank sets the reward tier."),wrap));
+        lines.addAll(font.split(Component.literal(menu.pocketGuide()).withStyle(net.minecraft.ChatFormatting.AQUA),wrap));
+        lines.add(Component.literal("Work levels · Mining speed "+menu.mining()).withStyle(net.minecraft.ChatFormatting.GOLD).getVisualOrderText());
+        lines.addAll(font.split(Component.literal("Salvage "+menu.skill(0)+" · Guard "+menu.skill(1)+" · Scout "+menu.skill(2)+" · Mend "+menu.skill(3)),wrap));
+        lines.add(Component.literal("Talents · Automatic purchases").withStyle(net.minecraft.ChatFormatting.GOLD).getVisualOrderText());
         for(int i=0;i<CompanionMenu.TALENTS.length;i++){
             var node=dev.mycraft.copperline.SkillTrees.node(CompanionMenu.TALENTS[i]).orElse(null);
             if(node==null)continue;
             int rank=menu.talentRank(i);
-            lines.add(Component.literal(node.name()+" "+rank+"/"+node.maxRank()+(rank>0?" · "+node.formattedValue(rank):""))
-                    .withStyle(rank>0?net.minecraft.ChatFormatting.GOLD:net.minecraft.ChatFormatting.GRAY));
+            String progress=node.mastery()?Integer.toString(rank):rank+"/"+node.maxRank();
+            lines.addAll(font.split(Component.literal(node.name()+" "+progress+(rank>0?" · "+node.formattedValue(rank):""))
+                    .withStyle(rank>0?net.minecraft.ChatFormatting.WHITE:net.minecraft.ChatFormatting.GRAY),wrap));
         }
-        lines.add(Component.literal("Mining buys Quarry Rhythm. Guarding buys combat skills.").withStyle(net.minecraft.ChatFormatting.GRAY));
-        lines.add(Component.literal("Scouting buys Trail Stride.").withStyle(net.minecraft.ChatFormatting.GRAY));
         return lines;
     }
     @Override protected void containerTick(){super.containerTick();updateButtons();}
@@ -194,7 +201,7 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
         g.drawString(font,"Professions",80,54,ink,false);
         String drive=menu.charge()<0?"No spring":"Spring "+menu.charge()+"%";
         StationUi.line(g,font,Component.literal("Cargo "+menu.cargoSlots()+"  |  "+drive),8,84,160,ink);
-        String skills="Salvage "+menu.skill(0)+" Guard "+menu.skill(1)+" Scout "+menu.skill(2)+" Mend "+menu.skill(3)+" Mine "+menu.mining();
+        String skills="Pockets "+menu.pocketRank()+" · Golem "+menu.workerRank()+" · You "+menu.operatorRank();
         g.pose().pushPose();
         g.pose().translate(8,150,0);
         g.pose().scale(Math.min(1f,144f/font.width(skills)),1,1);
@@ -255,7 +262,7 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
         super.render(graphics,mouseX,mouseY,partialTick);
         renderTooltip(graphics,mouseX,mouseY);
         if(!menu.getCarried().isEmpty())return;
-        if(isHovering(8,149,144,11,mouseX,mouseY))graphics.renderComponentTooltip(font,talents(),mouseX,mouseY);
+        if(isHovering(8,149,144,11,mouseX,mouseY))graphics.renderTooltip(font,talents(),mouseX,mouseY);
         for(int i=0;i<CompanionMenu.FITTINGS;i++){
             var slot=menu.getSlot(i);
             if(slot.hasItem()||!isHovering(slot.x,slot.y,16,16,mouseX,mouseY))continue;
@@ -269,8 +276,8 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
         if(routes)for(int i=0;i<ROWS;i++){
             var site=at(i);
             if(site!=null&&!remove[i].isHovered()&&isHovering(SIDE,FIRST+PITCH*i,CARD,PITCH-1,mouseX,mouseY))
-                graphics.renderComponentTooltip(font,List.of(Component.literal((site.active()?"Current · ":"")+site.site()),
-                        Component.literal(site.pos().toShortString()),Component.literal(site.task())),mouseX,mouseY);
+                graphics.renderTooltip(font,font.split(Component.literal((site.active()?"Current · ":"")+site.site()
+                        +"\n"+site.pos().toShortString()+"\n"+site.task()),Math.min(width-28,210)),mouseX,mouseY);
         }
     }
 }

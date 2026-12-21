@@ -89,8 +89,10 @@ final class CompanionWork {
             if (owner.level() == level && !IntegrationContent.mayModify(owner, job.pos, InteractionHand.MAIN_HAND))
                 return Status.FORBIDDEN;
             boolean[] honed = {false};
-            // A finished stroke rolls its mineral pocket once (#259); a held stroke keeps that roll for its retries.
-            if (job.pocket == null) job.pocket = MiningSkill.golemPocket(kit.skills, golem.getRandom(), tool, state);
+            // An unpaid roll may outlive its profile or operator. Recheck it without another random draw.
+            job.pocket = job.pocket == null
+                    ? MiningSkill.golemPocket(kit.skills, golem.getRandom(), tool, state, owner)
+                    : MiningSkill.heldPocket(job.pocket, kit.skills, owner);
             var pocket = job.pocket;
             if (!forge.companionCut(level, golem, tool, owner, cut -> kit.store(pocket.with(cut)), () -> honed[0] = true)) {
                 // Hold the finished stroke, and any pocket it found, until there is room; check again each second.
@@ -335,12 +337,21 @@ final class CompanionWork {
         tag.putString("Site", site.id());
         tag.putString("Dimension", dimension.location().toString());
         tag.putLong("Pos", pos.asLong());
-        if (pocket != null) {
-            tag.put("Pocket", pocket.gift().saveOptional(registries));
-            tag.putBoolean("Found", pocket.ledger().found());
-            tag.putInt("Dry", pocket.ledger().dry());
-        }
+        if (pocket != null) savePocket(tag, pocket, registries);
         return tag;
+    }
+
+    static void savePocket(CompoundTag tag, MiningSkill.GolemPocket pocket, net.minecraft.core.HolderLookup.Provider registries) {
+        tag.put("Pocket", pocket.gift().saveOptional(registries));
+        tag.putBoolean("Found", pocket.ledger().found());
+        tag.putInt("Dry", pocket.ledger().dry());
+    }
+
+    static MiningSkill.GolemPocket loadPocket(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        if (!tag.contains("Pocket")) return null;
+        return new MiningSkill.GolemPocket(
+                net.minecraft.world.item.ItemStack.parseOptional(registries, tag.getCompound("Pocket")),
+                new GolemSkills.Ledger(tag.getBoolean("Found"), Math.max(0, tag.getInt("Dry"))));
     }
 
     static CompanionWork load(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
@@ -350,12 +361,8 @@ final class CompanionWork {
         for (var site : SITES)
             if (site.id().equals(tag.getString("Site"))) {
                 var job = new CompanionWork(site, ResourceKey.create(Registries.DIMENSION, id), BlockPos.of(tag.getLong("Pos")));
-                if (site == COBBLEFORGE && tag.contains("Pocket")) {
-                    job.pocket = new MiningSkill.GolemPocket(
-                            net.minecraft.world.item.ItemStack.parseOptional(registries, tag.getCompound("Pocket")),
-                            new GolemSkills.Ledger(tag.getBoolean("Found"), Math.max(0, tag.getInt("Dry"))));
-                    job.progress = 1;
-                }
+                if (site == COBBLEFORGE) job.pocket = loadPocket(tag, registries);
+                if (job.pocket != null) job.progress = 1;
                 return job;
             }
         return null;
@@ -450,6 +457,7 @@ final class CompanionWork {
                     ? " Fit a Gardener to tend pots." : "";
             Copperline.say(owner, "Linked " + job.where() + " (" + golem.links().size() + "/" + CompanionGolem.MAX_LINKS
                     + ")." + hint + " Shift-use " + name + " again to add a site. Pick a mode to recall.");
+            if (site == COBBLEFORGE) Copperline.say(owner, MiningSkill.companionInfo(golem.workshop().skills, owner));
         }
         return InteractionResult.CONSUME;
     }

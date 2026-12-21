@@ -139,8 +139,9 @@ public final class CompanionGolem extends MobileGolem {
     }
     void openControls(ServerPlayer player){
         if(!canUseWorkshop(player))return;
+        var guide=MiningSkill.companionInfo(workshop.skills,player);
         player.openMenu(new net.minecraft.world.SimpleMenuProvider(
-                (id,inv,p)->new CompanionMenu(id,inv,this),getDisplayName()),buf->{});
+                (id,inv,p)->new CompanionMenu(id,inv,this,guide),getDisplayName()),buf->buf.writeUtf(guide));
         tendingWorkshop=true;
     }
     void openWorkbench(ServerPlayer player){
@@ -594,7 +595,7 @@ public final class CompanionGolem extends MobileGolem {
 
     ItemStack packedSnapshot() {
         var item = new ItemStack(CompanionContent.COMPANION.get());
-        item.set(DataComponents.CUSTOM_DATA, CustomData.of(workshopData()));
+        item.set(DataComponents.CUSTOM_DATA, CustomData.of(workshopData(true)));
         if (getCustomName() != null) item.set(DataComponents.CUSTOM_NAME, getCustomName());
         return item;
     }
@@ -604,7 +605,7 @@ public final class CompanionGolem extends MobileGolem {
         if (!item.isEmpty() && spawnAtLocation(item) == null) CompanionRecovery.failedDrop(level, this, item);
     }
 
-    private CompoundTag workshopData() {
+    private CompoundTag workshopData(boolean packing) {
         var tag = new CompoundTag();
         if (owner != null) tag.putUUID("Operator", owner);
         if (bond != null && ticket != null) {
@@ -628,6 +629,7 @@ public final class CompanionGolem extends MobileGolem {
         }
         if(!learned.isEmpty())tag.put("Scouted",learned);
         tag.put("Workshop",workshop.save());
+        rounds.saveDetachedPocket(tag, packing);
         return tag;
     }
 
@@ -649,11 +651,12 @@ public final class CompanionGolem extends MobileGolem {
             if(dimension!=null)practiced.add(new WorkshopSurvey.Address(dimension,BlockPos.of(key.getLong("Pos")),WorkshopSurvey.Kind.BLOCK));
         }
         workshop.load(tag.getCompound("Workshop"));
+        rounds.loadDetachedPocket(tag);
     }
 
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.put("Companion", workshopData());
+        tag.put("Companion", workshopData(false));
         // Kept beside the packed workshop data: packing or recovering a companion ends its job.
         rounds.save(tag);
     }

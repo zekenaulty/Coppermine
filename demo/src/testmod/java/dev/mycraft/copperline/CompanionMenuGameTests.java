@@ -1,11 +1,15 @@
 package dev.mycraft.copperline;
 
+import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerListener;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -14,6 +18,44 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("mycraft")
 @PrefixGameTestTemplate(false)
 public final class CompanionMenuGameTests {
+    @GameTest(template="test_room")
+    public static void companionPocketsShowBothMiningRanksAndRespectTheWorldCap(GameTestHelper h){
+        var at=h.absolutePos(new BlockPos(3,2,3));
+        var owner=IntegratedKilnGameTests.actor(h,at);
+        var golem=CompanionContent.TYPE.get().create(h.getLevel());
+        golem.moveTo(at,0,0);
+        golem.deploy(owner,new ItemStack(CompanionContent.COMPANION.get()));
+        golem.assign(new CompanionWork(CompanionWork.COBBLEFORGE,h.getLevel().dimension(),at));
+        var skills=golem.workshop().skills;
+        skills.award(GolemSkills.Discipline.MINING,TradeRanks.START[8]);
+        var operator=Copperline.child(Copperline.data(owner),"Mining");
+        operator.putLong("Marks",TradeRanks.START[1]);
+        var live=new CompanionMenu(3,owner.getInventory(),golem);
+        var wire=new RegistryFriendlyByteBuf(Unpooled.buffer(),owner.registryAccess());
+        wire.writeUtf(live.pocketGuide());
+        var mirror=new CompanionMenu(3,owner.getInventory(),wire);
+        wire.release();
+        live.addSlotListener(new ContainerListener(){
+            @Override public void slotChanged(AbstractContainerMenu menu,int slot,ItemStack stack){}
+            @Override public void dataChanged(AbstractContainerMenu menu,int field,int value){mirror.setData(field,(short)value);}
+        });
+        live.broadcastChanges();
+        boolean cap=ProgressionConfig.capByOperator(owner.server);
+        h.assertTrue(mirror.workerRank()==9&&mirror.operatorRank()==2&&mirror.capped()==cap
+                &&mirror.pocketRank()==(cap?2:9)&&mirror.mining()!=mirror.workerRank(),
+                "control panel mixed up the operator, mining speed and reward rank");
+        h.assertTrue(!mirror.pocketGuide().isBlank()&&mirror.links().getFirst().task().equals(MiningSkill.companionInfo(skills,owner)),
+                "missing server guide on the linked forge");
+        for(int i=0;i<CompanionMenu.TALENTS.length;i++){
+            var node=SkillTrees.node(CompanionMenu.TALENTS[i]).orElseThrow();
+            h.assertTrue(mirror.talentRank(i)==skills.rank(node),"controls lost the rank for "+node.name());
+        }
+        operator.putLong("Marks",TradeRanks.START[39]);
+        live.broadcastChanges();
+        h.assertTrue(mirror.operatorRank()==40&&mirror.pocketRank()==9,"operator rank overrode the worker or the cap went stale");
+        h.succeed();
+    }
+
     @GameTest(template="test_room",timeoutTicks=40)
     public static void aLateUnlinkCannotDeleteTheNextCompanionSite(GameTestHelper h){
         var level=h.getLevel();
