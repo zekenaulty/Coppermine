@@ -1,5 +1,6 @@
 """The shared catalog must produce exact personal gates and identical quest-book purchases."""
 
+from collections import Counter
 import copy
 import hashlib
 import json
@@ -109,6 +110,27 @@ class MaterialsShelf(unittest.TestCase):
                                              "expert": (102, 64), "extreme": (330, 512)})
         self.assertEqual(prices["solar_panel"], {"easy": (40, 0), "normal": (64, 0),
                                                 "expert": (129, 24), "extreme": (346, 192)})
+
+    def test_parcel_basis_tracks_live_assembly_recipes(self):
+        unit = {o["item"]: o["cost"] / o["count"] for o in self.shop["offers"]}
+        # Cobblestone to stone to smooth stone. Exclude fuel, glass, redstone and unpriced seals.
+        unit.update({"minecraft:smooth_stone": unit["minecraft:cobblestone"], "minecraft:glass": 0,
+                     "minecraft:redstone": 0, "mycraft:ceramic_seal": 0})
+
+        def batch(path, smooth=None):
+            recipe = quests.load(quests.RES / "mycraft" / (path + ".json"))
+            items = Counter(recipe["key"][c]["item"] for row in recipe["pattern"] for c in row if c != " ")
+            if smooth is not None:
+                self.assertEqual(items["minecraft:smooth_stone"], smooth)
+            return sum(unit[key] * count for key, count in items.items())
+
+        for part, smooth in (("pressure_frame", 0), ("frame_bank", 2), ("thermal_regulator", 1)):
+            unit["mycraft:" + part] = batch("recipe/industry/" + part, smooth)
+        for item, expected in (("copperline_conduit", [33, 49, 61, 157.5]),
+                               ("solar_thermal_panel", [26, 40, 61.5, 148.5])):
+            paths = ("industrial_profiles/easy/mycraft", "recipe",
+                     "industrial_profiles/expert/mycraft", "industrial_profiles/extreme/mycraft")
+            self.assertEqual([batch(path + "/" + item) for path in paths], expected)
 
     def test_industrial_cards_use_each_profile_once_and_factory_only_items_have_no_price(self):
         prices = quests.shop_terms(self.shop)

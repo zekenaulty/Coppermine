@@ -283,7 +283,6 @@ final class VillageCommissions {
         }
         var offers = villager.getOffers();
         // Preserve the resident's prices, demand, uses and rewards when retiring its old bag parcel.
-        var ops = villager.registryAccess().createSerializationContext(NbtOps.INSTANCE);
         for (int index = 0; index < offers.size(); index++) {
             var offer = offers.get(index);
             if (!offer.getResult().is(ExpeditionContent.BAG.get())) continue;
@@ -293,14 +292,19 @@ final class VillageCommissions {
             var data = BeltContent.read(replacement);
             data.remove("BeltId");
             BeltContent.write(replacement, data);
-            var saved = MerchantOffer.CODEC.encodeStart(ops, offer).result().orElse(null);
-            if (!(saved instanceof CompoundTag tag)) continue;
-            tag.put("sell", replacement.save(villager.registryAccess()));
-            var migrated = MerchantOffer.CODEC.parse(ops, tag).result().orElse(null);
-            if (migrated != null) offers.set(index, migrated);
+            offers.set(index, replaceResult(villager, offer, replacement));
         }
         if (offers.stream().noneMatch(offer -> offer.getResult().is(parcel.getItem())))
             offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, cost), parcel, 6, 2, .05f));
+    }
+
+    /** Change only the output. The trade's prices, demand, uses and reward flags belong to this resident. */
+    static MerchantOffer replaceResult(Villager villager, MerchantOffer offer, ItemStack replacement) {
+        var ops = villager.registryAccess().createSerializationContext(NbtOps.INSTANCE);
+        var saved = MerchantOffer.CODEC.encodeStart(ops, offer).result().orElse(null);
+        if (!(saved instanceof CompoundTag tag)) return offer;
+        tag.put("sell", replacement.save(villager.registryAccess()));
+        return MerchantOffer.CODEC.parse(ops, tag).result().orElse(offer);
     }
 
     static void adoptRecords(CompoundTag data, CompoundTag town, String id) {

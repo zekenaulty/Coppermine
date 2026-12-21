@@ -65,6 +65,16 @@ feed three Master panels through three successive four-to-one upgrades.
 The 256 casings represent four stacks. Either stripped-log or stripped-wood
 application works for paid manufacturing.
 
+## Timber from villagers
+
+In every profile, a Master Sawyer trades **32 stripped oak logs for 5
+emeralds** at base price, up to four trades per restock. Five apprentice
+trades yield 30 logs. The two extra logs reward a bulk order. You still
+need to supply the coating and make the casings. Older and cured Sawyers
+exchange their former conduit offer for the same timber bundle. The
+resident keeps its uses, demand, discounts and rewards across restarts
+and profile changes. No buyer can unlock conduits by trading emeralds.
+
 ## Pricing the parcel
 
 Create's casing applications spend one coating and one stripped substrate.
@@ -87,9 +97,13 @@ ingots, worth 44 XP. Previously their parcels cost 16 and 24 XP respectively.
 To compare changing recipes, value priced ingredients at Normal unit
 rates even when that mode has no seller. Glass, redstone and seals have
 no direct shop value. The following **lower bounds** exclude them.
-A pressure frame accounts for 28 XP in sheets. A frame bank contains
-four frames plus two shafts worth 115 XP together. A regulator contributes
-a copper sheet and shaft worth 9.5 XP.
+One smooth stone uses one cobblestone through two firings. With 16
+cobblestone sold for 24 XP that accounts for 1.5 XP per smooth stone
+before fuel. A Pressure Frame uses 28 XP of sheets. The Reinforced
+Frame Bank uses four frames, two smooth stone and two seals, for a
+priced subtotal of 4 × 28 + 2 × 1.5 = 115 XP. The Thermal Regulator
+uses one copper sheet, one smooth stone, glass and a seal, which gives
+8 + 1.5 = 9.5 XP in priced inputs.
 
 | Parcel | Easy | Normal | Expert | Extreme |
 |---|---:|---:|---:|---:|
