@@ -74,9 +74,11 @@ public final class IndustrialProfileGameTests {
             if (expected == IndustrialProfile.NORMAL) {
                 h.assertTrue(files.isEmpty(), "Normal should use ordinary installed recipes");
             } else {
-                h.assertTrue(files.containsKey(Copperline.id("recipe/solar_heat_receiver.json"))
-                        && files.keySet().stream().anyMatch(id -> id.getNamespace().equals("create")),
-                        "missing native or Create replacements on " + expected);
+                h.assertTrue(files.containsKey(Copperline.id("recipe/solar_heat_receiver.json")),
+                        "missing Copperline replacement on " + expected);
+                boolean create = files.containsKey(ResourceLocation.parse("create:recipe/crafting/kinetics/mechanical_crafter.json"));
+                h.assertTrue(create == (expected == IndustrialProfile.EXPERT || expected == IndustrialProfile.EXTREME),
+                        "incorrect Create overrides on " + expected);
                 h.assertTrue(files.keySet().stream().noneMatch(id -> id.getNamespace().equals("minecraft")),
                         "survival recipes unexpectedly changed");
             }
