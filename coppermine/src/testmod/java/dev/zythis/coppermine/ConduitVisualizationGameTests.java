@@ -242,7 +242,9 @@ public final class ConduitVisualizationGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "test_room", timeoutTicks = 40)
+    // The packet observer is a level player without an FTB login. FTB Chunks synchronizes
+    // visibility to every player when a quest fixture logs in, including across delayed ticks.
+    @GameTest(template = "test_room", timeoutTicks = 40, batch = "conduit_traffic_bent")
     public static void successfulMovesTraceTheirActualBentRouteInEitherCasing(GameTestHelper h) {
         // Both casings turn their miniature gears from the same bounded samples (#160). Clear casing also shows the items.
         var circuit = circuit(h);
@@ -282,7 +284,7 @@ public final class ConduitVisualizationGameTests {
         });
     }
 
-    @GameTest(template = "test_room", timeoutTicks = 40)
+    @GameTest(template = "test_room", timeoutTicks = 40, batch = "conduit_traffic_partial")
     public static void blockedAndPartialMovesKeepTheirItemsAndOnlyCommittedMovesAnimate(GameTestHelper h) {
         var circuit = circuit(h);
         ConduitVisualization.set(h.getLevel(), circuit.first().getBlockPos(), true);
