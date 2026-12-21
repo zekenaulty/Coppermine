@@ -395,6 +395,23 @@ public final class WorkshopCoordinator {
         return crew.stream().noneMatch(other->other!=candidate && eligible(other,task,ws,order)
                 && (rank(other,task)<rank || rank(other,task)==rank && other.getBlockPos().asLong()<candidate.getBlockPos().asLong()));
     }
+    // A worker can load later than its station, including after a profile change. The live job takes
+    // precedence. Legacy leases only recorded promised items, so wait for their owner on a matching target.
+    private boolean finalBatchInFlight(Job order,List<GolemWorkstation.Lease> leases){
+        var level=table.getLevel();
+        if(level==null)return false;
+        for(var lease:leases){
+            var worker=table.worker(level,lease);
+            if(worker!=null){
+                var job=worker.stationJob();
+                if(job!=null && job.once && job.station.equals(order.station) && job.orderId==order.orderId
+                        && job.version==order.version && worker.dispatchPaid())return true;
+            }else if(lease.paidOrder()==order.orderId && lease.paidVersion()==order.version)return true;
+            else if(lease.paidOrder()<0 && lease.pending().containsKey(
+                    net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(order.target.getItem())))return true;
+        }
+        return false;
+    }
     /** Whether an unpaid assignment can continue against the current settings. Paid work belongs to the worker. */
     boolean valid(Job j) {
         if(j.orderId<0){
@@ -403,7 +420,8 @@ public final class WorkshopCoordinator {
                     && !table.missingIngredients(request.inputs).isEmpty();
         }
         int i=index(j.orderId);
-        return stationId.equals(j.station) && enabled() && i>=0 && !queue.get(i).paused && queue.get(i).job.version==j.version;
+        return stationId.equals(j.station) && enabled() && i>=0 && !queue.get(i).paused && queue.get(i).job.version==j.version
+                && (!j.once || !finalBatchInFlight(j,table.activeWorkerLeases()));
     }
     Job claim(AbstractMechanicalGolemEntity worker,GolemWorkstation ws,ServerLevel level) {
         if(!worker.dispatchAvailability().equals("Ready"))return null;
@@ -415,6 +433,7 @@ public final class WorkshopCoordinator {
             if(help!=null)return help;
         }
         if(queue.isEmpty() || !enabled())return null;
+        var leases=ws.activeWorkerLeases();
         // Keep recipe planning bounded to two attempts per worker poll, regardless of board size.
         int start=worker.dispatchCursor<0?cursor:worker.dispatchCursor;
         int attempts=0;
@@ -442,9 +461,10 @@ public final class WorkshopCoordinator {
             }
             if(helped)attempts++;
             // A finite request can have helpers, but only one worker pays the next final batch.
-            if(order.once&&crew.stream().anyMatch(w->w.stationJob()!=null&&w.stationJob().once
-                    &&w.stationJob().station.equals(stationId)&&w.stationJob().orderId==order.orderId
-                    &&w.stationJob().version==order.version&&w.dispatchPaid()))continue;
+            if(order.once && finalBatchInFlight(order,leases)){
+                reasons.put(order.orderId,"Waiting for paid delivery");
+                continue;
+            }
             if(attempts>=2 || order.keepStock && new ProductionSettings(ProductionPolicy.KEEP_STOCK,order.quantity).deficit(ws,level,order.target)<=0)continue;
             attempts++;
             var job=choose(worker,ws,level,crew,order,t,t.inputs,true);

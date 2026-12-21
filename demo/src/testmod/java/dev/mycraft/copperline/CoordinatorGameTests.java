@@ -228,6 +228,46 @@ public class CoordinatorGameTests {
         h.succeed();
     }
     @GameTest(template="test_room",timeoutTicks=500)
+    public static void unloadedPaidWorkerReservesOnlyItsFiniteOrderAfterReload(GameTestHelper h){
+        var station=station(h);var t=station.table();var q=t.coordinator();
+        var l=h.getLevel();var regs=l.registryAccess();
+        var sheet=new ItemStack(item("create:iron_sheet"));
+        var id=WorkshopCoordinator.variants(l,sheet).stream().filter(r->r.getPath().startsWith("pressing/")).findFirst().orElseThrow();
+        put(t,"minecraft:iron_ingot",4);
+        long first=q.add(l,sheet,id,false,1,0,true);
+        long second=q.add(l,sheet,id,false,1,0,true);
+        h.assertTrue(first>0 && second>first,"finite orders rejected");
+        var rows=t.saveCustomOnly(regs).getCompound("Coordinator").getList("Orders",10);
+        var paid=WorkshopCoordinator.Job.read(rows.getCompound(0),regs);
+        var fresh=WorkshopCoordinator.Job.read(rows.getCompound(1),regs);
+
+        // Preserve a paid but absent press without unloading any GameTest chunks.
+        var away=UUID.randomUUID();var far=t.getBlockPos().east(2048);
+        h.assertTrue(!l.isLoaded(far) && t.acquireWorkerLease(away,far,"press")==GolemWorkstation.LeaseResult.ACQUIRED,
+                "missing off-chunk lease");
+        t.rememberPaidOutput(away,java.util.Map.of(ResourceLocation.parse("create:iron_sheet"),1L),paid);
+        var data=t.saveCustomOnly(regs);
+        var legacy=data.copy();
+        var lease=legacy.getList("GolemLeases",10).getCompound(0);
+        lease.remove("PaidOrder");lease.remove("PaidVersion");
+        t.loadCustomOnly(legacy,regs);
+        h.assertTrue(!q.valid(paid),"legacy promise ignored");
+        t.loadCustomOnly(data,regs);
+        h.assertTrue(!q.valid(paid) && q.valid(fresh),"wrong order reserved after reload");
+
+        var press=AdvancedWorksGameTests.golem(h,t,false,Direction.NORTH);
+        h.startSequence().thenWaitUntil(()->h.assertTrue(q.size()==1 && t.countItem(sheet.getItem())==1,
+                "new order failed to deliver: "+press.status())).thenIdle(50).thenExecute(()->{
+            h.assertTrue(q.orders(station).getFirst().id()==first && t.countItem(Items.IRON_INGOT)==3 && press.batches()==1,
+                    "second press paid the reserved order");
+            t.releaseWorkerLease(away);
+            h.assertTrue(t.depositDrawer(-1,sheet.copy(),false).isEmpty(),"original delivery refused");
+            q.delivered(paid,java.util.List.of(sheet));
+            h.assertTrue(q.size()==0 && t.countItem(sheet.getItem())==2 && !l.isLoaded(far),"original delivery failed");
+        }).thenSucceed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=500)
     public static void removingOrderAndMovingPaidWorkerKeepsExactlyOneResult(GameTestHelper h) {
         var station=station(h); var table=station.table();
         var worker=AdvancedWorksGameTests.golem(h,table,false,Direction.NORTH);
