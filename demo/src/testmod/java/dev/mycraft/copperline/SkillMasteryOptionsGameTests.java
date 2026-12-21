@@ -345,12 +345,17 @@ public final class SkillMasteryOptionsGameTests {
         h.assertTrue(nativeCraftFind(h, player, seed), "Workshop was not connected to the native crafting transaction");
         var placement = h.absolutePos(new BlockPos(2, 12, 2)); h.getLevel().setBlockAndUpdate(placement.below(), Blocks.STONE.defaultBlockState());
         player.setPos(placement.getX() + .5, placement.getY(), placement.getZ() + 2.5);
+        // Fund the separate placement pool to make this a real roll, even on the first placed block.
+        var building = Copperline.child(Copperline.data(player), "Building");
+        var profile = IndustrialProfile.active(player.server);
+        var bricks = Blocks.STONE_BRICKS.defaultBlockState();
+        for (int i = 0; i < 4; i++) new BuilderRewards.Reserve(building, profile, bricks, 25);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STONE_BRICKS)); freshRoll(player, "Building", seed);
         player.gameMode.useItemOn(player, h.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND,
             new BlockHitResult(Vec3.atCenterOf(placement.below()).add(0, .5, 0), Direction.UP, placement.below(), false));
         h.assertTrue(h.getLevel().getBlockState(placement).is(Blocks.STONE_BRICKS)
-            && Copperline.data(player).getCompound("Building").getInt("Dry") == 1,
-            "Workshop chance leaked into a paid block placement");
+            && building.getInt("Dry") == 0 && building.getInt("ReserveDry") == 1,
+            "Workshop chance leaked into a funded placement or the placement advanced the workshop counter");
         h.assertTrue(MiningSkill.marks(player) == 2_000_002 && HarvestSkill.marks(player) == 2_000_008
             && BuilderSkill.marks(player) == 2_000_007, "frequency choices changed the actual work's practice awards");
         h.succeed();
