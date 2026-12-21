@@ -1,10 +1,10 @@
-# Copperline texture builds
+# Coppermine texture builds
 
-The mod ships its own 16-pixel block and item sprites. Station art and entity skins use independent UV layouts. Players can use the optional 64× Copperline collection above their other resource packs. No third-party pack files are required to play.
+The mod ships its own 16-pixel block and item sprites. Station art and entity skins use independent UV layouts. No extra resource packs are required. To play with older 64× Workshop art, [convert a copy for 0.41.0](../art-and-assets/README.md#use-copperline-packs-in-coppermine-0410-and-later) and select that copy in the new client.
 
 ## Refresh the default art
 
-Use a complete, matching copy of the Copperline collection. The baker reads only the named Copperline sprites, checks the animation metadata and aspect ratios, and filters each frame independently. The first invocation validates without writing. The second updates the source sprites. Python requires Pillow.
+Use a complete collection that matches the source tree. The baker accepts an original Copperline archive or its converted Coppermine copy. It reads only the named block and item sprites, checks the animation metadata and aspect ratios, and filters each frame independently. The first invocation validates without writing. The second updates the source sprites. Python requires Pillow.
 
 ```powershell
 python scripts/art/bake_collection.py "D:\Copperline\client\resourcepacks\Copperline-64x.zip"
