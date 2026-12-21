@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_part": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "mycraft:thermal_regulator"
+          }
+        ]
+      }
+    },
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "mycraft:industry/regulator_bank"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_part",
+      "has_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mycraft:industry/regulator_bank"
+    ]
+  }
+}

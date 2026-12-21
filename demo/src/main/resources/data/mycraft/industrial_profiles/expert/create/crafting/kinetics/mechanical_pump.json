@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "create:cogwheel" },
+    { "item": "create:fluid_pipe" },
+    { "item": "mycraft:ceramic_seal" }
+  ],
+  "result": {
+    "count": 1,
+    "id": "create:mechanical_pump"
+  }
+}

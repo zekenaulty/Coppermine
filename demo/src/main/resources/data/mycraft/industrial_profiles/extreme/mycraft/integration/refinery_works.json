@@ -1,0 +1,24 @@
+{
+  "type": "mycraft:integration",
+  "assembly": {
+    "pattern": ["CDC", "GRQ", "FBT"],
+    "key": {
+      "C": { "item": "mycraft:cobble_crucible" },
+      "D": { "item": "mycraft:deepslate_crucible_core" },
+      "G": { "item": "create:gearbox" },
+      "R": { "item": "mycraft:paired_roll_crusher" },
+      "Q": { "item": "mycraft:quarry_refinery" },
+      "F": { "item": "mycraft:frame_bank" },
+      "B": { "item": "mycraft:tool_drive_bearing" },
+      "T": { "item": "mycraft:regulator_bank" }
+    },
+    "result": { "id": "mycraft:refinery_works" }
+  },
+  "requires": [
+    "quarry_mill",
+    "quarry_rolls",
+    "crusher_grit",
+    "quarry_fines"
+  ],
+  "receipt": "mycraft:quarry/made_refinery_works"
+}
