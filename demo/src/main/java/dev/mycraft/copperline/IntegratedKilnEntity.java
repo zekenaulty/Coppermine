@@ -254,6 +254,7 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
             removeItem(e.slot(),units);
             deposit(OUTPUT,job.output().copyWithCount(per*units));
             VillageSchematics.produced(this, "smelting", per * units);
+            MiningProof.fired(this, job.recipe(), job.output());
             if(e.slot()==0)dataAccess.set(2,0);
         }
         clearFanWork();changed=true;setChanged();

@@ -73,6 +73,7 @@ public final class CompanionProductionGameTests {
     @GameTest(template="test_room")
     public static void coldCompanionPressWaitsForCarbonInsteadOfUnpackingDiamondStock(GameTestHelper h) {
         var c = crew(h);
+        c.owner.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         c.kit.fit(new ItemStack(ProcessGolemContent.PRESS_ITEM.get()), false);
         c.kit.fit(new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()), false);
         c.kit.stow(new ItemStack(Items.DIAMOND_BLOCK), false);
@@ -81,12 +82,15 @@ public final class CompanionProductionGameTests {
         c.kit.tick(h.getLevel());
         h.assertTrue(!c.kit.production.paid() && c.kit.stock().view().countItem(Items.DIAMOND_BLOCK) == 1,
                 "Cold press unpacked the diamond block");
+        h.assertTrue(!MiningProof.diamond(c.owner), "a cold press granted diamond credit");
         c.kit.fit(new ItemStack(SolarThermalContent.MASTER_HEARTH.get()), false);
         c.kit.stow(new ItemStack(AdvancedWorksGameTests.item("mycraft:fired_carbon_pellet"), 8), false);
         c.kit.stow(new ItemStack(Items.QUARTZ), false);
         run(h, c.kit, 300);
         h.assertTrue(c.kit.production.physical() == 1 && c.kit.stock().view().countItem(Items.DIAMOND_BLOCK) == 1,
                 "Heated press did not deliver its carbon-route diamond: " + c.kit.production.status());
+        h.assertTrue(MiningProof.diamond(c.owner) && !MiningProof.carbon(c.owner),
+                "paid press delivery failed to credit its maker or credited supplied pellets");
         h.succeed();
     }
 

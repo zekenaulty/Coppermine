@@ -17,6 +17,8 @@ final class CompanionRounds {
     private final CompanionGolem golem;
     private final ArrayList<CompanionWork> links = new ArrayList<>();
     private CompanionWork active;
+    // Only one forge can be waiting on storage. Keep its roll (including a miss) if the link is removed.
+    private MiningSkill.GolemPocket detachedPocket;
     private int cursor, decideAt;
     private boolean running, blocked;
 
@@ -38,6 +40,7 @@ final class CompanionRounds {
     boolean unlink(int index) {
         if (index < 0 || index >= links.size() || !(golem.level() instanceof ServerLevel level)) return false;
         var removed = links.remove(index);
+        if (removed.pocket != null) detachedPocket = removed.pocket;
         if (removed == active) {
             removed.idle(level, golem);
             golem.getNavigation().stop();
@@ -51,11 +54,27 @@ final class CompanionRounds {
 
     void clear(ServerLevel level) {
         if (active != null) active.idle(level, golem);
+        detachedPocket = pendingPocket();
         links.clear();
         active = null;
         cursor = decideAt = 0;
         running = blocked = false;
         golem.getNavigation().stop();
+    }
+
+    private MiningSkill.GolemPocket pendingPocket() {
+        for (var job : links) if (job.pocket != null) return job.pocket;
+        return detachedPocket;
+    }
+
+    /** Packed workers lose their links, live workers already serialize linked pockets with their sites. */
+    void saveDetachedPocket(CompoundTag workshop, boolean packing) {
+        var pocket = packing ? pendingPocket() : detachedPocket;
+        if (pocket != null) savePocket(workshop, pocket, golem.registryAccess());
+    }
+
+    void loadDetachedPocket(CompoundTag workshop) {
+        detachedPocket = loadPocket(workshop, golem.registryAccess());
     }
 
     /** Keep the old single-site save readable. Packed companions deliberately have no world-space links. */
@@ -187,6 +206,10 @@ final class CompanionRounds {
             active.crack(level, golem, -1);
             golem.getNavigation().stop();
             active = next;
+        }
+        if (active.site == COBBLEFORGE && active.pocket == null && detachedPocket != null) {
+            active.pocket = detachedPocket;
+            detachedPocket = null;
         }
         active.batch = 0;
         running = true;

@@ -1,6 +1,5 @@
 package dev.mycraft.copperline;
 
-import static dev.mycraft.copperline.AdvancedWorksGameTests.item;
 import static dev.mycraft.copperline.AdvancedWorksGameTests.put;
 
 import java.util.Map;
@@ -34,9 +33,9 @@ public final class GolemDividendGameTests {
     private static SkillTrees.Node node(String id) { return SkillTrees.node(id).orElseThrow(); }
     private static boolean near(double a, double b) { return Math.abs(a - b) < 1e-9; }
 
-    /** The rank-one dividend table (BuilderSkill.workshopDividend at a bench), with each gift's count. */
+    /** Without a buyer, a Normal golem gets common workshop supplies and no early Create parts. */
     private static Map<Item, Integer> firstRankDividends() {
-        return Map.of(item("create:shaft"), 4, item("create:cogwheel"), 2, Items.TORCH, 4, Items.ANDESITE, 3, item("create:andesite_alloy"), 1);
+        return Map.of(Items.COBBLESTONE, 4, Items.STICK, 2, Items.TORCH, 4, Items.ANDESITE, 3, Items.FLINT, 1);
     }
 
     @GameTest(template = "test_room", timeoutTicks = 20, batch = BATCH)
@@ -54,7 +53,7 @@ public final class GolemDividendGameTests {
         var rand = RandomSource.create(2592);
         ItemStack[] got = {ItemStack.EMPTY};
         int crafts = 0;
-        while (crafts < 10 && got[0].isEmpty()) { crafts++; BuilderSkill.golemDividend(fresh, rand, gift -> { got[0] = gift; return true; }); }
+        while (crafts < 10 && got[0].isEmpty()) { crafts++; BuilderSkill.golemDividend(level, fresh, rand, gift -> { got[0] = gift; return true; }); }
         h.assertTrue(!got[0].isEmpty() && firstRankDividends().getOrDefault(got[0].getItem(), -1) == got[0].getCount()
                 && fresh.ledger(BuilderSkill.GOLEM_DIVIDENDS).equals(new GolemSkills.Ledger(true, 0)),
                 "no rank-one dividend within ten crafts: " + got[0] + " after " + crafts);
@@ -62,9 +61,9 @@ public final class GolemDividendGameTests {
         // A gift with no room is held as a player's is: nothing stored, and the next craft's roll is a sure find.
         var held = new GolemSkills();
         held.record(BuilderSkill.GOLEM_DIVIDENDS, new GolemSkills.Ledger(false, 9));
-        h.assertTrue(!BuilderSkill.golemDividend(held, rand, gift -> false)
+        h.assertTrue(!BuilderSkill.golemDividend(level, held, rand, gift -> false)
                 && held.ledger(BuilderSkill.GOLEM_DIVIDENDS).equals(new GolemSkills.Ledger(false, 10)), "a dividend without room was lost or stored");
-        h.assertTrue(BuilderSkill.golemDividend(held, rand, gift -> true)
+        h.assertTrue(BuilderSkill.golemDividend(level, held, rand, gift -> true)
                 && held.ledger(BuilderSkill.GOLEM_DIVIDENDS).equals(new GolemSkills.Ledger(true, 0)), "the held dividend did not come on the next craft");
 
         // Bought nodes: Insight 5, Reserve 3 and Workshop Mastery 4 at 5,000 practice. Seeded rate against the player formula.
@@ -79,7 +78,7 @@ public final class GolemDividendGameTests {
         int finds = 0, rolls = 20000;
         for (int i = 0; i < rolls; i++) {
             trained.record(BuilderSkill.GOLEM_DIVIDENDS, new GolemSkills.Ledger(true, 0));
-            if (BuilderSkill.golemDividend(trained, rand, gift -> true)) finds++;
+            if (BuilderSkill.golemDividend(level, trained, rand, gift -> true)) finds++;
         }
         h.assertTrue(Math.abs(finds / (double) rolls - expected) < .01, "dividend rate " + finds / (double) rolls + ", expected " + expected);
 
@@ -101,7 +100,7 @@ public final class GolemDividendGameTests {
             for (int i = 0; i < 20000; i++) {
                 who.record(BuilderSkill.GOLEM_DIVIDENDS, new GolemSkills.Ledger(false, 9));
                 int p = pass;
-                BuilderSkill.golemDividend(who, roll, gift -> { items[p] += gift.getCount(); return true; });
+                BuilderSkill.golemDividend(level, who, roll, gift -> { items[p] += gift.getCount(); return true; });
             }
         }
         double ratio = items[1] / (double) items[0];

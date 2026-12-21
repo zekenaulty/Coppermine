@@ -58,8 +58,10 @@ final class HandSifting {
                 return InteractionResultHolder.fail(tool);
             if(!feed(sp,material,true))return InteractionResultHolder.fail(tool);
             double bonus=PassiveSkillEffects.handSiftingYield(sp,false);
-            for(var earned:recipe.get().value().roll(level.random))
+            for(var earned:recipe.get().value().roll(level.random)){
                 RewardDelivery.give(sp,PassiveSkillEffects.richer(sp,earned,bonus));
+                MiningProof.sifted(sp,earned);
+            }
             // Switching to another material's mesh cannot skip the shared two-second rinse.
             for(var kind:RefineryMesh.values())if(kind!=RefineryMesh.NONE)
                 sp.getCooldowns().addCooldown(kind.sample().getItem(),COOLDOWN);

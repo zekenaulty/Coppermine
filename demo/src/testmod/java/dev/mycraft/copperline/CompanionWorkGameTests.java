@@ -568,6 +568,42 @@ public final class CompanionWorkGameTests {
         h.succeed();
     }
 
+    @GameTest(template = "test_room")
+    public static void aBlockedMineralRollSurvivesRemovingItsSiteAndPackingWithoutKeepingLinks(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = forge(h);
+        var forge = (CobbleforgeEntity) level.getBlockEntity(pos);
+        var owner = owner(h, pos);
+        var golem = companion(h, owner, pos.east(), true, false);
+        assign(h, golem, pos);
+        // A two-flint find is distinctive. A fresh rank-one roll could only make three.
+        var gift = new ItemStack(Items.FLINT, 2);
+        golem.work().pocket = new MiningSkill.GolemPocket(gift, new GolemSkills.Ledger(true, 0));
+        for (int i = 0; i < golem.workshop().cargoSlots(); i++)
+            golem.workshop().cargo.setStackInSlot(i, new ItemStack(Items.STONE, 64));
+        for (int tick = 0; tick < 60; tick++) { golem.tickCount++; golem.workStep(level, owner); }
+        h.assertTrue(golem.work().status == CompanionWork.Status.CARGO_FULL && golem.unlink(0), "expected a blocked forge");
+        var saved = new CompoundTag();
+        golem.saveWithoutId(saved);
+        golem.load(saved);
+        assign(h, golem, pos);
+        for (int tick = 0; tick < 60; tick++) { golem.tickCount++; golem.workStep(level, owner); }
+        h.assertTrue(golem.work().pocket != null && ItemStack.matches(gift, golem.work().pocket.gift())
+                && forge.xp(FORGING) == 0, "relink changed an unpaid roll");
+        var restored = CompanionContent.TYPE.get().create(level);
+        restored.moveTo(pos.east(), 0, 0);
+        restored.deploy(owner, golem.packedSnapshot());
+        h.assertTrue(restored.links().isEmpty(), "packing kept a world-space destination");
+        restored.workshop().cargo.setStackInSlot(0, ItemStack.EMPTY);
+        restored.workshop().cargo.setStackInSlot(1, ItemStack.EMPTY);
+        assign(h, restored, pos);
+        cut(h, restored, owner, forge, 1);
+        h.assertTrue(count(restored, Items.FLINT) == 2 && count(restored, Items.COBBLESTONE) == 1
+                && restored.workshop().skills.experience(GolemSkills.Discipline.MINING) == 1
+                && restored.work().pocket == null, "packing discarded or duplicated the roll");
+        h.succeed();
+    }
+
     @GameTest(template = "test_room", timeoutTicks = 40)
     public static void aLinkedPotThenForgeThenUnloadThenPotAgain(GameTestHelper h) {
         var level = h.getLevel();
@@ -683,7 +719,7 @@ public final class CompanionWorkGameTests {
         h.assertTrue(golem.links().size() == 1 && golem.work().pos.equals(pos), "old single-site job did not migrate");
         for (int i = 0; i < golem.workshop().cargoSlots(); i++)
             golem.workshop().cargo.setStackInSlot(i, new ItemStack(Items.STONE, 64));
-        golem.work().pocket = new MiningSkill.GolemPocket(new ItemStack(Items.DIAMOND, 2), new GolemSkills.Ledger(true, 0));
+        golem.work().pocket = new MiningSkill.GolemPocket(new ItemStack(Items.FLINT, 2), new GolemSkills.Ledger(true, 0));
         for (int tick = 0; tick < 200; tick++) {
             golem.tickCount++;
             golem.workStep(level, owner);
@@ -701,7 +737,7 @@ public final class CompanionWorkGameTests {
         cut(h, copy, owner, forge, 1);
         // A base table accepts four stacks of stone. Keep the rest on board through the return trip.
         h.assertTrue(table.availableSupply(new ItemStack(Items.STONE)) == 256 && count(copy, Items.STONE) == 320
-                && count(copy, Items.DIAMOND) == 2
+                && count(copy, Items.FLINT) == 2
                 && count(copy, Items.COBBLESTONE) == 1 && copy.work().pocket == null, "failed to resume exactly once");
         h.succeed();
     }

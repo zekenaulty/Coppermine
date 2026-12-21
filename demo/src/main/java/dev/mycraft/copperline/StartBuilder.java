@@ -42,6 +42,13 @@ public final class StartBuilder {
     private static BlockState b(Block block){return block.defaultBlockState();}
 
     public static BlockPos build(ServerLevel level,BlockPos origin,WorldStarts.Kind kind){
+        var spawn=buildPlot(level,origin,kind);
+        stock(level,spawn,true);
+        return spawn;
+    }
+
+    /** A gate stocks its barrel only after the landing has passed its checks. */
+    static BlockPos buildPlot(ServerLevel level,BlockPos origin,WorldStarts.Kind kind){
         l=level;o=origin.immutable();
         try{
             ground(kind);
@@ -182,7 +189,10 @@ public final class StartBuilder {
         set(0,0,6,b(Blocks.FURNACE).setValue(FurnaceBlock.FACING,Direction.NORTH));
         set(BARREL.getX(),0,BARREL.getZ(),b(Blocks.BARREL).setValue(BarrelBlock.FACING,Direction.UP));
         set(0,2,6,b(Blocks.LANTERN).setValue(LanternBlock.HANGING,true));
-        if(l.getBlockEntity(o.offset(BARREL)) instanceof BarrelBlockEntity barrel){
+    }
+
+    static boolean stock(ServerLevel level,BlockPos origin,boolean includePair){
+        if(level.getBlockEntity(origin.offset(BARREL)) instanceof BarrelBlockEntity barrel && barrel.isEmpty()){
             int slot=0;
             for(var s:List.of(new ItemStack(Items.STONE_PICKAXE),new ItemStack(Items.STONE_AXE),new ItemStack(StartContent.STONE_HAMMER.get()),
                     new ItemStack(Items.STONE_SHOVEL),new ItemStack(Items.STONE_HOE),
@@ -192,11 +202,16 @@ public final class StartBuilder {
                     new ItemStack(Items.KELP,2),new ItemStack(Items.BAMBOO),new ItemStack(Items.CACTUS),new ItemStack(Items.SWEET_BERRIES,2),
                     new ItemStack(Items.MELON_SEEDS),new ItemStack(Items.PUMPKIN_SEEDS),new ItemStack(Items.BONE_MEAL,8),
                     new ItemStack(Items.TORCH,16),new ItemStack(Items.BUCKET),new ItemStack(Items.DIRT,8),new ItemStack(Items.SAND,4),
-                    new ItemStack(StartContent.SPRING_ITEM.get()),new ItemStack(ExpeditionContent.SEEDS.get(),2),
-                    new ItemStack(CompanionContent.COMPANION.get()),new ItemStack(ToolmakingContent.OMNI_TOOL.get()))){
+                    new ItemStack(StartContent.SPRING_ITEM.get()),new ItemStack(ExpeditionContent.SEEDS.get(),2))){
                 barrel.setItem(slot++,s);
             }
+            if(includePair){
+                barrel.setItem(slot++,new ItemStack(CompanionContent.COMPANION.get()));
+                barrel.setItem(slot,new ItemStack(ToolmakingContent.OMNI_TOOL.get()));
+            }
+            return true;
         }
+        return false;
     }
 
     // ---------------- finishing touches ----------------

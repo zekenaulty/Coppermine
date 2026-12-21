@@ -169,7 +169,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
      */
     protected final void craftDividend(net.minecraft.server.level.ServerLevel sl,GolemWorkstation ws,WorkshopPlanner.Producer producer){
         if(ws==null||!CopperlineConfig.golemCraftDividends()||!BuilderSkill.golemCraftCounts(sl,producer))return;
-        if(BuilderSkill.golemDividend(skills,sl.random,gift->deliver(ws,java.util.List.of(gift))))Copperline.ring(sl,ws.workstationPos(),1.3f);
+        if(BuilderSkill.golemDividend(sl,skills,sl.random,gift->deliver(ws,java.util.List.of(gift))))Copperline.ring(sl,ws.workstationPos(),1.3f);
         setChanged();
     }
     private final GolemSkills skills = new GolemSkills();

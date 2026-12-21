@@ -42,7 +42,6 @@ public final class BuilderSkill {
         "Apprentice","Joiner","Mason","Tinker","Millwright",
         "Machinist","Artificer","Master Builder","Chief Engineer","Grand Architect"
     };
-    private static final int MAX_RECLAIM_DEBT=32;
     private static final Map<String,Integer> MILESTONES=Map.ofEntries(
         Map.entry("field/project_table",12),
         Map.entry("field/kiln",16),
@@ -215,7 +214,9 @@ public final class BuilderSkill {
             var items=input.getItems();
             if(items.length>0)distinct.add(items[0].getItem());
         }
-        return occupied>=2&&!compression(level,producer.outputs().getFirst(),occupied,distinct.size());
+        var made=producer.outputs().getFirst();
+        if(distinct.size()==1 && architecture(made))return false;
+        return occupied>=2&&!compression(level,made,occupied,distinct.size());
     }
     /**
      * One bench dividend roll for a golem's delivered craft (#259), as a player's craft at a Project Table rolls: the
@@ -224,7 +225,7 @@ public final class BuilderSkill {
      * at all. A gift that doesn't fit is held as the player's is: the next craft's roll is a sure find. No Minecraft XP.
      * Returns whether a gift was stored.
      */
-    static boolean golemDividend(GolemSkills skills,RandomSource rand,java.util.function.Predicate<ItemStack> store){
+    static boolean golemDividend(ServerLevel level,GolemSkills skills,RandomSource rand,java.util.function.Predicate<ItemStack> store){
         int r=rank(skills.earned(SkillTrees.Skill.BUILDING)),manual=TradeRanks.manual(r);
         var ledger=skills.ledger(GOLEM_DIVIDENDS);
         int dry=ledger.dry()+1;
@@ -232,7 +233,8 @@ public final class BuilderSkill {
         int maxDry=ledger.found()?Math.max(10,20-r-2):10;
         boolean find=dry>=maxDry||PassiveSkillEffects.find(rand,odds,skills.talent("building_craft")+skills.talent("building_workshop_mastery"));
         if(!find){skills.record(GOLEM_DIVIDENDS,new GolemSkills.Ledger(ledger.found(),dry));return false;}
-        var gift=PassiveSkillEffects.richer(rand,workshopDividend(rand,manual,true,null),
+        var gift=PassiveSkillEffects.richer(rand,workshopDividend(rand,manual,true,null,
+                ProgressionConfig.building(level.getServer())),
             skills.talent("building_mastery")+skills.talent("building_reserve"));
         if(store.test(gift.copy())){skills.record(GOLEM_DIVIDENDS,new GolemSkills.Ledger(true,0));return true;}
         skills.record(GOLEM_DIVIDENDS,new GolemSkills.Ledger(ledger.found(),maxDry));
@@ -241,38 +243,72 @@ public final class BuilderSkill {
     /** The base bench-dividend chance at this much Building practice, before bought talents: 1 in this. */
     static int benchOdds(long marks){return Math.max(2,ODDS[TradeRanks.manual(rank(marks))-1]-3);}
 
+    private static boolean architecture(ItemStack made) {
+        return made.getItem() instanceof BlockItem block && isArchitecturalBlock(block.getBlock().defaultBlockState());
+    }
+
     private static void crafted(PlayerEvent.ItemCraftedEvent e){
         if(!(e.getEntity() instanceof ServerPlayer p)||p instanceof FakePlayer||p.isCreative()||p.isSpectator())return;
         var bench=BENCH.get();
         int v=craftValue(p.serverLevel(),e.getCrafting(),e.getInventory(),bench);
         if(v<=0)return;
-        advance(p,p.blockPosition(),v,bench!=null,null,false);
+        // Shaping cheap stone into stairs/slabs is practice. The matching reserve is paid when they are placed.
+        int rank=practice(p,v);
+        if(architecture(e.getCrafting()) && BuilderRewards.singleMaterial(e.getInventory()))return;
+        int limit=BuilderRewards.craftLimit(e.getInventory(),IndustrialProfile.active(p.server));
+        advance(p,p.blockPosition(),rank,bench!=null,false,limit);
+    }
+
+    // Removing the support can return the item without triggering a player break on the paid block.
+    // Keep craft recognition separate so making the part still teaches its usual skill.
+    static int stablePlacement(BlockState state){
+        if(state.is(Blocks.REPEATER)||state.is(Blocks.COMPARATOR)||state.is(Blocks.LADDER)
+            ||state.is(BlockTags.RAILS)||state.is(BlockTags.ALL_SIGNS)||state.is(BlockTags.DOORS)
+            ||state.is(Blocks.LANTERN)||state.is(Blocks.SOUL_LANTERN)||state.is(BlockTags.BANNERS)
+            ||state.is(Blocks.BELL))return 0;
+        return placementValue(state);
     }
 
     private static void dismantled(BlockEvent.BreakEvent e){
         if(!(e.getPlayer() instanceof ServerPlayer p)||p instanceof FakePlayer||p.isCreative()||p.isSpectator())return;
-        int v=placementValue(e.getState());
+        int v=stablePlacement(e.getState());
         if(v<=0)return;
-        var d=data(p);
-        d.putInt("Reclaimed",Math.min(MAX_RECLAIM_DEBT,d.getInt("Reclaimed")+v));
+        BuilderRewards.dismantle(data(p),e.getState());
     }
 
     private static void placed(BlockEvent.EntityPlaceEvent e){
         if(!(e.getEntity() instanceof ServerPlayer p)||p instanceof FakePlayer||p.isCreative()||p.isSpectator())return;
         var state=e.getPlacedBlock();
-        int v=placementValue(state);
+        int v=stablePlacement(state);
         if(v<=0)return;
-        var d=data(p);
-        int debt=d.getInt("Reclaimed");
-        if(debt>=v){d.putInt("Reclaimed",debt-v);return;}
-        if(debt>0){v-=debt;d.putInt("Reclaimed",0);}
-        Block arch=v==1&&isSafeRefundBlock(state)?state.getBlock():null;
-        advance(p,e.getPos(),v,false,arch,true);
+        int fresh=BuilderRewards.newPlacement(data(p),state,v);
+        if(fresh==0)return;
+        int rank=practice(p,fresh);
+        if(v==1) {
+            if(isSafeRefundBlock(state)) reserve(p,e.getPos(),state,rank);
+            return;
+        }
+        advance(p,e.getPos(),rank,false,true,BuilderRewards.placementLimit(state.getBlock().asItem(),IndustrialProfile.active(p.server)));
+    }
+
+    static void onDrawerFitted(ServerPlayer p,BlockPos pos,int units){
+        Item drawer=units==1?ProjectTableContent.BARREL_DRAWER.get():ProjectTableContent.PACKED_BARREL_DRAWER.get();
+        onFitting(p,pos,drawer,units==1?6:16);
+    }
+
+    /** Removable parts teach once per item type, even across machines or install routes. */
+    static void onFitting(ServerPlayer p,BlockPos pos,Item item,int marksAward){
+        if(p==null||p instanceof FakePlayer||p.getAbilities().instabuild||p.isSpectator())return;
+        var seen=Copperline.child(data(p),"Fittings");
+        String key=BuiltInRegistries.ITEM.getKey(item).toString();
+        if(seen.getBoolean(key))return;
+        seen.putBoolean(key,true);
+        onWorkshopUpgrade(p,pos,marksAward);
     }
 
     static void onWorkshopUpgrade(ServerPlayer p,BlockPos pos,int marksAward){
         if(p==null||p instanceof FakePlayer||p.getAbilities().instabuild||p.isSpectator()||marksAward<=0)return;
-        advance(p,pos,marksAward,true,null,false);
+        advance(p,pos,practice(p,marksAward),true,false,Integer.MAX_VALUE);
     }
 
     public static void onHandCrank(ServerPlayer p,BlockPos pos){
@@ -282,7 +318,8 @@ public final class BuilderSkill {
         // Held use repeats several times a second. Share one limit across hands, cranks and dimensions.
         if(d.contains("LastCrank")&&tick-d.getLong("LastCrank")<20)return;
         d.putLong("LastCrank",tick);
-        advance(p,pos,1,false,null,false);
+        // A successful turn teaches Building. A turning shaft alone proves no material was spent.
+        practice(p,1);
     }
 
     private static boolean isSafeRefundBlock(BlockState s){
@@ -317,9 +354,9 @@ public final class BuilderSkill {
         int r=rank(next);d.putLong("Marks",next);
         if(announce){
             if(old==0)Copperline.say(p,"Builder’s ledger opened. Crafting, Project Table work, building and machine milestones advance your rank. Check /copperline build.");
-            if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Base dividend chance: 1 in "+ODDS[TradeRanks.manual(r)-1]+"; dividends pay "+dividendXp(r)+" XP. Your lifetime practice also funds skill talents and masteries.");
+            if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Base dividend chance: 1 in "+ODDS[TradeRanks.manual(r)-1]+"; standard dividends pay up to "+dividendXp(r)+" XP. Your lifetime practice also funds skill talents and masteries.");
             int xp=payXp?(bonusMarks>=18?16:10):0;
-            ItemStack gift=workshopDividend(p.getRandom(),TradeRanks.manual(r),true,null);
+            ItemStack gift=workshopDividend(p.getRandom(),TradeRanks.manual(r),true,p,ProgressionConfig.building(p.server));
             PassiveSkillEffects.richer(p,gift,PassiveSkillEffects.builderYield(p,false));
             boolean delivered=RewardDelivery.giveToBackpack(p,gift);
             if(delivered){
@@ -331,36 +368,79 @@ public final class BuilderSkill {
         }
     }
 
-    private static void advance(ServerPlayer p,BlockPos pos,int v,boolean projectTable,Block architecturalBlock,boolean placement){
+    private static int practice(ServerPlayer p,int v){
         var d=data(p);long old=marks(p),next=Math.min(Long.MAX_VALUE-v,old)+v;
         int r=rank(next);d.putLong("Marks",next);
         if(old==0)Copperline.say(p,"Builder’s ledger opened. Crafting, Project Table work, building, hand cranking and machine milestones advance your rank. /copperline build shows your progress.");
-        if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Base dividend chance: 1 in "+ODDS[TradeRanks.manual(r)-1]+"; dividends pay "+dividendXp(r)+" XP. Your lifetime practice also funds skill talents and masteries.");
+        if(r>rank(old))Copperline.say(p,"Building rank "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+". Base dividend chance: 1 in "+ODDS[TradeRanks.manual(r)-1]+"; standard dividends pay up to "+dividendXp(r)+" XP. Your lifetime practice also funds skill talents and masteries.");
+        return r;
+    }
+
+    private static boolean canRoll(ServerPlayer p,CompoundTag d){
         long tick=p.server.overworld().getGameTime();
-        if(d.contains("LastStroke")&&d.getLong("LastStroke")==tick)return;
+        if(d.contains("LastStroke")&&d.getLong("LastStroke")==tick)return false;
         d.putLong("LastStroke",tick);
+        return true;
+    }
+
+    /** A reserve never buys a workshop roll. Tallies include the whole wand batch, with one payout per tick. */
+    private static void reserve(ServerPlayer p,BlockPos pos,BlockState state,int rank){
+        int percent=ProgressionConfig.building(p.server).reservePercent();
+        if(percent==0)return;
+        var d=data(p);
+        var stock=new BuilderRewards.Reserve(d,IndustrialProfile.active(p.server),state,percent);
+        if(stock.available()==0 || !canRoll(p,d))return;
+        var rand=p.getRandom();
+        int dry=d.getInt("ReserveDry")+1;
+        int manual=TradeRanks.manual(rank);
+        if(dry<Math.max(10,20-manual)&&!PassiveSkillEffects.find(p,"building_place",rand,ODDS[manual-1])){
+            d.putInt("ReserveDry",dry);
+            return;
+        }
+        var gift=new ItemStack(state.getBlock().asItem(),3+2*(manual/3));
+        PassiveSkillEffects.richer(p,gift,PassiveSkillEffects.builderYield(p,true));
+        gift.setCount(Math.min(gift.getCount(),stock.available()));
+        if(!RewardDelivery.giveToBackpack(p,gift)){
+            d.putInt("ReserveDry",20);
+            return;
+        }
+        stock.delivered(gift.getCount());
+        d.putInt("ReserveDry",0);
+        p.giveExperiencePoints(1);
+        p.displayClientMessage(Component.literal("Builder’s reserve · "+gift.getCount()+" ").append(gift.getHoverName())
+                .append("  +1 XP").withStyle(ChatFormatting.GOLD),true);
+        Copperline.ring(p.serverLevel(),pos,1.3f);
+    }
+
+    private static void advance(ServerPlayer p,BlockPos pos,int r,boolean projectTable,boolean placement,int limit){
+        var d=data(p);
+        if(!canRoll(p,d))return;
+        var policy=ProgressionConfig.building(p.server);
         var rand=p.getRandom();int dry=d.getInt("Dry")+1;
         int odds=projectTable?Math.max(2,ODDS[TradeRanks.manual(r)-1]-3):ODDS[TradeRanks.manual(r)-1];
         int maxDry=d.getBoolean("Found")?Math.max(10,20-r-(projectTable?2:0)):10;
         boolean find=dry>=maxDry||PassiveSkillEffects.find(p,placement?"building_place":"building_craft",rand,odds,
             placement?"":"building_workshop_mastery");
-        int xp=rand.nextInt(3)==0?strokeXp(r):0;
+        int stroke=rand.nextInt(3)==0?strokeXp(r):0;
+        ItemStack gift=ItemStack.EMPTY;
         if(find){
-            int bonusXp=dividendXp(r);
-            if(projectTable)bonusXp+=bonusXp/2;
-            ItemStack gift=workshopDividend(rand,TradeRanks.manual(r),projectTable,architecturalBlock);
+            gift=workshopDividend(rand,TradeRanks.manual(r),projectTable,p,policy);
             PassiveSkillEffects.richer(p,gift,PassiveSkillEffects.builderYield(p,placement));
             if(RewardDelivery.giveToBackpack(p,gift)){
-                d.putBoolean("Found",true);d.putInt("Dry",0);xp+=bonusXp;
-                String label=projectTable?"Bench dividend · ":architecturalBlock!=null?"Builder’s reserve · ":"Workshop dividend · ";
-                p.displayClientMessage(Component.literal(label+gift.getCount()+" ").append(gift.getHoverName())
-                    .append("  +"+xp+" XP").withStyle(ChatFormatting.GOLD),true);
-                Copperline.ring(p.serverLevel(),pos,1.3f);
+                d.putBoolean("Found",true);d.putInt("Dry",0);
             }else{
-                // Hold the earned dividend ready until belt/backpack room exists; never litter or hijack the active hand.
+                // Hold the earned dividend ready until belt/backpack room exists.
                 d.putInt("Dry",maxDry);
+                gift=ItemStack.EMPTY;
             }
         }else d.putInt("Dry",dry);
+        int xp=BuilderRewards.award(d,stroke,gift.isEmpty()?0:dividendXp(r),projectTable,policy.benchXpPercent(),limit);
+        if(!gift.isEmpty()){
+            String label=projectTable?"Bench dividend · ":"Workshop dividend · ";
+            p.displayClientMessage(Component.literal(label+gift.getCount()+" ").append(gift.getHoverName())
+                    .append("  +"+xp+" XP").withStyle(ChatFormatting.GOLD),true);
+            Copperline.ring(p.serverLevel(),pos,1.3f);
+        }
         if(xp>0)p.giveExperiencePoints(xp);
     }
 
@@ -397,11 +477,13 @@ public final class BuilderSkill {
         return rem.isEmpty();
     }
 
-    private static ItemStack workshopDividend(RandomSource rng,int rank,boolean projectTable,Block architecturalBlock){
+    private static ItemStack workshopDividend(RandomSource rng,int rank,boolean projectTable,ServerPlayer player,
+                                              ProgressionConfig.Building policy){
+        return BuilderRewards.permitted(rollGift(rng,rank,projectTable),player,policy.restrictDividends());
+    }
+
+    private static ItemStack rollGift(RandomSource rng,int rank,boolean projectTable){
         int bonus=rank/3;
-        if(architecturalBlock!=null&&rng.nextInt(3)!=0){
-            return new ItemStack(architecturalBlock.asItem(),3+2*bonus);
-        }
         if(projectTable&&rank>=5&&rng.nextInt(5)==0){
             return new ItemStack(ProjectTableContent.BARREL_DRAWER.get(),1);
         }
@@ -426,7 +508,9 @@ public final class BuilderSkill {
         long n=marks(p);int r=rank(n);
         return "Building "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+" · "+n+" marks"
             +(r<START.length?" · "+(START[r]-n)+" to "+TradeRanks.title(NAMES,r+1):" · highest rank")
-            +" (base 1 in "+ODDS[TradeRanks.manual(r)-1]+" dividend, 1 in "+Math.max(2,ODDS[TradeRanks.manual(r)-1]-3)+" at Project Table, +"+dividendXp(r)+" XP; talents can improve rewards)";
+            +" (base 1 in "+ODDS[TradeRanks.manual(r)-1]+" dividend, 1 in "+Math.max(2,ODDS[TradeRanks.manual(r)-1]-3)+" at Project Table, +"+dividendXp(r)+" base XP; talents can improve rewards). Table pays "
+            +ProgressionConfig.building(p.server).benchXpPercent()+"% of its dividend XP before price limits. "
+            +"Matching reserve up to "+ProgressionConfig.building(p.server).reservePercent()+"%. Cranks earn practice only.";
     }
 
     private static void commands(RegisterCommandsEvent e){

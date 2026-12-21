@@ -60,6 +60,12 @@ public final class ProductionMastery extends SavedData {
 
     int units(Credit credit) { return counts.getOrDefault(credit, 0); }
 
+    boolean prove(Credit proof) {
+        if (!MiningProof.key(proof.item()) || counts.putIfAbsent(proof, 1) != null) return false;
+        setDirty();
+        return true;
+    }
+
     private void add(Credit credit, long units) {
         if (units <= 0) return;
         int previous = counts.getOrDefault(credit, 0);
@@ -103,10 +109,11 @@ public final class ProductionMastery extends SavedData {
         if (issuer == null || producer == null || producer.outputs().size() != 1) return null;
         var output = producer.outputs().getFirst();
         var item = BuiltInRegistries.ITEM.getKey(output.getItem());
-        if (!tracks(item) || WorkshopRecipePolicy.consumesGoal(producer, output)) return null;
+        if (WorkshopRecipePolicy.consumesGoal(producer, output)) return null;
+        var proof = MiningProof.workshop(producer, output);
+        if (proof != null) item = proof;
         // The saw genuinely processes one alloy into shafts. Every other supported construction consumes multiple inputs.
-        if (producer.inputs().size() < 2 && !producer.id().equals(CUT_SHAFTS))
-            return null;
+        else if (!tracks(item) || producer.inputs().size() < 2 && !producer.id().equals(CUT_SHAFTS)) return null;
         var online = level.getServer().getPlayerList().getPlayer(issuer);
         if (online != null && issuer(online) == null) return null;
         return new Credit(issuer, IndustrialProfile.active(level.getServer()), item);
@@ -114,6 +121,11 @@ public final class ProductionMastery extends SavedData {
 
     record Credit(UUID maker, IndustrialProfile profile, ResourceLocation item) {
         void delivered(ServerLevel level, List<ItemStack> products, int runs) {
+            if (MiningProof.key(item)) {
+                if (runs > 0 && products.stream().anyMatch(stack -> !stack.isEmpty() && MiningProof.matches(item, stack)))
+                    of(level.getServer()).prove(this);
+                return;
+            }
             long units = 0;
             for (var stack : products)
                 if (!stack.isEmpty() && item.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()))) units += stack.getCount();
@@ -131,7 +143,7 @@ public final class ProductionMastery extends SavedData {
         static Credit read(CompoundTag tag) {
             if (!tag.hasUUID("Maker")) return null;
             var item = ResourceLocation.tryParse(tag.getString("Item"));
-            if (item == null || !tracks(item)) return null;
+            if (item == null || !tracks(item) && !MiningProof.key(item)) return null;
             for (var profile : IndustrialProfile.values())
                 if (profile.id().equals(tag.getString("Profile"))) return new Credit(tag.getUUID("Maker"), profile, item);
             return null;

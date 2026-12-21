@@ -1,6 +1,5 @@
 package dev.mycraft.copperline;
 
-import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -127,23 +126,23 @@ public final class SkillRewardBeltGameTests {
 
     private static void furnace(GameTestHelper h,ServerPlayer p,CraftingMenu menu){
         menu.setCarried(ItemStack.EMPTY);for(int slot:new int[]{1,2,3,4,6,7,8,9})menu.getSlot(slot).set(new ItemStack(Items.COBBLESTONE));menu.broadcastChanges();
-        // Forced dividend: seed 3 has no stroke XP and selects four shafts at rank 1.
+        // Forced dividend: seed 3 has no stroke XP and selects four cobblestone at rank 1 in Normal.
         p.getRandom().setSeed(3);menu.clicked(0,0,ClickType.PICKUP,p);h.assertTrue(menu.getCarried().is(Items.FURNACE)&&menu.getCarried().getCount()==1,"native furnace craft failed");
     }
     @GameTest(template="test_room",timeoutTicks=40)
     public static void nativeCraftingDividendDefersPartialBeltThenRetriesWithoutFillingSelectedHand(GameTestHelper h){
         var at=h.absolutePos(new BlockPos(3,15,3));h.getLevel().setBlockAndUpdate(at,Blocks.CRAFTING_TABLE.defaultBlockState());var p=actor(h,at);var belt=wear(p);
-        var shaft=AllBlocks.SHAFT.asItem();int capacity=stock(p,belt).capacity(new ItemStack(shaft));stock(p,belt,shaft,capacity-1);fullBackpack(p);p.setItemInHand(MAIN,ItemStack.EMPTY);
+        var gift=Items.COBBLESTONE;int capacity=stock(p,belt).capacity(new ItemStack(gift));stock(p,belt,gift,capacity-1);fullBackpack(p);p.setItemInHand(MAIN,ItemStack.EMPTY);
         var menu=new CraftingMenu(10,p.getInventory(),ContainerLevelAccess.create(h.getLevel(),at));p.containerMenu=menu;
         var d=Copperline.child(Copperline.data(p),"Building");d.putInt("Dry",9);var before=belt.copy();furnace(h,p,menu);
-        h.assertTrue(ItemStack.matches(belt,before)&&p.getInventory().countItem(shaft)==0&&p.getMainHandItem().isEmpty()
+        h.assertTrue(ItemStack.matches(belt,before)&&p.getInventory().countItem(gift)==0&&p.getMainHandItem().isEmpty()
                 &&BuilderSkill.marks(p)==3&&p.totalExperience==0&&!d.getBoolean("Found")&&d.getInt("Dry")==10,
                 "full backpack caused a partial dividend, lost pending credit or filled the selected hand");
         h.runAfterDelay(1,()->{
-            p.getInventory().items.set(9,ItemStack.EMPTY);furnace(h,p,menu);delivered(h,p,belt,shaft,capacity,3);
+            p.getInventory().items.set(9,ItemStack.EMPTY);furnace(h,p,menu);delivered(h,p,belt,gift,capacity,3);
             h.assertTrue(p.getMainHandItem().isEmpty()&&BuilderSkill.marks(p)==6&&p.totalExperience==BuilderSkill.dividendXp(1)
                     &&d.getBoolean("Found")&&d.getInt("Dry")==0,"retry lost the held dividend or paid it twice");
-            menu.clicked(0,0,ClickType.PICKUP,p);delivered(h,p,belt,shaft,capacity,3);h.assertTrue(BuilderSkill.marks(p)==6,"empty result credited a second craft");h.succeed();
+            menu.clicked(0,0,ClickType.PICKUP,p);delivered(h,p,belt,gift,capacity,3);h.assertTrue(BuilderSkill.marks(p)==6,"empty result credited a second craft");h.succeed();
         });
     }
 

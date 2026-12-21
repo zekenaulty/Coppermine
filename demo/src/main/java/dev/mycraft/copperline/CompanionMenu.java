@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -14,6 +16,8 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 public final class CompanionMenu extends AbstractContainerMenu implements StorageTransferMenu {
     public static final int WORKBENCH=3, REFINERY=4, TOGGLE=5;
@@ -22,7 +26,7 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
     public static final int CARGO=CompanionWorkshop.MAX_CARGO, MAX_LINKS=CompanionGolem.MAX_LINKS;
     public static final int HEAT_CAPACITY=CompanionWorkshop.HEAT_CAPACITY;
     public static final int WIDTH=252, FITTINGS_Y=66,CARGO_Y=94,PLAYER_Y=164,HOTBAR_Y=219;
-    private static final int PLAYER=FITTINGS+CARGO, DATA=24, UNLINK=20;
+    private static final int PLAYER=FITTINGS+CARGO, DATA=31, UNLINK=20;
     // Each linked site gets a stable button for the lifetime of this menu. A delayed second click on a removed
     // row must never unlink the next site. The block position uses four words for vanilla short-sized data slots.
     private static final int WORDS=5, ACTIVE=0x4000;
@@ -31,11 +35,34 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
     private final CompanionGolem golem;
     private final TransferDock transferDock;
     private final ContainerData data;
+    private final ServerPlayer operator;
+    private String pocketGuide;
 
-    public CompanionMenu(int id,Inventory inventory,RegistryFriendlyByteBuf buf){this(id,inventory,(CompanionGolem)null);}
+    private record PocketGuide(int menuId,String text) implements CustomPacketPayload {
+        static final Type<PocketGuide> TYPE=new Type<>(Copperline.id("companion_pockets"));
+        static final StreamCodec<RegistryFriendlyByteBuf,PocketGuide> CODEC=StreamCodec.of(
+                (buf,msg)->{buf.writeVarInt(msg.menuId);buf.writeUtf(msg.text,256);},
+                buf->new PocketGuide(buf.readVarInt(),buf.readUtf(256)));
+        @Override public Type<PocketGuide> type(){return TYPE;}
+    }
+    static void registerPocketGuide(RegisterPayloadHandlersEvent event){
+        event.registrar("1").playToClient(PocketGuide.TYPE,PocketGuide.CODEC,
+                (msg,context)->context.enqueueWork(()->{
+                    if(context.player().containerMenu instanceof CompanionMenu menu&&menu.containerId==msg.menuId)
+                        menu.pocketGuide=msg.text;
+                }));
+    }
+
+    public CompanionMenu(int id,Inventory inventory,RegistryFriendlyByteBuf buf){this(id,inventory,null,buf.readUtf());}
     CompanionMenu(int id,Inventory inventory,CompanionGolem golem){
+        this(id,inventory,golem,golem!=null && inventory.player instanceof ServerPlayer owner
+                ?MiningSkill.companionInfo(golem.workshop().skills,owner):"");
+    }
+    CompanionMenu(int id,Inventory inventory,CompanionGolem golem,String pocketGuide){
         super(CompanionContent.MENU.get(),id);
         this.golem=golem;
+        this.operator=golem!=null&&inventory.player instanceof ServerPlayer owner?owner:null;
+        this.pocketGuide=pocketGuide;
         var workshop=golem==null?null:golem.workshop();
         openedLinks=golem==null?List.of():List.copyOf(golem.links());
         var gear=workshop==null?new ItemStackHandler(GEAR):workshop.gear;
@@ -64,7 +91,14 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
                     case 20->workshop.heat();
                     case 21->golem.mining()?1:0;
                     case 22->golem.compressing()?1:0;
-                    case 23->inventory.player instanceof ServerPlayer owner && CompanionWork.selected(owner)==golem?1:0;
+                    case 23->operator!=null&&CompanionWork.selected(operator)==golem?1:0;
+                    // Reward ranks use the 40-rank trade curve. Slot 12 is only the worker's speed level.
+                    case 24->MiningSkill.rank(workshop.skills.experience(GolemSkills.Discipline.MINING));
+                    case 25->operator!=null?MiningSkill.rank(operator):0;
+                    case 26->operator!=null&&ProgressionConfig.capByOperator(operator.server)?1:0;
+                    // Append the three mining nodes after the existing five talent counters.
+                    case 27,28,29->workshop.skills.rank(SkillTrees.node(TALENTS[5+index-27]).orElse(null))&0xffff;
+                    case 30->workshop.skills.rank(SkillTrees.node("mining_prospecting_mastery").orElse(null))>>>16;
                     default->0;
                 };
             }
@@ -119,6 +153,11 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
     public boolean laserMining(){return data.get(21)!=0;}
     public boolean compressing(){return data.get(22)!=0;}
     public boolean linking(){return data.get(23)!=0;}
+    public int workerRank(){return data.get(24);}
+    public int operatorRank(){return data.get(25);}
+    public boolean capped(){return data.get(26)!=0;}
+    public int pocketRank(){return capped()?Math.min(workerRank(),operatorRank()):workerRank();}
+    public String pocketGuide(){return pocketGuide;}
 
     private void refreshRoute(){
         if(golem==null)return;
@@ -140,7 +179,7 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
             var site=CompanionWork.SITES.get(type);
             String task=site==CompanionWork.TABLE?"Unload here when storage is tight."
                     :site==CompanionWork.POT?"Fit a Gardener to tend this pot."
-                    :"Mine between other jobs.";
+                    :pocketGuide;
             sites.add(new Link(UNLINK+i,site.label(),task,BlockPos.of(pos),(entry&ACTIVE)!=0));
         }
         return sites;
@@ -154,8 +193,13 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
                 new ItemStack(GardenContent.GARDENER_ITEM.get()));
     }
     /** The player-tree nodes a companion can buy, shown with their ranks. */
-    public static final String[] TALENTS={"mining_rhythm","combat_guard","combat_slayer","combat_execution","exploration_stride"};
-    public int talentRank(int index){return data.get(14+index);}
+    public static final String[] TALENTS={"mining_rhythm","combat_guard","combat_slayer","combat_execution","exploration_stride",
+            "mining_prospector","mining_rich_seams","mining_prospecting_mastery"};
+    public int talentRank(int index){
+        if(index<5)return data.get(14+index);
+        int low=data.get(27+index-5)&0xffff;
+        return index==7?low|(data.get(30)<<16):low;
+    }
     /** What assigned work is doing, or null when the companion has none. */
     public String workLabel(){
         int state=data.get(13);
@@ -172,7 +216,17 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
     }
     @Override public boolean stillValid(Player p){return golem==null?p.level().isClientSide:golem.canUseWorkshop(p);}
     @Override public TransferDock transferDock(){return transferDock;}
-    @Override public void broadcastChanges(){refreshRoute();transferDock.refresh();super.broadcastChanges();}
+    @Override public void broadcastChanges(){
+        refreshRoute();transferDock.refresh();super.broadcastChanges();
+        // A witnessed firing may finish with the controls open, without either rank changing.
+        if(operator!=null&&operator.tickCount%20==0){
+            var guide=MiningSkill.companionInfo(golem.workshop().skills,operator);
+            if(!guide.equals(pocketGuide)){
+                pocketGuide=guide;
+                if(operator.containerMenu==this)PacketDistributor.sendToPlayer(operator,new PocketGuide(containerId,guide));
+            }
+        }
+    }
     @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
 
     @Override public boolean clickMenuButton(Player player,int button){

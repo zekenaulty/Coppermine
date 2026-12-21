@@ -904,9 +904,17 @@ public final class NearbyWildsHomes {
                     tell("Your team's first Wilds arrival already has a different village record. Existing addresses were retained.");
                     return "Conflicting village record";
                 }
+                var party = HubContent.Founders.current(player).filter(founders -> owner.equals(founders.owner()));
+                if (party.isEmpty()) {
+                    tell("Wilds search stopped because your team changed.");
+                    return "Team changed";
+                }
                 // All reads and the complete build run on this same server tick; no stale off-thread placement.
                 var spawn = HubContent.found(level, home, HubContent.Home.WILDS);
-                HubContent.Registry.of(level.getServer()).register(owner, HubContent.Home.WILDS, spawn);
+                if (!HubContent.Registry.of(level.getServer()).settle(level, party.get(), HubContent.Home.WILDS, spawn)) {
+                    tell("The Wilds starter barrel could not be verified. Travel cancelled.");
+                    return "Barrel unavailable";
+                }
                 var nearby = NearbyVillages.registry(level);
                 nearby.request(owner, spawn);
                 nearby.complete(owner, bell, false);

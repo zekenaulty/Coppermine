@@ -132,6 +132,7 @@ public final class MiningSkill {
         if((e.getState().is(Blocks.EMERALD_ORE)||e.getState().is(Blocks.DEEPSLATE_EMERALD_ORE))
                 &&e.getDrops().stream().anyMatch(drop->drop.getItem().is(Items.EMERALD)))
             RewardDelivery.give(p,new ItemStack(CompactReactorContent.FLECK.get(),e.getState().is(Blocks.EMERALD_ORE)?1:4));
+        if(v==3)MiningProof.ore(e,p);
         var d=data(p);long old=marks(p),next=TradeRanks.add(d,v+BeltContent.useBonus(p,e.getTool(),v));
         int r=rank(next);
         if(old==0)Copperline.say(p,"Mining ledger opened. Your first pocket turns up within 12 mining strokes. /copperline mining shows your rank. Spend XP with /copperline shop.");
@@ -147,8 +148,8 @@ public final class MiningSkill {
         if(find){
             d.putBoolean("Found",true);d.putInt("Dry",0);xp+=pocketXp(r);
             ItemStack gift=v==3?oreSample(e,TradeRanks.manual(r)):ItemStack.EMPTY;
-            if(gift.isEmpty())gift=supply(rand,TradeRanks.manual(r));
-            PassiveSkillEffects.richer(p,gift,PassiveSkillEffects.miningYield(p,true));
+            if(gift.isEmpty())gift=MiningPockets.personal(p,r).roll(rand,false,PassiveSkillEffects.miningYield(p,true));
+            else PassiveSkillEffects.richer(p,gift,PassiveSkillEffects.miningYield(p,true));
             ItemStack specimen=specimen(p,false);
             showPocket(p,gift,specimen,xp);
             Copperline.ring(e.getLevel(),e.getPos(),1.15f);
@@ -174,8 +175,7 @@ public final class MiningSkill {
         int xp=rand.nextInt(3)==0?strokeXp(r):0;
         if(find){
             d.putBoolean("Found",true);d.putInt("Dry",0);xp+=pocketXp(r);
-            ItemStack gift=panningPocket(rand,TradeRanks.manual(r));
-            PassiveSkillEffects.richer(p,gift,PassiveSkillEffects.handSiftingYield(p,true));
+            ItemStack gift=MiningPockets.personal(p,r).roll(rand,true,PassiveSkillEffects.handSiftingYield(p,true));
             ItemStack specimen=specimen(p,true);
             showPocket(p,gift,specimen,xp);
             Copperline.ring(l,pos,1.2f);
@@ -208,20 +208,26 @@ public final class MiningSkill {
         }
         void commit(GolemSkills skills){skills.record(GOLEM_POCKETS,ledger);}
     }
-    /**
-     * A golem's Cobbleforge stroke rolls the pocket a player's stroke rolls there: the same rank odds from its Mining
-     * practice, the same dry-streak guarantee and tool relief, the same supply table, and its own bought Prospector,
-     * Prospecting Mastery and Rich Seams. Golems earn no Minecraft XP, and no specimens (Mineral Discoveries needs Deep Work).
-     */
-    static GolemPocket golemPocket(GolemSkills skills,RandomSource rand,ItemStack tool,BlockState state){
-        int r=rank(skills.experience(GolemSkills.Discipline.MINING)),manual=TradeRanks.manual(r);
+    static GolemPocket golemPocket(GolemSkills skills, RandomSource rand, ItemStack tool, BlockState state, ServerPlayer operator) {
+        return rollPocket(skills, rand, tool, state, MiningPockets.worker(operator, skills));
+    }
+    static GolemPocket heldPocket(GolemPocket held, GolemSkills skills, ServerPlayer operator) {
+        if (!held.found() || MiningPockets.worker(operator, skills).allows(held.gift())) return held;
+        return new GolemPocket(new ItemStack(Items.COAL, 3), held.ledger());
+    }
+    static String companionInfo(GolemSkills skills, ServerPlayer operator) {
+        var table = MiningPockets.worker(operator, skills);
+        return IndustrialProfile.active(operator.server).id() + " · Finds at Mining " + table.rank() + " · " + table.next();
+    }
+    static GolemPocket rollPocket(GolemSkills skills, RandomSource rand, ItemStack tool, BlockState state, MiningPockets table) {
+        int r=table.rank(),manual=TradeRanks.manual(r);
         var ledger=skills.ledger(GOLEM_POCKETS);
         int dry=ledger.dry()+1;
         int maxDry=OmniTool.dryLimit(ledger.found()?Math.max(12,22-r):12,tool,state);
         boolean find=dry>=maxDry||PassiveSkillEffects.find(rand,ODDS[manual-1],
             skills.talent("mining_prospector")+skills.talent("mining_prospecting_mastery"));
         if(!find)return new GolemPocket(ItemStack.EMPTY,new GolemSkills.Ledger(ledger.found(),dry));
-        var gift=PassiveSkillEffects.richer(rand,supply(rand,manual),skills.talent("mining_mastery")+skills.talent("mining_rich_seams"));
+        var gift=table.roll(rand,false,skills.talent("mining_mastery")+skills.talent("mining_rich_seams"));
         return new GolemPocket(gift,new GolemSkills.Ledger(true,0));
     }
     /** The base chance of a pocket at this many marks of practice, before bought talents: 1 in this. */
@@ -250,10 +256,13 @@ public final class MiningSkill {
             default -> new ItemStack(BuiltInCoalDust.item(),1+bonus/2);
         };
     }
-    private static ItemStack panningPocket(RandomSource rng,int rank){
-        int bonus=rank/3;
+    static ItemStack panningPocket(RandomSource rng,int rank){
         int pool=rank>=6?8:rank>=3?6:4;
-        return switch(rng.nextInt(pool)){
+        return panSlot(rng.nextInt(pool),rank);
+    }
+    static ItemStack panSlot(int slot,int rank){
+        int bonus=rank/3;
+        return switch(slot){
             case 0 -> new ItemStack(AllItems.COPPER_NUGGET.get(),4+2*bonus);
             case 1 -> new ItemStack(AllItems.ZINC_NUGGET.get(),4+2*bonus);
             case 2 -> new ItemStack(Items.COAL,2+bonus);
@@ -285,10 +294,16 @@ public final class MiningSkill {
         }
         return ItemStack.EMPTY;
     }
-    private static ItemStack supply(RandomSource rng,int rank){
-        int bonus=rank/3;
+    static ItemStack supply(RandomSource rng,int rank){
         int pool=rank>=9?15:rank>=6?14:rank>=3?11:8;
-        return switch(rng.nextInt(pool)){
+        int slot=rng.nextInt(pool),bonus=rank/3;
+        if(slot==13)return rng.nextBoolean()?new ItemStack(Items.QUARTZ,1+(bonus+1)/2):new ItemStack(Items.GOLD_NUGGET,4+2*bonus);
+        if(slot==14)return new ItemStack(Items.DIAMOND);
+        return supplySlot(slot,rank);
+    }
+    static ItemStack supplySlot(int slot,int rank){
+        int bonus=rank/3;
+        return switch(slot){
             case 0 -> new ItemStack(Items.COAL,3+bonus);
             case 1,2 -> new ItemStack(Items.ANDESITE,3+bonus);
             case 3 -> new ItemStack(Items.FLINT,3+bonus);
@@ -300,15 +315,15 @@ public final class MiningSkill {
             case 10 -> new ItemStack(AllItems.RAW_ZINC.get(),1+(bonus+1)/2);
             case 11 -> new ItemStack(Items.REDSTONE,2+bonus);
             case 12 -> new ItemStack(Items.LAPIS_LAZULI,2+bonus);
-            case 13 -> rng.nextBoolean()?new ItemStack(Items.QUARTZ,1+(bonus+1)/2):new ItemStack(Items.GOLD_NUGGET,4+2*bonus);
-            default -> new ItemStack(Items.DIAMOND,1);
+            default -> throw new IllegalArgumentException("Unknown supply slot " + slot);
         };
     }
     static String summary(ServerPlayer p){
         long n=marks(p);int r=rank(n);
         return "Mining "+r+"/"+START.length+" · "+TradeRanks.title(NAMES,r)+" · "+n+" marks"
             +(r<START.length?" · "+(START[r]-n)+" to "+TradeRanks.title(NAMES,r+1):" · highest rank")
-            +" (base 1 in "+ODDS[TradeRanks.manual(r)-1]+" pocket, +"+pocketXp(r)+" XP; talents can improve rewards)";
+            +" (base 1 in "+ODDS[TradeRanks.manual(r)-1]+" pocket, +"+pocketXp(r)+" XP; talents can improve rewards)\n"
+            +IndustrialProfile.active(p.server).id()+" · "+MiningPockets.personal(p,r).next();
     }
     private static void commands(RegisterCommandsEvent e){
         e.getDispatcher().register(Commands.literal("copperline").then(Commands.literal("mining").executes(ctx->{

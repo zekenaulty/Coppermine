@@ -72,7 +72,7 @@ public final class ProjectTableBlock extends BaseEntityBlock {
                 int fittedUnits=ProjectTableEntity.drawerUnits(event.getItemStack());
                 if(!p.getAbilities().instabuild) event.getItemStack().shrink(1);
                 Copperline.say(p,"Drawer fitted. This Project Table now holds "+table.drawerSlots()+" drawer stacks.");
-                BuilderSkill.onWorkshopUpgrade(p,event.getPos(),fittedUnits==1?6:16);
+                BuilderSkill.onDrawerFitted(p,event.getPos(),fittedUnits);
             } else {
                 int free=ProjectTableEntity.maxPages()-table.drawerSlots()/ProjectTableEntity.PAGE;
                 Copperline.say(p,free==0 ? "This Project Table is full. All "+ProjectTableEntity.maxPages()+" drawer pages are fitted."

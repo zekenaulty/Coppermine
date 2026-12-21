@@ -270,7 +270,7 @@ public final class RefineryComponents {
                 while (used < maxOffer && table.installDrawer(stack.copyWithCount(1))) {
                     used++;
                     if (actor != null && !table.portable())
-                        BuilderSkill.onWorkshopUpgrade(actor, table.getBlockPos(), units == 1 ? 6 : 16);
+                        BuilderSkill.onDrawerFitted(actor, table.getBlockPos(), units);
                 }
                 yield used;
             }

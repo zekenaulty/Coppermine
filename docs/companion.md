@@ -14,7 +14,7 @@ You can also put your packed companion in the Project Table's **Equipment** view
 | Solar Thermal Panel | Fit a panel in the Solar socket. It winds the spring in open daylight and contributes heat to a fitted Solar Hearth. Weather and the available sky affect output. |
 | Solar Hearth | Use a hearth on the golem to fit it. It works with the onboard refinery. With lava and rotation, the integrated fan can also supply Kindled heat. The Smelt tab accepts individual jobs, including carbon pellets. |
 
-The companion earns its own Salvage, Guarding, Scouting, Toolmaking and Mining levels through work. That practice also buys its own [skill-tree nodes](skill-trees.md#golems-and-the-skill-trees): Quarry Rhythm speeds up its mining, the Combat nodes strengthen its defense and Trail Stride speeds up its movement. Hover over the skills line in its controls to see them. With a Project Table fitted, it records routes, marked waypoints and key block sightings in the onboard survey. Use a compass to mark a waypoint or a book to collect a snapshot. A paired radio can also report to a receiver at home.
+The companion earns its own Salvage, Guarding, Scouting, Toolmaking and Mining levels through work. That practice also buys its own [skill-tree nodes](skill-trees.md#golems-and-the-skill-trees). Quarry Rhythm speeds up its mining, the Combat nodes strengthen its defense and Trail Stride speeds up its movement. Hover over **Pockets** above your inventory to see the work levels and purchased talents. With a Project Table fitted, it records routes, marked waypoints and key block sightings in the onboard survey. Use a compass to mark a waypoint or a book to collect a snapshot. A paired radio can also report to a receiver at home.
 
 The portable workshop follows the companion between worlds. Refining requires the owner in the same world and pauses in the public Exchange. Work under way and paid materials are saved when the golem packs.
 
@@ -54,18 +54,22 @@ A forge cut lands as a whole or not at all. If the cobblestone fits the drawer b
 
 ### Mineral pockets
 
-Each forge stroke rolls the mineral pocket that the same stroke would give you (#259):
+Open your companion's controls and check **Pockets · Golem · You**. The last two numbers are the worker's Mining rank and yours, each out of 40. **Pockets** shows the rank used for the next Cobbleforge find. Hover over the row or a linked Cobbleforge for the current mode and next milestone. The separate Mining speed level runs to 20 and can keep growing while the reward rank stays put.
 
-- **The same odds.** The base chance comes from the companion's own Mining practice, at the rank your marks would give: 1 in 16 at first, 1 in 5 at the top.
-- **The same guarantee.** Its first pocket turns up within 12 strokes. Later ones come within 21, falling to 12 as its rank rises, and sooner with a seasoned Omni-Tool.
-- **The same table.** A pocket holds the supplies yours would: coal, andesite, flint, nuggets and, at higher ranks, raw ores, redstone, lapis, quartz, gold nuggets or a diamond.
-- **Its own talents.** Prospector and Prospecting Mastery add to the chance, and Rich Seams adds to the pocket's size. The companion buys them itself with its Mining practice.
+Under the default [industrial settings](industrial-difficulty.md), Easy uses the worker's rank. The other three modes use **the lower rank**. For example, a rank 9 golem with a rank 2 operator on Normal can find coal, andesite, flint and base metal nuggets. Work with a pickaxe or hand-sift at a stream to raise your own Mining rank. The worker keeps all its earned practice.
 
-A pocket is stored with its stroke, in the same transaction, so both land or neither does. A stroke held for room keeps the pocket it rolled. It doesn't roll again. The forge rings when a pocket is stored.
+| Mode | Raw iron, copper and zinc | Redstone, lapis and quartz | Gold | Carbon and diamonds |
+|---|---:|---:|---|---|
+| Easy | 3 | 6 | Gold nuggets at 6 | Diamonds at 9 |
+| Normal | 4 | 6 | Gold fines at 7 after gold recovery | Coal dust at 11 after firing a carbon pellet |
+| Expert | 5 | 7 | Gold fines at 9 after gold recovery | Coal dust at 15 after firing a carbon pellet |
+| Extreme | Process stone | Process stone | Process stone | Use the heated press |
 
-The companion keeps its own pocket ledger, separate from yours, so mining beside it doesn't change your odds or guarantee. It earns no Minecraft XP from pockets, and you earn none from its work.
+For gold credit, recover natural gold ore or hand-sift gold fines with a Copper Mesh or better. For carbon credit, crouch-use paper on a permitted furnace before a carbon pellet finishes firing. Stay within eight blocks and watch it finish within two minutes. These demonstrations belong to the operator in that mode. Picking up someone else's output grants no credit. See the [mesh and carbon guide](refinery-meshes.md) for the production routes.
 
-Two player rewards don't carry over. Mineral Discoveries specimens need Deep Work, which golems never buy, and a pocket's Minecraft XP has no golem equivalent. These deviations are open for review on #259.
+The base chance rises from 1 in 16 to 1 in 5. The first pocket arrives within 12 stored cuts. Later guarantees shorten from 21 cuts to 12, or sooner with a seasoned Omni-Tool. Prospector and Prospecting Mastery improve the chance. Rich Seams improves ordinary yields. The worker keeps its own streak and spends its own practice. Its pockets grant no player XP, Mining practice or Mineral Discoveries specimens.
+
+The forge rings when the cut and its pocket both fit in storage. A full drawer or pack holds the roll. Unlinking, packing and reloading preserve it, including a miss. Before delivery, the server checks the current operator and mode again. If a pending find is no longer eligible, it becomes three coal. Items already stored stay yours.
 
 ## Production on the move
 
