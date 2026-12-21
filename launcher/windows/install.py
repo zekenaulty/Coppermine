@@ -78,7 +78,10 @@ def install(args):
         raise ValueError('The supplied EULA file does not record acceptance.')
     home = new_home(args.destination)
     source = home / 'source'
-    subprocess.run(['git', 'clone', '-q', '--no-hardlinks', '--single-branch', '--branch',
+    # Quest generation writes LF. A CRLF checkout otherwise looks dirty after a clean
+    # build, which would prevent the next fast-forward. CMD files use .gitattributes.
+    subprocess.run(['git', 'clone', '-q', '-c', 'core.autocrlf=false',
+                    '--no-hardlinks', '--single-branch', '--branch',
                     args.branch, '--', args.repository, source], check=True)
     config = dict(home=str(home), branch=args.branch, port=args.port)
     (home / '.state/qa.json').write_text(json.dumps(config, indent=2), encoding='utf-8')
