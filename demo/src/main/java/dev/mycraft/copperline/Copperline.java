@@ -75,6 +75,7 @@ public class Copperline {
         AssayContent.register(modBus);
         MetallurgyContent.register(modBus);
         ResourceCompression.register(modBus);
+        IndustrialProfile.register(modBus);
         ToolmakingContent.register(modBus);
         OmniAttachments.register(modBus);
         OmniMaintenance.register(modBus);
@@ -519,6 +520,7 @@ public class Copperline {
     }
     static void commands(RegisterCommandsEvent e) {
         var root=Commands.literal("copperline");
+        root.then(IndustrialProfile.command());
         root.executes(c->{var p=c.getSource().getPlayerOrException();say(p,Journal.status(p));return 1;});
         root.then(Commands.literal("status").executes(c->{var p=c.getSource().getPlayerOrException();say(p,Journal.status(p));return 1;}));
         root.then(Commands.literal("journal").executes(c->{Journal.issue(c.getSource().getPlayerOrException());return 1;}));
