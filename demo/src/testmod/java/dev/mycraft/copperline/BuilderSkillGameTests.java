@@ -8,7 +8,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.inventory.ClickType;
@@ -19,6 +21,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -50,8 +54,9 @@ public final class BuilderSkillGameTests {
         }
         Copperline.child(Copperline.data(p),"Building").putInt("Dry",9);
         turnCrank(p,a,InteractionHand.MAIN_HAND);
-        h.assertTrue(BuilderSkill.marks(p)==1&&p.totalExperience>=6,
-            "successful hand crank did not award builder practice and an earned workshop dividend");
+        h.assertTrue(BuilderSkill.marks(p)==1&&p.totalExperience==0&&p.getInventory().isEmpty()
+                &&Copperline.data(p).getCompound("Building").getInt("Dry")==9,
+            "hand cranking should earn practice without cashing in or advancing a dividend");
         // Simulate the held-use repeat cadence, including an offhand/different-crank attempt.
         for(int delay=4;delay<=16;delay+=4)h.runAfterDelay(delay,()->{
             turnCrank(p,a,InteractionHand.MAIN_HAND);
@@ -67,7 +72,9 @@ public final class BuilderSkillGameTests {
             p.setShiftKeyDown(false);
         });
         h.runAfterDelay(42,()->{
-            h.assertTrue(BuilderSkill.marks(p)==2,"an idle crank continued to award builder practice");
+            h.assertTrue(BuilderSkill.marks(p)==2&&p.totalExperience==0&&p.getInventory().isEmpty()
+                    &&Copperline.data(p).getCompound("Building").getInt("Dry")==9,
+                "the held or reversed crank produced XP, items or an extra roll");
             h.succeed();
         });
     }
@@ -142,7 +149,7 @@ public final class BuilderSkillGameTests {
         int xpBefore=p.totalExperience;
         b.normal(m,p);m.setCarried(ItemStack.EMPTY);
         // Pinned torch craft = 1 base + 2 pinned bonus = 3 marks + 12 milestone marks from first field/project_table = +15 (total 20)!
-        h.assertTrue(BuilderSkill.marks(p)==20&&p.totalExperience>=xpBefore+9,"pinned Project Table craft dividend or milestone missing");
+        h.assertTrue(BuilderSkill.marks(p)==20&&p.totalExperience>=xpBefore+4&&d.getInt("XpRemainder")==50&&d.getInt("Dry")==0,"pinned Project Table craft dividend or milestone missing");
 
         // 4. Fitting a Barrel Drawer onto the Project Table awards +6 workshop upgrade marks.
         p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
@@ -151,6 +158,28 @@ public final class BuilderSkillGameTests {
             new BlockHitResult(Vec3.atCenterOf(b.at),Direction.UP,b.at,false));
         p.setShiftKeyDown(false);
         h.assertTrue(t.drawerSlots()==54&&BuilderSkill.marks(p)==26,"fitting a Barrel Drawer did not award builder marks");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void removableFittingsAwardOncePerTypeAcrossWorkstations(GameTestHelper h){
+        var pos=h.absolutePos(new BlockPos(2,15,2));
+        var p=builder(h,pos);
+        BuilderSkill.onDrawerFitted(p,pos,1);
+        var ledger=Copperline.child(Copperline.data(p),"Building");
+        int xp=p.totalExperience;
+        ledger.remove("LastStroke");
+        ledger.putInt("Dry",9);
+        BuilderSkill.onDrawerFitted(p,pos.east(),1);
+        h.assertTrue(BuilderSkill.marks(p)==6&&p.totalExperience==xp&&ledger.getInt("Dry")==9,
+                "a refitted drawer paid a second time");
+        BuilderSkill.onDrawerFitted(p,pos,4);
+        h.assertTrue(BuilderSkill.marks(p)==22,"a distinct drawer type lost its first fit");
+        var core=CrucibleCore.NETHER.coreStack().getItem();
+        BuilderSkill.onFitting(p,pos,core,8);
+        BuilderSkill.onFitting(p,pos.east(),core,8);
+        BuilderSkill.onFitting(p,pos,CrucibleCore.OBSIDIAN.coreStack().getItem(),8);
+        h.assertTrue(BuilderSkill.marks(p)==38,"refitting or exchanging cores repeated or lost an award");
         h.succeed();
     }
 
@@ -180,6 +209,111 @@ public final class BuilderSkillGameTests {
         p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.STONE_BRICKS,2));
         p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,hitA);
         h.assertTrue(BuilderSkill.marks(p)==4,"new architectural block after clearing debt did not earn a mark");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void largeMovesDoubleSlabsAndOldDebtDoNotFundNewConstruction(GameTestHelper h){
+        var ledger=new CompoundTag();
+        var slab=Blocks.OAK_SLAB.defaultBlockState();
+        var pair=slab.setValue(BlockStateProperties.SLAB_TYPE, SlabType.DOUBLE);
+        var press=AllBlocks.MECHANICAL_PRESS.getDefaultState();
+        for(int i=0;i<64;i++) BuilderRewards.dismantle(ledger,pair);
+        h.assertTrue(BuilderRewards.newPlacement(ledger,press,3)==3,"slab debt swallowed a new press");
+        var saved=ledger.copy();
+        for(int i=0;i<128;i++)
+            h.assertTrue(BuilderRewards.newPlacement(saved,slab,1)==0,"reclaimed slab earned marks at "+i);
+        h.assertTrue(BuilderRewards.newPlacement(saved,slab,1)==1,"fresh construction did not resume");
+        saved.putInt("Reclaimed",4);
+        h.assertTrue(BuilderRewards.newPlacement(saved,press,3)==0 && BuilderRewards.newPlacement(saved,slab,1)==0
+                && BuilderRewards.newPlacement(saved,slab,1)==1,"old debt was lost or charged twice");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void reservesRespectSupplyModeAndMaximumEvenWhenEveryRollWins(GameTestHelper h){
+        var state=Blocks.OAK_PLANKS.defaultBlockState();
+        for(int percent:new int[]{0,25,35,50}){
+            var data=new CompoundTag();
+            int total=0;
+            for(int i=1;i<=100;i++){
+                if(i==51)data=data.copy();
+                var stock=new BuilderRewards.Reserve(data,IndustrialProfile.NORMAL,state,percent);
+                int due=Math.min(12,stock.available());
+                if(due>0){stock.delivered(due);total+=due;}
+                h.assertTrue(total<=i*percent/100,"a reserve exceeded its actual input budget");
+            }
+            h.assertTrue(total==percent,"lost fractional reserve across placements or save");
+        }
+        var data=new CompoundTag();
+        for(int i=0;i<100;i++)new BuilderRewards.Reserve(data,IndustrialProfile.EASY,state,50);
+        var held=new BuilderRewards.Reserve(data,IndustrialProfile.EASY,state,50);
+        h.assertTrue(held.available()==12,"unbounded reserve");
+        var stone=new BuilderRewards.Reserve(data,IndustrialProfile.EASY,Blocks.STONE_BRICKS.defaultBlockState(),50);
+        var changed=new BuilderRewards.Reserve(data,IndustrialProfile.EXTREME,state,25);
+        h.assertTrue(stone.available()==0 && changed.available()==0 && held.available()==12,
+                "cheap stock or an Easy reserve crossed materials or difficulty");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void benchFractionsCarryOnlyEarnedXpAndDirectInputsLimitReturns(GameTestHelper h){
+        var data=new CompoundTag();
+        int full=Integer.MAX_VALUE;
+        h.assertTrue(BuilderRewards.award(data,0,6,true,50,full)==4
+                &&BuilderRewards.award(data.copy(),0,6,true,50,full)==5,
+                "two half-price 9 XP dividends did not total 9");
+        h.assertTrue(BuilderRewards.award(data,2,6,true,0,full)==2,"zero bench rate changed stroke XP");
+        data=new CompoundTag();
+        var grid=new SimpleContainer(9);
+        for(int i=0;i<8;i++)grid.setItem(i,new ItemStack(Items.COBBLESTONE,64));
+        int ceiling=BuilderRewards.craftLimit(grid,IndustrialProfile.NORMAL);
+        h.assertTrue(ceiling==600 && BuilderRewards.award(data,4,24,true,100,ceiling)==6,
+                "one 12 XP furnace charged the whole stacks or repaid its inputs");
+        grid.setItem(2,new ItemStack(Items.STICK));
+        h.assertTrue(BuilderRewards.craftLimit(grid,IndustrialProfile.NORMAL)==full,
+                "the direct-purchase check invented a price for unsold ingredients");
+        h.assertTrue(BuilderRewards.placementLimit(Items.FURNACE,IndustrialProfile.NORMAL)<=600,
+                "building and placing a furnace repaid more than its inputs");
+        h.assertTrue(BuilderRewards.placementLimit(AllBlocks.SHAFT.asItem(),IndustrialProfile.NORMAL)==75,
+                "a shaft can fund its own replacement");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void restrictedDividendsRespectThePersonalShopAndNeverTeachTheFirstCasing(GameTestHelper h){
+        var p=builder(h,h.absolutePos(new BlockPos(3,2,3)));
+        var shaft=AllBlocks.SHAFT.asStack();
+        var casing=AllBlocks.ANDESITE_CASING.asStack();
+        h.assertTrue(BuilderRewards.permitted(shaft,p,true).is(Items.COBBLESTONE)
+                &&BuilderRewards.permitted(casing,p,false)==casing,"discovery or unrestricted stock changed");
+        Copperline.child(Copperline.data(p),"Building").putLong("Marks",384);
+        h.assertTrue(BuilderRewards.permitted(shaft,p,true)==shaft && BuilderRewards.permitted(shaft,null,true).is(Items.COBBLESTONE),
+                "a golem borrowed the builder's rank or a purchased tier stayed locked");
+        h.assertTrue(!BuilderRewards.permitted(casing,p,true).is(casing.getItem())
+                && !BuilderRewards.permitted(AllItems.BRASS_NUGGET.asStack(),p,true).is(AllItems.BRASS_NUGGET.get()),
+                "unearned casing or brass arrived through a dividend");
+        ShopDiscovery.observe(p,casing);
+        h.assertTrue(BuilderRewards.permitted(casing,p,true)==casing,"properly discovered stock stayed locked");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void shapingShopCobbleTeachesBuildingWithoutPayingAWorkshopDividend(GameTestHelper h){
+        var at=h.absolutePos(new BlockPos(3,2,3));
+        var p=builder(h,at);
+        var level=h.getLevel();
+        level.setBlockAndUpdate(at,Blocks.CRAFTING_TABLE.defaultBlockState());
+        var menu=new CraftingMenu(10,p.getInventory(),ContainerLevelAccess.create(level,at));
+        p.containerMenu=menu;
+        var ledger=Copperline.child(Copperline.data(p),"Building");
+        ledger.putInt("Dry",9);
+        for(int i=1;i<=3;i++)menu.getSlot(i).set(new ItemStack(Items.COBBLESTONE));
+        menu.broadcastChanges();
+        menu.clicked(0,0,ClickType.PICKUP,p);
+        h.assertTrue(menu.getCarried().is(Items.COBBLESTONE_SLAB) && BuilderSkill.marks(p)==1
+                && ledger.getInt("Dry")==9 && p.totalExperience==0 && p.getInventory().isEmpty(),
+                "shaping cobble consumed a workshop roll, generated items or lost practice");
         h.succeed();
     }
 

@@ -171,9 +171,7 @@ public final class CobbleCrucibleEntity extends KineticBlockEntity {
             if (!Copperline.has(player, FirstLavaContent.FITTED_CRUCIBLE_CORE)) {
                 Copperline.record(player, FirstLavaContent.FITTED_CRUCIBLE_CORE);
             }
-            if (previous == CrucibleCore.NONE) {
-                BuilderSkill.onWorkshopUpgrade(player, worldPosition, 8);
-            }
+            BuilderSkill.onFitting(player, worldPosition, core.coreStack().getItem(), 8);
         }
 
         String msg = remove

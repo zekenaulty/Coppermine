@@ -377,7 +377,7 @@ final class CompanionProduction {
             }
             kit.skills.award(discipline, units);
             if (paysDividend && CopperlineConfig.golemCraftDividends()
-                    && BuilderSkill.golemDividend(kit.skills, level.random, gift -> kit.store(List.of(gift))))
+                    && BuilderSkill.golemDividend(level, kit.skills, level.random, gift -> kit.store(List.of(gift))))
                 Copperline.ring(level, kit.golem().blockPosition(), 1.3f);
             products.clear();
             paid = paysDividend = false;
