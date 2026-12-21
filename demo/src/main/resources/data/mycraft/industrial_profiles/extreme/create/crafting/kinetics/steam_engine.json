@@ -6,7 +6,7 @@
     "C": { "tag": "c:storage_blocks/copper" },
     "P": { "tag": "c:plates/gold" },
     "F": { "item": "mycraft:frame_bank" },
-    "Q": { "item": "mycraft:regulator_bank" }
+    "Q": { "item": "mycraft:thermal_regulator" }
   },
   "pattern": [" P ", "FAQ", " C "],
   "result": {
