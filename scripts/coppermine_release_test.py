@@ -28,7 +28,8 @@ class CoppermineReleaseTests(unittest.TestCase):
         with zipfile.ZipFile(jar, "w") as archive:
             archive.writestr("META-INF/neoforge.mods.toml", metadata or self.meta)
             archive.writestr("dev/zythis/coppermine/Copperline.class", b"fixture")
-            archive.writestr("mycraft.mixins.json", b"{}")
+            archive.writestr("coppermine.mixins.json", b"{}")
+            archive.writestr("coppermine.sorting.mixins.json", b"{}")
         return jar
 
     def test_alias_and_default_choose_the_same_game_without_selecting_the_pilot(self):
@@ -94,10 +95,25 @@ class CoppermineReleaseTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "overrides/mods"):
                 guidance.build(self.base, self.mods)
 
+    def test_mixed_namespace_builds_are_rejected(self):
+        for path in ("assets/mycraft/lang/en_us.json", "data/mycraft/recipe/furnace.json",
+                     "dev/mycraft/copperline/Copperline.class", "mycraft.sorting.mixins.json"):
+            with self.subTest(path=path), zipfile.ZipFile(self.runtime(), "a") as jar:
+                jar.writestr(path, b"obsolete")
+                with self.assertRaisesRegex(ValueError, "Stale mycraft"):
+                    guidance.verify_runtime(jar, self.base)
+
     def test_stale_identity_and_optional_create_are_rejected(self):
-        for change in ('displayName="Coppermine"', 'modId="mycraft"', f'version="{self.base["version"]}"',
-                       'modId="create"\ntype="required"'):
-            bad = self.meta.replace(change, change[:-1] + '-invalid"')
+        changes = {
+            'displayName="Coppermine"': 'displayName="Copperline"',
+            'modId="coppermine"': 'modId="mycraft"',
+            f'version="{self.base["version"]}"': 'version="0.0.0"',
+            'config="coppermine.sorting.mixins.json"': 'config="mycraft.sorting.mixins.json"',
+            '[[dependencies.coppermine]]': '[[dependencies.mycraft]]',
+            'modId="create"\ntype="required"': 'modId="create"\ntype="optional"',
+        }
+        for change, replacement in changes.items():
+            bad = self.meta.replace(change, replacement)
             with self.subTest(change=change), zipfile.ZipFile(self.runtime(bad)) as jar:
                 with self.assertRaises(ValueError):
                     guidance.verify_runtime(jar, self.base)

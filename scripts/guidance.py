@@ -190,19 +190,25 @@ def sync(base, mods, directory, strict=False, legacy_cache=None):
 
 
 def verify_runtime(jar, base):
-    """Keep the existing registry namespace while validating the new public identity."""
+    """Reject mixed builds left behind by the loader ID and resource migration."""
     meta = tomllib.loads(jar.read("META-INF/neoforge.mods.toml").decode())
     identities = [(mod["modId"], mod["displayName"], mod["version"]) for mod in meta["mods"]]
-    if identities != [("mycraft", "Coppermine", base["version"])]:
+    if identities != [(GAME, "Coppermine", base["version"])]:
         raise ValueError(f"Unexpected Coppermine runtime metadata: {identities}")
+    if set(meta.get("dependencies", {})) != {GAME}:
+        raise ValueError("Dependencies must belong to coppermine")
     if not any(dep["modId"] == "create" and dep.get("type") == "required"
-               and dep.get("side") == "BOTH" for dep in meta["dependencies"]["mycraft"]):
+               and dep.get("side") == "BOTH" for dep in meta["dependencies"][GAME]):
         raise ValueError("Coppermine requires Create on both client and server")
-    paths = jar.namelist()
-    if "dev/zythis/coppermine/Copperline.class" not in paths or "mycraft.mixins.json" not in paths:
+    paths = set(jar.namelist())
+    mixins = {entry["config"] for entry in meta.get("mixins", [])}
+    if mixins != {"coppermine.mixins.json", "coppermine.sorting.mixins.json"} or not mixins <= paths:
+        raise ValueError("Missing or stale Coppermine mixin configuration")
+    if "dev/zythis/coppermine/Copperline.class" not in paths:
         raise ValueError("Missing Coppermine runtime")
-    if any(path.startswith("dev/mycraft/copperline/") for path in paths):
-        raise ValueError("Stale Java classes from the previous package in Coppermine runtime")
+    old = ("dev/mycraft/copperline/", "assets/mycraft/", "data/mycraft/", "mycraft.")
+    if any(path.startswith(old) for path in paths):
+        raise ValueError("Stale mycraft files in Coppermine runtime")
 
 
 def build(base, mods, profile=GAME):

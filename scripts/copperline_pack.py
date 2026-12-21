@@ -29,7 +29,7 @@ def roster(root):
 
 
 def compare_jar(root, jar):
-    prefix = "assets/mycraft/textures/"
+    prefix = "assets/coppermine/textures/"
     local = {prefix + p.relative_to(root).as_posix(): p for p in root.rglob("*")
              if p.is_file() and p.name.endswith((".png", ".png.mcmeta"))}
     with zipfile.ZipFile(jar) as z:

@@ -56,29 +56,29 @@ def stage(archive, run, base, mods):
                     excluded = {p.stem.lower() for p in (game / "src/testmod/java").rglob("*.java")}
                     require(all(PurePosixPath(k).stem.split("$")[0].lower() not in excluded and "gametest" not in k.lower() and "testmod" not in k.lower() for k in names), "Test code in shipped jar")
                     resources = game / "src/main/resources"
-                    journal = "data/mycraft/copperline/journal.json"
+                    journal = "data/coppermine/copperline/journal.json"
                     require(jar.read(journal) == (resources / journal).read_bytes(), "Stale packed journal")
                     table_resources = [
-                        "assets/mycraft/blockstates/project_table.json", "assets/mycraft/models/item/project_table.json",
-                        "assets/mycraft/models/block/project_table.json", "assets/mycraft/textures/gui/container/project_table.png",
-                        "assets/mycraft/lang/en_us.json", "data/mycraft/recipe/project_table.json",
-                        "data/mycraft/loot_table/blocks/project_table.json", "data/mycraft/advancement/field/project_table.json",
-                        "data/mycraft/advancement/recipes/decorations/project_table.json", "data/minecraft/tags/block/mineable/axe.json"
+                        "assets/coppermine/blockstates/project_table.json", "assets/coppermine/models/item/project_table.json",
+                        "assets/coppermine/models/block/project_table.json", "assets/coppermine/textures/gui/container/project_table.png",
+                        "assets/coppermine/lang/en_us.json", "data/coppermine/recipe/project_table.json",
+                        "data/coppermine/loot_table/blocks/project_table.json", "data/coppermine/advancement/field/project_table.json",
+                        "data/coppermine/advancement/recipes/decorations/project_table.json", "data/minecraft/tags/block/mineable/axe.json"
                     ]
-                    model = json.loads((resources/"assets/mycraft/models/block/project_table.json").read_text(encoding="utf-8"))
-                    table_resources.extend("assets/mycraft/textures/" + tex.split(":",1)[1] + ".png"
-                                           for tex in model["textures"].values() if tex.startswith("mycraft:"))
+                    model = json.loads((resources/"assets/coppermine/models/block/project_table.json").read_text(encoding="utf-8"))
+                    table_resources.extend("assets/coppermine/textures/" + tex.split(":",1)[1] + ".png"
+                                           for tex in model["textures"].values() if tex.startswith("coppermine:"))
                     for resource in table_resources:
                         require(resource in names and jar.read(resource) == (resources/resource).read_bytes(),
                                 "Missing or stale Project Table resource " + resource)
                     kit_items = ["seed_patty", "toasted_seedcake", "mess_tin", "porters_supper", "survey_cord"]
-                    kit_resources = [f"assets/mycraft/{path}/{item}.{ext}" for item in kit_items
+                    kit_resources = [f"assets/coppermine/{path}/{item}.{ext}" for item in kit_items
                                      for path, ext in [("models/item", "json"), ("textures/item", "png")]]
                     for name in ("seed_patty", "mess_tin", "porters_supper", "survey_cord", "seedcake_on_campfire",
                                  "seedcake_in_furnace", "seedcake_in_smoker"):
-                        kit_resources.append(f"data/mycraft/recipe/{name}.json")
-                    kit_resources += ["data/mycraft/tags/item/supper_fillings.json", "data/mycraft/advancement/field/first_supper.json",
-                                      "data/mycraft/advancement/field/measure_route.json"]
+                        kit_resources.append(f"data/coppermine/recipe/{name}.json")
+                    kit_resources += ["data/coppermine/tags/item/supper_fillings.json", "data/coppermine/advancement/field/first_supper.json",
+                                      "data/coppermine/advancement/field/measure_route.json"]
                     for resource in kit_resources:
                         require(resource in names and jar.read(resource) == (resources/resource).read_bytes(),
                                 "Missing or stale field kit resource " + resource)
