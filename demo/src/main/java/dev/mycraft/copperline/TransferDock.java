@@ -16,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 /** Per-viewer item ownership and controls. Supplies move only on the server's explicit Transfer action. */
 public final class TransferDock {
     public static final int TOGGLE_DIRECTION=1000, TRANSFER=1001;
+    public static final int SLOT_INSET = 6;
     private static final int AVAILABLE=0, EXPORTING=1, READY=2, STATUS=3, MOVED_FIRST=4;
     private final AbstractContainerMenu menu;
     private final Player owner;
@@ -29,7 +30,7 @@ public final class TransferDock {
     public TransferDock(AbstractContainerMenu menu,Player owner,Supplier<StorageTransfer.Port> host,
                         BooleanSupplier enabled,int mainWidth){
         this.menu=menu;this.owner=owner;this.host=host;this.enabled=enabled;
-        slot=new Slot(item,0,mainWidth+10,22){
+        slot=new Slot(item,0,mainWidth+4+SLOT_INSET,22){
             @Override public boolean isActive(){return available()||hasItem();}
             @Override public boolean mayPlace(ItemStack stack){return accepts(stack);}
             @Override public boolean mayPickup(Player player){return player==owner;}

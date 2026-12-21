@@ -19,9 +19,7 @@ public abstract class TransferDockScreen<T extends AbstractContainerMenu & Stora
     /** Called after the screen has positioned its existing content and navigation rail. */
     protected final void initTransferDock() {
         initStationInventory();
-        int x = leftPos + imageWidth + 4;
-        int cardWidth = Math.clamp(width - x - 2, TransferDockUi.MIN_WIDTH, TransferDockUi.WIDTH);
-        transferUi = new TransferDockUi(x, topPos, cardWidth, menu.transferDock(),
+        transferUi = new TransferDockUi(leftPos, topPos, width, menu.transferDock(),
             () -> menu.getCarried().isEmpty(), this::addRenderableWidget, this::stationButton);
     }
 
@@ -39,14 +37,9 @@ public abstract class TransferDockScreen<T extends AbstractContainerMenu & Stora
     public List<Rect2i> capabilityAreas() { return withTransferArea(List.of()); }
 
     private boolean overTransfer(double x, double y) { return transferUi != null && transferUi.contains(x, y); }
-    private boolean overTransferSlot(double x, double y) {
-        var slot = menu.getSlot(menu.transferDock().slotIndex());
-        return slot.isActive() && x >= leftPos + slot.x - 1 && x < leftPos + slot.x + 17
-            && y >= topPos + slot.y - 1 && y < topPos + slot.y + 17;
-    }
 
     @Override protected boolean overStationControls(double x, double y) {
-        return super.overStationControls(x, y) || overTransfer(x, y) && !overTransferSlot(x, y);
+        return super.overStationControls(x, y) || overTransfer(x, y) && !transferUi.overSlot(x, y);
     }
 
     @Override protected boolean hasClickedOutside(double x, double y, int left, int top, int button) {

@@ -86,7 +86,7 @@ public final class WorkshopRequestGameTests {
         player.containerMenu = bench;
         bench.broadcastChanges();
         h.assertFalse(bench.requestable(), "workbench offered requests without a crew");
-        AdvancedWorksGameTests.golem(h, t, false, Direction.NORTH);
+        var press = AdvancedWorksGameTests.golem(h, t, false, Direction.NORTH);
         WorkshopRequestMenu[] view = {null};
         h.startSequence().thenWaitUntil(() -> {
             bench.broadcastChanges();
@@ -126,7 +126,16 @@ public final class WorkshopRequestGameTests {
         }).thenWaitUntil(() -> h.assertTrue(t.countItem(sheet.getItem()) == 3 && t.coordinator().size() == 0,
             "finite order did not deliver and leave the book: " + t.countItem(sheet.getItem()) + " sheets, "
                 + t.coordinator().size() + " orders"))
-            .thenExecute(() -> h.assertTrue(t.countItem(Items.IRON_INGOT) == 0, "ingots not spent by the press"))
+            .thenExecute(() -> {
+                h.assertTrue(t.countItem(Items.IRON_INGOT) == 0, "ingots not spent by the press");
+                player.containerMenu = bench;
+                bench.broadcastChanges();
+                h.assertTrue(bench.requestable(), "request control lost after delivering the order");
+                l.removeBlock(press.getBlockPos(), false);
+            }).thenWaitUntil(() -> {
+                bench.broadcastChanges();
+                h.assertFalse(bench.requestable(), "request control stayed visible after losing the only crew member");
+            })
             .thenSucceed();
     }
 

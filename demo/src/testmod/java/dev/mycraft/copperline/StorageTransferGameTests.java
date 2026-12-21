@@ -296,6 +296,12 @@ public final class StorageTransferGameTests {
         player.containerMenu = menu;
         menu.broadcastChanges();
         var dock = ((StorageTransferMenu) menu).transferDock();
+        if (menu instanceof StationPlayerMenu station) {
+            var panel = station.playerInventory();
+            h.assertTrue(dock.slot().x == panel.layout().mainWidth() + 10 && dock.slot().y == 22
+                    && dock.slot().x == panel.equipmentSlots().getFirst().slot().x,
+                    "transfer slot escaped its card or shifted out of the worn gear column in " + menu.getClass().getSimpleName());
+        }
         h.assertTrue(dock.available() && !dock.exporting(), "a new eligible menu did not default to Import");
         placeInDock(h, menu, player, belt(player, Items.COBBLESTONE, 7));
         h.assertTrue(stored.getAsLong() == 0, "inserting the carrier silently started a transfer");

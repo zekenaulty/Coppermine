@@ -24,6 +24,8 @@ import dev.mycraft.copperline.ProjectTableEntity.PortMode;
 
 /** Physical storage belongs to the block. Each viewer has a private preview, cursor and synced pattern mirror. */
 public final class ProjectTableMenu extends StationInventoryMenu implements StorageTransferMenu, StationNavigationMenu {
+    // Includes the scrollbar gutter, so the Transfer and worn gear slots share one column.
+    public static final StationPlayerInventory.Layout LAYOUT = new StationPlayerInventory.Layout(184, 8, 158, 216, 92);
     private static final int DRAWER = 10, PLAYER = 37, END_PLAYER = 73;
     private static final int EXTRA_DRAWER = 82, PAGE = ProjectTableEntity.PAGE;
     static final int MAX_DRAWER = PAGE * ProjectTableEntity.maxPages();
@@ -176,7 +178,7 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
             @Override public void set(ItemStack s){if(table==null)super.set(s);}
         });
         transferDock=new TransferDock(this,owner,()->table==null?null:StorageTransfer.table(table),
-            ()->table!=null&&!table.isRemoved(),176);
+            ()->table!=null&&!table.isRemoved(),LAYOUT.mainWidth());
         addSlot(transferDock.slot());
         addDataSlot(pin); addDataSlot(mastery.lo); addDataSlot(missing.lo);
         addDataSlot(capacity); addDataSlot(selectedPage);addDataSlot(sidePanel);
@@ -197,7 +199,7 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
         addDataSlots(transferDock.data());
         products=readout(()->table.supportsProducts()?1:0);
         playerInventory=new StationPlayerInventory(this,inv,PLAYER,
-                new StationPlayerInventory.Layout(184,8,158,216,92),
+                LAYOUT,
                 ()->table==null?ItemStack.EMPTY:table.portableBelt(),
                 stack->!playerInventory.sameAsHost()&&!showingSides()&&storeInDrawer(stack));
         for(var slot:playerInventory.slots())addSlot(slot);

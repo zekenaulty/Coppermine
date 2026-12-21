@@ -56,7 +56,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
 
     public ProjectTableScreen(ProjectTableMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
-        imageWidth = 184; // 176 plus a gutter for the drawer's scrollbar (#242)
+        imageWidth = ProjectTableMenu.LAYOUT.mainWidth();
         imageHeight = 240;
     }
 
@@ -520,8 +520,10 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         if (!menu.showingSides()) StationUi.panel(g,leftPos+4,topPos+73,176,16);
         if (!menu.showingSides()) g.fill(leftPos+5,topPos+88,leftPos+179,topPos+145,0x90c6bea6);
         g.fill(leftPos+5,topPos+211,leftPos+179,topPos+212,0xffb5ac95);
-        for(var slot:menu.slots)if(slot.isActive()&&!isStationInventorySlot(slot)&&slot.x>=0&&slot.y>=0)
-            StationUi.slot(g,leftPos+slot.x,topPos+slot.y);
+        for (var slot : menu.slots) {
+            if (!slot.isActive() || isStationInventorySlot(slot) || slot == menu.transferDock().slot()) continue;
+            if (slot.x >= 0 && slot.y >= 0) StationUi.slot(g, leftPos + slot.x, topPos + slot.y);
+        }
         if(!menu.showingSides())filterPanel.render(g,font);
         if(menu.showingSides()){
             sideEditor.renderStrips(g,leftPos+7,topPos+74);
