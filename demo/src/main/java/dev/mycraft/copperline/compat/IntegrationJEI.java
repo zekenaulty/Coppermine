@@ -60,7 +60,7 @@ public final class IntegrationJEI implements IModPlugin {
         public RecipeType<IntegrationPlan> getRecipeType(){return TYPE;}
         public Component getTitle(){return Component.translatable("integration.mycraft.title");}
         public IDrawable getIcon(){return icon;}
-        public int getWidth(){return 174;} public int getHeight(){return 114;}
+        public int getWidth(){return 174;} public int getHeight(){return 126;}
         public void setRecipe(IRecipeLayoutBuilder layout,IntegrationPlan plan,IFocusGroup focuses){
             var shape=plan.shape();
             for(int y=0;y<3;y++)for(int x=0;x<3;x++){
@@ -75,7 +75,17 @@ public final class IntegrationJEI implements IModPlugin {
             gg.drawString(font,Component.translatable("integration.mycraft.workbench"),5,3,0xff3a3026,false);
             arrow.draw(gg,75,39);
             int y=81;
-            for(var m:plan.requires()){gg.drawString(font,m.description(),5,y,0xff42413b,false);y+=11;}
+            for(var m:plan.requires()){
+                var text=m.description();
+                float scale=Math.min(1f,(getWidth()-10f)/Math.max(1,font.width(text)));
+                var pose=gg.pose();
+                pose.pushPose();
+                pose.translate(5,y,0);
+                pose.scale(scale,scale,1f);
+                gg.drawString(font,text,0,0,0xff42413b,false);
+                pose.popPose();
+                y+=11;
+            }
         }
     }
 }

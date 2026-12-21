@@ -62,7 +62,7 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
     public static final int OPEN_SMELT=9, OPEN_TOOLMAKING=10, OPEN_GRID=11, OPEN_ENGINE=12, OPEN_COORDINATOR=13;
     public static final int OPEN_RESERVES=14;
     private final DataSlot pin = DataSlot.standalone();
-    private final DataSlot mastery = DataSlot.standalone(), missing = DataSlot.standalone();
+    private final Wide mastery = new Wide(), missing = new Wide();
     private final DataSlot selectedPage = DataSlot.standalone(), capacity = DataSlot.standalone();
     private final DataSlot sidePanel=DataSlot.standalone();
     private final DataSlot facing;
@@ -104,6 +104,7 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
      */
     private final class Wide {
         private final DataSlot lo,hi;
+        Wide(){lo=DataSlot.standalone();hi=DataSlot.standalone();}
         Wide(IntSupplier source){lo=readout(()->source.getAsInt()&0xFFFF);hi=readout(()->source.getAsInt()>>>16);}
         int get(){return (hi.get()&0xFFFF)<<16|(lo.get()&0xFFFF);}
         void set(int value){lo.set(value&0xFFFF);hi.set(value>>>16);}
@@ -177,7 +178,7 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
         transferDock=new TransferDock(this,owner,()->table==null?null:StorageTransfer.table(table),
             ()->table!=null&&!table.isRemoved(),176);
         addSlot(transferDock.slot());
-        addDataSlot(pin); addDataSlot(mastery); addDataSlot(missing);
+        addDataSlot(pin); addDataSlot(mastery.lo); addDataSlot(missing.lo);
         addDataSlot(capacity); addDataSlot(selectedPage);addDataSlot(sidePanel);
         facing=readout(()->table.front().get2DDataValue());
         for(var face:FACES)ports[face.ordinal()]=readout(()->table.sideMode(face).ordinal());
@@ -217,6 +218,8 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
                 ?table.transfers.inventories(sl)|table.transfers.moving()<<6:0);
         for(var trade:StationPractice.Trade.values())
             ranks[trade.ordinal()]=readout(()->owner instanceof ServerPlayer sp?Math.min(Short.MAX_VALUE,trade.rank(sp)):0);
+        // Leave earlier indices untouched. New fabrication lessons start above the first 16 bits.
+        addDataSlot(mastery.hi); addDataSlot(missing.hi);
         ready = true;
         refresh();
     }
@@ -407,7 +410,7 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
     }
     public boolean isPinned() { return pin.get() != 0; }
     public int mastery() {return mastery.get();}
-    public int missingMastery() {return missing.get() & 0xffff;}
+    public int missingMastery() {return missing.get();}
     public ItemStack pattern(int index) { return ghosts.getItem(index).copy(); }
 
     private void refresh() {

@@ -28,6 +28,7 @@ MASTERY = {
     "geared_line": "mycraft:hydraulics/geared_line", "heavy_line": "mycraft:hydraulics/heavy_line",
     "fan_wash": "mycraft:fanworks/water_trial", "fan_blast": "mycraft:fanworks/lava_trial",
     "quarry_mill": "mycraft:quarry/mill_trial", "quarry_rolls": "mycraft:quarry/roll_trial",
+    "crusher_grit": "mycraft:quarry/crusher_grit", "quarry_fines": "mycraft:quarry/quarry_fines",
     "solar_array": "mycraft:quarry/solar_kindled", "golemwork": "mycraft:quarry/made_gardener_golem",
     "survey": "mycraft:field/survey",
 }

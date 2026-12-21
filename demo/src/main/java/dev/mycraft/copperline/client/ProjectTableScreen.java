@@ -78,7 +78,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             int rank=menu.tradeRank(t);
             lines.add(StationProgress.text("rank_line",trade(t),rank,ProjectTableMenu.practicePoints(rank)).withStyle(ChatFormatting.GRAY));
         }
-        int bits=menu.mastery()&0xffff,known=0;
+        int bits=menu.mastery(),known=0;
         for(var m:IntegrationPlan.Mastery.values())if(m.in(bits))known++;
         lines.add(StationProgress.text("knowledge",known,IntegrationPlan.Mastery.values().length).withStyle(ChatFormatting.GRAY));
         lines.add(StationProgress.text("station_note").withStyle(ChatFormatting.DARK_GRAY));

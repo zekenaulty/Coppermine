@@ -41,6 +41,10 @@ public final class RefinerContent{
             @Override public int getMaxStackSize(ItemStack s){return s.has(FanModuleContent.CARGO.get())?1:super.getMaxStackSize(s);}
             @Override public void appendHoverText(ItemStack s,TooltipContext ctx,List<Component> lines,TooltipFlag f){
                 super.appendHoverText(s,ctx,lines,f);lines.add(Component.translatable(hint));
+                if(getBlock() instanceof QuarryRefineryBlock){
+                    lines.add(Component.translatable("integration.mycraft.mastery.quarry_fines"));
+                    lines.add(Component.translatable("item.mycraft.works.observe"));
+                }
                 if(s.has(FanModuleContent.CARGO.get()))lines.add(Component.translatable("item.mycraft.workshop.packed"));
             }
         };

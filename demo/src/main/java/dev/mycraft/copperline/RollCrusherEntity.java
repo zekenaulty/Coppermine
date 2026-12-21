@@ -29,6 +29,11 @@ public final class RollCrusherEntity extends KineticBlockEntity {
     private float remaining;
     private boolean rolled;
     private String recipeId="";
+    private final WorksCommission commission = new WorksCommission(this, IntegrationPlan.Mastery.CRUSHER_GRIT);
+    void watch(net.minecraft.server.level.ServerPlayer player, boolean requested){
+        var machine = owner();
+        if(machine != null) machine.commission.watch(player, requested);
+    }
     private final IItemHandler in=new Port(true),out=new Port(false);
     public RollCrusherEntity(BlockPos p,BlockState s){super(RefinerContent.CRUSHER_ENTITY.get(),p,s);}
     @Override public float calculateStressApplied(){return lastStressApplied=(integrated()?2f:1f)*(float)BlockStressValues.getImpact(AllBlocks.CRUSHING_WHEEL.get());}
@@ -96,6 +101,7 @@ public final class RollCrusherEntity extends KineticBlockEntity {
             if(chosen.isPresent()&&chosen.get().id().toString().equals(recipeId)){
                 for(int i=0;i<batch.getCount();i++)for(var s:chosen.get().value().rollResults(level.random))merge(s);
                 VillageSchematics.produced(this, "crushing", batch.getCount());
+                commission.crushed(batch, products);
                 if(batch.hasCraftingRemainingItem())merge(batch.getCraftingRemainingItem()); // same one return per admitted stack as Create's controller
             }else merge(batch); // a datapack removed/replaced the admitted recipe; return the real, unpaid inputs
             batch=ItemStack.EMPTY;rolled=true;remaining=0;changed();return; // Create clears its ProcessingInventory timer when it rolls
