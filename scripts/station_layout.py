@@ -13,7 +13,7 @@ import sys
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
-JAVA = ROOT / "demo/src/main/java/dev/mycraft/copperline"
+JAVA = ROOT / "coppermine/src/main/java/dev/zythis/coppermine"
 
 
 @dataclass(frozen=True)
@@ -157,7 +157,7 @@ def render(all_controls, groups):
         box(Box(1,1,w-2,h-2),colors["COPPER"])
         box(Box(2,2,w-4,h-4),"#49382c")
         for name, opacity in [(art,1)] + ([] if portrait else [("parchment",.51)]):
-            texture=f"../../demo/src/main/resources/assets/mycraft/textures/gui/station/{name}.png"
+            texture=f"../../coppermine/src/main/resources/assets/coppermine/textures/gui/station/{name}.png"
             svg.append(f'<image x="3" y="3" width="{w-6}" height="{h-6}" preserveAspectRatio="xMidYMid slice" opacity="{opacity}" xlink:href="{texture}"/>')
         if not portrait:
             svg.append(f'<rect x="3" y="3" width="{w-6}" height="{h-6}" fill="#fff0cd" opacity=".63"/>')

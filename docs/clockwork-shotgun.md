@@ -23,7 +23,7 @@ Firing both barrels together gets two, even when their blasts merge.
 
 **Pellets.** One pellet flies on the aim line. The other five form a ring 5° off it, or 3° with a Precision Sight. Each pellet reaches up to 24 blocks and stops at the first block or creature it meets. Each pellet carries **30% of the gun's damage**. A creature's pellets count as **one hit**, so armor and invulnerability ticks apply once and Marksmanship and slaying credit come once per creature. Up close all six land, for 1.8 times a pistol shot. At around 20 blocks the ring has opened past a zombie, and only the centre pellet lands.
 
-**Blast.** The burst follows the existing blast rules: the same power, no terrain damage and the world's normal explosion protection. A blast hurts and pushes only creatures its shooter may harm. It never touches the shooter, the shooter's allies, tamed pets or Copperline golems, players when PvP is off, or anything that isn't a creature, such as dropped loot, item frames and paintings. The first hostile it hurts trains the gun. These blast rules now apply to the pistol's Blast round too. Before this change, a point-blank pistol blast could hurt the shooter and destroy drops.
+**Blast.** The burst follows the existing blast rules: the same power, no terrain damage and the world's normal explosion protection. A blast hurts and pushes only creatures its shooter may harm. It never touches the shooter, the shooter's allies, tamed pets or Coppermine golems, players when PvP is off, or anything that isn't a creature, such as dropped loot, item frames and paintings. The first hostile it hurts trains the gun. These blast rules now apply to the pistol's Blast round too. Before this change, a point-blank pistol blast could hurt the shooter and destroy drops.
 
 ## Fittings
 
@@ -44,9 +44,9 @@ Four iron ingots, two bronze ingots and a cogwheel make the **Double Barrel**. W
 
 ## Source records
 
-- [Shotgun firing](../demo/src/main/java/dev/mycraft/copperline/ClockworkShotgun.java)
-- [Pellets, bursts and the blast shield](../demo/src/main/java/dev/mycraft/copperline/FlintlockShot.java)
-- [Fittings, chamber and reload](../demo/src/main/java/dev/mycraft/copperline/PistolProgression.java)
+- [Shotgun firing](../coppermine/src/main/java/dev/zythis/coppermine/ClockworkShotgun.java)
+- [Pellets, bursts and the blast shield](../coppermine/src/main/java/dev/zythis/coppermine/FlintlockShot.java)
+- [Fittings, chamber and reload](../coppermine/src/main/java/dev/zythis/coppermine/PistolProgression.java)
 - [Art and model parts](../scripts/art/shotgun.py)
-- [GameTests](../demo/src/testmod/java/dev/mycraft/copperline/ClockworkShotgunGameTests.java)
+- [GameTests](../coppermine/src/testmod/java/dev/zythis/coppermine/ClockworkShotgunGameTests.java)
 - [Issue #241](https://github.com/zekenaulty/Coppermine/issues/241)

@@ -23,10 +23,10 @@ Hold the item and use it on clear ground or still water. Allow a two-block-wide,
 | Shift speed | V cycles Survey, Cruise and Express |
 | Dismount | The usual dismount key, normally Left Shift |
 
-Change the two flight-specific bindings under **Options → Controls → Copperline Flight**. Survey tops out at 4 blocks per second, Cruise at 8.6 and Express at 14.6 in level flight. Use Survey to approach a pier or to line up a cave entrance. When the hull reaches water it floats. Dismount on a landing surface. An empty airborne hull settles, and breaking it in Survival returns the Chopper item. A parked vehicle remembers its gear across world saves. A freshly placed one starts in Survey.
+Change the two flight-specific bindings under **Options → Controls → Coppermine Flight**. Survey tops out at 4 blocks per second, Cruise at 8.6 and Express at 14.6 in level flight. Use Survey to approach a pier or to line up a cave entrance. When the hull reaches water it floats. Dismount on a landing surface. An empty airborne hull settles, and breaking it in Survival returns the Chopper item. A parked vehicle remembers its gear across world saves. A freshly placed one starts in Survey.
 
 ![Third-person approach to an Ocean village and its landing pier](evidence/expeditions/chopper-over-ocean.webp)
 
 ## A possible steam conversion
 
-A later engine could earn its place by powering a stationary workshop as well as the Chopper. A boiler would take water through the existing fluid port and heat from a Copperline hearth. A condenser would return the water to the tank. Once that loop runs at sustained load, its parts could become a sealed steam engine. The current craft uses the water mill for all three flight speeds.
+A later engine could earn its place by powering a stationary workshop as well as the Chopper. A boiler would take water through the existing fluid port and heat from a Coppermine hearth. A condenser would return the water to the tank. Once that loop runs at sustained load, its parts could become a sealed steam engine. The current craft uses the water mill for all three flight speeds.

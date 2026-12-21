@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "coppermine:block/village_noticeboard"
+    },
+    "facing=east": {
+      "model": "coppermine:block/village_noticeboard",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "coppermine:block/village_noticeboard",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "coppermine:block/village_noticeboard",
+      "y": 270
+    }
+  }
+}

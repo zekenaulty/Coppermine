@@ -1,0 +1,21 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": ["CHC", "HFH", "BCT"],
+    "key": {
+      "C": { "item": "minecraft:chest" },
+      "H": { "item": "minecraft:hopper" },
+      "F": { "item": "minecraft:furnace" },
+      "B": { "item": "coppermine:frame_bank" },
+      "T": { "item": "coppermine:regulator_bank" }
+    },
+    "result": {
+      "id": "coppermine:integrated_kiln",
+      "count": 1
+    }
+  },
+  "requires": [
+    "kiln"
+  ],
+  "receipt": "coppermine:integration/made_kiln"
+}

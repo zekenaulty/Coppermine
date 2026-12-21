@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "coppermine:block/compact_reactor_lit",
+    "side": "coppermine:block/compact_reactor_side",
+    "top": "coppermine:block/compact_reactor_top"
+  }
+}

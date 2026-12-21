@@ -64,4 +64,4 @@ The well buffers up to 16 stone, so the slower half sets the output.
 * **Quest book.** The Quarry Works quest is "A well that never runs dry".
 * **Supply shelf.** Once you have built a well, the shelf sells another for 224 XP. A shop-bought well has no core and a Solar Hearth's heat.
 
-Code: [LavaWellBlock](../demo/src/main/java/dev/mycraft/copperline/LavaWellBlock.java), [LavaWellEntity](../demo/src/main/java/dev/mycraft/copperline/LavaWellEntity.java). The plan carries the core and heat source through [IntegrationPlan](../demo/src/main/java/dev/mycraft/copperline/IntegrationPlan.java).
+Code: [LavaWellBlock](../coppermine/src/main/java/dev/zythis/coppermine/LavaWellBlock.java), [LavaWellEntity](../coppermine/src/main/java/dev/zythis/coppermine/LavaWellEntity.java). The plan carries the core and heat source through [IntegrationPlan](../coppermine/src/main/java/dev/zythis/coppermine/IntegrationPlan.java).

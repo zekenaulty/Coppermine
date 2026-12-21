@@ -46,9 +46,9 @@ A new tool has a **copper core**. It mines at stone tier, has 180 durability and
 | Other rotatable blocks (stairs, glazed terracotta, pillars, observers, pistons) | Turns 90° clockwise about the vertical | **Shift + right-click** steps through all valid facings or axes |
 | Non-rotatable blocks (stone, ores, planks) | Leaves right-click unused for offhand torches, blocks or food | — |
 
-**Omni Functions & Survey Instruments.** Press **Shift + middle mouse** (`Omni Functions` under **Copperline Equipment** in Controls) to check your equipped Work Belt, adjust Maintenance settings, or switch into a fitted **Survey Cord** (`Measure`) or **Survey Compass** and back to **Smart** mode. When no survey instruments are fitted, the mode grid is hidden.
+**Omni Functions & Survey Instruments.** Press **Shift + middle mouse** (`Omni Functions` under **Coppermine Equipment** in Controls) to check your equipped Work Belt, adjust Maintenance settings, or switch into a fitted **Survey Cord** (`Measure`) or **Survey Compass** and back to **Smart** mode. When no survey instruments are fitted, the mode grid is hidden.
 
-**Golem Link.** Press **R** (`Golem Link` under **Copperline Equipment**) while holding the Omni-Tool and looking at a golem dock or walking worker to pair it, press **Shift + R** on a golem to open its Power and Routes menu, press **R** on a storage or fluid block face to toggle port registration, or press **R** in the open to inspect the linked worker.
+**Golem Link.** Press **R** (`Golem Link` under **Coppermine Equipment**) while holding the Omni-Tool and looking at a golem dock or walking worker to pair it, press **Shift + R** on a golem to open its Power and Routes menu, press **R** on a storage or fluid block face to toggle port registration, or press **R** in the open to inspect the linked worker.
 
 **Wrench rules.** Halves of multi-block structures (doors, beds, tall plants, double chests and extended pistons) and turns that would leave a block unable to stand are refused. Without **Engineering**, Create machines decline rotation and explain how to fit a Create Wrench at a Project Table.
 
@@ -214,7 +214,7 @@ Everything about an Omni-Tool is on the item: its identity, core, experience per
 
 ## Settings
 
-Server config `serverconfig/mycraft-server.toml`, section `omniTool`:
+Server config `serverconfig/coppermine-server.toml`, section `omniTool`:
 
 | Key | Default | Meaning |
 | --- | --- | --- |
@@ -230,24 +230,24 @@ Server config `serverconfig/mycraft-server.toml`, section `omniTool`:
 
 ## Adding a material
 
-What each material does is the item data map `data/mycraft/data_maps/item/omni_material.json`, which a datapack can extend or override:
+What each material does is the item data map `data/coppermine/data_maps/item/omni_material.json`, which a datapack can extend or override:
 
 ```json
 {
   "values": {
-    "mycraft:bronze_ingot": {
+    "coppermine:bronze_ingot": {
       "material": "bronze", "color": "#c8873e", "durability": 30, "speed": 0.05, "trait": "enduring",
       "core": { "tier": 1, "incorrect_for": "minecraft:incorrect_for_iron_tool", "durability": 420, "speed": 5.5,
                 "attack": 3.0, "enchantability": 15, "units": 4, "mining_level": 2 }
     },
-    "mycraft:tin_ingot": { "material": "tin", "color": "#cfd8da", "durability": 10, "enchantability": 2 }
+    "coppermine:tin_ingot": { "material": "tin", "color": "#cfd8da", "durability": 10, "enchantability": 2 }
   }
 }
 ```
 
-`durability`, `speed` and `enchantability` are what the first unit adds. `trait` is `enduring`, `keen`, `attuned` or absent. A `core` makes the material a core: `tier` orders cores, and `incorrect_for` is the block tag the tool can't harvest. `units` is how many must be invested to reforge, and `mining_level` is the tool's Mining level needed. `color` tints the tool's head when this is its core. `material` names it, through the lang key `material.mycraft.<material>`. The built-in materials come from `MATERIALS` in `scripts/metallurgy_tooling.py`.
+`durability`, `speed` and `enchantability` are what the first unit adds. `trait` is `enduring`, `keen`, `attuned` or absent. A `core` makes the material a core: `tier` orders cores, and `incorrect_for` is the block tag the tool can't harvest. `units` is how many must be invested to reforge, and `mining_level` is the tool's Mining level needed. `color` tints the tool's head when this is its core. `material` names it, through the lang key `material.coppermine.<material>`. The built-in materials come from `MATERIALS` in `scripts/metallurgy_tooling.py`.
 
-Treatments are the data map `data/mycraft/data_maps/item/omni_treatment.json`. Each entry names the treatment an item applies and how many of the item one level takes:
+Treatments are the data map `data/coppermine/data_maps/item/omni_treatment.json`. Each entry names the treatment an item applies and how many of the item one level takes:
 
 ```json
 { "values": { "minecraft:redstone": { "treatment": "haste", "count": 16 } } }

@@ -4,9 +4,9 @@ Ada lists **102 parcels in eight sections**. Easy and Normal can unlock
 all of them. Expert offers 48 and Extreme offers 34. See
 [shop difficulty](shop-difficulty.md) for production requirements and
 mode prices. This page gives the **Normal** price basis.
-Open **Ada’s Supply Shelf** in the quest book or `/copperline shop` in chat.
+Open **Ada’s Supply Shelf** in the quest book or `/coppermine shop` in chat.
 The book, chat commands, and JEI listings read the same
-[catalog](../demo/src/main/resources/data/mycraft/copperline/shop.json).
+[catalog](../coppermine/src/main/resources/data/coppermine/copperline/shop.json).
 
 See the [native and catalog validation](evidence/general-skills-and-supply-shelf/README.md)
 for preserved identities, purchase checks, exact recipe accounting and rendered review evidence.
@@ -15,18 +15,18 @@ for preserved identities, purchase checks, exact recipe accounting and rendered 
 
 | Section | Command | Offers | What belongs here |
 |---|---|---:|---|
-| Essentials & Recovery | `/copperline shop supplies` | 4 | Bread, torches, a water bucket, and the Mess Tin |
-| Growing & Forestry | `/copperline shop growing` | 7 | Saplings, seeds, dirt, bone meal, and growing pots |
-| Building & Bulk | `/copperline shop building` | 5 | Cobblestone, andesite, deepslate, netherrack, and obsidian |
-| Parts & Kinetics | `/copperline shop parts` | 28 | Shafts, cogs, cases, alloys, gearboxes, gear trains, pipes, transfer fittings, and crucible cores |
-| Equipment & Storage | `/copperline shop tools` | 5 | Survey Cord, Fiber Mesh, Barrel Drawer, Work Belt, and Belt Terminal |
-| Machines & Power | `/copperline shop machines` | 26 | Water power, processing machines, thermal equipment, and freight |
-| Golems & Automation | `/copperline shop golems` | 5 | Assembly, Gardener, Mixer, Press, and Artisan Golems |
-| Metals & Gems | `/copperline shop materials` | 22 | The existing ten ingot/sheet families, diamond, and emerald |
+| Essentials & Recovery | `/coppermine shop supplies` | 4 | Bread, torches, a water bucket, and the Mess Tin |
+| Growing & Forestry | `/coppermine shop growing` | 7 | Saplings, seeds, dirt, bone meal, and growing pots |
+| Building & Bulk | `/coppermine shop building` | 5 | Cobblestone, andesite, deepslate, netherrack, and obsidian |
+| Parts & Kinetics | `/coppermine shop parts` | 28 | Shafts, cogs, cases, alloys, gearboxes, gear trains, pipes, transfer fittings, and crucible cores |
+| Equipment & Storage | `/coppermine shop tools` | 5 | Survey Cord, Fiber Mesh, Barrel Drawer, Work Belt, and Belt Terminal |
+| Machines & Power | `/coppermine shop machines` | 26 | Water power, processing machines, thermal equipment, and freight |
+| Golems & Automation | `/coppermine shop golems` | 5 | Assembly, Gardener, Mixer, Press, and Artisan Golems |
+| Metals & Gems | `/coppermine shop materials` | 22 | The existing ten ingot/sheet families, diamond, and emerald |
 
 The old `supplies`, `tools`, `machines`, and `materials` command names remain
-valid. `/copperline shop all` lists the entire catalog. Purchase routes still
-use `/copperline shop buy <offer-id>` independently of section placement.
+valid. `/coppermine shop all` lists the entire catalog. Purchase routes still
+use `/coppermine shop buy <offer-id>` independently of section placement.
 
 Existing item IDs, parcel sizes, commands, stock facts and quest IDs survive
 a profile change. The [81-offer snapshot](../scripts/fixtures/shop-baseline-11607c8.json)
@@ -94,7 +94,7 @@ net recipe cost = sum(ingredient quantity × ingredient unit XP)
 unit XP = net recipe cost / recipe output count
 ```
 
-The [pricing manifest](../demo/src/main/resources/data/mycraft/copperline/shop_pricing.json)
+The [pricing manifest](../coppermine/src/main/resources/data/coppermine/copperline/shop_pricing.json)
 names the actual recipes and explicit catalog anchors. The
 [auditor](../scripts/shop_pricing.py) reads their live JSON ingredient
 multiplicities and output counts, follows each new component recursively,
@@ -159,28 +159,28 @@ always equals the listed shop parcel’s unit price.
 
 | Offer / actual recipe | Ingredient XP sum | Returned bucket credit | Recipe output | Shop parcel | Gate |
 |---|---|---:|---:|---|---|
-| Mill Gear Stage · [mill_gear_stage](../demo/src/main/resources/data/mycraft/recipe/mill_gear_stage.json) | 1 × Cogwheel (3) + 1 × Large Cogwheel (4) + 1 × Shaft (1.5) = **8.5** | 0 | 1 | **2 for 17 XP** | Reach Building 2 and obtain this item |
-| Five-Stage Gear Train · [five_stage_gear_train](../demo/src/main/resources/data/mycraft/recipe/five_stage_gear_train.json) | 5 × Mill Gear Stage (8.5) = **42.5** | 0 | 1 | **2 for 85 XP** | Reach Building 2 and obtain this item |
-| Six-Stage Gear Train · [six_stage_gear_train](../demo/src/main/resources/data/mycraft/recipe/six_stage_gear_train.json) | 1 × Five-Stage Gear Train (42.5) + 1 × Mill Gear Stage (8.5) = **51** | 0 | 1 | **1 for 51 XP** | Reach Building 2 and obtain this item |
-| Compound Gearbox (2×) · [compound_gearbox](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox.json) | 1 × Andesite Casing (9) + 2 × Shaft (1.5) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) = **19** | 0 | 1 | **1 for 19 XP** | Reach Building 3 and obtain this item |
-| Compound Gearbox (2×) · [compound_gearbox_from_stage](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_from_stage.json) | 1 × Andesite Casing (9) + 1 × Shaft (1.5) + 1 × Mill Gear Stage (8.5) = **19** | 0 | 1 | **1 for 19 XP** | Reach Building 3 and obtain this item |
-| Compound Gearbox (4×) · [compound_gearbox_2](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_2.json) | 1 × Compound Gearbox (2×) (19) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) + 1 × Shaft (1.5) = **27.5** | 0 | 1 | **2 for 55 XP** | Reach Building 3 and obtain this item |
-| Compound Gearbox (4×) · [compound_gearbox_2_from_stage](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_2_from_stage.json) | 1 × Compound Gearbox (2×) (19) + 1 × Mill Gear Stage (8.5) = **27.5** | 0 | 1 | **2 for 55 XP** | Reach Building 3 and obtain this item |
-| Compound Gearbox (8×) · [compound_gearbox_3](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_3.json) | 1 × Compound Gearbox (4×) (27.5) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) + 1 × Shaft (1.5) = **36** | 0 | 1 | **1 for 36 XP** | Reach Building 3 and obtain this item |
-| Compound Gearbox (8×) · [compound_gearbox_3_from_stage](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_3_from_stage.json) | 1 × Compound Gearbox (4×) (27.5) + 1 × Mill Gear Stage (8.5) = **36** | 0 | 1 | **1 for 36 XP** | Reach Building 3 and obtain this item |
-| Compound Gearbox (16×) · [compound_gearbox_4](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_4.json) | 1 × Compound Gearbox (8×) (36) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) + 1 × Shaft (1.5) = **44.5** | 0 | 1 | **2 for 89 XP** | Reach Building 3 and obtain this item |
-| Compound Gearbox (16×) · [compound_gearbox_4_from_stage](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_4_from_stage.json) | 1 × Compound Gearbox (8×) (36) + 1 × Mill Gear Stage (8.5) = **44.5** | 0 | 1 | **2 for 89 XP** | Reach Building 3 and obtain this item |
-| Compound Gearbox (32×) · [compound_gearbox_5](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_5.json) | 1 × Compound Gearbox (16×) (44.5) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) + 1 × Shaft (1.5) = **53** | 0 | 1 | **1 for 53 XP** | Reach Building 3 and obtain this item |
-| Compound Gearbox (32×) · [compound_gearbox_5_from_stage](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_5_from_stage.json) | 1 × Compound Gearbox (16×) (44.5) + 1 × Mill Gear Stage (8.5) = **53** | 0 | 1 | **1 for 53 XP** | Reach Building 3 and obtain this item |
-| Compound Gearbox (32×) · [compound_gearbox_5_from_train](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_5_from_train.json) | 1 × Five-Stage Gear Train (42.5) + 1 × Andesite Casing (9) + 1 × Shaft (1.5) = **53** | 0 | 1 | **1 for 53 XP** | Reach Building 3 and obtain this item |
-| Compound Gearbox (64×) · [compound_gearbox_6](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_6.json) | 1 × Compound Gearbox (32×) (53) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) + 1 × Shaft (1.5) = **61.5** | 0 | 1 | **2 for 123 XP** | Reach Building 3 and obtain this item |
-| Compound Gearbox (64×) · [compound_gearbox_6_from_stage](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_6_from_stage.json) | 1 × Compound Gearbox (32×) (53) + 1 × Mill Gear Stage (8.5) = **61.5** | 0 | 1 | **2 for 123 XP** | Reach Building 3 and obtain this item |
-| Compound Gearbox (64×) · [compound_gearbox_6_from_train](../demo/src/main/resources/data/mycraft/recipe/compound_gearbox_6_from_train.json) | 1 × Six-Stage Gear Train (51) + 1 × Andesite Casing (9) + 1 × Shaft (1.5) = **61.5** | 0 | 1 | **2 for 123 XP** | Reach Building 3 and obtain this item |
-| Omni Shaft Gearbox · [omni_gearbox](../demo/src/main/resources/data/mycraft/recipe/omni_gearbox.json) | 2 × Gearbox (24) = **48** | 0 | 1 | **1 for 48 XP** | Measure a geared waterwheel line and obtain this item |
-| Advanced Compact Water Mill · [integration/advanced_compact_water_mill](../demo/src/main/resources/data/mycraft/recipe/integration/advanced_compact_water_mill.json) | 4 × Compact Water Mill (144) + 4 × Gearbox (24) + 1 × Water Bucket (32) = **704** | 24 | 1 | **1 for 680 XP** | Obtain your first Advanced Compact Water Mill |
-| Advanced Heavy Water Mill · [integration/advanced_heavy_water_mill](../demo/src/main/resources/data/mycraft/recipe/integration/advanced_heavy_water_mill.json) | 4 × Heavy Water Mill (200) + 3 × Water Bucket (32) + 2 × Gearbox (24) = **944** | 72 | 1 | **1 for 872 XP** | Obtain your first Advanced Heavy Water Mill |
-| Industrial Compact Water Mill · [integration/industrial_compact_water_mill](../demo/src/main/resources/data/mycraft/recipe/integration/industrial_compact_water_mill.json) | 4 × Advanced Compact Water Mill (680) + 4 × Gearbox (24) + 1 × Water Bucket (32) = **2848** | 24 | 1 | **1 for 2824 XP** | Obtain your first Industrial Compact Water Mill |
-| Industrial Heavy Water Mill · [integration/industrial_heavy_water_mill](../demo/src/main/resources/data/mycraft/recipe/integration/industrial_heavy_water_mill.json) | 4 × Advanced Heavy Water Mill (872) + 3 × Water Bucket (32) + 2 × Gearbox (24) = **3632** | 72 | 1 | **1 for 3560 XP** | Obtain your first Industrial Heavy Water Mill |
+| Mill Gear Stage · [mill_gear_stage](../coppermine/src/main/resources/data/coppermine/recipe/mill_gear_stage.json) | 1 × Cogwheel (3) + 1 × Large Cogwheel (4) + 1 × Shaft (1.5) = **8.5** | 0 | 1 | **2 for 17 XP** | Reach Building 2 and obtain this item |
+| Five-Stage Gear Train · [five_stage_gear_train](../coppermine/src/main/resources/data/coppermine/recipe/five_stage_gear_train.json) | 5 × Mill Gear Stage (8.5) = **42.5** | 0 | 1 | **2 for 85 XP** | Reach Building 2 and obtain this item |
+| Six-Stage Gear Train · [six_stage_gear_train](../coppermine/src/main/resources/data/coppermine/recipe/six_stage_gear_train.json) | 1 × Five-Stage Gear Train (42.5) + 1 × Mill Gear Stage (8.5) = **51** | 0 | 1 | **1 for 51 XP** | Reach Building 2 and obtain this item |
+| Compound Gearbox (2×) · [compound_gearbox](../coppermine/src/main/resources/data/coppermine/recipe/compound_gearbox.json) | 1 × Andesite Casing (9) + 2 × Shaft (1.5) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) = **19** | 0 | 1 | **1 for 19 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (2×) · [compound_gearbox_from_stage](../coppermine/src/main/resources/data/coppermine/recipe/compound_gearbox_from_stage.json) | 1 × Andesite Casing (9) + 1 × Shaft (1.5) + 1 × Mill Gear Stage (8.5) = **19** | 0 | 1 | **1 for 19 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (4×) · [compound_gearbox_2](../coppermine/src/main/resources/data/coppermine/recipe/compound_gearbox_2.json) | 1 × Compound Gearbox (2×) (19) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) + 1 × Shaft (1.5) = **27.5** | 0 | 1 | **2 for 55 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (4×) · [compound_gearbox_2_from_stage](../coppermine/src/main/resources/data/coppermine/recipe/compound_gearbox_2_from_stage.json) | 1 × Compound Gearbox (2×) (19) + 1 × Mill Gear Stage (8.5) = **27.5** | 0 | 1 | **2 for 55 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (8×) · [compound_gearbox_3](../coppermine/src/main/resources/data/coppermine/recipe/compound_gearbox_3.json) | 1 × Compound Gearbox (4×) (27.5) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) + 1 × Shaft (1.5) = **36** | 0 | 1 | **1 for 36 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (8×) · [compound_gearbox_3_from_stage](../coppermine/src/main/resources/data/coppermine/recipe/compound_gearbox_3_from_stage.json) | 1 × Compound Gearbox (4×) (27.5) + 1 × Mill Gear Stage (8.5) = **36** | 0 | 1 | **1 for 36 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (16×) · [compound_gearbox_4](../coppermine/src/main/resources/data/coppermine/recipe/compound_gearbox_4.json) | 1 × Compound Gearbox (8×) (36) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) + 1 × Shaft (1.5) = **44.5** | 0 | 1 | **2 for 89 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (16×) · [compound_gearbox_4_from_stage](../coppermine/src/main/resources/data/coppermine/recipe/compound_gearbox_4_from_stage.json) | 1 × Compound Gearbox (8×) (36) + 1 × Mill Gear Stage (8.5) = **44.5** | 0 | 1 | **2 for 89 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (32×) · [compound_gearbox_5](../coppermine/src/main/resources/data/coppermine/recipe/compound_gearbox_5.json) | 1 × Compound Gearbox (16×) (44.5) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) + 1 × Shaft (1.5) = **53** | 0 | 1 | **1 for 53 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (32×) · [compound_gearbox_5_from_stage](../coppermine/src/main/resources/data/coppermine/recipe/compound_gearbox_5_from_stage.json) | 1 × Compound Gearbox (16×) (44.5) + 1 × Mill Gear Stage (8.5) = **53** | 0 | 1 | **1 for 53 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (32×) · [compound_gearbox_5_from_train](../coppermine/src/main/resources/data/coppermine/recipe/compound_gearbox_5_from_train.json) | 1 × Five-Stage Gear Train (42.5) + 1 × Andesite Casing (9) + 1 × Shaft (1.5) = **53** | 0 | 1 | **1 for 53 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (64×) · [compound_gearbox_6](../coppermine/src/main/resources/data/coppermine/recipe/compound_gearbox_6.json) | 1 × Compound Gearbox (32×) (53) + 1 × Large Cogwheel (4) + 1 × Cogwheel (3) + 1 × Shaft (1.5) = **61.5** | 0 | 1 | **2 for 123 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (64×) · [compound_gearbox_6_from_stage](../coppermine/src/main/resources/data/coppermine/recipe/compound_gearbox_6_from_stage.json) | 1 × Compound Gearbox (32×) (53) + 1 × Mill Gear Stage (8.5) = **61.5** | 0 | 1 | **2 for 123 XP** | Reach Building 3 and obtain this item |
+| Compound Gearbox (64×) · [compound_gearbox_6_from_train](../coppermine/src/main/resources/data/coppermine/recipe/compound_gearbox_6_from_train.json) | 1 × Six-Stage Gear Train (51) + 1 × Andesite Casing (9) + 1 × Shaft (1.5) = **61.5** | 0 | 1 | **2 for 123 XP** | Reach Building 3 and obtain this item |
+| Omni Shaft Gearbox · [omni_gearbox](../coppermine/src/main/resources/data/coppermine/recipe/omni_gearbox.json) | 2 × Gearbox (24) = **48** | 0 | 1 | **1 for 48 XP** | Measure a geared waterwheel line and obtain this item |
+| Advanced Compact Water Mill · [integration/advanced_compact_water_mill](../coppermine/src/main/resources/data/coppermine/recipe/integration/advanced_compact_water_mill.json) | 4 × Compact Water Mill (144) + 4 × Gearbox (24) + 1 × Water Bucket (32) = **704** | 24 | 1 | **1 for 680 XP** | Obtain your first Advanced Compact Water Mill |
+| Advanced Heavy Water Mill · [integration/advanced_heavy_water_mill](../coppermine/src/main/resources/data/coppermine/recipe/integration/advanced_heavy_water_mill.json) | 4 × Heavy Water Mill (200) + 3 × Water Bucket (32) + 2 × Gearbox (24) = **944** | 72 | 1 | **1 for 872 XP** | Obtain your first Advanced Heavy Water Mill |
+| Industrial Compact Water Mill · [integration/industrial_compact_water_mill](../coppermine/src/main/resources/data/coppermine/recipe/integration/industrial_compact_water_mill.json) | 4 × Advanced Compact Water Mill (680) + 4 × Gearbox (24) + 1 × Water Bucket (32) = **2848** | 24 | 1 | **1 for 2824 XP** | Obtain your first Industrial Compact Water Mill |
+| Industrial Heavy Water Mill · [integration/industrial_heavy_water_mill](../coppermine/src/main/resources/data/coppermine/recipe/integration/industrial_heavy_water_mill.json) | 4 × Advanced Heavy Water Mill (872) + 3 × Water Bucket (32) + 2 × Gearbox (24) = **3632** | 72 | 1 | **1 for 3560 XP** | Obtain your first Industrial Heavy Water Mill |
 
 ## Validation and maintenance
 
@@ -204,7 +204,7 @@ for replacement mills, and the minimal rational parcels. Mutating ingredient
 counts, output counts, bucket value, an unknown reagent, or an unreviewed
 recipe alternative makes the pricing audit fail.
 
-[MiningShopGameTests](../demo/src/testmod/java/dev/mycraft/copperline/MiningShopGameTests.java)
+[MiningShopGameTests](../coppermine/src/testmod/java/dev/zythis/coppermine/MiningShopGameTests.java)
 adds native coverage for recovery purchases, exact XP debits, full-inventory
 refusal, partial bulk purchases, complete two-item parcels, unstackable water
 buckets, component access, exact mill discovery, and persistence. It checks

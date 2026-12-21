@@ -1,0 +1,31 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "HEH",
+      "RLR",
+      "HEH"
+    ],
+    "key": {
+      "H": {
+        "item": "coppermine:glowstone_core_generator"
+      },
+      "E": {
+        "item": "coppermine:glowstone_core"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      },
+      "L": {
+        "item": "minecraft:lapis_block"
+      }
+    },
+    "result": {
+      "id": "coppermine:concentrated_glowstone_core_generator"
+    }
+  },
+  "requires": [
+    "solar_array"
+  ],
+  "receipt": "coppermine:quarry/made_concentrated_glowstone_core_generator"
+}

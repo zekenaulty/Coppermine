@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    { "item": "coppermine:compound_gearbox_3" },
+    { "item": "create:large_cogwheel" },
+    { "item": "create:cogwheel" },
+    { "item": "create:shaft" },
+    { "item": "coppermine:mill_bushing" },
+    { "item": "coppermine:mill_bushing" }
+  ],
+  "result": {
+    "id": "coppermine:compound_gearbox_4",
+    "count": 1
+  }
+}

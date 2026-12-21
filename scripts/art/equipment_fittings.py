@@ -6,7 +6,7 @@ from pathlib import Path
 import json
 from PIL import Image, ImageDraw
 
-ROOT = Path('demo/src/main/resources/assets/mycraft')
+ROOT = Path('coppermine/src/main/resources/assets/coppermine')
 INK = '#17252b'
 STEEL, EDGE, SHADOW = '#788f98', '#d7e6df', '#344a55'
 COPPER, COPPER_LIGHT, COPPER_DARK = '#b9653e', '#eda36a', '#703d2c'
@@ -129,7 +129,7 @@ def generate():
         make().save(texture)
         model = ROOT / 'models/item' / f'{name}.json'
         model.parent.mkdir(parents=True, exist_ok=True)
-        model.write_text(json.dumps({'parent': 'minecraft:item/generated', 'textures': {'layer0': f'mycraft:item/{name}'}}, indent=2) + '\n')
+        model.write_text(json.dumps({'parent': 'minecraft:item/generated', 'textures': {'layer0': f'coppermine:item/{name}'}}, indent=2) + '\n')
 
 
 if __name__ == '__main__':

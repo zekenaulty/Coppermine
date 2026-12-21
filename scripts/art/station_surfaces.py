@@ -19,7 +19,7 @@ REPAIRS = {
     "navigation": (170, "ca5bdc8ec3d5ded2fd56a42137942b3670f570427d26c406ca6dd9fb5a5a0768"),
     "tooling": (180, "72173d91ea9977a758ec8f9a7cdcb6fef90591c4532f21bb2daa31e0b615b8d1"),
 }
-SIZES = {("mycraft", "gui/station/" + name): (192, 192) for name in STATIONS}
+SIZES = {("coppermine", "gui/station/" + name): (192, 192) for name in STATIONS}
 
 
 def _sprites(size, names):
@@ -215,7 +215,7 @@ def render(row, data, meta, swatches):
             source = image.convert("RGBA")
     except (ValueError, OSError):
         return None, "Unverified GUI pixels"
-    if key[0] == "mycraft":
+    if key[0] == "coppermine":
         plate = key[1].split("/")[-1]
         if source.getchannel("A").getextrema() != (255, 255):
             return None, "Changed station opacity"

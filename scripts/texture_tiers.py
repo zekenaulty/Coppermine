@@ -58,7 +58,7 @@ def load_masters(original, workshop_sources, reference):
                 raw = source.read(folder + "raw.png")
                 if digest(raw) != json.loads(source.read(folder + "receipt.json"))["sha256"]:
                     raise ValueError(f"Workshop sheet changed: {job}")
-                names = ["assets/mycraft/textures/" + resource(key) + ".png" for key in spec["sources"]]
+                names = ["assets/coppermine/textures/" + resource(key) + ".png" for key in spec["sources"]]
                 checked_cells(raw, spec["grid"], names, reference, masters, provenance)
     for path in sorted((original / "sheets").glob("*/recipe.json")):
         spec = read(path)

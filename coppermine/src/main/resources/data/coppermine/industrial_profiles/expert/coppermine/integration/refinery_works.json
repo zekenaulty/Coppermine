@@ -1,0 +1,23 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": ["CDC", "GRQ", "FB "],
+    "key": {
+      "C": { "item": "coppermine:cobble_crucible" },
+      "D": { "item": "coppermine:deepslate_crucible_core" },
+      "G": { "item": "create:gearbox" },
+      "R": { "item": "coppermine:paired_roll_crusher" },
+      "Q": { "item": "coppermine:quarry_refinery" },
+      "F": { "item": "coppermine:pressure_frame" },
+      "B": { "item": "coppermine:tool_drive_bearing" }
+    },
+    "result": { "id": "coppermine:refinery_works" }
+  },
+  "requires": [
+    "quarry_mill",
+    "quarry_rolls",
+    "crusher_grit",
+    "quarry_fines"
+  ],
+  "receipt": "coppermine:quarry/made_refinery_works"
+}

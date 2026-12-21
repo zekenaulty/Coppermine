@@ -1,6 +1,6 @@
 # Developing clockwork equipment
 
-Copperline equipment keeps its identity while you repair, invest in and modify it. The initial set contains a copper Clockwork Helmet, Chestplate, Leggings and Boots, a Spring Anklet, a Survey Lens and a Rotor Harness. The armor develops from a copper mechanical suit into an articulated, illuminated shell with additional cogwork and fittings.
+Coppermine equipment keeps its identity while you repair, invest in and modify it. The initial set contains a copper Clockwork Helmet, Chestplate, Leggings and Boots, a Spring Anklet, a Survey Lens and a Rotor Harness. The armor develops from a copper mechanical suit into an articulated, illuminated shell with additional cogwork and fittings.
 
 ## Fit and develop your gear
 
@@ -59,11 +59,11 @@ For this testing build, new and existing players also receive a [one-time armor 
 
 ## Accessory slots
 
-The demo pins **Curios 9.6.1 for NeoForge 1.21.1**. Copperline adds Back, Feet, Charm and Belt slots. Create supplies a Head slot. Equip the Rotor Harness on your back, Spring Anklet at your feet, Survey Lens as a charm and Work Belt at your waist. The anklet gives half a block of additional step height and +0.025 walking speed. The lens reveals Ada's compass elevation earlier and increases a new survey site's discovery reward from eight to ten exploration XP.
+The pack pins **Curios 9.6.1 for NeoForge 1.21.1**. Coppermine adds Back, Feet, Charm and Belt slots. Create supplies a Head slot. Equip the Rotor Harness on your back, Spring Anklet at your feet, Survey Lens as a charm and Work Belt at your waist. The anklet gives half a block of additional step height and +0.025 walking speed. The lens reveals Ada's compass elevation earlier and increases a new survey site's discovery reward from eight to ten exploration XP.
 
 Create goggles work in the Head accessory slot while you wear a helmet and chest armor. The native client recognized the goggles during the flight trial. Open Curios through its inventory button or configured key.
 
-Curios is optional for Copperline itself. Without it, use an empty vanilla chest slot for the harness or Work Belt and hold an anklet or lens in the offhand. Only one canonical equipped stack supplies each ability. Removal releases its ability on the next server check. The worn Work Belt displays linen pouches, a buckle and the installed magnet tier; Curios' belt visibility toggle controls that layer.
+Curios is optional for Coppermine itself. Without it, use an empty vanilla chest slot for the harness or Work Belt and hold an anklet or lens in the offhand. Only one canonical equipped stack supplies each ability. Removal releases its ability on the next server check. The worn Work Belt displays linen pouches, a buckle and the installed magnet tier; Curios' belt visibility toggle controls that layer.
 
 ### One bag: the Work Belt
 
@@ -97,7 +97,7 @@ Use JEI for the integration recipe. String goes above a Clockwork Chopper, brass
 | Hover | Release movement and lift controls |
 | Change gear | V cycles Survey, Cruise and Express |
 
-Find these bindings under **Copperline Flight**. Default level speeds are 3.2, 5.8 and 8.6 blocks per second before governors. Activation costs 32 drive units. Survey costs 16 per tick, Cruise 26 and Express 36. A full base spring gives about 75, 46 or 33 seconds respectively. Plan short hops and fit expansion before long expeditions. The larger, faster Chopper retains its independently powered vehicle role.
+Find these bindings under **Coppermine Flight**. Default level speeds are 3.2, 5.8 and 8.6 blocks per second before governors. Activation costs 32 drive units. Survey costs 16 per tick, Cruise 26 and Express 36. A full base spring gives about 75, 46 or 33 seconds respectively. Plan short hops and fit expansion before long expeditions. The larger, faster Chopper retains its independently powered vehicle role.
 
 Activation needs a repaired equipped harness, enough charge and a living player outside water, Elytra flight and vehicles. Depletion, unequipping or a dimension transition releases harness flight. Airborne shutdown supplies ten seconds of Slow Falling. Engage flight again after a transition. This landing aid cannot rescue every void crossing. The controller preserves any flight permission the player already had.
 
@@ -107,7 +107,7 @@ Activation needs a repaired equipped harness, enough charge and a living player 
 
 ## Implementation and authoring
 
-`EquipmentProgress` owns identity, investments, discipline XP and fittings in `CopperEquipment` custom data. Operations copy the original stack and mutate their own keys, retaining enchantments and other mods' components. `EquipmentAssemblyRecipe` wraps native shaped crafting with constituent records and aggregate-charge overflow refusal. Use serializer `mycraft:equipment_assembly` for recipes consuming charged equipment. Ordinary shaped crafting loses input state.
+`EquipmentProgress` owns identity, investments, discipline XP and fittings in `CopperEquipment` custom data. Operations copy the original stack and mutate their own keys, retaining enchantments and other mods' components. `EquipmentAssemblyRecipe` wraps native shaped crafting with constituent records and aggregate-charge overflow refusal. Use serializer `coppermine:equipment_assembly` for recipes consuming charged equipment. Ordinary shaped crafting loses input state.
 
 `DriveBattery` accounts for stored work. `EquipmentCurios` loads only when Curios is present and reads the live designated slot directly. This avoids a stale lookup keeping an unequipped ability active. Server tests also run without Curios. `ClockworkFlight` is shared with the Chopper. The server owns activation, validation, mode and charge. The client predicts the same course and suppresses vanilla flight acceleration while the harness is active. Tracking packets animate the rotor for nearby players.
 

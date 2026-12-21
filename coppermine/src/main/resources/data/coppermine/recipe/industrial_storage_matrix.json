@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DMD",
+    "MPM",
+    "DMD"
+  ],
+  "key": {
+    "D": {
+      "item": "coppermine:steel_block"
+    },
+    "M": {
+      "item": "coppermine:crystalline_storage_matrix"
+    },
+    "P": {
+      "item": "coppermine:industrial_cog_core"
+    }
+  },
+  "result": {
+    "id": "coppermine:industrial_storage_matrix",
+    "count": 1
+  }
+}

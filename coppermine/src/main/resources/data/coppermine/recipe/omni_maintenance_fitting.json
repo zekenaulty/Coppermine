@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [" C ", "NGN", " S "],
+  "key": {
+    "C": {"item": "minecraft:copper_ingot"},
+    "N": {"item": "minecraft:iron_nugget"},
+    "G": {"item": "create:cogwheel"},
+    "S": {"item": "minecraft:string"}
+  },
+  "result": {"id": "coppermine:omni_maintenance_fitting"}
+}

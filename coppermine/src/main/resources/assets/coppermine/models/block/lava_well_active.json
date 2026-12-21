@@ -1,0 +1,6 @@
+{
+  "parent": "coppermine:block/lava_well",
+  "textures": {
+    "heat": "minecraft:block/magma"
+  }
+}

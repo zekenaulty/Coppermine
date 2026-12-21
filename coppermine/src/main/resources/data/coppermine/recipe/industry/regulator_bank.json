@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["RGR", "F F", "RGR"],
+  "key": {
+    "R": { "item": "coppermine:thermal_regulator" },
+    "G": { "item": "minecraft:glass" },
+    "F": { "item": "coppermine:pressure_frame" }
+  },
+  "result": { "id": "coppermine:regulator_bank" }
+}

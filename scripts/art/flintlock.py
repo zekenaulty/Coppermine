@@ -15,7 +15,7 @@ from pathlib import Path
 import project_table
 from project_table import Pixels
 
-ASSETS = Path(__file__).resolve().parents[2] / "demo/src/main/resources/assets/mycraft"
+ASSETS = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/coppermine"
 CORES = ("bronze", "iron", "steel", "diamond", "netherite")
 # Draw order: trims sit under the fittings, the turning gear and hammer stay on top.
 PARTS = ("body", "mastery_3", "mastery_7", *(f"core_{m}" for m in CORES), "repair",
@@ -553,8 +553,8 @@ def geometry(name):
 
 
 def models():
-    root={"parent":"minecraft:item/handheld","loader":"mycraft:flintlock_pistol","gui_light":"front",
-          "textures":{"particle":"mycraft:item/flintlock/body"},
+    root={"parent":"minecraft:item/handheld","loader":"coppermine:flintlock_pistol","gui_light":"front",
+          "textures":{"particle":"coppermine:item/flintlock/body"},
           "display":{
               "gui":{"rotation":[0,0,0],"translation":[0,0,0],"scale":[1,1,1]},
               "firstperson_righthand":{"rotation":[0,100,0],"translation":[-2,2.2,1.2],"scale":[.85,.85,.85]},
@@ -567,13 +567,13 @@ def models():
     for name in PARTS:
         yield ASSETS/f"models/item/flintlock/{name}_gui.json",{
             "parent":"minecraft:item/generated","gui_light":"front",
-            "textures":{"layer0":f"mycraft:item/flintlock/{name}"}}
+            "textures":{"layer0":f"coppermine:item/flintlock/{name}"}}
         yield ASSETS/f"models/item/flintlock/{name}_held.json",{
-            "textures":{"particle":"mycraft:item/flintlock/atlas","atlas":"mycraft:item/flintlock/atlas"},
+            "textures":{"particle":"coppermine:item/flintlock/atlas","atlas":"coppermine:item/flintlock/atlas"},
             "elements":geometry(name)}
     for name in ITEMS:
         yield ASSETS/f"models/item/{name}.json",{
-            "parent":"minecraft:item/generated","textures":{"layer0":f"mycraft:item/{name}"}}
+            "parent":"minecraft:item/generated","textures":{"layer0":f"coppermine:item/{name}"}}
 
 
 def write_models(check=False):

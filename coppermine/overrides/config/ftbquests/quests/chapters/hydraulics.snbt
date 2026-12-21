@@ -1,0 +1,245 @@
+{
+  "id": "35B9A71BF10E6F7B",
+  "filename": "hydraulics",
+  "order_index": 4,
+  "icon": {
+    "id": "create:water_wheel",
+    "count": 1
+  },
+  "quests": [
+    {
+      "id": "2780FB91357A95DC",
+      "x": 4,
+      "y": -3,
+      "icon": {
+        "id": "coppermine:advanced_compact_water_mill",
+        "count": 1
+      },
+      "dependencies": [
+        "2ED4425CF209E5E6"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4D6D876FC1BFAC90",
+          "type": "advancement",
+          "advancement": "coppermine:hydraulics/advanced_compact_mill"
+        }
+      ]
+    },
+    {
+      "id": "7E6FB852CD5882F9",
+      "x": 6.5,
+      "y": -3,
+      "icon": {
+        "id": "coppermine:industrial_compact_water_mill",
+        "count": 1
+      },
+      "dependencies": [
+        "2780FB91357A95DC"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "603E6AF616AA9FE8",
+          "type": "advancement",
+          "advancement": "coppermine:hydraulics/industrial_compact_mill"
+        }
+      ]
+    },
+    {
+      "id": "2ED4425CF209E5E6",
+      "x": 1.5,
+      "y": -1.5,
+      "icon": {
+        "id": "coppermine:compact_water_mill",
+        "count": 1
+      },
+      "dependencies": [
+        "5C310F7DBF51E103"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1DADBB046D9E406B",
+          "type": "advancement",
+          "advancement": "coppermine:hydraulics/compact_mill"
+        }
+      ]
+    },
+    {
+      "id": "696BF1B9CCD63E67",
+      "x": -4,
+      "y": 0,
+      "icon": {
+        "id": "create:water_wheel",
+        "count": 1
+      },
+      "rewards": [
+        {
+          "id": "23109AE409F99A36",
+          "type": "item",
+          "item": {
+            "id": "create:speedometer",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        },
+        {
+          "id": "0C2CA8BA8C623755",
+          "type": "item",
+          "item": {
+            "id": "create:stressometer",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "0BB179CFE7FE5A96",
+          "type": "advancement",
+          "advancement": "coppermine:hydraulics/first_turn"
+        }
+      ]
+    },
+    {
+      "id": "5C310F7DBF51E103",
+      "x": -1,
+      "y": 0,
+      "icon": {
+        "id": "create:speedometer",
+        "count": 1
+      },
+      "dependencies": [
+        "696BF1B9CCD63E67"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "tasks": [
+        {
+          "id": "6F7EEA8869F7EE64",
+          "type": "advancement",
+          "advancement": "coppermine:hydraulics/geared_line"
+        }
+      ]
+    },
+    {
+      "id": "388774C2133CAF01",
+      "x": 4,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:glass",
+        "count": 1
+      },
+      "dependencies": [
+        "5C310F7DBF51E103"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "tasks": [
+        {
+          "id": "28FD2ACF5CD18916",
+          "type": "advancement",
+          "advancement": "coppermine:hydraulics/field_work"
+        }
+      ]
+    },
+    {
+      "id": "7DA9FF29FB2DC9D0",
+      "x": -1,
+      "y": 2.5,
+      "icon": {
+        "id": "create:large_water_wheel",
+        "count": 1
+      },
+      "dependencies": [
+        "696BF1B9CCD63E67"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6045306B030F9AF1",
+          "type": "advancement",
+          "advancement": "coppermine:hydraulics/heavy_line"
+        }
+      ]
+    },
+    {
+      "id": "2C8840422DA6D8B6",
+      "x": 1.5,
+      "y": 2.5,
+      "icon": {
+        "id": "coppermine:heavy_water_mill",
+        "count": 1
+      },
+      "dependencies": [
+        "7DA9FF29FB2DC9D0"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0EE7AE1C3762C367",
+          "type": "advancement",
+          "advancement": "coppermine:hydraulics/heavy_mill"
+        }
+      ]
+    },
+    {
+      "id": "40AF1A1D03D775D3",
+      "x": 4,
+      "y": 2.5,
+      "icon": {
+        "id": "coppermine:advanced_heavy_water_mill",
+        "count": 1
+      },
+      "dependencies": [
+        "2C8840422DA6D8B6"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "32E0C5D2624465F9",
+          "type": "advancement",
+          "advancement": "coppermine:hydraulics/advanced_heavy_mill"
+        }
+      ]
+    },
+    {
+      "id": "03ED21A9B3E843CF",
+      "x": 6.5,
+      "y": 2.5,
+      "icon": {
+        "id": "coppermine:industrial_heavy_water_mill",
+        "count": 1
+      },
+      "dependencies": [
+        "40AF1A1D03D775D3"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5A72F027248968DC",
+          "type": "advancement",
+          "advancement": "coppermine:hydraulics/industrial_heavy_mill"
+        }
+      ]
+    }
+  ]
+}

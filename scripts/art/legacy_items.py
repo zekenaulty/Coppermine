@@ -9,6 +9,7 @@ from zipfile import ZipFile
 import numpy as np
 from PIL import Image
 
+from .bake_collection import COPPERLINE, COPPERMINE
 from .collection import fitted_sheets, item_sheets, special_sheets
 from .collection_render import cells, fitted_layers, sprite
 from .texture_sheets import digest, png
@@ -17,8 +18,10 @@ from texture_tiers import render
 
 
 ROOT = Path(__file__).resolve().parents[2]
-TEXTURES = "demo/src/main/resources/assets/mycraft/textures/"
-PREFIX = "assets/mycraft/textures/"
+TEXTURES = "coppermine/src/main/resources/" + COPPERMINE
+PREFIX = COPPERMINE
+# Both the module directory and asset namespace predate the 0.41 rename.
+PRE_BAKE_TEXTURES = "demo/src/main/resources/" + COPPERLINE
 # Parent of the defaults bake (#160). Restore only the measured records from
 # this snapshot. The later Order Ledger never baked to its shipped silhouette.
 REVISION = "6c35fc094d4a11af1838fe3bead96669162aa009"
@@ -32,7 +35,7 @@ TINT = "tint mask + materials"
 def _originals():
     # Older inputs include 32px armor masks. The shipped 16px defaults cannot
     # recover their alpha. Never check out the revision or fetch a missing object.
-    result = subprocess.run(["git", "archive", "--format=zip", REVISION, "--", TEXTURES + "item"],
+    result = subprocess.run(["git", "archive", "--format=zip", REVISION, "--", PRE_BAKE_TEXTURES + "item"],
                             cwd=ROOT, env=dict(os.environ, GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0"),
                             capture_output=True)
     if result.returncode:
@@ -106,7 +109,7 @@ def _pair(name, models):
     mask = base + "_metal"
     model = base + ("_gui" if name.startswith("item/omni/") else "") + ".json"
     layers = _read((models / model).read_bytes())["textures"]
-    if (layers.get("layer0"), layers.get("layer1")) != ("mycraft:" + name, "mycraft:" + mask):
+    if (layers.get("layer0"), layers.get("layer1")) != ("coppermine:" + name, "coppermine:" + mask):
         raise ValueError(f"Changed fixed and tint assignment: {name}")
     return mask
 
@@ -133,15 +136,16 @@ def build(library: Path, workshop: Path):
             for index, (name, cell) in enumerate(zip(sheet.sources, images)):
                 if name not in records or records[name]["method"] != sheet.name:
                     raise ValueError(f"Unverified sheet slot: {name}")
-                fixed = _image(old.read(TEXTURES + name + ".png"))
+                fixed = _image(old.read(PRE_BAKE_TEXTURES + name + ".png"))
                 if sheet.kind == "fitted":
                     metal = _pair(name, source.parent / "models")
-                    mask = _image(old.read(TEXTURES + metal + ".png"))
+                    mask = _image(old.read(PRE_BAKE_TEXTURES + metal + ".png"))
                     painted, tint = fitted_layers(cell, fixed, mask, swatches)
                     layers = [(name, painted, metal), (metal, tint, name)]
                 else:
                     layers = [(name, sprite(cell, fixed), None)]
                 for key, replay, other in layers:
+                    archived = COPPERLINE + key + ".png"
                     entry = PREFIX + key + ".png"
                     native = source / (key + ".png")
                     local = collection / "textures" / (key + ".png")
@@ -150,10 +154,10 @@ def build(library: Path, workshop: Path):
                     is_mask = key != name
                     if (entry in result or key in overlay["paintings"] or (record["method"] == TINT) != is_mask
                             or any(p.with_suffix(".png.mcmeta").exists() for p in (native, local))
-                            or entry + ".mcmeta" in archive.NameToInfo
-                            or published["output"] != digest(archive.read(entry))):
+                            or archived + ".mcmeta" in archive.NameToInfo
+                            or published["output"] != digest(archive.read(archived))):
                         raise ValueError(f"Conflicting Workshop layer: {key}")
-                    outputs = _restore(key, replay, old.read(TEXTURES + key + ".png"), local.read_bytes(),
+                    outputs = _restore(key, replay, old.read(PRE_BAKE_TEXTURES + key + ".png"), local.read_bytes(),
                                        native.read_bytes(), published, record, is_mask)
                     audit = dict(details, cell=index, legacy_source=record["source"],
                                  revision=REVISION, workshop=WORKSHOP, workshop_output=published["output"],

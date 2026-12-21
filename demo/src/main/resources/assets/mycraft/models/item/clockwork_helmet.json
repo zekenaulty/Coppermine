@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "loader": "mycraft:clockwork_armor",
-  "piece": "helmet",
-  "textures": {
-    "particle": "mycraft:item/armor/helmet/base_0"
-  }
-}

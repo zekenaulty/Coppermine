@@ -5,9 +5,9 @@ from processing_machines import box, json_file
 def well():
     textures = {
         "shell": "minecraft:block/polished_blackstone",
-        "band": "mycraft:block/quarry_band",
-        "iron": "mycraft:block/quarry_iron",
-        "copper": "mycraft:block/project_table_copper",
+        "band": "coppermine:block/quarry_band",
+        "iron": "coppermine:block/quarry_iron",
+        "copper": "coppermine:block/project_table_copper",
         "hearth": "minecraft:block/polished_deepslate",
         "heat": "minecraft:block/blackstone",
         "particle": "#shell",
@@ -38,7 +38,7 @@ def well():
     for lo, hi in ((.45, 2.3), (13.7, 15.55)):
         parts.append(box("drive bearing", [lo, 5, 5], [hi, 11, 11], "iron"))
     json_file("models/block/lava_well.json", dict(parent="minecraft:block/block", textures=textures, elements=parts))
-    json_file("models/block/lava_well_active.json", dict(parent="mycraft:block/lava_well",
+    json_file("models/block/lava_well_active.json", dict(parent="coppermine:block/lava_well",
                                                         textures={"heat": "minecraft:block/magma"}))
 
 

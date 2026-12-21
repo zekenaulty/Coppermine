@@ -4,7 +4,7 @@ The landmark experiment extends the [three workshop trials](README.md). The Mine
 
 | Review numbers | Site | Foundation | Second | Third | Fourth |
 | --- | --- | --- | --- | --- | --- |
-| 0–3 | Twinwheel Mill | Two large Create wheels under the loft | Copperline ore wing | Lantern spire | Market canopies |
+| 0–3 | Twinwheel Mill | Two large Create wheels under the loft | Coppermine ore wing | Lantern spire | Market canopies |
 | 4–7 | Ironbridge Gate | Carriage arch and bridge rooms | Watchtower | Recessed guild store | Curtain walls and pools |
 | 8–11 | Hearthleaf Inn | Veranda, kitchen and beds | Banquet hall | Sleeping tower | Hedge gardens with hidden chests |
 | 12–15 | Meridian College | Reading rooms | Ribbed copper dome | Library annex | Orchard and covered walk |
@@ -13,12 +13,12 @@ The [saved proposal](landmarks.json) came from one Terra request using written d
 
 ## Reproduce the trial
 
-From the repository root with the Java 21 demo setup and the [studio dependencies](../../scripts/underworks/requirements.txt), use a fresh output directory.
+From the repository root with the Java 21 Coppermine setup and the [studio dependencies](../../scripts/underworks/requirements.txt), use a fresh output directory.
 
 ~~~powershell
 python scripts/village_landmarks.py build docs/village-studio/landmarks.json .local/district
 python scripts/village_landmarks_test.py
-$trial = @('--offline','-Pdemo','-PcopperTests','-Plandmarks','-I','gradle/village-pilot.gradle','-PvillagePack=.local/district/landmarks.zip')
+$trial = @('--offline','-Pcoppermine','-PcopperTests','-Plandmarks','-I','gradle/village-pilot.gradle','-PvillagePack=.local/district/landmarks.zip')
 .\gradlew.bat @trial runGameTestServer
 .\gradlew.bat @trial runClient
 ~~~
@@ -44,7 +44,7 @@ The semantic blueprint experiment in Maze Tile Lab informed the separate landing
 
 The ZIP contains sixteen full NBT structures. The JSON beside each structure records predecessor and target digests, unchanged coordinates, reverse-height removals, ascending placements and gross block demand. These are planning records for a possible construction crew. They do not account for salvage, scaffolds, item conversion, chunk residency, live inventories or partial failure. No golem build order is executed.
 
-The isolated GameTest places all sixteen stages, checks each entrance, verifies water drive and rotation, puts cobblestone into eight millstones and requires sand in the corresponding barrels. It checks for the three later Copperline milling columns. It does not prove the ore workflow, pathfinding, or automatic construction.
+The isolated GameTest places all sixteen stages, checks each entrance, verifies water drive and rotation, puts cobblestone into eight millstones and requires sand in the corresponding barrels. It checks for the three later Coppermine milling columns. It does not prove the ore workflow, pathfinding, or automatic construction.
 
 ## Fourth-stage Minecraft captures
 

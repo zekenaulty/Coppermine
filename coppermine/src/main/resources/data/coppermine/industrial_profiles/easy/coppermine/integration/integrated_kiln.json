@@ -1,0 +1,20 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": ["CHC", " F ", "I I"],
+    "key": {
+      "C": { "item": "minecraft:chest" },
+      "H": { "item": "minecraft:hopper" },
+      "F": { "item": "minecraft:furnace" },
+      "I": { "item": "minecraft:copper_ingot" }
+    },
+    "result": {
+      "id": "coppermine:integrated_kiln",
+      "count": 1
+    }
+  },
+  "requires": [
+    "kiln"
+  ],
+  "receipt": "coppermine:integration/made_kiln"
+}

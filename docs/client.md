@@ -2,6 +2,12 @@
 
 Use the Gradle wrapper in the repository root. The project follows the [official 1.21.1 ModDevGradle MDK](https://github.com/NeoForgeMDKs/MDK-1.21.1-ModDevGradle/tree/82b1a8d55938b8209e09848c626e5b8d0f9caaf9), with Java 21, no sample content mod, and separate run directories. The Minecraft and NeoForge baseline is recorded in `pack.lock.json`. The wrapper pins Gradle 9.2.0 and checks its distribution checksum. The build pins ModDevGradle 2.0.141. Both tool versions were already cached on the development machine. For faster pack iteration, Minecraft decompilation and recompilation are disabled by default. Add `-PfullSources` only when you need matching Minecraft sources for debugging.
 
+## Run Create: Coppermine
+
+Use [Play Coppermine.cmd](../Play%20Coppermine.cmd) for ordinary play on Windows. For a development run, select Java 21 and run `.\gradlew.bat -Pcoppermine runClient` in PowerShell or `bash gradlew -Pcoppermine runClient` on Linux or macOS. The [shipping profile](../coppermine/pack.json) loads Create, Coppermine and the [locked dependencies](installed-mods.md).
+
+The game uses `runs/coppermine-client/` and `runs/coppermine-server/`. Start new worlds in these directories. Preserve earlier installs and their saves separately. The launcher does not convert them. See the [fresh install and rollback guide](coppermine-migration.md) and the [server runbook](handoff/engineering.md#build-and-release).
+
 ## Run the baseline
 
 From PowerShell on this machine, set the JDK for the current shell and run the client.

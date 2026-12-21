@@ -1,4 +1,4 @@
-name: Copperline GameTests
+name: Coppermine GameTests
 on:
   pull_request:
   push:
@@ -28,22 +28,24 @@ jobs:
       - name: Check industrial recipes, shop pricing and quest integration
         run: |
           python scripts/profile_costs.py --check
-          PYTHONPATH=scripts python -m unittest profile_costs_test shop_pricing_test materials_shop_test quests_test
+          PYTHONPATH=scripts python -m unittest profile_costs_test shop_pricing_test materials_shop_test quests_test coppermine_release_test
           python scripts/quests.py check
+          python scripts/agent_skills.py check
+          python -m unittest discover -s art-and-assets -p convert_pack_test.py
       - name: Run required headless tests
         shell: bash
         run: |
           set -o pipefail
           chmod +x gradlew
-          ./gradlew -Pdemo -PcopperTests runGameTestServer --console=plain 2>&1 | tee gametest-ci.log
+          ./gradlew -Pcoppermine -PcopperTests runGameTestServer --console=plain 2>&1 | tee gametest-ci.log
           python scripts/check_gametest_log.py gametest-ci.log
       - name: Retain verification logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: copperline-gametest-logs
+          name: coppermine-gametest-logs
           path: |
             gametest-ci.log
-            runs/demo-gametest/logs/
-            runs/demo-gametest/crash-reports/
+            runs/coppermine-gametest/logs/
+            runs/coppermine-gametest/crash-reports/
           if-no-files-found: warn

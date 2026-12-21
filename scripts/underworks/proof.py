@@ -41,7 +41,7 @@ def inspect(plan, t, room):
         value = t.blocks.get((x, y, z))
         return str(value[0]["Name"]).removeprefix("minecraft:") if value else None
 
-    check(not t.entities and [pos for pos in t.blocks if block(*pos) == "mycraft:survey_vault"] == [SEAL],
+    check(not t.entities and [pos for pos in t.blocks if block(*pos) == "coppermine:survey_vault"] == [SEAL],
           "Expected a single survey vault and no pre-spawned entities")
     check(json.loads(str(t.blocks[SEAL][1]["Schematic"])) == room, "Mismatch in embedded encounter")
     check(absolute(room["outlet"]) == OUTLET and block(*OUTLET) == "waxed_chiseled_copper", "Missing outlet")

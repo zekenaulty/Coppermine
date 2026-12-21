@@ -6,14 +6,14 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync, writeFileSync} from 'node:fs';
 
 const check = process.argv.includes('--check');
-const root = 'demo/src/main/resources/assets/mycraft';
+const root = 'coppermine/src/main/resources/assets/coppermine';
 const profiles = {
     signal: '130e18 371724 6a111e a90e1e d61b27 ff4545 f12b34 e11723 d21221 c10d1c a70917 910719 730e1e 520f1d 301523 130e18',
     energy: '0c111b 455867 233140 091322 15aabe 63f9ff 116479 14232c 09151e 0a6474 36ebff 0b99b0 07111c 233443 32454c 0c111b',
     heat:   '14161e 57606a c4cfcc 767978 292535 8d3923 fa791d ffdb75 ffa331 e9571c 792d1c 27202c 8b827a 625d60 414049 13141e',
     fluid:  '0b1220 526879 c2e0df 36475e 10192b 174575 338aaa 77d4dd 36a5c3 197ca2 104f73 10192b 36475e 8caaaf 425664 0b1220'
 };
-const textures = {particle:'mycraft:block/conduit_forged', copper:'mycraft:block/conduit_shaft'};
+const textures = {particle:'coppermine:block/conduit_forged', copper:'coppermine:block/conduit_shaft'};
 for (const [name, profile] of Object.entries(profiles)) {
     const colors = profile.split(' ');
     const raster = Buffer.alloc(16*96*3);
@@ -26,7 +26,7 @@ for (const [name, profile] of Object.entries(profiles)) {
         for (let c=0; c<3; c++)
             raster[(y*16+x)*3+c] = Math.min(255,Math.round(parseInt(colors[x].slice(c*2,c*2+2),16)*scale));
     }
-    textures[name] = 'mycraft:block/conduit_'+name;
+    textures[name] = 'coppermine:block/conduit_'+name;
     if (!check && !process.argv.includes('--models-only')) execFileSync('convert',['-size','16x96','-depth','8','rgb:-','-strip',
         'PNG32:'+root+'/textures/block/conduit_'+name+'.png'],{input:raster});
 }
@@ -62,7 +62,7 @@ for (const axis of [1,2]) for (const sign of [0,1]) {
     facet(axis, sign, channel, diagonal, halfWidth, 45);
 }
 // Inventory icons carry the full maker's mark in place of the rotating gear pairs.
-Object.assign(textures, {mark:'mycraft:block/conduit_hallmark',edge:'mycraft:block/conduit_forged'});
+Object.assign(textures, {mark:'coppermine:block/conduit_hallmark',edge:'coppermine:block/conduit_forged'});
 for (const axis of [1,2]) for (const sign of [0,1]) {
     if (axis !== 2) continue;
     const from = Array(3).fill(6.45), to = Array(3).fill(9.55);

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "coppermine:mess_tin"
+    },
+    {
+      "item": "coppermine:toasted_seedcake"
+    },
+    {
+      "tag": "coppermine:supper_fillings"
+    }
+  ],
+  "result": {
+    "id": "coppermine:porters_supper",
+    "count": 1
+  }
+}

@@ -1,6 +1,6 @@
 # Tuning the Cobbleforge
 
-Run `/copperline difficulty` for the world's active profile and `/copperline mining` for your next pocket tier. Open a linked companion's controls to compare its Mining practice with yours. On Normal, Expert and Extreme the **lower Mining trade rank** determines the available supplies. A worker's speed level is a separate 0–20 scale. Letting a helper mine earns it experience and leaves your Mining and Minecraft XP unchanged.
+Run `/coppermine difficulty` for the world's active profile and `/coppermine mining` for your next pocket tier. Open a linked companion's controls to compare its Mining practice with yours. On Normal, Expert and Extreme the **lower Mining trade rank** determines the available supplies. A worker's speed level is a separate 0–20 scale. Letting a helper mine earns it experience and leaves your Mining and Minecraft XP unchanged.
 
 | Bonus | Easy | Normal | Expert | Extreme |
 |---|---:|---:|---:|---|
@@ -20,7 +20,7 @@ These are **bonus** rules. Mine real ore, wash gravel, sift with a Copper Mesh o
 ## Trying a variant
 
 1. Open the world once so NeoForge writes the server configuration. Check the current profile. Save and close the world or stop its dedicated server.
-2. Find `config/mycraft-server.toml` in the instance or server. For one save only, copy it to that world's `serverconfig/mycraft-server.toml` if the override does not already exist. Back up the chosen file, then edit its existing profile section. A world override takes precedence over the instance file.
+2. Find `config/coppermine-server.toml` in the instance or server. For one save only, copy it to that world's `serverconfig/coppermine-server.toml` if the override does not already exist. Back up the chosen file, then edit its existing profile section. A world override takes precedence over the instance file.
 3. Reopen and check the rank hints. For a clean comparison, keep the operator, worker, tool and storage identical. Changing the active mode takes a restart or reopen. See [profile commands](industrial-difficulty.md#changing-a-world).
 
 Example of a **custom Normal** trial with gold at 8 and half as many personal diamonds as stock Normal. Change keys in place and avoid duplicate TOML tables.

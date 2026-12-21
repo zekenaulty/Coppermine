@@ -1,0 +1,247 @@
+{
+  "id": "power_line",
+  "title": "The Power Line",
+  "description": "Start with sun or moving water. Try a lamp beside the source, then carry current across the yard or store it for a night shift. The solar foundry teaches the higher tiers.",
+  "order": 12,
+  "icon": "coppermine:solar_generator",
+  "quests": [
+    {
+      "id": "sun_cell",
+      "title": "A panel that makes current",
+      "subtitle": "Craft a Solar Generator",
+      "icon": "coppermine:solar_generator",
+      "x": -3,
+      "y": -1,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "item",
+          "value": "coppermine:solar_generator",
+          "title": "Craft a Solar Generator"
+        }
+      ],
+      "text": [
+        "Ada tapped the mirror array with a pencil. “Heat is fine for a basin. A lamp wants current.”",
+        "Craft a Solar Generator from a Solar Thermal Panel, two Copper Sheets, an Electron Tube, two Andesite Alloy and a Redstone. Like a thermal panel, it needs open sky above it. It makes 20 FE/t in full sun, less in rain and none at night.",
+        "Place a light, battery or Coppermine Conduit against a horizontal side to receive FE. Save the underside for a shaft. Empty your hands and use the generator to read its output."
+      ]
+    },
+    {
+      "id": "red_wire",
+      "title": "Red alloy",
+      "subtitle": "Make a run of Red Alloy Wire",
+      "icon": "coppermine:red_alloy_wire",
+      "x": 1,
+      "y": -2,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "item",
+          "value": "coppermine:red_alloy_wire",
+          "count": 16,
+          "title": "Collect 16 Red Alloy Wire"
+        }
+      ],
+      "text": [
+        "A Copper Ingot between two Redstone makes eight wire. Make two batches for this run of sixteen. Lay it on a floor, wall or ceiling. Use more wire on the same block to give it another face.",
+        "Neighboring wires join when they lie in the same plane. To climb a wall, put wire on both the floor and the wall in the block at its foot. Wire also joins conduits and anything with an FE port beside it."
+      ]
+    },
+    {
+      "id": "first_light",
+      "title": "First light",
+      "subtitle": "Power an electric light and inspect it",
+      "icon": "coppermine:electric_lamp",
+      "x": 3,
+      "y": -2,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "coppermine:power/first_light"
+        }
+      ],
+      "facts": [
+        "coppermine:power/first_light"
+      ],
+      "journal": "I checked the lamp while it glowed. Ada could read her timetable by it.",
+      "text": [
+        "Stack glass over glowstone dust over a copper sheet for two Simple Lamps. Put one against an FE output on a running generator, water dynamo or charged battery. For a longer run, use Red Alloy Wire or a Coppermine Conduit.",
+        "The Simple Lamp lights an eight-block radius for 2 FE/t. The Electric Lamp reaches sixteen blocks for 8 FE/t. A redstone signal switches a light off.",
+        "When it glows, empty your hands and use the light to sign the page."
+      ]
+    },
+    {
+      "id": "banked",
+      "title": "Daylight in a jar",
+      "subtitle": "Charge a Battery and inspect it",
+      "icon": "coppermine:battery",
+      "x": 1,
+      "y": 0,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "coppermine:power/stored_charge"
+        }
+      ],
+      "facts": [
+        "coppermine:power/stored_charge"
+      ],
+      "journal": "The gauge showed charge in the battery. We have something in reserve now.",
+      "text": [
+        "Rewire an Insulated Thermal Cell with four Copper Sheets and four Redstone into a Battery. It stores 200,000 FE and keeps its charge when mined.",
+        "Generators feed lights and machines first and send what is left to batteries. Batteries feed lights and machines, never other batteries.",
+        "Place a battery against an FE output on a running water dynamo, solar or glowstone generator. Leave some output free for charging. Once the gauge rises, empty your hands and use the battery."
+      ]
+    },
+    {
+      "id": "more_cells",
+      "title": "A deeper reserve",
+      "subtitle": "Compress five Batteries into a Reinforced Battery",
+      "icon": "coppermine:reinforced_battery",
+      "x": 3,
+      "y": 0,
+      "optional": true,
+      "requires": [
+        "quarryworks.solar_foundry"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "coppermine:quarry/made_reinforced_battery"
+        }
+      ],
+      "facts": [
+        "coppermine:quarry/made_reinforced_battery"
+      ],
+      "journal": "Five batteries went onto the Project Table and one came off, holding all their charge.",
+      "text": [
+        "For the solar drawing, inspect a panel with both hands empty while its receiver delivers Kindled heat. See “Skyfire in the basin” in The Quarry Works.",
+        "At a Project Table, combine five Batteries, two Redstone and two Quartz for a Reinforced Battery that holds 1M FE. Empty batteries work too. Charged ones keep their combined charge."
+      ]
+    },
+    {
+      "id": "night_shift",
+      "title": "The night shift",
+      "subtitle": "Build a Glowstone Core Generator",
+      "icon": "coppermine:glowstone_core_generator",
+      "x": -1,
+      "y": 0,
+      "optional": true,
+      "requires": [
+        "power_line.sun_cell"
+      ],
+      "tasks": [
+        {
+          "type": "item",
+          "value": "coppermine:glowstone_core_generator",
+          "title": "Craft a Glowstone Core Generator"
+        }
+      ],
+      "text": [
+        "Four Solar Generators, a Glowstone Core, two Electron Tubes, a Battery and a Redstone Block make a Glowstone Core Generator. The Battery can be empty.",
+        "It lights its sealed cells from inside and makes 60 FE/t day and night, under a roof or deep underground."
+      ]
+    },
+    {
+      "id": "power_plant",
+      "title": "The refinery as a power plant",
+      "subtitle": "Fit a generator to the Advanced Refinery",
+      "icon": "coppermine:advanced_refinery",
+      "x": 1,
+      "y": 2,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "coppermine:power/refinery_plant"
+        }
+      ],
+      "facts": [
+        "coppermine:power/refinery_plant"
+      ],
+      "journal": "I fitted a generator into the refinery’s spare bay. The yard has a new place to draw current.",
+      "text": [
+        "Use a Solar Generator or Glowstone Core Generator on a placed Advanced Refinery. Mix any tiers in the rack, up to sixteen generators. Water dynamos belong outside. A belt-mounted refinery cannot earn this entry.",
+        "FE leaves through the four sides and bottom even when the processing line is idle. Leave open sky above the refinery for solar power. Glowstone cores work under a roof. The rack supplies FE only, so keep the refinery’s shaft drive."
+      ]
+    },
+    {
+      "id": "concentrated",
+      "title": "Concentrated current",
+      "subtitle": "Compress four Solar Generators",
+      "icon": "coppermine:concentrated_solar_generator",
+      "x": -1,
+      "y": -2,
+      "optional": true,
+      "requires": [
+        "power_line.sun_cell",
+        "quarryworks.solar_foundry"
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "coppermine:quarry/made_concentrated_solar_generator"
+        }
+      ],
+      "facts": [
+        "coppermine:quarry/made_concentrated_solar_generator"
+      ],
+      "journal": "Four solar generators became one, with four times the output.",
+      "text": [
+        "Learn the solar drawing in “Skyfire in the basin” in The Quarry Works. With both hands empty, inspect a connected panel once its receiver delivers Kindled heat.",
+        "At a Project Table, combine four Solar Generators, two Quartz, two Redstone and a Lapis Block for a Concentrated Solar Generator rated at 80 FE/t in full sun. For the glowstone version, use four Glowstone Core Generators and replace the Quartz with two Glowstone Cores."
+      ]
+    },
+    {
+      "id": "turned_shaft",
+      "title": "Sunlit shaft",
+      "subtitle": "Turn a shaft with a generator",
+      "icon": "create:shaft",
+      "x": -1,
+      "y": 2,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "coppermine:power/turned_shaft"
+        }
+      ],
+      "facts": [
+        "coppermine:power/turned_shaft"
+      ],
+      "journal": "I checked the running generator. The shaft under it was turning too.",
+      "text": [
+        "Set a Solar Generator or Glowstone Core Generator directly on top of a Create shaft. The generator still supplies FE while driving the shaft at 32 RPM. A base Solar Generator at full sun provides 640 SU.",
+        "A solar generator's shaft follows the sun and stops at night. A glowstone core generator turns all day and all night.",
+        "While the shaft turns, empty your hands and use the generator.",
+        "To extend a straight drive through Coppermine Conduits, stop the drive first. Open each segment with an Omni-Tool, select the arm facing the drive and Shift-click Shaft to engage both ends. Check the direction before restarting. Use a gearbox to turn a corner. The conduit adds no stress capacity."
+      ]
+    },
+    {
+      "id": "dynamo",
+      "title": "The river’s current",
+      "subtitle": "Run a water dynamo",
+      "icon": "coppermine:compact_water_dynamo",
+      "x": -3,
+      "y": 2,
+      "optional": true,
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "coppermine:power/dynamo_running"
+        }
+      ],
+      "facts": [
+        "coppermine:power/dynamo_running"
+      ],
+      "journal": "I opened the dynamo and found current on its gauge. The mill can do two jobs at once.",
+      "text": [
+        "Craft a water mill of any tier with an Electron Tube and two Red Alloy Wire. You keep the mill’s shaft drive and gain an FE output. See The Millwright’s Ledger for the mill drawings.",
+        "For a Compact or Heavy Water Dynamo, run water directly below it, flowing straight along the shaft axis. A still source or sideways current will leave it idle. Advanced and Industrial tiers carry their own water.",
+        "Take FE from the top or either side clear of the shaft. Output follows rated capacity at one FE/t per 32 SU. Empty your hands and open the dynamo while it is generating."
+      ]
+    }
+  ]
+}

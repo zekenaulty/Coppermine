@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "coppermine:zinc_fines_pile"
+    }
+  ],
+  "result": {
+    "id": "coppermine:zinc_fines",
+    "count": 9
+  }
+}

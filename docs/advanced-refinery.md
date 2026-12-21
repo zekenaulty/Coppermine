@@ -1,4 +1,4 @@
-# Advanced Refinery and benchhands · Copperline 0.36.5
+# Advanced Refinery and benchhands · Coppermine
 
 For automatic diamonds, alloy priorities, shared ingredient requests and the server activity events, see [Workshop recipe preferences](workshop-planning.md). The refinery's coal and carbon route is the default diamond route.
 
@@ -34,7 +34,7 @@ The kiln bay, personal smelting tray and golem-requested ingredient smelting req
 
 Use a **Solar Hearth of any tier** on the refinery to install one. Crouch-use also works. The installed hearth retains its paid item, thermal store and heat cap. It takes priority over external sources for **both the kiln and processing golems** using that station. A capped or paused internal hearth cannot be bypassed by putting a hotter block below a worker. With no hearth installed, heat under the station or worker works as before.
 
-The installed hearth is a source, store and receiver in the existing heat graph. Connect Copperline Conduits at its sides or bottom to share heat with panels, receivers and thermal cells. The graph divides the real watt budget across receivers; installing the hearth does not duplicate heat for every connection. Redstone pauses delivery and holds the stored reserve while allowing it to charge.
+The installed hearth is a source, store and receiver in the existing heat graph. Connect Coppermine Conduits at its sides or bottom to share heat with panels, receivers and thermal cells. The graph divides the real watt budget across receivers; installing the hearth does not duplicate heat for every connection. Redstone pauses delivery and holds the stored reserve while allowing it to charge.
 
 **Refine** reports the heat level and whether it comes from inside or below. The **Hearth** button returns the installed hearth, including its heat and cap, so another tier can be fitted. Packing the refinery preserves it too; resetting an otherwise empty refinery returns it with the other fittings. Freeing the bottom makes room for a shaft, hopper or precision extraction connection.
 
@@ -132,7 +132,7 @@ The grid works Create's own **mechanical crafting** recipes that fit it, such as
 
 Golems at the refinery use the grid too. An Artisan in Crafting mode, or a Mixer Golem, can be set to a mechanical crafting recipe. A golem that needs such a part as an ingredient also plans it. Golems pay from the drawer, not the grid, and only while the refinery turns. A recipe larger than the grid waits, with a status that says what size it needs.
 
-New large recipes use Create's `create:mechanical_crafting` format (`pattern`, `key`, `result`, up to 9×9), so a recipe needing a 7×7 grid is simply a 7×7 pattern. Create's own Mechanical Crafters can make them too, with an array of that size. The largest grid is a server setting, `craftingGrid.maxSize` in `mycraft-server.toml` (3 to 9, default 9).
+New large recipes use Create's `create:mechanical_crafting` format (`pattern`, `key`, `result`, up to 9×9), so a recipe needing a 7×7 grid is simply a 7×7 pattern. Create's own Mechanical Crafters can make them too, with an array of that size. The largest grid is a server setting, `craftingGrid.maxSize` in `coppermine-server.toml` (3 to 9, default 9).
 
 ## Storage Matrices
 
@@ -198,7 +198,7 @@ Choose a target as before by dragging it from JEI onto the golem. The **Mixer Go
 
 When an ingredient is missing, a golem makes it from the workshop's own stock instead of waiting. It works down the chain as far as it needs to: crafting-table recipes for any golem, its own Create recipes (mixing for the Mixer, pressing and compacting for the Press), and firing in a refinery's kiln. A Press Golem set to **Diamond** compacts its own carbon pellets from coal dust and flint, has the kiln fire them, then presses the diamond. Each sub-craft costs its crafting time, one assembly step (2,048 work) or the native recipe's time, and nothing is taken until it finishes.
 
-Sub-crafts run in batches too. The golem makes as many as it takes to finish the most complete orders the stock allows, and no more: four logs for a chest-making Artisan become sixteen planks in one go, for two chests. If the rest of the order is still missing, it makes one at a time as before. Both rates are server settings in `mycraft-server.toml`: `golems.batchMax` (most crafts in one batch, 64) and `golems.batchExtraWork` (time for each extra craft as a share of one, 0.25).
+Sub-crafts run in batches too. The golem makes as many as it takes to finish the most complete orders the stock allows, and no more: four logs for a chest-making Artisan become sixteen planks in one go, for two chests. If the rest of the order is still missing, it makes one at a time as before. Both rates are server settings in `coppermine-server.toml`: `golems.batchMax` (most crafts in one batch, 64) and `golems.batchExtraWork` (time for each extra craft as a share of one, 0.25).
 
 The golem never trades away a part the order is already counting on. With two planks and an iron ingot, a Mixer making Tripwire Hooks will not turn the planks into sticks; give it a log and it makes planks first. The search stops at six levels and a fixed number of recipes, refuses recipes that loop (ingot to block to ingot), and only uses guaranteed outputs.
 
@@ -235,7 +235,7 @@ The Precision Funnel and Precision Chute retain their Create geometry. Selected 
 
 See [drawer](evidence/demand-drawer-0361.png), [workshop](evidence/demand-workshop-0361.png), [recovered drawing](evidence/restored-blueprint-0361.png), [crafted result](evidence/restored-fabrication-0361.png), [native receipt](evidence/demand-0361-client.txt) and [verification record](evidence/demand-0361-verification.json). Local logs and the reproducible disposable client live under `.local/demand-0361/`.
 
-Current import: `dist/mycraft-demo-0.36.1.zip`, SHA-256 `6aece2d7f4f39db56b62b753a22897d4d5179dfbac7e0d921eef28d69a8218da`. Restart the development client to load it. No player save was edited.
+The 0.36.1 test used `dist/mycraft-demo-0.36.1.zip`, SHA-256 `6aece2d7f4f39db56b62b753a22897d4d5179dfbac7e0d921eef28d69a8218da`. No player save was edited.
 
 ## Earlier 0.36.0 verification
 
@@ -245,7 +245,7 @@ Current import: `dist/mycraft-demo-0.36.1.zip`, SHA-256 `6aece2d7f4f39db56b62b75
 - Native client inspection used supplied parts and creative motors in a disposable copy of the Sky Island template. It exercised the real drawer and Plant screens and sent JEI target selections through the golem screen and network payload. With both golems sharing the refinery, a receipt recorded **68 brass ingots, 34 iron sheets and six gold ingots**, two worker leases, and the original pinned oak-log grid intact. Initial metal stock was supplied, so these numbers demonstrate processing and integration, not a survival production-rate benchmark.
 - Native screenshots show the model, shared drawer, three-mesh control screen, golem target screen and changed fitting colors. Player saves were untouched. See [client receipt](evidence/advanced-036-client.txt), [workshop](evidence/advanced-refinery-036.png), [shared drawer](evidence/advanced-drawer-036.png), [Plant](evidence/advanced-plant-036.png), [Mixer](evidence/mixer-golem-036.png) and [fitting colors](evidence/precision-colors-036.png).
 
-Logs and the disposable harness are under `.local/advanced-036/`. The launcher import is `dist/mycraft-demo-0.36.0.zip`, SHA-256 `513d0a650e375990b2593389a6e6d58724b6302e5d96450dba88d81e6370ffe4`. The [verification record](evidence/advanced-036-verification.json) identifies the imported-server rehearsal and logs. Restart the development client to load the new blocks and generated quest book.
+Logs and the disposable harness are under `.local/advanced-036/`. The launcher import is `dist/mycraft-demo-0.36.0.zip`, SHA-256 `513d0a650e375990b2593389a6e6d58724b6302e5d96450dba88d81e6370ffe4`. The [verification record](evidence/advanced-036-verification.json) identifies the imported-server rehearsal and logs.
 
 ## Implementation notes
 

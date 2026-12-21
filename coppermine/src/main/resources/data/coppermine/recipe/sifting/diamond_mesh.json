@@ -1,0 +1,49 @@
+{
+  "type": "coppermine:refinery_sifting",
+  "input": "minecraft:gravel",
+  "mesh": "coppermine:diamond_mesh",
+  "results": [
+    {
+      "item": "coppermine:quartz_chips"
+    },
+    {
+      "item": "minecraft:flint",
+      "chance_percent": 25
+    },
+    {
+      "item": "coppermine:tin_fines"
+    },
+    {
+      "item": "coppermine:coal_dust",
+      "chance_percent": 25
+    },
+    {
+      "item": "coppermine:luminous_grit"
+    },
+    {
+      "item": "coppermine:gold_fines",
+      "chance_percent": 30
+    },
+    {
+      "item": "coppermine:lapis_concentrate"
+    },
+    {
+      "item": "coppermine:lapis_concentrate",
+      "chance_percent": 20
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "chance_percent": 25
+    },
+    {
+      "item": "coppermine:gold_fines"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "coppermine:uranium_fleck",
+      "chance_percent": 2
+    }
+  ]
+}

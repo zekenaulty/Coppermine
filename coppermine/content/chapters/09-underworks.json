@@ -1,0 +1,114 @@
+{
+  "id": "underworks",
+  "title": "The Underworks",
+  "description": "A claimed Hold, a route through the buried halls, and a vault that stays conquered. Take food, light and the tools you have earned.",
+  "order": 8,
+  "icon": "coppermine:dungeon_gate",
+  "quests": [
+    {
+      "id": "hold",
+      "title": "A light under the stone",
+      "subtitle": "Reach your team's Dungeon Hold",
+      "icon": "coppermine:dungeon_gate",
+      "x": -4,
+      "y": 0,
+      "tasks": [{"type": "advancement", "value": "coppermine:underworks/hold"}],
+      "facts": ["coppermine:underworks/hold"],
+      "journal": "The Dungeon Gate brought me to our claimed Hold. Its light marks the start of the route, and its gate leads back out.",
+      "text": [
+        "Ada left a drawing of a lamp inside a mountain. Below it: “A place to come back to makes the dark worth crossing.”",
+        "Use a Dungeon Gate with an empty hand to reach your team's claimed Hold in the Underworks. Keep its marked arrival clear. The gate inside the Hold returns you toward the place you entered from.",
+        "Bring your own food, light, tools and fighting equipment. The passages are Minecraft terrain: explore, mine and build as you need. The Hold is a starting base; the halls beyond it are an expedition."
+      ]
+    },
+    {
+      "id": "return_hold",
+      "title": "Keep the way home",
+      "subtitle": "Use a Hearthstone to return to the Hold",
+      "icon": "coppermine:hearthstone",
+      "x": -4,
+      "y": 2,
+      "optional": true,
+      "requires": ["underworks.hold"],
+      "tasks": [{"type": "advancement", "value": "coppermine:underworks/return_hold"}],
+      "facts": ["coppermine:underworks/return_hold"],
+      "journal": "My Hearthstone brought me back to our Dungeon Hold. It returns to that claimed base, and the Hold's gate is the way back out.",
+      "text": [
+        "Craft a Hearthstone from a compass, a copper ingot and an amethyst shard. Use it after establishing the Hold; a successful return earns this note. Carrying it alone does not.",
+        "It returns to your team's Dungeon Hold, including from another dimension. Stand up and dismount before using it. If the arrival has been blocked or the team's claim has been released, restore the claim and clear the landing before relying on the return.",
+        "Try the return while you are still near the Hold, then pack it for the longer walk."
+      ]
+    },
+    {
+      "id": "bearing",
+      "title": "A bearing beneath the stone",
+      "subtitle": "Find a vault bearing with the Survey Compass",
+      "icon": "coppermine:survey_compass",
+      "x": -2,
+      "y": -2,
+      "optional": true,
+      "requires": ["underworks.hold"],
+      "tasks": [{"type": "advancement", "value": "coppermine:underworks/bearing"}],
+      "facts": ["coppermine:underworks/bearing"],
+      "journal": "The Survey Compass can point toward a vault court on my current Underworks deck. Its bearing is a direction to investigate; the passages are mine to navigate.",
+      "text": [
+        "The Survey Compass from the Fieldwork survey lesson has a Vaults mode. A replacement uses the same earned survey knowledge at your Project Table; this chapter does not give that lesson away.",
+        "Crouch-use the compass in the air to cycle modes. In Vaults mode, use it to take a bearing. In the Underworks it searches nearby rooms on your current deck and points toward a vault court.",
+        "Follow the connected passages and mark useful junctions. The needle gives a bearing, not a safe route or a promise that a room is still uncleared. Taking a bearing does not count as discovering its destination."
+      ]
+    },
+    {
+      "id": "entered",
+      "title": "Beyond the warning",
+      "subtitle": "Enter a vault encounter",
+      "icon": "minecraft:lantern",
+      "x": -1,
+      "y": 0,
+      "requires": ["underworks.hold"],
+      "tasks": [{"type": "advancement", "value": "coppermine:underworks/entered"}],
+      "facts": ["coppermine:underworks/entered"],
+      "journal": "I crossed into a guarded vault. Its name belongs in the field notes now; the compass bearing alone could not tell me what waited inside.",
+      "text": [
+        "Read the warning before crossing a vault threshold. In the Bellfoundry Ring and Cinder Exchange, the steward will quote the terms first. Speak to the villager, then sneak-use them when your crew is ready for the first round.",
+        "Clapper Jack kept the bell after the foundry closed. Madam Tallow kept the bidding open after the last customer left. Both swear their champion owns the purse. Both keep a gate between it and the floor.",
+        "The room's signs and controls belong to the challenge. Keep an exit in mind, watch your food and equipment, and use the cover and space the room offers.",
+        "You can find the room by exploring without a compass. Your personal atlas counts real discoveries, and /coppermine exploration shows the field notes you have earned."
+      ]
+    },
+    {
+      "id": "signal",
+      "title": "Read what the room is asking",
+      "subtitle": "Solve a vault's native mechanism",
+      "icon": "minecraft:lever",
+      "x": 2,
+      "y": 0,
+      "requires": ["underworks.entered"],
+      "tasks": [{"type": "advancement", "value": "coppermine:underworks/signal"}],
+      "facts": ["coppermine:underworks/signal"],
+      "journal": "The vault's mechanism answered. I saw its working signal, and that solved state belongs in the field notes.",
+      "text": [
+        "In the Counterweight Gallery, compare the relief with the sockets. Each piston moves a redstone counterweight. Watch which lamps answer and give the completed pattern time to settle.",
+        "On an arena floor, the marked approaches warn you where the next combatants will enter. Find the ringside lever to call the later rounds. Bring friends or use the gaps between rounds to eat.",
+        "Defeating the first guardians is only part of the work. Solving the mechanism allows the encounter to continue. The journal records the accepted solution, not possession of a control or a checked box."
+      ]
+    },
+    {
+      "id": "conquered",
+      "title": "A room that remembers",
+      "subtitle": "Finish the finite encounter",
+      "icon": "minecraft:barrel",
+      "x": 5,
+      "y": 0,
+      "requires": ["underworks.signal"],
+      "tasks": [{"type": "advancement", "value": "coppermine:underworks/conquered"}],
+      "facts": ["coppermine:underworks/conquered"],
+      "journal": "The vault is conquered. Its guardians remain defeated, its cache niche is open, and our crew can collect its spoils.",
+      "text": [
+        "Finish the remaining guardians after solving the room's mechanism. Completion opens the barred cache niche, lights its permanent completion signal and leaves the encounter cleared. Your route out stays open throughout the challenge.",
+        "Use the vault seal to open its cache, then take what you want from the actual container. With Lootr installed, each player opens the barrel for their own share. Without Lootr, its contents belong to the whole crew.",
+        "Peaceful keeps its normal meaning. The game does not force monsters on that difficulty; solve the mechanism and use a compass on the seal to finish the silent vault. The explicit, one-time cache still applies.",
+        "A cleared route and a familiar room are useful on the next expedition. Leave your own wayfinding marks and return to the Hold when your pack is full."
+      ]
+    }
+  ]
+}

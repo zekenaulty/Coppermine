@@ -22,9 +22,9 @@ import nbtlib as n
 from PIL import Image, ImageDraw
 
 REPO = Path(__file__).resolve().parents[1]
-ROOT = REPO / "demo/src/main/resources"
+ROOT = REPO / "coppermine/src/main/resources"
 PUBLISHED = ROOT  # shared tags are read from the committed resources, also under --check
-TESTS = REPO / "demo/src/testmod/resources"
+TESTS = REPO / "coppermine/src/testmod/resources"
 FOLDER = "village/works"
 WORKS = ("lumber_mill", "dressing_works")
 
@@ -52,7 +52,7 @@ def item(name, count=1, slot=None, byte_slot=False):
 DIRS = {"north": (0, 0, -1), "south": (0, 0, 1), "east": (1, 0, 0), "west": (-1, 0, 0), "up": (0, 1, 0), "down": (0, -1, 0)}
 ORDINAL = {"down": 0, "up": 1, "north": 2, "south": 3, "west": 4, "east": 5}
 # Block states the world rewrites on its own. A plan compares only the block for these.
-VOLATILE = {"mycraft:copperline_conduit": None, "minecraft:hopper": {"enabled"}, "minecraft:barrel": {"open"},
+VOLATILE = {"coppermine:copperline_conduit": None, "minecraft:hopper": {"enabled"}, "minecraft:barrel": {"open"},
             "minecraft:water": None, "minecraft:lava": None}
 SIDES = {"north", "south", "east", "west", "waterlogged"}
 
@@ -80,7 +80,7 @@ def volatile(block):
 
 # Blocks a pane or a fence does not join to its side. Everything else in a works building is a full block.
 OPEN = ("air", "water", "lava", "lantern", "torch", "door", "slab", "stairs", "flower_pot", "potted_", "campfire",
-        "chain", "lightning_rod", "_bed", "conduit", "hopper", "create:", "mycraft:", "jigsaw", "sapling", "rail")
+        "chain", "lightning_rod", "_bed", "conduit", "hopper", "create:", "coppermine:", "jigsaw", "sapling", "rail")
 
 
 class Works:
@@ -157,17 +157,17 @@ class Works:
                                                      for slot, (name, count) in enumerate(names)])
                     port[key] = f
             ports[face] = port
-        tag = n.Compound({"id": n.String("mycraft:copperline_conduit"), "Ports": n.Compound({"item": ports})})
+        tag = n.Compound({"id": n.String("coppermine:copperline_conduit"), "Ports": n.Compound({"item": ports})})
         mask = sum(1 << ORDINAL[face] for face in closed)
         if mask:
             tag["ClosedSides"] = n.Int(mask)
-        self.put(x, y, z, "mycraft:copperline_conduit", tag)
+        self.put(x, y, z, "coppermine:copperline_conduit", tag)
 
     def tree_pot(self, x, y, z, sapling="oak_sapling", meal=16):
-        tag = n.Compound({"id": n.String("mycraft:garden_pot"), "Water": n.Int(1000),
+        tag = n.Compound({"id": n.String("coppermine:garden_pot"), "Water": n.Int(1000),
                           "Pot": n.Compound({"Size": n.Int(9), "Items": n.List[n.Compound]([
                               item("dirt", 1, 0), item(sapling, 1, 1), item("bone_meal", meal, 2)])})})
-        self.put(x, y, z, "mycraft:tree_pot", tag)
+        self.put(x, y, z, "coppermine:tree_pot", tag)
 
     def bed(self, x, y, z, color, facing):
         """Foot at (x, y, z), head one block toward 'facing'."""
@@ -234,7 +234,7 @@ class Works:
     def resident(self, x, y, z, profession):
         tag = n.Compound({"id": n.String("minecraft:villager"), "PersistenceRequired": n.Byte(1), "Xp": n.Int(1),
                           "VillagerData": n.Compound({"type": n.String("minecraft:plains"),
-                                                      "profession": n.String("mycraft:" + profession),
+                                                      "profession": n.String("coppermine:" + profession),
                                                       "level": n.Int(1)})})
         self.entities.append(n.Compound({"pos": n.List[n.Double]([x + .5, float(y), z + .5]),
                                          "blockPos": n.List[n.Int]([x, y, z]), "nbt": tag}))
@@ -253,7 +253,7 @@ class Works:
         assert sorted(b[1]["part"] for b in beds) == ["foot", "head"], (self.key, "one whole bed")
         entrances = [pos for pos, v in self.blocks.items() if v[0] == "minecraft:jigsaw"]
         assert len(entrances) == 1 and entrances[0][1] == 0 and entrances[0][2] == 0, (self.key, entrances)
-        assert [str(e["nbt"]["VillagerData"]["profession"]) for e in self.entities] == ["mycraft:" + profession]
+        assert [str(e["nbt"]["VillagerData"]["profession"]) for e in self.entities] == ["coppermine:" + profession]
         for proof in self.proofs:
             assert self.name(*proof["at"]) is not None, (self.key, proof)
         if self.dropoff:
@@ -299,7 +299,7 @@ class Works:
             kept = {} if loose is None else {k: v for k, v in props.items() if k not in loose}
             cells.append({"at": list(pos), "block": block, "state": kept})
         return {"id": self.key, "title": self.title, "district": "works", "size": self.size,
-                "template": f"mycraft:{FOLDER}/{self.key}", "proof": self.proofs, "dropoff": self.dropoff}, cells
+                "template": f"coppermine:{FOLDER}/{self.key}", "proof": self.proofs, "dropoff": self.dropoff}, cells
 
 
 def road():
@@ -466,7 +466,7 @@ def lumber_mill():
     w.fill((1, 5, F + 1), (3, 5, 9), "spruce_planks")
     w.bed(1, 1, 8, "brown", "south")
     w.put(1, 1, 5, "crafting_table")
-    w.put(2, 1, 5, "mycraft:sawbench")
+    w.put(2, 1, 5, "coppermine:sawbench")
     w.lantern(1, 2, 5)
     w.put(3, 1, 4, "potted_oak_sapling")
     w.lantern(2, 4, 7, hanging=True)
@@ -510,7 +510,7 @@ def lumber_mill():
     w.put(10, 1, 1, "stripped_oak_log", axis="y")
 
     w.connect()
-    w.check("mycraft:sawbench", "sawyer")
+    w.check("coppermine:sawbench", "sawyer")
     return w
 
 
@@ -587,13 +587,13 @@ def dressing_works():
     w.machine(10, 1, 12, "depot")                    # the stream ends at the depot, so one bay keeps up with the mill
     w.put(9, 1, 12, stone)
     # Sorting conduit from the last millstone to the depot and barrels.
-    fines = {"items": [("mycraft:iron_fines", 1)]}
-    grain = {"items": [("mycraft:washed_iron_grain", 1)]}
+    fines = {"items": [("coppermine:iron_fines", 1)]}
+    grain = {"items": [("coppermine:washed_iron_grain", 1)]}
     w.conduit(c, 1, t, up={"Extract": True})
     for z in range(14, t):
         w.conduit(9, 1, z)
     w.conduit(9, 1, t)
-    w.conduit(9, 1, 13, west={"Insert": True, "InsertFilter": {"items": [("flint", 1), ("mycraft:coal_dust", 1)]}})
+    w.conduit(9, 1, 13, west={"Insert": True, "InsertFilter": {"items": [("flint", 1), ("coppermine:coal_dust", 1)]}})
     w.conduit(10, 1, 13, north={"Insert": True, "Extract": True, "InsertFilter": fines, "ExtractFilter": grain},
               east={"Insert": True, "InsertFilter": grain})
     w.barrel(8, 1, 13, "up")                          # flint and coal dust
@@ -711,7 +711,7 @@ def dressing_works():
     w.fill((1, 5, F + 1), (4, 5, 7), "spruce_planks")
     w.bed(1, 1, 5, "gray", "south")
     w.put(1, 1, 3, "crafting_table")
-    w.put(2, 1, 3, "mycraft:dressers_buddle")
+    w.put(2, 1, 3, "coppermine:dressers_buddle")
     w.lantern(1, 2, 3)
     w.put(3, 1, 3, "potted_fern")
     w.lantern(2, 4, 5, hanging=True)
@@ -733,7 +733,7 @@ def dressing_works():
         w.lantern(x, 2, 0)
 
     w.connect()
-    w.check("mycraft:dressers_buddle", "ore_dresser")
+    w.check("coppermine:dressers_buddle", "ore_dresser")
     return w
 
 
@@ -743,8 +743,8 @@ def plans():
 
 def pool():
     return {"fallback": "minecraft:empty", "elements": [
-        {"weight": 1, "element": {"element_type": "minecraft:single_pool_element", "location": f"mycraft:{FOLDER}/{key}",
-                                  "processors": "mycraft:works", "projection": "rigid"}} for key in WORKS]}
+        {"weight": 1, "element": {"element_type": "minecraft:single_pool_element", "location": f"coppermine:{FOLDER}/{key}",
+                                  "processors": "coppermine:works", "projection": "rigid"}} for key in WORKS]}
 
 
 def dictionary(built):
@@ -810,15 +810,15 @@ def site_models():
 def site_outputs():
     models = site_models()
     for site, (profession, tool, recipe) in SITES.items():
-        yield ROOT / f"data/mycraft/recipe/{site}.json", {"type": "minecraft:crafting_shaped", "category": "building",
-                                                          **recipe, "result": {"id": "mycraft:" + site}}
-        yield ROOT / f"data/mycraft/loot_table/blocks/{site}.json", {"type": "minecraft:block", "pools": [{
-            "rolls": 1, "entries": [{"type": "minecraft:item", "name": "mycraft:" + site}],
+        yield ROOT / f"data/coppermine/recipe/{site}.json", {"type": "minecraft:crafting_shaped", "category": "building",
+                                                          **recipe, "result": {"id": "coppermine:" + site}}
+        yield ROOT / f"data/coppermine/loot_table/blocks/{site}.json", {"type": "minecraft:block", "pools": [{
+            "rolls": 1, "entries": [{"type": "minecraft:item", "name": "coppermine:" + site}],
             "conditions": [{"condition": "minecraft:survives_explosion"}]}]}
-        yield ROOT / f"assets/mycraft/blockstates/{site}.json", {"variants": {"": {"model": "mycraft:block/" + site}}}
-        yield ROOT / f"assets/mycraft/models/item/{site}.json", {"parent": "mycraft:block/" + site}
+        yield ROOT / f"assets/coppermine/blockstates/{site}.json", {"variants": {"": {"model": "coppermine:block/" + site}}}
+        yield ROOT / f"assets/coppermine/models/item/{site}.json", {"parent": "coppermine:block/" + site}
         textures, parts = models[site]
-        yield ROOT / f"assets/mycraft/models/block/{site}.json", {"parent": "minecraft:block/block", "textures": textures,
+        yield ROOT / f"assets/coppermine/models/block/{site}.json", {"parent": "minecraft:block/block", "textures": textures,
                                                                   "elements": parts}
     # Shared vanilla tags keep their other entries; the works sites are added once.
     for path, members in (("tags/point_of_interest_type/acquirable_job_site", list(SITES)),
@@ -827,8 +827,8 @@ def site_outputs():
         file = PUBLISHED / ("data/minecraft/" + path + ".json")
         data = json.loads(file.read_text()) if file.exists() else {"replace": False, "values": []}
         for site in members:
-            if "mycraft:" + site not in data["values"]:
-                data["values"].append("mycraft:" + site)
+            if "coppermine:" + site not in data["values"]:
+                data["values"].append("coppermine:" + site)
         yield ROOT / ("data/minecraft/" + path + ".json"), data
 
 
@@ -862,7 +862,7 @@ def outfits():
             paint(ImageDraw.Draw(image))
             out = io.BytesIO()
             image.save(out, "PNG")
-            yield ROOT / f"assets/mycraft/textures/entity/{entity}/profession/{profession}.png", out.getvalue()
+            yield ROOT / f"assets/coppermine/textures/entity/{entity}/profession/{profession}.png", out.getvalue()
 
 
 def lot(x, y, z):
@@ -877,17 +877,17 @@ def lot(x, y, z):
 def outputs():
     built = plans()
     for w in built + [road(), street()]:
-        yield ROOT / f"data/mycraft/structure/{FOLDER}/{w.key}.nbt", w.structure()
+        yield ROOT / f"data/coppermine/structure/{FOLDER}/{w.key}.nbt", w.structure()
     for w in built:
-        yield ROOT / f"assets/mycraft/ponder/{FOLDER}/{w.key}.nbt", w.structure(preview=True)
-    yield ROOT / "data/mycraft/copperline/works_dictionary.json", dictionary(built)
-    yield ROOT / "data/mycraft/worldgen/template_pool/expedition/v1/works.json", (json.dumps(pool(), indent=2) + "\n").encode()
+        yield ROOT / f"assets/coppermine/ponder/{FOLDER}/{w.key}.nbt", w.structure(preview=True)
+    yield ROOT / "data/coppermine/copperline/works_dictionary.json", dictionary(built)
+    yield ROOT / "data/coppermine/worldgen/template_pool/expedition/v1/works.json", (json.dumps(pool(), indent=2) + "\n").encode()
     # Conduit ports are saved by face, so a turned works building turns them too.
-    yield ROOT / "data/mycraft/worldgen/processor_list/works.json", \
-        (json.dumps({"processors": [{"processor_type": "mycraft:conduit_turn"}]}, indent=2) + "\n").encode()
-    yield TESTS / "data/mycraft/structure/works_lot.nbt", lot(24, 18, 28)
+    yield ROOT / "data/coppermine/worldgen/processor_list/works.json", \
+        (json.dumps({"processors": [{"processor_type": "coppermine:conduit_turn"}]}, indent=2) + "\n").encode()
+    yield TESTS / "data/coppermine/structure/works_lot.nbt", lot(24, 18, 28)
     for w in built:                                  # the industry fact a finished contract records
-        yield ROOT / f"data/mycraft/advancement/village_industry/{w.key}.json", \
+        yield ROOT / f"data/coppermine/advancement/village_industry/{w.key}.json", \
             (json.dumps({"criteria": {"witnessed": {"trigger": "minecraft:impossible"}}}, indent=2) + "\n").encode()
     for path, obj in site_outputs():
         yield path, (json.dumps(obj, indent=2) + "\n").encode()

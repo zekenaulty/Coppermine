@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "coppermine:block/compound_gearbox_6"
+    },
+    "facing=east": {
+      "model": "coppermine:block/compound_gearbox_6",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "coppermine:block/compound_gearbox_6",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "coppermine:block/compound_gearbox_6",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "coppermine:block/compound_gearbox_6",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "coppermine:block/compound_gearbox_6",
+      "x": 90
+    }
+  }
+}

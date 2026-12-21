@@ -71,7 +71,7 @@ def build(jobs, paintings, output):
                 method = "registered animation" if animated else "registered materials"
                 validate(root, name, art, method)
             data = png(art)
-            prefix = "assets/mycraft/textures/" + name + ".png"
+            prefix = "assets/coppermine/textures/" + name + ".png"
             write(prefix, data)
             if name == "block/project_table_top":
                 write("pack.png", data)

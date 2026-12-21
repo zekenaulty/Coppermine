@@ -1,0 +1,589 @@
+{
+  "parent": "minecraft:block/block",
+  "texture_size": [
+    32,
+    32
+  ],
+  "textures": {
+    "particle": "create:block/brass_casing",
+    "cog": "create:block/cogwheel",
+    "cap": "coppermine:block/conduit_forged",
+    "rim": "create:block/brass_casing"
+  },
+  "elements": [
+    {
+      "name": "connector gear",
+      "from": [
+        2.6,
+        7.1,
+        0.4
+      ],
+      "to": [
+        13.4,
+        8.9,
+        2.2
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            7,
+            8,
+            16,
+            9.5
+          ],
+          "texture": "#cog"
+        },
+        "east": {
+          "uv": [
+            5,
+            8,
+            6.5,
+            9.5
+          ],
+          "texture": "#cog"
+        },
+        "up": {
+          "uv": [
+            7,
+            8,
+            16,
+            9.5
+          ],
+          "texture": "#cog"
+        },
+        "west": {
+          "uv": [
+            5,
+            8,
+            6.5,
+            9.5
+          ],
+          "texture": "#cog"
+        },
+        "south": {
+          "uv": [
+            7,
+            6,
+            16,
+            7.5
+          ],
+          "texture": "#cog"
+        },
+        "north": {
+          "uv": [
+            7,
+            6,
+            16,
+            7.5
+          ],
+          "texture": "#cog"
+        }
+      }
+    },
+    {
+      "name": "connector gear2",
+      "from": [
+        2.6,
+        7.1,
+        0.4
+      ],
+      "to": [
+        13.4,
+        8.9,
+        2.2
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            7,
+            8,
+            16,
+            9.5
+          ],
+          "texture": "#cog"
+        },
+        "east": {
+          "uv": [
+            5,
+            8,
+            6.5,
+            9.5
+          ],
+          "texture": "#cog"
+        },
+        "up": {
+          "uv": [
+            7,
+            8,
+            16,
+            9.5
+          ],
+          "texture": "#cog"
+        },
+        "west": {
+          "uv": [
+            5,
+            8,
+            6.5,
+            9.5
+          ],
+          "texture": "#cog"
+        },
+        "south": {
+          "uv": [
+            7,
+            6,
+            16,
+            7.5
+          ],
+          "texture": "#cog"
+        },
+        "north": {
+          "uv": [
+            7,
+            6,
+            16,
+            7.5
+          ],
+          "texture": "#cog"
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          8.0,
+          8.0,
+          1.3
+        ]
+      },
+      "neoforge_data": {
+        "calculate_normals": true
+      }
+    },
+    {
+      "name": "connector gear3",
+      "from": [
+        2.6,
+        7.1,
+        0.4
+      ],
+      "to": [
+        13.4,
+        8.9,
+        2.2
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            7,
+            8,
+            16,
+            9.5
+          ],
+          "texture": "#cog"
+        },
+        "east": {
+          "uv": [
+            5,
+            8,
+            6.5,
+            9.5
+          ],
+          "texture": "#cog"
+        },
+        "up": {
+          "uv": [
+            7,
+            8,
+            16,
+            9.5
+          ],
+          "texture": "#cog"
+        },
+        "west": {
+          "uv": [
+            5,
+            8,
+            6.5,
+            9.5
+          ],
+          "texture": "#cog"
+        },
+        "south": {
+          "uv": [
+            7,
+            6,
+            16,
+            7.5
+          ],
+          "texture": "#cog"
+        },
+        "north": {
+          "uv": [
+            7,
+            6,
+            16,
+            7.5
+          ],
+          "texture": "#cog"
+        }
+      },
+      "rotation": {
+        "angle": -45,
+        "axis": "z",
+        "origin": [
+          8.0,
+          8.0,
+          1.3
+        ]
+      },
+      "neoforge_data": {
+        "calculate_normals": true
+      }
+    },
+    {
+      "name": "connector gear4",
+      "from": [
+        7.1,
+        2.6,
+        0.4
+      ],
+      "to": [
+        8.9,
+        13.4,
+        2.2
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5,
+            8,
+            6.5,
+            9.5
+          ],
+          "texture": "#cog"
+        },
+        "east": {
+          "uv": [
+            7,
+            8,
+            16,
+            9.5
+          ],
+          "texture": "#cog"
+        },
+        "up": {
+          "uv": [
+            5,
+            8,
+            6.5,
+            9.5
+          ],
+          "texture": "#cog"
+        },
+        "west": {
+          "uv": [
+            7,
+            8,
+            16,
+            9.5
+          ],
+          "texture": "#cog"
+        },
+        "south": {
+          "uv": [
+            7,
+            6,
+            16,
+            7.5
+          ],
+          "texture": "#cog"
+        },
+        "north": {
+          "uv": [
+            7,
+            6,
+            16,
+            7.5
+          ],
+          "texture": "#cog"
+        }
+      }
+    },
+    {
+      "name": "connector gearcaseinner",
+      "from": [
+        4.4,
+        4.4,
+        0.43
+      ],
+      "to": [
+        11.6,
+        11.6,
+        2.17
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            6,
+            6,
+            7.5
+          ],
+          "texture": "#cog"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            6,
+            7.5
+          ],
+          "texture": "#cog"
+        },
+        "up": {
+          "uv": [
+            0,
+            6,
+            6,
+            7.5
+          ],
+          "texture": "#cog"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            6,
+            7.5
+          ],
+          "texture": "#cog"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            10,
+            6
+          ],
+          "texture": "#cog"
+        },
+        "north": {
+          "uv": [
+            4,
+            0,
+            10,
+            6
+          ],
+          "texture": "#cog"
+        }
+      }
+    },
+    {
+      "name": "connector gearcaseouter",
+      "from": [
+        5.6,
+        5.6,
+        0.1
+      ],
+      "to": [
+        10.4,
+        10.4,
+        2.5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            0,
+            4,
+            4,
+            6
+          ],
+          "texture": "#cog"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            4,
+            6
+          ],
+          "texture": "#cog"
+        },
+        "up": {
+          "uv": [
+            0,
+            4,
+            4,
+            6
+          ],
+          "texture": "#cog"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            4,
+            6
+          ],
+          "texture": "#cog"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#cog"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#cog"
+        }
+      }
+    },
+    {
+      "from": [
+        4.75,
+        4.75,
+        2.21
+      ],
+      "to": [
+        11.25,
+        11.25,
+        2.54
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rim",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#rim",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#rim",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#rim",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#rim",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#rim",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.15,
+        5.15,
+        2.54
+      ],
+      "to": [
+        10.85,
+        10.85,
+        2.83
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cap",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#cap",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#cap",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#cap",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#cap",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#cap",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

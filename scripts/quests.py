@@ -1,4 +1,4 @@
-"""Author Mycraft quest chapters. Python 3.11+, no packages or network needed."""
+"""Author quest chapters for Create: Coppermine. Python 3.11+, no packages or network needed."""
 
 import argparse
 import copy
@@ -10,12 +10,12 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CHAPTERS = ROOT / "demo/content/chapters"
-QUESTS = ROOT / "demo/overrides/config/ftbquests/quests"
-RES = ROOT / "demo/src/main/resources/data"
-JOURNAL = RES / "mycraft/copperline/journal.json"
-SCHEMA = ROOT / "demo/schema/chapter.schema.json"
-REWARDS = ROOT / "demo/schema/rewards.json"
+CHAPTERS = ROOT / "coppermine/content/chapters"
+QUESTS = ROOT / "coppermine/overrides/config/ftbquests/quests"
+RES = ROOT / "coppermine/src/main/resources/data"
+JOURNAL = RES / "coppermine/copperline/journal.json"
+SCHEMA = ROOT / "coppermine/schema/chapter.schema.json"
+REWARDS = ROOT / "coppermine/schema/rewards.json"
 
 
 class Invalid(ValueError):
@@ -101,6 +101,7 @@ def ftb_text(value):
 
 def stable_id(key):
     # Positive signed longs accepted by FTB. Keys are independent of list order, text and positions.
+    # FTB numeric IDs are also used in external links. Preserve the original hash input only.
     n = int.from_bytes(hashlib.sha256(("mycraft.quest.v1/" + key).encode()).digest()[:8], "big")
     return f"{(n & ((1 << 63) - 1)) or 1:016X}"
 
@@ -128,7 +129,7 @@ def advancement_exists(data, packs, fact, owner):
          f"{owner}: advancement has no criteria: {fact}")
 
 
-SHOP_FACT = "mycraft:shop/open"
+SHOP_FACT = "coppermine:shop/open"
 SHOP_ORDER = 100
 LEVEL_POINTS = ((5, 55), (10, 160), (15, 315), (20, 550), (30, 1395))
 
@@ -143,7 +144,7 @@ SHELF_COLUMNS = 8
 
 def stock_fact(offer):
     """The advancement that puts a locked parcel on the quest-book shelf; the game earns it when the unlock holds."""
-    return "mycraft:shop/offer/" + offer["id"]
+    return "coppermine:shop/offer/" + offer["id"]
 
 
 def discovery_fact(item):
@@ -153,7 +154,7 @@ def discovery_fact(item):
     namespace, path = item.split(":", 1)
     need(all(part not in ("", ".", "..") for part in (namespace, *path.split("/"))),
          f"shop: invalid discovery item {item!r}")
-    return "mycraft:shop/discovered/" + namespace + "/" + path
+    return "coppermine:shop/discovered/" + namespace + "/" + path
 
 
 def shop_advancements(shop):
@@ -163,15 +164,15 @@ def shop_advancements(shop):
     criterion for real deliveries into equipped belt stock and old-save reconciliation.
     Neither advancement consumes an item or grants an item/XP reward.
     """
-    output = {f"mycraft/advancement/shop/offer/{o['id']}.json": dump({"criteria": {"witnessed": {"trigger": "minecraft:impossible"}}})
+    output = {f"coppermine/advancement/shop/offer/{o['id']}.json": dump({"criteria": {"witnessed": {"trigger": "minecraft:impossible"}}})
               for o in shop["offers"] if o.get("unlock")}
     for offer in shop["offers"]:
         for alternative in offer.get("unlock", []):
             for condition in alternative.split("+"):
                 if condition.startswith("obtained:"):
                     item = condition.removeprefix("obtained:")
-                    fact = discovery_fact(item).removeprefix("mycraft:")
-                    output[f"mycraft/advancement/{fact}.json"] = dump({"criteria": {"witnessed": {
+                    fact = discovery_fact(item).removeprefix("coppermine:")
+                    output[f"coppermine/advancement/{fact}.json"] = dump({"criteria": {"witnessed": {
                         "trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [item]}]}
                     }}})
     return output
@@ -208,7 +209,7 @@ def shelf_chapter(shop, ident, lang):
     """Ada's supply shelf as a quest-book chapter: a row of parcel icons per shelf, each opening to a [Buy] link.
 
     A gated parcel appears when the team completes its stock task. Purchase eligibility is personal.
-    The links run /copperline shop buy, the same server command as the
+    The links run /coppermine shop buy, the same server command as the
     chat shelf, which checks the unlock, the price and inventory room on every click. The book cannot know a
     player's balance, so each page links the chat shelf, which shows it.
     """
@@ -225,7 +226,7 @@ def shelf_chapter(shop, ident, lang):
         offers = [o for o in shop["offers"] if o["shelf"] == shelf["id"]]
         need(offers, f"shop: shelf {shelf['id']} is empty")
         chat = {"text": "[Open the shelf in chat]", "color": "yellow", "underlined": True,
-                "clickEvent": {"action": "run_command", "value": "/copperline shop " + shelf["id"]},
+                "clickEvent": {"action": "run_command", "value": "/coppermine shop " + shelf["id"]},
                 "hoverEvent": {"action": "show_text", "contents": "Shows your balance and every parcel, locked ones too"}}
         key = "supply_shelf." + shelf["id"]
         q_id = ident("quest/" + key)
@@ -247,7 +248,7 @@ def shelf_chapter(shop, ident, lang):
             okey = "supply_shelf.offer." + o["id"]
             o_id = ident("quest/" + okey)
             what = f"{o['count']} × {o['name']}"
-            buy = "/copperline shop buy " + o["id"]
+            buy = "/coppermine shop buy " + o["id"]
             terms = prices.get(o["id"])
             price = "Mode prices below" if terms else f"{o['cost']} XP"
             hint = "Check this profile’s price below" if terms else f"Spend {o['cost']} XP"
@@ -291,7 +292,7 @@ def equipment_reference(key, data):
     if key not in {"toolmaking.omni_reference", "toolmaking.armor_reference", "toolmaking.flintlock_reference"}:
         return []
     gear = key.split(".")[1].removesuffix("_reference")
-    maps = data / "mycraft/data_maps/item"
+    maps = data / "coppermine/data_maps/item"
     materials = load(maps / "omni_material.json")["values"]
     lines = ["Use Project Table → Equipment. Shift-click the result or Apply for all affordable upgrades. "
              "Blocks pay their item value and return change. Each metal starts at 1, 2, 2 and 3 items per unit. "
@@ -416,7 +417,11 @@ def compile_book(chapters, data=RES, schema=None, packs=(), shop=None):
             seen = set()
             for task in q["tasks"]:
                 kind = task["type"]
-                key = task.get("id", kind + "/" + task.get("value", ""))
+                # Preserve FTB task IDs. Only the hash input uses the original namespace.
+                value = task.get("value", "")
+                if value.startswith("coppermine:"):
+                    value = "mycraft:" + value.removeprefix("coppermine:")
+                key = task.get("id", kind + "/" + value)
                 need(key not in seen, f"{k}: duplicate task key {key}, supply a unique task id")
                 seen.add(key)
                 t_id = ident("task/" + k + "/" + key)
@@ -437,7 +442,7 @@ def compile_book(chapters, data=RES, schema=None, packs=(), shop=None):
             if "journal" in q:
                 journal.append({"id": cid + "." + q["id"], "requires": sorted(q.get("facts", [])),
                                 "title": q["title"], "text": q["journal"]})
-    shop_file = data / "mycraft/copperline/shop.json"
+    shop_file = data / "coppermine/copperline/shop.json"
     if shop is None and shop_file.is_file():
         shop = load(shop_file)
     if shop is not None:
@@ -485,11 +490,11 @@ def main():
         review_draft(chapters, load(args.file), args.resources, args.advancement_pack)
         print("Draft passes authoring checks. No content published and no game state changed.")
         return
-    pricing_file = args.resources / "mycraft/copperline/shop_pricing.json"
+    pricing_file = args.resources / "coppermine/copperline/shop_pricing.json"
     if pricing_file.is_file():
         import shop_pricing
         try:
-            shop_pricing.Pricing(load(args.resources / "mycraft/copperline/shop.json"),
+            shop_pricing.Pricing(load(args.resources / "coppermine/copperline/shop.json"),
                                  load(pricing_file), args.resources).audit()
         except shop_pricing.Invalid as error:
             raise Invalid(f"Shop recipe pricing: {error}") from error
@@ -504,15 +509,15 @@ def main():
             for path, content in sorted(files.items()):
                 name = "config/ftbquests/quests/" + path
                 archive.writestr(zipfile.ZipInfo(name), content, compress_type=zipfile.ZIP_DEFLATED)
-            archive.writestr(zipfile.ZipInfo("data/mycraft/copperline/journal.json"), dump(journal),
+            archive.writestr(zipfile.ZipInfo("data/coppermine/copperline/journal.json"), dump(journal),
                              compress_type=zipfile.ZIP_DEFLATED)
         print(f"Compiled author resources into {args.file}")
         return
     outputs = {args.out / rel: data for rel, data in files.items()}
     outputs[args.journal] = dump(journal)
-    shop_file = args.resources / "mycraft/copperline/shop.json"
-    stock_dir = args.resources / "mycraft/advancement/shop/offer"
-    discovery_dir = args.resources / "mycraft/advancement/shop/discovered"
+    shop_file = args.resources / "coppermine/copperline/shop.json"
+    stock_dir = args.resources / "coppermine/advancement/shop/offer"
+    discovery_dir = args.resources / "coppermine/advancement/shop/discovered"
     if shop_file.is_file():
         outputs.update({args.resources / rel: data for rel, data in shop_advancements(load(shop_file)).items()})
     stale = {p for directory in (stock_dir, discovery_dir) if directory.is_dir()

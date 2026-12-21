@@ -22,7 +22,7 @@ def verified_sources(inventory_path, minecraft_jar, mod_cache, assets=ASSETS):
                 raise ValueError(f"Duplicate inventory resource {key}")
             expected[key] = row
 
-    base, mods = guidance.lock_data("demo")
+    base, mods = guidance.lock_data("coppermine")
     records = source_records(minecraft_jar, mod_cache, assets, base["minecraft"], mods)
     if len(records) != len(expected):
         raise ValueError(f"Inventory has {len(expected)} rows but sources contain {len(records)} textures")

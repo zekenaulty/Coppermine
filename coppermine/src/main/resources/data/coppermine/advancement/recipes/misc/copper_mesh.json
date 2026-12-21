@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "coppermine:copper_mesh"
+      }
+    },
+    "has_component": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "coppermine:iron_mesh"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_component",
+      "has_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "coppermine:copper_mesh"
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # What if the factory kept a field journal?
 
-**Playable in 0.3.0.** The [Copperline journal](../demo/PLAY.md) now links real discoveries to an authored mystery, personal station pages and freight records. The [authoring guide](authoring.md) shows how a future Terra writer can propose another branch for review. The original experiment is preserved below.
+**Playable in 0.3.0.** The [Copperline journal](../coppermine/PLAY.md) now links real discoveries to an authored mystery, personal station pages and freight records. The [authoring guide](authoring.md) shows how a future Terra writer can propose another branch for review. The original experiment is preserved below.
 
 While a batch of stone is smelting, the player opens a notebook. *Where did the builders of the old quarry load their freight?* They can follow the clue, take a nearer lead, or close the book and keep building. Later, when they run a lift down that same quarry wall, a journal entry can recall where they first stood. The useful reward is being able to move between two places they now care about.
 

@@ -1,6 +1,6 @@
 # Building the industrial parts line
 
-Check `/copperline difficulty` before laying out a factory. JEI shows the active recipes. Changing difficulty changes the construction of specific machines. Your installed equipment, water-wheel output, gearing ratios, ore yields and smelting times stay the same.
+Check `/coppermine difficulty` before laying out a factory. JEI shows the active recipes. Changing difficulty changes the construction of specific machines. Your installed equipment, water-wheel output, gearing ratios, ore yields and smelting times stay the same.
 
 **Easy** shortens the first production line. A small cog and large cog make one Mill Gear Stage. The Integrated Kiln takes a furnace, a hopper, two chests and two copper ingots. Solar panels take ingots directly. The Refinery Works still needs both Crushers, one inside the Quarry Refinery, and the mill and wheel lessons.
 
@@ -30,7 +30,7 @@ For one **pair of banks**, budget 6 frames, 4 regulators, 2 additional seals, 2 
 | Machine | Expert | Extreme |
 | --- | --- | --- |
 | Mill Gear Stage, including direct Compound Gearbox upgrades | 1 bushing per stage | 2 bushings per stage |
-| Copperline Conduit, batch of 8 | Frame and seal | Frame bank and regulator |
+| Coppermine Conduit, batch of 8 | Frame and seal | Frame bank and regulator |
 | Remote Conduit or Remote Cog, paired ends | Frame and electron tube | Frame bank and precision mechanism |
 | Solar Thermal Panel, batch of 3 | Frame and regulator | Frame bank and regulator |
 | Solar Heat Receiver | Frame and regulator | Frame bank and regulator |
@@ -48,6 +48,6 @@ The table highlights what changes. Use JEI for the full recipe and exact slots. 
 
 ## Editing a profile
 
-The [profile folders](../demo/src/main/resources/data/mycraft/industrial_profiles) contain complete replacements at the target namespace and original recipe path. For example, `expert/create/crafting/kinetics/mechanical_pump.json` overrides `create:crafting/kinetics/mechanical_pump` on Expert. Keep the serializer, product, yield and fabrication receipt unchanged. Omitting a file leaves that profile on the underlying recipe. The [six shared part recipes](../demo/src/main/resources/data/mycraft/recipe/industry) are ordinary grid or Create recipes.
+The [profile folders](../coppermine/src/main/resources/data/coppermine/industrial_profiles) contain complete replacements at the target namespace and original recipe path. For example, `expert/create/crafting/kinetics/mechanical_pump.json` overrides `create:crafting/kinetics/mechanical_pump` on Expert. Keep the serializer, product, yield and fabrication receipt unchanged. Omitting a file leaves that profile on the underlying recipe. The [six shared part recipes](../coppermine/src/main/resources/data/coppermine/recipe/industry) are ordinary grid or Create recipes.
 
-If you edit the Mill Gear Stage, also change each of the six direct Compound Gearbox recipes by the same amount. The separate stage and train shortcuts already consume paid components. Charge those components once. [IndustrialRecipeGameTests](../demo/src/testmod/java/dev/mycraft/copperline/IndustrialRecipeGameTests.java) checks the installed serializers, matching grids and native saw and press paths.
+If you edit the Mill Gear Stage, also change each of the six direct Compound Gearbox recipes by the same amount. The separate stage and train shortcuts already consume paid components. Charge those components once. [IndustrialRecipeGameTests](../coppermine/src/testmod/java/dev/zythis/coppermine/IndustrialRecipeGameTests.java) checks the installed serializers, matching grids and native saw and press paths.

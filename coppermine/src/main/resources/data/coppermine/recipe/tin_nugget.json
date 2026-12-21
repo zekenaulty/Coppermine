@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "coppermine:tin_ingot"
+    }
+  ],
+  "result": {
+    "id": "coppermine:tin_nugget",
+    "count": 9
+  }
+}

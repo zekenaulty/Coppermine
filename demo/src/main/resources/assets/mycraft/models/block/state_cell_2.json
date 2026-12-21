@@ -1,7 +1,0 @@
-{
-  "parent": "mycraft:block/state_cell",
-  "textures": {
-    "lamp2": "minecraft:block/sea_lantern",
-    "glyph": "minecraft:block/oxidized_copper"
-  }
-}

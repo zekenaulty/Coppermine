@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "blaze=none": {
+      "model": "coppermine:block/master_solar_hearth_none"
+    },
+    "blaze=smouldering": {
+      "model": "coppermine:block/master_solar_hearth_smouldering"
+    },
+    "blaze=fading": {
+      "model": "coppermine:block/master_solar_hearth_kindled"
+    },
+    "blaze=kindled": {
+      "model": "coppermine:block/master_solar_hearth_kindled"
+    },
+    "blaze=seething": {
+      "model": "coppermine:block/master_solar_hearth_seething"
+    }
+  }
+}

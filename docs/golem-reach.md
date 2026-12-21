@@ -31,9 +31,9 @@ Many blocks have slots, but slots don't say what they're for. A furnace's slots 
 
 Two block tags decide what golems reach:
 
-- `data/mycraft/tags/block/golem_reach/storage.json`: item storage. It contains `#c:chests`, `#c:barrels` and `create:item_vault`.
-- `data/mycraft/tags/block/golem_reach/fluid_sources.json`: tanks and endless sources. It contains `mycraft:spring`, `create:fluid_tank` and Create's creative tank.
-- `data/mycraft/tags/block/golem_reach/conveyors.json`: take-only item sources. It contains `create:depot` and `create:belt`, as optional entries. Golems fetch from these but never overflow onto them, so a belt never fills up with a golem's output.
+- `data/coppermine/tags/block/golem_reach/storage.json`: item storage. It contains `#c:chests`, `#c:barrels` and `create:item_vault`.
+- `data/coppermine/tags/block/golem_reach/fluid_sources.json`: tanks and endless sources. It contains `coppermine:spring`, `create:fluid_tank` and Create's creative tank.
+- `data/coppermine/tags/block/golem_reach/conveyors.json`: take-only item sources. It contains `create:depot` and `create:belt`, as optional entries. Golems fetch from these but never overflow onto them, so a belt never fills up with a golem's output.
 
 A block in a tag must provide the standard NeoForge item or fluid interface, which nearly every storage mod does. The golem asks from the face that looks toward it.
 

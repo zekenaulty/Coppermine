@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "TCT",
+    "WMW",
+    " W "
+  ],
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "M": {
+      "item": "minecraft:comparator"
+    },
+    "T": {
+      "item": "minecraft:redstone_torch"
+    },
+    "W": {
+      "item": "coppermine:red_alloy_wire"
+    }
+  },
+  "result": {
+    "id": "coppermine:logic_gate",
+    "count": 1
+  }
+}

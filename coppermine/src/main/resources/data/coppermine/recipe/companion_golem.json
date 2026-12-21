@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LEL",
+    "SCS",
+    "GTG"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:spyglass"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "C": {
+      "item": "coppermine:spring_cell"
+    },
+    "G": {
+      "item": "create:cogwheel"
+    },
+    "T": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "result": {
+    "id": "coppermine:companion_golem"
+  }
+}

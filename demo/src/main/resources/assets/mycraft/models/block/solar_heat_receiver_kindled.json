@@ -1,7 +1,0 @@
-{
-  "parent": "mycraft:block/solar_heat_receiver_none",
-  "textures": {
-    "wall": "mycraft:block/crucible_face_2",
-    "core": "minecraft:block/lava_still"
-  }
-}

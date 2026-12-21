@@ -52,15 +52,15 @@ class SupplyShelfPricing(unittest.TestCase):
             "industrial_heavy_water_mill": (3632, 72, 3560, 3),
         }
         for item, (gross, credit, net, buckets) in expected.items():
-            cost = pricing.costs["mycraft:integration/" + item]
+            cost = pricing.costs["coppermine:integration/" + item]
             self.assertEqual((cost.gross, cost.credit, cost.unit), (gross, credit, net))
             self.assertEqual(cost.returned, {"minecraft:bucket": buckets})
 
     def test_changed_ingredient_or_output_count_cannot_silently_change_parity(self):
         mutations = [
-            ("mycraft:compound_gearbox", lambda recipe: recipe["ingredients"].append({"item": "create:shaft"})),
-            ("mycraft:six_stage_gear_train", lambda recipe: recipe["result"].update(count=2)),
-            ("mycraft:integration/advanced_heavy_water_mill", lambda recipe: recipe["assembly"].update(pattern=["MGM", "GWG", "MGM"])),
+            ("coppermine:compound_gearbox", lambda recipe: recipe["ingredients"].append({"item": "create:shaft"})),
+            ("coppermine:six_stage_gear_train", lambda recipe: recipe["result"].update(count=2)),
+            ("coppermine:integration/advanced_heavy_water_mill", lambda recipe: recipe["assembly"].update(pattern=["MGM", "GWG", "MGM"])),
             ("minecraft:bucket", lambda recipe: recipe["result"].update(count=3)),
         ]
         for recipe_id, mutate in mutations:
@@ -82,7 +82,7 @@ class SupplyShelfPricing(unittest.TestCase):
 
     def test_an_unpriced_reagent_never_receives_an_invented_value(self):
         pricing = shop_pricing.Pricing()
-        pricing.recipe("mycraft:compound_gearbox")["ingredients"].append({"item": "minecraft:redstone"})
+        pricing.recipe("coppermine:compound_gearbox")["ingredients"].append({"item": "minecraft:redstone"})
         with self.assertRaisesRegex(shop_pricing.Invalid, "No existing shop anchor.*minecraft:redstone"):
             pricing.audit()
 
@@ -98,9 +98,9 @@ class SupplyShelfPricing(unittest.TestCase):
                     path = resources / namespace / "recipe" / (name + ".json")
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_text(json.dumps(pricing.recipe(recipe_id)))
-            (resources / "mycraft/recipe/compound_gearbox_unreviewed.json").write_text(
-                json.dumps(pricing.recipe("mycraft:compound_gearbox")))
-            with self.assertRaisesRegex(shop_pricing.Invalid, "Recipe coverage changed for mycraft:compound_gearbox"):
+            (resources / "coppermine/recipe/compound_gearbox_unreviewed.json").write_text(
+                json.dumps(pricing.recipe("coppermine:compound_gearbox")))
+            with self.assertRaisesRegex(shop_pricing.Invalid, "Recipe coverage changed for coppermine:compound_gearbox"):
                 shop_pricing.Pricing(resources=resources).audit()
 
 

@@ -1,0 +1,28 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "MWM",
+      "GWG",
+      "MWM"
+    ],
+    "key": {
+      "M": {
+        "item": "coppermine:heavy_water_mill"
+      },
+      "G": {
+        "item": "create:gearbox"
+      },
+      "W": {
+        "item": "minecraft:water_bucket"
+      }
+    },
+    "result": {
+      "id": "coppermine:advanced_heavy_water_mill"
+    }
+  },
+  "requires": [
+    "heavy_line"
+  ],
+  "receipt": "coppermine:hydraulics/advanced_heavy_mill"
+}

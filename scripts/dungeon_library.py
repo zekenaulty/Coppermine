@@ -15,10 +15,10 @@ from underworks.proof import compile_room
 from underworks.provider import generate, write_json
 
 REPO = Path(__file__).resolve().parents[1]
-DATA = Path("demo/src/main/resources/data/mycraft")
+DATA = Path("coppermine/src/main/resources/data/coppermine")
 LIBRARY = Path("underworks_library/v1")
 MANIFEST = DATA / LIBRARY / "rooms.json"
-PLANS = Path("demo/content/underworks")
+PLANS = Path("coppermine/content/underworks")
 STRUCTURES = DATA / "structure" / LIBRARY
 
 
@@ -113,7 +113,7 @@ def test_native(root, names, log):
     selection.write_text("\n".join(names) + "\n", encoding="utf-8")
     print(f"Running native trials. Follow {log}", flush=True)
     with log.open("w", encoding="utf-8") as stream:
-        subprocess.run([str(wrapper), "--console=plain", "-Pdemo", "-PcopperTests", "-I", "gradle/dungeon-studio.gradle",
+        subprocess.run([str(wrapper), "--console=plain", "-Pcoppermine", "-PcopperTests", "-I", "gradle/dungeon-studio.gradle",
                         f"-PstudioLibrary={selection}", "runGameTestServer"],
                        cwd=root, stdout=stream, stderr=subprocess.STDOUT, check=True)
     result = log.read_text(encoding="utf-8", errors="replace")
@@ -148,9 +148,9 @@ def publish(batch, remote, keep_repeat_layouts, slug):
     validate_library(root, old)
     # Let Gradle verify every pinned cache entry. Share bytes by copying the existing cache.
     from shutil import copytree
-    cache = REPO / ".local" / "mod-cache" / "demo"
+    cache = REPO / ".local" / "mod-cache" / "coppermine"
     if cache.is_dir():
-        copytree(cache, root / ".local" / "mod-cache" / "demo")
+        copytree(cache, root / ".local" / "mod-cache" / "coppermine")
     test_native(root, names, root / ".local" / "native-trials.log")
     run(root, "git", "add", "--", str(MANIFEST), str(PLANS), str(STRUCTURES))
     run(root, "git", "diff", "--cached", "--check")

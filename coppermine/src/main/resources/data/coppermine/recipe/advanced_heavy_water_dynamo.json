@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "coppermine:advanced_heavy_water_mill"
+    },
+    {
+      "item": "create:electron_tube"
+    },
+    {
+      "item": "coppermine:red_alloy_wire"
+    },
+    {
+      "item": "coppermine:red_alloy_wire"
+    }
+  ],
+  "result": {
+    "id": "coppermine:advanced_heavy_water_dynamo",
+    "count": 1
+  }
+}

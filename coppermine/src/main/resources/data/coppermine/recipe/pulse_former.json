@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "WCW",
+    " R "
+  ],
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "W": {
+      "item": "coppermine:red_alloy_wire"
+    },
+    "R": {
+      "item": "create:pulse_repeater"
+    }
+  },
+  "result": {
+    "id": "coppermine:pulse_former",
+    "count": 1
+  }
+}

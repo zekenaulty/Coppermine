@@ -56,7 +56,7 @@ def render(row, data, meta, swatches):
     if not src.getchannel("A").getbbox():
         return None, "invisible placeholder"
     # Copperline's painted shaft already ships at the primary resolution.
-    if row["Namespace"] == "mycraft" and name == "block/conduit_shaft":
+    if row["Namespace"] == "coppermine" and name == "block/conduit_shaft":
         return None, "native 64x mechanism"
     # Treat UV islands, tint masks and shared edges in the same coordinates at every tier.
     # Use the exact artwork at the source resolution for game-selected masks and flow fields.

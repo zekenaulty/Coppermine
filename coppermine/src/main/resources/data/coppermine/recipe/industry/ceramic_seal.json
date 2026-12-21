@@ -1,0 +1,14 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    { "item": "coppermine:quartz_chips" },
+    { "item": "coppermine:quartz_chips" },
+    { "item": "coppermine:clay_dust" }
+  ],
+  "results": [
+    {
+      "id": "coppermine:ceramic_seal",
+      "count": 1
+    }
+  ]
+}

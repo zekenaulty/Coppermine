@@ -1,0 +1,293 @@
+{
+  "textures": {
+    "particle": "coppermine:item/omni/chassis",
+    "chassis": "coppermine:item/omni/chassis",
+    "bearing": "coppermine:item/omni/drive_bearing"
+  },
+  "elements": [
+    {
+      "from": [
+        3.98,
+        10.38,
+        5.12
+      ],
+      "to": [
+        5.99,
+        13.06,
+        5.48
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#chassis"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#chassis"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#chassis"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#chassis"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#chassis"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#chassis"
+        }
+      }
+    },
+    {
+      "from": [
+        3.31,
+        9.71,
+        5.12
+      ],
+      "to": [
+        4.047,
+        13.73,
+        5.48
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        }
+      }
+    },
+    {
+      "from": [
+        3.98,
+        10.38,
+        10.52
+      ],
+      "to": [
+        5.99,
+        13.06,
+        10.88
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#chassis"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#chassis"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#chassis"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#chassis"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#chassis"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ],
+          "texture": "#chassis"
+        }
+      }
+    },
+    {
+      "from": [
+        3.31,
+        9.71,
+        10.52
+      ],
+      "to": [
+        4.047,
+        13.73,
+        10.88
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "up": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#chassis",
+          "tintindex": 1
+        }
+      }
+    }
+  ]
+}

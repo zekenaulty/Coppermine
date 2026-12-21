@@ -1,6 +1,6 @@
 # Personal monster arenas
 
-`/copperline monster arena` takes you to your own permanent arena in the Monster Arena world. Ten seconds after arrival, the first wave begins. Clear it, take a five-second breather, and fight the next wave. There is no final wave.
+`/coppermine monster arena` takes you to your own permanent arena in the Monster Arena world. Ten seconds after arrival, the first wave begins. Clear it, take a five-second breather, and fight the next wave. There is no final wave.
 
 When a hit would kill you there, the encounter ends and you return automatically to the dimension, position and facing from which you entered. You keep your **current** inventory, vanilla XP, skills and equipment progression. The arena preserves the actual player and equipment, including experience earned during the fight.
 
@@ -8,21 +8,21 @@ When a hit would kill you there, the encounter ends and you return automatically
 
 | Command | Behavior |
 |---|---|
-| `/copperline monster arena` | Enter your arena and begin a new attempt. While already inside, show status without resetting the encounter. |
-| `/copperline home arena` | Visit the same personal arena through the home command. |
-| `/copperline monster arena leave` | End the attempt and return early. |
-| `/copperline monster arena status` | Show the current wave, living monsters, personal best and any pending item recovery. |
-| `/copperline monster arena recover` | Move safely held menu overflow into free inventory space. Recovery also runs automatically outside the arena. |
+| `/coppermine monster arena` | Enter your arena and begin a new attempt. While already inside, show status without resetting the encounter. |
+| `/coppermine home arena` | Visit the same personal arena through the home command. |
+| `/coppermine monster arena leave` | End the attempt and return early. |
+| `/coppermine monster arena status` | Show the current wave, living monsters, personal best and any pending item recovery. |
+| `/coppermine monster arena recover` | Move safely held menu overflow into free inventory space. Recovery also runs automatically outside the arena. |
 
 These commands are available to ordinary players. Enter in Survival or Adventure, with Easy, Normal or Hard difficulty. Peaceful removes Minecraft monsters, so entry explains that requirement without changing the world's difficulty. Leave the creative Proving Ground before entering so the arena uses your normal equipment. Dismount, leave any bed, and close an open menu or cursor transaction first.
 
 ## Your arena home
 
-Each player receives an independent plot, including players who share an FTB team. Plots are 4,096 blocks apart in `mycraft:monster_arena`; the allocation persists in the Overworld's saved data. This follows the existing home-world pattern of separated locations in one dimension.
+Each player receives an independent plot, including players who share an FTB team. Plots are 4,096 blocks apart in `coppermine:monster_arena`; the allocation persists in the Overworld's saved data. This follows the existing home-world pattern of separated locations in one dimension.
 
 The arena is an enclosed octagonal hall with a tuff fighting floor, deepslate foundations, recessed barred archways, copper trim, hanging lights, and a glass-and-copper roof. Twelve copper floor marks identify the monster approaches. The south entrance faces across the floor. Monsters never appear within four blocks of the player.
 
-The hall is built once. Later visits keep its blocks and use the same personal plot. The server automatically protects the arena's chunks through its **Copperline Server** FTB team. You do not claim them, join another team, or spend your team's claim allowance. Existing arenas receive protection on their next visit. Ordinary visitors cannot build, dismantle or alter the protected hall; combat, food, loot and XP remain available. This home does not replace your normal bed, respawn anchor, active team home, or the selected home in another world.
+The hall is built once. Later visits keep its blocks and use the same personal plot. The server automatically protects the arena's chunks through its **Coppermine Server** FTB team. You do not claim them, join another team, or spend your team's claim allowance. Existing arenas receive protection on their next visit. Ordinary visitors cannot build, dismantle or alter the protected hall; combat, food, loot and XP remain available. This home does not replace your normal bed, respawn anchor, active team home, or the selected home in another world.
 
 The same server team protects the public hub. Its existing safeguards remain in place, while gates, manual reading, assay information and read-only exhibit inspections stay available. [Server protection](server-claims.md) explains the shared ownership, permissions and maintenance behavior.
 
@@ -46,7 +46,7 @@ Wave 1 starts with four adult zombies. The pool expands as you progress:
 
 Each later pool retains the earlier types. Enemy count is `min(24, 4 + floor((wave - 1) / 2))`. New waves increase health by 15% of the species' base health and direct damage by 6% of its base damage. Movement speed also grows by 1% of base speed per wave, up to a 35% increase. Health respects Minecraft's 1,024 maximum attribute value. Direct damage scaling applies to owned monster projectiles as well as melee hits.
 
-The live encounter is bounded to 24 wave monsters. There is no final-wave reward or special currency. Ordinary mob loot, XP and the existing Copperline combat, defense, marksmanship and pistol progression rules apply. Equipment supplied to monsters is not a source of free dropped weapons.
+The live encounter is bounded to 24 wave monsters. There is no final-wave reward or special currency. Ordinary mob loot, XP and the existing Coppermine combat, defense, marksmanship and pistol progression rules apply. Equipment supplied to monsters is not a source of free dropped weapons.
 
 Creepers are excluded, as are other terrain-changing or untracked summoning enemies. Arena zombies cannot break doors, pick up items, create reinforcements or convert into another mob type. Raiders cannot join raids. The arena biome has no ambient spawns.
 

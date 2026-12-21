@@ -3,7 +3,7 @@ from project_table import Pixels
 from processing_machines import box, frame, json_file, plate
 from math import sin,cos,pi
 
-def write_tex(name,p):p.save("block/"+name+".png");return "mycraft:block/"+name
+def write_tex(name,p):p.save("block/"+name+".png");return "coppermine:block/"+name
 
 def levels(name,frames,timing):
     f=Pixels(16,len(frames)*16);f.rows=[row for p in frames for row in p.rows]
@@ -12,7 +12,7 @@ def levels(name,frames,timing):
 def crusher_bearings(parts, textures, roll_centres, height):
     """Carry the roll journals out to the front gears, leaving the nip open to view."""
     textures["ironwork"] = "minecraft:block/polished_tuff"
-    textures["journal"] = "mycraft:block/clockwork_bearing"
+    textures["journal"] = "coppermine:block/clockwork_bearing"
     drive = roll_centres[0]
     parts.append(box("drive pedestal", [drive-1.15,4.25,1.65], [drive+1.15,height,2.95], "ironwork"))
     for x,y in [(x,height) for x in roll_centres] + [(drive,height-5.5)]:
@@ -59,10 +59,10 @@ def geared_crusher(active):
     drum_end=Pixels(16,16,"3e4b48");frame(drum_end,(1,1,14,14),"71827a","3e4b48")
     drum_end.box(3,3,12,12,"728071");drum_end.box(5,5,10,10,"8f7458");drum_end.box(6,6,9,9,"c0a379")
     drum_end.dot(7,7,"e3c599");drum_end.dot(8,8,"645f50");write_tex("crusher_drum_end",drum_end)
-    tex={"shell":"mycraft:block/quarry_iron","band":"mycraft:block/quarry_band","socket":"mycraft:block/crusher_drive_socket",
-         "grate":"mycraft:block/quarry_grate","plate":"mycraft:block/crusher_drive_plate"+suffix,
-         "west":"mycraft:block/crusher_flutes_west"+suffix,"east":"mycraft:block/crusher_flutes_east"+suffix,
-         "boss":"mycraft:block/crusher_drum_end","particle":"#shell"}
+    tex={"shell":"coppermine:block/quarry_iron","band":"coppermine:block/quarry_band","socket":"coppermine:block/crusher_drive_socket",
+         "grate":"coppermine:block/quarry_grate","plate":"coppermine:block/crusher_drive_plate"+suffix,
+         "west":"coppermine:block/crusher_flutes_west"+suffix,"east":"coppermine:block/crusher_flutes_east"+suffix,
+         "boss":"coppermine:block/crusher_drum_end","particle":"#shell"}
     bodies=[]
     def add(name,lo,hi,t,**faces):
         part=box(name,lo,hi,t,**faces)
@@ -112,20 +112,20 @@ def art():
         sides.append(write_tex("crucible_face_"+str(phase),p))
     for phase in range(3):
         floor="minecraft:block/lava_still" if phase==2 else "minecraft:block/tuff" if phase==0 else "minecraft:block/magma"
-        tex={"particle":"mycraft:block/crucible_stone","shell":"mycraft:block/crucible_stone","face":sides[phase],"floor":floor}
+        tex={"particle":"coppermine:block/crucible_stone","shell":"coppermine:block/crucible_stone","face":sides[phase],"floor":floor}
         bodies=[box("foot",[1,0,1],[15,3,15],"shell"),box("stone body",[.5,2,.5],[15.5,11.5,15.5],"shell",north="face",east="face",south="face",west="face"),
                 box("bowl",[2,11,2],[14,12.4 if phase==2 else 11.7,14],"shell",up="floor")]
         for a,b in [([0,11,0],[16,15,2]),([0,11,14],[16,15,16]),([0,11,2],[2,15,14]),([14,11,2],[16,15,14])]:bodies.append(box("rim",a,b,"shell"))
         json_file(f"models/block/stone_crucible_{phase}.json",{"parent":"minecraft:block/block","textures":tex,"elements":bodies})
-    json_file("blockstates/stone_crucible.json",{"variants":{f"phase={n}":{"model":f"mycraft:block/stone_crucible_{n}"} for n in range(3)}})
-    json_file("models/item/stone_crucible.json",{"parent":"mycraft:block/stone_crucible_0"})
+    json_file("blockstates/stone_crucible.json",{"variants":{f"phase={n}":{"model":f"coppermine:block/stone_crucible_{n}"} for n in range(3)}})
+    json_file("models/item/stone_crucible.json",{"parent":"coppermine:block/stone_crucible_0"})
     p=Pixels(16,16);b=p.box
     for i in range(10):
         b(2+i,11-i,4+i,12-i,"503a2a");b(2+i,10-i,3+i,11-i,"ad7950");p.dot(3+i,10-i,"d1a26c")
     for i in range(9):
         b(4+i,4+i,5+i,5+i,"583628");p.dot(4+i,4+i,"bf8050")
     for x,y in ((6,7),(7,7),(8,8),(7,9),(6,8)):p.dot(x,y,"e7bd7b")
-    p.save("item/fire_starter.png");json_file("models/item/fire_starter.json",{"parent":"minecraft:item/generated","textures":{"layer0":"mycraft:item/fire_starter"}})
+    p.save("item/fire_starter.png");json_file("models/item/fire_starter.json",{"parent":"minecraft:item/generated","textures":{"layer0":"coppermine:item/fire_starter"}})
     metal=plate(False);write_tex("quarry_iron",metal)
     band=Pixels(16,16,"76533d")
     band.box(0,0,15,2,"cc9a63");band.box(0,3,15,3,"a87950");band.box(0,12,15,13,"604735");band.box(0,14,15,15,"4c4139")
@@ -179,11 +179,11 @@ def art():
             for right in ((False,True) if kind=="paired_roll_crusher" else (False,)):
                 suff="_active" if active else ""
                 id=kind+("_right" if right else "_left" if kind=="paired_roll_crusher" else "")+suff
-                tex={"shell":"mycraft:block/quarry_iron","band":"mycraft:block/quarry_band","grate":"mycraft:block/quarry_grate","stone":"mycraft:block/quarry_millstone"+suff,"roll":"mycraft:block/quarry_roll"+suff,
-                     "arrow":"mycraft:block/roller_arrow_"+("right" if right else "left")+suff,"shaft":"create:block/axis","cap":"create:block/axis_top","particle":"#shell"}
+                tex={"shell":"coppermine:block/quarry_iron","band":"coppermine:block/quarry_band","grate":"coppermine:block/quarry_grate","stone":"coppermine:block/quarry_millstone"+suff,"roll":"coppermine:block/quarry_roll"+suff,
+                     "arrow":"coppermine:block/roller_arrow_"+("right" if right else "left")+suff,"shaft":"create:block/axis","cap":"create:block/axis_top","particle":"#shell"}
                 bodies=[]
                 if kind=="milling_column":
-                    tex.update(order="mycraft:block/column_order_plate",outlet="mycraft:block/column_outlet_plate")
+                    tex.update(order="coppermine:block/column_order_plate",outlet="coppermine:block/column_outlet_plate")
                     control=box("order plate",[5.05,11.85,.17],[10.95,15.65,1.04],"band",north="order")
                     control["faces"]["north"]["uv"]=[0,0,16,16]
                     rear=box("rear byproduct port",[4.5,4.7,15.04],[11.5,9.3,15.92],"shell",south="outlet")
@@ -213,7 +213,7 @@ def art():
                 state_model(id,{"textures":tex,"elements":bodies})
                 for facing,y in turns.items():
                     key=f"facing={facing},active={str(active).lower()}"+(f",right_head={str(right).lower()},integrated=false" if kind=="paired_roll_crusher" else "")
-                    variants[key]={"model":"mycraft:block/"+id,**({"y":y} if y else {})}
+                    variants[key]={"model":"coppermine:block/"+id,**({"y":y} if y else {})}
         if kind=="paired_roll_crusher":
             for active in (False,True):
                 model=geared_crusher(active)
@@ -221,7 +221,7 @@ def art():
                     # Both right_head values resolve, even for unusual command-placed states.
                     for right in (False,True):
                         key=f"facing={facing},active={str(active).lower()},right_head={str(right).lower()},integrated=true"
-                        variants[key]={"model":"mycraft:block/"+model,**({"y":y} if y else {})}
+                        variants[key]={"model":"coppermine:block/"+model,**({"y":y} if y else {})}
         json_file("blockstates/"+kind+".json",{"variants":variants})
-        json_file("models/item/"+kind+".json",{"parent":"mycraft:block/"+kind+("_integrated" if kind=="paired_roll_crusher" else "")})
+        json_file("models/item/"+kind+".json",{"parent":"coppermine:block/"+kind+("_integrated" if kind=="paired_roll_crusher" else "")})
 if __name__=="__main__":art()

@@ -1,7 +1,0 @@
-{
-  "parent": "mycraft:block/industrial_compact_water_mill",
-  "textures": {
-    "lid": "mycraft:block/power/dynamo_lid",
-    "detail_copper": "mycraft:block/power/power_trim"
-  }
-}

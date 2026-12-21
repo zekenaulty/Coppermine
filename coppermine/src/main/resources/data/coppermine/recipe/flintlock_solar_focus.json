@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "DPD",
+    " G ",
+    " S "
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "P": {
+      "item": "coppermine:concentrated_solar_panel"
+    },
+    "G": {
+      "item": "coppermine:glowstone_core"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "result": {
+    "id": "coppermine:flintlock_solar_focus"
+  }
+}

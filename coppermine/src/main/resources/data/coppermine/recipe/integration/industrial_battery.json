@@ -1,0 +1,28 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "CXC",
+      "YCY",
+      "CXC"
+    ],
+    "key": {
+      "C": {
+        "item": "coppermine:reinforced_battery"
+      },
+      "X": {
+        "item": "minecraft:redstone_block"
+      },
+      "Y": {
+        "item": "minecraft:lapis_block"
+      }
+    },
+    "result": {
+      "id": "coppermine:industrial_battery"
+    }
+  },
+  "requires": [
+    "solar_array"
+  ],
+  "receipt": "coppermine:quarry/made_industrial_battery"
+}

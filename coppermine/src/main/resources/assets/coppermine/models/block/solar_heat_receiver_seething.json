@@ -1,0 +1,7 @@
+{
+  "parent": "coppermine:block/solar_heat_receiver_none",
+  "textures": {
+    "wall": "coppermine:block/crucible_face_2",
+    "core": "minecraft:block/shroomlight"
+  }
+}

@@ -5,6 +5,8 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
 
 try:
     from PIL import Image
@@ -18,6 +20,20 @@ except ModuleNotFoundError as error:
 
 
 class LegacyItemsTests(unittest.TestCase):
+    def test_git_replay_reads_pre_rename_module_and_exports_to_current_namespace(self):
+        old = "demo/src/main/resources/assets/mycraft/textures/item"
+        archive = BytesIO()
+        with ZipFile(archive, "w") as pack:
+            pack.writestr(old + "/part.png", b"original")
+        with patch.object(legacy.subprocess, "run") as run:
+            run.return_value.returncode = 0
+            run.return_value.stdout = archive.getvalue()
+            with legacy._originals() as original:
+                self.assertEqual(original.read(legacy.PRE_BAKE_TEXTURES + "item/part.png"), b"original")
+            self.assertEqual(run.call_args.args[0][-3:], [legacy.REVISION, "--", old])
+        self.assertEqual(legacy.PREFIX, "assets/coppermine/textures/")
+        self.assertEqual(legacy.TEXTURES, "coppermine/src/main/resources/assets/coppermine/textures/")
+
     @staticmethod
     def fixture(color=(91, 65, 31, 255)):
         art = Image.new("RGBA", (64, 64))
@@ -61,7 +77,7 @@ class LegacyItemsTests(unittest.TestCase):
             path = root / "item/omni/base_0_gui.json"
             path.parent.mkdir(parents=True)
             name = "item/omni/base_0_fixed"
-            layers = {"layer0": "mycraft:" + name, "layer1": "mycraft:item/omni/base_0_metal"}
+            layers = {"layer0": "coppermine:" + name, "layer1": "coppermine:item/omni/base_0_metal"}
             path.write_text(json.dumps({"textures": layers}))
             self.assertEqual(legacy._pair(name, root), "item/omni/base_0_metal")
             layers["layer1"], layers["layer0"] = layers["layer0"], layers["layer1"]

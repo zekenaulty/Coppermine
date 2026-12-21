@@ -1,6 +1,6 @@
 # The Proving Ground
 
-The Proving Ground is a flat Creative dimension, `mycraft:proving_ground`, for testing village buildings and Underworks courts.
+The Proving Ground is a flat Creative dimension, `coppermine:proving_ground`, for testing village buildings and Underworks courts.
 
 - **One village of the largest size (2)** at the origin, on flat grass, so you can see how each foundation, path and
   lamp meets the ground.
@@ -19,8 +19,8 @@ Craft a **Proving Gate** from one dirt and one glass, shapeless. To travel, use 
 - Inside, it takes you back to the place you entered from. If that place is gone, it takes you to the Overworld
   spawn.
 
-The Drafting Hall has a fixed gate. Every visitor also gets one in their kit. `/copperline qa go` and
-`/copperline qa leave` do the same thing as the gate.
+The Drafting Hall has a fixed gate. Every visitor also gets one in their kit. `/coppermine qa go` and
+`/coppermine qa leave` do the same thing as the gate.
 
 Inside, you are in Creative with an **inventory of your own**:
 
@@ -29,7 +29,7 @@ Inside, you are in Creative with an **inventory of your own**:
 - Your first visit gives you a kit: the WorldEdit Wand, the six guides, eight survey markers, a Schematic Table and a
   Proving Gate.
 
-Leaving by any route swaps the inventories back. That includes team home gates, `/copperline home`, `/tp` and dying.
+Leaving by any route swaps the inventories back. That includes team home gates, `/coppermine home`, `/tp` and dying.
 A bed in the Proving Ground never becomes a respawn point.
 
 > [!NOTE]
@@ -39,20 +39,20 @@ A bed in the Proving Ground never becomes a respawn point.
 On your first visit you arrive in the Drafting Hall. The village and the showcase are built a few chunks at a time, and
 the chat tells you when each is ready. After that you arrive on the village plaza. The Proving Ground stays at noon with no weather, raids or natural monster spawns.
 
-The server config `serverconfig/mycraft-server.toml` has two settings in `[playtesting]`:
+The server config `serverconfig/coppermine-server.toml` has two settings in `[playtesting]`:
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| `provingGroundOpen` | `true` | Any player may use the gate and `/copperline qa`. Set `false` to allow only operators. |
+| `provingGroundOpen` | `true` | Any player may use the gate and `/coppermine qa`. Set `false` to allow only operators. |
 | `provingGroundFolder` | empty | Absolute folder for exports, history and the inbox. When empty, the `qa/` folder in the game folder is used. |
 
 ## The village and the showcase
 
 **The village.** Grass is at y 0, and the village is centered on the origin.
 
-- `/copperline qa rebuild village` lays the village out again with the same seed.
+- `/coppermine qa rebuild village` lays the village out again with the same seed.
 - To use a world style and a new seed, add `plain`, `sky`, `stone` or `ocean`, for example
-  `/copperline qa rebuild village sky`.
+  `/coppermine qa rebuild village sky`.
 
 A rebuild clears a 273-block square back to flat ground. It also removes the villagers and everything else in it.
 
@@ -68,7 +68,7 @@ A rebuild clears a 273-block square back to flat ground. It also removes the vil
 - decor
 - industry (the village industry plans)
 - pieces (streets, roads, lamps and the fitter's shop)
-- other (any further `mycraft:village/` or `mycraft:expedition/v1/` template)
+- other (any further `coppermine:village/` or `coppermine:expedition/v1/` template)
 
 Each village building is placed exactly as its template stores it:
 
@@ -90,13 +90,13 @@ Plots stand 20 blocks apart. On each plot:
   your notes. Exports carry every page.
 - **A sign** with the template's name.
 
-`/copperline qa goto <template>` takes you to a plot. `/copperline qa rebuild showcase` resets the village showcase from the
-current templates, live templates included. `/copperline qa rebuild plot <template>` resets one plot. A rebuild
+`/coppermine qa goto <template>` takes you to a plot. `/coppermine qa rebuild showcase` resets the village showcase from the
+current templates, live templates included. `/coppermine qa rebuild plot <template>` resets one plot. A rebuild
 discards edits, so export first.
 
 ## Review an Underworks court
 
-Use **`/copperline qa dungeons`** for the court directory. Click a hall name to visit it. The ledger and Schematic Table stand outside the markers near the entrance. On a visit to an existing Proving Ground, missing courts look for clear ground along the east aisle. The installer skips player builds and occupied sites. If every candidate for a hall is occupied, chat names the missing hall and you can make space for it later.
+Use **`/coppermine qa dungeons`** for the court directory. Click a hall name to visit it. The ledger and Schematic Table stand outside the markers near the entrance. On a visit to an existing Proving Ground, missing courts look for clear ground along the east aisle. The installer skips player builds and occupied sites. If every candidate for a hall is occupied, chat names the missing hall and you can make space for it later.
 
 1. Walk the room before flying over it. At Bellfoundry Ring, check whether you can see the gallery marksman from cover and get clear of the Colossus's hammer. At Counterweight Gallery, read the wall casting from the controls, then follow each piston to the weight it moves.
 2. Edit blocks in the frame. The Survey Vault seal carries the encounter definition. Inputs, spawn points, gate, lamps and payout outlet are positioned relative to its facing. If you relocate a lever, keep its connection to the sampled input or update the encounter definition in source.
@@ -112,7 +112,7 @@ The reserved court space is **41 wide × 14 high × 41 deep**, including the flo
 
 Up to four authors can rehearse at once. On first use, stay near the table while it finds a clear site. The search skips existing builds and occupants. You keep Creative flight and invulnerability while reviewing triggers, cover, spawn positions and gate operation. Use a Survival expedition to judge incoming damage, supplies and fight difficulty. Rehearsals award no campaign purse or dungeon field notes.
 
-For a permanent pack change, use the generator listed in the export's `owner` field. The two arenas use `scripts/dungeon_arenas.py` and the piston gallery uses `scripts/dungeon_puzzle.py`. Encounter definitions live in `demo/content/dungeons/`. Port both the physical edits and any changes to relative encounter anchors before regenerating the native template.
+For a permanent pack change, use the generator listed in the export's `owner` field. The two arenas use `scripts/dungeon_arenas.py` and the piston gallery uses `scripts/dungeon_puzzle.py`. Encounter definitions live in `coppermine/content/dungeons/`. Port both the physical edits and any changes to relative encounter anchors before regenerating the native template.
 
 The export records the room as it stands. Unwaxed copper can oxidize while you review it. If that patina appears in the diff, use the ledger to say whether it belongs in the shipped room.
 
@@ -145,7 +145,7 @@ marker screen and the table screen both edit them, and **Save** applies them to 
 
 | Setting | Meaning |
 | --- | --- |
-| Schematic name | The template id, such as `village/homes/my_cottage`. The `mycraft` namespace is assumed; write `minecraft:` in front for a vanilla house. |
+| Schematic name | The template id, such as `village/homes/my_cottage`. The `coppermine` namespace is assumed; write `minecraft:` in front for a vanilla house. |
 | Down | Layers below the markers' own layer that the box includes: foundations, cellars, the dirt under a path. `0` starts at the markers' layer. A negative value starts above it. Range -16 to 64. |
 | Height | Layers counted up from the markers' own layer. Range 0 to 64. |
 | Height: auto | Ignore Height and reach the tallest block inside the frame, up to 64 layers. The box grows as you build. |
@@ -157,7 +157,7 @@ Every button saves the typed settings first, then acts:
 | Save | Applies the settings to every marker of the group. |
 | Link markers | Frames the nearest marker group again. |
 | Select | Makes the box your WorldEdit selection, so `/we` commands and the outline work on it. |
-| Export | Like `/copperline qa export <name>` on the box: writes the template, the `.json` with its diff, and history. On a showcase plot the ledger notes come along. |
+| Export | Like `/coppermine qa export <name>` on the box: writes the template, the `.json` with its diff, and history. On a showcase plot the ledger notes come along. |
 | Go live | Like `export`, then publishes the template in this world save. |
 | Revert | Removes the live template, and rebuilds the plot when this is a showcase plot. |
 | Rebuild | Resets a showcase plot from the current template. Edits are lost. |
@@ -168,11 +168,11 @@ breaking a marker does the same. Markers break at a touch, give light and let yo
 
 ## Commands
 
-Every command is under `/copperline qa`:
+Every command is under `/coppermine qa`:
 
 | Command | Does |
 | --- | --- |
-| `/copperline qa` | Status: what is built, the queue, and the export and inbox folders. Click a folder to copy its path. |
+| `/coppermine qa` | Status: what is built, the queue, and the export and inbox folders. Click a folder to copy its path. |
 | `go`, `leave` | In and out, like the gate. |
 | `village`, `hall`, `goto <template>` | Moves you inside. From outside, these take you in first. |
 | `dungeons` | Visits the dungeon wing and lists its courts. Click a name to visit its plot. |
@@ -191,7 +191,7 @@ Commands run from the console or a function need operator level 2.
 
 ## Exporting for an agent
 
-`/copperline qa export` writes two files in `qa/exports/<namespace>/<path>` in the game folder:
+`/coppermine qa export` writes two files in `qa/exports/<namespace>/<path>` in the game folder:
 
 - `<path>.nbt`, the template;
 - `<path>.json`, the hand-off for the agent.
@@ -239,20 +239,20 @@ When the user asks you to pick up Proving Ground exports:
        changing it.
    - **`hand`.** Replace `owner.shipped` with the exported nbt.
    - **`new`.** Copy the nbt to `owner.shipped`. Add it to a pool in
-     `data/mycraft/worldgen/template_pool/expedition/v1/`, or use the steps in [WorldEdit](worldedit.md#building-for-villages).
+     `data/coppermine/worldgen/template_pool/expedition/v1/`, or use the steps in [WorldEdit](worldedit.md#building-for-villages).
      A building needs a `minecraft:building_entrance` jigsaw.
    - **`vanilla`.** This is a Minecraft plains template. You can ship the change as an override under
-     `data/minecraft/structure/`, which also changes vanilla villages. Or copy it under `mycraft:` and point the pool
+     `data/minecraft/structure/`, which also changes vanilla villages. Or copy it under `coppermine:` and point the pool
      at the copy.
 3. Run the GameTest suite and open the pull request as usual.
 4. To give the user a fixed template before a release, write it to `qa/inbox/<namespace>/<path>.nbt`. Then ask them to
-   run `/copperline qa import`.
+   run `/coppermine qa import`.
 5. Once a jar with the change is installed, ask the user to revert the live template:
-   `/copperline qa revert <template>`.
+   `/coppermine qa revert <template>`.
 
 ## Live templates
 
-`/copperline qa live` and `/copperline qa import` write the template into the world save's
+`/coppermine qa live` and `/coppermine qa import` write the template into the world save's
 `generated/<namespace>/structures/` folder. They also drop the cached copy. Minecraft reads that folder before any
 data pack, so:
 
@@ -264,7 +264,7 @@ data pack, so:
 - **A half-built village can mix versions.** It may place the new template into an area sized for the old one. Change
   live templates away from half-explored villages.
 
-`/we template save` also writes into the same folder, as `mycraft:<category>/<name>`.
+`/we template save` also writes into the same folder, as `coppermine:<category>/<name>`.
 
-`/copperline qa overrides` lists every live template. It marks one as safe to revert when it matches the shipped
+`/coppermine qa overrides` lists every live template. It marks one as safe to revert when it matches the shipped
 template block for block.

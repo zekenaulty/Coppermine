@@ -39,14 +39,14 @@ def emit(folder, plan, compiled):
     write_json(folder / "encounter.json", room)
     (folder / "room.nbt").write_bytes(payload)
     (folder / "preview.html").write_text(preview, encoding="utf-8")
-    write_json(folder / "checks.json", dict(checks, template="mycraft:"+name, structure_sha256=digest,
+    write_json(folder / "checks.json", dict(checks, template="coppermine:"+name, structure_sha256=digest,
                                             status="candidate", native_rehearsal="pending"))
     # Only two entries. No worldgen pools, functions, overrides of shipped rooms, or model-supplied NBT.
     pack = {"pack": {"pack_format": 48, "description": "Underworks rehearsal | " + plan["title"]}}
     with ZipFile(folder / (slug+".zip"), "x", compression=ZIP_STORED) as archive:
         archive.writestr(ZipInfo("pack.mcmeta"), json.dumps(pack))
-        archive.writestr(ZipInfo("data/mycraft/structure/" + name + ".nbt"), payload)
-    return "mycraft:" + name
+        archive.writestr(ZipInfo("data/coppermine/structure/" + name + ".nbt"), payload)
+    return "coppermine:" + name
 
 
 def main(argv=None):
@@ -85,7 +85,7 @@ def main(argv=None):
                                       previous=previous)
         draft = emit(args.out, plan, compiled)
         print(f"Review candidate: {plan['title']}\n{args.out.resolve() / 'preview.html'}")
-        print(f"After enabling the ZIP in a QA world: /copperline qa dungeons\n/copperline qa goto {draft}")
+        print(f"After enabling the ZIP in a QA world: /coppermine qa dungeons\n/coppermine qa goto {draft}")
     except (ValueError, RuntimeError, OSError, RecursionError) as exc:
         parser.exit(1, f"Studio stopped: {exc}\n")
 

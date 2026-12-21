@@ -1,0 +1,29 @@
+{
+  "type": "coppermine:refinery_sifting",
+  "input": "minecraft:sand",
+  "mesh": "coppermine:copper_mesh",
+  "results": [
+    {
+      "item": "coppermine:quartz_chips",
+      "count": 2
+    },
+    {
+      "item": "coppermine:clay_dust"
+    },
+    {
+      "item": "coppermine:tin_fines"
+    },
+    {
+      "item": "coppermine:coal_dust",
+      "chance_percent": 25
+    },
+    {
+      "item": "coppermine:luminous_grit",
+      "count": 2
+    },
+    {
+      "item": "coppermine:gold_fines",
+      "chance_percent": 30
+    }
+  ]
+}

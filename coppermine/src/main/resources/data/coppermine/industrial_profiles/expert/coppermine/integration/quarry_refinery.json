@@ -1,0 +1,19 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": ["MCM", "FRF", " A "],
+    "key": {
+      "M": { "item": "create:millstone" },
+      "C": { "item": "create:chute" },
+      "R": { "item": "coppermine:paired_roll_crusher" },
+      "A": { "item": "create:andesite_casing" },
+      "F": { "item": "coppermine:pressure_frame" }
+    },
+    "result": { "id": "coppermine:quarry_refinery" }
+  },
+  "requires": [
+    "quarry_mill",
+    "quarry_rolls"
+  ],
+  "receipt": "coppermine:quarry/made_refinery"
+}

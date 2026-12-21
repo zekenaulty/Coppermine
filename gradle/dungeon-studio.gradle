@@ -4,22 +4,22 @@ gradle.projectsEvaluated {
     def p = gradle.rootProject
     def library = p.findProperty('studioLibrary')
     def draft = p.findProperty('studioPack')
-    if (!p.hasProperty('demo') || !p.hasProperty('copperTests') || (library == null) == (draft == null))
-        throw new GradleException('Supply -Pdemo -PcopperTests and either -PstudioPack or -PstudioLibrary')
+    if (!p.shippingGame || !p.hasProperty('copperTests') || (library == null) == (draft == null))
+        throw new GradleException('Supply -Pcoppermine -PcopperTests and either -PstudioPack or -PstudioLibrary')
     def id = null
     if (draft != null) {
         def archive = p.file(draft)
         if (!archive.isFile() || !(archive.name ==~ /[a-z][a-z0-9_]{2,30}_[0-9a-f]{8}\.zip/))
             throw new GradleException('Use the original ZIP filename printed by the dungeon studio')
         id = 'underworks_drafts/v1/' + (archive.name - '.zip')
-        def path = 'data/mycraft/structure/' + id + '.nbt'
+        def path = 'data/coppermine/structure/' + id + '.nbt'
         p.tasks.named('processResources').configure {
             from(p.zipTree(archive)) { include path }
         }
     }
     def selected = ['CopperlineGameTests', 'ProvingGroundGameTests', 'SurveyGameTests',
                     'SurveyTrialGameTests', 'UnderworksCourtGameTests'] as Set
-    p.sourceSets.main.java.srcDir('demo/src/studiotest/java')
+    p.sourceSets.main.java.srcDir('coppermine/src/studiotest/java')
     p.sourceSets.main.java.exclude { e ->
         e.file.path.replace(File.separatorChar, '/' as char).contains('/src/testmod/java/') &&
             e.name.endsWith('.java') && !(e.name.startsWith('Dungeon') && e.name.endsWith('GameTests.java')) &&
@@ -28,8 +28,8 @@ gradle.projectsEvaluated {
     p.layout.buildDirectory = p.file('build/underworks-studio')
     p.neoForge.runs.named('gameTestServer') {
         gameDirectory = p.file('runs/underworks-studio')
-        if (id != null) systemProperty 'mycraft.studioDraft', id
-        if (library != null) systemProperty 'mycraft.studioLibrary', p.file(library).absolutePath
+        if (id != null) systemProperty 'coppermine.studioDraft', id
+        if (library != null) systemProperty 'coppermine.studioLibrary', p.file(library).absolutePath
         jvmArgument '-Xmx2560m'
     }
 }

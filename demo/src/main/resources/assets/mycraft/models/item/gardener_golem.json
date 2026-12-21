@@ -1,5 +1,0 @@
-{
-  "parent": "mycraft:item/bench_golem_base",
-  "loader": "mycraft:bench_golem",
-  "role": "gardener"
-}

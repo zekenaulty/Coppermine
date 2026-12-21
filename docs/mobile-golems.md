@@ -18,7 +18,7 @@ Travel spends two drive units per active tick. Admission reserves `512 + 160 × 
 
 ## Register places with the Omni-Tool
 
-1. Hold your Omni-Tool, look at a golem dock or walking golem, and press **R** (`Golem Link`, configurable under **Copperline Equipment**).
+1. Hold your Omni-Tool, look at a golem dock or walking golem, and press **R** (`Golem Link`, configurable under **Coppermine Equipment**).
 2. Look at a storage, conveyor, fluid, table or pot block face and press **R** to register that location and side. Pressing **R** on the same face again removes it.
 3. Press **R** while looking into the air (or at an ordinary floor/wall) to inspect the linked worker and its registered locations in chat, or press **Shift + R** on the golem to open its **Power and routes** screen.
 
@@ -69,7 +69,7 @@ Craft a **Companion Rotor** and use it on the companion. The rotor spins up to f
 
 1. Crouch-use a **Workshop Survey Receiver** on a Project Table or Advanced Refinery.
 2. Crouch-use a **Golem Radio** on that workshop to pair it, then use the radio on your companion. A crouch-use fits it to an existing docked worker instead. That worker records the ports it actually reaches on its normal routes.
-3. Take the companion exploring. It records visible ores, landmarks, Copperline machines and selected Create logistics blocks. The pack's `mycraft:companion_survey` block tag controls that list. Trail points go into the report in travel order. Use a vanilla compass on the companion to mark a waypoint at your feet. Rename the compass at an anvil if you want a named waypoint.
+3. Take the companion exploring. It records visible ores, landmarks, Coppermine machines and selected Create logistics blocks. The pack's `coppermine:companion_survey` block tag controls that list. Trail points go into the report in travel order. Use a vanilla compass on the companion to mark a waypoint at your feet. Rename the compass at an anvil if you want a named waypoint.
 4. Crouch-use a blank **Book** on the workshop to collect a **Workshop Survey** with coordinates, dimensions and time remaining. The book keeps its snapshot. The workshop keeps recent readings for **three hours of running server time**. Revisiting a place refreshes its reading.
 
 The paired receiver works across dimensions while loaded. When it is unavailable, the golem retains a bounded recent report and retries. Moving to a new workshop address requires pairing again. An in-place refinery upgrade preserves the receiver, readings and radio pairing.

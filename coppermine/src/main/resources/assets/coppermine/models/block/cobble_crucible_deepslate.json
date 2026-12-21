@@ -1,0 +1,6 @@
+{
+  "parent": "coppermine:block/cobble_crucible",
+  "textures": {
+    "cobble": "minecraft:block/cobbled_deepslate"
+  }
+}

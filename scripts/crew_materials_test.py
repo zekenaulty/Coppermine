@@ -64,11 +64,11 @@ class CrewTests(unittest.TestCase):
         needed = {f.relative_to(ROOT).as_posix()[:-4] for family in ("entity", "models/armor")
                   for f in (ROOT / family).rglob("*.png")}
         needed -= {"entity/bench_golem"} | {k for k in needed if k.startswith("entity/villager/")}
-        self.assertEqual(needed, {k for ns, k in crew.SUPPORTED if ns == "mycraft"})
+        self.assertEqual(needed, {k for ns, k in crew.SUPPORTED if ns == "coppermine"})
         for name in sorted(needed):
             with self.subTest(name=name):
                 data = (ROOT / (name + ".png")).read_bytes()
-                output = self.check("mycraft", name, data)
+                output = self.check("coppermine", name, data)
                 if name.startswith("entity/zombie_villager/"):
                     peer = (ROOT / (name.replace("zombie_villager", "villager") + ".png")).read_bytes()
                     self.assertEqual(output, entities.fitted(peer, "villager", self.swatches))
@@ -86,7 +86,7 @@ class CrewTests(unittest.TestCase):
     def test_reject_reprocessing_and_unknown_layouts(self):
         layer = "entity/work_belt"
         data = (ROOT / (layer + ".png")).read_bytes()
-        row = dict(Namespace="mycraft", Texture=layer, Animated="False")
+        row = dict(Namespace="coppermine", Texture=layer, Animated="False")
         output, _ = crew.render(row, data, None, self.swatches)
         self.assertIsNone(crew.render(row, output[64], None, self.swatches)[0])
         self.assertIsNone(crew.render(row, data, b"{}", self.swatches)[0])

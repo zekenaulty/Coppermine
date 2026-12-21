@@ -61,7 +61,7 @@ class WheelMaterialsTests(unittest.TestCase):
     def test_reject_unverified_input(self):
         row, image = self.fixture("axis")
         data = wm.png(image)
-        for change in ({"Animated": "True"}, {"Namespace": "mycraft"}, {"Texture": "block/shaft"}):
+        for change in ({"Animated": "True"}, {"Namespace": "coppermine"}, {"Texture": "block/shaft"}):
             self.assertIsNone(wm.render(row | change, data, None, self.swatches)[0])
         self.assertIsNone(wm.render(row, data, b"{}", self.swatches)[0])
         self.assertIsNone(wm.render(row, wm.png(image.resize((32, 32))), None, self.swatches)[0])

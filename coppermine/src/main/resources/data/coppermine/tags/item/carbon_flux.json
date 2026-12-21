@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "coppermine:coal_dust",
+    "create:cinder_flour"
+  ]
+}

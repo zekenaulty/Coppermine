@@ -42,7 +42,7 @@ CHOICES = {
     "#c:storage_blocks/copper": "minecraft:copper_block", "#c:plates/gold": "create:golden_sheet",
     "#c:ingots/gold": "minecraft:gold_ingot", "#c:stones": "minecraft:stone", "#c:ingots/brass": "create:brass_ingot",
     "#c:gems/quartz": "minecraft:quartz", "#c:dusts/redstone": "minecraft:redstone",
-    "mycraft:stone_crucible OR minecraft:furnace": "minecraft:furnace",
+    "coppermine:stone_crucible OR minecraft:furnace": "minecraft:furnace",
     "minecraft:smooth_stone OR minecraft:bricks": "minecraft:smooth_stone",
     "minecraft:hopper OR create:chute": "create:chute",
 }
@@ -98,7 +98,7 @@ def step(recipe: dict) -> Step:
 
 
 def lock(root: Path):
-    mods = json.loads((root / "demo/mods.lock.json").read_text())["mods"]
+    mods = json.loads((root / "coppermine/mods.lock.json").read_text())["mods"]
     create = next(m for m in mods if m["id"] == "create")
     return {"minecraft": json.loads((root / "pack.lock.json").read_text())["minecraft"],
             "create": create["version"], "sha256": create["sha256"]}
@@ -107,7 +107,7 @@ def lock(root: Path):
 def refresh(root: Path, minecraft: Path, create: Path):
     info = lock(root)
     if sha256(create.read_bytes()).hexdigest() != info["sha256"]:
-        raise ValueError("Create jar does not match demo/mods.lock.json")
+        raise ValueError("Create jar does not match coppermine/mods.lock.json")
     facts = {}
     with ZipFile(minecraft) as jar:
         if json.loads(jar.read("version.json"))["id"] != info["minecraft"]:
@@ -118,7 +118,7 @@ def refresh(root: Path, minecraft: Path, create: Path):
                 recipe = json.loads(jar.read(f"data/{namespace}/recipe/{name}.json"))
                 facts[f"{namespace}:{name}"] = asdict(step(recipe))
             # A second installed native route would be unaffected by the chosen overlay.
-            replaced = {key for mode in PROFILES for key, _ in overrides(root / "demo/src/main/resources/data", mode)
+            replaced = {key for mode in PROFILES for key, _ in overrides(root / "coppermine/src/main/resources/data", mode)
                         if key.startswith(namespace + ":")}
             protected = {item for key in replaced for item in facts[key]["make"]}
             prefix = "data/" + namespace + "/recipe/"
@@ -140,19 +140,19 @@ def authored(data: Path):
 
 
 def overrides(data: Path, mode: str):
-    folder = data / "mycraft/industrial_profiles" / mode
+    folder = data / "coppermine/industrial_profiles" / mode
     for path in sorted(folder.rglob("*.json")):
         namespace, name = path.relative_to(folder).with_suffix("").as_posix().split("/", 1)
         yield f"{namespace}:{name}", json.loads(path.read_text(encoding="utf-8"))
 
 
 def recipes(root: Path, mode: str) -> dict[str, Step]:
-    data = root / "demo/src/main/resources/data"
+    data = root / "coppermine/src/main/resources/data"
     sources = json.loads(SOURCES.read_text(encoding="utf-8"))
     if sources.pop("lock") != lock(root):
         raise ValueError("Native dependencies changed. Refresh and review the selected routes.")
     routes = {key: Step(**fact) for key, fact in sources.items()}
-    routes["mycraft:strip/minecraft/stripped_oak_log"] = Step("strip", {"minecraft:oak_log": 1}, {"minecraft:stripped_oak_log": 1})
+    routes["coppermine:strip/minecraft/stripped_oak_log"] = Step("strip", {"minecraft:oak_log": 1}, {"minecraft:stripped_oak_log": 1})
     base = dict(authored(data))
     variants = dict(overrides(data, mode))
     for key, recipe in variants.items():
@@ -164,15 +164,15 @@ def recipes(root: Path, mode: str) -> dict[str, Step]:
     for key, recipe in base.items():
         if key in variants:
             continue
-        if (key.startswith(("mycraft:industry/", "mycraft:compound_gearbox"))
-                or key == "mycraft:sifting/fiber_mesh_from_sand"
+        if (key.startswith(("coppermine:industry/", "coppermine:compound_gearbox"))
+                or key == "coppermine:sifting/fiber_mesh_from_sand"
                 or any(item["item"] in SUPPLY_CHAIN for item in outputs(recipe))):
             routes[key] = step(recipe)
     # A separate, unpriced local path to a profile product can defeat the chosen mode.
-    protected = {item for key, op in routes.items() if key in variants or key.startswith("mycraft:industry/")
+    protected = {item for key, op in routes.items() if key in variants or key.startswith("coppermine:industry/")
                  for item in op.make}
     for key, recipe in base.items():
-        if key not in variants and not key.startswith(("mycraft:industry/", "mycraft:compound_gearbox")):
+        if key not in variants and not key.startswith(("coppermine:industry/", "coppermine:compound_gearbox")):
             if any(item["item"] in protected for item in outputs(recipe)):
                 raise ValueError(f"Review alternative producer {key} in {mode}")
     check_recycling({**base, **variants}, protected)
@@ -199,7 +199,7 @@ def check_recycling(recipes, protected):
             pending.extend(consumers[node] - visited)
 
 
-SUPPLY_CHAIN = {"mycraft:" + key for key in set(ORDERS) | {
+SUPPLY_CHAIN = {"coppermine:" + key for key in set(ORDERS) | {
     "tool_drive_bearing", "cobble_crucible", "deepslate_crucible_core", "project_table", "five_stage_gear_train",
     "remote_cog", "remote_conduit", "concentrated_solar_panel", "radiant_solar_panel",
     "solar_hearth", "concentrated_solar_hearth", "radiant_solar_hearth", "glowstone_core", "insulated_thermal_cell",
@@ -212,7 +212,7 @@ def producers(routes: dict[str, Step]):
     for key, op in routes.items():
         if key == "create:crafting/materials/andesite_alloy":
             continue  # Reserved for the equipment bootstrap check.
-        if key.startswith("mycraft:compound_gearbox") and key.endswith(("_from_stage", "_from_train")):
+        if key.startswith("coppermine:compound_gearbox") and key.endswith(("_from_stage", "_from_train")):
             continue
         for item in op.make:
             if item in by_item or item in RAW:
@@ -309,7 +309,7 @@ def check_bootstrap(routes, book):
 
 def check_gears(routes, book):
     for stage in range(1, 7):
-        item = "mycraft:compound_gearbox" + (f"_{stage}" if stage > 1 else "")
+        item = "coppermine:compound_gearbox" + (f"_{stage}" if stage > 1 else "")
         direct = expand(book, item, 1)
         for suffix in ("_from_stage", "_from_train") if stage >= 5 else ("_from_stage",):
             recipe = routes[item + suffix]
@@ -345,7 +345,7 @@ def audit(root: Path):
         for item in book:
             expand(book, item, 1)  # Includes changed routes outside the reported orders.
         for key, count in ORDERS.items():
-            item = key if ":" in key else f"mycraft:{key}"
+            item = key if ":" in key else f"coppermine:{key}"
             orders[key][mode] = expand(book, item, count)
     check_growth(orders)
     return orders
@@ -409,7 +409,7 @@ def tables(orders):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--root", type=Path, default=ROOT, help="Source checkout containing demo/src/main/resources")
+    cli.add_argument("--root", type=Path, default=ROOT, help="Source checkout containing coppermine/src/main/resources")
     cli.add_argument("--refresh", type=Path, nargs=2, metavar=("MINECRAFT_JAR", "CREATE_JAR"),
                      help="Rebuild the native quantity table from the pinned client and Create jars")
     mode = cli.add_mutually_exclusive_group()

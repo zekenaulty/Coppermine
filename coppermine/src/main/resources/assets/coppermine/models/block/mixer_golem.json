@@ -1,0 +1,6 @@
+{
+  "parent": "coppermine:block/bench_golem_dock",
+  "textures": {
+    "role": "minecraft:block/weathered_cut_copper"
+  }
+}

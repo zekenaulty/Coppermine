@@ -112,8 +112,8 @@ Minecraft behavior; deliberately applying Mending can use collected XP orbs.
 
 The player also develops **Marksmanship**, shared by bows, crossbow arrows and
 the flintlock. The pistol's equipment rank stays on its item; Marksmanship
-stays with the player when changing weapons. Use `/copperline marksmanship`
-for its summary or `/copperline skills` to see it alongside the other skills.
+stays with the player when changing weapons. Use `/coppermine marksmanship`
+for its summary or `/coppermine skills` to see it alongside the other skills.
 
 Press **K** or use the inventory **Skills** button to invest available
 Marksmanship experience in its [passive tree](skill-trees.md). Ballistics,
@@ -235,11 +235,11 @@ destruction and loss still apply; this release does not add a pistol soulbond.
 
 ## Source records
 
-- [Pistol use and ammunition](../demo/src/main/java/dev/mycraft/copperline/FlintlockPistol.java)
-- [Authoritative projectile](../demo/src/main/java/dev/mycraft/copperline/FlintlockShot.java)
-- [Progression and workshop costs](../demo/src/main/java/dev/mycraft/copperline/PistolProgression.java)
-- [Shared Marksmanship](../demo/src/main/java/dev/mycraft/copperline/MarksmanshipSkill.java)
-- [Equipment bench](../demo/src/main/java/dev/mycraft/copperline/ToolmakingMenu.java)
-- [Recipes](../demo/src/main/resources/data/mycraft/recipe/)
-- [Authored quest cards](../demo/content/chapters/08-toolmaking.json)
+- [Pistol use and ammunition](../coppermine/src/main/java/dev/zythis/coppermine/FlintlockPistol.java)
+- [Authoritative projectile](../coppermine/src/main/java/dev/zythis/coppermine/FlintlockShot.java)
+- [Progression and workshop costs](../coppermine/src/main/java/dev/zythis/coppermine/PistolProgression.java)
+- [Shared Marksmanship](../coppermine/src/main/java/dev/zythis/coppermine/MarksmanshipSkill.java)
+- [Equipment bench](../coppermine/src/main/java/dev/zythis/coppermine/ToolmakingMenu.java)
+- [Recipes](../coppermine/src/main/resources/data/coppermine/recipe/)
+- [Authored quest cards](../coppermine/content/chapters/08-toolmaking.json)
 - [Issue #58](https://github.com/zekenaulty/Coppermine/issues/58)

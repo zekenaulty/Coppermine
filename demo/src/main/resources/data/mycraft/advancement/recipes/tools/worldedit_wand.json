@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:recipes/root",
-  "criteria": {
-    "has_stick": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "minecraft:stick"}]}},
-    "has_recipe": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipe": "mycraft:worldedit_wand"}}
-  },
-  "requirements": [["has_stick", "has_recipe"]],
-  "rewards": {"recipes": ["mycraft:worldedit_wand"]}
-}

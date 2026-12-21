@@ -19,18 +19,18 @@ ROOT = Path(__file__).resolve().parents[1]
 BASELINE = "4f52bac6aaa4cbddd823b8a57274d4a3a60bab33"
 PREFIX = "progression-2026-12-12"
 MESH_ORDER = ("fiber", "iron", "copper", "brass", "gold", "diamond")
-DATA = "demo/src/main/resources/data/"
-JAVA = "demo/src/main/java/dev/mycraft/copperline/"
+DATA = "coppermine/src/main/resources/data/"
+JAVA = "coppermine/src/main/java/dev/zythis/coppermine/"
 REPO = "https://github.com/zekenaulty/Coppermine/blob/"
 MASTERY = {
-    "kiln": "mycraft:field/kiln", "press": "mycraft:resonance/pressed",
-    "return_freight": "mycraft:resonance/return_freight",
-    "geared_line": "mycraft:hydraulics/geared_line", "heavy_line": "mycraft:hydraulics/heavy_line",
-    "fan_wash": "mycraft:fanworks/water_trial", "fan_blast": "mycraft:fanworks/lava_trial",
-    "quarry_mill": "mycraft:quarry/mill_trial", "quarry_rolls": "mycraft:quarry/roll_trial",
-    "crusher_grit": "mycraft:quarry/crusher_grit", "quarry_fines": "mycraft:quarry/quarry_fines",
-    "solar_array": "mycraft:quarry/solar_kindled", "golemwork": "mycraft:quarry/made_gardener_golem",
-    "survey": "mycraft:field/survey",
+    "kiln": "coppermine:field/kiln", "press": "coppermine:resonance/pressed",
+    "return_freight": "coppermine:resonance/return_freight",
+    "geared_line": "coppermine:hydraulics/geared_line", "heavy_line": "coppermine:hydraulics/heavy_line",
+    "fan_wash": "coppermine:fanworks/water_trial", "fan_blast": "coppermine:fanworks/lava_trial",
+    "quarry_mill": "coppermine:quarry/mill_trial", "quarry_rolls": "coppermine:quarry/roll_trial",
+    "crusher_grit": "coppermine:quarry/crusher_grit", "quarry_fines": "coppermine:quarry/quarry_fines",
+    "solar_array": "coppermine:quarry/solar_kindled", "golemwork": "coppermine:quarry/made_gardener_golem",
+    "survey": "coppermine:field/survey",
 }
 
 
@@ -116,13 +116,13 @@ def expected_results(recipe: dict) -> Counter:
 def finished_results(raw: Counter) -> Counter:
     """Existing automatic packing/washing equivalents; exclude finishing latency."""
     packing = {
-        "mycraft:quartz_chips": ("minecraft:quartz", 1/4),
-        "mycraft:luminous_grit": ("minecraft:glowstone_dust", 1/4),
-        "mycraft:lapis_concentrate": ("minecraft:lapis_lazuli", 1/4),
-        "mycraft:clay_dust": ("minecraft:clay_ball", 1/4),
-        **{f"mycraft:{metal}_fines": (f"{namespace}:{metal}_ingot", 2/9)
+        "coppermine:quartz_chips": ("minecraft:quartz", 1/4),
+        "coppermine:luminous_grit": ("minecraft:glowstone_dust", 1/4),
+        "coppermine:lapis_concentrate": ("minecraft:lapis_lazuli", 1/4),
+        "coppermine:clay_dust": ("minecraft:clay_ball", 1/4),
+        **{f"coppermine:{metal}_fines": (f"{namespace}:{metal}_ingot", 2/9)
            for metal, namespace in (("iron", "minecraft"), ("copper", "minecraft"),
-                                    ("zinc", "create"), ("gold", "minecraft"), ("tin", "mycraft"))},
+                                    ("zinc", "create"), ("gold", "minecraft"), ("tin", "coppermine"))},
     }
     result = Counter()
     for item, count in raw.items():
@@ -136,9 +136,9 @@ def rate_model(recipes: list[dict], advanced_source: str, config_source: str) ->
     def add(machine, mode, rpm, output, rate, formula, source, notes=""):
         rates.append(dict(machine=machine, mode=mode, rpm=rpm, output=output,
                           expected_per_minute=round(rate, 8), formula=formula,
-                          source=source if source.startswith("demo/") else JAVA+source, notes=notes))
+                          source=source if source.startswith("coppermine/") else JAVA+source, notes=notes))
     by_id = {row["id"]: row["raw"] for row in recipes}
-    sifting = [row for row in recipes if row["type"] == "mycraft:refinery_sifting"]
+    sifting = [row for row in recipes if row["type"] == "coppermine:refinery_sifting"]
     def tier(row):
         name = row["raw"]["mesh"].split(":", 1)[1].removesuffix("_mesh")
         return (MESH_ORDER.index(name) if name in MESH_ORDER else len(MESH_ORDER), name)
@@ -149,9 +149,9 @@ def rate_model(recipes: list[dict], advanced_source: str, config_source: str) ->
     efficiency = float(efficiency_match[1]) if efficiency_match else 1.0
     gravel_base = expected_results(by_id["create:crushing/gravel"])
     cobble_time = by_id["create:milling/cobblestone"].get("processing_time", 250)
-    sand_time = by_id["mycraft:milling/sand"].get("processing_time", 250)
+    sand_time = by_id["coppermine:milling/sand"].get("processing_time", 250)
     gravel_time = by_id["create:crushing/gravel"].get("processing_time", 250)
-    deep_time = by_id["mycraft:crushing/cobbled_deepslate"].get("processing_time", 250)
+    deep_time = by_id["coppermine:crushing/cobbled_deepslate"].get("processing_time", 250)
     manual_profiles = any(r["raw"]["input"] == "minecraft:cobblestone" for r in sifting)
     if manual_profiles:
         for row in sifting:
@@ -249,7 +249,7 @@ def main():
     def url(path): return REPO+ref+"/"+path
     chapters=[]; quests=[]; recipes=[]; plans=[]
     for path in tree:
-        if path.startswith("demo/content/chapters/") and path.endswith(".json"):
+        if path.startswith("coppermine/content/chapters/") and path.endswith(".json"):
             chapter=read(path);chapters.append({k:v for k,v in chapter.items() if k!="quests"}|{"source":path})
             for q in chapter["quests"]:
                 quests.append(dict(id=chapter["id"]+"."+q["id"], chapter=chapter["id"],title=q["title"],
@@ -263,11 +263,11 @@ def main():
                      heat=recipe.get("heat_requirement",""),mesh=recipe.get("mesh",""),
                      requires=recipe.get("requires",[]),receipt=recipe.get("receipt",""),source=path,url=url(path),raw=recipe)
             recipes.append(row)
-            if row["type"]=="mycraft:integration":
+            if row["type"]=="coppermine:integration":
                 plans.append({k:row[k] for k in ("id","inputs","outputs","requires","receipt","source","url")}
                              |{"facts":[MASTERY[k] for k in row["requires"]]})
-    shop=read(DATA+"mycraft/copperline/shop.json")
-    offers=[o|{"source":DATA+"mycraft/copperline/shop.json", "url":url(DATA+"mycraft/copperline/shop.json")} for o in shop["offers"]]
+    shop=read(DATA+"coppermine/copperline/shop.json")
+    offers=[o|{"source":DATA+"coppermine/copperline/shop.json", "url":url(DATA+"coppermine/copperline/shop.json")} for o in shop["offers"]]
     # Authoring links are a distinct graph, not recipe unlocks.
     qids={q["id"] for q in quests}
     missing=[(q["id"],p) for q in quests for p in q["requires"] if p not in qids]

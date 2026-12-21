@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "witnessed": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "coppermine:compound_gearbox"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -62,9 +62,9 @@ def screen(kind):
     weave(True).save("block/refinery_"+kind+"_weave.png")
     json_file("models/item/"+kind+"_mesh.json", {
         "parent": "minecraft:item/generated",
-        "textures": {"layer0": "mycraft:item/"+kind+"_mesh"},
+        "textures": {"layer0": "coppermine:item/"+kind+"_mesh"},
     })
-    tex={"weave":"mycraft:block/refinery_"+kind+"_weave","rim":"mycraft:block/quarry_band","particle":"#weave"}
+    tex={"weave":"coppermine:block/refinery_"+kind+"_weave","rim":"coppermine:block/quarry_band","particle":"#weave"}
     tray=box("removable sorting tray",[2.05,14.05,2.05],[13.95,14.68,13.95],"rim",up="weave")
     tray["faces"]["up"]["uv"]=[0,0,16,16]
     window=box("sample of fitted weave",[2.5,5.6,0.35],[13.5,8.1,1.2],"rim",north="weave")
@@ -105,9 +105,9 @@ def generate_models(base):
         for active,model in base.items():
             parts.append({"when":{"facing":facing,"active":str(active).lower()},"apply":apply(model)})
         for mesh in MESHES:
-            parts.append({"when":{"facing":facing,"mesh":mesh},"apply":apply("mycraft:block/refinery_"+mesh+"_screen")})
+            parts.append({"when":{"facing":facing,"mesh":mesh},"apply":apply("coppermine:block/refinery_"+mesh+"_screen")})
     json_file("blockstates/quarry_refinery.json",{"multipart":parts})
 
 
 if __name__ == "__main__":
-    generate_models({False: "mycraft:block/quarry_refinery", True: "mycraft:block/quarry_refinery_active"})
+    generate_models({False: "coppermine:block/quarry_refinery", True: "coppermine:block/quarry_refinery_active"})

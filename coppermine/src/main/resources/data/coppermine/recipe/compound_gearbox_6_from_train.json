@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "coppermine:six_stage_gear_train"
+    },
+    {
+      "item": "create:andesite_casing"
+    },
+    {
+      "item": "create:shaft"
+    }
+  ],
+  "result": {
+    "id": "coppermine:compound_gearbox_6",
+    "count": 1
+  }
+}

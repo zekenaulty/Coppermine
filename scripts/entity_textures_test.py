@@ -29,7 +29,7 @@ class EntityTests(unittest.TestCase):
         for family in ("villager", "zombie_villager"):
             for namespace, path, layer in (("minecraft", "type/taiga", "biome"),
                                            ("minecraft", "profession_level/emerald", "profession_level"),
-                                           ("mycraft", "profession/miller", "profession")):
+                                           ("coppermine", "profession/miller", "profession")):
                 result = entities.classify(namespace, f"entity/{family}/{path}")
                 self.assertEqual((family, layer, path.split("/")[-1], "VillagerProfessionLayer"), result[:4])
 
@@ -44,25 +44,25 @@ class EntityTests(unittest.TestCase):
             self.assertEqual(entities.UNKNOWN, entities.classify("other", path)[3])
 
     def test_copperline_consumers(self):
-        self.assertIn("MobileGolemRenderer", entities.classify("mycraft", "entity/bench_golem")[3])
-        self.assertIn("unconfirmed", entities.classify("mycraft", "entity/assembly_golem")[4])
-        self.assertEqual("livery", entities.classify("mycraft", "entity/slag_warden")[1])
-        self.assertEqual("3", entities.classify("mycraft", "models/armor/clockwork_3")[2])
+        self.assertIn("MobileGolemRenderer", entities.classify("coppermine", "entity/bench_golem")[3])
+        self.assertIn("unconfirmed", entities.classify("coppermine", "entity/assembly_golem")[4])
+        self.assertEqual("livery", entities.classify("coppermine", "entity/slag_warden")[1])
+        self.assertEqual("3", entities.classify("coppermine", "models/armor/clockwork_3")[2])
 
     def test_sorted_hash_peers_across_namespaces_and_families(self):
-        textures = [("mycraft:entity/a", "a" * 64), ("minecraft:entity/b", "a" * 64),
+        textures = [("coppermine:entity/a", "a" * 64), ("minecraft:entity/b", "a" * 64),
                     ("create:models/armor/c", "a" * 64), ("minecraft:entity/d", "b" * 64),
                     ("minecraft:item/a", "a" * 64)]
         rows = entities.report(inventory(*textures))
         self.assertEqual(rows, entities.report(inventory(*reversed(textures))))
         self.assertEqual(4, len(rows))
-        self.assertEqual("minecraft:entity/b mycraft:entity/a", rows[0][-1])
+        self.assertEqual("minecraft:entity/b coppermine:entity/a", rows[0][-1])
         self.assertEqual("", rows[2][-1])
 
     def test_invalid_or_duplicate_inputs_and_no_clobber(self):
         entry = ("minecraft:entity/a", "c" * 64)
         for source in (StringIO("bad header"), inventory(), inventory(entry, entry),
-                       inventory(("mycraft:entity/../a", entry[1])), inventory((entry[0], "bad"))):
+                       inventory(("coppermine:entity/../a", entry[1])), inventory((entry[0], "bad"))):
             with self.assertRaises(ValueError):
                 entities.report(source)
         with tempfile.TemporaryDirectory() as tmp:

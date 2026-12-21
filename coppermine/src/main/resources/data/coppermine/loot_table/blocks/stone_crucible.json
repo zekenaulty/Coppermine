@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:block",
+  "pools": [{
+    "rolls": 1,
+    "conditions": [{"condition": "minecraft:survives_explosion"}],
+    "entries": [{"type": "minecraft:item", "name": "coppermine:stone_crucible"}]
+  }],
+  "random_sequence": "coppermine:blocks/stone_crucible"
+}

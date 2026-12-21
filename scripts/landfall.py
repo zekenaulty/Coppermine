@@ -440,7 +440,7 @@ def build_landfall():
 
 def cache(t,x,y,z,table):
     t.at(x,y,z,"chest",n.Compound(id=n.String("minecraft:chest"),
-        LootTable=n.String("mycraft:chests/landfall/"+table)),facing="south",type="single")
+        LootTable=n.String("coppermine:chests/landfall/"+table)),facing="south",type="single")
 
 
 def treasure():
@@ -495,7 +495,7 @@ def wreck(sky):
     f(9,0,16,13,0,18,"red_wool")
     t.sign(8,1,19,["PIRATE WATCH","Cross red deck","Raise both","deck levers"],standing=True)
     title="The Kite Corsairs" if sky else "Blackwake Salvage"
-    definition=dict(schema=1,id="mycraft:"+("kite_corsairs" if sky else "blackwake"),title=title,
+    definition=dict(schema=1,id="coppermine:"+("kite_corsairs" if sky else "blackwake"),title=title,
         bounds=[-11,-1,-4,11,17,18],trigger=[-3,0,11,3,3,14],
         inputs=[dict(id="port",offset=[-4,1,2]),dict(id="starboard",offset=[4,1,2])],
         nodes=[dict(id="open",op="and",inputs=["port","starboard"])],solution="open",
@@ -503,7 +503,7 @@ def wreck(sky):
                dict(delay=50,guards=[dict(mob="minecraft:vindicator",offset=[0,0,5],name="Captain Kestrel" if sky else "Captain Brine")])],
         gate=dict(min=[-1,0,2],max=[1,2,2]),outlet=[3,0,0],
         indicators=[dict(offset=[x,2,2],signal=s) for x,s in ((-4,"port"),(4,"starboard"))]+[dict(offset=[0,3,2],signal="open")])
-    p(11,1,4,"mycraft:survey_vault",n.Compound(id=n.String("mycraft:survey_vault"),
+    p(11,1,4,"coppermine:survey_vault",n.Compound(id=n.String("coppermine:survey_vault"),
       Schematic=n.String(json.dumps(definition,separators=(",",":")))),facing="north")
     save("corsair" if sky else "blackwake",t)
 

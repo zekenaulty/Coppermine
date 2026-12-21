@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "coppermine:survey_site",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 23,
+    "separation": 13,
+    "salt": 32041417
+  }
+}

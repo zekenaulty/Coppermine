@@ -1,0 +1,10 @@
+{
+  "parent": "coppermine:block/power/solar_generator_base",
+  "textures": {
+    "top": "coppermine:block/power/radiant_solar_generator_top",
+    "side": "coppermine:block/power/radiant_solar_generator_side",
+    "bottom": "coppermine:block/power/power_base",
+    "terminal": "coppermine:block/power/power_trim",
+    "particle": "coppermine:block/power/radiant_solar_generator_side"
+  }
+}

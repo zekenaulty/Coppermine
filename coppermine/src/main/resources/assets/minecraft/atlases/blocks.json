@@ -1,0 +1,5 @@
+{
+  "sources": [
+    { "type": "minecraft:single", "resource": "coppermine:entity/bench_golem" }
+  ]
+}

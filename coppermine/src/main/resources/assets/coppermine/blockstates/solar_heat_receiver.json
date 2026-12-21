@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "blaze=none": {
+      "model": "coppermine:block/solar_heat_receiver_none"
+    },
+    "blaze=smouldering": {
+      "model": "coppermine:block/solar_heat_receiver_smouldering"
+    },
+    "blaze=fading": {
+      "model": "coppermine:block/solar_heat_receiver_kindled"
+    },
+    "blaze=kindled": {
+      "model": "coppermine:block/solar_heat_receiver_kindled"
+    },
+    "blaze=seething": {
+      "model": "coppermine:block/solar_heat_receiver_seething"
+    }
+  }
+}

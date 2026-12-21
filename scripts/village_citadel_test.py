@@ -43,7 +43,7 @@ class WardTests(unittest.TestCase):
                     self.assertEqual(sockets(parts[base]),sockets(target))
             for key, blocks in parts.items():
                 self.assertEqual(wards.rotate(wards.rotate(blocks,1),3),blocks)
-                ports = {(x,z) for (x,y,z),(_,tag) in blocks.items() if tag and tag["name"]=="mycraft:curtain"}
+                ports = {(x,z) for (x,y,z),(_,tag) in blocks.items() if tag and tag["name"]=="coppermine:curtain"}
                 self.assertEqual(len(ports),len(wards.MODULES[key]))
                 self.assertLessEqual(ports,walk(blocks,(6,6)),(style,key))
             blocks,layout = wards.circuit(style,parts,{})
@@ -64,18 +64,18 @@ class WardTests(unittest.TestCase):
                     delta = json.loads(path.read_text())
                     self.assertTrue(delta["place"])
                     for field,tile in zip(("source","target"),pair.split("_to_")):
-                        data = archive.read(f"data/mycraft/structure/wards/{style}/wall/{tile}.nbt")
+                        data = archive.read(f"data/coppermine/structure/wards/{style}/wall/{tile}.nbt")
                         self.assertEqual(delta[field],hashlib.sha256(gzip.decompress(data)).hexdigest())
                 for style in wards.STYLES:
-                    pool = json.loads(archive.read(f"data/mycraft/worldgen/template_pool/citadel/{style}.json"))
+                    pool = json.loads(archive.read(f"data/coppermine/worldgen/template_pool/citadel/{style}.json"))
                     self.assertEqual({e["element"]["location"] for e in pool["elements"]},
-                                     {f"mycraft:wards/{style}/wall/{key}" for key in wards.MODULES})
+                                     {f"coppermine:wards/{style}/wall/{key}" for key in wards.MODULES})
                     for kind in wards.FAMILIES:
                         previous = None
                         for stage in range(1,6):
                             key = f"{kind}_{stage}"
                             delta = json.loads((out/f"{style}_{key}.json").read_text())
-                            data = archive.read(f"data/mycraft/structure/wards/{style}/{key}.nbt")
+                            data = archive.read(f"data/coppermine/structure/wards/{style}/{key}.nbt")
                             digest = hashlib.sha256(gzip.decompress(data)).hexdigest()
                             self.assertEqual(previous,delta["source"])
                             self.assertEqual(digest,delta["target"])

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "coppermine:block/electric_lamp"
+    },
+    "lit=true": {
+      "model": "coppermine:block/electric_lamp_lit"
+    }
+  }
+}

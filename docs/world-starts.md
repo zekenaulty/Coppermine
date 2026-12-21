@@ -1,6 +1,6 @@
 # Choosing a start
 
-When you create a world, click **World Type** to choose a start. **Default** is the ordinary world with all of its usual setup options. The three Copperline types share the same useful first stations, in three different landscapes:
+When you create a world, click **World Type** to choose a start. **Default** is the ordinary world with all of its usual setup options. The three Coppermine types share the same useful first stations, in three different landscapes:
 
 | World type | What surrounds the start |
 | --- | --- |
@@ -10,7 +10,7 @@ When you create a world, click **World Type** to choose a start. **Default** is 
 
 In every type, the Nether and the End generate normally. For bearings, example villages and a repeatable expedition route, see [Survey sites and new terrain](exploration-sites.md).
 
-For a server, or a single-player world you may open to friends later, choose **Copperline Hub (multiplayer)** instead. See [The hub](#the-hub).
+For a server, or a single-player world you may open to friends later, choose **Coppermine Hub (multiplayer)** instead. See [The hub](#the-hub).
 
 ## The hub
 
@@ -22,27 +22,27 @@ Each FTB team can found **one base in each of four home worlds**. A solo player'
 
 On **Normal, Expert and Extreme**, your team's first Hub homestead supplies **one packed Companion Golem and one Omni-Tool**. Take them along when you move between home worlds. Later homes have the same food, hand tools, farms, water and workstations. On **Easy**, each newly founded home includes its own pair. Check [industrial difficulty](industrial-difficulty.md) before using the first gate. The active mode at founding determines the kit.
 
-The game records the founding members when it supplies the pair, including on Easy. Regrouping the same players cannot earn another pair on the harder settings. A new team qualifies if at least one founder has yet to receive a kit. A team with an existing home has already had its first start, including in older saves. A direct Sky, Stone or Ocean start supplies the pair at spawn and counts as the first start for gates in that save. Revisiting a home or changing modes leaves every existing barrel alone. Server owners can adjust `oneStarterPair` for each mode.
+The game records the founding members when it supplies the pair, including on Easy. Regrouping the same players cannot earn another pair on the harder settings. A new team qualifies if at least one founder has yet to receive a kit. A team with an existing home has already had its first start. A direct Sky, Stone or Ocean start supplies the pair at spawn and counts as the first start for gates in that save. Revisiting a home or changing modes leaves every existing barrel alone. Server owners can adjust `oneStarterPair` for each mode.
 
 In the Wilds, close the door and use the bed to set your respawn point. With the daylight cycle enabled, meeting the sleep threshold in either the Wilds or the Overworld brings morning to both. Sleepers in both worlds wake together. Existing homes keep their buildings and fields.
 
 Craft Sky, Stone, Ocean and Wilds Homestead Gates to connect your bases directly. The gates work in ordinary single-world saves too, when those home dimensions are available. A Hub Gate returns to the protected plaza in a Hub save, or to the Overworld arrival in a single-world save.
 
-Outside the protected hub, **crouch-use any Copperline portal block with an Omni-Tool to pick it up**. This works in every tool mode and respects claims and building permission. A moved Wild Gate detaches its previous partner before being packed; its next trip makes a new pair. The abandoned partner cannot recreate a gate at the old site.
+Outside the protected hub, **crouch-use any Coppermine portal block with an Omni-Tool to pick it up**. This works in every tool mode and respects claims and building permission. A moved Wild Gate detaches its previous partner before being packed; its next trip makes a new pair. The abandoned partner cannot recreate a gate at the old site.
 
 Chat travel visits homes you have already founded:
 
-- `/copperline home sky`
-- `/copperline home stone`
-- `/copperline home ocean`
-- `/copperline home wilds`
-- `/copperline home set` moves your current team's arrival within a home world it already owns. Stand on safe ground with two blocks of clear headroom.
+- `/coppermine home sky`
+- `/coppermine home stone`
+- `/coppermine home ocean`
+- `/coppermine home wilds`
+- `/coppermine home set` moves your current team's arrival within a home world it already owns. Stand on safe ground with two blocks of clear headroom.
 
 Travel refuses an obstructed arrival without carving away the player's build. Beds remain useful; visiting a home updates the player's fallback respawn there. A Wild Gate remembers its linked home dimension; an unlinked Wild Gate in the Wilds returns to the traveler's last visited home.
 
 ### Learn at the exchange
 
-Read **The Millwright's Field Manual** at the entrance or any gallery lectern. A first hub visit supplies a personal copy; craft a replacement from a book and copper, or use `/copperline guide`. Its pages connect the early quest actions to JEI, explain speeds and stress, and cover portals, conduit extraction and refinery heat.
+Read **The Millwright's Field Manual** at the entrance or any gallery lectern. A first hub visit supplies a personal copy; craft a replacement from a book and copper, or use `/coppermine guide`. Its pages connect the early quest actions to JEI, explain speeds and stress, and cover portals, conduit extraction and refinery heat.
 
 The north-west gallery has four water-driven Create wheels and five real doubling stages, from 8 to 256 RPM. Crouch-inspect a wheel hub and its high-end gauge with copper or an Omni-Tool to earn the existing wheel lessons. The viewing stair reaches the gauge. The north-east gallery processes a real cobble sample with a compact water mill, gearbox and millstone. The south-west gallery illustrates the enclosed cobble house, hand assay, composting and furnace-to-chest arrangement. The south-east gallery shows a nine-panel solar heat circuit, thermal store, receiver and basin. Its output follows the sun; there is no hidden creative motor or FE generator.
 
@@ -50,7 +50,7 @@ The entrance court goes around a single broad oak, with clear paths between its 
 
 Follow the south-west production line from the Cobble Crucible through the two-pass Milling Column and down into genuine Create Crushing Wheels. Hoppers and chutes transfer each pass. A belt and brass funnel deliver fines into a Project Table with 243 supply slots. Right-click the table as a visitor to see delivered assay stock. The nearby fan kiln runs a second Cobble Crucible's output through a lava-charged Thermal Exchanger using rotation alone. Barley marks the irrigated wheat plot, composter and crafting bench for the Homestead lessons.
 
-Players cannot take exhibits or change the hub. Lecterns open a read-only copy, copper inspections remain usable, players take no damage, and falls return them to the arrival. Operators in creative can build. New Hub saves generate the exchange automatically. To replace the public plaza in an **existing Hub save**, an operator can run `/copperline hub rebuild` in the Overworld. This replaces the public design envelope around spawn, including operator alterations inside it; it does not rebuild team homes. Existing hubs are not silently overwritten during an upgrade.
+Players cannot take exhibits or change the hub. Lecterns open a read-only copy, copper inspections remain usable, players take no damage, and falls return them to the arrival. Operators in creative can build. New Hub saves generate the exchange automatically. To replace the public plaza in an **existing Hub save**, an operator can run `/coppermine hub rebuild` in the Overworld. This replaces the public design envelope around spawn, including operator alterations inside it; it does not rebuild team homes. Existing hubs are not silently overwritten during an upgrade.
 
 ## The homestead
 
@@ -139,7 +139,7 @@ Place the Wild Gate and use it with an empty hand to link an excursion at matchi
 
 ### Companion recovery
 
-Deploying a companion binds its identity, name, and gear to its operator. A fitted rotor can catch a fall. When the companion dies, look for the packed body as usual. If that item falls into the void, burns up, or despawns, the Homestead recovery quest opens. Use `/copperline companion reclaim` after leaving a free inventory slot. `/copperline companion` lists the lost bonds if there is more than one. The recovery uses the saved state of that companion and survives a server restart.
+Deploying a companion binds its identity, name, and gear to its operator. A fitted rotor can catch a fall. When the companion dies, look for the packed body as usual. If that item falls into the void, burns up, or despawns, the Homestead recovery quest opens. Use `/coppermine companion reclaim` after leaving a free inventory slot. `/coppermine companion` lists the lost bonds if there is more than one. The recovery uses the saved state of that companion and survives a server restart.
 
 ## End access: follow-up work
 

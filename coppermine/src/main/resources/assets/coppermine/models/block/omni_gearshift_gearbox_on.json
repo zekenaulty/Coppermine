@@ -1,0 +1,6 @@
+{
+  "parent": "coppermine:block/omni_gearbox_off",
+  "textures": {
+    "panel": "create:block/gearshift_on"
+  }
+}

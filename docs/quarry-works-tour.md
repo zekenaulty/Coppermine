@@ -1,6 +1,6 @@
 # The Quarry Works
 
-This tour follows the original two-head installation in **Singleplayer → The Quarry Works**. Copperline 0.22 also has a [one-block crusher](evidence/single-block-crusher.md) that can use the same feed, washer and sorting setup. The normal survival adventure is still **Copperline - First Departure**. For the original installation, unpack [the 0.21 workshop world](../dist/Copperline-Quarry-Works-0.21.0-world.zip) in your profile's `saves` folder. Keep the single enclosing folder, with `level.dat` immediately inside it.
+These photographs document the original two-head installation in **The Quarry Works**. Rebuild it in a fresh world or use the [one-block crusher](evidence/single-block-crusher.md) with the same feed, washer and sorting setup. Open old workshop archives only with their original installation.
 
 ## Follow one cobblestone
 
@@ -30,7 +30,7 @@ The apron and machines were placed for the demonstration, along with the washer'
 
 At the foundry, use one copper ingot and one zinc ingot from the repeat-supply barrel. The burner has cooled since the photographed batch. Take one coal from the same barrel and use it on the captured blaze. Drop the two ingots into the Basin, watch the whisk lower, then collect the **two brass ingots**. Nine copper nuggets and nine zinc nuggets from the quarry can fund your next batch.
 
-At the nearby workbench, put an Electron Tube over one brass ingot over one dried kelp. Those three pieces buy **two Brass Funnels**, with one ingot left. The sample barrel holds the first pair. The quarry uses **Smart Chutes** under a chest to keep its two branches vertical. To copy that exact split, press both brass ingots into sheets and use two tubes and two ordinary chutes. [Recipes and survival setup](../demo/PLAY.md#make-the-first-brass-for-a-sorter).
+At the nearby workbench, put an Electron Tube over one brass ingot over one dried kelp. Those three pieces buy **two Brass Funnels**, with one ingot left. The sample barrel holds the first pair. The quarry uses **Smart Chutes** under a chest to keep its two branches vertical. To copy that exact split, press both brass ingots into sheets and use two tubes and two ordinary chutes. [Recipes and survival setup](../coppermine/PLAY.md#make-the-first-brass-for-a-sorter).
 
 ## Where a junction would help
 
@@ -40,6 +40,6 @@ The useful work happens **after** the rolls. A selective extractor directly unde
 
 We powered just the washer's Smart Chute with redstone in a disposable copy of this map. Three gravel passed the feed meter. The clay barrel rose from **7 to 10** while **three iron, three copper and three zinc fines** waited together in the double chest. After we cut the signal, all nine had left the chest by the check 48 game ticks later. The test measures clearance of the shared sorter. The washer and kiln take more time to finish those items. [Recorded machine states and counts](evidence/quarry-works/run.txt).
 
-That chest and its two Smart Chutes are the assembly I would eventually let the player compact. A Copperline **Sorting Junction** could take a mixed batch from above, show one washable list on its face, and send matches and leftovers through separate outlets. If one outlet fills, its stock stays inside while the other outlet keeps working for as long as buffer space remains. A visible full indicator would tell the player where to look. This is a proposed block. The map uses Create filters and can be copied into a survival world today.
+That chest and its two Smart Chutes are the assembly I would eventually let the player compact. A Coppermine **Sorting Junction** could take a mixed batch from above, show one washable list on its face, and send matches and leftovers through separate outlets. If one outlet fills, its stock stays inside while the other outlet keeps working for as long as buffer space remains. A visible full indicator would tell the player where to look. This is a proposed block. The map uses Create filters and can be copied into a survival world today.
 
 Keep the merge simple. Two hoppers can already feed one barrel. The next upgrade worth testing is **pile packing before firing**. Nine matching grains make a pile, and one furnace operation then produces an ingot. A faster drill alone can't increase what a single loose-grain kiln can finish.

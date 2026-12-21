@@ -1,0 +1,20 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [" FT", "FDF", "PFP"],
+    "key": {
+      "T": { "item": "create:fluid_tank" },
+      "F": { "item": "create:encased_fan" },
+      "D": { "item": "create:depot" },
+      "P": { "item": "create:fluid_pipe" }
+    },
+    "result": {
+      "id": "coppermine:hydraulic_washing_chamber",
+      "count": 1
+    }
+  },
+  "requires": [
+    "fan_wash"
+  ],
+  "receipt": "coppermine:fanworks/made_chamber"
+}

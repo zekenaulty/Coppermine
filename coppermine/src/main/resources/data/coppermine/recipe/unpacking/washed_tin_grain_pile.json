@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "coppermine:washed_tin_grain_pile"
+    }
+  ],
+  "result": {
+    "id": "coppermine:washed_tin_grain",
+    "count": 9
+  }
+}

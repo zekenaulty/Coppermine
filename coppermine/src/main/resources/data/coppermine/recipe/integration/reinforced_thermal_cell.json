@@ -1,0 +1,28 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "CXC",
+      "YCY",
+      "CXC"
+    ],
+    "key": {
+      "C": {
+        "item": "coppermine:insulated_thermal_cell"
+      },
+      "X": {
+        "item": "minecraft:redstone"
+      },
+      "Y": {
+        "item": "minecraft:quartz"
+      }
+    },
+    "result": {
+      "id": "coppermine:reinforced_thermal_cell"
+    }
+  },
+  "requires": [
+    "solar_array"
+  ],
+  "receipt": "coppermine:quarry/made_reinforced_thermal_cell"
+}

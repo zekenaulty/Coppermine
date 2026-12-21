@@ -9,7 +9,7 @@ When a player replaces a water-driven production line with one block, they lose 
 - **Start at the connection.** Sketch the machine from the side where a player would connect a shaft. Center the socket on that face, set the bearing into the casing, and leave the shaft end visible when the neighbor is removed. Use the block’s real connection rule for every orientation and for handed parts. The Advanced Refinery takes a shaft on four sides and underneath. Its top is a work surface and item intake.
 - **Frame the motion.** Put a dark plate behind the moving part, with enough clearance to see teeth, a pin, or a blade through its whole turn. Attach the plate to a stay or a case. Keep the adjacent shaft, fluid port and item outlet visible. A good inspection angle is one the player can actually stand at after the factory is built.
 - **Give each cue one meaning.** The shaft and gearing follow signed RPM. A sight glass follows stored fluid. The hearth opening follows the active heat state. A turning shaft can coexist with an empty tank or a blocked outlet. The gauges should let the player see that difference.
-- **Match Create at the joint.** For a variant of an existing Create fitting, keep its casing outline, center height, end grain and item silhouette. A small enamel mark can identify a Copperline fitting on a crowded belt. Check transparent frame textures with the cutout render layer. In the item model, use Create’s item parent so the exposed shafts also appear in JEI.
+- **Match Create at the joint.** For a variant of an existing Create fitting, keep its casing outline, center height, end grain and item silhouette. A small enamel mark can identify a Coppermine fitting on a crowded belt. Check transparent frame textures with the cutout render layer. In the item model, use Create’s item parent so the exposed shafts also appear in JEI.
 - **Give stationary equipment its own vocabulary.** A kiln needs an open flue and a shadow behind the intake louvers. A workbench vise needs a handle the player can imagine turning. A dispatch clip needs a board to hold paper against. Solar collector clips, temperature indicators and guards make heat equipment legible without adding a rotary drive.
 - **Budget the moving parts.** Bake housings, irons and brackets into the block. Reuse cached Create geometry for moving shafts, cogs and millstones. Read the block entity’s existing client state for motion and tank levels. The mill keeps its Flywheel shaft rendering. The shared detail renderer uses a 32-block view distance.
 
@@ -26,9 +26,9 @@ When a player replaces a water-driven production line with one block, they lose 
 | Water mills and solar equipment | The mills retain the exposed through-shaft, gear window and external water installation. Hearth tiers share collector retaining clips. Their existing core and heat-state materials distinguish tiers and output. |
 | Project Table, Freight Station and Integrated Kiln | A vise with a sliding handle, a dispatch board with a clamped manifest, and a separate flue lip and louver backplate. |
 
-![Native and Copperline transmission faces](evidence/clockwork-factory/transmissions.png)
+![Native and Coppermine transmission faces](evidence/clockwork-factory/transmissions.png)
 
-Left to right are Create’s Gearshift, Copperline’s Inverted Gearshift, Create’s Gearbox, Copperline’s Gearshift Gearbox and the upright Inverted Gearshift Gearbox.
+Left to right are Create’s Gearshift, Coppermine’s Inverted Gearshift, Create’s Gearbox, Coppermine’s Gearshift Gearbox and the upright Inverted Gearshift Gearbox.
 
 ![Processing machinery inspected from the service side](evidence/clockwork-factory/processing-line.jpg)
 
@@ -42,7 +42,7 @@ The [crusher front](evidence/clockwork-factory/crusher-roll-gears.webp) shows wh
 
 Keep all material sprites readable at 16 pixels. Ingots have a broad lit top and two deeper side faces. A sheet has a sheared edge only a pixel thick. Nuggets occupy less of the slot. Storage blocks keep a restrained bevel and broad metallic highlights across adjacent faces. The Omni-Tool carries a tapered pick and a broad adze on the same cross-pin. Its handle and collar stay a fixed colour while the core tints the head. A worn-out head has its own crack overlay.
 
-![Copperline metals and the native reference metals in Minecraft](evidence/clockwork-factory/metals.png)
+![Coppermine metals and the native reference metals in Minecraft](evidence/clockwork-factory/metals.png)
 
 From left are tin, bronze, rose gold and steel, followed by Create brass and vanilla copper. The copper sheet is Create’s.
 

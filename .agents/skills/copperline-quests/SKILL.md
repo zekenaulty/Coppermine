@@ -5,12 +5,12 @@ description: Adds or changes Copperline quest cards, journal entries, quest rewa
 
 # Author Copperline quests
 
-The source of truth is `demo/content/chapters/*.json`. Everything under `demo/overrides/config/ftbquests/` and `demo/src/main/resources/data/mycraft/copperline/journal.json` is generated. Never edit generated files by hand.
+The source of truth is `coppermine/content/chapters/*.json`. Everything under `coppermine/overrides/config/ftbquests/` and `coppermine/src/main/resources/data/coppermine/copperline/journal.json` is generated. Never edit generated files by hand.
 
 ## Read before writing
 
 - [Authoring guide](../../../docs/authoring.md): fields, tasks, facts, rewards, stable IDs, the Supply Shelf and integration plans.
-- [Chapter schema](../../../demo/schema/chapter.schema.json) and [reward catalog](../../../demo/schema/rewards.json): what a card may contain.
+- [Chapter schema](../../../coppermine/schema/chapter.schema.json) and [reward catalog](../../../coppermine/schema/rewards.json): what a card may contain.
 - The chapter you're extending. Copy its coordinate spacing and prerequisite style.
 
 ## Rules that protect existing saves and the story
@@ -22,7 +22,7 @@ The source of truth is `demo/content/chapters/*.json`. Everything under `demo/ov
   - A `checkmark` proves only that the player clicked it.
 - **Journal facts must be earned.** A journal entry's `facts` must be advancements on the card or its prerequisite chain.
 - **Rewards come from the catalog.** Chapter JSON can't carry commands, arbitrary items, currency or advancement grants.
-- **New items need recipe advancements.** A new craftable item usually needs its recipe advancement under `demo/src/main/resources/data/mycraft/advancement/recipes/`, unlocked by the step before it.
+- **New items need recipe advancements.** A new craftable item usually needs its recipe advancement under `coppermine/src/main/resources/data/coppermine/advancement/recipes/`, unlocked by the step before it.
 
 ## Procedure
 
@@ -31,7 +31,7 @@ The source of truth is `demo/content/chapters/*.json`. Everything under `demo/ov
 3. Find the real changes. `build` rewrites every generated file with LF endings. With `core.autocrlf=true`, `git status` then flags all of them, about 133 files, even when nothing changed. `git diff --stat` lists only content changes:
 
    ```bash
-   git diff --stat -- demo/overrides/config/ftbquests demo/src/main/resources/data/mycraft
+   git diff --stat -- coppermine/overrides/config/ftbquests coppermine/src/main/resources/data/coppermine
    ```
 
    Stage the files that list shows, usually your chapter's `.snbt`, `lang/en_us.snbt` and perhaps `journal.json`. Restore the rest with `git checkout -- <path>`.
@@ -41,7 +41,7 @@ The source of truth is `demo/content/chapters/*.json`. Everything under `demo/ov
 
 ## Supply Shelf and shop prices
 
-`demo/src/main/resources/data/mycraft/copperline/shop.json` generates the Supply Shelf chapter and its `mycraft:shop/offer/<id>` advancements. To change prices or offers, edit that file and run `build`. The shelf is always the last chapter.
+`coppermine/src/main/resources/data/coppermine/copperline/shop.json` generates the Supply Shelf chapter and its `coppermine:shop/offer/<id>` advancements. To change prices or offers, edit that file and run `build`. The shelf is always the last chapter.
 
 ## Drafts from a writer or model
 

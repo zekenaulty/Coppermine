@@ -1,6 +1,0 @@
-{
-  "parent": "mycraft:block/bench_golem_dock",
-  "textures": {
-    "role": "minecraft:block/cut_copper"
-  }
-}

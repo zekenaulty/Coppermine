@@ -22,10 +22,10 @@ def recap(world, requested=None):
     advancement = json.loads((adv/(who+".json")).read_text(encoding="utf-8-sig"))
     events = []
     for key, record in advancement.items():
-        if key.startswith("mycraft:") and record.get("done"):
+        if key.startswith("coppermine:") and record.get("done"):
             date = record.get("criteria",{}).get("witnessed")
             if date:
-                events.append((datetime.strptime(date,"%Y-%m-%d %H:%M:%S %z"),key.removeprefix("mycraft:")))
+                events.append((datetime.strptime(date,"%Y-%m-%d %H:%M:%S %z"),key.removeprefix("coppermine:")))
     stats_file = world/"stats"/(who+".json")
     ticks = None
     if stats_file.is_file():

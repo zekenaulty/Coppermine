@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "coppermine:flintlock_cartridge"
+    },
+    {
+      "item": "coppermine:flintlock_cartridge"
+    },
+    {
+      "item": "coppermine:flintlock_cartridge"
+    },
+    {
+      "item": "coppermine:flintlock_cartridge"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    }
+  ],
+  "result": {
+    "id": "coppermine:tracer_cartridge",
+    "count": 4
+  }
+}

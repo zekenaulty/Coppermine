@@ -1,7 +1,7 @@
 # Ada's Metals & Gems shelf
 
 Open **Ada's Supply Shelf → Metals & Gems** in the quest book, or run
-`/copperline shop materials`. Both interfaces use the same catalog and the
+`/coppermine shop materials`. Both interfaces use the same catalog and the
 same server purchase command. The shelf sells one item per parcel; **Stack**
 uses the existing bulk purchase action and stops when XP or inventory room
 runs out.
@@ -29,12 +29,12 @@ shared quest-book progress does not grant your own purchase permission.
 
 Every sheet has a real one-ingot-to-one-sheet Create pressing recipe.
 Copper, iron, golden, and brass sheets use Create's items and recipes;
-bronze retains the existing Copperline item and recipe. Tin, zinc, rose
+bronze retains the existing Coppermine item and recipe. Tin, zinc, rose
 gold, steel, and netherite complete the set with their own sheet items.
 The shop therefore becomes a repeat supply source after the player has
 obtained a working example of that exact form.
 
-The [catalog](../demo/src/main/resources/data/mycraft/copperline/shop.json)
+The [catalog](../coppermine/src/main/resources/data/coppermine/copperline/shop.json)
 is authoritative for prices and gates. It also generates the quest-book
 cards, and the chat purchase checks the same gate on every click. The
 [eight-section supply shelf](supply-shelf.md) preserves all **81 offers**
@@ -73,7 +73,7 @@ Mining, Harvest, or Building marks. The existing cobblestone offer stays at
 
 [ProjectE](https://github.com/sinkillerj/ProjectE) is the modern rewrite of
 Equivalent Exchange 2. Its EMC values provide a useful scarcity reference;
-the Copperline shop continues to use its existing XP currency.
+the Coppermine shop continues to use its existing XP currency.
 
 The starting guide for a raw material is:
 
@@ -100,7 +100,7 @@ rounding as a free balancing adjustment:
   2,048-EMC gold ingots: 57,344 EMC. Its guide is about 119.73, rounded to
   **120 XP**.
 - Zinc uses the same **6 XP common-metal band as copper**, reflecting this
-  pack's early refinery supplies. This is a Copperline balancing choice;
+  pack's early refinery supplies. This is a Coppermine balancing choice;
   the cited ProjectE metal defaults do not assign zinc that value.
 
 Alloys follow this pack's actual ingredient quantities and output yields,
@@ -137,7 +137,7 @@ inputs, particularly after mastering Building. At the highest manual rank,
 qualifying Project Table work can roll a 36 XP dividend at one-in-two odds,
 plus a 4 XP stroke at one-in-three odds, with a dry-streak guarantee as well.
 The approximate expectation before that guarantee is 19.3 XP per eligible
-craft. The current [BuilderSkill](../demo/src/main/java/dev/mycraft/copperline/BuilderSkill.java)
+craft. The current [BuilderSkill](../coppermine/src/main/java/dev/zythis/coppermine/BuilderSkill.java)
 and old offers retain that behavior.
 
 The pinned Create 6.0.10 recipes provide two concrete comparisons:
@@ -169,9 +169,9 @@ ProjectE's `mc1.21.1` source was read at commit
   provide cobblestone, coal, diamond, emerald, and netherite-scrap references.
 - [Metal values and conversions](https://github.com/sinkillerj/ProjectE/blob/f432b0c66837759fb0731c9144dc53176b949c5d/src/datagen/generated/data/projecte/pe_custom_conversions/metals.json)
   provide iron, copper, tin, gold, and the bronze ingredient relation.
-- [Copperline alloy recipes](../demo/src/main/resources/data/mycraft/recipe/mixing/)
+- [Coppermine alloy recipes](../coppermine/src/main/resources/data/coppermine/recipe/mixing/)
   supply the bronze, rose-gold, and steel quantities and heat requirements.
-- [The pinned mod lock](../demo/mods.lock.json) identifies Create 6.0.10.
+- [The pinned mod lock](../coppermine/mods.lock.json) identifies Create 6.0.10.
   Its native `data/create/recipe/mixing/brass_ingot.json`,
   `data/create/recipe/crafting/kinetics/fluid_pipe.json`, and
   `data/create/recipe/crafting/kinetics/shaft.json` were read directly from

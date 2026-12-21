@@ -10,7 +10,7 @@ def prepareServer = tasks.register('prepareLocalServer') {
 server-ip=127.0.0.1
 server-port=25565
 online-mode=false
-motd=Mycraft local development
+motd=Create: Coppermine local development
 view-distance=8
 simulation-distance=6
 ''', 'UTF-8')

@@ -1,4 +1,4 @@
-package dev.mycraft.copperline.client;
+package dev.zythis.coppermine.client;
 
 import com.google.gson.GsonBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;

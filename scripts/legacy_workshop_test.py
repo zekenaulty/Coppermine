@@ -71,7 +71,8 @@ class LegacyTests(unittest.TestCase):
         result = self.restore()
         self.assertEqual(3, len(result))
         for key, (outputs, metadata, record) in result.items():
-            self.assertEqual("mycraft:crusher_flutes_east", record["parent"])
+            self.assertTrue(key.startswith("assets/coppermine/textures/block/"))
+            self.assertEqual("coppermine:crusher_flutes_east", record["parent"])
             self.assertEqual(0, record["cell"])
             self.assertEqual({16, 32, 64}, set(outputs))
             source = self.tiles / Path(key).name

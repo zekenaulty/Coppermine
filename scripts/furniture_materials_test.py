@@ -19,9 +19,9 @@ except ModuleNotFoundError as error:
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "art-and-assets/2026-12-19/Copperline-art-sources.zip"
-LOOTR = next(m for m in json.loads((ROOT / "demo/mods.lock.json").read_text(encoding="utf-8"))["mods"]
+LOOTR = next(m for m in json.loads((ROOT / "coppermine/mods.lock.json").read_text(encoding="utf-8"))["mods"]
              if m["id"] == "lootr")
-LOOTR_JAR = Path(os.environ.get("LOOTR_JAR", ROOT / ".local/mod-cache/demo" / LOOTR["filename"]))
+LOOTR_JAR = Path(os.environ.get("LOOTR_JAR", ROOT / ".local/mod-cache/coppermine" / LOOTR["filename"]))
 CLIENT = Path(os.environ.get("GRADLE_USER_HOME", Path.home() / ".gradle")) / (
     "caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar")
 PREFIX = "assets/minecraft/textures/"
@@ -53,7 +53,7 @@ class FurnitureTests(unittest.TestCase):
         self.assertEqual(output, self.render(name, data)[0])
         self.assertEqual(len(furniture.SUPPORTED), 107)
         self.assertNotIn(("minecraft", "entity/shulker/spark"), furniture.SUPPORTED)
-        for change in ({"Animated": "True"}, {"Namespace": "mycraft"}, {"Texture": "entity/chest/normal_left"}):
+        for change in ({"Animated": "True"}, {"Namespace": "coppermine"}, {"Texture": "entity/chest/normal_left"}):
             self.assertIsNone(self.render(name, data, **change)[0])
         self.assertIsNone(self.render(name, data, b"{}")[0])
         self.assertIsNone(self.render(name, output[64])[0])

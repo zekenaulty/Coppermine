@@ -1,6 +1,6 @@
 # Learning a mining operation
 
-Check `/copperline mining` for your next reward and `/copperline difficulty` for the active industrial mode. When a bonus asks for a demonstration, you can complete it before reaching the rank. Your helper uses your own demonstrations. Its mineral pockets do not teach them for you.
+Check `/coppermine mining` for your next reward and `/coppermine difficulty` for the active industrial mode. When a bonus asks for a demonstration, you can complete it before reaching the rank. Your helper uses your own demonstrations. Its mineral pockets do not teach them for you.
 
 | Demonstration | Personal route | Shared workshop route |
 | --- | --- | --- |

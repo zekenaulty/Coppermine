@@ -1,7 +1,7 @@
 # A village near the first arrival
 
 [Issue #24](https://github.com/zekenaulty/Coppermine/issues/24) makes the village
-commission system accessible from Copperline's starting worlds. On a team's
+commission system accessible from Coppermine's starting worlds. On a team's
 first supported arrival, the server checks for a living nearby village. Sky,
 Ocean and Stone reuse a suitable survey settlement or place one native survey
 village in unchanged, unclaimed terrain. New Wilds homes are instead selected
@@ -23,10 +23,10 @@ normal movement and building mechanics.
 | Standalone Sky Island | The placed Overworld spawn |
 | Standalone Ocean World | The placed Overworld spawn |
 | Standalone Stone Block | The placed Overworld spawn |
-| Hub Sky home, `mycraft:home_sky` | The team's registered Sky homestead |
-| Hub Ocean home, `mycraft:home_ocean` | The team's registered Ocean homestead |
-| Hub Stone home, `mycraft:home_stone` | The team's registered Stone homestead |
-| Hub Wilds home, `mycraft:wilds` | The team's registered Wilds homestead |
+| Hub Sky home, `coppermine:home_sky` | The team's registered Sky homestead |
+| Hub Ocean home, `coppermine:home_ocean` | The team's registered Ocean homestead |
+| Hub Stone home, `coppermine:home_stone` | The team's registered Stone homestead |
+| Hub Wilds home, `coppermine:wilds` | The team's registered Wilds homestead |
 
 The protected Hub plaza, ordinary terrain Overworlds, Nether, End and Underworks
 are outside this feature's coverage. An ordinary Wild Gate crossing without a
@@ -112,7 +112,7 @@ or replenish its inhabitants.
 The arrival message reports the request's state. Use:
 
 ```text
-/copperline village nearby
+/coppermine village nearby
 ```
 
 The command shows the saved village coordinates and distance when ready, or the
@@ -123,7 +123,7 @@ actually reaching the placed settlement; a pending request is not a discovery.
 After resolving an obstruction or a temporary loading problem, use:
 
 ```text
-/copperline village nearby retry
+/coppermine village nearby retry
 ```
 
 Retry checks the original entry area. A successful record is unchanged. For an
@@ -141,7 +141,7 @@ status in place.
 
 ## Existing settlements, claims and builds
 
-An existing Copperline survey village or Wilds vanilla village qualifies when it has a real native
+An existing Coppermine survey village or Wilds vanilla village qualifies when it has a real native
 structure start, its complete envelope is loaded, and living adult residents,
 meeting-bell and home POIs are present. The POIs must still match their actual
 blocks. A predicted structure coordinate alone does not satisfy the request.

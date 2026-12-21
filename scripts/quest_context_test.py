@@ -13,8 +13,8 @@ class ContextTests(unittest.TestCase):
         self.assertEqual(all_cards,context())
         self.assertEqual(all_cards["approved_sha256"],context("fieldwork.survey")["approved_sha256"])
         self.assertNotIn("fieldwork.compare_torch_lines",all_cards["known_quest_ids"])
-        self.assertIn("mycraft:postmark/signal", all_cards["available_advancements"])
-        self.assertEqual(all_cards["reward_catalog"]["survey_compass"]["item"], "mycraft:survey_compass")
+        self.assertIn("coppermine:postmark/signal", all_cards["available_advancements"])
+        self.assertEqual(all_cards["reward_catalog"]["survey_compass"]["item"], "coppermine:survey_compass")
 
     def test_passenger_journal_requires_a_real_crossing(self):
         c=context("resonance.return_trip")
@@ -22,8 +22,8 @@ class ContextTests(unittest.TestCase):
         q=c["nodes"]["resonance.passage"]
         self.assertTrue(q["optional"])
         self.assertEqual(q["requires"], ["resonance.return_trip"])
-        self.assertEqual(q["tasks"], [{"type":"advancement", "value":"mycraft:resonance/passage"}])
-        self.assertEqual(q["facts"], ["mycraft:resonance/passage"])
+        self.assertEqual(q["tasks"], [{"type":"advancement", "value":"coppermine:resonance/passage"}])
+        self.assertEqual(q["facts"], ["coppermine:resonance/passage"])
         self.assertTrue(q["journal"].strip())
 
     def test_field_kit_instructions_start_open_and_journal_waits_for_use(self):
@@ -31,7 +31,7 @@ class ContextTests(unittest.TestCase):
             with self.subTest(action=action):
                 key = "fieldwork." + action
                 q = context(key)["nodes"][key]
-                fact = "mycraft:field/" + action
+                fact = "coppermine:field/" + action
                 self.assertTrue(q["optional"])
                 self.assertEqual(q["requires"], [])
                 self.assertEqual(q["tasks"], [{"type": "advancement", "value": fact}])
@@ -46,7 +46,7 @@ class ContextTests(unittest.TestCase):
         ):
             with self.subTest(blueprint=key):
                 q = context(key)["nodes"][key]
-                fact = "mycraft:integration/" + key.split(".")[1]
+                fact = "coppermine:integration/" + key.split(".")[1]
                 self.assertTrue(q["optional"])
                 self.assertEqual(q["requires"], [shown_after])
                 self.assertEqual(q["tasks"], [{"type": "advancement", "value": fact}])
@@ -66,7 +66,7 @@ class ContextTests(unittest.TestCase):
         }
         for key,(milestone, deps, goods) in pairs.items():
             with self.subTest(card=key):
-                q=cards["assay."+key];fact="mycraft:assay/"+milestone
+                q=cards["assay."+key];fact="coppermine:assay/"+milestone
                 self.assertEqual(q.get("optional",False),key=="dispatch")
                 self.assertEqual(q.get("requires",[]),["assay."+d for d in deps])
                 self.assertEqual([(t["type"],t["value"]) for t in q["tasks"]],[("advancement",fact)])
@@ -84,7 +84,7 @@ class ContextTests(unittest.TestCase):
         card=c["nodes"]["assay.quarry_postage"]
         self.assertTrue(card["optional"])
         self.assertEqual(card["requires"],["resonance.tuned"])
-        fact="mycraft:assay/quarry_postage"
+        fact="coppermine:assay/quarry_postage"
         self.assertEqual([(t["type"],t["value"]) for t in card["tasks"]],[("advancement",fact)])
         self.assertEqual(card["facts"],[fact])
         self.assertTrue(card["journal"])

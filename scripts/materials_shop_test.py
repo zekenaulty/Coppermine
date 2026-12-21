@@ -17,7 +17,7 @@ def committed(path):
 
 class MaterialsShelf(unittest.TestCase):
     def setUp(self):
-        self.shop = quests.load(quests.RES / "mycraft/copperline/shop.json")
+        self.shop = quests.load(quests.RES / "coppermine/copperline/shop.json")
 
     def test_every_metal_form_has_an_independent_native_discovery(self):
         materials = [o for o in self.shop["offers"] if o["shelf"] == "materials"]
@@ -25,13 +25,13 @@ class MaterialsShelf(unittest.TestCase):
             "minecraft:copper_ingot", "create:copper_sheet",
             "minecraft:iron_ingot", "create:iron_sheet",
             "minecraft:gold_ingot", "create:golden_sheet",
-            "minecraft:netherite_ingot", "mycraft:netherite_sheet",
-            "create:zinc_ingot", "mycraft:zinc_sheet",
+            "minecraft:netherite_ingot", "coppermine:netherite_sheet",
+            "create:zinc_ingot", "coppermine:zinc_sheet",
             "create:brass_ingot", "create:brass_sheet",
-            "mycraft:tin_ingot", "mycraft:tin_sheet",
-            "mycraft:bronze_ingot", "mycraft:bronze_sheet",
-            "mycraft:rose_gold_ingot", "mycraft:rose_gold_sheet",
-            "mycraft:steel_ingot", "mycraft:steel_sheet",
+            "coppermine:tin_ingot", "coppermine:tin_sheet",
+            "coppermine:bronze_ingot", "coppermine:bronze_sheet",
+            "coppermine:rose_gold_ingot", "coppermine:rose_gold_sheet",
+            "coppermine:steel_ingot", "coppermine:steel_sheet",
             "minecraft:diamond", "minecraft:emerald",
         }
         self.assertEqual({o["item"] for o in materials}, expected)
@@ -41,11 +41,11 @@ class MaterialsShelf(unittest.TestCase):
             with self.subTest(item=offer["item"]):
                 self.assertEqual(offer["count"], 1)
                 self.assertGreater(offer["cost"], 0)
-                path = "mycraft/advancement/" + quests.discovery_fact(offer["item"]).split(":", 1)[1] + ".json"
+                path = "coppermine/advancement/" + quests.discovery_fact(offer["item"]).split(":", 1)[1] + ".json"
                 if offer["item"] == "minecraft:emerald":
                     self.assertFalse(offer.get("unlock"))
                     self.assertNotIn(path, generated)
-                    self.assertNotIn(f"mycraft/advancement/shop/offer/{offer['id']}.json", generated)
+                    self.assertNotIn(f"coppermine/advancement/shop/offer/{offer['id']}.json", generated)
                     continue
                 self.assertEqual(offer["unlock"], ["obtained:" + offer["item"]])
                 fact = json.loads(generated[path])
@@ -59,9 +59,15 @@ class MaterialsShelf(unittest.TestCase):
         lang = {}
         book = quests.shelf_chapter(self.shop, quests.stable_id, lang)
         cards = {q["id"]: q for q in book["quests"]}
-        header = cards[quests.stable_id("quest/supply_shelf.materials")]
-        self.assertEqual(header["tasks"][0]["advancement"], quests.SHOP_FACT)
-        self.assertIn("/copperline shop materials", "".join(lang[f"quest.{header['id']}.quest_desc"]))
+
+        def shelf_link(card, shelf):
+            chat = json.loads(lang[f"quest.{card['id']}.quest_desc"][-1])[0]
+            self.assertEqual(chat["clickEvent"], {"action": "run_command", "value": "/coppermine shop " + shelf})
+
+        for shelf in self.shop["shelves"]:
+            header = cards[quests.stable_id("quest/supply_shelf." + shelf["id"])]
+            self.assertEqual(header["tasks"][0]["advancement"], quests.SHOP_FACT)
+            shelf_link(header, shelf["id"])
         for offer in self.shop["offers"]:
             card = cards[quests.stable_id("quest/supply_shelf.offer." + offer["id"])]
             self.assertNotIn("rewards", card)
@@ -70,13 +76,16 @@ class MaterialsShelf(unittest.TestCase):
                              quests.stock_fact(offer) if offer.get("unlock") else quests.SHOP_FACT)
             self.assertEqual(card.get("invisible", False), bool(offer.get("unlock")))
             components = json.loads(lang[f"quest.{card['id']}.quest_desc"][0])
-            commands = [c["clickEvent"]["value"] for c in components if "clickEvent" in c]
-            base = "/copperline shop buy " + offer["id"]
+            shelf_link(card, offer["shelf"])
+            clicks = [c["clickEvent"] for c in components if "clickEvent" in c]
+            self.assertTrue(all(click["action"] == "run_command" for click in clicks))
+            commands = [click["value"] for click in clicks]
+            base = "/coppermine shop buy " + offer["id"]
             self.assertEqual(commands, [base, base + " 4", base + " stack"])
 
     def test_all_81_offer_identities_retained_and_targeted_regating_and_repricing_only(self):
         fixture = quests.ROOT / "scripts/fixtures/shop-baseline-11607c8.json"
-        baseline = quests.load(fixture)
+        baseline = json.loads(committed(fixture).replace(b"mycraft:", b"coppermine:"))
         identities = quests.load(quests.ROOT / "scripts/fixtures/shop-identities-11607c8.json")
         self.assertEqual(hashlib.sha256(committed(fixture)).hexdigest(), identities["catalog_sha256"])
         self.assertEqual(len(baseline["offers"]), 81)
@@ -87,6 +96,9 @@ class MaterialsShelf(unittest.TestCase):
                 self.assertIn(old["id"], current)
                 expected = dict(old)
                 key = old["id"]
+                if key == "conduit":
+                    # Only the display name changed. The stock and discovery identifiers stay fixed.
+                    expected["name"] = "Coppermine Conduit"
                 if key in {"casing", "conduit", "solar_panel", "solar_receiver", "crushing_wheels"}:
                     expected["unlock"] = [c + "+obtained:" + expected["item"] for c in old["unlock"]]
                     expected["requirement"] = old["requirement"].split(" · ")[0] + " and obtain this item"
@@ -115,21 +127,21 @@ class MaterialsShelf(unittest.TestCase):
         unit = {o["item"]: o["cost"] / o["count"] for o in self.shop["offers"]}
         # Cobblestone to stone to smooth stone. Exclude fuel, glass, redstone and unpriced seals.
         unit.update({"minecraft:smooth_stone": unit["minecraft:cobblestone"], "minecraft:glass": 0,
-                     "minecraft:redstone": 0, "mycraft:ceramic_seal": 0})
+                     "minecraft:redstone": 0, "coppermine:ceramic_seal": 0})
 
         def batch(path, smooth=None):
-            recipe = quests.load(quests.RES / "mycraft" / (path + ".json"))
+            recipe = quests.load(quests.RES / "coppermine" / (path + ".json"))
             items = Counter(recipe["key"][c]["item"] for row in recipe["pattern"] for c in row if c != " ")
             if smooth is not None:
                 self.assertEqual(items["minecraft:smooth_stone"], smooth)
             return sum(unit[key] * count for key, count in items.items())
 
         for part, smooth in (("pressure_frame", 0), ("frame_bank", 2), ("thermal_regulator", 1)):
-            unit["mycraft:" + part] = batch("recipe/industry/" + part, smooth)
+            unit["coppermine:" + part] = batch("recipe/industry/" + part, smooth)
         for item, expected in (("copperline_conduit", [33, 49, 61, 157.5]),
                                ("solar_thermal_panel", [26, 40, 61.5, 148.5])):
-            paths = ("industrial_profiles/easy/mycraft", "recipe",
-                     "industrial_profiles/expert/mycraft", "industrial_profiles/extreme/mycraft")
+            paths = ("industrial_profiles/easy/coppermine", "recipe",
+                     "industrial_profiles/expert/coppermine", "industrial_profiles/extreme/coppermine")
             self.assertEqual([batch(path + "/" + item) for path in paths], expected)
 
     def test_industrial_cards_use_each_profile_once_and_factory_only_items_have_no_price(self):
@@ -157,7 +169,9 @@ class MaterialsShelf(unittest.TestCase):
                 quests.shop_terms(bad)
 
     def test_reorganizing_keeps_old_quest_task_and_persistent_stock_identity(self):
-        old = quests.load(quests.ROOT / "scripts/fixtures/shop-identities-11607c8.json")
+        # Keep the original audit fixture and compare identities across the namespace change.
+        source = committed(quests.ROOT / "scripts/fixtures/shop-identities-11607c8.json")
+        old = json.loads(source.replace(b"mycraft:", b"coppermine:").replace(b"mycraft/", b"coppermine/"))
         book = quests.shelf_chapter(self.shop, quests.stable_id, {})
         self.assertEqual(book["id"], old["chapter_id"])
         cards = {q["id"]: q for q in book["quests"]}
@@ -173,13 +187,13 @@ class MaterialsShelf(unittest.TestCase):
         for path, digest in old["advancements"].items():
             with self.subTest(advancement=path):
                 content = generated.get(path) or committed(quests.RES / path)
-                self.assertEqual(hashlib.sha256(content).hexdigest(), digest)
+                self.assertEqual(hashlib.sha256(content.replace(b"coppermine:", b"mycraft:")).hexdigest(), digest)
 
     def test_sections_are_complete_and_match_chat_and_jei_navigation(self):
         expected = ["supplies", "growing", "building", "parts", "tools", "machines", "golems", "materials"]
         self.assertEqual([s["id"] for s in self.shop["shelves"]], expected)
         self.assertEqual({o["shelf"] for o in self.shop["offers"]}, set(expected))
-        java = (quests.ROOT / "demo/src/main/java/dev/mycraft/copperline/MiningShop.java").read_text()
+        java = (quests.ROOT / "coppermine/src/main/java/dev/zythis/coppermine/MiningShop.java").read_text()
         enum = java.split("enum Shelf {", 1)[1].split(";", 1)[0]
         navigation = [(name.lower(), label) for name, label in re.findall(r'([A-Z]+)\("([^"]+)"\)', enum)]
         self.assertEqual(navigation, [(s["id"], s["label"]) for s in self.shop["shelves"]])
@@ -205,7 +219,7 @@ class MaterialsShelf(unittest.TestCase):
             self.assertEqual((offer["item"], offer["shelf"], offer["count"], offer["cost"]), (item, shelf, 1, cost))
             self.assertFalse(offer.get("unlock"))
             self.assertNotIn("requirement", offer)
-            self.assertNotIn(f"mycraft/advancement/shop/offer/{key}.json", generated)
+            self.assertNotIn(f"coppermine/advancement/shop/offer/{key}.json", generated)
         self.assertFalse(any(o["item"] == "minecraft:lava_bucket" for o in self.shop["offers"]))
 
     def test_new_mills_need_their_exact_own_first_acquisition(self):
@@ -214,18 +228,18 @@ class MaterialsShelf(unittest.TestCase):
             if not (offer["id"].startswith(("advanced_", "industrial_")) and offer["id"].endswith("water_mill")):
                 continue
             self.assertEqual(offer["unlock"], ["obtained:" + offer["item"]])
-            path = "mycraft/advancement/" + quests.discovery_fact(offer["item"]).split(":", 1)[1] + ".json"
+            path = "coppermine/advancement/" + quests.discovery_fact(offer["item"]).split(":", 1)[1] + ".json"
             native = json.loads(generated[path])
             self.assertEqual(native["criteria"]["witnessed"]["conditions"]["items"], [{"items": [offer["item"]]}])
 
     def test_discovery_deduplicates_exact_items_and_rejects_invalid_paths(self):
         sample = {"offers": [
-            {"id": "one", "unlock": ["obtained:mycraft:bronze_ingot"]},
-            {"id": "two", "unlock": ["obtained:mycraft:bronze_ingot+building:3"]},
+            {"id": "one", "unlock": ["obtained:coppermine:bronze_ingot"]},
+            {"id": "two", "unlock": ["obtained:coppermine:bronze_ingot+building:3"]},
         ]}
         files = quests.shop_advancements(sample)
         self.assertEqual(sum("/discovered/" in path for path in files), 1)
-        for bad in ("bronze_ingot", "mycraft:../escape", "..:escape", "minecraft:", "minecraft:Iron_Ingot"):
+        for bad in ("bronze_ingot", "coppermine:../escape", "..:escape", "minecraft:", "minecraft:Iron_Ingot"):
             with self.subTest(item=bad), self.assertRaises(quests.Invalid):
                 malformed = copy.deepcopy(sample)
                 malformed["offers"][0]["unlock"] = ["obtained:" + bad]

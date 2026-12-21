@@ -1,0 +1,34 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:netherrack"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "create:cinder_flour"
+    },
+    {
+      "chance": 0.5,
+      "id": "create:cinder_flour"
+    },
+    {
+      "count": 2,
+      "id": "coppermine:quartz_chips"
+    },
+    {
+      "chance": 0.25,
+      "id": "minecraft:quartz"
+    },
+    {
+      "chance": 0.42,
+      "id": "coppermine:gold_fines"
+    },
+    {
+      "chance": 0.2,
+      "id": "coppermine:luminous_grit"
+    }
+  ]
+}

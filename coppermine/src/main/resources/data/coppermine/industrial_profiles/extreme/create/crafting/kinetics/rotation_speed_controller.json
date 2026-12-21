@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": { "item": "create:precision_mechanism" },
+    "C": { "item": "create:brass_casing" },
+    "F": { "item": "coppermine:tool_drive_bearing" },
+    "E": { "item": "create:electron_tube" }
+  },
+  "pattern": ["EFE", " B ", " C "],
+  "result": {
+    "count": 1,
+    "id": "create:rotation_speed_controller"
+  }
+}

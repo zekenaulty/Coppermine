@@ -1,8 +1,8 @@
 # The works quarter
 
-Every new Copperline settlement now has a works quarter: a street of large production buildings past the last houses. The [job houses](village-jobs.md) are vanilla homes refitted around one machine. A works building is drawn from an empty lot, with a whole production line built in. Each one is also a home with its own resident specialist, bed, crafting table and job site. Each is also an industry plan, so a village specialist can commission one from you.
+Every new Coppermine settlement now has a works quarter: a street of large production buildings past the last houses. The [job houses](village-jobs.md) are vanilla homes refitted around one machine. A works building is drawn from an empty lot, with a whole production line built in. Each one is also a home with its own resident specialist, bed, crafting table and job site. Each is also an industry plan, so a village specialist can commission one from you.
 
-The quarter has two buildings: the **lumber mill** and the **ore dressing works**. Like the job houses, they appear only in newly generated or placed Copperline settlements. Existing chunks are not rebuilt on update. Like the village industry, they keep their own materials in every world style, so a generated building still matches its plan.
+The quarter has two buildings: the **lumber mill** and the **ore dressing works**. Like the job houses, they appear only in newly generated or placed Coppermine settlements. Existing chunks are not rebuilt on update. Like the village industry, they keep their own materials in every world style, so a generated building still matches its plan.
 
 ## Finding it
 
@@ -46,7 +46,7 @@ Both buildings are on the [industry board](village-industry.md), under the **wor
 | Lumber mill | Sawyer | The plank saw cuts planks | Eight bone meal to the barrel inside the door | A tree pot |
 | Ore dressing works | Ore Dresser (village rank 2, 100 reputation) | The last millstone grinds, and the wash depot washes | None | Two millstones |
 
-The lumber mill's cargo is useful: the delivered bone meal feeds the pot through the ceiling conduit. Both commissions appear in the quest book under **The Village on the Clock**. `/copperline village industry dictionary` lists both plans with their materials. A Ponder scene for each is on the Survey Compass and on the building's own job site.
+The lumber mill's cargo is useful: the delivered bone meal feeds the pot through the ceiling conduit. Both commissions appear in the quest book under **The Village on the Clock**. `/coppermine village industry dictionary` lists both plans with their materials. A Ponder scene for each is on the Survey Compass and on the building's own job site.
 
 ## How a village places them
 
@@ -68,7 +68,7 @@ python scripts/village_works.py --check
 - Every empty cell is written as air, so a building clears the ground it stands in.
 - Templates keep the block shapes they are given. The script joins panes, bars and fences itself. Lanterns stand on a full block or a fence, or hang under a full block.
 - A plan compares only stable properties. It ignores the ones a neighbor, a hand or the world rewrites: pane and fence sides, stair shapes, doors, bed occupancy, hopper and barrel state, chute shape, and fluids.
-- Conduit ports and closed sides are saved by face, and a template copies block entity data unturned. The `works` pool therefore places its buildings through the `mycraft:works` processor list. That list's `mycraft:conduit_turn` processor turns the saved faces with the building. Any new structure with configured conduits needs the same list.
+- Conduit ports and closed sides are saved by face, and a template copies block entity data unturned. The `works` pool therefore places its buildings through the `coppermine:works` processor list. That list's `coppermine:conduit_turn` processor turns the saved faces with the building. Any new structure with configured conduits needs the same list.
 - Each building needs exactly one job site, crafting table, bed and resident, and one entrance jigsaw on the street face. Its proofs must name real cells, and a drop-off must be a barrel. The script checks all of these.
 
 ## Tests

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "create:cogwheel" },
+    { "item": "create:large_cogwheel" },
+    { "item": "create:shaft" },
+    { "item": "coppermine:mill_bushing" }
+  ],
+  "result": { "id": "coppermine:mill_gear_stage" }
+}

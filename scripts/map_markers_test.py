@@ -21,9 +21,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "art-and-assets/2026-12-19/Copperline-art-sources.zip"
 CLIENT = Path(os.environ.get("GRADLE_USER_HOME", Path.home() / ".gradle")) / (
     "caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar")
-CREATE = next(m for m in json.loads((ROOT / "demo/mods.lock.json").read_text(encoding="utf-8"))["mods"]
+CREATE = next(m for m in json.loads((ROOT / "coppermine/mods.lock.json").read_text(encoding="utf-8"))["mods"]
               if m["id"] == "create")
-CREATE_JAR = ROOT / ".local/mod-cache/demo" / CREATE["filename"]
+CREATE_JAR = ROOT / ".local/mod-cache/coppermine" / CREATE["filename"]
 
 
 def _project(tile, step, station):

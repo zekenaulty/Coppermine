@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    { "item": "coppermine:compound_gearbox_3" },
+    { "item": "create:large_cogwheel" },
+    { "item": "create:cogwheel" }
+  ],
+  "result": {
+    "id": "coppermine:compound_gearbox_4",
+    "count": 1
+  }
+}

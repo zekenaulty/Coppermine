@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "coppermine:steel_nugget"
+    }
+  },
+  "result": {
+    "id": "coppermine:steel_ingot"
+  }
+}

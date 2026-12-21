@@ -1,0 +1,28 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "PDP",
+      "DLD",
+      "PDP"
+    ],
+    "key": {
+      "P": {
+        "item": "coppermine:radiant_solar_panel"
+      },
+      "D": {
+        "item": "minecraft:diamond"
+      },
+      "L": {
+        "item": "minecraft:lapis_block"
+      }
+    },
+    "result": {
+      "id": "coppermine:master_solar_panel"
+    }
+  },
+  "requires": [
+    "solar_array"
+  ],
+  "receipt": "coppermine:quarry/made_master_solar_panel"
+}

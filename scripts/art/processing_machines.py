@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from project_table import Pixels
 
-A = Path(__file__).resolve().parents[2] / "demo/src/main/resources/assets/mycraft"
+A = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/coppermine"
 WASH, HEAT = "hydraulic_washing_chamber", "thermal_exchanger"
 COPPER, LIGHT, DARK = "a66d48", "dfa770", "674a3c"
 RIM, GLINT, IRON = "475956", "a3b1a0", "313e3e"
@@ -148,9 +148,9 @@ def machine(id,wet):
             front(wet,False).save(frontname)
         side(wet,active).save("block/"+id+"_side"+suffix+".png")
     top(wet).save("block/"+id+"_top.png")
-    textures={"front":"mycraft:block/"+id+"_front","side":"mycraft:block/"+id+"_side",
-              "top":"mycraft:block/"+id+"_top","shell":"mycraft:block/"+id+"_shell",
-              "band":"mycraft:block/processing_band","bearing":"create:block/axis","cap":"create:block/axis_top","particle":"#shell"}
+    textures={"front":"coppermine:block/"+id+"_front","side":"coppermine:block/"+id+"_side",
+              "top":"coppermine:block/"+id+"_top","shell":"coppermine:block/"+id+"_shell",
+              "band":"coppermine:block/processing_band","bearing":"create:block/axis","cap":"create:block/axis_top","particle":"#shell"}
     plate(wet).save("block/"+id+"_shell.png")
     # Keep the front plate slightly behind the protective corner feet. Broad UV faces read at a distance.
     bodies=[box("cast body",[.6,.6,.7],[15.4,15.2,15.3],"shell",north="front",east="side",west="side",up="top",down="top" if wet else "shell"),
@@ -166,13 +166,13 @@ def machine(id,wet):
         bodies.append(box("fluid socket lip",[x0,y0,.05],[x1,y1,.71],"band"))
     model={"parent":"minecraft:block/block","textures":textures,"elements":bodies}
     json_file("models/block/"+id+".json",model)
-    json_file("models/block/"+id+"_active.json",{"parent":"mycraft:block/"+id,"textures":{
-        k:"mycraft:block/"+id+"_"+k+"_active" for k in ("front","side")}})
-    json_file("models/item/"+id+".json",{"parent":"mycraft:block/"+id})
+    json_file("models/block/"+id+"_active.json",{"parent":"coppermine:block/"+id,"textures":{
+        k:"coppermine:block/"+id+"_"+k+"_active" for k in ("front","side")}})
+    json_file("models/item/"+id+".json",{"parent":"coppermine:block/"+id})
     options={}
     for active in (False,True):
         for direction,y in (("north",0),("east",90),("south",180),("west",270)):
-            options[f"active={str(active).lower()},facing={direction}"]={"model":"mycraft:block/"+id+("_active" if active else ""),**({"y":y} if y else {})}
+            options[f"active={str(active).lower()},facing={direction}"]={"model":"coppermine:block/"+id+("_active" if active else ""),**({"y":y} if y else {})}
     json_file("blockstates/"+id+".json",{"variants":options})
 
 

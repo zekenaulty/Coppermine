@@ -22,7 +22,7 @@ def build(v):
 
     # Preserve the armorer's double entrance, windows, chimney and oak roof. The
     # old furnace niche becomes a sample-breaking bench beside the living room.
-    h.swap(4, 1, 6, "blast_furnace", "mycraft:crushers_anvil")
+    h.swap(4, 1, 6, "blast_furnace", "coppermine:crushers_anvil")
     h.swap(2, 1, 2, "smooth_stone", "crafting_table")
     for z in (3, 4, 5):
         h.swap(6, 1, z, "smooth_stone", "air")
@@ -109,5 +109,5 @@ def build(v):
     for x in (10, 11, 13, 14):
         h.fresh(x, 1, 2, "spruce_fence", east="true", west="true",
                 north="false", south="false", waterlogged="false")
-    h.check("mycraft:crushers_anvil", "crusher")
+    h.check("coppermine:crushers_anvil", "crusher")
     h.save("crushing_house")

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "coppermine:counterweight_gallery",
+  "title": "Counterweight Gallery",
+  "bounds": [-35, -3, -14, 5, 9, 16],
+  "trigger": [-33, -2, -1, -29, 1, 3],
+  "inputs": [
+    {"id": "moon_seated", "offset": [-20, -1, -8]},
+    {"id": "bell_seated", "offset": [-14, -1, -7]},
+    {"id": "sun_seated", "offset": [-8, -1, -8]}
+  ],
+  "nodes": [
+    {"id": "aligned", "op": "and", "inputs": ["moon_seated", "bell_seated", "sun_seated"]},
+    {"id": "settled", "op": "delay", "inputs": ["aligned"], "ticks": 20},
+    {"id": "balanced", "op": "latch", "inputs": ["settled"]}
+  ],
+  "solution": "balanced",
+  "waves": [
+    {"delay": 100, "guards": [
+      {"mob": "minecraft:husk", "offset": [-9, -2, 6], "name": "Plumb-line Thief"},
+      {"mob": "minecraft:skeleton", "offset": [-7, -2, 3], "name": "Gallery Lookout"}
+    ]}
+  ],
+  "gate": {"min": [1, 0, -1], "max": [1, 2, 2]},
+  "indicators": [
+    {"offset": [-20, -1, -8], "signal": "moon_seated"},
+    {"offset": [-14, -1, -7], "signal": "bell_seated"},
+    {"offset": [-8, -1, -8], "signal": "sun_seated"},
+    {"offset": [1, 3, 1], "signal": "balanced"}
+  ],
+  "outlet": [4, 1, 3]
+}

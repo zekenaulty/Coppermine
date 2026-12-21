@@ -27,7 +27,7 @@ class InventoryTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        self.assets = self.root / "mycraft/textures"
+        self.assets = self.root / "coppermine/textures"
         (self.assets / "item").mkdir(parents=True)
         (self.assets / "item/part.png").write_bytes(png())
         self.game = self.root / "client.jar"
@@ -51,7 +51,7 @@ class InventoryTests(unittest.TestCase):
         rows = self.scan()
         self.assertEqual([(r[0], r[2]) for r in rows], [
             ("minecraft", "block/stone"), ("minecraft", "gui/icons"), ("mod", "block/static"),
-            ("mod", "block/steam"), ("mycraft", "item/part")])
+            ("mod", "block/steam"), ("coppermine", "item/part")])
         self.assertEqual(rows[2][3:7], (16, 32, False, "Check UV layout"))
         self.assertEqual(rows[3][3:7], (16, 32, True, "Preserve animation"))
         self.assertEqual(rows[0][-1], sha256(png()).hexdigest())

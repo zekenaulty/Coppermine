@@ -1,7 +1,0 @@
-# Copperline supplies the sorting controls. Auto-refill tops up the held stack while building; the first-run
-# defaults leave the other inventory actions alone.
-[tweaks]
-autoRefill = true
-quickView = false
-quickStack = false
-throwAll = false

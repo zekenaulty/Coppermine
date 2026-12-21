@@ -4,23 +4,23 @@ Use a test save or make a backup first. The move swaps two areas. Reverting repl
 
 1. As an operator with permission level 2, stand within 32 blocks of your Wilds base center. Dock or collect mobile golems. Keep players from other teams out of both areas.
 2. Check the FTB map. Turn off force loading on claims in the moving area. Leave one free claim slot for every claim moving. The server secures the entire new footprint before releasing the old claims. An unclaimed column stays unclaimed. The destination must be clear even of claims your own team made.
-3. Run `/copperline rtp home move` and stay near home. The default area is 48 × 48 blocks, from 24 below the home through 24 above it. For a taller or deeper build use `/copperline rtp home move <down> <up>` with 19–127 below and 12–128 above, within world height. Claims always cover whole columns.
+3. Run `/coppermine rtp home move` and stay near home. The default area is 48 × 48 blocks, from 24 below the home through 24 above it. For a taller or deeper build use `/coppermine rtp home move <down> <up>` with 19–127 below and 12–128 above, within world height. Claims always cover whole columns.
 4. Check the claims, home, respawn, stored items and machinery. Online teammates inside the base travel with it. Online teammates who set a respawn there keep it even while visiting another dimension. Offline teammates who stay on the same team have their respawns checked when they log in. A move followed by its undo cancels the pending change. Check the bed manually if a mod blocks the respawn update or more than 64 changes accumulate before login.
-5. To undo the swap run `/copperline rtp home revert`. Keep the new site's claim pattern as it was after the move and the old site unclaimed. If the claim check fails, the snapshot remains available. Check the map and resolve the conflict before retrying.
+5. To undo the swap run `/coppermine rtp home revert`. Keep the new site's claim pattern as it was after the move and the old site unclaimed. If the claim check fails, the snapshot remains available. Check the map and resolve the conflict before retrying.
 
 For a multiplayer check, compare both players' maps before and after the move and revert. Try claiming one old column before reverting. The revert should refuse, keep the moved base intact and succeed after the claim is removed. Check again after reconnecting.
 
 ## Base center and arrival
 
-The location recorded when your team founds a base stays at its center. Running `/copperline home set` changes where you land. It keeps the copy area in place. A preview in any home world preserves your arrival offset. A Wilds move shifts both positions together. Reverting restores the previous center and arrival, including any offset.
+The location recorded when your team founds a base stays at its center. Running `/coppermine home set` changes where you land. It keeps the copy area in place. A preview in any home world preserves your arrival offset. A Wilds move shifts both positions together. Reverting restores the previous center and arrival, including any offset.
 
 Start a preview or move within 32 blocks of the **base center**. If you set the arrival outside the area, move it back inside before starting. Its floor and both blocks of standing space have to fit. A permission, team or address change during a search cancels placement.
 
-Older saves have just one address. On upgrade, that address becomes both center and arrival. If you changed it before upgrading, check the bounds on a backup first. An older save has no record of where the base originally stood.
+The earlier single-address format predates 0.41.0. Use the original installation for those worlds. The [current release](coppermine-migration.md) requires a fresh save.
 
 ## Checking a preview
 
-Run `/copperline rtp home preview` from the same starting area. An operator preview creates a real copy for testing. The original home and claims stay in place. Check the copied water wheels with Engineer’s Goggles. Their capacity and stress should be independent of the original. A later move performs a fresh search and can choose another site.
+Run `/coppermine rtp home preview` from the same starting area. An operator preview creates a real copy for testing. The original home and claims stay in place. Check the copied water wheels with Engineer’s Goggles. Their capacity and stress should be independent of the original. A later move performs a fresh search and can choose another site.
 
 ## Moving links and partial deliveries
 

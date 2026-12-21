@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "coppermine:flintlock_cartridge"
+    },
+    {
+      "item": "coppermine:flintlock_cartridge"
+    },
+    {
+      "item": "coppermine:flintlock_cartridge"
+    },
+    {
+      "item": "coppermine:flintlock_cartridge"
+    },
+    {
+      "item": "minecraft:spider_eye"
+    }
+  ],
+  "result": {
+    "id": "coppermine:venom_cartridge",
+    "count": 4
+  }
+}

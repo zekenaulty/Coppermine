@@ -6,8 +6,8 @@ from jsonschema import Draft202012Validator
 
 CELLS = {f"{col}{row}": (x, row-1) for row in range(1, 4) for x, col in enumerate("ABCDE")}
 MOBS = {
-    "runner": "mycraft:rivet_goblin", "cutter": "mycraft:rivet_axeman",
-    "sentry": "mycraft:ratchet_marksman", "warden": "mycraft:slag_warden",
+    "runner": "coppermine:rivet_goblin", "cutter": "coppermine:rivet_axeman",
+    "sentry": "coppermine:ratchet_marksman", "warden": "coppermine:slag_warden",
     "ember": "minecraft:blaze", "husk": "minecraft:husk",
 }
 # A cell at column E, row 2 is the prize room. Only the compiler may cut its gate.

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "mycraft:block/compact_reactor",
-    "side": "mycraft:block/compact_reactor_side",
-    "top": "mycraft:block/compact_reactor_top"
-  }
-}

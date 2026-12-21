@@ -1,0 +1,638 @@
+{
+  "id": "5F979F844EEC2705",
+  "filename": "toolmaking",
+  "order_index": 7,
+  "icon": {
+    "id": "coppermine:omni_tool",
+    "count": 1
+  },
+  "quests": [
+    {
+      "id": "1367F8AFFEC36B45",
+      "x": -1,
+      "y": -6,
+      "icon": {
+        "id": "coppermine:flintlock_pistol",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7B6B5398EDFDF654",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "5D631918D363426E",
+      "x": 1,
+      "y": -6,
+      "icon": {
+        "id": "minecraft:bow",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "41AA78E818B7ECFE",
+          "type": "item",
+          "item": {
+            "id": "minecraft:bow",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "68916A8DE4FB1398",
+      "x": 3,
+      "y": -6,
+      "icon": {
+        "id": "coppermine:bronze_ingot",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "08AFF95A1B0A9594",
+          "type": "item",
+          "item": {
+            "id": "coppermine:bronze_ingot",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "1821F20AF4578AB3",
+      "x": 5,
+      "y": -6,
+      "icon": {
+        "id": "coppermine:flintlock_barrel",
+        "count": 1
+      },
+      "dependencies": [
+        "68916A8DE4FB1398"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "47B52AF105662BD9",
+          "type": "item",
+          "item": {
+            "id": "coppermine:flintlock_barrel",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "2F9008003AEBB0AD",
+      "x": -7,
+      "y": -4,
+      "icon": {
+        "id": "coppermine:omni_tool",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "22FBFAB7D88CED03",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "410D1A6F0E5A013D",
+      "x": -5,
+      "y": -4,
+      "icon": {
+        "id": "coppermine:omni_tool",
+        "count": 1
+      },
+      "dependencies": [
+        "0D2461E2FEB4CAF5"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "500FFF9C2FDCB442",
+          "type": "advancement",
+          "advancement": "coppermine:tools/seasoned"
+        }
+      ]
+    },
+    {
+      "id": "599424D04450AA2F",
+      "x": -1,
+      "y": -4,
+      "icon": {
+        "id": "coppermine:flintlock_pistol",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5EF7C68771D46896",
+          "type": "item",
+          "item": {
+            "id": "coppermine:flintlock_pistol",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "65FEAF804DBDCCEA",
+      "x": 1,
+      "y": -4,
+      "icon": {
+        "id": "coppermine:flintlock_cartridge",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "180851B88D34126C",
+          "type": "item",
+          "item": {
+            "id": "coppermine:flintlock_cartridge",
+            "count": 1
+          },
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "24ECD18BDCECE998",
+      "x": 3,
+      "y": -4,
+      "icon": {
+        "id": "coppermine:clockwork_shotgun",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4C051B047F9B26A4",
+          "type": "item",
+          "item": {
+            "id": "coppermine:clockwork_shotgun",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "78849D90FC305A16",
+      "x": 5,
+      "y": -4,
+      "icon": {
+        "id": "coppermine:shotgun_double_barrel",
+        "count": 1
+      },
+      "dependencies": [
+        "24ECD18BDCECE998",
+        "201430831CBBDC1B",
+        "68916A8DE4FB1398"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "365477A8976E9F67",
+          "type": "item",
+          "item": {
+            "id": "coppermine:shotgun_double_barrel",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "75AB160CE5946B58",
+      "x": -7,
+      "y": -2,
+      "icon": {
+        "id": "minecraft:observer",
+        "count": 1
+      },
+      "dependencies": [
+        "188E535478B42B96"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "13450273C815C2C7",
+          "type": "advancement",
+          "advancement": "coppermine:tools/first_turn"
+        }
+      ]
+    },
+    {
+      "id": "0D2461E2FEB4CAF5",
+      "x": -5,
+      "y": -2,
+      "icon": {
+        "id": "coppermine:omni_tool",
+        "count": 1
+      },
+      "dependencies": [
+        "188E535478B42B96"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "16DC60FCCAA8A484",
+          "type": "advancement",
+          "advancement": "coppermine:tools/graded"
+        }
+      ]
+    },
+    {
+      "id": "4C52F300F1C37106",
+      "x": -3,
+      "y": -2,
+      "icon": {
+        "id": "minecraft:iron_ingot",
+        "count": 1
+      },
+      "dependencies": [
+        "188E535478B42B96"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "18D89B9AF2019DF1",
+          "type": "advancement",
+          "advancement": "coppermine:tools/invested"
+        }
+      ]
+    },
+    {
+      "id": "7037DA2933A3EBEF",
+      "x": 1,
+      "y": -2,
+      "icon": {
+        "id": "coppermine:clockwork_chestplate",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "794C9B9CC1E799A2",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "201430831CBBDC1B",
+      "x": 3,
+      "y": -2,
+      "icon": {
+        "id": "coppermine:toolmaking_module",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "61520738515A6715",
+          "type": "item",
+          "item": {
+            "id": "coppermine:toolmaking_module",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "2A7280C563C4F536",
+      "x": 5,
+      "y": -2,
+      "icon": {
+        "id": "coppermine:flintlock_action",
+        "count": 1
+      },
+      "dependencies": [
+        "201430831CBBDC1B"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "787643187A8D212B",
+          "type": "item",
+          "item": {
+            "id": "coppermine:flintlock_action",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "4617E8A9D13BEE4A",
+      "x": -7,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:iron_hoe",
+        "count": 1
+      },
+      "dependencies": [
+        "188E535478B42B96"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6D9BD23E95346A22",
+          "type": "advancement",
+          "advancement": "coppermine:tools/added_function"
+        }
+      ]
+    },
+    {
+      "id": "188E535478B42B96",
+      "x": -5,
+      "y": 0,
+      "icon": {
+        "id": "coppermine:omni_tool",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "1F099AE81EC63606",
+          "type": "item",
+          "item": {
+            "id": "coppermine:omni_tool",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "10AB1AE01A809F80",
+      "x": -3,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:redstone",
+        "count": 1
+      },
+      "dependencies": [
+        "188E535478B42B96"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "77A84A335FF0E3BC",
+          "type": "advancement",
+          "advancement": "coppermine:tools/treated"
+        }
+      ]
+    },
+    {
+      "id": "66F1FFF5F0244824",
+      "x": 1,
+      "y": 0,
+      "icon": {
+        "id": "coppermine:rose_gold_ingot",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "24F4E595593DF217",
+          "type": "item",
+          "item": {
+            "id": "coppermine:rose_gold_ingot",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "68294B9D4B8B1728",
+      "x": 3,
+      "y": 0,
+      "icon": {
+        "id": "coppermine:steel_ingot",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "19ED4C61CBE49F6F",
+          "type": "item",
+          "item": {
+            "id": "coppermine:steel_ingot",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "26479C0FDC91C14B",
+      "x": 5,
+      "y": 0,
+      "icon": {
+        "id": "coppermine:flintlock_sight",
+        "count": 1
+      },
+      "dependencies": [
+        "201430831CBBDC1B",
+        "68294B9D4B8B1728"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2EB18B1E84F9FAAD",
+          "type": "item",
+          "item": {
+            "id": "coppermine:flintlock_sight",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "23C7BF46C4296B75",
+      "x": -3,
+      "y": 2,
+      "icon": {
+        "id": "create:wrench",
+        "count": 1
+      },
+      "dependencies": [
+        "188E535478B42B96"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1C6275213506A9DD",
+          "type": "advancement",
+          "advancement": "coppermine:tools/engineering"
+        }
+      ]
+    },
+    {
+      "id": "46CCF5DA370C1C75",
+      "x": 1,
+      "y": 3,
+      "icon": {
+        "id": "coppermine:mixer_golem",
+        "count": 1
+      },
+      "dependencies": [
+        "59A21F158C09AC37"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4DEC82D66AAEAA3D",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_mixer_golem"
+        }
+      ]
+    },
+    {
+      "id": "59A21F158C09AC37",
+      "x": -1,
+      "y": 4,
+      "icon": {
+        "id": "coppermine:gardener_golem",
+        "count": 1
+      },
+      "tasks": [
+        {
+          "id": "18B2ED971E35E1B6",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_gardener_golem"
+        }
+      ]
+    },
+    {
+      "id": "60339D98D9565D9F",
+      "x": 3,
+      "y": 4,
+      "icon": {
+        "id": "coppermine:artisan_golem",
+        "count": 1
+      },
+      "dependencies": [
+        "1ACD998848FAB29D",
+        "46CCF5DA370C1C75",
+        "65ECEF8B0D873A21"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0EE3F4B14C181E9B",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_artisan_golem"
+        }
+      ]
+    },
+    {
+      "id": "449F81B463DB7691",
+      "x": -7,
+      "y": 5,
+      "icon": {
+        "id": "coppermine:work_belt",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "3F90984B592C2FD9",
+          "type": "item",
+          "item": {
+            "id": "coppermine:work_belt",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "149685F98C857A5C",
+      "x": -5,
+      "y": 5,
+      "icon": {
+        "id": "coppermine:barrel_drawer",
+        "count": 1
+      },
+      "dependencies": [
+        "449F81B463DB7691"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2783F47C4C2AD7B7",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "65ECEF8B0D873A21",
+      "x": 1,
+      "y": 5,
+      "icon": {
+        "id": "coppermine:press_golem",
+        "count": 1
+      },
+      "dependencies": [
+        "59A21F158C09AC37"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "57D3E49D2E73252C",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_press_golem"
+        }
+      ]
+    },
+    {
+      "id": "1ACD998848FAB29D",
+      "x": 3,
+      "y": 6,
+      "icon": {
+        "id": "coppermine:mechanical_assembly_golem",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0FDF260D5C0BFF2B",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_assembly_golem"
+        }
+      ]
+    }
+  ]
+}

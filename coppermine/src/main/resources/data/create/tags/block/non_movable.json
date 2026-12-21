@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "coppermine:cobble_crucible",
+    "coppermine:cobbleforge",
+    "coppermine:lava_well",
+    "coppermine:copperline_conduit",
+    "coppermine:solar_heat_receiver",
+    "coppermine:insulated_thermal_cell",
+    "coppermine:paired_roll_crusher",
+    "coppermine:quarry_refinery"
+  ]
+}

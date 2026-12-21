@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "coppermine:quartz_chips"
+    },
+    {
+      "item": "coppermine:quartz_chips"
+    },
+    {
+      "item": "coppermine:quartz_chips"
+    },
+    {
+      "item": "coppermine:quartz_chips"
+    }
+  ],
+  "result": {
+    "id": "minecraft:quartz"
+  }
+}

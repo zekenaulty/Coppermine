@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "coppermine:block/project_table"
+    },
+    "facing=east": {
+      "model": "coppermine:block/project_table",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "coppermine:block/project_table",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "coppermine:block/project_table",
+      "y": 270
+    }
+  }
+}

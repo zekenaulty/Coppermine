@@ -1,0 +1,12 @@
+{
+  "parent": "coppermine:block/industrial_thermal_cell_0",
+  "textures": {
+    "shell": "coppermine:block/power/industrial_battery_shell",
+    "band": "coppermine:block/power/industrial_battery_band",
+    "copper": "coppermine:block/power/battery_coil",
+    "detail_copper": "coppermine:block/power/power_trim",
+    "detail_iron": "coppermine:block/power/power_trim",
+    "gauge": "coppermine:block/power/battery_gauge_0",
+    "particle": "coppermine:block/power/industrial_battery_shell"
+  }
+}

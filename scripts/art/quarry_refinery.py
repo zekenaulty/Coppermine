@@ -16,13 +16,13 @@ def draw(active):
         badge.dot(x, 11, "465a50")
     badge.dot(13, 2, "bcf4a1" if active else "728671")
     badge.save("block/refinery_badge" + suffix + ".png")
-    tex = {k: "mycraft:block/"+v for k, v in dict(shell="quarry_iron", band="quarry_band",
+    tex = {k: "coppermine:block/"+v for k, v in dict(shell="quarry_iron", band="quarry_band",
             grate="quarry_grate", stone="quarry_millstone"+suffix,
             plate="refinery_badge"+suffix, left="crusher_flutes_west"+suffix,
             right="crusher_flutes_east"+suffix, boss="crusher_drum_end").items()}
     tex["particle"] = "#shell"
     tex["ironwork"] = "minecraft:block/polished_tuff"
-    tex["journal"] = "mycraft:block/clockwork_bearing"
+    tex["journal"] = "coppermine:block/clockwork_bearing"
     parts = []
     def add(name, a, b, t, **faces):
         p = box(name, a, b, t, **faces)
@@ -71,12 +71,12 @@ def draw(active):
     add("maker plate",[6.35,1.15,.25],[9.65,4.3,1.05],"band",north="plate")
     name="quarry_refinery"+suffix
     json_file("models/block/"+name+".json",dict(parent="minecraft:block/block",textures=tex,elements=parts))
-    return "mycraft:block/"+name
+    return "coppermine:block/"+name
 
 
 def main():
     from refinery_meshes import generate_models
     generate_models({active:draw(active) for active in (False,True)})
-    json_file("models/item/quarry_refinery.json",{"parent":"mycraft:block/quarry_refinery"})
+    json_file("models/item/quarry_refinery.json",{"parent":"coppermine:block/quarry_refinery"})
 
 if __name__=="__main__":main()

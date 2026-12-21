@@ -16,8 +16,8 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-JAVA = "demo/src/main/java/dev/mycraft/copperline/"
-DATA = "demo/src/main/resources/data/"
+JAVA = "coppermine/src/main/java/dev/zythis/coppermine/"
+DATA = "coppermine/src/main/resources/data/"
 
 
 def main():
@@ -47,13 +47,13 @@ def main():
             raise ValueError(f"No auditable {name} array; inspect changed source before reuse")
         return [int(v.strip()) for v in match[1].split(",")]
 
-    reward_catalog = load("demo/schema/rewards.json")
+    reward_catalog = load("coppermine/schema/rewards.json")
     builder = read(JAVA + "BuilderSkill.java")
     milestones = {k: int(v) for k, v in re.findall(r'Map.entry\("([^"]+)",\s*(\d+)\)', builder)}
     rows = []
     chapter_summaries = []
     advancements = {}
-    for path in sorted(p for p in paths if p.startswith("demo/content/chapters/") and p.endswith(".json")):
+    for path in sorted(p for p in paths if p.startswith("coppermine/content/chapters/") and p.endswith(".json")):
         chapter = load(path)
         chapter_rows = []
         for quest in chapter["quests"]:
@@ -62,7 +62,7 @@ def main():
                 if fact not in advancements:
                     namespace, key = fact.split(":", 1)
                     adv = load(DATA + namespace + "/advancement/" + key + ".json")
-                    marks = milestones.get(key, 0) if namespace == "mycraft" else 0
+                    marks = milestones.get(key, 0) if namespace == "coppermine" else 0
                     xp = adv.get("rewards", {}).get("experience", 0)
                     advancements[fact] = {
                         "advancement_xp": xp, "building_milestone_marks": marks,
@@ -115,16 +115,16 @@ def main():
     trades = [{"level": int(level), "input_source_expression": inp, "input_count": int(cost),
                "output_source_expression": out, "output_count": int(count), "uses": int(uses),
                "villager_xp_parameter": int(xp)} for level, inp, cost, out, count, uses, xp in trade_matches]
-    shop = load(DATA + "mycraft/copperline/shop.json")
+    shop = load(DATA + "coppermine/copperline/shop.json")
     compiler = read("scripts/quests.py")
-    schema = load("demo/schema/chapter.schema.json")
+    schema = load("coppermine/schema/chapter.schema.json")
     for path in ("ExplorationSettlements.java", "ExplorationSites.java", "SurveyStructure.java", "HubContent.java",
                  "AbstractMechanicalGolemEntity.java", "GardenerGolemEntity.java", "ArtisanGolemEntity.java"):
         read(JAVA + path)
-    load(DATA + "mycraft/data_maps/item/omni_treatment.json")
+    load(DATA + "coppermine/data_maps/item/omni_treatment.json")
     injection_paths = [p for p in paths if p.startswith(DATA + "minecraft/worldgen/template_pool/village/")]
-    models = [p.removeprefix("demo/src/main/resources/assets/mycraft/models/item/").removesuffix(".json")
-              for p in paths if p.startswith("demo/src/main/resources/assets/mycraft/models/item/") and p.endswith(".json")]
+    models = [p.removeprefix("coppermine/src/main/resources/assets/coppermine/models/item/").removesuffix(".json")
+              for p in paths if p.startswith("coppermine/src/main/resources/assets/coppermine/models/item/") and p.endswith(".json")]
     snapshot = {
         "revision": revision, "evidence": "committed source only; no installed-client or survival verification",
         "chapters": chapter_summaries,

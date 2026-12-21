@@ -102,7 +102,7 @@ class Studio(unittest.TestCase):
         packs = [next(p.glob("*.zip")) for p in folders]
         self.assertEqual(packs[0].read_bytes(), packs[1].read_bytes())
         with zipfile.ZipFile(packs[0]) as archive:
-            entry = "data/mycraft/structure/underworks_drafts/v1/" + packs[0].stem + ".nbt"
+            entry = "data/coppermine/structure/underworks_drafts/v1/" + packs[0].stem + ".nbt"
             self.assertEqual(["pack.mcmeta", entry], archive.namelist())
             payload = archive.read(entry)
         self.assertEqual((self.folder / "room.nbt").read_bytes(), payload)

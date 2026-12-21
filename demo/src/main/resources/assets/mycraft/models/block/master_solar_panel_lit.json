@@ -1,6 +1,0 @@
-{
-  "parent": "mycraft:block/master_solar_panel",
-  "textures": {
-    "absorber": "minecraft:block/lava_still"
-  }
-}

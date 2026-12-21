@@ -1,6 +1,6 @@
 # Ada's shop across industrial profiles
 
-Open `/copperline shop parts` or `/copperline shop machines` to see your
+Open `/coppermine shop parts` or `/coppermine shop machines` to see your
 world's prices, missing milestones and personal output totals. The quest
 book shows all four modes. JEI describes the active mode. A teammate can
 reveal a card but each purchase uses the buyer's own production and XP.
@@ -20,7 +20,7 @@ Recovery, growing and building prices hold steady. A water bucket costs
 at checkout. A fixed budget buys roughly five Easy, four Normal, two
 and two-thirds Expert or two Extreme parcels when their basis is equal.
 The percentages are tuning choices. Each group in
-[shop.json](../demo/src/main/resources/data/mycraft/copperline/shop.json)
+[shop.json](../coppermine/src/main/resources/data/coppermine/copperline/shop.json)
 declares both hard-mode policies. Zero keeps the ordinary gates, a positive
 number requires that many units, and `make` removes the purchase route.
 A missing or duplicate industrial rule fails validation.
@@ -128,7 +128,7 @@ unlocking, before other spending. The floor uses 384 forge XP and only
 7 XP per complete 21-cut interval.
 
 A developed miner can earn much more. At Mining 8,
-[MiningSkill](../demo/src/main/java/dev/mycraft/copperline/MiningSkill.java)
+[MiningSkill](../coppermine/src/main/java/dev/zythis/coppermine/MiningSkill.java)
 awards 4 XP on one stroke in three and 21 per pocket. Base pocket chance
 is 1/7 with a guarantee by cut 14. The expected interval is
 `7 × (1 − (6/7)^14)` cuts. This gives **4.725 XP per eligible cut** or

@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
-<title>Copperline · Texture library</title>
+<title>Coppermine · Texture library</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#111a1d;color:#f4ead7;font:15px/1.45 'Segoe UI',sans-serif}
@@ -47,7 +47,7 @@ code{color:#94bdba;font:12px/1.5 Consolas,monospace;overflow-wrap:anywhere}
 @media(max-width:900px){main{grid-template-columns:1fr 280px;gap:15px}header,main{padding:18px}#grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}}
 @media(max-width:680px){main{display:flex;flex-direction:column}aside{position:static;width:100%;max-height:none;order:-1}aside .art{width:46%;float:left;margin:12px 16px 20px 0}aside .actions{display:block}aside .actions button{margin:0 4px 5px 0}header .actions{margin:0}}
 </style>
-<header><div class="brand"><i class="mark"></i>Copperline</div><div class="actions"><span class="sub" id="heading"></span><a id="switch">Switch collection</a></div></header>
+<header><div class="brand"><i class="mark"></i>Coppermine</div><div class="actions"><span class="sub" id="heading"></span><a id="switch">Switch collection</a></div></header>
 <main>
 <section>
   <div class="line"><h1>Texture library</h1><span id="count" class="sub"></span></div>
@@ -74,7 +74,7 @@ const title=name=>name.split('/').pop().replaceAll('_',' ').replace(/\b\w/g,c=>c
 const priority={Ready:0,Changed:1,Gap:2,Review:3,Patch:4};
 const rows=config.rows.sort((a,b)=>priority[a.status]-priority[b.status] || a.name.localeCompare(b.name));
 const mods=[...new Set(rows.map(t=>t.ns))].sort();
-for(const ns of mods)$('mod').add(new Option(ns==='mycraft'?'Copperline':ns,ns));
+for(const ns of mods)$('mod').add(new Option(ns==='coppermine'?'Coppermine':ns,ns));
 text('heading',(config.mode==='gaps'?'Patch alignment':'Original collection')+'   /   64×   /   Local snapshot');
 $('switch').hidden=!!config.originalOnly;
 $('switch').href=config.mode==='gaps'?'original/index.html':'../index.html';
@@ -90,7 +90,7 @@ function inspect(){
   const t=active;
   $('detail').hidden=!t;
   if(!t)return;
-  text('label',t.ns==='mycraft'?'Copperline':t.ns);text('state',t.status);
+  text('label',t.ns==='coppermine'?'Coppermine':t.ns);text('state',t.status);
   text('title',title(t.name));text('path',t.ns+':block/'+t.name);
   $('hero').classList.toggle('repeat',view==='repeat');
   paint($('hero'),view==='source'?t.source:t.image,view==='repeat'?4:1);

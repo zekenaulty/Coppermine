@@ -23,9 +23,9 @@ import nbtlib as n
 from PIL import Image, ImageDraw
 
 REPO = Path(__file__).resolve().parents[1]
-ROOT = REPO / "demo/src/main/resources"
-DATA = ROOT / "data/mycraft"
-ASSETS = ROOT / "assets/mycraft"
+ROOT = REPO / "coppermine/src/main/resources"
+DATA = ROOT / "data/coppermine"
+ASSETS = ROOT / "assets/coppermine"
 CLIENT_NAME = "neoforge-21.1.268-client-extra-aka-minecraft-resources.jar"
 CLIENT = next((p for p in (REPO / "build").glob("**/moddev/artifacts/" + CLIENT_NAME)),
               REPO / "build/moddev/artifacts" / CLIENT_NAME)
@@ -136,7 +136,7 @@ class House:
     def resident(self, x, y, z, profession):
         tag = n.Compound({"id": n.String("minecraft:villager"), "PersistenceRequired": n.Byte(1), "Xp": n.Int(1),
                           "VillagerData": n.Compound({"type": n.String("minecraft:plains"),
-                                                      "profession": n.String("mycraft:" + profession),
+                                                      "profession": n.String("coppermine:" + profession),
                                                       "level": n.Int(1)})})
         y += self.lift
         self.entities.append(n.Compound({"pos": n.List[n.Double]([x + .5, float(y), z + .5]),
@@ -151,7 +151,7 @@ class House:
         entrances = [pos for pos, v in self.blocks.items() if v[0] == "minecraft:jigsaw"
                      and str(v[2]["name"]) == "minecraft:building_entrance"]
         assert len(entrances) == 1 and entrances[0][0] == 0 and entrances[0][1] == self.lift, (self.source, entrances)
-        assert [str(e["nbt"]["VillagerData"]["profession"]) for e in self.entities] == ["mycraft:" + profession]
+        assert [str(e["nbt"]["VillagerData"]["profession"]) for e in self.entities] == ["coppermine:" + profession]
         wheels = [pos for pos, v in self.blocks.items() if v[0] == "create:water_wheel"]
         assert len(wheels) == 1, (self.source, "one water wheel")
         x, y, z = wheels[0]
@@ -198,7 +198,7 @@ def washhouse():
     h.fresh(2, 1, 3, "cobblestone")
     h.machine(1, 1, 4, "create:depot")
     # A two-wide home: tub and bench by the window, the bed beside them.
-    h.swap(5, 1, 2, "water_cauldron", "mycraft:wash_tub")
+    h.swap(5, 1, 2, "water_cauldron", "coppermine:wash_tub")
     h.swap(4, 1, 2, "smooth_stone", "crafting_table")
     h.bed(5, 1, 4, "light_blue", "north")
     h.expect(5, 1, 7, "chest")
@@ -206,7 +206,7 @@ def washhouse():
     import sys
     from village_house_press import refine_washhouse
     refine_washhouse(h, sys.modules[__name__])
-    h.check("mycraft:wash_tub", "washer")
+    h.check("coppermine:wash_tub", "washer")
     h.save("washhouse")
 
 
@@ -223,7 +223,7 @@ def blast_house():
     h.race(8, 1, "east", "south")                         # trough (8,0,1)-(8,0,2) along the forge's back wall
     for z in range(0, 4):
         h.fresh(9, 0, z, "cobblestone") if h.name(9, 0, z) is None else None
-    h.swap(2, 1, 1, "grindstone", "mycraft:casting_bench")
+    h.swap(2, 1, 1, "grindstone", "coppermine:casting_bench")
     h.bed(2, 1, 8, "orange", "east")
     h.fresh(4, 1, 8, "crafting_table")
     h.expect(4, 2, 3, "furnace")
@@ -231,7 +231,7 @@ def blast_house():
     import sys
     from village_house_press import refine_blast_house
     refine_blast_house(h, sys.modules[__name__])
-    h.check("mycraft:casting_bench", "smelter")
+    h.check("coppermine:casting_bench", "smelter")
     h.save("blast_house")
 
 
@@ -256,7 +256,7 @@ def pressing_house():
 
 def pools():
     elements = [{"weight": 1, "element": {"element_type": "minecraft:legacy_single_pool_element",
-                                          "location": f"mycraft:{FOLDER}/{name}", "processors": "minecraft:empty",
+                                          "location": f"coppermine:{FOLDER}/{name}", "processors": "minecraft:empty",
                                           "projection": "rigid"}}
                 for name in ("sand_mill", "washhouse", "blast_house", "crushing_house", "pressing_house")]
     write_json(DATA / "worldgen/template_pool/expedition/v1/jobs.json", {"fallback": "minecraft:empty", "elements": elements})
@@ -414,20 +414,20 @@ def sites():
     models = site_models()
     for site, (profession, tool, recipe) in SITES.items():
         write_json(DATA / f"recipe/{site}.json", {"type": "minecraft:crafting_shaped", "category": "building",
-                                                  **recipe, "result": {"id": "mycraft:" + site}})
+                                                  **recipe, "result": {"id": "coppermine:" + site}})
         write_json(DATA / f"loot_table/blocks/{site}.json", {"type": "minecraft:block", "pools": [{
-            "rolls": 1, "entries": [{"type": "minecraft:item", "name": "mycraft:" + site}],
+            "rolls": 1, "entries": [{"type": "minecraft:item", "name": "coppermine:" + site}],
             "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
-        write_json(ASSETS / f"blockstates/{site}.json", {"variants": {"": {"model": "mycraft:block/" + site}}})
-        write_json(ASSETS / f"models/item/{site}.json", {"parent": "mycraft:block/" + site})
+        write_json(ASSETS / f"blockstates/{site}.json", {"variants": {"": {"model": "coppermine:block/" + site}}})
+        write_json(ASSETS / f"models/item/{site}.json", {"parent": "coppermine:block/" + site})
         textures, parts = models[site]
         write_json(ASSETS / f"models/block/{site}.json", {"parent": "minecraft:block/block", "textures": textures, "elements": parts})
-        for path, value in ((f"tags/point_of_interest_type/acquirable_job_site", "mycraft:" + site),
-                            (f"tags/block/mineable/{tool}", "mycraft:" + site)):
+        for path, value in ((f"tags/point_of_interest_type/acquirable_job_site", "coppermine:" + site),
+                            (f"tags/block/mineable/{tool}", "coppermine:" + site)):
             file = ROOT / ("data/minecraft/" + path + ".json")
             data = json.loads(file.read_text()) if file.exists() else {"replace": False, "values": []}
-            if "mycraft:" + site not in data["values"]:
-                data["values"].append("mycraft:" + site)
+            if "coppermine:" + site not in data["values"]:
+                data["values"].append("coppermine:" + site)
             write_json(file, data)
 
 
@@ -450,7 +450,7 @@ if __name__ == "__main__":
         published = ROOT
         with tempfile.TemporaryDirectory(prefix="copperline-village-jobs-") as directory:
             ROOT = Path(directory)
-            DATA, ASSETS = ROOT / "data/mycraft", ROOT / "assets/mycraft"
+            DATA, ASSETS = ROOT / "data/coppermine", ROOT / "assets/coppermine"
             # Shared tags also contain unrelated blocks; retain those existing registrations.
             for source in (published / "data/minecraft/tags").rglob("*.json"):
                 target = ROOT / source.relative_to(published)

@@ -40,7 +40,7 @@ class NetherTests(unittest.TestCase):
 
     def test_only_reviewed_static_layers(self):
         self.assertEqual(nether.SUPPORTED, {("minecraft", path) for path in PATHS.values()})
-        for changes in ({"Animated": "True"}, {"Namespace": "mycraft"}, {"Texture": "entity/strider"}):
+        for changes in ({"Animated": "True"}, {"Namespace": "coppermine"}, {"Texture": "entity/strider"}):
             self.assertIsNone(self.render("strider", b"", **changes)[0])
         self.assertIsNone(self.render("strider", b"", b"{}")[0])
         for size in ((64, 128), (64, 64)):

@@ -1,6 +1,8 @@
-# Copperline texture library
+# Coppermine texture library
 
-Double-click **Copperline Textures.cmd** to scan the current checkout and the client at `D:\Copperline\client`. The launcher opens a local gallery. It uses the `COPPERLINE_CLIENT` environment variable if you keep the client elsewhere. Scanning is offline. The gallery is a private snapshot that includes previews from local packs.
+Open **Coppermine Textures.cmd** to scan the checkout and launch a private offline gallery that includes previews from local packs. Set `COPPERMINE_CLIENT` to your client directory. The launcher also accepts `COPPERLINE_CLIENT` for existing setups. Otherwise it checks `D:\Coppermine\client` and falls back to `D:\Copperline\client`. The examples below use the original Windows workspace. Substitute your own paths.
+
+**Using older art in the game?** [Convert each resource pack to a separate Coppermine ZIP](../art-and-assets/README.md#use-copperline-packs-in-coppermine-0410-and-later). Keep the original dated Workshop ZIP for the archive checks below. Install the converted copy in the new instance.
 
 Use Python 3.10 or newer with Pillow and Requests. On this Windows setup, `python` and `py -3` can select different interpreters. Install dependencies into the interpreter you use for this tool.
 
@@ -15,11 +17,11 @@ python scripts/block_textures.py scan --client $client
 - **Patch alignment** considers the resource packs present in the client directory. It follows replacement models, skips textures already supplied, and draws a color palette from the local 64× PureBDcraft and Create 6 archives. The [Create 6 community patch](https://www.curseforge.com/minecraft/texture-packs/create-bdcraft/files/7485414) is a separate download. The tool reads reference colors locally and leaves the archives intact.
 - **Original collection** uses the unpatched mod models, a separate workspace and a Copperline palette of enamel, brass, ink and oxidized turquoise. The source PNGs still guide layout. Use `--mode original` on plan, build and pack. For the intended geometry, leave model-changing patches disabled when testing this collection.
 
-Search by texture or model name. **Shared across mods** finds assets such as Create casings used on Copperline machines. **Base art** compares the original with a generated texture. **2 × 2** checks repeated edges. Click a gap to copy a PowerShell command for one image request. The gallery never executes commands or reads your key.
+Search by texture or model name. **Shared across mods** finds assets such as Create casings used on Coppermine machines. **Base art** compares the original with a generated texture. **2 × 2** checks repeated edges. Click a gap to copy a PowerShell command for one image request. The gallery never executes commands or reads your key.
 
 ## Add a block
 
-Declare a named resource such as `mycraft:block/power/charge_plate` in an ordinary block model. Keep the low-resolution PNG in the mod when possible. The tool can generate an opaque face from the name and `--brief` when a new Copperline reference has no PNG. A missing base file remains missing for players without the overlay. Provide a base silhouette for cutouts or custom UV layouts.
+Declare a named resource such as `coppermine:block/power/charge_plate` in an ordinary block model. Keep the low-resolution PNG in the mod when possible. The tool can generate an opaque face from the name and `--brief` when a new Coppermine reference has no PNG. A missing base file remains missing for players without the overlay. Provide a base silhouette for cutouts or custom UV layouts.
 
 From the repository root, substitute your block ID for `integrated_kiln`.
 
@@ -30,7 +32,7 @@ python scripts/block_textures.py build --client $client --block integrated_kiln 
 python scripts/block_textures.py pack --client $client --install
 ```
 
-The default namespace is `mycraft`. Block selection follows variants, multipart states, local parent models and texture slots. Multiple models can share a texture. Editing it affects all users. To target one resource, use `--texture 'power/battery_shell'`. A quoted glob such as `--texture '*_block'` selects a family.
+The default namespace is `coppermine`. Block selection follows variants, multipart states, local parent models and texture slots. Multiple models can share a texture. Editing it affects all users. To target one resource, use `--texture 'power/battery_shell'`. A quoted glob such as `--texture '*_block'` selects a family.
 
 ## Add items to the overlay
 
@@ -49,13 +51,13 @@ The plan lists outstanding sheets and the sprites that are new since the last as
 
 For ordinary block additions, use the block commands above. They carry forward the collection icon, items, entity skins, armor, GUI, and animation metadata. Keep the whole `.local/copperline-64x` directory, including the manifest, generated sheets and receipts. A ZIP alone is enough for playing.
 
-For the full collection, use the asset tree and JAR from the same build. This example uses the installed Copperline 0.40.0 source. The full renderer also needs NumPy.
+For the full collection, use the asset tree and JAR from the same build. This example uses the installed Coppermine 0.41.0 source. The full renderer also needs NumPy.
 
 ```powershell
 python -m pip install numpy
 $client = 'D:\Copperline\client'
-$assets = 'D:\Copperline\source\demo\src\main\resources\assets\mycraft'
-$jar = (Get-ChildItem 'D:\Copperline\source\.local\play-runtime' -Recurse -Filter 'mycraft-copperline-0.40.0.jar' | Select-Object -First 1).FullName
+$assets = 'D:\Copperline\source\coppermine\src\main\resources\assets\coppermine'
+$jar = (Get-ChildItem 'D:\Copperline\source\.local\play-runtime' -Recurse -Filter 'coppermine-0.41.0.jar' | Select-Object -First 1).FullName
 python scripts/copperline_pack.py plan --assets $assets --jar $jar --client $client
 python scripts/copperline_pack.py assemble --assets $assets --jar $jar --client $client
 ```
@@ -77,20 +79,20 @@ python scripts/block_textures.py build --client $client --namespace lootr --mode
 python scripts/block_textures.py pack --client $client --mode original --install
 ```
 
-Use `--namespace all` on a build for one shared request cap across the modpack. The tool processes Copperline first and then other namespaces in alphabetical order. A build defaults to zero requests. Each new request uses `OPENAI_API_KEY` from the environment, submits the brief and either a sheet of the selected base sprites or a text-only generation prompt, and asks for one PNG. Review the inputs you are authorized to send. The default is `gpt-image-2.6-sunburst` at medium quality. A request limit is a call count, not a dollar estimate. See the [OpenAI image guide](https://developers.openai.com/api/docs/guides/image-generation/).
+Use `--namespace all` on a build for one shared request cap across the modpack. The tool processes Coppermine first and then other namespaces in alphabetical order. A build defaults to zero requests. Each new request uses `OPENAI_API_KEY` from the environment, submits the brief and either a sheet of the selected base sprites or a text-only generation prompt, and asks for one PNG. Review the inputs you are authorized to send. The default is `gpt-image-2.6-sunburst` at medium quality. A request limit is a call count, not a dollar estimate. See the [OpenAI image guide](https://developers.openai.com/api/docs/guides/image-generation/).
 
 The tool groups up to six static sprites in one edit. Each vertical animation gets a separate sheet of up to 16 frames. It crops before resizing, restores source alpha, and keeps the original frame sequence and timing metadata. Preview animated results in motion before accepting them. The gallery shows the first frame.
 
 ## Start an original pack across Minecraft and mods
 
-Use Python 3.11+ for the full inventory. Supply a local Minecraft Java 1.21.1 **client** JAR and the cache containing the exact demo lockfile versions. These commands run offline and leave the client untouched.
+Use Python 3.11+ for the full inventory. Supply a local Minecraft Java 1.21.1 **client** JAR and the cache containing the exact Coppermine lockfile versions. These commands run offline and leave the client untouched.
 
 ```powershell
 $jar = "$HOME/.gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar"
 $client = 'D:\Copperline\client'
 $out = '.local/original-pilot'
 $inputs = @('--mode','original','--out',$out,'--client',$client,'--minecraft-jar',$jar)
-python scripts/texture_inventory.py --minecraft-jar $jar --mod-cache D:\Copperline\source\.local\mod-cache\demo --out "$out/inventory.csv"
+python scripts/texture_inventory.py --minecraft-jar $jar --mod-cache D:\Copperline\source\.local\mod-cache\coppermine --out "$out/inventory.csv"
 python scripts/block_textures.py pack @inputs --workshop art-and-assets/2026-12-19/Copperline-64x.zip
 python scripts/block_textures.py plan @inputs --namespace all
 python scripts/block_textures.py scan @inputs
@@ -127,7 +129,7 @@ For opaque two-block doors, paint two complete 1∶2 leaves side by side on one 
 
 Use the same sheet import commands. Omit `cuts` for this layout. Each export filters the whole leaf before splitting it. Both width and half the height must support the target resolution. The gallery rejoins the actual packed halves for review. Check opened and closed pairs with left and right hinges in the client. Keep windowed designs in the cutout workflow.
 
-Check the four materials as a floor and repeating wall, on a Create water wheel and beside a Copperline Project Table. Inspect both near and far in a separate client with compatibility packs disabled before expanding. The gallery cannot verify a moving wheel, biome tint, occlusion or seams on the real model.
+Check the four materials as a floor and repeating wall, on a Create water wheel and beside a Coppermine Project Table. Inspect both near and far in a separate client with compatibility packs disabled before expanding. The gallery cannot verify a moving wheel, biome tint, occlusion or seams on the real model.
 
 ### Audit entity layers and export resolution previews
 
@@ -138,12 +140,12 @@ python scripts/entity_textures.py --inventory "$out/inventory.csv" --out "$out/e
 python scripts/texture_tiers.py --original "$out/original" --out "$out/tiers" --workshop-sources art-and-assets/2026-12-19/Copperline-art-sources.zip
 ```
 
-The entity report groups identical PNGs and adds known renderer, layer and variant names to entity and worn armor rows. These mappings are review leads for Minecraft 1.21.1 and Copperline. A common hash can still have two meanings. Check villager biome, profession and badge layers together, the charged creeper swirl separately from its skin, and the bench and mobile golem with the rotor harness. Unknown consumers and older declarations still need investigation. This audit does not certify UV fit.
+The entity report groups identical PNGs and adds known renderer, layer and variant names to entity and worn armor rows. These mappings are review leads for Minecraft 1.21.1 and Coppermine. A common hash can still have two meanings. Check villager biome, profession and badge layers together, the charged creeper swirl separately from its skin, and the bench and mobile golem with the rotor harness. Unknown consumers and older declarations still need investigation. This audit does not certify UV fit.
 
-To measure the actual pilot meshes, run from the repository root with JDK 21 and the usual demo compile cache. This optional Gradle init script compiles the probe outside the game source set and does not start Minecraft.
+To measure the actual pilot meshes, run from the repository root with JDK 21 and the usual Coppermine compile cache. This optional Gradle init script compiles the probe outside the game source set and does not start Minecraft.
 
 ```powershell
-.\gradlew.bat -I scripts/art/texture_uv.gradle --offline --project-cache-dir .gradle/copper-tests -Pdemo -PcopperTests "-PtextureCsv=$out/model-uv.csv" textureUV
+.\gradlew.bat -I scripts/art/texture_uv.gradle --offline --project-cache-dir .gradle/copper-tests -Pcoppermine -PcopperTests "-PtextureCsv=$out/model-uv.csv" textureUV
 ```
 
 The CSV records four ordered corners per baked face, with normalized UVs, positions and normals. Keep the winding when converting to pixel coordinates. Check the source aspect ratio for each layer. Distinct faces can share or overlap texture regions, especially on the golem chassis. The trace covers a villager, a creeper, its inflated charged shell and the shared clockwork golem rig in their initial pose. A trace includes fittings that can be hidden at runtime. It cannot show a moving energy effect or certify that a profession overlay looks right.
@@ -186,7 +188,7 @@ The default pass retains a guard of original pixels around the shifted selection
 Keep the original library, its tier exports and the fitted preview in different folders. Use the corresponding inventory and model trace above. Pillow and NumPy are required.
 
 ```powershell
-python scripts/texture_collection.py --original "$out/original" --painted "$out/tiers" --inventory "$out/inventory.csv" --minecraft-jar $jar --mod-cache .local/mod-cache/demo --workshop-sources art-and-assets/2026-12-19/Copperline-art-sources.zip --uv-csv "$out/model-uv.csv" --out "$out/preview"
+python scripts/texture_collection.py --original "$out/original" --painted "$out/tiers" --inventory "$out/inventory.csv" --minecraft-jar $jar --mod-cache .local/mod-cache/coppermine --workshop-sources art-and-assets/2026-12-19/Copperline-art-sources.zip --uv-csv "$out/model-uv.csv" --out "$out/preview"
 python scripts/texture_progress.py --inventory "$out/inventory.csv" --original "$out/preview" --out "$out/queue.csv"
 ```
 
@@ -229,7 +231,7 @@ Inspect the spectator menu at full and quarter brightness. The game mode switche
 
 ### Fit the nautilus and wildlife
 
-Use `--tidal "$out/tidal"` with the optional sky, charts, drafting and liquid sheets. This adds the underwater **Minecraft** conduit. Copperline transport conduits are separate. Supply an opaque static `sheet.png` and UTF-8 `selection.json` with `prompt`, lowercase `sha256` for the original PNG and four measured `boxes` named `base`, `cage`, `closed_eye` and `open_eye`. As for the sky, each cut is a non-overlapping square of at least 256 pixels. Omit the option to inherit these five layers.
+Use `--tidal "$out/tidal"` with the optional sky, charts, drafting and liquid sheets. This adds the underwater **Minecraft** conduit. Coppermine transport conduits are separate. Supply an opaque static `sheet.png` and UTF-8 `selection.json` with `prompt`, lowercase `sha256` for the original PNG and four measured `boxes` named `base`, `cage`, `closed_eye` and `open_eye`. As for the sky, each cut is a non-overlapping square of at least 256 pixels. Omit the option to inherit these five layers.
 
 The idle model uses six 6 × 6 faces. Four of those same faces fill the particle sheet. The powered shell uses six 8 × 8 faces cut through by the cage mask. Both eyes use only the top left 8 × 8 on the same 52-texel silhouette. Keep both wind strips and their fixed 32-pixel frame height together. Each strip has 22 frames at three ticks per frame. Check inactive, powered and hunting states underwater using 0, 16 and 42 correctly placed frame blocks.
 
@@ -247,7 +249,7 @@ Check the normal and firing ghast faces side by side. Compare a warm and a cold 
 
 The optional drafting layer also sets only `tasks_text_color` in FTB Quests’ stacked resource theme, to keep the blue heading readable on dark paper. No quest definitions or player preferences change. This text file does not count as a PNG.
 
-With the locked client and demo JARs, run `python -m unittest sky_materials_test navigation_materials_test nether_materials_test drafting_test` with `PYTHONPATH` set to `scripts`.
+With the locked client and Coppermine JARs, run `python -m unittest sky_materials_test navigation_materials_test nether_materials_test drafting_test` with `PYTHONPATH` set to `scripts`.
 
 ### Fit field maps, inventory guides and raiders
 
@@ -271,7 +273,7 @@ For the private drafting layer add `--drafting "$out/drafting"` to the layered e
 - For the 1,254-pixel board, the available detail per block is 1,254, 627 and 418 pixels respectively. The large board falls back to 64× in the 512× pack. Count these as three fitted faces sharing one painting.
 - FTB Quests tiles the fixed 256-pixel paper at 64 logical pixels behind both the quest tree and the key reference. Compare a full screen of repeated tiles under labels, lines and icons. Check the join against ordinary grid lines in the interior. The native sheet retains its size in every archive.
 
-With the locked demo JARs available, set `PYTHONPATH` to `scripts` and run `python -m unittest drafting_test create_plates_test village_fixtures_test`. The private proof and masters stay outside Git.
+With the locked Coppermine JARs available, set `PYTHONPATH` to `scripts` and run `python -m unittest drafting_test create_plates_test village_fixtures_test`. The private proof and masters stay outside Git.
 
 ### Fit wildlife, fish and status sprites
 
@@ -333,7 +335,7 @@ The default workspace is `.local/copperline-64x`. The original collection lives 
 
 `--install` copies the selected ZIP to the client. Enable packs in **Options → Resource Packs**. For patch alignment place Copperline above Create 6, then PureBDcraft. Preserve the existing local compatibility pack. No client settings, mod JARs, game saves or source textures are rewritten. The scanner counts packs present on disk, even when disabled. Overlapping packs are read in filename order. This is an inventory, not a simulation of Minecraft's live resource stack.
 
-The scan covers explicit block texture references in the repository's Copperline models, ordinary client mod JARs and the launcher's locked demo JAR cache. Vanilla block planning requires `--mode original --minecraft-jar <path>`. Items, entities, GUIs and arbitrary runtime renderers fall outside the block planner. A missing third-party sprite may be a dynamic binding. It is marked for review. Custom atlases and connected textures need visual checking. The tool does not assert redistribution rights.
+The scan covers explicit block texture references in the repository's Coppermine models, ordinary client mod JARs and the launcher's locked Coppermine JAR cache. Vanilla block planning requires `--mode original --minecraft-jar <path>`. Items, entities, GUIs and arbitrary runtime renderers fall outside the block planner. A missing third-party sprite may be a dynamic binding. It is marked for review. Custom atlases and connected textures need visual checking. The tool does not assert redistribution rights.
 
 ## Recovery
 

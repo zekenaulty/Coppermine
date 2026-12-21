@@ -13,8 +13,8 @@ Run the commands below in the repository root with the village scripts' Python d
 ```powershell
 python scripts/village_citadel.py build docs/village-studio/citadel.json .local/wards
 python scripts/village_citadel_test.py
-.\gradlew.bat --offline -Pdemo -PcopperTests -Pwards -I gradle/village-pilot.gradle "-PvillagePack=.local/wards/citadel.zip" runGameTestServer
-.\gradlew.bat --offline -Pdemo -PcopperTests -Pwards -I gradle/village-pilot.gradle "-PvillagePack=.local/wards/citadel.zip" runClient
+.\gradlew.bat --offline -Pcoppermine -PcopperTests -Pwards -I gradle/village-pilot.gradle "-PvillagePack=.local/wards/citadel.zip" runGameTestServer
+.\gradlew.bat --offline -Pcoppermine -PcopperTests -Pwards -I gradle/village-pilot.gradle "-PvillagePack=.local/wards/citadel.zip" runClient
 ```
 
 Use a disposable superflat save named **Copperline Three Wards** with commands enabled. Run `/village_workshop_review display` then `/village_workshop_review view 107`. Append `back` for the reverse angle. Each visit places a plot once. Use a fresh save when changing the pack.
@@ -34,7 +34,7 @@ Use a disposable superflat save named **Copperline Three Wards** with commands e
 
 ## Wall kit
 
-Each style has 14 finished 13 × 13 tiles and seven timber starters. The walk is at Y=6. All sockets face outward at edge midpoints and use `mycraft:curtain` with an aligned joint. For an open-ended run, try `/place jigsaw mycraft:citadel/river mycraft:curtain 4 ~ ~ ~` in a clear disposable plot. The command anchors a socket at the given height. Random growth can terminate at an open connection. For a closed perimeter, use the assembled circuit instead. The compiler rotates pieces and verifies both sides of every seam before adding the keep. The standalone five-stage tower occupies a larger 45 × 39 plot. Its compact network counterparts are the guard, bastion, fork, citadel and beacon tiles.
+Each style has 14 finished 13 × 13 tiles and seven timber starters. The walk is at Y=6. All sockets face outward at edge midpoints and use `coppermine:curtain` with an aligned joint. For an open-ended run, try `/place jigsaw coppermine:citadel/river coppermine:curtain 4 ~ ~ ~` in a clear disposable plot. The command anchors a socket at the given height. Random growth can terminate at an open connection. For a closed perimeter, use the assembled circuit instead. The compiler rotates pieces and verifies both sides of every seam before adding the keep. The standalone five-stage tower occupies a larger 45 × 39 plot. Its compact network counterparts are the guard, bastion, fork, citadel and beacon tiles.
 
 Timber starters use the same ports as plain, corner, junction, cross, end, gate and arcade. Upgrade a plain span to a buttress, gallery or guard tower. Corners become bastions, junctions become forks, crossings become citadels and ends become beacons. Gate and arcade upgrades retain their road openings. The weighted jigsaw pools use finished pieces only.
 

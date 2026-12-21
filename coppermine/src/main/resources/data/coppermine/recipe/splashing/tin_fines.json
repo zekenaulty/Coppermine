@@ -1,0 +1,14 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "coppermine:tin_fines"
+    }
+  ],
+  "results": [
+    {
+      "id": "coppermine:washed_tin_grain",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "coppermine:tin_block",
+    "coppermine:bronze_block"
+  ]
+}

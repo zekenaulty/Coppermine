@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "coppermine:tide_pump",
+  "title": "Tide Pump",
+  "bounds": [-35, -3, -14, 5, 9, 16],
+  "trigger": [-31, -2, -1, -29, 1, 1],
+  "inputs": [
+    {"id": "intake", "offset": [-19, -2, -11]},
+    {"id": "return", "offset": [-18, -2, 11]}
+  ],
+  "nodes": [
+    {"id": "balanced", "op": "and", "inputs": ["intake", "return"]},
+    {"id": "primed", "op": "latch", "inputs": ["balanced"]}
+  ],
+  "solution": "primed",
+  "waves": [
+    {"delay": 40, "guards": [
+      {"mob": "minecraft:husk", "offset": [-20, -2, -3], "name": "Silt Watchman"},
+      {"mob": "minecraft:husk", "offset": [-19, -2, 4], "name": "Silt Watchman"}
+    ]},
+    {"delay": 40, "guards": [
+      {"mob": "minecraft:husk", "offset": [-5, 0, -4], "name": "Pump Keeper"},
+      {"mob": "minecraft:skeleton", "offset": [-4, 0, 4], "name": "Valve Sentry"}
+    ]}
+  ],
+  "gate": {"min": [-2, 0, -1], "max": [-2, 2, 1]},
+  "indicators": [
+    {"offset": [-19, -2, -10], "signal": "intake"},
+    {"offset": [-18, -2, 10], "signal": "return"},
+    {"offset": [-2, 3, 0], "signal": "primed"}
+  ],
+  "outlet": [3, 1, 5]
+}

@@ -1,0 +1,11 @@
+{
+  "parent": "coppermine:block/solar_hearth_base",
+  "textures": {
+    "shell": "coppermine:block/crucible_stone",
+    "band": "coppermine:block/quarry_band",
+    "mirror": "minecraft:block/iron_block",
+    "trim": "coppermine:block/project_table_copper",
+    "core": "minecraft:block/tuff",
+    "particle": "coppermine:block/crucible_stone"
+  }
+}

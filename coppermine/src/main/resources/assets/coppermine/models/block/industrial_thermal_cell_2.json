@@ -1,0 +1,6 @@
+{
+  "parent": "coppermine:block/industrial_thermal_cell_0",
+  "textures": {
+    "gauge": "coppermine:block/crucible_face_2"
+  }
+}

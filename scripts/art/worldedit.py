@@ -5,7 +5,7 @@ import json
 from project_table import Pixels
 
 
-ROOT = Path(__file__).resolve().parents[2] / "demo/src/main/resources/assets/mycraft"
+ROOT = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/coppermine"
 
 
 def main():
@@ -40,7 +40,7 @@ def main():
             if pixel != ".":
                 canvas.dot(x, y, palette[pixel])
     canvas.save("item/worldedit_wand.png")
-    model = {"parent": "minecraft:item/handheld", "textures": {"layer0": "mycraft:item/worldedit_wand"}}
+    model = {"parent": "minecraft:item/handheld", "textures": {"layer0": "coppermine:item/worldedit_wand"}}
     (ROOT / "models/item/worldedit_wand.json").write_text(json.dumps(model, indent=2) + "\n", encoding="utf-8")
 
 

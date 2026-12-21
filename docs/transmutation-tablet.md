@@ -4,9 +4,9 @@ Design proposal for #168. Start with a late-game convenience for buying an exact
 
 ## Audit before pricing
 
-[MiningShop](../demo/src/main/java/dev/mycraft/copperline/MiningShop.java) computes spendable points from the current level and bar. Use points and spendPoints with a protected floor. Neither totalExperience nor mining, equipment, worker or tablet mastery is a wallet. Reuse [ShopDiscovery](../demo/src/main/java/dev/mycraft/copperline/ShopDiscovery.java) and every current server offer condition. A discovered recipe is not proof of obtaining its result.
+[MiningShop](../coppermine/src/main/java/dev/zythis/coppermine/MiningShop.java) computes spendable points from the current level and bar. Use points and spendPoints with a protected floor. Neither totalExperience nor mining, equipment, worker or tablet mastery is a wallet. Reuse [ShopDiscovery](../coppermine/src/main/java/dev/zythis/coppermine/ShopDiscovery.java) and every current server offer condition. A discovered recipe is not proof of obtaining its result.
 
-The [shop catalog](../demo/src/main/resources/data/mycraft/copperline/shop.json) on caa4110 gives the following single-item anchors. Proposed starting prices include a 25% convenience premium rounded up. The final column is a lower bound on cost, never a promise that an offer will be enabled.
+The [shop catalog](../coppermine/src/main/resources/data/coppermine/copperline/shop.json) on caa4110 gives the following single-item anchors. Proposed starting prices include a 25% convenience premium rounded up. The final column is a lower bound on cost, never a promise that an offer will be enabled.
 
 | Material | Current XP | Starting XP | Minimum XP | Additional tablet gate |
 | --- | ---: | ---: | ---: | --- |
@@ -18,7 +18,7 @@ The [shop catalog](../demo/src/main/resources/data/mycraft/copperline/shop.json)
 
 Never infer a coal price from an unrelated fuel. For future multi-item offers, buy whole parcels at the server quote and explicitly show excess. Block any unpriced, component-bearing, container, enchanted, equipment, quest, machine, golem or intermediate product. No tag-wide eligibility. A tag shortage requires an explicit allowed material choice.
 
-[RefineryOverflow.reclaim](../demo/src/main/java/dev/mycraft/copperline/RefineryOverflow.java) awards at most one XP per qualifying payment. [AdvancedRefineryEntity](../demo/src/main/java/dev/mycraft/copperline/AdvancedRefineryEntity.java) limits this to fresh overflow on an eligible running, worn belt with working engines and reservoirs outside the hub. [Defaults](belt-workshop.md) are 64 lost products per XP and a 100-tick cooldown. Fractional progress belongs to the player. Whole points beyond the cap expire. Placed refineries and arbitrary deposited stacks do not provide an item sale path.
+[RefineryOverflow.reclaim](../coppermine/src/main/java/dev/zythis/coppermine/RefineryOverflow.java) awards at most one XP per qualifying payment. [AdvancedRefineryEntity](../coppermine/src/main/java/dev/zythis/coppermine/AdvancedRefineryEntity.java) limits this to fresh overflow on an eligible running, worn belt with working engines and reservoirs outside the hub. [Defaults](belt-workshop.md) are 64 lost products per XP and a 100-tick cooldown. Fractional progress belongs to the player. Whole points beyond the cap expire. Placed refineries and arbitrary deposited stacks do not provide an item sale path.
 
 At default settings even an eligible source would require at least 512 losses for 8 XP starting from zero remainder. At the minimum iron price, nine nuggets from one ingot cannot directly be reclaimed at all. A passive source funding purchases over time is existing income. The test for a loop is **additional** yield caused by an exchange compared with that same source running without the purchase.
 
@@ -39,7 +39,7 @@ Award mastery for distinct verified production milestones. Never award it for bu
 
 ## Settlement and failure behavior
 
-1. Let [WorkshopPlanner](../demo/src/main/java/dev/mycraft/copperline/WorkshopPlanner.java) plan normally. Only after exhausting stock and permitted producers may a missing leaf produce a quote. A quote cannot be a recipe producer or satisfy a missing machine, skill or worker.
+1. Let [WorkshopPlanner](../coppermine/src/main/java/dev/zythis/coppermine/WorkshopPlanner.java) plan normally. Only after exhausting stock and permitted producers may a missing leaf produce a quote. A quote cannot be a recipe producer or satisfy a missing machine, skill or worker.
 2. Reserve receiving slots and a bounded **spend allowance**, without moving XP. Bind the quote to player, station, order, shortage, recipe revision, price revision and nonce. Expire it on logout, death, equipment change or price reload. Recheck the floor against actual XP after enchanting or other purchases.
 3. At the owning server tick, require the payer online and authorized. Serialize across the payer and station. Recompute the shortage, simulate full insertion, then debit exactly once into a player-owned pending delivery record with a unique receipt. Update receipt and player XP in the same durable player snapshot before releasing goods. Refuse automation until this save boundary is proven. The destination must persist receipt ID with insertion. On uncertain acknowledgment, query that ID before resending. Never refund and deliver.
 4. Before payment a failure releases the reservation. After payment the player retains a claim to the exact parcel. On cancellation after delivery keep the material in stock. If the destination disappears, reconcile its receipt before allowing personal collection. Block ejection during settlement. No offline debits, negative balance, chunk forcing, team credit or unlimited retries.

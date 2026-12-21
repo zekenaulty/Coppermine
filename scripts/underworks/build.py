@@ -242,11 +242,11 @@ def build(plan):
             x, z = center(actor["post"])
             guards.append(dict(mob=MOBS[actor["role"]], offset=offset(x, 1, z), name=actor["name"]))
         waves.append(dict(delay=wave["warning"], guards=guards))
-    room = dict(schema=1, id="mycraft:studio/" + plan["slug"], title=plan["title"],
+    room = dict(schema=1, id="coppermine:studio/" + plan["slug"], title=plan["title"],
                 bounds=offset(0,0,0)+offset(40,12,30), trigger=offset(1,1,13)+offset(6,4,17),
                 inputs=inputs, nodes=nodes, solution="restored", waves=waves,
                 gate=dict(min=offset(*GATE[0]), max=offset(*GATE[1])), indicators=lamps, outlet=offset(*OUTLET))
-    be = n.Compound({"id": n.String("mycraft:survey_vault"),
+    be = n.Compound({"id": n.String("coppermine:survey_vault"),
                      "Schematic": n.String(json.dumps(room, separators=(",", ":")))})
-    t.at(*SEAL, "mycraft:survey_vault", be, facing="north")
+    t.at(*SEAL, "coppermine:survey_vault", be, facing="north")
     return t, room

@@ -47,9 +47,9 @@ class ProgressTests(unittest.TestCase):
 
     def test_actions_are_path_scoped_and_do_not_claim_coverage(self):
         action = progress.inherited_step
-        self.assertEqual("Keep transparent placeholder", action("mycraft", "item/omni/saw_metal", "invisible placeholder"))
-        self.assertEqual("Keep shipped 64x artwork", action("mycraft", "block/conduit_shaft", "native 64x mechanism"))
-        self.assertEqual("Review inherited resource", action("mycraft", "block/conduit_shaft", "new mask"))
+        self.assertEqual("Keep transparent placeholder", action("coppermine", "item/omni/saw_metal", "invisible placeholder"))
+        self.assertEqual("Keep shipped 64x artwork", action("coppermine", "block/conduit_shaft", "native 64x mechanism"))
+        self.assertEqual("Review inherited resource", action("coppermine", "block/conduit_shaft", "new mask"))
         for wind in ("entity/conduit/wind", "entity/conduit/wind_vertical"):
             self.assertEqual("Keep fixed-height wind masks", action("minecraft", wind, "entity"))
         self.assertEqual("Keep emissive body passes", action("minecraft", "entity/spider_eyes", "entity"))
@@ -63,7 +63,7 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual("Review inherited resource", action("example", "entity/banner/flower", "entity"))
         self.assertEqual("Review map scale and orientation", action("create", "map/decorations/station", "map"))
         self.assertEqual("Keep map renderer inputs", action("ftbchunks", "circle_mask", "mask"))
-        self.assertEqual("Keep unreferenced in locked demo", action("ftbchunks", "waypoint_home", "icon"))
+        self.assertEqual("Keep unreferenced in locked game", action("ftbchunks", "waypoint_home", "icon"))
         self.assertEqual("Confirm active model or icon consumer", action("ftbteams", "future", "icon"))
         self.assertEqual("Keep connected barrier animation", action("ftbquests", "block/barrier_open_ctm", "block"))
         self.assertEqual("Keep neutral fallback icons", action("minecraft", "misc/unknown_pack", "misc"))
@@ -75,7 +75,7 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual("Check UI state, tint and visibility", action("other", "gui/pin", "icon"))
 
     def test_paths_identity_and_shared_pngs(self):
-        keys = ["minecraft:block/dirt", "mycraft:block/dirt", "mycraft:entity/bench_golem"]
+        keys = ["minecraft:block/dirt", "coppermine:block/dirt", "coppermine:entity/bench_golem"]
         self.prepare(keys, (keys[0], keys[2], "mod:block/dirt"), [keys[2]])
         rows, extras = progress.checklist(self.csv, self.archive)
         found = {r["Resource"]: r for r in rows}
@@ -88,7 +88,7 @@ class ProgressTests(unittest.TestCase):
         self.assertTrue(all(r["Batch"] for r in rows))
 
     def test_output_bound_receipts_and_optional_workshop(self):
-        keys = ["mycraft:block/tin", "minecraft:block/stone", "create:block/shaft", "mycraft:block/bad", "mycraft:item/wire"]
+        keys = ["coppermine:block/tin", "minecraft:block/stone", "create:block/shaft", "coppermine:block/bad", "coppermine:item/wire"]
         self.prepare(keys, keys)
         for file, marker in (("textures/tin", {"painting": "block/tin"}),
                              ("mods/minecraft/textures/stone", {"sheet": "xyz"}),
@@ -109,7 +109,7 @@ class ProgressTests(unittest.TestCase):
         manifest["textures"]["item/wire"]["method"] = "painting"
         with ZipFile(workshop, "w") as z:
             z.writestr("copperline-overlay.json", json.dumps(dict(manifest, paintings=["item/wire"])))
-            z.writestr("assets/mycraft/textures/item/wire.png", self.image)
+            z.writestr("assets/coppermine/textures/item/wire.png", self.image)
         verified, _ = progress.checklist(self.csv, self.root, workshop)
         self.assertEqual(2, sum(r["Provenance"] == "Workshop painting" for r in verified))
 
@@ -235,8 +235,8 @@ class ProgressTests(unittest.TestCase):
             progress.checklist(self.csv, archive)
 
     def test_verified_workshop_pairs(self):
-        fixed = "assets/mycraft/textures/item/widget_fixed.png"
-        mask = "assets/mycraft/textures/item/widget_metal.png"
+        fixed = "assets/coppermine/textures/item/widget_fixed.png"
+        mask = "assets/coppermine/textures/item/widget_metal.png"
         shared = dict(source="abc", output={"16": "abc"}, cell=0, sheet="ink",
                       material="silver", revision="123", request="456")
         entries = {fixed: dict(shared, pair=mask, method="restored workshop item"),
@@ -300,7 +300,7 @@ class ProgressTests(unittest.TestCase):
             self.prepare([key], [key, key])
         with self.assertRaisesRegex(ValueError, "Duplicate ZIP"):
             progress.checklist(self.csv, self.root)
-        self.prepare(["mycraft:block/../x"], [key])
+        self.prepare(["coppermine:block/../x"], [key])
         with self.assertRaisesRegex(ValueError, "Invalid block resource"):
             progress.checklist(self.csv, self.root)
 

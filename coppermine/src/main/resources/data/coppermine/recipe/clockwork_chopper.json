@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["SXS", "FEG", "ABA"],
+  "key": {
+    "S": {"item": "create:white_sail"},
+    "X": {"item": "create:shaft"},
+    "F": {"item": "create:encased_fan"},
+    "E": {"item": "coppermine:advanced_compact_water_mill"},
+    "G": {"item": "create:gearbox"},
+    "A": {"item": "create:andesite_alloy"},
+    "B": {"item": "minecraft:oak_boat"}
+  },
+  "result": {"id": "coppermine:clockwork_chopper", "count": 1}
+}

@@ -39,7 +39,7 @@ class TierTests(unittest.TestCase):
         originals = paintings(assets / "Copperline-64x.zip")
         self.files = {"pack.mcmeta": METADATA}
         for key, data in originals.items():
-            self.files["assets/mycraft/textures/" + key + ".png"] = data
+            self.files["assets/coppermine/textures/" + key + ".png"] = data
         source = assets / "Copperline-art-sources.zip"
         results = self.export(source)
         self.assertEqual(self.export(source), results)
@@ -57,7 +57,7 @@ class TierTests(unittest.TestCase):
                         self.assertEqual(image.size, (side, side))
                     if side == 64:
                         self.assertEqual(pack.read(name), self.files[name])
-        self.files["assets/mycraft/textures/block/tin_block.png"] = png(Image.new("RGB", (64, 64)))
+        self.files["assets/coppermine/textures/block/tin_block.png"] = png(Image.new("RGB", (64, 64)))
         with self.assertRaisesRegex(ValueError, "does not reproduce"):
             self.export(source)
 
@@ -99,7 +99,7 @@ class TierTests(unittest.TestCase):
                 self.assertEqual(mask.getextrema(), (alpha, alpha))
 
     def test_refuses_unknown_uv_layouts_or_lost_cutouts_before_writing(self):
-        for name in ("assets/mycraft/textures/entity/test.png", "assets/minecraft/textures/gui/test.png"):
+        for name in ("assets/coppermine/textures/entity/test.png", "assets/minecraft/textures/gui/test.png"):
             with self.subTest(name=name):
                 self.files[name] = self.files[SAMPLE]
                 with self.assertRaisesRegex(ValueError, "layout"):

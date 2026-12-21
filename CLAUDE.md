@@ -2,7 +2,7 @@
 
 @AGENTS.md
 
-Copperline is a NeoForge 1.21.1 modpack built around Create 6.0.10, on Java 21. The mod's code is in `demo/src/main/java/dev/mycraft/copperline` and its GameTests are in `demo/src/testmod`. Feature docs are in `docs/`. For orientation, read [README.md](README.md), then [the engineering runbook](docs/handoff/engineering.md).
+Create: Coppermine is a NeoForge 1.21.1 modpack built around Create 6.0.10, on Java 21. The mod's code is in `coppermine/src/main/java/dev/zythis/coppermine` and its GameTests are in `coppermine/src/testmod`. Feature docs are in `docs/`. For orientation, read [README.md](README.md), then [the engineering runbook](docs/handoff/engineering.md).
 
 ## Project skills
 

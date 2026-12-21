@@ -1,0 +1,13 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    { "item": "coppermine:pressure_frame" }
+  ],
+  "results": [
+    {
+      "id": "coppermine:mill_bushing",
+      "count": 8
+    }
+  ],
+  "processing_time": 200
+}

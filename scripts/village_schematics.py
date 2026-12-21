@@ -12,8 +12,8 @@ import json
 import struct
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1] / "demo/src/main/resources"
-DOMAIN = "mycraft"
+ROOT = Path(__file__).resolve().parents[1] / "coppermine/src/main/resources"
+DOMAIN = "coppermine"
 VERSION = "village/v1"
 
 
@@ -234,8 +234,8 @@ class Plan:
         return self
 
     def mill(self, x, y, z):
-        self.at(x, y, z, "mycraft:advanced_compact_water_mill",
-                {"id": "mycraft:compact_water_mill", "MillOutputRpm": 64}, axis="x")
+        self.at(x, y, z, "coppermine:advanced_compact_water_mill",
+                {"id": "coppermine:compact_water_mill", "MillOutputRpm": 64}, axis="x")
 
     def be(self, x, y, z, block, id=None, **props):
         self.at(x, y, z, block, {"id": resource(id or block)}, **props)
@@ -267,7 +267,7 @@ class Plan:
 
     def dictionary(self):
         return {"id": self.key, "title": self.title, "district": self.district, "size": self.size,
-                "template": f"mycraft:{VERSION}/{self.key}",
+                "template": f"coppermine:{VERSION}/{self.key}",
                 "cells": [
                     {"at": pos, "block": tag["final_state"] if state["Name"] == "minecraft:jigsaw" else state["Name"],
                      "state": state.get("Properties", {}) if state["Name"] != "minecraft:jigsaw" else {}}
@@ -282,18 +282,18 @@ def plant(key, title, crushing, advanced):
     x, z = 4, 4
     top = 12 if advanced else 8
     washer = 4
-    p.be(x, top, z, "mycraft:cobble_crucible", facing="south")
+    p.be(x, top, z, "coppermine:cobble_crucible", facing="south")
     p.be(x, top - 1, z, "hopper", facing="down")
     p.mill(x + 1, top, z)
-    p.at(x, top - 2, z, "mycraft:milling_column", {
-        "id": "mycraft:milling_column",
+    p.at(x, top - 2, z, "coppermine:milling_column", {
+        "id": "coppermine:milling_column",
         "CopperlineRefiner": {"Endpoint": "gravel"} if crushing else {},
     }, facing="south")
     p.mill(x + 1, top - 2, z)
     p.proofs += [{"at": [x, top, z], "stage": "quarry"}, {"at": [x, top - 2, z], "stage": "milling"}]
     p.be(x, top - 3, z, "hopper", facing="down")
     if crushing:
-        p.be(x, top - 4, z, "mycraft:paired_roll_crusher", facing="south", integrated="true")
+        p.be(x, top - 4, z, "coppermine:paired_roll_crusher", facing="south", integrated="true")
         p.mill(x + 1, top - 4, z)
         p.proofs.append({"at": [x, top - 4, z], "stage": "crushing"})
         p.be(x, top - 5, z, "hopper", facing="down")
@@ -310,19 +310,19 @@ def plant(key, title, crushing, advanced):
     # Only matching fines fall through the filter into the water chamber.
     p.be(x, 6, z, "barrel", facing="south")
     metals = ("iron", "copper", "zinc") if crushing else ("iron",)
-    p.at(x, 5, z, "mycraft:precision_chute", {
-        "id": "mycraft:precision_extractor",
+    p.at(x, 5, z, "coppermine:precision_chute", {
+        "id": "coppermine:precision_extractor",
         "Policy": {"Amount": 8, "Ghosts": [
-            {"Slot": n, "Stack": {"id": f"mycraft:{m}_fines", "count": 1}} for n, m in enumerate(metals)
+            {"Slot": n, "Stack": {"id": f"coppermine:{m}_fines", "count": 1}} for n, m in enumerate(metals)
         ]},
     }, facing="down")
-    p.at(x, washer, z, "mycraft:hydraulic_washing_chamber", {
-        "id": "mycraft:hydraulic_washing_chamber",
+    p.at(x, washer, z, "coppermine:hydraulic_washing_chamber", {
+        "id": "coppermine:hydraulic_washing_chamber",
         "CopperlineModule": {"Reservoir": {"Fluid": {"id": "minecraft:water", "amount": 1000}}},
     }, facing="south")
     p.mill(x + 1, washer, z)
     p.be(x, 3, z, "hopper", facing="down")
-    p.be(x, 2, z, "mycraft:integrated_kiln", facing="south")
+    p.be(x, 2, z, "coppermine:integrated_kiln", facing="south")
     p.be(x, 1, z, "hopper", facing="down")
     p.be(x, 0, z, "barrel", facing="south")
     p.be(x - 1, 2, z, "hopper", facing="east")
@@ -349,8 +349,8 @@ def worksite(key, title, district, machine, helper=None, role=None, proof=None):
         p.mill(6, 1, 4)
         if helper.endswith("_golem"):
             p.at(4, 1, 6, "create:shaft", axis="z")
-            p.at(4, 1, 7, "mycraft:advanced_compact_water_mill",
-                 {"id": "mycraft:compact_water_mill", "MillOutputRpm": 64}, axis="z")
+            p.at(4, 1, 7, "coppermine:advanced_compact_water_mill",
+                 {"id": "coppermine:compact_water_mill", "MillOutputRpm": 64}, axis="z")
     if role:
         # The golem's rear axle occupies (4,1,6). Keep its two bed halves by
         # the side wall, clear of that shaft and the rear service doorway.
@@ -361,7 +361,7 @@ def worksite(key, title, district, machine, helper=None, role=None, proof=None):
 
 
 def dictionary():
-    fitter = ("mycraft:line_fitter", "mycraft:fitters_vise")
+    fitter = ("coppermine:line_fitter", "coppermine:fitters_vise")
     armorer = ("minecraft:armorer", "blast_furnace")
     toolsmith = ("minecraft:toolsmith", "smithing_table")
     farmer = ("minecraft:farmer", "composter")
@@ -372,13 +372,13 @@ def dictionary():
         plant("wash_mill", "Wash and kiln mill", False, True),
         plant("ore_crusher", "Cobble feed crushing plant", True, False),
         plant("wash_crusher", "Wash and kiln crushing plant", True, True),
-        worksite("quarry_station", "Quarry refinery station", "industry", "mycraft:quarry_refinery", role=fitter, proof="refining"),
-        worksite("refinery_crew", "Advanced refinery crew hall", "industry", "mycraft:advanced_refinery", "mycraft:artisan_golem", toolsmith, "workshop"),
-        worksite("press_shed", "Press crew shed", "industry", "mycraft:project_table", "mycraft:press_golem", armorer, "workshop"),
-        worksite("mixer_shed", "Mixer crew shed", "industry", "mycraft:project_table", "mycraft:mixer_golem", toolsmith, "workshop"),
-        worksite("gardener_yard", "Gardener crew yard", "agriculture", "mycraft:project_table", "mycraft:gardener_golem", farmer, "garden"),
-        worksite("dispatch_post", "Village dispatch post", "logistics", "mycraft:project_table", role=cartographer),
-        worksite("freight_yard", "Freight receiving yard", "logistics", "mycraft:freight_station", role=cartographer),
+        worksite("quarry_station", "Quarry refinery station", "industry", "coppermine:quarry_refinery", role=fitter, proof="refining"),
+        worksite("refinery_crew", "Advanced refinery crew hall", "industry", "coppermine:advanced_refinery", "coppermine:artisan_golem", toolsmith, "workshop"),
+        worksite("press_shed", "Press crew shed", "industry", "coppermine:project_table", "coppermine:press_golem", armorer, "workshop"),
+        worksite("mixer_shed", "Mixer crew shed", "industry", "coppermine:project_table", "coppermine:mixer_golem", toolsmith, "workshop"),
+        worksite("gardener_yard", "Gardener crew yard", "agriculture", "coppermine:project_table", "coppermine:gardener_golem", farmer, "garden"),
+        worksite("dispatch_post", "Village dispatch post", "logistics", "coppermine:project_table", role=cartographer),
+        worksite("freight_yard", "Freight receiving yard", "logistics", "coppermine:freight_station", role=cartographer),
         worksite("watch_store", "Mason's watch store", "civic", "stonecutter", role=mason),
         worksite("assay_archive", "Assay archive", "civic", "lectern", role=cartographer),
         worksite("dungeon_supply", "Underground supply shelter", "dungeon", "crafting_table"),
@@ -389,11 +389,11 @@ def dictionary():
     for plant_plan in plans[:4]:
         plant_plan.profession(*(armorer if "wash_" in plant_plan.key else fitter), x=1, z=5)
     plans[4].mill(5, 1, 4)
-    plans[8].at(6, 1, 3, "mycraft:crop_pot")
-    plans[8].at(7, 1, 3, "mycraft:tree_pot")
-    plans[9].at(4, 1, 4, "mycraft:project_table", {
-        "id": "mycraft:project_table",
-        "StationModules": [{"id": "mycraft:workshop_coordinator", "count": 1}],
+    plans[8].at(6, 1, 3, "coppermine:crop_pot")
+    plans[8].at(7, 1, 3, "coppermine:tree_pot")
+    plans[9].at(4, 1, 4, "coppermine:project_table", {
+        "id": "coppermine:project_table",
+        "StationModules": [{"id": "coppermine:workshop_coordinator", "count": 1}],
     })
     plans[9].waypoint = [5, 1, 2]
     plans[10].waypoint = [5, 1, 2]
@@ -405,8 +405,8 @@ def dictionary():
 def outputs():
     plans = dictionary()
     for p in plans:
-        yield f"data/mycraft/structure/{VERSION}/{p.key}.nbt", p.structure()
-        yield f"assets/mycraft/ponder/{VERSION}/{p.key}.nbt", p.structure(preview=True)
+        yield f"data/coppermine/structure/{VERSION}/{p.key}.nbt", p.structure()
+        yield f"assets/coppermine/ponder/{VERSION}/{p.key}.nbt", p.structure(preview=True)
     road = Plan("industrial_road", "Service road", "logistics", (9, 1, 5))
     road.fill((1, 0, 0), (7, 0, 4), "stone_bricks")
     for z, face in ((0, "north_up"), (4, "south_up")):
@@ -417,7 +417,7 @@ def outputs():
         road.at(x, 0, 2, "jigsaw", {"id":"minecraft:jigsaw", "pool":"minecraft:village/plains/houses",
             "name":"minecraft:building_entrance", "target":"minecraft:building_entrance",
             "final_state":"minecraft:stone_bricks", "joint":"aligned"}, orientation=face)
-    yield f"data/mycraft/structure/{VERSION}/{road.key}.nbt", road.structure()
+    yield f"data/coppermine/structure/{VERSION}/{road.key}.nbt", road.structure()
     entries = []
     for p in plans:
         entry = p.dictionary()
@@ -426,7 +426,7 @@ def outputs():
         rows = ",\n".join("    " + json.dumps(cell, ensure_ascii=False) for cell in cells)
         entries.append(header + ',\n  "cells": [\n' + rows + "\n  ]\n}")
     body = ",\n".join("\n".join("    " + line for line in entry.splitlines()) for entry in entries)
-    yield "data/mycraft/copperline/schematic_dictionary.json", (
+    yield "data/coppermine/copperline/schematic_dictionary.json", (
         '{\n  "version": 1,\n  "schematics": [\n' + body + "\n  ]\n}\n").encode()
 
 

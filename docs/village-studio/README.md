@@ -14,12 +14,12 @@ Use the outside stairs to reach each loft. In spectator mode you can fly through
 
 ## Rebuild offline
 
-Use the repository's Java 21 demo setup and Python with the dependencies in [requirements.txt](../../scripts/underworks/requirements.txt). Choose an unused output folder.
+Use the repository's Java 21 Coppermine setup and Python with the dependencies in [requirements.txt](../../scripts/underworks/requirements.txt). Choose an unused output folder.
 
 ~~~powershell
 python scripts/village_studio.py build docs/village-studio/pilot.json .local/street
 python scripts/village_studio_test.py
-$review = @('--offline','-Pdemo','-PcopperTests','-I','gradle/village-pilot.gradle','-PvillagePack=.local/street/village-pilot.zip')
+$review = @('--offline','-Pcoppermine','-PcopperTests','-I','gradle/village-pilot.gradle','-PvillagePack=.local/street/village-pilot.zip')
 .\gradlew.bat @review runGameTestServer
 .\gradlew.bat @review runClient
 ~~~
@@ -33,7 +33,7 @@ Set-Content $request 'first bootstrap' -Encoding ascii
 Set-Content $request 'second display' -Encoding ascii
 ~~~
 
-Use /village_workshop_review view 0 through 2 for renovations, 3 through 5 for the originals. Append back to the command for the rear view. The ZIP adds only mycraft:village_pilot templates. On a fresh empty plot use /place template mycraft:village_pilot/sand_mill with the origin one block below paving. The washhouse also has a buried trough. Dispatch starts at paving height. Placing a whole template over a working base can overwrite inventory and spawn an extra resident.
+Use /village_workshop_review view 0 through 2 for renovations, 3 through 5 for the originals. Append back to the command for the rear view. The ZIP adds only coppermine:village_pilot templates. On a fresh empty plot use /place template coppermine:village_pilot/sand_mill with the origin one block below paving. The washhouse also has a buried trough. Dispatch starts at paving height. Placing a whole template over a working base can overwrite inventory and spawn an extra resident.
 
 ## Authorship and construction
 

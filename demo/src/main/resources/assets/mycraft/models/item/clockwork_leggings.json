@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "loader": "mycraft:clockwork_armor",
-  "piece": "leggings",
-  "textures": {
-    "particle": "mycraft:item/armor/leggings/base_0"
-  }
-}

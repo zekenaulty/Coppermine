@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DMD",
+    "MPM",
+    "DMD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:amethyst_block"
+    },
+    "M": {
+      "item": "coppermine:rose_gold_storage_matrix"
+    },
+    "P": {
+      "item": "coppermine:precision_cog_core"
+    }
+  },
+  "result": {
+    "id": "coppermine:resonant_storage_matrix",
+    "count": 1
+  }
+}

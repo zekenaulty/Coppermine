@@ -4,17 +4,17 @@ from processing_machines import box, json_file
 
 # shell, band, mirror, trim for each tier
 TIERS = {
-    "solar_hearth": ("mycraft:block/crucible_stone", "mycraft:block/quarry_band", "minecraft:block/iron_block", "mycraft:block/project_table_copper"),
-    "concentrated_solar_hearth": ("minecraft:block/polished_deepslate", "minecraft:block/lapis_block", "minecraft:block/quartz_block_top", "mycraft:block/project_table_copper"),
+    "solar_hearth": ("coppermine:block/crucible_stone", "coppermine:block/quarry_band", "minecraft:block/iron_block", "coppermine:block/project_table_copper"),
+    "concentrated_solar_hearth": ("minecraft:block/polished_deepslate", "minecraft:block/lapis_block", "minecraft:block/quartz_block_top", "coppermine:block/project_table_copper"),
     "radiant_solar_hearth": ("minecraft:block/polished_blackstone", "minecraft:block/redstone_block", "minecraft:block/quartz_block_top", "minecraft:block/gold_block"),
     "master_solar_hearth": ("minecraft:block/obsidian", "minecraft:block/diamond_block", "minecraft:block/quartz_block_top", "minecraft:block/diamond_block"),
 }
 # focal core and side glass for each heat level; fading looks kindled
 HEAT = {
-    "none": ("minecraft:block/tuff", "mycraft:block/crucible_face_0"),
-    "smouldering": ("mycraft:block/crucible_face_2", "mycraft:block/crucible_face_1"),
-    "kindled": ("minecraft:block/lava_still", "mycraft:block/crucible_face_2"),
-    "seething": ("minecraft:block/shroomlight", "mycraft:block/crucible_face_2"),
+    "none": ("minecraft:block/tuff", "coppermine:block/crucible_face_0"),
+    "smouldering": ("coppermine:block/crucible_face_2", "coppermine:block/crucible_face_1"),
+    "kindled": ("minecraft:block/lava_still", "coppermine:block/crucible_face_2"),
+    "seething": ("minecraft:block/shroomlight", "coppermine:block/crucible_face_2"),
 }
 
 
@@ -56,12 +56,12 @@ def base_model():
 def tiers():
     for tier, (shell, band, mirror, trim) in TIERS.items():
         for heat, (core, _) in HEAT.items():
-            json_file(f"models/block/{tier}_{heat}.json", dict(parent="mycraft:block/solar_hearth_base", textures=dict(
+            json_file(f"models/block/{tier}_{heat}.json", dict(parent="coppermine:block/solar_hearth_base", textures=dict(
                 shell=shell, band=band, mirror=mirror, trim=trim, core=core, particle=shell)))
-        variants = {f"blaze={h}": {"model": f"mycraft:block/{tier}_{'kindled' if h == 'fading' else h}"}
+        variants = {f"blaze={h}": {"model": f"coppermine:block/{tier}_{'kindled' if h == 'fading' else h}"}
                     for h in ("none", "smouldering", "fading", "kindled", "seething")}
         json_file(f"blockstates/{tier}.json", dict(variants=variants))
-        json_file(f"models/item/{tier}.json", dict(parent=f"mycraft:block/{tier}_kindled"))
+        json_file(f"models/item/{tier}.json", dict(parent=f"coppermine:block/{tier}_kindled"))
 
 
 def core():
@@ -82,7 +82,7 @@ def core():
     for x, y in ((7, 1), (8, 1), (7, 14), (8, 14), (1, 7), (1, 8), (14, 7), (14, 8)):
         p.dot(x, y, rim)
     p.save("item/glowstone_core.png")
-    json_file("models/item/glowstone_core.json", dict(parent="minecraft:item/generated", textures={"layer0": "mycraft:item/glowstone_core"}))
+    json_file("models/item/glowstone_core.json", dict(parent="minecraft:item/generated", textures={"layer0": "coppermine:item/glowstone_core"}))
 
 
 if __name__ == "__main__":

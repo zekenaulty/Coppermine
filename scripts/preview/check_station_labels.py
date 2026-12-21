@@ -52,7 +52,7 @@ def font_advances(jar):
 def check(jar):
     advances,sources=font_advances(jar)
     buttons=controls()
-    navigation=(ROOT/"demo/src/main/java/dev/mycraft/copperline/client/StationNavigation.java").read_text()
+    navigation=(ROOT/"coppermine/src/main/java/dev/zythis/coppermine/client/StationNavigation.java").read_text()
     rail_width=int(re.search(r"WIDTH\s*=\s*(\d+)",navigation).group(1))
     # Button.renderString reserves two pixels on each side; the rail's button has a further four-pixel inset.
     cases=[("Capability rail",label,rail_width-8) for label in

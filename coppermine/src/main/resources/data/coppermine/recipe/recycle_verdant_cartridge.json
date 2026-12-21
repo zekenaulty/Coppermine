@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "FSF"
+  ],
+  "key": {
+    "F": {
+      "item": "coppermine:uranium_fleck"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "S": {
+      "item": "coppermine:spent_verdant_cartridge"
+    }
+  },
+  "result": {
+    "id": "coppermine:verdant_cartridge",
+    "count": 1
+  }
+}

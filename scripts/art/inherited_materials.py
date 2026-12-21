@@ -1,7 +1,7 @@
 """Give each omission a review action without implying it shipped or is approved."""
 
 
-# No matching consumer in the locked demo or its nested JARs. External
+# No matching consumer in the locked game or its nested JARs. External
 # configs can still select them. Revisit this list when changing the lock.
 _UNREFERENCED = {
     "create": {"entity/super_glue/slime", "ponder/chapter/basic_kinetics", "ponder/tag/item_transfer"},
@@ -22,8 +22,8 @@ def inherited_step(namespace, name, reason):
     if reason == "invisible placeholder":
         return "Keep transparent placeholder"
     if name in _UNREFERENCED.get(namespace, ()):
-        return "Keep unreferenced in locked demo"
-    if namespace == "mycraft" and name == "block/conduit_shaft" and reason == "native 64x mechanism":
+        return "Keep unreferenced in locked game"
+    if namespace == "coppermine" and name == "block/conduit_shaft" and reason == "native 64x mechanism":
         return "Keep shipped 64x artwork"
     if namespace in {"minecraft", "create"} and name.startswith("trims/"):
         return "Keep trim masks and palettes"

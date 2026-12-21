@@ -1,4 +1,4 @@
-"""Sync or package a Mycraft profile. Requires Python 3.11+ and curl for downloads."""
+"""Sync or package Create: Coppermine or the legacy Guidance pilot. Requires Python 3.11+ and curl for downloads."""
 
 import argparse
 import hashlib
@@ -15,18 +15,45 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PROFILES = {"guidance": ROOT / "pilots" / "guidance", "demo": ROOT / "demo"}
+GAME = "coppermine"
+PROFILES = {GAME: ROOT / GAME, "guidance": ROOT / "pilots" / "guidance"}
+
+
+def canonical_profile(name):
+    # Keep old launch scripts on the same source, mod cache and distribution.
+    return GAME if name == "demo" else name
+
+
+def offline_mode():
+    return os.environ.get("COPPERMINE_OFFLINE") == "1"
+
+
+def gradle(*, offline=False):
+    wrapper = [str(ROOT / "gradlew.bat")] if os.name == "nt" else ["sh", str(ROOT / "gradlew")]
+    if offline or offline_mode():
+        wrapper.append("--offline")
+    return wrapper
+
+
+def runtime_name(base):
+    return f"coppermine-{base['version']}.jar"
+
+
+def archive_name(base, profile=GAME):
+    stem = "create-coppermine" if canonical_profile(profile) == GAME else "coppermine-guidance"
+    return f"{stem}-{base['version']}.zip"
 
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def lock_data(profile="guidance"):
+def lock_data(profile=GAME):
+    profile = canonical_profile(profile)
     base = read_json(ROOT / "pack.lock.json")
-    if profile == "demo":
-        demo = read_json(PROFILES[profile] / "pack.json")
-        base.update(name=demo["name"], version=demo["version"])
+    if profile == GAME:
+        game = read_json(PROFILES[profile] / "pack.json")
+        base.update(name=game["name"], version=game["version"])
     return base, read_json(PROFILES[profile] / "mods.lock.json")["mods"]
 
 
@@ -135,39 +162,68 @@ def verify(base, mods, directory, strict=False):
         print(f"Verified {mod['id']} {mod['version']}{suffix}")
 
 
-def sync(base, mods, directory, strict=False):
+def sync(base, mods, directory, strict=False, legacy_cache=None):
     directory.mkdir(parents=True, exist_ok=True)
     for mod in mods:
         path = directory / mod["filename"]
         if path.is_file() and digest(path) == mod["sha256"]:
             continue
-        curl = shutil.which("curl")
-        if not curl:
-            raise ValueError("Install curl to download the pinned jars")
-        # Only replace a cached copy after a complete, hash-verified transfer.
+        # Reuse pinned jars offline, never mutate the old cache or import its extras.
+        prior = legacy_cache / mod["filename"] if legacy_cache else None
         with tempfile.TemporaryDirectory(dir=directory) as temp:
             pending = Path(temp) / "download"
-            subprocess.run([curl, "--fail", "--silent", "--show-error", "--location",
-                            "--retry", "2", "--connect-timeout", "15", "--max-time", "180",
-                            "--output", str(pending), mod["url"]], check=True)
+            if prior and prior.is_file() and digest(prior) == mod["sha256"]:
+                shutil.copyfile(prior, pending)
+            else:
+                if offline_mode():
+                    raise ValueError(f"COPPERMINE_OFFLINE=1 requires a verified local copy of {mod['filename']}")
+                curl = shutil.which("curl")
+                if not curl:
+                    raise ValueError("Install curl to download the pinned jars")
+                subprocess.run([curl, "--fail", "--silent", "--show-error", "--location",
+                                "--retry", "2", "--connect-timeout", "15", "--max-time", "180",
+                                "--output", str(pending), mod["url"]], check=True)
             if digest(pending) != mod["sha256"]:
-                raise ValueError(f"Download hash mismatch for {mod['url']}")
+                raise ValueError(f"SHA-256 mismatch for {mod['filename']}")
             pending.replace(path)
     verify(base, mods, directory, strict)
 
 
-def build(base, mods, profile="guidance"):
-    if profile == "demo":
+def verify_runtime(jar, base):
+    """Reject mixed builds left behind by the loader ID and resource migration."""
+    meta = tomllib.loads(jar.read("META-INF/neoforge.mods.toml").decode())
+    identities = [(mod["modId"], mod["displayName"], mod["version"]) for mod in meta["mods"]]
+    if identities != [(GAME, "Coppermine", base["version"])]:
+        raise ValueError(f"Unexpected Coppermine runtime metadata: {identities}")
+    if set(meta.get("dependencies", {})) != {GAME}:
+        raise ValueError("Dependencies must belong to coppermine")
+    if not any(dep["modId"] == "create" and dep.get("type") == "required"
+               and dep.get("side") == "BOTH" for dep in meta["dependencies"][GAME]):
+        raise ValueError("Coppermine requires Create on both client and server")
+    paths = set(jar.namelist())
+    mixins = {entry["config"] for entry in meta.get("mixins", [])}
+    if mixins != {"coppermine.mixins.json", "coppermine.sorting.mixins.json"} or not mixins <= paths:
+        raise ValueError("Missing or stale Coppermine mixin configuration")
+    if "dev/zythis/coppermine/Copperline.class" not in paths:
+        raise ValueError("Missing Coppermine runtime")
+    old = ("dev/mycraft/copperline/", "assets/mycraft/", "data/mycraft/", "mycraft.")
+    if any(path.startswith(old) for path in paths):
+        raise ValueError("Stale mycraft files in Coppermine runtime")
+
+
+def build(base, mods, profile=GAME):
+    profile = canonical_profile(profile)
+    if profile == GAME:
         subprocess.run([sys.executable, str(ROOT / "scripts" / "quests.py"), "build"],
                        cwd=ROOT, check=True)
-        wrapper = [str(ROOT / "gradlew.bat")] if os.name == "nt" else ["sh", str(ROOT / "gradlew")]
-        subprocess.run(wrapper + ["--project-cache-dir", ".gradle/copper-release", "jar", "-Pdemo", "-PcopperRelease"], cwd=ROOT, check=True)
+        subprocess.run(gradle() + ["--project-cache-dir", ".gradle/copper-release", "jar",
+                                  "-Pcoppermine", "-PcopperRelease"], cwd=ROOT, check=True)
     manifest = {
         "minecraft": {"version": base["minecraft"], "modLoaders": [
             {"id": "neoforge-" + base["neoforge"], "primary": True}]},
         "manifestType": "minecraftModpack", "manifestVersion": 1,
-        "name": base["name"] if profile == "demo" else base["name"] + " Guidance", "version": base["version"],
-        "author": base["name"],
+        "name": base["name"] if profile == GAME else base["name"] + " Guidance", "version": base["version"],
+        "author": "Coppermine",
         "files": [{"projectID": m["projectID"], "fileID": m["fileID"], "required": True}
                   for m in mods],
         "overrides": "overrides",
@@ -180,13 +236,15 @@ def build(base, mods, profile="guidance"):
             entries[path.relative_to(profile_dir).as_posix()] = path.read_bytes()
     if len(entries) == 1:
         raise ValueError(f"No profile overrides in {override_root}")
-    if profile == "demo":
-        runtime = ROOT / "build" / "copper-release" / "libs" / f"mycraft-copperline-{base['version']}.jar"
-        with zipfile.ZipFile(runtime) as jar:
-            if not any(m["modId"] == "mycraft" for doc in declared_mods(jar) for m in doc["mods"]):
-                raise ValueError(f"Missing Mycraft runtime mod in {runtime}")
-        entries[f"overrides/mods/{runtime.name}"] = runtime.read_bytes()
-    dest = ROOT / "dist" / f"mycraft-{profile}-{base['version']}.zip"
+    if profile == GAME:
+        if any(name.startswith("overrides/mods/") for name in entries):
+            raise ValueError("Keep the overrides/mods folder empty. Packaging adds the current runtime.")
+        runtime = ROOT / "build" / "copper-release" / "libs" / runtime_name(base)
+        data = runtime.read_bytes()
+        with zipfile.ZipFile(io.BytesIO(data)) as jar:
+            verify_runtime(jar, base)
+        entries[f"overrides/mods/{runtime.name}"] = data
+    dest = ROOT / "dist" / archive_name(base, profile)
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as temp:
         pending = Path(temp) / dest.name
@@ -205,20 +263,27 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     for command in ("sync", "verify", "build"):
         run = sub.add_parser(command)
-        run.add_argument("--profile", choices=PROFILES, default="guidance")
+        run.add_argument("--profile", choices=[*PROFILES, "demo"], default=GAME,
+                         help="Default coppermine. The old demo name is an alias. Select guidance for the pilot.")
         if command != "build":
             run.add_argument("--mods-dir", type=Path, help="Use a live mods folder and reject extra jars")
     args = parser.parse_args()
-    base, mods = lock_data(args.profile)
+    profile = canonical_profile(args.profile)
+    base, mods = lock_data(profile)
     if args.command == "build":
-        build(base, mods, args.profile)
+        build(base, mods, profile)
+        return
+    cache = ROOT / ".local" / "mod-cache"
+    directory = args.mods_dir or cache / profile
+    if args.command == "sync":
+        prior = cache / "demo" if profile == GAME and args.mods_dir is None else None
+        sync(base, mods, directory, strict=args.mods_dir is not None, legacy_cache=prior)
     else:
-        (sync if args.command == "sync" else verify)(
-            base, mods, args.mods_dir or ROOT / ".local" / "mod-cache" / args.profile, strict=args.mods_dir is not None)
+        verify(base, mods, directory, strict=args.mods_dir is not None)
 
 
 if __name__ == "__main__":
     try:
         main()
     except (OSError, ValueError, KeyError, zipfile.BadZipFile, subprocess.CalledProcessError) as exc:
-        raise SystemExit(f"Mycraft: {exc}") from exc
+        raise SystemExit(f"Coppermine: {exc}") from exc

@@ -1,0 +1,27 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      " P ",
+      "ICI"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:paper"
+      },
+      "I": {
+        "item": "minecraft:copper_ingot"
+      },
+      "C": {
+        "item": "minecraft:compass"
+      }
+    },
+    "result": {
+      "id": "coppermine:survey_compass"
+    }
+  },
+  "requires": [
+    "survey"
+  ],
+  "receipt": "coppermine:field/made_survey_compass"
+}

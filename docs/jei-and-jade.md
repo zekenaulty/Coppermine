@@ -1,12 +1,12 @@
 # JEI pages, Jade and tooltips
 
-Copperline adds the following to JEI, Jade and item tooltips.
+Coppermine adds the following to JEI, Jade and item tooltips.
 
 ## JEI
 
 ### Machines on recipe pages
 
-A Copperline machine is listed as a catalyst on a recipe page only if it accepts every recipe on that page. Press **U** on a machine to see its recipes. The Quarry Refinery, Milling Column and Advanced Refinery run Create's crushing, milling, washing and compacting recipes only for their own stone and fines lines, so they are not listed on those pages.
+A Coppermine machine is listed as a catalyst on a recipe page only if it accepts every recipe on that page. Press **U** on a machine to see its recipes. The Quarry Refinery, Milling Column and Advanced Refinery run Create's crushing, milling, washing and compacting recipes only for their own stone and fines lines, so they are not listed on those pages.
 
 | Machine | Pages |
 | --- | --- |
@@ -29,14 +29,14 @@ Create's JEI page ids are named after the machine, not the recipe type:
 | Cutting | `create:sawing` |
 | Splashing | `create:fan_washing` |
 
-JEI silently ignores a catalyst registered for a page that does not exist. Before this fix, the Press Golem and Artisan Golem were missing from the compacting and cutting pages for that reason. [CopperlineJEI](../demo/src/main/java/dev/mycraft/copperline/compat/CopperlineJEI.java) now registers every Create catalyst. When JEI starts, it checks each page id and logs a warning for any that JEI does not know.
+JEI silently ignores a catalyst registered for a page that does not exist. Before this fix, the Press Golem and Artisan Golem were missing from the compacting and cutting pages for that reason. [CopperlineJEI](../coppermine/src/main/java/dev/zythis/coppermine/compat/CopperlineJEI.java) now registers every Create catalyst. When JEI starts, it checks each page id and logs a warning for any that JEI does not know.
 
 ### Pages for things that are not recipes
 
 | Page | Shows |
 | --- | --- |
 | Field Works | Lava from a Stone Crucible and from a Lava Well (with its rates), and hand sifting with a Fiber Mesh in running water |
-| Ada's Supply Shelf | Every `/copperline shop` offer, with its price in experience points and what unlocks it |
+| Ada's Supply Shelf | Every `/coppermine shop` offer, with its price in experience points and what unlocks it |
 | Garden Pot | Every plant a pot grows, with its soils, whether it needs water, and its growth time dry, watered and with bone meal |
 | Omni-Tool Workshop | What each material gives a tool per unit invested, its trait and its core stats, and what each treatment does and costs. The page reads the `omni_material` and `omni_treatment` data maps, so datapack changes appear here |
 
@@ -47,11 +47,11 @@ The Crafting page also shows Omni-Tool repair, with one example for each core ma
 | Block | Panel |
 | --- | --- |
 | Garden pots | The plant, its status, how long until it is ripe, the time for a full growth at the current rate (watered, bone meal), and the water level |
-| Copperline machines | The same readout as Create's goggles, shown only when the player is not wearing goggles. With goggles on, Create shows its own panel |
+| Coppermine machines | The same readout as Create's goggles, shown only when the player is not wearing goggles. With goggles on, Create shows its own panel |
 
 Jade lists each block's inventory itself, through the block's item handler.
 
-Both panels can be switched off in Jade's settings, under Copperline.
+Both panels can be switched off in Jade's settings, under Coppermine.
 
 ## Item tooltips
 

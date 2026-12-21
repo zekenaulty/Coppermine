@@ -1,0 +1,8 @@
+{
+  "parent": "coppermine:block/cobble_crucible",
+  "textures": {
+    "cobble": "minecraft:block/obsidian",
+    "face": "coppermine:block/crucible_face_2",
+    "drill": "coppermine:block/quarry_millstone_active"
+  }
+}

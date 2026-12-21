@@ -17,7 +17,7 @@ import project_table
 from project_table import Pixels
 from omni_tool import polygon, line
 
-ASSETS = Path(__file__).resolve().parents[2] / "demo/src/main/resources/assets/mycraft"
+ASSETS = Path(__file__).resolve().parents[2] / "coppermine/src/main/resources/assets/coppermine"
 PIECES = ("helmet", "chestplate", "leggings", "boots")
 PARTS = tuple(f"base_{i}" for i in range(5)) + tuple(
     f"{kind}_{i}" for kind in ("laminate", "lining", "damper") for i in range(1, 4)) + ("worn",)
@@ -373,15 +373,15 @@ def build(root):
             d = draw(int(part[-1])) if base else fitting(piece, part)
             path = f"item/armor/{piece}/{part}"
             d.fixed.save(path+".png")
-            textures = {"layer0":"mycraft:"+path}
+            textures = {"layer0":"coppermine:"+path}
             if base:
                 d.metal.save(path+"_metal.png")
-                textures["layer1"]="mycraft:"+path+"_metal"
+                textures["layer1"]="coppermine:"+path+"_metal"
             json_file(root, "models/"+path+".json", {
                 "parent":"minecraft:item/generated", "textures":textures})
         json_file(root, f"models/item/clockwork_{piece}.json", {
-            "parent":"minecraft:item/generated", "loader":"mycraft:clockwork_armor",
-            "piece":piece, "textures":{"particle":f"mycraft:item/armor/{piece}/base_0"}})
+            "parent":"minecraft:item/generated", "loader":"coppermine:clockwork_armor",
+            "piece":piece, "textures":{"particle":f"coppermine:item/armor/{piece}/base_0"}})
 
 
 def main():

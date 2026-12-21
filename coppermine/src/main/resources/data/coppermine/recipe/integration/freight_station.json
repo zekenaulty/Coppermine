@@ -1,0 +1,32 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      " R ",
+      "IBI",
+      " D "
+    ],
+    "key": {
+      "R": {
+        "item": "minecraft:lightning_rod"
+      },
+      "I": {
+        "item": "minecraft:copper_ingot"
+      },
+      "B": {
+        "item": "minecraft:barrel"
+      },
+      "D": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "result": {
+      "id": "coppermine:freight_station",
+      "count": 1
+    }
+  },
+  "requires": [
+    "return_freight"
+  ],
+  "receipt": "coppermine:integration/made_station"
+}

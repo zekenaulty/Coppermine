@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:block",
+  "pools": [{
+    "rolls": 1,
+    "conditions": [{"condition": "minecraft:survives_explosion"}],
+    "entries": [{"type": "minecraft:item", "name": "coppermine:integrated_kiln"}]
+  }],
+  "random_sequence": "coppermine:blocks/integrated_kiln"
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "coppermine:block/solar_thermal_panel"
+    },
+    "lit=true": {
+      "model": "coppermine:block/solar_thermal_panel_lit"
+    }
+  }
+}

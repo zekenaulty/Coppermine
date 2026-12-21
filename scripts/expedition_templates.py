@@ -16,9 +16,9 @@ from PIL import Image, ImageDraw
 
 import structure_loot
 
-ROOT = Path(__file__).resolve().parents[1] / "demo/src/main/resources"
-DATA = ROOT / "data/mycraft"
-ASSETS = ROOT / "assets/mycraft"
+ROOT = Path(__file__).resolve().parents[1] / "coppermine/src/main/resources"
+DATA = ROOT / "data/coppermine"
+ASSETS = ROOT / "assets/coppermine"
 VERSION = "expedition/v1"
 CHECK = "--check" in sys.argv[1:]
 DRIFT = []
@@ -75,7 +75,7 @@ class Template:
         pos = n.List[n.Double]([x + .5, y, z + .5])
         tag = n.Compound({"id": n.String("minecraft:villager"), "PersistenceRequired": n.Byte(1), "Xp": n.Int(1),
                           "VillagerData": n.Compound({"type": n.String("minecraft:plains"),
-                                                      "profession": n.String("mycraft:line_fitter"), "level": n.Int(1)})})
+                                                      "profession": n.String("coppermine:line_fitter"), "level": n.Int(1)})})
         self.entities.append(n.Compound({"pos": pos, "blockPos": n.List[n.Int]([x, y, z]), "nbt": tag}))
 
     def sign(self, x, y, z, lines, facing="south", standing=False):
@@ -147,7 +147,7 @@ def shop():
     for z in range(9):
         rise = min(z, 8 - z) // 2
         t.fill(0, 4 + rise, z, 8, 4 + rise, z, "waxed_exposed_cut_copper_slab", type="top" if z in (1, 3, 5, 7) else "bottom")
-    t.at(5, 1, 2, "mycraft:fitters_vise")
+    t.at(5, 1, 2, "coppermine:fitters_vise")
     t.at(2, 1, 6, "blue_bed", part="foot", facing="east")
     t.at(3, 1, 6, "blue_bed", part="head", facing="east")
     t.at(5, 3, 4, "lantern", hanging="true")
@@ -393,9 +393,9 @@ def dungeon(name, wall, deck, roof, direction):
     sign(37, 4, 19, ["RESTORED OUTPUT", "Power remains", "after the watch", "is defeated."], "west")
     for indicator in definition["indicators"]:
         t.at(*absolute(indicator["offset"]), "redstone_lamp", lit="false")
-    data = n.Compound({"id": n.String("mycraft:survey_vault"),
+    data = n.Compound({"id": n.String("coppermine:survey_vault"),
                        "Schematic": n.String(json.dumps(definition, separators=(",", ":")))})
-    t.at(*seal, "mycraft:survey_vault", data, facing="north")
+    t.at(*seal, "coppermine:survey_vault", data, facing="north")
 
     # Flagstones and a different window pattern identify each ruin from the approach.
     for z in (11, 17):
@@ -551,10 +551,10 @@ def pools():
         "workshops": houses("tool_smith_1", "library_1", "tannery_1", "fletcher_house_1", "armorer_house_1",
                             "butcher_shop_1", "butcher_shop_2", "cartographer_1", "fisher_cottage_1", "library_2",
                             "masons_house_1", "shepherds_house_1", "weaponsmith_1", "temple_3", "temple_4"),
-        "dungeons": [("mycraft:" + VERSION + "/" + name, 1) for name in ("tide_pump", "relay_archive", "lost_foundry")]
+        "dungeons": [("coppermine:" + VERSION + "/" + name, 1) for name in ("tide_pump", "relay_archive", "lost_foundry")]
     }
     groups["underworks_courts"] = groups["dungeons"] + [
-        ("mycraft:" + VERSION + "/" + name, 1)
+        ("coppermine:" + VERSION + "/" + name, 1)
         for name in ("bellfoundry_ring", "cinder_exchange", "counterweight_gallery")]
     # The shepherd's wool would come out mossy, so that house keeps its blocks as they are.
     unprocessed = {base + "houses/plains_shepherds_house_1"}
@@ -573,15 +573,15 @@ def profession():
     name = "fitters_vise"
     write_json(DATA / "recipe/fitters_vise.json", {"type":"minecraft:crafting_shaped","category":"building",
         "pattern":["I I","CSC","PPP"], "key":{"I":{"item":"minecraft:iron_ingot"}, "C":{"item":"minecraft:copper_ingot"},
-        "S":{"item":"create:shaft"},"P":{"tag":"minecraft:planks"}}, "result":{"id":"mycraft:fitters_vise"}})
-    for path, value in [("tags/point_of_interest_type/acquirable_job_site", "mycraft:fitters_vise"), ("tags/block/mineable/axe", "mycraft:fitters_vise")]:
+        "S":{"item":"create:shaft"},"P":{"tag":"minecraft:planks"}}, "result":{"id":"coppermine:fitters_vise"}})
+    for path, value in [("tags/point_of_interest_type/acquirable_job_site", "coppermine:fitters_vise"), ("tags/block/mineable/axe", "coppermine:fitters_vise")]:
         file = ROOT / ("data/minecraft/" + path + ".json")
         data = json.loads(file.read_text()) if file.exists() else {"replace": False, "values":[]}
         if value not in data["values"]: data["values"].append(value)
         write_json(file, data)
-    write_json(DATA / "loot_table/blocks/fitters_vise.json", {"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"mycraft:fitters_vise"}],"conditions":[{"condition":"minecraft:survives_explosion"}]}]})
-    write_json(ASSETS / "blockstates/fitters_vise.json", {"variants":{"":{"model":"mycraft:block/fitters_vise"}}})
-    write_json(ASSETS / "models/item/fitters_vise.json", {"parent":"mycraft:block/fitters_vise"})
+    write_json(DATA / "loot_table/blocks/fitters_vise.json", {"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"coppermine:fitters_vise"}],"conditions":[{"condition":"minecraft:survives_explosion"}]}]})
+    write_json(ASSETS / "blockstates/fitters_vise.json", {"variants":{"":{"model":"coppermine:block/fitters_vise"}}})
+    write_json(ASSETS / "models/item/fitters_vise.json", {"parent":"coppermine:block/fitters_vise"})
     parts=[]
     def box(a,b,tex):
         parts.append({"from":a,"to":b,"faces":{f:{"texture":"#"+tex} for f in ("down","up","north","south","east","west")}})

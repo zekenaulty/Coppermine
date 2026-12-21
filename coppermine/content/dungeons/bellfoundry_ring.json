@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "id": "coppermine:bellfoundry_ring",
+  "title": "Bellfoundry Ring",
+  "bounds": [-35, -3, -14, 5, 9, 16],
+  "trigger": [-33, -2, -3, -28, 1, 4],
+  "inputs": [
+    {
+      "id": "call",
+      "offset": [-24, -2, -6]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "called",
+      "op": "latch",
+      "inputs": [
+        "call"
+      ]
+    }
+  ],
+  "solution": "called",
+  "waves": [
+    {
+      "delay": 80,
+      "guards": [
+        {
+          "mob": "coppermine:rivet_goblin",
+          "offset": [-19, -2, -3],
+          "name": "Bell Thief"
+        },
+        {
+          "mob": "coppermine:rivet_goblin",
+          "offset": [-13, -2, 5],
+          "name": "Clapper Thief"
+        },
+        {
+          "mob": "coppermine:rivet_goblin",
+          "offset": [-11, -2, -3],
+          "name": "Spring Thief"
+        },
+        {
+          "mob": "coppermine:rivet_goblin",
+          "offset": [-18, -2, 5],
+          "name": "Ratchet Thief"
+        }
+      ]
+    },
+    {
+      "delay": 100,
+      "guards": [
+        {
+          "mob": "coppermine:rivet_axeman",
+          "offset": [-15, -2, -3],
+          "name": "Keeper of the Bell Rope"
+        },
+        {
+          "mob": "coppermine:ratchet_marksman",
+          "offset": [-11, -2, 5],
+          "name": "Gallery Marksman"
+        },
+        {
+          "mob": "coppermine:rivet_axeman",
+          "offset": [-19, -2, 5],
+          "name": "Keeper of the Ropes"
+        }
+      ]
+    },
+    {
+      "delay": 120,
+      "guards": [
+        {
+          "mob": "coppermine:escapement_colossus",
+          "offset": [-13, -2, 1],
+          "name": "The Thirteenth Bell"
+        }
+      ]
+    }
+  ],
+  "gate": {
+    "min": [-4, 0, -1],
+    "max": [-4, 2, 3]
+  },
+  "indicators": [
+    {
+      "offset": [-4, 3, 1],
+      "signal": "called"
+    }
+  ],
+  "outlet": [2, 0, 2]
+}

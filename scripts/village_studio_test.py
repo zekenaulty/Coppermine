@@ -21,7 +21,7 @@ class Pilot(unittest.TestCase):
             studio.build(self.plan, other)
         with studio.ZipFile(self.folder / "village-pilot.zip") as a, studio.ZipFile(other / "village-pilot.zip") as b:
             self.assertEqual(set(a.namelist()), {"pack.mcmeta"} | {
-                f"data/mycraft/structure/village_pilot/{key}.nbt" for key in studio.LOTS})
+                f"data/coppermine/structure/village_pilot/{key}.nbt" for key in studio.LOTS})
             for path in a.namelist():
                 self.assertEqual(a.read(path), b.read(path))
                 if not path.endswith(".nbt"):

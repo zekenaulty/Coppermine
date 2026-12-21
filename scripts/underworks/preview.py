@@ -10,7 +10,7 @@ def render(plan, template, schematic, checks):
         name = str(state["Name"])
         if name in {"minecraft:air", "minecraft:cave_air", "minecraft:void_air", "minecraft:structure_void"}:
             continue
-        if name == "mycraft:survey_vault":
+        if name == "coppermine:survey_vault":
             seal = (x, z)
         blocks.append((x, y, z, materials.setdefault(name, len(materials))))
     payload = json.dumps(dict(plan=plan, size=template.size, blocks=blocks, materials=list(materials),

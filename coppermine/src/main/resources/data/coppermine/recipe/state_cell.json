@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "WCW",
+    "EM "
+  ],
+  "key": {
+    "E": {
+      "item": "create:pulse_extender"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "M": {
+      "item": "minecraft:comparator"
+    },
+    "W": {
+      "item": "coppermine:red_alloy_wire"
+    }
+  },
+  "result": {
+    "id": "coppermine:state_cell",
+    "count": 1
+  }
+}

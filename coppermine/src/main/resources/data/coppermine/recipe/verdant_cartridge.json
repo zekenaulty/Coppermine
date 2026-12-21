@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "FAF",
+    "FBF"
+  ],
+  "key": {
+    "F": {
+      "item": "coppermine:uranium_fleck"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "result": {
+    "id": "coppermine:verdant_cartridge",
+    "count": 1
+  }
+}

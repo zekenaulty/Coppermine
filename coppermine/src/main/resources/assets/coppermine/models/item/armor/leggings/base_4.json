@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "coppermine:item/armor/leggings/base_4",
+    "layer1": "coppermine:item/armor/leggings/base_4_metal"
+  }
+}

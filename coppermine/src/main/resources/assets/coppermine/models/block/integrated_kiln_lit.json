@@ -1,0 +1,6 @@
+{
+  "parent": "coppermine:block/integrated_kiln",
+  "textures": {
+    "front": "coppermine:block/integrated_kiln_front_lit"
+  }
+}

@@ -1,6 +1,0 @@
-{
-  "parent": "mycraft:block/radiant_solar_generator",
-  "textures": {
-    "top": "mycraft:block/power/radiant_solar_generator_top_lit"
-  }
-}

@@ -4,11 +4,11 @@ Learn and enable these perks in General. Their commands work in Survival and Adv
 
 | Perk | Command | Result |
 | --- | --- | --- |
-| Gather | `/copperline gather` | Pick up your nearby block drops once. Ranks 1, 2 and 3 reach 2, 3 and 4 blocks. |
+| Gather | `/coppermine gather` | Pick up your nearby block drops once. Ranks 1, 2 and 3 reach 2, 3 and 4 blocks. |
 | Familiar | Use Gather with Familiar enabled | Only collect items matching a stack already in your inventory or equipped work belt, including its components. |
-| Trail | `/copperline trail` | Get a bearing to where you stood at your most recent item toss, for five minutes of game time. |
-| Wayback | `/copperline trail mark` | Save your current position, replacing your previous point. |
-| Wayback | `/copperline trail back` | Get a bearing to your saved point. |
+| Trail | `/coppermine trail` | Get a bearing to where you stood at your most recent item toss, for five minutes of game time. |
+| Wayback | `/coppermine trail mark` | Save your current position, replacing your previous point. |
+| Wayback | `/coppermine trail back` | Get a bearing to your saved point. |
 
 ## Gathering a harvest
 

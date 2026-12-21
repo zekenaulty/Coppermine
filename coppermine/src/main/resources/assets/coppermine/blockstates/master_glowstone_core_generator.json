@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "coppermine:block/master_glowstone_core_generator"
+    },
+    "lit=true": {
+      "model": "coppermine:block/master_glowstone_core_generator_lit"
+    }
+  }
+}
