@@ -11,6 +11,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
@@ -29,6 +31,10 @@ public final class GeneralSkills {
     public static final Holder<Attribute> CLARITY = attribute("general_water_clarity", .7);
     /** Food-use prediction needs the same duration on both logical sides. */
     public static final Holder<Attribute> QUICK_MEAL = attribute("general_quick_meal", .3);
+    // Use the same switch on both sides of movement prediction, including after a respawn.
+    private static final Holder<Attribute> STEP = attribute("general_step", 1);
+    private static final Holder<Attribute> LADDER = attribute("general_ladder", 1);
+    private static final Holder<Attribute> MOBILE_MEAL = attribute("general_mobile_meal", 1);
     private static final Map<ServerPlayer, AirUse> AIR_USE = new WeakHashMap<>();
     private record AirUse(int rank, int remainder) {}
 
@@ -52,6 +58,9 @@ public final class GeneralSkills {
     private static void attributes(EntityAttributeModificationEvent event) {
         event.add(EntityType.PLAYER, CLARITY);
         event.add(EntityType.PLAYER, QUICK_MEAL);
+        event.add(EntityType.PLAYER, STEP);
+        event.add(EntityType.PLAYER, LADDER);
+        event.add(EntityType.PLAYER, MOBILE_MEAL);
     }
 
     public static boolean isGeneral(SkillTrees.Node node) {
@@ -68,6 +77,10 @@ public final class GeneralSkills {
             case "general_clear_water" -> 128L * next;
             case "general_conditioning", "general_quick_meal" -> 96L * next;
             case "general_gentle_steps" -> 128L;
+            case "general_gather" -> 192L * next;
+            case "general_familiar" -> 384L;
+            case "general_ladder", "general_trail" -> 512L;
+            case "general_step", "general_mobile_meal", "general_wayback" -> 1024L;
             default -> SkillTrees.UNPAYABLE;
         };
     }
@@ -104,6 +117,9 @@ public final class GeneralSkills {
         boolean active = PassiveSkillEffects.eligible(player);
         set(player, CLARITY, active ? SkillTrees.value(player, "general_clear_water") : 0);
         set(player, QUICK_MEAL, active ? SkillTrees.value(player, "general_quick_meal") : 0);
+        set(player, STEP, active && SkillTrees.value(player, "general_step") > 0 ? 1 : 0);
+        set(player, LADDER, active && SkillTrees.value(player, "general_ladder") > 0 ? 1 : 0);
+        set(player, MOBILE_MEAL, active && SkillTrees.value(player, "general_mobile_meal") > 0 ? 1 : 0);
         if (!active) AIR_USE.remove(player);
     }
 
@@ -153,6 +169,30 @@ public final class GeneralSkills {
             || event.getDuration() <= 0) return;
         double reduction = synced(player, QUICK_MEAL);
         if (reduction > 0) event.setDuration(Math.max(1, (int)Math.ceil(event.getDuration() * (1 - reduction))));
+    }
+
+    private static boolean freeToStride(Player player) {
+        return !player.isPassenger() && !player.isShiftKeyDown() && !player.isCrouching()
+            && !player.getAbilities().flying && !player.isFallFlying() && !player.isInWaterOrBubble() && !player.isInLava();
+    }
+
+    /** Use the better of native step height and this perk. Never stack with the Spring Anklet. */
+    public static float stepHeight(Player player, float height) {
+        return height > 0 && height < 1 && synced(player, STEP) > 0 && freeToStride(player) ? 1 : height;
+    }
+
+    /** Native ladder motion subtracts gravity and applies drag after this impulse. */
+    public static double ladderImpulse(Player player, double impulse) {
+        if (synced(player, LADDER) <= 0 || !freeToStride(player) || !player.getInBlockState().is(Blocks.LADDER))
+            return impulse;
+        return impulse + Math.max(0, impulse - player.getGravity()) * .25;
+    }
+
+    /** Inputs still pass through the vanilla use slowdown. Preserve crouch and other input modifiers. */
+    public static float mealInputScale(Player player) {
+        if (!player.isUsingItem() || player.isPassenger() || synced(player, MOBILE_MEAL) <= 0) return 1;
+        var stack = player.getUseItem();
+        return stack.has(DataComponents.FOOD) && stack.getUseAnimation() == UseAnim.EAT ? .5f / .2f : 1;
     }
 
     /** Called only at native movement-expense sites; regeneration, mining, attacks and damage never enter it. */

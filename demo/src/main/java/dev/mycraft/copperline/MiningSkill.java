@@ -239,7 +239,7 @@ public final class MiningSkill {
     }
     /** Bought discoveries add a specimen after the original pocket. They neither replace its loot nor train skill XP. */
     static ItemStack specimen(ServerPlayer player,boolean handSift){
-        int type=SkillTrees.rollDiscovery(player.getRandom(),SkillTrees.activeDiscoveries(player,SkillTrees.Skill.MINING));
+        int type=MiningFocus.roll(player);
         if(type<0)return ItemStack.EMPTY;
         String id=switch(type){case 0->"quartz_chips";case 1->"luminous_grit";case 2->"lapis_concentrate";default->"tin_fines";};
         var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(Copperline.id(id));

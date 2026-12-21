@@ -20,13 +20,14 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** The server owns purchases. Every tree is synchronized so changing tabs needs no request or optimistic balance. */
 public final class SkillTreeMenu extends AbstractContainerMenu {
-    public static final int RESET_BASE = 64;
-    public static final int TOGGLE_BASE = 96;
+    public static final int RESET_BASE = 256;
+    public static final int TOGGLE_BASE = 512;
     private static final int RANK_SLOTS = SkillTrees.nodes().size() * 2;
     private static final int DISCOVERY_SLOTS = RANK_SLOTS + SkillTrees.Skill.values().length * 8;
     private static final int MINECRAFT_XP_SLOTS = DISCOVERY_SLOTS + 2;
     private static final int GENERAL_ENABLED_SLOT = MINECRAFT_XP_SLOTS + 4;
-    public static final int DATA_SLOTS = GENERAL_ENABLED_SLOT + 1;
+    private static final java.util.List<SkillTrees.Node> GENERAL = SkillTrees.nodes(SkillTrees.Skill.GENERAL);
+    public static final int DATA_SLOTS = GENERAL_ENABLED_SLOT + (GENERAL.size() + 15) / 16;
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, "mycraft");
     public static final Supplier<MenuType<SkillTreeMenu>> TYPE = MENUS.register("skill_trees", () -> IMenuTypeExtension.create(SkillTreeMenu::new));
     private final Player owner;
@@ -37,9 +38,8 @@ public final class SkillTreeMenu extends AbstractContainerMenu {
     static {
         // Native 1.21.1 uses VarInts for button IDs; keep these compact ranges explicitly disjoint.
         if (SkillTrees.nodes().size() > RESET_BASE
-                || RESET_BASE + SkillTrees.Skill.values().length > TOGGLE_BASE
-                || SkillTrees.nodes(SkillTrees.Skill.GENERAL).size() > 16)
-            throw new IllegalStateException("Skill menu action or enabled-mask ranges overlap.");
+                || RESET_BASE + SkillTrees.Skill.values().length > TOGGLE_BASE)
+            throw new IllegalStateException("Skill menu action ranges overlap.");
     }
 
     static void register(IEventBus bus) { MENUS.register(bus); }
@@ -63,11 +63,11 @@ public final class SkillTreeMenu extends AbstractContainerMenu {
         data = new ContainerData() {
             @Override public int get(int index) {
                 if (index < RANK_SLOTS) return SkillTrees.rank(player, SkillTrees.node(index / 2)) >>> ((index & 1) * 16) & 0xffff;
-                if (index == GENERAL_ENABLED_SLOT) {
+                if (index >= GENERAL_ENABLED_SLOT) {
                     int mask = 0;
-                    var general = SkillTrees.nodes(SkillTrees.Skill.GENERAL);
-                    for (int i = 0; i < general.size(); i++)
-                        if (GeneralSkills.enabled(player, general.get(i).id())) mask |= 1 << i;
+                    int offset = (index - GENERAL_ENABLED_SLOT) * 16;
+                    for (int i = offset; i < Math.min(offset + 16, GENERAL.size()); i++)
+                        if (GeneralSkills.enabled(player, GENERAL.get(i).id())) mask |= 1 << (i - offset);
                     return mask;
                 }
                 if (index >= MINECRAFT_XP_SLOTS)
@@ -110,8 +110,8 @@ public final class SkillTreeMenu extends AbstractContainerMenu {
     }
     public boolean enabled(SkillTrees.Node node) {
         if (node.skill() != SkillTrees.Skill.GENERAL) return true;
-        int index = SkillTrees.nodes(SkillTrees.Skill.GENERAL).indexOf(node);
-        return index >= 0 && rank(node) > 0 && (data.get(GENERAL_ENABLED_SLOT) & (1 << index)) != 0;
+        int index = GENERAL.indexOf(node);
+        return index >= 0 && rank(node) > 0 && (data.get(GENERAL_ENABLED_SLOT + index / 16) & (1 << (index % 16))) != 0;
     }
     public boolean canToggle(SkillTrees.Node node) {
         return node.skill() == SkillTrees.Skill.GENERAL && rank(node) > 0
@@ -139,7 +139,7 @@ public final class SkillTreeMenu extends AbstractContainerMenu {
     public static int purchaseButton(SkillTrees.Node node) { return node.index(); }
     public static int resetButton(SkillTrees.Skill skill) { return RESET_BASE + skill.ordinal(); }
     public static int toggleButton(SkillTrees.Node node) {
-        int index = SkillTrees.nodes(SkillTrees.Skill.GENERAL).indexOf(node);
+        int index = GENERAL.indexOf(node);
         return index < 0 ? -1 : TOGGLE_BASE + index;
     }
     @Override public boolean stillValid(Player player) { return player == owner && player.isAlive() && !player.isSpectator(); }
@@ -149,8 +149,8 @@ public final class SkillTreeMenu extends AbstractContainerMenu {
         if (button >= 0 && button < SkillTrees.nodes().size()) result = SkillTrees.purchase(server, SkillTrees.node(button).id());
         else if (button >= RESET_BASE && button < RESET_BASE + SkillTrees.Skill.values().length)
             result = SkillTrees.reset(server, SkillTrees.Skill.values()[button - RESET_BASE]);
-        else if (button >= TOGGLE_BASE && button < TOGGLE_BASE + SkillTrees.nodes(SkillTrees.Skill.GENERAL).size())
-            result = GeneralSkills.toggle(server, SkillTrees.nodes(SkillTrees.Skill.GENERAL).get(button - TOGGLE_BASE).id());
+        else if (button >= TOGGLE_BASE && button < TOGGLE_BASE + GENERAL.size())
+            result = GeneralSkills.toggle(server, GENERAL.get(button - TOGGLE_BASE).id());
         else return false;
         server.displayClientMessage(Component.literal(result.message()), true);
         broadcastChanges();

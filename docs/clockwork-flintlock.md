@@ -55,6 +55,38 @@ chamber cog turns while loading and briefly indexes after a shot. It rests
 between actions. Fittings add visible barrel reinforcement, action hardware
 and a sight without replacing the main shape.
 
+## Save cartridges with Marksmanship
+
+With Ballistics II, learn **Cartridge Care**. The five ranks give a
+5%, 10%, 15%, 20% or 25% chance to save each paid physical cartridge you fire.
+All 13 kinds share the same rate on the Clockwork Flintlock and Clockwork
+Shotgun. The shooter's skill applies even if someone else loaded the weapon.
+
+A saved round keeps its name and other components. Look in your inventory
+first. If full, an equipped Work Belt can accept it through its pickup filter
+when no other container is open. If neither has room, the round waits with
+you even through a disconnect, death or weapon handoff. Make room for it.
+You still have to load it again. Wear, loading time and combat practice work
+as before.
+
+A miss, six pellets and a slug passing through three targets each use one
+roll. Two fired barrels use two rolls even when two Blast charges make a
+single burst. A refused shot stays loaded. Free loads, Creative shots, old
+loads without payment records, solar beams, bows and crossbows are excluded.
+
+At rank V, firing 100 paid rounds saves 25 on average. Reusing all the saved
+rounds gives **about 133 shots per 100 new cartridges** because the average
+is 100 ÷ (1 − 0.25). Four iron cartridges average 5.33 shots and eight
+diamond cartridges average 10.67. With two paid barrels the chance to save
+zero, one or two rounds is 56.25%, 37.5% or 6.25% respectively.
+
+At 20 ticks per second, ignoring input delays, manual single-shot use on a
+fresh pistol allows at most 1,200 ÷ (50 + 8) = 20.69 rounds per minute.
+The shotgun allows 1,200 ÷ (70 + 8) = 15.38. The eight ticks are the
+post-shot cooldown. At rank V those rates consume an average of 15.52 and
+11.54 new cartridges per minute. Fitted Auto-Loaders can work during the
+cooldown.
+
 ## The pistol remembers its work
 
 Each successful paid shot that damages a hostile creature adds **four practice

@@ -98,7 +98,10 @@ public final class SkillTrees {
             long squared = next * next;
             return squared > Long.MAX_VALUE / 128L ? UNPAYABLE : 128L * squared;
         }
-        public String formattedValue(int rank) { return format(value(rank), unit); }
+        public String formattedValue(int rank) {
+            if (unit == Unit.TOGGLE && skill != Skill.GENERAL) return rank > 0 ? "Learned" : "Not learned";
+            return format(value(rank), unit);
+        }
         public String formatValue(int rank) { return formattedValue(rank); }
         public String formatEffect(double value) { return format(value, unit); }
         public List<Benefit> benefits(int rank) {
@@ -123,7 +126,7 @@ public final class SkillTrees {
         return node != null && (node.id().equals("mining_discoveries") || node.id().equals("harvest_discoveries"));
     }
     public static boolean sideTalent(Node node) {
-        return optionalDiscovery(node) || node != null && node.id().equals("combat_critical_instinct");
+        return node != null && node.skill() != Skill.GENERAL && node.column() == 3;
     }
     /** Pure catalog helpers are safe in an unconnected client menu and include the whole forty-rank trade. */
     public static int tradeRank(long earned) {
@@ -264,15 +267,49 @@ public final class SkillTrees {
         general(nodes, "general_clear_water", "Clear Water", "See 35% farther through underwater fog per rank.",
             2, 0, 2, List.of(), .35, Unit.PERCENT);
         general(nodes, "general_conditioning", "Conditioning", "5% less hunger exhaustion from sprinting, sprint-jumping and swimming per rank.",
-            0, 1, 3, List.of(), .05, Unit.PERCENT);
+            0, 2, 3, List.of(), .05, Unit.PERCENT);
         general(nodes, "general_gentle_steps", "Gentle Steps", "Your jumps no longer trample farmland.",
-            1, 1, 1, List.of(), 1, Unit.TOGGLE);
+            0, 1, 1, List.of(), 1, Unit.TOGGLE);
         general(nodes, "general_quick_meal", "Quick Meal", "Food takes 10% less time to eat per rank. Nutrition and saturation stay the same.",
-            2, 1, 3, List.of(), .10, Unit.PERCENT);
+            1, 2, 3, List.of(), .10, Unit.PERCENT);
         nodes.add(new Node(nodes.size(), HeartProgress.COUNT, Skill.COMBAT, "Extra Hearts",
             "Gain one whole heart per rank. Ranks 10 and 20 complete the second and third rows. Buying hearts does not heal you.",
             1, 2, 0, HeartProgress.EXTRA, 0, List.of(), 2, Unit.HEALTH));
+
+        // Keep the original 62 purchase IDs stable. General row/column locate each perk within a branch.
+        general(nodes, "general_step", "High Step", "Step up one block on foot. Sneak for precision. Does not add height to Spring Anklets.",
+            1, 1, 1, List.of(), 1, Unit.TOGGLE);
+        general(nodes, "general_ladder", "Ladder Grip", "Hold Jump to climb ladders 25% faster. Sneak for a normal climb.",
+            2, 1, 1, List.of(), 1, Unit.TOGGLE);
+        general(nodes, "general_mobile_meal", "Trail Meal", "Keep half your movement input while eating food. Does not affect drinks or weapons.",
+            2, 2, 1, List.of(new Requirement("general_quick_meal", 1)), 1, Unit.TOGGLE);
+        general(nodes, "general_gather", "Gather", "Use /copperline gather for your own recent block drops within 2, 3 or 4 blocks. Turn off your belt magnet first.",
+            0, 3, 3, List.of(), 1, Unit.BLOCKS);
+        general(nodes, "general_familiar", "Familiar", "Limit Gather to items matching stacks in your inventory or equipped belt. Switch off to gather all eligible drops.",
+            1, 3, 1, List.of(new Requirement("general_gather", 1)), 1, Unit.TOGGLE);
+        general(nodes, "general_trail", "Trail", "Use /copperline trail within five minutes for a bearing to your last throw point.",
+            0, 4, 1, List.of(), 1, Unit.TOGGLE);
+        general(nodes, "general_wayback", "Wayback", "Use /copperline trail mark here, then /copperline trail back for a bearing to your saved spot.",
+            1, 4, 1, List.of(), 1, Unit.TOGGLE);
+
+        technique(nodes, Skill.HARVEST, "harvest_replant", "Second Sowing",
+            "Use /copperline harvest replant on to replant mature crops with one real seed. Crouch to skip.", "harvest_gleaner");
+        technique(nodes, Skill.EXPLORATION, "exploration_return", "Survey Bearing",
+            "Use /copperline survey back to find the last site you actually surveyed in this dimension.", "exploration_stride");
+        technique(nodes, Skill.COMBAT, "combat_outnumbered", "Watch Your Flanks",
+            "A hostile hit warns you if at least three visible attackers within eight blocks target you. Five seconds between warnings.", "combat_guard");
+        technique(nodes, Skill.SWORDSMANSHIP, "sword_riposte", "Riposte",
+            "Block a hostile melee hit. Strike that attacker with a 90% charged sword within 1.5 seconds for extra knockback.", "sword_guard");
+        technique(nodes, Skill.DEFENSE, "defense_deflect", "Deflection",
+            "A hostile blow blocked in the first half second saves your shield from wear.", "defense_bracing");
+        add(nodes, "marksmanship_conservation", Skill.MARKSMANSHIP, "Cartridge Care",
+            "Each paid physical cartridge fired has a 5% chance per rank to return to storage. One roll per round, even for a shotgun. Excludes arrows and solar charge.",
+            1, 3, 5, 128, List.of(new Requirement("marksmanship_ballistics", 2)), .05, Unit.PERCENT);
         return List.copyOf(nodes);
+    }
+
+    private static void technique(List<Node> nodes, Skill skill, String id, String name, String description, String parent) {
+        add(nodes, id, skill, name, description, 1, 3, 1, 128, List.of(new Requirement(parent, 2)), 1, Unit.TOGGLE);
     }
 
     private static void general(List<Node> nodes, String id, String name, String description,
@@ -421,6 +458,7 @@ public final class SkillTrees {
         if (refund == 0 && !hasRanks) return new Result(false, "This tree has no allocated ranks.", 0, 0);
         var data = allocation(player, skill);
         data.putInt("Format", FORMAT); data.putLong("Spent", 0); data.remove("Ranks");
+        data.remove("Replant"); data.remove("SpecimenFocus");
         PassiveSkillEffects.refresh(player);
         return new Result(true, skill.title() + " reset. " + refund + " skill XP returned; lifetime practice is unchanged.", refund, 0);
     }

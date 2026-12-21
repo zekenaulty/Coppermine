@@ -5,6 +5,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -15,7 +16,19 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 @EventBusSubscriber(modid="mycraft")
 public final class DefenseSkill {
     public static final int MAX_HIT_PRACTICE=16;
+    static final int HAZARD_ALLOWANCE=24;
     private DefenseSkill() {}
+
+    /** One allowance for all non-hostile losses. Charge only whole points actually awarded.
+     * The fully replenished tick follows the player through saves, death and dimension changes. */
+    static double limitHazards(CompoundTag data, long now, int refillTicks, double practice) {
+        if (refillTicks <= 0) return practice;
+        long recovery = (long) HAZARD_ALLOWANCE * refillTicks;
+        long debt = Math.clamp(data.getLong("HazardFullAt") - now, 0L, recovery);
+        double allowed = Math.min(practice, (recovery - debt) / refillTicks);
+        if (allowed >= 1) data.putLong("HazardFullAt", now + debt + (long) allowed * refillTicks);
+        return allowed;
+    }
 
     private static CompoundTag data(ServerPlayer player){return Copperline.child(Copperline.data(player),"Defense");}
     public static long marks(ServerPlayer player){return Math.max(0,data(player).getLong("Marks"));}
@@ -36,11 +49,15 @@ public final class DefenseSkill {
         var data=data(player);long tick=player.server.overworld().getGameTime();
         // Reentrant callbacks within one tick must not multiply the player's or the armor's training.
         if(data.contains("LastPracticeTick")&&data.getLong("LastPracticeTick")==tick)return 0;
-        data.putLong("LastPracticeTick",tick);
         double remainder=data.getDouble("PracticeRemainder");
         if(!Double.isFinite(remainder)||remainder<0||remainder>=1)remainder=0;
         // Clip this hit before adding the saved fraction: damage beyond the cap is never banked for later.
         double practice=Math.min(MAX_HIT_PRACTICE,2*damage)+remainder;
+        if (!(event.getSource().getEntity() instanceof LivingEntity attacker && CombatSkills.hostile(attacker, player))) {
+            practice=limitHazards(data,tick,ProgressionConfig.defenseRefillTicks(player.server),practice);
+            if(practice<=0)return 0;
+        }
+        data.putLong("LastPracticeTick",tick);
         int amount=(int)Math.floor(practice);
         data.putDouble("PracticeRemainder",practice-amount);
         if(amount==0)return 0;
@@ -54,8 +71,11 @@ public final class DefenseSkill {
     }
 
     public static String summary(ServerPlayer player){
+        int recovery = ProgressionConfig.defenseRefillTicks(player.server);
+        String limit = recovery > 0 ? " Non-hostile injuries share "+HAZARD_ALLOWANCE+
+            " practice, recovering one point every "+recovery+" ticks." : "";
         return "Defense rank "+rank(player)+" · "+marks(player)+" skill XP earned. Health damage from any source grants 2 XP per damage point, up to "
-            +MAX_HIT_PRACTICE+" once per tick. Fractions carry forward. Each usable Clockwork armor piece learns alongside you.";
+            +MAX_HIT_PRACTICE+" once per tick."+limit+" Fractions carry forward. Each usable Clockwork armor piece learns alongside you.";
     }
 
     @SubscribeEvent static void commands(RegisterCommandsEvent event){

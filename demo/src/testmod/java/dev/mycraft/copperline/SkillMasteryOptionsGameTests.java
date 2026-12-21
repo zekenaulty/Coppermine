@@ -94,7 +94,7 @@ public final class SkillMasteryOptionsGameTests {
     public static void appendedMasteriesKeepLegacyIdsIndependentPurchasesAndSavedRefunds(GameTestHelper h) {
         String[] legacy = {"mining_mastery", "harvest_mastery", "building_mastery", "exploration_mastery",
             "combat_mastery", "sword_mastery", "marksmanship_mastery", "defense_mastery"};
-        h.assertTrue(SkillTrees.nodes().size() == 62 && SkillTrees.nodes().size() < SkillTreeMenu.RESET_BASE,
+        h.assertTrue(SkillTrees.nodes().size() == 75 && SkillTrees.nodes().size() < SkillTreeMenu.RESET_BASE,
             "new purchase IDs collide with reset commands");
         for (int i = 0; i < legacy.length; i++) h.assertTrue(SkillTrees.node(i * 5 + 4).id().equals(legacy[i]),
             "a legacy mastery moved to another protocol index");
