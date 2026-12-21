@@ -20,7 +20,7 @@ These are **bonus** rules. Mine real ore, wash gravel, sift with a Copper Mesh o
 ## Trying a variant
 
 1. Open the world once so NeoForge writes the server configuration. Check the current profile. Save and close the world or stop its dedicated server.
-2. In the world's `serverconfig/mycraft-server.toml`, edit the existing section for the mode you are testing. Keep a copy of the original. A dedicated server can also seed **new** saves from its default configs.
+2. Find `config/mycraft-server.toml` in the instance or server. For one save only, copy it to that world's `serverconfig/mycraft-server.toml` if the override does not already exist. Back up the chosen file, then edit its existing profile section. A world override takes precedence over the instance file.
 3. Reopen and check the rank hints. For a clean comparison, keep the operator, worker, tool and storage identical. Changing the active mode takes a restart or reopen. See [profile commands](industrial-difficulty.md#changing-a-world).
 
 Example of a **custom Normal** trial with gold at 8 and half as many personal diamonds as stock Normal. Change keys in place and avoid duplicate TOML tables.
@@ -57,3 +57,9 @@ custom trial       = 60 × 6.44 / 256 ≈ 1.51
 As a second example, a rank 11 worker with five Prospector and eight Prospecting Mastery ranks and six strokes of tool relief finds about 38.43 pockets per 100 cuts. With operator eligibility and proof, this averages 1.37 gold fines and 2.56 coal dust. A powered Copper Mesh returns 30 and 25 respectively per 100 rolls. A rank 1 operator gets zero of either rare bonus from the same worker. These examples assume continued work, free storage and adequate repairs.
 
 For an unmodified Easy comparison, a fresh copper Omni-Tool worker reaches gold eligibility around 34 minutes and diamonds around 166 minutes at 20 TPS. The three-hour model averages 41 diamonds. These are uninterrupted projections including tool growth, honing, auto-purchases and five recovery ticks per cut. Nine bare cargo slots, wear, walking, unloading and server lag can all reduce a real run.
+
+## Client check
+
+In a disposable Normal world, a [rank 9 worker with a rank 1 operator](evidence/376-progression/mining-config.png) showed rank 1 pockets. In this save only we moved raw metals from 4 to **5**. [Hover the Pockets row](evidence/376-progression/mining-config-tip.png) for the resulting next rank, work speed and talents. The server reported the same override after reopening. Screenshots show the custom threshold.
+
+For the separate construction settings see [Building rewards](building-balance.md).

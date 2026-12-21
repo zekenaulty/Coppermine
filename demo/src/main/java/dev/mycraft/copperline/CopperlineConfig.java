@@ -2,7 +2,7 @@ package dev.mycraft.copperline;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** Server-side rates, in {@code serverconfig/mycraft-server.toml}. Read through the helpers: they fall back to defaults until loaded. */
+/** Server-side rates, in {@code config/mycraft-server.toml} or its per-world {@code serverconfig} override. Read through the helpers: they fall back to defaults until loaded. */
 public final class CopperlineConfig {
     private CopperlineConfig(){}
     static final ModConfigSpec SPEC;
