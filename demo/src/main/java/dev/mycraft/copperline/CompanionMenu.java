@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -14,6 +16,8 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 public final class CompanionMenu extends AbstractContainerMenu implements StorageTransferMenu {
     public static final int WORKBENCH=3, REFINERY=4, TOGGLE=5;
@@ -31,7 +35,23 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
     private final CompanionGolem golem;
     private final TransferDock transferDock;
     private final ContainerData data;
-    private final String pocketGuide;
+    private final ServerPlayer operator;
+    private String pocketGuide;
+
+    private record PocketGuide(int menuId,String text) implements CustomPacketPayload {
+        static final Type<PocketGuide> TYPE=new Type<>(Copperline.id("companion_pockets"));
+        static final StreamCodec<RegistryFriendlyByteBuf,PocketGuide> CODEC=StreamCodec.of(
+                (buf,msg)->{buf.writeVarInt(msg.menuId);buf.writeUtf(msg.text,256);},
+                buf->new PocketGuide(buf.readVarInt(),buf.readUtf(256)));
+        @Override public Type<PocketGuide> type(){return TYPE;}
+    }
+    static void registerPocketGuide(RegisterPayloadHandlersEvent event){
+        event.registrar("1").playToClient(PocketGuide.TYPE,PocketGuide.CODEC,
+                (msg,context)->context.enqueueWork(()->{
+                    if(context.player().containerMenu instanceof CompanionMenu menu&&menu.containerId==msg.menuId)
+                        menu.pocketGuide=msg.text;
+                }));
+    }
 
     public CompanionMenu(int id,Inventory inventory,RegistryFriendlyByteBuf buf){this(id,inventory,null,buf.readUtf());}
     CompanionMenu(int id,Inventory inventory,CompanionGolem golem){
@@ -41,6 +61,7 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
     CompanionMenu(int id,Inventory inventory,CompanionGolem golem,String pocketGuide){
         super(CompanionContent.MENU.get(),id);
         this.golem=golem;
+        this.operator=golem!=null&&inventory.player instanceof ServerPlayer owner?owner:null;
         this.pocketGuide=pocketGuide;
         var workshop=golem==null?null:golem.workshop();
         openedLinks=golem==null?List.of():List.copyOf(golem.links());
@@ -70,11 +91,11 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
                     case 20->workshop.heat();
                     case 21->golem.mining()?1:0;
                     case 22->golem.compressing()?1:0;
-                    case 23->inventory.player instanceof ServerPlayer owner && CompanionWork.selected(owner)==golem?1:0;
+                    case 23->operator!=null&&CompanionWork.selected(operator)==golem?1:0;
                     // Reward ranks use the 40-rank trade curve. Slot 12 is only the worker's speed level.
                     case 24->MiningSkill.rank(workshop.skills.experience(GolemSkills.Discipline.MINING));
-                    case 25->inventory.player instanceof ServerPlayer owner?MiningSkill.rank(owner):0;
-                    case 26->inventory.player instanceof ServerPlayer owner && ProgressionConfig.capByOperator(owner.server)?1:0;
+                    case 25->operator!=null?MiningSkill.rank(operator):0;
+                    case 26->operator!=null&&ProgressionConfig.capByOperator(operator.server)?1:0;
                     // Append the three mining nodes after the existing five talent counters.
                     case 27,28,29->workshop.skills.rank(SkillTrees.node(TALENTS[5+index-27]).orElse(null))&0xffff;
                     case 30->workshop.skills.rank(SkillTrees.node("mining_prospecting_mastery").orElse(null))>>>16;
@@ -195,7 +216,17 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
     }
     @Override public boolean stillValid(Player p){return golem==null?p.level().isClientSide:golem.canUseWorkshop(p);}
     @Override public TransferDock transferDock(){return transferDock;}
-    @Override public void broadcastChanges(){refreshRoute();transferDock.refresh();super.broadcastChanges();}
+    @Override public void broadcastChanges(){
+        refreshRoute();transferDock.refresh();super.broadcastChanges();
+        // A witnessed firing may finish with the controls open, without either rank changing.
+        if(operator!=null&&operator.tickCount%20==0){
+            var guide=MiningSkill.companionInfo(golem.workshop().skills,operator);
+            if(!guide.equals(pocketGuide)){
+                pocketGuide=guide;
+                if(operator.containerMenu==this)PacketDistributor.sendToPlayer(operator,new PocketGuide(containerId,guide));
+            }
+        }
+    }
     @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
 
     @Override public boolean clickMenuButton(Player player,int button){

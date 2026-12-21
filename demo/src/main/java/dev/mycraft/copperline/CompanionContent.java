@@ -53,6 +53,7 @@ public final class CompanionContent {
         ENTITIES.register(bus);
         ITEMS.register(bus);
         MENUS.register(bus);
+        bus.addListener(CompanionMenu::registerPocketGuide);
         bus.addListener((EntityAttributeCreationEvent event) -> event.put(TYPE.get(),
                 MobileGolem.attributes().add(Attributes.FOLLOW_RANGE, 16).add(Attributes.ATTACK_DAMAGE, 4).build()));
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {

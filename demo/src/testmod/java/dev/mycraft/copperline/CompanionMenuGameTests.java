@@ -51,8 +51,10 @@ public final class CompanionMenuGameTests {
             h.assertTrue(mirror.talentRank(i)==skills.rank(node),"controls lost the rank for "+node.name());
         }
         operator.putLong("Marks",TradeRanks.START[39]);
+        owner.tickCount=20;
         live.broadcastChanges();
         h.assertTrue(mirror.operatorRank()==40&&mirror.pocketRank()==9,"operator rank overrode the worker or the cap went stale");
+        h.assertTrue(live.pocketGuide().equals(MiningSkill.companionInfo(skills,owner)),"server kept the previous pocket milestone");
         h.succeed();
     }
 
