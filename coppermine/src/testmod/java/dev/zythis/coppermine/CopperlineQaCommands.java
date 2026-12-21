@@ -10,6 +10,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -75,9 +76,9 @@ public final class CopperlineQaCommands {
         var team=file.getTeamData(p).orElseThrow(()->new IllegalStateException("FTB has no team for online player"));
         Set<String> matching=new LinkedHashSet<>(),present=new HashSet<>();
         for(var task:file.getAllTasks())if(task instanceof AdvancementTask){
-            var tag=new CompoundTag();task.writeData(tag,p.registryAccess());String key=tag.getString("advancement");
-            if(!key.startsWith("coppermine:"))continue;
-            String fact=key.substring(8); if(!FACTS.contains(fact))continue;
+            var tag=new CompoundTag();task.writeData(tag,p.registryAccess());var key=ResourceLocation.tryParse(tag.getString("advancement"));
+            if(key==null||!key.getNamespace().equals("coppermine"))continue;
+            String fact=key.getPath(); if(!FACTS.contains(fact))continue;
             present.add(fact);
             boolean actual=done(p,fact),taskDone=team.isCompleted(task),questDone=team.isCompleted(task.getQuest());
             check(actual==taskDone && actual==questDone,"FTB mismatch for "+fact+" vanilla="+actual+" task="+taskDone+" quest="+questDone+" (allow time for FTB tick)");

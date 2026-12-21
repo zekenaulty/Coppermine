@@ -8,7 +8,6 @@ import com.simibubi.create.content.kinetics.fan.processing.FanProcessingType;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
@@ -17,17 +16,19 @@ import net.minecraft.world.level.Level;
 public final class FanCommission {
     private FanCommission(){}
     static final String KEY="CopperlineFanTrials", WET="fanworks/water_trial", HOT="fanworks/lava_trial";
-    static String id(ItemStack stack){return BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();}
     public static void completed(Level level,FanProcessingType type,TransportedItemStackHandlerBehaviour handler,TransportedItemStack input,TransportedResult result){
         if(level.isClientSide || result.doesNothing() || result.getOutputs()==null || result.getOutputs().isEmpty()
                 || !(handler.blockEntity instanceof DepotBlockEntity depot))return;
         // A works washing bay proves its production on the depot it washes.
         if(type==AllFanProcessingTypes.SPLASHING)VillageSchematics.produced(depot,"sluicing",input.stack.getCount());
         int bit=0;
-        var in=id(input.stack);
-        if(type==AllFanProcessingTypes.SPLASHING && in.startsWith("coppermine:") && (in.endsWith("_fines")||in.endsWith("_fines_pile"))){
-            String metal=in.substring(8,in.indexOf("_fines")); String out="coppermine:washed_"+metal+(in.endsWith("_pile")?"_grain_pile":"_grain");
-            if(result.getOutputs().stream().anyMatch(t->id(t.stack).equals(out)))bit=1;
+        var inputId = BuiltInRegistries.ITEM.getKey(input.stack.getItem());
+        String path = inputId.getPath();
+        if (type == AllFanProcessingTypes.SPLASHING && inputId.getNamespace().equals("coppermine")
+                && (path.endsWith("_fines") || path.endsWith("_fines_pile"))) {
+            String metal = path.substring(0, path.lastIndexOf("_fines"));
+            var expected = Copperline.id("washed_" + metal + (path.endsWith("_pile") ? "_grain_pile" : "_grain"));
+            if (result.getOutputs().stream().anyMatch(t -> expected.equals(BuiltInRegistries.ITEM.getKey(t.stack.getItem())))) bit = 1;
         }
         if(type==AllFanProcessingTypes.BLASTING && input.stack.is(Items.SAND) && result.getOutputs().stream().anyMatch(t->t.stack.is(Items.GLASS)))bit=2;
         if(bit==0)return;
