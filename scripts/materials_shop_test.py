@@ -95,6 +95,21 @@ class MaterialsShelf(unittest.TestCase):
                 self.assertEqual({k: v for k, v in current[key].items() if k != "shelf"},
                                  {k: v for k, v in expected.items() if k != "shelf"})
 
+    def test_replacement_prices_track_ingredient_and_recipe_costs(self):
+        unit = {o["id"]: o["cost"] / o["count"] for o in self.shop["offers"]}
+        substrate = unit["casing"] - unit["alloy"]
+        for metal in ("brass", "copper"):
+            self.assertEqual(unit[metal + "_casing"], substrate + unit[metal + "_ingot"])
+        self.assertEqual(unit["tool_drive_bearing"], 2 * (unit["brass_sheet"] + unit["cogwheel"]) + unit["shaft"])
+        for part, metal in (("chute", "iron"), ("fluid_pipe", "copper")):
+            self.assertEqual(4 * unit[part], 2 * unit[metal + "_sheet"] + unit[metal + "_ingot"])
+
+        prices = quests.shop_terms(self.shop)
+        self.assertEqual(prices["conduit"], {"easy": (32, 0), "normal": (56, 0),
+                                             "expert": (102, 64), "extreme": (330, 512)})
+        self.assertEqual(prices["solar_panel"], {"easy": (40, 0), "normal": (64, 0),
+                                                "expert": (129, 24), "extreme": (346, 192)})
+
     def test_industrial_cards_use_each_profile_once_and_factory_only_items_have_no_price(self):
         prices = quests.shop_terms(self.shop)
         self.assertEqual(prices["brass_casing"], {"easy": (20, 0), "normal": (24, 0),
