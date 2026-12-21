@@ -52,7 +52,7 @@ Start 0.41.0 in a [fresh installation](coppermine-migration.md) with a new world
 
    Look for `Industry • expert` with no `After restart` line. The history should show `queued normal → expert` followed by `activated normal → expert`. If the selection is missing, check the server working directory, `level-name` and that world’s `coppermine-industrial.json` before changing anything else.
 
-In chat, use the slash-prefixed commands above. Existing scripts can still use `copperline` as an alias for `coppermine`. The vanilla `difficulty` command only changes Minecraft’s combat difficulty.
+In chat, use the slash-prefixed commands above. Use `coppermine` without the slash in console scripts. The vanilla `difficulty` command only changes Minecraft’s combat difficulty.
 
 ## Comparing and tuning recipes
 
