@@ -67,6 +67,7 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
     private final DataSlot batchCost=DataSlot.standalone();
     /** Change in loose units can pass a short, so each figure syncs as three 16-bit parts (#379). */
     private final DataSlot[] batchChange=longSlots(),singleChange=longSlots();
+    private final DataSlot batchNuggets=DataSlot.standalone(),singleNuggets=DataSlot.standalone();
     private final DataSlot stationAvailable=DataSlot.standalone();
     private ItemStack plannedMaterial=ItemStack.EMPTY;
     private final DataSlot status=DataSlot.standalone(),detail=DataSlot.standalone(),investCore=DataSlot.standalone();
@@ -82,8 +83,16 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
     private boolean plannedCompanionAllowed;
 
     /** What taking the result does: the tool afterwards, what it uses of the material, and the status line. */
-    public record Plan(ItemStack result,int materialUse,int status,int detail,long change){
-        public Plan(ItemStack result,int materialUse,int status,int detail){this(result,materialUse,status,detail,0);}
+    /**
+     * {@code change} is in loose units of what the material pays; {@code nuggets} (0 to 8) is the extra a repair priced to
+     * the nugget hands back (#379).
+     */
+    public record Plan(ItemStack result,int materialUse,int status,int detail,long change,int nuggets){
+        public Plan(ItemStack result,int materialUse,int status,int detail,long change){this(result,materialUse,status,detail,change,0);}
+        public Plan(ItemStack result,int materialUse,int status,int detail){this(result,materialUse,status,detail,0,0);}
+        /** What this plan hands back for {@code material}, in the fewest items. */
+        public java.util.List<ItemStack> changeFor(ItemStack material){return Metalwork.change(material,change,nuggets);}
+        boolean givesChange(){return change>0||nuggets>0;}
         static final Plan NONE=new Plan(ItemStack.EMPTY,0,EMPTY,0);
         static Plan says(int status,int detail){return new Plan(ItemStack.EMPTY,0,status,detail);}
     }
@@ -150,6 +159,7 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
             @Override public ItemStack remove(int n){return ItemStack.EMPTY;}
         });
         addDataSlot(batchCost);for(var s:batchChange)addDataSlot(s);for(var s:singleChange)addDataSlot(s);addDataSlot(stationAvailable);
+        addDataSlot(batchNuggets);addDataSlot(singleNuggets);
     }
     @Override public StationNavigationState navigation(){return navigation;}
     @Override public StationPlayerInventory playerInventory(){return playerInventory;}
@@ -158,6 +168,8 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
     public int cost(boolean bulk){return bulk?batchCost.get():materialCost();}
     /** The change a quote returns, in loose units of what the material pays. */
     public long change(boolean bulk){return read(bulk?batchChange:singleChange);}
+    /** The nuggets a repair priced to the nugget returns on top of {@link #change} (#379). */
+    public int changeNuggets(boolean bulk){return (bulk?batchNuggets:singleNuggets).get();}
     private static DataSlot[] longSlots(){return new DataSlot[]{DataSlot.standalone(),DataSlot.standalone(),DataSlot.standalone()};}
     private static void write(DataSlot[] slots,long value){
         if(value<0||value>=1L<<48)throw new IllegalStateException("Change out of range: "+value);
@@ -322,6 +334,10 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
             if(first.status()==NEEDS_MORE&&value>1)return Plan.says(NEEDS_MORE,(int)Math.ceilDiv((long)first.detail(),value));
             return first;
         }
+        if(first.status()==REPAIR&&value>1){
+            var exact=repairToTheNugget(tool,payment,units,who,investCore);
+            if(exact!=null)return exact;
+        }
         int spent=first.materialUse();
         var result=first.result();
         // Never turn a paid investment into a repair mid-batch or charge for an explicit prepaid swap.
@@ -339,6 +355,21 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
             default->first.detail();
         };
         return new Plan(result,count,first.status(),detail,change);
+    }
+    /**
+     * A block that mends an Omni-Tool is priced to the nugget (#379): the repair takes exactly the nuggets' worth it needs, as
+     * it would from loose nuggets, and every nugget's worth it doesn't need comes back as ingots and nuggets. Null when the
+     * metal has no nugget that mends this tool, which keeps the whole-ingot price.
+     */
+    private static Plan repairToTheNugget(ItemStack tool,Metalwork.Payment payment,long units,ServerPlayer who,boolean investCore){
+        var nugget=Metalwork.nugget(payment.item());
+        if(nugget==null||!OmniTool.is(tool)||OmniTool.repairValue(tool,new ItemStack(nugget))!=1)return null;
+        var fine=single(tool,new ItemStack(nugget,(int)Math.min(Math.multiplyExact(units,9L),QUOTE_UNITS)),who,investCore);
+        if(fine.status()!=REPAIR||fine.materialUse()<=0)return null;
+        long perItem=Math.multiplyExact(payment.value(),9L);
+        int count=(int)Math.ceilDiv((long)fine.materialUse(),perItem);
+        long back=Math.subtractExact(Math.multiplyExact(perItem,(long)count),fine.materialUse());
+        return new Plan(fine.result(),count,REPAIR,count,back/9,(int)(back%9));
     }
     private static Plan quoteFluidTank(ItemStack tool,ItemStack material,ServerPlayer who,boolean bulk){
         if(tool.isEmpty())return Plan.says(NOT_TOOL,0);
@@ -504,6 +535,7 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
         plan=roomForChange(sp,plannedMaterial,plan);batch=roomForChange(sp,plannedMaterial,batch);
         batchView.setItem(0,batch.result().copy());batchCost.set(batch.materialUse());
         write(batchChange,batch.change());write(singleChange,plan.change());
+        batchNuggets.set(batch.nuggets());singleNuggets.set(plan.nuggets());
         result.setItem(0,plan.result().copy());status.set(plan.status());detail.set(plan.detail());
         materialCost.set(plan.materialUse());
         var next=new WorkQuote(selectedTarget(),tool,selectedTarget()==EquippedWorkpiece.Source.MAIN_HAND?player.getInventory().selected:-1,
@@ -541,15 +573,15 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
     }
     private void pay(ServerPlayer sp,Plan used){
         // Resolve the change from the material before it is spent; it never exceeds what the spent items were worth.
-        var back=Metalwork.change(inputs.getItem(MATERIAL),used.change());
+        var back=used.changeFor(inputs.getItem(MATERIAL));
         if(used.materialUse()>0)inputs.removeItem(MATERIAL,used.materialUse());
         // The quote checked there was room. Anything the inventory lost room for since lands at the player's feet.
         for(var stack:back)sp.getInventory().placeItemBackInInventory(stack);
     }
     /** A quote whose change would not fit the player's inventory becomes a request to make room (#379). */
     private static Plan roomForChange(ServerPlayer sp,ItemStack material,Plan plan){
-        if(plan.result().isEmpty()||plan.change()<=0)return plan;
-        var back=Metalwork.change(material,plan.change());
+        if(plan.result().isEmpty()||!plan.givesChange())return plan;
+        var back=plan.changeFor(material);
         return fits(sp.getInventory().items,back)?plan:Plan.says(CHANGE_NEEDS_ROOM,back.size());
     }
     /** Whether {@code stacks} all fit into {@code slots}, merging as the inventory does, without changing either. */

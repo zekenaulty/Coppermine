@@ -131,6 +131,8 @@ A pocket or find is never due in fewer than 4 strokes. A worn-out tool brings no
 * by **Mending**, as with any tool;
 * in **Equipment** at any Project Table. A copper-core tool receives **50%** maximum durability per copper ingot here; other cores keep their ordinary rate. The table crafting grid remains ordinary quarter-rate repair.
 
+A **storage block** of the core metal mends too, and nothing in it is lost (#379). At the bench a block repair is priced to the nugget: it takes exactly what the same repair would take in loose nuggets and gives back the rest as the fewest ingots and nuggets, so one point of damage from a copper block returns eight ingots and eight nuggets at most. If the change doesn't fit, the bench asks for room and spends nothing until it does. In a crafting grid the unspent ingots come back in the block's slot and the nuggets in the tool's. Ingots and nuggets keep their own price: a repair takes whole items.
+
 Mending keeps the tool's identity, experience, investments, treatments, enchantments and name. Two Omni-Tools can't be combined in a crafting grid, grindstone or anvil, so you can never lose one into another.
 
 **Enchanting.** Enchant it at an enchanting table or with books at an anvil. Efficiency, Unbreaking, Fortune, Silk Touch and Mending work as on any tool, and Fortune and Silk Touch stay exclusive. Its enchantability comes from its core and investments.

@@ -60,6 +60,29 @@ public final class Metalwork {
             out.add(new ItemStack(payment.item(),(int)Math.min(loose,max)));
         return out;
     }
+    /**
+     * {@link #change(ItemStack,long)} and then {@code nuggets} of the paid metal's nugget: the change from a repair priced to
+     * the nugget (#379). A payment with no nugget, such as a diamond, never has nuggets of change.
+     */
+    public static List<ItemStack> change(ItemStack material,long units,int nuggets){
+        var out=new ArrayList<ItemStack>(change(material,units));
+        var payment=payment(material);
+        var nugget=payment==null?null:nugget(payment.item());
+        if(nuggets>0&&nugget!=null)out.add(new ItemStack(nugget,nuggets));
+        return out;
+    }
+    /**
+     * The nugget a metal counts out in: the one named after its ingot, or Create's when the ingot's own mod has none (copper).
+     * Null for a payment with no nugget.
+     */
+    public static Item nugget(Item ingot){
+        var id=BuiltInRegistries.ITEM.getKey(ingot);
+        if(!id.getPath().endsWith("_ingot"))return null;
+        var metal=id.getPath().substring(0,id.getPath().length()-"_ingot".length());
+        for(var candidate:List.of(id.withPath(metal+"_nugget"),ResourceLocation.fromNamespaceAndPath("create",metal+"_nugget")))
+            if(BuiltInRegistries.ITEM.containsKey(candidate))return BuiltInRegistries.ITEM.get(candidate);
+        return null;
+    }
     public static int cost(int paid){
         return (int)Math.ceil(CopperlineConfig.investBaseCost()*(1+CopperlineConfig.investCostGrowth()*Math.max(0,paid))-1e-9);
     }
