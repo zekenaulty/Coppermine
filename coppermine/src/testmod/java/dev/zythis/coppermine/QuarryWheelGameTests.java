@@ -42,7 +42,8 @@ public class QuarryWheelGameTests {
     public static void quarryRecipeBelongsOnlyToCobbledDeepslate(GameTestHelper h){
         var grit=id("coppermine:redstone_grit");
         route(h,AllRecipeTypes.CRUSHING,Items.COBBLED_DEEPSLATE,"coppermine:crushing/cobbled_deepslate",250,new Out(grit),new Out(grit,1,.2f),new Out(Items.GRAVEL),new Out(Items.BONE_MEAL,1,.25f));
-        h.assertTrue(createMatches(h,AllRecipeTypes.MILLING,Items.COBBLED_DEEPSLATE).isEmpty(),"the millstone can quarry");
+        // #432 measures a Millstone recipe that lives only in test data (coppermine:test/...). Shipped data still may not.
+        h.assertTrue(createMatches(h,AllRecipeTypes.MILLING,Items.COBBLED_DEEPSLATE).stream().allMatch(r->r.id().getPath().startsWith("test/")),"the millstone can quarry");
         h.assertTrue(createMatches(h,AllRecipeTypes.CRUSHING,Items.DEEPSLATE).isEmpty(),"ordinary deepslate unexpectedly gained crushing");
         for(var raw:List.of(Items.IRON_ORE,Items.DEEPSLATE_IRON_ORE,Items.REDSTONE_ORE,Items.DEEPSLATE_REDSTONE_ORE)){
             var recipes=createMatches(h,AllRecipeTypes.CRUSHING,raw);
