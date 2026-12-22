@@ -19,6 +19,8 @@ This community modpack runs on Minecraft Java **1.21.1** and NeoForge **21.1.268
 
 For a launcher import, build `dist/create-coppermine-0.41.0.zip` with `py -3 scripts/guidance.py build --profile coppermine` and import the ZIP into a separate CurseForge instance. The archive includes `coppermine-0.41.0.jar` and references the [locked dependencies](docs/installed-mods.md). The mod JAR alone cannot install the pack.
 
+**Download the mod JAR.** Every push to `main` that passes the GameTests publishes its verified JAR to the [`builds` branch](https://github.com/zekenaulty/Coppermine/tree/builds): [latest/coppermine.jar](https://github.com/zekenaulty/Coppermine/raw/builds/latest/coppermine.jar) with its SHA-256, and every earlier build under `versions/<version>/<commit>/`. Use it to update the mod in an existing Coppermine instance. The branch README lists the requirements.
+
 The source launcher uses `runs/coppermine-client/`. Dedicated development servers use `runs/coppermine-server/`. Neither imports previous worlds. Run `/coppermine status` to check your route.
 
 * [Build, verify and diagnose a release](docs/handoff/engineering.md) or [run the development client](docs/client.md).
