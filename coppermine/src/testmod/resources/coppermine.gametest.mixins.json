@@ -1,1 +1,1 @@
-{"required":true,"minVersion":"0.8","package":"dev.zythis.coppermine.testmixin","compatibilityLevel":"JAVA_21","mixins":["GameTestServerMixin","BenchmarkRulesMixin","JourneyMapGameTestMixin"],"injectors":{"defaultRequire":1}}
+{"required":true,"minVersion":"0.8","package":"dev.zythis.coppermine.testmixin","compatibilityLevel":"JAVA_21","mixins":["GameTestServerMixin","BenchmarkRulesMixin","BenchmarkTalentHoldMixin","JourneyMapGameTestMixin"],"injectors":{"defaultRequire":1}}

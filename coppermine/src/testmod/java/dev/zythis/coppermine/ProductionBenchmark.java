@@ -30,6 +30,7 @@ public final class ProductionBenchmark {
     static final String BASELINE = "/benchmarks/production-baseline.json";
 
     private static volatile IndustrialProfile rules;
+    private static volatile boolean talentsHeld;
     private ProductionBenchmark() {}
 
     /** The profile whose progression rules apply while a benchmark runs, or null for the world's own. */
@@ -37,7 +38,14 @@ public final class ProductionBenchmark {
 
     /** Apply {@code profile}'s progression rules (mining pockets, operator caps, proofs) until {@link #clear()}. */
     static void apply(IndustrialProfile profile) { rules = profile; }
-    static void clear() { rules = null; }
+    static void clear() { rules = null; talentsHeld = false; }
+
+    /**
+     * Whether companions must not buy talents until {@link #clear()}. The game has no switch for a companion's talent
+     * auto-buy; a test-only mixin holds it while this is set, so a benchmark can measure a companion without talents.
+     */
+    public static boolean talentsHeld() { return talentsHeld; }
+    static void holdTalents() { talentsHeld = true; }
 
     /**
      * Ticks from one completed stroke to the next while attack is held on the same face, following vanilla's client
@@ -72,6 +80,8 @@ public final class ProductionBenchmark {
         final Map<String, Long> seeded = new TreeMap<>();
         /** Derived, unchecked figures such as ingots from nuggets. */
         final Map<String, Long> converted = new TreeMap<>();
+        /** Unchecked observations: when each talent rank was bought, XP spent and left, and the bonuses in force. */
+        final Map<String, Long> info = new TreeMap<>();
 
         Report(String scenario) { this.scenario = scenario; }
 
@@ -79,6 +89,7 @@ public final class ProductionBenchmark {
         void exact(String key, long value) { exact.merge(key, value, Long::sum); }
         void near(String key, long value) { near.merge(key, value, Long::sum); }
         void seeded(String key, long value) { seeded.merge(key, value, Long::sum); }
+        void info(String key, long value) { info.put(key, value); }
 
         long get(String key) {
             for (var values : List.of(exact, near, seeded)) if (values.containsKey(key)) return values.get(key);
@@ -92,7 +103,7 @@ public final class ProductionBenchmark {
             setup.forEach(config::addProperty);
             root.add("setup", config);
             for (var part : List.of(Map.entry("exact", exact), Map.entry("near", near), Map.entry("seeded", seeded),
-                    Map.entry("converted", converted))) {
+                    Map.entry("converted", converted), Map.entry("info", info))) {
                 var values = new JsonObject();
                 part.getValue().forEach(values::addProperty);
                 root.add(part.getKey(), values);

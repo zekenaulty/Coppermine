@@ -113,8 +113,9 @@ def render(found, baseline, out=sys.stdout):
             else:
                 print(f"{mark} {kind:6} {key:44} {got:>12}   baseline {want:>12}   {delta:+d}", file=out)
             failures += 0 if ok else 1
-        for key, value in sorted(report.get("converted", {}).items()):
-            print(f"   info   {key:44} {value:>12}", file=out)
+        for part in ("converted", "info"):
+            for key, value in sorted(report.get(part, {}).items()):
+                print(f"   info   {key:44} {value:>12}", file=out)
     return failures
 
 
