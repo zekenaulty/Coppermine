@@ -107,6 +107,18 @@ public final class FlintlockTiersAndUpgradesGameTests {
         return belt;
     }
 
+    /** What FlintlockShot.arc can strike from {@code first}: live hostiles in range, other than the first and the shooter. */
+    private static java.util.List<LivingEntity> arcCandidates(GameTestHelper h, LivingEntity first, net.minecraft.world.entity.player.Player shooter) {
+        return h.getLevel().getEntitiesOfClass(LivingEntity.class, first.getBoundingBox().inflate(FlintlockShot.ARC_RANGE),
+            e -> e != first && e != shooter && e.isAlive() && e instanceof net.minecraft.world.entity.monster.Enemy);
+    }
+
+    private static String describe(LivingEntity e, LivingEntity from) {
+        return e.getType().toShortString() + " " + e.getUUID().toString().substring(0, 8) + " at "
+            + String.format(java.util.Locale.ROOT, "%.2f", Math.sqrt(e.distanceToSqr(from))) + " blocks, "
+            + e.getHealth() + " hp, noAi " + (e instanceof net.minecraft.world.entity.Mob mob && mob.isNoAi());
+    }
+
     private static Zombie zombie(GameTestHelper h, BlockPos local, float health) {
         var zombie = EntityType.ZOMBIE.create(h.getLevel());
         var at = h.absolutePos(local);
@@ -499,6 +511,16 @@ public final class FlintlockTiersAndUpgradesGameTests {
         var near1 = zombie(h, new BlockPos(4, 4, 8), 40);
         var near2 = zombie(h, new BlockPos(2, 4, 8), 40);
         var far = zombie(h, new BlockPos(10, 4, 7), 40);
+        // The arc picks the two nearest hostiles in range (#275). Only this scenario's zombies may be candidates: a stray
+        // from elsewhere is removed and logged, and a failure reports exactly what the arc's own query could see.
+        var fixtures = java.util.Set.<LivingEntity>of(primary, near1, near2, far);
+        for (var stray : arcCandidates(h, primary, player))
+            if (!fixtures.contains(stray)) {
+                System.out.println("[#275] shock fixture removed a stray " + describe(stray, primary));
+                stray.discard();
+            }
+        var seen = arcCandidates(h, primary, player).stream().map(e -> describe(e, primary)
+            + (e == near1 ? " (n1)" : e == near2 ? " (n2)" : "")).toList();
         float shockDmg = PistolProgression.damage(pistol);
         new FlintlockShot(h.getLevel(), player, pistol, FlintlockRound.SHOCK).onHit(new EntityHitResult(primary));
         h.assertTrue(Math.abs(primary.getHealth() - (40 - shockDmg)) < .05f
@@ -506,7 +528,8 @@ public final class FlintlockTiersAndUpgradesGameTests {
                 && Math.abs(near2.getHealth() - (40 - shockDmg * .5f)) < .05f
                 && far.getHealth() == 40,
             "shock arc damage mismatch: expected=" + shockDmg + ", primary=" + primary.getHealth() + ", n1=" + near1.getHealth()
-                + ", n2=" + near2.getHealth() + ", far=" + far.getHealth());
+                + ", n2=" + near2.getHealth() + ", far=" + far.getHealth() + "; arc candidates before the shot " + seen
+                + ", difficulty " + h.getLevel().getDifficulty());
         primary.discard(); near1.discard(); near2.discard(); far.discard();
         h.succeed();
     }
