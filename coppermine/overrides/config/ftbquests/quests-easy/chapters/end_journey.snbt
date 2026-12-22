@@ -1,0 +1,172 @@
+{
+  "id": "059743515A52EBD6",
+  "filename": "end_journey",
+  "order_index": 9,
+  "icon": {
+    "id": "minecraft:ender_eye",
+    "count": 1
+  },
+  "quests": [
+    {
+      "id": "58A2D17DC0204F85",
+      "x": 2,
+      "y": -3,
+      "icon": {
+        "id": "minecraft:dragon_head",
+        "count": 1
+      },
+      "dependencies": [
+        "1C53A54D7060F3E0"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2012EB0CB91E3CC9",
+          "type": "advancement",
+          "advancement": "coppermine:journey/dragon"
+        }
+      ]
+    },
+    {
+      "id": "57274591CB4BCBF5",
+      "x": -4,
+      "y": -1,
+      "icon": {
+        "id": "coppermine:wild_gate",
+        "count": 1
+      },
+      "optional": true,
+      "rewards": [
+        {
+          "id": "328131344C976F16",
+          "type": "item",
+          "item": {
+            "id": "coppermine:toasted_seedcake",
+            "count": 1
+          },
+          "count": 6,
+          "team_reward": true
+        },
+        {
+          "id": "0AB6AE35A3BF2919",
+          "type": "item",
+          "item": {
+            "id": "minecraft:torch",
+            "count": 1
+          },
+          "count": 16,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "65AB76DB1477AEBF",
+          "type": "advancement",
+          "advancement": "coppermine:journey/wild_gate"
+        }
+      ]
+    },
+    {
+      "id": "5BC5A22DC4C69416",
+      "x": 2,
+      "y": -1,
+      "icon": {
+        "id": "minecraft:red_bed",
+        "count": 1
+      },
+      "dependencies": [
+        "1C53A54D7060F3E0"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0E90C1EAC72DF4AD",
+          "type": "advancement",
+          "advancement": "coppermine:journey/returned"
+        }
+      ]
+    },
+    {
+      "id": "1C53A54D7060F3E0",
+      "x": -1,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:end_portal_frame",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "629F864772843447",
+          "type": "advancement",
+          "advancement": "coppermine:journey/entered"
+        }
+      ]
+    },
+    {
+      "id": "61C03F0D7D5361D9",
+      "x": -4,
+      "y": 1,
+      "icon": {
+        "id": "minecraft:ender_eye",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "772E705E834BA38C",
+          "type": "advancement",
+          "advancement": "coppermine:journey/eye_supply"
+        }
+      ]
+    },
+    {
+      "id": "4BEB33B44157AD51",
+      "x": 2,
+      "y": 1,
+      "icon": {
+        "id": "minecraft:chorus_flower",
+        "count": 1
+      },
+      "dependencies": [
+        "1C53A54D7060F3E0"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4AEEAC2B182774DD",
+          "type": "advancement",
+          "advancement": "coppermine:journey/gateway"
+        }
+      ]
+    },
+    {
+      "id": "61B682EC2A14B4A0",
+      "x": 2,
+      "y": 3,
+      "icon": {
+        "id": "minecraft:end_crystal",
+        "count": 1
+      },
+      "dependencies": [
+        "1C53A54D7060F3E0"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "643445F613190AF3",
+          "type": "advancement",
+          "advancement": "coppermine:journey/resummoned"
+        }
+      ]
+    }
+  ]
+}

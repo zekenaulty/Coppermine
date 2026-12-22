@@ -21,7 +21,8 @@ if (shippingGame) {
                      fileTree('coppermine/content/chapters'), fileTree('coppermine/schema'),
                      fileTree('coppermine/src/main/resources/data/coppermine/data_maps/item'),
                      fileTree('coppermine/src/main/resources/data/coppermine/advancement'))
-        outputs.dir(file('coppermine/overrides/config/ftbquests/quests'))
+        // One FTB bundle per industrial profile: Normal in FTB's own folder, the others beside it (#432).
+        ['quests', 'quests-easy', 'quests-expert', 'quests-extreme'].each { outputs.dir(file("coppermine/overrides/config/ftbquests/${it}")) }
         outputs.file(file('coppermine/src/main/resources/data/coppermine/copperline/journal.json'))
         outputs.dir(file('coppermine/src/main/resources/data/coppermine/advancement/shop/offer'))
         outputs.dir(file('coppermine/src/main/resources/data/coppermine/advancement/shop/discovered'))
