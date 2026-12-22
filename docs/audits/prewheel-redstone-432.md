@@ -114,6 +114,7 @@ The Nether generates normally on every start ([world starts](../world-starts.md)
 4. **Gravel needs the Stone Hammer before the wheels.** Coppermine's Millstone makes sand from cobble. The Homestead chapter teaches the hammer; JEI does not.
 5. **Brass heat has a pre-Nether route that JEI doesn't show.** Create's heated pages show the Blaze Burner. The Solar Heat Receiver's hint and its Kindled message cover it in game.
 6. **The press's iron block is the heaviest early sifting bill:** 81 iron nuggets, 324 cobble through the Fiber Mesh, unless pockets pay raw iron.
+7. **The 21-crafter grid needs two small water wheels at 8 RPM.** It draws 336 SU, and one small wheel gives 256 (see [Seven tubes to a working pair](#seven-tubes-to-a-working-pair)).
 
 ## Recovering a lost pair
 
@@ -121,4 +122,37 @@ The 21 crafters survive the loss of the wheels. Remaking a pair takes only 16 al
 
 ## Post-wheel comparison
 
-The shipped crushing recipe pays one grit plus a 20% chance of another per Cobbled Deepslate: 1.2 grit against the Millstone's 0.25, or 4.8 times as much per deepslate, before any difference in speed. Measured wheel throughput at first-wheel power is not done yet. Neither is an end-to-end run from seven tubes to 21 crafters to a working pair.
+`measureHopperFedCrushingWheelsAtFirstWheelSpeed` feeds 208 Cobbled Deepslate from one hopper into a native pair turning at 8 RPM. It runs on ordinary ticks, because the pair drops its products as items. Creative motors supply the 8 RPM. The pair draws 128 SU, half of one small water wheel.
+
+| Line | Stress | Rate | To 50 dust | To 56 dust |
+|---|---|---|---|---|
+| Crushing pair, hopper-fed | 128 SU | 13 ticks per deepslate | 2,185 ticks (1.8 min), 168 deepslate | 2,432 ticks (2.0 min), 187 deepslate |
+| One Millstone, for comparison | 32 SU | 251 ticks per deepslate | 151–191 min, 720–912 deepslate | 170–209 min, 815–1,001 deepslate |
+
+The shipped crushing recipe pays one grit plus a 20% chance of another: 1.2 grit per deepslate against the Millstone's 0.25. The run gave 250 grit from 208 deepslate. Per machine at first-wheel speed:
+- the pair crushes a deepslate about 19 times as fast as a Millstone mills one;
+- it makes grit about 90 times as fast;
+- per SU drawn, that is about 23 times as much grit.
+
+After the wheels, deepslate supply limits redstone, not processing. One Deepslate Core crucible at 8 RPM makes a deepslate every 384 ticks, so one pair could keep up with about 30 crucibles.
+
+## Seven tubes to a working pair
+
+`expertSevenTubesMakeTwentyOneCraftersAndAWorkingPair` and `extremeSevenTubesMakeTwentyOneCraftersAndAWorkingPair` run the whole path through the live recipes:
+1. 224 grit make 56 quarry redstone.
+2. 14 sand through a Fiber Mesh make 28 quartz chips, and those make 7 quartz.
+3. The redstone and quartz make 7 Rose Quartz.
+4. One sheet of sandpaper polishes all seven.
+5. Pressed iron sheets finish 7 Electron Tubes.
+6. The profile's own crafter recipe turns the tubes into 21 Mechanical Crafters:
+   - Expert spends 7 tubes, 7 Brass Casings, 7 crafting tables and 14 Mill Bushings.
+   - Extreme also spends 14 Pressure Frames.
+   - The test supplies these parts; [the cost report](industrial-costs.md) prices them.
+7. The crafters stand as the 5 × 5 wheel grid without corners. A cog in an empty corner drives them from small water wheels.
+
+| Profile | Grid stress at 8 RPM | One small wheel (256 SU) | Two small wheels (512 SU) | Pair crafted in | Pair then crushes |
+|---|---|---|---|---|---|
+| Expert | 336 SU (21 × 2 SU/RPM) | overstressed | runs | 887 ticks (44 s) | yes |
+| Extreme | 336 SU | overstressed | runs | 887 ticks (44 s) | yes |
+
+**A first water wheel can't turn the wheel grid alone.** At 8 RPM the 21 crafters draw 336 SU, and one small water wheel supplies 256 SU. A second small wheel is enough. Quest and JEI guidance should say so where it teaches powering the crafters.

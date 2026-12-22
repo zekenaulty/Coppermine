@@ -229,7 +229,6 @@ public final class PreWheelRedstoneGameTests {
         var report = new LinkedHashMap<String, Object>();
         report.put("scenario", scenario);
         report.put("issue", 432);
-        report.put("grit_chance", 0.25);
         report.put("power", power);
         report.putAll(extra);
         if (!runs.isEmpty()) {
@@ -262,6 +261,7 @@ public final class PreWheelRedstoneGameTests {
         h.assertTrue(milling.size() == 1, "more than one Millstone recipe takes Cobbled Deepslate: " + milling.stream().map(r -> r.id()).toList());
         var about = new LinkedHashMap<String, Object>();
         about.put("recipe", holder.id().toString());
+        about.put("grit_chance", recipe.getRollableResults().get(1).getChance());
         about.put("processing_ticks", recipe.getProcessingDuration());
         return about;
     }
@@ -528,6 +528,7 @@ public final class PreWheelRedstoneGameTests {
             power.put("small_water_wheel_su", RPM * BlockStressValues.getCapacity(AllBlocks.WATER_WHEEL.get()));
             var extra = new LinkedHashMap<String, Object>();
             extra.put("feed", "one hopper above the pair");
+            extra.put("recipe", "coppermine:crushing/cobbled_deepslate: one grit and a 20% chance of another");
             extra.put("deepslate_loaded", load);
             extra.put("grit", made.getOrDefault(grit(), 0));
             extra.put("bone_meal", made.getOrDefault(Items.BONE_MEAL, 0));
