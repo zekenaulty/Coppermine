@@ -7,6 +7,16 @@
     "coppermine:wash_tub",
     "coppermine:presswrights_bench",
     "coppermine:sawbench",
-    "coppermine:village_noticeboard"
+    "coppermine:village_noticeboard",
+    "coppermine:copper_chest",
+    "coppermine:copper_barrel",
+    "coppermine:iron_chest",
+    "coppermine:iron_barrel",
+    "coppermine:gold_chest",
+    "coppermine:gold_barrel",
+    "coppermine:diamond_chest",
+    "coppermine:diamond_barrel",
+    "coppermine:netherite_chest",
+    "coppermine:netherite_barrel"
   ]
 }

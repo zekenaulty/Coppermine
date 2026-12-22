@@ -107,6 +107,7 @@ public class Copperline {
         PrecisionContent.register(modBus);
         ShiftTransmissionContent.register(modBus);
         CompoundGearboxContent.register(modBus);
+        TieredStorageContent.register(modBus);
         MiningSkill.register(modBus);
         HarvestSkill.register(modBus);
         BuilderSkill.register(modBus);

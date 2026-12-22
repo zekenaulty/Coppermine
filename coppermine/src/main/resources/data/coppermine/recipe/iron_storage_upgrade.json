@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "# #",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "coppermine:storage_metals/iron"
+    }
+  },
+  "result": {
+    "id": "coppermine:iron_storage_upgrade",
+    "count": 1
+  }
+}

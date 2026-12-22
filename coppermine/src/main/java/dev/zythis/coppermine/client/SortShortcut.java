@@ -65,6 +65,14 @@ public final class SortShortcut {
             }
             return;
         }
+        if (screen instanceof TieredStorageScreen storage && storage.isStorageSlot(slot)) {
+            if (InvTweaksConfig.isSortEnabled(false) && (ours || matches(KeyMappings.SORT_EITHER, key, modified)
+                    || matches(KeyMappings.SORT_INVENTORY, key, modified))) {
+                storage.sortStorage(); // every row, not just those on screen (#392)
+                e.setCanceled(true);
+            }
+            return;
+        }
         if (screen instanceof BeltScreen belt && BeltScreen.isSupplies(slot)) {
             if (InvTweaksConfig.isSortEnabled(false) && (ours || matches(KeyMappings.SORT_EITHER, key, modified)
                     || matches(KeyMappings.SORT_INVENTORY, key, modified))) {
@@ -94,6 +102,18 @@ public final class SortShortcut {
             if (matches(KeyMappings.SORT_EITHER, key, modified) || matches(SORT, key, modified)
                     || matches(KeyMappings.SORT_INVENTORY, key, modified)) {
                 if (station.isPersonalBeltSlot(station.getSlotUnderMouse()) && InvTweaksConfig.isSortEnabled(false)) station.sortPersonalBelt();
+                e.setCanceled(true);
+            }
+            return;
+        }
+        if (e.getScreen() instanceof TieredStorageScreen storage && storage.getMenu().getCarried().isEmpty()
+                && InvTweaksConfig.isSortEnabled(false) && !ClientEvents.isJEIKeyboardActive()
+                && storage.isStorageSlot(storage.getSlotUnderMouse())) {
+            var key = InputConstants.Type.MOUSE.getOrCreate(e.getButton());
+            boolean modified = !KeyModifier.getActiveModifiers().isEmpty();
+            if (matches(KeyMappings.SORT_EITHER, key, modified) || matches(SORT, key, modified)
+                    || matches(KeyMappings.SORT_INVENTORY, key, modified)) {
+                storage.sortStorage();
                 e.setCanceled(true);
             }
             return;
