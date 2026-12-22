@@ -38,7 +38,7 @@ Sand also gives **2 Luminous Grit** at Copper tier and above; the cobble and gra
 | Copper | Iron Mesh + 2 copper sheets | 1 Luminous Grit, or 2 when sifting sand | 30% Gold Fines |
 | Brass | Copper Mesh + 2 brass sheets + 2 quartz | 1 Lapis Concentrate | 20% second Lapis Concentrate; 25% Amethyst Shard |
 | Gold | Brass Mesh + 2 gold sheets | 1 Gold Fines | Keeps the inherited 30% chance of another gold fine |
-| Diamond | Gold Mesh + 4 diamonds | 1 Amethyst Shard | Keeps the inherited 25% chance of another shard |
+| Diamond | Gold Mesh + 4 diamonds | 1 Amethyst Shard | Keeps the inherited 25% chance of another shard; gravel also has a 2% Uranium Fleck roll for the reactor line |
 
 Each row includes every row above it. An Iron Mesh's gravel roll therefore gives quartz and tin, with separate flint and coal rolls. A Brass Mesh retains those results, adds luminous grit and lapis, and keeps the gold and amethyst chances. A Diamond Mesh still returns all of them, with gold and amethyst now guaranteed as well as their extra rolls. Guaranteed and chance results for the same item are separate payments: Gold averages **1.3 gold fines** per roll, and Diamond averages **1.25 amethyst shards** per roll.
 

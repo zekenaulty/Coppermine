@@ -35,7 +35,9 @@ def sift_results(feed, mesh):
         "brass": [drop("coppermine:lapis_concentrate"), drop("coppermine:lapis_concentrate", chance=20),
                   drop("minecraft:amethyst_shard", chance=25)],
         "gold": [drop("coppermine:gold_fines")],
-        "diamond": [drop("minecraft:amethyst_shard")],
+        # The reactor line's uranium comes from Diamond gravel only (#148); sand and cobble rinses never roll it.
+        "diamond": [drop("minecraft:amethyst_shard")]
+                   + ([drop("coppermine:uranium_fleck", chance=2)] if feed == "gravel" else []),
     }
     results = list(base[feed])
     for tier in MESHES[1:MESHES.index(mesh) + 1]:
