@@ -1,6 +1,6 @@
 # Production benchmark
 
-A repeatable answer to "what does an hour at the Cobbleforge give on Expert?" (#395). The benchmark runs the real
+A repeatable answer to "what does an hour at the Cobbleforge or a Quarry Refinery give on Expert?" (#395). The benchmark runs the real
 production code for one hour of game time (72,000 ticks) and compares the result with a checked-in baseline, so a
 change that moves production shows up in CI.
 
@@ -72,12 +72,70 @@ The report works on a CI log too: `gh run view RUN --log > ci.log`.
 - Omni-Tool speed, wear, repair, experience or mastery;
 - companion work, rounds, storage, recovery or talent auto-buy;
 - mining pockets, ranks, proofs, operator caps or Expert defaults;
-- player break speed, Mining practice or pocket XP.
+- player break speed, Mining practice or pocket XP;
+- Quarry Refinery stage timing, ejection, order routing or overflow;
+- the cobblestone, sand or gravel recipes the Quarry uses, sifting recipes or meshes.
 
 Track a meaningful regression as its own issue.
 
+## Quarry Refinery
+
+The Quarry scenarios run a fresh, empty Quarry Refinery on its **Full line**: the cobble mill, the sand mill and the
+gravel rolls. Cobblestone is topped up before every tick and the outlet is emptied after every tick, so nothing waits
+for feed or room. The machine's own tick does all the work. Startup ticks, recipe durations and the rolls' ejection
+stroke count exactly as in play. A creative motor turns it, so the stress figure is what a real drive must supply.
+
+| Scenario | Speed | Mesh |
+|---|---|---|
+| `quarry_full_line_32rpm` to `quarry_full_line_256rpm` | 32, 64, 128 and 256 RPM | None |
+| `quarry_full_line_256rpm_<weave>_mesh` | 256 RPM | Each weave: fiber, iron, copper, brass, gold, diamond |
+
+Each report lists:
+- **Batches:** gravel charges the rolls finished, and the tick the first one finished.
+- **Feed:** cobblestone the line took in. The stack still waiting at the intake isn't counted.
+- **Unfinished work:** items between or inside the stages at the end, and products still waiting for the last ejection
+  stroke.
+- **Stress:** the refinery's stress at that speed, in SU.
+- **Products,** by item. Products every batch pays come from the loaded recipes and are exact. Chance products are
+  seeded, as for pocket finds.
+
+Every hour must conserve its feed: cobblestone taken in equals finished batches plus unfinished work. The outlet may
+pay only items a stage recipe makes, and each guaranteed product must be paid exactly once per batch.
+
+Chance products must also land within five standard deviations of their expected count from the loaded recipe.
+
+### Quarry results
+
+The baseline, from seed 395 on Expert rules with the recipes the GameTest server loads:
+
+| Speed | Batches | First batch | Stress | Iron, copper and zinc fines, clay dust | Coal dust | Flint | Clay ball |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 32 RPM | 570 | tick 264 | 768 SU | 570 each | 384 | 47 | 30 |
+| 64 RPM | 1,123 | tick 140 | 1,536 SU | 1,123 each | 788 | 103 | 60 |
+| 128 RPM | 2,180 | tick 78 | 3,072 SU | 2,180 each | 1,533 | 200 | 117 |
+| 256 RPM | 4,233 | tick 46 | 6,144 SU | 4,233 each | 2,946 | 406 | 229 |
+
+The batch counts match the issue's estimates exactly. The two mills set the pace: each takes `ceil(250 / (RPM / 16))`
+ticks per item plus one startup tick, so 126 ticks at 32 RPM and 17 at 256 RPM. The rolls take 13 ticks, including
+the ejection stroke. Every speed leaves two or three items unfinished in the line at the end of the hour.
+
+A mesh changes what the rolls pay, not how fast they work. At 256 RPM every mesh finishes 4,233 batches:
+
+| Mesh | Every batch pays | Chance products in the hour |
+|---|---|---|
+| Fiber | 1 quartz chips | 1,032 flint |
+| Iron | 1 quartz chips, 1 tin fines | 1,084 coal dust, 1,026 flint |
+| Copper | 1 quartz chips, 1 tin fines, 1 luminous grit | 1,268 gold fines, 1,079 coal dust, 1,032 flint |
+| Brass | The same as copper | 5,125 lapis concentrate, 1,192 gold fines, 1,104 flint, 1,045 coal dust, 1,033 amethyst shards |
+| Gold | The same as copper | 5,425 gold fines, 5,125 lapis concentrate, 1,104 flint, 1,045 coal dust, 1,033 amethyst shards |
+| Diamond | The same as copper | 5,499 gold fines, 5,276 amethyst shards, 5,091 lapis concentrate, 1,103 coal dust, 1,005 flint, 78 uranium flecks |
+
+A fitted mesh replaces the ordinary roll payout, so a mesh line pays no iron, copper or zinc fines and no clay dust.
+The Quarry benchmark doesn't yet price the feed or the processing after the outlet. See the gaps below.
+
 ## Not yet covered
 
-- The Quarry Full line at 32 to 256 RPM, with and without meshes (slice 2).
 - A worker feeding a Quarry, rank 5 operators and late-game proofs (slice 3).
+- Quarry lines fed by a real cobblestone source and drained into real storage, and the cost of washing or smelting what
+  they pay.
 - Profiles other than Expert.

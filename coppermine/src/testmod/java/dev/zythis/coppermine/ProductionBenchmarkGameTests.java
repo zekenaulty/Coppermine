@@ -299,7 +299,7 @@ public final class ProductionBenchmarkGameTests {
     }
 
     /** Run a scenario with two seeds, require their exact values to agree, log it and check it against the baseline. */
-    private static void benchmark(GameTestHelper h, java.util.function.LongFunction<Report> run,
+    static void benchmark(GameTestHelper h, java.util.function.LongFunction<Report> run,
                                   java.util.function.Consumer<Report> invariants) {
         var report = run.apply(SEED);
         var check = run.apply(CHECK_SEED);
