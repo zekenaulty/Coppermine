@@ -519,4 +519,101 @@ public final class BuildersWandGameTests {
         h.assertTrue(p.getInventory().countItem(Items.OAK_PLANKS) == 12, "four wand blocks were not each paid once");
         h.succeed();
     }
+    /** #222: a wand grades up from the blocks it places, and each grade reaches further in the preview's plan and in placement. */
+    @GameTest(template = "village_lot", timeoutTicks = 40)
+    public static void aWandGradesUpFromTheBlocksItPlaces(GameTestHelper h) {
+        var p = builder(h);
+        var wand = p.getMainHandItem();
+        var planks = new ItemStack(Items.OAK_PLANKS);
+        BuildersWand.select(wand, planks);
+        p.getInventory().add(planks.copyWithCount(64));
+        h.assertTrue(BuildersWand.grade(wand) == BuildersWand.Grade.I && BuildersWand.limit(wand, BuildersWand.Mode.SINGLE) == 1
+            && BuildersWand.limit(wand, BuildersWand.Mode.LINE) == 5 && BuildersWand.limit(wand, BuildersWand.Mode.COLUMN) == 5
+            && BuildersWand.limit(wand, BuildersWand.Mode.SURFACE) == 9, "a new wand is not Grade I with rows of 5 and surfaces of 9");
+
+        // Three planks take a wand two short of Grade II past it.
+        wand.set(BuildersWandContent.WORK.get(), BuildersWand.Grade.II.work - 2);
+        wand.set(BuildersWandContent.MODE.get(), BuildersWand.Mode.LINE);
+        var post = new BlockPos(0, 2, 0);
+        h.setBlock(post, Blocks.STONE);
+        row(h, post.east(), Direction.EAST, 3);
+        h.assertTrue(useOn(p, h, post, Direction.EAST).consumesAction(), "the wand did not build a line");
+        h.assertTrue(BuildersWand.work(wand) == BuildersWand.Grade.II.work + 1 && BuildersWand.grade(wand) == BuildersWand.Grade.II,
+            "after three planks the wand has placed " + BuildersWand.work(wand) + " blocks at Grade " + BuildersWand.grade(wand));
+
+        // A Grade II Line from above plans and builds nine.
+        var floor = new BlockPos(0, 4, 4);
+        h.setBlock(floor, Blocks.STONE);
+        var start = floor.above();
+        for (int i = 0; i < 16; i++) h.setBlock(start.east(i), Blocks.AIR);
+        p.setYRot(-90); p.setXRot(40); // facing east, looking down at the floor
+        var line = BuildersWand.plan(h.getLevel(), wand, h.absolutePos(floor), Direction.UP, p);
+        h.assertTrue(line.size() == 9 && line.get(8).equals(h.absolutePos(start.east(8))), "a Grade II line from above planned " + line.size());
+        h.assertTrue(useOn(p, h, floor, Direction.UP).consumesAction(), "the Grade II wand did not build a line from above");
+        h.assertTrue(count(h, Blocks.OAK_PLANKS, start, start.east(15)) == 9, "a Grade II line built " + count(h, Blocks.OAK_PLANKS, start, start.east(15)));
+        h.assertTrue(p.getInventory().countItem(Items.OAK_PLANKS) == 52, "twelve wand blocks were not each paid once");
+
+        // Grade III reaches sixteen in a row and a seven-by-seven surface.
+        wand.set(BuildersWandContent.WORK.get(), BuildersWand.Grade.III.work);
+        for (int i = 0; i < 16; i++) h.setBlock(start.east(i), Blocks.AIR);
+        h.assertTrue(BuildersWand.plan(h.getLevel(), wand, h.absolutePos(floor), Direction.UP, p).size() == 16, "a Grade III line from above is not sixteen long");
+        var field = new BlockPos(7, 1, 11);
+        for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
+            h.setBlock(field.offset(dx, 0, dz), Blocks.STONE);
+            h.setBlock(field.offset(dx, 1, dz), Blocks.AIR);
+        }
+        wand.set(BuildersWandContent.MODE.get(), BuildersWand.Mode.SURFACE);
+        int surface = BuildersWand.plan(h.getLevel(), wand, h.absolutePos(field), Direction.UP, p).size();
+        h.assertTrue(surface == 49, "a Grade III surface planned " + surface);
+        wand.set(BuildersWandContent.WORK.get(), BuildersWand.Grade.II.work);
+        surface = BuildersWand.plan(h.getLevel(), wand, h.absolutePos(field), Direction.UP, p).size();
+        h.assertTrue(surface == 25, "a Grade II surface planned " + surface);
+
+        // Creative building does not grade a wand.
+        p.setGameMode(GameType.CREATIVE);
+        wand.set(BuildersWandContent.MODE.get(), BuildersWand.Mode.LINE);
+        row(h, post.east(), Direction.EAST, 3);
+        h.assertTrue(useOn(p, h, post, Direction.EAST).consumesAction(), "the creative wand did not build a line");
+        h.assertTrue(BuildersWand.work(wand) == BuildersWand.Grade.II.work, "creative building counted toward the wand's grade");
+        h.succeed();
+    }
+
+    /** #222: a wand keeps its grade, block and mode through saving, syncing and a copper repair on an anvil, and alone. */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void aWandKeepsItsGradeThroughSavesSyncsAndRepairs(GameTestHelper h) {
+        var worn = new ItemStack(BuildersWandContent.WAND.get());
+        BuildersWand.select(worn, new ItemStack(Items.STONE_BRICKS));
+        worn.set(BuildersWandContent.MODE.get(), BuildersWand.Mode.SURFACE);
+        worn.set(BuildersWandContent.WORK.get(), BuildersWand.Grade.III.work + 7);
+        worn.setDamageValue(300);
+        var fresh = new ItemStack(BuildersWandContent.WAND.get());
+        var access = h.getLevel().registryAccess();
+        var nbt = access.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
+        var loaded = ItemStack.CODEC.parse(nbt, ItemStack.CODEC.encodeStart(nbt, worn).getOrThrow()).getOrThrow();
+        var buf = new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), access);
+        ItemStack.STREAM_CODEC.encode(buf, worn);
+        var synced = ItemStack.STREAM_CODEC.decode(buf);
+        for (var copy : java.util.List.of(loaded, synced))
+            h.assertTrue(ItemStack.isSameItemSameComponents(copy, worn) && BuildersWand.grade(copy) == BuildersWand.Grade.III
+                && BuildersWand.work(copy) == BuildersWand.Grade.III.work + 7 && BuildersWand.limit(copy, BuildersWand.Mode.SURFACE) == 49
+                && BuildersWand.selected(copy).is(Items.STONE_BRICKS) && BuildersWand.mode(copy) == BuildersWand.Mode.SURFACE,
+                "a saved or synced wand lost its grade, block or mode");
+        h.assertTrue(BuildersWand.grade(fresh) == BuildersWand.Grade.I && BuildersWand.limit(fresh, BuildersWand.Mode.SURFACE) == 9,
+            "a new wand shares the worn wand's grade");
+
+        var p = builder(h);
+        var anvil = new net.minecraft.world.inventory.AnvilMenu(1, p.getInventory(),
+            net.minecraft.world.inventory.ContainerLevelAccess.create(h.getLevel(), h.absolutePos(new BlockPos(1, 1, 1))));
+        anvil.getSlot(0).set(worn.copy());
+        anvil.getSlot(1).set(new ItemStack(Items.COPPER_INGOT, 2));
+        anvil.createResult();
+        var repaired = anvil.getSlot(2).getItem();
+        h.assertTrue(BuildersWand.is(repaired) && repaired.getDamageValue() < 300, "copper ingots did not repair the wand: " + repaired);
+        h.assertTrue(BuildersWand.work(repaired) == BuildersWand.Grade.III.work + 7 && BuildersWand.mode(repaired) == BuildersWand.Mode.SURFACE
+            && BuildersWand.selected(repaired).is(Items.STONE_BRICKS), "the repaired wand lost its grade, block or mode");
+        anvil.getSlot(1).set(new ItemStack(Items.IRON_INGOT, 2));
+        anvil.createResult();
+        h.assertTrue(anvil.getSlot(2).getItem().isEmpty(), "iron ingots repaired the wand");
+        h.succeed();
+    }
 }

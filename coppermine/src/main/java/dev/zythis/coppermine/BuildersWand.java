@@ -47,8 +47,9 @@ import net.minecraft.world.entity.Entity;
  * <li><b>Single</b> places one block against the clicked face. <b>Line</b> places a horizontal row: straight out from a
  *     side face, or the way the builder faces from a top or bottom face. <b>Column</b> places a vertical one: up from a
  *     top face, down from a bottom face, and from a side face up unless the builder looks steeply down. Both start against
- *     the clicked face. <b>Surface</b> extends the clicked face across up to {@link Mode#SURFACE} neighbours of the same
- *     block.</li>
+ *     the clicked face. <b>Surface</b> extends the clicked face across neighbours of the same block.</li>
+ * <li>Each wand has a {@link Grade} grown from the blocks it has placed: longer Lines and Columns and wider Surfaces. The
+ *     grade belongs to that wand, not to the player's Building practice, and survives repairs with copper on an anvil.</li>
  * <li>Blocks come from the equipped belt first, never below its fitted station's supply reserves, then from the
  *     inventory. Creative players pay nothing. Each block goes through its item's own placement, so stairs, logs and
  *     slabs face as they would by hand, and is paid only once it is in place: nothing is lost when a spot is blocked.</li>
@@ -60,14 +61,33 @@ public final class BuildersWand extends Item {
     public static final int DURABILITY = 384;
 
     public enum Mode implements StringRepresentable {
-        SINGLE(1), LINE(5), COLUMN(5), SURFACE(9);
+        SINGLE, LINE, COLUMN, SURFACE;
         public static final Codec<Mode> CODEC = StringRepresentable.fromEnum(Mode::values);
         public static final StreamCodec<io.netty.buffer.ByteBuf, Mode> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
-        /** The most blocks one click places. */
-        public final int limit;
-        Mode(int limit) { this.limit = limit; }
         public Mode next() { return values()[(ordinal() + 1) % values().length]; }
         @Override public String getSerializedName() { return name().toLowerCase(Locale.ROOT); }
+    }
+
+    /**
+     * What a wand has grown to from the blocks it has placed for a survival builder (#222). Each wand keeps its own, so a
+     * well-worn wand reaches further than a new one. Creative building does not count.
+     */
+    public enum Grade {
+        I(0, 5, 9), II(500, 9, 25), III(2000, 16, 49);
+        /** Blocks the wand must have placed to reach this grade. */
+        public final int work;
+        /** The most blocks a Line or Column places. */
+        public final int line;
+        /** The most blocks a Surface places. */
+        public final int surface;
+        Grade(int work, int line, int surface) { this.work = work; this.line = line; this.surface = surface; }
+        public static Grade of(int work) {
+            var grade = I;
+            for (var g : values()) if (work >= g.work) grade = g;
+            return grade;
+        }
+        /** The grade after this one, or null at the highest. */
+        public Grade next() { return ordinal() + 1 < values().length ? values()[ordinal() + 1] : null; }
     }
 
     /** The chosen block's item, one of it, compared with its components so a wand never pays with a different item. */
@@ -91,6 +111,22 @@ public final class BuildersWand extends Item {
         return s == null ? ItemStack.EMPTY : s.item().copy();
     }
     public static Mode mode(ItemStack wand) { return wand.getOrDefault(BuildersWandContent.MODE.get(), Mode.SINGLE); }
+    /** Blocks this wand has placed for a survival builder. */
+    public static int work(ItemStack wand) { return wand.getOrDefault(BuildersWandContent.WORK.get(), 0); }
+    public static Grade grade(ItemStack wand) { return Grade.of(work(wand)); }
+    /** The most blocks one use of this wand places in a mode. */
+    public static int limit(ItemStack wand, Mode mode) {
+        var grade = grade(wand);
+        return switch (mode) {
+            case SINGLE -> 1;
+            case LINE, COLUMN -> grade.line;
+            case SURFACE -> grade.surface;
+        };
+    }
+    /** A mode's name with this wand's reach, such as "Line of 9". */
+    public static Component modeName(ItemStack wand, Mode mode) {
+        return Component.translatable("item.coppermine.builders_wand.mode." + mode.getSerializedName(), limit(wand, mode));
+    }
     /** Whether an item can be chosen: a block item that places a block. */
     public static boolean placeable(ItemStack stack) {
         return !stack.isEmpty() && stack.getItem() instanceof BlockItem block && !block.getBlock().defaultBlockState().isAir()
@@ -159,7 +195,7 @@ public final class BuildersWand extends Item {
                 var next = mode(wand).next();
                 wand.set(BuildersWandContent.MODE.get(), next);
                 player.displayClientMessage(Component.translatable("item.coppermine.builders_wand.mode_changed",
-                    Component.translatable("item.coppermine.builders_wand.mode." + next.getSerializedName()),
+                    modeName(wand, next),
                     Component.translatable("item.coppermine.builders_wand.mode_help." + next.getSerializedName())), true);
             }
         }
@@ -187,7 +223,7 @@ public final class BuildersWand extends Item {
             case LINE, COLUMN -> {
                 var way = mode == Mode.LINE ? lineWay(face, facing) : columnWay(face, lookingDown);
                 var start = clicked.relative(face);
-                for (int i = 0; i < mode.limit; i++) {
+                for (int i = 0, limit = limit(wand, mode); i < limit; i++) {
                     var at = start.relative(way, i);
                     if (!free(level, at)) break;
                     out.add(at);
@@ -200,7 +236,8 @@ public final class BuildersWand extends Item {
                 var queue = new ArrayDeque<BlockPos>();
                 queue.add(clicked);
                 seen.add(clicked);
-                while (!queue.isEmpty() && out.size() < mode.limit) {
+                int limit = limit(wand, mode);
+                while (!queue.isEmpty() && out.size() < limit) {
                     var base = queue.poll();
                     var at = base.relative(face);
                     if (!free(level, at)) continue;
@@ -266,8 +303,10 @@ public final class BuildersWand extends Item {
         } finally {
             level.captureBlockSnapshots = capturing;
         }
-        if (placed > 0 && !player.getAbilities().instabuild)
+        if (placed > 0 && !player.getAbilities().instabuild) {
+            grow(player, wand, placed);
             wand.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+        }
         if (short_ || placed == 0 && Supply.find(player, item) == null)
             player.displayClientMessage(Component.translatable("item.coppermine.builders_wand.out", item.getHoverName())
                 .withStyle(ChatFormatting.GOLD), true);
@@ -279,6 +318,23 @@ public final class BuildersWand extends Item {
                 first.getZ() + .5, (sound.getVolume() + 1f) / 2f, sound.getPitch() * .8f, level.random.nextLong()));
         }
         return placed;
+    }
+
+    /** Counts a survival use's blocks toward the wand's grade, and says so when the grade rises. */
+    static void grow(ServerPlayer player, ItemStack wand, int placed) {
+        var before = grade(wand);
+        int work = (int) Math.min(Integer.MAX_VALUE, (long) work(wand) + placed);
+        wand.set(BuildersWandContent.WORK.get(), work);
+        var after = Grade.of(work);
+        if (after == before) return;
+        player.displayClientMessage(Component.translatable("item.coppermine.builders_wand.graded", after.name(), after.line, after.surface)
+            .withStyle(ChatFormatting.GOLD), false);
+        Copperline.ring(player.serverLevel(), player.blockPosition(), 1.5f);
+    }
+
+    // A worn wand is worth keeping: copper ingots repair it on an anvil, and the wand keeps its grade, block and mode.
+    @Override public boolean isValidRepairItem(ItemStack wand, ItemStack repair) {
+        return repair.is(net.neoforged.neoforge.common.Tags.Items.INGOTS_COPPER);
     }
 
     /** Where one block is paid from. Found and taken in the same server step, so nothing else moves in between. */
@@ -339,9 +395,15 @@ public final class BuildersWand extends Item {
 
     @Override public void appendHoverText(ItemStack wand, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         var item = selected(wand);
-        lines.add(Component.translatable("item.coppermine.builders_wand.mode",
-            Component.translatable("item.coppermine.builders_wand.mode." + mode(wand).getSerializedName())).withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("item.coppermine.builders_wand.mode", modeName(wand, mode(wand))).withStyle(ChatFormatting.GRAY));
         lines.add(Component.translatable("item.coppermine.builders_wand.mode_help." + mode(wand).getSerializedName()).withStyle(ChatFormatting.DARK_GRAY));
+        var grade = grade(wand);
+        lines.add(Component.translatable("item.coppermine.builders_wand.grade", grade.name(), grade.line, grade.surface).withStyle(ChatFormatting.GRAY));
+        var next = grade.next();
+        lines.add((next == null
+            ? Component.translatable("item.coppermine.builders_wand.grade_top", String.format(Locale.ROOT, "%,d", work(wand)))
+            : Component.translatable("item.coppermine.builders_wand.grade_progress", String.format(Locale.ROOT, "%,d", work(wand)),
+                String.format(Locale.ROOT, "%,d", next.work), next.name(), next.line, next.surface)).withStyle(ChatFormatting.DARK_GRAY));
         if (item.isEmpty()) lines.add(Component.translatable("item.coppermine.builders_wand.none").withStyle(ChatFormatting.DARK_GRAY));
         else {
             lines.add(Component.translatable("item.coppermine.builders_wand.block", item.getHoverName()).withStyle(ChatFormatting.GOLD));

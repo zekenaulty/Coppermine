@@ -2,6 +2,8 @@ package dev.zythis.coppermine;
 
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
@@ -20,6 +22,10 @@ public final class BuildersWandContent {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<BuildersWand.Mode>> MODE =
         COMPONENTS.register("wand_mode", () -> DataComponentType.<BuildersWand.Mode>builder()
             .persistent(BuildersWand.Mode.CODEC).networkSynchronized(BuildersWand.Mode.STREAM_CODEC).build());
+    /** How many blocks this wand has placed for a survival builder: its grade grows from this (#222). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> WORK =
+        COMPONENTS.register("wand_work", () -> DataComponentType.<Integer>builder()
+            .persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
 
     public static final DeferredHolder<Item, BuildersWand> WAND = ITEMS.register("builders_wand", () -> new BuildersWand(new Item.Properties()));
 
