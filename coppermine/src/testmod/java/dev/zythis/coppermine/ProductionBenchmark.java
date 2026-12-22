@@ -64,6 +64,11 @@ public final class ProductionBenchmark {
         final String scenario;
         final Map<String, String> setup = new LinkedHashMap<>();
         final Map<String, Long> exact = new TreeMap<>();
+        /**
+         * Nearly fixed: totals that follow from a fixed process but move a little with random draws, such as strokes
+         * while an Omni-Tool's growth draws fractional XP. Both seeds must agree within {@link #nearBand}.
+         */
+        final Map<String, Long> near = new TreeMap<>();
         final Map<String, Long> seeded = new TreeMap<>();
         /** Derived, unchecked figures such as ingots from nuggets. */
         final Map<String, Long> converted = new TreeMap<>();
@@ -72,11 +77,12 @@ public final class ProductionBenchmark {
 
         Report setup(String key, Object value) { setup.put(key, String.valueOf(value)); return this; }
         void exact(String key, long value) { exact.merge(key, value, Long::sum); }
+        void near(String key, long value) { near.merge(key, value, Long::sum); }
         void seeded(String key, long value) { seeded.merge(key, value, Long::sum); }
 
         long get(String key) {
-            var value = exact.containsKey(key) ? exact.get(key) : seeded.get(key);
-            return value == null ? 0 : value;
+            for (var values : List.of(exact, near, seeded)) if (values.containsKey(key)) return values.get(key);
+            return 0;
         }
 
         JsonObject json() {
@@ -85,7 +91,8 @@ public final class ProductionBenchmark {
             var config = new JsonObject();
             setup.forEach(config::addProperty);
             root.add("setup", config);
-            for (var part : List.of(Map.entry("exact", exact), Map.entry("seeded", seeded), Map.entry("converted", converted))) {
+            for (var part : List.of(Map.entry("exact", exact), Map.entry("near", near), Map.entry("seeded", seeded),
+                    Map.entry("converted", converted))) {
                 var values = new JsonObject();
                 part.getValue().forEach(values::addProperty);
                 root.add(part.getKey(), values);
@@ -96,7 +103,10 @@ public final class ProductionBenchmark {
         String line() { return MARKER + json(); }
     }
 
-    /** The checked-in baseline: each scenario's exact values and its seeded values with their tolerances. */
+    /** How far a nearly fixed value may move: one percent, and at least one. */
+    static long nearBand(long value) { return Math.max(1, (Math.abs(value) + 99) / 100); }
+
+    /** The checked-in baseline: each scenario's exact values, and its near and seeded values with their tolerances. */
     static JsonObject baseline() {
         try (var stream = ProductionBenchmark.class.getResourceAsStream(BASELINE)) {
             if (stream == null) return new JsonObject();
@@ -107,9 +117,9 @@ public final class ProductionBenchmark {
     }
 
     /**
-     * Every difference between {@code report} and its baseline entry. Exact values must be equal. A seeded value may move
-     * by its tolerance, which the baseline states with the reason for it. A missing entry is a difference: a new or
-     * renamed scenario needs a deliberate rebaseline.
+     * Every difference between {@code report} and its baseline entry. Exact values must be equal. A near or seeded value
+     * may move by the tolerance the baseline gives it. A missing entry is a difference: a new or renamed scenario needs a
+     * deliberate rebaseline.
      */
     static List<String> compare(Report report, JsonObject baseline) {
         var problems = new ArrayList<String>();
@@ -126,19 +136,24 @@ public final class ProductionBenchmark {
             long want = exact.has(key) ? exact.get(key).getAsLong() : 0, got = report.exact.getOrDefault(key, 0L);
             if (want != got) problems.add(key + " = " + got + ", baseline " + want);
         }
-        var seeded = entry.getAsJsonObject("seeded");
-        var random = new java.util.TreeSet<>(seeded.keySet());
-        random.addAll(report.seeded.keySet());
-        for (var key : random) {
-            long got = report.seeded.getOrDefault(key, 0L);
-            if (!seeded.has(key)) {
-                problems.add(key + " = " + got + " has no baseline or tolerance");
+        banded(problems, entry, "near", report.near);
+        banded(problems, entry, "seeded", report.seeded);
+        return problems;
+    }
+
+    private static void banded(List<String> problems, JsonObject entry, String kind, Map<String, Long> values) {
+        var bands = entry.has(kind) ? entry.getAsJsonObject(kind) : new JsonObject();
+        var keys = new java.util.TreeSet<>(bands.keySet());
+        keys.addAll(values.keySet());
+        for (var key : keys) {
+            long got = values.getOrDefault(key, 0L);
+            if (!bands.has(key)) {
+                problems.add(key + " = " + got + " has no " + kind + " baseline or tolerance");
                 continue;
             }
-            var band = seeded.getAsJsonObject(key);
+            var band = bands.getAsJsonObject(key);
             long want = band.get("value").getAsLong(), tolerance = band.get("tolerance").getAsLong();
             if (Math.abs(got - want) > tolerance) problems.add(key + " = " + got + ", baseline " + want + " ± " + tolerance);
         }
-        return problems;
     }
 }

@@ -51,6 +51,11 @@ def tolerance(key, value):
     return math.ceil(4 * math.sqrt(max(abs(value), 1)))
 
 
+def near_band(value):
+    """Nearly fixed totals may move by one percent, and at least one. Mirrors ProductionBenchmark.nearBand."""
+    return max(1, (abs(value) + 99) // 100)
+
+
 def baseline_from(found):
     scenarios = {}
     for name in sorted(found):
@@ -58,11 +63,14 @@ def baseline_from(found):
         scenarios[name] = {
             "setup": report.get("setup", {}),
             "exact": dict(sorted(report.get("exact", {}).items())),
+            "near": {key: {"value": value, "tolerance": near_band(value)}
+                     for key, value in sorted(report.get("near", {}).items())},
             "seeded": {key: {"value": value, "tolerance": tolerance(key, value)}
                        for key, value in sorted(report.get("seeded", {}).items())},
         }
     return {"about": ABOUT, "rerun_after_changes_to": RERUN,
-            "tolerance": "seeded counts: ceil(4 * sqrt(max(value, 1))); levels, ranks and talent ranks: 1",
+            "tolerance": "near: one percent, at least 1; seeded counts: ceil(4 * sqrt(max(value, 1))); "
+                         "seeded levels, ranks and talent ranks: 1",
             "scenarios": scenarios}
 
 
@@ -71,21 +79,23 @@ def compare(report, baseline):
     entry = baseline.get("scenarios", {}).get(report["scenario"])
     rows = []
     if entry is None:
-        for kind in ("exact", "seeded"):
+        for kind in ("exact", "near", "seeded"):
             for key, value in sorted(report.get(kind, {}).items()):
                 rows.append((kind, key, value, None, None, False))
         return rows
-    exact, seeded = entry.get("exact", {}), entry.get("seeded", {})
+    exact = entry.get("exact", {})
     for key in sorted(set(exact) | set(report.get("exact", {}))):
         got, want = report.get("exact", {}).get(key, 0), exact.get(key, 0)
         rows.append(("exact", key, got, want, got - want, got == want))
-    for key in sorted(set(seeded) | set(report.get("seeded", {}))):
-        got = report.get("seeded", {}).get(key, 0)
-        if key not in seeded:
-            rows.append(("seeded", key, got, None, None, False))
-            continue
-        want, band = seeded[key]["value"], seeded[key]["tolerance"]
-        rows.append(("seeded", key, got, want, got - want, abs(got - want) <= band))
+    for kind in ("near", "seeded"):
+        bands = entry.get(kind, {})
+        for key in sorted(set(bands) | set(report.get(kind, {}))):
+            got = report.get(kind, {}).get(key, 0)
+            if key not in bands:
+                rows.append((kind, key, got, None, None, False))
+                continue
+            want, band = bands[key]["value"], bands[key]["tolerance"]
+            rows.append((kind, key, got, want, got - want, abs(got - want) <= band))
     return rows
 
 

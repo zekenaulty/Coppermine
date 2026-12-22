@@ -37,8 +37,11 @@ Each report lists:
 rules: mining pockets, operator caps and proofs. Recipes stay as the server loaded them, and none of these scenarios uses
 a recipe.
 
-**Exact and seeded values.**
+**Exact, near and seeded values.**
 - Each scenario runs twice with different seeds. Values marked exact must agree between the two runs, or the test fails.
+- Near values follow from a fixed process but move a little with random draws. A held Omni-Tool is the example: its
+  growth draws fractional XP at random, so its stroke count and everything counted from strokes shift by a few. Both
+  runs must agree within one percent (at least one), and the baseline allows the same band.
 - Seeded values are random rewards drawn from a fixed seed. Every run seeds the player's or companion's random and the
   level's random first, so a run always reproduces itself, and a seeded value never fails by chance.
 - **Tolerance.** A seeded value may still move when code changes the order of random draws. A count may move by four

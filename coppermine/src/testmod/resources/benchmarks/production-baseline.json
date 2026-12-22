@@ -1,0 +1,312 @@
+{
+  "about": "One hour (72,000 ticks) of real production code under Expert progression rules. Exact values must match. Seeded values come from fixed seeds and may move by their tolerance. Rebaseline only on purpose, with scripts/production_benchmark.py rebaseline LOG, and explain the change in the pull request.",
+  "rerun_after_changes_to": [
+    "Cobbleforge payouts, Stone Hammer conversion or the forge's drop handling",
+    "Omni-Tool speed, wear, repair, experience or mastery rules",
+    "companion work, rounds, storage, recovery or talent auto-buy",
+    "mining pockets, ranks, proofs, operator caps or the Expert progression defaults",
+    "player break speed, Mining practice or pocket XP"
+  ],
+  "tolerance": "near: one percent, at least 1; seeded counts: ceil(4 * sqrt(max(value, 1))); seeded levels, ranks and talent ranks: 1",
+  "scenarios": {
+    "forge_companion_copper_omni": {
+      "setup": {
+        "profile_rules": "expert",
+        "ticks": "72000",
+        "seed": "395",
+        "revision": "0154c729a4ea4879e912a9ba53f97417bed7dbbe",
+        "rules_note": "Expert progression rules; recipes as loaded by the GameTest server (Normal)",
+        "worker": "fresh companion, fresh copper Omni-Tool, default talent auto-buy",
+        "operator": "fresh survival player (Mining rank 1)"
+      },
+      "exact": {
+        "forbidden_finds": 0,
+        "forge.forging": 4515,
+        "forge.honing": 4515,
+        "owner.mining_marks_gained": 0,
+        "owner.xp_gained": 0,
+        "schedule.minecraft:cobblestone": 4515,
+        "schedule.minecraft:gravel": 322,
+        "schedule.minecraft:sand": 208,
+        "stored.minecraft:cobblestone": 4515,
+        "stored.minecraft:gravel": 322,
+        "stored.minecraft:sand": 208,
+        "ticks.working": 72000,
+        "unmatched_store_ticks": 0
+      },
+      "near": {},
+      "seeded": {
+        "cost.repair_units": {
+          "value": 72,
+          "tolerance": 34
+        },
+        "pocket.create:copper_nugget": {
+          "value": 1041,
+          "tolerance": 130
+        },
+        "pocket.create:zinc_nugget": {
+          "value": 586,
+          "tolerance": 97
+        },
+        "pocket.minecraft:andesite": {
+          "value": 708,
+          "tolerance": 107
+        },
+        "pocket.minecraft:coal": {
+          "value": 443,
+          "tolerance": 85
+        },
+        "pocket.minecraft:flint": {
+          "value": 371,
+          "tolerance": 78
+        },
+        "pocket.minecraft:iron_nugget": {
+          "value": 445,
+          "tolerance": 85
+        },
+        "pockets": {
+          "value": 818,
+          "tolerance": 115
+        },
+        "practice.worker_mining_level": {
+          "value": 7,
+          "tolerance": 1
+        },
+        "practice.worker_mining_xp": {
+          "value": 4515,
+          "tolerance": 269
+        },
+        "talent.building_craft": {
+          "value": 2,
+          "tolerance": 1
+        },
+        "talent.mining_prospecting_mastery": {
+          "value": 3,
+          "tolerance": 1
+        },
+        "talent.mining_prospector": {
+          "value": 5,
+          "tolerance": 1
+        },
+        "talent.mining_rhythm": {
+          "value": 5,
+          "tolerance": 1
+        },
+        "talent.mining_rich_seams": {
+          "value": 3,
+          "tolerance": 1
+        },
+        "tool.mining_level": {
+          "value": 7,
+          "tolerance": 1
+        }
+      }
+    },
+    "forge_hand_copper_omni_held": {
+      "setup": {
+        "profile_rules": "expert",
+        "ticks": "72000",
+        "seed": "395",
+        "revision": "0154c729a4ea4879e912a9ba53f97417bed7dbbe",
+        "rules_note": "Expert progression rules; recipes as loaded by the GameTest server (Normal)",
+        "cadence": "held attack (vanilla client loop)"
+      },
+      "exact": {
+        "cost.tools": 1,
+        "forge.screening": 0,
+        "refused_strokes": 0,
+        "stroke_ticks.first": 20
+      },
+      "near": {
+        "cost.repair_units": {
+          "value": 72,
+          "tolerance": 1
+        },
+        "cost.repairs": {
+          "value": 18,
+          "tolerance": 1
+        },
+        "dropped.minecraft:cobblestone": {
+          "value": 4715,
+          "tolerance": 48
+        },
+        "dropped.minecraft:gravel": {
+          "value": 337,
+          "tolerance": 4
+        },
+        "dropped.minecraft:sand": {
+          "value": 218,
+          "tolerance": 3
+        },
+        "forge.forging": {
+          "value": 4715,
+          "tolerance": 48
+        },
+        "forge.honing": {
+          "value": 4715,
+          "tolerance": 48
+        },
+        "practice.mining_marks": {
+          "value": 4715,
+          "tolerance": 48
+        },
+        "practice.mining_rank": {
+          "value": 7,
+          "tolerance": 1
+        },
+        "stroke_ticks.last": {
+          "value": 14,
+          "tolerance": 1
+        },
+        "strokes": {
+          "value": 4715,
+          "tolerance": 48
+        },
+        "ticks_used": {
+          "value": 71995,
+          "tolerance": 720
+        },
+        "tool.mining_level": {
+          "value": 8,
+          "tolerance": 1
+        },
+        "xp.forge": {
+          "value": 153,
+          "tolerance": 2
+        }
+      },
+      "seeded": {
+        "pocket.create:copper_nugget": {
+          "value": 874,
+          "tolerance": 119
+        },
+        "pocket.create:raw_zinc": {
+          "value": 102,
+          "tolerance": 41
+        },
+        "pocket.create:zinc_nugget": {
+          "value": 420,
+          "tolerance": 82
+        },
+        "pocket.minecraft:andesite": {
+          "value": 512,
+          "tolerance": 91
+        },
+        "pocket.minecraft:coal": {
+          "value": 204,
+          "tolerance": 58
+        },
+        "pocket.minecraft:flint": {
+          "value": 190,
+          "tolerance": 56
+        },
+        "pocket.minecraft:iron_nugget": {
+          "value": 396,
+          "tolerance": 80
+        },
+        "pocket.minecraft:quartz": {
+          "value": 2,
+          "tolerance": 6
+        },
+        "pocket.minecraft:raw_copper": {
+          "value": 200,
+          "tolerance": 57
+        },
+        "pocket.minecraft:raw_iron": {
+          "value": 94,
+          "tolerance": 39
+        },
+        "pocket.minecraft:redstone": {
+          "value": 8,
+          "tolerance": 12
+        },
+        "pockets": {
+          "value": 597,
+          "tolerance": 98
+        },
+        "xp.mining": {
+          "value": 13734,
+          "tolerance": 469
+        }
+      }
+    },
+    "forge_hand_stone_hammer_held": {
+      "setup": {
+        "profile_rules": "expert",
+        "ticks": "72000",
+        "seed": "395",
+        "revision": "0154c729a4ea4879e912a9ba53f97417bed7dbbe",
+        "rules_note": "Expert progression rules; recipes as loaded by the GameTest server (Normal)",
+        "cadence": "held attack (vanilla client loop)"
+      },
+      "exact": {
+        "cost.repair_units": 0,
+        "cost.repairs": 0,
+        "cost.tools": 27,
+        "dropped.minecraft:gravel": 3666,
+        "dropped.minecraft:sand": 474,
+        "forge.forging": 3428,
+        "forge.honing": 0,
+        "forge.screening": 3428,
+        "practice.mining_marks": 0,
+        "practice.mining_rank": 1,
+        "refused_strokes": 0,
+        "stroke_ticks.first": 21,
+        "stroke_ticks.last": 21,
+        "strokes": 3428,
+        "ticks_used": 71988,
+        "xp.forge": 107
+      },
+      "near": {},
+      "seeded": {
+        "pockets": {
+          "value": 0,
+          "tolerance": 4
+        },
+        "xp.mining": {
+          "value": 0,
+          "tolerance": 4
+        }
+      }
+    },
+    "forge_hand_stone_hammer_reference": {
+      "setup": {
+        "profile_rules": "expert",
+        "ticks": "72000",
+        "seed": "395",
+        "revision": "0154c729a4ea4879e912a9ba53f97417bed7dbbe",
+        "rules_note": "Expert progression rules; recipes as loaded by the GameTest server (Normal)",
+        "cadence": "reference, 30 strokes a minute"
+      },
+      "exact": {
+        "cost.repair_units": 0,
+        "cost.repairs": 0,
+        "cost.tools": 14,
+        "dropped.minecraft:gravel": 1921,
+        "dropped.minecraft:sand": 233,
+        "forge.forging": 1800,
+        "forge.honing": 0,
+        "forge.screening": 1800,
+        "practice.mining_marks": 0,
+        "practice.mining_rank": 1,
+        "refused_strokes": 0,
+        "stroke_ticks.first": 40,
+        "stroke_ticks.last": 40,
+        "strokes": 1800,
+        "ticks_used": 72000,
+        "xp.forge": 51
+      },
+      "near": {},
+      "seeded": {
+        "pockets": {
+          "value": 0,
+          "tolerance": 4
+        },
+        "xp.mining": {
+          "value": 0,
+          "tolerance": 4
+        }
+      }
+    }
+  }
+}

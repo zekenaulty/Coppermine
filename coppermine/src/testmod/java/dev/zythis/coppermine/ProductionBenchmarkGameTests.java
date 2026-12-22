@@ -98,6 +98,9 @@ public final class ProductionBenchmarkGameTests {
         var report = new Report(scenario);
         setup(report, seed);
         report.setup("cadence", held ? "held attack (vanilla client loop)" : "reference, 30 strokes a minute");
+        // An Omni-Tool grows faster as it works, and its growth draws fractional XP at random: everything that counts
+        // strokes then moves a little with the seed.
+        java.util.function.ObjLongConsumer<String> count = OmniTool.is(fresh.get()) ? report::near : report::exact;
         var box = new AABB(pos).inflate(2);
         long elapsed = 0, strokes = 0, tools = 1, repairs = 0, repairUnits = 0, refused = 0, pockets = 0, firstTicks = -1, lastTicks = -1;
         var inventory = p.getInventory();
@@ -130,7 +133,7 @@ public final class ProductionBenchmarkGameTests {
                 }
                 strokes++;
                 for (var drop : level.getEntitiesOfClass(ItemEntity.class, box)) {
-                    report.exact("dropped." + id(drop.getItem()), drop.getItem().getCount());
+                    count.accept("dropped." + id(drop.getItem()), drop.getItem().getCount());
                     drop.discard();
                 }
                 boolean found = false;
@@ -147,24 +150,24 @@ public final class ProductionBenchmarkGameTests {
             clear();
         }
         var schedule = ForgeSchedule.of(forge.xp(FORGING), forge.xp(SCREENING));
-        report.exact("strokes", strokes);
+        count.accept("strokes", strokes);
         report.exact("stroke_ticks.first", firstTicks);
-        report.exact("stroke_ticks.last", lastTicks);
-        report.exact("ticks_used", elapsed);
+        count.accept("stroke_ticks.last", lastTicks);
+        count.accept("ticks_used", elapsed);
         report.exact("refused_strokes", refused);
-        report.exact("forge.forging", forge.xp(FORGING));
+        count.accept("forge.forging", forge.xp(FORGING));
         report.exact("forge.screening", forge.xp(SCREENING));
-        report.exact("forge.honing", forge.xp(HONING));
-        report.exact("xp.forge", schedule.xp);
+        count.accept("forge.honing", forge.xp(HONING));
+        count.accept("xp.forge", schedule.xp);
         report.seeded("xp.mining", p.totalExperience - schedule.xp);
-        report.exact("practice.mining_marks", MiningSkill.marks(p));
-        report.exact("practice.mining_rank", MiningSkill.rank(p));
+        count.accept("practice.mining_marks", MiningSkill.marks(p));
+        count.accept("practice.mining_rank", MiningSkill.rank(p));
         report.exact("cost.tools", tools);
-        report.exact("cost.repairs", repairs);
-        report.exact("cost.repair_units", repairUnits);
+        count.accept("cost.repairs", repairs);
+        count.accept("cost.repair_units", repairUnits);
         report.seeded("pockets", pockets);
         var omni = p.getMainHandItem();
-        if (OmniTool.is(omni)) report.exact("tool.mining_level", OmniTool.level(omni, OmniTool.Function.MINING));
+        if (OmniTool.is(omni)) count.accept("tool.mining_level", OmniTool.level(omni, OmniTool.Function.MINING));
         convert(report);
         return report;
     }
@@ -303,6 +306,11 @@ public final class ProductionBenchmarkGameTests {
         LOG.info(report.line());
         h.assertTrue(report.exact.equals(check.exact), report.scenario + ": values marked exact changed with the seed, so "
                 + "they are random. Seed " + SEED + ": " + report.exact + "; seed " + CHECK_SEED + ": " + check.exact);
+        h.assertTrue(report.near.keySet().equals(check.near.keySet()) && report.near.keySet().stream().allMatch(key -> {
+                    long a = report.near.get(key), b = check.near.get(key);
+                    return Math.abs(a - b) <= ProductionBenchmark.nearBand(Math.max(Math.abs(a), Math.abs(b)));
+                }), report.scenario + ": values marked near moved more than one percent with the seed. Seed " + SEED + ": "
+                + report.near + "; seed " + CHECK_SEED + ": " + check.near);
         invariants.accept(report);
         var problems = compare(report, baseline());
         h.assertTrue(problems.isEmpty(), report.scenario + " differs from the baseline: " + String.join("; ", problems));

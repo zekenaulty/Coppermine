@@ -37,6 +37,19 @@ class ProductionBenchmarkTest(unittest.TestCase):
         real_change = bench.reports(line("a", {"strokes": 100}, {"pockets": 150}))["a"]
         self.assertFalse({row[1]: row for row in bench.compare(real_change, baseline)}["pockets"][-1])
 
+    def test_near_values_move_by_one_percent(self):
+        self.assertEqual(bench.near_band(0), 1)
+        self.assertEqual(bench.near_band(7), 1)
+        self.assertEqual(bench.near_band(4715), 48)
+        report = json.loads(line("a", {}, {})[line("a", {}, {}).index(bench.MARKER) + len(bench.MARKER):])
+        report["near"] = {"strokes": 4715}
+        baseline = bench.baseline_from({"a": report})
+        self.assertEqual(baseline["scenarios"]["a"]["near"]["strokes"], {"value": 4715, "tolerance": 48})
+        moved = dict(report, near={"strokes": 4760})
+        self.assertTrue(all(row[-1] for row in bench.compare(moved, baseline)))
+        regressed = dict(report, near={"strokes": 4600})
+        self.assertFalse(all(row[-1] for row in bench.compare(regressed, baseline)))
+
     def test_new_values_and_scenarios_need_a_deliberate_rebaseline(self):
         baseline = bench.baseline_from(bench.reports(line("a", {"strokes": 1}, {})))
         extra = bench.reports(line("a", {"strokes": 1}, {"pockets": 3}))["a"]
