@@ -16,6 +16,18 @@ RES = ROOT / "coppermine/src/main/resources/data"
 JOURNAL = RES / "coppermine/copperline/journal.json"
 SCHEMA = ROOT / "coppermine/schema/chapter.schema.json"
 REWARDS = ROOT / "coppermine/schema/rewards.json"
+# One authored book, one FTB bundle per industrial profile (#432). Normal keeps FTB's own folder, so tools that
+# know only config/ftbquests/quests still read the default book; Coppermine points FTB at the world's bundle.
+PROFILES = ("easy", "normal", "expert", "extreme")
+QUEST_OVERRIDES = {"text", "subtitle", "hints", "rewards"}
+REWARD_OVERRIDES = {"count", "title"}
+INVENTORY = ROOT / "docs/quest-rewards.md"
+
+
+def bundle_dir(out, profile):
+    """The folder of one profile's bundle, beside the Normal book in out."""
+    need(profile in PROFILES, f"Unknown profile {profile}")
+    return out if profile == "normal" else out.parent / f"{out.name}-{profile}"
 
 
 class Invalid(ValueError):
@@ -325,9 +337,34 @@ def equipment_reference(key, data):
     return lines
 
 
-def compile_book(chapters, data=RES, schema=None, packs=(), shop=None):
+def for_profile(entry, overrides, profile, owner):
+    """entry as one profile sees it: its own fields, then that profile's overrides, if any."""
+    table = entry.get("profiles", {})
+    need(isinstance(table, dict) and set(table) <= set(PROFILES),
+         f"{owner}: unknown profiles {sorted(set(table) - set(PROFILES)) if isinstance(table, dict) else table}")
+    for name, change in table.items():
+        need(isinstance(change, dict) and change, f"{owner}: empty {name} override")
+        need(set(change) <= overrides, f"{owner}: {name} cannot override {sorted(set(change) - overrides)}")
+    result = {k: v for k, v in entry.items() if k != "profiles"}
+    result.update(copy.deepcopy(table.get(profile, {})))
+    return result
+
+
+def check_rewards(rewards):
+    """Per-profile reward changes keep the token, so its claim key, and change only how much or what it is called."""
+    for token, definition in rewards.items():
+        for profile in PROFILES:
+            resolved = for_profile(definition, REWARD_OVERRIDES, profile, f"reward {token}")
+            need(type(resolved["count"]) is int and resolved["count"] >= 1, f"reward {token}: {profile} count must be positive")
+            need(isinstance(resolved["title"], str) and resolved["title"].strip(), f"reward {token}: {profile} needs a title")
+
+
+def compile_book(chapters, data=RES, schema=None, packs=(), shop=None, profile="normal"):
+    """The FTB bundle one industrial profile loads: shared cards with that profile's text and reward overrides."""
+    need(profile in PROFILES, f"Unknown profile {profile}")
     schema = schema or load(SCHEMA)
     rewards = load(REWARDS)
+    check_rewards(rewards)
     need(chapters, "No approved chapter files")
     for i, chapter in enumerate(chapters):
         validate(chapter, schema, schema, f"chapter[{i}]")
@@ -382,6 +419,7 @@ def compile_book(chapters, data=RES, schema=None, packs=(), shop=None):
         lang[f"chapter.{c_id}.chapter_subtitle"] = [chapter["description"]]
         for q in sorted(chapter["quests"], key=lambda q: (q["y"], q["x"], q["id"])):
             k = cid + "." + q["id"]
+            q = for_profile(q, QUEST_OVERRIDES, profile, k)
             q_id = ident("quest/" + k)
             entry = {"id": q_id, "x": q["x"], "y": q["y"], "icon": {"id": q["icon"], "count": 1}}
             if deps := q.get("requires"):
@@ -397,7 +435,7 @@ def compile_book(chapters, data=RES, schema=None, packs=(), shop=None):
                 f"Hint {i}. {hint}" for i, hint in enumerate(q.get("hints", []), 1)]
             for token in q.get("rewards", []):
                 need(token in rewards, f"{k}: unknown named reward {token}")
-                definition = rewards[token]
+                definition = for_profile(rewards[token], REWARD_OVERRIDES, profile, f"reward {token}")
                 if milestone := definition.get("requiresAdvancement"):
                     own = {t["value"] for t in q["tasks"] if t["type"] == "advancement"}
                     need(milestone in own, f"{k}: reward {token} belongs on the direct {milestone} milestone")
@@ -456,6 +494,78 @@ def compile_book(chapters, data=RES, schema=None, packs=(), shop=None):
     return files, journal
 
 
+def identities(files):
+    """Each card's ID with its prerequisites and task IDs, and its reward IDs, as one bundle's chapter files define them."""
+    cards, rewards = {}, {}
+    for name, content in files.items():
+        if name.startswith("chapters/"):
+            for q in json.loads(content)["quests"]:
+                cards[q["id"]] = (name, q.get("dependencies", []), [t["id"] for t in q["tasks"]])
+                rewards[q["id"]] = {r["id"] for r in q.get("rewards", [])}
+    return cards, rewards
+
+
+def compile_bundles(chapters, data=RES, packs=()):
+    """Every profile's bundle, checked to share one book: the same cards, tasks and prerequisites, and the same native
+    journal. A profile may change a card's text, its reward amounts and which rewards it has, never which card it is.
+    """
+    bundles = {profile: compile_book(chapters, data, packs=packs, profile=profile) for profile in PROFILES}
+    cards, _ = identities(bundles["normal"][0])
+    for profile, (files, journal) in bundles.items():
+        need(journal == bundles["normal"][1], f"{profile}: the native journal must not depend on the profile")
+        need(set(files) == set(bundles["normal"][0]), f"{profile}: bundle files differ from Normal")
+        need(identities(files)[0] == cards, f"{profile}: cards, tasks or prerequisites differ from Normal")
+    return bundles
+
+
+def reward_inventory(chapters, bundles):
+    """The generated card and reward inventory (#432): every authored card with what each profile's bundle pays for it."""
+    def payouts(files):
+        lang = json.loads(files["lang/en_us.snbt"])
+        out = {}
+        for name, content in files.items():
+            if name.startswith("chapters/"):
+                for q in json.loads(content)["quests"]:
+                    out[q["id"]] = [(lang[f"reward.{r['id']}.title"], r["count"], r["item"]["id"], r["team_reward"])
+                                    for r in q.get("rewards", [])]
+        return out
+    paid = {profile: payouts(files) for profile, (files, _) in bundles.items()}
+    rows = ["# Quest rewards by profile", "",
+            "Generated by `scripts/quests.py build` from `coppermine/content/chapters` and `coppermine/schema/rewards.json`. "
+            "Do not edit by hand.", "",
+            "Each world loads the quest bundle built for its industrial profile (#432). A reward is claimed from its card once the "
+            "card is complete; nothing is claimed automatically. Item rewards go to an equipped Work Belt first, then the "
+            "inventory. A team reward is claimed once per team, a personal one once per player. Skill experience, mastery, "
+            "recipes, plans and shop unlocks come from the game's own milestones, not from these cards.", ""]
+    quiet = []
+    for chapter in sorted(chapters, key=lambda c: (c["order"], c["id"])):
+        table = []
+        for q in sorted(chapter["quests"], key=lambda q: (q["y"], q["x"], q["id"])):
+            key = chapter["id"] + "." + q["id"]
+            ident = stable_id("quest/" + key)
+            per = {profile: paid[profile].get(ident, []) for profile in PROFILES}
+            if not any(per.values()):
+                quiet.append(f"{chapter['title']}: {q['title']}")
+                continue
+            requires = ", ".join(f"`{r}`" for r in q.get("requires", [])) or "—"
+            def cell(rewards):
+                return "<br>".join(f"{count} × `{item}`" for _, count, item, _ in rewards) or "nothing"
+            same = all(per[p] == per["normal"] for p in PROFILES)
+            amounts = [cell(per["normal"])] * 4 if same else [cell(per[p]) for p in PROFILES]
+            scope = {"team" if team else "personal" for rewards in per.values() for *_, team in rewards}
+            titles = "<br>".join(dict.fromkeys(title for rewards in per.values() for title, *_ in rewards))
+            table.append(f"| {q['title']} | `{key}` | {requires} | {titles} | " + " | ".join(amounts)
+                         + f" | {' and '.join(sorted(scope))} |")
+        if table:
+            rows += [f"## {chapter['title']}", "",
+                     "| Card | ID | Requires | Reward | Easy | Normal | Expert | Extreme | Claimed |",
+                     "| --- | --- | --- | --- | --- | --- | --- | --- | --- |", *table, ""]
+    rows += ["## Cards with no reward", "",
+             f"{len(quiet)} cards guide or record progress without a claimable reward:", ""]
+    rows += [f"- {name}" for name in quiet]
+    return ("\n".join(rows) + "\n").encode()
+
+
 def approved(directory):
     return [load(p) for p in sorted(directory.glob("*.json"))]
 
@@ -468,7 +578,7 @@ def review_draft(chapters, draft, data=RES, packs=()):
     chapter = next((c for c in proposed if c["id"] == draft["chapter"]), None)
     need(chapter is not None, f"Unknown draft destination {draft['chapter']}")
     chapter["quests"].append(draft["quest"])
-    compile_book(proposed, data, packs=packs)
+    compile_bundles(proposed, data, packs=packs)
 
 
 def main():
@@ -498,7 +608,8 @@ def main():
                                  load(pricing_file), args.resources).audit()
         except shop_pricing.Invalid as error:
             raise Invalid(f"Shop recipe pricing: {error}") from error
-    files, journal = compile_book(chapters, args.resources, packs=args.advancement_pack)
+    bundles = compile_bundles(chapters, args.resources, packs=args.advancement_pack)
+    journal = bundles["normal"][1]
     if args.command == "preview":
         for page in journal:
             print(f"## {page['title']} [{', '.join(page['requires']) or 'welcome'}]\n{page['text']}\n")
@@ -506,15 +617,18 @@ def main():
     if args.command == "export":
         args.file.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(args.file, "w") as archive:
-            for path, content in sorted(files.items()):
-                name = "config/ftbquests/quests/" + path
-                archive.writestr(zipfile.ZipInfo(name), content, compress_type=zipfile.ZIP_DEFLATED)
+            for profile, (files, _) in bundles.items():
+                folder = bundle_dir(Path("config/ftbquests/quests"), profile).as_posix()
+                for path, content in sorted(files.items()):
+                    archive.writestr(zipfile.ZipInfo(folder + "/" + path), content, compress_type=zipfile.ZIP_DEFLATED)
             archive.writestr(zipfile.ZipInfo("data/coppermine/copperline/journal.json"), dump(journal),
                              compress_type=zipfile.ZIP_DEFLATED)
         print(f"Compiled author resources into {args.file}")
         return
-    outputs = {args.out / rel: data for rel, data in files.items()}
+    outputs = {bundle_dir(args.out, profile) / rel: data
+               for profile, (files, _) in bundles.items() for rel, data in files.items()}
     outputs[args.journal] = dump(journal)
+    outputs[INVENTORY] = reward_inventory(chapters, bundles)
     shop_file = args.resources / "coppermine/copperline/shop.json"
     stock_dir = args.resources / "coppermine/advancement/shop/offer"
     discovery_dir = args.resources / "coppermine/advancement/shop/discovered"
@@ -524,7 +638,7 @@ def main():
              for p in directory.rglob("*.json") if p not in outputs}
     need(not stale, f"Shop advancements for offers no longer locked or listed (remove them): {stale}")
     # Prevent deleted source chapters from silently shipping stale quests.
-    extra = {p for p in args.out.rglob("*.snbt") if p not in outputs}
+    extra = {p for profile in PROFILES for p in bundle_dir(args.out, profile).rglob("*.snbt") if p not in outputs}
     need(not extra, f"Unexpected generated files (compare and remove obsolete files): {extra}")
     for path, content in outputs.items():
         if args.command == "check":
@@ -534,7 +648,8 @@ def main():
             path.parent.mkdir(parents=True, exist_ok=True)
             if not path.is_file() or path.read_bytes() != content:
                 path.write_bytes(content)
-    print(f"{len(chapters)} chapters, {len(journal)} native journal entries, {len(outputs)} generated files.")
+    print(f"{len(chapters)} chapters in {len(bundles)} profile bundles, {len(journal)} native journal entries, "
+          f"{len(outputs)} generated files.")
 
 
 if __name__ == "__main__":

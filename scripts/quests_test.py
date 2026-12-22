@@ -5,6 +5,7 @@ from collections import Counter
 import json
 import tempfile
 import unittest
+import unittest.mock
 import zipfile
 from pathlib import Path
 
@@ -55,6 +56,69 @@ class Authoring(unittest.TestCase):
         self.assertIn("Haste • 16 × redstone", reference("flintlock"))
         self.assertIn("Clockwork Blade • 1 × clockwork blade", reference("omni"))
         self.assertFalse(any("Clockwork Blade" in line for line in reference("flintlock")))
+
+    def card(self, files, key):
+        ident = quests.stable_id("quest/" + key)
+        chapter = "chapters/" + key.split(".")[0] + ".snbt"
+        node = next(q for q in json.loads(files[chapter])["quests"] if q["id"] == ident)
+        return node, json.loads(files["lang/en_us.snbt"]), ident
+
+    def test_profile_bundles_share_cards_and_change_only_their_overrides(self):
+        self.q["rewards"] = ["survey_compass"]
+        self.q["profiles"] = {"expert": {"text": ["Expert crews reach the marker."], "rewards": []},
+                              "extreme": {"hints": ["Bring a compass."]}}
+        bundles = quests.compile_bundles(self.book, self.data)
+        self.assertEqual(set(bundles), set(quests.PROFILES))
+        normal, lang, ident = self.card(bundles["normal"][0], "survey.inspect")
+        expert, expert_lang, _ = self.card(bundles["expert"][0], "survey.inspect")
+        extreme, extreme_lang, _ = self.card(bundles["extreme"][0], "survey.inspect")
+        self.assertEqual(bundles["easy"][0], bundles["normal"][0])
+        self.assertEqual(len(normal["rewards"]), 1)
+        self.assertNotIn("rewards", expert)
+        self.assertEqual((expert["tasks"], expert.get("dependencies")), (normal["tasks"], normal.get("dependencies")))
+        self.assertEqual(expert_lang[f"quest.{ident}.quest_desc"], ["Expert crews reach the marker."])
+        self.assertEqual(lang[f"quest.{ident}.quest_desc"], ["Reach the marker."])
+        self.assertEqual(extreme_lang[f"quest.{ident}.quest_desc"], ["Reach the marker.", "Hint 1. Bring a compass."])
+        self.assertEqual(extreme["rewards"], normal["rewards"])
+        self.assertEqual({p: pages for p, (_, pages) in bundles.items()}, {p: bundles["normal"][1] for p in quests.PROFILES})
+
+    def test_a_reward_keeps_its_claim_key_when_a_profile_changes_its_amount(self):
+        catalog = quests.load(quests.REWARDS)
+        catalog["survey_compass"]["profiles"] = {"extreme": {"count": 3, "title": "Three compasses"}}
+        path = self.data / "rewards.json"
+        path.write_bytes(quests.dump(catalog))
+        self.q["rewards"] = ["survey_compass"]
+        with unittest.mock.patch.object(quests, "REWARDS", path):
+            bundles = quests.compile_bundles(self.book, self.data)
+        normal, lang, _ = self.card(bundles["normal"][0], "survey.inspect")
+        extreme, extreme_lang, _ = self.card(bundles["extreme"][0], "survey.inspect")
+        self.assertEqual(normal["rewards"][0]["id"], extreme["rewards"][0]["id"])
+        self.assertEqual((normal["rewards"][0]["count"], extreme["rewards"][0]["count"]), (1, 3))
+        key = "reward." + normal["rewards"][0]["id"] + ".title"
+        self.assertEqual(extreme_lang[key], "Three compasses")
+        self.assertNotEqual(lang[key], "Three compasses")
+
+    def test_profiles_cannot_change_which_card_it_is(self):
+        self.q["profiles"] = {"expert": {"tasks": [dict(type="checkmark")]}}
+        with self.assertRaisesRegex(quests.Invalid, "unknown keys"):
+            quests.compile_bundles(self.book, self.data)
+        self.q["profiles"] = {"hard": {"text": ["Harder."]}}
+        with self.assertRaisesRegex(quests.Invalid, "unknown keys"):
+            quests.compile_bundles(self.book, self.data)
+        catalog = quests.load(quests.REWARDS)
+        for change, reason in (({"item": "minecraft:diamond"}, "cannot override"), ({"count": 0}, "count must be positive"),
+                               ({}, "empty")):
+            catalog["survey_compass"]["profiles"] = {"expert": change}
+            with self.subTest(change=change), self.assertRaisesRegex(quests.Invalid, reason):
+                quests.check_rewards(catalog)
+
+    def test_each_profile_bundle_sits_beside_the_normal_book(self):
+        out = Path("config/ftbquests/quests")
+        self.assertEqual(quests.bundle_dir(out, "normal"), out)
+        self.assertEqual([quests.bundle_dir(out, p).as_posix() for p in ("easy", "expert", "extreme")],
+                         ["config/ftbquests/quests-easy", "config/ftbquests/quests-expert", "config/ftbquests/quests-extreme"])
+        with self.assertRaises(quests.Invalid):
+            quests.bundle_dir(out, "hard")
 
     def test_world_fact_and_party_book(self):
         files, pages = self.build()

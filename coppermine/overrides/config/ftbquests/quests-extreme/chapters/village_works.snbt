@@ -1,0 +1,132 @@
+{
+  "id": "37614413C1700DDD",
+  "filename": "village_works",
+  "order_index": 10,
+  "icon": {
+    "id": "minecraft:bell",
+    "count": 1
+  },
+  "quests": [
+    {
+      "id": "3A61DACE27ACD560",
+      "x": 0,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:bell",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "40CCEE84CEE938D7",
+          "type": "checkmark"
+        }
+      ]
+    },
+    {
+      "id": "62CF0F75203B8376",
+      "x": 2,
+      "y": 0,
+      "icon": {
+        "id": "coppermine:village_noticeboard",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "05124A9A33420584",
+          "type": "advancement",
+          "advancement": "coppermine:village/noticeboard"
+        }
+      ]
+    },
+    {
+      "id": "5F9CE1E9F63F761B",
+      "x": -3,
+      "y": 2,
+      "icon": {
+        "id": "minecraft:lantern",
+        "count": 1
+      },
+      "dependencies": [
+        "3A61DACE27ACD560"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6053572610DB3322",
+          "type": "advancement",
+          "advancement": "coppermine:village/walk"
+        }
+      ]
+    },
+    {
+      "id": "536C02568A61129B",
+      "x": -1,
+      "y": 2,
+      "icon": {
+        "id": "minecraft:oak_fence",
+        "count": 1
+      },
+      "dependencies": [
+        "3A61DACE27ACD560"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "583A526A0A095C8C",
+          "type": "advancement",
+          "advancement": "coppermine:village/canopy"
+        }
+      ]
+    },
+    {
+      "id": "0DD2E42067A2555B",
+      "x": 1,
+      "y": 2,
+      "icon": {
+        "id": "coppermine:crop_pot",
+        "count": 1
+      },
+      "dependencies": [
+        "3A61DACE27ACD560"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "127D7F1042938298",
+          "type": "advancement",
+          "advancement": "coppermine:village/garden"
+        }
+      ]
+    },
+    {
+      "id": "168C9EA4EC32CAB8",
+      "x": 3,
+      "y": 2,
+      "icon": {
+        "id": "create:depot",
+        "count": 1
+      },
+      "dependencies": [
+        "3A61DACE27ACD560"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "37C9EFEEADE825BA",
+          "type": "advancement",
+          "advancement": "coppermine:village/depot"
+        }
+      ]
+    }
+  ]
+}

@@ -78,6 +78,7 @@ public class Copperline {
         ResourceCompression.register(modBus);
         CompressedFuel.register(modBus);
         IndustrialProfile.register(modBus);
+        QuestBundles.register();
         IndustrialParts.register(modBus);
         ToolmakingContent.register(modBus);
         OmniAttachments.register(modBus);

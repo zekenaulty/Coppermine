@@ -1,0 +1,672 @@
+{
+  "id": "7C8E53A0323B427F",
+  "filename": "quarryworks",
+  "order_index": 6,
+  "icon": {
+    "id": "coppermine:milling_column",
+    "count": 1
+  },
+  "quests": [
+    {
+      "id": "029BAB8BA119DC57",
+      "x": -2,
+      "y": -8,
+      "icon": {
+        "id": "coppermine:concentrated_solar_panel",
+        "count": 1
+      },
+      "dependencies": [
+        "43BA500E154971E8"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "733EF59DBEA82A78",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_concentrated_solar_panel"
+        }
+      ]
+    },
+    {
+      "id": "447E5E767003E73A",
+      "x": 0,
+      "y": -8,
+      "icon": {
+        "id": "coppermine:radiant_solar_panel",
+        "count": 1
+      },
+      "dependencies": [
+        "029BAB8BA119DC57"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "10335385A5665654",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_radiant_solar_panel"
+        }
+      ]
+    },
+    {
+      "id": "0146BB170F5D6958",
+      "x": 2,
+      "y": -8,
+      "icon": {
+        "id": "coppermine:master_solar_panel",
+        "count": 1
+      },
+      "dependencies": [
+        "447E5E767003E73A"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0AFD91AF840E97BB",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_master_solar_panel"
+        }
+      ]
+    },
+    {
+      "id": "43BA500E154971E8",
+      "x": -4,
+      "y": -6,
+      "icon": {
+        "id": "coppermine:solar_heat_receiver",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "19CCE0E7B8E13FB5",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/solar_kindled"
+        }
+      ]
+    },
+    {
+      "id": "277467D493660A45",
+      "x": -2,
+      "y": -6,
+      "icon": {
+        "id": "coppermine:concentrated_solar_hearth",
+        "count": 1
+      },
+      "dependencies": [
+        "43BA500E154971E8"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2FCF352065C97B5D",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_concentrated_solar_hearth"
+        }
+      ]
+    },
+    {
+      "id": "7EC744CF050DAB2F",
+      "x": 0,
+      "y": -6,
+      "icon": {
+        "id": "coppermine:radiant_solar_hearth",
+        "count": 1
+      },
+      "dependencies": [
+        "277467D493660A45"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1D83A8D27D1DD789",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_radiant_solar_hearth"
+        }
+      ]
+    },
+    {
+      "id": "0D40D423325A2130",
+      "x": 2,
+      "y": -6,
+      "icon": {
+        "id": "coppermine:master_solar_hearth",
+        "count": 1
+      },
+      "dependencies": [
+        "7EC744CF050DAB2F"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "28AAA136FCC568FE",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_master_solar_hearth"
+        }
+      ]
+    },
+    {
+      "id": "6A222DCE55FA0F70",
+      "x": -10,
+      "y": -4,
+      "icon": {
+        "id": "coppermine:luminous_grit",
+        "count": 1
+      },
+      "dependencies": [
+        "1226E881BF7773FA"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "rewards": [
+        {
+          "id": "7ECA69F815DEB3AA",
+          "type": "item",
+          "item": {
+            "id": "minecraft:redstone",
+            "count": 1
+          },
+          "count": 4,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "17355F6A07EBACBF",
+          "type": "advancement",
+          "advancement": "coppermine:assay/first_luminous_grit"
+        }
+      ]
+    },
+    {
+      "id": "142136A99CB3F61D",
+      "x": -8,
+      "y": -4,
+      "icon": {
+        "id": "coppermine:lapis_concentrate",
+        "count": 1
+      },
+      "dependencies": [
+        "1226E881BF7773FA"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2B6C21D66F23D4F2",
+          "type": "advancement",
+          "advancement": "coppermine:assay/first_lapis_concentrate"
+        }
+      ]
+    },
+    {
+      "id": "47A54906F4E18420",
+      "x": -2,
+      "y": -4,
+      "icon": {
+        "id": "coppermine:insulated_thermal_cell",
+        "count": 1
+      },
+      "dependencies": [
+        "43BA500E154971E8"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "40E89F7E84FF7A93",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_thermal_cell"
+        }
+      ]
+    },
+    {
+      "id": "01CCC96C39488380",
+      "x": 0,
+      "y": -4,
+      "icon": {
+        "id": "coppermine:reinforced_thermal_cell",
+        "count": 1
+      },
+      "dependencies": [
+        "47A54906F4E18420"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "41FC7B5009964939",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_reinforced_thermal_cell"
+        }
+      ]
+    },
+    {
+      "id": "389AA8851A15D9A7",
+      "x": 2,
+      "y": -4,
+      "icon": {
+        "id": "coppermine:industrial_thermal_cell",
+        "count": 1
+      },
+      "dependencies": [
+        "01CCC96C39488380"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1E27F3C7DE5DA555",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_industrial_thermal_cell"
+        }
+      ]
+    },
+    {
+      "id": "19193D7A1287214A",
+      "x": 4,
+      "y": -4,
+      "icon": {
+        "id": "coppermine:master_thermal_cell",
+        "count": 1
+      },
+      "dependencies": [
+        "389AA8851A15D9A7"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "72DF35433810BFD3",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_master_thermal_cell"
+        }
+      ]
+    },
+    {
+      "id": "1226E881BF7773FA",
+      "x": -9,
+      "y": -2,
+      "icon": {
+        "id": "coppermine:quartz_chips",
+        "count": 1
+      },
+      "optional": true,
+      "rewards": [
+        {
+          "id": "0B9A9DA1B6249F45",
+          "type": "item",
+          "item": {
+            "id": "create:copper_sheet",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "487B9DC11A81F963",
+          "type": "advancement",
+          "advancement": "coppermine:assay/first_quartz_chips"
+        }
+      ]
+    },
+    {
+      "id": "405487DE926634A7",
+      "x": -4,
+      "y": -2,
+      "icon": {
+        "id": "coppermine:milling_column",
+        "count": 1
+      },
+      "dependencies": [
+        "032B10827431FE6A"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "01BDA39FA61D1654",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_column"
+        }
+      ]
+    },
+    {
+      "id": "117A40B5081AAB4F",
+      "x": -10,
+      "y": 0,
+      "icon": {
+        "id": "coppermine:fiber_mesh",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5D7C56519C0687E8",
+          "type": "item",
+          "item": {
+            "id": "coppermine:fiber_mesh",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "2CD94D5FCAA609A6",
+      "x": -8,
+      "y": 0,
+      "icon": {
+        "id": "coppermine:fiber_mesh",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5AC69DEFEBDD67E5",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/first_hand_sift"
+        }
+      ]
+    },
+    {
+      "id": "032B10827431FE6A",
+      "x": -6,
+      "y": 0,
+      "icon": {
+        "id": "minecraft:gravel",
+        "count": 1
+      },
+      "optional": true,
+      "rewards": [
+        {
+          "id": "2309B5AB762E61A9",
+          "type": "item",
+          "item": {
+            "id": "create:chute",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "2B0FC50C9D4ED4AC",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/mill_trial"
+        }
+      ]
+    },
+    {
+      "id": "55E912DCCE879893",
+      "x": -2,
+      "y": 0,
+      "icon": {
+        "id": "coppermine:quarry_refinery",
+        "count": 1
+      },
+      "dependencies": [
+        "032B10827431FE6A",
+        "6C09A45D41FA7D81"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "rewards": [
+        {
+          "id": "18FFA728A76CD025",
+          "type": "item",
+          "item": {
+            "id": "minecraft:hopper",
+            "count": 1
+          },
+          "count": 2,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "66800D387863E784",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_refinery"
+        }
+      ]
+    },
+    {
+      "id": "06C55C232E71B4FD",
+      "x": 0,
+      "y": 0,
+      "icon": {
+        "id": "coppermine:fired_carbon_pellet",
+        "count": 1
+      },
+      "dependencies": [
+        "55E912DCCE879893"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "215FBEF7BB7F7A97",
+          "type": "advancement",
+          "advancement": "coppermine:assay/first_fired_carbon"
+        }
+      ]
+    },
+    {
+      "id": "35CACCA8DFA659DF",
+      "x": -6,
+      "y": 2,
+      "icon": {
+        "id": "create:crushing_wheel",
+        "count": 1
+      },
+      "optional": true,
+      "rewards": [
+        {
+          "id": "56A64975FA74FE40",
+          "type": "item",
+          "item": {
+            "id": "create:gearbox",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "4B5742A9950E7AF7",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/roll_trial"
+        }
+      ]
+    },
+    {
+      "id": "6C09A45D41FA7D81",
+      "x": -4,
+      "y": 2,
+      "icon": {
+        "id": "coppermine:paired_roll_crusher",
+        "count": 1
+      },
+      "dependencies": [
+        "35CACCA8DFA659DF"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "61F1698EA91F0457",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_crusher"
+        }
+      ]
+    },
+    {
+      "id": "25019665CA1C9047",
+      "x": -2,
+      "y": 3,
+      "icon": {
+        "id": "coppermine:refinery_works",
+        "count": 1
+      },
+      "dependencies": [
+        "55E912DCCE879893",
+        "006D9ECD24452ED8"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5543CF36A97F752F",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_refinery_works"
+        }
+      ]
+    },
+    {
+      "id": "3385D580B3540820",
+      "x": 0,
+      "y": 3,
+      "icon": {
+        "id": "coppermine:advanced_refinery",
+        "count": 1
+      },
+      "dependencies": [
+        "25019665CA1C9047",
+        "2BAFDB4EAD4BB147",
+        "26B98E1854179472",
+        "7FFA64887B8C7F29"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "rewards": [
+        {
+          "id": "1E0A3C629F588C7B",
+          "type": "item",
+          "item": {
+            "id": "coppermine:packed_barrel_drawer",
+            "count": 1
+          },
+          "count": 1,
+          "team_reward": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": "1857E6B42C20841E",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_advanced_refinery"
+        }
+      ]
+    },
+    {
+      "id": "66D13AE968DD638D",
+      "x": -6,
+      "y": 4,
+      "icon": {
+        "id": "minecraft:lava_bucket",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4D92FB62D3FA3554",
+          "type": "advancement",
+          "advancement": "coppermine:field/first_lava"
+        }
+      ]
+    },
+    {
+      "id": "006D9ECD24452ED8",
+      "x": -4,
+      "y": 4,
+      "icon": {
+        "id": "coppermine:cobble_crucible",
+        "count": 1
+      },
+      "dependencies": [
+        "66D13AE968DD638D"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "28C9EFB557E7DAF0",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_cobble_crucible"
+        }
+      ]
+    },
+    {
+      "id": "0E1F65190A7C713F",
+      "x": -4,
+      "y": 6,
+      "icon": {
+        "id": "coppermine:nether_crucible_core",
+        "count": 1
+      },
+      "dependencies": [
+        "006D9ECD24452ED8"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "00AC9B53083D5A8A",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/fitted_crucible_core"
+        }
+      ]
+    },
+    {
+      "id": "54A489B047EAC884",
+      "x": -2,
+      "y": 6,
+      "icon": {
+        "id": "coppermine:lava_well",
+        "count": 1
+      },
+      "dependencies": [
+        "006D9ECD24452ED8"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6DB8851B83744792",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_lava_well"
+        }
+      ]
+    }
+  ]
+}

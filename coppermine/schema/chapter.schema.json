@@ -50,8 +50,19 @@
         "rewards": {
           "description": "References into the pack-owned rewards catalog. A milestone-bound reward can appear once, on a card with the required advancement as a direct task. The survey_compass is awarded for coppermine:field/survey.",
           "type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}
+        },
+        "profiles": {
+          "description": "Per-industrial-profile changes to this card (#432): its text, subtitle, hints or rewards. Cards, tasks and prerequisites are the same in every profile. A reward's amount per profile belongs in the rewards catalog.",
+          "type": "object", "additionalProperties": false, "properties": {
+            "easy": {"$ref": "#/$defs/override"}, "normal": {"$ref": "#/$defs/override"},
+            "expert": {"$ref": "#/$defs/override"}, "extreme": {"$ref": "#/$defs/override"}
+          }
         }
       }
-    }
+    },
+    "override": {"type": "object", "additionalProperties": false, "properties": {
+            "text": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}}, "subtitle": {"$ref": "#/$defs/text"},
+            "hints": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+            "rewards": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}}}}
   }
 }

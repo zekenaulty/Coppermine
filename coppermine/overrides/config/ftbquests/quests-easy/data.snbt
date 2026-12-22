@@ -1,0 +1,9 @@
+{
+  "version": 13,
+  "fallback_locale": "en_us",
+  "progression_mode": "linear",
+  "default_consume_items": false,
+  "drop_loot_crates": false,
+  "default_autoclaim_rewards": "disabled",
+  "detection_delay": 20
+}

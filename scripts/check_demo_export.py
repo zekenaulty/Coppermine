@@ -96,7 +96,9 @@ def stage(archive, run, base, mods):
                     "config/defaultoptions/options.txt",
                     "journeymap/server/6.0/journeymap.server.global.config",
                 }
-                require(str(rel).startswith("config/ftbquests/quests/") or str(rel) in allowed_configs,
+                # One quest bundle per industrial profile (#432): quests/ for Normal, quests-<profile>/ for the others.
+                require(re.match(r"config/ftbquests/quests(-easy|-expert|-extreme)?/", rel.as_posix()) is not None
+                        or str(rel) in allowed_configs,
                         "Unexpected packaged override " + str(rel))
                 require((source/rel).read_bytes() == data, "Stale packaged file " + str(rel))
             target = run / rel

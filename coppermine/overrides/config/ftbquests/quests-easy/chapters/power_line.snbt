@@ -1,0 +1,207 @@
+{
+  "id": "3258EEA0D00B67AE",
+  "filename": "power_line",
+  "order_index": 12,
+  "icon": {
+    "id": "coppermine:solar_generator",
+    "count": 1
+  },
+  "quests": [
+    {
+      "id": "19A0C07D2FDDC6E7",
+      "x": -1,
+      "y": -2,
+      "icon": {
+        "id": "coppermine:concentrated_solar_generator",
+        "count": 1
+      },
+      "dependencies": [
+        "77FE11A8418498D6",
+        "43BA500E154971E8"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "7B1F1DB1748DA969",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_concentrated_solar_generator"
+        }
+      ]
+    },
+    {
+      "id": "43F2C9928B10415F",
+      "x": 1,
+      "y": -2,
+      "icon": {
+        "id": "coppermine:red_alloy_wire",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "1E233A10D9DD7833",
+          "type": "item",
+          "item": {
+            "id": "coppermine:red_alloy_wire",
+            "count": 1
+          },
+          "count": 16
+        }
+      ]
+    },
+    {
+      "id": "0596CD7855EE1226",
+      "x": 3,
+      "y": -2,
+      "icon": {
+        "id": "coppermine:electric_lamp",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "121EABF041A772A3",
+          "type": "advancement",
+          "advancement": "coppermine:power/first_light"
+        }
+      ]
+    },
+    {
+      "id": "77FE11A8418498D6",
+      "x": -3,
+      "y": -1,
+      "icon": {
+        "id": "coppermine:solar_generator",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0F6247A82AD8C5F7",
+          "type": "item",
+          "item": {
+            "id": "coppermine:solar_generator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "354FE6301BFF6AB8",
+      "x": -1,
+      "y": 0,
+      "icon": {
+        "id": "coppermine:glowstone_core_generator",
+        "count": 1
+      },
+      "dependencies": [
+        "77FE11A8418498D6"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0911E3CCCE371933",
+          "type": "item",
+          "item": {
+            "id": "coppermine:glowstone_core_generator",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "74915D2E19B8056C",
+      "x": 1,
+      "y": 0,
+      "icon": {
+        "id": "coppermine:battery",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0968E32D96DCE9C1",
+          "type": "advancement",
+          "advancement": "coppermine:power/stored_charge"
+        }
+      ]
+    },
+    {
+      "id": "5D34CDF22651A1C3",
+      "x": 3,
+      "y": 0,
+      "icon": {
+        "id": "coppermine:reinforced_battery",
+        "count": 1
+      },
+      "dependencies": [
+        "43BA500E154971E8"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5C53C22E40986BB4",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/made_reinforced_battery"
+        }
+      ]
+    },
+    {
+      "id": "040A093E8ACE4927",
+      "x": -3,
+      "y": 2,
+      "icon": {
+        "id": "coppermine:compact_water_dynamo",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "364512531025D465",
+          "type": "advancement",
+          "advancement": "coppermine:power/dynamo_running"
+        }
+      ]
+    },
+    {
+      "id": "2871730AEFEB1CE5",
+      "x": -1,
+      "y": 2,
+      "icon": {
+        "id": "create:shaft",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2558C15B91FAF222",
+          "type": "advancement",
+          "advancement": "coppermine:power/turned_shaft"
+        }
+      ]
+    },
+    {
+      "id": "2EE1E94D3DE957CC",
+      "x": 1,
+      "y": 2,
+      "icon": {
+        "id": "coppermine:advanced_refinery",
+        "count": 1
+      },
+      "optional": true,
+      "tasks": [
+        {
+          "id": "2621C22ED0117F0D",
+          "type": "advancement",
+          "advancement": "coppermine:power/refinery_plant"
+        }
+      ]
+    }
+  ]
+}
