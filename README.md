@@ -4,7 +4,7 @@ Verified jars of the Coppermine mod, published automatically after the GameTests
 
 ## Download
 
-- **Latest:** [coppermine.jar](https://github.com/zekenaulty/Coppermine/raw/builds/latest/coppermine.jar) ([SHA-256](https://github.com/zekenaulty/Coppermine/raw/builds/latest/coppermine.jar.sha256), [build.json](https://github.com/zekenaulty/Coppermine/raw/builds/latest/build.json)): version 0.41.0, [33f0e1384d0e](https://github.com/zekenaulty/Coppermine/commit/33f0e1384d0ebefeb83f75b2d0ae86e96381f191).
+- **Latest:** [coppermine.jar](https://github.com/zekenaulty/Coppermine/raw/builds/latest/coppermine.jar) ([SHA-256](https://github.com/zekenaulty/Coppermine/raw/builds/latest/coppermine.jar.sha256), [build.json](https://github.com/zekenaulty/Coppermine/raw/builds/latest/build.json)): version 0.41.0, [c095047605c1](https://github.com/zekenaulty/Coppermine/commit/c095047605c163d6eafa78a2d6fd7ff7f079e0b4).
 - **Every build** stays at `versions/<version>/<commit>/`, listed below. A newer build never replaces an older one there; only `latest/` moves.
 
 Check a download before you use it: `sha256sum -c coppermine.jar.sha256` (Linux or macOS), or `Get-FileHash coppermine.jar -Algorithm SHA256` in PowerShell and compare it with the `.sha256` file.
@@ -39,4 +39,5 @@ Each build adds about 11 MB to this branch, and git keeps every version in histo
 
 | Version | Commit | Committed | SHA-256 | Size |
 | --- | --- | --- | --- | --- |
+| [0.41.0](https://github.com/zekenaulty/Coppermine/raw/builds/versions/0.41.0/c095047605c1/coppermine-0.41.0.jar) | [c095047605c1](https://github.com/zekenaulty/Coppermine/commit/c095047605c163d6eafa78a2d6fd7ff7f079e0b4) | 2026-12-22T04:14:20-06:00 | `921fd5b30bf30d944ae0dbb8a916aa6accc7d1304fd80bdde5d5185ad4981fc8` | 10,908,803 bytes |
 | [0.41.0](https://github.com/zekenaulty/Coppermine/raw/builds/versions/0.41.0/33f0e1384d0e/coppermine-0.41.0.jar) | [33f0e1384d0e](https://github.com/zekenaulty/Coppermine/commit/33f0e1384d0ebefeb83f75b2d0ae86e96381f191) | 2026-12-22T04:08:21-06:00 | `6e33200a3fb225abb58e56247ce91c8f7efbec13c9866f62c47ed9d59efa5b60` | 10,907,135 bytes |
