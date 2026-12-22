@@ -515,15 +515,17 @@ public final class PreWheelRedstoneGameTests {
      */
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 9000)
     public static void measureHopperFedCrushingWheelsAtFirstWheelSpeed(GameTestHelper h) {
-        crush(h, RPM, true, "postwheel_crushing_pair_hopper_fed");
+        crush(h, RPM, 0, "postwheel_crushing_pair_hopper_fed");
     }
 
     /**
-     * 208 Cobbled Deepslate through a native pair at {@code rpm}. A hopper above the pair feeds it at a hopper's pace,
-     * one item every eight ticks at best. Otherwise the test puts one deepslate straight into the pair each time it is
-     * empty, which shows the wheels' own pace without a feed limit.
+     * 208 Cobbled Deepslate through a native pair at {@code rpm}. With {@code batch} 0, a hopper above the pair feeds it
+     * at a hopper's pace, one item every eight ticks at best. Otherwise the test offers {@code batch} deepslate straight
+     * to the pair each time it is empty: one at a time shows the wheels' own pace without a feed limit, and a stack shows
+     * whether speed helps a bulk load.
      */
-    private static void crush(GameTestHelper h, int rpm, boolean hopper, String scenario) {
+    private static void crush(GameTestHelper h, int rpm, int batch, String scenario) {
+        boolean hopper = batch == 0;
         var level = h.getLevel();
         var mid = h.absolutePos(new BlockPos(3, 4, 3));
         crushingPair(h, mid, rpm);
@@ -531,15 +533,18 @@ public final class PreWheelRedstoneGameTests {
         var barrel = (Container) level.getBlockEntity(mid.below(2));
         var under = (Container) level.getBlockEntity(mid.below());
         int load = 208;
-        long[] at = {0, -1, -1, -1, -1, 0};
+        long[] at = {0, -1, -1, -1, -1, 0, 0};
         h.startSequence().thenWaitUntil(() -> pairTurning(h, mid, rpm)).thenExecute(() -> {
             if (hopper) for (int slot = 0; slot * 64 < load; slot++) feed.setItem(slot, new ItemStack(Items.COBBLED_DEEPSLATE, Math.min(64, load - slot * 64)));
             at[0] = h.getTick();
         }).thenWaitUntil(() -> {
             if (!hopper && at[5] < load && ((CrushingWheelControllerBlockEntity) level.getBlockEntity(mid)).inventory.isEmpty()) {
                 var port = level.getCapability(Capabilities.ItemHandler.BLOCK, mid, Direction.UP);
-                h.assertTrue(port != null && insertOne(port, Items.COBBLED_DEEPSLATE), "the empty pair refused a deepslate");
-                at[5]++;
+                int offer = (int) Math.min(batch, load - at[5]);
+                int taken = port == null ? 0 : offer - ItemHandlerHelper.insertItem(port, new ItemStack(Items.COBBLED_DEEPSLATE, offer), false).getCount();
+                h.assertTrue(taken > 0, "the empty pair refused deepslate");
+                at[5] += taken;
+                at[6] = Math.max(at[6], taken);
             }
             var made = crushed(h, mid, barrel, under);
             int grit = made.getOrDefault(grit(), 0), gravel = made.getOrDefault(Items.GRAVEL, 0);
@@ -560,7 +565,8 @@ public final class PreWheelRedstoneGameTests {
             power.put("load_su", su);
             power.put("small_water_wheel_su", RPM * BlockStressValues.getCapacity(AllBlocks.WATER_WHEEL.get()));
             var extra = new LinkedHashMap<String, Object>();
-            extra.put("feed", hopper ? "one hopper above the pair" : "one deepslate put in each time the pair is empty");
+            extra.put("feed", hopper ? "one hopper above the pair" : batch + " deepslate offered each time the pair is empty");
+            if (!hopper) extra.put("most_taken_at_once", at[6]);
             extra.put("recipe", "coppermine:crushing/cobbled_deepslate: one grit and a 20% chance of another");
             extra.put("deepslate_loaded", load);
             extra.put("grit", made.getOrDefault(grit(), 0));
@@ -576,37 +582,46 @@ public final class PreWheelRedstoneGameTests {
     }
 
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 4000)
-    public static void measureHopperFedCrushingWheelsAt16Rpm(GameTestHelper h) { crush(h, 16, true, "postwheel_crushing_pair_16rpm_hopper_fed"); }
+    public static void measureHopperFedCrushingWheelsAt16Rpm(GameTestHelper h) { crush(h, 16, 0, "postwheel_crushing_pair_16rpm_hopper_fed"); }
 
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 4000)
-    public static void measureHopperFedCrushingWheelsAt32Rpm(GameTestHelper h) { crush(h, 32, true, "postwheel_crushing_pair_32rpm_hopper_fed"); }
+    public static void measureHopperFedCrushingWheelsAt32Rpm(GameTestHelper h) { crush(h, 32, 0, "postwheel_crushing_pair_32rpm_hopper_fed"); }
 
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 4000)
-    public static void measureHopperFedCrushingWheelsAt64Rpm(GameTestHelper h) { crush(h, 64, true, "postwheel_crushing_pair_64rpm_hopper_fed"); }
+    public static void measureHopperFedCrushingWheelsAt64Rpm(GameTestHelper h) { crush(h, 64, 0, "postwheel_crushing_pair_64rpm_hopper_fed"); }
 
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 4000)
-    public static void measureHopperFedCrushingWheelsAt128Rpm(GameTestHelper h) { crush(h, 128, true, "postwheel_crushing_pair_128rpm_hopper_fed"); }
+    public static void measureHopperFedCrushingWheelsAt128Rpm(GameTestHelper h) { crush(h, 128, 0, "postwheel_crushing_pair_128rpm_hopper_fed"); }
 
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 4000)
-    public static void measureHopperFedCrushingWheelsAt256Rpm(GameTestHelper h) { crush(h, 256, true, "postwheel_crushing_pair_256rpm_hopper_fed"); }
+    public static void measureHopperFedCrushingWheelsAt256Rpm(GameTestHelper h) { crush(h, 256, 0, "postwheel_crushing_pair_256rpm_hopper_fed"); }
 
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 9000)
-    public static void measureUnthrottledCrushingWheelsAt8Rpm(GameTestHelper h) { crush(h, 8, false, "postwheel_crushing_pair_8rpm_unthrottled"); }
+    public static void measureUnthrottledCrushingWheelsAt8Rpm(GameTestHelper h) { crush(h, 8, 1, "postwheel_crushing_pair_8rpm_unthrottled"); }
 
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 6000)
-    public static void measureUnthrottledCrushingWheelsAt16Rpm(GameTestHelper h) { crush(h, 16, false, "postwheel_crushing_pair_16rpm_unthrottled"); }
+    public static void measureUnthrottledCrushingWheelsAt16Rpm(GameTestHelper h) { crush(h, 16, 1, "postwheel_crushing_pair_16rpm_unthrottled"); }
 
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 4000)
-    public static void measureUnthrottledCrushingWheelsAt32Rpm(GameTestHelper h) { crush(h, 32, false, "postwheel_crushing_pair_32rpm_unthrottled"); }
+    public static void measureUnthrottledCrushingWheelsAt32Rpm(GameTestHelper h) { crush(h, 32, 1, "postwheel_crushing_pair_32rpm_unthrottled"); }
 
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 4000)
-    public static void measureUnthrottledCrushingWheelsAt64Rpm(GameTestHelper h) { crush(h, 64, false, "postwheel_crushing_pair_64rpm_unthrottled"); }
+    public static void measureUnthrottledCrushingWheelsAt64Rpm(GameTestHelper h) { crush(h, 64, 1, "postwheel_crushing_pair_64rpm_unthrottled"); }
 
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 4000)
-    public static void measureUnthrottledCrushingWheelsAt128Rpm(GameTestHelper h) { crush(h, 128, false, "postwheel_crushing_pair_128rpm_unthrottled"); }
+    public static void measureUnthrottledCrushingWheelsAt128Rpm(GameTestHelper h) { crush(h, 128, 1, "postwheel_crushing_pair_128rpm_unthrottled"); }
 
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 4000)
-    public static void measureUnthrottledCrushingWheelsAt256Rpm(GameTestHelper h) { crush(h, 256, false, "postwheel_crushing_pair_256rpm_unthrottled"); }
+    public static void measureUnthrottledCrushingWheelsAt256Rpm(GameTestHelper h) { crush(h, 256, 1, "postwheel_crushing_pair_256rpm_unthrottled"); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 9000)
+    public static void measureStackFedCrushingWheelsAt8Rpm(GameTestHelper h) { crush(h, 8, 16, "postwheel_crushing_pair_8rpm_stack_fed"); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 6000)
+    public static void measureStackFedCrushingWheelsAt64Rpm(GameTestHelper h) { crush(h, 64, 16, "postwheel_crushing_pair_64rpm_stack_fed"); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 6000)
+    public static void measureStackFedCrushingWheelsAt256Rpm(GameTestHelper h) { crush(h, 256, 16, "postwheel_crushing_pair_256rpm_stack_fed"); }
 
     // ---------------- geared production: two Millstones and Deepslate Core crucibles from 8 to 256 RPM ----------------
 
