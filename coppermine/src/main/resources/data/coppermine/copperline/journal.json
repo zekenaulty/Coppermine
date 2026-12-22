@@ -185,6 +185,14 @@
     "text": "I measured a wheel turning under water power. Ada has entered the first reading in the millwright’s ledger."
   },
   {
+    "id": "hydraulics.gear_train",
+    "requires": [
+      "coppermine:hydraulics/gear_train"
+    ],
+    "title": "Four times as fast",
+    "text": "I built two cogwheel stages in the open and read four times the speed on a gauge. Ada has opened the Compound Gearbox plans."
+  },
+  {
     "id": "hydraulics.geared_line",
     "requires": [
       "coppermine:hydraulics/geared_line"

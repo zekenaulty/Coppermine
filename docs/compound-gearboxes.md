@@ -1,6 +1,6 @@
 # Compound Gearboxes
 
-A Compound Gearbox packs a chain of ordinary large-to-small Create cogwheels into one andesite case. Each stage doubles speed. All six variants are ordinary crafting recipes, available as soon as you can make the component gears and an Andesite Casing.
+A Compound Gearbox packs a chain of ordinary large-to-small Create cogwheels into one andesite case. Each stage doubles speed. All six variants are Project Table plans. They open once you have built a real two-stage gear train and read it on a gauge (#268).
 
 ## Choose the ratio
 
@@ -15,13 +15,33 @@ A Compound Gearbox packs a chain of ordinary large-to-small Create cogwheels int
 
 RPM in the table is magnitude. Each meshing gear pair reverses rotation, so odd stage counts reverse the shaft's sign and even stage counts preserve it. The case follows this same convention in either direction.
 
-## Craft and upgrade
+## Open the plans
 
-Craft the first gearbox from **one Andesite Casing, one Large Cogwheel, one Cogwheel and two Shafts**. Craft each later tier from **the preceding gearbox, one Large Cogwheel, one Cogwheel and one Shaft**. The preceding case is consumed, retaining all of its paid stages in the result.
+The case comes after the lesson. In **The Millwright's Ledger**, the card *Four times as fast* asks for two stages built in the open:
 
-Existing **Mill Gear Stages** can replace the large cog, small cog and shaft in either recipe. A **Five-Stage Gear Train** or **Six-Stage Gear Train** combines directly with an Andesite Casing and one Shaft to make the matching gearbox. These routes cost the same underlying parts. JEI lists the recipes and an information page for every tier.
+1. Drive a Large Cogwheel, **A**, from any source, such as a hand crank, a water wheel or a shaft.
+2. Mesh a small Cogwheel, **B**, diagonally against A on a parallel axle. B turns twice as fast, the other way round.
+3. Put a second Large Cogwheel, **C**, on B's axle, the next block along. It turns at B's speed.
+4. Mesh a small Cogwheel, **D**, diagonally against C. D turns four times as fast as A, the same way round.
 
-No brass, Precision Mechanism, drawing or quest completion is required. Create's Rotation Speed Controller still provides freely selected speeds and direction; a Compound Gearbox has a fixed mechanical ratio.
+Connect a Speedometer or Stressometer to D's axle. While it turns, crouch-use a copper ingot or a working Omni-Tool on the gauge. Coppermine follows Create's own drive path from the gauge back to its source. It records the lesson only when that path runs through A → B (−2×), B ═ C (1×) and C → D (−2×), with D at four times A's signed speed. These readings don't count:
+
+- two cogs that only share an axle;
+- a train driven from its small end, which slows down;
+- a stopped or overstressed drive;
+- a Compound Gearbox standing in for the cogs.
+
+Hub exhibits give a reading but sign nothing. The lesson opens every Compound Gearbox plan, and the shop offers also need it.
+
+Saves from before this gate keep the plans: anyone who had already crafted a Compound Gearbox gets the lesson when they next log in. Placed and carried gearboxes are unchanged.
+
+## Fabricate and upgrade
+
+Fabricate the first gearbox at a Project Table from **one Andesite Casing, one Large Cogwheel, one Cogwheel and two Shafts**. Fabricate each later tier from **the preceding gearbox, one Large Cogwheel, one Cogwheel and one Shaft**. The preceding case is consumed, retaining all of its paid stages in the result.
+
+Existing **Mill Gear Stages** can replace the large cog, small cog and shaft in either recipe. A **Five-Stage Gear Train** or **Six-Stage Gear Train** combines directly with an Andesite Casing and one Shaft to make the matching gearbox. These routes cost the same underlying parts. The Easy, Expert and Extreme profiles keep their own part counts, such as the Mill Bushing on Expert. JEI lists every plan under Machine Integration and has an information page for every tier.
+
+No brass or Precision Mechanism is required. Create's Rotation Speed Controller still provides freely selected speeds and direction; a Compound Gearbox has a fixed mechanical ratio.
 
 ## Connect it
 

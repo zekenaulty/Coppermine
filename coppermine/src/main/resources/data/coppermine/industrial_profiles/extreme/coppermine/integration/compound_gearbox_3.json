@@ -1,0 +1,33 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "BSB",
+      "LGC"
+    ],
+    "key": {
+      "B": {
+        "item": "coppermine:mill_bushing"
+      },
+      "C": {
+        "item": "create:cogwheel"
+      },
+      "G": {
+        "item": "coppermine:compound_gearbox_2"
+      },
+      "L": {
+        "item": "create:large_cogwheel"
+      },
+      "S": {
+        "item": "create:shaft"
+      }
+    },
+    "result": {
+      "id": "coppermine:compound_gearbox_3"
+    }
+  },
+  "requires": [
+    "gear_train"
+  ],
+  "receipt": "coppermine:hydraulics/made_compound_gearbox"
+}

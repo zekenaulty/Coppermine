@@ -1,0 +1,26 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "TAS"
+    ],
+    "key": {
+      "T": {
+        "item": "coppermine:five_stage_gear_train"
+      },
+      "A": {
+        "item": "create:andesite_casing"
+      },
+      "S": {
+        "item": "create:shaft"
+      }
+    },
+    "result": {
+      "id": "coppermine:compound_gearbox_5"
+    }
+  },
+  "requires": [
+    "gear_train"
+  ],
+  "receipt": "coppermine:hydraulics/made_compound_gearbox"
+}

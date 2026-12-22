@@ -112,12 +112,22 @@ public final class HydraulicCommission {
         if(!(be instanceof KineticBlockEntity gauge)||!(AllBlocks.SPEEDOMETER.has(gauge.getBlockState())||AllBlocks.STRESSOMETER.has(gauge.getBlockState())))return;
         if(!running(gauge)){Copperline.say(p,"The gauge has stopped. Check the water, gear mesh and stress load.");return;}
         if(!sourcesVisible(gauge)){Copperline.say(p,"A generator on this drive is unloaded. Load the wheel bank so its capacity can be accounted for.");return;}
+        // Any drive can teach the two-stage gear train (#268). The water-wheel reading below is unchanged; it stays quiet
+        // after a new lesson unless this same reading also signs it.
+        boolean taught=false;
+        if(!exhibit&&!Copperline.has(p,GearTrain.LESSON)){
+            var train=GearTrain.find(gauge);
+            if(train!=null){
+                Copperline.record(p,GearTrain.LESSON);taught=true;
+                Copperline.say(p,train.reading()+" The Compound Gearbox plans are open at your Project Table.");
+            }
+        }
         int wheels=0,large=0;float su=0;
         var net=gauge.getOrCreateNetwork();
         for(var src:net.sources.keySet()){
             if(src.getGeneratedSpeed()==0)continue;
             if(src.isRemoved() || !(src instanceof WaterWheelBlockEntity wheel) || !waterDriven(wheel)){
-                Copperline.say(p,"Isolate the water wheels for the reading. Another source is driving this network.");return;
+                if(!taught)Copperline.say(p,"Isolate the water wheels for the reading. Another source is driving this network.");return;
             }
             wheels++;if(AllBlocks.LARGE_WATER_WHEEL.has(src.getBlockState()))large++;
             su+=net.getActualCapacityOf(src);
@@ -126,7 +136,7 @@ public final class HydraulicCommission {
         float rpm=Math.abs(gauge.getSpeed());
         String reading=Math.round(rpm)+" RPM, "+Math.round(su)+" SU from "+wheels+" working water wheel"+(wheels==1?"":"s")+" ("+large+" large). ";
         if(exhibit){Copperline.say(p,"Hub exhibit · "+reading+EXHIBIT);return;}
-        if(wheels<4||rpm!=target){Copperline.say(p,reading+"Measure the output at "+target+" RPM with at least four water wheels on this drive.");return;}
+        if(wheels<4||rpm!=target){if(!taught)Copperline.say(p,reading+"Measure the output at "+target+" RPM with at least four water wheels on this drive.");return;}
         Copperline.record(p,TURN); Copperline.record(p,GEARED);
         if(large>=4)Copperline.record(p,HEAVY);
         Copperline.say(p,reading+(large>=4?"Both water mill plans are open at your Project Table.":"The Compact Water Mill plan is open. Four large wheels earn the heavy plan."));

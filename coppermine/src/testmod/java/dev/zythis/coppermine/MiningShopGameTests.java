@@ -242,6 +242,7 @@ public class MiningShopGameTests {
     @GameTest(template="test_room",timeoutTicks=20)
     public static void exactTwoItemParcelsAndWaterBucketsStopAtRealInventoryCapacity(GameTestHelper h){
         var p=buyer(h,"ParcelRoom");Copperline.child(Copperline.data(p),"Building").putLong("Marks",128);
+        Copperline.record(p,GearTrain.LESSON);
         var gearbox=offer("compound_gearbox_2");
         h.assertTrue(gearbox.count()==2&&gearbox.cost()==55&&MiningShop.parcelsPerStack(gearbox)==32,
             "the 27.5 XP gearbox lost its exact whole-XP parcel");
@@ -280,7 +281,12 @@ public class MiningShopGameTests {
             String id="compound_gearbox"+(stage>1?"_"+stage:"");
             h.assertTrue(!offer(id).unlocked(p),"Building 3 unlocked an unbuilt ratio");
             discover(p,id);
-            h.assertTrue(offer(id).unlocked(p),"Building 3 did not open a discovered compound tier");
+            h.assertTrue(!offer(id).unlocked(p),"a compound tier opened before the two-stage gear train lesson (#268)");
+        }
+        Copperline.record(p,GearTrain.LESSON);
+        for(int stage=1;stage<=6;stage++){
+            String id="compound_gearbox"+(stage>1?"_"+stage:"");
+            h.assertTrue(offer(id).unlocked(p),"Building 3 and the gear train lesson did not open a discovered compound tier");
         }
         discover(p,"omni_gearbox");
         h.assertTrue(!offer("omni_gearbox").unlocked(p),"Omni gearbox skipped the existing gearbox witness");

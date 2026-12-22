@@ -33,7 +33,9 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
         GOLEMWORK("golemwork","quarry/made_gardener_golem",2048),
         SURVEY("survey",Copperline.SURVEY,0x8000),
         CRUSHER_GRIT("crusher_grit","quarry/crusher_grit",1<<16),
-        QUARRY_FINES("quarry_fines","quarry/quarry_fines",1<<17);
+        QUARRY_FINES("quarry_fines","quarry/quarry_fines",1<<17),
+        /** A two-stage cog train read on a gauge (#268): the Compound Gearbox plans. */
+        GEAR_TRAIN("gear_train",GearTrain.LESSON,1<<18);
         final String key, advancement; final int bit;
         Mastery(String key,String advancement,int bit){ this.key=key;this.advancement=advancement;this.bit=bit; }
         public String getSerializedName(){return key;}

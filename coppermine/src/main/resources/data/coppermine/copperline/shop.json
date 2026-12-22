@@ -321,9 +321,9 @@
       "count": 1,
       "cost": 19,
       "unlock": [
-        "building:3+obtained:coppermine:compound_gearbox"
+        "fact:hydraulics/gear_train+building:3+obtained:coppermine:compound_gearbox"
       ],
-      "requirement": "Reach Building 3 and obtain this item"
+      "requirement": "Show Ada a two-stage gear train, reach Building 3 and obtain this item"
     },
     {
       "id": "compound_gearbox_2",
@@ -333,9 +333,9 @@
       "count": 2,
       "cost": 55,
       "unlock": [
-        "building:3+obtained:coppermine:compound_gearbox_2"
+        "fact:hydraulics/gear_train+building:3+obtained:coppermine:compound_gearbox_2"
       ],
-      "requirement": "Reach Building 3 and obtain this item"
+      "requirement": "Show Ada a two-stage gear train, reach Building 3 and obtain this item"
     },
     {
       "id": "compound_gearbox_3",
@@ -345,9 +345,9 @@
       "count": 1,
       "cost": 36,
       "unlock": [
-        "building:3+obtained:coppermine:compound_gearbox_3"
+        "fact:hydraulics/gear_train+building:3+obtained:coppermine:compound_gearbox_3"
       ],
-      "requirement": "Reach Building 3 and obtain this item"
+      "requirement": "Show Ada a two-stage gear train, reach Building 3 and obtain this item"
     },
     {
       "id": "compound_gearbox_4",
@@ -357,9 +357,9 @@
       "count": 2,
       "cost": 89,
       "unlock": [
-        "building:3+obtained:coppermine:compound_gearbox_4"
+        "fact:hydraulics/gear_train+building:3+obtained:coppermine:compound_gearbox_4"
       ],
-      "requirement": "Reach Building 3 and obtain this item"
+      "requirement": "Show Ada a two-stage gear train, reach Building 3 and obtain this item"
     },
     {
       "id": "compound_gearbox_5",
@@ -369,9 +369,9 @@
       "count": 1,
       "cost": 53,
       "unlock": [
-        "building:3+obtained:coppermine:compound_gearbox_5"
+        "fact:hydraulics/gear_train+building:3+obtained:coppermine:compound_gearbox_5"
       ],
-      "requirement": "Reach Building 3 and obtain this item"
+      "requirement": "Show Ada a two-stage gear train, reach Building 3 and obtain this item"
     },
     {
       "id": "compound_gearbox_6",
@@ -381,9 +381,9 @@
       "count": 2,
       "cost": 123,
       "unlock": [
-        "building:3+obtained:coppermine:compound_gearbox_6"
+        "fact:hydraulics/gear_train+building:3+obtained:coppermine:compound_gearbox_6"
       ],
-      "requirement": "Reach Building 3 and obtain this item"
+      "requirement": "Show Ada a two-stage gear train, reach Building 3 and obtain this item"
     },
     {
       "id": "omni_gearbox",

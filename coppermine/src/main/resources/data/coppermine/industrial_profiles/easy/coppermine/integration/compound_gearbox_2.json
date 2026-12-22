@@ -1,0 +1,26 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "LGC"
+    ],
+    "key": {
+      "C": {
+        "item": "create:cogwheel"
+      },
+      "G": {
+        "item": "coppermine:compound_gearbox"
+      },
+      "L": {
+        "item": "create:large_cogwheel"
+      }
+    },
+    "result": {
+      "id": "coppermine:compound_gearbox_2"
+    }
+  },
+  "requires": [
+    "gear_train"
+  ],
+  "receipt": "coppermine:hydraulics/made_compound_gearbox"
+}

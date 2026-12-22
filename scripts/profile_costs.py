@@ -164,7 +164,7 @@ def recipes(root: Path, mode: str) -> dict[str, Step]:
     for key, recipe in base.items():
         if key in variants:
             continue
-        if (key.startswith(("coppermine:industry/", "coppermine:compound_gearbox"))
+        if (key.startswith(("coppermine:industry/", "coppermine:integration/compound_gearbox"))
                 or key == "coppermine:sifting/fiber_mesh_from_sand"
                 or any(item["item"] in SUPPLY_CHAIN for item in outputs(recipe))):
             routes[key] = step(recipe)
@@ -172,7 +172,7 @@ def recipes(root: Path, mode: str) -> dict[str, Step]:
     protected = {item for key, op in routes.items() if key in variants or key.startswith("coppermine:industry/")
                  for item in op.make}
     for key, recipe in base.items():
-        if key not in variants and not key.startswith(("coppermine:industry/", "coppermine:compound_gearbox")):
+        if key not in variants and not key.startswith(("coppermine:industry/", "coppermine:integration/compound_gearbox")):
             if any(item["item"] in protected for item in outputs(recipe)):
                 raise ValueError(f"Review alternative producer {key} in {mode}")
     check_recycling({**base, **variants}, protected)
@@ -212,7 +212,7 @@ def producers(routes: dict[str, Step]):
     for key, op in routes.items():
         if key == "create:crafting/materials/andesite_alloy":
             continue  # Reserved for the equipment bootstrap check.
-        if key.startswith("coppermine:compound_gearbox") and key.endswith(("_from_stage", "_from_train")):
+        if key.startswith("coppermine:integration/compound_gearbox") and key.endswith(("_from_stage", "_from_train")):
             continue
         if key == "coppermine:industry/ceramic_seal_bulk":
             continue  # Same cost per seal as industry/ceramic_seal. Six entries win the press's recipe choice (#399).
@@ -313,15 +313,16 @@ def check_gears(routes, book):
     for stage in range(1, 7):
         item = "coppermine:compound_gearbox" + (f"_{stage}" if stage > 1 else "")
         direct = expand(book, item, 1)
+        plan = item.replace("coppermine:", "coppermine:integration/")
         for suffix in ("_from_stage", "_from_train") if stage >= 5 else ("_from_stage",):
-            recipe = routes[item + suffix]
+            recipe = routes[plan + suffix]
             if recipe.make != {item: 1}:
-                raise ValueError(f"Review gearbox yield in {item + suffix}")
+                raise ValueError(f"Review gearbox yield in {plan + suffix}")
             alternate = expand({**book, item: recipe}, item, 1)
             processes = ("pressing", "compacting", "cutting", "mixing")
             if (direct.materials != alternate.materials or direct.stock != alternate.stock
                     or any(direct.runs[k] != alternate.runs[k] for k in processes)):
-                raise ValueError(f"Unequal stage payment in {item + suffix}")
+                raise ValueError(f"Unequal stage payment in {plan + suffix}")
 
 
 def check_growth(orders):

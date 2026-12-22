@@ -423,6 +423,18 @@
     "Pack four Advanced Compact Water Mills, four Gearboxes and a Water Bucket at a Project Table.",
     "16,384 SU, sealed, in every gear."
   ],
+  "quest.4227996CAB71ADEB.title": "Four times as fast",
+  "quest.4227996CAB71ADEB.quest_subtitle": "Read a two-stage gear train on a gauge",
+  "quest.4227996CAB71ADEB.quest_desc": [
+    "Before Ada packs any gearing into a case, she wants to see you build it in the open. When a Large Cogwheel drives a small Cogwheel tooth to tooth, the small one turns twice as fast and the other way round. Two such pairs in a row give four times the speed, turning the original way.",
+    "Drive a Large Cogwheel, A, from any source: a hand crank, a water wheel or a shaft from your drive. Mesh a small Cogwheel, B, diagonally against A on a parallel axle, one block across and one block up or down. Put a second Large Cogwheel, C, on B’s axle, the next block along. Mesh a small Cogwheel, D, diagonally against C the same way.",
+    "A → B doubles and reverses. B and C share an axle. C → D doubles and reverses again.",
+    "Run a shaft from D’s axle to a Speedometer or Stressometer. While it turns, crouch-use a copper ingot (or a working Omni-Tool) on the gauge. Ada traces the drive back to its source. Two cogs side by side on one axle do not mesh, and a train driven from the small end slows down instead. A Compound Gearbox is the case, not the lesson. Hub exhibits only give a reading.",
+    "A passing reading opens the Compound Gearbox plans at your Project Table. Each tier packs one more large and small cog pair into an andesite case.",
+    "Hint 1. Engineer’s Goggles show each cog’s speed. B and D should each read twice the large cog that drives them.",
+    "Hint 2. If the gauge reads four times the input but the card stays open, look between the cogs for a belt, gearbox or Compound Gearbox. Only cogs meshing directly count."
+  ],
+  "task.00C40196B26C8E0B.title": "Inspect a gauge after two large-to-small cog stages",
   "quest.2ED4425CF209E5E6.title": "A mill for the wagon",
   "quest.2ED4425CF209E5E6.quest_subtitle": "Optional fabrication for a second site",
   "quest.2ED4425CF209E5E6.quest_desc": [
@@ -448,7 +460,7 @@
     "“It goes round” was all the old ledger said about the quarry drive. Ada has ruled two columns. RPM tells you how fast the shaft turns. Stress capacity, in SU, tells you how much machinery it can carry at that speed.",
     "Connect at least four water-driven Create wheels to one network. Four ordinary wheels turning the same way give 8 RPM and 1,024 SU. Drive a large cogwheel from their shaft. Mesh a small cog diagonally with it on parallel axles. The small cog turns twice as fast.",
     "Put another large cog on the small cog’s axle, one block along, and repeat. Five doublings turn 8 into 256 RPM. Four large wheels start at 4 RPM and take six doublings. Shafts, bends, flat wheels and an existing mill house are all fine.",
-    "To pack that gearing into one block, craft a Compound Gearbox from an andesite casing, a large cogwheel, a small cogwheel and two shafts. Each upgrade adds another cog pair and shaft. The five-stage (32×) case takes 8 RPM to 256; the six-stage (64×) case takes 4 RPM to 256. Connect the wheel shaft to LOW and the gauge to HIGH. These recipes need no drawing or brass; JEI also accepts already-crafted Mill Gear Stages and trains.",
+    "To pack that gearing into one block, fabricate a Compound Gearbox at your Project Table once Four times as fast is done. The first tier takes an andesite casing, a large cogwheel, a small cogwheel and two shafts. Each upgrade adds another cog pair and shaft. The five-stage (32×) case takes 8 RPM to 256; the six-stage (64×) case takes 4 RPM to 256. Connect the wheel shaft to LOW and the gauge to HIGH. JEI also accepts already-crafted Mill Gear Stages and trains.",
     "Connect a Create Speedometer or Stressometer to the fast output. With this network powered only by its waterwheels, crouch-use a copper ingot on the turning gauge. Either direction counts. A passing reading opens the Compact Water Mill plan at your Project Table.",
     "Hint 1. Gearing leaves the same SU budget. If the line stops when you attach a machine, disconnect that load and check the gauge. Slow the machine’s branch or add wheel capacity.",
     "Hint 2. For a network that crosses chunks, keep its generators loaded while taking a reading. A passing gauge also records the turning wheels. On a server with a lower speed limit, use the last doubling at or below the cap."
@@ -1525,7 +1537,7 @@
     "Normal · 19 XP",
     "Expert · Factory only",
     "Extreme · Factory only",
-    "Reach Building 3 and obtain this item.",
+    "Show Ada a two-stage gear train, reach Building 3 and obtain this item.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/coppermine shop parts\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" for your balance and unlocks.\", \"color\": \"gray\"}]"
   ],
   "quest.79A70D6B627C9E6D.title": "2 × Compound Gearbox (4×)",
@@ -1536,7 +1548,7 @@
     "Normal · 55 XP",
     "Expert · Factory only",
     "Extreme · Factory only",
-    "Reach Building 3 and obtain this item.",
+    "Show Ada a two-stage gear train, reach Building 3 and obtain this item.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/coppermine shop parts\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" for your balance and unlocks.\", \"color\": \"gray\"}]"
   ],
   "quest.18F4D33368CB89B7.title": "1 × Compound Gearbox (8×)",
@@ -1547,7 +1559,7 @@
     "Normal · 36 XP",
     "Expert · Factory only",
     "Extreme · Factory only",
-    "Reach Building 3 and obtain this item.",
+    "Show Ada a two-stage gear train, reach Building 3 and obtain this item.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/coppermine shop parts\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" for your balance and unlocks.\", \"color\": \"gray\"}]"
   ],
   "quest.59C973EEC6CBD865.title": "2 × Compound Gearbox (16×)",
@@ -1558,7 +1570,7 @@
     "Normal · 89 XP",
     "Expert · Factory only",
     "Extreme · Factory only",
-    "Reach Building 3 and obtain this item.",
+    "Show Ada a two-stage gear train, reach Building 3 and obtain this item.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/coppermine shop parts\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" for your balance and unlocks.\", \"color\": \"gray\"}]"
   ],
   "quest.6BB59209478331C5.title": "1 × Compound Gearbox (32×)",
@@ -1569,7 +1581,7 @@
     "Normal · 53 XP",
     "Expert · Factory only",
     "Extreme · Factory only",
-    "Reach Building 3 and obtain this item.",
+    "Show Ada a two-stage gear train, reach Building 3 and obtain this item.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/coppermine shop parts\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" for your balance and unlocks.\", \"color\": \"gray\"}]"
   ],
   "quest.65BA4945DA2C1957.title": "2 × Compound Gearbox (64×)",
@@ -1580,7 +1592,7 @@
     "Normal · 123 XP",
     "Expert · Factory only",
     "Extreme · Factory only",
-    "Reach Building 3 and obtain this item.",
+    "Show Ada a two-stage gear train, reach Building 3 and obtain this item.",
     "[{\"text\": \"[Open the shelf in chat]\", \"color\": \"yellow\", \"underlined\": true, \"clickEvent\": {\"action\": \"run_command\", \"value\": \"/coppermine shop parts\"}, \"hoverEvent\": {\"action\": \"show_text\", \"contents\": \"Shows your balance and every parcel, locked ones too\"}}, {\"text\": \" for your balance and unlocks.\", \"color\": \"gray\"}]"
   ],
   "quest.284C299AA16C0C3D.title": "1 × Omni Shaft Gearbox",
