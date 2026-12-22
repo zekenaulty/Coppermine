@@ -91,8 +91,14 @@ questRuns.each { side ->
                 def dest = new File(runDir, path)
                 def clientDefaults = path.startsWith('config/defaultoptions/')
                 if (clientDefaults && side != 'client') return
-                // These are initial player preferences. Never replace the user's generated or edited file.
-                if (path == 'config/invtweaks-client.toml' && (side != 'client' || dest.exists())) return
+                // These are initial player or server preferences. Never replace a user's generated or edited file on play runs.
+                if ((path == 'config/invtweaks-client.toml' || path == 'config/ftbchunks-client.snbt') && (side != 'client' || dest.exists())) return
+                if (path == 'journeymap/server/6.0/journeymap.server.global.config') {
+                    if (side != 'gameTestServer' && dest.exists()) return
+                    dest.parentFile.mkdirs()
+                    Files.copy(src.toPath(), dest.toPath(), StandardCopyOption.REPLACE_EXISTING)
+                    return
+                }
                 def wanted = hash(src)
                 def actual = dest.isFile() ? hash(dest) : null
                 if (actual == null || actual == previous[path] || actual == wanted) {
