@@ -73,7 +73,7 @@ public final class QuarryBenchmarkGameTests {
      * What one batch pays at the outlet under the loaded recipes: each item's expected count and its variance. An item
      * with no variance is paid the same every batch. Each chance roll is independent, as Create and sifting roll them.
      */
-    private record Payout(Map<String, double[]> perBatch) {
+    record Payout(Map<String, double[]> perBatch) {
         boolean sure(String item) { return perBatch.containsKey(item) && perBatch.get(item)[1] == 0; }
         long each(String item) { return Math.round(perBatch.get(item)[0]); }
         void add(String item, double count, double chance, boolean wholeStack) {
@@ -104,7 +104,7 @@ public final class QuarryBenchmarkGameTests {
         return payout;
     }
 
-    private static void add(Payout payout, List<ProcessingOutput> outputs, net.minecraft.world.item.Item forwarded) {
+    static void add(Payout payout, List<ProcessingOutput> outputs, net.minecraft.world.item.Item forwarded) {
         for (var out : outputs) {
             if (forwarded != null && out.getStack().is(forwarded)) continue;
             payout.add(id(out.getStack()), out.getStack().getCount(), Math.min(1f, out.getChance()), false);
@@ -245,4 +245,7 @@ public final class QuarryBenchmarkGameTests {
 
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 100)
     public static void benchmarkQuarryFullLineWithDiamondMesh(GameTestHelper h) { scenario(h, MESH_RPM, RefineryMesh.DIAMOND); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 100)
+    public static void benchmarkQuarryFullLineWithNetheriteMesh(GameTestHelper h) { scenario(h, MESH_RPM, RefineryMesh.NETHERITE); }
 }

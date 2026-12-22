@@ -1,10 +1,13 @@
 package dev.zythis.coppermine;
 
 import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -64,5 +67,43 @@ public final class NetheriteMeshGameTests {
         h.assertTrue(fleck(1).has(DataComponents.FIRE_RESISTANT),"a Netherite Fleck burns");
         h.assertTrue(!RefineryMesh.DIAMOND.sample().has(DataComponents.FIRE_RESISTANT),"fire resistance spread to the other meshes");
         h.succeed();
+    }
+
+    /** Every recipe from the first Fiber Mesh to a netherite ingot, by the route the mesh opens. */
+    private static final List<String> ROUTE=List.of("coppermine:fiber_mesh","coppermine:iron_mesh","coppermine:copper_mesh",
+            "coppermine:brass_mesh","coppermine:gold_mesh","coppermine:diamond_mesh","coppermine:pressing/netherite_sheet",
+            "coppermine:netherite_mesh","coppermine:sifting/netherite_mesh","coppermine:ancient_debris_from_flecks",
+            "minecraft:netherite_scrap","minecraft:netherite_ingot");
+
+    /** One recipe and one rate everywhere (#430): no profile's recipe pack replaces any step of the route. */
+    @GameTest(template="test_room",timeoutTicks=40)
+    public static void theNetheriteRouteIsTheSameInEveryProfile(GameTestHelper h) throws Exception {
+        var manager=h.getLevel().getRecipeManager();
+        for(var id:ROUTE)h.assertTrue(manager.byKey(ResourceLocation.parse(id)).isPresent(),"the route's "+id+" recipe is not loaded");
+        for(var mode:IndustrialProfile.values()){
+            if(mode==IndustrialProfile.NORMAL)continue; // Normal is the base data and adds no profile pack
+            try(var pack=IndustrialRecipePack.pack(mode).open()){
+                for(var id:ROUTE){
+                    var key=ResourceLocation.parse(id);
+                    h.assertTrue(pack.getResource(PackType.SERVER_DATA,key.withPath("recipe/"+key.getPath()+".json"))==null,
+                            mode.id()+" replaces the route's "+id+" recipe");
+                }
+            }
+        }
+        h.succeed();
+    }
+
+    /** A Netherite Mesh line runs unattended to scrap: the refinery packs nine flecks into debris and its kiln fires it. */
+    @GameTest(template="test_room",timeoutTicks=1200)
+    public static void anAdvancedRefineryPacksFlecksAndFiresTheDebrisToScrap(GameTestHelper h){
+        var plant=AdvancedWorksGameTests.plant(h,new BlockPos(3,2,3),128);
+        plant.cobbleEnabled=plant.deepslateEnabled=false;
+        var table=plant.table();
+        AdvancedWorksGameTests.put(table,"coppermine:netherite_fleck",19);
+        h.succeedWhen(()->{
+            h.assertTrue(table.countItem(Items.NETHERITE_SCRAP)==2&&table.countItem(Items.ANCIENT_DEBRIS)==0,
+                    "waiting for two scrap, have "+table.countItem(Items.NETHERITE_SCRAP)+" · "+plant.status());
+            h.assertTrue(table.countItem(RefinerContent.NETHERITE_FLECK.get())==1,"the odd fleck was spent or lost");
+        });
     }
 }

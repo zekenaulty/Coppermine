@@ -564,7 +564,8 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         packingRecipes=manager.getAllRecipesFor(RecipeType.CRAFTING).stream().filter(holder->{
             String id=holder.id().getPath();
             return holder.id().getNamespace().equals("coppermine")&&(id.startsWith("packing/")&&(id.contains("fines_pile")||id.contains("grain_pile"))
-                ||Set.of("quarry_redstone","glowstone_dust_from_luminous_grit","quartz_from_quartz_chips","lapis_from_concentrate","clay_ball_from_dust").contains(id));
+                ||Set.of("quarry_redstone","glowstone_dust_from_luminous_grit","quartz_from_quartz_chips","lapis_from_concentrate","clay_ball_from_dust",
+                    "ancient_debris_from_flecks").contains(id)); // Netherite Mesh gravel (#430): nine flecks pack into debris
         }).map(RecipeHolder::value).toList();
     }
     private List<ItemStack> rollSource(SourcePlan plan){
@@ -666,7 +667,8 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     }
     private boolean mineralHeatInput(ItemStack stack){
         var id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
-        return id.getNamespace().equals("coppermine")&&id.getPath().startsWith("washed_")&&id.getPath().endsWith("_pile")
+        // Packed Ancient Debris fires to netherite scrap, so a Netherite Mesh line runs unattended to scrap (#430).
+        return (id.getNamespace().equals("coppermine")&&id.getPath().startsWith("washed_")&&id.getPath().endsWith("_pile")||stack.is(Items.ANCIENT_DEBRIS))
                 &&KilnFanHeat.find(level,stack)!=null;
     }
     private boolean finishingInput(ItemStack stack){

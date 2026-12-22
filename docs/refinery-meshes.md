@@ -47,9 +47,21 @@ The progression remains material-gated. Tin begins with iron plates; luminous gr
 
 ### Netherite from gravel
 
-The Netherite Mesh is the last weave (#430). Its two netherite sheets mean you've already brought netherite back from the Nether once. Gravel then finds a **Netherite Fleck** on 1% of its rolls, on top of everything a Diamond Mesh gives. Nine flecks craft one **Ancient Debris** at any crafting table. It smelts into netherite scrap and alloys with gold as usual, so the Nether stays the quick source and a quarry line becomes a slow, steady one. The upgrade is the same in every mining profile.
+The Netherite Mesh is the last weave (#430). Its two netherite sheets mean you've already brought netherite back from the Nether once. Gravel then finds a **Netherite Fleck** on 1% of its rolls, on top of everything a Diamond Mesh gives. Nine flecks craft one **Ancient Debris** at any crafting table. It smelts into netherite scrap and alloys with gold as usual, so the Nether stays the quick source and a quarry line becomes a slow, steady one. An Advanced Refinery on **Refine** packs the flecks and fires the debris to scrap itself, so its line runs unattended up to the gold step. The upgrade is the same in every mining profile.
 
-Hand sifting rolls the same recipe. Quarry and Streamcraft Mastery treat a fleck like any other hand-sifted product, so each one can come with a second. Both the mesh and the fleck survive fire and lava, like other netherite items.
+Hand sifting rolls the same recipe. Quarry and Streamcraft Mastery treat a fleck like any other hand-sifted product, so each one can come with a second.
+
+On average 3,600 gravel charges make one netherite ingot: 36 flecks are four debris, and four scrap and four gold make the ingot. These are measured hours at 256 RPM (`RefineryBenchmarkGameTests` and the Quarry benchmark, #395):
+
+| Line | Charges per hour | Netherite ingots per hour |
+| --- | ---: | ---: |
+| Quarry Refinery, Full line | 4,233 | about 1.2 |
+| Advanced Refinery, no cores | 3,597 | about 1 |
+| Advanced Refinery, one Drive core (×2) | 7,197 | about 2 |
+| Advanced Refinery, ×8 | 28,797 | about 8 |
+| Advanced Refinery, full drive (×32, 475,136 SU) | 115,197 | about 32 |
+
+The charge counts are exact. Fleck counts vary with the dice. In the benchmark's seeded hour a full drive found 1,163 flecks, about 32.3 ingots. Each machine needs its own mesh. Both the mesh and the fleck survive fire and lava, like other netherite items.
 
 ## Fit a mesh to the quarry line
 
