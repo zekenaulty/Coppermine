@@ -115,6 +115,93 @@ The Nether generates normally on every start ([world starts](../world-starts.md)
 5. **Brass heat has a pre-Nether route that JEI doesn't show.** Create's heated pages show the Blaze Burner. The Solar Heat Receiver's hint and its Kindled message cover it in game.
 6. **The press's iron block is the heaviest early sifting bill:** 81 iron nuggets, 324 cobble through the Fiber Mesh, unless pockets pay raw iron.
 7. **The 21-crafter grid needs two small water wheels at 8 RPM.** It draws 336 SU, and one small wheel gives 256 (see [Seven tubes to a working pair](#seven-tubes-to-a-working-pair)).
+8. **Gearing doesn't close the gap to the wheels.** Two Millstones at 256 RPM on an industrial mill reach 56 dust in 6.5 minutes. A hopper-fed pair at 8 RPM takes about 2 minutes on a fifth of the deepslate (see [Geared production](#geared-production-speed-supply-and-stress)).
+
+## Geared production: speed, supply and stress
+
+The owner's request of 22 December. CI runs 51191496063, 51192785585 and 51193875463 measured it; the later two added the stack-fed pairs. The Millstone scenarios use the same 25% test-only grit recipe as above. **Measurement only.** Balance and rewards are unchanged.
+
+How these runs differ from [Results](#results):
+- Every Millstone scenario has two Millstones and uses the first four seeds from Results, so rows compare directly. The Millstone lines were identical in every CI run.
+- **Kept stocked:** the test puts deepslate in whenever a Millstone is empty.
+- **Crucibles:** Deepslate Core crucibles on the same shaft share their output between both Millstones. Nothing else goes in.
+- **Power:**
+  - 8 RPM rows run on one small water wheel in a flume (256 SU).
+  - 16–256 RPM rows run on an Industrial Heavy Water Mill set to that speed (32,768 SU). The test places that mill; it does not fabricate it.
+- Every machine's speed was checked on the gauge network before measuring. No run overstressed.
+- **Stress:**
+  - "Used" counts only the machines a configuration uses.
+  - "Network" is the gauge reading. Unused crucibles stay on the shaft and still draw stress, so a build without them needs only the "used" figure.
+- **Idle** is the share of ticks a Millstone waited for deepslate. It is the stall measure; no machine stopped for lack of stress.
+- Times are minutes of game time.
+
+| RPM | Feed | Stress used / network / available | Deepslate milled per min | Millstones idle | To 50 dust (min / mean / max) | To 56 dust (min / mean / max) |
+|---:|---|---|---:|---:|---|---|
+| 8 | 2 crucibles at 8 RPM | 128 / 192 / 256 SU | 6.25 | 34.7% | 117.4 / 132.6 / 145.9 | 130.6 / 147.6 / 160.3 |
+| 8 | 3 crucibles at 8 RPM | 160 / 192 / 256 SU | 9.35 | 2.1% | 78.4 / 88.5 / 97.4 | 87.1 / 98.5 / 107.0 |
+| 8 | 4 crucibles at 8 RPM | 192 / 192 / 256 SU | 9.55 | 0.1% | 76.9 / 86.7 / 95.4 | 85.5 / 96.5 / 104.8 |
+| 8 | 1 crucible geared to 32 RPM | 192 / 192 / 256 SU | 9.55 | 0.1% | 76.8 / 86.7 / 95.4 | 85.3 / 96.5 / 104.9 |
+| 16 | kept stocked | 128 / 256 / 32,768 SU | 9.56 | 0.0% | 76.8 / 86.6 / 95.4 | 85.3 / 96.4 / 104.8 |
+| 16 | 1 crucible | 192 / 256 / 32,768 SU | 6.24 | 34.7% | 117.4 / 132.6 / 145.9 | 130.6 / 147.6 / 160.3 |
+| 16 | 2 crucibles | 256 / 256 / 32,768 SU | 9.55 | 0.1% | 76.8 / 86.7 / 95.5 | 85.3 / 96.5 / 104.9 |
+| 32 | kept stocked | 256 / 512 / 32,768 SU | 19.05 | 0.0% | 38.5 / 43.5 / 47.9 | 42.8 / 48.4 / 52.6 |
+| 32 | 1 crucible | 384 / 512 / 32,768 SU | 12.49 | 34.4% | 58.7 / 66.3 / 73.0 | 65.3 / 73.8 / 80.2 |
+| 32 | 2 crucibles | 512 / 512 / 32,768 SU | 19.02 | 0.1% | 38.6 / 43.5 / 47.9 | 42.9 / 48.4 / 52.6 |
+| 64 | kept stocked | 512 / 1,024 / 32,768 SU | 37.50 | 0.0% | 19.6 / 22.1 / 24.3 | 21.8 / 24.6 / 26.7 |
+| 64 | 1 crucible | 768 / 1,024 / 32,768 SU | 24.97 | 33.4% | 29.4 / 33.1 / 36.5 | 32.6 / 36.9 / 40.1 |
+| 64 | 2 crucibles | 1,024 / 1,024 / 32,768 SU | 37.44 | 0.1% | 19.6 / 22.1 / 24.3 | 21.8 / 24.6 / 26.7 |
+| 128 | kept stocked | 1,024 / 2,048 / 32,768 SU | 72.73 | 0.0% | 10.1 / 11.4 / 12.5 | 11.2 / 12.7 / 13.8 |
+| 128 | 1 crucible | 1,536 / 2,048 / 32,768 SU | 49.94 | 31.3% | 14.7 / 16.6 / 18.2 | 16.3 / 18.5 / 20.0 |
+| 128 | 2 crucibles | 2,048 / 2,048 / 32,768 SU | 72.63 | 0.1% | 10.1 / 11.4 / 12.5 | 11.2 / 12.7 / 13.8 |
+| 256 | kept stocked | 2,048 / 4,096 / 32,768 SU | 141.18 | 0.0% | 5.2 / 5.9 / 6.5 | 5.8 / 6.5 / 7.1 |
+| 256 | 1 crucible | 3,072 / 4,096 / 32,768 SU | 99.88 | 29.2% | 7.3 / 8.3 / 9.1 | 8.2 / 9.2 / 10.0 |
+| 256 | 2 crucibles | 4,096 / 4,096 / 32,768 SU | 140.98 | 0.1% | 5.2 / 5.9 / 6.5 | 5.8 / 6.5 / 7.1 |
+
+What it shows:
+1. **Millstones speed up only above 16 RPM.** Two Millstones milled 9.56 deepslate a minute at 16 RPM, the same as at 8. Each doubling from there roughly doubles the rate: 19.05, 37.50, 72.73 and 141.18 a minute.
+2. **One crucible always leaves two Millstones waiting.** Turning at the Millstones' speed, it leaves them idle 29–35% of the time. Two crucibles keep them full at every speed from 16 to 256 RPM.
+3. **At 8 RPM it takes four crucibles.** The Millstones work as fast as at 16 RPM, but the crucibles don't:
+   - two crucibles leave the Millstones idle 35% of the time;
+   - three leave them idle 2%;
+   - four keep them full, using 192 of the small wheel's 256 SU.
+4. **One crucible geared ×4 to 32 RPM matches four crucibles at 8 RPM.** It gave 9.55 deepslate a minute, 0.1% idle and 192 SU, the predicted figure. It replaces three crucibles and three cores with two large and two small cogwheels.
+5. **With two crucibles on the industrial mill, 56 dust takes a mean of:**
+   - 96.5 minutes at 16 RPM;
+   - 48.4 at 32;
+   - 24.6 at 64;
+   - 12.7 at 128;
+   - 6.5 at 256, using 4,096 of 32,768 SU.
+6. **Speed does not change the deepslate bill.** Every Millstone line needed 815–1,001 deepslate for 56 dust, a mean of 922 on these four seeds.
+
+### Crushing Wheels at matched speeds
+
+The pair turns on creative motors and is fed three ways:
+- **Hopper:** a hopper above the pair.
+- **One at a time:** the test puts one deepslate into the pair whenever it is empty.
+- **16 at a time:** the test offers 16 whenever the pair is empty. The pair took all 16 each time.
+
+Each run uses 208 deepslate. The 8 RPM stack run uses 64, because a stack crushes too slowly there for more to finish in time. The pair runs on ordinary ticks, which share the random source with the rest of the game, so its rolls aren't seeded. Dust times vary between runs; ticks per deepslate didn't vary in any of the three runs.
+
+| RPM | Pair stress | Hopper (ticks per deepslate) | One at a time | 16 at a time |
+|---:|---:|---:|---:|---:|
+| 8 | 128 SU | 13.0 | 13.0 | 57.6 |
+| 16 | 256 SU | 13.0 | 13.0 | not run |
+| 32 | 512 SU | 13.0 | 13.0 | not run |
+| 64 | 1,024 SU | 13.0 | 13.0 | 11.3 |
+| 128 | 2,048 SU | 13.0 | 13.0 | not run |
+| 256 | 4,096 SU | 13.0 | 13.0 | 2.9 |
+
+Fed by hopper or one at a time, a pair reached 56 dust in 2,301–2,548 ticks (1.9–2.1 minutes), on 177–196 deepslate, at every speed and in every run. With 16 at a time:
+- at 64 RPM it took 2,172–2,353 ticks;
+- at 256 RPM it took 552 ticks (28 seconds) in both runs.
+
+What it shows:
+7. **A lone item crushes at full speed at any RPM.** Create divides a pair's crushing speed by log₂ of the stack size. For one item that is zero, so the speed reaches Create's cap of 20 a tick, and the 250-tick recipe takes 12.5 ticks. A hopper delivers one item at a time, so it gets the same 13.0 ticks.
+8. **Speed helps only a stack.** At 8 RPM a stack takes about four and a half times as long per deepslate as single items. Around 64 RPM the two are about even. At 256 RPM a stack is four and a half times faster.
+9. **Against the best Millstone line:**
+   - An 8 RPM pair fed by a hopper reaches 56 dust in about 2 minutes, on about 187 deepslate and 128 SU.
+   - Two crucibles and two Millstones at 256 RPM take 6.5 minutes, 922 deepslate and 4,096 SU.
+   - On first-wheel power, the best Millstone line takes 96.5 minutes.
 
 ## Recovering a lost pair
 
