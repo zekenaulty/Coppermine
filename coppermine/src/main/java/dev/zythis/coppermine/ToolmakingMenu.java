@@ -1,5 +1,6 @@
 package dev.zythis.coppermine;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -44,6 +45,13 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
     public static final int PISTOL_CORE=27,PISTOL_TREATED=28,PISTOL_CORE_INVEST=29,PISTOL_CORE_RANK=30;
     public static final int TARGET_CHANGED=31,RECLAMATION_NEEDS_REFINERY=37,RECLAMATION_INSTALLED=38;
     public static final int TANK_FIT=39,TANK_NEEDS_REFINERY=40,TANK_NOT_EMPTY=41,PISTOL_WRONG_GUN=42;
+    /** The change from a storage-form payment does not fit the player's inventory (#379); detail is its stack count. */
+    public static final int CHANGE_NEEDS_ROOM=43;
+    /**
+     * The most loose units a quote looks at in one go. A compressed block can be worth billions of ingots; a bulk
+     * upgrade never spends more than a few thousand, and whatever it does not spend comes back as change.
+     */
+    static final int QUOTE_UNITS=1<<24;
     public static final int PISTOL_LOWER_CORE=32,PISTOL_NO_SLOT=33,PISTOL_NO_SLOT_CORE=34,PISTOL_NOT_CORE=35,PISTOL_NOT_TREATMENT=36;
     private ProjectTableEntity table;
     private final Player player;
@@ -56,7 +64,9 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
     private final SimpleContainer equippedView=new SimpleContainer(1);
     private Plan plan=Plan.NONE,batch=Plan.NONE;
     private final SimpleContainer batchView=new SimpleContainer(1);
-    private final DataSlot batchCost=DataSlot.standalone(),batchChange=DataSlot.standalone(),singleChange=DataSlot.standalone();
+    private final DataSlot batchCost=DataSlot.standalone();
+    /** Change in loose units can pass a short, so each figure syncs as three 16-bit parts (#379). */
+    private final DataSlot[] batchChange=longSlots(),singleChange=longSlots();
     private final DataSlot stationAvailable=DataSlot.standalone();
     private ItemStack plannedMaterial=ItemStack.EMPTY;
     private final DataSlot status=DataSlot.standalone(),detail=DataSlot.standalone(),investCore=DataSlot.standalone();
@@ -72,8 +82,8 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
     private boolean plannedCompanionAllowed;
 
     /** What taking the result does: the tool afterwards, what it uses of the material, and the status line. */
-    public record Plan(ItemStack result,int materialUse,int status,int detail,ItemStack change){
-        public Plan(ItemStack result,int materialUse,int status,int detail){this(result,materialUse,status,detail,ItemStack.EMPTY);}
+    public record Plan(ItemStack result,int materialUse,int status,int detail,long change){
+        public Plan(ItemStack result,int materialUse,int status,int detail){this(result,materialUse,status,detail,0);}
         static final Plan NONE=new Plan(ItemStack.EMPTY,0,EMPTY,0);
         static Plan says(int status,int detail){return new Plan(ItemStack.EMPTY,0,status,detail);}
     }
@@ -139,14 +149,25 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
             @Override public boolean mayPickup(Player p){return false;}
             @Override public ItemStack remove(int n){return ItemStack.EMPTY;}
         });
-        addDataSlot(batchCost);addDataSlot(batchChange);addDataSlot(singleChange);addDataSlot(stationAvailable);
+        addDataSlot(batchCost);for(var s:batchChange)addDataSlot(s);for(var s:singleChange)addDataSlot(s);addDataSlot(stationAvailable);
     }
     @Override public StationNavigationState navigation(){return navigation;}
     @Override public StationPlayerInventory playerInventory(){return playerInventory;}
     public ItemStack preview(){return result.getItem(0).copy();}
     public ItemStack preview(boolean bulk){return bulk?batchView.getItem(0).copy():preview();}
     public int cost(boolean bulk){return bulk?batchCost.get():materialCost();}
-    public int change(boolean bulk){return bulk?batchChange.get():singleChange.get();}
+    /** The change a quote returns, in loose units of what the material pays. */
+    public long change(boolean bulk){return read(bulk?batchChange:singleChange);}
+    private static DataSlot[] longSlots(){return new DataSlot[]{DataSlot.standalone(),DataSlot.standalone(),DataSlot.standalone()};}
+    private static void write(DataSlot[] slots,long value){
+        if(value<0||value>=1L<<48)throw new IllegalStateException("Change out of range: "+value);
+        for(int i=0;i<3;i++)slots[i].set((int)(value>>>16*i&0xffff));
+    }
+    private static long read(DataSlot[] slots){
+        long value=0;
+        for(int i=0;i<3;i++)value|=(slots[i].get()&0xffffL)<<16*i;
+        return value;
+    }
     public int action(boolean bulk){return applyAction()|(bulk?BULK:0)|(equippedMode()?0:PLACED);}
     public int status(){return status.get();}
     public int detail(){return detail.get();}
@@ -292,11 +313,13 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
         if(com.simibubi.create.AllBlocks.FLUID_TANK.isIn(material))return quoteFluidTank(tool,material,who,bulk);
         if(!develops(tool))return single(tool,material,who,investCore);
         var payment=Metalwork.payment(material);
-        int value=payment==null?1:payment.value();
-        var loose=value==1?material.copy():new ItemStack(payment.item(),value*material.getCount());
+        long value=payment==null?1:payment.value();
+        // Value the whole stack once, with checked arithmetic, and quote from loose units of the paid material.
+        long units=Math.multiplyExact(value,(long)material.getCount());
+        var loose=value==1?material.copy():new ItemStack(payment.item(),(int)Math.min(units,QUOTE_UNITS));
         var first=single(tool,loose,who,investCore);
         if(first.result().isEmpty()){
-            if(first.status()==NEEDS_MORE&&value>1)return Plan.says(NEEDS_MORE,1+(first.detail()-1)/value);
+            if(first.status()==NEEDS_MORE&&value>1)return Plan.says(NEEDS_MORE,(int)Math.ceilDiv((long)first.detail(),value));
             return first;
         }
         int spent=first.materialUse();
@@ -309,12 +332,13 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
                 spent+=next.materialUse();result=next.result();
             }
         }
-        int count=(spent+value-1)/value,change=count*value-spent;
+        int count=(int)Math.ceilDiv((long)spent,value);
+        long change=Math.subtractExact(Math.multiplyExact(value,(long)count),spent);
         int detail=switch(first.status()){
             case INVEST,REFORGE,REPAIR,TREAT->count;
             default->first.detail();
         };
-        return new Plan(result,count,first.status(),detail,change>0?new ItemStack(payment.item(),change):ItemStack.EMPTY);
+        return new Plan(result,count,first.status(),detail,change);
     }
     private static Plan quoteFluidTank(ItemStack tool,ItemStack material,ServerPlayer who,boolean bulk){
         if(tool.isEmpty())return Plan.says(NOT_TOOL,0);
@@ -477,8 +501,9 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
         batch=!plan.result().isEmpty()&&plan.materialUse()>0
             &&(plan.status()==TANK_FIT||develops(tool)&&(Metalwork.payment(plannedMaterial)!=null||plan.status()==TREAT)&&plan.status()!=REPAIR)
             ?quote(tool,plannedMaterial,sp,investingCore(),plannedAdvanced,true):plan;
+        plan=roomForChange(sp,plannedMaterial,plan);batch=roomForChange(sp,plannedMaterial,batch);
         batchView.setItem(0,batch.result().copy());batchCost.set(batch.materialUse());
-        batchChange.set(batch.change().getCount());singleChange.set(plan.change().getCount());
+        write(batchChange,batch.change());write(singleChange,plan.change());
         result.setItem(0,plan.result().copy());status.set(plan.status());detail.set(plan.detail());
         materialCost.set(plan.materialUse());
         var next=new WorkQuote(selectedTarget(),tool,selectedTarget()==EquippedWorkpiece.Source.MAIN_HAND?player.getInventory().selected:-1,
@@ -492,6 +517,7 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
     @Override public void broadcastChanges(){
         stationAvailable.set(table!=null&&!table.portable()&&table.owningRefinery()!=null&&!table.owningRefinery().isRemoved()?1:0);
         if(!applying&&player instanceof ServerPlayer sp&&(plannedAdvanced!=advanced()
+                ||(plan.status()==CHANGE_NEEDS_ROOM||batch.status()==CHANGE_NEEDS_ROOM)&&sp.tickCount%10==0
                 ||plannedCompanionAllowed!=CompanionEquipment.canWork(gear(),sp)
                 ||equippedMode()&&targetValid.get()!=(selectedItemValid()?1:0)||!ItemStack.matches(plannedWorkpiece,gear())||!ItemStack.matches(plannedMaterial,inputs.getItem(MATERIAL))))replan(sp);
         // Automatic winding remains a physical-bench operation; choosing equipped gear is read-only until Apply.
@@ -514,8 +540,39 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
         return true;
     }
     private void pay(ServerPlayer sp,Plan used){
+        // Resolve the change from the material before it is spent; it never exceeds what the spent items were worth.
+        var back=Metalwork.change(inputs.getItem(MATERIAL),used.change());
         if(used.materialUse()>0)inputs.removeItem(MATERIAL,used.materialUse());
-        if(!used.change().isEmpty())sp.getInventory().placeItemBackInInventory(used.change().copy());
+        // The quote checked there was room. Anything the inventory lost room for since lands at the player's feet.
+        for(var stack:back)sp.getInventory().placeItemBackInInventory(stack);
+    }
+    /** A quote whose change would not fit the player's inventory becomes a request to make room (#379). */
+    private static Plan roomForChange(ServerPlayer sp,ItemStack material,Plan plan){
+        if(plan.result().isEmpty()||plan.change()<=0)return plan;
+        var back=Metalwork.change(material,plan.change());
+        return fits(sp.getInventory().items,back)?plan:Plan.says(CHANGE_NEEDS_ROOM,back.size());
+    }
+    /** Whether {@code stacks} all fit into {@code slots}, merging as the inventory does, without changing either. */
+    static boolean fits(List<ItemStack> slots,List<ItemStack> stacks){
+        var room=new ArrayList<ItemStack>();
+        for(var slot:slots)room.add(slot.copy());
+        for(var stack:stacks){
+            int left=stack.getCount();
+            for(int i=0;i<room.size()&&left>0;i++){
+                var slot=room.get(i);
+                if(slot.isEmpty())continue;
+                if(!ItemStack.isSameItemSameComponents(slot,stack))continue;
+                int add=Math.min(left,slot.getMaxStackSize()-slot.getCount());
+                if(add>0){slot.grow(add);left-=add;}
+            }
+            for(int i=0;i<room.size()&&left>0;i++){
+                if(!room.get(i).isEmpty())continue;
+                int add=Math.min(left,stack.getMaxStackSize());
+                room.set(i,stack.copyWithCount(add));left-=add;
+            }
+            if(left>0)return false;
+        }
+        return true;
     }
     private void take(Player p){
         if(equippedMode()||!(p instanceof ServerPlayer sp))return;
@@ -573,7 +630,7 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
             try{
                 int installed=plant.fluids.installTanks(material,fresh.materialUse());
                 if(installed<=0)return false;
-                pay(sp,new Plan(fresh.result(),installed,fresh.status(),fresh.detail(),ItemStack.EMPTY));
+                pay(sp,new Plan(fresh.result(),installed,fresh.status(),fresh.detail(),0));
                 plant.setChanged();plant.sendData();
             }finally{applying=false;}
             selection=new EquippedWorkpiece.Selection(EquippedWorkpiece.Source.STATION,stationMirror(),sp.getInventory().selected);

@@ -221,6 +221,8 @@ public final class CopperlineJEI implements IModPlugin {
                 new ItemStack(FlintlockContent.PISTOL.get()));
         for(var item:BuiltInRegistries.ITEM){
             var input=new ItemStack(item);
+            // Compressed tiers pay through their family's ordinary block; listing all nine of each would bury the notes.
+            if(ResourceCompression.tier(input)>0)continue;
             var payment=Metalwork.payment(input);
             var treatment=OmniTreatment.of(input);
             if(payment==null&&treatment==null)continue;

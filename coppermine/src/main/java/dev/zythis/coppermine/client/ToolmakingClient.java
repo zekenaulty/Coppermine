@@ -278,8 +278,19 @@ public final class ToolmakingClient {
             if(lines.isEmpty()||Metalwork.payment(material)==null&&OmniTreatment.of(material)==null)lines.addFirst(statusLine());
             lines.add(menu.cost(bulk)==0?text("cost.none","Uses no materials.")
                 :Component.literal("Costs "+menu.cost(bulk)+" × ").append(material.getHoverName()));
-            if(menu.change(bulk)>0)lines.add(Component.literal("Returns "+menu.change(bulk)+" × ")
-                .append(Metalwork.payment(material).item().getDescription()));
+            long back=menu.change(bulk);
+            if(back>0){
+                lines.add(Component.literal("Returns "+String.format(java.util.Locale.US,"%,d",back)+" × ")
+                    .append(Metalwork.payment(material).item().getDescription()));
+                // Change from a compressed or ordinary block comes back in the fewest items of its family (#379).
+                var stacks=Metalwork.change(material,back);
+                if(stacks.size()>1||!stacks.getFirst().is(Metalwork.payment(material).item())){
+                    var parts=Component.literal("as ");
+                    for(int i=0;i<stacks.size();i++)
+                        parts.append((i>0?", ":"")+stacks.get(i).getCount()+" × ").append(stacks.get(i).getHoverName());
+                    lines.add(parts.withStyle(net.minecraft.ChatFormatting.GRAY));
+                }
+            }
             if(menu.cost(true)!=menu.cost(false)||menu.change(true)!=menu.change(false))
                 lines.add(Component.literal(bulk?"Shift • All affordable upgrades":"Shift-click • Apply all affordable upgrades")
                     .withStyle(net.minecraft.ChatFormatting.AQUA));

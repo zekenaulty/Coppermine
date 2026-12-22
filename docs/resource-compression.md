@@ -38,6 +38,14 @@ The furnace burns them one base item at a time, at that base item's normal lengt
 
 Other burners don't take compressed fuel, including Create's blaze burners and Coppermine's generators. Families whose base doesn't burn, such as compressed cobblestone, are never fuel. Renamed blocks aren't fuel either.
 
+## Paying for gear
+
+At the Project Table's **Equipment** bench, compressed metal and gem blocks pay for Omni-Tools, Clockwork armor, the flintlock pistol and the shotgun. A block pays exactly what unpacking it would give: a tier 2 iron block is 729 ingots. Families that don't pay as ordinary blocks, such as raw ore, waxed copper and coal, don't pay when compressed either.
+
+The bench spends one block, takes only what the work costs, and returns the rest as the fewest items of that family. Spending five ingots from a tier 2 iron block gives back eight tier 1 compressed iron blocks, eight iron blocks and four ingots. The total is 724, and you keep every ingot you didn't spend. Upgrades, ranks and practice are exactly what loose ingots would have bought. If the change doesn't fit in your inventory, the bench shows **Make room for N stacks of change** and spends nothing until it fits.
+
+Nuggets still repair tools, not pay for upgrades.
+
 ## Adding a material
 
 Edit [the registry](../coppermine/content/compression.json) and rebuild the mod. A block such as basalt with a nonstandard face can supply its sprite explicitly.
