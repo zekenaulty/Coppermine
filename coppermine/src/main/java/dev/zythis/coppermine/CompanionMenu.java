@@ -179,6 +179,7 @@ public final class CompanionMenu extends AbstractContainerMenu implements Storag
             var site=CompanionWork.SITES.get(type);
             String task=site==CompanionWork.TABLE?"Unload here when storage is tight."
                     :site==CompanionWork.POT?"Fit a Gardener to tend this pot."
+                    :site==CompanionWork.CRANK?"Keeps this crank turning while it works here. It stops when the companion leaves."
                     :pocketGuide;
             sites.add(new Link(UNLINK+i,site.label(),task,BlockPos.of(pos),(entry&ACTIVE)!=0));
         }

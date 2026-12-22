@@ -116,7 +116,7 @@ final class CompanionRounds {
         }
 
         if (status == TRAVELLING) return;
-        if (status == WORKING && job.batch < BATCH) return;
+        if ((status == WORKING || status == CRANKING) && job.batch < BATCH) return;
         if (status == DELIVERING) {
             blocked = false;
             for (var link : links) if (link.pocket != null) link.recovery = link.retryAt = 0;
@@ -132,6 +132,11 @@ final class CompanionRounds {
                 blocked = false;
                 job.recovery = 0;
             }
+        }
+        // A lone crank is continuous duty: keep turning without a decision pause between batches (#398).
+        if (links.size() == 1 && job.site == CRANK && status == CRANKING) {
+            job.batch = 0;
+            return;
         }
         // A lone forge must respond immediately when its tool is replaced or storage becomes available.
         if (links.size() == 1 && job.site == COBBLEFORGE && status != UNLOADED) {
@@ -149,6 +154,12 @@ final class CompanionRounds {
         decideAt = 0;
     }
 
+    /** Whichever of two links comes first in round order, starting at the cursor. */
+    private CompanionWork before(CompanionWork a, CompanionWork b) {
+        int n = links.size();
+        return Math.floorMod(links.indexOf(a) - cursor, n) <= Math.floorMod(links.indexOf(b) - cursor, n) ? a : b;
+    }
+
     private void remove(ServerPlayer player, CompanionWork job, Status status) {
         unlink(links.indexOf(job));
         Copperline.say(player, links.isEmpty() ? CompanionWork.ending(status, golem, job)
@@ -160,7 +171,7 @@ final class CompanionRounds {
         var kit = golem.workshop();
         boolean home = player.level() == level;
         boolean deliver = blocked || kit.production.outputBlocked();
-        CompanionWork pot = null, table = null, forge = null, held = null;
+        CompanionWork pot = null, table = null, forge = null, crank = null, held = null;
         Status waiting = WAITING;
         for (int i = 0; i < links.size(); i++) {
             var job = links.get((cursor + i) % links.size());
@@ -190,12 +201,16 @@ final class CompanionRounds {
                 if (!kit.hasProfession(CompanionWorkshop.GARDENER)) waiting = NEEDS_GARDENER;
                 else if (pot == null && level.getBlockEntity(job.pos) instanceof GardenPotEntity target
                         && golem.field.potNeedsWork(target)) pot = job;
+            } else if (job.site == CRANK) {
+                if (crank == null) crank = job;
             }
         }
         // Don't spend the same dry-streak guarantee twice while a finished stroke waits in another chunk.
         if (held != null) forge = held.retryAt <= golem.tickCount && level.isLoaded(held.pos) ? held : null;
         if (table != null && !deliver) deliver = CompanionLogistics.needsRoom(kit);
-        var next = table != null && deliver ? table : pot != null ? pot : forge;
+        // A forge and a crank are both steady work. Take whichever comes first after the last site, so they alternate.
+        var steady = forge == null ? crank : crank == null ? forge : before(forge, crank);
+        var next = table != null && deliver ? table : pot != null ? pot : steady;
         if (next == null) {
             golem.getNavigation().stop();
             active.status = waiting;
