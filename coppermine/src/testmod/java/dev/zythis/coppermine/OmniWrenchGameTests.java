@@ -47,7 +47,9 @@ public final class OmniWrenchGameTests {
         l.setBlockAndUpdate(furnace,Blocks.FURNACE.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH));
         OmniWrench.setCtrl(p,true);
         try{
-            p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(furnace),Direction.NORTH,furnace,false));
+            // The left third of its front swings it away to the left (#400 nine regions); the centre would only roll it.
+            var left=WrenchTurn.Basis.of(Direction.NORTH,p.getDirection()).aim(furnace,WrenchTurn.Region.LEFT);
+            p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,new BlockHitResult(left,Direction.NORTH,furnace,false));
             h.assertTrue(l.getBlockState(furnace).getValue(BlockStateProperties.HORIZONTAL_FACING)==Direction.EAST,"Ctrl wrench override did not rotate a furnace");
             // Shift+Ctrl absolute wrench rotates an unstripped oak log without stripping its bark!
             var rawLog=h.absolutePos(new BlockPos(3,2,4));
