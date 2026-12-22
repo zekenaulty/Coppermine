@@ -51,6 +51,10 @@
           "description": "References into the pack-owned rewards catalog. A milestone-bound reward can appear once, on a card with the required advancement as a direct task. The survey_compass is awarded for coppermine:field/survey.",
           "type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}
         },
+        "glance": {
+          "description": "At-a-glance summary (#434), generated above the story for this card's profile: the task titles, what it pays, what a build still needs, what it opens and why it matters.",
+          "$ref": "#/$defs/glance"
+        },
         "profiles": {
           "description": "Per-industrial-profile changes to this card (#432): its text, subtitle, hints or rewards. Cards, tasks and prerequisites are the same in every profile. A reward's amount per profile belongs in the rewards catalog.",
           "type": "object", "additionalProperties": false, "properties": {
@@ -60,9 +64,31 @@
         }
       }
     },
+    "glance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "benefit": {"description": "Why it matters, in one short practical sentence.", "$ref": "#/$defs/text"},
+        "builds": {"description": "A Project Table plan file stem; the card shows which of its parts the rewards cover in this profile.", "$ref": "#/$defs/slug"},
+        "lesson": {"description": "The plan lesson this card's advancement teaches; a GameTest checks it against the game's lesson table.", "$ref": "#/$defs/slug"},
+        "gains": {"description": "Automatic gains earned by doing the activity, not claimed here.", "type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+        "info": {"description": "A guidance-only card with nothing to earn.", "const": true}
+      }
+    },
+    "glanceOverride": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "benefit": {"$ref": "#/$defs/text"},
+        "builds": {"$ref": "#/$defs/slug"},
+        "gains": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+        "info": {"const": true}
+      }
+    },
     "override": {"type": "object", "additionalProperties": false, "properties": {
             "text": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}}, "subtitle": {"$ref": "#/$defs/text"},
             "hints": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+            "glance": {"$ref": "#/$defs/glanceOverride"},
             "rewards": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}}}}
   }
 }

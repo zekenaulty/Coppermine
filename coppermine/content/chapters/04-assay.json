@@ -39,6 +39,7 @@
         "Claim two Crushing Wheels on this card, once per team. For another pair, Create’s recipe uses 21 powered Mechanical Crafters in the shape shown in JEI, with 16 andesite alloy, four planks and one stone (on Expert and Extreme, check JEI for the Mechanical Crafter’s industrial parts). One craft makes both wheels."
       ],
       "icon": "create:crushing_wheel", "x": -2, "y": 1.5, "requires": ["assay.first_sample"],
+      "glance": {"benefit": "Crushing Wheels crush gravel into copper and zinc, and a pair goes into the Paired Roll Crusher."},
       "tasks": [{"type":"advancement","value":"coppermine:assay/mill_batch","title":"Earn Create’s mill credit and weigh nine iron fines"}],
       "rewards": ["assay_crushing_wheels"],
       "facts": ["coppermine:assay/mill_batch"],

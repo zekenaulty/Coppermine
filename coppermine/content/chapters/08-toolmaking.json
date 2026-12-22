@@ -601,6 +601,7 @@
       "x": -7,
       "y": -4,
       "optional": true,
+      "glance": {"info": true, "benefit": "Repair costs, blade damage and treatment slots in one place."},
       "tasks": [
         {
           "type": "checkmark"

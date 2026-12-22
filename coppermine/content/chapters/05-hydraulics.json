@@ -55,6 +55,7 @@
         "Engineer’s Goggles show each cog’s speed. B and D should each read twice the large cog that drives them.",
         "If the gauge reads four times the input but the card stays open, look between the cogs for a belt, gearbox or Compound Gearbox. Only cogs meshing directly count."
       ],
+      "glance": {"lesson": "gear_train", "benefit": "A Compound Gearbox packs the same speed-up into one case."},
       "tasks": [
         {
           "type": "advancement",

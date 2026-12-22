@@ -343,10 +343,12 @@
       "x": -8,
       "y": 0,
       "optional": true,
+      "glance": {"gains": ["Mining practice, 2 marks a rinse.", "A chance of a mineral pocket each rinse.", "4 XP for the first rinse."], "benefit": "Eight handfuls give the minerals for four andesite alloy: the parts of your first Millstone."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/first_hand_sift"
+          "value": "coppermine:quarry/first_hand_sift",
+          "title": "Rinse four cobblestone through a Fiber Mesh in flowing water"
         }
       ],
       "facts": [
