@@ -202,7 +202,7 @@ public final class BuildersWandGameTests {
         // The mode cycles once the other hand is empty, and wraps around.
         p.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
         p.setShiftKeyDown(true);
-        for (var expected : new BuildersWand.Mode[] {BuildersWand.Mode.LINE, BuildersWand.Mode.SURFACE, BuildersWand.Mode.SINGLE}) {
+        for (var expected : new BuildersWand.Mode[] {BuildersWand.Mode.LINE, BuildersWand.Mode.COLUMN, BuildersWand.Mode.SURFACE, BuildersWand.Mode.SINGLE}) {
             useInAir(p);
             h.assertTrue(BuildersWand.mode(wand) == expected, "the mode went to " + BuildersWand.mode(wand) + ", not " + expected);
         }
@@ -351,9 +351,13 @@ public final class BuildersWandGameTests {
             "the placements were not paid one for one");
         h.succeed();
     }
-    /** The spots a plan names, as local positions, for readable failures. */
+    /**
+     * The spots a plan names, as local positions, for readable failures. Unrotated test rooms only:
+     * {@code GameTestHelper.relativePos} turns positions half way round in this version.
+     */
     private static java.util.List<BlockPos> local(GameTestHelper h, java.util.List<BlockPos> plan) {
-        return plan.stream().map(h::relativePos).toList();
+        var origin = h.absolutePos(BlockPos.ZERO);
+        return plan.stream().map(at -> at.subtract(origin)).toList();
     }
     /** Clears {@code n} spots from {@code start} along {@code way} and closes the row with stone just past them. */
     private static void row(GameTestHelper h, BlockPos start, Direction way, int n) {
@@ -455,7 +459,7 @@ public final class BuildersWandGameTests {
         for (var at : preview)
             h.assertTrue(h.getLevel().getBlockState(at).is(Blocks.OAK_LOG)
                 && h.getLevel().getBlockState(at).getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y,
-                "row spot " + h.relativePos(at) + " was not built as a log stood on the floor");
+                "row spot " + at.subtract(h.absolutePos(BlockPos.ZERO)) + " was not built as a log stood on the floor");
         h.assertTrue(preview.size() == 3 && inBelt(p, belt, logs) == 2, "the row of " + preview.size() + " paid " + (5 - inBelt(p, belt, logs)));
 
         // A Column up the side of a one-block post: only the first spot has the post behind it.
@@ -470,7 +474,7 @@ public final class BuildersWandGameTests {
         for (var at : column)
             h.assertTrue(h.getLevel().getBlockState(at).is(Blocks.OAK_LOG)
                 && h.getLevel().getBlockState(at).getValue(RotatedPillarBlock.AXIS) == Direction.Axis.X,
-                "column spot " + h.relativePos(at) + " was not built as a log laid against the post's face");
+                "column spot " + at.subtract(h.absolutePos(BlockPos.ZERO)) + " was not built as a log laid against the post's face");
         h.assertTrue(column.size() == 2 && inBelt(p, belt, logs) == 0, "the column of " + column.size() + " left " + inBelt(p, belt, logs));
         h.assertTrue(wand.getDamageValue() == 2, "two uses cost " + wand.getDamageValue() + " durability");
         h.succeed();
