@@ -139,18 +139,19 @@ public final class OmniWrench {
     /**
      * Whether a Create block takes the nine-region turn (#400): one that turns the plain way, through Create's own default
      * wrench on its facing or axis. A block with wrench behaviour of its own (brackets, belts, funnels, pipes, tanks, the
-     * Compound Gearbox) or a shaft that runs along or across its facing keeps Create's own wrench.
+     * Compound Gearbox) or a shaft that runs along or across its facing keeps Create's own wrench. Settling after a turn
+     * may be the block's own (an encased fan refreshes its airflow there), so it isn't part of the test.
      */
     public static boolean regional(BlockState state){
         return state.getBlock() instanceof IWrenchable&&PLAIN_WRENCH.get(state.getBlock().getClass())
             &&!state.hasProperty(DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE);
     }
 
-    /** Whether a Create block leaves onWrenched, its rotation and its settling to Create's defaults. */
+    /** Whether a Create block leaves onWrenched and its rotation to Create's defaults. */
     private static final ClassValue<Boolean> PLAIN_WRENCH=new ClassValue<>(){
         @Override protected Boolean computeValue(Class<?> type){
             return declaredByCreate(type,"getRotatedBlockState",BlockState.class,net.minecraft.core.Direction.class)
-                &&defaultWrench(type);
+                &&declaredByCreate(type,"onWrenched",BlockState.class,UseOnContext.class);
         }
     };
 
@@ -189,13 +190,15 @@ public final class OmniWrench {
 
     /**
      * Turns a plain Create block the way the clicked region asks, applied as Create applies its own wrench: settled against
-     * its neighbours and swapped in place, so the block entity and what it holds stay and the kinetic network rebuilds.
+     * its neighbours (as the preview shows it), handed to the block's own after-wrench step, and swapped in place, so the
+     * block entity and what it holds stay and the kinetic network rebuilds.
      */
     private static InteractionResult turnCreate(UseOnContext ctx,WrenchTurn.Plan plan,IWrenchable wrenchable){
         var level=ctx.getLevel();var pos=ctx.getClickedPos();
         if(plan.outcome()!=WrenchTurn.Outcome.TURNED)return refuse(ctx,plan.outcome(),level.getBlockState(pos));
         if(!level.isClientSide){
-            KineticBlockEntity.switchToBlockState(level,pos,wrenchable.updateAfterWrenched(plan.result(),ctx));
+            var settled=Block.updateFromNeighbourShapes(plan.result(),level,pos);
+            KineticBlockEntity.switchToBlockState(level,pos,wrenchable.updateAfterWrenched(settled,ctx));
             IWrenchable.playRotateSound(level,pos);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

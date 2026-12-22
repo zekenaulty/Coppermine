@@ -57,7 +57,7 @@ A new tool has a **copper core**. It mines at stone tier, has 180 durability and
 | **Path** | Makes dirt paths and puts out campfires. | — |
 | **Till** | Tills soil. | Tilling (a hoe) |
 | **Shear** | Shears blocks and animals, collecting harvests into a worn Work Belt. | Shearing (shears) |
-| **Wrench** | Turns blocks **before their own right-click**, so furnaces, chests and Create machines with menus turn instead of opening. Crouch-use steps through all directions, or takes a Create machine apart into your Work Belt where it fits, and into your inventory otherwise. It **never strips a log**: a block that cannot turn that way says so. | Engineering for Create machines |
+| **Wrench** | Turns blocks **before their own right-click**, so furnaces, chests and Create machines with menus turn instead of opening. Crouch-use steps through all directions, or takes a Create machine apart into your Work Belt where it fits, and into your inventory otherwise. That includes commission targets such as a millstone, which Smart inspects instead. It **never strips a log**: a block that cannot turn that way says so. | Engineering for Create machines |
 | **Golem Link** | Uses Golem Link on docks, storage and fluid ports; right-click in the air reports the linked worker. Crouch-use a dock for mobility settings. | — |
 | **Measure**, **Survey Compass** | The fitted survey instrument. | The instrument fitted |
 

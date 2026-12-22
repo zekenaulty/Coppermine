@@ -145,7 +145,10 @@ public final class OmniWrenchCreateGameTests {
         h.succeed();
     }
 
-    /** Crouched, a machine comes apart into the Work Belt where it fits; with no belt it lands in the inventory as before. */
+    /**
+     * Crouched in Wrench mode, a machine comes apart into the Work Belt where it fits, even a millstone that Smart would
+     * inspect for its commission; with no belt it lands in the inventory as before.
+     */
     @GameTest(template = "test_room", timeoutTicks = 20)
     public static void crouchWrenchingPacksTheMachineIntoTheWorkBelt(GameTestHelper h) {
         var p = engineer(h);
@@ -167,6 +170,15 @@ public final class OmniWrenchCreateGameTests {
         click(beltless, h, Direction.UP, Region.CENTER, true);
         h.assertTrue(h.getBlockState(SPOT).isAir() && beltless.getInventory().countItem(millstone.getBlock().asItem()) == 1,
             "with no belt the millstone should land in the inventory");
+
+        // Smart keeps the commission inspection on a crouched millstone.
+        var smart = OmniToolGameTests.smith(h);
+        OmniInteractionGameTests.localConnection(smart);
+        smart.setItemInHand(InteractionHand.MAIN_HAND, OmniTool.add(OmniToolGameTests.fresh(), OmniTool.Function.ENGINEERING));
+        put(h, millstone);
+        click(smart, h, Direction.UP, Region.CENTER, true);
+        h.assertTrue(h.getBlockState(SPOT).is(millstone.getBlock()) && smart.getInventory().countItem(millstone.getBlock().asItem()) == 0,
+            "crouched Smart should inspect the millstone, not take it apart");
         h.succeed();
     }
 }
