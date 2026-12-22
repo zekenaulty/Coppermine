@@ -43,6 +43,14 @@ public final class OmniExplicitModeGameTests {
             new BlockHitResult(Vec3.atCenterOf(at).relative(face, .5), face, at, false));
     }
 
+    /** A use aimed at one of the face's nine regions as the player sees it (#400). */
+    private static InteractionResult use(ServerPlayer p, GameTestHelper h, BlockPos local, Direction face, WrenchTurn.Region region) {
+        p.setShiftKeyDown(false);
+        var at = h.absolutePos(local);
+        return p.gameMode.useItemOn(p, h.getLevel(), p.getMainHandItem(), InteractionHand.MAIN_HAND,
+            new BlockHitResult(WrenchTurn.Basis.of(face, p.getDirection()).aim(at, region), face, at, false));
+    }
+
     private static BlockState place(GameTestHelper h, BlockPos local, BlockState state) {
         h.setBlock(local, state);
         h.setBlock(local.above(), Blocks.AIR);
@@ -64,12 +72,16 @@ public final class OmniExplicitModeGameTests {
             "explicit Wrench offers stripping or pathing to other mods");
         var spot = new BlockPos(2, 2, 2);
         for (var block : List.of(Blocks.OAK_LOG, Blocks.STRIPPED_OAK_LOG)) {
-            // Upright: a quarter turn about the vertical changes nothing, so it says so and leaves the log alone.
+            // Upright: the top face's centre turns it about the vertical, which changes nothing, so it says so and leaves it alone.
             place(h, spot, log(block, Direction.Axis.Y));
-            var r = use(p, h, spot, Direction.NORTH, false);
+            var r = use(p, h, spot, Direction.UP, false);
             h.assertTrue(!r.consumesAction() || r == InteractionResult.FAIL, "an upright " + block + " in Wrench returned " + r);
             h.assertTrue(at(h, spot).equals(log(block, Direction.Axis.Y)), "Wrench changed an upright " + block + ": " + at(h, spot));
+            // The centre of a side turns it clockwise about that face, so it lies down across the face, bark and all.
+            use(p, h, spot, Direction.NORTH, false);
+            h.assertTrue(at(h, spot).equals(log(block, Direction.Axis.X)), "Wrench did not lay an upright " + block + " down: " + at(h, spot));
             // Crouched: steps through the axes, keeping the bark as it was.
+            place(h, spot, log(block, Direction.Axis.Y));
             use(p, h, spot, Direction.NORTH, true);
             h.assertTrue(at(h, spot).is(block) && at(h, spot).getValue(BlockStateProperties.AXIS) != Direction.Axis.Y,
                 "crouched Wrench did not turn an upright " + block + " or stripped it: " + at(h, spot));
@@ -78,10 +90,10 @@ public final class OmniExplicitModeGameTests {
             use(p, h, spot, Direction.UP, false);
             h.assertTrue(at(h, spot).equals(log(block, Direction.Axis.Z)), "Wrench did not turn a lying " + block + ": " + at(h, spot));
         }
-        // A furnace turns rather than opens.
+        // A furnace turns rather than opens: the left third of its front swings it away to the left.
         var furnace = new BlockPos(4, 2, 2);
         place(h, furnace, Blocks.FURNACE.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
-        use(p, h, furnace, Direction.NORTH, false);
+        use(p, h, furnace, Direction.NORTH, WrenchTurn.Region.LEFT);
         h.assertTrue(at(h, furnace).getValue(BlockStateProperties.HORIZONTAL_FACING) == Direction.EAST
             && p.containerMenu == p.inventoryMenu, "Wrench opened the furnace or did not turn it: " + at(h, furnace));
         h.succeed();

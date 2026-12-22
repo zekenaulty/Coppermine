@@ -44,7 +44,7 @@ A new tool has a **copper core**. It mines at stone tier, has 180 durability and
 | Copper | Left alone, so right-click stays free for your off hand | Choose **Strip** to scrape oxidation or remove wax |
 | Grass, dirt, podzol, mycelium, coarse & rooted dirt | **Shovel:** makes dirt paths (and douses campfires) | **Shift + right-click:** tills soil with the fitted **Tilling** hoe function |
 | Sheep, mooshrooms, full beehives, pumpkins & vine tips | **Auto-shears** once **Shearing** is added, routing harvest drops into a worn Work Belt | Leaves, cobwebs and wool also mine fast while keeping natural tree drops |
-| Other rotatable blocks (stairs, glazed terracotta, pillars, observers, pistons) | Turns 90° clockwise about the vertical | **Shift + right-click** steps through all valid facings or axes |
+| Other rotatable blocks (stairs, glazed terracotta, pillars, observers, pistons) | Turns a quarter the way the clicked part of the face asks (see **Aim the turn**) | **Shift + right-click** steps through all valid facings or axes, and flips a single slab between the bottom and top of its block |
 | Non-rotatable blocks (stone, ores, planks) | Leaves right-click unused for offhand torches, blocks or food | — |
 
 **Omni Functions and explicit modes.** Press **Shift + middle mouse** (`Omni Functions` under **Coppermine Equipment** in Controls) to check your equipped Work Belt, adjust Maintenance settings, or choose the **right-click mode**. Smart is the default. Choose an explicit mode when you want one job and nothing else:
@@ -65,7 +65,16 @@ Each tool remembers its own mode across swaps, saves and restarts, and its head 
 
 **Golem Link.** Press **R** (`Golem Link` under **Coppermine Equipment**) while holding the Omni-Tool and looking at a golem dock or walking worker to pair it, press **Shift + R** on a golem to open its Power and Routes menu, press **R** on a storage or fluid block face to toggle port registration, or press **R** in the open to inspect the linked worker.
 
-**Wrench rules.** Halves of multi-block structures (doors, beds, tall plants, double chests and extended pistons) and turns that would leave a block unable to stand are refused. Without **Engineering**, Create machines decline rotation and explain how to fit a Create Wrench at a Project Table.
+**Wrench rules.** Halves of multi-block structures (doors, beds, tall plants, double chests and extended pistons) and turns that would leave a block unable to stand are refused.
+
+**Aim the turn.** Smart, Wrench and Ctrl turns of ordinary blocks read where you click a face, split into a 3×3 grid as you see it. Click the part you want to move:
+
+| Upper left: tip, then swing | **Top:** pushes the top away, so the bottom face comes toward you | Upper right: tip, then swing |
+| --- | --- | --- |
+| **Left:** pushes the left side away, so the right face comes toward you | **Centre:** turns it clockwise about the face, as you see it | **Right:** pushes the right side away, so the left face comes toward you |
+| Lower left: tip, then swing | **Bottom:** pushes the bottom away, so the top face comes toward you | Lower right: tip, then swing |
+
+A corner does its top or bottom turn first and then its left or right turn, both about the axes you started with. On a side face, up is up. On a top face, the top of the grid is the side away from you; on a bottom face it is the side nearest you. So the centre of a top face always turns a block clockwise from above, as the old single turn did. The block takes one final state, and no intermediate one is placed. When a turn would leave a block as it was, such as an upright log turned about the vertical, or would need a state the block has no form for, such as a stair on its side, a slab on its edge or a hopper pointing up, nothing changes and the action bar says so. Signs, rails, buttons and other attached blocks turn only about the vertical. Create machines keep Create's own wrench behaviour. Without **Engineering**, Create machines decline rotation and explain how to fit a Create Wrench at a Project Table.
 
 **The line's inspector.** A working Omni-Tool, outside the two explicit survey modes, stands in wherever the line asks you to crouch-use a copper ingot or paper. It registers stations, arms the kiln, checks the press and the Hydraulic gauges, and reads fan and refinery trial marks, and it is never spent.
 

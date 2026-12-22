@@ -737,7 +737,8 @@ public final class OmniTool extends Item {
         if(has(s,Function.SHEARING)&&(state.is(Blocks.PUMPKIN)
             ||state.getBlock() instanceof net.minecraft.world.level.block.BeehiveBlock&&state.getValue(net.minecraft.world.level.block.BeehiveBlock.HONEY_LEVEL)==5
             ||probeAbility(ctx,state,Items.SHEARS,ItemAbilities.SHEARS_TRIM)))return true;
-        return OmniWrench.turn(state,ctx.getLevel(),ctx.getClickedPos(),shift)!=null;
+        return shift?OmniWrench.turn(state,ctx.getLevel(),ctx.getClickedPos(),true)!=null
+            :OmniWrench.plan(ctx,state).outcome()==WrenchTurn.Outcome.TURNED;
     }
     @Override public InteractionResult interactLivingEntity(ItemStack s,Player p,LivingEntity target,InteractionHand hand){
         var m=mode(s);
