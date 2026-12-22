@@ -52,6 +52,7 @@ public enum IndustrialProfile {
     public static IndustrialProfile active(MinecraftServer server) { return ACTIVE.getOrDefault(server, NORMAL); }
     public static IndustrialProfile client() { return remote; }
     public static void disconnect() { remote = NORMAL; }
+    static void syncClient(IndustrialProfile profile) { remote = java.util.Objects.requireNonNull(profile); }
 
     private record Sync(IndustrialProfile profile) implements CustomPacketPayload {
         static final Type<Sync> TYPE = new Type<>(Copperline.id("industrial_profile"));
@@ -62,7 +63,7 @@ public enum IndustrialProfile {
 
     static void register(IEventBus bus) {
         bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToClient(Sync.TYPE, Sync.CODEC,
-                (msg, context) -> context.enqueueWork(() -> remote = msg.profile)));
+                (msg, context) -> context.enqueueWork(() -> syncClient(msg.profile))));
         NeoForge.EVENT_BUS.addListener((OnDatapackSyncEvent e) -> e.getRelevantPlayers().forEach(
                 p -> PacketDistributor.sendToPlayer(p, new Sync(active(p.server)))));
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) ->

@@ -165,16 +165,19 @@ public final class MiningShop {
 
     /** One offer as JEI shows it: the shelf, what it sells, its price in experience points and what unlocks it. */
     public record Listing(String shelf,ItemStack stack,int cost,String requirement){}
+    public static int listingCount(){return STOCK.size();}
+    public static Listing listing(int index,IndustrialProfile profile){return toListing(STOCK.get(index),profile);}
     public static List<Listing> listings(){return listings(IndustrialProfile.NORMAL);}
     public static List<Listing> listings(IndustrialProfile profile){
-        return STOCK.stream().map(o -> {
-            var terms = o.prices().get(profile);
-            String requirement = o.requirement();
-            if (!terms.sold()) requirement = "Factory only on " + profile.id();
-            else if (terms.units() > 0) requirement = (requirement == null ? "" : requirement + ". ")
-                    + "Produce " + terms.units() + " on " + profile.id() + ".";
-            return new Listing(o.shelf().label,new ItemStack(o.item(),o.count()),terms.price(),requirement);
-        }).toList();
+        return STOCK.stream().map(o -> toListing(o,profile)).toList();
+    }
+    private static Listing toListing(Offer o,IndustrialProfile profile){
+        var terms = o.prices().get(profile);
+        String requirement = o.requirement();
+        if (!terms.sold()) requirement = "Factory only on " + profile.id();
+        else if (terms.units() > 0) requirement = (requirement == null ? "" : requirement + ". ")
+                + "Produce " + terms.units() + " on " + profile.id() + ".";
+        return new Listing(o.shelf().label,new ItemStack(o.item(),o.count()),terms.price(),requirement);
     }
 
     @SubscribeEvent public static void register(RegisterCommandsEvent e){

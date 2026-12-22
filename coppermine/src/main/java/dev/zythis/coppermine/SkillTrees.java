@@ -27,7 +27,7 @@ public final class SkillTrees {
         COMBAT("combat", "Monster Fighting", "Land confirmed attacks against hostile monsters. Allied creatures and players grant no practice.", "Combat"),
         SWORDSMANSHIP("swordsmanship", "Swordsmanship", "Attack hostile monsters in melee with a sword or an Omni-Tool fitted with Clockwork Blade in your main hand.", "Swordsmanship"),
         MARKSMANSHIP("marksmanship", "Marksmanship", "Hit hostile monsters with bow/crossbow arrows or flintlock shots. The skill follows you between weapons.", "Marksmanship"),
-        DEFENSE("defense", "Defense", "Take actual health damage from any source. Each point earns 2 Defense XP; fractions accumulate. Equipped Clockwork armor learns alongside you.", "Defense"),
+        DEFENSE("defense", "Defense", "Take actual health damage from any source. Each point earns 2 Defense XP; fractions accumulate. Hostile hits always train; above Easy, non-hostile hazards share a refilling allowance. Equipped Clockwork armor learns alongside you.", "Defense"),
         GENERAL("general", "General", "Spend Minecraft experience points on permanent everyday perks. Each learned perk can be switched off and on.", "");
 
         private final String id, title, description, ledger;
@@ -181,8 +181,8 @@ public final class SkillTrees {
             "mining_rhythm", "Quarry Rhythm", "Faster block breaking while using a pickaxe.", .05, Unit.PERCENT,
             "mining_prospector", "Prospector", "Adds percentage points to mineral-pocket chance during eligible mining or hand-sifting.", .02, Unit.PERCENT,
             "mining_deep_work", "Deep Work", "Adds percentage points to underwater mining speed; the ordinary underwater rate is 20%.", .10, Unit.PERCENT,
-            "mining_rich_seams", "Rich Seams", "More materials from mineral pockets. Ordinary block drops and stream flecks are unchanged.", .10, Unit.PERCENT,
-            "mining_mastery", "Quarry Mastery", "More materials from mineral pockets and hand-sifting with a mesh, including stream flecks. Smaller gains at every rank.", .50, Unit.PERCENT);
+            "mining_rich_seams", "Rich Seams", "More materials from mineral pockets. Rare single-item draws, block drops and stream flecks stay fixed.", .10, Unit.PERCENT,
+            "mining_mastery", "Quarry Mastery", "More materials from mineral pockets and mesh hand-sifting, including flecks. Rare single draws stay at one; smaller gains per rank.", .50, Unit.PERCENT);
         branch(nodes, Skill.HARVEST,
             "harvest_rhythm", "Woodland Rhythm", "Faster block breaking while using an axe.", .05, Unit.PERCENT,
             "harvest_gleaner", "Gleaner", "Adds percentage points to harvest-find chance on eligible harvests.", .02, Unit.PERCENT,
@@ -208,11 +208,11 @@ public final class SkillTrees {
             "combat_recovery", "Second Wind", "Restore health after personally killing a hostile monster, at most once every five seconds.", .50, Unit.HEALTH,
             HeartProgress.STRENGTH, "Heart Strength", "Each tier adds 1 HP to each of your 30 hearts. Buying a tier does not heal you.", 1.0, Unit.HEALTH);
         branch(nodes, Skill.SWORDSMANSHIP,
-            "sword_edge", "Tempered Edge", "Additional melee damage against hostile monsters when attacking with a sword in the main hand.", .03, Unit.PERCENT,
-            "sword_guard", "Sword Guard", "Less damage from hostile monsters while holding a sword in the main hand.", .03, Unit.PERCENT,
-            "sword_precision", "Measured Strike", "Additional charged melee damage against hostile monsters with a sword in the main hand; requires at least 90% attack charge.", .05, Unit.PERCENT,
-            "sword_tempo", "Sword Tempo", "Additional attack speed while holding a sword in the main hand.", .04, Unit.PERCENT,
-            "sword_mastery", "Swordmaster's Reach", "Additional entity reach while holding a sword in the main hand, with smaller gains at every rank. Block reach is unchanged.", .50, Unit.BLOCKS);
+            "sword_edge", "Tempered Edge", "Additional melee damage against hostile monsters when attacking with a sword or bladed Omni-Tool in the main hand.", .03, Unit.PERCENT,
+            "sword_guard", "Sword Guard", "Less damage from hostile monsters while holding a sword or bladed Omni-Tool in the main hand.", .03, Unit.PERCENT,
+            "sword_precision", "Measured Strike", "Additional 90%-charged melee damage against hostile monsters with a sword or bladed Omni-Tool in the main hand.", .05, Unit.PERCENT,
+            "sword_tempo", "Sword Tempo", "Additional attack speed while holding a sword or bladed Omni-Tool in the main hand.", .04, Unit.PERCENT,
+            "sword_mastery", "Swordmaster's Reach", "Additional entity reach while holding a sword or bladed Omni-Tool in the main hand; smaller gains per rank.", .50, Unit.BLOCKS);
         branch(nodes, Skill.MARKSMANSHIP,
             "marksmanship_ballistics", "Ballistics", "Additional damage against hostile monsters from bow/crossbow arrows and flintlock shots.", .03, Unit.PERCENT,
             "marksmanship_skirmisher", "Skirmisher", "Additional movement speed while holding a bow, crossbow or flintlock in either hand.", .02, Unit.PERCENT,
@@ -223,7 +223,7 @@ public final class SkillTrees {
             "defense_guard", "Steady Guard", "Less damage from hostile monsters. Adds to Battle Guard and Sword Guard, within their shared 50% limit.", .02, Unit.PERCENT,
             "defense_bracing", "Bracing", "Additional resistance to knockback. Works alongside armor and Impact Dampers.", .04, Unit.PERCENT,
             "defense_armor", "Plated Poise", "Additional armor while wearing at least one usable piece of Clockwork armor. Worn-out equipment does not activate this passive.", .50, Unit.ARMOR,
-            "defense_upkeep", "Careful Maintenance", "Less durability wear on Clockwork armor and accessories. Combines with Service Lining; repairs still use copper.", .05, Unit.PERCENT,
+            "defense_upkeep", "Careful Maintenance", "Less durability wear on Clockwork armor and accessories. Combines with Service Lining; repairs use the active core metal.", .05, Unit.PERCENT,
             "defense_mastery", "Bulwark Mastery", "Additional toughness while wearing usable Clockwork armor, with smaller gains at every rank.", 2.0, Unit.TOUGHNESS);
         // Append only: the original forty purchase IDs, saved allocations and prices remain unchanged.
         mastery(nodes, Skill.MINING, "mining_prospecting_mastery", "Prospecting Mastery",
@@ -247,9 +247,9 @@ public final class SkillTrees {
         mastery(nodes, Skill.COMBAT, "combat_endurance_mastery", "Battle Endurance",
             "Less damage from hostile monsters, within the existing shared 50% reduction limit. Smaller gains at every rank.", "combat_recovery", .10, Unit.PERCENT);
         mastery(nodes, Skill.SWORDSMANSHIP, "sword_precision_mastery", "Precision Mastery",
-            "Additional sword damage against hostile monsters with at least 90% attack charge. Shares the existing total damage limit; smaller gains at every rank.", "sword_precision", .15, Unit.PERCENT);
+            "Additional 90%-charged damage with a sword or bladed Omni-Tool against hostile monsters. Shares the total damage limit; smaller gains per rank.", "sword_precision", .15, Unit.PERCENT);
         mastery(nodes, Skill.SWORDSMANSHIP, "sword_tempo_mastery", "Tempo Mastery",
-            "Additional attack speed while holding a sword in the main hand. Smaller gains at every rank.", "sword_tempo", .12, Unit.PERCENT);
+            "Additional attack speed while holding a sword or bladed Omni-Tool in the main hand. Smaller gains at every rank.", "sword_tempo", .12, Unit.PERCENT);
         side(nodes, Skill.MINING, "mining_discoveries", "Mineral Discoveries",
             "Optional new pocket specimens. Each successful pocket has one separate 25% chance to add a known, unlocked specimen. Four ranks open at Mining levels 5, 15, 25 and 40; first obtain each material. Never required for another mastery.",
             "mining_deep_work", "mining_rich_seams", 4, 1, Unit.REWARDS);
@@ -299,7 +299,7 @@ public final class SkillTrees {
         technique(nodes, Skill.COMBAT, "combat_outnumbered", "Watch Your Flanks",
             "A hostile hit warns you if at least three visible attackers within eight blocks target you. Five seconds between warnings.", "combat_guard");
         technique(nodes, Skill.SWORDSMANSHIP, "sword_riposte", "Riposte",
-            "Block a hostile melee hit. Strike that attacker with a 90% charged sword within 1.5 seconds for extra knockback.", "sword_guard");
+            "Block a hostile melee hit. Strike that attacker with a 90%-charged sword or bladed Omni-Tool within 1.5 seconds for extra knockback.", "sword_guard");
         technique(nodes, Skill.DEFENSE, "defense_deflect", "Deflection",
             "A hostile blow blocked in the first half second saves your shield from wear.", "defense_bracing");
         add(nodes, "marksmanship_conservation", Skill.MARKSMANSHIP, "Cartridge Care",

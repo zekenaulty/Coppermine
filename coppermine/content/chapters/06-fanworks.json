@@ -51,9 +51,9 @@
         "fanworks.wash_trial"
       ],
       "text": [
-        "At a Project Table assemble four Encased Fans, one depot, one Create fluid tank, a glass block and two fluid pipes. Take the chamber from the table yourself.",
+        "Look up Hydraulic Washing Chamber in JEI for your active difficulty. On Normal, assemble four Encased Fans, one depot, one Create fluid tank, a glass block and two fluid pipes at a Project Table (Easy omits the glass; Expert uses a Ceramic Seal and Extreme uses a Thermal Regulator). Take the chamber from the table yourself.",
         "Feed a bucket of water into the front coupling. Connect a turning shaft to either side. Hoppers and chutes feed from above and extract below. You can also offer a sample at the front and collect finished goods with an empty hand. Keep the washer’s outlet clear for all products.",
-        "Try a dry iron pile. Take both washed piles down to the kiln. One bucket stays in the chamber while work continues. A pipe and mechanical pump can fill or drain the same front port."
+        "Try a dry iron pile. Take both washed piles down to the kiln. One bucket stays in the chamber while work continues. A pipe and Mechanical Pump can fill or drain the same front port (check JEI on Expert and Extreme, where pumps add a Ceramic Seal and, on Extreme, two Mill Bushings)."
       ],
       "facts": [
         "coppermine:fanworks/made_chamber"
@@ -107,7 +107,7 @@
       ],
       "text": [
         "Ada struck “replacement furnace” off the order. “The old one has my hinges and my good drawer stops. Send the fitter.”",
-        "Craft the exchanger at a Project Table using an Encased Fan, a fluid tank, two pipes, two copper sheets, two brick blocks and iron bars. Put it directly underneath your existing Integrated Kiln. Attach a shaft on either side and fill its front coupling with one bucket of lava.",
+        "Look up Thermal Exchanger in JEI and fabricate it at a Project Table. On Normal it uses an Encased Fan, a fluid tank, two pipes, two copper sheets, two brick blocks and iron bars (Easy omits the copper sheets; Expert replaces one sheet with a Thermal Regulator, and Extreme uses a Reinforced Frame Bank and Thermal Regulator Bank). Put it directly underneath your existing Integrated Kiln. Attach a shaft on either side and fill its front coupling with one bucket of lava.",
         "Try sand or assay stock with the fuel reserve empty. End the shift by reclaiming the lava with an empty bucket. Food still needs fuel. Keep the kiln’s feed and outlet clear of the exchanger."
       ],
       "facts": [

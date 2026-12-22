@@ -66,7 +66,12 @@ public final class CopperlineJEI implements IModPlugin {
      * One page entry: inputs and catalysts on the left, outputs on the right, then a few lines of explanation. Each
      * slot is a list so a tag (any burnable log, any soil) cycles.
      */
-    public record Note(List<List<ItemStack>> inputs,List<ItemStack> catalysts,List<List<ItemStack>> outputs,List<Component> lines){}
+    public record Note(List<List<ItemStack>> inputs,List<ItemStack> catalysts,List<List<ItemStack>> outputs,java.util.function.Supplier<List<Component>> text){
+        public Note(List<List<ItemStack>> inputs,List<ItemStack> catalysts,List<List<ItemStack>> outputs,List<Component> lines){
+            this(inputs,catalysts,outputs,()->lines);
+        }
+        public List<Component> lines(){return text.get();}
+    }
 
     @Override public ResourceLocation getPluginUid(){return ResourceLocation.fromNamespaceAndPath("coppermine","copperline");}
 
@@ -172,19 +177,28 @@ public final class CopperlineJEI implements IModPlugin {
         return String.format(java.util.Locale.ROOT,"%.1f",dev.zythis.coppermine.LavaWellEntity.ticksPerBucket(core,heat,rpm)/20);
     }
 
-    static List<Note> shelf(){
-        var out=new ArrayList<Note>();
-        var profile=IndustrialProfile.client();
-        for(var l:MiningShop.listings(profile)){
-            var lines=new ArrayList<Component>();
-            lines.add(Component.literal(l.shelf()+" · "+profile.id()));
-            if(l.cost()==0)lines.add(Component.literal(l.requirement()));
-            else{
-                lines.add(Component.literal(l.cost()+" XP"));
-                lines.add(l.requirement()==null?line("jei.coppermine.supply_shelf.open"):line("jei.coppermine.supply_shelf.locked",l.requirement()));
-                lines.add(line("jei.coppermine.supply_shelf.how"));
-            }
-            out.add(new Note(List.of(),List.of(),List.of(List.of(l.stack())),lines));
+    static List<Component> shelfLines(MiningShop.Listing l,IndustrialProfile profile){
+        var lines=new ArrayList<Component>();
+        lines.add(Component.literal(l.shelf()+" · "+profile.id()));
+        if(l.cost()==0)lines.add(Component.literal(l.requirement()));
+        else{
+            lines.add(Component.literal(l.cost()+" XP"));
+            lines.add(l.requirement()==null?line("jei.coppermine.supply_shelf.open"):line("jei.coppermine.supply_shelf.locked",l.requirement()));
+            lines.add(line("jei.coppermine.supply_shelf.how"));
+        }
+        return List.copyOf(lines);
+    }
+
+    public static List<Note> shelf(){
+        int count=MiningShop.listingCount();
+        var out=new ArrayList<Note>(count);
+        for(int i=0;i<count;i++){
+            int index=i;
+            var stack=MiningShop.listing(index,IndustrialProfile.NORMAL).stack();
+            out.add(new Note(List.of(),List.of(),List.of(List.of(stack)),()->{
+                var profile=IndustrialProfile.client();
+                return shelfLines(MiningShop.listing(index,profile),profile);
+            }));
         }
         return out;
     }

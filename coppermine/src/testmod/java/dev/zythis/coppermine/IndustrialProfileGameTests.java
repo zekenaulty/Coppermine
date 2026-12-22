@@ -123,4 +123,107 @@ public final class IndustrialProfileGameTests {
         }
         h.succeed();
     }
+
+    @GameTest(template = "test_room")
+    public static void tooltipsAndSupplyShelfNotesTrackActiveModeNotQueuedNextStart(GameTestHelper h) throws Exception {
+        var server = h.getLevel().getServer();
+        var resources = server.getResourceManager();
+        var dir = Files.createTempDirectory("copperline-tooltip-modes");
+        // Build JEI Supply Shelf notes while client profile is NORMAL (matching login before OnDatapackSyncEvent).
+        IndustrialProfile.disconnect();
+        var shelf = dev.zythis.coppermine.compat.CopperlineJEI.shelf();
+        try {
+            var activeBefore = IndustrialProfile.active(server);
+            var queued = ProfileJournal.read(dir).request(dir, IndustrialProfile.EXTREME, "operator");
+            h.assertTrue("extreme".equals(queued.pending()) && "normal".equals(queued.active())
+                    && IndustrialProfile.active(server) == activeBefore,
+                    "queueing a future mode altered the active mode");
+
+            for (var part : IndustrialParts.NAMES) {
+                h.assertTrue(resources.getResource(Copperline.id("recipe/industry/" + part + ".json")).isPresent(),
+                        "missing always-on manufacturing recipe for " + part);
+            }
+
+            for (var mode : IndustrialProfile.values()) {
+                IndustrialProfile.syncClient(mode);
+                String prefix = "industrial_profiles/" + mode.id();
+                var overlayFiles = mode == IndustrialProfile.NORMAL
+                        ? java.util.Map.<ResourceLocation, net.minecraft.server.packs.resources.Resource>of()
+                        : resources.listResources(prefix, p -> p.getPath().endsWith(".json"));
+                var overlayText = new StringBuilder();
+                for (var res : overlayFiles.values()) {
+                    try (var in = res.open()) {
+                        overlayText.append(new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8)).append('\n');
+                    }
+                }
+                String recipesBlob = overlayText.toString();
+
+                for (var part : IndustrialParts.NAMES) {
+                    boolean consumedByOverlay = mode != IndustrialProfile.NORMAL
+                            && recipesBlob.contains("\"coppermine:" + part + "\"");
+                    h.assertTrue(IndustrialParts.usedInMachines(part, mode) == consumedByOverlay,
+                            "machine-use classification drifted from profile recipes for " + part + " on " + mode);
+
+                    var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(Copperline.id(part));
+                    var lines = new java.util.ArrayList<net.minecraft.network.chat.Component>();
+                    item.appendHoverText(new net.minecraft.world.item.ItemStack(item),
+                            net.minecraft.world.item.Item.TooltipContext.EMPTY, lines,
+                            net.minecraft.world.item.TooltipFlag.NORMAL);
+                    h.assertTrue(lines.size() == 2
+                            && lines.get(0).getString().equals(IndustrialParts.sharedFallback(part))
+                            && lines.get(1).getString().equals(IndustrialParts.modeFallback(part, mode)),
+                            "unexpected tooltip text for " + part + " on " + mode + ": " + lines);
+                }
+
+                // Verify explicit controls (Mechanical Drill, Solar Heat Receiver, Coppermine Conduit, Mechanical Pump).
+                boolean hasSolarOverride = overlayFiles.containsKey(
+                        Copperline.id(prefix + "/coppermine/solar_heat_receiver.json"));
+                boolean hasPumpOverride = overlayFiles.containsKey(
+                        Copperline.id(prefix + "/create/crafting/kinetics/mechanical_pump.json"));
+                h.assertTrue(hasSolarOverride == (mode != IndustrialProfile.NORMAL)
+                        && hasPumpOverride == (mode == IndustrialProfile.EXPERT || mode == IndustrialProfile.EXTREME),
+                        "unexpected control recipe overrides on " + mode);
+
+                assertShelfControl(h, shelf, mode, "create:mechanical_drill", switch (mode) {
+                    case EASY -> "39 XP";
+                    case NORMAL -> "48 XP";
+                    case EXPERT -> "72 XP";
+                    case EXTREME -> "Factory only on extreme";
+                });
+                assertShelfControl(h, shelf, mode, "coppermine:solar_heat_receiver", switch (mode) {
+                    case EASY -> "77 XP";
+                    case NORMAL -> "96 XP";
+                    case EXPERT -> "Factory only on expert";
+                    case EXTREME -> "Factory only on extreme";
+                });
+                assertShelfControl(h, shelf, mode, "coppermine:copperline_conduit", switch (mode) {
+                    case EASY -> "32 XP";
+                    case NORMAL -> "56 XP";
+                    case EXPERT -> "102 XP";
+                    case EXTREME -> "330 XP";
+                });
+            }
+
+            IndustrialProfile.disconnect();
+            assertShelfControl(h, shelf, IndustrialProfile.NORMAL, "create:mechanical_drill", "48 XP");
+        } finally {
+            IndustrialProfile.disconnect();
+            Files.deleteIfExists(dir.resolve(ProfileJournal.FILE));
+            Files.deleteIfExists(dir);
+        }
+        h.succeed();
+    }
+
+    private static void assertShelfControl(GameTestHelper h, List<dev.zythis.coppermine.compat.CopperlineJEI.Note> shelf,
+            IndustrialProfile mode, String itemId, String expectedTerm) {
+        var target = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse(itemId));
+        var note = shelf.stream()
+                .filter(n -> !n.outputs().isEmpty() && !n.outputs().getFirst().isEmpty()
+                        && n.outputs().getFirst().getFirst().is(target))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError("Missing Supply Shelf note for " + itemId));
+        var rendered = String.join(" | ", note.lines().stream().map(net.minecraft.network.chat.Component::getString).toList());
+        h.assertTrue(rendered.contains(" · " + mode.id()) && rendered.contains(expectedTerm),
+                "Supply Shelf note for " + itemId + " did not update to " + mode + " (" + expectedTerm + "): " + rendered);
+    }
 }

@@ -285,6 +285,51 @@ class Authoring(unittest.TestCase):
             quests.review_draft(self.book, draft, self.data)
         self.assertEqual(before, self.book)
 
+    def test_difficulty_mode_guidance_and_control_numbers(self):
+        chapters = {c["id"]: {q["id"]: " ".join(q["text"]) for q in c["quests"]}
+                    for c in quests.approved(quests.CHAPTERS)}
+        lang = quests.load(quests.RES.parent / "assets/coppermine/lang/en_us.json")
+
+        milling = quests.load(quests.RES / "create/recipe/milling/gravel.json")
+        crushing = quests.load(quests.RES / "create/recipe/crushing/gravel.json")
+        mill_coal = next(r["chance"] for r in milling["results"] if r.get("id") == "coppermine:coal_dust")
+        crush_coal = next(r["chance"] for r in crushing["results"] if r.get("id") == "coppermine:coal_dust")
+        self.assertEqual(mill_coal, 0.1875)
+        self.assertEqual(crush_coal, 0.7)
+        self.assertIn("18.75% (3 in 16)", lang["item.coppermine.assay.coal_source"])
+        self.assertIn("70%", lang["item.coppermine.assay.coal_wheels"])
+        self.assertIn("18.75% (three-in-sixteen)", chapters["assay"]["first_sample"])
+        self.assertIn("70%", chapters["assay"]["wheel_trial"])
+
+        terms = quests.shop_terms(quests.load(quests.RES / "coppermine/copperline/shop.json"))["drill"]
+        self.assertEqual([terms[m] for m in ("easy", "normal", "expert", "extreme")], [(39, 0), (48, 0), (72, 1), (0, 0)])
+        drill_text = chapters["quarryworks"]["mill_trial"]
+        for snippet in ("39 XP on Easy", "48 XP on Normal", "72 XP on Expert after crafting one drill", "factory-only on Extreme"):
+            self.assertIn(snippet, drill_text)
+
+        self.assertIn("next world start", chapters["fieldwork"]["open_ledger"])
+        self.assertIn("half of that 1.5× bench rate", chapters["fieldwork"]["project_table"])
+        self.assertIn("Mechanical Pump", chapters["fanworks"]["made_chamber"])
+        self.assertIn("Solar Heat Receiver", chapters["quarryworks"]["solar_foundry"])
+        self.assertIn("Redstone Grit", chapters["quarryworks"]["refinery_works"])
+        self.assertIn("Geared Tool Bearing", chapters["quarryworks"]["advanced_refinery"])
+
+        gearbox_jei = lang["jei.coppermine.compound_gearbox.crafting"]
+        for snippet in ("Project Table", "two-stage gear train", "Mill Bushing"):
+            self.assertIn(snippet, gearbox_jei)
+        self.assertNotIn("no drawing", gearbox_jei.lower())
+
+        geared_line = chapters["hydraulics"]["geared_line"]
+        for snippet in ("Four times as fast", "Mill Bushing"):
+            self.assertIn(snippet, geared_line)
+        self.assertNotIn("no drawing", geared_line.lower())
+
+        for part in ("pressure_frame", "mill_bushing", "ceramic_seal", "thermal_regulator", "frame_bank", "regulator_bank"):
+            self.assertIn(f"item.coppermine.{part}.tooltip", lang)
+            for mode in ("easy", "normal", "expert", "extreme"):
+                line = lang[f"item.coppermine.{part}.mode.{mode}"]
+                self.assertTrue(line.startswith(f"Active mode: {mode} • "), line)
+
 
 if __name__ == "__main__":
     unittest.main()
