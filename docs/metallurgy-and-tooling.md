@@ -38,9 +38,10 @@ A new tool has a **copper core**. It mines at stone tier, has 180 durability and
 
 | Target | Right-click | Alternate / Override |
 | --- | --- | --- |
-| Create & non-GUI Create-integrated blocks | Auto-wrenches once **Engineering** is added | **Shift + right-click** picks up machines (or inspects commission targets); **Ctrl + Shift + right-click** always sneak-wrenches |
+| Create machines | Their own right-click comes first: a Postbox opens its menu and a Depot takes or hands back items. A machine with nothing of its own to do turns once **Engineering** is added | **Shift + right-click** picks up machines (or inspects commission targets); **Ctrl + right-click** turns a machine instead of opening it; **Ctrl + Shift + right-click** always sneak-wrenches |
 | GUI workstations & containers (chests, furnaces, golem docks, Advanced Refineries, Precision Extractors) | Opens the inventory or workstation menu | **Ctrl + right-click** rotates; **Ctrl + Shift + right-click** sneak-wrenches / steps all 6 facings |
-| Logs, stems, bamboo & copper | Strips bark, scrapes oxidation, removes wax | **Ctrl / Ctrl + Shift + right-click** turns log axis without stripping; already-stripped logs rotate directly |
+| Logs, stems & bamboo blocks | Turn like other pillars and **keep their bark**: Smart never strips, because a turn may have been meant and bark can't go back on | **Shift + right-click** steps the axis; choose **Strip** to strip |
+| Copper | Left alone, so right-click stays free for your off hand | Choose **Strip** to scrape oxidation or remove wax |
 | Grass, dirt, podzol, mycelium, coarse & rooted dirt | **Shovel:** makes dirt paths (and douses campfires) | **Shift + right-click:** tills soil with the fitted **Tilling** hoe function |
 | Sheep, mooshrooms, full beehives, pumpkins & vine tips | **Auto-shears** once **Shearing** is added, routing harvest drops into a worn Work Belt | Leaves, cobwebs and wool also mine fast while keeping natural tree drops |
 | Other rotatable blocks (stairs, glazed terracotta, pillars, observers, pistons) | Turns 90° clockwise about the vertical | **Shift + right-click** steps through all valid facings or axes |
@@ -50,7 +51,7 @@ A new tool has a **copper core**. It mines at stone tier, has 180 durability and
 
 | Mode | Right-click | Needs |
 | --- | --- | --- |
-| **Smart** | Acts by target, as in the table above. | — |
+| **Smart** | Lets the block's own right-click go first, then acts by target, as in the table above. Never strips, scrapes or removes wax. | — |
 | **Mine** | Nothing: right-click stays free for blocks and your off hand. Mining and attacking work as usual. | — |
 | **Strip** | Strips logs, scrapes copper and removes wax. | — |
 | **Path** | Makes dirt paths and puts out campfires. | — |

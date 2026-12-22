@@ -101,8 +101,9 @@ public final class OmniTool extends Item {
         public static final Codec<Function> CODEC=StringRepresentable.fromEnum(Function::values);
     }
     /**
-     * Right-click mode, chosen in Omni Functions (#400). {@link Mode#SMART}, the default, strips, paths, Shift-tills,
-     * shears and wrenches by target. The explicit modes do only their own job: Mine leaves right-click free, Strip, Path,
+     * Right-click mode, chosen in Omni Functions (#400). {@link Mode#SMART}, the default, lets the block's own right-click
+     * go first, then paths, Shift-tills, shears and turns by target; it never strips, scrapes or removes wax, which change
+     * a block for good when a turn may have been meant. The explicit modes do only their own job: Mine leaves right-click free, Strip, Path,
      * Till and Shear use their function alone, Wrench turns blocks before their own right-click and never strips, and
      * Link works Golem Links. Installed survey instruments claim right-click while selected.
      */
@@ -591,7 +592,7 @@ public final class OmniTool extends Item {
         boolean shear=ItemAbilities.DEFAULT_SHEARS_ACTIONS.contains(a)&&has(s,Function.SHEARING);
         // An explicit mode offers only its own action, so Wrench, Mine and Link never strip, path, till or shear (#400).
         return switch(m){
-            case SMART->strip||path||till||shear;
+            case SMART->path||till||shear;
             case STRIP->strip;
             case PATH->path;
             case TILL->till;
@@ -622,8 +623,9 @@ public final class OmniTool extends Item {
     @Override public void postHurtEnemy(ItemStack s,LivingEntity target,LivingEntity attacker){s.hurtAndBreak(2,attacker,EquipmentSlot.MAINHAND);}
     /**
      * Before-block hook: {@code Ctrl} / {@code Shift + Ctrl} forces wrench override on anything, conduits open/toggle
-     * their ports, Survey Cord measures without flipping switches, and non-GUI Create {@link IWrenchable} blocks
-     * auto-wrench once Engineering is fitted.
+     * their ports, Survey Cord measures without flipping switches, and explicit Wrench turns ahead of menus. Smart turns
+     * nothing here: a machine's own right-click (its menu, its item slot) goes first, and {@link #useOn} turns it only
+     * when the machine had nothing of its own to do (#400).
      */
     @Override public InteractionResult onItemUseFirst(ItemStack s,UseOnContext ctx){
         var level=ctx.getLevel();var pos=ctx.getClickedPos();var state=level.getBlockState(pos);
@@ -648,12 +650,6 @@ public final class OmniTool extends Item {
             if(state.getBlock() instanceof IWrenchable&&!has(s,Function.ENGINEERING))return InteractionResult.PASS;
             return OmniWrench.forceUse(ctx);
         }
-        if(m!=Mode.SMART)return InteractionResult.PASS;
-        boolean shift=player!=null&&player.isShiftKeyDown();
-        if(state.getBlock() instanceof IWrenchable wrenchable&&OmniWrench.autoWrenchable(state.getBlock(),shift)){
-            if(!has(s,Function.ENGINEERING))return InteractionResult.PASS;
-            return OmniWrench.wrenchCreate(ctx,state,wrenchable);
-        }
         return InteractionResult.PASS;
     }
     @Override public InteractionResult useOn(UseOnContext ctx){
@@ -668,12 +664,12 @@ public final class OmniTool extends Item {
         if(broken(s)){
             return wouldActOn(ctx,s,state,shift)?warnWorn(s,player):InteractionResult.PASS;
         }
-        if(state.getBlock() instanceof IWrenchable&&OmniWrench.autoWrenchable(state.getBlock(),shift)&&!has(s,Function.ENGINEERING)){
-            if(player instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("message.coppermine.omni_tool.needs_engineering").withStyle(ChatFormatting.YELLOW),true);
-            return InteractionResult.FAIL;
-        }
-        var axe=useToolAs(ctx,s,Items.IRON_AXE,Function.WOODCUTTING);
-        if(axe.consumesAction())return axe;
+        // Smart reaches here only once the block's own right-click has passed, or when crouching skips it. A Create machine
+        // with nothing of its own to do turns, and crouched it comes apart into the inventory, as a Create wrench would (#400).
+        if(state.getBlock() instanceof IWrenchable wrenchable&&OmniWrench.autoWrenchable(state.getBlock(),shift))
+            return OmniWrench.wrenchCreate(ctx,state,wrenchable);
+        // No axe work: stripping, scraping and wax removal can't be undone and a turn may have been meant, so a log turns
+        // with its bark on and copper is left alone. Strip mode does them (#400).
         if(shift){
             if(has(s,Function.TILLING)){
                 var hoe=useToolAs(ctx,s,Items.IRON_HOE,Function.TILLING);
@@ -735,9 +731,6 @@ public final class OmniTool extends Item {
     }
     private static boolean wouldActOn(UseOnContext ctx,ItemStack s,BlockState state,boolean shift){
         if(state.getBlock() instanceof IWrenchable)return OmniWrench.autoWrenchable(state.getBlock(),shift);
-        if(probeAbility(ctx,state,Items.IRON_AXE,ItemAbilities.AXE_STRIP)
-            ||probeAbility(ctx,state,Items.IRON_AXE,ItemAbilities.AXE_SCRAPE)
-            ||probeAbility(ctx,state,Items.IRON_AXE,ItemAbilities.AXE_WAX_OFF))return true;
         if(shift?probeAbility(ctx,state,Items.IRON_HOE,ItemAbilities.HOE_TILL)
                 :(probeAbility(ctx,state,Items.IRON_SHOVEL,ItemAbilities.SHOVEL_FLATTEN)
                     ||probeAbility(ctx,state,Items.IRON_SHOVEL,ItemAbilities.SHOVEL_DOUSE)))return true;

@@ -87,7 +87,7 @@ public final class OmniExplicitModeGameTests {
         h.succeed();
     }
 
-    /** #400: each explicit mode does its own job and nothing else; Smart still does them all. */
+    /** #400: each explicit mode does its own job and nothing else; Smart paths but never strips. */
     @GameTest(template = "test_room", timeoutTicks = 20)
     public static void eachExplicitModeDoesOnlyItsOwnJob(GameTestHelper h) {
         var logSpot = new BlockPos(2, 2, 2);
@@ -95,7 +95,7 @@ public final class OmniExplicitModeGameTests {
         record Expect(OmniTool.Mode mode, boolean strips, boolean paths) {}
         for (var expect : List.of(new Expect(OmniTool.Mode.MINE, false, false), new Expect(OmniTool.Mode.STRIP, true, false),
                 new Expect(OmniTool.Mode.PATH, false, true), new Expect(OmniTool.Mode.LINK, false, false),
-                new Expect(OmniTool.Mode.SMART, true, true))) {
+                new Expect(OmniTool.Mode.SMART, false, true))) {
             var p = holding(h, expect.mode());
             place(h, logSpot, log(Blocks.OAK_LOG, Direction.Axis.Y));
             place(h, grassSpot, Blocks.GRASS_BLOCK.defaultBlockState());
@@ -145,5 +145,94 @@ public final class OmniExplicitModeGameTests {
         h.assertTrue(OmniTool.Mode.CODEC.parse(NbtOps.INSTANCE, StringTag.valueOf("laser")).getOrThrow() == OmniTool.Mode.SMART,
             "an unknown saved mode did not load as Smart");
         h.succeed();
+    }
+
+    /** A player with a menu-capable connection, holding an Omni-Tool with Engineering in {@code mode}. */
+    private static ServerPlayer engineer(GameTestHelper h, OmniTool.Mode mode) {
+        var p = OmniToolGameTests.smith(h);
+        OmniInteractionGameTests.localConnection(p);
+        var tool = OmniTool.add(OmniToolGameTests.fresh(), OmniTool.Function.ENGINEERING);
+        p.setItemInHand(InteractionHand.MAIN_HAND, tool);
+        if (mode != OmniTool.Mode.SMART)
+            h.assertTrue(OmniActionPayload.select(OmniTool.id(tool), mode).apply(p), "selecting " + mode + " failed");
+        return p;
+    }
+
+    /**
+     * #400 owner decision: the same log, copper and Create machine across Smart, Strip, Wrench and Ctrl. Smart lets the
+     * machine's own right-click go first and never strips; Wrench and Ctrl turn ahead of the menu; Strip strips.
+     */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void smartKeepsBarkAndMenusWhileWrenchAndCtrlTurnAndStripStrips(GameTestHelper h) {
+        var spot = new BlockPos(2, 2, 2);
+        var postbox = createBlock("white_postbox");
+        BlockState box = postbox.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH);
+
+        // Smart: the log turns with its bark on, copper keeps its patina and wax, and the right-click stays free.
+        var smart = engineer(h, OmniTool.Mode.SMART);
+        place(h, spot, log(Blocks.OAK_LOG, Direction.Axis.X));
+        use(smart, h, spot, Direction.UP, false);
+        h.assertTrue(at(h, spot).equals(log(Blocks.OAK_LOG, Direction.Axis.Z)), "Smart stripped or did not turn a lying log: " + at(h, spot));
+        place(h, spot, log(Blocks.OAK_LOG, Direction.Axis.Y));
+        use(smart, h, spot, Direction.UP, true);
+        h.assertTrue(at(h, spot).is(Blocks.OAK_LOG) && at(h, spot).getValue(BlockStateProperties.AXIS) != Direction.Axis.Y,
+            "crouched Smart stripped or did not lay down an upright log: " + at(h, spot));
+        for (var copper : List.of(Blocks.WEATHERED_COPPER, Blocks.WAXED_COPPER_BLOCK)) {
+            place(h, spot, copper.defaultBlockState());
+            var r = use(smart, h, spot, Direction.UP, false);
+            h.assertTrue(at(h, spot).is(copper) && !r.consumesAction(), "Smart changed " + copper + " or kept the right-click: " + r);
+        }
+        // Smart: the Postbox opens and keeps its facing; crouched, it comes apart into the inventory.
+        place(h, spot, box);
+        use(smart, h, spot, Direction.UP, false);
+        // Opening sets the Postbox's own open flag, so compare the facing, not the whole state.
+        h.assertTrue(at(h, spot).is(postbox) && at(h, spot).getValue(BlockStateProperties.HORIZONTAL_FACING) == Direction.NORTH
+            && smart.containerMenu != smart.inventoryMenu, "Smart turned the Postbox or did not open it: " + at(h, spot));
+        smart.closeContainer();
+        use(smart, h, spot, Direction.UP, true);
+        h.assertTrue(at(h, spot).isAir() && smart.getInventory().countItem(postbox.asItem()) == 1,
+            "crouched Smart did not pick the Postbox up: " + at(h, spot));
+        // Smart: a Create machine with nothing of its own to do still turns once Engineering is fitted.
+        var shaft = createBlock("shaft");
+        place(h, spot, shaft.defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
+        use(smart, h, spot, Direction.NORTH, false);
+        h.assertTrue(at(h, spot).is(shaft) && at(h, spot).getValue(BlockStateProperties.AXIS) != Direction.Axis.Y,
+            "Smart did not turn a shaft: " + at(h, spot));
+
+        // Strip strips the log and scrapes and unwaxes the copper.
+        var strip = engineer(h, OmniTool.Mode.STRIP);
+        place(h, spot, log(Blocks.OAK_LOG, Direction.Axis.X));
+        use(strip, h, spot, Direction.UP, false);
+        h.assertTrue(at(h, spot).is(Blocks.STRIPPED_OAK_LOG), "Strip did not strip the log: " + at(h, spot));
+        place(h, spot, Blocks.WEATHERED_COPPER.defaultBlockState());
+        use(strip, h, spot, Direction.UP, false);
+        h.assertTrue(at(h, spot).is(Blocks.EXPOSED_COPPER), "Strip did not scrape copper: " + at(h, spot));
+        place(h, spot, Blocks.WAXED_COPPER_BLOCK.defaultBlockState());
+        use(strip, h, spot, Direction.UP, false);
+        h.assertTrue(at(h, spot).is(Blocks.COPPER_BLOCK), "Strip did not remove wax: " + at(h, spot));
+
+        // Wrench, and Ctrl in Smart, turn the log with its bark on and the Postbox without opening it.
+        var wrench = engineer(h, OmniTool.Mode.WRENCH);
+        var ctrl = engineer(h, OmniTool.Mode.SMART);
+        OmniWrench.setCtrl(ctrl, true);
+        try {
+            for (var p : List.of(wrench, ctrl)) {
+                String who = p == ctrl ? "Ctrl in Smart" : "Wrench";
+                place(h, spot, log(Blocks.OAK_LOG, Direction.Axis.X));
+                use(p, h, spot, Direction.UP, false);
+                h.assertTrue(at(h, spot).equals(log(Blocks.OAK_LOG, Direction.Axis.Z)), who + " stripped or did not turn the log: " + at(h, spot));
+                place(h, spot, box);
+                use(p, h, spot, Direction.UP, false);
+                h.assertTrue(at(h, spot).is(postbox) && at(h, spot).getValue(BlockStateProperties.HORIZONTAL_FACING) != Direction.NORTH
+                    && p.containerMenu == p.inventoryMenu, who + " opened the Postbox or did not turn it: " + at(h, spot));
+            }
+        } finally {
+            OmniWrench.setCtrl(ctrl, false);
+        }
+        h.succeed();
+    }
+
+    private static Block createBlock(String name) {
+        return net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("create", name));
     }
 }
