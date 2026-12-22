@@ -157,8 +157,10 @@ public final class PeacefulJockeyGameTests {
         for (var root : List.<Entity>of(leaked, named, cart, hen)) chunk.add(saved(root));
         h.assertTrue(((CompoundTag) chunk.getFirst()).contains("Passengers"), "the old leak's chicken did not save its rider");
         for (var e : List.<Entity>of(leaked, named, hen)) e.discard();
-        // A chunk load: the same loaded-from-disk join as a real one.
-        level.addLegacyChunkEntities(EntityType.loadEntitiesRecursive(chunk, level));
+        // A chunk load, as EntityStorage.loadEntities does it: read every entity (seating riders) first, then add each
+        // with the loaded-from-disk join.
+        var loaded = EntityType.loadEntitiesRecursive(chunk, level).toList();
+        level.addLegacyChunkEntities(loaded.stream());
 
         h.assertTrue(level.getEntity(leaked.getUUID()) instanceof Chicken c && !c.isChickenJockey() && !c.isVehicle(),
             "the leaked chicken did not load as an ordinary chicken: " + level.getEntity(leaked.getUUID()));
