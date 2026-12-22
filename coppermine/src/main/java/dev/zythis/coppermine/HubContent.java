@@ -83,7 +83,7 @@ public final class HubContent {
             }
         });
     }
-    public static final DeferredHolder<Item,Item> MANUAL=ITEMS.register("workshop_manual",()->new WrittenBookItem(new Item.Properties().stacksTo(1)
+    public static final DeferredHolder<Item,Item> MANUAL=ITEMS.register("workshop_manual",()->new WorkshopManual.Book(new Item.Properties().stacksTo(1)
         .component(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT,WorkshopManual.content())));
     public static void register(IEventBus bus){
         BLOCKS.register(bus);ITEMS.register(bus);

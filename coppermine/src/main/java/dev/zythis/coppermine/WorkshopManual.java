@@ -3,14 +3,36 @@ package dev.zythis.coppermine;
 import java.util.ArrayList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundOpenBookPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.Filterable;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.WrittenBookItem;
 import net.minecraft.world.item.component.WrittenBookContent;
+import net.minecraft.world.level.Level;
 
 /** Small, permanent field reference; quests remain the authority for earned drawings. */
 public final class WorkshopManual {
     private WorkshopManual(){}
+    /**
+     * The personal copy players carry. Vanilla's {@code ServerPlayer.openItemGui} only tells the client to open
+     * {@code minecraft:written_book}, so this item asks for the book screen itself. The client opens any held item
+     * that carries written-book pages, and this one carries them as a default component (#386).
+     */
+    public static final class Book extends WrittenBookItem {
+        public Book(Item.Properties properties){super(properties);}
+        @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
+            var stack=player.getItemInHand(hand);
+            if(player instanceof ServerPlayer sp)sp.connection.send(new ClientboundOpenBookPacket(hand));
+            player.awardStat(Stats.ITEM_USED.get(this));
+            return InteractionResultHolder.sidedSuccess(stack,level.isClientSide());
+        }
+    }
     public static WrittenBookContent content(){
         var pages=new ArrayList<Filterable<Component>>();
         String[][] entries={
