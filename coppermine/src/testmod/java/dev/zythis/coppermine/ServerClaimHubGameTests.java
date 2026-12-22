@@ -122,10 +122,11 @@ public final class ServerClaimHubGameTests {
                             && ServerClaimHubAccess.mayInspect(player, at),
                             "Read permission requires the precise helper while the claim remains private");
                     player.messages.clear();
-                    h.assertTrue(click(player, at).consumesAction() && Copperline.has(player, HydraulicCommission.TURN)
-                            && player.messages.stream().anyMatch(text -> text.contains("Water wheel witnessed"))
-                            && player.messages.stream().noneMatch(text -> text.contains("You cannot")),
-                            "Actual copper/Omni native inspection failed or emitted a false protection denial");
+                    // #387: the exhibit still gives its reading, but the Hub signs no lesson.
+                    h.assertTrue(click(player, at).consumesAction() && !Copperline.has(player, HydraulicCommission.TURN)
+                            && player.messages.stream().anyMatch(text -> text.contains("Hub exhibit") && text.contains("RPM"))
+                            && player.messages.stream().noneMatch(text -> text.contains("You cannot") || text.contains("witnessed")),
+                            "Actual copper/Omni native inspection failed, signed a Hub lesson or emitted a false protection denial");
                     h.assertTrue(ItemStack.matches(held, player.getMainHandItem()) && scope.hub.getBlockState(at).equals(before),
                             "A hydraulic read spent the inspector or changed the exhibit");
                     player.setShiftKeyDown(false); h.assertTrue(!ServerClaimHubAccess.mayInspect(player, at), "Ordinary use became a read bypass");
@@ -135,6 +136,13 @@ public final class ServerClaimHubGameTests {
                 h.assertTrue(!ServerClaimHubAccess.mayInspect(omni, at), "Hub inspection stole a selected survey instrument action");
                 copper.setShiftKeyDown(true); copper.setPos(Vec3.atCenterOf(at).add(20, 0, 0));
                 h.assertTrue(!ServerClaimHubAccess.mayInspect(copper, at), "The read exception allowed an out-of-reach inspection");
+                // #387: the solar exhibit credits no one, not even a player recorded as its owner.
+                var receiver = ORIGIN.offset(HubBuilder.SOLAR_RECEIVER);
+                h.assertTrue(HubContent.exhibit(scope.hub, receiver) && HubContent.exhibit(scope.hub, at)
+                        && !SolarThermalContent.passiveWitness(omni, omni.getUUID(), scope.hub, receiver),
+                        "The actual Hub's solar exhibit could credit a visitor");
+                if (scope.hub.getBlockEntity(receiver) instanceof SolarHeatReceiverEntity be) be.witnessIfKindled(omni);
+                h.assertTrue(!Copperline.has(omni, SolarThermalContent.SOLAR_KINDLED), "Inspecting the Hub's receiver signed the solar lesson");
             }).thenSucceed();
     }
 

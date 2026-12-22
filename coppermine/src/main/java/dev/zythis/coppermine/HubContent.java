@@ -102,6 +102,19 @@ public final class HubContent {
         return sl.getChunkSource().getGenerator() instanceof FlatLevelSource flat&&flat.settings().getLayersInfo().isEmpty()
             &&flat.settings().getBiome().is(Biomes.THE_VOID);
     }
+    /**
+     * Something at {@code pos} is a Hub exhibit (#387): a Hub world's Overworld, in the chunk columns the server claims
+     * for the exchange. Exhibits teach and give readings, but nothing there grants quests, lessons, mastery or skills.
+     * Callers pass where the event happens, not where the player stands, so work elsewhere still counts.
+     */
+    public static boolean exhibit(Level level,BlockPos pos){return isHub(level)&&campus(pos);}
+    /** The exchange's claimed chunk columns around the origin, at every height (see {@link ServerClaims#hubBounds()}). */
+    static boolean campus(BlockPos pos){
+        var area=ServerClaims.hubBounds();
+        int x=pos.getX()>>4,z=pos.getZ()>>4;
+        return x>=(net.minecraft.util.Mth.floor(area.minX)>>4)&&x<=(net.minecraft.util.Mth.floor(Math.nextDown(area.maxX))>>4)
+            &&z>=(net.minecraft.util.Mth.floor(area.minZ)>>4)&&z<=(net.minecraft.util.Mth.floor(Math.nextDown(area.maxZ))>>4);
+    }
 
     @SubscribeEvent static void addWildsGate(net.neoforged.neoforge.event.server.ServerStartedEvent event){
         var level=event.getServer().overworld();

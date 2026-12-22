@@ -88,7 +88,7 @@ public final class SolarThermalPanelBlock extends Block implements ConduitConnec
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (player instanceof ServerPlayer sp && level instanceof ServerLevel sl) {
             var summary = SolarThermalNetwork.inspect(sl, pos);
-            if (!sp.getAbilities().instabuild && !sp.isSpectator()
+            if (!sp.getAbilities().instabuild && !sp.isSpectator() && !HubContent.exhibit(sl, pos) // Hub panels sign nothing (#387)
                     && summary.deliveredLevel().isAtLeast(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED)
                     && !Copperline.has(sp, SolarThermalContent.SOLAR_KINDLED)) {
                 Copperline.record(sp, SolarThermalContent.SOLAR_KINDLED);

@@ -80,13 +80,19 @@ public final class HydraulicCommission {
             mill.setChanged();
         }
     }
+    /** What a Hub exhibit's reading adds (#387): the lesson is signed on the player's own build. */
+    static final String EXHIBIT="Hub exhibits are demonstrations and sign no lessons. Build and inspect your own drive outside the Hub.";
     static void inspect(ServerPlayer p,BlockPos at){
         var l=p.serverLevel();
         if(!Copperline.inspector(p.getMainHandItem()) || !l.hasChunkAt(at)
             || !ServerClaimHubAccess.mayInspect(p,at) && !Copperline.canUse(p,at,InteractionHand.MAIN_HAND))return;
         var be=l.getBlockEntity(at);
+        // Hub exhibits give the same reading but sign nothing (#387): lessons come from the player's own drives.
+        boolean exhibit=HubContent.exhibit(l,at);
         if(be instanceof WaterWheelBlockEntity wheel){
-            if(waterDriven(wheel)){
+            if(waterDriven(wheel)&&exhibit){
+                Copperline.say(p,"Hub exhibit · water wheel turning at "+Math.round(Math.abs(wheel.getGeneratedSpeed()))+" RPM. "+EXHIBIT);
+            }else if(waterDriven(wheel)){
                 Copperline.record(p,TURN);
                 Copperline.say(p,"Water wheel witnessed at "+Math.round(Math.abs(wheel.getGeneratedSpeed()))+" RPM. Claim your gauges in The Millwright’s Ledger.");
             }else Copperline.say(p,"Give the paddles a net water current and relieve any overload. A wheel turned by its neighbour alone cannot sign this reading.");
@@ -95,6 +101,7 @@ public final class HydraulicCommission {
         if(be instanceof MillstoneBlockEntity mill){
             var problem=powerProblem(mill);
             if(problem!=null)Copperline.say(p,problem);
+            else if(exhibit)Copperline.say(p,"Hub exhibit · this millstone runs on its water mill"+(hasSample(mill)?" and has milled a batch. ":". ")+EXHIBIT);
             else if(!hasSample(mill))Copperline.say(p,"The drive checks out. Now feed this millstone something to mill (cobblestone makes sand) and inspect it again once a batch finishes.");
             else{
                 Copperline.record(p,FIELD_WORK);
@@ -118,6 +125,7 @@ public final class HydraulicCommission {
         int target=CompactWaterMillEntity.outputRpm(false);
         float rpm=Math.abs(gauge.getSpeed());
         String reading=Math.round(rpm)+" RPM, "+Math.round(su)+" SU from "+wheels+" working water wheel"+(wheels==1?"":"s")+" ("+large+" large). ";
+        if(exhibit){Copperline.say(p,"Hub exhibit · "+reading+EXHIBIT);return;}
         if(wheels<4||rpm!=target){Copperline.say(p,reading+"Measure the output at "+target+" RPM with at least four water wheels on this drive.");return;}
         Copperline.record(p,TURN); Copperline.record(p,GEARED);
         if(large>=4)Copperline.record(p,HEAVY);

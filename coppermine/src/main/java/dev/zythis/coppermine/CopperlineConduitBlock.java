@@ -420,7 +420,7 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
         }
         var summary = SolarThermalNetwork.inspect(sl, pos);
         ce.applyNetworkSummary(summary);
-        if (!sp.getAbilities().instabuild && !sp.isSpectator()
+        if (!sp.getAbilities().instabuild && !sp.isSpectator() && !HubContent.exhibit(sl, pos) // Hub conduits sign nothing (#387)
                 && summary.deliveredLevel().isAtLeast(com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.KINDLED)
                 && !Copperline.has(sp, SolarThermalContent.SOLAR_KINDLED)) {
             Copperline.record(sp, SolarThermalContent.SOLAR_KINDLED);

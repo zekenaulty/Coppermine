@@ -437,7 +437,7 @@
   "quest.696BF1B9CCD63E67.quest_desc": [
     "Ada needs glass beside the quarry’s watercourse. A window there would let the crew see the current from the dry side. She has found a flour mill to copy. The first page of its ledger has a chalk mark drawn on a wheel.",
     "Run water past the rim of a Create Water Wheel or Large Water Wheel. On an upright wheel, let the stream push along one side. A flat wheel works too. Point its axle straight up and run the water sideways past one edge of the rim.",
-    "Once water is turning the wheel, hold a copper ingot (or a working Omni-Tool) in your main hand, crouch and use it on the wheel’s central hub. An existing wheel qualifies. Claim the Speedometer and Stressometer on this card, once per crew."
+    "Once water is turning the wheel, hold a copper ingot (or a working Omni-Tool) in your main hand, crouch and use it on the wheel’s central hub. An existing wheel outside the Hub qualifies. The Hub's exhibit wheels only give a reading. Claim the Speedometer and Stressometer on this card, once per crew."
   ],
   "reward.23109AE409F99A36.title": "The millwright’s speed dial",
   "reward.0C2CA8BA8C623755.title": "The millwright’s load dial",
