@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "coppermine:item/storage_upgrade",
+    "layer1": "coppermine:item/storage_upgrade_overlay"
+  }
+}

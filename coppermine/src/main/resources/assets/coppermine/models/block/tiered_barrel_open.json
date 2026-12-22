@@ -1,0 +1,97 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "minecraft:block/barrel_side",
+    "top": "minecraft:block/barrel_top_open",
+    "side": "minecraft:block/barrel_side",
+    "bottom": "minecraft:block/barrel_bottom",
+    "top_trim": "coppermine:block/tiered_barrel_top_trim",
+    "side_trim": "coppermine:block/tiered_barrel_side_trim",
+    "bottom_trim": "coppermine:block/tiered_barrel_bottom_trim"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#top",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#side",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#side",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#side",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#side",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bottom_trim",
+          "cullface": "down",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#top_trim",
+          "cullface": "up",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#side_trim",
+          "cullface": "north",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#side_trim",
+          "cullface": "south",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#side_trim",
+          "cullface": "west",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#side_trim",
+          "cullface": "east",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

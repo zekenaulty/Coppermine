@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "G#G",
+    "#C#",
+    "G#G"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:gems/diamond"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "C": {
+      "item": "coppermine:gold_barrel"
+    }
+  },
+  "result": {
+    "id": "coppermine:diamond_barrel",
+    "count": 1
+  }
+}

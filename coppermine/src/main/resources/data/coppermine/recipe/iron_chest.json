@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "#C#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "coppermine:storage_metals/iron"
+    },
+    "C": {
+      "item": "coppermine:copper_chest"
+    }
+  },
+  "result": {
+    "id": "coppermine:iron_chest",
+    "count": 1
+  }
+}

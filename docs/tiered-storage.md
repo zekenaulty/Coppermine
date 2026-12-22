@@ -1,0 +1,68 @@
+# Tiered chests and barrels
+
+Coppermine's own chests and barrels grow in place, from a vanilla chest or barrel up to Netherite (#392). Both families gain slots and keep normal stack limits. Use chests for mixed gear and barrels for bulk stock. A barrel still opens with a block on top of it.
+
+| Tier | Slots | Rows | Material per step |
+|---|---:|---:|---|
+| Wood (vanilla) | 27 | 3 | — |
+| Copper | 45 | 5 | 8 copper, zinc or tin ingots |
+| Iron | 54 | 6 | 8 iron, bronze or brass ingots |
+| Gold | 81 | 9 | 8 gold, rose gold or steel ingots |
+| Diamond | 108 | 12 | 4 diamonds and 4 glass |
+| Netherite | 126 | 14 | 1 Netherite ingot |
+
+Metals of the same tier can be mixed in one recipe. The material sets the tier, not the finish: a bronze step makes an Iron chest. One recipe set serves Easy, Normal, Expert and Extreme; how fast you reach each metal is what changes between difficulties.
+
+## Two ways to step up
+
+Both routes cost the same.
+
+- **Craft it.** Put the previous chest or barrel in the centre of a crafting grid with the material around it. For Diamond, the diamonds go on the edges and the glass in the corners. For Netherite, combine the Diamond container with one Netherite ingot in any arrangement.
+- **Upgrade it where it stands.** Craft an upgrade kit from the same ring of material with nothing in the centre. For the Netherite kit, a single Netherite ingot is enough. Use the kit on a placed container of the previous tier. Kits fit chests and barrels alike: a chest stays a chest and a barrel stays a barrel.
+
+Each kit works for one step only. A Copper kit fits a plain vanilla chest or barrel. An Iron kit fits a Copper container, and so on.
+
+## What an upgrade keeps
+
+A successful upgrade uses one kit and keeps:
+
+- the contents in their slots, including names, enchantments, damage and other item data;
+- the container's custom name and lock, and any other block data it carried;
+- its facing, and whether a chest is waterlogged;
+- its place in hopper, Create, conduit and golem lines.
+
+Every check runs before anything changes. If the upgrade is refused or cannot finish, nothing moves, nothing drops and the kit stays in your hand. A kit refuses:
+
+- **a double chest.** Break one half to separate it first.
+- **trapped chests, ender chests and other blocks.** It only fits plain chests and barrels.
+- **an unopened loot container.** Open it once to claim the loot. This keeps Lootr's per-player loot working.
+- **a container someone has open.** Try again once it is closed.
+- **a container of the wrong tier,** with a message naming the tier it needs.
+
+## The screen
+
+Up to six rows show at once. Scroll the rest with the bar on the right edge, or with the mouse wheel over the rows. The label beside **Inventory** shows which rows are on screen.
+
+Shift-click from your inventory fills the whole container, not just the rows on screen. **Sort** merges partial stacks and orders everything by item. The sort key (R by default) does the same over the container's slots. Inventory Tweaks' own button would sort only the visible rows, so this screen hides it.
+
+## Breaking and automation
+
+Breaking a chest or barrel drops its contents like a vanilla container. A named container keeps its name as an item. Netherite containers resist explosions and survive lava as items.
+
+Every side exposes all the slots to hoppers, Create funnels and chutes, Coppermine conduits and linked golems. Comparators read how full a container is, as they do for vanilla ones.
+
+## Appearance
+
+Each tier wears vanilla wood under a metal trim in its anchor colour. The trim is painted by `scripts/art/tiered_storage.py` and tinted in game. Finishes that follow the actual metal used, such as a bronze-trimmed Iron chest, are tracked in #426.
+
+## For maintainers
+
+- **Tiers:** `StorageTier`.
+- **Shared core:** `TieredStorageEntity`, used for capacity, saving, viewers and the item handler.
+- **Blocks:** `TieredChestBlock` and `TieredBarrelBlock` handle presentation.
+- **Upgrades:** `StorageUpgrade` holds the checks and the kit.
+- **Screen:** `TieredStorageMenu` and `client/TieredStorageScreen`.
+- **Recipes:** in `data/coppermine/recipe/<tier>_{chest,barrel,storage_upgrade}.json`. The accepted metals are listed in `data/coppermine/tags/item/storage_metals/`.
+- **Tests:** `TieredStorageGameTests` covers recipe matches and collisions, upgrades, refusals, capacity, automation through an upgrade, the screen, saving and breaking.
+
+Find in the storage screen, and the in-game checks the issue lists, are still to come.

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "G#G",
+    "# #",
+    "G#G"
+  ],
+  "key": {
+    "#": {
+      "tag": "c:gems/diamond"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "id": "coppermine:diamond_storage_upgrade",
+    "count": 1
+  }
+}

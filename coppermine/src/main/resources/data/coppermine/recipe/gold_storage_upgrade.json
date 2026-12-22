@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "# #",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "coppermine:storage_metals/gold"
+    }
+  },
+  "result": {
+    "id": "coppermine:gold_storage_upgrade",
+    "count": 1
+  }
+}
