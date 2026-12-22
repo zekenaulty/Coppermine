@@ -1,6 +1,23 @@
 package dev.zythis.coppermine;
 
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParser;
+import com.mojang.serialization.JsonOps;
+import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
+import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
+import com.simibubi.create.content.kinetics.crafter.MechanicalCrafterBlock;
+import com.simibubi.create.content.kinetics.crusher.CrushingWheelControllerBlock;
+import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
+import net.createmod.catnip.math.Pointing;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
@@ -435,5 +452,305 @@ public final class PreWheelRedstoneGameTests {
                 .map(r -> r.value().assemble(input, level.registryAccess())).orElse(ItemStack.EMPTY);
         h.assertTrue(rose.is(AllItems.ROSE_QUARTZ.get()), "eight quarry redstone and a quartz did not make Rose Quartz: " + rose);
         h.succeed();
+    }
+
+    // ---------------- after the dust: Crushing Wheels at first-wheel speed ----------------
+
+    /** Every grit, gravel and bone meal around a crushing rig: in the barrel, the hopper under it, and loose items. */
+    private static Map<Item, Integer> crushed(GameTestHelper h, BlockPos mid, Container barrel, Container hopper) {
+        var found = new LinkedHashMap<Item, Integer>();
+        for (var box : List.of(barrel, hopper))
+            for (int slot = 0; slot < box.getContainerSize(); slot++)
+                if (!box.getItem(slot).isEmpty()) found.merge(box.getItem(slot).getItem(), box.getItem(slot).getCount(), Integer::sum);
+        for (var loose : h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(mid.below(3)).expandTowards(0, 5, 0).inflate(2)))
+            found.merge(loose.getItem().getItem(), loose.getItem().getCount(), Integer::sum);
+        return found;
+    }
+
+    /** A native pair of Crushing Wheels either side of {@code mid}, turning inward at 8 RPM, over a hopper and barrel. */
+    private static void crushingPair(GameTestHelper h, BlockPos mid) {
+        var level = h.getLevel();
+        var wheel = AllBlocks.CRUSHING_WHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z);
+        level.setBlockAndUpdate(mid.west(), wheel);
+        level.setBlockAndUpdate(mid.east(), wheel);
+        OreAssayMachineGameTests.motor(level, mid.west().south(), Direction.NORTH).generatedSpeed.setValue(RPM);
+        OreAssayMachineGameTests.motor(level, mid.east().north(), Direction.SOUTH).generatedSpeed.setValue(RPM);
+        level.setBlockAndUpdate(mid.below(2), Blocks.BARREL.defaultBlockState());
+        level.setBlockAndUpdate(mid.below(), Blocks.HOPPER.defaultBlockState());
+        level.setBlockAndUpdate(mid.above(), Blocks.HOPPER.defaultBlockState());
+    }
+
+    private static void pairTurning(GameTestHelper h, BlockPos mid) {
+        var level = h.getLevel();
+        var controller = level.getBlockState(mid);
+        h.assertTrue(AllBlocks.CRUSHING_WHEEL_CONTROLLER.has(controller) && controller.getValue(CrushingWheelControllerBlock.VALID)
+                && controller.getValue(CrushingWheelControllerBlock.FACING) == Direction.DOWN, "waiting for an opposed pair");
+        for (var side : List.of(mid.west(), mid.east()))
+            h.assertTrue(Math.abs(((KineticBlockEntity) level.getBlockEntity(side)).getSpeed()) == RPM, "waiting for the pair to turn at " + RPM + " RPM");
+    }
+
+    /**
+     * The post-wheel comparison. A hopper feeds 208 Cobbled Deepslate into a native pair turning at 8 RPM, the speed of
+     * a first water wheel. This runs on ordinary ticks, because the pair drops its products as items. The shipped
+     * crushing recipe pays one grit, a 20% chance of another, a gravel and a 25% chance of bone meal.
+     */
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 9000)
+    public static void measureHopperFedCrushingWheelsAtFirstWheelSpeed(GameTestHelper h) {
+        var level = h.getLevel();
+        var mid = h.absolutePos(new BlockPos(3, 4, 3));
+        crushingPair(h, mid);
+        var feed = (Container) level.getBlockEntity(mid.above());
+        var barrel = (Container) level.getBlockEntity(mid.below(2));
+        var under = (Container) level.getBlockEntity(mid.below());
+        int load = 208;
+        long[] at = {0, -1, -1, -1, -1};
+        h.startSequence().thenWaitUntil(() -> pairTurning(h, mid)).thenExecute(() -> {
+            for (int slot = 0; slot * 64 < load; slot++) feed.setItem(slot, new ItemStack(Items.COBBLED_DEEPSLATE, Math.min(64, load - slot * 64)));
+            at[0] = h.getTick();
+        }).thenWaitUntil(() -> {
+            var made = crushed(h, mid, barrel, under);
+            int grit = made.getOrDefault(grit(), 0), gravel = made.getOrDefault(Items.GRAVEL, 0);
+            if (at[1] < 0 && grit >= AFTER_REWARDS) { at[1] = h.getTick() - at[0]; at[2] = gravel; }
+            if (at[3] < 0 && grit >= GOAL) { at[3] = h.getTick() - at[0]; at[4] = gravel; }
+            h.assertTrue(gravel == load && feed.isEmpty(), "crushed " + gravel + " of " + load);
+        }).thenExecute(() -> {
+            var made = crushed(h, mid, barrel, under);
+            long ticks = h.getTick() - at[0];
+            h.assertTrue(made.keySet().stream().allMatch(item -> item == grit() || item == Items.GRAVEL || item == Items.BONE_MEAL),
+                    "the pair made " + made.keySet());
+            h.assertTrue(at[3] > 0, "208 deepslate gave only " + made.getOrDefault(grit(), 0) + " grit");
+            var power = new LinkedHashMap<String, Object>();
+            power.put("rpm", RPM);
+            power.put("driven_by", "creative motors at first-wheel speed");
+            double su = 0;
+            for (var side : List.of(mid.west(), mid.east())) su += ((KineticBlockEntity) level.getBlockEntity(side)).calculateStressApplied() * RPM;
+            power.put("load_su", su);
+            power.put("small_water_wheel_su", RPM * BlockStressValues.getCapacity(AllBlocks.WATER_WHEEL.get()));
+            var extra = new LinkedHashMap<String, Object>();
+            extra.put("feed", "one hopper above the pair");
+            extra.put("deepslate_loaded", load);
+            extra.put("grit", made.getOrDefault(grit(), 0));
+            extra.put("bone_meal", made.getOrDefault(Items.BONE_MEAL, 0));
+            extra.put("ticks_for_all", ticks);
+            extra.put("ticks_per_deepslate", (double) ticks / load);
+            extra.put("ticks_to_" + (CRAFTER_DUST - REWARD_DUST) + "_dust", at[1]);
+            extra.put("deepslate_to_" + (CRAFTER_DUST - REWARD_DUST) + "_dust", at[2]);
+            extra.put("ticks_to_" + CRAFTER_DUST + "_dust", at[3]);
+            extra.put("deepslate_to_" + CRAFTER_DUST + "_dust", at[4]);
+            report(h, "postwheel_crushing_pair_hopper_fed", power, List.of(), extra);
+        }).thenSucceed();
+    }
+
+    // ---------------- seven tubes, 21 crafters, a working pair ----------------
+
+    private static ItemStack craft(GameTestHelper h, int width, int height, List<ItemStack> grid, Item expected) {
+        var level = h.getLevel();
+        var input = CraftingInput.of(width, height, grid);
+        var made = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level)
+                .map(r -> r.value().assemble(input, level.registryAccess())).orElse(ItemStack.EMPTY);
+        h.assertTrue(made.is(expected), "expected " + expected + " from " + grid + ", got " + made);
+        return made;
+    }
+
+    private static ProcessingRecipe<?, ?> processing(GameTestHelper h, String id, Item input, Item output) {
+        var holder = h.getLevel().getRecipeManager().byKey(ResourceLocation.parse(id)).orElse(null);
+        h.assertTrue(holder != null && holder.value() instanceof ProcessingRecipe<?, ?>, "missing " + id);
+        var recipe = (ProcessingRecipe<?, ?>) holder.value();
+        h.assertTrue(recipe.getIngredients().getFirst().test(new ItemStack(input))
+                && recipe.getRollableResults().getFirst().getStack().is(output), id + " no longer turns " + input + " into " + output);
+        return recipe;
+    }
+
+    /**
+     * Seven Electron Tubes from nothing but 224 Redstone Grit, 14 sand, paper and 7 iron ingots, all through the live
+     * recipes: four grit make quarry redstone, a Fiber Mesh sifts sand into quartz chips, eight redstone and a quartz
+     * make Rose Quartz, one sheet of sandpaper polishes all seven, and a press makes the iron sheets.
+     */
+    private static List<ItemStack> sevenTubes(GameTestHelper h) {
+        var level = h.getLevel();
+        var grit = new ItemStack(grit());
+        var dust = new ArrayList<ItemStack>();
+        for (int i = 0; i < CRAFTER_DUST; i++) dust.add(craft(h, 2, 2, Collections.nCopies(GRIT_PER_DUST, grit), Items.REDSTONE));
+        var chipItem = BuiltInRegistries.ITEM.get(Copperline.id("quartz_chips"));
+        var sift = (SiftingRecipe) level.getRecipeManager().byKey(Copperline.id("sifting/fiber_mesh_from_sand")).orElseThrow().value();
+        int chips = 0;
+        for (int i = 0; i < 14; i++) for (var stack : sift.roll(level.random)) if (stack.is(chipItem)) chips += stack.getCount();
+        h.assertTrue(chips == 28, "14 sand gave " + chips + " quartz chips");
+        var quartz = new ArrayList<ItemStack>();
+        for (int i = 0; i < 7; i++) quartz.add(craft(h, 2, 2, Collections.nCopies(4, new ItemStack(chipItem)), Items.QUARTZ));
+        var paper = craft(h, 2, 1, List.of(new ItemStack(Items.PAPER), new ItemStack(Items.SAND)), AllItems.SAND_PAPER.get());
+        h.assertTrue(paper.getMaxDamage() >= 7, "one sandpaper no longer polishes seven Rose Quartz: " + paper.getMaxDamage());
+        var polish = processing(h, "create:sandpaper_polishing/rose_quartz", AllItems.ROSE_QUARTZ.get(), AllItems.POLISHED_ROSE_QUARTZ.get());
+        var press = processing(h, "create:pressing/iron_ingot", Items.IRON_INGOT, AllItems.IRON_SHEET.get());
+        var tubes = new ArrayList<ItemStack>();
+        for (int i = 0; i < 7; i++) {
+            var grid = new ArrayList<ItemStack>();
+            for (int d = 0; d < 8; d++) grid.add(dust.removeLast());
+            grid.add(quartz.removeLast());
+            var rose = craft(h, 3, 3, grid, AllItems.ROSE_QUARTZ.get());
+            h.assertTrue(polish.getIngredients().getFirst().test(rose), "sandpaper refused quarry-made Rose Quartz");
+            var polished = polish.getRollableResults().getFirst().getStack().copy();
+            var sheet = press.getRollableResults().getFirst().getStack().copy();
+            tubes.add(craft(h, 1, 2, List.of(polished, sheet), AllItems.ELECTRON_TUBE.get()));
+        }
+        h.assertTrue(dust.isEmpty() && quartz.isEmpty() && tubes.size() == 7, "the 56 dust did not make exactly seven tubes");
+        return tubes;
+    }
+
+    private static CraftingRecipe crafterRecipe(GameTestHelper h, IndustrialProfile profile) throws java.io.IOException {
+        var level = h.getLevel();
+        var file = Copperline.id("industrial_profiles/" + profile.id() + "/create/crafting/kinetics/mechanical_crafter.json");
+        var resource = level.getServer().getResourceManager().getResource(file).orElse(null);
+        h.assertTrue(resource != null, "no " + profile.id() + " Mechanical Crafter recipe");
+        try (var reader = resource.openAsReader()) {
+            var ops = level.registryAccess().createSerializationContext(JsonOps.INSTANCE);
+            return (CraftingRecipe) Recipe.CODEC.parse(ops, JsonParser.parseReader(reader)).getOrThrow();
+        }
+    }
+
+    /** Which way each crafter of the wheel grid hands its item on, so every path ends at the bottom-middle crafter. */
+    private static Direction handOff(int x, int y) {
+        if (y == 0) return x == 1 ? Direction.EAST : x == 3 ? Direction.WEST : Direction.DOWN;
+        if (y == 1 && x == 0) return Direction.EAST;
+        if (y == 1 && x == 4) return Direction.WEST;
+        return Direction.DOWN;
+    }
+
+    private static boolean corner(int x, int y) {
+        return (x == 0 || x == 4) && (y == 0 || y == 4);
+    }
+
+    private static BlockState crafter(GameTestHelper h, Direction target) {
+        for (var pointing : Pointing.values()) {
+            var state = AllBlocks.MECHANICAL_CRAFTER.getDefaultState()
+                    .setValue(HorizontalKineticBlock.HORIZONTAL_FACING, Direction.NORTH).setValue(MechanicalCrafterBlock.POINTING, pointing);
+            if (MechanicalCrafterBlock.getTargetDirection(state) == target) return state;
+        }
+        throw new net.minecraft.gametest.framework.GameTestAssertException("no crafter pointing reaches " + target);
+    }
+
+    /**
+     * #432's end-to-end check for the hard profiles. The seven tubes come from 224 grit. The profile's own crafter recipe
+     * turns them into 21 Mechanical Crafters, which stand as the 5 x 5 wheel grid without corners and are driven
+     * through a corner cog by small water wheels. The grid crafts a pair of Crushing Wheels, and the pair then crushes
+     * Cobbled Deepslate into grit. Brass Casings, crafting tables, bushings and frames are supplied: their recipes are
+     * priced in docs/audits/industrial-costs.md.
+     */
+    private static void tubesToCraftersToAPair(GameTestHelper h, IndustrialProfile profile) throws java.io.IOException {
+        var level = h.getLevel();
+        var tubes = sevenTubes(h);
+        var recipe = crafterRecipe(h, profile);
+        var frame = BuiltInRegistries.ITEM.get(Copperline.id("pressure_frame"));
+        var bushing = BuiltInRegistries.ITEM.get(Copperline.id("mill_bushing"));
+        var casing = AllBlocks.BRASS_CASING.asItem();
+        int crafters = 0;
+        var spent = new LinkedHashMap<String, Integer>();
+        for (var tube : tubes) {
+            var none = ItemStack.EMPTY;
+            var top = profile == IndustrialProfile.EXTREME ? new ItemStack(frame) : none;
+            var grid = List.of(top, tube, top, new ItemStack(bushing), new ItemStack(casing), new ItemStack(bushing),
+                    none, new ItemStack(Items.CRAFTING_TABLE), none);
+            var input = CraftingInput.of(3, 3, grid);
+            h.assertTrue(recipe.matches(input, level), "the " + profile.id() + " crafter recipe refused " + grid);
+            var made = recipe.assemble(input, level.registryAccess());
+            h.assertTrue(made.is(AllBlocks.MECHANICAL_CRAFTER.asItem()), "the " + profile.id() + " recipe made " + made);
+            crafters += made.getCount();
+            for (var stack : grid) if (!stack.isEmpty()) spent.merge(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(), 1, Integer::sum);
+        }
+        h.assertTrue(crafters == 21, "seven tubes made " + crafters + " crafters on " + profile.id());
+        final int grid = crafters;
+
+        var wheelRecipe = level.getRecipeManager().byKey(ResourceLocation.parse("create:mechanical_crafting/crushing_wheel")).orElseThrow().value();
+        var pattern = (ShapedRecipe) wheelRecipe;
+        h.assertTrue(pattern.getWidth() == 5 && pattern.getHeight() == 5, "the wheel recipe is no longer 5 x 5");
+        var origin = h.absolutePos(new BlockPos(2, 3, 3));
+        var cells = new LinkedHashMap<BlockPos, ItemStack>();
+        var choices = List.of(AllItems.ANDESITE_ALLOY.get(), Items.OAK_PLANKS, Items.STONE);
+        for (int y = 0; y < 5; y++) for (int x = 0; x < 5; x++) {
+            var ingredient = pattern.getIngredients().get((4 - y) * 5 + x);
+            h.assertTrue(ingredient.isEmpty() == corner(x, y), "the wheel recipe's empty cells are no longer its corners");
+            if (corner(x, y)) continue;
+            var item = choices.stream().filter(c -> ingredient.test(new ItemStack(c))).findFirst().orElse(null);
+            h.assertTrue(item != null, "no alloy, planks or stone fits wheel cell " + x + "," + y);
+            var at = origin.east(x).above(y);
+            level.setBlockAndUpdate(at, crafter(h, handOff(x, y)));
+            cells.put(at, new ItemStack(item));
+        }
+        h.assertTrue(cells.size() == grid, "the grid needs " + cells.size() + " crafters, not " + grid);
+        // The bottom-middle crafter hands the pair down into a barrel. A cog in the empty corner turns the grid.
+        level.setBlockAndUpdate(origin.east(2).below(), Blocks.BARREL.defaultBlockState());
+        level.setBlockAndUpdate(origin, AllBlocks.COGWHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
+        level.setBlockAndUpdate(origin.south(), AllBlocks.SHAFT.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
+        var gauge = origin.south(2);
+        level.setBlockAndUpdate(gauge, AllBlocks.STRESSOMETER.getDefaultState().setValue(BlockStateProperties.FACING, Direction.UP)
+                .setValue(DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE, false));
+        HydraulicRigGameTests.flume(level, origin.west().below().south(4), Direction.EAST, 2, 4);
+        var wheels = List.of(origin.south(3), origin.south(4));
+        var axisZ = AllBlocks.WATER_WHEEL.getDefaultState().setValue(BlockStateProperties.FACING, Direction.SOUTH);
+        level.setBlockAndUpdate(wheels.getFirst(), axisZ);
+
+        var barrel = origin.east(2).below();
+        var mid = h.absolutePos(new BlockPos(4, 4, 1));
+        double impact = BlockStressValues.getImpact(AllBlocks.MECHANICAL_CRAFTER.get());
+        double load = grid * impact * RPM, oneWheel = RPM * BlockStressValues.getCapacity(AllBlocks.WATER_WHEEL.get());
+        var report = new LinkedHashMap<String, Object>();
+        long[] at = {0, 0};
+        h.startSequence().thenWaitUntil(() -> {
+            var meter = HydraulicRigGameTests.meter(level, gauge);
+            h.assertTrue(meter.getNetworkCapacity() == oneWheel && meter.getNetworkStress() == load, "waiting for one wheel to read the grid");
+        }).thenIdle(20).thenExecute(() -> {
+            report.put("one_wheel_su", oneWheel);
+            report.put("one_wheel_overstressed", HydraulicRigGameTests.meter(level, gauge).isOverStressed());
+            h.assertTrue(HydraulicRigGameTests.meter(level, gauge).isOverStressed() == (load > oneWheel), "the gauge disagrees with Create's stress values");
+            level.setBlockAndUpdate(wheels.getLast(), axisZ);
+        }).thenWaitUntil(() -> settled(h, gauge, new ArrayList<>(cells.keySet()))).thenExecute(() -> {
+            var power = settled(h, gauge, new ArrayList<>(cells.keySet()));
+            report.put("power", power);
+            cells.forEach((pos, item) -> {
+                var slot = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.NORTH);
+                h.assertTrue(slot != null && ItemHandlerHelper.insertItem(slot, item.copy(), false).isEmpty(), "crafter at " + pos + " refused " + item);
+            });
+            at[0] = h.getTick();
+        }).thenWaitUntil(() -> {
+            var box = level.getCapability(Capabilities.ItemHandler.BLOCK, barrel, Direction.UP);
+            h.assertTrue(count(box, AllBlocks.CRUSHING_WHEEL.asItem()) == 2, "waiting for the grid to hand down a pair");
+        }).thenExecute(() -> {
+            at[1] = h.getTick() - at[0];
+            for (var pos : cells.keySet()) {
+                var slot = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.NORTH);
+                for (int i = 0; i < slot.getSlots(); i++) h.assertTrue(slot.getStackInSlot(i).isEmpty(), "a crafter kept " + slot.getStackInSlot(i));
+            }
+            var box = level.getCapability(Capabilities.ItemHandler.BLOCK, barrel, Direction.UP);
+            h.assertTrue(drain(box).equals(Map.of(AllBlocks.CRUSHING_WHEEL.asItem(), 2)), "the grid made more than a pair");
+            // The pair it made now goes to work.
+            crushingPair(h, mid);
+        }).thenWaitUntil(() -> pairTurning(h, mid)).thenExecute(() ->
+            ((Container) level.getBlockEntity(mid.above())).setItem(0, new ItemStack(Items.COBBLED_DEEPSLATE, 4))
+        ).thenWaitUntil(() -> {
+            var made = crushed(h, mid, (Container) level.getBlockEntity(mid.below(2)), (Container) level.getBlockEntity(mid.below()));
+            h.assertTrue(made.getOrDefault(Items.GRAVEL, 0) == 4 && made.getOrDefault(grit(), 0) >= 4, "waiting for the new pair to crush four deepslate: " + made);
+        }).thenExecute(() -> {
+            @SuppressWarnings("unchecked") var power = (Map<String, Object>) report.remove("power");
+            var extra = new LinkedHashMap<String, Object>();
+            extra.put("profile", profile.id());
+            extra.put("tubes_from_grit", tubes.size());
+            extra.put("crafter_parts", spent);
+            extra.put("crafters", grid);
+            extra.put("crafter_su_per_rpm", impact);
+            extra.put("grid_load_su", load);
+            extra.putAll(report);
+            extra.put("ticks_to_craft_pair", at[1]);
+            report(h, "first_pair_" + profile.id(), power, List.of(), extra);
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 6000)
+    public static void expertSevenTubesMakeTwentyOneCraftersAndAWorkingPair(GameTestHelper h) throws java.io.IOException {
+        tubesToCraftersToAPair(h, IndustrialProfile.EXPERT);
+    }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 6000)
+    public static void extremeSevenTubesMakeTwentyOneCraftersAndAWorkingPair(GameTestHelper h) throws java.io.IOException {
+        tubesToCraftersToAPair(h, IndustrialProfile.EXTREME);
     }
 }
