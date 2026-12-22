@@ -120,7 +120,7 @@ public final class GearTrainGameTests {
         RollCrusherGameTests.motor(level, axle, Direction.EAST, 16);
         for (int i = 1; i <= 4; i++) cog(level, axle.east(i), i % 2 == 1);
         gauge(level, axle.east(5));
-        h.startSequence().thenWaitUntil(() -> h.assertTrue(speed(h, b.east()) == 32 && speed(h, axle.east(5)) == 16,
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(speed(h, b.east()) == -32 && speed(h, axle.east(5)) == 16,
                 "rigs not running: " + speed(h, b.east()) + ", " + speed(h, axle.east(5))))
                 .thenExecute(() -> {
                     h.assertTrue(!Copperline.has(read(h, b.east(), "OneStage"), GearTrain.LESSON), "one stage taught two");
