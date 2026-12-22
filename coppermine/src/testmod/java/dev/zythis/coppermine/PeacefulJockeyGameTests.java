@@ -16,6 +16,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.EventHooks;
@@ -145,6 +146,12 @@ public final class PeacefulJockeyGameTests {
         patient.moveTo(cart.position());
         patient.startRiding(cart, true);
         var hen = farmChicken(h, new BlockPos(5, 2, 5));
+        // The dimension decides as well: only peaceful homes drop such riders.
+        for (var dimension : List.of(Level.NETHER, Level.END, WildsContent.WILDS))
+            h.assertTrue(!WorldStarts.strayJockey(stray, dimension), "a stray jockey would be dropped in " + dimension.location());
+        h.assertTrue(WorldStarts.strayJockey(stray, Level.OVERWORLD) && !WorldStarts.strayJockey(pet, Level.OVERWORLD)
+            && !WorldStarts.strayJockey(patient, Level.OVERWORLD) && !WorldStarts.strayJockey(hen, Level.OVERWORLD),
+            "the stray-rider rule picked the wrong riders");
 
         List<Tag> chunk = new ArrayList<>();
         for (var root : List.<Entity>of(leaked, named, cart, hen)) chunk.add(saved(root));

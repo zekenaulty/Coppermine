@@ -22,7 +22,7 @@ public final class DungeonEncounters {
         if(!(event.getEntity() instanceof Enemy)||event.getLevel().getLevel().dimension()!=DungeonContent.WORLD)return;
         var type=event.getSpawnType();
         if(type==MobSpawnType.COMMAND||type==MobSpawnType.SPAWN_EGG||type==MobSpawnType.DISPENSER||type==MobSpawnType.BUCKET)return;
-        if(warded(new DungeonLayout(event.getLevel().getLevel().getSeed()),event.getEntity().blockPosition()))event.setSpawnCancelled(true);
+        if(warded(new DungeonLayout(event.getLevel().getLevel().getSeed()),event.getEntity().blockPosition()))BlockedSpawns.block(event);
     }
     @SubscribeEvent static void preserveGuardian(LivingConversionEvent.Pre event) {
         // A guardian has one stable roster identity; water conversion must not create an untracked replacement.
