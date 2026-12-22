@@ -312,44 +312,85 @@ public final class PreWheelRedstoneGameTests {
         }).thenSucceed();
     }
 
-    /** The seed route: a press over an unheated basin compacting two stone and one gravel into Cobbled Deepslate. */
+    private record PressRig(BasinBlockEntity basin, MechanicalPressBlockEntity press) {
+        void tick() {
+            basin.tick();
+            press.tick();
+        }
+    }
+
+    /** A basin at x and a press two above it, turning on the shaft line from the west. */
+    private static BlockPos pressOverBasin(GameTestHelper h, int x) {
+        var level = h.getLevel();
+        var basinAt = h.absolutePos(new BlockPos(x, 2, 4));
+        level.setBlockAndUpdate(basinAt, AllBlocks.BASIN.getDefaultState());
+        level.setBlockAndUpdate(basinAt.above(2), AllBlocks.MECHANICAL_PRESS.getDefaultState()
+                .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.EAST));
+        return basinAt;
+    }
+
+    private static PressRig pressRig(GameTestHelper h, BlockPos basinAt) {
+        var level = h.getLevel();
+        return new PressRig((BasinBlockEntity) level.getBlockEntity(basinAt), (MechanicalPressBlockEntity) level.getBlockEntity(basinAt.above(2)));
+    }
+
+    /**
+     * The seed route: a press over an unheated basin compacting two stone and one gravel into Cobbled Deepslate.
+     * One basin gets a bulk load, as a hopper or a player's stack would leave it. Create's press picks the recipe
+     * with the most ingredient entries it can complete, so four stone pack into stone bricks first. The other basin
+     * gets exactly two stone and a gravel whenever it is empty, which is the rate a metered feed could reach.
+     */
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 300)
     public static void measurePressAndBasinDeepslateOnTheFirstWaterWheel(GameTestHelper h) {
-        var level = h.getLevel();
-        var basinAt = h.absolutePos(new BlockPos(3, 2, 4));
-        var pressAt = basinAt.above(2);
-        level.setBlockAndUpdate(basinAt, AllBlocks.BASIN.getDefaultState());
-        level.setBlockAndUpdate(pressAt, AllBlocks.MECHANICAL_PRESS.getDefaultState()
-                .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.EAST));
-        var basin = (BasinBlockEntity) level.getBlockEntity(basinAt);
-        // A player fills the basin, then the wheel starts the press, which is when Create picks the recipe.
-        ItemHandlerHelper.insertItem(basin.getInputInventory(), new ItemStack(Items.STONE, 64), false);
-        ItemHandlerHelper.insertItem(basin.getInputInventory(), new ItemStack(Items.GRAVEL, 32), false);
+        var bulkAt = pressOverBasin(h, 3);
+        var meteredAt = pressOverBasin(h, 4);
+        var bulkBasin = (BasinBlockEntity) h.getLevel().getBlockEntity(bulkAt);
+        var meteredBasin = (BasinBlockEntity) h.getLevel().getBlockEntity(meteredAt);
+        // Both basins are filled before the wheel turns: Create picks a recipe when the press gains speed.
+        ItemHandlerHelper.insertItem(bulkBasin.getInputInventory(), new ItemStack(Items.STONE, 8), false);
+        ItemHandlerHelper.insertItem(bulkBasin.getInputInventory(), new ItemStack(Items.GRAVEL, 4), false);
+        ItemHandlerHelper.insertItem(meteredBasin.getInputInventory(), new ItemStack(Items.STONE, 2), false);
+        ItemHandlerHelper.insertItem(meteredBasin.getInputInventory(), new ItemStack(Items.GRAVEL, 1), false);
         var gauge = waterWheel(h);
-        h.startSequence().thenWaitUntil(() -> settled(h, gauge, List.of(pressAt))).thenExecute(() -> {
-            var power = settled(h, gauge, List.of(pressAt));
-            var press = (MechanicalPressBlockEntity) level.getBlockEntity(pressAt);
-            var in = basin.getInputInventory();
-            var out = basin.getOutputInventory();
-            int made = drain(out).getOrDefault(Items.COBBLED_DEEPSLATE, 0), goal = made + 32;
-            long ticks = 0, first = -1, startMade = made;
+        var presses = List.of(bulkAt.above(2), meteredAt.above(2));
+        h.startSequence().thenWaitUntil(() -> settled(h, gauge, presses)).thenExecute(() -> {
+            var power = settled(h, gauge, presses);
+            var bulk = pressRig(h, bulkAt);
+            var metered = pressRig(h, meteredAt);
+            var in = metered.basin().getInputInventory();
+            var out = metered.basin().getOutputInventory();
+            int made = 0, goal = 32;
+            long ticks = 0, loads = 1;
+            var firstTicks = new ArrayList<Long>();
             while (made < goal) {
-                h.assertTrue(++ticks <= 200_000, "the press stopped compacting deepslate after " + (made - startMade));
-                basin.tick();
-                press.tick();
+                h.assertTrue(++ticks <= 200_000, "the metered press stopped compacting deepslate after " + made);
+                bulk.tick();
+                metered.tick();
                 var taken = drain(out);
-                made += taken.getOrDefault(Items.COBBLED_DEEPSLATE, 0);
-                h.assertTrue(taken.keySet().stream().allMatch(item -> item == Items.COBBLED_DEEPSLATE), "the press made " + taken.keySet());
-                if (first < 0 && made > startMade) first = ticks;
-                if (count(in, Items.STONE) < 16) ItemHandlerHelper.insertItem(in, new ItemStack(Items.STONE, 32), false);
-                if (count(in, Items.GRAVEL) < 8) ItemHandlerHelper.insertItem(in, new ItemStack(Items.GRAVEL, 16), false);
+                h.assertTrue(taken.keySet().stream().allMatch(item -> item == Items.COBBLED_DEEPSLATE), "the metered press made " + taken.keySet());
+                int now = taken.getOrDefault(Items.COBBLED_DEEPSLATE, 0);
+                for (int i = 0; i < now; i++) firstTicks.add(ticks);
+                made += now;
+                if (count(in, Items.STONE) == 0 && count(in, Items.GRAVEL) == 0 && made < goal) {
+                    ItemHandlerHelper.insertItem(in, new ItemStack(Items.STONE, 2), false);
+                    ItemHandlerHelper.insertItem(in, new ItemStack(Items.GRAVEL, 1), false);
+                    loads++;
+                }
             }
+            h.assertTrue(loads == goal, "the metered basin took " + loads + " loads for " + goal + " deepslate");
+            var bulkMade = drain(bulk.basin().getOutputInventory());
+            var bulkLeft = new LinkedHashMap<String, Integer>();
+            for (var item : List.of(Items.STONE, Items.GRAVEL)) bulkLeft.put(BuiltInRegistries.ITEM.getKey(item).toString(), count(bulk.basin().getInputInventory(), item));
+            var bulkOut = new LinkedHashMap<String, Integer>();
+            bulkMade.forEach((item, n) -> bulkOut.put(BuiltInRegistries.ITEM.getKey(item).toString(), n));
             var extra = new LinkedHashMap<String, Object>();
             extra.put("press_su", RPM * BlockStressValues.getImpact(AllBlocks.MECHANICAL_PRESS.get()));
-            extra.put("deepslate_made", made - startMade);
-            extra.put("ticks", ticks);
-            extra.put("ticks_to_first", first);
-            extra.put("ticks_per_deepslate_after_first", (double) (ticks - first) / (made - startMade - 1));
+            extra.put("metered_deepslate", made);
+            extra.put("metered_ticks", ticks);
+            extra.put("metered_ticks_per_deepslate", (double) (firstTicks.getLast() - firstTicks.getFirst()) / (made - 1));
+            extra.put("bulk_load", Map.of("minecraft:stone", 8, "minecraft:gravel", 4));
+            extra.put("bulk_made_in_same_ticks", bulkOut);
+            extra.put("bulk_left", bulkLeft);
             report(h, "prewheel_press_basin_deepslate", power, List.of(), extra);
         }).thenSucceed();
     }
