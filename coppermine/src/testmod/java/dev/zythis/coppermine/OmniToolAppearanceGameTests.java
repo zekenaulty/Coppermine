@@ -29,7 +29,7 @@ public final class OmniToolAppearanceGameTests {
         var legacy=plain.copy();
         legacy.set(ToolmakingContent.OMNI_UPGRADES.get(),OmniTool.Upgrades.CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE,new CompoundTag()).getOrThrow());
         var migratedMode=OmniTool.Mode.CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE,net.minecraft.nbt.StringTag.valueOf("till")).getOrThrow();
-        h.assertTrue(migratedMode==OmniTool.Mode.SMART,"legacy saved mode did not normalize to SMART");
+        h.assertTrue(migratedMode==OmniTool.Mode.TILL,"a saved Till mode did not load as Till (#400)");
         legacy.set(ToolmakingContent.OMNI_MODE.get(),migratedMode);
         var saved=legacy.save(h.getLevel().registryAccess());
         h.assertTrue(OmniToolAppearance.parts(legacy).equals(List.of("base_0")),"an uninstalled mode invented a fitted head");
@@ -94,7 +94,7 @@ public final class OmniToolAppearanceGameTests {
             tool.set(ToolmakingContent.OMNI_MODE.get(),mode);
             var parts=OmniToolAppearance.parts(tool);
             h.assertTrue(parts.subList(0,expected.size()).equals(expected),"mode "+mode+" hid a fitting");
-            h.assertTrue(mode==OmniTool.Mode.SMART?parts.equals(expected):parts.getLast().equals("mode_"+mode.getSerializedName()),
+            h.assertTrue(mode==OmniTool.Mode.SMART||mode==OmniTool.Mode.MINE?parts.equals(expected):parts.getLast().equals("mode_"+mode.getSerializedName()),
                     "missing selected head "+mode);
         }
         tool.set(ToolmakingContent.OMNI_MODE.get(),OmniTool.Mode.SMART);

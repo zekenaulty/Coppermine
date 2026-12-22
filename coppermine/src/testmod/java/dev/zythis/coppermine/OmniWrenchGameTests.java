@@ -34,8 +34,8 @@ public final class OmniWrenchGameTests {
     @GameTest(template="test_room",timeoutTicks=20)
     public static void wrenchModeTurnsOrdinaryBlocksButNotHalves(GameTestHelper h){
         var l=h.getLevel();var p=OmniToolGameTests.smith(h);p.setItemInHand(InteractionHand.MAIN_HAND,wrench());
-        h.assertTrue(OmniTool.mode(p.getMainHandItem())==OmniTool.Mode.SMART&&OmniTool.nextMode(p.getMainHandItem())==OmniTool.Mode.SMART,
-            "a fresh tool without survey attachments stays in SMART mode");
+        h.assertTrue(OmniTool.mode(p.getMainHandItem())==OmniTool.Mode.SMART&&OmniTool.nextMode(p.getMainHandItem())==OmniTool.Mode.MINE,
+            "a fresh tool starts in SMART mode, with the explicit modes after it (#400)");
         // Fallback wrench rotates blocks without their own right-click action (stairs, stripped logs) and crouched containers.
         var stairs=h.absolutePos(new BlockPos(2,2,2));
         l.setBlockAndUpdate(stairs,Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.NORTH));

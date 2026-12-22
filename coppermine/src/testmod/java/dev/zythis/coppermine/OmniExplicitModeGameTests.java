@@ -1,0 +1,149 @@
+package dev.zythis.coppermine;
+
+import java.util.Arrays;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** #400: the explicit Omni-Tool modes beside Smart. */
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
+public final class OmniExplicitModeGameTests {
+    /** A player holding a fresh Omni-Tool switched to {@code mode} through the real selector packet. */
+    private static ServerPlayer holding(GameTestHelper h, OmniTool.Mode mode) {
+        var p = OmniToolGameTests.smith(h);
+        var tool = OmniToolGameTests.fresh();
+        p.setItemInHand(InteractionHand.MAIN_HAND, tool);
+        if (mode != OmniTool.Mode.SMART)
+            h.assertTrue(OmniActionPayload.select(OmniTool.id(tool), mode).apply(p), "selecting " + mode + " failed");
+        h.assertTrue(OmniTool.mode(p.getMainHandItem()) == mode, "the tool is not in " + mode);
+        return p;
+    }
+
+    private static InteractionResult use(ServerPlayer p, GameTestHelper h, BlockPos local, Direction face, boolean crouch) {
+        p.setShiftKeyDown(crouch);
+        var at = h.absolutePos(local);
+        return p.gameMode.useItemOn(p, h.getLevel(), p.getMainHandItem(), InteractionHand.MAIN_HAND,
+            new BlockHitResult(Vec3.atCenterOf(at).relative(face, .5), face, at, false));
+    }
+
+    private static BlockState place(GameTestHelper h, BlockPos local, BlockState state) {
+        h.setBlock(local, state);
+        h.setBlock(local.above(), Blocks.AIR);
+        return state;
+    }
+
+    private static BlockState at(GameTestHelper h, BlockPos local) { return h.getBlockState(local); }
+
+    private static BlockState log(Block block, Direction.Axis axis) {
+        return block.defaultBlockState().setValue(BlockStateProperties.AXIS, axis);
+    }
+
+    /** #400: explicit Wrench turns logs, intact or stripped, and never strips them, even when nothing turns. */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void explicitWrenchTurnsLogsButNeverStripsThem(GameTestHelper h) {
+        var p = holding(h, OmniTool.Mode.WRENCH);
+        var tool = p.getMainHandItem();
+        h.assertTrue(!tool.canPerformAction(ItemAbilities.AXE_STRIP) && !tool.canPerformAction(ItemAbilities.SHOVEL_FLATTEN),
+            "explicit Wrench offers stripping or pathing to other mods");
+        var spot = new BlockPos(2, 2, 2);
+        for (var block : List.of(Blocks.OAK_LOG, Blocks.STRIPPED_OAK_LOG)) {
+            // Upright: a quarter turn about the vertical changes nothing, so it says so and leaves the log alone.
+            place(h, spot, log(block, Direction.Axis.Y));
+            var r = use(p, h, spot, Direction.NORTH, false);
+            h.assertTrue(!r.consumesAction() || r == InteractionResult.FAIL, "an upright " + block + " in Wrench returned " + r);
+            h.assertTrue(at(h, spot).equals(log(block, Direction.Axis.Y)), "Wrench changed an upright " + block + ": " + at(h, spot));
+            // Crouched: steps through the axes, keeping the bark as it was.
+            use(p, h, spot, Direction.NORTH, true);
+            h.assertTrue(at(h, spot).is(block) && at(h, spot).getValue(BlockStateProperties.AXIS) != Direction.Axis.Y,
+                "crouched Wrench did not turn an upright " + block + " or stripped it: " + at(h, spot));
+            // Lying: a plain use turns it a quarter, still unstripped.
+            place(h, spot, log(block, Direction.Axis.X));
+            use(p, h, spot, Direction.UP, false);
+            h.assertTrue(at(h, spot).equals(log(block, Direction.Axis.Z)), "Wrench did not turn a lying " + block + ": " + at(h, spot));
+        }
+        // A furnace turns rather than opens.
+        var furnace = new BlockPos(4, 2, 2);
+        place(h, furnace, Blocks.FURNACE.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
+        use(p, h, furnace, Direction.NORTH, false);
+        h.assertTrue(at(h, furnace).getValue(BlockStateProperties.HORIZONTAL_FACING) == Direction.EAST
+            && p.containerMenu == p.inventoryMenu, "Wrench opened the furnace or did not turn it: " + at(h, furnace));
+        h.succeed();
+    }
+
+    /** #400: each explicit mode does its own job and nothing else; Smart still does them all. */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void eachExplicitModeDoesOnlyItsOwnJob(GameTestHelper h) {
+        var logSpot = new BlockPos(2, 2, 2);
+        var grassSpot = new BlockPos(4, 2, 2);
+        record Expect(OmniTool.Mode mode, boolean strips, boolean paths) {}
+        for (var expect : List.of(new Expect(OmniTool.Mode.MINE, false, false), new Expect(OmniTool.Mode.STRIP, true, false),
+                new Expect(OmniTool.Mode.PATH, false, true), new Expect(OmniTool.Mode.LINK, false, false),
+                new Expect(OmniTool.Mode.SMART, true, true))) {
+            var p = holding(h, expect.mode());
+            place(h, logSpot, log(Blocks.OAK_LOG, Direction.Axis.Y));
+            place(h, grassSpot, Blocks.GRASS_BLOCK.defaultBlockState());
+            use(p, h, logSpot, Direction.UP, false);
+            use(p, h, grassSpot, Direction.UP, false);
+            h.assertTrue(at(h, logSpot).is(expect.strips() ? Blocks.STRIPPED_OAK_LOG : Blocks.OAK_LOG),
+                expect.mode() + (expect.strips() ? " did not strip" : " stripped") + " a log: " + at(h, logSpot));
+            h.assertTrue(at(h, grassSpot).is(expect.paths() ? Blocks.DIRT_PATH : Blocks.GRASS_BLOCK),
+                expect.mode() + (expect.paths() ? " did not make" : " made") + " a path: " + at(h, grassSpot));
+            var tool = p.getMainHandItem();
+            h.assertTrue(tool.canPerformAction(ItemAbilities.AXE_STRIP) == expect.strips()
+                && tool.canPerformAction(ItemAbilities.SHOVEL_FLATTEN) == expect.paths(),
+                expect.mode() + " offers the wrong right-click actions to other mods");
+        }
+        h.succeed();
+    }
+
+    /** #400: modes the tool lacks are refused; each tool keeps its mode through saves; every saved name loads as itself. */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void modesNeedTheirFittingsAndSurviveSaves(GameTestHelper h) {
+        var p = OmniToolGameTests.smith(h);
+        var tool = OmniToolGameTests.fresh();
+        p.setItemInHand(InteractionHand.MAIN_HAND, tool);
+        var id = OmniTool.id(tool);
+        var offered = Arrays.stream(OmniTool.Mode.values()).filter(m -> OmniTool.modeAvailable(tool, m)).toList();
+        h.assertTrue(offered.equals(List.of(OmniTool.Mode.SMART, OmniTool.Mode.MINE, OmniTool.Mode.STRIP, OmniTool.Mode.PATH,
+            OmniTool.Mode.WRENCH, OmniTool.Mode.LINK)), "a fresh tool offers " + offered);
+        h.assertTrue(!OmniActionPayload.select(id, OmniTool.Mode.TILL).apply(p) && !OmniActionPayload.select(id, OmniTool.Mode.SHEAR).apply(p)
+            && OmniTool.mode(tool) == OmniTool.Mode.SMART, "Till or Shear was selected without its fitting");
+
+        h.assertTrue(OmniActionPayload.select(id, OmniTool.Mode.WRENCH).apply(p), "selecting Wrench failed");
+        var nbt = h.getLevel().registryAccess().createSerializationContext(NbtOps.INSTANCE);
+        var loaded = ItemStack.CODEC.parse(nbt, ItemStack.CODEC.encodeStart(nbt, tool).getOrThrow()).getOrThrow();
+        h.assertTrue(OmniTool.mode(loaded) == OmniTool.Mode.WRENCH && OmniToolAppearance.parts(loaded).getLast().equals("mode_wrench"),
+            "a saved Wrench tool came back as " + OmniTool.mode(loaded) + " with " + OmniToolAppearance.parts(loaded));
+        var other = OmniToolGameTests.fresh();
+        h.assertTrue(OmniTool.mode(other) == OmniTool.Mode.SMART, "a second tool shares the first tool's mode");
+        h.assertTrue(OmniActionPayload.select(id, OmniTool.Mode.MINE).apply(p)
+            && OmniToolAppearance.parts(tool).equals(OmniToolAppearance.parts(other)), "Mine fits a head the hammer does not show");
+        h.assertTrue(OmniActionPayload.select(id, OmniTool.Mode.SMART).apply(p) && !tool.has(ToolmakingContent.OMNI_MODE.get()),
+            "returning to Smart left a saved mode on the tool");
+
+        for (var mode : OmniTool.Mode.values()) {
+            var parsed = OmniTool.Mode.CODEC.parse(NbtOps.INSTANCE, StringTag.valueOf(mode.getSerializedName())).getOrThrow();
+            h.assertTrue(parsed == mode, "saved mode " + mode.getSerializedName() + " loaded as " + parsed);
+        }
+        h.assertTrue(OmniTool.Mode.CODEC.parse(NbtOps.INSTANCE, StringTag.valueOf("laser")).getOrThrow() == OmniTool.Mode.SMART,
+            "an unknown saved mode did not load as Smart");
+        h.succeed();
+    }
+}

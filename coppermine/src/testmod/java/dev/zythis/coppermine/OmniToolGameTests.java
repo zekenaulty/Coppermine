@@ -137,10 +137,10 @@ public final class OmniToolGameTests {
 
     @GameTest(template="test_room",timeoutTicks=20)
     public static void rightClickActsOnlyInTheChosenMode(GameTestHelper h){
-        // Legacy serialized modes all migrate seamlessly to SMART; contextual right-click resolves strip, path, Shift-till, offhand fallback and wrenching.
-        for(String legacyName:new String[]{"mine","strip","path","till","shear","wrench","link","smart"}){
-            var parsed=OmniTool.Mode.CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE,net.minecraft.nbt.StringTag.valueOf(legacyName)).getOrThrow();
-            h.assertTrue(parsed==OmniTool.Mode.SMART,"legacy mode "+legacyName+" failed to migrate to SMART");
+        // Saved explicit modes load as themselves again (#400); Smart's contextual right-click resolves strip, path, Shift-till, offhand fallback and wrenching.
+        for(String savedName:new String[]{"mine","strip","path","till","shear","wrench","link","smart"}){
+            var parsed=OmniTool.Mode.CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE,net.minecraft.nbt.StringTag.valueOf(savedName)).getOrThrow();
+            h.assertTrue(parsed.getSerializedName().equals(savedName),"saved mode "+savedName+" loaded as "+parsed);
         }
         var l=h.getLevel();var p=smith(h);p.setItemSlot(EquipmentSlot.MAINHAND,fresh());
         var log=h.absolutePos(new BlockPos(2,2,2));

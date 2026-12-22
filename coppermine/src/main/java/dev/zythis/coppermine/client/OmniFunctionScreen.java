@@ -8,7 +8,6 @@ import dev.zythis.coppermine.OmniMaintenance;
 import dev.zythis.coppermine.OmniTool;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.client.gui.GuiGraphics;
@@ -47,9 +46,8 @@ public final class OmniFunctionScreen extends Screen {
         var tool = tool();
         if (tool.isEmpty()) { onClose(); return; }
         choices.clear();
-        var modes = OmniTool.hasSurveyAttachment(tool)
-            ? Arrays.stream(OmniTool.Mode.values()).filter(mode -> OmniTool.modeAvailable(tool, mode)).toList()
-            : List.<OmniTool.Mode>of();
+        // Smart first, then the explicit modes the tool's fittings allow, then any installed survey instrument (#400).
+        var modes = Arrays.stream(OmniTool.Mode.values()).filter(mode -> OmniTool.modeAvailable(tool, mode)).toList();
         panelWidth = Math.min(340, width - 16);
         int columns = panelWidth >= 280 ? 3 : 2;
         int rows = (modes.size() + columns - 1) / columns;
@@ -121,7 +119,7 @@ public final class OmniFunctionScreen extends Screen {
         StationUi.progress(graphics, left + 42, top + 54, panelWidth - 52, 3, percentage / 100.0,
             percentage < 20 ? StationUi.WARNING : StationUi.COPPER);
         if (!choices.isEmpty()) {
-            StationUi.line(graphics, font, label("tool_modes", "Survey instruments"), left + 8, top + 69, panelWidth - 16, StationUi.INK);
+            StationUi.line(graphics, font, label("tool_modes", "Right-click mode"), left + 8, top + 69, panelWidth - 16, StationUi.INK);
         }
         StationUi.line(graphics, font, Component.translatable(shownBelt
                 ? "gui.coppermine.omni.belt_auto" : "gui.coppermine.omni.belt_absent"),
