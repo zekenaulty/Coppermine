@@ -1,5 +1,6 @@
 package dev.zythis.coppermine.worldedit.client;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.zythis.coppermine.worldedit.common.WorldEditConstants;
@@ -23,6 +24,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import org.lwjgl.opengl.GL11;
 
 /** Selection box and markers, the looked-at block outline and the 16-block grid, drawn through terrain. */
 @EventBusSubscriber(modid = WorldEditConstants.MODID, value = Dist.CLIENT)
@@ -75,7 +77,19 @@ public final class WorldEditOverlayRenderer {
             renderGrid(pose, lines, minecraft.player.blockPosition());
         }
         pose.popPose();
-        buffers.endBatch(WorldEditRenderTypes.SEE_THROUGH_LINES);
+        // The small point markers sit inside solid blocks. NO_DEPTH_TEST can
+        // inherit terrain depth testing, so disable it for the actual draw.
+        boolean depthWasEnabled = GL11.glIsEnabled(GL11.GL_DEPTH_TEST);
+        try {
+            RenderSystem.disableDepthTest();
+            buffers.endBatch(WorldEditRenderTypes.SEE_THROUGH_LINES);
+        } finally {
+            if (depthWasEnabled) {
+                RenderSystem.enableDepthTest();
+            } else {
+                RenderSystem.disableDepthTest();
+            }
+        }
     }
 
     private static void renderSelection(PoseStack pose, VertexConsumer lines, SelectionState selection) {
@@ -100,14 +114,6 @@ public final class WorldEditOverlayRenderer {
     private static void renderCuboid(PoseStack pose, VertexConsumer lines, CuboidSelection selection) {
         BlockPos pos1 = selection.getPos1();
         BlockPos pos2 = selection.getPos2();
-        // Outline the entire selected block until the second corner defines the region.
-        if (pos1 == null || pos2 == null) {
-            BlockPos corner = pos1 != null ? pos1 : pos2;
-            if (corner != null) {
-                box(pose, lines, new AABB(corner).inflate(0.003), pos1 != null ? POS1 : POS2);
-            }
-            return;
-        }
         if (selection.isComplete()) {
             BlockPos min = selection.getMin();
             BlockPos max = selection.getMax();
