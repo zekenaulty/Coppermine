@@ -1,5 +1,6 @@
 package dev.zythis.coppermine.worldedit.client;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.zythis.coppermine.worldedit.common.WorldEditConstants;
@@ -23,6 +24,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import org.lwjgl.opengl.GL11;
 
 /** Selection box and markers, the looked-at block outline and the 16-block grid, drawn through terrain. */
 @EventBusSubscriber(modid = WorldEditConstants.MODID, value = Dist.CLIENT)
@@ -75,7 +77,19 @@ public final class WorldEditOverlayRenderer {
             renderGrid(pose, lines, minecraft.player.blockPosition());
         }
         pose.popPose();
-        buffers.endBatch(WorldEditRenderTypes.SEE_THROUGH_LINES);
+        // The small point markers sit inside solid blocks. NO_DEPTH_TEST can
+        // inherit terrain depth testing, so disable it for the actual draw.
+        boolean depthWasEnabled = GL11.glIsEnabled(GL11.GL_DEPTH_TEST);
+        try {
+            RenderSystem.disableDepthTest();
+            buffers.endBatch(WorldEditRenderTypes.SEE_THROUGH_LINES);
+        } finally {
+            if (depthWasEnabled) {
+                RenderSystem.enableDepthTest();
+            } else {
+                RenderSystem.disableDepthTest();
+            }
+        }
     }
 
     private static void renderSelection(PoseStack pose, VertexConsumer lines, SelectionState selection) {
