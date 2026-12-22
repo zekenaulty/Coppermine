@@ -169,6 +169,16 @@
       "projectID": 361276,
       "fileID": 8968561,
       "source": "https://www.curseforge.com/minecraft/mc-mods/lootr/files/8968561"
+    },
+    {
+      "id": "journeymap",
+      "version": "1.21.1-6.0.11",
+      "filename": "journeymap-neoforge-1.21.1-6.0.11.jar",
+      "url": "https://cdn.modrinth.com/data/lfHFW1mp/versions/qolm27Hq/journeymap-neoforge-1.21.1-6.0.11.jar",
+      "sha256": "4dcafef3a117c7d6a2580e4f9e774241b6a6ba83ec814b1aac3a52130b669eb2",
+      "projectID": 32274,
+      "fileID": 10140858,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/journeymap/files/10140858"
     }
   ]
 }

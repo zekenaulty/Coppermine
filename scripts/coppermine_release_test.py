@@ -118,6 +118,70 @@ class CoppermineReleaseTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     guidance.verify_runtime(jar, self.base)
 
+    def test_journeymap_pin_configs_and_keybindings_do_not_conflict(self):
+        by_id = {m["id"]: m for m in self.mods}
+        self.assertIn("ftbchunks", by_id)
+        self.assertIn("journeymap", by_id)
+        jm = by_id["journeymap"]
+        self.assertEqual((jm["version"], jm["projectID"], jm["fileID"]), ("1.21.1-6.0.11", 32274, 10140858))
+        self.assertEqual(jm["sha256"], "4dcafef3a117c7d6a2580e4f9e774241b6a6ba83ec814b1aac3a52130b669eb2")
+
+        overrides = self.game / "overrides"
+        jm_server = json.loads((overrides / "journeymap/server/6.0/journeymap.server.global.config").read_text(encoding="utf-8"))
+        for key, value in {
+            "caveMapping": "ALL",
+            "surfaceMapping": "ALL",
+            "caveRenderRange": "2",
+            "mobRadarEnabled": "false",
+            "seeUndergroundPlayers": "NONE",
+            "teleport": "OPS",
+            "radarLateralDistance": "96",
+            "radarVerticalDistance": "32",
+            "configVersion": "6.0.11",
+        }.items():
+            self.assertEqual(jm_server[key], value, key)
+
+        ftb_client = (overrides / "config/ftbchunks-client.snbt").read_text(encoding="utf-8")
+        self.assertRegex(ftb_client, r"minimap:\s*\{\s*enabled:\s*false\s*\}")
+        self.assertRegex(ftb_client, r"waypoints:\s*\{\s*death_waypoints:\s*false\s*\}")
+
+        keys = {}
+        for line in (overrides / "config/defaultoptions/keybindings.txt").read_text(encoding="utf-8").splitlines():
+            if line.startswith("key_key."):
+                name, binding = line[len("key_"):].split(":", 1)
+                keys[name] = binding
+        expected = {
+            "key.ftbchunks.map": "key.keyboard.m",
+            "key.ftbchunks.claim_manager": "key.keyboard.m:SHIFT",
+            "key.ftbchunks.minimap.zoomIn": "key.keyboard.unknown",
+            "key.ftbchunks.minimap.zoomOut": "key.keyboard.unknown",
+            "key.journeymap.map_toggle_alt": "key.keyboard.j",
+            "key.journeymap.minimap_toggle_alt": "key.keyboard.j:CONTROL",
+            "key.journeymap.minimap_preset": "key.keyboard.right.bracket",
+            "key.journeymap.zoom_in": "key.keyboard.equal",
+            "key.journeymap.zoom_out": "key.keyboard.minus",
+            "key.journeymap.toggle_entity_names": "key.keyboard.unknown",
+            "key.journeymap.hold_entity_names": "key.keyboard.unknown",
+        }
+        for name, binding in expected.items():
+            self.assertEqual(keys.get(name), binding, name)
+
+        jm_ingame = {
+            name: binding for name, binding in keys.items()
+            if name.startswith("key.journeymap.") and not name.startswith("key.journeymap.fullscreen")
+            and binding != "key.keyboard.unknown"
+        }
+        other = {
+            name: binding for name, binding in keys.items()
+            if binding != "key.keyboard.unknown" and (
+                name.startswith(("key.ftbchunks.", "key.invtweaks_", "key.curios.", "key.coppermine."))
+                or name == "key.playerlist"
+            )
+        }
+        for jm_name, jm_bind in jm_ingame.items():
+            for other_name, other_bind in other.items():
+                self.assertNotEqual(jm_bind, other_bind, f"{jm_name} conflicts with {other_name} on {jm_bind}")
+
 
 if __name__ == "__main__":
     unittest.main()
