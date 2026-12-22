@@ -113,16 +113,17 @@ public final class SolarHeatReceiverEntity extends BlockEntity implements KilnHe
         if (nextLevel.isAtLeast(HeatLevel.KINDLED) && level instanceof ServerLevel sl) {
             if (owner != null) {
                 ServerPlayer ownerPlayer = sl.getServer().getPlayerList().getPlayer(owner);
-                if (ownerPlayer != null) witnessIfKindled(ownerPlayer);
+                if (SolarThermalContent.passiveWitness(ownerPlayer, owner, sl, worldPosition)) witnessIfKindled(ownerPlayer);
             }
             for (ServerPlayer nearby : sl.getEntitiesOfClass(ServerPlayer.class, new AABB(worldPosition).inflate(24.0))) {
-                witnessIfKindled(nearby);
+                if (SolarThermalContent.passiveWitness(nearby, owner, sl, worldPosition)) witnessIfKindled(nearby);
             }
         }
     }
 
     public void witnessIfKindled(ServerPlayer player) {
         if (player == null || player.getAbilities().instabuild || player.isSpectator()) return;
+        if (HubContent.exhibit(level, worldPosition)) return; // the Hub's receiver demonstrates; it signs nothing (#387)
         if (heatLevel().isAtLeast(HeatLevel.KINDLED) && !Copperline.has(player, SolarThermalContent.SOLAR_KINDLED)) {
             Copperline.record(player, SolarThermalContent.SOLAR_KINDLED);
             Copperline.say(player, "Skyfire focused · Your Solar Heat Receiver reached Kindled heat for Brass and Diamond work.");

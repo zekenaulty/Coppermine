@@ -248,4 +248,19 @@ public final class SolarThermalContent {
             Copperline.record(p, MADE_THERMAL_CELL);
         }
     }
+
+    /**
+     * Who a Kindled receiver or hearth credits without being inspected (#387): its owner, wherever they are, and the
+     * owner's teammates in reach. Unrelated bystanders and unowned builds credit no one passively, and nothing in the Hub
+     * credits anyone. Inspecting a Kindled build by hand still teaches the lesson outside the Hub.
+     */
+    static boolean passiveWitness(ServerPlayer candidate,java.util.UUID owner,net.minecraft.world.level.Level level,net.minecraft.core.BlockPos source){
+        if(candidate==null||owner==null||HubContent.exhibit(level,source))return false;
+        return candidate.getUUID().equals(owner)||teammates(candidate.getUUID(),owner);
+    }
+    /** Same FTB team. Without FTB Teams loaded, only the owner counts. */
+    static boolean teammates(java.util.UUID a,java.util.UUID b){
+        return net.neoforged.fml.ModList.get().isLoaded("ftbteams")&&dev.ftb.mods.ftbteams.api.FTBTeamsAPI.api().isManagerLoaded()
+            &&dev.ftb.mods.ftbteams.api.FTBTeamsAPI.api().getManager().arePlayersInSameTeam(a,b);
+    }
 }

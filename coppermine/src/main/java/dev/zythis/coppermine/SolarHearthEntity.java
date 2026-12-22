@@ -120,14 +120,19 @@ public final class SolarHearthEntity extends BlockEntity implements ThermalStore
             sync(true);
         }
         if (next.isAtLeast(HeatLevel.KINDLED) && level instanceof ServerLevel sl) {
-            if (owner != null) witnessIfKindled(sl.getServer().getPlayerList().getPlayer(owner));
-            for (ServerPlayer nearby : sl.getEntitiesOfClass(ServerPlayer.class, new AABB(worldPosition).inflate(24.0))) witnessIfKindled(nearby);
+            if (owner != null) {
+                var ownerPlayer = sl.getServer().getPlayerList().getPlayer(owner);
+                if (SolarThermalContent.passiveWitness(ownerPlayer, owner, sl, worldPosition)) witnessIfKindled(ownerPlayer);
+            }
+            for (ServerPlayer nearby : sl.getEntitiesOfClass(ServerPlayer.class, new AABB(worldPosition).inflate(24.0)))
+                if (SolarThermalContent.passiveWitness(nearby, owner, sl, worldPosition)) witnessIfKindled(nearby);
         }
     }
 
     /** A hearth holds a Solar Heat Receiver: reaching Kindled teaches the same solar lesson. */
     public void witnessIfKindled(ServerPlayer player) {
         if (player == null || player.getAbilities().instabuild || player.isSpectator()) return;
+        if (HubContent.exhibit(level, worldPosition)) return; // Hub hearths demonstrate; they sign nothing (#387)
         if (heatLevel().isAtLeast(HeatLevel.KINDLED) && !Copperline.has(player, SolarThermalContent.SOLAR_KINDLED)) {
             Copperline.record(player, SolarThermalContent.SOLAR_KINDLED);
             Copperline.say(player, "Skyfire focused · Your Solar Hearth reached Kindled heat for Brass and Diamond work.");
