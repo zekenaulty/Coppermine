@@ -214,6 +214,8 @@ def producers(routes: dict[str, Step]):
             continue  # Reserved for the equipment bootstrap check.
         if key.startswith("coppermine:compound_gearbox") and key.endswith(("_from_stage", "_from_train")):
             continue
+        if key == "coppermine:industry/ceramic_seal_bulk":
+            continue  # Same cost per seal as industry/ceramic_seal. Six entries win the press's recipe choice (#399).
         for item in op.make:
             if item in by_item or item in RAW:
                 raise ValueError(f"Review alternative or recycling recipe {key} for {item}")
