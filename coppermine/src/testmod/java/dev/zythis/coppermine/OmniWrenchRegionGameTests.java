@@ -208,4 +208,40 @@ public final class OmniWrenchRegionGameTests {
         }
         h.succeed();
     }
+
+    /**
+     * The preview draws the plan, settled against the neighbours as the server settles it, so for every region the plan
+     * must be exactly what the click then places, and a refused plan must leave the block as it was.
+     */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void thePreviewPlanIsWhatTheClickPlaces(GameTestHelper h) {
+        var spot = new BlockPos(2, 2, 2);
+        var at = h.absolutePos(spot);
+        // A neighbouring stair gives the turned stair a corner to settle into.
+        h.setBlock(new BlockPos(2, 2, 3), Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.WEST));
+        var blocks = new BlockState[]{facing(Blocks.FURNACE, Direction.NORTH), facing(Blocks.DISPENSER, Direction.EAST), log(Direction.Axis.Y),
+            Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.NORTH),
+            Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.DOWN), Blocks.OAK_SLAB.defaultBlockState(),
+            Blocks.OAK_TRAPDOOR.defaultBlockState(), Blocks.RAIL.defaultBlockState(), Blocks.OAK_SIGN.defaultBlockState()};
+        int turned = 0;
+        for (var heading : new Direction[]{Direction.SOUTH, Direction.EAST}) {
+            var p = wrencher(h, heading);
+            for (var block : blocks)
+                for (var face : new Direction[]{Direction.NORTH, Direction.UP, Direction.WEST})
+                    for (var region : Region.values()) {
+                        var from = put(h, spot, block);
+                        var hit = Basis.of(face, heading).aim(at, region);
+                        var plan = WrenchTurn.plan(from, h.getLevel(), at, face, hit, heading);
+                        var expected = plan.outcome() == Outcome.TURNED
+                            ? net.minecraft.world.level.block.Block.updateFromNeighbourShapes(plan.result(), h.getLevel(), at) : from;
+                        p.setShiftKeyDown(false);
+                        p.gameMode.useItemOn(p, h.getLevel(), p.getMainHandItem(), InteractionHand.MAIN_HAND, new BlockHitResult(hit, face, at, false));
+                        h.assertTrue(h.getBlockState(spot).equals(expected), region + " on the " + face + " face of " + from + " facing "
+                            + heading + " planned " + plan.outcome() + " " + expected + " but placed " + h.getBlockState(spot));
+                        if (plan.outcome() == Outcome.TURNED) turned++;
+                    }
+        }
+        h.assertTrue(turned > 60, "only " + turned + " of the planned clicks turned anything");
+        h.succeed();
+    }
 }
