@@ -14,7 +14,7 @@
         "profile_rules": "expert",
         "ticks": "72000",
         "seed": "395",
-        "revision": "0154c729a4ea4879e912a9ba53f97417bed7dbbe",
+        "revision": "f678ef0093566b89a7730c1d57e0f3b9d8abb2cf",
         "rules_note": "Expert progression rules; recipes as loaded by the GameTest server (Normal)",
         "worker": "fresh companion, fresh copper Omni-Tool, default talent auto-buy",
         "operator": "fresh survival player (Mining rank 1)"
@@ -107,7 +107,7 @@
         "profile_rules": "expert",
         "ticks": "72000",
         "seed": "395",
-        "revision": "0154c729a4ea4879e912a9ba53f97417bed7dbbe",
+        "revision": "f678ef0093566b89a7730c1d57e0f3b9d8abb2cf",
         "rules_note": "Expert progression rules; recipes as loaded by the GameTest server (Normal)",
         "cadence": "held attack (vanilla client loop)"
       },
@@ -235,7 +235,7 @@
         "profile_rules": "expert",
         "ticks": "72000",
         "seed": "395",
-        "revision": "0154c729a4ea4879e912a9ba53f97417bed7dbbe",
+        "revision": "f678ef0093566b89a7730c1d57e0f3b9d8abb2cf",
         "rules_note": "Expert progression rules; recipes as loaded by the GameTest server (Normal)",
         "cadence": "held attack (vanilla client loop)"
       },
@@ -274,7 +274,7 @@
         "profile_rules": "expert",
         "ticks": "72000",
         "seed": "395",
-        "revision": "0154c729a4ea4879e912a9ba53f97417bed7dbbe",
+        "revision": "f678ef0093566b89a7730c1d57e0f3b9d8abb2cf",
         "rules_note": "Expert progression rules; recipes as loaded by the GameTest server (Normal)",
         "cadence": "reference, 30 strokes a minute"
       },
@@ -305,6 +305,433 @@
         "xp.mining": {
           "value": 0,
           "tolerance": 4
+        }
+      }
+    },
+    "quarry_full_line_128rpm": {
+      "setup": {
+        "profile_rules": "expert",
+        "ticks": "72000",
+        "seed": "395",
+        "revision": "f678ef0093566b89a7730c1d57e0f3b9d8abb2cf",
+        "rules_note": "Expert progression rules; recipes as loaded by the GameTest server (Normal)",
+        "machine": "Quarry Refinery, Full line, fresh and empty",
+        "rpm": "128",
+        "mesh": "none",
+        "drive": "creative motor",
+        "feed": "cobblestone topped up before every tick",
+        "outlet": "emptied after every tick"
+      },
+      "exact": {
+        "cost.stress_su": 3072,
+        "feed.cobblestone": 2182,
+        "line.batches": 2180,
+        "line.first_batch_tick": 78,
+        "output.coppermine:clay_dust": 2180,
+        "output.coppermine:copper_fines": 2180,
+        "output.coppermine:iron_fines": 2180,
+        "output.coppermine:zinc_fines": 2180,
+        "pipeline.unejected": 0,
+        "pipeline.unfinished": 2
+      },
+      "near": {},
+      "seeded": {
+        "output.coppermine:coal_dust": {
+          "value": 1533,
+          "tolerance": 157
+        },
+        "output.minecraft:clay_ball": {
+          "value": 117,
+          "tolerance": 44
+        },
+        "output.minecraft:flint": {
+          "value": 200,
+          "tolerance": 57
+        }
+      }
+    },
+    "quarry_full_line_256rpm": {
+      "setup": {
+        "profile_rules": "expert",
+        "ticks": "72000",
+        "seed": "395",
+        "revision": "f678ef0093566b89a7730c1d57e0f3b9d8abb2cf",
+        "rules_note": "Expert progression rules; recipes as loaded by the GameTest server (Normal)",
+        "machine": "Quarry Refinery, Full line, fresh and empty",
+        "rpm": "256",
+        "mesh": "none",
+        "drive": "creative motor",
+        "feed": "cobblestone topped up before every tick",
+        "outlet": "emptied after every tick"
+      },
+      "exact": {
+        "cost.stress_su": 6144,
+        "feed.cobblestone": 4236,
+        "line.batches": 4233,
+        "line.first_batch_tick": 46,
+        "output.coppermine:clay_dust": 4233,
+        "output.coppermine:copper_fines": 4233,
+        "output.coppermine:iron_fines": 4233,
+        "output.coppermine:zinc_fines": 4233,
+        "pipeline.unejected": 0,
+        "pipeline.unfinished": 3
+      },
+      "near": {},
+      "seeded": {
+        "output.coppermine:coal_dust": {
+          "value": 2946,
+          "tolerance": 218
+        },
+        "output.minecraft:clay_ball": {
+          "value": 229,
+          "tolerance": 61
+        },
+        "output.minecraft:flint": {
+          "value": 406,
+          "tolerance": 81
+        }
+      }
+    },
+    "quarry_full_line_256rpm_brass_mesh": {
+      "setup": {
+        "profile_rules": "expert",
+        "ticks": "72000",
+        "seed": "395",
+        "revision": "f678ef0093566b89a7730c1d57e0f3b9d8abb2cf",
+        "rules_note": "Expert progression rules; recipes as loaded by the GameTest server (Normal)",
+        "machine": "Quarry Refinery, Full line, fresh and empty",
+        "rpm": "256",
+        "mesh": "brass",
+        "drive": "creative motor",
+        "feed": "cobblestone topped up before every tick",
+        "outlet": "emptied after every tick"
+      },
+      "exact": {
+        "cost.stress_su": 6144,
+        "feed.cobblestone": 4236,
+        "line.batches": 4233,
+        "line.first_batch_tick": 46,
+        "output.coppermine:luminous_grit": 4233,
+        "output.coppermine:quartz_chips": 4233,
+        "output.coppermine:tin_fines": 4233,
+        "pipeline.unejected": 0,
+        "pipeline.unfinished": 3
+      },
+      "near": {},
+      "seeded": {
+        "output.coppermine:coal_dust": {
+          "value": 1045,
+          "tolerance": 130
+        },
+        "output.coppermine:gold_fines": {
+          "value": 1192,
+          "tolerance": 139
+        },
+        "output.coppermine:lapis_concentrate": {
+          "value": 5125,
+          "tolerance": 287
+        },
+        "output.minecraft:amethyst_shard": {
+          "value": 1033,
+          "tolerance": 129
+        },
+        "output.minecraft:flint": {
+          "value": 1104,
+          "tolerance": 133
+        }
+      }
+    },
+    "quarry_full_line_256rpm_copper_mesh": {
+      "setup": {
+        "profile_rules": "expert",
+        "ticks": "72000",
+        "seed": "395",
+        "revision": "f678ef0093566b89a7730c1d57e0f3b9d8abb2cf",
+        "rules_note": "Expert progression rules; recipes as loaded by the GameTest server (Normal)",
+        "machine": "Quarry Refinery, Full line, fresh and empty",
+        "rpm": "256",
+        "mesh": "copper",
+        "drive": "creative motor",
+        "feed": "cobblestone topped up before every tick",
+        "outlet": "emptied after every tick"
+      },
+      "exact": {
+        "cost.stress_su": 6144,
+        "feed.cobblestone": 4236,
+        "line.batches": 4233,
+        "line.first_batch_tick": 46,
+        "output.coppermine:luminous_grit": 4233,
+        "output.coppermine:quartz_chips": 4233,
+        "output.coppermine:tin_fines": 4233,
+        "pipeline.unejected": 0,
+        "pipeline.unfinished": 3
+      },
+      "near": {},
+      "seeded": {
+        "output.coppermine:coal_dust": {
+          "value": 1079,
+          "tolerance": 132
+        },
+        "output.coppermine:gold_fines": {
+          "value": 1268,
+          "tolerance": 143
+        },
+        "output.minecraft:flint": {
+          "value": 1032,
+          "tolerance": 129
+        }
+      }
+    },
+    "quarry_full_line_256rpm_diamond_mesh": {
+      "setup": {
+        "profile_rules": "expert",
+        "ticks": "72000",
+        "seed": "395",
+        "revision": "f678ef0093566b89a7730c1d57e0f3b9d8abb2cf",
+        "rules_note": "Expert progression rules; recipes as loaded by the GameTest server (Normal)",
+        "machine": "Quarry Refinery, Full line, fresh and empty",
+        "rpm": "256",
+        "mesh": "diamond",
+        "drive": "creative motor",
+        "feed": "cobblestone topped up before every tick",
+        "outlet": "emptied after every tick"
+      },
+      "exact": {
+        "cost.stress_su": 6144,
+        "feed.cobblestone": 4236,
+        "line.batches": 4233,
+        "line.first_batch_tick": 46,
+        "output.coppermine:luminous_grit": 4233,
+        "output.coppermine:quartz_chips": 4233,
+        "output.coppermine:tin_fines": 4233,
+        "pipeline.unejected": 0,
+        "pipeline.unfinished": 3
+      },
+      "near": {},
+      "seeded": {
+        "output.coppermine:coal_dust": {
+          "value": 1103,
+          "tolerance": 133
+        },
+        "output.coppermine:gold_fines": {
+          "value": 5499,
+          "tolerance": 297
+        },
+        "output.coppermine:lapis_concentrate": {
+          "value": 5091,
+          "tolerance": 286
+        },
+        "output.coppermine:uranium_fleck": {
+          "value": 78,
+          "tolerance": 36
+        },
+        "output.minecraft:amethyst_shard": {
+          "value": 5276,
+          "tolerance": 291
+        },
+        "output.minecraft:flint": {
+          "value": 1005,
+          "tolerance": 127
+        }
+      }
+    },
+    "quarry_full_line_256rpm_fiber_mesh": {
+      "setup": {
+        "profile_rules": "expert",
+        "ticks": "72000",
+        "seed": "395",
+        "revision": "f678ef0093566b89a7730c1d57e0f3b9d8abb2cf",
+        "rules_note": "Expert progression rules; recipes as loaded by the GameTest server (Normal)",
+        "machine": "Quarry Refinery, Full line, fresh and empty",
+        "rpm": "256",
+        "mesh": "fiber",
+        "drive": "creative motor",
+        "feed": "cobblestone topped up before every tick",
+        "outlet": "emptied after every tick"
+      },
+      "exact": {
+        "cost.stress_su": 6144,
+        "feed.cobblestone": 4236,
+        "line.batches": 4233,
+        "line.first_batch_tick": 46,
+        "output.coppermine:quartz_chips": 4233,
+        "pipeline.unejected": 0,
+        "pipeline.unfinished": 3
+      },
+      "near": {},
+      "seeded": {
+        "output.minecraft:flint": {
+          "value": 1032,
+          "tolerance": 129
+        }
+      }
+    },
+    "quarry_full_line_256rpm_gold_mesh": {
+      "setup": {
+        "profile_rules": "expert",
+        "ticks": "72000",
+        "seed": "395",
+        "revision": "f678ef0093566b89a7730c1d57e0f3b9d8abb2cf",
+        "rules_note": "Expert progression rules; recipes as loaded by the GameTest server (Normal)",
+        "machine": "Quarry Refinery, Full line, fresh and empty",
+        "rpm": "256",
+        "mesh": "gold",
+        "drive": "creative motor",
+        "feed": "cobblestone topped up before every tick",
+        "outlet": "emptied after every tick"
+      },
+      "exact": {
+        "cost.stress_su": 6144,
+        "feed.cobblestone": 4236,
+        "line.batches": 4233,
+        "line.first_batch_tick": 46,
+        "output.coppermine:luminous_grit": 4233,
+        "output.coppermine:quartz_chips": 4233,
+        "output.coppermine:tin_fines": 4233,
+        "pipeline.unejected": 0,
+        "pipeline.unfinished": 3
+      },
+      "near": {},
+      "seeded": {
+        "output.coppermine:coal_dust": {
+          "value": 1045,
+          "tolerance": 130
+        },
+        "output.coppermine:gold_fines": {
+          "value": 5425,
+          "tolerance": 295
+        },
+        "output.coppermine:lapis_concentrate": {
+          "value": 5125,
+          "tolerance": 287
+        },
+        "output.minecraft:amethyst_shard": {
+          "value": 1033,
+          "tolerance": 129
+        },
+        "output.minecraft:flint": {
+          "value": 1104,
+          "tolerance": 133
+        }
+      }
+    },
+    "quarry_full_line_256rpm_iron_mesh": {
+      "setup": {
+        "profile_rules": "expert",
+        "ticks": "72000",
+        "seed": "395",
+        "revision": "f678ef0093566b89a7730c1d57e0f3b9d8abb2cf",
+        "rules_note": "Expert progression rules; recipes as loaded by the GameTest server (Normal)",
+        "machine": "Quarry Refinery, Full line, fresh and empty",
+        "rpm": "256",
+        "mesh": "iron",
+        "drive": "creative motor",
+        "feed": "cobblestone topped up before every tick",
+        "outlet": "emptied after every tick"
+      },
+      "exact": {
+        "cost.stress_su": 6144,
+        "feed.cobblestone": 4236,
+        "line.batches": 4233,
+        "line.first_batch_tick": 46,
+        "output.coppermine:quartz_chips": 4233,
+        "output.coppermine:tin_fines": 4233,
+        "pipeline.unejected": 0,
+        "pipeline.unfinished": 3
+      },
+      "near": {},
+      "seeded": {
+        "output.coppermine:coal_dust": {
+          "value": 1084,
+          "tolerance": 132
+        },
+        "output.minecraft:flint": {
+          "value": 1026,
+          "tolerance": 129
+        }
+      }
+    },
+    "quarry_full_line_32rpm": {
+      "setup": {
+        "profile_rules": "expert",
+        "ticks": "72000",
+        "seed": "395",
+        "revision": "f678ef0093566b89a7730c1d57e0f3b9d8abb2cf",
+        "rules_note": "Expert progression rules; recipes as loaded by the GameTest server (Normal)",
+        "machine": "Quarry Refinery, Full line, fresh and empty",
+        "rpm": "32",
+        "mesh": "none",
+        "drive": "creative motor",
+        "feed": "cobblestone topped up before every tick",
+        "outlet": "emptied after every tick"
+      },
+      "exact": {
+        "cost.stress_su": 768,
+        "feed.cobblestone": 572,
+        "line.batches": 570,
+        "line.first_batch_tick": 264,
+        "output.coppermine:clay_dust": 570,
+        "output.coppermine:copper_fines": 570,
+        "output.coppermine:iron_fines": 570,
+        "output.coppermine:zinc_fines": 570,
+        "pipeline.unejected": 0,
+        "pipeline.unfinished": 2
+      },
+      "near": {},
+      "seeded": {
+        "output.coppermine:coal_dust": {
+          "value": 384,
+          "tolerance": 79
+        },
+        "output.minecraft:clay_ball": {
+          "value": 30,
+          "tolerance": 22
+        },
+        "output.minecraft:flint": {
+          "value": 47,
+          "tolerance": 28
+        }
+      }
+    },
+    "quarry_full_line_64rpm": {
+      "setup": {
+        "profile_rules": "expert",
+        "ticks": "72000",
+        "seed": "395",
+        "revision": "f678ef0093566b89a7730c1d57e0f3b9d8abb2cf",
+        "rules_note": "Expert progression rules; recipes as loaded by the GameTest server (Normal)",
+        "machine": "Quarry Refinery, Full line, fresh and empty",
+        "rpm": "64",
+        "mesh": "none",
+        "drive": "creative motor",
+        "feed": "cobblestone topped up before every tick",
+        "outlet": "emptied after every tick"
+      },
+      "exact": {
+        "cost.stress_su": 1536,
+        "feed.cobblestone": 1125,
+        "line.batches": 1123,
+        "line.first_batch_tick": 140,
+        "output.coppermine:clay_dust": 1123,
+        "output.coppermine:copper_fines": 1123,
+        "output.coppermine:iron_fines": 1123,
+        "output.coppermine:zinc_fines": 1123,
+        "pipeline.unejected": 0,
+        "pipeline.unfinished": 2
+      },
+      "near": {},
+      "seeded": {
+        "output.coppermine:coal_dust": {
+          "value": 788,
+          "tolerance": 113
+        },
+        "output.minecraft:clay_ball": {
+          "value": 60,
+          "tolerance": 31
+        },
+        "output.minecraft:flint": {
+          "value": 103,
+          "tolerance": 41
         }
       }
     }
