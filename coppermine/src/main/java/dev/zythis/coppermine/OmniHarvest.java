@@ -69,7 +69,8 @@ public final class OmniHarvest {
     public static void shearedBlock(ServerLevel level, BlockPos pos, BlockState before, BlockState after, ServerPlayer player) {
         var action = ACTIVE.get();
         if (action == null || action.player != player || !action.collecting
-                || OmniTool.mode(action.tool) != OmniTool.Mode.SMART || !OmniTool.has(action.tool, OmniTool.Function.SHEARING)) return;
+                || OmniTool.mode(action.tool) != OmniTool.Mode.SMART && OmniTool.mode(action.tool) != OmniTool.Mode.SHEAR
+                || !OmniTool.has(action.tool, OmniTool.Function.SHEARING)) return;
         ItemStack product;
         if (before.getBlock() instanceof BeehiveBlock && before.getBlock() == after.getBlock()
                 && before.getValue(BeehiveBlock.HONEY_LEVEL) == 5 && after.getValue(BeehiveBlock.HONEY_LEVEL) < 5) {

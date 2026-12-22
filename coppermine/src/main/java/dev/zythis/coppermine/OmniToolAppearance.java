@@ -28,7 +28,8 @@ public final class OmniToolAppearance {
             if(saw)parts.add("saw");
             if(tilling)parts.add("tilling");
             if(shearing)parts.add("shearing");
-            if(mode!=OmniTool.Mode.SMART)parts.add("mode_"+mode.getSerializedName());
+            // Smart and Mine show the plain hammer head; every other mode fits its own head.
+            if(mode!=OmniTool.Mode.SMART&&mode!=OmniTool.Mode.MINE)parts.add("mode_"+mode.getSerializedName());
             if(broken)parts.add("broken");
             return List.copyOf(parts);
         }

@@ -101,18 +101,25 @@ public final class OmniTool extends Item {
         public static final Codec<Function> CODEC=StringRepresentable.fromEnum(Function::values);
     }
     /**
-     * Right-click mode. {@link Mode#SMART} handles contextual stripping, pathing, Shift-tilling, auto-shearing and
-     * wrenching automatically; installed survey instruments can temporarily claim right-click when selected.
+     * Right-click mode, chosen in Omni Functions (#400). {@link Mode#SMART}, the default, strips, paths, Shift-tills,
+     * shears and wrenches by target. The explicit modes do only their own job: Mine leaves right-click free, Strip, Path,
+     * Till and Shear use their function alone, Wrench turns blocks before their own right-click and never strips, and
+     * Link works Golem Links. Installed survey instruments claim right-click while selected.
      */
     public enum Mode implements StringRepresentable{
-        SMART,SURVEY_CORD,SURVEY_COMPASS;
+        SMART(null),MINE(null),STRIP(Function.WOODCUTTING),PATH(Function.DIGGING),TILL(Function.TILLING),SHEAR(Function.SHEARING),
+        WRENCH(null),LINK(null),SURVEY_CORD(null),SURVEY_COMPASS(null);
+        /** The function an explicit mode needs fitted, or null. */
+        public final Function function;
+        Mode(Function function){this.function=function;}
         public String getSerializedName(){return name().toLowerCase(Locale.ROOT);}
-        public static final Codec<Mode> CODEC=Codec.STRING.comapFlatMap(name->switch(name){
-            case "smart","mine","strip","path","till","shear","wrench","link"->DataResult.success(SMART);
-            case "survey_cord"->DataResult.success(SURVEY_CORD);
-            case "survey_compass"->DataResult.success(SURVEY_COMPASS);
-            default->DataResult.error(()->"Unknown Omni-Tool mode: "+name);
+        /** Every saved name loads as its own mode. A name from a newer or older build loads as Smart rather than failing. */
+        public static final Codec<Mode> CODEC=Codec.STRING.xmap(name->{
+            for(var m:values())if(m.getSerializedName().equals(name))return m;
+            return SMART;
         },Mode::getSerializedName);
+        /** Whether this is one of the explicit tool modes rather than Smart or a survey instrument. */
+        public boolean explicit(){return this!=SMART&&this!=SURVEY_CORD&&this!=SURVEY_COMPASS;}
     }
     /** Experience per function. */
     public record Experience(Map<Function,Long> xp){
@@ -577,11 +584,20 @@ public final class OmniTool extends Item {
         if(broken(s))return false;
         if(a==ItemAbilities.PICKAXE_DIG||a==ItemAbilities.AXE_DIG||a==ItemAbilities.SHOVEL_DIG)return true;
         if(a==ItemAbilities.HOE_DIG)return has(s,Function.TILLING);
-        if(mode(s)!=Mode.SMART)return false;
-        if(a==ItemAbilities.AXE_STRIP||a==ItemAbilities.AXE_SCRAPE||a==ItemAbilities.AXE_WAX_OFF)return true;
-        if(a==ItemAbilities.SHOVEL_FLATTEN||a==ItemAbilities.SHOVEL_DOUSE)return true;
-        if(a==ItemAbilities.HOE_TILL)return has(s,Function.TILLING);
-        return ItemAbilities.DEFAULT_SHEARS_ACTIONS.contains(a)&&has(s,Function.SHEARING);
+        var m=mode(s);
+        boolean strip=a==ItemAbilities.AXE_STRIP||a==ItemAbilities.AXE_SCRAPE||a==ItemAbilities.AXE_WAX_OFF;
+        boolean path=a==ItemAbilities.SHOVEL_FLATTEN||a==ItemAbilities.SHOVEL_DOUSE;
+        boolean till=a==ItemAbilities.HOE_TILL&&has(s,Function.TILLING);
+        boolean shear=ItemAbilities.DEFAULT_SHEARS_ACTIONS.contains(a)&&has(s,Function.SHEARING);
+        // An explicit mode offers only its own action, so Wrench, Mine and Link never strip, path, till or shear (#400).
+        return switch(m){
+            case SMART->strip||path||till||shear;
+            case STRIP->strip;
+            case PATH->path;
+            case TILL->till;
+            case SHEAR->shear;
+            default->false;
+        };
     }
     /** Placement as it stood when the block began to break: skill bookkeeping may clear it before the tool is told. */
     private static final ThreadLocal<long[]> PLACED_AT=new ThreadLocal<>();
@@ -625,6 +641,14 @@ public final class OmniTool extends Item {
         var m=mode(s);
         if(m==Mode.SURVEY_CORD)return OmniAttachments.measure(ctx);
         if(m==Mode.SURVEY_COMPASS||broken(s))return InteractionResult.PASS;
+        if(m==Mode.LINK)return GolemLink.use(ctx);
+        // Explicit Wrench turns before the block's own right-click, so a furnace or a Create machine with a menu turns
+        // rather than opens. A Create block needs Engineering; without it the block keeps its right-click and useOn says why.
+        if(m==Mode.WRENCH){
+            if(state.getBlock() instanceof IWrenchable&&!has(s,Function.ENGINEERING))return InteractionResult.PASS;
+            return OmniWrench.forceUse(ctx);
+        }
+        if(m!=Mode.SMART)return InteractionResult.PASS;
         boolean shift=player!=null&&player.isShiftKeyDown();
         if(state.getBlock() instanceof IWrenchable wrenchable&&OmniWrench.autoWrenchable(state.getBlock(),shift)){
             if(!has(s,Function.ENGINEERING))return InteractionResult.PASS;
@@ -637,7 +661,8 @@ public final class OmniTool extends Item {
         if(OmniWrench.ctrlDown(player))return InteractionResult.PASS;
         var m=mode(s);
         if(m==Mode.SURVEY_CORD)return OmniAttachments.measure(ctx);
-        if(m==Mode.SURVEY_COMPASS)return InteractionResult.PASS;
+        if(m==Mode.SURVEY_COMPASS||m==Mode.MINE)return InteractionResult.PASS;
+        if(m!=Mode.SMART)return explicitUse(ctx,s,m);
         var level=ctx.getLevel();var pos=ctx.getClickedPos();var state=level.getBlockState(pos);
         boolean shift=player!=null&&player.isShiftKeyDown();
         if(broken(s)){
@@ -669,6 +694,25 @@ public final class OmniTool extends Item {
             return OmniWrench.turnBlock(ctx,state);
         }
         return InteractionResult.PASS;
+    }
+    /**
+     * An explicit mode's right-click on a block (#400): only its own function, never another's. Wrench reaches here only
+     * when nothing turned, and says so rather than falling back to stripping.
+     */
+    private InteractionResult explicitUse(UseOnContext ctx,ItemStack s,Mode m){
+        var player=ctx.getPlayer();
+        if(m==Mode.LINK)return broken(s)?warnWorn(s,player):GolemLink.use(ctx);
+        if(broken(s))return warnWorn(s,player);
+        var state=ctx.getLevel().getBlockState(ctx.getClickedPos());
+        if(m==Mode.WRENCH){
+            if(player instanceof ServerPlayer p)p.displayClientMessage(Component.translatable(
+                state.getBlock() instanceof IWrenchable?"message.coppermine.omni_tool.needs_engineering":"message.coppermine.omni_tool.does_not_turn",
+                state.getBlock().getName()).withStyle(ChatFormatting.YELLOW),true);
+            return InteractionResult.FAIL;
+        }
+        if(m.function==null||!has(s,m.function))return InteractionResult.PASS;
+        var as=switch(m){case STRIP->Items.IRON_AXE;case PATH->Items.IRON_SHOVEL;case TILL->Items.IRON_HOE;default->Items.SHEARS;};
+        return useToolAs(ctx,s,as,m.function);
     }
     private static InteractionResult warnWorn(ItemStack s,Player player){
         if(player instanceof ServerPlayer p)p.displayClientMessage(Component.translatable("message.coppermine.omni_tool.worn",s.getHoverName(),core(s).getDescription()).withStyle(ChatFormatting.RED),true);
@@ -703,7 +747,8 @@ public final class OmniTool extends Item {
         return OmniWrench.turn(state,ctx.getLevel(),ctx.getClickedPos(),shift)!=null;
     }
     @Override public InteractionResult interactLivingEntity(ItemStack s,Player p,LivingEntity target,InteractionHand hand){
-        if(mode(s)!=Mode.SMART||OmniWrench.ctrlDown(p)||!can(s,Function.SHEARING))return InteractionResult.PASS;
+        var m=mode(s);
+        if(m!=Mode.SMART&&m!=Mode.SHEAR||OmniWrench.ctrlDown(p)||!can(s,Function.SHEARING))return InteractionResult.PASS;
         var prior=WORKING.get();WORKING.set(Function.SHEARING);
         try(var harvest=p instanceof ServerPlayer server?OmniHarvest.shearing(server,s,target):null){
             var r=Items.SHEARS.interactLivingEntity(s,p,target,hand);
@@ -716,6 +761,11 @@ public final class OmniTool extends Item {
     @Override public InteractionResultHolder<ItemStack> use(Level level,Player p,InteractionHand hand){
         var s=p.getItemInHand(hand);
         if(mode(s)==Mode.SURVEY_COMPASS&&!OmniWrench.ctrlDown(p))return OmniAttachments.survey(level,p,s);
+        // Golem Link in the air reports the linked worker, as its key does.
+        if(mode(s)==Mode.LINK&&!p.isShiftKeyDown()&&!broken(s)){
+            if(p instanceof ServerPlayer player)GolemLink.inspect(player,s);
+            return InteractionResultHolder.sidedSuccess(s,level.isClientSide);
+        }
         return InteractionResultHolder.pass(s);
     }
     public static boolean hasSurveyAttachment(ItemStack tool){
@@ -725,9 +775,9 @@ public final class OmniTool extends Item {
     public static boolean modeAvailable(ItemStack tool,Mode mode){
         if(!is(tool))return false;
         return switch(mode){
-            case SMART->true;
             case SURVEY_CORD->OmniAttachments.has(tool,OmniAttachments.Type.SURVEY_CORD);
             case SURVEY_COMPASS->OmniAttachments.has(tool,OmniAttachments.Type.SURVEY_COMPASS);
+            default->mode.function==null||has(tool,mode.function);
         };
     }
     public static Mode nextMode(ItemStack s){

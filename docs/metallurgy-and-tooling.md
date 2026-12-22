@@ -34,7 +34,7 @@ A new tool has a **copper core**. It mines at stone tier, has 180 durability and
 
 **Mining.** It is a pickaxe, an axe and a shovel at once, and the block decides which. Enchantments, skills and other mods treat it as all three.
 
-**Smart right-click.** The Omni-Tool acts contextually on right-click without manual mode switching:
+**Smart right-click.** By default the Omni-Tool is in **Smart** mode and acts by target on right-click, without manual mode switching:
 
 | Target | Right-click | Alternate / Override |
 | --- | --- | --- |
@@ -46,7 +46,21 @@ A new tool has a **copper core**. It mines at stone tier, has 180 durability and
 | Other rotatable blocks (stairs, glazed terracotta, pillars, observers, pistons) | Turns 90° clockwise about the vertical | **Shift + right-click** steps through all valid facings or axes |
 | Non-rotatable blocks (stone, ores, planks) | Leaves right-click unused for offhand torches, blocks or food | — |
 
-**Omni Functions & Survey Instruments.** Press **Shift + middle mouse** (`Omni Functions` under **Coppermine Equipment** in Controls) to check your equipped Work Belt, adjust Maintenance settings, or switch into a fitted **Survey Cord** (`Measure`) or **Survey Compass** and back to **Smart** mode. When no survey instruments are fitted, the mode grid is hidden.
+**Omni Functions and explicit modes.** Press **Shift + middle mouse** (`Omni Functions` under **Coppermine Equipment** in Controls) to check your equipped Work Belt, adjust Maintenance settings, or choose the **right-click mode**. Smart is the default. Choose an explicit mode when you want one job and nothing else:
+
+| Mode | Right-click | Needs |
+| --- | --- | --- |
+| **Smart** | Acts by target, as in the table above. | — |
+| **Mine** | Nothing: right-click stays free for blocks and your off hand. Mining and attacking work as usual. | — |
+| **Strip** | Strips logs, scrapes copper and removes wax. | — |
+| **Path** | Makes dirt paths and puts out campfires. | — |
+| **Till** | Tills soil. | Tilling (a hoe) |
+| **Shear** | Shears blocks and animals, collecting harvests into a worn Work Belt. | Shearing (shears) |
+| **Wrench** | Turns blocks **before their own right-click**, so furnaces, chests and Create machines with menus turn instead of opening. Crouch-use steps through all directions, or picks up Create machines. It **never strips a log**: a block that cannot turn that way says so. | Engineering for Create machines |
+| **Golem Link** | Uses Golem Link on docks, storage and fluid ports; right-click in the air reports the linked worker. Crouch-use a dock for mobility settings. | — |
+| **Measure**, **Survey Compass** | The fitted survey instrument. | The instrument fitted |
+
+Each tool remembers its own mode across swaps, saves and restarts, and its head shows the chosen mode. **Ctrl + right-click** still force-wrenches in every mode.
 
 **Golem Link.** Press **R** (`Golem Link` under **Coppermine Equipment**) while holding the Omni-Tool and looking at a golem dock or walking worker to pair it, press **Shift + R** on a golem to open its Power and Routes menu, press **R** on a storage or fluid block face to toggle port registration, or press **R** in the open to inspect the linked worker.
 
