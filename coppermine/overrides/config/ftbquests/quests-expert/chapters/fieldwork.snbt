@@ -383,13 +383,23 @@
           "team_reward": true
         },
         {
-          "id": "2EA01B0566C3C455",
+          "id": "2B442ECF7A1F6079",
           "type": "item",
           "item": {
-            "id": "minecraft:copper_ingot",
+            "id": "coppermine:pressure_frame",
             "count": 1
           },
-          "count": 2,
+          "count": 1,
+          "team_reward": true
+        },
+        {
+          "id": "403749AD6720292F",
+          "type": "item",
+          "item": {
+            "id": "coppermine:thermal_regulator",
+            "count": 1
+          },
+          "count": 1,
           "team_reward": true
         }
       ],

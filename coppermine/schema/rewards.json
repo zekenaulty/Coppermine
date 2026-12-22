@@ -111,6 +111,34 @@
     "count": 2,
     "team": true
   },
+  "kiln_commission_frame": {
+    "title": "A pressure frame for the new kiln",
+    "item": "coppermine:pressure_frame",
+    "requiresAdvancement": "coppermine:field/kiln",
+    "count": 1,
+    "team": true
+  },
+  "kiln_commission_regulator": {
+    "title": "A thermal regulator for the new kiln",
+    "item": "coppermine:thermal_regulator",
+    "requiresAdvancement": "coppermine:field/kiln",
+    "count": 1,
+    "team": true
+  },
+  "kiln_commission_frame_bank": {
+    "title": "A reinforced frame bank for the new kiln",
+    "item": "coppermine:frame_bank",
+    "requiresAdvancement": "coppermine:field/kiln",
+    "count": 1,
+    "team": true
+  },
+  "kiln_commission_regulator_bank": {
+    "title": "A regulator bank for the new kiln",
+    "item": "coppermine:regulator_bank",
+    "requiresAdvancement": "coppermine:field/kiln",
+    "count": 1,
+    "team": true
+  },
   "press_commission_notes": {
     "title": "Three paper passenger fares",
     "item": "minecraft:paper",

@@ -335,6 +335,28 @@ class Authoring(unittest.TestCase):
         self.assertFalse(intro.get("dependencies",[]))
         self.assertTrue(node("fieldwork.open_ledger")["optional"])
 
+    def test_the_second_kiln_card_pays_each_profiles_own_recipe(self):
+        # #432: every profile's card funds that profile's Integrated Kiln. Easy's spare chest and two hoppers are the one
+        # intentional surplus. The plan still needs only the kiln lesson, so only the witness can fabricate it.
+        chapters = quests.approved(quests.CHAPTERS)
+        card = quests.stable_id("quest/fieldwork.kiln_commission")
+        claims = {}
+        for profile in quests.PROFILES:
+            files, _ = quests.compile_book(chapters, profile=profile)
+            q = next(q for name, data in files.items() if name.startswith("chapters/")
+                     for q in json.loads(data)["quests"] if q["id"] == card)
+            paid = Counter()
+            for r in q["rewards"]:
+                self.assertTrue(r["team_reward"], profile)
+                paid[r["item"]["id"]] += r["count"]
+                claims.setdefault(r["id"], set()).add(r["item"]["id"])
+            result, parts, requires = quests.plans(quests.RES, profile)["integrated_kiln"]
+            self.assertEqual((result, requires), ("coppermine:integrated_kiln", ("kiln",)), profile)
+            self.assertEqual(paid - parts, Counter({"minecraft:chest": 1, "minecraft:hopper": 2}) if profile == "easy" else Counter(), profile)
+            self.assertEqual(parts - paid, Counter(), profile)
+        # A swapped part is a new claim: no claim key pays two different items across the profiles.
+        self.assertTrue(all(len(items) == 1 for items in claims.values()), claims)
+
     def test_independent_routes_and_shared_plans_in_the_shipped_book(self):
         files, pages = quests.compile_book(quests.approved(quests.CHAPTERS))
         nodes = {q["id"]: q for name, raw in files.items() if name.startswith("chapters/")

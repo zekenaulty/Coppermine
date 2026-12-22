@@ -383,13 +383,23 @@
           "team_reward": true
         },
         {
-          "id": "2EA01B0566C3C455",
+          "id": "3C0E42C3EB7BBE52",
           "type": "item",
           "item": {
-            "id": "minecraft:copper_ingot",
+            "id": "coppermine:frame_bank",
             "count": 1
           },
-          "count": 2,
+          "count": 1,
+          "team_reward": true
+        },
+        {
+          "id": "53A7CFB19F174198",
+          "type": "item",
+          "item": {
+            "id": "coppermine:regulator_bank",
+            "count": 1
+          },
+          "count": 1,
           "team_reward": true
         }
       ],

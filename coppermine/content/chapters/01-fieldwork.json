@@ -167,7 +167,7 @@
       "id": "kiln_commission",
       "title": "Parts for a second kiln",
       "text": [
-        "Your first kiln passed its firing test. Leave it where it works. Claim all four supplies on this card: three chests, three hoppers, one furnace and two copper ingots. That covers the whole Normal recipe (and leaves spare chests and hoppers on Easy); on Expert and Extreme, keep the copper ingots for parts and add the active mode’s frame and regulator shown in JEI.",
+        "Your first kiln passed its firing test. Leave it where it works. Claim every supply on this card. Together they cover the whole Integrated Kiln recipe for this world’s difficulty, as the list above shows.",
         "At a Project Table, the player who witnessed the batch can fabricate an Integrated Kiln. Look up Integrated Kiln in JEI under Machine Integration for the active mode’s layout, or open “Fit the kiln through the door”.",
         "Each stack can be claimed once across your FTB team. You can split the parts among teammates and pass them to the fabricator. Future kilns use the same recipe and your own supplies."
       ],
@@ -177,6 +177,10 @@
       "glance": {"builds": "integrated_kiln", "benefit": "A second kiln fires stone in another workshop while the first keeps working."},
       "tasks": [{"type": "advancement", "value": "coppermine:field/kiln", "title": "Witness four stone from your first kiln"}],
       "rewards": ["kiln_commission_chests", "kiln_commission_hoppers", "kiln_commission_furnace", "kiln_commission_copper"],
+      "profiles": {
+        "expert": {"rewards": ["kiln_commission_chests", "kiln_commission_hoppers", "kiln_commission_furnace", "kiln_commission_frame", "kiln_commission_regulator"]},
+        "extreme": {"rewards": ["kiln_commission_chests", "kiln_commission_hoppers", "kiln_commission_furnace", "kiln_commission_frame_bank", "kiln_commission_regulator_bank"]}
+      },
       "optional": true
     },
     {
