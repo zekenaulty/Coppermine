@@ -1,5 +1,7 @@
 package dev.zythis.coppermine;
 
+import com.simibubi.create.content.kinetics.crank.HandCrankBlockEntity;
+import com.simibubi.create.content.kinetics.crank.ValveHandleBlockEntity;
 import java.lang.ref.WeakReference;
 import java.util.HashMap;
 import java.util.List;
@@ -46,6 +48,7 @@ final class CompanionWork {
         NO_TOOL("Needs an Omni-Tool"), WORN_TOOL("Omni-Tool worn out"), CARGO_FULL("Storage full"), PAUSED("Paused"),
         WAITING("Waiting for work"), DELIVERING("Unloading supplies"), NEEDS_GARDENER("Needs a Gardener"),
         TABLE_FULL("Cannot unload"), TENDING("Tending pot"), OWNER_AWAY("Waiting for owner’s return"),
+        CRANKING("Turning the crank"),
         GONE(null), UNREACHABLE(null), FORBIDDEN(null), ELSEWHERE(null);
         final String label;
         Status(String label) { this.label = label; }
@@ -158,7 +161,33 @@ final class CompanionWork {
         }
     };
 
-    static final List<Site> SITES = List.of(COBBLEFORGE, POT, TABLE);
+    /** Valve handles turn by set angles and stop; only a plain Hand Crank is a rotation source to keep turning. */
+    static HandCrankBlockEntity crank(ServerLevel level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof HandCrankBlockEntity crank && !(crank instanceof ValveHandleBlockEntity) ? crank : null;
+    }
+
+    /**
+     * A Create Hand Crank turned by hand (#398). The companion uses Create's own turn, in whichever direction the crank
+     * was last turned, so speed, direction and stress follow Create's rules. Create stops a crank ten ticks after its
+     * last turn, so walking away, recall, packing, a lost claim or unloading stops it with nothing left running. Owner
+     * practice is awarded only for a player's own click, never for a companion's turning.
+     */
+    static final Site CRANK = new Site() {
+        public String id() { return "crank"; }
+        public String label() { return "Hand Crank"; }
+        public boolean accepts(ServerLevel level, BlockPos pos) { return crank(level, pos) != null; }
+        public Status work(CompanionGolem golem, ServerLevel level, CompanionWork job, ServerPlayer owner) {
+            var crank = crank(level, job.pos);
+            if (crank == null) return Status.GONE;
+            crank.turn(crank.backwards);
+            if (golem.tickCount % 10 == 0) golem.swing(InteractionHand.MAIN_HAND);
+            // One unit of work for each second of turning, so a round reconsiders other sites between batches.
+            if (golem.tickCount % 20 == 0) job.batch++;
+            return Status.CRANKING;
+        }
+    };
+
+    static final List<Site> SITES = List.of(COBBLEFORGE, POT, TABLE, CRANK);
 
     /** Hammer blows in a stroke that gains {@code rate} a tick: one for each {@link #BLOW_TICKS} ticks it takes. */
     static int blows(float rate) {
@@ -222,7 +251,7 @@ final class CompanionWork {
         else if (owner == null || !owner.getUUID().equals(golem.operator())) next = Status.FORBIDDEN;
         // The claim API takes its world from the player. Never authorize a delivery against another dimension.
         else if (site != COBBLEFORGE && owner.level() != level) next = Status.OWNER_AWAY;
-        else if (owner.level() == level && (site != COBBLEFORGE || golem.tickCount % 100 == 0)
+        else if (owner.level() == level && accessDue(golem)
                 && !IntegrationContent.mayModify(owner, pos, InteractionHand.MAIN_HAND)) next = Status.FORBIDDEN;
         else if (inReach(golem, level)) {
             golem.getNavigation().stop();
@@ -236,6 +265,15 @@ final class CompanionWork {
         if (next != status && owner != null && !next.ends() && golem.tickCount >= nextNotice) notice(owner, golem, next);
         status = next;
         return next;
+    }
+
+    /**
+     * Short visits check claims every tick. Steady work checks every five seconds: a forge as each cut lands, and a
+     * crank also as it starts turning, so it never turns a crank the owner may not use.
+     */
+    private boolean accessDue(CompanionGolem golem) {
+        if (site == COBBLEFORGE) return golem.tickCount % 100 == 0;
+        return site != CRANK || status != Status.CRANKING || golem.tickCount % 100 == 0;
     }
 
     private Status travel(CompanionGolem golem, ServerLevel level) {
@@ -413,7 +451,7 @@ final class CompanionWork {
                     + " your Omni-Tool on it to select it for work.");
         } else {
             choose(owner, golem);
-            Copperline.say(owner, "Selected " + name + ". Shift-use a pot, Cobbleforge, Project Table or Advanced Refinery within "
+            Copperline.say(owner, "Selected " + name + ". Shift-use a pot, Cobbleforge, Hand Crank, Project Table or Advanced Refinery within "
                     + RANGE + " blocks to link it. Shift-use " + name + " again to cancel.");
         }
     }
@@ -430,7 +468,7 @@ final class CompanionWork {
         var site = site(level, pos);
         if (site == null) {
             Copperline.say(owner, name + " cannot work " + level.getBlockState(pos).getBlock().getName().getString()
-                    + ". Choose a pot, Cobbleforge, Project Table or Advanced Refinery.");
+                    + ". Choose a pot, Cobbleforge, Hand Crank, Project Table or Advanced Refinery.");
         } else if (!IntegrationContent.mayModify(owner, pos, context.getHand())) {
             Copperline.say(owner, "You cannot put a companion to work here.");
         } else if (golem.level() != level || !pos.closerThan(golem.blockPosition(), RANGE)) {

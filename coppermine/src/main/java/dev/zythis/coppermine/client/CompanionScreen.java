@@ -62,7 +62,7 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
             page=Math.max(0,sites.indexOf(current))/ROWS;
             cancelPrompt();
         });
-        link=command(CompanionMenu.LINK,35,"Link site","Fit an Omni-Tool here. Then click Link site and crouch-use your own Omni-Tool on a pot, Cobbleforge, Project Table or Advanced Refinery.");
+        link=command(CompanionMenu.LINK,35,"Link site","Fit an Omni-Tool here. Then click Link site and crouch-use your own Omni-Tool on a pot, Cobbleforge, Hand Crank, Project Table or Advanced Refinery.");
         production=command(CompanionMenu.PRODUCTION,55,"Production","Assign a recipe to craft while travelling or working.");
         table=command(CompanionMenu.WORKBENCH,73,"Workbench","Use a Project Table on your companion to fit the workshop.");
         refine=command(CompanionMenu.REFINERY,91,"Refinery","Fit an Advanced Refinery. Use water and lava buckets on the companion to fill it.");

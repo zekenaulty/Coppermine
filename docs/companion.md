@@ -29,11 +29,11 @@ Give one companion a work round. For a small farm, set a Crop Pot, a Cobbleforge
 3. Open **Links** to see the active site and each set of coordinates. Remove one site with **×**. Choose **Unlink all** or confirm a follow mode to call the companion back.
 4. Turn on **Compress** if you want it to combine spare materials automatically. This is off for new and existing companions. See [compressed resources](resource-compression.md) for reversible recipes.
 
-One companion remembers up to 16 sites. Keep them within 24 blocks of the companion and one another. Placed Crop Pots and Tree Pots need a Gardener fitting. A linked pot works even with nearby **Garden** switched off. Watering uses spare refinery water above 1,000 mB, then basin water or a full bucket if it fits. The Cobbleforge needs a usable fitted Omni-Tool. A placed Project Table or Advanced Refinery receives supplies. The golem walks up to each site and checks access before it works.
+One companion remembers up to 16 sites. Keep them within 24 blocks of the companion and one another. Placed Crop Pots and Tree Pots need a Gardener fitting. A linked pot works even with nearby **Garden** switched off. Watering uses spare refinery water above 1,000 mB, then basin water or a full bucket if it fits. The Cobbleforge needs a usable fitted Omni-Tool. A Create Hand Crank needs nothing fitted. A placed Project Table or Advanced Refinery receives supplies. The golem walks up to each site and checks access before it works.
 
 **How the round runs**
 
-- A ready pot comes first. The companion collects, harvests or tends it for up to four actions, then checks the next site. With no ready pots it works a Cobbleforge for up to four cuts before checking again. Multiple forges take turns.
+- A ready pot comes first. The companion collects, harvests or tends it for up to four actions, then checks the next site. With no ready pots it works a Cobbleforge for up to four cuts, or turns a Hand Crank for four seconds, before checking again. Forges and cranks take turns.
 - When cargo and installed supplies are short of space, or a batch is blocked, the companion walks to a linked table. It transfers up to four stacks at a time into the supplies drawer. It leaves upgrades, protected reserves, repair supplies, working ingredients and maintained stock on board. A locked table cannot accept deliveries. A full one gets a retry later. No linked storage is required for mining.
 - Compression pays nine matching plain items for each block and can continue up the tiers. It leaves named stacks, protected reserves and the active recipe alone. You can unpack a block one tier at a time in your own crafting grid.
 - Jobs survive a save and reload. Old single-forge assignments become one-stop rounds. Packing or recovering the companion ends the round, keeping its inventory, fittings, production and compression setting.
@@ -44,7 +44,15 @@ The companion walks to a free spot beside or on top of the forge and mines it at
 
 Its cuts train the forge's Forging and Honing tracks, the fitted tool's Mining (one point per cut, plus the Honing payout) and the companion's Mining level. The tool wears as it would in your hand. Companion cuts never pay the forge's spendable XP or your Mining marks.
 
-Linked companions stay at work while you are online and the area is loaded. Mining continues if you change dimensions. Pot care and table deliveries wait for your return to the same dimension so your permissions can be checked. Closing the controls resumes the round. An unloaded site waits without loading chunks. A removed, inaccessible or unreachable site drops out of the round without taking the remaining links with it.
+Linked companions stay at work while you are online and the area is loaded. Mining continues if you change dimensions. Pot care, crank turning and table deliveries wait for your return to the same dimension so your permissions can be checked. Closing the controls resumes the round. An unloaded site waits without loading chunks. A removed, inaccessible or unreachable site drops out of the round without taking the remaining links with it.
+
+### Hand Crank work
+
+Link a Create Hand Crank to keep a small machine line running. From within reach, the companion turns it just as you would: 32 RPM, the crank's own stress capacity, and the direction it was last turned. To reverse it, crouch-turn it once yourself with an empty hand. Two companions on one crank don't make it faster or stronger. Valve handles are not crank work.
+
+A crank linked on its own keeps turning without pauses. In a round with forges or other cranks, each one gets four seconds and then waits its turn, so a machine on that crank runs in bursts. Create stops a crank half a second after its last turn. So it stops when the companion walks away, is recalled or packed, loses access, or the link is removed. Nothing keeps running unattended.
+
+The companion's cranking costs no hunger and earns you no Builder practice, which comes only from turning a crank yourself. It does no other work while it cranks.
 
 ### Where its finds go
 
