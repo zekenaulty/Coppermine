@@ -76,6 +76,70 @@ public final class ProductionBenchmarkGameTests {
                 .setup("rules_note", "Expert progression rules; recipes as loaded by the GameTest server (Normal)");
     }
 
+    /** Fail unless the mining rules in force are the profile's own, so a run never measures the wrong profile. */
+    private static void rulesInForce(GameTestHelper h, Report report) {
+        var live = ProgressionConfig.mining(h.getLevel().getServer());
+        h.assertTrue(live.equals(ProgressionConfig.defaults(PROFILE)), report.scenario + ": the mining rules in force are "
+                + live + ", not " + PROFILE.id() + "'s " + ProgressionConfig.defaults(PROFILE));
+        report.setup("rules_verified", PROFILE.id() + " mining rules in force: " + live);
+    }
+
+    private static final SkillTrees.Skill MINING = SkillTrees.Skill.MINING;
+    private static final long POINTS = 10_000, PERMILLE = 1_000;
+
+    /**
+     * Talent ranks, purchase timing, XP and the bonuses in force: unchecked, for the comparison the owner asked for on
+     * #395. {@code ranks} reads a node's rank, {@code value} its active bonus, for a player or a companion alike.
+     */
+    private static void talents(Report report, java.util.function.ToIntFunction<SkillTrees.Node> ranks,
+                                java.util.function.ToDoubleFunction<String> value, long earned, long spent, int pocketRank) {
+        report.info("skill.mining_earned", earned);
+        report.info("skill.mining_spent", spent);
+        report.info("skill.mining_unspent", SkillTrees.remaining(earned, spent));
+        report.info("pocket_rank", pocketRank);
+        report.info("bonus.pocket_chance_points_per_10000", Math.round(POINTS * (value.applyAsDouble("mining_prospector")
+                + value.applyAsDouble("mining_prospecting_mastery"))));
+        report.info("bonus.pocket_yield_permille", Math.round(PERMILLE * (value.applyAsDouble("mining_mastery")
+                + value.applyAsDouble("mining_rich_seams"))));
+        report.info("bonus.speed_rhythm_permille", Math.round(PERMILLE * value.applyAsDouble("mining_rhythm")));
+        for (var node : SkillTrees.nodes()) {
+            int rank = ranks.applyAsInt(node);
+            if (rank > 0) report.info("talent." + node.id(), rank);
+        }
+    }
+
+    /**
+     * The player's side of the matched comparison: buy what a companion buys, in its order, as soon as the player can,
+     * through the same purchase the skill tree screen sends. Each purchase is timed and its effect checked: Quarry
+     * Rhythm must make the next stroke faster on the forge, and the pocket nodes must raise the bonus the find roll uses.
+     */
+    private static void buyLikeACompanion(GameTestHelper h, Report report, net.minecraft.server.level.ServerPlayer p,
+                                          BlockPos pos, long tick) {
+        var level = h.getLevel();
+        boolean bought = true;
+        while (bought) {
+            bought = false;
+            for (var node : GolemTalentPolicy.order(MINING)) {
+                if (!SkillTrees.lockReason(p, node).isEmpty()) continue;
+                float slower = level.getBlockState(pos).getDestroyProgress(p, level, pos);
+                double before = SkillTrees.value(p, node.id());
+                var result = SkillTrees.purchase(p, node.id());
+                h.assertTrue(result.success(), report.scenario + ": the player could not buy " + node.id() + ": " + result.message());
+                report.info("bought." + node.id() + ".rank_" + result.rank() + "_at_tick", tick);
+                h.assertTrue(SkillTrees.value(p, node.id()) > before, report.scenario + ": " + node.id() + " rank "
+                        + result.rank() + " did not raise its bonus");
+                if (node.id().equals("mining_rhythm")) {
+                    float faster = level.getBlockState(pos).getDestroyProgress(p, level, pos);
+                    h.assertTrue(faster > slower, report.scenario + ": Quarry Rhythm rank " + result.rank()
+                            + " did not speed up the next stroke on the forge (" + slower + " to " + faster + ")");
+                    report.info("bought.mining_rhythm.rank_" + result.rank() + "_stroke_speed_permille", Math.round(PERMILLE * faster / slower));
+                }
+                bought = true;
+                break;
+            }
+        }
+    }
+
     // ---------------- by hand ----------------
 
     /**
@@ -84,6 +148,11 @@ public final class ProductionBenchmarkGameTests {
      * Omni-Tool is mended with its core material, both counted as costs.
      */
     private static Report hand(GameTestHelper h, String scenario, Supplier<ItemStack> fresh, boolean held, long seed) {
+        return hand(h, scenario, fresh, held, false, seed);
+    }
+
+    /** {@code buy}: spend Mining XP as a companion would, as soon as the player can (see {@link #buyLikeACompanion}). */
+    private static Report hand(GameTestHelper h, String scenario, Supplier<ItemStack> fresh, boolean held, boolean buy, long seed) {
         var level = h.getLevel();
         var pos = forge(h);
         var p = CopperlineGameTests.actor(level, new GameProfile(
@@ -98,6 +167,7 @@ public final class ProductionBenchmarkGameTests {
         var report = new Report(scenario);
         setup(report, seed);
         report.setup("cadence", held ? "held attack (vanilla client loop)" : "reference, 30 strokes a minute");
+        report.setup("talents", buy ? "buys the companion's Mining nodes in its order, as soon as allowed" : "none bought");
         // An Omni-Tool grows faster as it works, and its growth draws fractional XP at random: everything that counts
         // strokes then moves a little with the seed.
         java.util.function.ObjLongConsumer<String> count = OmniTool.is(fresh.get()) ? report::near : report::exact;
@@ -108,6 +178,7 @@ public final class ProductionBenchmarkGameTests {
         level.getRandom().setSeed(seed);
         apply(PROFILE);
         try {
+            rulesInForce(h, report);
             while (true) {
                 var tool = p.getMainHandItem();
                 if (tool.isEmpty()) {
@@ -145,9 +216,16 @@ public final class ProductionBenchmarkGameTests {
                     found = true;
                 }
                 if (found) pockets++;
+                if (buy) buyLikeACompanion(h, report, p, pos, elapsed);
             }
         } finally {
             clear();
+        }
+        talents(report, node -> SkillTrees.rank(p, node), id -> SkillTrees.value(p, id), SkillTrees.earned(p, MINING),
+                SkillTrees.spent(p, MINING), MiningSkill.rank(p));
+        if (buy) for (var node : GolemTalentPolicy.order(MINING)) {
+            int rank = SkillTrees.rank(p, node);
+            if (rank > 0) report.seeded("talent." + node.id(), rank);
         }
         var schedule = ForgeSchedule.of(forge.xp(FORGING), forge.xp(SCREENING));
         count.accept("strokes", strokes);
@@ -180,6 +258,11 @@ public final class ProductionBenchmarkGameTests {
      * mends its own tool (adequate repairs); the ingots it uses are the repair cost.
      */
     private static Report companion(GameTestHelper h, String scenario, long seed, int ticks) {
+        return companion(h, scenario, seed, ticks, true);
+    }
+
+    /** {@code autoBuy} false holds the companion's talent auto-buy for the whole hour; it still earns its XP. */
+    private static Report companion(GameTestHelper h, String scenario, long seed, int ticks, boolean autoBuy) {
         var level = h.getLevel();
         var pos = forge(h);
         var owner = IntegratedKilnGameTests.actor(h, pos.south());
@@ -197,7 +280,8 @@ public final class ProductionBenchmarkGameTests {
         var repair = OmniTool.repairItem(kit.tool());
         var report = new Report(scenario);
         setup(report, seed);
-        report.setup("worker", "fresh companion, fresh copper Omni-Tool, default talent auto-buy");
+        report.setup("worker", "fresh companion, fresh copper Omni-Tool, " + (autoBuy ? "default talent auto-buy"
+                : "talent auto-buy held for the hour (a test-only hold; the game has no switch)"));
         report.setup("operator", "fresh survival player (Mining rank " + MiningSkill.rank(owner) + ")");
         int ownerXp = owner.totalExperience;
         long ownerMarks = MiningSkill.marks(owner), supplied = 0, pockets = 0, forbidden = 0, unmatched = 0;
@@ -205,7 +289,11 @@ public final class ProductionBenchmarkGameTests {
         golem.getRandom().setSeed(seed);
         level.getRandom().setSeed(seed);
         apply(PROFILE);
+        if (!autoBuy) holdTalents();
+        var mining = GolemTalentPolicy.order(MINING);
+        var ranks = new int[mining.size()];
         try {
+            rulesInForce(h, report);
             for (int tick = 0; tick < ticks; tick++) {
                 supplied += topUp(cargo, repair);
                 golem.tickCount++;
@@ -215,6 +303,11 @@ public final class ProductionBenchmarkGameTests {
                 var work = golem.work();
                 statuses.merge(work == null ? "RELEASED" : work.status.name(), 1L, Long::sum);
                 var stored = drain(cargo, repair);
+                for (int i = 0; i < ranks.length; i++) {
+                    int rank = kit.skills.rank(mining.get(i));
+                    for (int r = ranks[i] + 1; r <= rank; r++) report.info("bought." + mining.get(i).id() + ".rank_" + r + "_at_tick", tick + 1);
+                    ranks[i] = rank;
+                }
                 long cut = forge.xp(FORGING);
                 if (cut == before) {
                     if (!stored.isEmpty()) unmatched++;
@@ -264,6 +357,10 @@ public final class ProductionBenchmarkGameTests {
             if (cargo.getStackInSlot(slot).is(repair)) left += cargo.getStackInSlot(slot).getCount();
         report.seeded("cost.repair_units", supplied + 64 - left);
         report.seeded("tool.mining_level", OmniTool.level(kit.tool(), OmniTool.Function.MINING));
+        talents(report, skills::rank, skills::talent, skills.earned(MINING), skills.spent(MINING), MiningPockets.worker(owner, skills).rank());
+        report.info("bonus.speed_discipline_permille", Math.round(PERMILLE * skills.speedBonus(GolemSkills.Discipline.MINING)));
+        report.info("bonus.speed_tool_permille", Math.round(PERMILLE * OmniTool.golemBonus(kit.tool(), OmniTool.Function.MINING)));
+        report.info("operator_mining_rank", MiningSkill.rank(owner));
         convert(report);
         golem.discard();
         return report;
@@ -364,6 +461,41 @@ public final class ProductionBenchmarkGameTests {
             for (var item : FORGE_ITEMS)
                 h.assertTrue(r.get("stored." + item) == r.get("schedule." + item), r.scenario + ": stored " + r.get("stored." + item)
                         + " " + item + " but the forge's schedule pays " + r.get("schedule." + item));
+        });
+    }
+
+    // ---------------- the matched talent comparison (#395) ----------------
+
+    /**
+     * The player of {@link #benchmarkCopperOmniToolHeld}, spending Mining XP on the four nodes a companion buys, in the
+     * companion's order, as soon as prerequisites and points allow. Everything else matches: seeds, a fresh copper
+     * Omni-Tool, held attack, the hour and the repairs.
+     */
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 40)
+    public static void benchmarkCopperOmniToolHeldBuyingTalents(GameTestHelper h) {
+        benchmark(h, seed -> hand(h, "forge_hand_copper_omni_held_buying_talents", OmniToolGameTests::fresh, true, true, seed), r -> {
+            long cuts = r.get("forge.forging");
+            var schedule = ForgeSchedule.of(cuts, 0);
+            h.assertTrue(r.get("dropped.minecraft:cobblestone") == cuts && r.get("dropped.minecraft:gravel") == schedule.gravel
+                            && r.get("dropped.minecraft:sand") == schedule.sand && r.get("forge.honing") == cuts,
+                    r.scenario + ": drops do not follow the forge schedule: " + r.exact);
+            for (var node : GolemTalentPolicy.order(MINING))
+                h.assertTrue(r.get("talent." + node.id()) > 0, r.scenario + ": the player never bought " + node.id());
+            h.assertTrue(r.info.get("skill.mining_spent") > 0, r.scenario + ": the player spent no Mining XP");
+        });
+    }
+
+    /** The companion of {@link #benchmarkCompanionWithCopperOmniTool} with its talent auto-buy held for the hour. */
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 40)
+    public static void benchmarkCompanionWithTalentsHeld(GameTestHelper h) {
+        benchmark(h, seed -> companion(h, "forge_companion_copper_omni_talents_held", seed, HOUR, false), r -> {
+            h.assertTrue(r.get("owner.xp_gained") == 0 && r.get("owner.mining_marks_gained") == 0,
+                    r.scenario + ": the owner earned XP or Mining practice from companion cuts");
+            h.assertTrue(r.get("forbidden_finds") == 0 && r.get("unmatched_store_ticks") == 0,
+                    r.scenario + ": a find the rules forbid, or items stored without a cut");
+            h.assertTrue(r.info.get("skill.mining_spent") == 0 && r.info.keySet().stream().noneMatch(k -> k.startsWith("talent.")),
+                    r.scenario + ": the held companion bought talents: " + r.info);
+            h.assertTrue(r.info.get("skill.mining_earned") > 0, r.scenario + ": the held companion earned no Mining XP");
         });
     }
 

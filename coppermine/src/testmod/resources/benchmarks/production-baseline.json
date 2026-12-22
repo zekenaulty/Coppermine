@@ -102,6 +102,80 @@
         }
       }
     },
+    "forge_companion_copper_omni_talents_held": {
+      "setup": {
+        "profile_rules": "expert",
+        "ticks": "72000",
+        "seed": "395",
+        "revision": "fca1ef3f3aaba3d083e0fe9dc33e0af02d8853b2",
+        "rules_note": "Expert progression rules; recipes as loaded by the GameTest server (Normal)",
+        "worker": "fresh companion, fresh copper Omni-Tool, talent auto-buy held for the hour (a test-only hold; the game has no switch)",
+        "operator": "fresh survival player (Mining rank 1)",
+        "rules_verified": "expert mining rules in force: Mining[classic=false, capByOperator=true, requireProof=true, rawRank=5, mineralRank=7, goldRank=9, diamondRank=15, goldOneIn=28, diamondOneIn=256, dustOneIn=15]"
+      },
+      "exact": {
+        "forbidden_finds": 0,
+        "forge.forging": 4024,
+        "forge.honing": 4024,
+        "owner.mining_marks_gained": 0,
+        "owner.xp_gained": 0,
+        "schedule.minecraft:cobblestone": 4024,
+        "schedule.minecraft:gravel": 284,
+        "schedule.minecraft:sand": 184,
+        "stored.minecraft:cobblestone": 4024,
+        "stored.minecraft:gravel": 284,
+        "stored.minecraft:sand": 184,
+        "ticks.working": 72000,
+        "unmatched_store_ticks": 0
+      },
+      "near": {},
+      "seeded": {
+        "cost.repair_units": {
+          "value": 65,
+          "tolerance": 33
+        },
+        "pocket.create:copper_nugget": {
+          "value": 344,
+          "tolerance": 75
+        },
+        "pocket.create:zinc_nugget": {
+          "value": 160,
+          "tolerance": 51
+        },
+        "pocket.minecraft:andesite": {
+          "value": 261,
+          "tolerance": 65
+        },
+        "pocket.minecraft:coal": {
+          "value": 186,
+          "tolerance": 55
+        },
+        "pocket.minecraft:flint": {
+          "value": 183,
+          "tolerance": 55
+        },
+        "pocket.minecraft:iron_nugget": {
+          "value": 112,
+          "tolerance": 43
+        },
+        "pockets": {
+          "value": 364,
+          "tolerance": 77
+        },
+        "practice.worker_mining_level": {
+          "value": 7,
+          "tolerance": 1
+        },
+        "practice.worker_mining_xp": {
+          "value": 4024,
+          "tolerance": 254
+        },
+        "tool.mining_level": {
+          "value": 7,
+          "tolerance": 1
+        }
+      }
+    },
     "forge_hand_copper_omni_held": {
       "setup": {
         "profile_rules": "expert",
@@ -227,6 +301,156 @@
         "xp.mining": {
           "value": 13734,
           "tolerance": 469
+        }
+      }
+    },
+    "forge_hand_copper_omni_held_buying_talents": {
+      "setup": {
+        "profile_rules": "expert",
+        "ticks": "72000",
+        "seed": "395",
+        "revision": "fca1ef3f3aaba3d083e0fe9dc33e0af02d8853b2",
+        "rules_note": "Expert progression rules; recipes as loaded by the GameTest server (Normal)",
+        "cadence": "held attack (vanilla client loop)",
+        "talents": "buys the companion's Mining nodes in its order, as soon as allowed",
+        "rules_verified": "expert mining rules in force: Mining[classic=false, capByOperator=true, requireProof=true, rawRank=5, mineralRank=7, goldRank=9, diamondRank=15, goldOneIn=28, diamondOneIn=256, dustOneIn=15]"
+      },
+      "exact": {
+        "cost.tools": 1,
+        "forge.screening": 0,
+        "refused_strokes": 0,
+        "stroke_ticks.first": 20
+      },
+      "near": {
+        "cost.repair_units": {
+          "value": 80,
+          "tolerance": 1
+        },
+        "cost.repairs": {
+          "value": 20,
+          "tolerance": 1
+        },
+        "dropped.minecraft:cobblestone": {
+          "value": 5327,
+          "tolerance": 54
+        },
+        "dropped.minecraft:gravel": {
+          "value": 384,
+          "tolerance": 4
+        },
+        "dropped.minecraft:sand": {
+          "value": 249,
+          "tolerance": 3
+        },
+        "forge.forging": {
+          "value": 5327,
+          "tolerance": 54
+        },
+        "forge.honing": {
+          "value": 5327,
+          "tolerance": 54
+        },
+        "practice.mining_marks": {
+          "value": 5327,
+          "tolerance": 54
+        },
+        "practice.mining_rank": {
+          "value": 7,
+          "tolerance": 1
+        },
+        "stroke_ticks.last": {
+          "value": 13,
+          "tolerance": 1
+        },
+        "strokes": {
+          "value": 5327,
+          "tolerance": 54
+        },
+        "ticks_used": {
+          "value": 71996,
+          "tolerance": 720
+        },
+        "tool.mining_level": {
+          "value": 8,
+          "tolerance": 1
+        },
+        "xp.forge": {
+          "value": 175,
+          "tolerance": 2
+        }
+      },
+      "seeded": {
+        "pocket.create:copper_nugget": {
+          "value": 2178,
+          "tolerance": 187
+        },
+        "pocket.create:raw_zinc": {
+          "value": 208,
+          "tolerance": 58
+        },
+        "pocket.create:zinc_nugget": {
+          "value": 985,
+          "tolerance": 126
+        },
+        "pocket.minecraft:andesite": {
+          "value": 1224,
+          "tolerance": 140
+        },
+        "pocket.minecraft:coal": {
+          "value": 678,
+          "tolerance": 105
+        },
+        "pocket.minecraft:flint": {
+          "value": 558,
+          "tolerance": 95
+        },
+        "pocket.minecraft:iron_nugget": {
+          "value": 1073,
+          "tolerance": 132
+        },
+        "pocket.minecraft:lapis_lazuli": {
+          "value": 51,
+          "tolerance": 29
+        },
+        "pocket.minecraft:quartz": {
+          "value": 14,
+          "tolerance": 15
+        },
+        "pocket.minecraft:raw_copper": {
+          "value": 426,
+          "tolerance": 83
+        },
+        "pocket.minecraft:raw_iron": {
+          "value": 252,
+          "tolerance": 64
+        },
+        "pocket.minecraft:redstone": {
+          "value": 53,
+          "tolerance": 30
+        },
+        "pockets": {
+          "value": 1189,
+          "tolerance": 138
+        },
+        "talent.mining_prospecting_mastery": {
+          "value": 4,
+          "tolerance": 1
+        },
+        "talent.mining_prospector": {
+          "value": 5,
+          "tolerance": 1
+        },
+        "talent.mining_rhythm": {
+          "value": 5,
+          "tolerance": 1
+        },
+        "talent.mining_rich_seams": {
+          "value": 3,
+          "tolerance": 1
+        },
+        "xp.mining": {
+          "value": 24115,
+          "tolerance": 622
         }
       }
     },
