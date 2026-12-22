@@ -43,16 +43,19 @@ public final class OmniRepairRecipe extends CustomRecipe {
     @Override public ItemStack assemble(CraftingInput in,HolderLookup.Provider registries){
         var f=find(in);return f==null?ItemStack.EMPTY:OmniTool.repairByValue(f.tool(),f.units());
     }
-    /** A storage block's unspent worth comes back as the tool's core ingots and nuggets; smaller pieces keep no change. */
+    /**
+     * What the repair doesn't spend comes back (#379): a storage block's spare ingots stay in its slot, and the nuggets left
+     * over from a block or an ingot take the tool's slot, which the repair always empties. Nuggets are spent whole.
+     */
     @Override public NonNullList<ItemStack> getRemainingItems(CraftingInput in){
         var left=super.getRemainingItems(in);
         var f=find(in);
-        if(f==null||f.blockSlot()<0)return left;
+        if(f==null)return left;
         int spare=f.units()-OmniTool.repairNeed(f.tool());
         if(spare<=0)return left;
         var ingot=OmniTool.core(f.tool());
         var nugget=Metalwork.nugget(ingot);
-        if(spare>=9)left.set(f.blockSlot(),new ItemStack(ingot,spare/9));
+        if(spare>=9&&f.blockSlot()>=0)left.set(f.blockSlot(),new ItemStack(ingot,spare/9));
         if(spare%9>0&&nugget!=null)left.set(f.toolSlot(),new ItemStack(nugget,spare%9));
         return left;
     }
