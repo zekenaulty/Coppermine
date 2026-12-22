@@ -45,7 +45,7 @@ An orchestrated run, where the author delegated work. Name the author first, the
 A host that hides the exact model:
 
 ```markdown
-**Lumina | Host: ChatGPT Work Mode, cloud | Harness: Codex | Model: OpenAI GPT-6 (exact variant and reasoning setting not exposed)**
+**Lumina | Host: ChatGPT Work Mode, local or cloud not exposed | Harness: Codex | Model: OpenAI GPT-6 (exact variant and reasoning setting not exposed)**
 ```
 
 ## What stays the same
