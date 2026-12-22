@@ -279,12 +279,17 @@ public final class ToolmakingClient {
             lines.add(menu.cost(bulk)==0?text("cost.none","Uses no materials.")
                 :Component.literal("Costs "+menu.cost(bulk)+" × ").append(material.getHoverName()));
             long back=menu.change(bulk);
-            if(back>0){
-                lines.add(Component.literal("Returns "+String.format(java.util.Locale.US,"%,d",back)+" × ")
-                    .append(Metalwork.payment(material).item().getDescription()));
+            int bits=menu.changeNuggets(bulk);
+            var nugget=Metalwork.payment(material)==null?null:Metalwork.nugget(Metalwork.payment(material).item());
+            if(back>0||bits>0&&nugget!=null){
+                var returns=Component.literal("Returns ");
+                if(back>0)returns.append(String.format(java.util.Locale.US,"%,d",back)+" × ").append(Metalwork.payment(material).item().getDescription());
+                // A block repair is priced to the nugget and hands back the nuggets it didn't spend too (#379).
+                if(bits>0&&nugget!=null)returns.append((back>0?" and ":"")+bits+" × ").append(nugget.getDescription());
+                lines.add(returns);
                 // Change from a compressed or ordinary block comes back in the fewest items of its family (#379).
                 var stacks=Metalwork.change(material,back);
-                if(stacks.size()>1||!stacks.getFirst().is(Metalwork.payment(material).item())){
+                if(back>0&&(stacks.size()>1||!stacks.getFirst().is(Metalwork.payment(material).item()))){
                     var parts=Component.literal("as ");
                     for(int i=0;i<stacks.size();i++)
                         parts.append((i>0?", ":"")+stacks.get(i).getCount()+" × ").append(stacks.get(i).getHoverName());

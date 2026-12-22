@@ -353,12 +353,24 @@ public final class OmniTool extends Item {
         String name=profile.material();
         if(!name.matches("[a-z0-9_./-]+"))return 0;
         if(material.is(repairTag("nuggets/"+name)))return 1;
-        if(material.is(repairTag("storage_blocks/"+name)))return 81;
+        if(material.is(repairTag("storage_blocks/"+name)))return BLOCK_REPAIR_VALUE;
         return 0;
     }
     private static TagKey<Item> repairTag(String path){
         return TagKey.create(net.minecraft.core.registries.Registries.ITEM,
                 net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c",path));
+    }
+    /** What a storage block of the core metal mends, in ninths of an ingot. */
+    static final int BLOCK_REPAIR_VALUE=81;
+    /** The fewest ninths of core material that mend {@code tool} completely, by {@link #repairPoints}. */
+    static int repairNeed(ItemStack tool){
+        int damage=tool.getDamageValue();
+        if(damage<=0)return 0;
+        long per=repairPer(tool);
+        int need=(int)Math.min(Integer.MAX_VALUE,(9L*damage+per-1)/per);
+        // repairPoints mends at least one point for any material, so the smallest pieces can need fewer than the share says.
+        while(need>1&&repairPoints(tool,need-1)>=damage)need--;
+        return need;
     }
     static int repairPoints(ItemStack tool,int value){
         return (int)Math.min(Integer.MAX_VALUE,Math.max(value>0?1:0,(long)repairPer(tool)*value/9));
