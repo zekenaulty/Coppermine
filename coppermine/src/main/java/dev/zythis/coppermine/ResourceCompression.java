@@ -34,6 +34,70 @@ public final class ResourceCompression {
 
     private static final Map<ResourceLocation, ResourceLocation> PACK = new HashMap<>();
     private static final Map<ResourceLocation, ResourceLocation> UNPACK = new HashMap<>();
+    /** Each compressed block's base and tier, and each base's tiers in order (#379). Fixed at startup. */
+    private static final Map<ResourceLocation, Grade> GRADES = new HashMap<>();
+    private static final Map<ResourceLocation, List<ResourceLocation>> TIERS = new HashMap<>();
+
+    /** The base a plain compressed block holds, or null for anything else (named or otherwise changed stacks too). */
+    public static Item base(ItemStack stack) {
+        var grade = grade(stack);
+        return grade == null ? null : BuiltInRegistries.ITEM.get(grade.base);
+    }
+
+    /** A plain compressed block's tier, 1 to 9, or 0 for anything else. */
+    public static int tier(ItemStack stack) {
+        var grade = grade(stack);
+        return grade == null ? 0 : grade.tier;
+    }
+
+    /** How many base items one plain compressed block holds (9^tier), or 0 for anything else. */
+    public static long units(ItemStack stack) {
+        int tier = tier(stack);
+        return tier == 0 ? 0 : power(tier);
+    }
+
+    private static Grade grade(ItemStack stack) {
+        if (stack.isEmpty() || !stack.isComponentsPatchEmpty()) return null;
+        return GRADES.get(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+    }
+
+    /** 9^tier, checked. */
+    static long power(int tier) {
+        long units = 1;
+        for (int i = 0; i < tier; i++) units = Math.multiplyExact(units, 9L);
+        return units;
+    }
+
+    /** The highest compressed tier of {@code base}, or 0 when it has none. */
+    public static int topTier(Item base) {
+        var tiers = TIERS.get(BuiltInRegistries.ITEM.getKey(base));
+        return tiers == null ? 0 : tiers.size();
+    }
+
+    /** {@code base} itself at tier 0, or its compressed block at {@code tier}. */
+    public static Item tierItem(Item base, int tier) {
+        if (tier == 0) return base;
+        var tiers = TIERS.get(BuiltInRegistries.ITEM.getKey(base));
+        if (tiers == null || tier < 0 || tier > tiers.size()) throw new IllegalArgumentException(base + " has no tier " + tier);
+        return BuiltInRegistries.ITEM.get(tiers.get(tier - 1));
+    }
+
+    /**
+     * {@code units} base items as the fewest plain stacks: the highest tiers first, then the base. The stacks add up to
+     * exactly {@code units}; none is larger than its item's stack size.
+     */
+    public static List<ItemStack> denominations(Item base, long units) {
+        if (units < 0) throw new IllegalArgumentException("Negative amount " + units);
+        var out = new ArrayList<ItemStack>();
+        for (int tier = topTier(base); tier >= 0 && units > 0; tier--) {
+            long each = power(tier), count = units / each;
+            units -= count * each;
+            var item = tierItem(base, tier);
+            for (int max = item.getDefaultMaxStackSize(); count > 0; count -= Math.min(count, max))
+                out.add(new ItemStack(item, (int) Math.min(count, max)));
+        }
+        return out;
+    }
 
     /** Quote the result of packing nine. The caller counts, pays and stores the batch atomically. */
     public static ItemStack compress(ItemStack sample) {
@@ -88,6 +152,8 @@ public final class ResourceCompression {
                 link(previous, next);
                 count = Math.multiplyExact(count, 9L);
                 var grade = new Grade(base, previous, i + 1, NumberFormat.getIntegerInstance(Locale.US).format(count));
+                GRADES.put(next, grade);
+                TIERS.computeIfAbsent(base, b -> new ArrayList<>()).add(next);
                 var block = blocks.register(name, () -> new CompressedBlock(grade));
                 display.add(items.register(name, () -> new CompressedBlockItem(block.get(), grade)));
                 previous = next;

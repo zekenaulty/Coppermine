@@ -30,6 +30,14 @@ Each face shows the original material, a coloured rim and a numbered corner plat
 
 Use a crafting grid or enable companion compression. Create presses leave these materials available for their production recipes, including carbon pellets. The new recipes accept plain stacks only. Renamed goods and component-bearing stacks stay separate. Original Minecraft and mod recipes keep their own matching rules.
 
+## Burning compressed fuel
+
+Compressed coal blocks, charcoal and coal dust burn in a furnace, smoker or blast furnace. Put them in the fuel slot by hand, with shift-click or with a hopper. One block burns once for every base item it holds, so a tier 1 coal block runs a furnace as long as nine coal blocks, and a tier 9 block as long as 387,420,489 of them.
+
+The furnace burns them one base item at a time, at that base item's normal length for that kind of furnace. Smokers and blast furnaces burn each base item for half as long and cook twice as fast, as with ordinary fuel. Taking a block from the fuel slot lights the first base item. The furnace keeps the rest and burns them before the next fuel from the slot, so a lava bucket or other fuel waiting there stays put until the block is used up. A furnace with nothing to cook goes out and keeps its unburned fuel. Breaking it drops what's left as compressed blocks, the largest first, adding up to exactly what it held. Only the item already burning is lost.
+
+Other burners don't take compressed fuel, including Create's blaze burners and Coppermine's generators. Families whose base doesn't burn, such as compressed cobblestone, are never fuel. Renamed blocks aren't fuel either.
+
 ## Adding a material
 
 Edit [the registry](../coppermine/content/compression.json) and rebuild the mod. A block such as basalt with a nonstandard face can supply its sprite explicitly.
@@ -48,4 +56,4 @@ Use `from` only for **existing**, exactly reversible nine-to-one steps. For inst
 
 [The resource generator](../scripts/resource_compression.py) creates the registration data, recipes, recipe-book unlocks, loot tables, mining tag and models during Gradle resource processing. Run `bash gradlew -Pcoppermine processResources` to inspect the files in `build/generated/compression`. Only the nine shared frames are generated textures. No vanilla or pack pixels are copied. Change the manifest and rebuild both client and server to add registry entries. A resource-pack reload is enough to change an existing face.
 
-[GameTests](../coppermine/src/testmod/java/dev/zythis/coppermine/ResourceCompressionGameTests.java) check both directions of every registered step against the live recipes, block loot, tool tags and component safety. For a visual check place tiers 1, 5 and 9 of dirt and Ender Pearls in a wall, compare them in the Creative tab and reload the active resource pack. Check the numerals, material faces, held models and particle sprites.
+[GameTests](../coppermine/src/testmod/java/dev/zythis/coppermine/ResourceCompressionGameTests.java) check both directions of every registered step against the live recipes, block loot, tool tags and component safety. For a visual check place tiers 1, 5 and 9 of dirt and Ender Pearls in a wall, compare them in the Creative tab and reload the active resource pack. Check the numerals, material faces, held models and particle sprites. [Fuel GameTests](../coppermine/src/testmod/java/dev/zythis/coppermine/CompressedFuelGameTests.java) burn tiers 1 to 3 all the way through in a furnace and tier 1 in a smoker and blast furnace. They also cover the reserve with lava and rollover, hoppers, shift-click, saving, and the exact drops from a broken furnace holding a tier 9 block.
