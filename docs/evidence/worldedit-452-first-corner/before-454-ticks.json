@@ -1,0 +1,22 @@
+{
+ "F0-view": {
+  "game_time_before": 483,
+  "game_time_after": 484
+ },
+ "F1-click": {
+  "game_time_before": 497,
+  "game_time_after": 498
+ },
+ "F2-view": {
+  "game_time_before": 644,
+  "game_time_after": 645
+ },
+ "F3-far": {
+  "game_time_before": 686,
+  "game_time_after": 687
+ },
+ "F4-cleared": {
+  "game_time_before": 730,
+  "game_time_after": 731
+ }
+}
