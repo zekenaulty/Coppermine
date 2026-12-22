@@ -131,7 +131,7 @@ public final class CompanionGolem extends MobileGolem {
     }
     void workStep(ServerLevel level, ServerPlayer player) { rounds.tick(level, player); }
 
-    private void workshopStep(ServerLevel level) {
+    void workshopStep(ServerLevel level) {
         workshop.tick(level);
         if (tickCount % 10 == 0) entityData.set(PRODUCTION_STATE, workshop.production.status());
         if (compressing && !tendingWorkshop && !HubContent.isHub(level) && tickCount % 20 == 0)
