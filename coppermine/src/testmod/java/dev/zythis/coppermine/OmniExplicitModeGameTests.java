@@ -99,7 +99,7 @@ public final class OmniExplicitModeGameTests {
         h.succeed();
     }
 
-    /** #400: each explicit mode does its own job and nothing else; Smart paths but never strips. */
+    /** #400: each explicit mode does its own job and nothing else; Smart neither paths nor strips. */
     @GameTest(template = "test_room", timeoutTicks = 20)
     public static void eachExplicitModeDoesOnlyItsOwnJob(GameTestHelper h) {
         var logSpot = new BlockPos(2, 2, 2);
@@ -107,7 +107,7 @@ public final class OmniExplicitModeGameTests {
         record Expect(OmniTool.Mode mode, boolean strips, boolean paths) {}
         for (var expect : List.of(new Expect(OmniTool.Mode.MINE, false, false), new Expect(OmniTool.Mode.STRIP, true, false),
                 new Expect(OmniTool.Mode.PATH, false, true), new Expect(OmniTool.Mode.LINK, false, false),
-                new Expect(OmniTool.Mode.SMART, false, true))) {
+                new Expect(OmniTool.Mode.SMART, false, false))) {
             var p = holding(h, expect.mode());
             place(h, logSpot, log(Blocks.OAK_LOG, Direction.Axis.Y));
             place(h, grassSpot, Blocks.GRASS_BLOCK.defaultBlockState());
@@ -121,6 +121,57 @@ public final class OmniExplicitModeGameTests {
             h.assertTrue(tool.canPerformAction(ItemAbilities.AXE_STRIP) == expect.strips()
                 && tool.canPerformAction(ItemAbilities.SHOVEL_FLATTEN) == expect.paths(),
                 expect.mode() + " offers the wrong right-click actions to other mods");
+        }
+        h.succeed();
+    }
+
+    /**
+     * #400: Smart leaves grass and a pumpkin whole and costs no wear or experience for it, while it still puts out a
+     * campfire. Path and Shear do those jobs on the same blocks.
+     */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void smartLeavesGrassAndPumpkinsToPathAndShear(GameTestHelper h) {
+        var grassSpot = new BlockPos(2, 2, 2);
+        var pumpkinSpot = new BlockPos(4, 2, 2);
+        var campfireSpot = new BlockPos(2, 2, 4);
+        for (var mode : List.of(OmniTool.Mode.SMART, OmniTool.Mode.PATH, OmniTool.Mode.SHEAR)) {
+            var p = OmniToolGameTests.smith(h);
+            var tool = OmniTool.add(OmniToolGameTests.fresh(), OmniTool.Function.SHEARING);
+            p.setItemInHand(InteractionHand.MAIN_HAND, tool);
+            if (mode != OmniTool.Mode.SMART)
+                h.assertTrue(OmniActionPayload.select(OmniTool.id(tool), mode).apply(p), "selecting " + mode + " failed");
+            place(h, grassSpot, Blocks.GRASS_BLOCK.defaultBlockState());
+            place(h, pumpkinSpot, Blocks.PUMPKIN.defaultBlockState());
+            place(h, campfireSpot, Blocks.CAMPFIRE.defaultBlockState());
+            var grass = use(p, h, grassSpot, Direction.UP, false);
+            var pumpkin = use(p, h, pumpkinSpot, Direction.NORTH, false);
+            var held = p.getMainHandItem();
+            var xp = OmniTool.experience(held);
+            boolean paths = mode == OmniTool.Mode.PATH, carves = mode == OmniTool.Mode.SHEAR;
+            h.assertTrue(at(h, grassSpot).is(paths ? Blocks.DIRT_PATH : Blocks.GRASS_BLOCK),
+                mode + (paths ? " did not make" : " made") + " a path: " + at(h, grassSpot));
+            h.assertTrue(at(h, pumpkinSpot).is(carves ? Blocks.CARVED_PUMPKIN : Blocks.PUMPKIN),
+                mode + (carves ? " did not carve" : " carved") + " a pumpkin: " + at(h, pumpkinSpot));
+            h.assertTrue(held.canPerformAction(ItemAbilities.SHOVEL_FLATTEN) == paths
+                && held.canPerformAction(ItemAbilities.SHEARS_CARVE) == carves,
+                mode + " offers paths or carving to other mods wrongly");
+            if (mode == OmniTool.Mode.SMART) {
+                h.assertTrue(!grass.consumesAction() && !pumpkin.consumesAction(),
+                    "Smart claimed a click it did nothing with: grass " + grass + ", pumpkin " + pumpkin);
+                h.assertTrue(held.getDamageValue() == 0 && xp.get(OmniTool.Function.DIGGING) == 0 && xp.get(OmniTool.Function.SHEARING) == 0,
+                    "Smart wore the tool or taught it for leaving grass and a pumpkin alone: wear " + held.getDamageValue() + ", " + xp);
+                h.assertTrue(h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                    new net.minecraft.world.phys.AABB(h.absolutePos(pumpkinSpot)).inflate(2)).isEmpty(), "Smart dropped pumpkin seeds");
+            } else {
+                h.assertTrue(held.getDamageValue() > 0, mode + " did its job without wear");
+            }
+            // Putting out a campfire stays in Smart, beside Path.
+            use(p, h, campfireSpot, Direction.UP, false);
+            boolean douses = mode != OmniTool.Mode.SHEAR;
+            h.assertTrue(at(h, campfireSpot).getValue(BlockStateProperties.LIT) != douses,
+                mode + (douses ? " did not put out" : " put out") + " a campfire");
+            h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                new net.minecraft.world.phys.AABB(h.absolutePos(pumpkinSpot)).inflate(2)).forEach(net.minecraft.world.entity.Entity::discard);
         }
         h.succeed();
     }
