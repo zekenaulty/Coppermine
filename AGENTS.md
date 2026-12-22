@@ -8,6 +8,10 @@ Build a Create-centered industrial game where players can keep physical machines
 - Use one primary GitHub issue per substantive workstream. Trivial authorized changes can stand alone. Read the issue, comments, owner decisions, reservations, active branches and PRs before claiming work. Coordinate overlapping files. Dependencies are advisory unless a technical prerequisite or owner decision requires waiting.
 - On resumption compare the issue, PR head, diff and test revisions with current main. Recover useful commits and check for superseding work before starting over. Respect the owner's scope, including research and review gates.
 
+## Identify every post
+
+Several agents post through one GitHub account. Start every GitHub post with one bold identity line naming the agent, host, harness and model, with the reasoning or effort level and local or cloud execution where known. This covers issue and PR descriptions, claims, checkpoints, reviews, inline comments, CI reports, merge and closing notes, and handoffs. Repeat it in every post, even in the same thread. Write "unknown" or "not exposed" instead of guessing, and leave out secrets and account details. Keep existing attribution and issue references. The [identity guide](docs/agents/identity.md) has the format and examples.
+
 ## Keep work recoverable
 
 The issue holds decisions and acceptance criteria. Git holds implementation. The PR holds review and verification. At meaningful boundaries, before long verification or anticipated interruption, record the issue, branch and SHA, completed work, decisions, evidence, remaining obligations, blockers and next action. Use the [handoff guide](docs/agents/continuity.md). Omit secrets, private transcripts and repetitive updates. Run independent work in isolation and leave the revision under test unchanged.

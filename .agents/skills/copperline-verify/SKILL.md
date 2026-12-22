@@ -74,6 +74,7 @@ git checkout -- coppermine/overrides/config/ftbquests coppermine/src/main/resour
 
 ## Keep claims distinct
 
+- Start each CI report or verification comment with your [identity line](../../../docs/agents/identity.md).
 - Name what you didn't run, for example the client, a dedicated server or a played save.
 - Keep implemented, tested, merged and released distinct.
 - On a branch, treat any failure as a regression from the branch until shown otherwise. Fix the code, or fix a pinned expectation the change intentionally moved, and say which.
