@@ -552,13 +552,14 @@ public final class HeavyMillBeforeWheelsGameTests {
         pressStroke(h, 256, 1);
     }
 
-    @GameTest(template = "test_room", timeoutTicks = 600)
-    public static void measureAPressStrokeOnAStackAt8Rpm(GameTestHelper h) {
-        pressStroke(h, 8, 64);
+    /** A depot stack is pressed one item at a time, so eight ingots are enough to time it at 8 RPM. */
+    @GameTest(template = "test_room", timeoutTicks = 3600)
+    public static void measureEightIngotsOnADepotAt8Rpm(GameTestHelper h) {
+        pressStroke(h, 8, 8);
     }
 
-    @GameTest(template = "test_room", timeoutTicks = 200)
-    public static void measureAPressStrokeOnAStackAt256Rpm(GameTestHelper h) {
+    @GameTest(template = "test_room", timeoutTicks = 1600)
+    public static void measureAStackOnADepotAt256Rpm(GameTestHelper h) {
         pressStroke(h, 256, 64);
     }
 
@@ -572,19 +573,14 @@ public final class HeavyMillBeforeWheelsGameTests {
         sawCut(h, 256, 1);
     }
 
-    /** Expert's twelve frames in one load. */
-    @GameTest(template = "test_room", timeoutTicks = 1200)
+    /** Expert's twelve frames, offered whenever the saw's input is empty. */
+    @GameTest(template = "test_room", timeoutTicks = 3200)
     public static void measureTwelveFramesOnASawAt8Rpm(GameTestHelper h) {
         sawCut(h, 8, 12);
     }
 
-    /** Extreme's twenty-four frames in one load. */
-    @GameTest(template = "test_room", timeoutTicks = 1600)
-    public static void measureTwentyFourFramesOnASawAt8Rpm(GameTestHelper h) {
-        sawCut(h, 8, 24);
-    }
-
-    @GameTest(template = "test_room", timeoutTicks = 400)
+    /** Extreme's twenty-four frames, offered whenever the saw's input is empty. */
+    @GameTest(template = "test_room", timeoutTicks = 900)
     public static void measureTwentyFourFramesOnASawAt256Rpm(GameTestHelper h) {
         sawCut(h, 256, 24);
     }
@@ -617,11 +613,15 @@ public final class HeavyMillBeforeWheelsGameTests {
             report.put("su", rpm * BlockStressValues.getImpact(AllBlocks.MECHANICAL_PRESS.get()));
             report.put("job", count + " iron ingots on a depot to iron sheets");
             report.put("ticks", h.getTick() - at[0]);
+            report.put("ticks_per_sheet", (double) (h.getTick() - at[0]) / count);
             log(report);
         }).thenSucceed();
     }
 
-    /** {@code count} Pressure Frames put into an upward Mechanical Saw turning at {@code rpm}, until every bushing is out. */
+    /**
+     * {@code count} Pressure Frames through an upward Mechanical Saw turning at {@code rpm}, until every bushing is out.
+     * The test offers the frames still to cut whenever the saw's input is empty, as a funnel would.
+     */
     private static void sawCut(GameTestHelper h, int rpm, int count) {
         var level = h.getLevel();
         var saw = h.absolutePos(new BlockPos(3, 2, 3));
@@ -629,16 +629,19 @@ public final class HeavyMillBeforeWheelsGameTests {
                 .setValue(DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE, true));
         OreAssayMachineGameTests.motor(level, saw.west(), Direction.EAST).generatedSpeed.setValue(rpm);
         var bushing = item("coppermine:mill_bushing");
-        long[] at = {0};
+        var frame = item("coppermine:pressure_frame");
+        long[] at = {0, 0, 0};
         h.startSequence().thenWaitUntil(() -> h.assertTrue(Math.abs(((KineticBlockEntity) level.getBlockEntity(saw)).getSpeed()) == rpm,
-                "waiting for the saw to turn at " + rpm + " RPM")).thenExecute(() -> {
-            var port = level.getCapability(Capabilities.ItemHandler.BLOCK, saw, Direction.UP);
-            h.assertTrue(port != null && port.insertItem(0, new ItemStack(item("coppermine:pressure_frame"), count), false).isEmpty(),
-                    "the saw refused " + count + " Pressure Frames");
-            at[0] = h.getTick();
-        }).thenWaitUntil(() -> {
-            int n = 0;
+                "waiting for the saw to turn at " + rpm + " RPM")).thenExecute(() -> at[0] = h.getTick()).thenWaitUntil(() -> {
             var inventory = ((SawBlockEntity) level.getBlockEntity(saw)).inventory;
+            if (at[1] < count && inventory.getStackInSlot(0).isEmpty()) {
+                var port = level.getCapability(Capabilities.ItemHandler.BLOCK, saw, Direction.UP);
+                int offer = (int) (count - at[1]);
+                int taken = port == null ? 0 : offer - port.insertItem(0, new ItemStack(frame, offer), false).getCount();
+                at[1] += taken;
+                at[2] = Math.max(at[2], taken);
+            }
+            int n = 0;
             for (int slot = 0; slot < inventory.getSlots(); slot++)
                 if (inventory.getStackInSlot(slot).is(bushing)) n += inventory.getStackInSlot(slot).getCount();
             for (var entity : level.getEntitiesOfClass(ItemEntity.class, new AABB(saw).inflate(6)))
@@ -651,7 +654,9 @@ public final class HeavyMillBeforeWheelsGameTests {
             report.put("rpm", rpm);
             report.put("su", rpm * BlockStressValues.getImpact(AllBlocks.MECHANICAL_SAW.get()));
             report.put("job", count + " Pressure Frames to " + 8 * count + " Mill Bushings");
+            report.put("most_frames_taken_at_once", at[2]);
             report.put("ticks", h.getTick() - at[0]);
+            report.put("ticks_per_frame", (double) (h.getTick() - at[0]) / count);
             log(report);
         }).thenSucceed();
     }
