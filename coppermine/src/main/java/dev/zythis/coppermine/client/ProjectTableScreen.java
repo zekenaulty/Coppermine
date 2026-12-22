@@ -13,6 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import dev.zythis.coppermine.DrawerFindMemory;
 import dev.zythis.coppermine.DrawerFindQuery;
 import dev.zythis.coppermine.DrawerViewPayload;
 import dev.zythis.coppermine.ProjectTableEntity;
@@ -46,6 +47,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     private EditBox findText;
     private final List<Integer> matches = new ArrayList<>();
     private boolean finding;
+    private String findKey; // the table whose remembered Find this screen shows (#390)
     private int filteredPage, findTicks;
     private static int sortMode;
     private static final int PAGE=ProjectTableEntity.PAGE;
@@ -139,14 +141,14 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
                 "Request items from this station's crew. Drag an item here from JEI to choose it.")));
         request.setTooltipDelay(java.time.Duration.ofMillis(550));
         findButton=addRenderableWidget(new TableButton(leftPos+124,topPos+74,24,14,label("find","Find"),b->openFind()));
-        findButton.setTooltip(Tooltip.create(label("find_tip","Find items on every drawer page. Ctrl+F over the drawer also opens Find.")));
+        findButton.setTooltip(Tooltip.create(label("find_tip","Find items on every drawer page. Ctrl+F over the drawer opens Find and selects the search text. Right-click the search field to clear it. Each table keeps its search until you clear it or log out.")));
         findText=addRenderableWidget(new EditBox(font,leftPos+7,topPos+2,113,12,label("find_field","Find drawer items")));
         findText.setHint(label("find_hint","Find item…"));
         findText.setMaxLength(64);
-        findText.setTooltip(Tooltip.create(label("find_help","Filter by name, item ID, @mod, #tag or %component. Combine terms with spaces.")));
-        findText.setResponder(s->updateMatches(true));
+        findText.setTooltip(Tooltip.create(label("find_help","Filter by name, item ID, @mod, #tag or %component. Try #c:ingots iron or %custom_name. Enter and Shift+Enter page through overflow. Right-click to clear.")));
+        findText.setResponder(s->{if(finding)DrawerFindMemory.remember(findKey,s);updateMatches(true);});
         closeFind=addRenderableWidget(new TableButton(leftPos+164,topPos+2,13,12,Component.literal("×"),b->closeFind()));
-        closeFind.setTooltip(Tooltip.create(label("find_close","Close Find (Esc)")));
+        closeFind.setTooltip(Tooltip.create(label("find_close","Close Find and show the whole drawer. The table forgets the search.")));
         for(var w:List.of(findButton,findText,closeFind))w.setTooltipDelay(java.time.Duration.ofMillis(550));
         // Persistent display-only filters (#243): one set for a placed table's drawer, another for the belt's.
         boolean reopen=filterPanel!=null&&filterPanel.open();
@@ -155,7 +157,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         filterPanel=new FilterOverlay(leftPos+4,topPos+73,filters,this::drawerStock,this::addRenderableWidget,
                 ()->updateMatches(true),()->hiddenByFilters,()->{menu.coverDrawer(false);updateMatches(true);});
         menu.coverDrawer(false);
-        closeFind();
+        restoreFind(); // a JEI recipe view or a window resize rebuilds this screen (#390)
         if(reopen)openFilters();
         // Drag, click or wheel over this bar to change drawer pages; it follows Find's filtered pages too.
         addScrollbar(new PageScrollbar(leftPos+171,topPos+89,54,this::viewPages,this::targetPage,this::requestPage,
@@ -189,15 +191,42 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     }
     private void openFind() {
         if(menu.showingSides()||!menu.getCarried().isEmpty()) return;
-        finding=true;findControls();focusFind();updateMatches(true);
+        finding=true;DrawerFindMemory.remember(findKey,findText.getValue());findControls();focusFind();updateMatches(true);
     }
     private void focusFind(){
         setFocused(findText);findText.setFocused(true);
         findText.moveCursorToEnd(false);findText.setHighlightPos(0);
     }
+    /** The × button: the drawer shows everything again and this table forgets its search. The text stays for Find to reselect. */
     private void closeFind() {
+        DrawerFindMemory.forget(findKey);hideFind();
+    }
+    /** Closes Find but keeps this table's search: the Item sides view covers the drawer, or there is none to show. */
+    private void hideFind() {
         finding=false;updateMatches(true); // persistent filters keep their view after Find closes
-        findText.setFocused(false);setFocused(null);findControls();
+        findText.setFocused(false);if(getFocused()==findText)setFocused(null);findControls();
+    }
+    /**
+     * Shows the search this table was left with (#390), matched against what the drawer holds now. It comes back
+     * unfocused, so the inventory key still closes the screen.
+     */
+    private void restoreFind() {
+        findKey=currentFindKey();
+        var query=DrawerFindMemory.recall(findKey);
+        if(query.isEmpty()){hideFind();return;}
+        finding=true;findText.setValue(query); // the responder keeps the same text
+        findText.setFocused(false);if(getFocused()==findText)setFocused(null);
+        findControls();updateMatches(true);
+    }
+    private String currentFindKey(){
+        return minecraft==null||minecraft.level==null?null:menu.findMemoryKey(minecraft.level.dimension());
+    }
+    /** Logging out ends every table's remembered search (#390). */
+    @net.neoforged.fml.common.EventBusSubscriber(modid="coppermine",value=net.neoforged.api.distmarker.Dist.CLIENT)
+    public static final class FindMemoryReset {
+        private FindMemoryReset() {}
+        @net.neoforged.bus.api.SubscribeEvent
+        public static void left(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut event){DrawerFindMemory.forgetAll();}
     }
     public boolean isFinding(){return finding;}
     public int drawerMatchCount(){return matches.size();}
@@ -259,6 +288,8 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     @Override protected void containerTick(){
         capabilities.sync();
         super.containerTick();
+        var key=currentFindKey();
+        if(key!=null&&!key.equals(findKey)){findKey=key;if(!menu.showingSides())restoreFind();}
         if(filtering()&&++findTicks%5==0)updateMatches(false); // refresh moving hopper/teammate stock without stealing the current page
     }
     private boolean overDrawer(double x,double y){
@@ -302,8 +333,8 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             openFind();return true;
         }
         if(!finding)return false;
-        if(key==GLFW.GLFW_KEY_ESCAPE){closeFind();return true;}
         if(!findText.isFocused())return false;
+        if(key==GLFW.GLFW_KEY_ESCAPE){findText.setFocused(false);setFocused(null);return true;} // the search stays (#390)
         if(key==GLFW.GLFW_KEY_ENTER||key==GLFW.GLFW_KEY_KP_ENTER){
             if(searching()&&viewPages()>1)requestPage(Math.floorMod(filteredPage+((mods&GLFW.GLFW_MOD_SHIFT)!=0?-1:1),viewPages()));
             return true;
@@ -319,6 +350,10 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     @Override public boolean charTyped(char ch,int mods){return drawerChar(ch,mods)||super.charTyped(ch,mods);}
     @Override public boolean mouseClicked(double x,double y,int button){
         if(button==0&&menu.showingSides()&&neighbours.click(x,y)){syncPorts();return true;}
+        if(button==GLFW.GLFW_MOUSE_BUTTON_RIGHT&&finding&&findText.visible&&findText.isMouseOver(x,y)){
+            findText.setValue(""); // the responder forgets the search and shows the whole drawer again
+            focusFind();return true; // never reaches a slot or the carried stack
+        }
         boolean top=x>=leftPos+4&&x<leftPos+171&&y>=topPos+2&&y<topPos+15;
         boolean was=finding;
         if(was&&!top&&getFocused()==findText){findText.setFocused(false);setFocused(null);}
@@ -364,7 +399,8 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         boolean side=menu.showingSides();
         if(showingSides!=side){
             showingSides=side;
-            if(side&&finding)closeFind();
+            if(side&&finding)hideFind();
+            else if(!side&&!DrawerFindMemory.recall(currentFindKey()).isEmpty())restoreFind();
             if(side)filterPanel.close();
         }
         capabilities.sync();
