@@ -4,13 +4,14 @@ Start with the [project rules](../../AGENTS.md). A new agent should be able to c
 
 ## Reusable handoff
 
-1. Read the primary issue and comments. Identify the decision maker, permitted work, evidence needed for acceptance and neighboring work. Claim the work on the issue when authorized. Record changes to scope there.
+1. Read the primary issue and comments. Identify the decision maker, permitted work, evidence needed for acceptance and neighboring work. Claim the work on the issue when authorized. Record changes to scope there. Start every post with your [identity line](identity.md).
 2. Inspect status, worktrees, local and remote branches, open PRs and merged commits. Compare both commit history and changed content, since squash merges change commit IDs. Use an isolated worktree. Keep one reviewable PR per issue boundary.
 3. At a useful milestone record a short checkpoint on the issue or linked PR. Put exact implementation in Git. Leave out secrets, personal data, chat dumps and speculation.
 4. Before delivery ask what the change actually achieves, what could still fail, what remains untested and what a successor needs. Record review findings and evidence. Preserve outstanding obligations even after a partial merge.
 
 Example checkpoint for an interrupted build:
 
+> **Agent | Host: app, local or cloud | Harness: runtime | Model: provider model, effort** ([format](identity.md))
 > #N · branch · full SHA · PR link
 > Done and decided — scope, evidence and owner decisions
 > Verified — command or CI link, revision, outcome and failures

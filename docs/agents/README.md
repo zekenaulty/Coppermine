@@ -10,6 +10,7 @@ Coppermine is maintained by several coding agents: Claude Code, Codex (Astra) an
 | `.claude/skills/<name>/SKILL.md` | **Generated entry point for Claude Code.** It carries the same frontmatter and a link to the shared file. | Claude Code |
 | [`CLAUDE.md`](../../CLAUDE.md) | **Claude Code entry point.** Orientation, the skill index and the shared instructions import. | Claude Code |
 | `AGENTS.md` | [Shared policy](../../AGENTS.md) and [recovery procedure](continuity.md) | See the discovery audit below |
+| [`docs/agents/identity.md`](identity.md) | The identity line that starts every GitHub post | Everyone |
 | `docs/`, `scripts/`, `coppermine/` | Project knowledge. Skills link here and don't copy it. | Everyone |
 
 A skill holds the procedure: what to run, in what order, what to check and what to avoid. The feature docs hold the facts. A skill links to a doc instead of restating it, so the two can't drift apart.

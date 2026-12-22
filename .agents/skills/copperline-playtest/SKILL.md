@@ -42,7 +42,7 @@ Give the owner a short list they can tick off in one session. Include:
 - what you already proved headlessly, so they don't repeat it;
 - the open design questions, phrased as choices.
 
-Record the answer on the issue. Owner feedback such as "looks good in game" is client acceptance for what they checked, and nothing more.
+Record the answer on the issue. Start that comment, and the checklist itself, with your [identity line](../../../docs/agents/identity.md). Owner feedback such as "looks good in game" is client acceptance for what they checked, and nothing more.
 
 ## Record evidence
 
@@ -57,4 +57,4 @@ A scripted fixture that calls one item method misses a client's second interacti
 
 ## Bug reports
 
-Give the instance and build, the exact reproduction (block face, both hands, machine order, what was already in the output), the expected and actual result, and the log excerpt with the first exception. If you changed a world, say which copy.
+Start the report with your [identity line](../../../docs/agents/identity.md). Give the instance and build, the exact reproduction (block face, both hands, machine order, what was already in the output), the expected and actual result, and the log excerpt with the first exception. If you changed a world, say which copy.
