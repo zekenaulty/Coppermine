@@ -120,6 +120,25 @@ class Authoring(unittest.TestCase):
         with self.assertRaises(quests.Invalid):
             quests.bundle_dir(out, "hard")
 
+    def test_mesh_cards_climb_every_tier_with_lines_from_their_recipes(self):
+        files, _ = quests.compile_book(quests.approved(quests.CHAPTERS))
+        lang = json.loads(files["lang/en_us.snbt"])
+        nodes = {q["id"]: q for q in json.loads(files["chapters/quarryworks.snbt"])["quests"]}
+        for i, tier in enumerate(quests.MESHES):
+            ident = quests.stable_id("quest/quarryworks." + tier + "_mesh")
+            node, text = nodes[ident], lang[f"quest.{ident}.quest_desc"]
+            self.assertEqual(node["tasks"][0]["item"]["id"], f"coppermine:{tier}_mesh")
+            self.assertEqual(node.get("dependencies", []),
+                             [quests.stable_id(f"quest/quarryworks.{quests.MESHES[i - 1]}_mesh")] if i else [])
+            self.assertNotIn("rewards", node)
+            generated = quests.mesh_reference(f"quarryworks.{tier}_mesh", quests.RES)
+            self.assertEqual(text[len(text) - len(generated):], generated)
+            self.assertEqual(any(line.startswith("Upgrade at a crafting table: ") for line in text), i > 0)
+        netherite = lang["quest." + quests.stable_id("quest/quarryworks.netherite_mesh") + ".quest_desc"]
+        self.assertIn("Gravel: 1% Netherite Fleck.", netherite)
+        self.assertIn("Upgrade at a crafting table: Diamond Mesh + 2 × Netherite Sheet. The recipe is the same in every profile.", netherite)
+        self.assertTrue(any("nine flecks craft one Ancient Debris" in line for line in netherite))
+
     def test_world_fact_and_party_book(self):
         files, pages = self.build()
         node = json.loads(files["chapters/journal.snbt"])["quests"][0]

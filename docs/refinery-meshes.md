@@ -43,7 +43,7 @@ Sand also gives **2 Luminous Grit** at Copper tier and above; the cobble and gra
 
 Each row includes every row above it. An Iron Mesh's gravel roll therefore gives quartz and tin, with separate flint and coal rolls. A Brass Mesh retains those results, adds luminous grit and lapis, and keeps the gold and amethyst chances. A Diamond Mesh still returns all of them, with gold and amethyst now guaranteed as well as their extra rolls. Guaranteed and chance results for the same item are separate payments: Gold averages **1.3 gold fines** per roll, and Diamond averages **1.25 amethyst shards** per roll.
 
-The progression remains material-gated. Tin begins with iron plates; luminous grit begins with copper sheets; lapis and amethyst still require the brass upgrade. Gold requires a Brass Mesh, and Diamond requires four already-earned diamonds. The Diamond Mesh produces no diamonds. Coal, fuel, quartz, and Kindled pressing remain the established workshop diamond route.
+The Quarry Works chapter of the quest book has a card for each tier, from the Fiber Mesh to the Netherite Mesh. Each card lists the upgrade craft and what every feed adds, read from the same recipes the game and JEI use. The progression remains material-gated. Tin begins with iron plates; luminous grit begins with copper sheets; lapis and amethyst still require the brass upgrade. Gold requires a Brass Mesh, and Diamond requires four already-earned diamonds. The Diamond Mesh produces no diamonds. Coal, fuel, quartz, and Kindled pressing remain the established workshop diamond route.
 
 ### Netherite from gravel
 
