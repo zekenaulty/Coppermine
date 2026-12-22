@@ -128,6 +128,19 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
     public boolean portable(){return portable.get()!=0;}
     public boolean beltWorkshop(){return portable.get()==2;}
     boolean artisanBuffer(){return portable.get()==3;}
+    /**
+     * Which table a remembered Find belongs to (#390). The belt workshop and a companion's carried table open at
+     * {@link BlockPos#ZERO}, so they are named by kind and follow the player between dimensions. Every other table,
+     * including a refinery's or an Artisan's, is named by its dimension and place. A client screen only learns the kind
+     * after the menu's data arrives, so it asks again once the menu has synced.
+     */
+    public String findMemoryKey(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension){
+        return switch(portable.get()){
+            case 1->"carried";
+            case 2->"belt";
+            default->dimension.location()+" "+pos().getX()+" "+pos().getY()+" "+pos().getZ();
+        };
+    }
 
     public ProjectTableMenu(int id, Inventory inv, ProjectTableEntity table) {
         this(id, inv, table, table);
