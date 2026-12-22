@@ -15,6 +15,8 @@ repairs are adequate and nobody travels. Results are per hour.
 | `forge_hand_stone_hammer_held` | The same | Held attack, at the hammer's real break speed |
 | `forge_hand_copper_omni_held` | A player with a plain copper Omni-Tool, mended when worn | Held attack, at the tool's real speed as it grows |
 | `forge_companion_copper_omni` | One linked companion with a fresh copper Omni-Tool, default talent auto-buy, a rank 1 operator | The companion's own work loop, tick by tick |
+| `forge_hand_copper_omni_held_buying_talents` | The copper Omni-Tool player, buying the companion's Mining nodes as soon as allowed | Held attack |
+| `forge_companion_copper_omni_talents_held` | The companion, with its talent auto-buy held for the hour | The companion's own work loop |
 
 **Held attack** follows vanilla's client loop. The break takes `ceil(1 / progress)` ticks, counted in floats as the
 client counts them. Then five ticks pass before the next start, plus one to restart on the same face. A face that breaks
@@ -73,10 +75,79 @@ The report works on a CI log too: `gh run view RUN --log > ci.log`.
 - companion work, rounds, storage, recovery or talent auto-buy;
 - mining pockets, ranks, proofs, operator caps or Expert defaults;
 - player break speed, Mining practice or pocket XP;
+- skill tree prices, caps or prerequisites, or the order a companion buys its nodes in;
 - Quarry Refinery stage timing, ejection, order routing or overflow;
 - the cobblestone, sand or gravel recipes the Quarry uses, sifting recipes or meshes.
 
 Track a meaningful regression as its own issue.
+
+## Talent spending: player against companion
+
+The owner asked for four matched Cobbleforge hours before any balance change (#395). They differ only in who works and
+whether Mining XP is spent:
+- **Seeds:** 395, checked against 70,395.
+- **Start:** fresh, with a fresh copper Omni-Tool and adequate repairs.
+- **Length:** 72,000 ticks.
+- **XP:** earned all hour in every run.
+- **Profile:** Expert's mining rules, checked in force on every run.
+
+**What each spending run buys.**
+- **The player** buys the companion's four Mining nodes, in the companion's order: Quarry Rhythm, Prospector, Rich
+  Seams, then Prospecting Mastery. Each is bought as soon as points and prerequisites allow, through the purchase the skill
+  tree screen sends. The test checks that every rank works: each Quarry Rhythm rank sped up the next stroke on the forge
+  by 4.2–5.0%, and every rank raised the bonus the find roll or the yield reads.
+- **The held companion** keeps earning XP and buys nothing. The game has no switch for this, so the benchmark uses a
+  test-only hold.
+
+**Results, CI run 51184894953:**
+
+| Run | Cuts | Pockets | Per 1,000 cuts | XP spent / unspent | Repairs (copper) |
+|---|---:|---:|---:|---|---:|
+| Player, no purchases | 4,715 | 597 | 127 | 0 / 4,715 | 72 |
+| Companion, auto-buy held | 4,024 | 364 | 90 | 0 / 4,024 | 65 |
+| Player, buying the companion's nodes | 5,327 | 1,189 | 223 | 4,944 / 383 | 80 |
+| Companion, normal auto-buy | 4,515 | 818 | 181 | 2,896 / 1,619 | 72 |
+
+- **Spending's effect:** about 13% more cuts for the player and 12% for the companion. Pockets roughly double:
+  2.0 times for the player and 2.25 times for the companion.
+- **At the end of the hour:** both had Rhythm 5 (+25% speed), Prospector 5 and Rich Seams 3 (+30% pocket yield).
+  - The player had earned more XP, so it also bought a fourth Prospecting Mastery rank: +13.3 chance points against the
+    companion's +12.6.
+  - The companion's next mastery rank costs 2,048.
+- **Ranks:** the player reached Mining rank 7. The companion's Mining reached level 7 in both runs.
+- **Earlier reading:** the old 818 against 597 compared a companion that spends with a player that doesn't. Matched, the
+  player finds more in both pairs.
+
+**Purchase timing (minutes into the hour).**
+
+| Node | Player | Companion |
+|---|---|---|
+| Quarry Rhythm 1–5 | 0.4, 1.5, 4.0, 6.2, 8.9 | 0.6, 2.3, 5.7, 8.6, 11.9 |
+| Prospector 1–5 | 0.8, 2.2, 5.0, 7.4, 10.3 | 1.2, 3.2, 6.9, 10.1, 13.7 |
+| Rich Seams 1–3 | 3.0, 11.8, 14.1 | 4.4, 15.6, 18.1 |
+| Prospecting Mastery | 15.6, 21.2, 33.7, 55.8 | 19.9, 26.6, 41.0 |
+
+**Yield.** Pocket finds for the hour:
+
+| Run | Copper nuggets | Zinc nuggets | Iron nuggets | Raw copper / iron / zinc | Coal | Flint | Andesite | Redstone / lapis / quartz |
+|---|---:|---:|---:|---|---:|---:|---:|---|
+| Player, no purchases | 874 | 420 | 396 | 200 / 94 / 102 | 204 | 190 | 512 | 8 / 0 / 2 |
+| Companion, auto-buy held | 344 | 160 | 112 | none | 186 | 183 | 261 | none |
+| Player, buying | 2,178 | 985 | 1,073 | 426 / 252 / 208 | 678 | 558 | 1,224 | 53 / 51 / 14 |
+| Companion, normal auto-buy | 1,041 | 586 | 445 | none | 443 | 371 | 708 | none |
+
+**Not matched, or not available to both:**
+1. **The companion finds at its operator's rank.** Expert caps a companion's pocket rank at its operator's Mining rank.
+   The operator here is a fresh player at rank 1, so the companion rolls at rank 1 all hour: base odds of 1 in 16, and
+   no raw ore or minerals. The player climbs to rank 7: 1 in 8, raw ore from rank 5 and minerals from rank 7. This is
+   the largest difference between the runs.
+2. **Speed comes from different places.** The companion's own Mining level adds 28% speed at level 7, which a player
+   has no equivalent of. Its tool's golem bonus adds 35%. The player's tool grows to Mining level 8, and its stroke falls
+   from 20 ticks to 14 without talents, or 13 with them.
+3. **Player-only nodes aren't bought.** Deep Work only helps underwater. Quarry Mastery needs Deep Work and would add
+   pocket yield. Mineral Discoveries is also player-only. A companion can use none of the three.
+4. **Only the player earns Minecraft XP:** 13,734 without talents and 24,115 with them, plus the forge's own. A
+   companion's owner earns none from its cuts.
 
 ## Quarry Refinery
 
