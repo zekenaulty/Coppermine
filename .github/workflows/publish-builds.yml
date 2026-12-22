@@ -1,0 +1,113 @@
+name: Publish Coppermine builds
+# After the GameTests pass on a push to main, publish the verified release jar to the orphan `builds` branch (#374).
+# Pull requests, forks and every other branch are excluded, runs queue one at a time, and a failure at any step
+# leaves the builds branch as it was. scripts/publish_builds.py describes the layout and its rules.
+on:
+  workflow_run:
+    workflows: ["Coppermine GameTests"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: publish-builds
+  cancel-in-progress: false
+jobs:
+  build:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build the release jar
+        run: |
+          chmod +x gradlew
+          ./gradlew -Pcoppermine -PcopperRelease jar --console=plain
+      - name: Run the release package check
+        shell: bash
+        run: |
+          shopt -s nullglob
+          jars=(build/copper-release/libs/coppermine-*.jar)
+          if [ "${#jars[@]}" -ne 1 ]; then echo "Expected one release jar, found ${#jars[@]}"; exit 1; fi
+          python scripts/publish_builds.py check "${jars[0]}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coppermine-release-jar
+          path: build/copper-release/libs/coppermine-*.jar
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Check out the source, with main's history to order builds
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+          path: source
+          persist-credentials: false
+      - name: Check out a copy that may push to the builds branch
+        uses: actions/checkout@v4
+        with:
+          path: builds
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: coppermine-release-jar
+          path: jar
+      - name: Switch to the builds branch, creating it as an orphan the first time
+        working-directory: builds
+        run: |
+          if git ls-remote --exit-code --heads origin builds > /dev/null; then
+            git fetch --depth=1 origin builds
+            git switch -C builds FETCH_HEAD
+          else
+            git switch --orphan builds
+          fi
+          git status --short
+      - name: Stage the build
+        shell: bash
+        run: |
+          shopt -s nullglob
+          jars=(jar/coppermine-*.jar)
+          if [ "${#jars[@]}" -ne 1 ]; then echo "Expected one release jar, found ${#jars[@]}"; exit 1; fi
+          python source/scripts/publish_builds.py stage --jar "${jars[0]}" --commit "$SOURCE_SHA" \
+            --source source --builds builds --message "$RUNNER_TEMP/message.txt"
+      - name: Commit and push
+        working-directory: builds
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "This build is already published; the builds branch is unchanged." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -F "$RUNNER_TEMP/message.txt"
+          git push origin HEAD:refs/heads/builds
+          cat "$RUNNER_TEMP/message.txt" >> "$GITHUB_STEP_SUMMARY"
