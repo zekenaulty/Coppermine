@@ -185,8 +185,9 @@ public final class OmniExplicitModeGameTests {
         // Smart: the Postbox opens and keeps its facing; crouched, it comes apart into the inventory.
         place(h, spot, box);
         use(smart, h, spot, Direction.UP, false);
-        h.assertTrue(at(h, spot).equals(box) && smart.containerMenu != smart.inventoryMenu,
-            "Smart turned the Postbox or did not open it: " + at(h, spot));
+        // Opening sets the Postbox's own open flag, so compare the facing, not the whole state.
+        h.assertTrue(at(h, spot).is(postbox) && at(h, spot).getValue(BlockStateProperties.HORIZONTAL_FACING) == Direction.NORTH
+            && smart.containerMenu != smart.inventoryMenu, "Smart turned the Postbox or did not open it: " + at(h, spot));
         smart.closeContainer();
         use(smart, h, spot, Direction.UP, true);
         h.assertTrue(at(h, spot).isAir() && smart.getInventory().countItem(postbox.asItem()) == 1,
