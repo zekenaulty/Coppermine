@@ -108,6 +108,9 @@ public final class CopperlineJEI implements IModPlugin {
             Component.translatable("tooltip.coppermine.transit_node.ports"));
         r.addItemStackInfo(new ItemStack(WildsContent.GATE.get()),Component.translatable("jei.coppermine.wild_gate"));
         r.addItemStackInfo(new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),Component.translatable("jei.coppermine.refinery.in_place"));
+        // #399: an unfiltered press picks the largest recipe the basin can finish, so tell players how to load for seals.
+        r.addItemStackInfo(new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("coppermine:ceramic_seal"))),
+                Component.translatable("item.coppermine.ceramic_seal.loading"));
         for(var gearbox:CompoundGearboxContent.TIERS)
             r.addItemStackInfo(new ItemStack(gearbox.get()),
                 Component.translatable("jei.coppermine.compound_gearbox"),
