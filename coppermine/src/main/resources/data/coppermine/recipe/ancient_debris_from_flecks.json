@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FFF",
+    "FFF",
+    "FFF"
+  ],
+  "key": {
+    "F": {
+      "item": "coppermine:netherite_fleck"
+    }
+  },
+  "result": {
+    "id": "minecraft:ancient_debris"
+  }
+}

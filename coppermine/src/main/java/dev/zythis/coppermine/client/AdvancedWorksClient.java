@@ -266,9 +266,9 @@ public final class AdvancedWorksClient {
             return null;
         }
         private static Component routeName(AdvancedRefineryEntity.CobbleRoute value){return Component.translatable(ROUTE_KEY+value.key());}
-        /** Short labels keep all six material slots readable; hovering the label shows the full screen name. */
+        /** Short labels keep all seven material slots readable; hovering the label shows the full screen name. */
         private static String meshCaption(RefineryMesh kind){return switch(kind){
-            case FIBER->"Fib";case IRON->"Fe";case COPPER->"Cu";case BRASS->"Br";case GOLD->"Au";case DIAMOND->"Dia";default->"";
+            case FIBER->"Fib";case IRON->"Fe";case COPPER->"Cu";case BRASS->"Br";case GOLD->"Au";case DIAMOND->"Dia";case NETHERITE->"Nth";default->"";
         };}
         private void meshTooltip(GuiGraphics g,int mx,int my){
             if(menu.view!=AdvancedRefineryMenu.PLANT||my<topPos+18||my>=topPos+51)return;

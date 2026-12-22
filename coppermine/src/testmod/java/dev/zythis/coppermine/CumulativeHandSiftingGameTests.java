@@ -29,7 +29,7 @@ import top.theillusivec4.curios.api.CuriosApi;
 public final class CumulativeHandSiftingGameTests {
     private static final InteractionHand MAIN=InteractionHand.MAIN_HAND, OFF=InteractionHand.OFF_HAND;
     private static final List<RefineryMesh> TIERS=List.of(RefineryMesh.FIBER,RefineryMesh.IRON,
-            RefineryMesh.COPPER,RefineryMesh.BRASS,RefineryMesh.GOLD,RefineryMesh.DIAMOND);
+            RefineryMesh.COPPER,RefineryMesh.BRASS,RefineryMesh.GOLD,RefineryMesh.DIAMOND,RefineryMesh.NETHERITE);
     private static final List<Item> FEEDS=List.of(Items.COBBLESTONE,Items.SAND,Items.GRAVEL);
     private static Item item(String id){return AdvancedWorksGameTests.item("coppermine:"+id);}
     private static void use(ServerPlayer p){p.gameMode.useItem(p,p.serverLevel(),p.getMainHandItem(),MAIN);}
@@ -65,7 +65,7 @@ public final class CumulativeHandSiftingGameTests {
         var level=h.getLevel();var manager=level.getRecipeManager();
         var materials=List.of(AdvancedWorksGameTests.item("create:iron_sheet"),
                 AdvancedWorksGameTests.item("create:copper_sheet"),AdvancedWorksGameTests.item("create:brass_sheet"),
-                AdvancedWorksGameTests.item("create:golden_sheet"),Items.DIAMOND);
+                AdvancedWorksGameTests.item("create:golden_sheet"),Items.DIAMOND,item("netherite_sheet"));
         for(int tier=1;tier<TIERS.size();tier++){
             var kind=TIERS.get(tier);var material=materials.get(tier-1);
             h.assertTrue(material!=Items.AIR,"mesh upgrade material is not registered");
@@ -104,6 +104,11 @@ public final class CumulativeHandSiftingGameTests {
             guaranteed(h,recipe(h,feed,RefineryMesh.BRASS),item("lapis_concentrate"),1);
             guaranteed(h,recipe(h,feed,RefineryMesh.GOLD),item("gold_fines"),1);
             guaranteed(h,recipe(h,feed,RefineryMesh.DIAMOND),Items.AMETHYST_SHARD,1);
+            // Netherite adds one rare roll on gravel only (#430); sand and cobble keep Diamond's exact results.
+            var netherite=recipe(h,feed,RefineryMesh.NETHERITE).results();var diamond=recipe(h,feed,RefineryMesh.DIAMOND).results();
+            var fleck=new SiftingRecipe.Drop(item("netherite_fleck"),1,1);
+            h.assertTrue(feed==Items.GRAVEL?netherite.size()==diamond.size()+1&&netherite.getLast().equals(fleck):netherite.equals(diamond),
+                    "netherite "+feed+" results are not Diamond's plus the gravel fleck: "+netherite);
         }
         var first=recipe(h,Items.COBBLESTONE,RefineryMesh.FIBER);
         h.assertTrue(first.results().size()==2,"first cobble assay gained an early specialty");
@@ -146,7 +151,7 @@ public final class CumulativeHandSiftingGameTests {
     }
 
     @GameTest(template="test_room",timeoutTicks=220)
-    public static void allSixHandMeshesPayFourOfEachFeedAndKeepTheirGuaranteedProducts(GameTestHelper h){
+    public static void everyHandMeshPaysFourOfEachFeedAndKeepsItsGuaranteedProducts(GameTestHelper h){
         river(h,stream->{
             for(var kind:TIERS)for(var feed:FEEDS){
                 var p=actor(h,stream);var named=kind.sample();

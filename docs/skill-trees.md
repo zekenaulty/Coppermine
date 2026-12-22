@@ -190,7 +190,7 @@ with one rank in each advanced branch.
 of mineral-pocket chance. It applies to eligible mining and personal hand-sifting. Streamcraft Mastery,
 after Deep Work, approaches twenty percent more materials from paid mesh hand-sifting, including
 guaranteed outputs, pockets and stream flecks. Quarry Mastery remains the general reward-quantity path.
-The powered refinery does not inherit these player bonuses. All six reusable mesh tiers can hand-sift
+The powered refinery does not inherit these player bonuses. All seven reusable mesh tiers can hand-sift
 cobblestone, sand, and gravel; each four-block rinse uses that feed and tier's loaded recipe.
 
 **Harvesting** adds Forester's Mastery after Timbercraft, approaching twenty additional percentage

@@ -4,7 +4,7 @@ The Compact Reactor is the first playable step of [#148](https://github.com/zeke
 
 ## First light
 
-1. Mine natural emerald ore with a suitable pickaxe, without Silk Touch. The ordinary ore gives one Uranium Fleck and the deepslate variant gives four. Placed ore, creative mining and fake players do not earn flecks. For a steady supply, sift gravel with a Diamond Mesh. The extra roll is 2% per recipe. JEI shows it alongside the other products.
+1. Mine natural emerald ore with a suitable pickaxe, without Silk Touch. The ordinary ore gives one Uranium Fleck and the deepslate variant gives four. Placed ore, creative mining and fake players do not earn flecks. For a steady supply, sift gravel with a Diamond or Netherite Mesh. The extra roll is 2% per recipe. JEI shows it alongside the other products.
 2. Craft a Compact Reactor from four sturdy sheets, two electron tubes, a brass casing, a precision mechanism and a diamond. A new Verdant Cartridge takes four flecks, two brass sheets and one amethyst shard. Check JEI for both patterns.
 3. Connect a Solar Heat Receiver, an Insulated Thermal Cell or a Coppermine Conduit to any face. A receiver heats the work above it. Use its wrench limit to save fuel when the work needs less heat. An unpaused receiver draws its set heat even when the basin is empty.
 4. Open the window, put cartridges in **Fuel** and click **Enable**. The glass lights when heat flows. The orange gauge shows delivery and the green gauge shows fuel left in the open cartridge. **Waiting for heat demand** means no additional heat can be sent. Try an empty cell or another receiver.

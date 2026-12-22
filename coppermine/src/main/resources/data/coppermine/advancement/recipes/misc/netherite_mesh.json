@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "coppermine:netherite_mesh"
+      }
+    },
+    "has_component": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "coppermine:diamond_mesh"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_component",
+      "has_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "coppermine:netherite_mesh"
+    ]
+  }
+}
