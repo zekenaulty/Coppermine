@@ -30,8 +30,9 @@ public final class WorldEditShapeCommands {
         LiteralArgumentBuilder<CommandSourceStack> shape = Commands.literal("shape");
         shape.then(buildSphere());
         shape.then(buildEllipsoid());
-        shape.then(buildCylinder("cyl"));
-        shape.then(buildCylinder("cylinder"));
+        shape.then(buildColumnShape("cyl", WorldEditShapeCommands::cylinder));
+        shape.then(buildColumnShape("cylinder", WorldEditShapeCommands::cylinder));
+        shape.then(buildColumnShape("cone", WorldEditShapeCommands::cone));
         shape.then(buildLine());
         root.then(shape);
         return root;
@@ -137,7 +138,15 @@ public final class WorldEditShapeCommands {
         return cmd;
     }
 
-    private static LiteralArgumentBuilder<CommandSourceStack> buildCylinder(String name) {
+    /** A shape that stands on a base with two radii and a height: a cylinder or a cone. */
+    @FunctionalInterface
+    private interface ColumnShape {
+        int run(CommandSourceStack source, String pattern, int rx, int rz, int height, boolean hollow, BlockPos override)
+                throws CommandSyntaxException;
+    }
+
+    /** {@code <name> <pattern> <rx> <rz> <height>}, then {@code --hollow} and {@code --at <pos>} in either order. */
+    private static LiteralArgumentBuilder<CommandSourceStack> buildColumnShape(String name, ColumnShape cylinder) {
         LiteralArgumentBuilder<CommandSourceStack> cmd = Commands.literal(name);
         RequiredArgumentBuilder<CommandSourceStack, String> pattern =
                 Commands.argument("pattern", TokenStringArgumentType.token());
@@ -147,7 +156,7 @@ public final class WorldEditShapeCommands {
                 Commands.argument("rz", IntegerArgumentType.integer(1));
         RequiredArgumentBuilder<CommandSourceStack, Integer> height =
                 Commands.argument("height", IntegerArgumentType.integer(1));
-        height.executes(context -> cylinder(context.getSource(),
+        height.executes(context -> cylinder.run(context.getSource(),
                 TokenStringArgumentType.getString(context, "pattern"),
                 IntegerArgumentType.getInteger(context, "rx"),
                 IntegerArgumentType.getInteger(context, "rz"),
@@ -155,7 +164,7 @@ public final class WorldEditShapeCommands {
                 false,
                 null));
         height.then(Commands.literal("--hollow")
-                .executes(context -> cylinder(context.getSource(),
+                .executes(context -> cylinder.run(context.getSource(),
                         TokenStringArgumentType.getString(context, "pattern"),
                         IntegerArgumentType.getInteger(context, "rx"),
                         IntegerArgumentType.getInteger(context, "rz"),
@@ -164,7 +173,7 @@ public final class WorldEditShapeCommands {
                         null))
                 .then(Commands.literal("--at")
                         .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                                .executes(context -> cylinder(context.getSource(),
+                                .executes(context -> cylinder.run(context.getSource(),
                                         TokenStringArgumentType.getString(context, "pattern"),
                                         IntegerArgumentType.getInteger(context, "rx"),
                                         IntegerArgumentType.getInteger(context, "rz"),
@@ -173,7 +182,7 @@ public final class WorldEditShapeCommands {
                                         BlockPosArgument.getLoadedBlockPos(context, "pos"))))));
         height.then(Commands.literal("--at")
                 .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                        .executes(context -> cylinder(context.getSource(),
+                        .executes(context -> cylinder.run(context.getSource(),
                                 TokenStringArgumentType.getString(context, "pattern"),
                                 IntegerArgumentType.getInteger(context, "rx"),
                                 IntegerArgumentType.getInteger(context, "rz"),
@@ -181,7 +190,7 @@ public final class WorldEditShapeCommands {
                                 false,
                                 BlockPosArgument.getLoadedBlockPos(context, "pos")))
                         .then(Commands.literal("--hollow")
-                                .executes(context -> cylinder(context.getSource(),
+                                .executes(context -> cylinder.run(context.getSource(),
                                         TokenStringArgumentType.getString(context, "pattern"),
                                         IntegerArgumentType.getInteger(context, "rx"),
                                         IntegerArgumentType.getInteger(context, "rz"),
@@ -327,6 +336,38 @@ public final class WorldEditShapeCommands {
         long changed = operation.size();
         WorldEditCommandUtil.recordEdit(player, operation);
         source.sendSuccess(() -> Component.literal("Cylinder set " + changed + " blocks."), false);
+        return changed > 0 ? 1 : 0;
+    }
+
+    private static int cone(
+            CommandSourceStack source,
+            String patternText,
+            int rx,
+            int rz,
+            int height,
+            boolean hollow,
+            BlockPos override) throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        BlockPattern pattern = WorldEditCommandUtil.parsePatternOrWarn(source, patternText);
+        if (pattern == null) {
+            return 0;
+        }
+        BlockPos base = WorldEditCommandUtil.resolveTargetPos(player, override);
+        if (!WorldEditLimits.allow(source, (2L * rx + 1) * (2L * rz + 1) * height, "The cone")) {
+            return 0;
+        }
+        EditOperation operation = WorldEditShapeOps.cone(
+                source.getLevel(),
+                base,
+                rx,
+                rz,
+                height,
+                pattern,
+                source.getLevel().getRandom(),
+                hollow);
+        long changed = operation.size();
+        WorldEditCommandUtil.recordEdit(player, operation);
+        source.sendSuccess(() -> Component.literal("Cone set " + changed + " blocks."), false);
         return changed > 0 ? 1 : 0;
     }
 
