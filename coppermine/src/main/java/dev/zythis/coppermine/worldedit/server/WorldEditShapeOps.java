@@ -4,6 +4,7 @@ import dev.zythis.coppermine.worldedit.server.pattern.BlockPattern;
 import dev.zythis.coppermine.worldedit.server.undo.EditSession;
 import dev.zythis.coppermine.worldedit.server.undo.EditOperation;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.core.BlockPos;
@@ -173,6 +174,75 @@ public final class WorldEditShapeOps {
         }
 
         return changes.commit();
+    }
+
+    /**
+     * A cone standing on its base, centered on {@code baseCenter} and rising {@code height} layers to a one-block tip (#397).
+     * See {@link #coneCells}.
+     */
+    public static EditOperation cone(
+            ServerLevel level,
+            BlockPos baseCenter,
+            int rx,
+            int rz,
+            int height,
+            BlockPattern pattern,
+            RandomSource random,
+            boolean hollow) {
+        EditSession changes = EditSession.fill(level);
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (BlockPos cell : coneCells(rx, rz, height, hollow)) {
+            pos.setWithOffset(baseCenter, cell);
+            applyPattern(level, pos, pattern, random, changes);
+        }
+        return changes.commit();
+    }
+
+    /**
+     * The cells of a cone as offsets from its base center, base layer first (#397). Layer {@code y} (0 is the base) is
+     * the ellipse of radii {@code rx·(height−y)/height} and {@code rz·(height−y)/height}, always including its center.
+     * So the base has the full radii, each layer sits inside the one below, and the top layer is the tip.
+     *
+     * <p>Hollow keeps the roof surface, one block thick: every cell open to the side or to the top. The cone stays
+     * closed from above and around, a shallow cone steps down without gaps, and the base is left open. It can sit on a
+     * hollow cylinder as a tower roof with the inside open. Plain geometry: no level, pattern or editor privileges,
+     * so survival building modes can share it.
+     */
+    public static List<BlockPos> coneCells(int rx, int rz, int height, boolean hollow) {
+        List<BlockPos> cells = new ArrayList<>();
+        if (rx <= 0 || rz <= 0 || height <= 0) {
+            return cells;
+        }
+        for (int y = 0; y < height; y++) {
+            for (int z = -rz; z <= rz; z++) {
+                for (int x = -rx; x <= rx; x++) {
+                    if (!inCone(x, y, z, rx, rz, height)) {
+                        continue;
+                    }
+                    if (hollow && inCone(x, y + 1, z, rx, rz, height)
+                            && inCone(x + 1, y, z, rx, rz, height) && inCone(x - 1, y, z, rx, rz, height)
+                            && inCone(x, y, z + 1, rx, rz, height) && inCone(x, y, z - 1, rx, rz, height)) {
+                        continue;
+                    }
+                    cells.add(new BlockPos(x, y, z));
+                }
+            }
+        }
+        return cells;
+    }
+
+    /** Whether an offset lies in the solid cone: exact integer arithmetic, so the shell never flickers at an edge. */
+    static boolean inCone(int x, int y, int z, int rx, int rz, int height) {
+        if (y < 0 || y >= height) {
+            return false;
+        }
+        if (x == 0 && z == 0) {
+            return true;
+        }
+        // x²/(rx·s)² + z²/(rz·s)² <= 1 with s = (height−y)/height, multiplied through by (rx·rz·height)².
+        long left = ((long) x * x * rz * rz + (long) z * z * rx * rx) * height * height;
+        long scale = (long) rx * rz * (height - y);
+        return left <= scale * scale;
     }
 
     public static EditOperation line(

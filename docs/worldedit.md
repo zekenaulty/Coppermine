@@ -87,7 +87,31 @@ different position for a single command, and `--hollow` to make only a shell.
 | `/we shape sphere <pattern> <radius>` | Sphere |
 | `/we shape ellipsoid <pattern> <rx> <ry> <rz>` | Ellipsoid |
 | `/we shape cyl <pattern> <rx> <rz> <height>` | Cylinder, also `cylinder`, rising from the base |
+| `/we shape cone <pattern> <rx> <rz> <height>` | Cone rising from the base to a one-block tip |
 | `/we shape line <pattern> <length> [direction]` | Line in the facing or given direction |
+
+Solid is the default. `--hollow` and `--at` can follow the size in either order, as in
+`/we shape cone spruce_planks 5 5 5 --hollow --at 10 70 -4`.
+
+| Shape | Origin and axis | Solid | `--hollow` |
+| --- | --- | --- | --- |
+| Sphere, ellipsoid | Centered on the origin. Each radius counts out from the center block. | Every block within the radii. | A closed shell one block thick. A radius of 1 stays solid. |
+| Cylinder | The origin is the center of the bottom layer; it rises `height` layers. `rx` runs east–west, `rz` north–south. | Every layer is the full ellipse. | A wall one block thick, **open at both ends**. A radius of 1 stays solid. |
+| Cone | The origin is the center of the base layer; it rises `height` layers. Layer *y* (0 is the base) has the radii scaled by (height − y) / height, so the base has the full radii and the top layer is a one-block tip. | Every block of every layer. | The roof surface only: every block open to the side or the top. It is closed from above and around, a shallow cone steps down without gaps, and the **base is open**. |
+| Line | Starts at the origin and runs `length` blocks. | — | — |
+
+### Round tower with a pitched roof
+
+Build a hollow cylinder, then a hollow cone on the same center, starting on the layer above the wall and one block wider
+for the eaves:
+
+```
+/we shape cyl stone_bricks 4 4 6 --hollow --at 0 64 0
+/we shape cone spruce_planks 5 5 5 --hollow --at 0 70 0
+```
+
+The eaves overhang the wall by one block, and the roof closes onto the wall without a gap. The inside stays open from the
+floor up under the tip. Each command is its own undo step.
 
 ## Brushes
 
