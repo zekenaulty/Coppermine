@@ -164,13 +164,15 @@ public final class OmniWrenchGameTests {
         h.assertTrue(l.getBlockState(dockPos).getValue(AbstractMechanicalGolemBlock.FACING)==Direction.NORTH
             &&p.containerMenu!=p.inventoryMenu,"plain right-click rotated a working golem dock or failed to open its menu");
         p.closeContainer();
-        // 2. Ctrl + right-click rotates the Golem Dock (even on a side face); Shift + Ctrl + right-click dismantles a Create Millstone bypassing commission inspection.
+        // 2. Ctrl + right-click rotates the Golem Dock: the left of its side face swings it about the vertical (#400); Shift + Ctrl +
+        // right-click dismantles a Create Millstone bypassing commission inspection.
         var millPos=h.absolutePos(new BlockPos(4,2,2));
         l.setBlockAndUpdate(millPos,com.simibubi.create.AllBlocks.MILLSTONE.getDefaultState());
         OmniWrench.setCtrl(p,true);
         try{
             p.setShiftKeyDown(false);
-            p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(dockPos),Direction.NORTH,dockPos,false));
+            var left=WrenchTurn.Basis.of(Direction.NORTH,p.getDirection()).aim(dockPos,WrenchTurn.Region.LEFT);
+            p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,new BlockHitResult(left,Direction.NORTH,dockPos,false));
             h.assertTrue(l.getBlockState(dockPos).getValue(AbstractMechanicalGolemBlock.FACING)==Direction.EAST
                 &&p.containerMenu==p.inventoryMenu,"Ctrl + right-click did not rotate the golem dock or opened its menu");
             p.setShiftKeyDown(true);
