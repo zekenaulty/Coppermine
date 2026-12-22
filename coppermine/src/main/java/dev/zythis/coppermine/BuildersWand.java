@@ -236,27 +236,35 @@ public final class BuildersWand extends Item {
         int placed = 0;
         boolean short_ = false;
         BlockPos first = null;
-        for (var at : plan(level, wand, hit.getBlockPos(), face, player)) {
-            if (!IntegrationContent.mayModify(player, at, hand)) continue;
-            var supply = Supply.find(player, item);
-            if (supply == null) { short_ = true; break; }
-            var against = at.relative(face.getOpposite());
-            var click = hit.getLocation().add(Vec3.atLowerCornerOf(against.subtract(hit.getBlockPos())));
-            var context = new BlockPlaceContext(level, player, hand, item.copyWithCount(1), new BlockHitResult(click, face, against, false));
-            // A Line across open ground or a Column past the top of a wall has nothing behind the spot along the clicked
-            // face. Place it as if it had, with the same face and click point, so it faces the same way as the rest (#222).
-            if (!context.getClickedPos().equals(at))
-                context = new BlockPlaceContext(level, player, hand, item.copyWithCount(1), new BlockHitResult(click, face, at, false));
-            if (!context.getClickedPos().equals(at)) continue;
-            var snapshot = net.neoforged.neoforge.common.util.BlockSnapshot.create(level.dimension(), level, at);
-            if (!blockItem.place(context).consumesAction()) continue;
-            if (net.neoforged.neoforge.event.EventHooks.onBlockPlace(player, snapshot, face)) {
-                snapshot.restore(snapshot.getFlags() | net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
-                continue;
+        // Each block fires its own place event below and is paid only once it stands. NeoForge's item-use hook would also
+        // capture these placements and fire one more event for the first of them afterwards, crediting it twice (#222).
+        boolean capturing = level.captureBlockSnapshots;
+        level.captureBlockSnapshots = false;
+        try {
+            for (var at : plan(level, wand, hit.getBlockPos(), face, player)) {
+                if (!IntegrationContent.mayModify(player, at, hand)) continue;
+                var supply = Supply.find(player, item);
+                if (supply == null) { short_ = true; break; }
+                var against = at.relative(face.getOpposite());
+                var click = hit.getLocation().add(Vec3.atLowerCornerOf(against.subtract(hit.getBlockPos())));
+                var context = new BlockPlaceContext(level, player, hand, item.copyWithCount(1), new BlockHitResult(click, face, against, false));
+                // A Line across open ground or a Column past the top of a wall has nothing behind the spot along the clicked
+                // face. Place it as if it had, with the same face and click point, so it faces the same way as the rest (#222).
+                if (!context.getClickedPos().equals(at))
+                    context = new BlockPlaceContext(level, player, hand, item.copyWithCount(1), new BlockHitResult(click, face, at, false));
+                if (!context.getClickedPos().equals(at)) continue;
+                var snapshot = net.neoforged.neoforge.common.util.BlockSnapshot.create(level.dimension(), level, at);
+                if (!blockItem.place(context).consumesAction()) continue;
+                if (net.neoforged.neoforge.event.EventHooks.onBlockPlace(player, snapshot, face)) {
+                    snapshot.restore(snapshot.getFlags() | net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+                    continue;
+                }
+                supply.take(player);
+                if (first == null) first = at;
+                placed++;
             }
-            supply.take(player);
-            if (first == null) first = at;
-            placed++;
+        } finally {
+            level.captureBlockSnapshots = capturing;
         }
         if (placed > 0 && !player.getAbilities().instabuild)
             wand.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
