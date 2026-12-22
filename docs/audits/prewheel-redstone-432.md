@@ -126,10 +126,10 @@ The 21 crafters survive the loss of the wheels. Remaking a pair takes only 16 al
 
 | Line | Stress | Rate | To 50 dust | To 56 dust |
 |---|---|---|---|---|
-| Crushing pair, hopper-fed | 128 SU | 13 ticks per deepslate | 2,185 ticks (1.8 min), 168 deepslate | 2,432 ticks (2.0 min), 187 deepslate |
+| Crushing pair, hopper-fed (two runs) | 128 SU | 13.0 ticks per deepslate | 2,185–2,211 ticks (1.8 min), 168–170 deepslate | 2,432–2,484 ticks (2.0–2.1 min), 187–191 deepslate |
 | One Millstone, for comparison | 32 SU | 251 ticks per deepslate | 151–191 min, 720–912 deepslate | 170–209 min, 815–1,001 deepslate |
 
-The shipped crushing recipe pays one grit plus a 20% chance of another: 1.2 grit per deepslate against the Millstone's 0.25. The run gave 250 grit from 208 deepslate. Per machine at first-wheel speed:
+The shipped crushing recipe pays one grit plus a 20% chance of another: 1.2 grit per deepslate against the Millstone's 0.25. The two CI runs gave 250 and 244 grit from 208 deepslate. This run uses ordinary ticks, so its rolls aren't seeded; the rate was the same both times. Per machine at first-wheel speed:
 - the pair crushes a deepslate about 19 times as fast as a Millstone mills one;
 - it makes grit about 90 times as fast;
 - per SU drawn, that is about 23 times as much grit.
