@@ -106,4 +106,33 @@ public final class NetheriteMeshGameTests {
             h.assertTrue(table.countItem(RefinerContent.NETHERITE_FLECK.get())==1,"the odd fleck was spent or lost");
         });
     }
+
+    /** Refine fires Ancient Debris whatever its source (#430 owner decision): debris the player stores is no exception. */
+    @GameTest(template="test_room",timeoutTicks=1200)
+    public static void refineFiresDebrisThePlayerStoredToo(GameTestHelper h){
+        var plant=AdvancedWorksGameTests.plant(h,new BlockPos(3,2,3),128);
+        plant.cobbleEnabled=plant.deepslateEnabled=false;
+        var table=plant.table();
+        AdvancedWorksGameTests.put(table,"minecraft:ancient_debris",2);
+        h.succeedWhen(()->h.assertTrue(table.countItem(Items.NETHERITE_SCRAP)==2&&table.countItem(Items.ANCIENT_DEBRIS)==0,
+                "waiting for the stored debris to fire, have "+table.countItem(Items.NETHERITE_SCRAP)+" scrap · "+plant.status()));
+    }
+
+    /** With Refine paused, stored debris and flecks stay as they are; resuming the same plant then fires them. */
+    @GameTest(template="test_room",timeoutTicks=2000)
+    public static void pausedRefineLeavesStoredDebrisAndFlecksAlone(GameTestHelper h){
+        var plant=AdvancedWorksGameTests.plant(h,new BlockPos(3,2,3),128);
+        plant.cobbleEnabled=plant.deepslateEnabled=plant.refiningEnabled=false;
+        var table=plant.table();
+        AdvancedWorksGameTests.put(table,"minecraft:ancient_debris",2);
+        AdvancedWorksGameTests.put(table,"coppermine:netherite_fleck",9);
+        h.runAtTickTime(800,()->{
+            h.assertTrue(table.countItem(Items.ANCIENT_DEBRIS)==2&&table.countItem(RefinerContent.NETHERITE_FLECK.get())==9
+                    &&table.countItem(Items.NETHERITE_SCRAP)==0,"paused Refine touched stored debris or flecks · "+plant.status());
+            plant.refiningEnabled=true;
+        });
+        h.runAtTickTime(801,()->h.succeedWhen(()->h.assertTrue(table.countItem(Items.NETHERITE_SCRAP)==3
+                &&table.countItem(Items.ANCIENT_DEBRIS)==0&&table.countItem(RefinerContent.NETHERITE_FLECK.get())==0,
+                "resumed Refine has not fired everything yet, have "+table.countItem(Items.NETHERITE_SCRAP)+" scrap · "+plant.status())));
+    }
 }
