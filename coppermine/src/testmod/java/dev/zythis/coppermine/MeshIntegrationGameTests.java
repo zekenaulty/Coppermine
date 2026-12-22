@@ -51,22 +51,22 @@ public final class MeshIntegrationGameTests {
         for(int i=0;i<4;i++)old.setStackInSlot(i,named(legacy.get(i)));
         var state=module(h,be);state.put("Meshes",old.serializeNBT(h.getLevel().registryAccess()));state.putInt("Weave",37);
         be.readModule(state,h.getLevel().registryAccess());
-        h.assertTrue(be.meshes.getSlots()==6,"old bay did not gain the two new slots");
+        h.assertTrue(RefineryMesh.SLOTS==7&&be.meshes.getSlots()==RefineryMesh.SLOTS,"old bay did not gain the three new slots");
         for(int i=0;i<4;i++)h.assertTrue(ItemStack.matches(be.meshes.getStackInSlot(i),old.getStackInSlot(i)),"legacy bay moved or changed at "+i);
-        h.assertTrue(be.meshes.getStackInSlot(4).isEmpty()&&be.meshes.getStackInSlot(5).isEmpty(),"new bays fabricated a mesh");
+        for(int i=4;i<RefineryMesh.SLOTS;i++)h.assertTrue(be.meshes.getStackInSlot(i).isEmpty(),"new bay fabricated a mesh at "+i);
         h.assertTrue(be.activeMesh()==RefineryMesh.BRASS,"saved bay ordinal incorrectly outranked brass with iron");
         var player=actor(h.getLevel());
-        for(var mesh:List.of(RefineryMesh.GOLD,RefineryMesh.DIAMOND)){
+        for(var mesh:List.of(RefineryMesh.GOLD,RefineryMesh.DIAMOND,RefineryMesh.NETHERITE)){
             player.setItemInHand(InteractionHand.MAIN_HAND,named(mesh));FanWorksGameTests.click(player,be.getBlockPos(),Direction.NORTH,false);
             h.assertTrue(player.getMainHandItem().isEmpty()&&ItemStack.matches(be.meshes.getStackInSlot(mesh.ordinal()-1),named(mesh)),"native block fitting failed for "+mesh);
         }
         var menu=new AdvancedRefineryMenu(1,player.getInventory(),be);
-        h.assertTrue(menu.activeMesh()==RefineryMesh.DIAMOND&&AdvancedRefineryMenu.PLAYER_FIRST==6,"controls lost the active new tier or player slot boundary");
-        for(int i=0;i<6;i++)h.assertTrue(menu.getSlot(i).mayPlace(RefineryMesh.forSlot(i).sample())&&!menu.getSlot(i).mayPlace(new ItemStack(Items.DIRT)),"menu bay admission differs from installed parts");
+        h.assertTrue(menu.activeMesh()==RefineryMesh.NETHERITE&&AdvancedRefineryMenu.PLAYER_FIRST==7,"controls lost the active new tier or player slot boundary");
+        for(int i=0;i<RefineryMesh.SLOTS;i++)h.assertTrue(menu.getSlot(i).mayPlace(RefineryMesh.forSlot(i).sample())&&!menu.getSlot(i).mayPlace(new ItemStack(Items.DIRT)),"menu bay admission differs from installed parts");
         var kit=new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get());kit.applyComponents(be.collectComponents());
         var restored=idle(h,new BlockPos(6,3,6));restored.applyComponentsFromItemStack(kit);
-        for(int i=0;i<6;i++)h.assertTrue(ItemStack.matches(restored.meshes.getStackInSlot(i),be.meshes.getStackInSlot(i)),"packed refinery lost a named mesh at "+i);
-        h.assertTrue(restored.activeMesh()==RefineryMesh.DIAMOND,"legacy cursor changed the selected tier after reload");h.succeed();
+        for(int i=0;i<RefineryMesh.SLOTS;i++)h.assertTrue(ItemStack.matches(restored.meshes.getStackInSlot(i),be.meshes.getStackInSlot(i)),"packed refinery lost a named mesh at "+i);
+        h.assertTrue(restored.activeMesh()==RefineryMesh.NETHERITE,"legacy cursor changed the selected tier after reload");h.succeed();
     }
 
     @GameTest(template="test_room",timeoutTicks=1200)
@@ -84,7 +84,7 @@ public final class MeshIntegrationGameTests {
                 int n=table.countItem(mineral);h.assertTrue(n>=charges&&n<=2*charges,"highest screen lost its guarantee or doubled a charge: "+mineral+" = "+n);
             }
             h.assertTrue(table.countItem(item("iron_fines"))==charges&&table.countItem(item("copper_fines"))==charges,"mesh replaced the advanced refinery's ordinary metal line");
-            for(var kind:List.of(RefineryMesh.DIAMOND,RefineryMesh.GOLD,RefineryMesh.BRASS,RefineryMesh.COPPER,RefineryMesh.IRON,RefineryMesh.FIBER)){
+            for(var kind:List.of(RefineryMesh.NETHERITE,RefineryMesh.DIAMOND,RefineryMesh.GOLD,RefineryMesh.BRASS,RefineryMesh.COPPER,RefineryMesh.IRON,RefineryMesh.FIBER)){
                 h.assertTrue(be.activeMesh()==kind,"highest usable screen was not "+kind);
                 h.assertTrue(be.meshes.extractItem(kind.ordinal()-1,1,false).is(kind.sample().getItem()),"selected screen was consumed");
             }
@@ -154,18 +154,18 @@ public final class MeshIntegrationGameTests {
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),player)==1,"portable refinery fixture failed");
         var companion=CompanionContent.TYPE.get().create(h.getLevel());h.assertTrue(companion!=null,"companion fixture missing");var workshop=companion.workshop();
         h.assertTrue(workshop.fit(new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),false)==1,"companion refinery fixture failed");
-        for(var kind:List.of(RefineryMesh.GOLD,RefineryMesh.DIAMOND)){
+        for(var kind:List.of(RefineryMesh.GOLD,RefineryMesh.DIAMOND,RefineryMesh.NETHERITE)){
             h.assertTrue(BeltWorkshop.fitting(named(kind))&&CompanionWorkshop.fitting(named(kind)),"new tier was not admitted as a portable fitting");
             h.assertTrue(BeltWorkshop.fit(belt,named(kind),player)==1&&workshop.fit(named(kind),false)==1,"portable bay rejected "+kind);
             h.assertTrue(BeltWorkshop.fit(belt,named(kind),player)==0&&workshop.fit(named(kind),false)==0,"duplicate fitting spent another mesh");
         }
         var copy=belt.copy();BeltWorkshop.forget(player);player.setItemInHand(InteractionHand.OFF_HAND,copy);var reopened=BeltWorkshop.live(player,copy);
         workshop.load(workshop.save());
-        for(var kind:List.of(RefineryMesh.GOLD,RefineryMesh.DIAMOND)){
+        for(var kind:List.of(RefineryMesh.GOLD,RefineryMesh.DIAMOND,RefineryMesh.NETHERITE)){
             h.assertTrue(ItemStack.matches(reopened.refinery().meshes.getStackInSlot(kind.ordinal()-1),named(kind)),"belt reopen lost named "+kind);
             h.assertTrue(ItemStack.matches(workshop.refinery().meshes.getStackInSlot(kind.ordinal()-1),named(kind)),"companion reopen lost named "+kind);
         }
-        h.assertTrue(reopened.refinery().activeMesh()==RefineryMesh.DIAMOND&&workshop.refinery().activeMesh()==RefineryMesh.DIAMOND,"portable refinery selected an older screen");
+        h.assertTrue(reopened.refinery().activeMesh()==RefineryMesh.NETHERITE&&workshop.refinery().activeMesh()==RefineryMesh.NETHERITE,"portable refinery selected an older screen");
         BeltWorkshop.forget(player);h.succeed();
     }
 }

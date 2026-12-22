@@ -11,7 +11,7 @@
 
 ## Every mesh works by hand
 
-The same physical mesh works in your main hand, in the Quarry Refinery, and in an Advanced Refinery, including a refinery carried by a Work Belt or Companion Golem. The six tiers are **Fiber → Iron → Copper → Brass → Gold → Diamond**. An upgrade keeps every result and bonus roll of the previous tier for the same feed.
+The same physical mesh works in your main hand, in the Quarry Refinery, and in an Advanced Refinery, including a refinery carried by a Work Belt or Companion Golem. The seven tiers are **Fiber → Iron → Copper → Brass → Gold → Diamond → Netherite**. An upgrade keeps every result and bonus roll of the previous tier for the same feed.
 
 For hand sifting, aim into horizontally flowing water and use the mesh with **four ordinary cobblestone, sand, or gravel**. The offhand selects the material; an equipped Work Belt supplies any shortfall of that same material. Three sand in your offhand cannot spend gravel from the belt. Without a selected offhand feed, the belt tries cobblestone, then sand, then gravel, choosing the first material with at least four blocks. A belt in an ordinary backpack does not supply the assay.
 
@@ -39,10 +39,17 @@ Sand also gives **2 Luminous Grit** at Copper tier and above; the cobble and gra
 | Brass | Copper Mesh + 2 brass sheets + 2 quartz | 1 Lapis Concentrate | 20% second Lapis Concentrate; 25% Amethyst Shard |
 | Gold | Brass Mesh + 2 gold sheets | 1 Gold Fines | Keeps the inherited 30% chance of another gold fine |
 | Diamond | Gold Mesh + 4 diamonds | 1 Amethyst Shard | Keeps the inherited 25% chance of another shard; gravel also has a 2% Uranium Fleck roll for the reactor line |
+| Netherite | Diamond Mesh + 2 netherite sheets | Nothing new | Gravel only: a 1% Netherite Fleck roll. Sand and cobble give exactly Diamond's results |
 
 Each row includes every row above it. An Iron Mesh's gravel roll therefore gives quartz and tin, with separate flint and coal rolls. A Brass Mesh retains those results, adds luminous grit and lapis, and keeps the gold and amethyst chances. A Diamond Mesh still returns all of them, with gold and amethyst now guaranteed as well as their extra rolls. Guaranteed and chance results for the same item are separate payments: Gold averages **1.3 gold fines** per roll, and Diamond averages **1.25 amethyst shards** per roll.
 
 The progression remains material-gated. Tin begins with iron plates; luminous grit begins with copper sheets; lapis and amethyst still require the brass upgrade. Gold requires a Brass Mesh, and Diamond requires four already-earned diamonds. The Diamond Mesh produces no diamonds. Coal, fuel, quartz, and Kindled pressing remain the established workshop diamond route.
+
+### Netherite from gravel
+
+The Netherite Mesh is the last weave (#430). Its two netherite sheets mean you've already brought netherite back from the Nether once. Gravel then finds a **Netherite Fleck** on 1% of its rolls, on top of everything a Diamond Mesh gives. Nine flecks craft one **Ancient Debris** at any crafting table. It smelts into netherite scrap and alloys with gold as usual, so the Nether stays the quick source and a quarry line becomes a slow, steady one. The upgrade is the same in every mining profile.
+
+Hand sifting rolls the same recipe. Quarry and Streamcraft Mastery treat a fleck like any other hand-sifted product, so each one can come with a second. Both the mesh and the fleck survive fire and lava, like other netherite items.
 
 ## Fit a mesh to the quarry line
 
@@ -56,7 +63,7 @@ With an empty frame, Full line keeps its original mixed-metal outputs: one each 
 
 ## Fit a mesh to the Advanced Refinery
 
-The Advanced Refinery has one labeled bay for each of the six meshes. On **Gravel crush**, it selects the **highest-tier fitted mesh with a matching recipe** and applies its full cumulative result to each charge. Older fitted meshes can remain in their bays; they do not dilute the upgraded yield. The Plant screen identifies the active mesh. Removing the highest tier lets the next usable one take over. A lower mesh is a fallback if a datapack removes the higher tier's gravel recipe.
+The Advanced Refinery has one labeled bay for each of the seven meshes. On **Gravel crush**, it selects the **highest-tier fitted mesh with a matching recipe** and applies its full cumulative result to each charge. Older fitted meshes can remain in their bays; they do not dilute the upgraded yield. The Plant screen identifies the active mesh. Removing the highest tier lets the next usable one take over. A lower mesh is a fallback if a datapack removes the higher tier's gravel recipe.
 
 The Advanced Refinery keeps the base gravel-crushing products **and adds** the active mesh's roll. Gold therefore supplies at least one gold fine per cobble charge while still supplying quartz, tin, luminous grit, lapis, and the original mixed metals. Diamond adds guaranteed amethyst to that same bundle. Automatic packing, washing, and smelting use the existing recipes. **Nine metal fines → one pile → two washed piles → two ingots** remains the metal finishing path.
 

@@ -103,7 +103,7 @@ public class MetallurgyToolingGameTests {
     @GameTest(template="test_room",timeoutTicks=2400)
     public static void theIronMeshSiftsTinThatTheLineTurnsIntoIngots(GameTestHelper h){
         var e=AdvancedWorksGameTests.plant(h,new BlockPos(3,2,3),256);e.deepslateEnabled=false;
-        h.assertTrue(RefineryMesh.SLOTS==6&&e.meshes.getSlots()==RefineryMesh.SLOTS,"a slot for every weave");
+        h.assertTrue(RefineryMesh.SLOTS==7&&e.meshes.getSlots()==RefineryMesh.SLOTS,"a slot for every weave");
         h.assertTrue(e.meshes.insertItem(RefineryMesh.IRON.ordinal()-1,RefineryMesh.IRON.sample(),false).isEmpty(),"iron mesh refused its slot");
         h.assertTrue(!e.meshes.insertItem(0,RefineryMesh.IRON.sample(),true).isEmpty(),"iron mesh fit the fiber slot");
         var tin=AdvancedWorksGameTests.item("coppermine:tin_ingot");

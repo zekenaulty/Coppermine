@@ -12,7 +12,7 @@ from pathlib import Path
 RES = Path(__file__).resolve().parents[1] / "coppermine/src/main/resources"
 DATA = RES / "data/coppermine"
 # Progression order is independent of the Java enum's persistent machine-bay order.
-MESHES = ("fiber", "iron", "copper", "brass", "gold", "diamond")
+MESHES = ("fiber", "iron", "copper", "brass", "gold", "diamond", "netherite")
 FEEDS = ("cobblestone", "sand", "gravel")
 
 
@@ -38,6 +38,9 @@ def sift_results(feed, mesh):
         # The reactor line's uranium comes from Diamond gravel only (#148); sand and cobble rinses never roll it.
         "diamond": [drop("minecraft:amethyst_shard")]
                    + ([drop("coppermine:uranium_fleck", chance=2)] if feed == "gravel" else []),
+        # Netherite keeps every Diamond roll and adds one rare find on gravel (#430). Nine flecks craft one
+        # Ancient Debris, so the Overworld has a slow, automatable netherite line; sand and cobble add nothing.
+        "netherite": [drop("coppermine:netherite_fleck", chance=1)] if feed == "gravel" else [],
     }
     results = list(base[feed])
     for tier in MESHES[1:MESHES.index(mesh) + 1]:
@@ -75,11 +78,17 @@ def files():
                                            "Q": "minecraft:quartz"}),
         "gold": ([" G ", " M ", " G "], {"G": "create:golden_sheet", "M": "coppermine:brass_mesh"}),
         "diamond": ([" D ", "DMD", " D "], {"D": "minecraft:diamond", "M": "coppermine:gold_mesh"}),
+        "netherite": ([" N ", " M ", " N "], {"N": "#c:plates/netherite", "M": "coppermine:diamond_mesh"}),
     }
     for mesh, (pattern, key) in upgrades.items():
         recipe_id = f"{mesh}_mesh"
         yield recipes / f"{recipe_id}.json", shaped(pattern, key, mesh)
         yield DATA / f"advancement/recipes/misc/{recipe_id}.json", unlock(recipe_id, key["M"])
+    debris = {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["FFF", "FFF", "FFF"],
+              "key": {"F": {"item": "coppermine:netherite_fleck"}}, "result": {"id": "minecraft:ancient_debris"}}
+    yield recipes / "ancient_debris_from_flecks.json", debris
+    yield (DATA / "advancement/recipes/misc/ancient_debris_from_flecks.json",
+           unlock("ancient_debris_from_flecks", "coppermine:netherite_fleck"))
     for feed in FEEDS:
         for mesh in MESHES:
             # Existing machine charges store this ID and a definition signature.

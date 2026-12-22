@@ -5,7 +5,7 @@ from processing_machines import box, json_file
 
 # Geometry never varies with the material. The fittings, not a different weave or
 # silhouette, identify each tier at inventory size and on the fitted quarry tray.
-MESHES = ("fiber", "copper", "brass", "iron", "gold", "diamond")
+MESHES = ("fiber", "copper", "brass", "iron", "gold", "diamond", "netherite")
 FITTINGS = {
     # dark edge, material, light edge, rivet
     "fiber":   ("695239", "b29665", "dfc69a", "eee0ba"),
@@ -14,6 +14,8 @@ FITTINGS = {
     "iron":    ("4e5a60", "95a4ab", "d6e0e0", "f5f7eb"),
     "gold":    ("916022", "e2aa2f", "ffdb63", "fff1b2"),
     "diamond": ("246b70", "48b8b4", "98e9dc", "e3fff3"),
+    # Netherite reads as the darkest fitting, a warm purple-black with a pale rivet (#430).
+    "netherite": ("231d1f", "4d4246", "8a7c7f", "d2c1b6"),
 }
 
 
@@ -95,8 +97,19 @@ def mineral_icons():
         q.box(5,4,9,4,"b0a194" if fired else "87827a");q.box(4,5,4,8,"908486" if fired else "696462")
         q.save("item/"+("fired_carbon_pellet" if fired else "carbon_pellet")+".png")
 
+def netherite_fleck():
+    """Dark scrap chips with warm edges: a find from Netherite gravel; nine craft one Ancient Debris (#430)."""
+    p=Pixels(16,16)
+    for x,y,w,h in ((2,9,4,3),(6,5,4,4),(10,8,4,3),(5,11,3,3),(10,3,3,3)):
+        p.box(x,y,x+w-1,y+h-1,"2a1f1d");p.box(x,y,x+w-2,y+h-2,"5e463e")
+        p.box(x,y,x+w-2,y,"8d6f62");p.dot(x,y,"c8ad9c")
+    p.dot(8,7,"e8d5c4")
+    p.save("item/netherite_fleck.png")
+    json_file("models/item/netherite_fleck.json",{"parent":"minecraft:item/generated","textures":{"layer0":"coppermine:item/netherite_fleck"}})
+
 def generate_models(base):
     mineral_icons()
+    netherite_fleck()
     for mesh in MESHES:screen(mesh)
     turns=dict(north=0,east=90,south=180,west=270)
     parts=[]

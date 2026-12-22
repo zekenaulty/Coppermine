@@ -58,6 +58,7 @@ public final class RefineryComponents {
         MESH_3(Category.MODULES, true),
         MESH_4(Category.MODULES, true),
         MESH_5(Category.MODULES, true),
+        MESH_6(Category.MODULES, true),
         CHANNEL_SWITCH(Category.CONTROLS, false),
         CHANNEL_BUTTON(Category.CONTROLS, false),
         PULSE_TIMER(Category.CONTROLS, false),
@@ -318,7 +319,7 @@ public final class RefineryComponents {
                 while (used < maxOffer && plant.installEngine(stack.copyWithCount(1))) used++;
                 yield used;
             }
-            case MESH_0, MESH_1, MESH_2, MESH_3, MESH_4, MESH_5 -> {
+            case MESH_0, MESH_1, MESH_2, MESH_3, MESH_4, MESH_5, MESH_6 -> {
                 if (plant == null) yield 0;
                 int slot = check.id().ordinal() - ComponentId.MESH_0.ordinal();
                 yield plant.meshes.insertItem(slot, stack.copyWithCount(1), false).isEmpty() ? 1 : 0;
@@ -501,7 +502,7 @@ public final class RefineryComponents {
                     count > 0 ? String.format(Locale.ROOT, "%,.0f SU installed", su) : "Not fitted · sealed hydro-engine rack",
                     count, RefineryEngines.LIMIT, null);
             }
-            case MESH_0, MESH_1, MESH_2, MESH_3, MESH_4, MESH_5 -> {
+            case MESH_0, MESH_1, MESH_2, MESH_3, MESH_4, MESH_5, MESH_6 -> {
                 int slot = id.ordinal() - ComponentId.MESH_0.ordinal();
                 var kind = RefineryMesh.forSlot(slot);
                 var stack = plant == null ? ItemStack.EMPTY : plant.meshes.getStackInSlot(slot);
@@ -577,7 +578,7 @@ public final class RefineryComponents {
             case THERMAL_CELL -> plant == null ? ItemStack.EMPTY : plant.thermalCells.remove();
             case WATER_MILL_0, WATER_MILL_1, WATER_MILL_2, WATER_MILL_3 ->
                 plant == null ? ItemStack.EMPTY : plant.removeEngine(id.ordinal() - ComponentId.WATER_MILL_0.ordinal());
-            case MESH_0, MESH_1, MESH_2, MESH_3, MESH_4, MESH_5 ->
+            case MESH_0, MESH_1, MESH_2, MESH_3, MESH_4, MESH_5, MESH_6 ->
                 plant == null ? ItemStack.EMPTY : plant.meshes.extractItem(id.ordinal() - ComponentId.MESH_0.ordinal(), 1, false);
             case CHANNEL_SWITCH, CHANNEL_BUTTON, PULSE_TIMER, POWERED_LATCH, TOGGLE_LATCH, PULSE_EXTENDER, PULSE_REPEATER, FORMER, GATE, COUNTER, CELL, SEQUENCER ->
                 table.controls.eject(kindOf(id));

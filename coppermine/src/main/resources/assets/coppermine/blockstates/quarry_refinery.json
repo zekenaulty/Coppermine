@@ -74,6 +74,15 @@
     },
     {
       "when": {
+        "facing": "north",
+        "mesh": "netherite"
+      },
+      "apply": {
+        "model": "coppermine:block/refinery_netherite_screen"
+      }
+    },
+    {
+      "when": {
         "facing": "east",
         "active": "false"
       },
@@ -154,6 +163,16 @@
     },
     {
       "when": {
+        "facing": "east",
+        "mesh": "netherite"
+      },
+      "apply": {
+        "model": "coppermine:block/refinery_netherite_screen",
+        "y": 90
+      }
+    },
+    {
+      "when": {
         "facing": "south",
         "active": "false"
       },
@@ -234,6 +253,16 @@
     },
     {
       "when": {
+        "facing": "south",
+        "mesh": "netherite"
+      },
+      "apply": {
+        "model": "coppermine:block/refinery_netherite_screen",
+        "y": 180
+      }
+    },
+    {
+      "when": {
         "facing": "west",
         "active": "false"
       },
@@ -309,6 +338,16 @@
       },
       "apply": {
         "model": "coppermine:block/refinery_diamond_screen",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "mesh": "netherite"
+      },
+      "apply": {
+        "model": "coppermine:block/refinery_netherite_screen",
         "y": 270
       }
     }
