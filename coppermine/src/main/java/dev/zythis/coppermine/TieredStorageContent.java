@@ -22,6 +22,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.items.wrapper.InvWrapper;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -96,6 +97,8 @@ public final class TieredStorageContent {
         ITEMS.register(bus);
         ENTITIES.register(bus);
         MENUS.register(bus);
+        bus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1")
+                .playToServer(TieredStorageFindPayload.TYPE, TieredStorageFindPayload.CODEC, TieredStorageFindPayload::handle));
         bus.addListener((RegisterCapabilitiesEvent event) -> {
             for (var type : List.of(CHEST_ENTITY.get(), BARREL_ENTITY.get()))
                 event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (storage, side) -> new InvWrapper(storage));

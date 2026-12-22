@@ -1,19 +1,26 @@
 package dev.zythis.coppermine.client;
 
+import dev.zythis.coppermine.TieredStorageFindPayload;
 import dev.zythis.coppermine.TieredStorageMenu;
+import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
+import net.neoforged.neoforge.network.PacketDistributor;
+import org.lwjgl.glfw.GLFW;
 
 /**
  * The tiered chest and barrel screen (#392): vanilla's chest panel with up to six rows on screen, a scrollbar for the
- * rest and a Sort button for the whole storage. The wheel over the rows scrolls one row per notch.
+ * rest and a Sort button for the whole storage. The wheel over the rows scrolls one row per notch. Find, under the
+ * rows where the inventory label was, searches the whole storage on the server: matching slots on screen light up,
+ * the scrollbar marks every row with a match, and Enter jumps to the next.
  */
 public final class TieredStorageScreen extends AbstractContainerScreen<TieredStorageMenu> {
     private static final ResourceLocation BACKGROUND = ResourceLocation.withDefaultNamespace("textures/gui/container/generic_54.png");
@@ -23,6 +30,8 @@ public final class TieredStorageScreen extends AbstractContainerScreen<TieredSto
     private long pendingAt;
     private double wheelRest;
     private long lastWheel;
+    private EditBox find;
+    private int findDelay;
 
     public TieredStorageScreen(TieredStorageMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -38,6 +47,52 @@ public final class TieredStorageScreen extends AbstractContainerScreen<TieredSto
         var sort = addRenderableWidget(Button.builder(Component.translatable("gui.coppermine.tiered_storage.sort"), b -> sortStorage())
                 .bounds(leftPos + imageWidth - 38, topPos + 4, 31, 12).build());
         sort.setTooltip(Tooltip.create(Component.translatable("gui.coppermine.tiered_storage.sort_help")));
+        // Find fills the band under the rows, leaving room for the rows label when the storage scrolls.
+        String query = find == null ? "" : find.getValue();
+        int right = imageWidth - 8 - (menu.positions() > 1 ? font.width(rowsLabel(menu.rows(), menu.rows(), menu.rows())) + 6 : 0);
+        find = new EditBox(font, leftPos + 7, topPos + 18 + menu.shownRows() * 18, right - 7, 12,
+                Component.translatable("gui.coppermine.tiered_storage.find"));
+        find.setMaxLength(TieredStorageFindPayload.MAX_LENGTH);
+        find.setHint(Component.translatable("gui.coppermine.tiered_storage.find").withStyle(ChatFormatting.DARK_GRAY));
+        find.setTooltip(Tooltip.create(Component.translatable("gui.coppermine.tiered_storage.find_help")));
+        find.setValue(query);
+        find.setResponder(value -> findDelay = 4);
+        addRenderableWidget(find);
+    }
+
+    private String query() { return find == null ? "" : TieredStorageMenu.normalize(find.getValue()); }
+
+    private void sendFind() {
+        findDelay = 0;
+        PacketDistributor.sendToServer(new TieredStorageFindPayload(menu.containerId, find.getValue()));
+    }
+
+    @Override protected void containerTick() {
+        super.containerTick();
+        // A short pause after typing, so the server searches once per word rather than once per key.
+        if (findDelay > 0 && --findDelay == 0) sendFind();
+    }
+
+    @Override public boolean keyPressed(int key, int scancode, int modifiers) {
+        if (find != null && getFocused() == find && key != GLFW.GLFW_KEY_ESCAPE) {
+            if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) {
+                if (findDelay > 0) sendFind();
+                if (minecraft != null && minecraft.gameMode != null)
+                    minecraft.gameMode.handleInventoryButtonClick(menu.containerId, TieredStorageMenu.NEXT_FOUND);
+                return true;
+            }
+            // Typing stays in the box: E, number keys and the sort key mean letters here.
+            if (key != GLFW.GLFW_KEY_TAB) {
+                find.keyPressed(key, scancode, modifiers);
+                return true;
+            }
+        }
+        if (find != null && key == GLFW.GLFW_KEY_F && hasControlDown()) {
+            setFocused(find);
+            find.moveCursorToEnd(false);
+            return true;
+        }
+        return super.keyPressed(key, scancode, modifiers);
     }
 
     /** Merges and orders everything in this chest or barrel, not just the rows on screen. */
@@ -68,14 +123,37 @@ public final class TieredStorageScreen extends AbstractContainerScreen<TieredSto
         int rows = menu.shownRows();
         graphics.blit(BACKGROUND, leftPos, topPos, 0, 0, imageWidth, rows * 18 + 17);
         graphics.blit(BACKGROUND, leftPos, topPos + rows * 18 + 17, 0, 126, imageWidth, 96);
+        String query = query();
+        if (!query.isEmpty()) {
+            // Behind the items, so a match reads as a lit slot.
+            for (int i = 0; i < rows * 9; i++) {
+                Slot slot = menu.slots.get(i);
+                if (TieredStorageMenu.matches(slot.getItem(), query))
+                    graphics.fill(leftPos + slot.x, topPos + slot.y, leftPos + slot.x + 16, topPos + slot.y + 16, 0xC0E8B34A);
+            }
+        }
         scrollbar.render(graphics, mouseX, mouseY);
+        int found = query.isEmpty() ? 0 : menu.foundRows();
+        if (found != 0 && menu.positions() > 1) {
+            // One mark on the scrollbar track per row holding a match, including rows off screen.
+            int top = topPos + 18, height = rows * 18, x = leftPos + 170;
+            for (int row = 0; row < menu.rows(); row++) {
+                if ((found & (1 << row)) == 0) continue;
+                int middle = top + (2 * row + 1) * height / (2 * menu.rows());
+                graphics.fill(x + 1, middle - 1, x + PageScrollbar.WIDTH - 1, middle + 1, 0xFFF2C14E);
+            }
+        }
+    }
+
+    private static Component rowsLabel(int first, int last, int total) {
+        return Component.translatable("gui.coppermine.tiered_storage.rows", first, last, total);
     }
 
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        super.renderLabels(graphics, mouseX, mouseY);
+        // The title only: Find sits where the inventory label was.
+        graphics.drawString(font, title, titleLabelX, titleLabelY, 0x404040, false);
         if (menu.positions() > 1) {
-            int first = menu.firstRow() + 1, last = menu.firstRow() + menu.shownRows();
-            var rows = Component.translatable("gui.coppermine.tiered_storage.rows", first, last, menu.rows());
+            var rows = rowsLabel(menu.firstRow() + 1, menu.firstRow() + menu.shownRows(), menu.rows());
             graphics.drawString(font, rows, imageWidth - 8 - font.width(rows), inventoryLabelY, 0x404040, false);
         }
     }
@@ -86,6 +164,8 @@ public final class TieredStorageScreen extends AbstractContainerScreen<TieredSto
     }
 
     @Override public boolean mouseClicked(double x, double y, int button) {
+        // A click anywhere else gives the keys back to the inventory.
+        if (find != null && getFocused() == find && !find.isMouseOver(x, y)) setFocused(null);
         return scrollbar.click(x, y, button) || super.mouseClicked(x, y, button);
     }
 
