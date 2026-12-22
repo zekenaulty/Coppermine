@@ -50,8 +50,8 @@ public final class OmniToolGameTests {
         h.assertTrue(s.isCorrectToolForDrops(Blocks.OAK_LOG.defaultBlockState())&&s.getDestroySpeed(Blocks.DIRT.defaultBlockState())==4.5f&&s.getDestroySpeed(Blocks.STONE.defaultBlockState())==4.5f,"pick, axe and shovel at once");
         h.assertTrue(s.is(ItemTags.PICKAXES)&&s.is(ItemTags.AXES)&&s.is(ItemTags.SHOVELS)&&!s.is(ItemTags.HOES),"vanilla tool tags");
         h.assertTrue(s.canPerformAction(ItemAbilities.PICKAXE_DIG)&&!s.canPerformAction(ItemAbilities.AXE_STRIP)
-            &&s.canPerformAction(ItemAbilities.SHOVEL_FLATTEN)&&!s.canPerformAction(ItemAbilities.HOE_TILL)
-            &&!s.canPerformAction(ItemAbilities.SHEARS_HARVEST),"smart right-click paths but never strips (#400), and waits for added till/shear");
+            &&!s.canPerformAction(ItemAbilities.SHOVEL_FLATTEN)&&s.canPerformAction(ItemAbilities.SHOVEL_DOUSE)&&!s.canPerformAction(ItemAbilities.HOE_TILL)
+            &&!s.canPerformAction(ItemAbilities.SHEARS_HARVEST),"smart right-click douses but never paths or strips (#400), and waits for added till/shear");
         h.assertTrue(s.getHoverName().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc&&tc.getKey().equals("item.coppermine.omni_tool.named"),"name "+s.getHoverName());
         var l=h.getLevel();var enchantments=l.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
         for(var e:List.of(Enchantments.EFFICIENCY,Enchantments.UNBREAKING,Enchantments.FORTUNE,Enchantments.SILK_TOUCH,Enchantments.MENDING))
