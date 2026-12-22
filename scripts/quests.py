@@ -726,7 +726,10 @@ def reward_inventory(chapters, bundles):
             "Each world loads the quest bundle built for its industrial profile (#432). A reward is claimed from its card once the "
             "card is complete; nothing is claimed automatically. Item rewards go to an equipped Work Belt first, then the "
             "inventory. A team reward is claimed once per team, a personal one once per player. Skill experience, mastery, "
-            "recipes, plans and shop unlocks come from the game's own milestones, not from these cards.", ""]
+            "recipes, plans and shop unlocks come from the game's own milestones, not from these cards.", "",
+            "Two Easy surpluses are intentional (#432): the second-kiln parts include a chest and two hoppers that Easy's "
+            "smaller Integrated Kiln doesn't use, and the roll trial's gearbox is spare because Easy's Paired Roll Crusher "
+            "needs none. Every other profile's kiln card pays exactly its own recipe.", ""]
     quiet = []
     for chapter in sorted(chapters, key=lambda c: (c["order"], c["id"])):
         table = []
