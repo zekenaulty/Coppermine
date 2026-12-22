@@ -683,9 +683,9 @@ public final class PreWheelRedstoneGameTests {
     }
 
     /**
-     * Two Millstones on one shaft line at {@code rpm}, fed first by a full stock and then by 1 to {@code placed}
-     * crucibles on the same line. {@code industrial} drives it from an Industrial Heavy Water Mill, otherwise from the
-     * first small water wheel.
+     * Two Millstones on one shaft line at {@code rpm} with {@code placed} crucibles beside them. The Millstones are kept
+     * stocked first if {@code stocked}, then fed by each number of crucibles in {@code counts}. {@code industrial} drives
+     * the line from an Industrial Heavy Water Mill, otherwise from the first small water wheel.
      */
     private static void geared(GameTestHelper h, int rpm, boolean industrial, int placed, List<Integer> counts, boolean stocked) {
         var gauge = industrial ? industrialMill(h, rpm) : waterWheel(h);

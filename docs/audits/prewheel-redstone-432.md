@@ -119,10 +119,10 @@ The Nether generates normally on every start ([world starts](../world-starts.md)
 
 ## Geared production: speed, supply and stress
 
-The owner's request of 22 December. CI runs 51191496063 and 51193875463 measured it; the second added the stack-fed pairs. The Millstone scenarios use the same 25% test-only grit recipe as above. **Measurement only.** Balance and rewards are unchanged.
+The owner's request of 22 December. CI runs 51191496063, 51192785585 and 51193875463 measured it; the later two added the stack-fed pairs. The Millstone scenarios use the same 25% test-only grit recipe as above. **Measurement only.** Balance and rewards are unchanged.
 
 How these runs differ from [Results](#results):
-- Every Millstone scenario has two Millstones and uses the first four seeds from Results, so rows compare directly. The millstone lines were identical in both CI runs.
+- Every Millstone scenario has two Millstones and uses the first four seeds from Results, so rows compare directly. The Millstone lines were identical in every CI run.
 - **Kept stocked:** the test puts deepslate in whenever a Millstone is empty.
 - **Crucibles:** Deepslate Core crucibles on the same shaft share their output between both Millstones. Nothing else goes in.
 - **Power:**
