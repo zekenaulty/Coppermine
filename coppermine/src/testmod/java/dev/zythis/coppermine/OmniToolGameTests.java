@@ -146,15 +146,14 @@ public final class OmniToolGameTests {
         var log=h.absolutePos(new BlockPos(2,2,2));
         l.setBlockAndUpdate(log,Blocks.OAK_LOG.defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS,Direction.Axis.X));
         var hit=new BlockHitResult(Vec3.atCenterOf(log),Direction.UP,log,false);
-        // 1. Plain right-click auto-strips an unstripped log, then a second right-click rotates the now-stripped log.
+        // 1. Plain right-click turns a lying log with its bark on (#400): Smart never strips, and turning teaches no woodcutting.
         p.setShiftKeyDown(false);
         p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,hit);
-        h.assertTrue(l.getBlockState(log).is(Blocks.STRIPPED_OAK_LOG),"smart right-click did not auto-strip the log");
-        h.assertTrue(OmniTool.experience(p.getMainHandItem()).get(OmniTool.Function.WOODCUTTING)==1&&p.getMainHandItem().getDamageValue()==1,
-            "stripping should teach and wear: "+OmniTool.experience(p.getMainHandItem()));
-        p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,hit);
-        h.assertTrue(l.getBlockState(log).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS)==Direction.Axis.Z,
-            "already-stripped horizontal log did not fall through to wrench rotation");
+        h.assertTrue(l.getBlockState(log).is(Blocks.OAK_LOG)
+            &&l.getBlockState(log).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS)==Direction.Axis.Z,
+            "smart right-click stripped the log or did not turn it: "+l.getBlockState(log));
+        h.assertTrue(OmniTool.experience(p.getMainHandItem()).get(OmniTool.Function.WOODCUTTING)==0&&p.getMainHandItem().getDamageValue()==0,
+            "turning a log should neither teach woodcutting nor wear: "+OmniTool.experience(p.getMainHandItem()));
         // 2. Grass/dirt: Shift + right-click without TILLING fitted does NOT flatten to path; plain right-click flattens to path.
         var grass=log.east();l.setBlockAndUpdate(grass,Blocks.GRASS_BLOCK.defaultBlockState());l.setBlockAndUpdate(grass.above(),Blocks.AIR.defaultBlockState());
         var grassHit=new BlockHitResult(Vec3.atCenterOf(grass),Direction.UP,grass,false);
