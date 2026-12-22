@@ -245,24 +245,48 @@ public final class CompoundGearboxGameTests {
 
     private static Item item(String name) { return BuiltInRegistries.ITEM.get(Copperline.id(name)); }
 
+    /**
+     * Since #268 every tier is a Project Table plan that needs the two-stage gear train lesson. The plan must pay for
+     * exactly {@code ingredients}, make one gearbox of the tier, and refuse a layout missing a part.
+     */
     private static void recipe(GameTestHelper helper, String id, List<ItemStack> ingredients, CompoundGearboxBlock output) {
         var level = helper.getLevel();
-        var slots = new ArrayList<>(ingredients);
-        while (slots.size() < 9) slots.add(ItemStack.EMPTY);
-        var grid = CraftingInput.of(3, 3, slots);
-        var recipe = (CraftingRecipe) level.getRecipeManager().byKey(Copperline.id(id)).orElseThrow().value();
-        helper.assertTrue(recipe.matches(grid, level) && recipe.assemble(grid, level.registryAccess()).is(output.asItem())
-                && recipe.assemble(grid, level.registryAccess()).getCount() == 1, "paid crafting recipe failed: " + id);
-        helper.assertTrue(level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, level).orElseThrow().value()
-                .assemble(grid, level.registryAccess()).is(output.asItem()), "another recipe shadows " + id);
-        slots.set(ingredients.size() - 1, ItemStack.EMPTY);
-        helper.assertTrue(!recipe.matches(CraftingInput.of(3, 3, slots), level), "recipe accepted missing parts: " + id);
+        var plan = (IntegrationPlan) level.getRecipeManager().byKey(Copperline.id("integration/" + id)).orElseThrow().value();
+        helper.assertTrue(plan.requires().equals(List.of(IntegrationPlan.Mastery.GEAR_TRAIN)), "plan not gated by the gear train: " + id);
+        var expected = new java.util.HashMap<Item, Integer>();
+        for (var stack : ingredients) expected.merge(stack.getItem(), 1, Integer::sum);
+        var laid = new ArrayList<ItemStack>();
+        var paid = new java.util.HashMap<Item, Integer>();
+        for (var part : plan.shape().getIngredients()) {
+            var stack = part.getItems().length == 0 ? ItemStack.EMPTY : part.getItems()[0].copyWithCount(1);
+            laid.add(stack);
+            if (!stack.isEmpty()) paid.merge(stack.getItem(), 1, Integer::sum);
+        }
+        helper.assertTrue(paid.equals(expected), "plan " + id + " pays " + paid + ", not " + expected);
+        int width = plan.shape().getWidth(), height = plan.shape().getHeight();
+        var grid = CraftingInput.of(width, height, laid);
+        var made = plan.assemble(grid, level.registryAccess());
+        helper.assertTrue(plan.matches(grid, level) && made.is(output.asItem()) && made.getCount() == 1, "paid plan failed: " + id);
+        helper.assertTrue(level.getRecipeManager().getRecipeFor(IntegrationContent.PLANS.get(), grid, level).orElseThrow().value()
+                == plan, "another plan shadows " + id);
+        for (int slot = laid.size() - 1; slot >= 0; slot--) {
+            if (laid.get(slot).isEmpty()) continue;
+            laid.set(slot, ItemStack.EMPTY);
+            break;
+        }
+        helper.assertTrue(!plan.matches(CraftingInput.of(width, height, laid), level), "plan accepted missing parts: " + id);
     }
 
     @GameTest(template = "test_room", timeoutTicks = 40)
     public static void recipesPayForEveryStageAndAllOrientationsDropTheCorrectTier(GameTestHelper helper) {
         var level = helper.getLevel();
         var at = helper.absolutePos(new BlockPos(4, 14, 4));
+        // The plans are the only way to make a gearbox: no crafting-table recipe may skip the lesson (#268).
+        for (var holder : level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
+            var result = holder.value().getResultItem(level.registryAccess());
+            for (var tier : CompoundGearboxContent.TIERS)
+                helper.assertTrue(!result.is(tier.get().asItem()), "crafting recipe " + holder.id() + " still makes " + tier.getId());
+        }
         for (int stage = 1; stage <= 6; stage++) {
             var block = CompoundGearboxContent.TIERS.get(stage - 1).get();
             String id = CompoundGearboxContent.id(stage);

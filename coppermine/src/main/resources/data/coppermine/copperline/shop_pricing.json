@@ -33,45 +33,45 @@
     {
       "offer": "compound_gearbox",
       "recipes": [
-        "coppermine:compound_gearbox",
-        "coppermine:compound_gearbox_from_stage"
+        "coppermine:integration/compound_gearbox",
+        "coppermine:integration/compound_gearbox_from_stage"
       ]
     },
     {
       "offer": "compound_gearbox_2",
       "recipes": [
-        "coppermine:compound_gearbox_2",
-        "coppermine:compound_gearbox_2_from_stage"
+        "coppermine:integration/compound_gearbox_2",
+        "coppermine:integration/compound_gearbox_2_from_stage"
       ]
     },
     {
       "offer": "compound_gearbox_3",
       "recipes": [
-        "coppermine:compound_gearbox_3",
-        "coppermine:compound_gearbox_3_from_stage"
+        "coppermine:integration/compound_gearbox_3",
+        "coppermine:integration/compound_gearbox_3_from_stage"
       ]
     },
     {
       "offer": "compound_gearbox_4",
       "recipes": [
-        "coppermine:compound_gearbox_4",
-        "coppermine:compound_gearbox_4_from_stage"
+        "coppermine:integration/compound_gearbox_4",
+        "coppermine:integration/compound_gearbox_4_from_stage"
       ]
     },
     {
       "offer": "compound_gearbox_5",
       "recipes": [
-        "coppermine:compound_gearbox_5",
-        "coppermine:compound_gearbox_5_from_stage",
-        "coppermine:compound_gearbox_5_from_train"
+        "coppermine:integration/compound_gearbox_5",
+        "coppermine:integration/compound_gearbox_5_from_stage",
+        "coppermine:integration/compound_gearbox_5_from_train"
       ]
     },
     {
       "offer": "compound_gearbox_6",
       "recipes": [
-        "coppermine:compound_gearbox_6",
-        "coppermine:compound_gearbox_6_from_stage",
-        "coppermine:compound_gearbox_6_from_train"
+        "coppermine:integration/compound_gearbox_6",
+        "coppermine:integration/compound_gearbox_6_from_stage",
+        "coppermine:integration/compound_gearbox_6_from_train"
       ]
     },
     {

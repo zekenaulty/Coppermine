@@ -1,0 +1,23 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "GM"
+    ],
+    "key": {
+      "G": {
+        "item": "coppermine:compound_gearbox_3"
+      },
+      "M": {
+        "item": "coppermine:mill_gear_stage"
+      }
+    },
+    "result": {
+      "id": "coppermine:compound_gearbox_4"
+    }
+  },
+  "requires": [
+    "gear_train"
+  ],
+  "receipt": "coppermine:hydraulics/made_compound_gearbox"
+}

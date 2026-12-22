@@ -58,7 +58,7 @@ class SupplyShelfPricing(unittest.TestCase):
 
     def test_changed_ingredient_or_output_count_cannot_silently_change_parity(self):
         mutations = [
-            ("coppermine:compound_gearbox", lambda recipe: recipe["ingredients"].append({"item": "create:shaft"})),
+            ("coppermine:integration/compound_gearbox", lambda recipe: recipe["assembly"].update(pattern=["SS ", "LAC", " S "])),
             ("coppermine:six_stage_gear_train", lambda recipe: recipe["result"].update(count=2)),
             ("coppermine:integration/advanced_heavy_water_mill", lambda recipe: recipe["assembly"].update(pattern=["MGM", "GWG", "MGM"])),
             ("minecraft:bucket", lambda recipe: recipe["result"].update(count=3)),
@@ -82,7 +82,9 @@ class SupplyShelfPricing(unittest.TestCase):
 
     def test_an_unpriced_reagent_never_receives_an_invented_value(self):
         pricing = shop_pricing.Pricing()
-        pricing.recipe("coppermine:compound_gearbox")["ingredients"].append({"item": "minecraft:redstone"})
+        plan = pricing.recipe("coppermine:integration/compound_gearbox")["assembly"]
+        plan["key"]["R"] = {"item": "minecraft:redstone"}
+        plan["pattern"] = [" SR", "LAC", " S "]
         with self.assertRaisesRegex(shop_pricing.Invalid, "No existing shop anchor.*minecraft:redstone"):
             pricing.audit()
 
@@ -98,8 +100,8 @@ class SupplyShelfPricing(unittest.TestCase):
                     path = resources / namespace / "recipe" / (name + ".json")
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_text(json.dumps(pricing.recipe(recipe_id)))
-            (resources / "coppermine/recipe/compound_gearbox_unreviewed.json").write_text(
-                json.dumps(pricing.recipe("coppermine:compound_gearbox")))
+            (resources / "coppermine/recipe/integration/compound_gearbox_unreviewed.json").write_text(
+                json.dumps(pricing.recipe("coppermine:integration/compound_gearbox")))
             with self.assertRaisesRegex(shop_pricing.Invalid, "Recipe coverage changed for coppermine:compound_gearbox"):
                 shop_pricing.Pricing(resources=resources).audit()
 

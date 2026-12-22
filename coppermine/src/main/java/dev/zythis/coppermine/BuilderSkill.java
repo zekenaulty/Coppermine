@@ -50,6 +50,7 @@ public final class BuilderSkill {
         Map.entry("assay/mill_batch",14),
         Map.entry("assay/wheel_trial",16),
         Map.entry("hydraulics/first_turn",12),
+        Map.entry("hydraulics/gear_train",12),
         Map.entry("hydraulics/geared_line",18),
         Map.entry("hydraulics/heavy_line",20),
         Map.entry("hydraulics/field_work",14),

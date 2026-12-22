@@ -109,7 +109,7 @@
   "block.coppermine.compound_gearbox.rotation_same": "Even stages preserve rotation.",
   "block.coppermine.compound_gearbox.rotation_reversed": "Odd stages reverse rotation.",
   "jei.coppermine.compound_gearbox": "A fixed gear train in one block. Connect power to LOW to multiply RPM, or to HIGH to divide it. Five stages take 8 RPM to 256; six take 4 RPM to 256. Wrench an end to swap the ports, or a side to turn the axle. Goggles show both speeds.",
-  "jei.coppermine.compound_gearbox.crafting": "Start with an Andesite Casing, a Large Cogwheel, a Cogwheel and two Shafts. Each upgrade adds one large cog, one small cog and one Shaft. Existing Mill Gear Stages or matching five- and six-stage trains also work at the same material cost. No drawing is required.",
+  "jei.coppermine.compound_gearbox.crafting": "Fabricate at a Project Table, once you have shown Ada a two-stage gear train: crouch-use copper on a gauge driven through two large-to-small cog meshes. Start with an Andesite Casing, a Large Cogwheel, a Cogwheel and two Shafts. Each upgrade adds one large cog, one small cog and one Shaft. Existing Mill Gear Stages or matching five- and six-stage trains also work at the same material cost.",
   "jei.coppermine.compound_gearbox.limits": "Gearing keeps the same stress capacity. Faster machines use more stress; the gearbox adds none of its own. Create still enforces its configured RPM cap and overstress behavior. The existing waterwheel inspection works through a compound gearbox.",
 
   "block.coppermine.omni_gearbox": "Omni Shaft Gearbox",
@@ -300,6 +300,7 @@
   "item.coppermine.five_stage_gear_train": "Five-Stage Gear Train",
   "item.coppermine.six_stage_gear_train": "Six-Stage Gear Train",
   "integration.coppermine.mastery.geared_line": "Prove a working geared water-wheel line.",
+  "integration.coppermine.mastery.gear_train": "Read a two-stage cogwheel speed-up on a gauge.",
   "integration.coppermine.mastery.heavy_line": "Prove a working heavy water-wheel line.",
   "block.coppermine.concentrated_solar_panel": "Concentrated Solar Panel",
   "block.coppermine.radiant_solar_panel": "Radiant Solar Panel",

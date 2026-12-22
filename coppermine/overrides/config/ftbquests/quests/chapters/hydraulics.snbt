@@ -52,6 +52,28 @@
       ]
     },
     {
+      "id": "4227996CAB71ADEB",
+      "x": -2.5,
+      "y": -2.5,
+      "icon": {
+        "id": "create:large_cogwheel",
+        "count": 1
+      },
+      "dependencies": [
+        "696BF1B9CCD63E67"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "00C40196B26C8E0B",
+          "type": "advancement",
+          "advancement": "coppermine:hydraulics/gear_train"
+        }
+      ]
+    },
+    {
       "id": "2ED4425CF209E5E6",
       "x": 1.5,
       "y": -1.5,

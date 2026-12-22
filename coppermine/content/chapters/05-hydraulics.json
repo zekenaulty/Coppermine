@@ -34,6 +34,40 @@
       "journal": "I measured a wheel turning under water power. Ada has entered the first reading in the millwright’s ledger."
     },
     {
+      "id": "gear_train",
+      "title": "Four times as fast",
+      "subtitle": "Read a two-stage gear train on a gauge",
+      "text": [
+        "Before Ada packs any gearing into a case, she wants to see you build it in the open. When a Large Cogwheel drives a small Cogwheel tooth to tooth, the small one turns twice as fast and the other way round. Two such pairs in a row give four times the speed, turning the original way.",
+        "Drive a Large Cogwheel, A, from any source: a hand crank, a water wheel or a shaft from your drive. Mesh a small Cogwheel, B, diagonally against A on a parallel axle, one block across and one block up or down. Put a second Large Cogwheel, C, on B’s axle, the next block along. Mesh a small Cogwheel, D, diagonally against C the same way.",
+        "A → B doubles and reverses. B and C share an axle. C → D doubles and reverses again.",
+        "Run a shaft from D’s axle to a Speedometer or Stressometer. While it turns, crouch-use a copper ingot (or a working Omni-Tool) on the gauge. Ada traces the drive back to its source. Two cogs side by side on one axle do not mesh, and a train driven from the small end slows down instead. A Compound Gearbox is the case, not the lesson. Hub exhibits only give a reading.",
+        "A passing reading opens the Compound Gearbox plans at your Project Table. Each tier packs one more large and small cog pair into an andesite case."
+      ],
+      "icon": "create:large_cogwheel",
+      "x": -2.5,
+      "y": -2.5,
+      "optional": true,
+      "requires": [
+        "hydraulics.first_turn"
+      ],
+      "hints": [
+        "Engineer’s Goggles show each cog’s speed. B and D should each read twice the large cog that drives them.",
+        "If the gauge reads four times the input but the card stays open, look between the cogs for a belt, gearbox or Compound Gearbox. Only cogs meshing directly count."
+      ],
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "coppermine:hydraulics/gear_train",
+          "title": "Inspect a gauge after two large-to-small cog stages"
+        }
+      ],
+      "facts": [
+        "coppermine:hydraulics/gear_train"
+      ],
+      "journal": "I built two cogwheel stages in the open and read four times the speed on a gauge. Ada has opened the Compound Gearbox plans."
+    },
+    {
       "id": "geared_line",
       "title": "Two figures on the dial",
       "subtitle": "Measure 256 RPM from a bank of four wheels",
@@ -41,7 +75,7 @@
         "“It goes round” was all the old ledger said about the quarry drive. Ada has ruled two columns. RPM tells you how fast the shaft turns. Stress capacity, in SU, tells you how much machinery it can carry at that speed.",
         "Connect at least four water-driven Create wheels to one network. Four ordinary wheels turning the same way give 8 RPM and 1,024 SU. Drive a large cogwheel from their shaft. Mesh a small cog diagonally with it on parallel axles. The small cog turns twice as fast.",
         "Put another large cog on the small cog’s axle, one block along, and repeat. Five doublings turn 8 into 256 RPM. Four large wheels start at 4 RPM and take six doublings. Shafts, bends, flat wheels and an existing mill house are all fine.",
-        "To pack that gearing into one block, craft a Compound Gearbox from an andesite casing, a large cogwheel, a small cogwheel and two shafts. Each upgrade adds another cog pair and shaft. The five-stage (32×) case takes 8 RPM to 256; the six-stage (64×) case takes 4 RPM to 256. Connect the wheel shaft to LOW and the gauge to HIGH. These recipes need no drawing or brass; JEI also accepts already-crafted Mill Gear Stages and trains.",
+        "To pack that gearing into one block, fabricate a Compound Gearbox at your Project Table once Four times as fast is done. The first tier takes an andesite casing, a large cogwheel, a small cogwheel and two shafts. Each upgrade adds another cog pair and shaft. The five-stage (32×) case takes 8 RPM to 256; the six-stage (64×) case takes 4 RPM to 256. Connect the wheel shaft to LOW and the gauge to HIGH. JEI also accepts already-crafted Mill Gear Stages and trains.",
         "Connect a Create Speedometer or Stressometer to the fast output. With this network powered only by its waterwheels, crouch-use a copper ingot on the turning gauge. Either direction counts. A passing reading opens the Compact Water Mill plan at your Project Table."
       ],
       "icon": "create:speedometer",
