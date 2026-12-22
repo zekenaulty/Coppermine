@@ -8,10 +8,8 @@ import com.simibubi.create.content.processing.recipe.ProcessingOutput;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
 import java.util.ArrayDeque;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -65,53 +63,51 @@ public final class QuarryBenchmarkGameTests {
         var at = plant.getBlockPos();
         var p = CopperlineGameTests.actor(h.getLevel(), new GameProfile(UUID.nameUUIDFromBytes(("mesh" + at).getBytes()), "Fitter"));
         p.setPos(at.getX() + .5, at.getY(), at.getZ() - 1.5);
+        p.setShiftKeyDown(false); // test actors start crouched, and a crouching player removes a mesh instead
         p.setItemInHand(InteractionHand.MAIN_HAND, mesh.sample().copyWithCount(1));
         h.assertTrue(plant.exchangeMesh(p, InteractionHand.MAIN_HAND, false) && RefineryMesh.of(plant.installedMesh()) == mesh,
                 "the " + mesh.getSerializedName() + " mesh did not fit");
     }
 
-    /** What each stage's loaded recipe can pay: items every batch pays, and how many, and items paid only by chance. */
-    private record Payout(Map<String, Long> sure, Set<String> chance) {
-        Set<String> all() {
-            var items = new HashSet<>(sure.keySet());
-            items.addAll(chance);
-            return items;
+    /**
+     * What one batch pays at the outlet under the loaded recipes: each item's expected count and its variance. An item
+     * with no variance is paid the same every batch. Each chance roll is independent, as Create and sifting roll them.
+     */
+    private record Payout(Map<String, double[]> perBatch) {
+        boolean sure(String item) { return perBatch.containsKey(item) && perBatch.get(item)[1] == 0; }
+        long each(String item) { return Math.round(perBatch.get(item)[0]); }
+        void add(String item, double count, double chance, boolean wholeStack) {
+            var stats = perBatch.computeIfAbsent(item, k -> new double[2]);
+            stats[0] += count * chance;
+            // A Create output rolls each unit; a sifting drop pays its whole stack or nothing.
+            stats[1] += (wholeStack ? count * count : count) * chance * (1 - chance);
         }
     }
 
     private static Payout payout(ServerLevel level, RefineryMesh mesh) {
-        var sure = new HashMap<String, Long>();
-        var chance = new HashSet<String>();
+        var payout = new Payout(new HashMap<>());
         // The mills' intermediates move on to the next stage. Anything else they pay goes to the outlet.
         var cobble = AllRecipeTypes.MILLING.<RecipeInput, MillingRecipe>find(new SingleRecipeInput(new ItemStack(Items.COBBLESTONE)), level).orElseThrow();
         var sand = AllRecipeTypes.MILLING.<RecipeInput, MillingRecipe>find(new SingleRecipeInput(new ItemStack(Items.SAND)), level).orElseThrow();
-        add(sure, chance, cobble.value().getRollableResults(), Items.SAND);
-        add(sure, chance, sand.value().getRollableResults(), Items.GRAVEL);
+        add(payout, cobble.value().getRollableResults(), Items.SAND);
+        add(payout, sand.value().getRollableResults(), Items.GRAVEL);
         if (mesh == RefineryMesh.NONE) {
             var slot = new ItemStackHandler(1);
             slot.setStackInSlot(0, new ItemStack(Items.GRAVEL));
             var rolls = AllRecipeTypes.CRUSHING.<RecipeWrapper, StandardProcessingRecipe<RecipeWrapper>>find(new RecipeWrapper(slot), level).orElseThrow();
-            add(sure, chance, rolls.value().getRollableResults(), null);
+            add(payout, rolls.value().getRollableResults(), null);
         } else {
             var sift = SiftingRecipe.find(level, new ItemStack(Items.GRAVEL), mesh.sample());
-            if (sift.isEmpty()) sure.merge("minecraft:gravel", 1L, Long::sum); // no draw for this weave: the gravel comes back
-            else for (var drop : sift.get().value().results()) {
-                var key = id(drop.stack());
-                if (drop.chance() >= 100) sure.merge(key, (long) drop.count(), Long::sum);
-                else chance.add(key);
-            }
+            if (sift.isEmpty()) payout.add("minecraft:gravel", 1, 1, true); // no draw for this weave: the gravel comes back
+            else for (var drop : sift.get().value().results()) payout.add(id(drop.stack()), drop.count(), drop.chance() / 100.0, true);
         }
-        // An item that is sometimes a bonus is not a fixed yield.
-        chance.forEach(sure::remove);
-        return new Payout(sure, chance);
+        return payout;
     }
 
-    private static void add(Map<String, Long> sure, Set<String> chance, List<ProcessingOutput> outputs, net.minecraft.world.item.Item forwarded) {
+    private static void add(Payout payout, List<ProcessingOutput> outputs, net.minecraft.world.item.Item forwarded) {
         for (var out : outputs) {
             if (forwarded != null && out.getStack().is(forwarded)) continue;
-            var key = id(out.getStack());
-            if (out.getChance() >= 1) sure.merge(key, (long) out.getStack().getCount(), Long::sum);
-            else chance.add(key);
+            payout.add(id(out.getStack()), out.getStack().getCount(), Math.min(1f, out.getChance()), false);
         }
     }
 
@@ -180,21 +176,30 @@ public final class QuarryBenchmarkGameTests {
         report.exact("pipeline.unfinished", unfinished);
         report.exact("pipeline.unejected", unejected.values().stream().mapToLong(Long::longValue).sum());
         report.exact("cost.stress_su", Math.round(plant.calculateStressApplied() * rpm));
-        for (var entry : made.entrySet()) {
-            if (payout.sure().containsKey(entry.getKey())) report.exact("output." + entry.getKey(), entry.getValue());
-            else report.seeded("output." + entry.getKey(), entry.getValue());
+        for (var item : payout.perBatch().keySet()) {
+            long paid = made.getOrDefault(item, 0L);
+            if (payout.sure(item)) report.exact("output." + item, paid);
+            else report.seeded("output." + item, paid);
         }
-        for (var item : payout.chance()) report.seeded("output." + item, made.getOrDefault(item, 0L));
 
         // The hour must conserve the feed and pay exactly what the loaded recipes allow.
         h.assertTrue(fed - intakeLeft == batches + unfinished, scenario + ": " + (fed - intakeLeft) + " cobblestone entered the line but "
                 + batches + " batches finished and " + unfinished + " are still inside");
-        h.assertTrue(payout.all().containsAll(made.keySet()), scenario + ": the outlet paid items no stage recipe makes: " + made.keySet()
-                + " against " + payout.all());
-        for (var entry : payout.sure().entrySet()) {
-            long paid = made.getOrDefault(entry.getKey(), 0L) + unejected.getOrDefault(entry.getKey(), 0L);
-            h.assertTrue(paid == batches * entry.getValue(), scenario + ": " + batches + " batches paid " + paid + " " + entry.getKey()
-                    + ", not " + entry.getValue() + " each");
+        h.assertTrue(payout.perBatch().keySet().containsAll(made.keySet()), scenario + ": the outlet paid items no stage recipe makes: "
+                + made.keySet() + " against " + payout.perBatch().keySet());
+        for (var entry : payout.perBatch().entrySet()) {
+            var item = entry.getKey();
+            long paid = made.getOrDefault(item, 0L) + unejected.getOrDefault(item, 0L);
+            if (payout.sure(item)) {
+                h.assertTrue(paid == batches * payout.each(item), scenario + ": " + batches + " batches paid " + paid + " " + item
+                        + ", not " + payout.each(item) + " each");
+            } else {
+                // Chance products must sit near their analytic expectation: within five standard deviations, plus the
+                // few items the mills finished for batches the rolls had not.
+                double mean = batches * entry.getValue()[0], spread = 5 * Math.sqrt(batches * entry.getValue()[1]) + unfinished + 2;
+                h.assertTrue(Math.abs(paid - mean) <= spread, scenario + ": " + paid + " " + item + " from " + batches
+                        + " batches, expected " + Math.round(mean) + " ± " + Math.round(spread));
+            }
         }
         return report;
     }
