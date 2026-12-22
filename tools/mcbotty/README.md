@@ -1,0 +1,74 @@
+# McBotty
+
+McBotty lets an agent look at Coppermine in a real Minecraft client without taking over anyone's computer (#401, #447). It drives one disposable client through [MineClient Bridge](https://github.com/Campione01/MineClient-Bridge)'s loopback HTTP API, with process-local virtual input, and keeps frames as evidence. Each frame is tied to the action and game tick that produced it.
+
+The first run was a blind before/after test of #454. McBotty identified the fixed build without knowing which was which, and found a bug on the way (#459). See `docs/evidence/worldedit-452-first-corner/`.
+
+## Rules
+- **Ask first.** Launching a client on the owner's desktop still needs the owner's OK (AGENTS.md).
+- **Disposable folders only.** McBotty runs in `runs/qa-client-<name>`.
+  - It never uses `runs/coppermine-client`, where Play Coppermine keeps played worlds, or the shared install.
+  - `prepare` deletes only folders that carry its own `.mcbotty-disposable` marker.
+- **Virtual input is always on.** `launch` sets `MINECLIENT_BRIDGE_ISOLATED_INPUT=true`, so keys and clicks stay inside the client process. Nothing reaches the real keyboard or mouse, and the window can sit behind other work.
+- **Loopback only.** The CLI refuses a bridge host other than loopback.
+- **The bridge token stays secret.** The CLI reads it from the game folder for each request and never prints or logs it. Never paste it anywhere.
+- **Judge blind.** For before/after claims, write the verdict before opening the label mapping. `blind.py unseal` refuses until a verdict file exists.
+
+## Files
+| File | What it is |
+|---|---|
+| `mcbotty.py` | The bridge CLI. It knows only a game folder and an evidence folder. |
+| `ui.py` | Scripted-run helpers: find widgets by label, cycle buttons, create a world. |
+| `framediff.py` | Pixel diffs between frames. |
+| `blind.py` | Random labels with a sealed mapping. |
+| `coppermine_client.py` | The Coppermine glue: build revisions into play jars, and prepare and launch QA clients. |
+| `template/` | The QA client's starting `options.txt` and bridge config. |
+| `scenarios/` | Scripted checks, one file each. |
+| `mcbotty_test.py` | Unit tests, run in CI. |
+
+`mcbotty.py`, `ui.py`, `framediff.py` and `blind.py` contain nothing Coppermine-specific.
+
+## Set up the bridge once
+Build MineClient Bridge from reviewed source, pinned at commit `d825eb5` (mod 1.1.8), outside this checkout. Use its own Gradle with JDK 21, and pass the resulting `mineclient-bridge-neoforge-1.21.1-1.1.8.jar` to `prepare`. Don't use prebuilt jars from elsewhere. The source review is on #401.
+
+## A run
+From the checkout root, using the pilot names as an example:
+
+```
+python tools/mcbotty/coppermine_client.py build <before-rev> <after-rev> --blind .local/mcbotty/run-452
+python tools/mcbotty/coppermine_client.py prepare pilot --bridge-jar <bridge jar>
+python tools/mcbotty/coppermine_client.py launch pilot <digest from labels.json> --log .local/mcbotty/run-452/A/client.log
+python tools/mcbotty/mcbotty.py --game-dir runs/qa-client-pilot --evidence .local/mcbotty/run-452/A wait-ready
+python tools/mcbotty/scenarios/worldedit_first_corner.py --game-dir runs/qa-client-pilot --evidence .local/mcbotty/run-452/A
+python tools/mcbotty/mcbotty.py --game-dir runs/qa-client-pilot --evidence .local/mcbotty/run-452/A close
+```
+
+1. `build` compiles each revision in its own worktree, `.local/mcbotty/build-tree`, and stages each jar for `-PcopperPlay`. It refuses a revision whose `pack.lock.json` or `coppermine/mods.lock.json` differs from this checkout's, because the client takes its base game and other mods from this checkout.
+2. `launch` blocks until the client exits, so run it in the background.
+3. Repeat `prepare`, `launch` and the scenario for each label.
+4. Compare frames with `framediff.py` and look at them.
+5. Write the verdict, then run `blind.py unseal`.
+6. Copy the frames you cite into `docs/evidence/<topic>/`. Lossless WebP keeps them small.
+
+Useful CLI commands while writing a scenario:
+- `widgets` lists the open screen's buttons with their positions.
+- `state` gives the player, the crosshair target and the world tick.
+- `frame NAME --settle N` waits N game ticks, then captures.
+
+Each action is appended to `actions.jsonl` in the evidence folder.
+
+## Known limits
+- **Fixed window size.** The client window opens at 854×480 (GUI 427×240 at scale 2), whatever `options.txt` asks. It is the same every run, so diffs work, but GUI-scale checks need a resize path.
+- **One client at a time.** Every client takes the bridge port from `template/config/mineclient-bridge.json`.
+- **No world snapshots yet.** A run starts from a fresh world. Restoring saved test worlds belongs to #446.
+- **Possible gaps in screen coverage.** Screens without widget labels may need positions from `widgets`. Text the bridge does not expose has to be read from frames.
+
+## Where it could go
+For now, McBotty is a tool inside Coppermine. Later it could become a complete project of its own:
+- its own repository;
+- possibly its own small client mod in place of MineClient Bridge;
+- the environment management from #446: pinned instances, world snapshots and restores;
+- move receipts tied to server state (#402);
+- a library of scenarios that runs per PR.
+
+Keeping the core free of Coppermine code keeps that move cheap.

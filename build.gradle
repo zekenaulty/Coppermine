@@ -31,6 +31,9 @@ if (copperTests && !shippingGame) throw new GradleException('-PcopperTests requi
 if (copperTests) layout.buildDirectory = file('build/copper-tests')
 if (shippingGame && providers.gradleProperty('guidance').isPresent()) throw new GradleException('Choose either -Pcoppermine or -Pguidance.')
 // The registry break requires a new instance. Never select legacy demo worlds automatically.
+// McBotty (#447) runs disposable clients in runs/qa-client-<name>. The default client folder holds played worlds.
+def qaClient = providers.gradleProperty('qaClient').orNull
+if (qaClient != null && !(qaClient ==~ /[a-z0-9][a-z0-9-]{0,39}/)) throw new GradleException('-PqaClient takes a short lowercase name, such as -PqaClient=pilot.')
 def runPath = { String side ->
     if (!shippingGame) return "runs/" + (providers.gradleProperty('guidance').isPresent() ? 'guidance-' : '') + side
     return "runs/coppermine-" + side
@@ -87,7 +90,7 @@ neoForge {
         }
         client {
             client()
-            gameDirectory = file(runPath('client'))
+            gameDirectory = file(qaClient != null ? "runs/qa-client-${qaClient}" : runPath('client'))
         }
         server {
             server()
