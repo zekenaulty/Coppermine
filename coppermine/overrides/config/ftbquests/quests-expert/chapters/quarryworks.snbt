@@ -475,6 +475,31 @@
       ]
     },
     {
+      "id": "438F1FFE461A9413",
+      "x": -10,
+      "y": 2,
+      "icon": {
+        "id": "coppermine:iron_mesh",
+        "count": 1
+      },
+      "dependencies": [
+        "117A40B5081AAB4F"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6E3578C9B836C85A",
+          "type": "item",
+          "item": {
+            "id": "coppermine:iron_mesh",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
       "id": "35CACCA8DFA659DF",
       "x": -6,
       "y": 2,
@@ -586,6 +611,31 @@
       ]
     },
     {
+      "id": "5F86D1A0B20E06A3",
+      "x": -10,
+      "y": 4,
+      "icon": {
+        "id": "coppermine:copper_mesh",
+        "count": 1
+      },
+      "dependencies": [
+        "438F1FFE461A9413"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "596B08EA9C1270D5",
+          "type": "item",
+          "item": {
+            "id": "coppermine:copper_mesh",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
       "id": "66D13AE968DD638D",
       "x": -6,
       "y": 4,
@@ -621,6 +671,31 @@
           "id": "28C9EFB557E7DAF0",
           "type": "advancement",
           "advancement": "coppermine:quarry/made_cobble_crucible"
+        }
+      ]
+    },
+    {
+      "id": "3E1C124CFBFD1AAD",
+      "x": -10,
+      "y": 6,
+      "icon": {
+        "id": "coppermine:brass_mesh",
+        "count": 1
+      },
+      "dependencies": [
+        "5F86D1A0B20E06A3"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6B0136835B8B196C",
+          "type": "item",
+          "item": {
+            "id": "coppermine:brass_mesh",
+            "count": 1
+          }
         }
       ]
     },
@@ -665,6 +740,81 @@
           "id": "6DB8851B83744792",
           "type": "advancement",
           "advancement": "coppermine:quarry/made_lava_well"
+        }
+      ]
+    },
+    {
+      "id": "432F287799E14E8B",
+      "x": -10,
+      "y": 8,
+      "icon": {
+        "id": "coppermine:gold_mesh",
+        "count": 1
+      },
+      "dependencies": [
+        "3E1C124CFBFD1AAD"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "4AFBFB6FCCBB1034",
+          "type": "item",
+          "item": {
+            "id": "coppermine:gold_mesh",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "0C5690AE0DFCE0B8",
+      "x": -10,
+      "y": 10,
+      "icon": {
+        "id": "coppermine:diamond_mesh",
+        "count": 1
+      },
+      "dependencies": [
+        "432F287799E14E8B"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "6CC91F303AA174E0",
+          "type": "item",
+          "item": {
+            "id": "coppermine:diamond_mesh",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "2B2D57129CA8B101",
+      "x": -10,
+      "y": 12,
+      "icon": {
+        "id": "coppermine:netherite_mesh",
+        "count": 1
+      },
+      "dependencies": [
+        "0C5690AE0DFCE0B8"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0381BCC8D0DCBA99",
+          "type": "item",
+          "item": {
+            "id": "coppermine:netherite_mesh",
+            "count": 1
+          }
         }
       ]
     }

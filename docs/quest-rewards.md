@@ -61,7 +61,7 @@ Each world loads the quest bundle built for its industrial profile (#432). A rew
 
 ## Cards with no reward
 
-150 cards guide or record progress without a claimable reward:
+156 cards guide or record progress without a claimable reward:
 
 - The Homestead: Break it down
 - The Homestead: Finer still
@@ -134,12 +134,18 @@ Each world loads the quest bundle built for its industrial profile (#432). A rew
 - The Quarry Works: Weave your first mesh
 - The Quarry Works: Four stones in a stream
 - The Quarry Works: A stone the quarry never found
+- The Quarry Works: Plate the weave with iron
 - The Quarry Works: Two rolls, one descent
 - The Quarry Works: Two springs, one works
+- The Quarry Works: A copper weave
 - The Quarry Works: A bucket before bedrock
 - The Quarry Works: A spring in a stone pot
+- The Quarry Works: A brass weave
 - The Quarry Works: Stone from the under-line
 - The Quarry Works: A well that never runs dry
+- The Quarry Works: A gold weave
+- The Quarry Works: A diamond weave
+- The Quarry Works: A netherite weave
 - The Toolmaker’s Bench: Clockwork Flintlock field notes
 - The Toolmaker’s Bench: Learn the range
 - The Toolmaker’s Bench: Bronze for the bench

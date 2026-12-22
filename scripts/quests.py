@@ -2,6 +2,7 @@
 
 import argparse
 import copy
+from collections import Counter
 import hashlib
 import json
 import math
@@ -359,6 +360,66 @@ def check_rewards(rewards):
             need(isinstance(resolved["title"], str) and resolved["title"].strip(), f"reward {token}: {profile} needs a title")
 
 
+MESHES = ("fiber", "iron", "copper", "brass", "gold", "diamond", "netherite")
+MESH_FEEDS = (("minecraft:gravel", "Gravel"), ("minecraft:sand", "Sand"), ("minecraft:cobblestone", "Cobblestone"))
+ITEM_NAMES = ROOT / "coppermine/src/main/resources/assets/coppermine/lang/en_us.json"
+
+
+def item_name(item, names):
+    """An item's English name: Coppermine's own from its lang file, any other from its ID."""
+    ns, path = item.split(":", 1)
+    return names.get(f"item.{ns}.{path}") or names.get(f"block.{ns}.{path}") or path.replace("_", " ").title()
+
+
+def mesh_reference(key, data):
+    """Generated lines for a mesh progression card (#430, #432), read from the recipes the game and JEI load: the upgrade
+    craft, and what each feed's roll adds to the tier below. Mesh recipes are the same in every industrial profile."""
+    chapter, _, card = key.partition(".")
+    tier = card.removesuffix("_mesh")
+    if chapter != "quarryworks" or not card.endswith("_mesh") or tier not in MESHES:
+        return []
+    names = load(ITEM_NAMES) if ITEM_NAMES.is_file() else {}
+    recipes = data / "coppermine/recipe"
+    lines = []
+    i = MESHES.index(tier)
+    if i:
+        recipe = load(recipes / f"{tier}_mesh.json")
+        counts = Counter(ch for row in recipe["pattern"] for ch in row if ch != " ")
+        parts = []
+        for symbol, n in sorted(counts.items(), key=lambda kv: (not kv[1] == 1, kv[0])):
+            ingredient = recipe["key"][symbol]
+            if "tag" in ingredient:
+                need(ingredient["tag"].startswith("c:plates/"), f"{key}: unexpected mesh ingredient {ingredient}")
+                name = ingredient["tag"].removeprefix("c:plates/").replace("_", " ").title() + " Sheet"
+            else:
+                name = item_name(ingredient["item"], names)
+            parts.append(name if n == 1 else f"{n} × {name}")
+        lines.append(f"Upgrade at a crafting table: {' + '.join(parts)}. The recipe is the same in every profile.")
+
+    def roll(mesh, feed):
+        suffix = "" if feed == "minecraft:gravel" else "_from_" + feed.split(":")[1]
+        recipe = load(recipes / "sifting" / f"{mesh}_mesh{suffix}.json")
+        need(recipe["input"] == feed and recipe["mesh"] == f"coppermine:{mesh}_mesh", f"{key}: mismatched sifting recipe")
+        return Counter((r["item"], r.get("count", 1), r.get("chance_percent", 100)) for r in recipe["results"])
+
+    def says(results):
+        results = sorted(results, key=lambda r: (r[2] < 100, r[0]))
+        sure = {item for item, _, chance in results if chance == 100}
+        return "; ".join((f"{chance}% " if chance < 100 else "") + ("another " if chance < 100 and item in sure else "")
+                         + (f"{count} × " if count > 1 else "") + item_name(item, names) for (item, count, chance) in results)
+    by_feed = {}
+    for feed, label in MESH_FEEDS:
+        gained = roll(tier, feed) - (roll(MESHES[i - 1], feed) if i else Counter())
+        by_feed.setdefault(says(gained.elements()) or "nothing new", []).append(label)
+    lines.append("Each roll gives:" if not i else f"Each roll keeps everything the {MESHES[i - 1].title()} Mesh gives and adds:")
+    for result, feeds in by_feed.items():
+        where = " and ".join([feeds[0]] + [f.lower() for f in feeds[1:]]) if len(feeds) < 3 else "Gravel, sand and cobblestone"
+        lines.append(f"{where}: {result}.")
+    lines.append("By hand over flowing water, one roll spends four blocks of the feed. The Quarry Refinery on Full line and "
+                 "the Advanced Refinery on Gravel crush roll the gravel recipe once per cobblestone charge.")
+    return lines
+
+
 def compile_book(chapters, data=RES, schema=None, packs=(), shop=None, profile="normal"):
     """The FTB bundle one industrial profile loads: shared cards with that profile's text and reward overrides."""
     need(profile in PROFILES, f"Unknown profile {profile}")
@@ -431,7 +492,7 @@ def compile_book(chapters, data=RES, schema=None, packs=(), shop=None, profile="
             lang[f"quest.{q_id}.title"] = q["title"]
             if "subtitle" in q:
                 lang[f"quest.{q_id}.quest_subtitle"] = q["subtitle"]
-            lang[f"quest.{q_id}.quest_desc"] = q["text"] + equipment_reference(k, data) + [
+            lang[f"quest.{q_id}.quest_desc"] = q["text"] + equipment_reference(k, data) + mesh_reference(k, data) + [
                 f"Hint {i}. {hint}" for i, hint in enumerate(q.get("hints", []), 1)]
             for token in q.get("rewards", []):
                 need(token in rewards, f"{k}: unknown named reward {token}")

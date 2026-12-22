@@ -746,6 +746,139 @@
           "value": "coppermine:fiber_mesh"
         }
       ]
+    },
+    {
+      "id": "iron_mesh",
+      "title": "Plate the weave with iron",
+      "subtitle": "Tin and coal from every feed",
+      "text": [
+        "Two iron sheets plate your Fiber Mesh. The upgraded weave keeps every find and starts catching Tin Fines and Coal Dust.",
+        "Nine Tin Fines make a pile, which washes and fires into tin like the other metals."
+      ],
+      "icon": "coppermine:iron_mesh",
+      "x": -10,
+      "y": 2,
+      "requires": [
+        "quarryworks.fiber_mesh"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "type": "item",
+          "value": "coppermine:iron_mesh"
+        }
+      ]
+    },
+    {
+      "id": "copper_mesh",
+      "title": "A copper weave",
+      "subtitle": "Luminous grit and a chance of gold",
+      "text": [
+        "Two copper sheets upgrade the Iron Mesh. Every feed now gives Luminous Grit, and sand gives two. Four grit make glowstone dust.",
+        "Gold Fines turn up on three rolls in ten."
+      ],
+      "icon": "coppermine:copper_mesh",
+      "x": -10,
+      "y": 4,
+      "requires": [
+        "quarryworks.iron_mesh"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "type": "item",
+          "value": "coppermine:copper_mesh"
+        }
+      ]
+    },
+    {
+      "id": "brass_mesh",
+      "title": "A brass weave",
+      "subtitle": "Lapis and amethyst",
+      "text": [
+        "Two brass sheets and two quartz upgrade the Copper Mesh. Brass comes from heated mixing, and four Quartz Chips make a quartz.",
+        "Every roll now gives Lapis Concentrate, sometimes two, and a chance of an Amethyst Shard. Four concentrate make lapis lazuli."
+      ],
+      "icon": "coppermine:brass_mesh",
+      "x": -10,
+      "y": 6,
+      "requires": [
+        "quarryworks.copper_mesh"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "type": "item",
+          "value": "coppermine:brass_mesh"
+        }
+      ]
+    },
+    {
+      "id": "gold_mesh",
+      "title": "A gold weave",
+      "subtitle": "Gold on every roll",
+      "text": [
+        "Two golden sheets upgrade the Brass Mesh. Gold Fines are now on every roll, and the three-in-ten chance of another stays."
+      ],
+      "icon": "coppermine:gold_mesh",
+      "x": -10,
+      "y": 8,
+      "requires": [
+        "quarryworks.brass_mesh"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "type": "item",
+          "value": "coppermine:gold_mesh"
+        }
+      ]
+    },
+    {
+      "id": "diamond_mesh",
+      "title": "A diamond weave",
+      "subtitle": "Amethyst on every roll, and uranium",
+      "text": [
+        "Four diamonds upgrade the Gold Mesh. Amethyst Shards are now on every roll, and the chance of another stays.",
+        "Gravel can also find a Uranium Fleck for the reactor line. The mesh makes no diamonds of its own."
+      ],
+      "icon": "coppermine:diamond_mesh",
+      "x": -10,
+      "y": 10,
+      "requires": [
+        "quarryworks.gold_mesh"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "type": "item",
+          "value": "coppermine:diamond_mesh"
+        }
+      ]
+    },
+    {
+      "id": "netherite_mesh",
+      "title": "A netherite weave",
+      "subtitle": "Netherite from gravel",
+      "text": [
+        "Two netherite sheets upgrade the Diamond Mesh. Each sheet is pressed from a netherite ingot, so your first netherite still comes from the Nether: ancient debris smelts into scrap, and four scrap with four gold ingots make an ingot.",
+        "After that, gravel finds more: Gravel → Netherite Fleck (one roll in a hundred) → nine flecks craft one Ancient Debris → smelt it into Netherite Scrap → four scrap and four gold ingots make a Netherite Ingot.",
+        "That is about 3,600 gravel rolls an ingot: about one an hour from a Quarry Refinery or a bare Advanced Refinery at 256 RPM, and about 32 at full drive. An Advanced Refinery on Refine packs the flecks and fires the debris to scrap by itself.",
+        "The mesh and its flecks survive fire and lava."
+      ],
+      "icon": "coppermine:netherite_mesh",
+      "x": -10,
+      "y": 12,
+      "requires": [
+        "quarryworks.diamond_mesh"
+      ],
+      "optional": true,
+      "tasks": [
+        {
+          "type": "item",
+          "value": "coppermine:netherite_mesh"
+        }
+      ]
     }
   ]
 }

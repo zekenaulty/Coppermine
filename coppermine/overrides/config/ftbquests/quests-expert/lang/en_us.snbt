@@ -645,7 +645,12 @@
   "quest.117A40B5081AAB4F.title": "Weave your first mesh",
   "quest.117A40B5081AAB4F.quest_desc": [
     "Use four sticks and four wheat or string to craft a Fiber Mesh. Keep seeds for replanting.",
-    "Next, collect four cobblestone and find flowing water."
+    "Next, collect four cobblestone and find flowing water.",
+    "Each roll gives:",
+    "Gravel: Quartz Chips; 25% Flint.",
+    "Sand: Clay Dust; 2 × Quartz Chips.",
+    "Cobblestone: Andesite; Iron Nugget.",
+    "By hand over flowing water, one roll spends four blocks of the feed. The Quarry Refinery on Full line and the Advanced Refinery on Gravel crush roll the gravel recipe once per cobblestone charge."
   ],
   "quest.2CD94D5FCAA609A6.title": "Four stones in a stream",
   "quest.2CD94D5FCAA609A6.quest_subtitle": "Recover the minerals for your first moving axle",
@@ -679,6 +684,16 @@
     "Run the bare refinery on Full line for coal dust, or take dust from an ordinary gravel mill or roll pair. In an unheated Create Basin press eight coal dust with one flint for a Carbon Pellet. Fire it in the kiln or furnace.",
     "Collect a fired pellet for the assay. For one diamond, use eight fired pellets and one quartz under a Mechanical Press, in a Basin heated by a fueled Blaze Burner or a Kindled Solar Heat Receiver. The press consumes the charge. A complete run spends 64 Coal Dust, 8 flint, furnace heat and one quartz. No diamond is needed to start the process."
   ],
+  "quest.438F1FFE461A9413.title": "Plate the weave with iron",
+  "quest.438F1FFE461A9413.quest_subtitle": "Tin and coal from every feed",
+  "quest.438F1FFE461A9413.quest_desc": [
+    "Two iron sheets plate your Fiber Mesh. The upgraded weave keeps every find and starts catching Tin Fines and Coal Dust.",
+    "Nine Tin Fines make a pile, which washes and fires into tin like the other metals.",
+    "Upgrade at a crafting table: Fiber Mesh + 2 × Iron Sheet. The recipe is the same in every profile.",
+    "Each roll keeps everything the Fiber Mesh gives and adds:",
+    "Gravel, sand and cobblestone: Tin Fines; 25% Coal Dust.",
+    "By hand over flowing water, one roll spends four blocks of the feed. The Quarry Refinery on Full line and the Advanced Refinery on Gravel crush roll the gravel recipe once per cobblestone charge."
+  ],
   "quest.35CACCA8DFA659DF.title": "The copper streak",
   "quest.35CACCA8DFA659DF.quest_subtitle": "Read the axle after a mixed ore batch",
   "quest.35CACCA8DFA659DF.quest_desc": [
@@ -711,6 +726,17 @@
     "Set a connected face to Products in Sides to export finished drawer stock, completed smelting and crafting results, and completed byproducts waiting behind a full drawer. Refine keeps mineral intermediates for finishing while it is enabled. Storage gives deliberate access to raw drawer stock; Output still means the pinned crafting result. Zinc washing also yields Gunpowder: 1/18 chance per loose fine, or 50% per nine-fines pile, with the existing metal yield preserved."
   ],
   "reward.1E0A3C629F588C7B.title": "Room for the next order",
+  "quest.5F86D1A0B20E06A3.title": "A copper weave",
+  "quest.5F86D1A0B20E06A3.quest_subtitle": "Luminous grit and a chance of gold",
+  "quest.5F86D1A0B20E06A3.quest_desc": [
+    "Two copper sheets upgrade the Iron Mesh. Every feed now gives Luminous Grit, and sand gives two. Four grit make glowstone dust.",
+    "Gold Fines turn up on three rolls in ten.",
+    "Upgrade at a crafting table: Iron Mesh + 2 × Copper Sheet. The recipe is the same in every profile.",
+    "Each roll keeps everything the Iron Mesh gives and adds:",
+    "Gravel and cobblestone: Luminous Grit; 30% Gold Fines.",
+    "Sand: 2 × Luminous Grit; 30% Gold Fines.",
+    "By hand over flowing water, one roll spends four blocks of the feed. The Quarry Refinery on Full line and the Advanced Refinery on Gravel crush roll the gravel recipe once per cobblestone charge."
+  ],
   "quest.66D13AE968DD638D.title": "A bucket before bedrock",
   "quest.66D13AE968DD638D.quest_subtitle": "Start with two sticks and cold stone",
   "quest.66D13AE968DD638D.quest_desc": [
@@ -724,6 +750,16 @@
     "Ada sketched a four-block water-and-lava trench on the back of an invoice, then crossed out the splash guards. “Too wide for the platform. Put the pot, the bit and the barrel in one stone shell.”",
     "At a crafting table or Project Table, place a Mechanical Drill at top center, a Water Bucket, either a Hopper or a Chute, and a Lava Bucket across the middle row, and a Barrel at bottom center. Your two empty iron buckets stay behind while the fluids seal inside the Cobble Crucible.",
     "Couple a shaft to either side collar (4 SU per RPM, 128 SU at 32 RPM). Open it like a barrel to draw from its 27 cobblestone slots, or set it directly on top of a Barrel, Milling Column, Quarry Refinery or Integrated Kiln so its internal chute feeds stone downward automatically. A redstone signal pauses both the drill and the drop."
+  ],
+  "quest.3E1C124CFBFD1AAD.title": "A brass weave",
+  "quest.3E1C124CFBFD1AAD.quest_subtitle": "Lapis and amethyst",
+  "quest.3E1C124CFBFD1AAD.quest_desc": [
+    "Two brass sheets and two quartz upgrade the Copper Mesh. Brass comes from heated mixing, and four Quartz Chips make a quartz.",
+    "Every roll now gives Lapis Concentrate, sometimes two, and a chance of an Amethyst Shard. Four concentrate make lapis lazuli.",
+    "Upgrade at a crafting table: Copper Mesh + 2 × Brass Sheet + 2 × Quartz. The recipe is the same in every profile.",
+    "Each roll keeps everything the Copper Mesh gives and adds:",
+    "Gravel, sand and cobblestone: Lapis Concentrate; 20% another Lapis Concentrate; 25% Amethyst Shard.",
+    "By hand over flowing water, one roll spends four blocks of the feed. The Quarry Refinery on Full line and the Advanced Refinery on Gravel crush roll the gravel recipe once per cobblestone charge."
   ],
   "quest.0E1F65190A7C713F.title": "Stone from the under-line",
   "quest.0E1F65190A7C713F.quest_subtitle": "Refit a Cobble Crucible for deepslate, netherrack or obsidian",
@@ -739,6 +775,39 @@
     "Ada’s note is pinned to the stone crucible: “Sixty seconds and four logs a bucket. Put the spring under the fire and let the shaft do both.”",
     "At a Project Table, put a Create Fluid Tank at top center, a Cobble Crucible in the middle with a Fluid Pipe either side, and a heat source at bottom center: a Blaze Burner or any Solar Hearth. Bricks fill the four corners. The plan needs your kiln lesson. Empty the crucible’s barrel first; a fitted crucible core moves into the well.",
     "Connect a shaft to the left, right or bottom bearing. The drill makes stone at the crucible’s pace. Higher RPM and hotter hearths increase the melt rate (Concentrated ×2, Radiant ×4, Master ×8). A Nether core melts fastest. Draw lava with a bucket or pipe, or drive from the side and let the well fill a tank underneath. At 64 RPM over a Solar Hearth it gives a bucket every 25.6 seconds."
+  ],
+  "quest.432F287799E14E8B.title": "A gold weave",
+  "quest.432F287799E14E8B.quest_subtitle": "Gold on every roll",
+  "quest.432F287799E14E8B.quest_desc": [
+    "Two golden sheets upgrade the Brass Mesh. Gold Fines are now on every roll, and the three-in-ten chance of another stays.",
+    "Upgrade at a crafting table: Brass Mesh + 2 × Golden Sheet. The recipe is the same in every profile.",
+    "Each roll keeps everything the Brass Mesh gives and adds:",
+    "Gravel, sand and cobblestone: Gold Fines.",
+    "By hand over flowing water, one roll spends four blocks of the feed. The Quarry Refinery on Full line and the Advanced Refinery on Gravel crush roll the gravel recipe once per cobblestone charge."
+  ],
+  "quest.0C5690AE0DFCE0B8.title": "A diamond weave",
+  "quest.0C5690AE0DFCE0B8.quest_subtitle": "Amethyst on every roll, and uranium",
+  "quest.0C5690AE0DFCE0B8.quest_desc": [
+    "Four diamonds upgrade the Gold Mesh. Amethyst Shards are now on every roll, and the chance of another stays.",
+    "Gravel can also find a Uranium Fleck for the reactor line. The mesh makes no diamonds of its own.",
+    "Upgrade at a crafting table: Gold Mesh + 4 × Diamond. The recipe is the same in every profile.",
+    "Each roll keeps everything the Gold Mesh gives and adds:",
+    "Gravel: Amethyst Shard; 2% Uranium Fleck.",
+    "Sand and cobblestone: Amethyst Shard.",
+    "By hand over flowing water, one roll spends four blocks of the feed. The Quarry Refinery on Full line and the Advanced Refinery on Gravel crush roll the gravel recipe once per cobblestone charge."
+  ],
+  "quest.2B2D57129CA8B101.title": "A netherite weave",
+  "quest.2B2D57129CA8B101.quest_subtitle": "Netherite from gravel",
+  "quest.2B2D57129CA8B101.quest_desc": [
+    "Two netherite sheets upgrade the Diamond Mesh. Each sheet is pressed from a netherite ingot, so your first netherite still comes from the Nether: ancient debris smelts into scrap, and four scrap with four gold ingots make an ingot.",
+    "After that, gravel finds more: Gravel → Netherite Fleck (one roll in a hundred) → nine flecks craft one Ancient Debris → smelt it into Netherite Scrap → four scrap and four gold ingots make a Netherite Ingot.",
+    "That is about 3,600 gravel rolls an ingot: about one an hour from a Quarry Refinery or a bare Advanced Refinery at 256 RPM, and about 32 at full drive. An Advanced Refinery on Refine packs the flecks and fires the debris to scrap by itself.",
+    "The mesh and its flecks survive fire and lava.",
+    "Upgrade at a crafting table: Diamond Mesh + 2 × Netherite Sheet. The recipe is the same in every profile.",
+    "Each roll keeps everything the Diamond Mesh gives and adds:",
+    "Gravel: 1% Netherite Fleck.",
+    "Sand and cobblestone: nothing new.",
+    "By hand over flowing water, one roll spends four blocks of the feed. The Quarry Refinery on Full line and the Advanced Refinery on Gravel crush roll the gravel recipe once per cobblestone charge."
   ],
   "chapter.5F979F844EEC2705.title": "The Toolmaker’s Bench",
   "chapter.5F979F844EEC2705.chapter_subtitle": [
