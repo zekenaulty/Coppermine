@@ -44,7 +44,7 @@ At the Project Table's **Equipment** bench, compressed metal and gem blocks pay 
 
 The bench spends one block, takes only what the work costs, and returns the rest as the fewest items of that family. Spending five ingots from a tier 2 iron block gives back eight tier 1 compressed iron blocks, eight iron blocks and four ingots. The total is 724, and you keep every ingot you didn't spend. Upgrades, ranks and practice are exactly what loose ingots would have bought. If the change doesn't fit in your inventory, the bench shows **Make room for N stacks of change** and spends nothing until it fits.
 
-Nuggets are repair material only (#379). They mend an Omni-Tool and never pay for an upgrade, even on a tool at full durability or with **Invest** chosen. A repair takes only the nuggets the damage needs. A storage block that mends an Omni-Tool is priced to the nugget the same way, and its unspent worth comes back as ingots and nuggets. Compression has no nugget tiers: a family's compressed blocks start from its storage block, so every compressed metal block pays as blocks do.
+Nuggets are repair material only (#379). They mend an Omni-Tool and never pay for an upgrade, even on a tool at full durability or with **Invest** chosen. A repair takes only the nuggets the damage needs. An ingot or storage block that mends an Omni-Tool is priced to the nugget the same way, and its unspent worth comes back as ingots and nuggets. Compression has no nugget tiers: a family's compressed blocks start from its storage block, so every compressed metal block pays as blocks do.
 
 ## Adding a material
 

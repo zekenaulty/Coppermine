@@ -457,10 +457,14 @@ public final class EquippedToolmakingGameTests {
             h.assertTrue(apply(f)&&item.getDamageValue()==0&&remaining(f)==1,"paid repair did not complete: "+sources.get(i));
             h.assertTrue(player.containerMenu==f.menu()&&player.getInventory().getItem(inventorySlots[i])==item,
                 "repair changed the open menu or actual server equipment identity: "+sources.get(i));
-            h.assertTrue(player.directInventoryUpdates.size()==1,"repair omitted or repeated the direct owner-inventory update: "+sources.get(i));
+            // An Omni-Tool mended by an ingot also gets its unspent nuggets back (#379): that is the only other update.
+            int slot=inventorySlots[i];var nugget=Metalwork.nugget(Items.COPPER_INGOT);
+            var own=player.directInventoryUpdates.stream().filter(u->u.getSlot()==slot).toList();
+            h.assertTrue(own.size()==1&&player.directInventoryUpdates.stream().allMatch(u->u.getSlot()==slot||u.getItem().is(nugget)),
+                "repair omitted or repeated the direct owner-inventory update: "+sources.get(i));
             var bytes=new RegistryFriendlyByteBuf(Unpooled.buffer(),player.registryAccess());
             try{
-                ClientboundContainerSetSlotPacket.STREAM_CODEC.encode(bytes,player.directInventoryUpdates.getFirst());
+                ClientboundContainerSetSlotPacket.STREAM_CODEC.encode(bytes,own.getFirst());
                 var decoded=ClientboundContainerSetSlotPacket.STREAM_CODEC.decode(bytes);
                 h.assertTrue(decoded.getContainerId()==ClientboundContainerSetSlotPacket.PLAYER_INVENTORY
                         &&decoded.getSlot()==inventorySlots[i]&&ItemStack.matches(decoded.getItem(),item)&&decoded.getItem()!=item,

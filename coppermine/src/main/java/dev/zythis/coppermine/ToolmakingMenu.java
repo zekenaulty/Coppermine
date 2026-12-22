@@ -334,7 +334,7 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
             if(first.status()==NEEDS_MORE&&value>1)return Plan.says(NEEDS_MORE,(int)Math.ceilDiv((long)first.detail(),value));
             return first;
         }
-        if(first.status()==REPAIR&&value>1){
+        if(first.status()==REPAIR&&payment!=null){
             var exact=repairToTheNugget(tool,payment,units,who,investCore);
             if(exact!=null)return exact;
         }
@@ -357,9 +357,9 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
         return new Plan(result,count,first.status(),detail,change);
     }
     /**
-     * A block that mends an Omni-Tool is priced to the nugget (#379): the repair takes exactly the nuggets' worth it needs, as
-     * it would from loose nuggets, and every nugget's worth it doesn't need comes back as ingots and nuggets. Null when the
-     * metal has no nugget that mends this tool, which keeps the whole-ingot price.
+     * A block or ingot that mends an Omni-Tool is priced to the nugget (#379): the repair takes exactly the nuggets' worth it
+     * needs, as it would from loose nuggets, and every nugget's worth it doesn't need comes back as ingots and nuggets. A fully
+     * spent ingot gives nothing back. Null when the metal has no nugget that mends this tool, which keeps the whole-item price.
      */
     private static Plan repairToTheNugget(ItemStack tool,Metalwork.Payment payment,long units,ServerPlayer who,boolean investCore){
         var nugget=Metalwork.nugget(payment.item());

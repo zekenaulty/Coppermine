@@ -15,8 +15,8 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * #379 owner decision: a storage block that mends an Omni-Tool spends exactly the nuggets' worth the repair needs and gives
- * every other nugget's worth back, at the bench and in a crafting grid. Change that can't fit holds the repair.
+ * #379 owner decisions: a storage block or a loose ingot that mends an Omni-Tool spends exactly the nuggets' worth the repair
+ * needs and gives every other nugget's worth back, at the bench and in a crafting grid. Change that can't fit holds the repair.
  */
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
@@ -89,9 +89,87 @@ public final class BlockRepairChangeGameTests {
         var iron = ironCore(h);
         iron.setDamageValue(iron.getMaxDamage() - 1);
         conserves(h, iron, new ItemStack(Items.IRON_BLOCK), Items.IRON_NUGGET, "full repair on iron");
-        // Loose ingots and nuggets keep their own price: nuggets mend and never come back as change.
-        var byIngots = ToolmakingMenu.planAtTable(iron, new ItemStack(Items.IRON_INGOT, 64), null, false, false);
-        h.assertTrue(byIngots.status() == ToolmakingMenu.REPAIR && !byIngots.givesChange(), "an ingot repair should keep its old price");
+        // Loose ingots are priced to the nugget too, never costing more ingots than before; nuggets never come back as change.
+        var ingots = new ItemStack(Items.IRON_INGOT, 64);
+        var byIngots = ToolmakingMenu.planAtTable(iron, ingots, null, false, false);
+        var byNuggets = ToolmakingMenu.planAtTable(iron, new ItemStack(Items.IRON_NUGGET, 64 * 9), null, false, false);
+        h.assertTrue(byIngots.status() == ToolmakingMenu.REPAIR && byIngots.change() == 0
+            && byNuggets.materialUse() + byIngots.nuggets() == 9 * byIngots.materialUse()
+            && byIngots.materialUse() == OmniTool.repairMaterialCount(iron, ingots),
+            "a full ingot repair spent " + byIngots.materialUse() + " ingots for " + byNuggets.materialUse() + " nuggets' worth and returned "
+                + byIngots.change() + " ingots and " + byIngots.nuggets() + " nuggets");
+        h.assertTrue(!byNuggets.givesChange(), "a nugget repair gave change");
+        h.succeed();
+    }
+
+    /** #379: a partly spent ingot returns its unspent nuggets; a fully spent one returns nothing. */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void anIngotRepairGivesBackOnlyTheNuggetsItDidNotSpend(GameTestHelper h) {
+        var copper = OmniToolGameTests.fresh();
+        copper.setDamageValue(1);
+        var iron = ironCore(h);
+        iron.setDamageValue(1);
+        record Case(ItemStack tool, Item ingot, Item nugget) {}
+        for (var c : List.of(new Case(copper, Items.COPPER_INGOT, AllItems.COPPER_NUGGET.get()), new Case(iron, Items.IRON_INGOT, Items.IRON_NUGGET))) {
+            var byNuggets = ToolmakingMenu.planAtTable(c.tool(), new ItemStack(c.nugget(), 64), null, false, false);
+            var byIngot = ToolmakingMenu.planAtTable(c.tool(), new ItemStack(c.ingot(), 3), null, false, false);
+            var back = byIngot.changeFor(new ItemStack(c.ingot()));
+            h.assertTrue(byIngot.status() == ToolmakingMenu.REPAIR && byIngot.materialUse() == 1
+                && ItemStack.matches(byIngot.result(), byNuggets.result())
+                && byNuggets.materialUse() + ninths(back) == 9 && back.stream().allMatch(s -> s.is(c.nugget())),
+                c.ingot() + ": one point spent " + byNuggets.materialUse() + " nuggets' worth of an ingot but returned " + back);
+        }
+        // Damage one ingot mends exactly: nothing comes back.
+        var exact = ironCore(h);
+        int damage = 1;
+        while (damage < exact.getMaxDamage()) {
+            exact.setDamageValue(damage);
+            if (ToolmakingMenu.planAtTable(exact, new ItemStack(Items.IRON_NUGGET, 64), null, false, false).materialUse() == 9) break;
+            damage++;
+        }
+        var spent = ToolmakingMenu.planAtTable(exact, new ItemStack(Items.IRON_INGOT, 3), null, false, false);
+        h.assertTrue(damage < exact.getMaxDamage() && spent.status() == ToolmakingMenu.REPAIR && spent.materialUse() == 1 && !spent.givesChange(),
+            "a fully spent ingot (damage " + damage + ") should give no change: " + spent.change() + " ingots, " + spent.nuggets() + " nuggets");
+        h.succeed();
+    }
+
+    /** #379: an ingot's nuggets of change need room too; the bench holds the repair, then pays once. */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void aFullInventoryHoldsAnIngotRepairUntilItsNuggetsFit(GameTestHelper h) {
+        var bench = new ProjectTableGameTests.Bench(h);
+        var menu = new ToolmakingMenu(7, bench.p.getInventory(), bench.table);
+        bench.p.containerMenu = menu;
+        menu.broadcastChanges();
+        var tool = OmniToolGameTests.fresh();
+        tool.setDamageValue(1);
+        var ingots = new ItemStack(Items.COPPER_INGOT, 2);
+        var reference = ToolmakingMenu.planAtTable(tool, new ItemStack(Items.COPPER_INGOT), bench.p, false, false);
+        h.assertTrue(reference.nuggets() > 0 && reference.change() == 0, "fixture: one point should leave nuggets of change");
+
+        var inventory = bench.p.getInventory();
+        for (int i = 0; i < inventory.items.size(); i++) inventory.items.set(i, new ItemStack(Items.DIRT, 64));
+        menu.getSlot(ToolmakingMenu.TOOL).set(tool.copy());
+        menu.getSlot(ToolmakingMenu.MATERIAL).set(ingots.copy());
+        h.assertTrue(menu.status() == ToolmakingMenu.CHANGE_NEEDS_ROOM && menu.detail() == 1 && menu.preview().isEmpty(),
+            "a full inventory should ask for room for one stack, status " + menu.status() + "/" + menu.detail());
+        menu.clicked(ToolmakingMenu.RESULT, 0, ClickType.PICKUP, bench.p);
+        h.assertTrue(menu.getCarried().isEmpty() && ItemStack.matches(menu.getSlot(ToolmakingMenu.MATERIAL).getItem(), ingots)
+            && ItemStack.matches(menu.getSlot(ToolmakingMenu.TOOL).getItem(), tool), "a held repair changed the tool or the ingots");
+
+        // A part stack of the same nuggets is room enough.
+        inventory.items.set(0, new ItemStack(AllItems.COPPER_NUGGET.get(), 64 - reference.nuggets()));
+        bench.p.tickCount = 0;
+        menu.broadcastChanges();
+        h.assertTrue(menu.status() == ToolmakingMenu.REPAIR && menu.changeNuggets(false) == reference.nuggets()
+            && ItemStack.matches(menu.preview(), reference.result()), "room in a nugget stack should allow the repair, status " + menu.status());
+        menu.clicked(ToolmakingMenu.RESULT, 0, ClickType.PICKUP, bench.p);
+        h.assertTrue(ItemStack.matches(menu.getCarried(), reference.result()) && menu.getSlot(ToolmakingMenu.MATERIAL).getItem().getCount() == 1
+            && inventory.items.get(0).getCount() == 64, "the repair should spend one ingot and fill the nugget stack exactly, slot 0 "
+                + inventory.items.get(0));
+        menu.setCarried(ItemStack.EMPTY);
+        menu.clicked(ToolmakingMenu.RESULT, 0, ClickType.PICKUP, bench.p);
+        h.assertTrue(menu.getCarried().isEmpty() && menu.getSlot(ToolmakingMenu.MATERIAL).getItem().getCount() == 1
+            && inventory.items.get(0).getCount() == 64, "a second click paid again");
         h.succeed();
     }
 
@@ -144,7 +222,7 @@ public final class BlockRepairChangeGameTests {
         h.succeed();
     }
 
-    /** A crafting grid hands back what a block does not mend; ingots alone keep the old rule. */
+    /** A crafting grid hands back what a block or an ingot does not mend. */
     @GameTest(template = "test_room", timeoutTicks = 20)
     public static void aCraftingGridGivesBackWhatABlockDoesNotMend(GameTestHelper h) {
         var level = h.getLevel();
@@ -160,7 +238,42 @@ public final class BlockRepairChangeGameTests {
             "the grid spent " + need + " nuggets' worth of 81 but left " + left);
         var ingots = CraftingInput.of(2, 1, List.of(tool, new ItemStack(Items.COPPER_INGOT)));
         var plain = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, ingots, level).orElseThrow().value();
-        h.assertTrue(plain.getRemainingItems(ingots).stream().allMatch(ItemStack::isEmpty), "an ingot repair should leave nothing behind");
+        var nuggets = plain.getRemainingItems(ingots);
+        h.assertTrue(nuggets.get(0).is(AllItems.COPPER_NUGGET.get()) && nuggets.get(1).isEmpty() && ninths(nuggets) + need == 9,
+            "an ingot repair should leave its " + (9 - need) + " unspent nuggets in the tool's slot, left " + nuggets);
+        h.succeed();
+    }
+
+    /** #379: in a real crafting table with a full inventory, the ingot's nuggets land in the emptied tool slot, paid once. */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void aCraftingTableReturnsAnIngotsNuggetsToTheGridOnce(GameTestHelper h) {
+        var bench = new ProjectTableGameTests.Bench(h);
+        var at = bench.at.east();
+        h.getLevel().setBlockAndUpdate(at, net.minecraft.world.level.block.Blocks.CRAFTING_TABLE.defaultBlockState());
+        var p = bench.p;
+        for (int i = 0; i < 36; i++) p.getInventory().setItem(i, new ItemStack(Items.DIRT, 64));
+        var menu = new net.minecraft.world.inventory.CraftingMenu(7, p.getInventory(),
+            net.minecraft.world.inventory.ContainerLevelAccess.create(h.getLevel(), at));
+        p.containerMenu = menu;
+        var tool = OmniToolGameTests.fresh();
+        tool.setDamageValue(1);
+        int need = OmniTool.repairNeed(tool);
+        menu.getSlot(1).set(tool.copy());
+        menu.getSlot(2).set(new ItemStack(Items.COPPER_INGOT, 2));
+        var mended = menu.getSlot(0).getItem().copy();
+        h.assertTrue(OmniTool.is(mended) && !mended.isDamaged(), "the grid did not offer the repair: " + mended);
+        menu.clicked(0, 0, ClickType.PICKUP, p);
+        h.assertTrue(OmniTool.is(menu.getCarried()) && !menu.getCarried().isDamaged() && menu.getSlot(1).getItem().is(AllItems.COPPER_NUGGET.get())
+            && menu.getSlot(1).getItem().getCount() == 9 - need && menu.getSlot(2).getItem().getCount() == 1,
+            "the repair should take one ingot and leave " + (9 - need) + " nuggets in the tool's slot: " + menu.getSlot(1).getItem()
+                + ", " + menu.getSlot(2).getItem());
+        h.assertTrue(p.getInventory().items.stream().allMatch(s -> s.is(Items.DIRT) && s.getCount() == 64)
+            && h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(p.blockPosition()).inflate(4)).isEmpty(),
+            "the change went to the full inventory or the ground instead of the grid");
+        menu.setCarried(ItemStack.EMPTY);
+        menu.clicked(0, 0, ClickType.PICKUP, p);
+        h.assertTrue(menu.getCarried().isEmpty() && menu.getSlot(2).getItem().getCount() == 1
+            && menu.getSlot(1).getItem().getCount() == 9 - need, "a second click paid again");
         h.succeed();
     }
 }
