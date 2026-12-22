@@ -479,4 +479,44 @@ public final class BuildersWandGameTests {
         h.assertTrue(wand.getDamageValue() == 2, "two uses cost " + wand.getDamageValue() + " durability");
         h.succeed();
     }
+
+    /**
+     * #222: Building practice counts each block a wand use places once, as if each had been placed by hand. NeoForge's
+     * item-use hook used to fire one extra place event for the first block of every use, so it counted twice.
+     */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void eachWandBlockCountsOnceForBuilding(GameTestHelper h) {
+        var p = builder(h);
+        var wand = p.getMainHandItem();
+        var planks = new ItemStack(Items.OAK_PLANKS);
+        BuildersWand.select(wand, planks);
+        // One plank by hand gives the per-block practice that every wand block must match.
+        p.setItemInHand(InteractionHand.MAIN_HAND, planks.copyWithCount(1));
+        var ground = new BlockPos(1, 1, 3);
+        h.setBlock(ground, Blocks.STONE);
+        h.setBlock(ground.above(), Blocks.AIR);
+        long before = BuilderSkill.marks(p);
+        h.assertTrue(useOn(p, h, ground, Direction.UP).consumesAction(), "the plank was not placed by hand");
+        long each = BuilderSkill.marks(p) - before;
+        h.assertTrue(each > 0, "placing a plank by hand gave no Building practice");
+
+        p.setItemInHand(InteractionHand.MAIN_HAND, wand);
+        p.getInventory().add(planks.copyWithCount(16));
+        var post = new BlockPos(1, 3, 1);
+        h.setBlock(post, Blocks.STONE);
+        row(h, post.east(), Direction.EAST, 3);
+        wand.set(BuildersWandContent.MODE.get(), BuildersWand.Mode.SINGLE);
+        before = BuilderSkill.marks(p);
+        h.assertTrue(useOn(p, h, post, Direction.EAST).consumesAction(), "the wand did not place a single block");
+        h.assertTrue(BuilderSkill.marks(p) - before == each, "one wand block gave " + (BuilderSkill.marks(p) - before) + " practice, not " + each);
+
+        h.setBlock(post.east(), Blocks.AIR);
+        wand.set(BuildersWandContent.MODE.get(), BuildersWand.Mode.LINE);
+        before = BuilderSkill.marks(p);
+        h.assertTrue(useOn(p, h, post, Direction.EAST).consumesAction(), "the wand did not build a line");
+        h.assertTrue(count(h, Blocks.OAK_PLANKS, post.east(), post.east(3)) == 3, "the line did not place three planks");
+        h.assertTrue(BuilderSkill.marks(p) - before == 3 * each, "three wand blocks gave " + (BuilderSkill.marks(p) - before) + " practice, not " + 3 * each);
+        h.assertTrue(p.getInventory().countItem(Items.OAK_PLANKS) == 12, "four wand blocks were not each paid once");
+        h.succeed();
+    }
 }
