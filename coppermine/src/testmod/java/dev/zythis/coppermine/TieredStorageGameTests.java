@@ -396,8 +396,9 @@ public final class TieredStorageGameTests {
             for (var pos : List.of(feed, barrel, drain, sink))
                 if (level.getBlockEntity(pos) instanceof Container c) seen += total(c);
             if (seen != 6) h.fail("items were lost or duplicated: " + seen);
-            // Upgrade once the first cobblestone has reached the barrel, while both hoppers are working.
-            if (!upgraded[0] && level.getBlockEntity(barrel) instanceof Container c && total(c) > 0) {
+            // Upgrade once the first cobblestone has left the feed, while both hoppers are working. The drain pulls each
+            // item out in the tick it arrives, so the barrel itself is seldom seen holding anything.
+            if (!upgraded[0] && total((Container) level.getBlockEntity(feed)) < 6) {
                 h.assertTrue(StorageUpgrade.upgrade(level, barrel, StorageTier.COPPER) == StorageUpgrade.Result.UPGRADED, "mid-transfer upgrade refused");
                 upgraded[0] = true;
             }
