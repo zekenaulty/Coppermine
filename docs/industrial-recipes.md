@@ -17,13 +17,29 @@ Check `/coppermine difficulty` before laying out a factory. JEI shows the active
 | 1 Pressure Frame | 2 iron sheets, 1 copper sheet | Crafting grid |
 | 8 Mill Bushings | 1 Pressure Frame | Mechanical Saw |
 | 1 Ceramic Seal | 2 quartz chips, 1 clay dust | Mechanical Press over an unheated basin |
+| 2 Ceramic Seals | 4 quartz chips, 2 clay dust | The same press. It runs this batch first whenever it fits |
 | 1 Thermal Regulator | 1 glass, 1 copper sheet, 1 Ceramic Seal, 1 smooth stone | Crafting grid |
 | 1 Reinforced Frame Bank | 4 Pressure Frames, 2 Ceramic Seals, 2 smooth stone | Crafting grid |
 | 1 Thermal Regulator Bank | 4 Thermal Regulators, 2 Pressure Frames, 2 glass | Crafting grid |
 
-A Fiber Mesh and a handful of four sand in running water supply the chips and dust for one seal. Fit the mesh on a powered sifting line as demand rises. Set the basin's output filter to Ceramic Seal for bulk processing. Chips and dust also have four-item conversion recipes. Keep bulk redstone and other press jobs separate.
+A Fiber Mesh and a handful of four sand in running water supply the chips and dust for one seal. Fit the mesh on a powered sifting line as demand rises.
 
 For one **pair of banks**, budget 6 frames, 4 regulators, 2 additional seals, 2 additional smooth stone and 2 additional glass. That expands to 12 iron sheets, 10 copper sheets, 6 seals, 6 smooth stone and 6 glass. These are the parts alone. The machine still needs its ordinary working components. The recipe book unlocks the grid recipes as you collect their ingredients. The six part IDs stay registered in every world so a later profile change preserves existing stock.
+
+### Pressing in a basin
+
+Load chips and dust two to one, for example 8 chips and 4 dust, then turn the crank. Every pair becomes seals, in either loading order, up to full stacks of 64 chips and 32 dust.
+
+When the press starts, it takes the recipe with the most ingredients that the basin can complete. It repeats that recipe until it no longer fits, then chooses again. It counts the basin's finished goods as ingredients too, so it can press what it just made.
+- Chips and dust have four-item conversions into quartz and clay balls. Four quartz make a quartz block, four quartz blocks make quartz bricks, and four clay balls make a clay block.
+- The two-seal batch outranks those conversions, so leftover chips or dust are only compacted after the seals are made.
+- A load with just one seal's worth beside four spare chips or dust, such as 4 chips and 1 dust or 2 chips and 4 dust, compacts the spare into quartz or a clay ball instead of making the seal.
+
+Set the basin's output filter to Ceramic Seal to make only seals. A filtered basin leaves the surplus in place. Take finished goods out, or filter, before loading other press jobs into the same basin.
+
+Under constant power the press starts on whatever it can make as each item arrives. Chips poured in alone become quartz before the dust follows. Load the dust first, or use the filter, when feeding a running press.
+
+The diamond chain behaves the same way. Eight coal dust and a flint make a carbon pellet with nothing competing for them. A heated press makes a diamond from eight fired carbon pellets and one quartz. Heat the basin before adding the quartz: an unheated basin turns four quartz into a quartz block. Quartz left over after the diamonds also becomes a quartz block, and nine diamonds left in the basin become a diamond block. Load eight pellets per quartz, and set the output filter to Diamond for repeated batches.
 
 ## Where the parts go
 

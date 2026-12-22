@@ -140,19 +140,30 @@ public final class IndustrialRecipeGameTests {
 
     // ---------------- #399: which basin recipe a press picks ----------------
     // Create picks when the press gains speed: the recipe with the most ingredient entries that the basin can
-    // complete, then repeats it while it still fits. A player fills the basin first and then turns a crank, so
-    // these rigs are loaded while unpowered and powered afterwards.
+    // complete, then repeats it while it still fits. Ingredients come from the input and output slots together,
+    // so finished goods can be pressed again. A player fills the basin first and then turns a crank, so these
+    // rigs are loaded while unpowered and powered afterwards.
 
     private static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
     private static Item chips() { return part("quartz_chips"); }
     private static Item clay() { return part("clay_dust"); }
     private static Item seal() { return part("ceramic_seal"); }
 
-    /** What each press output costs, per item made. Used to prove a run lost nothing. */
-    private static Map<Item, Map<Item, Integer>> costs() {
-        return Map.of(seal(), Map.of(chips(), 2, clay(), 1), Items.QUARTZ, Map.of(chips(), 4), Items.CLAY_BALL, Map.of(clay(), 4),
-                part("carbon_pellet"), Map.of(part("coal_dust"), 8, Items.FLINT, 1),
-                Items.DIAMOND, Map.of(part("fired_carbon_pellet"), 8, Items.QUARTZ, 1), Items.QUARTZ_BLOCK, Map.of(Items.QUARTZ, 4));
+    /**
+     * What each press output costs per item made, ordered so an output comes before anything it can be made from.
+     * Used to prove a run lost nothing, including goods pressed a second time.
+     */
+    private static List<Map.Entry<Item, Map<Item, Integer>>> costs() {
+        return List.of(
+                Map.entry(Items.QUARTZ_BRICKS, Map.of(Items.QUARTZ_BLOCK, 1)),
+                Map.entry(Items.DIAMOND_BLOCK, Map.of(Items.DIAMOND, 9)),
+                Map.entry(Items.DIAMOND, Map.of(part("fired_carbon_pellet"), 8, Items.QUARTZ, 1)),
+                Map.entry(Items.QUARTZ_BLOCK, Map.of(Items.QUARTZ, 4)),
+                Map.entry(Items.CLAY, Map.of(Items.CLAY_BALL, 4)),
+                Map.entry(seal(), Map.of(chips(), 2, clay(), 1)),
+                Map.entry(Items.QUARTZ, Map.of(chips(), 4)),
+                Map.entry(Items.CLAY_BALL, Map.of(clay(), 4)),
+                Map.entry(part("carbon_pellet"), Map.of(part("coal_dust"), 8, Items.FLINT, 1)));
     }
 
     private record Rig(GameTestHelper h, String name, BasinBlockEntity basin, MechanicalPressBlockEntity press, BlockPos head) {
@@ -230,22 +241,32 @@ public final class IndustrialRecipeGameTests {
                 .thenSucceed();
     }
 
+    /** Every item loaded is still in the basin or paid for something made, even goods made and then pressed again. */
     private static void balance(GameTestHelper h, String label, Map<Item, Integer> loaded, Rig r) {
-        var made = count(r.out());
-        var left = count(r.in());
+        balance(h, label, loaded, count(r.out()), count(r.in()), r.state());
+    }
+
+    private static void balance(GameTestHelper h, String label, Map<Item, Integer> loaded, Map<Item, Integer> made,
+                                Map<Item, Integer> left, String state) {
+        var held = new HashMap<Item, Integer>(made);
+        left.forEach((item, n) -> held.merge(item, n, Integer::sum));
         var spent = new HashMap<Item, Integer>();
-        for (var output : made.entrySet()) {
-            var cost = costs().get(output.getKey());
-            h.assertTrue(cost != null, label + " made an unexpected " + output.getKey() + "; " + r.state());
-            cost.forEach((input, n) -> spent.merge(input, n * output.getValue(), Integer::sum));
+        var outputs = new java.util.HashSet<Item>();
+        for (var recipe : costs()) {
+            var output = recipe.getKey();
+            outputs.add(output);
+            // All of this output ever made: what is still held or was spent later, less what was loaded as such.
+            int total = held.getOrDefault(output, 0) + spent.getOrDefault(output, 0) - loaded.getOrDefault(output, 0);
+            h.assertTrue(total >= 0, label + " lost " + output + "; loaded " + loaded + ", " + state);
+            recipe.getValue().forEach((input, n) -> spent.merge(input, n * total, Integer::sum));
         }
-        // Basin recipes draw only on the input side, so each loaded item is either still there or paid for an output.
-        var inputs = new java.util.HashSet<>(loaded.keySet());
-        inputs.addAll(left.keySet());
-        inputs.addAll(spent.keySet());
-        for (var input : inputs)
-            h.assertTrue(loaded.getOrDefault(input, 0) - left.getOrDefault(input, 0) == spent.getOrDefault(input, 0),
-                    label + " lost or created " + input + "; loaded " + loaded + ", " + r.state());
+        var items = new java.util.HashSet<>(loaded.keySet());
+        items.addAll(held.keySet());
+        items.addAll(spent.keySet());
+        for (var item : items)
+            if (!outputs.contains(item))
+                h.assertTrue(loaded.getOrDefault(item, 0) == held.getOrDefault(item, 0) + spent.getOrDefault(item, 0),
+                        label + " lost or created " + item + "; loaded " + loaded + ", " + state);
     }
 
     @GameTest(template = "test_room", timeoutTicks = 200)
@@ -283,9 +304,10 @@ public final class IndustrialRecipeGameTests {
         crank(h, loaded(h, false, null, chips(), 64, clay(), 32), Map.of(seal(), 32), Map.of());
     }
 
+    /** The surplus chips still compact, and the press packs that quartz into blocks, but only once every seal is made. */
     @GameTest(template = "test_room", timeoutTicks = 400)
-    public static void surplusChipsCompactToQuartzOnlyAfterEverySealIsMade(GameTestHelper h) {
-        crank(h, loaded(h, false, null, chips(), 64, clay(), 16), Map.of(seal(), 16, Items.QUARTZ, 8), Map.of());
+    public static void surplusChipsCompactOnlyAfterEverySealIsMade(GameTestHelper h) {
+        crank(h, loaded(h, false, null, chips(), 64, clay(), 16), Map.of(seal(), 16, Items.QUARTZ_BLOCK, 2), Map.of());
     }
 
     @GameTest(template = "test_room", timeoutTicks = 200)
@@ -398,6 +420,27 @@ public final class IndustrialRecipeGameTests {
     @GameTest(template = "test_room", timeoutTicks = 200)
     public static void surplusQuartzAfterADiamondIsRecordedAndConserved(GameTestHelper h) {
         probe(h, "heated 8 fired pellets + 5 quartz", loaded(h, true, null, part("fired_carbon_pellet"), 8, Items.QUARTZ, 5));
+    }
+
+    /** Diamonds left in the basin count as ingredients too: a second load can take the output to nine. */
+    @GameTest(template = "test_room", timeoutTicks = 400)
+    public static void diamondsLeftInTheBasinThroughASecondLoadAreRecordedAndConserved(GameTestHelper h) {
+        var r = rig(h, "second load", 3, 3, true);
+        var pellets = part("fired_carbon_pellet");
+        r.load(pellets, 64);
+        r.load(Items.QUARTZ, 8);
+        Map<Item, Integer> loaded = Map.of(pellets, 72, Items.QUARTZ, 9);
+        h.startSequence()
+                .thenExecuteAfter(10, r::power)
+                .thenWaitUntil(() -> h.assertTrue(r.idle() && count(r.in()).isEmpty(), "first load unfinished; " + r.state()))
+                .thenExecute(() -> { r.load(pellets, 8); r.load(Items.QUARTZ, 1); })
+                .thenIdle(120)
+                .thenExecute(() -> {
+                    h.assertTrue(r.idle(), "second load never settled; " + r.state());
+                    balance(h, "diamonds through a second load", loaded, r);
+                    LOG.info("#399 probe diamonds through a second load: loaded {}, made {}, left {}", loaded, count(r.out()), count(r.in()));
+                })
+                .thenSucceed();
     }
 
     @GameTest(template = "test_room", timeoutTicks = 200)
