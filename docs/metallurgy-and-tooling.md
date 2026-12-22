@@ -133,6 +133,8 @@ Craft the module from two iron sheets, a grindstone, two iron ingots, a smithing
 
 Choose **Placed item** to put the equipment on the left and a material or fitting beside it. The preview shows what taking the result will do. You can try a different choice or return to the workbench with both inputs.
 
+**Paying with blocks.** An ordinary storage block pays nine ingots (four shards for amethyst, four quartz for a quartz block). A [compressed block](resource-compression.md#paying-for-gear) pays everything it holds, up to 3,486,784,401 ingots for a tier 9 iron block. The bench spends only what the work costs, from one block at a time, and gives back the rest. Change comes as the fewest items of the same family: compressed blocks, then ordinary blocks, then loose ingots. If your inventory has no room for the change, the bench asks you to make room and spends nothing.
+
 Choose **Equipped item** to work on equipment you are wearing or holding. Use the slot arrows to select the item, put its material or fitting in **Material**, and review the preview and cost before choosing **Apply**. The item stays in its slot. This includes upgrading an equipped Work Belt from its own built-in table; its stored contents and installed modules stay with it. Selecting a slot or viewing a preview spends nothing. Automatic powered winding still uses **Placed item** at a turning Advanced Refinery.
 
 * **Mend.** A worn tool and its own core metal default to repair. The preview shows the durability restored and the number of ingots used. Choose **Invest instead** to spend that metal on development, or **Repair instead** to switch back.

@@ -47,7 +47,7 @@ public final class MetalworkGameTests {
         EquipmentProgress.refreshDurability(armor);
         var plan=bulk(armor,item("bronze_block"),64);
         var paid=plan.result();
-        h.assertTrue(plan.materialUse()==1&&plan.change().getCount()==1&&plan.change().is(item("bronze_ingot"))
+        h.assertTrue(plan.materialUse()==1&&plan.change()==1&&Metalwork.change(new ItemStack(item("bronze_block")),plan.change()).getFirst().is(item("bronze_ingot"))
             &&EquipmentProgress.units(paid)==32&&paid.getMaxDamage()==armor.getMaxDamage()
             &&EquipmentProgress.coreTier(paid)==0&&Metalwork.paid(paid,item("bronze_ingot"))==4,"32/32 core overpayment");
         h.assertTrue(bulk(paid,item("bronze_ingot"),64).result().isEmpty(),"recharged a prepaid core");
@@ -57,7 +57,7 @@ public final class MetalworkGameTests {
         var pistol=bulk(new ItemStack(FlintlockContent.PISTOL.get()),Items.COPPER_BLOCK,64).result();
         var upgrade=bulk(pistol,Items.IRON_BLOCK,64);
         h.assertTrue(PistolProgression.investments(pistol)==16&&PistolProgression.investments(upgrade.result())==16
-            &&upgrade.materialUse()==1&&upgrade.change().getCount()==1&&PistolProgression.metal(upgrade.result(),Items.IRON_INGOT)==4
+            &&upgrade.materialUse()==1&&upgrade.change()==1&&PistolProgression.metal(upgrade.result(),Items.IRON_INGOT)==4
             &&upgrade.result().getMaxDamage()==pistol.getMaxDamage(),"pistol core bypassed 16 cap");
         h.succeed();
     }
@@ -89,7 +89,7 @@ public final class MetalworkGameTests {
         h.assertTrue(hints.contains("+0.20 speed")&&hints.contains("1, 2, 2, 3")&&hints.contains("80%")
             &&hints.contains("8 items")&&hints.contains("Mining 3")&&hints.contains("Toolmaking Module"),"incorrect Shift / JEI stats "+hints);
         var iron=ToolmakingMenu.quote(tool,new ItemStack(Items.IRON_BLOCK),null,true,true,true);
-        h.assertTrue(iron.materialUse()==1&&iron.change().getCount()==1&&OmniTool.upgrades(iron.result()).units(Items.IRON_INGOT)==4,
+        h.assertTrue(iron.materialUse()==1&&iron.change()==1&&OmniTool.upgrades(iron.result()).units(Items.IRON_INGOT)==4,
             "block did not cover the first four units with one item left");
         h.assertTrue(ToolmakingMenu.planAtTable(tool,new ItemStack(Items.IRON_BLOCK),null,true,false).result().isEmpty()
             &&Metalwork.payment(new ItemStack(Items.CUT_COPPER))==null,"block bypassed eligibility");
@@ -98,7 +98,7 @@ public final class MetalworkGameTests {
         var next=bulk(chest,item("bronze_block"),1).result();
         next.setDamageValue(81);
         var fix=ToolmakingMenu.planAtTable(next,new ItemStack(item("bronze_block")),null,false,false);
-        h.assertTrue(fix.status()==ToolmakingMenu.REPAIR&&fix.change().getCount()==7&&fix.result().getDamageValue()==0
+        h.assertTrue(fix.status()==ToolmakingMenu.REPAIR&&fix.change()==7&&fix.result().getDamageValue()==0
             &&next.getDamageValue()==81&&Metalwork.paid(fix.result(),item("bronze_ingot"))==4,"core repair changed paid units or spent excess");
         var pistol=new ItemStack(FlintlockContent.PISTOL.get());
         var haste=bulk(pistol,Items.REDSTONE,64);

@@ -1,5 +1,7 @@
 package dev.zythis.coppermine;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -12,10 +14,20 @@ import net.minecraft.world.item.Items;
 /** Prices and per-material progress for the three kinds of workpiece. Never edits a quoted input. */
 public final class Metalwork {
     private Metalwork(){}
-    public record Payment(Item item,int value){}
-    /** Only solid, known storage forms. Cut, waxed, raw and decorative variants are not ingots. */
+    /** What one item of a material pays: {@code value} loose units of {@code item}, an ingot or its equivalent. */
+    public record Payment(Item item,long value){}
+    /**
+     * Only solid, known storage forms. Cut, waxed, raw and decorative variants are not ingots. A plain compressed block
+     * (#379) pays its family base's value for every base item it holds, so a tier 9 iron block pays 3,486,784,401
+     * ingots: exactly what unpacking it would, and nothing more.
+     */
     public static Payment payment(ItemStack stack){
         if(stack.isEmpty())return null;
+        var base=ResourceCompression.base(stack);
+        if(base!=null){
+            var unit=payment(new ItemStack(base));
+            return unit==null?null:new Payment(unit.item(),Math.multiplyExact(unit.value(),ResourceCompression.units(stack)));
+        }
         if(OmniMaterial.of(stack)!=null)return new Payment(stack.getItem(),1);
         var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
         if(!id.getPath().endsWith("_block"))return null;
@@ -28,6 +40,25 @@ public final class Metalwork {
         };
         if(OmniMaterial.of(item)==null)return null;
         return new Payment(item,item==Items.AMETHYST_SHARD||item==Items.QUARTZ?4:9);
+    }
+    /**
+     * {@code units} loose units of what {@code material} pays, given back as the fewest items of the same family: its
+     * compressed tiers and ordinary blocks first, then loose units. They add up to exactly {@code units}.
+     */
+    public static List<ItemStack> change(ItemStack material,long units){
+        if(units<0)throw new IllegalArgumentException("Negative change "+units);
+        var payment=payment(material);
+        if(payment==null||units==0)return List.of();
+        // The storage block the material counts in: a compressed block's family base, or an ordinary block itself.
+        var base=ResourceCompression.base(material);
+        var family=base!=null?base:payment.value()>1?material.getItem():null;
+        long per=family==null?1:payment(new ItemStack(family)).value();
+        var out=new ArrayList<ItemStack>();
+        if(family!=null)out.addAll(ResourceCompression.denominations(family,units/per));
+        long loose=family==null?units:units%per;
+        for(int max=payment.item().getDefaultMaxStackSize();loose>0;loose-=Math.min(loose,max))
+            out.add(new ItemStack(payment.item(),(int)Math.min(loose,max)));
+        return out;
     }
     public static int cost(int paid){
         return (int)Math.ceil(CopperlineConfig.investBaseCost()*(1+CopperlineConfig.investCostGrowth()*Math.max(0,paid))-1e-9);

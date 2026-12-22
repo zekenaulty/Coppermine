@@ -60,7 +60,7 @@ public final class EquipmentGuide {
         var lines=new ArrayList<Component>();
         String station=ToolmakingMenu.requiresModule(gear,input,true)?" • Toolmaking Module":"";
         lines.add(Component.literal("Project Table → Equipment"+station));
-        if(payment.value()>1)lines.add(Component.literal("1 block = "+payment.value()+" items • Excess returned"));
+        if(payment.value()>1)lines.add(Component.literal("1 block = "+String.format(java.util.Locale.US,"%,d",payment.value())+" items • Excess returned"));
         lines.add(Component.literal("Unit costs "+Metalwork.cost(0)+", "+Metalwork.cost(1)+", "+Metalwork.cost(2)+", "+Metalwork.cost(3)+"… • Repeats "+Metalwork.falloffPercent()+"%"));
         lines.add(Component.literal((omni?"Omni":pistol?"Flintlock":"Armor")+" • "+gains(m,1,omni,pistol)));
         if(omni)m.trait().ifPresent(t->lines.add(Component.literal(OmniMaterial.TRAIT_UNITS+" units • ")
