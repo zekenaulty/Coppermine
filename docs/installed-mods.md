@@ -27,3 +27,5 @@ Minecraft Java 1.21.1 with NeoForge 21.1.268. The [download lock](../coppermine/
 | Ponder | 1.0.82+mc1.21.1 | Create’s interactive in-game demonstrations |
 
 Ender IO, Powah and the Thermal mods remain outside this release. The kiln’s side configuration is part of Coppermine.
+
+For per-mod integration points, mixins, risks, and verification checks across these dependencies, see [dependency-integrations.md](dependency-integrations.md).
