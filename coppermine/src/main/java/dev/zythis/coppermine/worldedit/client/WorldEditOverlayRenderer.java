@@ -100,6 +100,14 @@ public final class WorldEditOverlayRenderer {
     private static void renderCuboid(PoseStack pose, VertexConsumer lines, CuboidSelection selection) {
         BlockPos pos1 = selection.getPos1();
         BlockPos pos2 = selection.getPos2();
+        // Outline the entire selected block until the second corner defines the region.
+        if (pos1 == null || pos2 == null) {
+            BlockPos corner = pos1 != null ? pos1 : pos2;
+            if (corner != null) {
+                box(pose, lines, new AABB(corner).inflate(0.003), pos1 != null ? POS1 : POS2);
+            }
+            return;
+        }
         if (selection.isComplete()) {
             BlockPos min = selection.getMin();
             BlockPos max = selection.getMax();
