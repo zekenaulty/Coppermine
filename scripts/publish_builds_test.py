@@ -69,7 +69,8 @@ class PublishBuildsTests(unittest.TestCase):
         self.assertEqual((info["minecraft"], info["neoforge"]), (self.base["minecraft"], self.base["neoforge"]))
         self.assertIn({"id": "create", "range": "[6.0.10,6.1)", "side": "BOTH", "pinned": "6.0.10"}, info["requires"])
         readme = (self.builds / "README.md").read_text()
-        for text in (short, digest, "latest/coppermine.jar", "git clone --single-branch", "mods.lock.json"):
+        for text in (short, digest, "latest/coppermine.jar", "git clone --single-branch", "mods.lock.json",
+                     f"/versions/{version}/{short}/{name}.sha256", "up to five minutes"):
             self.assertIn(text, readme)
         self.assertEqual(sorted(changed), sorted([
             ".gitattributes", "README.md", "latest/build.json", "latest/coppermine.jar", "latest/coppermine.jar.sha256",

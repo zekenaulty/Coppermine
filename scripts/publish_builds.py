@@ -127,6 +127,7 @@ def published(tree, folder, name):
 
 def readme(builds):
     latest = builds[0]
+    fixed = f"{RAW}/versions/{latest['version']}/{latest['commit'][:12]}/{runtime_name(latest['version'])}"
     lines = [
         f"# {latest['name']} builds",
         "",
@@ -138,12 +139,17 @@ def readme(builds):
         "",
         f"- **Latest:** [{LATEST}]({RAW}/latest/{LATEST}) ([SHA-256]({RAW}/latest/{LATEST}.sha256), "
         f"[build.json]({RAW}/latest/build.json)): version {latest['version']}, "
-        f"[{latest['commit'][:12]}](https://github.com/{REPO}/commit/{latest['commit']}).",
+        f"[{latest['commit'][:12]}](https://github.com/{REPO}/commit/{latest['commit']}). The same jar at an address "
+        f"that never changes: [{runtime_name(latest['version'])}]({fixed}) ([SHA-256]({fixed}.sha256)).",
         "- **Every build** stays at `versions/<version>/<commit>/`, listed below. A newer build never replaces an "
         "older one there; only `latest/` moves.",
         "",
         "Check a download before you use it: `sha256sum -c coppermine.jar.sha256` (Linux or macOS), or "
         "`Get-FileHash coppermine.jar -Algorithm SHA256` in PowerShell and compare it with the `.sha256` file.",
+        "",
+        "`latest/` moves with every build, and GitHub caches downloads for up to five minutes. A jar and checksum "
+        "fetched from `latest/` just after a new build can come from two different builds and fail the check. Use the "
+        "fixed address above, or try again a few minutes later.",
         "",
         "## What this jar is",
         "",
