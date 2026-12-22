@@ -831,7 +831,7 @@
   "quest.2B2D57129CA8B101.quest_desc": [
     "Two netherite sheets upgrade the Diamond Mesh. Each sheet is pressed from a netherite ingot, so your first netherite still comes from the Nether: ancient debris smelts into scrap, and four scrap with four gold ingots make an ingot.",
     "After that, gravel finds more: Gravel → Netherite Fleck (one roll in a hundred) → nine flecks craft one Ancient Debris → smelt it into Netherite Scrap → four scrap and four gold ingots make a Netherite Ingot.",
-    "That is about 3,600 gravel rolls an ingot: about one an hour from a Quarry Refinery or a bare Advanced Refinery at 256 RPM, and about 32 at full drive. An Advanced Refinery on Refine packs the flecks and fires the debris to scrap by itself.",
+    "That is about 3,600 gravel rolls an ingot: about one an hour from a Quarry Refinery or a bare Advanced Refinery at 256 RPM, and about 32 at full drive. With Refine on, an Advanced Refinery packs the flecks and fires Ancient Debris to scrap by itself, including debris you put in its drawers. Pause Refine to keep stored debris and flecks as they are.",
     "The mesh and its flecks survive fire and lava.",
     "Upgrade at a crafting table: Diamond Mesh + 2 × Netherite Sheet. The recipe is the same in every profile.",
     "Each roll keeps everything the Diamond Mesh gives and adds:",

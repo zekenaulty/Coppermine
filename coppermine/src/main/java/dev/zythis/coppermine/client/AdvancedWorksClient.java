@@ -18,7 +18,7 @@ public final class AdvancedWorksClient {
     public static final class PlantScreen extends TransferDockScreen<AdvancedRefineryMenu> {
         private static final String[] LANE_NAMES={"Cobble","Deep","Refine","Andes."};
         private static final String[] LANE_HELP={"Generate and process cobblestone on the selected line.","Generate and process deepslate.",
-                "Pack and wash mineral fines, then fire their washed piles in the kiln.","Produce andesite using spare lava above the operating reserve."};
+                "Pack and wash mineral fines, then fire their washed piles in the kiln. Also packs Netherite Flecks and fires any Ancient Debris in the drawers, yours or packed, to scrap. Paused, it leaves both alone.","Produce andesite using spare lava above the operating reserve."};
         private static final AdvancedRefineryEntity.CobbleRoute[] ROUTES=AdvancedRefineryEntity.CobbleRoute.values();
         private static final String ROUTE_KEY="gui.coppermine.refinery.route.";
         private final Button[] toggles = new Button[4];
