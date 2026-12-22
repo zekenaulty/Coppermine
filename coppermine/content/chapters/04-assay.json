@@ -11,7 +11,7 @@
         "Ada kept two receipts folded around a pinch of grit. Both say “one measure of iron fines.” One clerk paid out twice what the other did. “Before somebody loses their job,” she wrote, “I’d like to see their pans.”",
         "Put gravel into the top of a turning Create Millstone. Right-click it to collect iron fines and flint. A hand crank on the bottom shaft can run a small test. For steady batches, drive the bottom axle or mesh a turning cogwheel with the side.",
         "Only have cobblestone? Mill it to sand, put the sand back through for gravel, then mill the gravel. Start with two gravel if you want to compare both receipts. Keep the flint.",
-        "Ada wiped a black streak from the lip of the pan. Coal dust sometimes turns up with the flint. Each gravel has a one-in-eight chance. One pinch in the fuel slot fires one item, even a whole pile of fines. Save eight pinches to make a piece of coal in the crafting grid."
+        "Ada wiped a black streak from the lip of the pan. Coal dust sometimes turns up with the flint: each milled gravel has an 18.75% (three-in-sixteen) chance. One pinch in the fuel slot fires one item, even a whole pile of fines. Save eight pinches to make a piece of coal in the crafting grid."
       ],
       "icon": "coppermine:iron_fines", "x": -5, "y": 0,
       "tasks": [{"type":"advancement","value":"coppermine:assay/first_sample","title":"Hold a sample of iron fines"}],
@@ -36,7 +36,7 @@
       "text": [
         "“The old crushing shed still has both wheels,” Ada wrote. “Bring me a mill sample big enough to weigh. I’ll put your name on the pair.”",
         "Place and run your own Millstone to earn Create’s milling advancement. Collect nine iron fines in one stack or one dry iron pile. Nine dug gravel need just one pass each. A steadily driven mill can work through them while you build the wash stand.",
-        "Claim two Crushing Wheels on this card, once per team. For another pair, Create’s normal recipe uses 21 powered Mechanical Crafters in the shape shown in JEI, with 16 andesite alloy, four planks and one stone. One craft makes both wheels."
+        "Claim two Crushing Wheels on this card, once per team. For another pair, Create’s recipe uses 21 powered Mechanical Crafters in the shape shown in JEI, with 16 andesite alloy, four planks and one stone (on Expert and Extreme, check JEI for the Mechanical Crafter’s industrial parts). One craft makes both wheels."
       ],
       "icon": "create:crushing_wheel", "x": -2, "y": 1.5, "requires": ["assay.first_sample"],
       "tasks": [{"type":"advancement","value":"coppermine:assay/mill_batch","title":"Earn Create’s mill credit and weigh nine iron fines"}],
@@ -62,7 +62,7 @@
         "A mill can sift out the iron. The crusher breaks the rest of the gravel open. Lay out three sample spaces for a single run.",
         "Mount the two Crushing Wheels at the same height with one empty block between them and parallel horizontal axles. Looking straight at both faces, the left wheel should turn clockwise and the right counterclockwise. Their inner edges both move down into the gap.",
         "One simple drive uses a separate water wheel and shaft behind each crusher. Stagger the drives to keep the water streams apart. Use opposite currents, then check the inner edges. Drop one gravel into the gap from above and catch the fines below. Stay clear of the gap yourself.",
-        "Hold iron, copper and zinc fines together. Each crushed gravel gives one of each and one Clay Dust. Set aside four clay dust and craft them into a clay ball. Each gravel through the wheels also has a one-in-two chance of a Coal Dust. Sand through the wheels gives a whole clay ball and sometimes gold fines. Gold is unnecessary for this ledger."
+        "Hold iron, copper and zinc fines together. Each crushed gravel gives one of each and one Clay Dust. Set aside four clay dust and craft them into a clay ball. Each gravel through the wheels also has a 70% chance of a Coal Dust. Sand through the wheels gives a whole clay ball and sometimes gold fines. Gold is unnecessary for this ledger."
       ],
       "icon": "coppermine:zinc_fines", "x": 1, "y": 1.5, "requires": ["assay.wheel_commission"],
       "tasks": [{"type":"advancement","value":"coppermine:assay/wheel_trial","title":"Hold the three recoverable gravel fractions together"}],

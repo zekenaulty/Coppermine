@@ -104,8 +104,8 @@
       "journal": "The receiver reached brass heat. Ada has opened the drawings for the next set of solar upgrades.",
       "text": [
         "Ada circled the empty burner stand in chalk. “No fortress on this route, and brass melts at nine hundred degrees. Bring the sun indoors through one insulated pipe.”",
-        "For three Solar Thermal Panels, lay three Glass across the top, a Zinc Ingot between two Copper Sheets in the middle and an Iron Ingot between two Andesite Alloy below. For a Solar Heat Receiver, wrap a Stone Crucible or Furnace in Copper Sheets, Iron Ingots, Glass and Smooth Stone or Bricks.",
-        "For eight Coppermine Conduits, put an Andesite Alloy between two Copper Sheets in both the top and bottom rows. Across the middle, place Redstone Dust, a Shaft and a Fluid Pipe in that order. Use mined dust, or crush Cobbled Deepslate and craft four Redstone Grit into one dust. Leave Shaft off for a heat line.",
+        "Check JEI for your active difficulty’s solar recipes. On Normal, three Solar Thermal Panels use three Glass across the top, a Zinc Ingot between two Copper Sheets in the middle and an Iron Ingot between two Andesite Alloy below, and a Solar Heat Receiver wraps a Stone Crucible or Furnace in three Copper Sheets, two Iron Ingots, Glass and two Smooth Stone or Bricks (Easy uses Copper Ingots and plain Stone; Expert replaces two sheets with a Pressure Frame and Thermal Regulator; Extreme uses a Reinforced Frame Bank and Thermal Regulator).",
+        "For eight Coppermine Conduits on Normal, put an Andesite Alloy between two Copper Sheets in both the top and bottom rows, with Redstone Dust, a Shaft and a Fluid Pipe across the middle (Easy uses two Copper Sheets; Expert adds a Pressure Frame and Ceramic Seal; Extreme uses a Reinforced Frame Bank and Thermal Regulator; see JEI). Use mined dust, or crush Cobbled Deepslate and craft four Redstone Grit into one dust. Leave Shaft off for a heat line.",
         "Lay touching Solar Thermal Panels in a flat open-sky array. Touching panels pool their heat laterally—attach a Coppermine Conduit to any single edge or underside of the array and route it to your Solar Heat Receiver with no bottleneck. Under clear midday sun, 3+ panels reach Smouldering, 9+ panels (a 3×3 array) reach Kindled heat for Create Brass mixing, Diamond pressing, Steam Boilers and Integrated Kilns, and 24+ panels reach Seething superheat. Empty your hands and right-click any panel or receiver, open a conduit with an Omni Tool, or wear Engineer’s Goggles to read the live wattage.",
         "Stand near a receiver delivering Kindled heat to learn the solar drawings. Its owner also learns them while online. You can check the heat by using a connected panel with both hands empty. These plans upgrade generators and batteries in The Power Line. The base electrical equipment works without this trial."
       ]
@@ -157,7 +157,7 @@
       "text": [
         "Ada’s form has spaces for sand, gravel and fines. “Please leave me the middle one,” the road crew wrote. “Last week we got a sack of iron and nothing to bed the rails on.”",
         "Use ordinary sand in a powered Create Millstone. After it produces gravel, crouch-use a sheet of paper (or a working Omni-Tool) on that Millstone. The mark remains even when the stock leaves or the drive stops. You keep the paper. The mill can be part of your existing line.",
-        "Filing the drawing pays 12 XP and opens the 48 XP Mechanical Drill in /coppermine shop. Set a powered drill facing the spot where your generator makes cobble. The crew may also claim two chutes. Pin the Milling Column plan at a Project Table or look it up in JEI.",
+        "Filing the drawing pays 12 XP and satisfies the Mechanical Drill lesson in /coppermine shop (39 XP on Easy, 48 XP on Normal, 72 XP on Expert after crafting one drill there, or factory-only on Extreme). Set a powered drill facing the spot where your generator makes cobble. The crew may also claim two chutes. Pin the Milling Column plan at a Project Table or look it up in JEI.",
         "Mill gravel for guaranteed flint and iron fines. Two charcoal and one flint make one Gunpowder in the small shaped crafting recipe shown in JEI; an unheated Mechanical Mixer makes two from the same ingredients. Charcoal is used directly, so this powder route leaves the Coal Dust carbon chain intact."
       ],
       "rewards": [
@@ -212,7 +212,7 @@
       "text": [
         "The crushing shed and the mill both handled the same grey gravel. Only the shed sent a copper sample. Ada asks you to sign the drawing at the machine that did the work.",
         "Run ordinary gravel through a powered native Create Crushing Wheel pair. After it pays its metal fines, crouch-use paper on either Crushing Wheel. You do not need to catch the output, rebuild your drive, or keep the wheels spinning. For your first wheel pair see The Assay Office.",
-        "Filing the crushing drawing pays 20 XP. The crew can claim a gearbox for the compact drawing."
+        "Filing the crushing drawing pays 20 XP. The crew can claim a gearbox for the compact drawing (or as a spare on Easy, where the crusher omits it)."
       ],
       "rewards": [
         "quarry_roll_gearbox"
@@ -237,7 +237,7 @@
       ],
       "journal": "I collected the crusher kit. Its gearbox fits between the two rolls, leaving the crew room to reach the hopper.",
       "text": [
-        "At the Project Table, fit two Crushing Wheels, one gearbox, one chute and an andesite casing into a Paired Roll Crusher. A newly placed kit occupies one block. The two rolls are visible through the top.",
+        "Check Paired Roll Crusher in JEI for your active difficulty. On Normal, fit two Crushing Wheels, one gearbox, one chute and an andesite casing at the Project Table (Easy omits the gearbox; Expert adds two Pressure Frames; Extreme uses two Reinforced Frame Banks and two Geared Tool Bearings). A newly placed kit occupies one block. The two rolls are visible through the top.",
         "Connect a shaft to either side collar. Either rotation runs the rolls inward. Allow 1,024 SU at 64 RPM for the two wheels. Feed gravel from above and collect every product below.",
         "Try a Milling Column on two passes above the crusher for a mixed-metal line. An older, already placed two-block crusher keeps its two outside drives. Leave it working, or mine it with both heads loaded and place the recovered kit to use the single housing.",
         "Sand has a separate crushing route: one clay ball is guaranteed, with a 15% chance of Gold Fines. For an earlier washing branch, fan-wash sand for its existing clay chance plus a 10% Gold Fines chance, or gravel for its existing flint and iron-nugget chances plus a 25% Tin Fines chance. Each branch consumes its feed."
@@ -266,7 +266,7 @@
       "journal": "The crate on the morning train held two millstones and the rolls. By supper the siding had sent back copper, iron, zinc and clay.",
       "text": [
         "“Room for one crate,” says the waybill. Ada has crossed out a list of buildings and written down the parts that did the work.",
-        "File both the Millstone and Crushing Wheel drawings. Keep two Create Millstones loose for this plan. You can leave the Milling Column for a separate line. At the Project Table, combine the two Millstones with a chute, an empty Paired Roll Crusher and an andesite casing. Collect the Quarry Refinery yourself and claim its two hoppers.",
+        "File both the Millstone and Crushing Wheel drawings. Keep two Create Millstones loose for this plan. You can leave the Milling Column for a separate line. Check Quarry Refinery in JEI: on Normal, combine the two Millstones with a chute, an empty Paired Roll Crusher and an andesite casing at the Project Table (Easy omits the casing; Expert adds two Pressure Frames; Extreme uses two Reinforced Frame Banks and two Geared Tool Bearings). Collect the Quarry Refinery yourself and claim its two hoppers.",
         "Connect either side shaft and start at 32 RPM with one standard compact water mill. Feed ordinary cobblestone above. Empty both hands and use the upper front or a side. Sand uses one stone and Gravel uses two. Both settings bypass the rolls and any mesh, and keep old mixed stock out of the bottom hopper. Full line runs both stones and then the rolls. A lever pauses the line mid-batch."
       ],
       "requires": [
@@ -435,7 +435,7 @@
       ],
       "journal": "The old quarry fits under a single work surface. Ada has stopped counting belts and started counting orders.",
       "text": [
-        "Fabricate Twin-source Refinery Works in the Project Table from two empty Cobble Crucibles, a Deepslate Crucible Core, a Gearbox, a Paired Roll Crusher and a Quarry Refinery. Combine the works with a Project Table, Integrated Kiln, Thermal Exchanger and Hydraulic Washing Chamber. The milling, crushing, kiln, water-fan and lava-fan lessons open the constituent drawings; brass and lapis are not required. JEI lists both fabrication plans. A packed table or kiln carries its items into the new drawer; empty the other parts before combining them.",
+        "Fabricate Twin-source Refinery Works in the Project Table, then combine it with a Project Table, Integrated Kiln, Thermal Exchanger and Hydraulic Washing Chamber. The milling, crushing, kiln, water-fan and lava-fan lessons open the constituent drawings, and Normal, Expert and Extreme also require the two live Works trials on the Refinery Works plan. Easy and Normal need no brass or lapis; Expert and Extreme add industrial parts and a brass Geared Tool Bearing (check JEI for the active mode's exact plans). A packed table or kiln carries its items into the new drawer; empty the other parts before combining them.",
         "Fill the new block with one water bucket and one lava bucket. Connect shaft power at either side. These are retained operating media. Fit any of the Fiber, Iron, Copper, Brass, Gold and Diamond Meshes in their six labeled Plant slots. Gravel crush is the default cobblestone route: it keeps the base metal outputs and uses the highest-tier fitted mesh with a matching recipe on every charge. That mesh retains every earlier tier’s products; older fitted meshes do not dilute its yield. The screen shows the active mesh. Refine also offers Gravel wash, Sand crush and Sand wash; only Gravel crush uses the fitted meshes. Washing turns each packed metal-fines pile into two washed piles, then the fan kiln produces ingots. Redstone grit, luminous grit, quartz chips and lapis concentrate consolidate automatically in the shared drawer.",
         "Ordinary use opens the Project Table grid and counted drawer. Plant opens the machine controls; crouch-use also opens Plant. Crouch-use a Barrel Drawer to expand the same storage. Higher RPM accelerates this advanced fan stage. Four golems can share this workbench. A redstone signal pauses the refinery. Mining it packs inventories, meshes, fluids, pinned recipes and pending output. Claim an extra packed drawer here for the new production line.",
         "Set a connected face to Products in Sides to export finished drawer stock, completed smelting and crafting results, and completed byproducts waiting behind a full drawer. Refine keeps mineral intermediates for finishing while it is enabled. Storage gives deliberate access to raw drawer stock; Output still means the pinned crafting result. Zinc washing also yields Gunpowder: 1/18 chance per loose fine, or 50% per nine-fines pile, with the existing metal yield preserved."
@@ -720,7 +720,8 @@
         "coppermine:quarry/made_refinery_works"
       ],
       "text": [
-        "At a Project Table, fabricate the Twin-source Refinery Works from two empty Cobble Crucibles, a Deepslate Crucible Core, a Gearbox, a Paired Roll Crusher and a Quarry Refinery. It needs the milling and crushing lessons.",
+        "At a Project Table, fabricate the Twin-source Refinery Works from two empty Cobble Crucibles, a Deepslate Crucible Core, a Gearbox, a Paired Roll Crusher and a Quarry Refinery on Easy and Normal. Expert adds a Pressure Frame and a Geared Tool Bearing; Extreme uses a Reinforced Frame Bank, a Geared Tool Bearing and a Thermal Regulator Bank. Check JEI for the active mode's exact grid.",
+        "Easy needs the milling and crushing lessons. Normal, Expert and Extreme also require witnessing two live Works runs within 8 blocks: crushing cobbled deepslate into Redstone Grit at a Paired Roll Crusher, and running cobblestone on Full line without a mesh until iron, copper and zinc fines reach a Quarry Refinery's output tray (crouch-use paper on an automated machine to opt into its next charge).",
         "It is the heart of the Advanced Refinery: combine it with a Project Table, an Integrated Kiln, a Thermal Exchanger and a Hydraulic Washing Chamber in the next plan."
       ],
       "requires": [

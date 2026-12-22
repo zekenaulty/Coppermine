@@ -300,8 +300,8 @@ public final class ToolmakingClient {
         private Component operationHelp(boolean wearing){
             var help=Component.empty();
             for(var line:quoteLines())help.append(line).append("\n");
-            if(!menu.preview().isEmpty())help.append(wearing?text("apply_help","Apply while equipped.")
-                    :text("take_help","Take the result to pay."));
+            if(!menu.preview().isEmpty())help.append(wearing?text("apply_help","Apply the work to the selected item while it remains equipped.")
+                    :text("take_help","Take the result to complete the work and pay this cost."));
             return help;
         }
 
