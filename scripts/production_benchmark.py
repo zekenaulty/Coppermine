@@ -29,6 +29,7 @@ RERUN = [
     "player break speed, Mining practice or pocket XP",
 ]
 ABOUT = ("One hour (72,000 ticks) of real production code under Expert progression rules. Exact values must match. "
+         "Near values follow a fixed process but shift slightly with random draws, and may move by one percent. "
          "Seeded values come from fixed seeds and may move by their tolerance. Rebaseline only on purpose, with "
          "scripts/production_benchmark.py rebaseline LOG, and explain the change in the pull request.")
 
