@@ -12,7 +12,7 @@ Headless GameTests ([copperline-verify](../copperline-verify/SKILL.md)) can't se
 - **Ask before launching a client.** Never open a Minecraft window on the owner's desktop without asking. Check whether a client is already running first.
 - **Played worlds are never test fixtures.** Copy a closed world to a new folder before any diagnosis, migration or command.
 - **The source snapshot holds no played worlds.** `git clean` or a reset can't recover a player's table inventory.
-- **Ask before paying.** Paid image or model requests (OpenAI Images, Responses) cost money. Ask first; [copperline-retexture](../copperline-retexture/SKILL.md) covers art.
+- **Ask before paying.** Paid image or model requests (OpenAI Images, Responses) cost money. Ask first; [copperline-retexture](../copperline-retexture/SKILL.md) covers art, including Claude's limited standing art authorization.
 
 ## Know which build the player has
 

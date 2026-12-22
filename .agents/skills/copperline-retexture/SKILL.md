@@ -7,7 +7,14 @@ description: Finds Copperline art in Google Drive or local checkouts, updates re
 
 ## Spending money
 
-Image requests are paid. They are `copperline_pack.py paint`, `block_textures.py build`, and any script that calls the OpenAI Images or Responses API. **Ask the owner before any paid request.** Then cap it with `--max-requests 1` and read the receipt before deciding to spend again. Keep `OPENAI_API_KEY` in the process environment only, never in a file, prompt or log. Planning, assembling, updating from saved artwork, and the procedural scripts are free and offline.
+Image requests are paid. They are `copperline_pack.py paint`, `block_textures.py build`, and any script that calls the OpenAI Images or Responses API. **Ask the owner before any paid request**, unless the standing authorization below covers it. Then cap it with `--max-requests 1` and read the receipt before deciding to spend again. Keep `OPENAI_API_KEY` in the process environment only, never in a file, prompt or log. Planning, assembling, updating from saved artwork, and the procedural scripts are free and offline.
+
+**Claude's standing art authorization ([#449](https://github.com/zekenaulty/Coppermine/issues/449)).** The owner has authorized Claude to use the OpenAI API for necessary Coppermine artwork, within reason. It doesn't extend to other agents, who still ask first. It doesn't override a task's own restriction, such as #268's decision to use no paid artwork.
+
+- Reuse a suitable existing asset or earlier painting first.
+- Keep the one-request cap per invocation. Inspect the output and its receipt before spending again.
+- No dollar ceiling was set, so this is neither unlimited spending nor a budget. Ask before large batches, repeated costly retries or uncertain scope.
+- Report the requests made and their receipts on the issue or PR, without API keys or private account details.
 
 ## Find the right collection
 
