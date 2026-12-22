@@ -76,7 +76,7 @@ public final class BuildersWandClient {
         var wand = held();
         if (wand.isEmpty()) return;
         var block = BuildersWand.selected(wand);
-        var mode = Component.translatable("item.coppermine.builders_wand.mode." + BuildersWand.mode(wand).getSerializedName());
+        var mode = BuildersWand.modeName(wand, BuildersWand.mode(wand));
         Component text;
         int color = 0xffd8c59d;
         if (block.isEmpty()) { text = Component.translatable("hud.coppermine.builders_wand.none", mode); color = 0xffb9c5c4; }
