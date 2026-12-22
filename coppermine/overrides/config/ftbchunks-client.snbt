@@ -1,0 +1,9 @@
+// Coppermine ships JourneyMap for navigation and underground cave mapping; FTB Chunks handles claims and chunk loading.
+{
+	minimap: {
+		enabled: false
+	}
+	waypoints: {
+		death_waypoints: false
+	}
+}

@@ -84,12 +84,20 @@ final class IndustrialParts {
         };
     }
 
+    /** How to load a basin so an unfiltered press makes seals (#399). JEI shows the same line. */
+    static final String SEAL_LOADING_KEY = "item.coppermine.ceramic_seal.loading";
+    static final String SEAL_LOADING = "Load 2 quartz chips per clay dust before cranking. Filter for Ceramic Seals when quantities "
+            + "are uneven or feeding a running press.";
+
     static List<Component> hoverLines(String name, IndustrialProfile active) {
         String base = "item.coppermine." + name;
         var statusStyle = usedInMachines(name, active) ? ChatFormatting.AQUA : ChatFormatting.DARK_GRAY;
-        return List.of(
+        var lines = new java.util.ArrayList<Component>(List.of(
                 Component.translatableWithFallback(base + ".tooltip", sharedFallback(name)).withStyle(ChatFormatting.GRAY),
-                Component.translatableWithFallback(base + ".mode." + active.id(), modeFallback(name, active)).withStyle(statusStyle));
+                Component.translatableWithFallback(base + ".mode." + active.id(), modeFallback(name, active)).withStyle(statusStyle)));
+        if (name.equals("ceramic_seal"))
+            lines.add(Component.translatableWithFallback(SEAL_LOADING_KEY, SEAL_LOADING).withStyle(ChatFormatting.GRAY));
+        return List.copyOf(lines);
     }
 
     private static final class Part extends Item {

@@ -169,9 +169,12 @@ public final class IndustrialProfileGameTests {
                     item.appendHoverText(new net.minecraft.world.item.ItemStack(item),
                             net.minecraft.world.item.Item.TooltipContext.EMPTY, lines,
                             net.minecraft.world.item.TooltipFlag.NORMAL);
-                    h.assertTrue(lines.size() == 2
+                    // The seal adds its basin-loading hint (#399) in every mode.
+                    boolean seal = part.equals("ceramic_seal");
+                    h.assertTrue(lines.size() == (seal ? 3 : 2)
                             && lines.get(0).getString().equals(IndustrialParts.sharedFallback(part))
-                            && lines.get(1).getString().equals(IndustrialParts.modeFallback(part, mode)),
+                            && lines.get(1).getString().equals(IndustrialParts.modeFallback(part, mode))
+                            && (!seal || lines.get(2).getString().equals(IndustrialParts.SEAL_LOADING)),
                             "unexpected tooltip text for " + part + " on " + mode + ": " + lines);
                 }
 

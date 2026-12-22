@@ -338,6 +338,7 @@
   "item.coppermine.ceramic_seal.mode.normal": "Active mode: normal • Not required by machines; craftable into regulators and frame banks.",
   "item.coppermine.ceramic_seal.mode.expert": "Active mode: expert • Seals Mechanical Pumps, conduits, washers, Steam Engines and regulators.",
   "item.coppermine.ceramic_seal.mode.extreme": "Active mode: extreme • Seals Mechanical Pumps and builds Thermal Regulators and frame banks.",
+  "item.coppermine.ceramic_seal.loading": "Load 2 quartz chips per clay dust before cranking. Filter for Ceramic Seals when quantities are uneven or feeding a running press.",
   "item.coppermine.thermal_regulator": "Thermal Regulator",
   "item.coppermine.thermal_regulator.tooltip": "Expert and Extreme • Controls heat and fluid flow in solar, kiln, washing and steam assemblies.",
   "item.coppermine.thermal_regulator.mode.easy": "Active mode: easy • Not required by machines; craftable into regulator banks for stock.",
