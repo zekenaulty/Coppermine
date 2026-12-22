@@ -421,7 +421,7 @@ public final class MonsterArena {
         }
     }
     @SubscribeEvent static void natural(FinalizeSpawnEvent event) {
-        if (event.getLevel().getLevel().dimension() == DIMENSION && event.getSpawnType() != MobSpawnType.COMMAND) event.setSpawnCancelled(true);
+        if (event.getLevel().getLevel().dimension() == DIMENSION && event.getSpawnType() != MobSpawnType.COMMAND) BlockedSpawns.block(event);
     }
     @SubscribeEvent static void conversion(LivingConversionEvent.Pre event) {
         if (event.getEntity().getPersistentData().getCompound(MOB_DATA).hasUUID("Run")) { event.setCanceled(true); event.setConversionTimer(600); }

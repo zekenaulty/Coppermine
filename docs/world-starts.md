@@ -131,7 +131,7 @@ A **Spring** is endless water. Buckets and bottles fill from it, and Create pipe
 
 ## A peaceful Overworld
 
-In every world type, including Default, monsters never spawn in the Overworld (or a hub world's home worlds) on their own. That covers natural spawns, spawners, phantoms and raids. Spawn eggs and commands still work, and animals spawn as usual. Hunger, damage and everything else follow the difficulty you picked, and the Nether, the End and the Wilds are as dangerous as that difficulty makes them.
+In every world type, including Default, monsters never spawn in the Overworld (or a hub world's home worlds) on their own. That covers natural spawns, spawners, phantoms and raids. Spawn eggs and commands still work, and animals spawn as usual. A blocked monster leaves nothing behind: no chicken jockeys turn up later when you come home, and any that older versions saved with a home chicken are gone the next time that area loads, leaving an ordinary chicken. Name a jockey to keep it. Hunger, damage and everything else follow the difficulty you picked, and the Nether, the End and the Wilds are as dangerous as that difficulty makes them.
 
 ## The Wilds and the Wild Gate
 

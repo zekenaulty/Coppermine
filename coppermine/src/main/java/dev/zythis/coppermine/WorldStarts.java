@@ -2,7 +2,11 @@ package dev.zythis.coppermine;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -15,6 +19,7 @@ import net.minecraft.world.level.storage.DerivedLevelData;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.level.SleepFinishedTimeEvent;
@@ -95,6 +100,23 @@ public final class WorldStarts {
     static void peaceful(FinalizeSpawnEvent event){
         var dim=event.getLevel().getLevel().dimension();
         if(peacefulDimension(dim)&&event.getEntity() instanceof Enemy&&!REQUESTED.contains(event.getSpawnType()))
-            event.setSpawnCancelled(true);
+            BlockedSpawns.block(event);
+    }
+
+    /**
+     * A hostile rider that the old spawn leak saved with a home chicken (#388): not named or otherwise kept, riding a
+     * chicken marked as a jockey, in a peaceful home. Jockeys in the Wilds, Nether and End, named ones, and mobs carried
+     * in carts or boats are left alone.
+     */
+    static boolean strayJockey(Entity rider,ResourceKey<Level> dimension){
+        return rider instanceof Mob mob&&rider instanceof Enemy&&!mob.isPersistenceRequired()
+            &&rider.getVehicle() instanceof Chicken chicken&&chicken.isChickenJockey()&&peacefulDimension(dimension);
+    }
+    /** Drops such a rider when its chunk loads; its chicken stays, an ordinary chicken again. */
+    @SubscribeEvent
+    static void strayJockeyLoaded(EntityJoinLevelEvent event){
+        if(!event.loadedFromDisk()||event.getLevel().isClientSide()||!strayJockey(event.getEntity(),event.getLevel().dimension()))return;
+        BlockedSpawns.letGo(event.getEntity());
+        event.setCanceled(true);
     }
 }
