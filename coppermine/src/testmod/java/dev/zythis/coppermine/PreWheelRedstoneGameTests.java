@@ -4,9 +4,11 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
+import com.simibubi.create.content.kinetics.base.HorizontalAxisKineticBlock;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 import com.simibubi.create.content.kinetics.crafter.MechanicalCrafterBlock;
 import com.simibubi.create.content.kinetics.crusher.CrushingWheelControllerBlock;
+import com.simibubi.create.content.kinetics.crusher.CrushingWheelControllerBlockEntity;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipe;
 import net.createmod.catnip.math.Pointing;
 import net.minecraft.resources.ResourceLocation;
@@ -107,17 +109,21 @@ public final class PreWheelRedstoneGameTests {
 
     /** What the stressometer and each machine report once the wheel turns them all at 8 RPM without overstress. */
     private static Map<String, Object> settled(GameTestHelper h, BlockPos gauge, List<BlockPos> machines) {
+        return settled(h, gauge, machines, RPM);
+    }
+
+    private static Map<String, Object> settled(GameTestHelper h, BlockPos gauge, List<BlockPos> machines, int rpm) {
         var level = h.getLevel();
         var meter = HydraulicRigGameTests.meter(level, gauge);
-        h.assertTrue(meter != null && Math.abs(meter.getSpeed()) == RPM && !meter.isOverStressed(),
-                "the water wheel is not turning the line at " + RPM + " RPM yet");
+        h.assertTrue(meter != null && Math.abs(meter.getSpeed()) == rpm && !meter.isOverStressed(),
+                "the source is not turning the line at " + rpm + " RPM yet");
         for (var at : machines) {
             var machine = (KineticBlockEntity) level.getBlockEntity(at);
-            h.assertTrue(machine != null && Math.abs(machine.getSpeed()) == RPM && !machine.isOverStressed(),
-                    "waiting for " + at + " to turn at " + RPM + " RPM");
+            h.assertTrue(machine != null && Math.abs(machine.getSpeed()) == rpm && !machine.isOverStressed(),
+                    "waiting for " + at + " to turn at " + rpm + " RPM");
         }
         var power = new LinkedHashMap<String, Object>();
-        power.put("rpm", RPM);
+        power.put("rpm", rpm);
         power.put("capacity_su", meter.getNetworkCapacity());
         power.put("load_su", meter.getNetworkStress());
         power.put("wheel_capacity_per_rpm", BlockStressValues.getCapacity(AllBlocks.WATER_WHEEL.get()));
@@ -152,7 +158,7 @@ public final class PreWheelRedstoneGameTests {
     // ---------------- the milling run ----------------
 
     private record Run(long seed, long ticksAfterRewards, long milledAfterRewards, long ticks, long milled,
-                       int grit, long starvedMillTicks, long millTicks) {
+                       int grit, long starvedMillTicks, long millTicks, long supplied) {
         Map<String, Object> json() {
             var out = new LinkedHashMap<String, Object>();
             out.put("seed", seed);
@@ -162,33 +168,38 @@ public final class PreWheelRedstoneGameTests {
             out.put("deepslate_to_" + CRAFTER_DUST + "_dust", milled);
             out.put("grit", grit);
             out.put("millstone_idle_share", millTicks == 0 ? 0 : (double) starvedMillTicks / millTicks);
+            out.put("deepslate_milled_per_minute", milled * 1200.0 / ticks);
+            if (supplied > 0) out.put("crucible_deepslate_per_minute", supplied * 1200.0 / ticks);
             return out;
         }
     }
 
     /**
-     * From idle Millstones to 56 dust of grit. Without a crucible each Millstone is kept stocked, as a hopper would.
-     * With one, the Millstones get only what the crucible has made. Afterwards the Millstones finish what they hold,
-     * uncounted, so the next seed starts idle.
+     * From idle Millstones to 56 dust of grit. Without crucibles each Millstone is kept stocked, as a hopper would.
+     * With them, the Millstones share only what the crucibles have made. Afterwards the Millstones finish what they
+     * hold, uncounted, so the next seed starts idle.
      */
-    private static Run run(GameTestHelper h, long seed, List<BlockPos> millAt, BlockPos crucibleAt) {
+    private static Run run(GameTestHelper h, long seed, List<BlockPos> millAt, List<BlockPos> crucibleAt) {
         var level = h.getLevel();
         var grit = grit();
         var mills = millAt.stream().map(at -> (MillstoneBlockEntity) level.getBlockEntity(at)).toList();
         var ports = millAt.stream().map(at -> level.getCapability(Capabilities.ItemHandler.BLOCK, at, Direction.UP)).toList();
-        var crucible = crucibleAt == null ? null : (CobbleCrucibleEntity) level.getBlockEntity(crucibleAt);
-        var cruciblePort = crucible == null ? null : crucible.itemPort(Direction.DOWN);
+        var crucibles = crucibleAt.stream().map(at -> (CobbleCrucibleEntity) level.getBlockEntity(at)).toList();
+        var cruciblePorts = crucibles.stream().map(c -> c.itemPort(Direction.DOWN)).toList();
+        boolean stocked = crucibles.isEmpty();
         level.random.setSeed(seed);
-        long ticks = 0, fed = 0, starved = 0, millTicks = 0, afterTicks = -1, afterMilled = -1, milled = 0;
+        long ticks = 0, fed = 0, starved = 0, millTicks = 0, afterTicks = -1, afterMilled = -1, milled = 0, supplied = 0;
         int made = 0, stock = 0;
-        if (crucible == null) for (var port : ports) if (insertOne(port, Items.COBBLED_DEEPSLATE)) fed++;
+        if (stocked) for (var port : ports) if (insertOne(port, Items.COBBLED_DEEPSLATE)) fed++;
         while (made < GOAL) {
             h.assertTrue(++ticks <= LIMIT, "no " + GOAL + " grit after " + LIMIT + " ticks");
-            if (crucible != null) {
-                crucible.tick();
-                var out = drain(cruciblePort);
-                stock += out.getOrDefault(Items.COBBLED_DEEPSLATE, 0);
-                h.assertTrue(out.keySet().stream().allMatch(item -> item == Items.COBBLED_DEEPSLATE), "the crucible made " + out.keySet());
+            for (int i = 0; i < crucibles.size(); i++) {
+                crucibles.get(i).tick();
+                var out = drain(cruciblePorts.get(i));
+                int now = out.getOrDefault(Items.COBBLED_DEEPSLATE, 0);
+                stock += now;
+                supplied += now;
+                h.assertTrue(out.keySet().stream().allMatch(item -> item == Items.COBBLED_DEEPSLATE), "a crucible made " + out.keySet());
             }
             for (int i = 0; i < mills.size(); i++) {
                 mills.get(i).tick();
@@ -199,7 +210,7 @@ public final class PreWheelRedstoneGameTests {
                 h.assertTrue(out.keySet().stream().allMatch(item -> item == grit || item == Items.GRAVEL),
                         "a Millstone made something other than gravel and grit: " + out.keySet());
                 if (count(ports.get(i), Items.COBBLED_DEEPSLATE) == 0) {
-                    if (crucible == null) {
+                    if (stocked) {
                         if (insertOne(ports.get(i), Items.COBBLED_DEEPSLATE)) fed++;
                     } else if (stock > 0 && insertOne(ports.get(i), Items.COBBLED_DEEPSLATE)) {
                         stock--;
@@ -222,7 +233,7 @@ public final class PreWheelRedstoneGameTests {
             }
         }
         h.assertTrue(ports.stream().allMatch(port -> count(port, Items.COBBLED_DEEPSLATE) == 0), "a Millstone never finished its last item");
-        return new Run(seed, afterTicks, afterMilled, ticks, milled, made, starved, millTicks);
+        return new Run(seed, afterTicks, afterMilled, ticks, milled, made, starved, millTicks, supplied);
     }
 
     private static void report(GameTestHelper h, String scenario, Map<String, Object> power, List<Run> runs, Map<String, Object> extra) {
@@ -278,7 +289,7 @@ public final class PreWheelRedstoneGameTests {
             power.put("millstone_su_each", RPM * BlockStressValues.getImpact(AllBlocks.MILLSTONE.get()));
             var runs = new ArrayList<Run>();
             try {
-                for (long seed : SEEDS) runs.add(run(h, seed, mills, null));
+                for (long seed : SEEDS) runs.add(run(h, seed, mills, List.of()));
             } finally {
                 restoreRandom(h);
             }
@@ -426,7 +437,7 @@ public final class PreWheelRedstoneGameTests {
             drain(((CobbleCrucibleEntity) h.getLevel().getBlockEntity(at)).itemPort(Direction.DOWN));
             var runs = new ArrayList<Run>();
             try {
-                for (long seed : List.of(SEEDS[0], SEEDS[1], SEEDS[2], SEEDS[3])) runs.add(run(h, seed, mills, at));
+                for (long seed : List.of(SEEDS[0], SEEDS[1], SEEDS[2], SEEDS[3])) runs.add(run(h, seed, mills, List.of(at)));
             } finally {
                 restoreRandom(h);
             }
@@ -469,24 +480,32 @@ public final class PreWheelRedstoneGameTests {
 
     /** A native pair of Crushing Wheels either side of {@code mid}, turning inward at 8 RPM, over a hopper and barrel. */
     private static void crushingPair(GameTestHelper h, BlockPos mid) {
+        crushingPair(h, mid, RPM);
+    }
+
+    private static void crushingPair(GameTestHelper h, BlockPos mid, int rpm) {
         var level = h.getLevel();
         var wheel = AllBlocks.CRUSHING_WHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z);
         level.setBlockAndUpdate(mid.west(), wheel);
         level.setBlockAndUpdate(mid.east(), wheel);
-        OreAssayMachineGameTests.motor(level, mid.west().south(), Direction.NORTH).generatedSpeed.setValue(RPM);
-        OreAssayMachineGameTests.motor(level, mid.east().north(), Direction.SOUTH).generatedSpeed.setValue(RPM);
+        OreAssayMachineGameTests.motor(level, mid.west().south(), Direction.NORTH).generatedSpeed.setValue(rpm);
+        OreAssayMachineGameTests.motor(level, mid.east().north(), Direction.SOUTH).generatedSpeed.setValue(rpm);
         level.setBlockAndUpdate(mid.below(2), Blocks.BARREL.defaultBlockState());
         level.setBlockAndUpdate(mid.below(), Blocks.HOPPER.defaultBlockState());
         level.setBlockAndUpdate(mid.above(), Blocks.HOPPER.defaultBlockState());
     }
 
     private static void pairTurning(GameTestHelper h, BlockPos mid) {
+        pairTurning(h, mid, RPM);
+    }
+
+    private static void pairTurning(GameTestHelper h, BlockPos mid, int rpm) {
         var level = h.getLevel();
         var controller = level.getBlockState(mid);
         h.assertTrue(AllBlocks.CRUSHING_WHEEL_CONTROLLER.has(controller) && controller.getValue(CrushingWheelControllerBlock.VALID)
                 && controller.getValue(CrushingWheelControllerBlock.FACING) == Direction.DOWN, "waiting for an opposed pair");
         for (var side : List.of(mid.west(), mid.east()))
-            h.assertTrue(Math.abs(((KineticBlockEntity) level.getBlockEntity(side)).getSpeed()) == RPM, "waiting for the pair to turn at " + RPM + " RPM");
+            h.assertTrue(Math.abs(((KineticBlockEntity) level.getBlockEntity(side)).getSpeed()) == rpm, "waiting for the pair to turn at " + rpm + " RPM");
     }
 
     /**
@@ -496,23 +515,37 @@ public final class PreWheelRedstoneGameTests {
      */
     @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 9000)
     public static void measureHopperFedCrushingWheelsAtFirstWheelSpeed(GameTestHelper h) {
+        crush(h, RPM, true, "postwheel_crushing_pair_hopper_fed");
+    }
+
+    /**
+     * 208 Cobbled Deepslate through a native pair at {@code rpm}. A hopper above the pair feeds it at a hopper's pace,
+     * one item every eight ticks at best. Otherwise the test puts one deepslate straight into the pair each time it is
+     * empty, which shows the wheels' own pace without a feed limit.
+     */
+    private static void crush(GameTestHelper h, int rpm, boolean hopper, String scenario) {
         var level = h.getLevel();
         var mid = h.absolutePos(new BlockPos(3, 4, 3));
-        crushingPair(h, mid);
+        crushingPair(h, mid, rpm);
         var feed = (Container) level.getBlockEntity(mid.above());
         var barrel = (Container) level.getBlockEntity(mid.below(2));
         var under = (Container) level.getBlockEntity(mid.below());
         int load = 208;
-        long[] at = {0, -1, -1, -1, -1};
-        h.startSequence().thenWaitUntil(() -> pairTurning(h, mid)).thenExecute(() -> {
-            for (int slot = 0; slot * 64 < load; slot++) feed.setItem(slot, new ItemStack(Items.COBBLED_DEEPSLATE, Math.min(64, load - slot * 64)));
+        long[] at = {0, -1, -1, -1, -1, 0};
+        h.startSequence().thenWaitUntil(() -> pairTurning(h, mid, rpm)).thenExecute(() -> {
+            if (hopper) for (int slot = 0; slot * 64 < load; slot++) feed.setItem(slot, new ItemStack(Items.COBBLED_DEEPSLATE, Math.min(64, load - slot * 64)));
             at[0] = h.getTick();
         }).thenWaitUntil(() -> {
+            if (!hopper && at[5] < load && ((CrushingWheelControllerBlockEntity) level.getBlockEntity(mid)).inventory.isEmpty()) {
+                var port = level.getCapability(Capabilities.ItemHandler.BLOCK, mid, Direction.UP);
+                h.assertTrue(port != null && insertOne(port, Items.COBBLED_DEEPSLATE), "the empty pair refused a deepslate");
+                at[5]++;
+            }
             var made = crushed(h, mid, barrel, under);
             int grit = made.getOrDefault(grit(), 0), gravel = made.getOrDefault(Items.GRAVEL, 0);
             if (at[1] < 0 && grit >= AFTER_REWARDS) { at[1] = h.getTick() - at[0]; at[2] = gravel; }
             if (at[3] < 0 && grit >= GOAL) { at[3] = h.getTick() - at[0]; at[4] = gravel; }
-            h.assertTrue(gravel == load && feed.isEmpty(), "crushed " + gravel + " of " + load);
+            h.assertTrue(gravel == load && (hopper ? feed.isEmpty() : at[5] == load), "crushed " + gravel + " of " + load);
         }).thenExecute(() -> {
             var made = crushed(h, mid, barrel, under);
             long ticks = h.getTick() - at[0];
@@ -520,14 +553,14 @@ public final class PreWheelRedstoneGameTests {
                     "the pair made " + made.keySet());
             h.assertTrue(at[3] > 0, "208 deepslate gave only " + made.getOrDefault(grit(), 0) + " grit");
             var power = new LinkedHashMap<String, Object>();
-            power.put("rpm", RPM);
-            power.put("driven_by", "creative motors at first-wheel speed");
+            power.put("rpm", rpm);
+            power.put("driven_by", "creative motors at " + rpm + " RPM");
             double su = 0;
-            for (var side : List.of(mid.west(), mid.east())) su += ((KineticBlockEntity) level.getBlockEntity(side)).calculateStressApplied() * RPM;
+            for (var side : List.of(mid.west(), mid.east())) su += ((KineticBlockEntity) level.getBlockEntity(side)).calculateStressApplied() * rpm;
             power.put("load_su", su);
             power.put("small_water_wheel_su", RPM * BlockStressValues.getCapacity(AllBlocks.WATER_WHEEL.get()));
             var extra = new LinkedHashMap<String, Object>();
-            extra.put("feed", "one hopper above the pair");
+            extra.put("feed", hopper ? "one hopper above the pair" : "one deepslate put in each time the pair is empty");
             extra.put("recipe", "coppermine:crushing/cobbled_deepslate: one grit and a 20% chance of another");
             extra.put("deepslate_loaded", load);
             extra.put("grit", made.getOrDefault(grit(), 0));
@@ -538,7 +571,192 @@ public final class PreWheelRedstoneGameTests {
             extra.put("deepslate_to_" + (CRAFTER_DUST - REWARD_DUST) + "_dust", at[2]);
             extra.put("ticks_to_" + CRAFTER_DUST + "_dust", at[3]);
             extra.put("deepslate_to_" + CRAFTER_DUST + "_dust", at[4]);
-            report(h, "postwheel_crushing_pair_hopper_fed", power, List.of(), extra);
+            report(h, scenario, power, List.of(), extra);
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 4000)
+    public static void measureHopperFedCrushingWheelsAt16Rpm(GameTestHelper h) { crush(h, 16, true, "postwheel_crushing_pair_16rpm_hopper_fed"); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 4000)
+    public static void measureHopperFedCrushingWheelsAt32Rpm(GameTestHelper h) { crush(h, 32, true, "postwheel_crushing_pair_32rpm_hopper_fed"); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 4000)
+    public static void measureHopperFedCrushingWheelsAt64Rpm(GameTestHelper h) { crush(h, 64, true, "postwheel_crushing_pair_64rpm_hopper_fed"); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 4000)
+    public static void measureHopperFedCrushingWheelsAt128Rpm(GameTestHelper h) { crush(h, 128, true, "postwheel_crushing_pair_128rpm_hopper_fed"); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 4000)
+    public static void measureHopperFedCrushingWheelsAt256Rpm(GameTestHelper h) { crush(h, 256, true, "postwheel_crushing_pair_256rpm_hopper_fed"); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 9000)
+    public static void measureUnthrottledCrushingWheelsAt8Rpm(GameTestHelper h) { crush(h, 8, false, "postwheel_crushing_pair_8rpm_unthrottled"); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 6000)
+    public static void measureUnthrottledCrushingWheelsAt16Rpm(GameTestHelper h) { crush(h, 16, false, "postwheel_crushing_pair_16rpm_unthrottled"); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 4000)
+    public static void measureUnthrottledCrushingWheelsAt32Rpm(GameTestHelper h) { crush(h, 32, false, "postwheel_crushing_pair_32rpm_unthrottled"); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 4000)
+    public static void measureUnthrottledCrushingWheelsAt64Rpm(GameTestHelper h) { crush(h, 64, false, "postwheel_crushing_pair_64rpm_unthrottled"); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 4000)
+    public static void measureUnthrottledCrushingWheelsAt128Rpm(GameTestHelper h) { crush(h, 128, false, "postwheel_crushing_pair_128rpm_unthrottled"); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 4000)
+    public static void measureUnthrottledCrushingWheelsAt256Rpm(GameTestHelper h) { crush(h, 256, false, "postwheel_crushing_pair_256rpm_unthrottled"); }
+
+    // ---------------- geared production: two Millstones and Deepslate Core crucibles from 8 to 256 RPM ----------------
+
+    /** A sealed Industrial Heavy Water Mill at (1,4,4) geared to {@code rpm}, turning a stressometer at (2,4,4). */
+    private static BlockPos industrialMill(GameTestHelper h, int rpm) {
+        var level = h.getLevel();
+        var at = h.absolutePos(new BlockPos(1, 4, 4));
+        level.setBlockAndUpdate(at, WaterMillContent.INDUSTRIAL_HEAVY.get().defaultBlockState()
+                .setValue(HorizontalAxisKineticBlock.HORIZONTAL_AXIS, Direction.Axis.X));
+        var mill = (CompactWaterMillEntity) level.getBlockEntity(at);
+        h.assertTrue(mill != null && mill.setSelectedRpm(rpm), "the Industrial Heavy Water Mill cannot be geared to " + rpm + " RPM");
+        HydraulicRigGameTests.gauge(level, at.east());
+        return at.east();
+    }
+
+    /**
+     * Up to four Deepslate Core crucibles past the Millstones. A gearbox at (5,4,4) turns two on the line, at x = 6
+     * and 7, and two on a branch either side of it, at z = 3 and 5. The first ones listed are used first.
+     */
+    private static List<BlockPos> crucibleBank(GameTestHelper h, int count) {
+        var level = h.getLevel();
+        level.setBlockAndUpdate(h.absolutePos(new BlockPos(5, 4, 4)), AllBlocks.GEARBOX.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
+        var spots = List.of(Map.entry(new BlockPos(6, 4, 4), Direction.NORTH), Map.entry(new BlockPos(5, 4, 3), Direction.EAST),
+                Map.entry(new BlockPos(5, 4, 5), Direction.EAST), Map.entry(new BlockPos(7, 4, 4), Direction.NORTH));
+        var placed = new ArrayList<BlockPos>();
+        for (var spot : spots.subList(0, count)) {
+            var at = h.absolutePos(spot.getKey());
+            level.setBlockAndUpdate(at, FirstLavaContent.COBBLE_CRUCIBLE.get().defaultBlockState()
+                    .setValue(CobbleCrucibleBlock.FACING, spot.getValue()).setValue(CobbleCrucibleBlock.CORE, CrucibleCore.DEEPSLATE));
+            placed.add(at);
+        }
+        return placed;
+    }
+
+    private static double impact(GameTestHelper h, BlockPos at) {
+        return ((KineticBlockEntity) h.getLevel().getBlockEntity(at)).calculateStressApplied();
+    }
+
+    /** One configuration of the line: four comparable seeds, with the stress of the machines it actually uses. */
+    private static void configuration(GameTestHelper h, String scenario, Map<String, Object> power, Map<String, Object> about,
+                                      List<BlockPos> mills, List<BlockPos> crucibles, Map<BlockPos, Integer> rpm) {
+        var runs = new ArrayList<Run>();
+        for (int i = 0; i < 4; i++) runs.add(run(h, SEEDS[i], mills, crucibles));
+        var used = new LinkedHashMap<String, Object>(power);
+        double su = 0;
+        for (var at : mills) su += impact(h, at) * rpm.get(at);
+        for (var at : crucibles) su += impact(h, at) * rpm.get(at);
+        used.put("machines_in_use_su", su);
+        var extra = new LinkedHashMap<String, Object>(about);
+        extra.put("millstones", mills.size());
+        extra.put("crucibles", crucibles.size());
+        extra.put("feed", crucibles.isEmpty() ? "each Millstone kept stocked" : "only what the crucibles make");
+        report(h, scenario, used, runs, extra);
+    }
+
+    /**
+     * Two Millstones on one shaft line at {@code rpm}, fed first by a full stock and then by 1 to {@code placed}
+     * crucibles on the same line. {@code industrial} drives it from an Industrial Heavy Water Mill, otherwise from the
+     * first small water wheel.
+     */
+    private static void geared(GameTestHelper h, int rpm, boolean industrial, int placed, List<Integer> counts, boolean stocked) {
+        var gauge = industrial ? industrialMill(h, rpm) : waterWheel(h);
+        var mills = List.of(millstone(h, 3), millstone(h, 4));
+        var crucibles = crucibleBank(h, placed);
+        var machines = new ArrayList<>(mills);
+        machines.addAll(crucibles);
+        h.startSequence().thenWaitUntil(() -> settled(h, gauge, machines, rpm)).thenExecute(() -> {
+            var about = experiment(h);
+            var power = settled(h, gauge, machines, rpm);
+            power.put("source", industrial ? "Industrial Heavy Water Mill geared to " + rpm + " RPM" : "one small water wheel");
+            var speeds = new LinkedHashMap<BlockPos, Integer>();
+            machines.forEach(at -> speeds.put(at, rpm));
+            for (var at : crucibles) drain(((CobbleCrucibleEntity) h.getLevel().getBlockEntity(at)).itemPort(Direction.DOWN));
+            String line = "prewheel_two_millstones_" + rpm + "rpm";
+            try {
+                if (stocked) configuration(h, line + "_stocked", power, about, mills, List.of(), speeds);
+                for (int count : counts)
+                    configuration(h, line + "_" + count + (count == 1 ? "_crucible" : "_crucibles"), power, about, mills, crucibles.subList(0, count), speeds);
+            } finally {
+                restoreRandom(h);
+            }
+        }).thenSucceed();
+    }
+
+    /** The first water wheel can carry four crucibles and two Millstones: 192 SU of its 256. */
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 200)
+    public static void measureTwoMillstonesWithTwoToFourCruciblesOnTheFirstWaterWheel(GameTestHelper h) {
+        geared(h, RPM, false, 4, List.of(2, 3, 4), false);
+    }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 200)
+    public static void measureTwoMillstonesAndCruciblesAt16Rpm(GameTestHelper h) { geared(h, 16, true, 2, List.of(1, 2), true); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 200)
+    public static void measureTwoMillstonesAndCruciblesAt32Rpm(GameTestHelper h) { geared(h, 32, true, 2, List.of(1, 2), true); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 200)
+    public static void measureTwoMillstonesAndCruciblesAt64Rpm(GameTestHelper h) { geared(h, 64, true, 2, List.of(1, 2), true); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 200)
+    public static void measureTwoMillstonesAndCruciblesAt128Rpm(GameTestHelper h) { geared(h, 128, true, 2, List.of(1, 2), true); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 200)
+    public static void measureTwoMillstonesAndCruciblesAt256Rpm(GameTestHelper h) { geared(h, 256, true, 2, List.of(1, 2), true); }
+
+    private static void cog(net.minecraft.server.level.ServerLevel level, BlockPos at, boolean large) {
+        level.setBlockAndUpdate(at, (large ? AllBlocks.LARGE_COGWHEEL : AllBlocks.COGWHEEL).getDefaultState()
+                .setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+    }
+
+    /**
+     * The owner's prediction to check: one crucible geared up to 32 RPM by two large-to-small cog stages feeds two
+     * Millstones at 8 RPM, all on the first small water wheel (192 SU of its 256 before any transport).
+     */
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 200)
+    public static void measureACrucibleGearedTo32RpmFeedingTwoMillstonesOnTheFirstWaterWheel(GameTestHelper h) {
+        var level = h.getLevel();
+        var gauge = waterWheel(h);
+        var mills = List.of(millstone(h, 3), millstone(h, 4));
+        var a = h.absolutePos(new BlockPos(5, 4, 4));
+        var b = a.below().south();
+        var c = b.east();
+        var d = c.below().north();
+        var at = d.east();
+        cog(level, a, true);
+        cog(level, b, false);
+        cog(level, c, true);
+        cog(level, d, false);
+        level.setBlockAndUpdate(at, FirstLavaContent.COBBLE_CRUCIBLE.get().defaultBlockState()
+                .setValue(CobbleCrucibleBlock.FACING, Direction.NORTH).setValue(CobbleCrucibleBlock.CORE, CrucibleCore.DEEPSLATE));
+        int geared = 4 * RPM;
+        h.startSequence().thenWaitUntil(() -> {
+            settled(h, gauge, mills);
+            var crucible = (KineticBlockEntity) level.getBlockEntity(at);
+            h.assertTrue(Math.abs(crucible.getSpeed()) == geared && !crucible.isOverStressed(),
+                    "waiting for the crucible to turn at " + geared + " RPM");
+        }).thenExecute(() -> {
+            var about = experiment(h);
+            var power = settled(h, gauge, mills);
+            power.put("source", "one small water wheel; the crucible geared up through two large-to-small cog stages");
+            power.put("crucible_rpm", geared);
+            drain(((CobbleCrucibleEntity) level.getBlockEntity(at)).itemPort(Direction.DOWN));
+            var speeds = new LinkedHashMap<BlockPos, Integer>();
+            mills.forEach(m -> speeds.put(m, RPM));
+            speeds.put(at, geared);
+            try {
+                configuration(h, "prewheel_geared_crucible_32rpm_two_millstones_8rpm", power, about, mills, List.of(at), speeds);
+            } finally {
+                restoreRandom(h);
+            }
         }).thenSucceed();
     }
 
