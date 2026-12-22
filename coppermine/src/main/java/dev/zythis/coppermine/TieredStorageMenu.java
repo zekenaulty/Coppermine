@@ -2,8 +2,10 @@ package dev.zythis.coppermine;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Locale;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -21,12 +23,17 @@ public final class TieredStorageMenu extends AbstractContainerMenu {
     public static final int VISIBLE_ROWS = 6;
     /** Sorts the whole storage: merges partial stacks, then orders by item ID. */
     public static final int SORT = 0;
+    /** Shows the next rows holding something that matches Find, wrapping round to the first. */
+    public static final int NEXT_FOUND = 1;
     /** Shows rows from SCROLL+n, the scrollbar's request. */
     public static final int SCROLL = 1000;
 
     private final TieredStorageEntity storage; // null on the client
     private final int size, rows, shown;
     private final DataSlot firstRow = DataSlot.standalone();
+    /** One bit per row holding a match for Find, so the scrollbar can mark rows the client can't see. 14 rows fit. */
+    private final DataSlot found = DataSlot.standalone();
+    private String query = "";
 
     public TieredStorageMenu(int id, Inventory inventory, RegistryFriendlyByteBuf data) {
         this(id, inventory, null, data.readVarInt());
@@ -53,6 +60,7 @@ public final class TieredStorageMenu extends AbstractContainerMenu {
                 addSlot(new Slot(inventory, 9 + row * 9 + column, 8 + column * 18, top + row * 18));
         for (int column = 0; column < 9; column++) addSlot(new Slot(inventory, column, 8 + column * 18, top + 58));
         addDataSlot(firstRow);
+        addDataSlot(found);
     }
 
     /** The storage this menu shows, or null on the client. */
@@ -65,11 +73,64 @@ public final class TieredStorageMenu extends AbstractContainerMenu {
     public int positions() { return rows - shown + 1; }
     /** The storage slot behind a visible slot, at the current scroll. */
     public int storageSlot(int visible) { return firstRow.get() * 9 + visible; }
+    /** Rows holding a match for Find, one bit per row from row 0. */
+    public int foundRows() { return found.get(); }
+
+    /** Find's rule, shared by both sides: the name a player sees contains the query, ignoring case. */
+    public static boolean matches(ItemStack stack, String query) {
+        return !stack.isEmpty() && !query.isEmpty() && stack.getHoverName().getString().toLowerCase(Locale.ROOT).contains(query);
+    }
+
+    public static String normalize(String query) { return query.strip().toLowerCase(Locale.ROOT); }
+
+    /**
+     * Searches the whole storage, not just the rows on screen. When no match is on screen, scrolls to the first; the
+     * marked rows follow the contents until the query changes.
+     */
+    void find(ServerPlayer player, String text) {
+        if (storage == null || player.containerMenu != this || !stillValid(player)) return;
+        query = normalize(text);
+        refreshFound();
+        int rowsOnScreen = ((1 << shown) - 1) << firstRow.get();
+        if (found.get() != 0 && (found.get() & rowsOnScreen) == 0) show(Integer.numberOfTrailingZeros(found.get()));
+        broadcastChanges();
+    }
+
+    private void refreshFound() {
+        int mask = 0;
+        if (storage != null && !query.isEmpty())
+            for (int i = 0; i < storage.getContainerSize(); i++)
+                if (matches(storage.getItem(i), query)) mask |= 1 << (i / 9);
+        found.set(mask);
+    }
+
+    /** Scrolls so the given row is on screen, as near the top as the last page allows. */
+    private void show(int row) { firstRow.set(Math.clamp(row, 0, positions() - 1)); }
+
+    /** The first marked row below the screen, else the first marked row of all; -1 when nothing matches. */
+    private int nextFoundRow() {
+        int mask = found.get();
+        if (mask == 0) return -1;
+        int below = mask & -(1 << (firstRow.get() + shown));
+        return Integer.numberOfTrailingZeros(below != 0 ? below : mask);
+    }
+
+    @Override public void broadcastChanges() {
+        // Hoppers and other players change the contents, so the marked rows follow them.
+        if (storage != null && !query.isEmpty()) refreshFound();
+        super.broadcastChanges();
+    }
 
     @Override public boolean clickMenuButton(Player player, int id) {
         if (id == SORT) {
             if (storage != null) sort(storage);
             return true;
+        }
+        if (id == NEXT_FOUND) {
+            if (storage != null && !query.isEmpty()) refreshFound();
+            int row = nextFoundRow();
+            if (row >= 0) show(row);
+            return row >= 0;
         }
         if (id >= SCROLL && id < SCROLL + positions()) {
             firstRow.set(id - SCROLL);

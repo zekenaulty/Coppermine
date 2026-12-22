@@ -111,6 +111,15 @@ public final class CopperlineJEI implements IModPlugin {
         // #399: an unfiltered press picks the largest recipe the basin can finish, so tell players how to load for seals.
         r.addItemStackInfo(new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("coppermine:ceramic_seal"))),
                 Component.translatable("item.coppermine.ceramic_seal.loading"));
+        // #392: what each tier holds, how the metals line up, and what a kit refuses.
+        var storage=new java.util.ArrayList<ItemStack>();var kits=new java.util.ArrayList<ItemStack>();
+        for(var tier:dev.zythis.coppermine.StorageTier.UPGRADES){
+            storage.add(new ItemStack(dev.zythis.coppermine.TieredStorageContent.chest(tier)));
+            storage.add(new ItemStack(dev.zythis.coppermine.TieredStorageContent.barrel(tier)));
+            kits.add(new ItemStack(dev.zythis.coppermine.TieredStorageContent.kit(tier)));
+        }
+        r.addItemStackInfo(storage,Component.translatable("jei.coppermine.tiered_storage"),Component.translatable("jei.coppermine.tiered_storage.screen"));
+        r.addItemStackInfo(kits,Component.translatable("jei.coppermine.storage_upgrade"));
         for(var gearbox:CompoundGearboxContent.TIERS)
             r.addItemStackInfo(new ItemStack(gearbox.get()),
                 Component.translatable("jei.coppermine.compound_gearbox"),

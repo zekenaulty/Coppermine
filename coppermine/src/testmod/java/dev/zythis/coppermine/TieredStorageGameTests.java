@@ -409,6 +409,58 @@ public final class TieredStorageGameTests {
         });
     }
 
+    /** Find searches the whole storage on the server, marks every matching row, and Enter walks through them. */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void findMarksEveryRowWithAMatchAndWalksThroughThem(GameTestHelper h) {
+        var level = h.getLevel();
+        var at = at(h);
+        level.setBlockAndUpdate(at, TieredStorageContent.chest(StorageTier.DIAMOND).defaultBlockState());
+        var storage = (TieredStorageEntity) level.getBlockEntity(at);
+        var p = fitter(h);
+        p.setPos(at.getX() + .5, at.getY(), at.getZ() + 1.5); // in reach, as a real viewer is
+        var menu = new TieredStorageMenu(1, p.getInventory(), storage);
+        p.containerMenu = menu;
+        storage.setItem(3, new ItemStack(Items.EMERALD));             // row 0, on screen
+        storage.setItem(60, new ItemStack(Items.COBBLESTONE, 9));     // row 6
+        var wand = new ItemStack(Items.STICK);
+        wand.set(DataComponents.CUSTOM_NAME, Component.literal("Emerald Wand"));
+        storage.setItem(80, wand);                                    // row 8: found by the name a player sees
+        storage.setItem(100, new ItemStack(Items.EMERALD_BLOCK, 2));  // row 11
+
+        menu.find(p, "  EMER ");
+        h.assertTrue(menu.foundRows() == (1 | 1 << 8 | 1 << 11), "rows marked for 'emer': " + Integer.toBinaryString(menu.foundRows()));
+        h.assertTrue(menu.firstRow() == 0, "a match already on screen should not scroll");
+        // Enter shows the next marked rows below the screen, then wraps to the top.
+        h.assertTrue(menu.clickMenuButton(p, TieredStorageMenu.NEXT_FOUND) && menu.firstRow() == 6,
+                "the next match should bring rows 8 and 11 on screen: " + menu.firstRow());
+        h.assertTrue(menu.clickMenuButton(p, TieredStorageMenu.NEXT_FOUND) && menu.firstRow() == 0,
+                "past the last match it should wrap to the first: " + menu.firstRow());
+
+        // A query with nothing on screen scrolls to its first match.
+        menu.find(p, "cobble");
+        h.assertTrue(menu.foundRows() == 1 << 6 && menu.firstRow() == 6, "cobble: " + Integer.toBinaryString(menu.foundRows()) + " at " + menu.firstRow());
+        // The marks follow the contents as they change.
+        storage.setItem(60, ItemStack.EMPTY);
+        storage.setItem(20, new ItemStack(Items.COBBLESTONE));
+        menu.broadcastChanges();
+        h.assertTrue(menu.foundRows() == 1 << 2, "marks did not follow the cobblestone: " + Integer.toBinaryString(menu.foundRows()));
+
+        // No match: no marks and nowhere to go. An empty query clears.
+        menu.find(p, "netherite");
+        h.assertTrue(menu.foundRows() == 0 && !menu.clickMenuButton(p, TieredStorageMenu.NEXT_FOUND), "netherite matched something");
+        menu.find(p, "emer");
+        menu.find(p, "");
+        h.assertTrue(menu.foundRows() == 0, "an empty query left marks");
+        // Only the player looking at this screen can search it.
+        var stranger = fitter(h);
+        stranger.setPos(at.getX() + .5, at.getY(), at.getZ() - .5);
+        menu.find(stranger, "emer");
+        h.assertTrue(menu.foundRows() == 0, "another player searched a screen they don't have open");
+        h.assertTrue(TieredStorageMenu.matches(wand, "wand") && !TieredStorageMenu.matches(ItemStack.EMPTY, "")
+                && !TieredStorageMenu.matches(new ItemStack(Items.STONE), ""), "the shared match rule");
+        h.succeed();
+    }
+
     @GameTest(template = "test_room", timeoutTicks = 20)
     public static void theScreenScrollsQuickMovesAndSortsTheWholeStorage(GameTestHelper h) {
         var level = h.getLevel();

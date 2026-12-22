@@ -41,9 +41,18 @@ Every check runs before anything changes. If the upgrade is refused or cannot fi
 
 ## The screen
 
-Up to six rows show at once. Scroll the rest with the bar on the right edge, or with the mouse wheel over the rows. The label beside **Inventory** shows which rows are on screen.
+Up to six rows show at once. Scroll the rest with the bar on the right edge, or with the mouse wheel over the rows. The label under the rows shows which rows are on screen.
 
 Shift-click from your inventory fills the whole container, not just the rows on screen. **Sort** merges partial stacks and orders everything by item. The sort key (R by default) does the same over the container's slots. Inventory Tweaks' own button would sort only the visible rows, so this screen hides it.
+
+**Find** sits under the rows, where the inventory label is on a vanilla chest. Type part of an item's name, including a name given at an anvil, and the whole container is searched, rows off screen included:
+
+- matching slots on screen light up;
+- the scrollbar marks every row that holds a match;
+- if no match is on screen, the screen scrolls to the first;
+- **Enter** shows the next marked rows below the screen, then wraps to the top.
+
+The marks follow the contents as hoppers and other players change them. **Ctrl+F** jumps to the box; clicking anywhere else gives the keys back to the inventory.
 
 ## Breaking and automation
 
@@ -61,8 +70,9 @@ Each tier wears vanilla wood under a metal trim in its anchor colour. The trim i
 - **Shared core:** `TieredStorageEntity`, used for capacity, saving, viewers and the item handler.
 - **Blocks:** `TieredChestBlock` and `TieredBarrelBlock` handle presentation.
 - **Upgrades:** `StorageUpgrade` holds the checks and the kit.
-- **Screen:** `TieredStorageMenu` and `client/TieredStorageScreen`.
+- **Screen:** `TieredStorageMenu` and `client/TieredStorageScreen`. Find sends `TieredStorageFindPayload`; the server matches names across the whole storage and syncs a bitmask of matching rows, since the client only holds the rows on screen.
+- **JEI:** info pages for every chest and barrel and for the kits, in `compat/CopperlineJEI`.
 - **Recipes:** in `data/coppermine/recipe/<tier>_{chest,barrel,storage_upgrade}.json`. The accepted metals are listed in `data/coppermine/tags/item/storage_metals/`.
-- **Tests:** `TieredStorageGameTests` covers recipe matches and collisions, upgrades, refusals, capacity, automation through an upgrade, the screen, saving and breaking.
+- **Tests:** `TieredStorageGameTests` covers recipe matches and collisions, upgrades, refusals, capacity, automation through an upgrade, the screen, Find, saving and breaking.
 
-Find in the storage screen, and the in-game checks the issue lists, are still to come.
+The in-game checks the issue lists are still to come.
