@@ -102,8 +102,8 @@ public final class OmniTool extends Item {
     }
     /**
      * Right-click mode, chosen in Omni Functions (#400). {@link Mode#SMART}, the default, lets the block's own right-click
-     * go first, then paths, Shift-tills, shears and turns by target; it never strips, scrapes or removes wax, which change
-     * a block for good when a turn may have been meant. The explicit modes do only their own job: Mine leaves right-click free, Strip, Path,
+     * go first, then douses, Shift-tills, shears and turns by target; it never strips, scrapes or removes wax, which change
+     * a block for good when a turn may have been meant, and it makes no paths and carves no pumpkins: Path and Shear do. The explicit modes do only their own job: Mine leaves right-click free, Strip, Path,
      * Till and Shear use their function alone, Wrench turns blocks before their own right-click and never strips, and
      * Link works Golem Links. Installed survey instruments claim right-click while selected.
      */
@@ -599,12 +599,14 @@ public final class OmniTool extends Item {
         if(a==ItemAbilities.HOE_DIG)return has(s,Function.TILLING);
         var m=mode(s);
         boolean strip=a==ItemAbilities.AXE_STRIP||a==ItemAbilities.AXE_SCRAPE||a==ItemAbilities.AXE_WAX_OFF;
-        boolean path=a==ItemAbilities.SHOVEL_FLATTEN||a==ItemAbilities.SHOVEL_DOUSE;
+        boolean douse=a==ItemAbilities.SHOVEL_DOUSE;
+        boolean path=a==ItemAbilities.SHOVEL_FLATTEN||douse;
         boolean till=a==ItemAbilities.HOE_TILL&&has(s,Function.TILLING);
         boolean shear=ItemAbilities.DEFAULT_SHEARS_ACTIONS.contains(a)&&has(s,Function.SHEARING);
         // An explicit mode offers only its own action, so Wrench, Mine and Link never strip, path, till or shear (#400).
+        // Smart leaves grass and pumpkins as they are: it douses campfires but makes no paths, and shears without carving.
         return switch(m){
-            case SMART->path||till||shear;
+            case SMART->douse||till||shear&&a!=ItemAbilities.SHEARS_CARVE;
             case STRIP->strip;
             case PATH->path;
             case TILL->till;
@@ -744,10 +746,8 @@ public final class OmniTool extends Item {
     private static boolean wouldActOn(UseOnContext ctx,ItemStack s,BlockState state,boolean shift){
         if(state.getBlock() instanceof IWrenchable)return OmniWrench.autoWrenchable(state.getBlock(),shift);
         if(shift?probeAbility(ctx,state,Items.IRON_HOE,ItemAbilities.HOE_TILL)
-                :(probeAbility(ctx,state,Items.IRON_SHOVEL,ItemAbilities.SHOVEL_FLATTEN)
-                    ||probeAbility(ctx,state,Items.IRON_SHOVEL,ItemAbilities.SHOVEL_DOUSE)))return true;
-        if(has(s,Function.SHEARING)&&(state.is(Blocks.PUMPKIN)
-            ||state.getBlock() instanceof net.minecraft.world.level.block.BeehiveBlock&&state.getValue(net.minecraft.world.level.block.BeehiveBlock.HONEY_LEVEL)==5
+                :probeAbility(ctx,state,Items.IRON_SHOVEL,ItemAbilities.SHOVEL_DOUSE))return true;
+        if(has(s,Function.SHEARING)&&(state.getBlock() instanceof net.minecraft.world.level.block.BeehiveBlock&&state.getValue(net.minecraft.world.level.block.BeehiveBlock.HONEY_LEVEL)==5
             ||probeAbility(ctx,state,Items.SHEARS,ItemAbilities.SHEARS_TRIM)))return true;
         return shift?OmniWrench.turn(state,ctx.getLevel(),ctx.getClickedPos(),true)!=null
             :OmniWrench.plan(ctx,state).outcome()==WrenchTurn.Outcome.TURNED;

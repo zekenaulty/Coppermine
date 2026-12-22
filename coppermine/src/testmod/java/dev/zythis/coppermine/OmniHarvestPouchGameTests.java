@@ -306,6 +306,7 @@ public final class OmniHarvestPouchGameTests {
     public static void topClickedPumpkinPocketsSideEjectedSeedsAndCreditsOnce(GameTestHelper h) {
         var level = h.getLevel(); var at = h.absolutePos(new BlockPos(3, 15, 3));
         var p = actor(h, at, false); var belt = wear(p); var tool = shears(p); quietFinds(p);
+        tool.set(ToolmakingContent.OMNI_MODE.get(), OmniTool.Mode.SHEAR); // Smart leaves pumpkins whole (#400)
         level.setBlockAndUpdate(at, Blocks.PUMPKIN.defaultBlockState());
         use(p, at); use(p, at);
         h.assertTrue(level.getBlockState(at).is(Blocks.CARVED_PUMPKIN) && count(p, belt, Items.PUMPKIN_SEEDS) == 4

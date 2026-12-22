@@ -42,8 +42,9 @@ A new tool has a **copper core**. It mines at stone tier, has 180 durability and
 | GUI workstations & containers (chests, furnaces, golem docks, Advanced Refineries, Precision Extractors) | Opens the inventory or workstation menu | **Ctrl + right-click** rotates; **Ctrl + Shift + right-click** sneak-wrenches / steps all 6 facings |
 | Logs, stems & bamboo blocks | Turn like other pillars and **keep their bark**: Smart never strips, because a turn may have been meant and bark can't go back on | **Shift + right-click** steps the axis; choose **Strip** to strip |
 | Copper | Left alone, so right-click stays free for your off hand | Choose **Strip** to scrape oxidation or remove wax |
-| Grass, dirt, podzol, mycelium, coarse & rooted dirt | **Shovel:** makes dirt paths (and douses campfires) | **Shift + right-click:** tills soil with the fitted **Tilling** hoe function |
-| Sheep, mooshrooms, full beehives, pumpkins & vine tips | **Auto-shears** once **Shearing** is added, routing harvest drops into a worn Work Belt | Leaves, cobwebs and wool also mine fast while keeping natural tree drops |
+| Grass, dirt, podzol, mycelium, coarse & rooted dirt | Left as they are: Smart makes no paths. Lit campfires are put out | **Shift + right-click:** tills soil with the fitted **Tilling** hoe function; choose **Path** to make dirt paths |
+| Sheep, mooshrooms, full beehives & vine tips | **Auto-shears** once **Shearing** is added, routing harvest drops into a worn Work Belt | Leaves, cobwebs and wool also mine fast while keeping natural tree drops |
+| Pumpkins | Left whole: Smart never carves | Choose **Shear** to carve them, with the seeds going to your Work Belt |
 | Other rotatable blocks (stairs, glazed terracotta, pillars, observers, pistons) | Turns a quarter the way the clicked part of the face asks (see **Aim the turn**) | **Shift + right-click** steps through all valid facings or axes, and flips a single slab between the bottom and top of its block |
 | Non-rotatable blocks (stone, ores, planks) | Leaves right-click unused for offhand torches, blocks or food | — |
 
@@ -51,12 +52,12 @@ A new tool has a **copper core**. It mines at stone tier, has 180 durability and
 
 | Mode | Right-click | Needs |
 | --- | --- | --- |
-| **Smart** | Lets the block's own right-click go first, then acts by target, as in the table above. Never strips, scrapes or removes wax. | — |
+| **Smart** | Lets the block's own right-click go first, then acts by target, as in the table above. Never strips, scrapes, removes wax, makes paths or carves pumpkins, and a click that changes nothing costs no wear. | — |
 | **Mine** | Nothing: right-click stays free for blocks and your off hand. Mining and attacking work as usual. | — |
 | **Strip** | Strips logs, scrapes copper and removes wax. | — |
 | **Path** | Makes dirt paths and puts out campfires. | — |
 | **Till** | Tills soil. | Tilling (a hoe) |
-| **Shear** | Shears blocks and animals, collecting harvests into a worn Work Belt. | Shearing (shears) |
+| **Shear** | Shears blocks and animals and carves pumpkins, collecting harvests into a worn Work Belt. | Shearing (shears) |
 | **Wrench** | Turns blocks **before their own right-click**, so furnaces, chests and Create machines with menus turn instead of opening. Crouch-use steps through all directions, or takes a Create machine apart into your Work Belt where it fits, and into your inventory otherwise. That includes commission targets such as a millstone, which Smart inspects instead. It **never strips a log**: a block that cannot turn that way says so. | Engineering for Create machines |
 | **Golem Link** | Uses Golem Link on docks, storage and fluid ports; right-click in the air reports the linked worker. Crouch-use a dock for mobility settings. | — |
 | **Measure**, **Survey Compass** | The fitted survey instrument. | The instrument fitted |

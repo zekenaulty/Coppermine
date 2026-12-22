@@ -137,7 +137,7 @@ public final class OmniToolGameTests {
 
     @GameTest(template="test_room",timeoutTicks=20)
     public static void rightClickActsOnlyInTheChosenMode(GameTestHelper h){
-        // Saved explicit modes load as themselves again (#400); Smart's contextual right-click resolves strip, path, Shift-till, offhand fallback and wrenching.
+        // Saved explicit modes load as themselves again (#400); Smart's contextual right-click resolves turning, Shift-till, offhand fallback and wrenching.
         for(String savedName:new String[]{"mine","strip","path","till","shear","wrench","link","smart"}){
             var parsed=OmniTool.Mode.CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE,net.minecraft.nbt.StringTag.valueOf(savedName)).getOrThrow();
             h.assertTrue(parsed.getSerializedName().equals(savedName),"saved mode "+savedName+" loaded as "+parsed);
@@ -154,7 +154,7 @@ public final class OmniToolGameTests {
             "smart right-click stripped the log or did not turn it: "+l.getBlockState(log));
         h.assertTrue(OmniTool.experience(p.getMainHandItem()).get(OmniTool.Function.WOODCUTTING)==0&&p.getMainHandItem().getDamageValue()==0,
             "turning a log should neither teach woodcutting nor wear: "+OmniTool.experience(p.getMainHandItem()));
-        // 2. Grass/dirt: Shift + right-click without TILLING fitted does NOT flatten to path; plain right-click flattens to path.
+        // 2. Grass/dirt: Smart makes no paths (#400), crouched without TILLING or plain; Path mode does that.
         var grass=log.east();l.setBlockAndUpdate(grass,Blocks.GRASS_BLOCK.defaultBlockState());l.setBlockAndUpdate(grass.above(),Blocks.AIR.defaultBlockState());
         var grassHit=new BlockHitResult(Vec3.atCenterOf(grass),Direction.UP,grass,false);
         p.setShiftKeyDown(true);
@@ -162,14 +162,15 @@ public final class OmniToolGameTests {
         h.assertTrue(l.getBlockState(grass).is(Blocks.GRASS_BLOCK),"Shift-clicking grass without TILLING flattened it anyway");
         p.setShiftKeyDown(false);
         p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,grassHit);
-        h.assertTrue(l.getBlockState(grass).is(Blocks.DIRT_PATH),"plain right-click on grass did not make a path");
-        // 3. Once TILLING is added, Shift + right-click tills both dirt path and fresh grass into farmland.
+        h.assertTrue(l.getBlockState(grass).is(Blocks.GRASS_BLOCK)&&p.getMainHandItem().getDamageValue()==0,
+            "plain Smart right-click on grass made a path or wore the tool: "+l.getBlockState(grass));
+        // 3. Once TILLING is added, Shift + right-click tills grass into farmland.
         var tiller=OmniTool.add(p.getMainHandItem(),OmniTool.Function.TILLING);
         h.assertTrue(tiller.canPerformAction(ItemAbilities.HOE_TILL)&&tiller.canPerformAction(ItemAbilities.HOE_DIG),"tilling abilities missing");
         p.setItemSlot(EquipmentSlot.MAINHAND,tiller);
         p.setShiftKeyDown(true);
         p.gameMode.useItemOn(p,l,p.getMainHandItem(),InteractionHand.MAIN_HAND,grassHit);
-        h.assertTrue(l.getBlockState(grass).is(Blocks.FARMLAND),"Shift + right-click with TILLING did not till path into farmland");
+        h.assertTrue(l.getBlockState(grass).is(Blocks.FARMLAND),"Shift + right-click with TILLING did not till grass into farmland");
         // 4. Non-rotatable stone returns PASS so offhand torches still place normally.
         var stone=grass.east();l.setBlockAndUpdate(stone,Blocks.STONE.defaultBlockState());l.setBlockAndUpdate(stone.above(),Blocks.AIR.defaultBlockState());
         p.setShiftKeyDown(false);
