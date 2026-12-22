@@ -33,6 +33,7 @@ jobs:
           python scripts/quests.py check
           python scripts/agent_skills.py check
           python -m unittest discover -s art-and-assets -p convert_pack_test.py
+          python -m unittest discover -s tools/mcbotty -p "*_test.py"
       - name: Run required headless tests
         shell: bash
         run: |

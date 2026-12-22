@@ -32,6 +32,15 @@ When the owner reports something, find out which instance it came from. Read the
 - **Fresh island.** The Last Siding trial map plus `scripts/skyblock_trial.py test` checks the starter cargo, generators and portals in a disposable server. The [engineering runbook](../../../docs/handoff/engineering.md) has the command.
 - **Reproducible Hub tour.** Use seed `672941`. Site coordinates are in [docs/exploration-sites.md](../../../docs/exploration-sites.md).
 
+## Look for yourself with McBotty
+
+Once the owner has OK'd launching a client, [McBotty](../../../tools/mcbotty/README.md) can run one for you. It has three safeguards:
+- Each client runs in a disposable `runs/qa-client-<name>` folder.
+- Virtual input stays inside the game, so the owner keeps their keyboard and mouse.
+- Every frame is tied to the action and game tick that produced it.
+
+Script the check under `tools/mcbotty/scenarios/`. For before/after claims, judge blind, and put cited frames in `docs/evidence/`. McBotty shows what is on screen; the owner still judges feel.
+
 ## Asking for a client check
 
 Give the owner a short list they can tick off in one session. Include:
