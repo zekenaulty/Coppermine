@@ -25,6 +25,13 @@ public final class CompressedPaymentGameTests {
         return new ItemStack(ResourceCompression.tierItem(base, tier));
     }
 
+    /** Armor and pistols take a random identity when first written; give one up front so two quotes can be compared. */
+    private static ItemStack identified(ItemStack gear) {
+        if (EquipmentProgress.is(gear)) EquipmentProgress.identity(gear);
+        if (PistolProgression.is(gear)) PistolProgression.identify(gear);
+        return gear;
+    }
+
     /** What {@code stacks} are worth in loose units, by the payment rules themselves. */
     private static long worth(Iterable<ItemStack> stacks) {
         long sum = 0;
@@ -97,8 +104,8 @@ public final class CompressedPaymentGameTests {
         var cases = new Case[] {
             new Case(OmniToolGameTests.fresh(), Items.IRON_BLOCK, 2, Items.IRON_INGOT),
             new Case(OmniToolGameTests.fresh(), Items.IRON_BLOCK, 9, Items.IRON_INGOT),
-            new Case(new ItemStack(EquipmentContent.CHEST.get()), item("bronze_block"), 1, item("bronze_ingot")),
-            new Case(new ItemStack(FlintlockContent.PISTOL.get()), Items.COPPER_BLOCK, 3, Items.COPPER_INGOT)};
+            new Case(identified(new ItemStack(EquipmentContent.CHEST.get())), item("bronze_block"), 1, item("bronze_ingot")),
+            new Case(identified(new ItemStack(FlintlockContent.PISTOL.get())), Items.COPPER_BLOCK, 3, Items.COPPER_INGOT)};
         for (var c : cases) {
             var compressed = block(c.base, c.tier);
             long value = Metalwork.payment(compressed).value();
@@ -124,7 +131,7 @@ public final class CompressedPaymentGameTests {
         var menu = new ToolmakingMenu(7, bench.p.getInventory(), bench.table);
         bench.p.containerMenu = menu;
         menu.broadcastChanges();
-        var pistol = new ItemStack(FlintlockContent.PISTOL.get());
+        var pistol = identified(new ItemStack(FlintlockContent.PISTOL.get()));
         var compressed = block(Items.COPPER_BLOCK, 1);
         var reference = ToolmakingMenu.planAtTable(pistol, new ItemStack(Items.COPPER_INGOT, 81), bench.p, false, false);
         h.assertTrue(!reference.result().isEmpty(), "fixture: copper should buy a pistol investment, got " + reference.status());
