@@ -128,6 +128,33 @@ Two headless dedicated-server smoke probes were run on `35e413dd` using the ship
 
 **A clean server boot does NOT prove playable progression.** Probe 2 omits client-only mods and gameplay-layer conveniences: without `invtweaks` a client fails to load; without `ftbquests` players lose guided cards, rewards, and hit the conditional Extreme deadlock above; without `jei` players lose custom machine, sifting, integration, and Supply Shelf lookup; without `curios` the offhand `Work Belt` fails `BeltContent.worn(player)`; and without `jade`, `lootr`, `ftbultimine`, and `defaultoptions` players lose crosshair readouts, per-player vault loot, vein-mining, and seeded keybindings.
 
+## QA-only Tooling (not shipped)
+
+**MineClient Bridge for McBotty (#401, #447, `tools/mcbotty/`).** [Campione01/MineClient-Bridge](https://github.com/Campione01/MineClient-Bridge) is MIT-licensed. We use commit `d825eb5` (mod 1.1.8, NeoForge 1.21.1), built from reviewed source outside the checkout. It is never part of `pack.lock.json`, `coppermine/mods.lock.json`, the export or the shared install. `tools/mcbotty/coppermine_client.py prepare` copies it only into `runs/qa-client-<name>/mods`, and `runClient -PqaClient=<name>` (`build.gradle`) launches that folder instead of `runs/coppermine-client`.
+
+### What McBotty assumes about the bridge
+- **Transport.** Loopback HTTP on the host and port in `config/mineclient-bridge.json`; the template uses `127.0.0.1:38121`. Requests carry a Bearer token read from `config/mineclient-bridge.token`. `mcbotty.py` refuses non-loopback hosts and never logs the token.
+- **Endpoints.**
+  - `/control/status` reports `in_world`, `window`, `screen` and `input_isolation`.
+  - `/control/state` gives `world.game_time`, `player` and `crosshair`.
+  - `/control/screen` gives the widget tree: `class`, `message`/`text`/`label`, `x`, `y`, `width`, `height`, `active`, `children`.
+  - `/control/frame` returns a PNG.
+  - POST endpoints: `/control/key` (KeyMapping name), `/control/raw-key`, `/control/look`, `/control/mouse` (GUI coordinates), `/control/text`, `/control/command`, `/control/release-all` and `/control/close`.
+- **Frame timing.** Frames carry no tick, so McBotty stamps `game_time` before and after each capture.
+- **Input isolation.** `launch` always sets `MINECLIENT_BRIDGE_ISOLATED_INPUT=true`, and status should report `process_local_virtual` input.
+  - The bridge drives Minecraft's `KeyboardHandler` and `MouseHandler`, so NeoForge input events fire as for a real device.
+  - Virtual Shift and Alt reach `Screen.hasShiftDown()` and `hasAltDown()`.
+  - Coppermine's client input has no direct GLFW reads.
+
+### McBotty's own rules
+- **Matching locks.** A tested revision must match the launching checkout's `pack.lock.json` and `coppermine/mods.lock.json`, because `-PcopperPlay` takes its other mods from that checkout.
+- **Disposable folders only.** `prepare` deletes only folders carrying `.mcbotty-disposable`.
+
+### Verification boundary
+- **In CI.** `tools/mcbotty/mcbotty_test.py` runs the CLI against a fake loopback bridge: token handling, action log, frame metadata and widget listing. It also checks the folder guards, the lock comparison and blind sealing.
+- **Real bridge.** Behaviour against the real bridge was seen only in the #452 pilot and the #462 run.
+- **On a bridge upgrade.** Re-review the source, rebuild, rerun `tools/mcbotty/scenarios/worldedit_first_corner.py`, and compare its F2 with `docs/evidence/worldedit-452-first-corner/`.
+
 ## Verification & Untested Areas
 
 ### Checks when changing dependencies, versions, mixins, or integrations

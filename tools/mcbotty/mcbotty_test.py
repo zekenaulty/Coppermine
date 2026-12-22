@@ -184,6 +184,20 @@ class DisposableClients(unittest.TestCase):
         self.assertEqual((target / "options.txt").read_text(encoding="utf-8"), "guiScale:2\n")
         self.assertEqual((target / "mods/bridge.jar").read_bytes(), b"jar")
 
+    def test_builds_must_share_both_lock_files_with_this_checkout(self):
+        tree = self.root / "tree"
+        for base in (self.root, tree):
+            (base / "coppermine").mkdir(parents=True, exist_ok=True)
+            (base / "pack.lock.json").write_bytes(b'{"minecraft": "1.21.1"}\n')
+            (base / "coppermine/mods.lock.json").write_bytes(b'{"mods": ["create"]}\n')
+        (tree / "pack.lock.json").write_bytes(b'{"minecraft": "1.21.1"}\r\n')
+        self.assertEqual(coppermine_client.lock_mismatches(tree, self.root), [])
+        (tree / "coppermine/mods.lock.json").write_bytes(b'{"mods": ["create", "jei"]}\n')
+        self.assertEqual(coppermine_client.lock_mismatches(tree, self.root), ["coppermine/mods.lock.json"])
+        (tree / "pack.lock.json").unlink()
+        self.assertEqual(coppermine_client.lock_mismatches(tree, self.root),
+                         ["pack.lock.json", "coppermine/mods.lock.json"])
+
     def test_launch_needs_a_prepared_folder_and_a_real_digest(self):
         with self.assertRaises(SystemExit):
             coppermine_client.launch("pilot", "not-a-digest", root=self.root)

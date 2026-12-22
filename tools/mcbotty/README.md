@@ -43,7 +43,7 @@ python tools/mcbotty/scenarios/worldedit_first_corner.py --game-dir runs/qa-clie
 python tools/mcbotty/mcbotty.py --game-dir runs/qa-client-pilot --evidence .local/mcbotty/run-452/A close
 ```
 
-1. `build` compiles each revision in its own worktree, `.local/mcbotty/build-tree`, and stages each jar for `-PcopperPlay`. It refuses a revision whose `pack.lock.json` differs from this checkout's, because the client's other mods come from this checkout.
+1. `build` compiles each revision in its own worktree, `.local/mcbotty/build-tree`, and stages each jar for `-PcopperPlay`. It refuses a revision whose `pack.lock.json` or `coppermine/mods.lock.json` differs from this checkout's, because the client takes its base game and other mods from this checkout.
 2. `launch` blocks until the client exits, so run it in the background.
 3. Repeat `prepare`, `launch` and the scenario for each label.
 4. Compare frames with `framediff.py` and look at them.

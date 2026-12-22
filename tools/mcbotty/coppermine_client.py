@@ -26,6 +26,8 @@ ROOT = HERE.parents[1]
 TEMPLATE = HERE / "template"
 MARKER = ".mcbotty-disposable"
 NAME = re.compile(r"[a-z0-9][a-z0-9-]{0,39}")
+# The client takes its base game and its other mods from these files in the launching checkout.
+LOCKS = ("pack.lock.json", "coppermine/mods.lock.json")
 
 sys.path.insert(0, str(HERE))
 import blind  # noqa: E402
@@ -58,6 +60,13 @@ def gradle(tree, offline):
     return wrapper + (["--offline"] if offline else [])
 
 
+def lock_mismatches(tree, root=ROOT):
+    """The lock files whose content differs between a build tree and the launching checkout."""
+    def text(path):
+        return path.read_bytes().replace(b"\r\n", b"\n") if path.is_file() else None
+    return [name for name in LOCKS if text(Path(tree) / name) != text(Path(root) / name)]
+
+
 def run_version(root=ROOT):
     return json.loads((Path(root) / "coppermine/pack.json").read_text(encoding="utf-8"))["version"]
 
@@ -72,11 +81,10 @@ def build(revision, offline, root=ROOT):
         subprocess.run(["git", "-C", str(root), "worktree", "add", "-q", "--detach", str(tree), revision], check=True)
     commit = subprocess.run(["git", "-C", str(tree), "rev-parse", "HEAD"], check=True, capture_output=True,
                             text=True).stdout.strip()
-    # The client takes its other mods from this checkout's lock, so a revision with a different lock would be
-    # judged with the wrong mods.
-    if (tree / "pack.lock.json").read_bytes().replace(b"\r\n", b"\n") != \
-            (root / "pack.lock.json").read_bytes().replace(b"\r\n", b"\n"):
-        raise SystemExit(f"{revision} has a different pack.lock.json from this checkout; run it from a matching one")
+    # A revision with different locks would compile against its own mods but run with this checkout's.
+    mismatched = lock_mismatches(tree, root)
+    if mismatched:
+        raise SystemExit(f"{revision} differs from this checkout in {', '.join(mismatched)}; run it from a matching one")
     if (root / ".local/mod-cache").is_dir() and not (tree / ".local/mod-cache").is_dir():
         shutil.copytree(root / ".local/mod-cache", tree / ".local/mod-cache")
     subprocess.run(gradle(tree, offline) + ["--project-cache-dir", ".gradle/copper-release", "-Pcoppermine",
@@ -102,6 +110,7 @@ def launch(name, digest, log=None, offline=False, root=ROOT):
     command = gradle(root, offline) + ["-Pcoppermine", f"-PcopperPlay={digest}", f"-PqaClient={name}", "runClient",
                                        "--console=plain"]
     if log:
+        Path(log).parent.mkdir(parents=True, exist_ok=True)
         with open(log, "w", encoding="utf-8") as out:
             return subprocess.run(command, cwd=root, env=env, stdout=out, stderr=subprocess.STDOUT).returncode
     return subprocess.run(command, cwd=root, env=env).returncode
