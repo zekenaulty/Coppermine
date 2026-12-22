@@ -1,0 +1,42 @@
+# Create: Coppermine builds
+
+Verified jars of the Coppermine mod, published automatically after the GameTests pass on `main` of [zekenaulty/Coppermine](https://github.com/zekenaulty/Coppermine). This branch has its own history: it shares no commits with `main` and holds only build output.
+
+## Download
+
+- **Latest:** [coppermine.jar](https://github.com/zekenaulty/Coppermine/raw/builds/latest/coppermine.jar) ([SHA-256](https://github.com/zekenaulty/Coppermine/raw/builds/latest/coppermine.jar.sha256), [build.json](https://github.com/zekenaulty/Coppermine/raw/builds/latest/build.json)): version 0.41.0, [33f0e1384d0e](https://github.com/zekenaulty/Coppermine/commit/33f0e1384d0ebefeb83f75b2d0ae86e96381f191).
+- **Every build** stays at `versions/<version>/<commit>/`, listed below. A newer build never replaces an older one there; only `latest/` moves.
+
+Check a download before you use it: `sha256sum -c coppermine.jar.sha256` (Linux or macOS), or `Get-FileHash coppermine.jar -Algorithm SHA256` in PowerShell and compare it with the `.sha256` file.
+
+## What this jar is
+
+This is the Coppermine mod alone. The full playable game is the Coppermine modpack: this mod plus every pinned mod, quest and config, built from `main` with `python scripts/guidance.py build` (the `create-coppermine-<version>.zip` archive) or started from a checkout with `Play Coppermine.cmd`. Put the jar into the pack's `mods` folder to update the mod in an existing Coppermine instance, or use it in your own instance with the requirements below.
+
+## Requirements
+
+Minecraft 1.21.1, NeoForge 21.1.268 or later in 21.1, and Java 21. Required mods, with the versions the full game pins:
+
+| Mod | Accepts | Pinned in the game | Side |
+| --- | --- | --- | --- |
+| `create` | `[6.0.10,6.1)` | 6.0.10 | both |
+| `ftbchunks` | `[2101.1.24,2102)` | 2101.1.24 | both |
+| `invtweaks` | `[1.21.1-1.4.0]` | 1.21.1-1.4.0 | client |
+
+Each of those mods brings its own requirements. The modpack lists every mod it installs in [`coppermine/mods.lock.json`](https://github.com/zekenaulty/Coppermine/blob/main/coppermine/mods.lock.json).
+
+## Install
+
+1. Install NeoForge 21.1.268 for Minecraft 1.21.1.
+2. Put the required mods and `coppermine.jar` in the instance's `mods` folder, replacing any older `coppermine-*.jar`.
+3. Start the game. Back up worlds before moving between versions.
+
+## Storage
+
+Each build adds about 11 MB to this branch, and git keeps every version in history for good. A full `git clone` fetches this branch too. Clone only the source with `git clone --single-branch --branch main https://github.com/zekenaulty/Coppermine.git`.
+
+## All builds
+
+| Version | Commit | Committed | SHA-256 | Size |
+| --- | --- | --- | --- | --- |
+| [0.41.0](https://github.com/zekenaulty/Coppermine/raw/builds/versions/0.41.0/33f0e1384d0e/coppermine-0.41.0.jar) | [33f0e1384d0e](https://github.com/zekenaulty/Coppermine/commit/33f0e1384d0ebefeb83f75b2d0ae86e96381f191) | 2026-12-22T04:08:21-06:00 | `6e33200a3fb225abb58e56247ce91c8f7efbec13c9866f62c47ed9d59efa5b60` | 10,907,135 bytes |
