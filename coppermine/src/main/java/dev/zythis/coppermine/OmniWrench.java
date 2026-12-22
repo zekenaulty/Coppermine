@@ -1,6 +1,8 @@
 package dev.zythis.coppermine;
 
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
+import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -13,6 +15,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
@@ -23,6 +26,7 @@ import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
@@ -32,8 +36,11 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  *   <li>Create and non-GUI Create-integrated {@link IWrenchable} blocks auto-wrench once the tool has Engineering
  *       (added at a Project Table with a Create Wrench). GUI workstations such as Golem Docks, Advanced Refineries and
  *       Precision Extractors keep their normal right-click menus unless the {@code Ctrl} wrench override is held.</li>
- *   <li>Any other rotatable block without its own right-click or primary tool action turns a quarter turn about the
- *       vertical, or steps through all its valid directions/axes while crouching.</li>
+ *   <li>A Create block that leaves its wrench to Create's default turns the way the clicked region asks, as any other
+ *       block does (#400, {@link #regional}); one with wrench behaviour of its own keeps Create's. Crouch-wrench takes
+ *       a Create block apart, and what it gives goes into the Work Belt where it fits.</li>
+ *   <li>Any other rotatable block without its own right-click or primary tool action turns the way the clicked region
+ *       of the face asks ({@link WrenchTurn}), or steps through all its valid directions/axes while crouching.</li>
  *   <li>Holding {@code Ctrl} ({@code Ctrl + Right-Click} to rotate, {@code Shift + Ctrl + Right-Click} for absolute
  *       sneak-wrench / 6-way step rotation) overrides block inventories, inspections, tree stripping and soil actions.</li>
  * </ul>
@@ -109,16 +116,122 @@ public final class OmniWrench {
             return InteractionResult.FAIL;
         }
         boolean shift=player!=null&&player.isShiftKeyDown();
-        var r=shift?wrenchable.onSneakWrenched(state,ctx):wrenchable.onWrenched(state,ctx);
-        if(!shift&&level.getBlockState(pos)==state&&ctx.getClickedFace().getAxis()!=net.minecraft.core.Direction.Axis.Y
-                &&state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)){
-            var topHit=new net.minecraft.world.phys.BlockHitResult(ctx.getClickLocation(),net.minecraft.core.Direction.UP,pos,ctx.isInside());
-            r=wrenchable.onWrenched(state,new UseOnContext(level,player,ctx.getHand(),tool,topHit));
+        InteractionResult r=null;
+        if(!shift&&regional(state)){
+            var plan=plan(ctx,state);
+            if(plan.outcome()!=WrenchTurn.Outcome.NOT_DIRECTIONAL)r=turnCreate(ctx,plan,wrenchable);
+        }
+        if(r==null){
+            r=shift?dismantle(ctx,state,wrenchable):wrenchable.onWrenched(state,ctx);
+            if(!shift&&level.getBlockState(pos)==state&&ctx.getClickedFace().getAxis()!=net.minecraft.core.Direction.Axis.Y
+                    &&state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)){
+                var topHit=new net.minecraft.world.phys.BlockHitResult(ctx.getClickLocation(),net.minecraft.core.Direction.UP,pos,ctx.isInside());
+                r=wrenchable.onWrenched(state,new UseOnContext(level,player,ctx.getHand(),tool,topHit));
+            }
         }
         if(r.consumesAction()&&!level.isClientSide){
             OmniTool.grant(tool,OmniTool.Function.ENGINEERING,XP_PER_ACTION,player,level.random);
             OmniTool.witness(player,OmniTool.TURNED);
         }
+        return r;
+    }
+
+    /**
+     * Whether a Create block takes the nine-region turn (#400): one that turns the plain way, through Create's own default
+     * wrench on its facing or axis. A block with wrench behaviour of its own (brackets, belts, funnels, pipes, tanks, the
+     * Compound Gearbox) or a shaft that runs along or across its facing keeps Create's own wrench.
+     */
+    public static boolean regional(BlockState state){
+        return state.getBlock() instanceof IWrenchable&&PLAIN_WRENCH.get(state.getBlock().getClass())
+            &&!state.hasProperty(DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE);
+    }
+
+    /** Whether a Create block leaves onWrenched, its rotation and its settling to Create's defaults. */
+    private static final ClassValue<Boolean> PLAIN_WRENCH=new ClassValue<>(){
+        @Override protected Boolean computeValue(Class<?> type){
+            return declaredByCreate(type,"getRotatedBlockState",BlockState.class,net.minecraft.core.Direction.class)
+                &&defaultWrench(type);
+        }
+    };
+
+    /** Whether a Create block's own wrench is Create's default one, whose result {@link #nativeResult} can foresee. */
+    private static final ClassValue<Boolean> DEFAULT_WRENCH=new ClassValue<>(){
+        @Override protected Boolean computeValue(Class<?> type){return defaultWrench(type);}
+    };
+
+    private static boolean defaultWrench(Class<?> type){
+        return declaredByCreate(type,"onWrenched",BlockState.class,UseOnContext.class)
+            &&declaredByCreate(type,"updateAfterWrenched",BlockState.class,UseOnContext.class);
+    }
+
+    private static boolean declaredByCreate(Class<?> type,String name,Class<?>... parameters){
+        try{return type.getMethod(name,parameters).getDeclaringClass()==IWrenchable.class;}
+        catch(NoSuchMethodException e){return false;}
+    }
+
+    /**
+     * What a plain click on {@code face} makes of a Create block that keeps Create's own wrench, foreseen without touching
+     * the world: Create's turn about the clicked face, settled against the neighbours, and the turn from the top when a
+     * side click leaves a horizontal machine as it was. Null when the block's wrench is its own and can't be foreseen.
+     */
+    public static BlockState nativeResult(BlockState state,LevelAccessor level,BlockPos pos,net.minecraft.core.Direction face){
+        if(!(state.getBlock() instanceof IWrenchable wrenchable)||!DEFAULT_WRENCH.get(state.getBlock().getClass()))return null;
+        var once=nativeOnce(wrenchable,state,level,pos,face);
+        if(once==state&&face.getAxis()!=net.minecraft.core.Direction.Axis.Y&&state.hasProperty(BlockStateProperties.HORIZONTAL_FACING))
+            once=nativeOnce(wrenchable,state,level,pos,net.minecraft.core.Direction.UP);
+        return once;
+    }
+
+    private static BlockState nativeOnce(IWrenchable wrenchable,BlockState state,LevelAccessor level,BlockPos pos,net.minecraft.core.Direction face){
+        var rotated=wrenchable.getRotatedBlockState(state,face);
+        return rotated.canSurvive(level,pos)?Block.updateFromNeighbourShapes(rotated,level,pos):state;
+    }
+
+    /**
+     * Turns a plain Create block the way the clicked region asks, applied as Create applies its own wrench: settled against
+     * its neighbours and swapped in place, so the block entity and what it holds stay and the kinetic network rebuilds.
+     */
+    private static InteractionResult turnCreate(UseOnContext ctx,WrenchTurn.Plan plan,IWrenchable wrenchable){
+        var level=ctx.getLevel();var pos=ctx.getClickedPos();
+        if(plan.outcome()!=WrenchTurn.Outcome.TURNED)return refuse(ctx,plan.outcome(),level.getBlockState(pos));
+        if(!level.isClientSide){
+            KineticBlockEntity.switchToBlockState(level,pos,wrenchable.updateAfterWrenched(plan.result(),ctx));
+            IWrenchable.playRotateSound(level,pos);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    /** Says why nothing turned: the block already sits that way, or can't be turned that way. */
+    private static InteractionResult refuse(UseOnContext ctx,WrenchTurn.Outcome outcome,BlockState state){
+        if(ctx.getPlayer() instanceof ServerPlayer p)p.displayClientMessage(Component.translatable(outcome==WrenchTurn.Outcome.UNCHANGED
+            ?"message.coppermine.omni_tool.turn_unchanged":"message.coppermine.omni_tool.turn_unsupported",state.getBlock().getName())
+            .withStyle(ChatFormatting.YELLOW),true);
+        return InteractionResult.FAIL;
+    }
+
+    /**
+     * Crouch-wrench takes a Create block apart into the inventory, as Create does. Whatever that put in the inventory, the
+     * Omni-Tool then moves into the Work Belt where it fits, as its harvests do (#400). What the belt won't take stays put.
+     */
+    private static InteractionResult dismantle(UseOnContext ctx,BlockState state,IWrenchable wrenchable){
+        if(!(ctx.getPlayer() instanceof ServerPlayer player)||player instanceof FakePlayer||player.isCreative()
+                ||BeltContent.equipped(player).isEmpty())
+            return wrenchable.onSneakWrenched(state,ctx);
+        var inventory=player.getInventory();
+        var before=new ItemStack[inventory.getContainerSize()];
+        for(int i=0;i<before.length;i++)before[i]=inventory.getItem(i).copy();
+        var r=wrenchable.onSneakWrenched(state,ctx);
+        boolean moved=false;
+        for(int i=0;i<before.length;i++){
+            var now=inventory.getItem(i);
+            if(now.isEmpty())continue;
+            int gained=before[i].isEmpty()?now.getCount()
+                :ItemStack.isSameItemSameComponents(before[i],now)?now.getCount()-before[i].getCount():0;
+            if(gained<=0)continue;
+            int stored=gained-RewardDelivery.offerToBelt(player,now.copyWithCount(gained)).getCount();
+            if(stored>0){now.shrink(stored);moved=true;}
+        }
+        if(moved)inventory.setChanged();
         return r;
     }
 
@@ -137,12 +250,7 @@ public final class OmniWrench {
             var plan=plan(ctx,state);
             switch(plan.outcome()){
                 case NOT_DIRECTIONAL->{return InteractionResult.PASS;}
-                case UNCHANGED,UNSUPPORTED->{
-                    if(player instanceof ServerPlayer p)p.displayClientMessage(Component.translatable(plan.outcome()==WrenchTurn.Outcome.UNCHANGED
-                        ?"message.coppermine.omni_tool.turn_unchanged":"message.coppermine.omni_tool.turn_unsupported",state.getBlock().getName())
-                        .withStyle(ChatFormatting.YELLOW),true);
-                    return InteractionResult.FAIL;
-                }
+                case UNCHANGED,UNSUPPORTED->{return refuse(ctx,plan.outcome(),state);}
                 default->turned=plan.result();
             }
         }

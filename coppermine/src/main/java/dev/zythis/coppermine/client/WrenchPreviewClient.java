@@ -18,6 +18,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -31,7 +32,8 @@ import net.neoforged.neoforge.client.model.data.ModelData;
  * The wrench's aim preview (#400). While a turn is armed (explicit Wrench mode, or Ctrl held in any mode), the face under
  * the crosshair shows its 3x3 grid, the region you're on, curved arrows for the turn and a translucent ghost of the
  * result. All of it comes from {@link WrenchTurn#plan}, the same plan the server carries out, read without touching the world.
- * Crouching steps through directions instead, and Create machines keep Create's own wrench, so neither shows a preview.
+ * A Create machine that keeps Create's own wrench shows the whole face and the result Create's turn will give. Crouching
+ * steps through directions or takes a machine apart instead, so it shows nothing.
  */
 @EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT)
 public final class WrenchPreviewClient {
@@ -42,7 +44,11 @@ public final class WrenchPreviewClient {
     /** Arrows swing outside the block so its own faces never hide them. */
     private static final double SWING_RADIUS = .82, FACE_RADIUS = .27, LIFT = .004;
 
-    private record Aim(BlockPos pos, WrenchTurn.Plan plan) {}
+    /**
+     * What a plain click would do: a region's turn ({@code plan} set), or Create's own turn of the whole face ({@code plan}
+     * null). {@code result} is the state the click places, settled against the neighbours.
+     */
+    private record Aim(BlockPos pos, WrenchTurn.Basis basis, WrenchTurn.Plan plan, WrenchTurn.Outcome outcome, BlockState result) {}
 
     /** The turn a plain click would make right now, or null when no turn is armed or the block points nowhere. */
     static Aim aim(Minecraft mc, LocalPlayer player) {
@@ -52,9 +58,23 @@ public final class WrenchPreviewClient {
         if (!(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) return null;
         var pos = hit.getBlockPos();
         var state = mc.level.getBlockState(pos);
-        if (state.getBlock() instanceof IWrenchable || state.getBlock() instanceof CopperlineConduitBlock) return null;
-        var plan = WrenchTurn.plan(state, mc.level, pos, hit.getDirection(), hit.getLocation(), player.getDirection());
-        return plan.outcome() == WrenchTurn.Outcome.NOT_DIRECTIONAL ? null : new Aim(pos, plan);
+        if (state.getBlock() instanceof CopperlineConduitBlock) return null;
+        var face = hit.getDirection();
+        if (state.getBlock() instanceof IWrenchable) {
+            // Without Engineering a Create machine doesn't turn at all; the click only says so.
+            if (!OmniTool.has(tool, OmniTool.Function.ENGINEERING)) return null;
+            if (!OmniWrench.regional(state)) {
+                var result = OmniWrench.nativeResult(state, mc.level, pos, face);
+                if (result == null) return null;
+                return new Aim(pos, WrenchTurn.Basis.of(face, player.getDirection()), null,
+                    result == state ? WrenchTurn.Outcome.UNCHANGED : WrenchTurn.Outcome.TURNED, result);
+            }
+        }
+        var plan = WrenchTurn.plan(state, mc.level, pos, face, hit.getLocation(), player.getDirection());
+        if (plan.outcome() == WrenchTurn.Outcome.NOT_DIRECTIONAL) return null;
+        // The server settles the turned block against its neighbours (a stair's corner, say) before placing it; so does the ghost.
+        var result = plan.outcome() == WrenchTurn.Outcome.TURNED ? Block.updateFromNeighbourShapes(plan.result(), mc.level, pos) : state;
+        return new Aim(pos, plan.basis(), plan, plan.outcome(), result);
     }
 
     @SubscribeEvent static void render(RenderLevelStageEvent event) {
@@ -63,33 +83,37 @@ public final class WrenchPreviewClient {
         if (mc.level == null || mc.player == null || mc.options.hideGui) return;
         var aim = aim(mc, mc.player);
         if (aim == null) return;
-        var plan = aim.plan();
         var camera = event.getCamera().getPosition();
         var pose = event.getPoseStack();
         var buffers = mc.renderBuffers().bufferSource();
         pose.pushPose();
         pose.translate(-camera.x, -camera.y, -camera.z);
-        if (plan.outcome() == WrenchTurn.Outcome.TURNED && plan.result().getRenderShape() == RenderShape.MODEL) {
+        if (aim.outcome() == WrenchTurn.Outcome.TURNED && aim.result().getRenderShape() == RenderShape.MODEL) {
             var type = Sheets.translucentCullBlockSheet();
-            ghost(mc, pose, new FadedVertexConsumer(buffers.getBuffer(type), GHOST_ALPHA), aim.pos(), plan, type);
+            ghost(mc, pose, new FadedVertexConsumer(buffers.getBuffer(type), GHOST_ALPHA), aim, type);
             buffers.endBatch(type);
         }
-        int color = switch (plan.outcome()) {
+        int color = switch (aim.outcome()) {
             case TURNED -> TURNS;
             case UNCHANGED -> UNCHANGED;
             default -> REFUSED;
         };
         var lines = buffers.getBuffer(RenderType.lines());
-        grid(lines, pose.last(), aim.pos(), plan, color);
-        arrows(lines, pose.last(), aim.pos(), plan, color);
+        if (aim.plan() != null) {
+            grid(lines, pose.last(), aim.pos(), aim.plan(), color);
+            arrows(lines, pose.last(), aim.pos(), aim.plan(), color);
+        } else {
+            // Create's own wrench turns the same way wherever the face is clicked, so the whole face lights.
+            square(lines, pose.last(), face(aim.pos(), aim.basis()), unit(aim.basis().right()), unit(aim.basis().up()), .5 - .01, color);
+        }
         pose.popPose();
         buffers.endBatch(RenderType.lines());
     }
 
     /** The result, drawn a hair larger than the block so it lies over it rather than fighting it. */
-    private static void ghost(Minecraft mc, PoseStack pose, VertexConsumer ghost, BlockPos pos, WrenchTurn.Plan plan, RenderType type) {
-        // The server settles the turned block against its neighbours (a stair's corner, say) before placing it; so does the ghost.
-        var state = Block.updateFromNeighbourShapes(plan.result(), mc.level, pos);
+    private static void ghost(Minecraft mc, PoseStack pose, VertexConsumer ghost, Aim aim, RenderType type) {
+        var state = aim.result();
+        var pos = aim.pos();
         int tint = mc.getBlockColors().getColor(state, mc.level, pos, 0);
         float red = tint == -1 ? 1 : (tint >> 16 & 0xFF) / 255f, green = tint == -1 ? 1 : (tint >> 8 & 0xFF) / 255f,
             blue = tint == -1 ? 1 : (tint & 0xFF) / 255f;
@@ -99,7 +123,7 @@ public final class WrenchPreviewClient {
         pose.scale(1.012f, 1.012f, 1.012f);
         pose.translate(-.5, -.5, -.5);
         // The block's own cell is dark inside a solid block, so the ghost borrows the light in front of the clicked face.
-        int light = LevelRenderer.getLightColor(mc.level, pos.relative(plan.basis().normal()));
+        int light = LevelRenderer.getLightColor(mc.level, pos.relative(aim.basis().normal()));
         dispatcher.getModelRenderer().renderModel(pose.last(), ghost, state, dispatcher.getBlockModel(state), red, green, blue,
             light, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, type);
         pose.popPose();
@@ -108,17 +132,25 @@ public final class WrenchPreviewClient {
     /** The face's 3x3 grid, faint, with the region under the crosshair outlined in the outcome's colour. */
     private static void grid(VertexConsumer lines, PoseStack.Pose pose, BlockPos pos, WrenchTurn.Plan plan, int color) {
         var b = plan.basis();
-        Vec3 n = unit(b.normal()), r = unit(b.right()), u = unit(b.up());
-        Vec3 face = Vec3.atCenterOf(pos).add(n.scale(.5 + LIFT));
+        Vec3 r = unit(b.right()), u = unit(b.up());
+        Vec3 face = face(pos, b);
         for (double cut : new double[]{-1 / 6d, 1 / 6d}) {
             line(lines, pose, face.add(r.scale(cut)).add(u.scale(-.5)), face.add(r.scale(cut)).add(u.scale(.5)), GRID, .35f);
             line(lines, pose, face.add(u.scale(cut)).add(r.scale(-.5)), face.add(u.scale(cut)).add(r.scale(.5)), GRID, .35f);
         }
         var region = plan.region();
         Vec3 centre = face.add(r.scale((region.column - 1) / 3d)).add(u.scale((1 - region.row) / 3d));
-        double h = 1 / 6d - .01;
-        Vec3 a = centre.add(r.scale(-h)).add(u.scale(h)), c = centre.add(r.scale(h)).add(u.scale(h)),
-            d = centre.add(r.scale(h)).add(u.scale(-h)), e = centre.add(r.scale(-h)).add(u.scale(-h));
+        square(lines, pose, centre, r, u, 1 / 6d - .01, color);
+    }
+
+    /** The middle of the clicked face, lifted off it so the lines aren't lost in the block's own surface. */
+    private static Vec3 face(BlockPos pos, WrenchTurn.Basis basis) {
+        return Vec3.atCenterOf(pos).add(unit(basis.normal()).scale(.5 + LIFT));
+    }
+
+    private static void square(VertexConsumer lines, PoseStack.Pose pose, Vec3 centre, Vec3 r, Vec3 u, double half, int color) {
+        Vec3 a = centre.add(r.scale(-half)).add(u.scale(half)), c = centre.add(r.scale(half)).add(u.scale(half)),
+            d = centre.add(r.scale(half)).add(u.scale(-half)), e = centre.add(r.scale(-half)).add(u.scale(-half));
         line(lines, pose, a, c, color, .95f);
         line(lines, pose, c, d, color, .95f);
         line(lines, pose, d, e, color, .95f);
