@@ -131,6 +131,8 @@ public final class HeavyMillBeforeWheelsGameTests {
         final IndustrialProfile profile;
         final Map<Item, String> routes = routes();
         final Map<Item, Integer> stock = new HashMap<>();
+        /** Workshop tools in use. They never go back into the stock, so no recipe can consume them. */
+        final Set<Item> bench = new java.util.HashSet<>();
         final Map<String, Recipe<?>> recipes = new HashMap<>();
         final Set<String> overrides = new TreeSet<>(), live = new TreeSet<>();
         final Map<String, Integer> gathered = new TreeMap<>(), crafted = new TreeMap<>(), work = new TreeMap<>();
@@ -252,8 +254,8 @@ public final class HeavyMillBeforeWheelsGameTests {
         private void process(String id, ProcessingRecipe<?, ?> recipe) {
             var type = BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType()).getPath();
             // The machine has to exist before its first job.
-            if (type.equals("pressing")) h.assertTrue(has(AllBlocks.MECHANICAL_PRESS.asItem()) > 0, "pressed a sheet before making a press");
-            if (type.equals("cutting")) h.assertTrue(has(AllBlocks.MECHANICAL_SAW.asItem()) > 0, "cut before making a saw");
+            if (type.equals("pressing")) h.assertTrue(bench.contains(AllBlocks.MECHANICAL_PRESS.asItem()), "pressed a sheet before making a press");
+            if (type.equals("cutting")) h.assertTrue(bench.contains(AllBlocks.MECHANICAL_SAW.asItem()), "cut before making a saw");
             for (var ingredient : recipe.getIngredients()) use(pick(ingredient), 1);
             for (var out : recipe.getRollableResults()) {
                 h.assertTrue(out.getChance() == 1f, id + " has a chance output; this build counts only certain ones");
@@ -365,9 +367,10 @@ public final class HeavyMillBeforeWheelsGameTests {
         // The workshop: a Project Table, a press, a saw and a small water wheel to turn them. These stay in use.
         var workshop = List.of(item("coppermine:project_table"), AllBlocks.MECHANICAL_PRESS.asItem(), AllBlocks.MECHANICAL_SAW.asItem(),
                 AllBlocks.WATER_WHEEL.asItem());
+        // Made once and kept on the bench: the press must exist before the saw's sheets, and the saw before any bushing.
         for (var tool : workshop) {
             shop.use(tool, 1);
-            shop.add(tool, 1); // Made once and kept: the press must exist before the saw's sheets, and the saw before any bushing.
+            shop.bench.add(tool);
         }
         var workshopBill = bill(shop);
 
@@ -541,26 +544,53 @@ public final class HeavyMillBeforeWheelsGameTests {
 
     @GameTest(template = "test_room", timeoutTicks = 600)
     public static void measureAPressStrokeAt8Rpm(GameTestHelper h) {
-        pressStroke(h, 8);
+        pressStroke(h, 8, 1);
     }
 
     @GameTest(template = "test_room", timeoutTicks = 200)
     public static void measureAPressStrokeAt256Rpm(GameTestHelper h) {
-        pressStroke(h, 256);
+        pressStroke(h, 256, 1);
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 600)
+    public static void measureAPressStrokeOnAStackAt8Rpm(GameTestHelper h) {
+        pressStroke(h, 8, 64);
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 200)
+    public static void measureAPressStrokeOnAStackAt256Rpm(GameTestHelper h) {
+        pressStroke(h, 256, 64);
     }
 
     @GameTest(template = "test_room", timeoutTicks = 600)
     public static void measureASawCutAt8Rpm(GameTestHelper h) {
-        sawCut(h, 8);
+        sawCut(h, 8, 1);
     }
 
     @GameTest(template = "test_room", timeoutTicks = 200)
     public static void measureASawCutAt256Rpm(GameTestHelper h) {
-        sawCut(h, 256);
+        sawCut(h, 256, 1);
     }
 
-    /** One iron ingot on a depot under a Mechanical Press turning at {@code rpm}, until it is a sheet. */
-    private static void pressStroke(GameTestHelper h, int rpm) {
+    /** Expert's twelve frames in one load. */
+    @GameTest(template = "test_room", timeoutTicks = 1200)
+    public static void measureTwelveFramesOnASawAt8Rpm(GameTestHelper h) {
+        sawCut(h, 8, 12);
+    }
+
+    /** Extreme's twenty-four frames in one load. */
+    @GameTest(template = "test_room", timeoutTicks = 1600)
+    public static void measureTwentyFourFramesOnASawAt8Rpm(GameTestHelper h) {
+        sawCut(h, 8, 24);
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 400)
+    public static void measureTwentyFourFramesOnASawAt256Rpm(GameTestHelper h) {
+        sawCut(h, 256, 24);
+    }
+
+    /** {@code count} iron ingots on a depot under a Mechanical Press turning at {@code rpm}, until all are sheets. */
+    private static void pressStroke(GameTestHelper h, int rpm, int count) {
         var level = h.getLevel();
         var depot = h.absolutePos(new BlockPos(3, 1, 3));
         var press = depot.above(2);
@@ -571,25 +601,28 @@ public final class HeavyMillBeforeWheelsGameTests {
         h.startSequence().thenWaitUntil(() -> h.assertTrue(Math.abs(((KineticBlockEntity) level.getBlockEntity(press)).getSpeed()) == rpm,
                 "waiting for the press to turn at " + rpm + " RPM")).thenExecute(() -> {
             var port = level.getCapability(Capabilities.ItemHandler.BLOCK, depot, Direction.UP);
-            h.assertTrue(port != null && port.insertItem(0, new ItemStack(Items.IRON_INGOT), false).isEmpty(), "the depot refused an ingot");
+            h.assertTrue(port != null && port.insertItem(0, new ItemStack(Items.IRON_INGOT, count), false).isEmpty(), "the depot refused " + count + " ingots");
             at[0] = h.getTick();
         }).thenWaitUntil(() -> {
             var port = level.getCapability(Capabilities.ItemHandler.BLOCK, depot, Direction.UP);
-            h.assertTrue(port != null && port.getStackInSlot(0).is(AllItems.IRON_SHEET.get()), "still pressing");
+            int sheets = 0;
+            for (int slot = 0; port != null && slot < port.getSlots(); slot++)
+                if (port.getStackInSlot(slot).is(AllItems.IRON_SHEET.get())) sheets += port.getStackInSlot(slot).getCount();
+            h.assertTrue(sheets >= count, "pressed " + sheets + " of " + count);
         }).thenExecute(() -> {
             var report = new LinkedHashMap<String, Object>();
-            report.put("scenario", "workshop_press_stroke_" + rpm + "rpm");
+            report.put("scenario", "workshop_press_" + count + "_on_a_depot_" + rpm + "rpm");
             report.put("issue", 432);
             report.put("rpm", rpm);
             report.put("su", rpm * BlockStressValues.getImpact(AllBlocks.MECHANICAL_PRESS.get()));
-            report.put("job", "one iron ingot on a depot to one iron sheet");
+            report.put("job", count + " iron ingots on a depot to iron sheets");
             report.put("ticks", h.getTick() - at[0]);
             log(report);
         }).thenSucceed();
     }
 
-    /** One Pressure Frame put into an upward Mechanical Saw turning at {@code rpm}, until all eight bushings are out. */
-    private static void sawCut(GameTestHelper h, int rpm) {
+    /** {@code count} Pressure Frames put into an upward Mechanical Saw turning at {@code rpm}, until every bushing is out. */
+    private static void sawCut(GameTestHelper h, int rpm, int count) {
         var level = h.getLevel();
         var saw = h.absolutePos(new BlockPos(3, 2, 3));
         level.setBlockAndUpdate(saw, AllBlocks.MECHANICAL_SAW.getDefaultState().setValue(BlockStateProperties.FACING, Direction.UP)
@@ -600,8 +633,8 @@ public final class HeavyMillBeforeWheelsGameTests {
         h.startSequence().thenWaitUntil(() -> h.assertTrue(Math.abs(((KineticBlockEntity) level.getBlockEntity(saw)).getSpeed()) == rpm,
                 "waiting for the saw to turn at " + rpm + " RPM")).thenExecute(() -> {
             var port = level.getCapability(Capabilities.ItemHandler.BLOCK, saw, Direction.UP);
-            h.assertTrue(port != null && port.insertItem(0, new ItemStack(item("coppermine:pressure_frame")), false).isEmpty(),
-                    "the saw refused a Pressure Frame");
+            h.assertTrue(port != null && port.insertItem(0, new ItemStack(item("coppermine:pressure_frame"), count), false).isEmpty(),
+                    "the saw refused " + count + " Pressure Frames");
             at[0] = h.getTick();
         }).thenWaitUntil(() -> {
             int n = 0;
@@ -610,14 +643,14 @@ public final class HeavyMillBeforeWheelsGameTests {
                 if (inventory.getStackInSlot(slot).is(bushing)) n += inventory.getStackInSlot(slot).getCount();
             for (var entity : level.getEntitiesOfClass(ItemEntity.class, new AABB(saw).inflate(6)))
                 if (entity.getItem().is(bushing)) n += entity.getItem().getCount();
-            h.assertTrue(n >= 8, "cut " + n + " of 8 bushings");
+            h.assertTrue(n >= 8 * count, "cut " + n + " of " + 8 * count + " bushings");
         }).thenExecute(() -> {
             var report = new LinkedHashMap<String, Object>();
-            report.put("scenario", "workshop_saw_cut_" + rpm + "rpm");
+            report.put("scenario", "workshop_saw_" + count + "_frames_" + rpm + "rpm");
             report.put("issue", 432);
             report.put("rpm", rpm);
             report.put("su", rpm * BlockStressValues.getImpact(AllBlocks.MECHANICAL_SAW.get()));
-            report.put("job", "one Pressure Frame to eight Mill Bushings");
+            report.put("job", count + " Pressure Frames to " + 8 * count + " Mill Bushings");
             report.put("ticks", h.getTick() - at[0]);
             log(report);
         }).thenSucceed();
