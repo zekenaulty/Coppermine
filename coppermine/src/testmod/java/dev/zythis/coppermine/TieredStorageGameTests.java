@@ -533,4 +533,110 @@ public final class TieredStorageGameTests {
         h.assertTrue(namedBarrel, "breaking should drop the named barrel");
         h.succeed();
     }
+
+    /** The one recipe for a grid, crafted. */
+    private static ItemStack crafted(GameTestHelper h, String what, ItemStack[] cells) {
+        var level = h.getLevel();
+        var input = CraftingInput.of(3, 3, Arrays.asList(cells));
+        var found = level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, input, level);
+        h.assertTrue(found.size() == 1, what + " should match one recipe but matched " + found.stream().map(r -> r.id().toString()).toList());
+        return found.get(0).value().assemble(input, level.registryAccess());
+    }
+
+    /**
+     * #426: eight of one non-anchor metal give that metal's finish, for chests, barrels and kits alike. Anchor and
+     * mixed rings record nothing, so they keep the tier's look and stack together.
+     */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void aSingleMetalRingRecordsItsFinishAndOthersDoNot(GameTestHelper h) {
+        var finishComponent = TieredStorageContent.FINISH.get();
+        for (var tier : List.of(StorageTier.COPPER, StorageTier.IRON, StorageTier.GOLD)) {
+            var metals = METALS.get(tier).stream().map(TieredStorageGameTests::item).toList();
+            var finishes = Arrays.stream(StorageFinish.values()).filter(f -> f.tier() == tier).toList();
+            var previous = tier.previous();
+            var chestCentre = previous == StorageTier.WOOD ? of(Blocks.CHEST) : of(TieredStorageContent.chest(previous));
+            var barrelCentre = previous == StorageTier.WOOD ? of(Blocks.BARREL) : of(TieredStorageContent.barrel(previous));
+            for (var centre : List.of(chestCentre, barrelCentre, ItemStack.EMPTY)) {
+                String what = tier.id() + " ring round " + (centre.isEmpty() ? "nothing" : centre.getItem());
+                for (int m = 0; m < 3; m++) {
+                    var made = crafted(h, what + " of " + metals.get(m), ring(centre.copy(), metals.get(m)));
+                    var expected = m == 0 ? null : finishes.get(m - 1);
+                    h.assertTrue(made.get(finishComponent) == expected, what + " of " + metals.get(m) + " gave " + made.get(finishComponent));
+                }
+                var mixed = crafted(h, what + " mixed", ring(centre.copy(), metals.get(1), metals.get(2)));
+                var anchor = crafted(h, what + " anchor", ring(centre.copy(), metals.get(0)));
+                h.assertTrue(mixed.get(finishComponent) == null && ItemStack.isSameItemSameComponents(mixed, anchor),
+                        what + ": a mixed ring should look and stack like an anchor ring");
+                var nearly = ring(centre.copy(), metals.get(1));
+                nearly[8] = new ItemStack(metals.get(0));
+                h.assertTrue(crafted(h, what + " with one odd ingot", nearly).get(finishComponent) == null, what + ": one odd ingot still gave a finish");
+            }
+        }
+        h.assertTrue(crafted(h, "diamond chest", diamondRing(of(TieredStorageContent.chest(StorageTier.GOLD)))).get(finishComponent) == null,
+                "a Diamond chest has no finish to record");
+        h.succeed();
+    }
+
+    private static InteractionResult useKit(ServerPlayer p, ItemStack kit, BlockPos at) {
+        p.setItemInHand(InteractionHand.MAIN_HAND, kit);
+        return kit.onItemUseFirst(new UseOnContext(p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false)));
+    }
+
+    /** #426: the finish goes from item to block, survives saves, reaches clients, follows kits and comes back when broken. */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void aFinishTravelsWithTheContainer(GameTestHelper h) {
+        var level = h.getLevel();
+        var registries = level.registryAccess();
+        var finishComponent = TieredStorageContent.FINISH.get();
+        var at = at(h);
+        var p = fitter(h);
+
+        var bronze = new ItemStack(TieredStorageContent.chest(StorageTier.IRON));
+        bronze.set(finishComponent, StorageFinish.BRONZE);
+        var lines = new ArrayList<Component>();
+        bronze.getItem().appendHoverText(bronze, Item.TooltipContext.of(level), lines, net.minecraft.world.item.TooltipFlag.NORMAL);
+        h.assertTrue(lines.stream().anyMatch(line -> line.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t
+                && t.getKey().equals("tooltip.coppermine.tiered_storage.finish")), "the tooltip should name the finish: " + lines);
+
+        // Placing applies the item's components, as BlockItem does.
+        level.setBlockAndUpdate(at, TieredStorageContent.chest(StorageTier.IRON).defaultBlockState());
+        var chest = (TieredStorageEntity) level.getBlockEntity(at);
+        chest.applyComponentsFromItemStack(bronze);
+        h.assertTrue(chest.finish() == StorageFinish.BRONZE, "placing lost the finish");
+        h.assertTrue("bronze".equals(chest.getUpdateTag(registries).getString("Finish")) && !chest.getUpdateTag(registries).contains("Items"),
+                "clients should get the finish and not the contents: " + chest.getUpdateTag(registries));
+        var loaded = BlockEntity.loadStatic(at, level.getBlockState(at), chest.saveWithFullMetadata(registries), registries);
+        h.assertTrue(loaded instanceof TieredStorageEntity copy && copy.finish() == StorageFinish.BRONZE, "saving lost the finish");
+
+        // A steel Gold kit makes a steel Gold chest; a plain Diamond kit gives the Diamond look.
+        var steelKit = new ItemStack(TieredStorageContent.kit(StorageTier.GOLD));
+        steelKit.set(finishComponent, StorageFinish.STEEL);
+        useKit(p, steelKit, at);
+        h.assertTrue(level.getBlockState(at).is(TieredStorageContent.chest(StorageTier.GOLD))
+                && ((TieredStorageEntity) level.getBlockEntity(at)).finish() == StorageFinish.STEEL, "a steel kit should give a steel finish");
+        useKit(p, StorageTier.DIAMOND, at, 1);
+        h.assertTrue(level.getBlockState(at).is(TieredStorageContent.chest(StorageTier.DIAMOND))
+                && ((TieredStorageEntity) level.getBlockEntity(at)).finish() == null, "a plain kit should give the tier's own look");
+
+        // Another tier's finish never sticks.
+        var barrelAt = at.east(2);
+        level.setBlockAndUpdate(barrelAt, TieredStorageContent.barrel(StorageTier.IRON).defaultBlockState());
+        h.assertTrue(StorageUpgrade.upgrade(level, barrelAt, StorageTier.GOLD, StorageFinish.BRONZE) == StorageUpgrade.Result.UPGRADED
+                && ((TieredStorageEntity) level.getBlockEntity(barrelAt)).finish() == null, "a bronze finish stuck to a Gold barrel");
+        var barrel = (TieredStorageEntity) level.getBlockEntity(barrelAt);
+        barrel.setFinish(StorageFinish.BRONZE);
+        h.assertTrue(barrel.finish() == null, "setFinish accepted another tier's finish");
+
+        // Breaking drops the container with its finish.
+        barrel.setFinish(StorageFinish.ROSE_GOLD);
+        level.destroyBlock(barrelAt, true);
+        boolean roseGold = false;
+        for (var drop : level.getEntitiesOfClass(ItemEntity.class, new AABB(barrelAt).inflate(3))) {
+            if (drop.getItem().is(TieredStorageContent.barrel(StorageTier.GOLD).asItem()))
+                roseGold = drop.getItem().get(finishComponent) == StorageFinish.ROSE_GOLD;
+            drop.discard();
+        }
+        h.assertTrue(roseGold, "breaking a rose gold barrel should drop a rose gold barrel");
+        h.succeed();
+    }
 }

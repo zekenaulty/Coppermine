@@ -62,7 +62,9 @@ Every side exposes all the slots to hoppers, Create funnels and chutes, Coppermi
 
 ## Appearance
 
-Each tier wears vanilla wood under a metal trim in its anchor colour. The trim is painted by `scripts/art/tiered_storage.py` and tinted in game. Finishes that follow the actual metal used, such as a bronze-trimmed Iron chest, are tracked in #426.
+Each tier wears vanilla wood under a metal trim in its anchor colour. The trim is painted by `scripts/art/tiered_storage.py` and tinted in game.
+
+A Copper, Iron or Gold chest, barrel or kit made from eight of one other metal of its tier takes that metal's finish (#426): zinc or tin for Copper, bronze or brass for Iron, rose gold or steel for Gold. A bronze Iron barrel has bronze hoops and still holds 54 slots. The finish shows in the world, in hand and in the tooltip. It stays with the container when it is placed, broken or saved, and a kit's finish replaces the old one when upgrading. Anchor-metal and mixed rings record nothing, so they keep the tier's own look and stack together. A kit without a finish gives the new tier's own look. Diamond and Netherite have one material each, so they have no finishes.
 
 ## For maintainers
 
@@ -70,9 +72,10 @@ Each tier wears vanilla wood under a metal trim in its anchor colour. The trim i
 - **Shared core:** `TieredStorageEntity`, used for capacity, saving, viewers and the item handler.
 - **Blocks:** `TieredChestBlock` and `TieredBarrelBlock` handle presentation.
 - **Upgrades:** `StorageUpgrade` holds the checks and the kit.
+- **Finishes:** `StorageFinish` and the `coppermine:storage_finish` item component. `TieredStorageRecipe` (`coppermine:tiered_storage_shaped`) is a shaped recipe whose crafted item gains the ring's finish, so crafting tables, crafters and Create's mechanical crafters agree. Loot tables copy the component.
 - **Screen:** `TieredStorageMenu` and `client/TieredStorageScreen`. Find sends `TieredStorageFindPayload`; the server matches names across the whole storage and syncs a bitmask of matching rows, since the client only holds the rows on screen.
 - **JEI:** info pages for every chest and barrel and for the kits, in `compat/CopperlineJEI`.
 - **Recipes:** in `data/coppermine/recipe/<tier>_{chest,barrel,storage_upgrade}.json`. The accepted metals are listed in `data/coppermine/tags/item/storage_metals/`.
-- **Tests:** `TieredStorageGameTests` covers recipe matches and collisions, upgrades, refusals, capacity, automation through an upgrade, the screen, Find, saving and breaking.
+- **Tests:** `TieredStorageGameTests` covers recipe matches and collisions, upgrades, refusals, capacity, automation through an upgrade, the screen, Find, finishes, saving and breaking.
 
 The in-game checks the issue lists are still to come.

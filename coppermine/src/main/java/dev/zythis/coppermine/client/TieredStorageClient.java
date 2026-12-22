@@ -3,6 +3,7 @@ package dev.zythis.coppermine.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import dev.zythis.coppermine.StorageFinish;
 import dev.zythis.coppermine.StorageTier;
 import dev.zythis.coppermine.StorageUpgrade;
 import dev.zythis.coppermine.TieredBarrelBlock;
@@ -38,8 +39,9 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 /**
- * Tiered chests and barrels (#392) wear vanilla wood under a metal trim tinted with their tier's anchor colour. The
- * chest reuses vanilla's chest model and lid motion; the barrel tints its block model's trim layer.
+ * Tiered chests and barrels (#392) wear vanilla wood under a metal trim tinted with their tier's anchor colour, or with
+ * the metal they were made from when it isn't the anchor (#426). The chest reuses vanilla's chest model and lid motion;
+ * the barrel tints its block model's trim layer.
  */
 @EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class TieredStorageClient {
@@ -48,7 +50,9 @@ public final class TieredStorageClient {
 
     private TieredStorageClient() {}
 
-    static int opaque(StorageTier tier) { return 0xFF000000 | tier.color(); }
+    static int opaque(StorageTier tier, StorageFinish finish) { return 0xFF000000 | StorageFinish.color(tier, finish); }
+
+    private static StorageFinish finish(ItemStack stack) { return stack.get(TieredStorageContent.FINISH.get()); }
 
     @SubscribeEvent static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(TieredStorageContent.CHEST_ENTITY.get(), ChestRenderer::new);
@@ -60,14 +64,16 @@ public final class TieredStorageClient {
 
     @SubscribeEvent static void blockColors(RegisterColorHandlersEvent.Block event) {
         event.register((state, level, pos, tint) -> tint == 0 && state.getBlock() instanceof TieredBarrelBlock barrel
-                ? opaque(barrel.tier()) : -1, TieredStorageContent.BARRELS.values().stream().map(h -> h.get()).toArray(Block[]::new));
+                ? opaque(barrel.tier(), level != null && pos != null && level.getBlockEntity(pos) instanceof TieredStorageEntity storage
+                        ? storage.finish() : null)
+                : -1, TieredStorageContent.BARRELS.values().stream().map(h -> h.get()).toArray(Block[]::new));
     }
 
     @SubscribeEvent static void itemColors(RegisterColorHandlersEvent.Item event) {
         event.register((stack, tint) -> tint == 0 && stack.getItem() instanceof BlockItem item
-                && item.getBlock() instanceof TieredBarrelBlock barrel ? opaque(barrel.tier()) : -1,
+                && item.getBlock() instanceof TieredBarrelBlock barrel ? opaque(barrel.tier(), finish(stack)) : -1,
                 TieredStorageContent.BARRELS.values().stream().map(h -> h.get()).toArray(Block[]::new));
-        event.register((stack, tint) -> tint == 0 && stack.getItem() instanceof StorageUpgrade.Kit kit ? opaque(kit.tier()) : -1,
+        event.register((stack, tint) -> tint == 0 && stack.getItem() instanceof StorageUpgrade.Kit kit ? opaque(kit.tier(), finish(stack)) : -1,
                 TieredStorageContent.KITS.values().stream().map(h -> h.get()).toArray(StorageUpgrade.Kit[]::new));
     }
 
@@ -102,7 +108,7 @@ public final class TieredStorageClient {
             lid.xRot = -(open * ((float) Math.PI / 2));
             lock.xRot = lid.xRot;
             draw(pose, Sheets.CHEST_LOCATION.buffer(buffers, RenderType::entityCutout), light, overlay, -1);
-            draw(pose, TRIM.buffer(buffers, RenderType::entityCutout), light, overlay, opaque(block.tier()));
+            draw(pose, TRIM.buffer(buffers, RenderType::entityCutout), light, overlay, opaque(block.tier(), chest.finish()));
             pose.popPose();
         }
 
@@ -113,7 +119,7 @@ public final class TieredStorageClient {
         }
     }
 
-    /** Chest items show a closed chest of their tier, as vanilla chest items do. */
+    /** Chest items show a closed chest of their tier and finish, as vanilla chest items do. */
     static final class ChestItemRenderer extends BlockEntityWithoutLevelRenderer {
         private final Map<StorageTier, TieredStorageEntity> shown = new EnumMap<>(StorageTier.class);
 
@@ -126,6 +132,7 @@ public final class TieredStorageClient {
             if (!(stack.getItem() instanceof BlockItem item) || !(item.getBlock() instanceof TieredChestBlock chest)) return;
             var entity = shown.computeIfAbsent(chest.tier(), tier -> new TieredStorageEntity(TieredStorageContent.CHEST_ENTITY.get(),
                     BlockPos.ZERO, chest.defaultBlockState().setValue(TieredChestBlock.FACING, Direction.SOUTH)));
+            entity.showFinish(finish(stack));
             Minecraft.getInstance().getBlockEntityRenderDispatcher().renderItem(entity, pose, buffers, light, overlay);
         }
     }

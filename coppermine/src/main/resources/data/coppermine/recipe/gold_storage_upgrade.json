@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "coppermine:tiered_storage_shaped",
   "category": "misc",
   "pattern": [
     "###",

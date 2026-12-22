@@ -4,6 +4,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.MenuType;
@@ -12,6 +13,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -32,6 +34,14 @@ public final class TieredStorageContent {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, "coppermine");
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, "coppermine");
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, "coppermine");
+    private static final DeferredRegister<DataComponentType<?>> COMPONENTS = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, "coppermine");
+    private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, "coppermine");
+
+    /** The metal a chest, barrel or kit was made from, when it isn't the tier's anchor metal (#426). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<StorageFinish>> FINISH = COMPONENTS.register("storage_finish",
+            () -> DataComponentType.<StorageFinish>builder().persistent(StorageFinish.CODEC).networkSynchronized(StorageFinish.STREAM_CODEC).build());
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<TieredStorageRecipe>> RECIPE =
+            SERIALIZERS.register("tiered_storage_shaped", () -> TieredStorageRecipe.SERIALIZER);
 
     public static final Map<StorageTier, DeferredHolder<Block, TieredChestBlock>> CHESTS = new EnumMap<>(StorageTier.class);
     public static final Map<StorageTier, DeferredHolder<Block, TieredBarrelBlock>> BARRELS = new EnumMap<>(StorageTier.class);
@@ -67,6 +77,20 @@ public final class TieredStorageContent {
     public static TieredBarrelBlock barrel(StorageTier tier) { return BARRELS.get(tier).get(); }
     public static StorageUpgrade.Kit kit(StorageTier tier) { return KITS.get(tier).get(); }
 
+    /** The tier of a tiered chest, barrel or kit item, or null for anything else. */
+    public static StorageTier tierOf(ItemStack stack) {
+        if (stack.getItem() instanceof StorageUpgrade.Kit kit) return kit.tier();
+        return stack.getItem() instanceof BlockItem item && item.getBlock() instanceof TieredStorageBlock block ? block.tier() : null;
+    }
+
+    /** The finish line of a tooltip, when the stack has one for its tier. */
+    static void finishLine(ItemStack stack, List<Component> lines) {
+        var tier = tierOf(stack);
+        var finish = tier == null ? null : StorageFinish.forTier(tier, stack.get(FINISH.get()));
+        if (finish != null)
+            lines.add(Component.translatable("tooltip.coppermine.tiered_storage.finish", finish.displayName()).withStyle(ChatFormatting.GRAY));
+    }
+
     /** Vanilla's wood strength and sounds; Netherite also shrugs off explosions, like its other blocks. */
     private static BlockBehaviour.Properties properties(Block base, StorageTier tier) {
         var properties = BlockBehaviour.Properties.ofFullCopy(base);
@@ -85,6 +109,7 @@ public final class TieredStorageContent {
             super.appendHoverText(stack, context, lines, flag);
             StorageTier tier = ((TieredStorageBlock) getBlock()).tier();
             lines.add(Component.translatable("tooltip.coppermine.tiered_storage.slots", tier.slots()).withStyle(ChatFormatting.AQUA));
+            finishLine(stack, lines);
             StorageTier next = tier.next();
             lines.add((next == null ? Component.translatable("tooltip.coppermine.tiered_storage.top")
                     : Component.translatable("tooltip.coppermine.tiered_storage.next", StorageUpgrade.tierName(next), next.slots()))
@@ -97,6 +122,8 @@ public final class TieredStorageContent {
         ITEMS.register(bus);
         ENTITIES.register(bus);
         MENUS.register(bus);
+        COMPONENTS.register(bus);
+        SERIALIZERS.register(bus);
         bus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1")
                 .playToServer(TieredStorageFindPayload.TYPE, TieredStorageFindPayload.CODEC, TieredStorageFindPayload::handle));
         bus.addListener((RegisterCapabilitiesEvent event) -> {

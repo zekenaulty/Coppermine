@@ -49,6 +49,14 @@ public final class StorageUpgrade {
     }
 
     public static Result upgrade(Level level, BlockPos pos, StorageTier target) {
+        return upgrade(level, pos, target, null);
+    }
+
+    /**
+     * Raises the container one tier where it stands. The new tier takes the kit's finish (#426); a kit without one,
+     * or with another tier's, leaves the tier's own look, whatever finish the old tier had.
+     */
+    public static Result upgrade(Level level, BlockPos pos, StorageTier target, StorageFinish finish) {
         BlockState state = level.getBlockState(pos);
         StorageTier from = tierOf(state);
         if (from == null) return Result.NOT_STORAGE;
@@ -70,6 +78,7 @@ public final class StorageUpgrade {
         old.clearContent();
         if (level.setBlock(pos, next, Block.UPDATE_ALL) && level.getBlockEntity(pos) instanceof TieredStorageEntity fresh) {
             fresh.applyComponents(DataComponentMap.EMPTY, kept);
+            fresh.setFinish(StorageFinish.forTier(target, finish));
             fresh.setChanged();
             return Result.UPGRADED;
         }
@@ -133,7 +142,7 @@ public final class StorageUpgrade {
             if (tierOf(level.getBlockState(pos)) == null) return InteractionResult.PASS;
             if (level.isClientSide) return InteractionResult.SUCCESS;
             Player player = context.getPlayer();
-            Result result = upgrade(level, pos, tier);
+            Result result = upgrade(level, pos, tier, stack.get(TieredStorageContent.FINISH.get()));
             if (result == Result.UPGRADED) {
                 if (player == null || !player.getAbilities().instabuild) stack.shrink(1);
                 level.playSound(null, pos, SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 0.8f, 1f);
@@ -147,6 +156,7 @@ public final class StorageUpgrade {
             lines.add(Component.translatable("item.coppermine.storage_upgrade.use", tierName(tier.previous()), tierName(tier), tier.slots())
                     .withStyle(ChatFormatting.GRAY));
             lines.add(Component.translatable("item.coppermine.storage_upgrade.keeps").withStyle(ChatFormatting.DARK_GRAY));
+            TieredStorageContent.finishLine(stack, lines);
         }
     }
 }
