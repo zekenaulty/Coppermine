@@ -202,7 +202,7 @@ public final class BuildersWandGameTests {
         // The mode cycles once the other hand is empty, and wraps around.
         p.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
         p.setShiftKeyDown(true);
-        for (var expected : new BuildersWand.Mode[] {BuildersWand.Mode.LINE, BuildersWand.Mode.SURFACE, BuildersWand.Mode.SINGLE}) {
+        for (var expected : new BuildersWand.Mode[] {BuildersWand.Mode.LINE, BuildersWand.Mode.COLUMN, BuildersWand.Mode.SURFACE, BuildersWand.Mode.SINGLE}) {
             useInAir(p);
             h.assertTrue(BuildersWand.mode(wand) == expected, "the mode went to " + BuildersWand.mode(wand) + ", not " + expected);
         }
@@ -349,6 +349,134 @@ public final class BuildersWandGameTests {
         h.assertTrue(low.is(Blocks.OAK_SLAB) && low.getValue(SlabBlock.TYPE) == SlabType.BOTTOM, "a low click placed " + low);
         h.assertTrue(p.getInventory().countItem(Items.OAK_STAIRS) == 1 && p.getInventory().countItem(Items.OAK_SLAB) == 0,
             "the placements were not paid one for one");
+        h.succeed();
+    }
+    /**
+     * The spots a plan names, as local positions, for readable failures. Unrotated test rooms only:
+     * {@code GameTestHelper.relativePos} turns positions half way round in this version.
+     */
+    private static java.util.List<BlockPos> local(GameTestHelper h, java.util.List<BlockPos> plan) {
+        var origin = h.absolutePos(BlockPos.ZERO);
+        return plan.stream().map(at -> at.subtract(origin)).toList();
+    }
+    /** Clears {@code n} spots from {@code start} along {@code way} and closes the row with stone just past them. */
+    private static void row(GameTestHelper h, BlockPos start, Direction way, int n) {
+        for (int i = 0; i < n; i++) h.setBlock(start.relative(way, i), Blocks.AIR);
+        h.setBlock(start.relative(way, n), Blocks.STONE);
+    }
+
+    /** #222: a Line from a top face runs the way the builder faces, along either axis in either direction. */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void aLineFromAboveRunsTheWayTheBuilderFaces(GameTestHelper h) {
+        var wand = new ItemStack(BuildersWandContent.WAND.get());
+        BuildersWand.select(wand, new ItemStack(Items.OAK_PLANKS));
+        wand.set(BuildersWandContent.MODE.get(), BuildersWand.Mode.LINE);
+        var floor = new BlockPos(3, 2, 3);
+        h.setBlock(floor, Blocks.STONE);
+        var start = floor.above();
+        for (var facing : Direction.Plane.HORIZONTAL) {
+            for (var other : Direction.Plane.HORIZONTAL) h.setBlock(start.relative(other, 3), Blocks.AIR);
+            row(h, start, facing, 3);
+            var expected = java.util.List.of(start, start.relative(facing), start.relative(facing, 2));
+            var planned = local(h, BuildersWand.plan(h.getLevel(), wand, h.absolutePos(floor), Direction.UP, facing, false));
+            h.assertTrue(planned.equals(expected), "facing " + facing + " from above planned " + planned + ", not " + expected);
+            // From below, the row hangs under the block the same way.
+            var under = floor.below();
+            for (var other : Direction.Plane.HORIZONTAL) h.setBlock(under.relative(other, 3), Blocks.AIR);
+            row(h, under, facing, 3);
+            var hanging = local(h, BuildersWand.plan(h.getLevel(), wand, h.absolutePos(floor), Direction.DOWN, facing, true));
+            h.assertTrue(hanging.equals(java.util.List.of(under, under.relative(facing), under.relative(facing, 2))),
+                "facing " + facing + " from below planned " + hanging);
+        }
+        // A side face still runs straight out from it, whichever way the builder faces.
+        var post = new BlockPos(1, 4, 3);
+        h.setBlock(post, Blocks.STONE);
+        row(h, post.east(), Direction.EAST, 4);
+        var out = local(h, BuildersWand.plan(h.getLevel(), wand, h.absolutePos(post), Direction.EAST, Direction.NORTH, true));
+        h.assertTrue(out.equals(java.util.List.of(post.east(), post.east(2), post.east(3), post.east(4))), "a side-face line planned " + out);
+        h.succeed();
+    }
+
+    /** #222: a Column runs up from a top face, down from a bottom face, and from a side up unless the builder looks steeply down. */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void aColumnRunsUpOrDownAsTheFaceAndLookSay(GameTestHelper h) {
+        var p = builder(h);
+        var wand = p.getMainHandItem();
+        BuildersWand.select(wand, new ItemStack(Items.OAK_PLANKS));
+        wand.set(BuildersWandContent.MODE.get(), BuildersWand.Mode.COLUMN);
+        var level = h.getLevel();
+        var base = new BlockPos(1, 1, 1);
+        h.setBlock(base, Blocks.STONE);
+        row(h, base.above(), Direction.UP, 3);
+        var up = local(h, BuildersWand.plan(level, wand, h.absolutePos(base), Direction.UP, Direction.EAST, true));
+        h.assertTrue(up.equals(java.util.List.of(base.above(), base.above(2), base.above(3))), "a column from a top face planned " + up);
+
+        var roof = new BlockPos(3, 5, 1);
+        h.setBlock(roof, Blocks.STONE);
+        row(h, roof.below(), Direction.DOWN, 3);
+        var down = local(h, BuildersWand.plan(level, wand, h.absolutePos(roof), Direction.DOWN, Direction.EAST, false));
+        h.assertTrue(down.equals(java.util.List.of(roof.below(), roof.below(2), roof.below(3))), "a column from a bottom face planned " + down);
+
+        var wall = new BlockPos(5, 3, 1);
+        h.setBlock(wall, Blocks.STONE);
+        var beside = wall.east();
+        row(h, beside, Direction.UP, 2);
+        row(h, beside, Direction.DOWN, 2);
+        h.setBlock(beside, Blocks.AIR);
+        p.setXRot(10);
+        var level10 = local(h, BuildersWand.plan(level, wand, h.absolutePos(wall), Direction.EAST, p));
+        h.assertTrue(level10.equals(java.util.List.of(beside, beside.above())), "a side column looking ahead planned " + level10);
+        p.setXRot(BuildersWand.LOOK_DOWN + 10);
+        var steep = local(h, BuildersWand.plan(level, wand, h.absolutePos(wall), Direction.EAST, p));
+        h.assertTrue(steep.equals(java.util.List.of(beside, beside.below())), "a side column looking steeply down planned " + steep);
+        h.assertTrue(BuildersWand.Mode.SINGLE.next() == BuildersWand.Mode.LINE && BuildersWand.Mode.LINE.next() == BuildersWand.Mode.COLUMN
+            && BuildersWand.Mode.COLUMN.next() == BuildersWand.Mode.SURFACE && BuildersWand.Mode.SURFACE.next() == BuildersWand.Mode.SINGLE,
+            "the starter wand does not cycle Single, Line, Column, Surface");
+        h.succeed();
+    }
+
+    /**
+     * #222: rows with nothing behind them still build exactly what the preview showed, facing as by hand, and are paid
+     * per block placed: a Line across open ground from above, and a Column past the top of a one-block post.
+     */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void unsupportedRowsBuildAsPreviewedAndArePaidPerBlock(GameTestHelper h) {
+        var p = builder(h);
+        var wand = p.getMainHandItem();
+        var logs = new ItemStack(Items.OAK_LOG);
+        var belt = belt(h, p, logs.copyWithCount(5));
+        BuildersWand.select(wand, logs);
+
+        // A Line across open ground: one block of floor, then air below the rest of the row.
+        wand.set(BuildersWandContent.MODE.get(), BuildersWand.Mode.LINE);
+        var floor = new BlockPos(1, 2, 5);
+        h.setBlock(floor, Blocks.STONE);
+        row(h, floor.above(), Direction.EAST, 3);
+        for (int i = 1; i <= 3; i++) h.setBlock(floor.east(i), Blocks.AIR);
+        p.setYRot(-90); p.setXRot(40); // facing east, looking down at the floor
+        var preview = BuildersWand.plan(h.getLevel(), wand, h.absolutePos(floor), Direction.UP, p);
+        h.assertTrue(useOn(p, h, floor, Direction.UP).consumesAction(), "the wand did not build a row from above");
+        for (var at : preview)
+            h.assertTrue(h.getLevel().getBlockState(at).is(Blocks.OAK_LOG)
+                && h.getLevel().getBlockState(at).getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y,
+                "row spot " + at.subtract(h.absolutePos(BlockPos.ZERO)) + " was not built as a log stood on the floor");
+        h.assertTrue(preview.size() == 3 && inBelt(p, belt, logs) == 2, "the row of " + preview.size() + " paid " + (5 - inBelt(p, belt, logs)));
+
+        // A Column up the side of a one-block post: only the first spot has the post behind it.
+        wand.set(BuildersWandContent.MODE.get(), BuildersWand.Mode.COLUMN);
+        var post = new BlockPos(5, 1, 5);
+        h.setBlock(post, Blocks.STONE);
+        row(h, post.east(), Direction.UP, 2);
+        for (int i = 1; i <= 2; i++) h.setBlock(post.above(i), Blocks.AIR);
+        p.setXRot(0);
+        var column = BuildersWand.plan(h.getLevel(), wand, h.absolutePos(post), Direction.EAST, p);
+        h.assertTrue(useOn(p, h, post, Direction.EAST).consumesAction(), "the wand did not build a column");
+        for (var at : column)
+            h.assertTrue(h.getLevel().getBlockState(at).is(Blocks.OAK_LOG)
+                && h.getLevel().getBlockState(at).getValue(RotatedPillarBlock.AXIS) == Direction.Axis.X,
+                "column spot " + at.subtract(h.absolutePos(BlockPos.ZERO)) + " was not built as a log laid against the post's face");
+        h.assertTrue(column.size() == 2 && inBelt(p, belt, logs) == 0, "the column of " + column.size() + " left " + inBelt(p, belt, logs));
+        h.assertTrue(wand.getDamageValue() == 2, "two uses cost " + wand.getDamageValue() + " durability");
         h.succeed();
     }
 }

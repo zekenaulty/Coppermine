@@ -101,7 +101,7 @@ public final class BuildersWandClient {
         if (wand.isEmpty() || !(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) return;
         var block = BuildersWand.selected(wand);
         if (block.isEmpty()) return;
-        List<BlockPos> plan = BuildersWand.plan(mc.level, wand, hit.getBlockPos(), hit.getDirection());
+        List<BlockPos> plan = BuildersWand.plan(mc.level, wand, hit.getBlockPos(), hit.getDirection(), mc.player);
         if (plan.isEmpty()) return;
         long stock = ready(block);
         var camera = event.getCamera().getPosition();

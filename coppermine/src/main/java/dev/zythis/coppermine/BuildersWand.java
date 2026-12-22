@@ -34,6 +34,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.entity.Entity;
 
 /**
  * The Builder's Wand (#222) places a chosen block straight from the equipped Work Belt's storage, so building does not
@@ -43,8 +44,11 @@ import net.minecraft.world.phys.Vec3;
  * <li><b>Choose</b> a block by Shift-using it in the world, by Shift-using the wand in the air with the block in the other
  *     hand, or by right-clicking the block in an inventory or the belt with the wand on the cursor. The exact item is kept,
  *     components and all. Shift-use in the air with an empty other hand changes the mode.</li>
- * <li><b>Single</b> places one block against the clicked face. <b>Line</b> places up to {@link Mode#LINE} blocks out from
- *     it. <b>Surface</b> extends the clicked face across up to {@link Mode#SURFACE} neighbours of the same block.</li>
+ * <li><b>Single</b> places one block against the clicked face. <b>Line</b> places a horizontal row: straight out from a
+ *     side face, or the way the builder faces from a top or bottom face. <b>Column</b> places a vertical one: up from a
+ *     top face, down from a bottom face, and from a side face up unless the builder looks steeply down. Both start against
+ *     the clicked face. <b>Surface</b> extends the clicked face across up to {@link Mode#SURFACE} neighbours of the same
+ *     block.</li>
  * <li>Blocks come from the equipped belt first, never below its fitted station's supply reserves, then from the
  *     inventory. Creative players pay nothing. Each block goes through its item's own placement, so stairs, logs and
  *     slabs face as they would by hand, and is paid only once it is in place: nothing is lost when a spot is blocked.</li>
@@ -56,7 +60,7 @@ public final class BuildersWand extends Item {
     public static final int DURABILITY = 384;
 
     public enum Mode implements StringRepresentable {
-        SINGLE(1), LINE(5), SURFACE(9);
+        SINGLE(1), LINE(5), COLUMN(5), SURFACE(9);
         public static final Codec<Mode> CODEC = StringRepresentable.fromEnum(Mode::values);
         public static final StreamCodec<io.netty.buffer.ByteBuf, Mode> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
         /** The most blocks one click places. */
@@ -154,26 +158,37 @@ public final class BuildersWand extends Item {
             if (!choose(player, wand, other)) {
                 var next = mode(wand).next();
                 wand.set(BuildersWandContent.MODE.get(), next);
-                player.displayClientMessage(Component.translatable("item.coppermine.builders_wand.mode",
-                    Component.translatable("item.coppermine.builders_wand.mode." + next.getSerializedName())), true);
+                player.displayClientMessage(Component.translatable("item.coppermine.builders_wand.mode_changed",
+                    Component.translatable("item.coppermine.builders_wand.mode." + next.getSerializedName()),
+                    Component.translatable("item.coppermine.builders_wand.mode_help." + next.getSerializedName())), true);
             }
         }
         return InteractionResultHolder.sidedSuccess(wand, level.isClientSide);
     }
 
+    /** How far below the horizon a builder must look for a Column on a side face to run down (#222). */
+    public static final float LOOK_DOWN = 45f;
+
     /**
      * The spots one click would fill, nearest first: where the chosen block would go, before checking stock or rights.
-     * Client previews and the server use the same plan.
+     * Client previews and the server use the same plan, with the builder's facing and pitch.
      */
-    public static List<BlockPos> plan(Level level, ItemStack wand, BlockPos clicked, Direction face) {
+    public static List<BlockPos> plan(Level level, ItemStack wand, BlockPos clicked, Direction face, Entity builder) {
+        return plan(level, wand, clicked, face, builder == null ? Direction.NORTH : builder.getDirection(),
+            builder != null && builder.getXRot() > LOOK_DOWN);
+    }
+    /** The plan for a builder facing {@code facing} (horizontal) and looking steeply down or not. */
+    public static List<BlockPos> plan(Level level, ItemStack wand, BlockPos clicked, Direction face, Direction facing, boolean lookingDown) {
         var out = new ArrayList<BlockPos>();
         if (selected(wand).isEmpty()) return out;
         var mode = mode(wand);
         switch (mode) {
             case SINGLE -> { if (free(level, clicked.relative(face))) out.add(clicked.relative(face)); }
-            case LINE -> {
-                for (int i = 1; i <= mode.limit; i++) {
-                    var at = clicked.relative(face, i);
+            case LINE, COLUMN -> {
+                var way = mode == Mode.LINE ? lineWay(face, facing) : columnWay(face, lookingDown);
+                var start = clicked.relative(face);
+                for (int i = 0; i < mode.limit; i++) {
+                    var at = start.relative(way, i);
                     if (!free(level, at)) break;
                     out.add(at);
                 }
@@ -200,6 +215,14 @@ public final class BuildersWand extends Item {
         }
         return out;
     }
+    /** A Line runs straight out from a side face, or the way the builder faces from a top or bottom face. */
+    public static Direction lineWay(Direction face, Direction facing) {
+        return face.getAxis().isHorizontal() ? face : facing.getAxis().isHorizontal() ? facing : Direction.NORTH;
+    }
+    /** A Column runs up from a top face and down from a bottom face. From a side face it runs up unless the builder looks steeply down. */
+    public static Direction columnWay(Direction face, boolean lookingDown) {
+        return face == Direction.UP ? Direction.UP : face == Direction.DOWN ? Direction.DOWN : lookingDown ? Direction.DOWN : Direction.UP;
+    }
     private static boolean free(Level level, BlockPos at) {
         return level.isLoaded(at) && level.isInWorldBounds(at) && level.getBlockState(at).canBeReplaced();
     }
@@ -213,13 +236,17 @@ public final class BuildersWand extends Item {
         int placed = 0;
         boolean short_ = false;
         BlockPos first = null;
-        for (var at : plan(level, wand, hit.getBlockPos(), face)) {
+        for (var at : plan(level, wand, hit.getBlockPos(), face, player)) {
             if (!IntegrationContent.mayModify(player, at, hand)) continue;
             var supply = Supply.find(player, item);
             if (supply == null) { short_ = true; break; }
             var against = at.relative(face.getOpposite());
             var click = hit.getLocation().add(Vec3.atLowerCornerOf(against.subtract(hit.getBlockPos())));
             var context = new BlockPlaceContext(level, player, hand, item.copyWithCount(1), new BlockHitResult(click, face, against, false));
+            // A Line across open ground or a Column past the top of a wall has nothing behind the spot along the clicked
+            // face. Place it as if it had, with the same face and click point, so it faces the same way as the rest (#222).
+            if (!context.getClickedPos().equals(at))
+                context = new BlockPlaceContext(level, player, hand, item.copyWithCount(1), new BlockHitResult(click, face, at, false));
             if (!context.getClickedPos().equals(at)) continue;
             var snapshot = net.neoforged.neoforge.common.util.BlockSnapshot.create(level.dimension(), level, at);
             if (!blockItem.place(context).consumesAction()) continue;
@@ -306,6 +333,7 @@ public final class BuildersWand extends Item {
         var item = selected(wand);
         lines.add(Component.translatable("item.coppermine.builders_wand.mode",
             Component.translatable("item.coppermine.builders_wand.mode." + mode(wand).getSerializedName())).withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("item.coppermine.builders_wand.mode_help." + mode(wand).getSerializedName()).withStyle(ChatFormatting.DARK_GRAY));
         if (item.isEmpty()) lines.add(Component.translatable("item.coppermine.builders_wand.none").withStyle(ChatFormatting.DARK_GRAY));
         else {
             lines.add(Component.translatable("item.coppermine.builders_wand.block", item.getHoverName()).withStyle(ChatFormatting.GOLD));
