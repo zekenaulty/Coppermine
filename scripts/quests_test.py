@@ -98,6 +98,69 @@ class Authoring(unittest.TestCase):
         self.assertEqual(extreme_lang[key], "Three compasses")
         self.assertNotEqual(lang[key], "Three compasses")
 
+    def plan(self, profile, pattern, key, requires=("kiln",)):
+        folder = (self.data / "coppermine/recipe/integration" if profile == "normal"
+                  else self.data / f"coppermine/industrial_profiles/{profile}/coppermine/integration")
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "small_kiln.json").write_text(json.dumps({
+            "type": "coppermine:integration", "requires": list(requires), "receipt": "coppermine:integration/made_kiln",
+            "assembly": {"pattern": pattern, "key": key, "result": {"id": "coppermine:integrated_kiln", "count": 1}}}))
+
+    def glance(self, files):
+        lang = json.loads(files["lang/en_us.snbt"])
+        desc = lang["quest." + quests.stable_id("quest/survey.inspect") + ".quest_desc"]
+        lines = [line for line in desc if line.startswith("{")]
+        return ["".join(part["text"] for part in json.loads(line)["extra"]) for line in lines], desc
+
+    def test_the_glance_shows_what_each_profiles_payout_covers_and_opens(self):
+        chest, furnace = {"item": "minecraft:chest"}, {"item": "minecraft:furnace"}
+        self.plan("normal", ["CC", "F "], {"C": chest, "F": furnace})
+        self.plan("expert", ["CB", "F "], {"C": chest, "F": furnace, "B": {"item": "coppermine:pressure_frame"}})
+        catalog = quests.load(quests.REWARDS)
+        catalog["two_chests"] = {"title": "Two chests", "item": "minecraft:chest", "count": 2, "team": True}
+        path = self.data / "rewards.json"
+        path.write_bytes(quests.dump(catalog))
+        self.q.update(rewards=["two_chests"], glance={"builds": "small_kiln", "lesson": "kiln", "benefit": "One block."})
+        self.q["tasks"][0]["title"] = "Reach the marker"
+        with unittest.mock.patch.object(quests, "REWARDS", path):
+            bundles = quests.compile_bundles(self.book, self.data)
+        normal, desc = self.glance(bundles["normal"][0])
+        self.assertEqual(normal, ["Do: Reach the marker.", "Claim here, once per team: 2 × Chest.",
+                                  "Covers for this Integrated Kiln: 2 × Chest.",
+                                  "Still to supply: Furnace. JEI shows how each is made.",
+                                  "Opens for you: Integrated Kiln at the Project Table.", "Why: One block."])
+        # The story follows the glance, unchanged.
+        self.assertEqual(desc[len(normal):], ["", "Reach the marker."])
+        expert, _ = self.glance(bundles["expert"][0])
+        self.assertIn("Covers for this Integrated Kiln: Chest.", expert)
+        self.assertIn("Still to supply: Furnace, Pressure Frame. JEI shows how each is made.", expert)
+        self.assertIn("Not used by this recipe: Chest.", expert)
+        easy, _ = self.glance(bundles["easy"][0])
+        self.assertEqual(easy, normal)
+
+    def test_a_glance_cannot_name_a_missing_plan_or_change_its_lesson_by_profile(self):
+        self.plan("normal", ["C"], {"C": {"item": "minecraft:chest"}})
+        self.q["glance"] = {"builds": "large_kiln"}
+        with self.assertRaisesRegex(quests.Invalid, "no such Project Table plan"):
+            quests.compile_bundles(self.book, self.data)
+        self.q["glance"] = {"lesson": "press"}
+        with self.assertRaisesRegex(quests.Invalid, "requires the press lesson"):
+            quests.compile_bundles(self.book, self.data)
+        self.q["glance"] = {"lesson": "kiln"}
+        self.q["profiles"] = {"expert": {"glance": {"lesson": "press"}}}
+        with self.assertRaises(quests.Invalid):
+            quests.compile_bundles(self.book, self.data)
+        with self.assertRaisesRegex(quests.Invalid, "cannot change the lesson"):
+            quests.for_profile(self.q, quests.QUEST_OVERRIDES, "expert", "survey.inspect")
+
+    def test_the_lesson_fixture_lists_every_card_that_teaches_one(self):
+        chapters = quests.approved(quests.CHAPTERS)
+        expected = {c["id"] + "." + q["id"]: q["glance"]["lesson"] for c in chapters for q in c["quests"]
+                    if "lesson" in q.get("glance", {})}
+        self.assertTrue(expected)
+        self.assertEqual(json.loads(quests.lesson_fixture(chapters)), expected)
+        self.assertEqual(quests.LESSONS.read_bytes().replace(b"\r\n", b"\n"), quests.lesson_fixture(chapters))
+
     def test_profiles_cannot_change_which_card_it_is(self):
         self.q["profiles"] = {"expert": {"tasks": [dict(type="checkmark")]}}
         with self.assertRaisesRegex(quests.Invalid, "unknown keys"):

@@ -20,9 +20,10 @@ REWARDS = ROOT / "coppermine/schema/rewards.json"
 # One authored book, one FTB bundle per industrial profile (#432). Normal keeps FTB's own folder, so tools that
 # know only config/ftbquests/quests still read the default book; Coppermine points FTB at the world's bundle.
 PROFILES = ("easy", "normal", "expert", "extreme")
-QUEST_OVERRIDES = {"text", "subtitle", "hints", "rewards"}
+QUEST_OVERRIDES = {"text", "subtitle", "hints", "rewards", "glance"}
 REWARD_OVERRIDES = {"count", "title"}
 INVENTORY = ROOT / "docs/quest-rewards.md"
+LESSONS = ROOT / "coppermine/src/testmod/resources/fixtures/coppermine/quest_lessons.json"
 
 
 def bundle_dir(out, profile):
@@ -347,7 +348,12 @@ def for_profile(entry, overrides, profile, owner):
         need(isinstance(change, dict) and change, f"{owner}: empty {name} override")
         need(set(change) <= overrides, f"{owner}: {name} cannot override {sorted(set(change) - overrides)}")
     result = {k: v for k, v in entry.items() if k != "profiles"}
-    result.update(copy.deepcopy(table.get(profile, {})))
+    change = copy.deepcopy(table.get(profile, {}))
+    if "glance" in change:
+        # A profile rewords its glance; the lesson it teaches is the same everywhere.
+        need("lesson" not in change["glance"], f"{owner}: {profile} cannot change the lesson a card teaches")
+        change["glance"] = {**entry.get("glance", {}), **change["glance"]}
+    result.update(change)
     return result
 
 
@@ -418,6 +424,128 @@ def mesh_reference(key, data):
     lines.append("By hand over flowing water, one roll spends four blocks of the feed. The Quarry Refinery on Full line and "
                  "the Advanced Refinery on Gravel crush roll the gravel recipe once per cobblestone charge.")
     return lines
+
+
+def ingredient(entry):
+    """One recipe key as a comparable label: an item ID, '#tag', or alternatives joined by '|'."""
+    if isinstance(entry, list):
+        return "|".join(sorted(ingredient(e) for e in entry))
+    return entry["item"] if "item" in entry else "#" + entry["tag"]
+
+
+def ingredient_name(label, names):
+    if "|" in label:
+        return " or ".join(ingredient_name(part, names) for part in label.split("|"))
+    if label.startswith("#"):
+        return "any " + label.split(":", 1)[-1].replace("/", " ").replace("_", " ")
+    return item_name(label, names)
+
+
+def plans(data, profile):
+    """The Project Table plans a profile loads: plan file stem → (result, ingredient counts, required lessons).
+    A profile's pack replaces a plan of the same name, as IndustrialRecipePack does in game."""
+    base = data / "coppermine/recipe/integration"
+    over = data / f"coppermine/industrial_profiles/{profile}/coppermine/integration"
+    stems = {p.stem for p in base.glob("*.json")} | ({p.stem for p in over.glob("*.json")} if profile != "normal" else set())
+    found = {}
+    for stem in sorted(stems):
+        path = over / f"{stem}.json" if profile != "normal" and (over / f"{stem}.json").is_file() else base / f"{stem}.json"
+        recipe = load(path)
+        if recipe.get("type") != "coppermine:integration":
+            continue
+        shape = recipe["assembly"]
+        cells = Counter(ch for row in shape["pattern"] for ch in row if ch != " ")
+        parts = Counter()
+        for symbol, n in cells.items():
+            parts[ingredient(shape["key"][symbol])] += n
+        found[stem] = (shape["result"]["id"], parts, tuple(recipe["requires"]))
+    return found
+
+
+def amounts(counter, names):
+    """Counted parts by name: 2 × Chest, Furnace."""
+    named = sorted((ingredient_name(label, names), n) for label, n in counter.items())
+    return ", ".join((f"{n} × " if n > 1 else "") + name for name, n in named)
+
+
+def plan_names(results, names):
+    """Plan results in plan order, with the tiers of one machine folded together: Compound Gearbox (2×, 4×, 8×)."""
+    tiers = {}
+    for result in dict.fromkeys(results):
+        base, _, tier = item_name(result, names).partition(" (")
+        tiers.setdefault(base, []).append(tier.removesuffix(")"))
+    def order(tier):
+        return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", tier)]
+    folded = []
+    for base, labels in tiers.items():
+        labels = [label for label in labels if label]
+        folded.append(f"{base} ({', '.join(sorted(labels, key=order))})" if labels else base)
+    return folded
+
+
+def glance_line(label, text, color):
+    """A description line FTB Quests reads as a JSON text component: a coloured label, then plain text."""
+    return json.dumps({"text": "", "extra": [{"text": label, "color": color, "bold": True}, {"text": text}]},
+                      ensure_ascii=False)
+
+
+def glance(key, q, payouts, data, profile):
+    """At-a-glance lines (#434) placed above the card's story: what to do, what this profile's card pays, what a build
+    still needs, what it opens and why it matters, all resolved from the same profile data as the payout."""
+    g = q.get("glance")
+    if not g:
+        return []
+    names = load(ITEM_NAMES) if ITEM_NAMES.is_file() else {}
+    lines = []
+    if todo := [t["title"] for t in q["tasks"] if "title" in t]:
+        lines.append(glance_line("Do: ", "; ".join(todo) + ".", "aqua"))
+    if payouts:
+        scopes = {d["team"] for d in payouts}
+        scope = "once per team" if scopes == {True} else "by each player" if scopes == {False} else "as marked on each reward"
+        lines.append(glance_line(f"Claim here, {scope}: ", amounts(Counter({d["item"]: d["count"] for d in payouts}), names) + ".",
+                                 "gold"))
+    elif not g.get("info"):
+        lines.append(glance_line("Claim: ", "nothing. This card pays no items.", "gray"))
+    book = plans(data, profile)
+    if stem := g.get("builds"):
+        need(stem in book, f"{key}: builds {stem}, but {profile} has no such Project Table plan")
+        result, parts, _ = book[stem]
+        have = Counter()
+        for d in payouts:
+            have[d["item"]] += d["count"]
+        covered, missing, spare = parts & have, parts - have, have - parts
+        what = item_name(result, names)
+        lines.append(glance_line(f"Covers for this {what}: ", (amounts(covered, names) or "none of its parts") + ".", "green"))
+        if missing:
+            lines.append(glance_line("Still to supply: ", amounts(missing, names) + ". JEI shows how each is made.", "red"))
+        if spare:
+            lines.append(glance_line("Not used by this recipe: ", amounts(spare, names) + ".", "gray"))
+    if lesson := g.get("lesson"):
+        only = plan_names([r for r, _, req in book.values() if req == (lesson,)], names)
+        shared = plan_names([r for r, _, req in book.values() if lesson in req and len(req) > 1], names)
+        need(only or shared, f"{key}: no {profile} plan requires the {lesson} lesson")
+        if only:
+            lines.append(glance_line("Opens for you: ", ", ".join(only) + " at the Project Table.", "light_purple"))
+        if shared:
+            lines.append(glance_line("Counts toward: ", ", ".join(shared) + (", which need" if len(shared) > 1 else ", which needs")
+                                     + " other lessons as well.", "light_purple"))
+    if gains := g.get("gains"):
+        lines.append(glance_line("Earned by doing it: ", " ".join(gains), "yellow"))
+    if g.get("info"):
+        lines.append(glance_line("Guidance only: ", "nothing to earn here. Tick the card when you've read it.", "gray"))
+    if benefit := g.get("benefit"):
+        lines.append(glance_line("Why: ", benefit, "dark_aqua"))
+    return lines + [""]
+
+
+def lesson_fixture(chapters):
+    """Which card teaches which Project Table lesson, for the GameTest that checks it against the game's own table."""
+    cards = {}
+    for chapter in chapters:
+        for q in chapter["quests"]:
+            if lesson := q.get("glance", {}).get("lesson"):
+                cards[chapter["id"] + "." + q["id"]] = lesson
+    return (json.dumps(cards, indent=2, sort_keys=True) + "\n").encode()
 
 
 def compile_book(chapters, data=RES, schema=None, packs=(), shop=None, profile="normal"):
@@ -492,7 +620,8 @@ def compile_book(chapters, data=RES, schema=None, packs=(), shop=None, profile="
             lang[f"quest.{q_id}.title"] = q["title"]
             if "subtitle" in q:
                 lang[f"quest.{q_id}.quest_subtitle"] = q["subtitle"]
-            lang[f"quest.{q_id}.quest_desc"] = q["text"] + equipment_reference(k, data) + mesh_reference(k, data) + [
+            payouts = [for_profile(rewards[t], REWARD_OVERRIDES, profile, f"reward {t}") for t in q.get("rewards", []) if t in rewards]
+            lang[f"quest.{q_id}.quest_desc"] = glance(k, q, payouts, data, profile) + q["text"] + equipment_reference(k, data) + mesh_reference(k, data) + [
                 f"Hint {i}. {hint}" for i, hint in enumerate(q.get("hints", []), 1)]
             for token in q.get("rewards", []):
                 need(token in rewards, f"{k}: unknown named reward {token}")
@@ -690,6 +819,7 @@ def main():
                for profile, (files, _) in bundles.items() for rel, data in files.items()}
     outputs[args.journal] = dump(journal)
     outputs[INVENTORY] = reward_inventory(chapters, bundles)
+    outputs[LESSONS] = lesson_fixture(chapters)
     shop_file = args.resources / "coppermine/copperline/shop.json"
     stock_dir = args.resources / "coppermine/advancement/shop/offer"
     discovery_dir = args.resources / "coppermine/advancement/shop/discovered"

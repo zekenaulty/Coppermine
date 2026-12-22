@@ -149,10 +149,12 @@
       "x": -2,
       "y": 1,
       "requires": [],
+      "glance": {"lesson": "kiln", "benefit": "The Integrated Kiln packs the feed, furnace and output chest into one block for tight workshops."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:field/kiln"
+          "value": "coppermine:field/kiln",
+          "title": "Witness four stone from a chest, hopper and furnace stack"
         }
       ],
       "hints": [
@@ -172,7 +174,8 @@
       "icon": "minecraft:hopper",
       "x": -3.8, "y": 3.5,
       "requires": ["fieldwork.kiln"],
-      "tasks": [{"type": "advancement", "value": "coppermine:field/kiln"}],
+      "glance": {"builds": "integrated_kiln", "benefit": "A second kiln fires stone in another workshop while the first keeps working."},
+      "tasks": [{"type": "advancement", "value": "coppermine:field/kiln", "title": "Witness four stone from your first kiln"}],
       "rewards": ["kiln_commission_chests", "kiln_commission_hoppers", "kiln_commission_furnace", "kiln_commission_copper"],
       "optional": true
     },

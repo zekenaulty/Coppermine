@@ -164,6 +164,12 @@
   ],
   "quest.565BA1DB129C5F0C.title": "Four stone for the sill",
   "quest.565BA1DB129C5F0C.quest_desc": [
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Witness four stone from a chest, hopper and furnace stack.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Claim: \", \"color\": \"gray\", \"bold\": true}, {\"text\": \"nothing. This card pays no items.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Opens for you: \", \"color\": \"light_purple\", \"bold\": true}, {\"text\": \"Gardener Golem, Integrated Kiln, Kiln Liner, Lava Well at the Project Table.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Counts toward: \", \"color\": \"light_purple\", \"bold\": true}, {\"text\": \"Thermal Exchanger, which needs other lessons as well.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"The Integrated Kiln packs the feed, furnace and output chest into one block for tight workshops.\"}]}",
+    "",
     "Ada used to prop a warped door open with her boot while she unloaded the kiln. Your first job is to give the kiln somewhere else to put its stone.",
     "Build a vertical stack with a single chest at the bottom, a downward-facing hopper in the middle, and a regular furnace on top.",
     "Add fuel last. Put at least four cobblestone in the unlit furnace. Leave its output slot, the hopper and the chest empty. Crouch and use a copper ingot on the furnace. Wait for the “Batch witnessed” message, then add fuel. Stay nearby until four stone reach the chest.",
@@ -172,6 +178,7 @@
     "Hint 2. Start with the chest. Crouch and place the hopper on its lid so the spout points straight down. Place the furnace on top. Keep the hopper clear of redstone power.",
     "Hint 3. Budget eight cobblestone for a furnace, five iron ingots and a chest for the hopper, a second chest for the output, and fuel. One coal or charcoal smelts the test batch."
   ],
+  "task.62A7B1C144213F4C.title": "Witness four stone from a chest, hopper and furnace stack",
   "quest.73CF20AE9CC85EE5.title": "Your first Project Table",
   "quest.73CF20AE9CC85EE5.quest_subtitle": "Make a bench that remembers your torch recipe",
   "quest.73CF20AE9CC85EE5.quest_desc": [
@@ -202,6 +209,13 @@
   ],
   "quest.6196AF250669C196.title": "Parts for a second kiln",
   "quest.6196AF250669C196.quest_desc": [
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Witness four stone from your first kiln.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Claim here, once per team: \", \"color\": \"gold\", \"bold\": true}, {\"text\": \"3 × Chest, 2 × Copper Ingot, Furnace, 3 × Hopper.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Covers for this Integrated Kiln: \", \"color\": \"green\", \"bold\": true}, {\"text\": \"3 × Chest, Furnace, 3 × Hopper.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Still to supply: \", \"color\": \"red\", \"bold\": true}, {\"text\": \"Reinforced Frame Bank, Thermal Regulator Bank. JEI shows how each is made.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Not used by this recipe: \", \"color\": \"gray\", \"bold\": true}, {\"text\": \"2 × Copper Ingot.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"A second kiln fires stone in another workshop while the first keeps working.\"}]}",
+    "",
     "Your first kiln passed its firing test. Leave it where it works. Claim all four supplies on this card: three chests, three hoppers, one furnace and two copper ingots. That covers the whole Normal recipe (and leaves spare chests and hoppers on Easy); on Expert and Extreme, keep the copper ingots for parts and add the active mode’s frame and regulator shown in JEI.",
     "At a Project Table, the player who witnessed the batch can fabricate an Integrated Kiln. Look up Integrated Kiln in JEI under Machine Integration for the active mode’s layout, or open “Fit the kiln through the door”.",
     "Each stack can be claimed once across your FTB team. You can split the parts among teammates and pass them to the fabricator. Future kilns use the same recipe and your own supplies."
@@ -210,6 +224,7 @@
   "reward.151A8104A05CCEF5.title": "Three feed hoppers",
   "reward.6450E58AC7CDEFEA.title": "A furnace for the new kiln",
   "reward.2EA01B0566C3C455.title": "Two copper fittings",
+  "task.095D4D903AC0892A.title": "Witness four stone from your first kiln",
   "quest.2711F1FEA1F8F492.title": "Room for another firing",
   "quest.2711F1FEA1F8F492.quest_desc": [
     "If the kiln still has fire when the receiving bay fills up, give the bay another shelf. Your first witnessed kiln batch opens the Kiln Liner plan.",
@@ -382,6 +397,10 @@
   "quest.06FD7FC8832ACC72.title": "The shed with two wheels",
   "quest.06FD7FC8832ACC72.quest_subtitle": "A measured batch earns a working pair",
   "quest.06FD7FC8832ACC72.quest_desc": [
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Earn Create’s mill credit and weigh nine iron fines.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Claim here, once per team: \", \"color\": \"gold\", \"bold\": true}, {\"text\": \"2 × Crushing Wheel.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Crushing Wheels crush gravel into copper and zinc, and a pair goes into the Paired Roll Crusher.\"}]}",
+    "",
     "“The old crushing shed still has both wheels,” Ada wrote. “Bring me a mill sample big enough to weigh. I’ll put your name on the pair.”",
     "Place and run your own Millstone to earn Create’s milling advancement. Collect nine iron fines in one stack or one dry iron pile. Nine dug gravel need just one pass each. A steadily driven mill can work through them while you build the wash stand.",
     "Claim two Crushing Wheels on this card, once per team. For another pair, Create’s recipe uses 21 powered Mechanical Crafters in the shape shown in JEI, with 16 andesite alloy, four planks and one stone (on Expert and Extreme, check JEI for the Mechanical Crafter’s industrial parts). One craft makes both wheels."
@@ -426,6 +445,11 @@
   "quest.4227996CAB71ADEB.title": "Four times as fast",
   "quest.4227996CAB71ADEB.quest_subtitle": "Read a two-stage gear train on a gauge",
   "quest.4227996CAB71ADEB.quest_desc": [
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Inspect a gauge after two large-to-small cog stages.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Claim: \", \"color\": \"gray\", \"bold\": true}, {\"text\": \"nothing. This card pays no items.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Opens for you: \", \"color\": \"light_purple\", \"bold\": true}, {\"text\": \"Compound Gearbox (2×, 4×, 8×, 16×, 32×, 64×) at the Project Table.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"A Compound Gearbox packs the same speed-up into one case.\"}]}",
+    "",
     "Before Ada packs any gearing into a case, she wants to see you build it in the open. When a Large Cogwheel drives a small Cogwheel tooth to tooth, the small one turns twice as fast and the other way round. Two such pairs in a row give four times the speed, turning the original way.",
     "Drive a Large Cogwheel, A, from any source: a hand crank, a water wheel or a shaft from your drive. Mesh a small Cogwheel, B, diagonally against A on a parallel axle, one block across and one block up or down. Put a second Large Cogwheel, C, on B’s axle, the next block along. Mesh a small Cogwheel, D, diagonally against C the same way.",
     "A → B doubles and reverses. B and C share an axle. C → D doubles and reverses again.",
@@ -655,12 +679,18 @@
   "quest.2CD94D5FCAA609A6.title": "Four stones in a stream",
   "quest.2CD94D5FCAA609A6.quest_subtitle": "Recover the minerals for your first moving axle",
   "quest.2CD94D5FCAA609A6.quest_desc": [
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Rinse four cobblestone through a Fiber Mesh in flowing water.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Claim: \", \"color\": \"gray\", \"bold\": true}, {\"text\": \"nothing. This card pays no items.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Earned by doing it: \", \"color\": \"yellow\", \"bold\": true}, {\"text\": \"Mining practice, 2 marks a rinse. A chance of a mineral pocket each rinse. 4 XP for the first rinse.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Eight handfuls give the minerals for four andesite alloy: the parts of your first Millstone.\"}]}",
+    "",
     "Four sticks and four wheat or string make a Fiber Mesh. Keep seeds to replant. Collect at least four cobblestone, hold the mesh in your main hand and the stone in your offhand. Use the mesh while aiming at flowing water.",
     "Your first successful rinse pays 4 XP. Hand-sifting four cobble in flowing water also advances your mining skill (+2 marks per rinse), can trigger mineral pockets, and from Rank 2 onward pans bonus copper nuggets, zinc nuggets, flint or coal dust alongside your guaranteed andesite and iron nugget. Type /coppermine skills to check your mining, harvest and builder ledgers, or /coppermine shop to spend spare XP without losing rank.",
     "Stand at the channel and use the mesh while aiming directly at moving water. Each handful leaves at least one andesite and one iron nugget; Quarry Mastery can add materials. The mesh can be reused after two seconds. Eight handfuls supply the minerals for four andesite alloy. Logs and planks supply the casing, cog and crank.",
     "Keep spare stone and a sapling. The same screen later fits the quarry rolls. When the Millstone is running, The Assay Office shows how to earn the first pair of Crushing Wheels.",
     "Every later mesh still works in your hand. Four matching sand or gravel can also be rinsed: sand starts with two Quartz Chips and one Clay Dust; gravel starts with one Quartz Chips and a flint chance. Each tier adds its cumulative products. Keep the selected feed in your offhand; an equipped Work Belt tops up that same material. With no offhand feed, the belt tries cobblestone, then sand, then gravel. All meshes share the two-second cooldown."
   ],
+  "task.5AC69DEFEBDD67E5.title": "Rinse four cobblestone through a Fiber Mesh in flowing water",
   "quest.032B10827431FE6A.title": "The gravel measure",
   "quest.032B10827431FE6A.quest_subtitle": "File a sample from a working Millstone",
   "quest.032B10827431FE6A.quest_desc": [
@@ -859,6 +889,9 @@
   "quest.2F9008003AEBB0AD.title": "Omni-Tool field notes",
   "quest.2F9008003AEBB0AD.quest_subtitle": "Core metals, blade damage and treatments",
   "quest.2F9008003AEBB0AD.quest_desc": [
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Guidance only: \", \"color\": \"gray\", \"bold\": true}, {\"text\": \"nothing to earn here. Tick the card when you've read it.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Repair costs, blade damage and treatment slots in one place.\"}]}",
+    "",
     "Open Project Table → Equipment. A copper core starts at 180 durability. One copper ingot repairs 50% at the table or 25% in a grid. Other cores use their own material at 25% per item.",
     "Hold Ctrl to inspect investments. A Clockwork Blade uses one slot and adds the damage from every material already invested and any you add later. Iron adds 0.20 flat speed to a fresh tool, from 4.50 to 4.70.",
     "At Mining 2, the fourth bronze unit changes the core and unlocks Enduring. With only bronze and no grade bonus, maximum durability becomes 509. For a paid core waiting on Mining, show its material again to reforge for free.",
