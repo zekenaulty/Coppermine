@@ -183,6 +183,32 @@ python scripts/texture_wall.py @join --response "$out/edit.png" --cuts '{"x":[62
 
 The default pass retains a guard of original pixels around the shifted selection and restores the original phase. If that guard preserved a short cut in the middle of the stacked join, use the accepted candidate as input to a second pass with `--mode grain` in a fresh folder. That pass shifts vertically only. It admits paint around the remaining interruption and protects the corners and outer grain. Use it only on faces whose grain runs vertically in texture space. `--mode replace` instead exchanges whole named materials. Use it on both calls when a directional pattern needs a repaint. The tool keeps the old sheet, builds a new candidate with the same untouched neighbors and saves the guide and selection hashes. Archive the raw response and exact prompt with the review. Compare `review.png` at native scale. Import the accepted `candidate.json` and `candidate.png` through the existing `block_textures.py pack` workflow in a new library. An equal edge score alone cannot certify a good join.
 
+### Paint seamless faces
+
+Sheet requests paint many cells at once, and their edges rarely wrap. `--tiling` paints one static opaque face per request and trims the result so that its edges wrap. Animated faces, masked faces and faces with transparency stay on sheets, and the plan lists them as left for sheets. Use `--max-requests 1` as for any paid run.
+
+- **`--tiling periodic`** restyles an existing face. The tool makes the reference periodic, tiles it 2 × 2 into the edit guide and asks for the same material in the collection style. It then cuts one period out of the response along the quietest seam. The reference is a face from `--tiling-reference`, which takes a pack ZIP or folder. For a mod namespace the reference defaults to the mod's own PNG. Minecraft pixels are never sent. Without a reference, the plan skips the face.
+- **`--tiling cells`** needs no reference. The guide is a fixed pattern of stone cells, seeded by the texture name, with mortar along all four edges. The material cannot cross the edge, so it always tiles. The edge mortar shows the block grid, so use it for flagstone, tiles and masonry.
+
+```powershell
+$reference = 'D:\Copperline\client\resourcepacks\Copperline-Original-64x.zip'
+$tile = @('--mode','original','--out',$out,'--minecraft-jar',$jar,'--namespace','minecraft','--texture','deepslate','--tiling','periodic','--tiling-reference',$reference)
+python scripts/block_textures.py plan @tile
+python scripts/block_textures.py build @tile --brief 'layered slate' --max-requests 1
+```
+
+The job folder keeps `guide.png`, `raw.png`, the 1024 px `master.png`, a 2 × 2 `preview.png` and `seam.json`. The texture record carries the seam result. To finish a face again after a change to the extractor, move its PNG and JSON out of `textures` and repeat the build. The build reuses the saved response, so no new request is made. A change to the prompt or the guide makes a new job.
+
+The seam check tiles each face 2 × 2 and compares the wrap with the face's own interior. **Seam** compares the step across the wrap with a typical step between neighbouring lines. For texel art, it compares the wrap with the other texel boundaries. **Drift** compares the jump in average colour across the wrap with the face's larger interior jumps, which catches a gradient hidden under grain. A face passes when seam is at most 1.6 and drift is at most 1.8. These commands are offline.
+
+```powershell
+python scripts/texture_tiling.py check $reference --names minecraft:deepslate minecraft:dirt --out "$out/seams"
+python scripts/texture_tiling.py compare $reference "$out/original/mods/minecraft/textures" --names minecraft:deepslate --out "$out/seams-compare"
+python scripts/texture_tiling.py repair $reference --names minecraft:dirt --out "$out/seams-repaired"
+```
+
+`check` writes `report.json` and one 2 × 2 preview per face. With `--strict` it exits 1 on any failure. `compare` places two versions side by side. `repair` removes a smooth tone step across the wrap and writes to a new folder. It cannot mend a shape the edge cuts, such as a stone or a plank. Designed joints on the edge, such as plank ends, brick courses and metal plates, fail the seam check by design. Judge those by eye in the preview. The measured samples and calibration are in the [texture tiling evidence](evidence/texture-tiling/README.md).
+
 ### Build a private layered preview
 
 Keep the original library, its tier exports and the fitted preview in different folders. Use the corresponding inventory and model trace above. Pillow and NumPy are required.

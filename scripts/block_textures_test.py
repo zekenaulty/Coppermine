@@ -203,6 +203,62 @@ class TextureTests(unittest.TestCase):
                          json.dumps({"textures": {"all": "factory:block/virtual"}}))
         self.model("shared", {"textures": {"x": "factory:block/pump/plate"}})
 
+    def test_tiling_paints_one_face_per_request_and_records_the_seam(self):
+        self.model("deck", {"textures": {"all": "coppermine:block/deck"}})
+        Image.new("RGB", (16, 16), "navy").save(self.sprites / "deck.png")
+        self.model("glass", {"textures": {"all": "coppermine:block/glass"}})
+        Image.new("RGBA", (16, 16), (0, 0, 0, 0)).save(self.sprites / "glass.png")
+        summary = self.run_tool("plan", "--tiling", "periodic")
+        self.assertIn("tile periodic from source  deck", summary)
+        self.assertIn("tile periodic from source  plate", summary)
+        self.assertIn("left for sheets: coppermine:glass", summary)
+        self.request.assert_not_called()
+        self.run_tool("build", "--tiling", "periodic", "--max-requests", "2")
+        self.assertEqual(self.request.call_count, 2)
+        params, guide = self.request.call_args.args[:2]
+        self.assertIn("two by two", params["prompt"])
+        self.assertEqual(Image.open(io.BytesIO(guide)).size, (1024, 1024))
+        target = self.work / "textures/plate.png"
+        record = json.loads(target.with_suffix(".json").read_text())
+        self.assertEqual(record["seam"], "pass")
+        job = self.work / "jobs" / record["job"]
+        self.assertEqual(json.loads((job / "request.json").read_text())["tiling"]["origin"], "source")
+        self.assertEqual(json.loads((job / "seam.json").read_text())["seam"]["result"], "pass")
+        with Image.open(target) as face:
+            self.assertEqual((face.size, face.mode), ((64, 64), "RGBA"))
+        # A saved response is finished again offline, to the same pixels, with no request.
+        data = target.read_bytes()
+        target.unlink()
+        target.with_suffix(".json").unlink()
+        (self.work / "pending.json").write_bytes(bt.encode({"job": record["job"]}))
+        self.run_tool("build", "--tiling", "periodic")
+        self.assertEqual(self.request.call_count, 2)
+        self.assertEqual(target.read_bytes(), data)
+
+    def test_tiling_never_sends_vanilla_pixels(self):
+        flags = ["--mode", "original", "--minecraft-jar", self.minecraft(), "--namespace", "minecraft"]
+        summary = self.run_tool("plan", *flags, "--texture", "stone", "--tiling", "periodic")
+        self.assertIn("No reference to restyle", summary)
+        self.run_tool("build", *flags, "--texture", "stone", "--tiling", "periodic", "--max-requests", "1")
+        self.request.assert_not_called()
+        self.run_tool("build", *flags, "--texture", "stone", "--tiling", "cells", "--max-requests", "1")
+        params, guide = self.request.call_args.args[:2]
+        self.assertIn("mortar", params["prompt"])
+        colors = {c for _, c in Image.open(io.BytesIO(guide)).convert("RGB").getcolors(1 << 20)}
+        self.assertNotIn((255, 0, 0), colors, "the red vanilla fixture must stay local")
+        earlier = self.client / "earlier.zip"
+        with zipfile.ZipFile(earlier, "w") as pack:
+            pack.writestr("assets/minecraft/textures/block/planks.png",
+                          png(Image.new("RGB", (64, 64), (90, 60, 30))))
+        flags += ["--texture", "planks", "--tiling", "periodic", "--tiling-reference", str(earlier)]
+        self.assertIn("tile periodic from reference  planks", self.run_tool("plan", *flags))
+        self.run_tool("build", *flags, "--max-requests", "1")
+        guide = Image.open(io.BytesIO(self.request.call_args.args[1])).convert("RGB")
+        self.assertEqual(guide.getpixel((700, 300)), (90, 60, 30))
+        self.assertEqual(self.request.call_count, 2)
+        with self.assertRaises(SystemExit), redirect_stdout(io.StringIO()), patch("sys.stderr"):
+            self.run_tool("plan", "--tiling", "cells", "--tiling-reference", str(earlier))
+
     def test_free_default_incremental_build_and_no_key_rerun(self):
         self.assertIn("1 missing", self.run_tool())
         self.assertFalse(self.work.exists())
