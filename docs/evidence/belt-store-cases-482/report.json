@@ -67,9 +67,20 @@
    "oak_log": 10
   }
  },
+ "carried_oak": {
+  "screen": "ContainerScreen",
+  "chest": {
+   "oak_log (Keepsake)": 4,
+   "stone": 20
+  },
+  "player": {
+   "birch_log": 14,
+   "oak_log": 20
+  }
+ },
  "closed_inventory": {
   "stone": 12,
   "birch_log": 14,
-  "oak_log": 10
+  "oak_log": 20
  }
 }

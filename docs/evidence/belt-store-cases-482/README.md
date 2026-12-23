@@ -10,8 +10,9 @@ This is `tools/mcbotty/scenarios/belt_store_cases.py` on `70bf6c5c`, which has #
 | Ctrl+Shift+double-click a plain oak log stack | All 26 plain oak logs are stored; the Keepsake stack stays |
 | Ctrl+Shift+double-click the Keepsake stack | Only it is stored, in its own supplies slot beside the 26 plain logs |
 | Vanilla chest, nothing carried: Shift+double-click a plain oak log stack | Vanilla moves only the clicked stack (10). The 3 and 7 stay, and so does the renamed stack |
-| Vanilla chest, stone carried: Shift+double-click a birch log stack | Vanilla moves both birch stacks (5 and 9). The stone stays on the cursor and returns to the inventory on close |
+| Vanilla chest, stone carried: Shift+double-click a birch log stack | Vanilla moves both birch stacks (5 and 9). The stone stays on the cursor |
+| Still carrying the stone: Shift+double-click a plain oak log stack | Vanilla moves the 3 and 7 plain stacks and leaves the renamed stack in the chest. The stone returns to the inventory on close |
 
-So vanilla's Shift+double-click sweep only runs with a stack on the cursor, which is the gesture #482 describes. The belt's Ctrl+Shift+double-click sweeps with or without one. In both, a renamed stack doesn't count as a match.
+So vanilla's Shift+double-click sweep only runs with a stack on the cursor, which is the gesture #482 describes. The belt's Ctrl+Shift+double-click sweeps with or without one. Neither sweep takes the renamed stack.
 
 [report.json](report.json) holds the player's and chest's totals after each step. The bridge reports no item names, so the renamed stack is tracked by the slot it starts in. The hover frames show its name.

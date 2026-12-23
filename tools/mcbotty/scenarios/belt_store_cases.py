@@ -11,6 +11,8 @@ a Project Table and a Barrel Drawer to a Work Belt as belt_store_all.py does, as
               only the clicked stack: its sweep needs a carried stack
   carried     with stone from the player's inventory on the cursor, Shift+double-click a birch log stack in the chest:
               vanilla sweeps every birch log stack to the player, and the stone stays on the cursor
+  carried_oak still carrying the stone, Shift+double-click one of the plain oak log stacks left in the chest: whether
+              vanilla's sweep takes the renamed oak log stack too
 Frames: C*-*.png. report.json holds the player's and the chest's contents after every step, the renamed stack
 counted apart as "oak_log (Keepsake)".
 """
@@ -198,6 +200,11 @@ def chest(session, report):
     record(session, report, "carried", groups)
     session.act("carry", "mouse", "move", "--x", x + 30, "--y", y - 30)
     session.frame("C6-chest-carried", 3)
+    # The renamed stack is oak, so only a carried sweep of oak shows whether vanilla matches components.
+    shift_double(session, *chest_point(session, first(session, box, "oak_log")))
+    record(session, report, "carried_oak", groups)
+    session.act("carry", "mouse", "move", "--x", x + 30, "--y", y - 30)
+    session.frame("C7-chest-carried-oak", 3)  # no hover: a carried stack is drawn over the slot under the cursor
     close(session)
     time.sleep(0.5)
     closed = {}
