@@ -20,13 +20,13 @@ RPM in the table is magnitude. Each meshing gear pair reverses rotation, so odd 
 The case comes after the lesson. In **The Millwright's Ledger**, the card *Four times as fast* asks for two stages built in the open:
 
 1. Drive a Large Cogwheel, **A**, from any source, such as a hand crank, a water wheel or a shaft.
-2. Mesh a small Cogwheel, **B**, diagonally against A on a parallel axle. B turns twice as fast, the other way round.
-3. Put a second Large Cogwheel, **C**, on B's axle, the next block along. It turns at B's speed.
+2. Mesh a small Cogwheel, **B**, diagonally against A, with its Shaft parallel to A's. B turns twice as fast, the other way round.
+3. Mount a second Large Cogwheel, **C**, on the same Shaft as B, the next block along. It turns at B's speed.
 4. Mesh a small Cogwheel, **D**, diagonally against C. D turns four times as fast as A, the same way round.
 
-Connect a Speedometer or Stressometer to D's axle. While it turns, crouch-use a copper ingot or a working Omni-Tool on the gauge. Coppermine follows Create's own drive path from the gauge back to its source. It records the lesson only when that path runs through A → B (−2×), B ═ C (1×) and C → D (−2×), with D at four times A's signed speed. These readings don't count:
+Connect a Speedometer or Stressometer to D's Shaft. While it turns, crouch-use a copper ingot or a working Omni-Tool on the gauge. Coppermine follows Create's own drive path from the gauge back to its source. It records the lesson only when that path runs through A → B (−2×), B ═ C (1×) and C → D (−2×), with D at four times A's signed speed. These readings don't count:
 
-- two cogs that only share an axle;
+- two cogs that only share a Shaft;
 - a train driven from its small end, which slows down;
 - a stopped or overstressed drive;
 - a Compound Gearbox standing in for the cogs.
@@ -47,7 +47,7 @@ No brass or Precision Mechanism is required. Create's Rotation Speed Controller 
 
 The two shaft connections are on opposite faces. **LOW** is the larger gray bearing marked **L**; **HIGH** is the smaller cyan bearing marked **H**. Drive LOW to multiply speed, or drive HIGH to reduce it. A five-stage case driven at 256 RPM on HIGH provides 8 RPM on LOW. Either side can connect directly to another gearbox, shaft, wheel or machine.
 
-The block can face in any of the six directions. Use a Create Wrench on an end to swap LOW and HIGH, or on a side to rotate the axle. Crouch-wrench to pick it up. Engineer's Goggles show the ratio and the actual speed at both ends.
+The block can face in any of the six directions. Use a Create Wrench on an end to swap LOW and HIGH, or on a side to turn its Shafts to another axis. Crouch-wrench to pick it up. Engineer's Goggles show the ratio and the actual speed at both ends.
 
 The gearbox adds **zero stress impact** and creates no capacity of its own. Faster machines still consume their usual stress at their new RPM. Four ordinary waterwheels still provide 1,024 SU through the five-stage case; four large waterwheels still provide 2,048 SU through the six-stage case at the pack defaults. Create handles overstress, incompatible drive directions, and attempts to exceed the server's configured maximum RPM.
 

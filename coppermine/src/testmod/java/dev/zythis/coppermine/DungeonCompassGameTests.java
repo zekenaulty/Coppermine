@@ -56,6 +56,8 @@ public final class DungeonCompassGameTests {
         h.assertTrue(SurveyCompass.nearestDungeonVault(level, center).orElseThrow().equals(center), "missing court lost its predicted bearing");
         h.assertTrue(loadedChunks(level, center) == 0, "reading a predicted bearing loaded a missing court");
         load(level, min, owned);
+        // Generate the terrain entity ticking needs now, before the uncapped server spends the tick budget (#275).
+        TestChunkHolds.prepareEntityTerrain(level, owned);
 
         h.startSequence().thenWaitUntil(() -> ready(h, min)).thenExecute(() -> {
             int loaded = loadedChunks(level, center);
@@ -65,6 +67,7 @@ public final class DungeonCompassGameTests {
             h.assertTrue(loadedChunks(level, center) == loaded, "bearing lookup loaded the missing part of a court");
             for (int z = min.z; z < min.z + 4; z++) for (int x = min.x; x < min.x + 4; x++)
                 load(level, new ChunkPos(x, z), owned);
+            TestChunkHolds.prepareEntityTerrain(level, owned);
         }).thenWaitUntil(() -> {
             for (int z = min.z; z < min.z + 4; z++) for (int x = min.x; x < min.x + 4; x++)
                 ready(h, new ChunkPos(x, z));

@@ -11,7 +11,7 @@
       "subtitle": "Take a reading from a wheel under water power",
       "text": [
         "Ada needs glass beside the quarry’s watercourse. A window there would let the crew see the current from the dry side. She has found a flour mill to copy. The first page of its ledger has a chalk mark drawn on a wheel.",
-        "Run water past the rim of a Create Water Wheel or Large Water Wheel. On an upright wheel, let the stream push along one side. A flat wheel works too. Point its axle straight up and run the water sideways past one edge of the rim.",
+        "Run water past the rim of a Create Water Wheel or Large Water Wheel. On an upright wheel, let the stream push along one side. A flat wheel works too. Point its Shaft straight up and run the water sideways past one edge of the rim.",
         "Once water is turning the wheel, hold a copper ingot (or a working Omni-Tool) in your main hand, crouch and use it on the wheel’s central hub. An existing wheel outside the Hub qualifies. The Hub's exhibit wheels only give a reading. Claim the Speedometer and Stressometer on this card, once per crew."
       ],
       "icon": "create:water_wheel",
@@ -39,9 +39,9 @@
       "subtitle": "Read a two-stage gear train on a gauge",
       "text": [
         "Before Ada packs any gearing into a case, she wants to see you build it in the open. When a Large Cogwheel drives a small Cogwheel tooth to tooth, the small one turns twice as fast and the other way round. Two such pairs in a row give four times the speed, turning the original way.",
-        "Drive a Large Cogwheel, A, from any source: a hand crank, a water wheel or a shaft from your drive. Mesh a small Cogwheel, B, diagonally against A on a parallel axle, one block across and one block up or down. Put a second Large Cogwheel, C, on B’s axle, the next block along. Mesh a small Cogwheel, D, diagonally against C the same way.",
-        "A → B doubles and reverses. B and C share an axle. C → D doubles and reverses again.",
-        "Run a shaft from D’s axle to a Speedometer or Stressometer. While it turns, crouch-use a copper ingot (or a working Omni-Tool) on the gauge. Ada traces the drive back to its source. Two cogs side by side on one axle do not mesh, and a train driven from the small end slows down instead. A Compound Gearbox is the case, not the lesson. Hub exhibits only give a reading.",
+        "Drive a Large Cogwheel, A, from any source: a hand crank, a water wheel or a shaft from your drive. Mesh a small Cogwheel, B, diagonally against A, one block across and one block up or down, with its Shaft parallel to A’s. Mount a second Large Cogwheel, C, on the same Shaft as B, the next block along. Mesh a small Cogwheel, D, diagonally against C the same way.",
+        "A → B doubles and reverses. B and C share a Shaft. C → D doubles and reverses again.",
+        "Run a Shaft from D to a Speedometer or Stressometer. While it turns, crouch-use a copper ingot (or a working Omni-Tool) on the gauge. Ada traces the drive back to its source. Two cogs side by side on one Shaft do not mesh, and a train driven from the small end slows down instead. A Compound Gearbox is the case, not the lesson. Hub exhibits only give a reading.",
         "A passing reading opens the Compound Gearbox plans at your Project Table. Each tier packs one more large and small cog pair into an andesite case."
       ],
       "icon": "create:large_cogwheel",
@@ -74,8 +74,8 @@
       "subtitle": "Measure 256 RPM from a bank of four wheels",
       "text": [
         "“It goes round” was all the old ledger said about the quarry drive. Ada has ruled two columns. RPM tells you how fast the shaft turns. Stress capacity, in SU, tells you how much machinery it can carry at that speed.",
-        "Connect at least four water-driven Create wheels to one network. Four ordinary wheels turning the same way give 8 RPM and 1,024 SU. Drive a large cogwheel from their shaft. Mesh a small cog diagonally with it on parallel axles. The small cog turns twice as fast.",
-        "Put another large cog on the small cog’s axle, one block along, and repeat. Five doublings turn 8 into 256 RPM. Four large wheels start at 4 RPM and take six doublings. Shafts, bends, flat wheels and an existing mill house are all fine.",
+        "Connect at least four water-driven Create wheels to one network. Four ordinary wheels turning the same way give 8 RPM and 1,024 SU. Drive a large cogwheel from their shaft. Mesh a small cog diagonally with it, their Shafts parallel. The small cog turns twice as fast.",
+        "Put another large cog on the small cog’s Shaft, one block along, and repeat. Five doublings turn 8 into 256 RPM. Four large wheels start at 4 RPM and take six doublings. Shafts, bends, flat wheels and an existing mill house are all fine.",
         "To pack that gearing into one block, fabricate a Compound Gearbox at your Project Table once Four times as fast is done (check Compound Gearbox in JEI). On Normal, the first tier takes an andesite casing, a large cogwheel, a small cogwheel and two shafts, and each upgrade adds another cog pair and shaft (Easy omits the extra shaft per stage; Expert adds one Mill Bushing per stage and Extreme adds two). The five-stage (32×) case takes 8 RPM to 256; the six-stage (64×) case takes 4 RPM to 256. Connect the wheel shaft to LOW and the gauge to HIGH. JEI also accepts already-crafted Mill Gear Stages and trains.",
         "Connect a Create Speedometer or Stressometer to the fast output. With this network powered only by its waterwheels, crouch-use a copper ingot on the turning gauge. Either direction counts. A passing reading opens the Compact Water Mill plan at your Project Table."
       ],
@@ -190,7 +190,7 @@
       "title": "Glass for the wheelhouse",
       "subtitle": "Put the portable drive to work on one batch",
       "text": [
-        "Set a Compact or Heavy Water Mill over a narrow channel. The block directly below the case needs water flowing along its horizontal axle. Aim the shaft along the race. Swap the direction of flow to reverse the output. A sealed Advanced or Industrial mill needs no channel and can go anywhere.",
+        "Set a Compact or Heavy Water Mill over a narrow channel. The block directly below the case needs water flowing in line with its horizontal Shaft. Aim the shaft along the race. Swap the direction of flow to reverse the output. A sealed Advanced or Industrial mill needs no channel and can go anywhere.",
         "Use the shaft or gears to drive a Create Millstone with only water mills supplying power. Any Compact, Heavy, Advanced or Industrial mill counts. Feed the Millstone one cobblestone, or anything else it can mill, and let it finish the batch. Leave the drive running. Hold your copper ingot or Omni-Tool, crouch and use it on the Millstone itself. A hopper can take the output before you inspect it. If something is wrong, the inspection says what.",
         "Mill cobblestone and fire the sand into glass if you want Ada’s window. Put the glass beside the channel where you can see the water from the walkway. Only the working mill and its batch go in the ledger."
       ],

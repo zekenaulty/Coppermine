@@ -47,7 +47,7 @@ public final class RollCrusherBlock extends HorizontalKineticBlock implements IB
     @Override public InteractionResult onWrenched(BlockState s,UseOnContext c){return wrench(s,c);}
     @Override public InteractionResult onSneakWrenched(BlockState s,UseOnContext c){return wrench(s,c);}
     private InteractionResult wrench(BlockState state,UseOnContext c){
-        if(c.getPlayer() instanceof ServerPlayer p)p.displayClientMessage(Component.literal(state.getValue(INTEGRATED)?"Mine the crusher to pack both rolls. Place it again to turn the axle.":"Mine either head to pack the pair. Placing the kit installs both rolls in one block."),true);
+        if(c.getPlayer() instanceof ServerPlayer p)p.displayClientMessage(Component.literal(state.getValue(INTEGRATED)?"Mine the crusher to pack both rolls. Place it again to turn its Shaft to another axis.":"Mine either head to pack the pair. Placing the kit installs both rolls in one block."),true);
         return InteractionResult.sidedSuccess(c.getLevel().isClientSide);
     }
     static boolean permitted(ServerPlayer p,RollCrusherEntity head,InteractionHand hand){
