@@ -1,12 +1,13 @@
 package dev.zythis.coppermine.worldedit.server.command;
 
-import dev.zythis.coppermine.worldedit.server.WorldEditLimits;
-
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import dev.zythis.coppermine.worldedit.server.WorldEditLimits;
 import dev.zythis.coppermine.worldedit.server.WorldEditShapeOps;
 import dev.zythis.coppermine.worldedit.server.pattern.BlockPattern;
 import dev.zythis.coppermine.worldedit.server.undo.EditOperation;
@@ -22,6 +23,19 @@ import net.minecraft.server.level.ServerPlayer;
 
 public final class WorldEditShapeCommands {
     private static final String[] DIRECTIONS = new String[] { "north", "south", "east", "west", "up", "down" };
+
+    @FunctionalInterface
+    private interface ShapeRunner {
+        int run(CommandContext<CommandSourceStack> context, int shellThickness, BlockPos override)
+                throws CommandSyntaxException;
+    }
+
+    /** A shape that stands on a base with two radii and a height: a cylinder or a cone. */
+    @FunctionalInterface
+    private interface ColumnShape {
+        int run(CommandSourceStack source, String pattern, int rx, int rz, int height, int shellThickness, BlockPos override)
+                throws CommandSyntaxException;
+    }
 
     private WorldEditShapeCommands() {
     }
@@ -39,43 +53,53 @@ public final class WorldEditShapeCommands {
         return root;
     }
 
+    /**
+     * Attaches solid default plus {@code --hollow [thickness]} and {@code --at <pos>} in either order (#397).
+     * {@code thickness} defaults to 1 when {@code --hollow} is given without a number.
+     */
+    private static <T extends ArgumentBuilder<CommandSourceStack, T>> void attachShellAndAt(T node, ShapeRunner runner) {
+        node.executes(context -> runner.run(context, 0, null));
+        node.then(Commands.literal("--hollow")
+                .executes(context -> runner.run(context, 1, null))
+                .then(Commands.literal("--at")
+                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                .executes(context -> runner.run(
+                                        context, 1, BlockPosArgument.getLoadedBlockPos(context, "pos")))))
+                .then(Commands.argument("thickness", IntegerArgumentType.integer(1))
+                        .executes(context -> runner.run(
+                                context, IntegerArgumentType.getInteger(context, "thickness"), null))
+                        .then(Commands.literal("--at")
+                                .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                        .executes(context -> runner.run(
+                                                context,
+                                                IntegerArgumentType.getInteger(context, "thickness"),
+                                                BlockPosArgument.getLoadedBlockPos(context, "pos")))))));
+        node.then(Commands.literal("--at")
+                .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                        .executes(context -> runner.run(
+                                context, 0, BlockPosArgument.getLoadedBlockPos(context, "pos")))
+                        .then(Commands.literal("--hollow")
+                                .executes(context -> runner.run(
+                                        context, 1, BlockPosArgument.getLoadedBlockPos(context, "pos")))
+                                .then(Commands.argument("thickness", IntegerArgumentType.integer(1))
+                                        .executes(context -> runner.run(
+                                                context,
+                                                IntegerArgumentType.getInteger(context, "thickness"),
+                                                BlockPosArgument.getLoadedBlockPos(context, "pos")))))));
+    }
+
     private static LiteralArgumentBuilder<CommandSourceStack> buildSphere() {
         LiteralArgumentBuilder<CommandSourceStack> cmd = Commands.literal("sphere");
         RequiredArgumentBuilder<CommandSourceStack, String> pattern =
                 Commands.argument("pattern", TokenStringArgumentType.token());
         RequiredArgumentBuilder<CommandSourceStack, Integer> radius =
                 Commands.argument("radius", IntegerArgumentType.integer(1));
-        radius.executes(context -> sphere(context.getSource(),
+        attachShellAndAt(radius, (context, shellThickness, override) -> sphere(
+                context.getSource(),
                 TokenStringArgumentType.getString(context, "pattern"),
                 IntegerArgumentType.getInteger(context, "radius"),
-                false,
-                null));
-        radius.then(Commands.literal("--hollow")
-                .executes(context -> sphere(context.getSource(),
-                        TokenStringArgumentType.getString(context, "pattern"),
-                        IntegerArgumentType.getInteger(context, "radius"),
-                        true,
-                        null))
-                .then(Commands.literal("--at")
-                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                                .executes(context -> sphere(context.getSource(),
-                                        TokenStringArgumentType.getString(context, "pattern"),
-                                        IntegerArgumentType.getInteger(context, "radius"),
-                                        true,
-                                        BlockPosArgument.getLoadedBlockPos(context, "pos"))))));
-        radius.then(Commands.literal("--at")
-                .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                        .executes(context -> sphere(context.getSource(),
-                                TokenStringArgumentType.getString(context, "pattern"),
-                                IntegerArgumentType.getInteger(context, "radius"),
-                                false,
-                                BlockPosArgument.getLoadedBlockPos(context, "pos")))
-                        .then(Commands.literal("--hollow")
-                                .executes(context -> sphere(context.getSource(),
-                                        TokenStringArgumentType.getString(context, "pattern"),
-                                        IntegerArgumentType.getInteger(context, "radius"),
-                                        true,
-                                        BlockPosArgument.getLoadedBlockPos(context, "pos"))))));
+                shellThickness,
+                override));
         pattern.then(radius);
         cmd.then(pattern);
         return cmd;
@@ -91,47 +115,14 @@ public final class WorldEditShapeCommands {
                 Commands.argument("ry", IntegerArgumentType.integer(1));
         RequiredArgumentBuilder<CommandSourceStack, Integer> rz =
                 Commands.argument("rz", IntegerArgumentType.integer(1));
-        rz.executes(context -> ellipsoid(context.getSource(),
+        attachShellAndAt(rz, (context, shellThickness, override) -> ellipsoid(
+                context.getSource(),
                 TokenStringArgumentType.getString(context, "pattern"),
                 IntegerArgumentType.getInteger(context, "rx"),
                 IntegerArgumentType.getInteger(context, "ry"),
                 IntegerArgumentType.getInteger(context, "rz"),
-                false,
-                null));
-        rz.then(Commands.literal("--hollow")
-                .executes(context -> ellipsoid(context.getSource(),
-                        TokenStringArgumentType.getString(context, "pattern"),
-                        IntegerArgumentType.getInteger(context, "rx"),
-                        IntegerArgumentType.getInteger(context, "ry"),
-                        IntegerArgumentType.getInteger(context, "rz"),
-                        true,
-                        null))
-                .then(Commands.literal("--at")
-                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                                .executes(context -> ellipsoid(context.getSource(),
-                                        TokenStringArgumentType.getString(context, "pattern"),
-                                        IntegerArgumentType.getInteger(context, "rx"),
-                                        IntegerArgumentType.getInteger(context, "ry"),
-                                        IntegerArgumentType.getInteger(context, "rz"),
-                                        true,
-                                        BlockPosArgument.getLoadedBlockPos(context, "pos"))))));
-        rz.then(Commands.literal("--at")
-                .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                        .executes(context -> ellipsoid(context.getSource(),
-                                TokenStringArgumentType.getString(context, "pattern"),
-                                IntegerArgumentType.getInteger(context, "rx"),
-                                IntegerArgumentType.getInteger(context, "ry"),
-                                IntegerArgumentType.getInteger(context, "rz"),
-                                false,
-                                BlockPosArgument.getLoadedBlockPos(context, "pos")))
-                        .then(Commands.literal("--hollow")
-                                .executes(context -> ellipsoid(context.getSource(),
-                                        TokenStringArgumentType.getString(context, "pattern"),
-                                        IntegerArgumentType.getInteger(context, "rx"),
-                                        IntegerArgumentType.getInteger(context, "ry"),
-                                        IntegerArgumentType.getInteger(context, "rz"),
-                                        true,
-                                        BlockPosArgument.getLoadedBlockPos(context, "pos"))))));
+                shellThickness,
+                override));
         ry.then(rz);
         rx.then(ry);
         pattern.then(rx);
@@ -139,15 +130,8 @@ public final class WorldEditShapeCommands {
         return cmd;
     }
 
-    /** A shape that stands on a base with two radii and a height: a cylinder or a cone. */
-    @FunctionalInterface
-    private interface ColumnShape {
-        int run(CommandSourceStack source, String pattern, int rx, int rz, int height, boolean hollow, BlockPos override)
-                throws CommandSyntaxException;
-    }
-
-    /** {@code <name> <pattern> <rx> <rz> <height>}, then {@code --hollow} and {@code --at <pos>} in either order. */
-    private static LiteralArgumentBuilder<CommandSourceStack> buildColumnShape(String name, ColumnShape cylinder) {
+    /** {@code <name> <pattern> <rx> <rz> <height>}, then {@code --hollow [thickness]} and {@code --at <pos>} in either order. */
+    private static LiteralArgumentBuilder<CommandSourceStack> buildColumnShape(String name, ColumnShape column) {
         LiteralArgumentBuilder<CommandSourceStack> cmd = Commands.literal(name);
         RequiredArgumentBuilder<CommandSourceStack, String> pattern =
                 Commands.argument("pattern", TokenStringArgumentType.token());
@@ -157,47 +141,50 @@ public final class WorldEditShapeCommands {
                 Commands.argument("rz", IntegerArgumentType.integer(1));
         RequiredArgumentBuilder<CommandSourceStack, Integer> height =
                 Commands.argument("height", IntegerArgumentType.integer(1));
-        height.executes(context -> cylinder.run(context.getSource(),
+        attachShellAndAt(height, (context, shellThickness, override) -> column.run(
+                context.getSource(),
                 TokenStringArgumentType.getString(context, "pattern"),
                 IntegerArgumentType.getInteger(context, "rx"),
                 IntegerArgumentType.getInteger(context, "rz"),
                 IntegerArgumentType.getInteger(context, "height"),
-                false,
-                null));
-        height.then(Commands.literal("--hollow")
-                .executes(context -> cylinder.run(context.getSource(),
-                        TokenStringArgumentType.getString(context, "pattern"),
-                        IntegerArgumentType.getInteger(context, "rx"),
-                        IntegerArgumentType.getInteger(context, "rz"),
-                        IntegerArgumentType.getInteger(context, "height"),
-                        true,
-                        null))
-                .then(Commands.literal("--at")
-                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                                .executes(context -> cylinder.run(context.getSource(),
-                                        TokenStringArgumentType.getString(context, "pattern"),
-                                        IntegerArgumentType.getInteger(context, "rx"),
-                                        IntegerArgumentType.getInteger(context, "rz"),
-                                        IntegerArgumentType.getInteger(context, "height"),
-                                        true,
-                                        BlockPosArgument.getLoadedBlockPos(context, "pos"))))));
-        height.then(Commands.literal("--at")
-                .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                        .executes(context -> cylinder.run(context.getSource(),
-                                TokenStringArgumentType.getString(context, "pattern"),
-                                IntegerArgumentType.getInteger(context, "rx"),
-                                IntegerArgumentType.getInteger(context, "rz"),
-                                IntegerArgumentType.getInteger(context, "height"),
-                                false,
-                                BlockPosArgument.getLoadedBlockPos(context, "pos")))
-                        .then(Commands.literal("--hollow")
-                                .executes(context -> cylinder.run(context.getSource(),
-                                        TokenStringArgumentType.getString(context, "pattern"),
-                                        IntegerArgumentType.getInteger(context, "rx"),
-                                        IntegerArgumentType.getInteger(context, "rz"),
-                                        IntegerArgumentType.getInteger(context, "height"),
-                                        true,
-                                        BlockPosArgument.getLoadedBlockPos(context, "pos"))))));
+                shellThickness,
+                override));
+        rz.then(height);
+        rx.then(rz);
+        pattern.then(rx);
+        cmd.then(pattern);
+        return cmd;
+    }
+
+    /**
+     * {@code pyramid <pattern> <rx>} (45° square shorthand, {@code height = rx + 1}) or
+     * {@code pyramid <pattern> <rx> <rz> <height>}, followed by {@code --hollow [thickness]} and {@code --at <pos>} in either order.
+     */
+    private static LiteralArgumentBuilder<CommandSourceStack> buildPyramid() {
+        LiteralArgumentBuilder<CommandSourceStack> cmd = Commands.literal("pyramid");
+        RequiredArgumentBuilder<CommandSourceStack, String> pattern =
+                Commands.argument("pattern", TokenStringArgumentType.token());
+        RequiredArgumentBuilder<CommandSourceStack, Integer> rx =
+                Commands.argument("rx", IntegerArgumentType.integer(1));
+        attachShellAndAt(rx, (context, shellThickness, override) -> pyramidSquare(
+                context.getSource(),
+                TokenStringArgumentType.getString(context, "pattern"),
+                IntegerArgumentType.getInteger(context, "rx"),
+                shellThickness,
+                override));
+
+        RequiredArgumentBuilder<CommandSourceStack, Integer> rz =
+                Commands.argument("rz", IntegerArgumentType.integer(1));
+        RequiredArgumentBuilder<CommandSourceStack, Integer> height =
+                Commands.argument("height", IntegerArgumentType.integer(1));
+        attachShellAndAt(height, (context, shellThickness, override) -> pyramid(
+                context.getSource(),
+                TokenStringArgumentType.getString(context, "pattern"),
+                IntegerArgumentType.getInteger(context, "rx"),
+                IntegerArgumentType.getInteger(context, "rz"),
+                IntegerArgumentType.getInteger(context, "height"),
+                shellThickness,
+                override));
         rz.then(height);
         rx.then(rz);
         pattern.then(rx);
@@ -248,7 +235,7 @@ public final class WorldEditShapeCommands {
             CommandSourceStack source,
             String patternText,
             int radius,
-            boolean hollow,
+            int shellThickness,
             BlockPos override)
             throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
@@ -258,7 +245,8 @@ public final class WorldEditShapeCommands {
         }
 
         BlockPos center = WorldEditCommandUtil.resolveTargetPos(player, override);
-        if (!WorldEditLimits.allow(source, (2L * radius + 1) * (2L * radius + 1) * (2L * radius + 1), "The sphere")) {
+        long side = 2L * radius + 1;
+        if (!WorldEditLimits.allow(source, boundingVolume(side, side, side), "The sphere")) {
             return 0;
         }
         EditOperation operation = WorldEditShapeOps.sphere(
@@ -267,7 +255,7 @@ public final class WorldEditShapeCommands {
                 radius,
                 pattern,
                 source.getLevel().getRandom(),
-                hollow);
+                shellThickness);
         long changed = operation.size();
         WorldEditCommandUtil.recordEdit(player, operation);
         source.sendSuccess(() -> Component.literal("Sphere set " + changed + " blocks."), false);
@@ -280,7 +268,7 @@ public final class WorldEditShapeCommands {
             int rx,
             int ry,
             int rz,
-            boolean hollow,
+            int shellThickness,
             BlockPos override) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
         BlockPattern pattern = WorldEditCommandUtil.parsePatternOrWarn(source, patternText);
@@ -289,7 +277,7 @@ public final class WorldEditShapeCommands {
         }
 
         BlockPos center = WorldEditCommandUtil.resolveTargetPos(player, override);
-        if (!WorldEditLimits.allow(source, (2L * rx + 1) * (2L * ry + 1) * (2L * rz + 1), "The ellipsoid")) {
+        if (!WorldEditLimits.allow(source, boundingVolume(2L * rx + 1, 2L * ry + 1, 2L * rz + 1), "The ellipsoid")) {
             return 0;
         }
         EditOperation operation = WorldEditShapeOps.ellipsoid(
@@ -300,7 +288,7 @@ public final class WorldEditShapeCommands {
                 rz,
                 pattern,
                 source.getLevel().getRandom(),
-                hollow);
+                shellThickness);
         long changed = operation.size();
         WorldEditCommandUtil.recordEdit(player, operation);
         source.sendSuccess(() -> Component.literal("Ellipsoid set " + changed + " blocks."), false);
@@ -313,7 +301,7 @@ public final class WorldEditShapeCommands {
             int rx,
             int rz,
             int height,
-            boolean hollow,
+            int shellThickness,
             BlockPos override) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
         BlockPattern pattern = WorldEditCommandUtil.parsePatternOrWarn(source, patternText);
@@ -322,7 +310,7 @@ public final class WorldEditShapeCommands {
         }
 
         BlockPos base = WorldEditCommandUtil.resolveTargetPos(player, override);
-        if (!WorldEditLimits.allow(source, (2L * rx + 1) * (2L * rz + 1) * height, "The cylinder")) {
+        if (!WorldEditLimits.allow(source, boundingVolume(2L * rx + 1, height, 2L * rz + 1), "The cylinder")) {
             return 0;
         }
         EditOperation operation = WorldEditShapeOps.cylinder(
@@ -333,7 +321,7 @@ public final class WorldEditShapeCommands {
                 height,
                 pattern,
                 source.getLevel().getRandom(),
-                hollow);
+                shellThickness);
         long changed = operation.size();
         WorldEditCommandUtil.recordEdit(player, operation);
         source.sendSuccess(() -> Component.literal("Cylinder set " + changed + " blocks."), false);
@@ -346,7 +334,7 @@ public final class WorldEditShapeCommands {
             int rx,
             int rz,
             int height,
-            boolean hollow,
+            int shellThickness,
             BlockPos override) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
         BlockPattern pattern = WorldEditCommandUtil.parsePatternOrWarn(source, patternText);
@@ -354,7 +342,7 @@ public final class WorldEditShapeCommands {
             return 0;
         }
         BlockPos base = WorldEditCommandUtil.resolveTargetPos(player, override);
-        if (!WorldEditLimits.allow(source, (2L * rx + 1) * (2L * rz + 1) * height, "The cone")) {
+        if (!WorldEditLimits.allow(source, boundingVolume(2L * rx + 1, height, 2L * rz + 1), "The cone")) {
             return 0;
         }
         EditOperation operation = WorldEditShapeOps.cone(
@@ -365,112 +353,18 @@ public final class WorldEditShapeCommands {
                 height,
                 pattern,
                 source.getLevel().getRandom(),
-                hollow);
+                shellThickness);
         long changed = operation.size();
         WorldEditCommandUtil.recordEdit(player, operation);
         source.sendSuccess(() -> Component.literal("Cone set " + changed + " blocks."), false);
         return changed > 0 ? 1 : 0;
     }
 
-    /**
-     * {@code pyramid <pattern> <rx>} (45° square shorthand, {@code height = rx + 1}) or
-     * {@code pyramid <pattern> <rx> <rz> <height>}, followed by {@code --hollow} and {@code --at <pos>} in either order.
-     */
-    private static LiteralArgumentBuilder<CommandSourceStack> buildPyramid() {
-        LiteralArgumentBuilder<CommandSourceStack> cmd = Commands.literal("pyramid");
-        RequiredArgumentBuilder<CommandSourceStack, String> pattern =
-                Commands.argument("pattern", TokenStringArgumentType.token());
-        RequiredArgumentBuilder<CommandSourceStack, Integer> rx =
-                Commands.argument("rx", IntegerArgumentType.integer(1));
-        rx.executes(context -> pyramidSquare(context.getSource(),
-                TokenStringArgumentType.getString(context, "pattern"),
-                IntegerArgumentType.getInteger(context, "rx"),
-                false,
-                null));
-        rx.then(Commands.literal("--hollow")
-                .executes(context -> pyramidSquare(context.getSource(),
-                        TokenStringArgumentType.getString(context, "pattern"),
-                        IntegerArgumentType.getInteger(context, "rx"),
-                        true,
-                        null))
-                .then(Commands.literal("--at")
-                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                                .executes(context -> pyramidSquare(context.getSource(),
-                                        TokenStringArgumentType.getString(context, "pattern"),
-                                        IntegerArgumentType.getInteger(context, "rx"),
-                                        true,
-                                        BlockPosArgument.getLoadedBlockPos(context, "pos"))))));
-        rx.then(Commands.literal("--at")
-                .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                        .executes(context -> pyramidSquare(context.getSource(),
-                                TokenStringArgumentType.getString(context, "pattern"),
-                                IntegerArgumentType.getInteger(context, "rx"),
-                                false,
-                                BlockPosArgument.getLoadedBlockPos(context, "pos")))
-                        .then(Commands.literal("--hollow")
-                                .executes(context -> pyramidSquare(context.getSource(),
-                                        TokenStringArgumentType.getString(context, "pattern"),
-                                        IntegerArgumentType.getInteger(context, "rx"),
-                                        true,
-                                        BlockPosArgument.getLoadedBlockPos(context, "pos"))))));
-
-        RequiredArgumentBuilder<CommandSourceStack, Integer> rz =
-                Commands.argument("rz", IntegerArgumentType.integer(1));
-        RequiredArgumentBuilder<CommandSourceStack, Integer> height =
-                Commands.argument("height", IntegerArgumentType.integer(1));
-        height.executes(context -> pyramid(context.getSource(),
-                TokenStringArgumentType.getString(context, "pattern"),
-                IntegerArgumentType.getInteger(context, "rx"),
-                IntegerArgumentType.getInteger(context, "rz"),
-                IntegerArgumentType.getInteger(context, "height"),
-                false,
-                null));
-        height.then(Commands.literal("--hollow")
-                .executes(context -> pyramid(context.getSource(),
-                        TokenStringArgumentType.getString(context, "pattern"),
-                        IntegerArgumentType.getInteger(context, "rx"),
-                        IntegerArgumentType.getInteger(context, "rz"),
-                        IntegerArgumentType.getInteger(context, "height"),
-                        true,
-                        null))
-                .then(Commands.literal("--at")
-                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                                .executes(context -> pyramid(context.getSource(),
-                                        TokenStringArgumentType.getString(context, "pattern"),
-                                        IntegerArgumentType.getInteger(context, "rx"),
-                                        IntegerArgumentType.getInteger(context, "rz"),
-                                        IntegerArgumentType.getInteger(context, "height"),
-                                        true,
-                                        BlockPosArgument.getLoadedBlockPos(context, "pos"))))));
-        height.then(Commands.literal("--at")
-                .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                        .executes(context -> pyramid(context.getSource(),
-                                TokenStringArgumentType.getString(context, "pattern"),
-                                IntegerArgumentType.getInteger(context, "rx"),
-                                IntegerArgumentType.getInteger(context, "rz"),
-                                IntegerArgumentType.getInteger(context, "height"),
-                                false,
-                                BlockPosArgument.getLoadedBlockPos(context, "pos")))
-                        .then(Commands.literal("--hollow")
-                                .executes(context -> pyramid(context.getSource(),
-                                        TokenStringArgumentType.getString(context, "pattern"),
-                                        IntegerArgumentType.getInteger(context, "rx"),
-                                        IntegerArgumentType.getInteger(context, "rz"),
-                                        IntegerArgumentType.getInteger(context, "height"),
-                                        true,
-                                        BlockPosArgument.getLoadedBlockPos(context, "pos"))))));
-        rz.then(height);
-        rx.then(rz);
-        pattern.then(rx);
-        cmd.then(pattern);
-        return cmd;
-    }
-
     private static int pyramidSquare(
             CommandSourceStack source,
             String patternText,
             int radius,
-            boolean hollow,
+            int shellThickness,
             BlockPos override) throws CommandSyntaxException {
         source.getPlayerOrException();
         if (WorldEditCommandUtil.parsePatternOrWarn(source, patternText) == null) {
@@ -480,7 +374,7 @@ public final class WorldEditShapeCommands {
             WorldEditLimits.allow(source, Long.MAX_VALUE, "The pyramid");
             return 0;
         }
-        return pyramid(source, patternText, radius, radius, radius + 1, hollow, override);
+        return pyramid(source, patternText, radius, radius, radius + 1, shellThickness, override);
     }
 
     private static int pyramid(
@@ -489,7 +383,7 @@ public final class WorldEditShapeCommands {
             int rx,
             int rz,
             int height,
-            boolean hollow,
+            int shellThickness,
             BlockPos override) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
         BlockPattern pattern = WorldEditCommandUtil.parsePatternOrWarn(source, patternText);
@@ -497,7 +391,7 @@ public final class WorldEditShapeCommands {
             return 0;
         }
         BlockPos base = WorldEditCommandUtil.resolveTargetPos(player, override);
-        if (!WorldEditLimits.allow(source, boundingVolume(rx, rz, height), "The pyramid")) {
+        if (!WorldEditLimits.allow(source, boundingVolume(2L * rx + 1, height, 2L * rz + 1), "The pyramid")) {
             return 0;
         }
         EditOperation operation = WorldEditShapeOps.pyramid(
@@ -508,16 +402,16 @@ public final class WorldEditShapeCommands {
                 height,
                 pattern,
                 source.getLevel().getRandom(),
-                hollow);
+                shellThickness);
         long changed = operation.size();
         WorldEditCommandUtil.recordEdit(player, operation);
         source.sendSuccess(() -> Component.literal("Pyramid set " + changed + " blocks."), false);
         return changed > 0 ? 1 : 0;
     }
 
-    private static long boundingVolume(int rx, int rz, int height) {
+    private static long boundingVolume(long dx, long dy, long dz) {
         try {
-            return Math.multiplyExact(Math.multiplyExact(2L * rx + 1, 2L * rz + 1), height);
+            return Math.multiplyExact(Math.multiplyExact(dx, dy), dz);
         } catch (ArithmeticException overflow) {
             return Long.MAX_VALUE;
         }

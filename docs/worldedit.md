@@ -80,7 +80,8 @@ midway.
 ## Shapes
 
 Shapes are centered on your position or on the build origin set with `/we ctx origin set`. Add `--at <x y z>` to use a
-different position for a single command, and `--hollow` to make only a shell.
+different position for a single command, and `--hollow [thickness]` to make a shell (default thickness `1`; stays solid
+when `thickness` reaches or exceeds the shape's radius or height).
 
 | Command | Shape |
 | --- | --- |
@@ -92,15 +93,15 @@ different position for a single command, and `--hollow` to make only a shell.
 | `/we shape pyramid <pattern> <rx> <rz> <height>` | Rectangular pyramid rising from the base to a one-block tip |
 | `/we shape line <pattern> <length> [direction]` | Line in the facing or given direction |
 
-Solid is the default. `--hollow` and `--at` can follow the size in either order, as in
-`/we shape cone spruce_planks 5 5 5 --hollow --at 10 70 -4`.
+Solid is the default. `--hollow [thickness]` and `--at` can follow the size in either order, as in
+`/we shape cone spruce_planks 5 5 5 --hollow 2 --at 10 70 -4`.
 
-| Shape | Origin and axis | Solid | `--hollow` |
+| Shape | Origin and axis | Solid | `--hollow [thickness]` |
 | --- | --- | --- | --- |
-| Sphere, ellipsoid | Centered on the origin. Each radius counts out from the center block. | Every block within the radii. | A closed shell one block thick. A radius of 1 stays solid. |
-| Cylinder | The origin is the center of the bottom layer; it rises `height` layers. `rx` runs east–west, `rz` north–south. | Every layer is the full ellipse. | A wall one block thick, **open at both ends**. A radius of 1 stays solid. |
-| Cone | The origin is the center of the base layer; it rises `height` layers. Layer *y* (0 is the base) has the radii scaled by (height − y) / height, so the base has the full radii and the top layer is a one-block tip. | Every block of every layer. | The roof surface only: every block open to the side or the top. It is closed from above and around, a shallow cone steps down without gaps, and the **base is open**. |
-| Pyramid | The origin is the center of the base layer; `rx` runs east–west, `rz` north–south, rising `height` layers. The one-argument `<radius>` shorthand sets `rx = rz = radius` and `height = radius + 1` for a 45° slope; the top layer is a one-block tip for `height > 1`. | Every block of every layer. | The roof surface only, one block thick: every block open to the side or the top. It is closed from above and around across steep, 45° and shallow slopes, and the **base is open** (a one-high pyramid stays solid). |
+| Sphere, ellipsoid | Centered on the origin. Each radius counts out from the center block. | Every block within the radii. | A closed shell `thickness` blocks thick (default `1`). Stays solid when `thickness` reaches or exceeds a radius. |
+| Cylinder | The origin is the center of the bottom layer; it rises `height` layers. `rx` runs east–west, `rz` north–south. | Every layer is the full ellipse. | A wall `thickness` blocks thick (default `1`), **open at both ends**. Stays solid when `thickness` reaches or exceeds `rx` or `rz`. |
+| Cone | The origin is the center of the base layer; it rises `height` layers. Layer *y* (0 is the base) has the radii scaled by (height − y) / height, so the base has the full radii and the top layer is a one-block tip. | Every block of every layer. | The roof surface `thickness` blocks thick (default `1`): every cell within `thickness` horizontal or upward steps of outside air. Closed from above and around, shallow cones step down without gaps, and the **base is open**. |
+| Pyramid | The origin is the center of the base layer; `rx` runs east–west, `rz` north–south, rising `height` layers. The one-argument `<radius>` shorthand sets `rx = rz = radius` and `height = radius + 1` for a 45° slope; the top layer is a one-block tip for `height > 1`. | Every block of every layer. | The roof surface `thickness` blocks thick (default `1`): every cell within `thickness` horizontal or upward steps of outside air. Closed from above and around across steep, 45° and shallow slopes, and the **base is open** (a one-high pyramid stays solid). |
 | Line | Starts at the origin and runs `length` blocks. | — | — |
 
 ### Round tower with a pitched roof
