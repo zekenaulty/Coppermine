@@ -245,6 +245,76 @@ public final class WorldEditShapeOps {
         return left <= scale * scale;
     }
 
+    /**
+     * A pyramid standing on its rectangular base, centered on {@code baseCenter} and rising {@code height} layers to a
+     * one-block tip (#397). See {@link #pyramidCells}.
+     */
+    public static EditOperation pyramid(
+            ServerLevel level,
+            BlockPos baseCenter,
+            int rx,
+            int rz,
+            int height,
+            BlockPattern pattern,
+            RandomSource random,
+            boolean hollow) {
+        EditSession changes = EditSession.fill(level);
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (BlockPos cell : pyramidCells(rx, rz, height, hollow)) {
+            pos.setWithOffset(baseCenter, cell);
+            applyPattern(level, pos, pattern, random, changes);
+        }
+        return changes.commit();
+    }
+
+    /**
+     * The cells of a pyramid as offsets from its base center, base layer first (#397). Layer {@code y} (0 is the base)
+     * is the axis-aligned rectangle of half-extents scaled linearly from {@code (rx, rz)} at {@code y = 0} down to a
+     * one-block tip at {@code y = height - 1} (for {@code height > 1}; a one-high pyramid is the full base rectangle).
+     * Each layer sits inside the one below with no overhangs.
+     *
+     * <p>Hollow keeps the roof surface, one block thick: every cell open to the side or to the top. The pyramid stays
+     * closed from above and around across steep, 45-degree and shallow slopes, and the base is left open. Plain
+     * geometry: no level, pattern or editor privileges, so survival building modes can share it.
+     */
+    public static List<BlockPos> pyramidCells(int rx, int rz, int height, boolean hollow) {
+        List<BlockPos> cells = new ArrayList<>();
+        if (rx <= 0 || rz <= 0 || height <= 0) {
+            return cells;
+        }
+        for (int y = 0; y < height; y++) {
+            for (int z = -rz; z <= rz; z++) {
+                for (int x = -rx; x <= rx; x++) {
+                    if (!inPyramid(x, y, z, rx, rz, height)) {
+                        continue;
+                    }
+                    if (hollow && inPyramid(x, y + 1, z, rx, rz, height)
+                            && inPyramid(x + 1, y, z, rx, rz, height) && inPyramid(x - 1, y, z, rx, rz, height)
+                            && inPyramid(x, y, z + 1, rx, rz, height) && inPyramid(x, y, z - 1, rx, rz, height)) {
+                        continue;
+                    }
+                    cells.add(new BlockPos(x, y, z));
+                }
+            }
+        }
+        return cells;
+    }
+
+    /** Whether an offset lies in the solid pyramid: exact integer arithmetic, so the shell never flickers at an edge. */
+    static boolean inPyramid(int x, int y, int z, int rx, int rz, int height) {
+        if (rx <= 0 || rz <= 0 || height <= 0 || y < 0 || y >= height) {
+            return false;
+        }
+        long ax = Math.abs((long) x);
+        long az = Math.abs((long) z);
+        if (height == 1) {
+            return ax <= rx && az <= rz;
+        }
+        long span = height - 1L;
+        long remain = span - y;
+        return ax * span <= (long) rx * remain && az * span <= (long) rz * remain;
+    }
+
     public static EditOperation line(
             ServerLevel level,
             BlockPos start,
