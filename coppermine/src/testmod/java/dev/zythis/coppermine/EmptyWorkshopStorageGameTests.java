@@ -88,15 +88,90 @@ public final class EmptyWorkshopStorageGameTests {
             h.assertTrue(inv.getItem(9).getCount()==60&&inv.getItem(0).getCount()==64&&table.isEmpty(),"full hotbar leaked items");
             m.clickMenuButton(p,ProjectTableMenu.SELECT_DRAWER_PAGE+1);
             m.setCarried(new ItemStack(Items.APPLE));
-            h.assertTrue(!m.clickMenuButton(p,ProjectTableMenu.STORE_PLAYER_SLOT+main),"ignored occupied cursor");
-            m.setCarried(ItemStack.EMPTY);
+            // A carried stack stays on the cursor (#482), as it does for Shift-click.
             h.assertTrue(m.clickMenuButton(p,ProjectTableMenu.STORE_PLAYER_SLOT+main)&&inv.getItem(9).isEmpty()
-                    &&table.drawerCount(36)==60,"explicit transfer missed second page");
+                    &&table.drawerCount(36)==60&&ItemStack.matches(m.getCarried(),new ItemStack(Items.APPLE)),
+                    "explicit transfer missed second page or took the cursor");
+            m.setCarried(ItemStack.EMPTY);
             m.clicked(ProjectTableMenu.drawerMenuSlot(27),0,ClickType.QUICK_MOVE,p);
             h.assertTrue(table.isEmpty()&&inv.countItem(Items.STONE)==636,"supply extraction changed total");
         }
         h.succeed();
     }
+    /** A belt workbench with an empty drawer, opened by its wearer, with this tick's bench dividend already spent (#275). */
+    private static ProjectTableMenu beltBench(GameTestHelper h,ServerPlayer p){
+        var belt=belt(p);
+        Copperline.child(Copperline.data(p),"Building").putLong("LastStroke",p.server.overworld().getGameTime());
+        h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),p)==1,"missing workshop");
+        var m=new ProjectTableMenu(26,p.getInventory(),BeltWorkshop.live(p,belt).table());attach(p,m);
+        return m;
+    }
+
+    /** #482: Ctrl+Shift+double-click stores every matching player stack, even after the first click emptied its slot. */
+    @GameTest(template="test_room",timeoutTicks=60)
+    public static void doubleClickStoresEveryMatchingStack(GameTestHelper h){
+        var p=new ProjectTableGameTests.Bench(h).p;var m=beltBench(h,p);var inv=p.getInventory();
+        var table=BeltWorkshop.live(p,BeltContent.worn(p)).table();
+        var stone=new ItemStack(Items.STONE);
+        var named=new ItemStack(Items.STONE,64);named.set(DataComponents.CUSTOM_NAME,Component.literal("Keep"));
+        inv.setItem(9,stone.copyWithCount(64));inv.setItem(20,stone.copyWithCount(30));inv.setItem(3,stone.copyWithCount(5));
+        inv.setItem(10,new ItemStack(Items.DIRT,64));inv.setItem(11,named.copy());
+        inv.setItem(14,new ItemStack(BeltContent.BELT.get()));inv.setItem(15,new ItemStack(BeltContent.BELT.get()));
+        var apple=new ItemStack(Items.APPLE,3);m.setCarried(apple.copy());
+        int first=playerSlot(m,p,9);
+        h.assertTrue(m.clickMenuButton(p,ProjectTableMenu.STORE_PLAYER_SLOT+first)&&inv.getItem(9).isEmpty()
+                &&table.physicalSupply(stone)==64,"the first click, carrying apples, did not store its own stone");
+        h.assertTrue(m.clickMenuButton(p,ProjectTableMenu.STORE_MATCHING+first),"the double-click on the emptied slot stored nothing");
+        h.assertTrue(table.physicalSupply(stone)==99&&inv.getItem(20).isEmpty()&&inv.getItem(3).isEmpty(),
+                "the double-click missed plain stone in the backpack or hotbar");
+        h.assertTrue(ItemStack.matches(inv.getItem(11),named)&&inv.getItem(10).getCount()==64&&ItemStack.matches(m.getCarried(),apple),
+                "the double-click took named stone or dirt, or touched the cursor");
+        h.assertTrue(!m.clickMenuButton(p,ProjectTableMenu.STORE_MATCHING+first),"repeating the gesture found something to store");
+
+        // A filled slot is its own template: both named stacks go, nothing else does.
+        inv.setItem(12,named.copyWithCount(10));
+        h.assertTrue(m.clickMenuButton(p,ProjectTableMenu.STORE_MATCHING+playerSlot(m,p,11))&&inv.getItem(11).isEmpty()
+                &&inv.getItem(12).isEmpty()&&table.physicalSupply(named.copyWithCount(1))==74&&inv.getItem(10).getCount()==64,
+                "a double-click on named stone stored the wrong stacks");
+        // Storage refuses belts, so neither click moves them.
+        int beltSlot=playerSlot(m,p,14);
+        h.assertTrue(!m.clickMenuButton(p,ProjectTableMenu.STORE_PLAYER_SLOT+beltSlot)&&!m.clickMenuButton(p,ProjectTableMenu.STORE_MATCHING+beltSlot)
+                &&inv.getItem(14).is(BeltContent.BELT.get())&&inv.getItem(15).is(BeltContent.BELT.get()),"a belt went into supplies");
+        // A store long past is no template for a later double-click on its emptied slot.
+        int dirt=playerSlot(m,p,10);inv.setItem(13,new ItemStack(Items.DIRT,7));
+        h.assertTrue(m.clickMenuButton(p,ProjectTableMenu.STORE_PLAYER_SLOT+dirt)&&inv.getItem(10).isEmpty(),"dirt was not stored");
+        h.runAfterDelay(25,()->{
+            h.assertTrue(!m.clickMenuButton(p,ProjectTableMenu.STORE_MATCHING+dirt)&&inv.getItem(13).getCount()==7,
+                    "a stale store still worked as a template");
+            h.assertTrue(inv.countItem(Items.STONE)==0&&table.physicalSupply(stone)==99&&table.physicalSupply(named.copyWithCount(1))==74,
+                    "stone was lost or duplicated");
+            h.succeed();
+        });
+    }
+
+    /** #482: when supplies fill up, the double-click stops and leaves the rest where it was. */
+    @GameTest(template="test_room",timeoutTicks=60)
+    public static void doubleClickStopsWhenSuppliesAreFull(GameTestHelper h){
+        var p=new ProjectTableGameTests.Bench(h).p;var m=beltBench(h,p);var inv=p.getInventory();
+        var table=BeltWorkshop.live(p,BeltContent.worn(p)).table();
+        int filler=playerSlot(m,p,35),cells=m.drawerSlots(),filled=0;
+        // Fill every cell but one with a different item, one each.
+        for(var it=net.minecraft.core.registries.BuiltInRegistries.ITEM.iterator();it.hasNext()&&filled<cells-1;){
+            var item=it.next();var one=new ItemStack(item);
+            if(one.isEmpty()||item==Items.STONE||one.getMaxStackSize()!=64||!BeltContent.canStore(p,one))continue;
+            inv.setItem(35,one);
+            if(m.clickMenuButton(p,ProjectTableMenu.STORE_PLAYER_SLOT+filler))filled++;else inv.setItem(35,ItemStack.EMPTY);
+        }
+        h.assertTrue(filled==cells-1&&inv.getItem(35).isEmpty(),"could not fill "+(cells-1)+" cells, only "+filled);
+        var stone=new ItemStack(Items.STONE);int room=m.capacityFor(stone),stacks=room/64+1;
+        for(int i=0;i<stacks;i++)inv.setItem(9+i,stone.copyWithCount(64));
+        h.assertTrue(m.clickMenuButton(p,ProjectTableMenu.STORE_MATCHING+playerSlot(m,p,9)),"the double-click stored nothing");
+        h.assertTrue(table.physicalSupply(stone)==room&&inv.countItem(Items.STONE)==stacks*64-room,
+                "a full drawer took "+table.physicalSupply(stone)+" of "+stacks*64+" stone for "+room+" room");
+        h.assertTrue(!m.clickMenuButton(p,ProjectTableMenu.STORE_MATCHING+playerSlot(m,p,9+stacks-1)),"a full drawer reported a store");
+        h.succeed();
+    }
+
     @GameTest(template="test_room",timeoutTicks=60)
     public static void freshlyCraftedFurnaceAndTableEnterTheirBeltWorkshopSupplies(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p);

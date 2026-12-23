@@ -790,6 +790,7 @@
   "gui.coppermine.project_table.hint.more": "Hold Shift for shortcuts",
   "gui.coppermine.project_table.hint.hotbar": "Shift-click: hotbar ↔ inventory",
   "gui.coppermine.project_table.hint.store": "Ctrl+Shift-click: store in supplies",
+  "gui.coppermine.project_table.hint.store_all": "Ctrl+Shift+double-click: store all matching",
   "gui.coppermine.project_table.hint.to_grid": "Alt-click: into the crafting grid (Alt+right-click: one)",
   "gui.coppermine.project_table.hint.grid_shift": "Shift-click: to your inventory",
   "gui.coppermine.project_table.hint.grid_shift_belt": "Shift-click: onto your belt",
