@@ -79,4 +79,31 @@ public final class BeltInventoryKeyGameTests {
                 "the workbench's Work Belt button did not return to the belt");
         h.succeed();
     }
+
+    /** #490: the Hub's exhibit guard keeps a visitor's own belt and its workbench open, and still closes containers. */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void theHubGuardKeepsOnlyTheBeltAndItsWorkbenchOpen(GameTestHelper h) {
+        var opened = new ArrayList<MenuProvider>();
+        var p = recorder(h, opened);
+        var belt = belt();
+        p.setItemSlot(EquipmentSlot.CHEST, belt);
+        h.assertTrue(BeltContent.openFromInventoryKey(p) && opened.size() == 1, "the worn belt did not open");
+        h.assertTrue(HubContent.personal(opened.get(0).createMenu(1, p.getInventory(), p)), "the Hub would close a visitor's own belt");
+        h.assertTrue(BeltWorkshop.fit(belt, new ItemStack(ProjectTableContent.ITEM.get()), p) == 1, "the Project Table did not fit");
+        h.assertTrue(BeltContent.openFromInventoryKey(p) && opened.size() == 2, "the belt's workbench did not open");
+        var workbench = opened.get(1).createMenu(2, p.getInventory(), p);
+        h.assertTrue(workbench instanceof ProjectTableMenu table && table.beltWorkshop() && HubContent.personal(workbench),
+                "the Hub would close the belt's own workbench");
+
+        var chest = h.absolutePos(new BlockPos(1, 1, 1));
+        h.getLevel().setBlockAndUpdate(chest, net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState());
+        var chestMenu = ((MenuProvider) h.getLevel().getBlockEntity(chest)).createMenu(3, p.getInventory(), p);
+        h.assertTrue(chestMenu != null && !HubContent.personal(chestMenu), "the Hub would keep a placed chest open");
+        var placed = h.absolutePos(new BlockPos(1, 1, 3));
+        h.getLevel().setBlockAndUpdate(placed, ProjectTableContent.BLOCK.get().defaultBlockState());
+        var tableMenu = ((MenuProvider) h.getLevel().getBlockEntity(placed)).createMenu(4, p.getInventory(), p);
+        h.assertTrue(tableMenu instanceof ProjectTableMenu table && !table.beltWorkshop() && !HubContent.personal(tableMenu),
+                "the Hub would keep a placed Project Table open");
+        h.succeed();
+    }
 }
