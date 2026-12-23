@@ -431,4 +431,33 @@ public final class EmptyWorkshopStorageGameTests {
                 &&ItemStack.matches(packed,menu.transferDock().slot().getItem()),"deliberate companion docking failed");
         h.succeed();
     }
+
+    /**
+     * #482: the storage key is player-configured. Either side's modifier counts, Shift can't be the key, the hints name
+     * the bound key, and every lang string matches its fallback so a rebound key reads correctly.
+     */
+    @GameTest(template="test_room")
+    public static void theBeltStorageKeyIsConfigurableAndNamed(GameTestHelper h){
+        h.assertTrue(BeltStoreKeys.partner(341)==345&&BeltStoreKeys.partner(345)==341&&BeltStoreKeys.partner(342)==346
+                &&BeltStoreKeys.partner(347)==343&&BeltStoreKeys.partner(82)==82,"either side's modifier key should count");
+        h.assertTrue(BeltStoreKeys.isShift(340)&&BeltStoreKeys.isShift(344)&&!BeltStoreKeys.isShift(341)&&!BeltStoreKeys.isShift(82),
+                "only a Shift key is refused as the storage key");
+        h.assertTrue("Ctrl".equals(BeltStoreKeys.shortName(341,false))&&"Ctrl".equals(BeltStoreKeys.shortName(345,true))
+                &&"Alt".equals(BeltStoreKeys.shortName(346,false))&&"Cmd".equals(BeltStoreKeys.shortName(343,true))
+                &&"Win".equals(BeltStoreKeys.shortName(347,false))&&BeltStoreKeys.shortName(82,false)==null,
+                "modifier keys get short names and other keys use their Controls name");
+        h.assertTrue(BeltStoreKeys.STORE.startsWith("%s+Shift")&&BeltStoreKeys.STORE_ALL.startsWith("%s+Shift"),
+                "the hints must start with the bound key");
+        try(var in=EmptyWorkshopStorageGameTests.class.getResourceAsStream("/assets/coppermine/lang/en_us.json")){
+            h.assertTrue(in!=null,"the English lang file is not on the classpath");
+            var lang=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+            for(var pair:java.util.List.of(java.util.List.of(BeltStoreKeys.BINDING_KEY,BeltStoreKeys.BINDING),
+                    java.util.List.of(BeltStoreKeys.STORE_KEY,BeltStoreKeys.STORE),java.util.List.of(BeltStoreKeys.STORE_ALL_KEY,BeltStoreKeys.STORE_ALL),
+                    java.util.List.of(BeltStoreKeys.UNUSABLE_KEY,BeltStoreKeys.UNUSABLE)))
+                h.assertTrue(lang.has(pair.get(0))&&lang.get(pair.get(0)).getAsString().equals(pair.get(1)),pair.get(0)+" differs from its fallback");
+        }catch(java.io.IOException e){
+            h.fail("could not read the English lang file: "+e);
+        }
+        h.succeed();
+    }
 }
