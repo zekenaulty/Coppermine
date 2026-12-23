@@ -56,6 +56,8 @@ Other scenarios:
 - `scenarios/worldedit_round_shapes.py` (#397) builds discs, a sphere, an ellipsoid, two cones and the round tower from `docs/worldedit.md` at y 100, then saves top-down, eye-level and tower frames. It clears its own space first, so it can run again in the same world.
 - `scenarios/quest_glance_cards.py` (#434) opens the six prototype glance cards in the quest book, open and completed, through `/ftbquests open_book <id>`, and tries Tab, the arrows and Escape. Frame names carry the GUI scale. To capture another scale, change `guiScale` in the client's `options.txt` between launches.
 - `scenarios/storage_slots.py` (#392) opens every chest and barrel tier and checks its capacity against the block's own saved items, read back with `/data get`. It also checks Find (Ctrl+F, Enter, a hopper taking a match, inventory hotkeys), the sort key and the Sort button, the chest's and kit's JEI pages, and a block on top. It prints a JSON report as well as saving frames.
+- `scenarios/storage_kit_repaint.py` (#426) upgrades placed containers with finished and plain kits, beside a container placed from a finished item. It captures the row before, right after, and after Save and Quit and rejoining, and records the contents and screens.
+- `scenarios/wrench_preview.py` (#400) clicks the nine regions of a side, top and bottom face on a furnace, a log and stairs, in Wrench mode and with Ctrl held in Smart mode. It aims each click with an exact yaw and pitch, captures the preview and the result, reads the state with `execute if block`, and checks the preview colour from the frame against what the click did.
 
 Useful CLI commands while writing a scenario:
 - `widgets` lists the open screen's buttons with their positions.
