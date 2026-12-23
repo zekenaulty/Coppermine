@@ -75,7 +75,7 @@ public final class RollCrusherEntity extends KineticBlockEntity {
         float impact=(float)BlockStressValues.getImpact(AllBlocks.CRUSHING_WHEEL.get());
         if(integrated()){
             int demand=Math.round(Math.abs(getTheoreticalSpeed())*2*impact);
-            return Component.literal("Axle "+(int)a+" RPM \u00b7 Both rolls "+demand+" SU \u00b7 "+drive()+cargo);
+            return Component.literal("Shaft "+(int)a+" RPM \u00b7 Both rolls "+demand+" SU \u00b7 "+drive()+cargo);
         }
         return Component.literal("Left "+(int)left+" RPM / "+(int)(Math.abs(left)*impact)+" SU · Right "+(int)right+" RPM / "+(int)(Math.abs(right)*impact)+" SU · "+drive()+cargo);
     }

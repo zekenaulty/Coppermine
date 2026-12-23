@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "prior-decision-cue",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "candidate",
+  "title": "Ask which earlier decision might change the task before starting",
+  "trigger": "start task resume earlier decision correction lesson scope boundary prior work",
+  "guidance": "Before starting substantial work, ask: what earlier decision, correction or lesson might change what you do here? Look for the most relevant one, check whether it still applies, and use it if it makes a difference. In one trial this cue caught a scope limit that a plain prompt and a general self-review prompt both missed.",
+  "evidence": [
+    {
+      "kind": "report",
+      "reference": "Lumina's continuous-learning ledger, run LCL-20261215-PRIOR-DECISION-CUE-001",
+      "note": "One synthetic trial, one response per variant; no independent efficacy claim."
+    }
+  ],
+  "recheck": "Promote only after it changes a real Coppermine decision; record that case as evidence.",
+  "tags": [
+    "start",
+    "resume",
+    "decisions",
+    "lessons",
+    "scope"
+  ],
+  "recorded_on": "2026-12-23"
+}
