@@ -6,11 +6,12 @@ import dev.zythis.coppermine.TieredStorageContent;
 import dev.zythis.coppermine.TieredStorageEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.function.Function;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.RenderType;
@@ -80,10 +81,13 @@ final class FinishedBarrelModel extends BakedModelWrapper<BakedModel> {
 
     @Override public ItemOverrides getOverrides() { return overrides; }
 
-    /** One finish: the tier's quads with its hoop sprites swapped, worked out once per side. */
+    /**
+     * One finish: the tier's quads with its hoop sprites swapped. Swaps are kept per quad list the tier's model hands
+     * out, so a pack's model whose quads vary with the seed, state or render type keeps varying.
+     */
     static final class Finished extends BakedModelWrapper<BakedModel> {
         private final Map<ResourceLocation, TextureAtlasSprite> swaps;
-        private final AtomicReferenceArray<List<BakedQuad>> sides = new AtomicReferenceArray<>(7);
+        private final Map<List<BakedQuad>, List<BakedQuad>> swapped = Collections.synchronizedMap(new IdentityHashMap<>());
 
         Finished(BakedModel original, Map<ResourceLocation, TextureAtlasSprite> swaps) {
             super(original);
@@ -96,13 +100,7 @@ final class FinishedBarrelModel extends BakedModelWrapper<BakedModel> {
 
         @Override public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource rand,
                 ModelData data, @Nullable RenderType renderType) {
-            int index = side == null ? 6 : side.ordinal();
-            var quads = sides.get(index);
-            if (quads == null) {
-                quads = retexture(originalModel.getQuads(state, side, rand, data, renderType));
-                sides.compareAndSet(index, null, quads);
-            }
-            return quads;
+            return swapped.computeIfAbsent(originalModel.getQuads(state, side, rand, data, renderType), this::retexture);
         }
 
         // The wrapper hands back the original model from both of these, which would draw the item without the swap.
