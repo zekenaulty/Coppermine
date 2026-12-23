@@ -5,10 +5,7 @@
     "particle": "minecraft:block/barrel_side",
     "top": "minecraft:block/barrel_top_open",
     "side": "minecraft:block/barrel_side",
-    "bottom": "minecraft:block/barrel_bottom",
-    "top_trim": "coppermine:block/tiered_barrel_top_trim",
-    "side_trim": "coppermine:block/tiered_barrel_side_trim",
-    "bottom_trim": "coppermine:block/tiered_barrel_bottom_trim"
+    "bottom": "minecraft:block/barrel_bottom"
   },
   "elements": [
     {
@@ -63,33 +60,27 @@
       "faces": {
         "down": {
           "texture": "#bottom_trim",
-          "cullface": "down",
-          "tintindex": 0
+          "cullface": "down"
         },
         "up": {
           "texture": "#top_trim",
-          "cullface": "up",
-          "tintindex": 0
+          "cullface": "up"
         },
         "north": {
           "texture": "#side_trim",
-          "cullface": "north",
-          "tintindex": 0
+          "cullface": "north"
         },
         "south": {
           "texture": "#side_trim",
-          "cullface": "south",
-          "tintindex": 0
+          "cullface": "south"
         },
         "west": {
           "texture": "#side_trim",
-          "cullface": "west",
-          "tintindex": 0
+          "cullface": "west"
         },
         "east": {
           "texture": "#side_trim",
-          "cullface": "east",
-          "tintindex": 0
+          "cullface": "east"
         }
       }
     }

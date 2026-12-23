@@ -1,0 +1,8 @@
+{
+  "parent": "coppermine:block/tiered_barrel_open",
+  "textures": {
+    "top_trim": "coppermine:block/storage/copper_barrel_top",
+    "side_trim": "coppermine:block/storage/copper_barrel_side",
+    "bottom_trim": "coppermine:block/storage/copper_barrel_bottom"
+  }
+}

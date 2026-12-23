@@ -62,7 +62,14 @@ Every side exposes all the slots to hoppers, Create funnels and chutes, Coppermi
 
 ## Appearance
 
-Each tier wears vanilla wood under a metal trim in its anchor colour. The trim is painted by `scripts/art/tiered_storage.py` and tinted in game.
+Each tier wears vanilla wood under a metal trim, and each finish has its own trim in its metal's colours. The wood comes from the active resource pack, so a pack that repaints vanilla chests and barrels repaints these too. Copper has plain rims. Iron adds plates on the outer corners. Gold widens the rims. Diamond and Netherite carry larger plates and rivets. Barrels have two hoops on every tier. Chests leave the row where vanilla's lid overlaps its body to the pack's own seam line, since two trims in one plane would flicker. A darker shade of each metal borders its trim, so the metal stands apart from the wood.
+
+Every look is a plain texture file, so a resource pack can repaint any one of them:
+
+- Chests: `assets/coppermine/textures/entity/chest/storage/<look>.png`, over vanilla's 64×64 chest layout.
+- Barrels: `assets/coppermine/textures/block/storage/<look>_barrel_{top,side,bottom}.png`, over vanilla's barrel faces.
+
+`<look>` is the tier (`copper`, `iron`, `gold`, `diamond`, `netherite`) or the tier and finish (`copper_zinc`, `iron_bronze`, `gold_rose_gold` and so on). A pack can also replace a tier's barrel model, `models/block/<tier>_barrel.json`; finished barrels swap only the hoop sprites that model names, so faces drawn from other sprites stay as the pack drew them. The upgrade kit is still one grey texture tinted with the tier's colour.
 
 A Copper, Iron or Gold chest, barrel or kit made from eight of one other metal of its tier takes that metal's finish (#426): zinc or tin for Copper, bronze or brass for Iron, rose gold or steel for Gold. A bronze Iron barrel has bronze hoops and still holds 54 slots. The finish shows in the world, in hand and in the tooltip. It stays with the container when it is placed, broken or saved, and a kit's finish replaces the old one when upgrading. Anchor-metal and mixed rings record nothing, so they keep the tier's own look and stack together. A kit without a finish gives the new tier's own look. Diamond and Netherite have one material each, so they have no finishes.
 
@@ -72,6 +79,7 @@ A Copper, Iron or Gold chest, barrel or kit made from eight of one other metal o
 - **Shared core:** `TieredStorageEntity`, used for capacity, saving, viewers and the item handler.
 - **Blocks:** `TieredChestBlock` and `TieredBarrelBlock` handle presentation.
 - **Upgrades:** `StorageUpgrade` holds the checks and the kit.
+- **Art:** `scripts/storage_finish_textures.py` writes every chest and barrel trim and the tier barrel models from `StorageFinish` and its own palettes; CI runs it with `--check`. `client/TieredStorageClient` draws chest trims, and `client/FinishedBarrelModel` swaps barrel hoops from the block entity's model data or the item's finish. `scripts/art/tiered_storage.py` paints the upgrade kit.
 - **Finishes:** `StorageFinish` and the `coppermine:storage_finish` item component. `TieredStorageRecipe` (`coppermine:tiered_storage_shaped`) is a shaped recipe whose crafted item gains the ring's finish, so crafting tables, crafters and Create's mechanical crafters agree. Loot tables copy the component.
 - **Screen:** `TieredStorageMenu` and `client/TieredStorageScreen`. Find sends `TieredStorageFindPayload`; the server matches names across the whole storage and syncs a bitmask of matching rows, since the client only holds the rows on screen.
 - **JEI:** info pages for every chest and barrel and for the kits, in `compat/CopperlineJEI`.

@@ -198,6 +198,27 @@ class DisposableClients(unittest.TestCase):
         self.assertEqual(coppermine_client.lock_mismatches(tree, self.root),
                          ["pack.lock.json", "coppermine/mods.lock.json"])
 
+    def test_the_window_size_reaches_the_early_window_and_the_options(self):
+        target = coppermine_client.prepare("pilot", self.jar, self.root, self.template)
+        (target / "config/fml.toml").write_text("earlyWindowControl = true\nearlyWindowWidth = 854\nearlyWindowHeight = 480\n",
+                                                encoding="utf-8")
+        (target / "options.txt").write_text("guiScale:3\noverrideWidth:0\n", encoding="utf-8")
+        coppermine_client.size_window(target, 1280, 720)
+        fml = (target / "config/fml.toml").read_text(encoding="utf-8")
+        self.assertIn("earlyWindowWidth = 1280\n", fml)
+        self.assertIn("earlyWindowHeight = 720\n", fml)
+        self.assertIn("earlyWindowControl = true", fml)
+        self.assertEqual((target / "options.txt").read_text(encoding="utf-8").splitlines(),
+                         ["guiScale:3", "overrideWidth:1280", "overrideHeight:720"])
+        (target / "config/fml.toml").unlink()
+        coppermine_client.size_window(target, 960, 720)
+        self.assertEqual((target / "config/fml.toml").read_text(encoding="utf-8"),
+                         "earlyWindowWidth = 960\nearlyWindowHeight = 720\n")
+        self.assertEqual(coppermine_client.window_size("1280x720"), (1280, 720))
+        for bad in ("1280", "big", "12x7", None):
+            with self.assertRaises(SystemExit):
+                coppermine_client.window_size(bad)
+
     def test_launch_needs_a_prepared_folder_and_a_real_digest(self):
         with self.assertRaises(SystemExit):
             coppermine_client.launch("pilot", "not-a-digest", root=self.root)
