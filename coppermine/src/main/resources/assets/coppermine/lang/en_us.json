@@ -1663,7 +1663,7 @@
   "gui.coppermine.personal.next": "›",
   "gui.coppermine.personal.next_help": "Next belt page. You can also scroll over the belt slots.",
   "gui.coppermine.personal.sort": "Sort",
-  "gui.coppermine.personal.sort_help": "Shift-click to change the order. R over the belt slots also sorts.",
+  "gui.coppermine.personal.sort_help": "Shift-click to change the order. Middle-click over the belt slots also sorts.",
   "gui.coppermine.personal.sort_inventory_help": "Sort your carried inventory. Worn equipment stays in place.",
   "gui.coppermine.personal.equipment": "Worn gear",
   "gui.coppermine.personal.equipment_help": "Change worn armor, offhand items and Curios accessories without leaving this station.",
