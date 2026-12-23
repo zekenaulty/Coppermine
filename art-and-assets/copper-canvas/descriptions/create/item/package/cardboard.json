@@ -29,7 +29,10 @@
   "faces": {
     "create:item/package/cardboard": {
       "part": "main box panels",
-      "direction": "Flat cardboard surfaces with narrow vertical panel divisions, showing the box as a stacked fold-up parcel in warm tan paper tones."
+      "direction": "Flat cardboard surfaces with narrow vertical panel divisions, showing the box as a stacked fold-up parcel in warm tan paper tones.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
     }
   },
   "shared": [],

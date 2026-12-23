@@ -26,7 +26,13 @@
   "faces": {
     "minecraft:block/purple_glazed_terracotta": {
       "part": "full tile face",
-      "direction": "A seamless ceramic surface of angular purple bands and blocks, with a dark central cross-like seam and lighter lavender patches stepping around it. The whole 16x16 square reads as one glazed fired-clay ornament with no opening, glass, or fire."
+      "direction": "A seamless ceramic surface of angular purple bands and blocks, with a dark central cross-like seam and lighter lavender patches stepping around it. The whole 16x16 square reads as one glazed fired-clay ornament with no opening, glass, or fire.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],

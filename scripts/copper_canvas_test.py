@@ -27,11 +27,15 @@ def texture(size=16, alpha=False, seed=4):
 
 
 class FakeSources:
-    def __init__(self, images, tinted=()):
-        self.images, self._tinted = images, set(tinted)
+    def __init__(self, images, tinted=(), drawn=()):
+        self.images, self._tinted, self._drawn = images, set(tinted), {t: [("part", "up", [0, 0, 8, 8])] for t in drawn}
+        self.index = {"assets/a/models/item/thing.json": None} if drawn else {}
 
     def tinted(self):
         return self._tinted
+
+    def uses(self, namespace):
+        return self._drawn
 
     def has(self, resource):
         return resource in self.images
@@ -77,6 +81,54 @@ class WrapTest(unittest.TestCase):
         self.assertGreater(a[:32, :, 1].mean() - a[-32:, :, 1].mean(), 40)  # still green on top, dirt below
         small = canvas.shrink(master, 64, wrap=record["wrap"])
         self.assertEqual(small.size, (64, 64))
+
+
+class GridAndSpillTest(unittest.TestCase):
+    def test_pixels_copied_as_squares_score_high_and_a_painting_does_not(self):
+        rng = np.random.default_rng(3)
+        sprite = Image.fromarray(rng.integers(0, 255, (16, 16, 3), dtype=np.uint8))
+        copied = sprite.resize((512, 512), Image.NEAREST)
+        painted = Image.fromarray(rng.integers(0, 255, (64, 64, 3), dtype=np.uint8)).resize((512, 512), Image.BICUBIC)
+        self.assertGreater(guides.grid_score(copied, 16, 16), 3.0)
+        self.assertLess(guides.grid_score(painted, 16, 16), 2.0)
+        self.assertIn("grid", guides.checks(copied, sprite.convert("RGBA")))
+
+    def test_magenta_invented_on_a_solid_texture_is_refilled_unless_the_game_has_magenta(self):
+        source = Image.new("RGBA", (16, 16), (200, 190, 170, 255))
+        painted = Image.new("RGB", (256, 256), (210, 200, 180))
+        painted.paste((255, 0, 255), (64, 64, 96, 96))
+        entry = {"target": "test:block/bark", "kind": "guided"}
+        with contextlib.redirect_stdout(io.StringIO()):
+            master, record = copper_canvas.finish_one(dict(entry, calibrate=0.0), painted, source, False)
+        self.assertEqual(master.mode, "RGB")
+        self.assertFalse(guides.spill_mask(np.asarray(master.convert("RGBA"))).any())
+        magenta_source = source.copy()
+        magenta_source.putpixel((0, 0), (230, 20, 220, 255))
+        with contextlib.redirect_stdout(io.StringIO()):
+            kept, _ = copper_canvas.finish_one(dict(entry, calibrate=0.0), painted, magenta_source, False)
+        self.assertTrue(guides.spill_mask(np.asarray(kept.convert("RGBA"))).any())
+
+
+class VariantTest(unittest.TestCase):
+    def test_state_endings_make_one_family(self):
+        stem = guides.variant_stem
+        self.assertEqual(stem("create:block/threshold_switch/level_3"), stem("create:block/threshold_switch/level_0"))
+        self.assertEqual(stem("minecraft:block/copper_bulb_lit_powered"), "minecraft:block/copper_bulb")
+        self.assertEqual(stem("minecraft:block/observer_back_on"), "minecraft:block/observer_back")
+        self.assertNotEqual(stem("minecraft:block/observer_back"), stem("minecraft:block/observer_front"))
+
+    def test_a_variant_takes_the_base_painting_except_where_its_game_texture_differs(self):
+        base_src = Image.new("RGBA", (16, 16), (100, 100, 100, 255))
+        member_src = base_src.copy()
+        member_src.putpixel((12, 12), (250, 40, 40, 255))
+        share, differ = guides.source_difference(base_src, member_src)
+        self.assertAlmostEqual(share, 1 / 256)
+        base = Image.new("RGBA", (256, 256), (10, 120, 200, 255))
+        member = Image.new("RGBA", (256, 256), (200, 30, 30, 255))
+        out = guides.compose_variant(base, member, differ)
+        self.assertEqual(out.getpixel((20, 20)), (10, 120, 200, 255))  # far from the difference: the base
+        self.assertEqual(out.getpixel((12 * 16 + 8, 12 * 16 + 8)), (200, 30, 30, 255))  # inside it: the member
+        self.assertEqual(guides.source_difference(base_src, Image.new("RGBA", (16, 32)))[1], None)
 
 
 class FrameTest(unittest.TestCase):
@@ -450,6 +502,22 @@ class PlanTest(unittest.TestCase):
                          {"a:block/bricks", "a:block/m_10"})
         self.assertEqual(plan["jobs"][-1]["kind"], "recolor")
         self.assertEqual(next(j for j in plan["jobs"] if j.get("sheet"))["canvas"], "2048x2048")
+
+    def test_item_textures_a_model_draws_are_painted_as_sheets_not_icons(self):
+        from art import catalog
+        class FakeArt:
+            def record(self, asset):
+                return {"family": "items.tools"}
+            def entries(self, asset):
+                return [{"target": asset, "kind": "silhouette", "object": asset}]
+        sources = FakeSources({"a:item/wrench": texture(), "a:item/apple": texture()}, drawn={"a:item/wrench"})
+        plans = self.root / "plans"
+        plans.mkdir()
+        (plans / "a-item.json").write_text(json.dumps({"jobs": [{"object": "a:item/wrench"}, {"object": "a:item/apple"}]}),
+                                           encoding="utf-8")
+        catalog.production([plans / "a-item.json"], self.root / "paint", FakeArt(), sources)
+        kinds = {j["target"]: j["kind"] for j in json.loads((self.root / "paint/a-item.json").read_text(encoding="utf-8"))["jobs"]}
+        self.assertEqual(kinds, {"a:item/wrench": "guided", "a:item/apple": "silhouette"})
 
     def test_sheet_layouts_fit_square_cells_to_the_canvas(self):
         nine = copper_canvas.sheet_layout({"grid": "3x3", "canvas": "1024x1024"})

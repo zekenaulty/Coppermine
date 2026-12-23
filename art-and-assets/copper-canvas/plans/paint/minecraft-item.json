@@ -3051,6 +3051,14 @@
    "canvas": "2048x2048"
   },
   {
+   "target": "minecraft:item/spyglass_model",
+   "kind": "guided",
+   "object": "minecraft:item/spyglass_model",
+   "sheet": "minecraft-item-items.tools-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
    "target": "minecraft:item/arrow",
    "kind": "silhouette",
    "object": "minecraft:item/arrow",
@@ -3475,18 +3483,10 @@
    "canvas": "2048x2048"
   },
   {
-   "target": "minecraft:item/spyglass_model",
-   "kind": "silhouette",
-   "object": "minecraft:item/spyglass_model",
-   "sheet": "minecraft-item-items.tools-silhouette-006",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
    "target": "minecraft:item/stone_axe",
    "kind": "silhouette",
    "object": "minecraft:item/stone_axe",
-   "sheet": "minecraft-item-items.tools-silhouette-007",
+   "sheet": "minecraft-item-items.tools-silhouette-006",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3558,7 +3558,7 @@
    "target": "minecraft:item/wooden_axe",
    "kind": "silhouette",
    "object": "minecraft:item/wooden_axe",
-   "sheet": "minecraft-item-items.tools-silhouette-008",
+   "sheet": "minecraft-item-items.tools-silhouette-007",
    "grid": "3x3",
    "canvas": "2048x2048"
   },

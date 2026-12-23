@@ -28,7 +28,13 @@
   "faces": {
     "minecraft:block/magenta_glazed_terracotta": {
       "part": "full tile face",
-      "direction": "A flat ceramic square filled with a mirrored magenta ornament: pale pink edge bands, stepped side bars, and a darker central cross-like core with a vertical stem. The surface is opaque and fully tiled, with no opening, glass, or separate inset."
+      "direction": "A flat ceramic square filled with a mirrored magenta ornament: pale pink edge bands, stepped side bars, and a darker central cross-like core with a vertical stem. The surface is opaque and fully tiled, with no opening, glass, or separate inset.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],

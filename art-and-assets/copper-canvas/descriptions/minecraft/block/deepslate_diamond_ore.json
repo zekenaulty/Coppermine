@@ -28,7 +28,13 @@
   "faces": {
     "minecraft:block/deepslate_diamond_ore": {
       "part": "full block face",
-      "direction": "A dark deepslate surface broken by several angular diamond clusters and smaller specks, with the ore sitting flush in the rock and no openings or separate parts visible."
+      "direction": "A dark deepslate surface broken by several angular diamond clusters and smaller specks, with the ore sitting flush in the rock and no openings or separate parts visible.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],

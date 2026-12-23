@@ -28,7 +28,13 @@
   "faces": {
     "minecraft:block/emerald_block": {
       "part": "main block face",
-      "direction": "A flat emerald face built from a centered square spiral of stepped gem planes, with a bright inner square, darker surrounding bands, and a clean border reaching the edges."
+      "direction": "A flat emerald face built from a centered square spiral of stepped gem planes, with a bright inner square, darker surrounding bands, and a clean border reaching the edges.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],

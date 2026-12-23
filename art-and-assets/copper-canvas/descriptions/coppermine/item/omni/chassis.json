@@ -30,7 +30,10 @@
   "faces": {
     "coppermine:item/omni/chassis": {
       "part": "up, down, north, south, east, west",
-      "direction": "upper band"
+      "direction": "upper band",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
     }
   },
   "shared": [],

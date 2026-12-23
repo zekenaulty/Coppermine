@@ -659,9 +659,15 @@ def finish_one(entry, painted, source, tint, library=None, size=1024):
     if alpha:
         master = guides.apply_alpha(master, source, size)
     found = guides.checks(master, source)
-    if alpha and kind in ("guided", "silhouette", "face"):  # kinds whose guide is drawn on magenta; door halves are faces
+    solid_spill = (not alpha and found["magenta"] > 0 and source is not None
+                   and not guides.spill_mask(np.asarray(source.convert("RGBA"))).any())
+    if kind in ("guided", "silhouette", "face") and (alpha or solid_spill):  # kinds whose guide is drawn on magenta
         # Before any colour change: calibration would shift leftover magenta out of reach and skew its statistics.
-        master = guides.despill(master)
+        # A solid texture has no magenta in its guide, but the model sometimes invents some (the birch log); it is
+        # refilled too, unless the game's own texture has magenta-hued pixels.
+        master = guides.despill(master.convert("RGBA"))
+        if not alpha:
+            master = master.convert("RGB")
     if tint or strength:
         rgb = master.convert("RGB")
         rgb = guides.neutral(rgb, source) if tint else guides.calibrate(rgb, source, strength)
@@ -673,6 +679,9 @@ def finish_one(entry, painted, source, tint, library=None, size=1024):
         # A refill hides a part painted in the wrong place, so large ones are reported for review, never trusted.
         print(f"check {entry['target']}: {found['dark_intrusion']:.1%} near-black where the game's texture is light, "
               f"{found['magenta']:.1%} guide magenta refilled; look at it before using it")
+    if found.get("grid", 0) >= 3.0 and kind != "tile":
+        print(f"check {entry['target']}: grid {found['grid']:.1f}, its edges follow the game's pixel grid; look for "
+              f"pixels copied as squares (straight-line designs score high too)")
     return master, record
 
 
@@ -867,6 +876,39 @@ def masters(library, only=None):
         yield record, record_path.with_suffix(".png")
 
 
+VARIANT_LIMIT = 0.2  # share of visible pixels two game textures may differ in and still share one painting (minecraft-lora
+# uses 12%; at 20% furnace and kiln fires, gearshift, clutch and observer states still compose cleanly, Dec 23 review)
+VARIANT_KINDS = ("guided", "silhouette", "face")  # kinds whose painting keeps the game texture's layout
+
+
+def variant_bases(library, sources, frame_sets=FRAME_SETS):
+    """{member: (base, differ mask)} for near-identical variants: textures in one folder whose names differ only by
+    a state ending (level_1..5, on and off, lit, powered) and whose game textures differ in at most VARIANT_LIMIT of
+    their visible pixels. The base is the plain-named member, else the first by name. Both must be painted masters
+    of a kind that keeps its layout; frame sets and animated textures are left alone."""
+    families = {}
+    for record, _ in masters(library):
+        resource = record["resource"]
+        if (record.get("kind") not in VARIANT_KINDS or not sources.has(resource) or animated(resource, sources)
+                or any(resource.startswith(name + "_") for name in frame_sets)):
+            continue
+        families.setdefault(guides.variant_stem(resource), []).append(resource)
+    found = {}
+    for stem, members in families.items():
+        if len(members) < 2:
+            continue
+        members.sort()
+        base = stem if stem in members else members[0]
+        base_source = sources.image(base)
+        for member in members:
+            if member == base:
+                continue
+            share, differ = guides.source_difference(base_source, sources.image(member))
+            if differ is not None and 0 < share <= VARIANT_LIMIT:
+                found[member] = (base, differ)
+    return found
+
+
 def edition(image, record, size, source):
     """One master at one size. Sizes up to 128 get a light sharpening so forms read at game distance."""
     rgb = canvas.shrink(image.convert("RGB"), size, wrap=record["wrap"])
@@ -897,6 +939,7 @@ def pack(args):
     out = Path(args.out)
     written = 0
     skipped = []
+    variants = {} if getattr(args, "no_variants", False) else variant_bases(library, sources)
     for record, path in masters(library, args.only):
         resource = record["resource"]
         if not sources.has(resource) or animated(resource, sources):
@@ -904,11 +947,15 @@ def pack(args):
             skipped.append(resource)
             continue
         source = sources.image(resource)
+        drawn = Image.open(path)
+        if resource in variants:  # a near-identical state shares its family's painting except where it differs
+            base, differ = variants[resource]
+            drawn = guides.compose_variant(Image.open(library.master_path(base)), drawn, differ)
         # A texture keeps its proportion to the game's own: a 32-pixel atlas is twice an ordinary face.
         width = source.width * args.size // 16
         if "gui/title/background/" in resource:
             width = 512 if args.size <= 32 else 1024  # the title panorama is a screen backdrop, not a block face
-        image = edition(Image.open(path), record, width, source)
+        image = edition(drawn, record, width, source)
         target = out / Sources.entry(resource)
         target.parent.mkdir(parents=True, exist_ok=True)
         image.save(target)
@@ -957,6 +1004,7 @@ def pack(args):
     (out / "pack.mcmeta").write_text(json.dumps({"pack": {"pack_format": PACK_FORMAT, "description": description}},
                                                 indent=2), encoding="utf-8")
     print(f"{written} textures at {args.size} px in {out}" + (f" ({composed} item frames composed)" if composed else "")
+          + (f" ({len(variants)} variants share their family's painting)" if variants else "")
           + (f"; left to the game: {', '.join(skipped)}" if skipped else ""))
     return 0
 
@@ -1070,6 +1118,7 @@ def main(argv=None):
     p.add_argument("--size", type=int, required=True)
     p.add_argument("--only", nargs="+")
     p.add_argument("--name", default="pilot")
+    p.add_argument("--no-variants", action="store_true", help="paint each near-identical variant from its own master")
     p = sub.add_parser("review")
     p.add_argument("out")
     p.add_argument("--only", nargs="+")

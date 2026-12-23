@@ -29,15 +29,33 @@
   "faces": {
     "minecraft:block/reinforced_deepslate_bottom": {
       "part": "bottom cap",
-      "direction": "A dark slate underside with broad charcoal planes and a muted central block shape, framed by slightly lighter edge stones and a heavy, sealed look."
+      "direction": "A dark slate underside with broad charcoal planes and a muted central block shape, framed by slightly lighter edge stones and a heavy, sealed look.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     },
     "minecraft:block/reinforced_deepslate_side": {
       "part": "side wall",
-      "direction": "A compressed vertical stone face with a darker central band, stepped layered slabs, and chunky grey-black patches that suggest reinforcement without any opening."
+      "direction": "A compressed vertical stone face with a darker central band, stepped layered slabs, and chunky grey-black patches that suggest reinforcement without any opening.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     },
     "minecraft:block/reinforced_deepslate_top": {
       "part": "top cap",
-      "direction": "A near-solid dark stone top with layered square banding around a slightly raised central mass, edged by softer blue-grey highlights and a heavy sealed finish."
+      "direction": "A near-solid dark stone top with layered square banding around a slightly raised central mass, edged by softer blue-grey highlights and a heavy sealed finish.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],

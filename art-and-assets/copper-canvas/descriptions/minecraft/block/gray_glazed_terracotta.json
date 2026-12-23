@@ -27,7 +27,13 @@
   "faces": {
     "minecraft:block/gray_glazed_terracotta": {
       "part": "seamless block face",
-      "direction": "A dark charcoal ceramic field broken by angular light-grey and blue-grey tile shapes, arranged as a continuous ornamental pattern that can rotate onto any side without revealing a separate edge."
+      "direction": "A dark charcoal ceramic field broken by angular light-grey and blue-grey tile shapes, arranged as a continuous ornamental pattern that can rotate onto any side without revealing a separate edge.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],

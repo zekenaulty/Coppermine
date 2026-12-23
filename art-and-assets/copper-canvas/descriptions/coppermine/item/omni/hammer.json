@@ -27,7 +27,10 @@
   "faces": {
     "coppermine:item/omni/hammer": {
       "part": "up",
-      "direction": "upper horizontal region of the hammer head and upper tool mass"
+      "direction": "upper horizontal region of the hammer head and upper tool mass",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
     }
   },
   "shared": [],

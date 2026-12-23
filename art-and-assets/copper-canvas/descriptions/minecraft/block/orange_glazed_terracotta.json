@@ -26,7 +26,13 @@
   "faces": {
     "minecraft:block/orange_glazed_terracotta": {
       "part": "full block glaze face",
-      "direction": "A seamless ceramic tile pattern filling the whole square, made of interlocking orange blocks, turquoise blocks and a few cream highlights with crisp stepped edges and no opening or hardware."
+      "direction": "A seamless ceramic tile pattern filling the whole square, made of interlocking orange blocks, turquoise blocks and a few cream highlights with crisp stepped edges and no opening or hardware.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],

@@ -28,7 +28,10 @@
   "faces": {
     "create:item/cardboard_sword_in_hand": {
       "part": "blade side strip",
-      "direction": "A tall flat blade panel with a pale tan cardboard face, subtle vertical grain, and darker edge seams running the full height."
+      "direction": "A tall flat blade panel with a pale tan cardboard face, subtle vertical grain, and darker edge seams running the full height.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
     }
   },
   "shared": [],

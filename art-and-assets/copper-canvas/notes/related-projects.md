@@ -56,3 +56,17 @@ These change the shared prompt words, so they repaint every face and are best ke
 - add "not an object".
 
 Until then, faces that misbehave get face-level words (cases 20 and 21).
+
+## What was adopted (Dec 23)
+1. **Model-drawn item textures**: `catalog --paint` now paints any item texture that a model part draws with explicit UVs as `guided`. That covers 22 of our faces; the others are FTB Quests textures outside our plans. Each face gets words saying it is an unfolded texture sheet, not an icon.
+2. **Grid check**: `finish` reports `grid` (brightness steps on the game's pixel grid over steps elsewhere) and flags a score of 3 or more.
+   - Paintings score about 1.2. The first birch trial scored 4.
+   - The scan flagged 90 faces. Most are straight-line designs (target, crafting table, gearshifts). 27 were real grid copies: all 16 glazed terracottas, emerald block, deepslate diamond ore, reinforced deepslate, Create's rose quartz and blaze burner, and the sculk catalyst. They were repaired through words.
+   - Solid textures with invented magenta are now refilled too, unless the game's own texture has magenta-hued pixels.
+3. **Variant composition** in `pack` (with `--no-variants` to turn it off).
+   - Rule: same folder, names differing only by a state ending (a number, on/off, lit, powered, active), and game textures differing in at most 20% of visible pixels. minecraft-lora uses 12%; at 20%, furnace and kiln fires, gearshifts, clutches and observers still composed cleanly in review.
+   - Result: 55 variants share their family's painting, among them the respawn anchor charges, threshold switch levels, battery gauges, breaking stages and crossbow pulls.
+   - Create's indicators change colour across half their pixels, so they need a recolour rule instead.
+4. **Alignment**: unlike Qwen, gpt-image draws in place. Of 28 Create paintings with a clear edge match, 21 sat at exact scale with no shift. The few apparent shifts were stripes matching one band over. No registration step was added.
+   - The overlay did expose Create's five door-side textures, edge strips painted as whole doors with windows and hinges. They are now `alone`, with words for the strips.
+

@@ -27,7 +27,13 @@
   "faces": {
     "minecraft:block/green_glazed_terracotta": {
       "part": "all cube faces",
-      "direction": "A seamless ceramic tile pattern of angular green shards and leaf-like blades crossing a pale grey-green ground, with darker olive masses and brighter lime facets creating a rotated ornamental repeat. No openings or separate hardware are shown; it is a flat glazed surface that must wrap cleanly on every side."
+      "direction": "A seamless ceramic tile pattern of angular green shards and leaf-like blades crossing a pale grey-green ground, with darker olive masses and brighter lime facets creating a rotated ornamental repeat. No openings or separate hardware are shown; it is a flat glazed surface that must wrap cleanly on every side.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],

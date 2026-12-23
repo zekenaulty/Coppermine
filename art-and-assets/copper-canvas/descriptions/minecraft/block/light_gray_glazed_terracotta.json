@@ -29,7 +29,13 @@
   "faces": {
     "minecraft:block/light_gray_glazed_terracotta": {
       "part": "entire block face tile",
-      "direction": "A seamless ceramic pattern fills the square: pale gray interlocking bands and blocks arranged around a small centered geometric knot, with teal accents tucked into the corners and side interruptions. The sprite reads as a flat glazed ornament with sharp motif edges and no openings or separate parts."
+      "direction": "A seamless ceramic pattern fills the square: pale gray interlocking bands and blocks arranged around a small centered geometric knot, with teal accents tucked into the corners and side interruptions. The sprite reads as a flat glazed ornament with sharp motif edges and no openings or separate parts.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],

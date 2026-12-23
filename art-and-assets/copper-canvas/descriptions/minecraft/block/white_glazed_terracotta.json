@@ -27,7 +27,13 @@
   "faces": {
     "minecraft:block/white_glazed_terracotta": {
       "part": "full tile surface",
-      "direction": "A seamless ceramic face with a pale white ground and a mirrored diagonal motif of blue, cyan, grey, and yellow shapes crossing the square; the design is flat and ornamental, with no opening or separate inset."
+      "direction": "A seamless ceramic face with a pale white ground and a mirrored diagonal motif of blue, cyan, grey, and yellow shapes crossing the square; the design is flat and ornamental, with no opening or separate inset.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],

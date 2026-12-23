@@ -28,7 +28,10 @@
   "faces": {
     "create:item/goggles_model": {
       "part": "upper strap segment",
-      "direction": "A short narrow band angled across the upper canvas, with a blunt end and one stepped bend; paint it as the top run of the goggle strap in leather with a small brass touch at the turn."
+      "direction": "A short narrow band angled across the upper canvas, with a blunt end and one stepped bend; paint it as the top run of the goggle strap in leather with a small brass touch at the turn.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
     }
   },
   "shared": [],

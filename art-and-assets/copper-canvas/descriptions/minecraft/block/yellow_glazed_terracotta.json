@@ -28,7 +28,13 @@
   "faces": {
     "minecraft:block/yellow_glazed_terracotta": {
       "part": "entire block face",
-      "direction": "A seamless ceramic tile pattern fills the full square with interlocking yellow, gold, cream, and tan geometric shapes, including a brighter central cross-like flow and scattered angular patches toward the edges. There is no opening or separate hardware; the whole face is the glazed ornament."
+      "direction": "A seamless ceramic tile pattern fills the full square with interlocking yellow, gold, cream, and tan geometric shapes, including a brighter central cross-like flow and scattered angular patches toward the edges. There is no opening or separate hardware; the whole face is the glazed ornament.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],

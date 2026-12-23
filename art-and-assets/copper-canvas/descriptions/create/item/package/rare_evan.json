@@ -30,7 +30,10 @@
   "faces": {
     "create:item/package/rare_evan": {
       "part": "top cap",
-      "direction": "A pale cream top surface with a central vertical seam and warm tan wrapping folded around it, accented by small dark tie squares near the upper corners of the front edge."
+      "direction": "A pale cream top surface with a central vertical seam and warm tan wrapping folded around it, accented by small dark tie squares near the upper corners of the front edge.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
     }
   },
   "shared": [],

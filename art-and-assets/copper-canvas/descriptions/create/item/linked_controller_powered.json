@@ -31,7 +31,10 @@
   "faces": {
     "create:item/linked_controller_powered": {
       "part": "controller top and bottom cap",
-      "direction": "A broad dark-brown face with soft wood-like grain and a few muted grey edge planes, shaped as the widest part of the controller body."
+      "direction": "A broad dark-brown face with soft wood-like grain and a few muted grey edge planes, shaped as the widest part of the controller body.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
     }
   },
   "shared": [],

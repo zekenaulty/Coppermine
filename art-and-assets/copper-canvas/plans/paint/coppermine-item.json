@@ -4,7 +4,7 @@
  "jobs": [
   {
    "target": "coppermine:item/flintlock/atlas",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "coppermine:item/flintlock/atlas"
   },
   {
@@ -1184,6 +1184,14 @@
    "canvas": "2048x2048"
   },
   {
+   "target": "coppermine:item/omni/hammer",
+   "kind": "guided",
+   "object": "coppermine:item/omni/hammer",
+   "sheet": "coppermine-item-items.tools-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
    "target": "coppermine:item/clockwork_blade",
    "kind": "silhouette",
    "object": "coppermine:item/clockwork_blade",
@@ -1312,14 +1320,6 @@
    "canvas": "2048x2048"
   },
   {
-   "target": "coppermine:item/omni/hammer",
-   "kind": "silhouette",
-   "object": "coppermine:item/omni/hammer",
-   "sheet": "coppermine-item-items.tools-silhouette-002",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
    "target": "coppermine:item/omni/mode_survey_compass_metal",
    "kind": "silhouette",
    "object": "coppermine:item/omni/mode_survey_compass_metal",
@@ -1331,7 +1331,7 @@
    "target": "coppermine:item/omni/mode_wrench_fixed",
    "kind": "silhouette",
    "object": "coppermine:item/omni/mode_wrench_fixed",
-   "sheet": "coppermine-item-items.tools-silhouette-003",
+   "sheet": "coppermine-item-items.tools-silhouette-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -1403,7 +1403,7 @@
    "target": "coppermine:item/spring_expander",
    "kind": "silhouette",
    "object": "coppermine:item/spring_expander",
-   "sheet": "coppermine-item-items.tools-silhouette-004",
+   "sheet": "coppermine-item-items.tools-silhouette-003",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2256,6 +2256,15 @@
    "canvas": "2048x2048"
   },
   {
+   "target": "coppermine:item/omni/chassis",
+   "kind": "guided",
+   "object": "coppermine:item/omni/chassis",
+   "calibrate": 0.5,
+   "sheet": "coppermine-item-machinery.create-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
    "target": "coppermine:item/belt_terminal",
    "kind": "silhouette",
    "object": "coppermine:item/belt_terminal",
@@ -2277,15 +2286,6 @@
    "target": "coppermine:item/mill_gear_stage",
    "kind": "silhouette",
    "object": "coppermine:item/mill_gear_stage",
-   "calibrate": 0.5,
-   "sheet": "coppermine-item-machinery.create-silhouette-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "coppermine:item/omni/chassis",
-   "kind": "silhouette",
-   "object": "coppermine:item/omni/chassis",
    "calibrate": 0.5,
    "sheet": "coppermine-item-machinery.create-silhouette-001",
    "grid": "3x3",
@@ -2341,7 +2341,7 @@
    "kind": "silhouette",
    "object": "coppermine:item/steel_storage_matrix",
    "calibrate": 0.5,
-   "sheet": "coppermine-item-machinery.create-silhouette-002",
+   "sheet": "coppermine-item-machinery.create-silhouette-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },

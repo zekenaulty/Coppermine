@@ -28,7 +28,10 @@
   "faces": {
     "create:item/linked_controller": {
       "part": "main controller body",
-      "direction": "A broad brown rectangular mass fills most of the atlas, with a darker central wood area and pale grey metal framing at the outer edges and corners; the layout is simple and blocky with a small attached protrusion reserved for the separate part."
+      "direction": "A broad brown rectangular mass fills most of the atlas, with a darker central wood area and pale grey metal framing at the outer edges and corners; the layout is simple and blocky with a small attached protrusion reserved for the separate part.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
     }
   },
   "shared": [

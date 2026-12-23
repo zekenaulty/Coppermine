@@ -28,7 +28,13 @@
   "faces": {
     "minecraft:block/brown_glazed_terracotta": {
       "part": "full block tile",
-      "direction": "A seamless ceramic pattern of stepped brown fields crossed by teal bands and salmon separators, arranged as a flat ornamental mosaic with no opening or separate component. The sprite is a continuous decorative glaze design meant to repeat across every face of the cube."
+      "direction": "A seamless ceramic pattern of stepped brown fields crossed by teal bands and salmon separators, arranged as a flat ornamental mosaic with no opening or separate component. The sprite is a continuous decorative glaze design meant to repeat across every face of the cube.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],

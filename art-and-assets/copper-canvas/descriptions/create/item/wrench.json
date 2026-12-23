@@ -29,7 +29,10 @@
   "faces": {
     "create:item/wrench": {
       "part": "The long handle shaft and most of the wrench body, including the narrow iron spine and the larger gripping end around it.",
-      "direction": "Show rolled forged iron planes with a darker central strip and brighter worn edges, giving the handle a solid, slightly faceted metal read."
+      "direction": "Show rolled forged iron planes with a darker central strip and brighter worn edges, giving the handle a solid, slightly faceted metal read.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
     }
   },
   "shared": [],

@@ -27,7 +27,13 @@
   "faces": {
     "minecraft:block/blue_glazed_terracotta": {
       "part": "cube wrap",
-      "direction": "A full-face ceramic tile pattern with a central blue geometric motif, dark navy background blocks, and brighter cobalt bars stepping outward in mirrored symmetry across the square."
+      "direction": "A full-face ceramic tile pattern with a central blue geometric motif, dark navy background blocks, and brighter cobalt bars stepping outward in mirrored symmetry across the square.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],

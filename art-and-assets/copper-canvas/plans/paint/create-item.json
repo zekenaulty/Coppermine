@@ -99,6 +99,110 @@
    "canvas": "2048x2048"
   },
   {
+   "target": "create:item/linked_controller",
+   "kind": "guided",
+   "object": "create:item/linked_controller",
+   "sheet": "create-item-items.goods-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:item/linked_controller_powered",
+   "kind": "guided",
+   "object": "create:item/linked_controller_powered",
+   "sheet": "create-item-items.goods-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:item/package/cardboard",
+   "kind": "guided",
+   "object": "create:item/package/cardboard",
+   "sheet": "create-item-items.goods-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:item/package/rare_creeper",
+   "kind": "guided",
+   "object": "create:item/package/rare_creeper",
+   "sheet": "create-item-items.goods-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:item/package/rare_darcy",
+   "kind": "guided",
+   "object": "create:item/package/rare_darcy",
+   "sheet": "create-item-items.goods-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:item/package/rare_evan",
+   "kind": "guided",
+   "object": "create:item/package/rare_evan",
+   "sheet": "create-item-items.goods-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:item/package/rare_jinx",
+   "kind": "guided",
+   "object": "create:item/package/rare_jinx",
+   "sheet": "create-item-items.goods-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:item/package/rare_kryppers",
+   "kind": "guided",
+   "object": "create:item/package/rare_kryppers",
+   "sheet": "create-item-items.goods-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:item/package/rare_simi",
+   "kind": "guided",
+   "object": "create:item/package/rare_simi",
+   "sheet": "create-item-items.goods-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:item/package/rare_starlotte",
+   "kind": "guided",
+   "object": "create:item/package/rare_starlotte",
+   "sheet": "create-item-items.goods-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:item/package/rare_thunder",
+   "kind": "guided",
+   "object": "create:item/package/rare_thunder",
+   "sheet": "create-item-items.goods-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:item/package/rare_up",
+   "kind": "guided",
+   "object": "create:item/package/rare_up",
+   "sheet": "create-item-items.goods-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:item/package/rare_vector",
+   "kind": "guided",
+   "object": "create:item/package/rare_vector",
+   "sheet": "create-item-items.goods-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
    "target": "create:item/brass_hand",
    "kind": "silhouette",
    "object": "create:item/brass_hand",
@@ -187,33 +291,9 @@
    "canvas": "2048x2048"
   },
   {
-   "target": "create:item/linked_controller",
-   "kind": "silhouette",
-   "object": "create:item/linked_controller",
-   "sheet": "create-item-items.goods-silhouette-002",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "create:item/linked_controller_powered",
-   "kind": "silhouette",
-   "object": "create:item/linked_controller_powered",
-   "sheet": "create-item-items.goods-silhouette-002",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
    "target": "create:item/minecart_contraption",
    "kind": "silhouette",
    "object": "create:item/minecart_contraption",
-   "sheet": "create-item-items.goods-silhouette-002",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "create:item/package/cardboard",
-   "kind": "silhouette",
-   "object": "create:item/package/cardboard",
    "sheet": "create-item-items.goods-silhouette-002",
    "grid": "3x3",
    "canvas": "2048x2048"
@@ -227,90 +307,10 @@
    "canvas": "2048x2048"
   },
   {
-   "target": "create:item/package/rare_creeper",
-   "kind": "silhouette",
-   "object": "create:item/package/rare_creeper",
-   "sheet": "create-item-items.goods-silhouette-002",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "create:item/package/rare_darcy",
-   "kind": "silhouette",
-   "object": "create:item/package/rare_darcy",
-   "sheet": "create-item-items.goods-silhouette-002",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "create:item/package/rare_evan",
-   "kind": "silhouette",
-   "object": "create:item/package/rare_evan",
-   "sheet": "create-item-items.goods-silhouette-003",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "create:item/package/rare_jinx",
-   "kind": "silhouette",
-   "object": "create:item/package/rare_jinx",
-   "sheet": "create-item-items.goods-silhouette-003",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "create:item/package/rare_kryppers",
-   "kind": "silhouette",
-   "object": "create:item/package/rare_kryppers",
-   "sheet": "create-item-items.goods-silhouette-003",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "create:item/package/rare_simi",
-   "kind": "silhouette",
-   "object": "create:item/package/rare_simi",
-   "sheet": "create-item-items.goods-silhouette-003",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "create:item/package/rare_starlotte",
-   "kind": "silhouette",
-   "object": "create:item/package/rare_starlotte",
-   "sheet": "create-item-items.goods-silhouette-003",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "create:item/package/rare_thunder",
-   "kind": "silhouette",
-   "object": "create:item/package/rare_thunder",
-   "sheet": "create-item-items.goods-silhouette-003",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "create:item/package/rare_up",
-   "kind": "silhouette",
-   "object": "create:item/package/rare_up",
-   "sheet": "create-item-items.goods-silhouette-003",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "create:item/package/rare_vector",
-   "kind": "silhouette",
-   "object": "create:item/package/rare_vector",
-   "sheet": "create-item-items.goods-silhouette-003",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
    "target": "create:item/package_filter",
    "kind": "silhouette",
    "object": "create:item/package_filter",
-   "sheet": "create-item-items.goods-silhouette-003",
+   "sheet": "create-item-items.goods-silhouette-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -318,7 +318,7 @@
    "target": "create:item/sand_paper",
    "kind": "silhouette",
    "object": "create:item/sand_paper",
-   "sheet": "create-item-items.goods-silhouette-004",
+   "sheet": "create-item-items.goods-silhouette-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -326,7 +326,7 @@
    "target": "create:item/schedule",
    "kind": "silhouette",
    "object": "create:item/schedule",
-   "sheet": "create-item-items.goods-silhouette-004",
+   "sheet": "create-item-items.goods-silhouette-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -334,7 +334,7 @@
    "target": "create:item/schematic",
    "kind": "silhouette",
    "object": "create:item/schematic",
-   "sheet": "create-item-items.goods-silhouette-004",
+   "sheet": "create-item-items.goods-silhouette-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -342,7 +342,7 @@
    "target": "create:item/schematic_and_quill",
    "kind": "silhouette",
    "object": "create:item/schematic_and_quill",
-   "sheet": "create-item-items.goods-silhouette-004",
+   "sheet": "create-item-items.goods-silhouette-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -350,7 +350,7 @@
    "target": "create:item/shopping_list",
    "kind": "silhouette",
    "object": "create:item/shopping_list",
-   "sheet": "create-item-items.goods-silhouette-004",
+   "sheet": "create-item-items.goods-silhouette-003",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -358,7 +358,7 @@
    "target": "create:item/super_glue",
    "kind": "silhouette",
    "object": "create:item/super_glue",
-   "sheet": "create-item-items.goods-silhouette-004",
+   "sheet": "create-item-items.goods-silhouette-003",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -366,7 +366,7 @@
    "target": "create:item/transmitter",
    "kind": "silhouette",
    "object": "create:item/transmitter",
-   "sheet": "create-item-items.goods-silhouette-004",
+   "sheet": "create-item-items.goods-silhouette-003",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -374,7 +374,7 @@
    "target": "create:item/tree_fertilizer",
    "kind": "silhouette",
    "object": "create:item/tree_fertilizer",
-   "sheet": "create-item-items.goods-silhouette-004",
+   "sheet": "create-item-items.goods-silhouette-003",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -715,33 +715,41 @@
    "canvas": "2048x2048"
   },
   {
-   "target": "create:item/cardboard_sword",
-   "kind": "silhouette",
-   "object": "create:item/cardboard_sword",
-   "sheet": "create-item-items.tools-silhouette-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
    "target": "create:item/cardboard_sword_in_hand",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "create:item/cardboard_sword_in_hand",
-   "sheet": "create-item-items.tools-silhouette-001",
+   "sheet": "create-item-items.tools-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "create:item/extendo_grip",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "create:item/extendo_grip",
-   "sheet": "create-item-items.tools-silhouette-001",
+   "sheet": "create-item-items.tools-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "create:item/potato_cannon",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "create:item/potato_cannon",
+   "sheet": "create-item-items.tools-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:item/wrench",
+   "kind": "guided",
+   "object": "create:item/wrench",
+   "sheet": "create-item-items.tools-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:item/cardboard_sword",
+   "kind": "silhouette",
+   "object": "create:item/cardboard_sword",
    "sheet": "create-item-items.tools-silhouette-001",
    "grid": "3x3",
    "canvas": "2048x2048"
@@ -763,10 +771,10 @@
    "canvas": "2048x2048"
   },
   {
-   "target": "create:item/wrench",
-   "kind": "silhouette",
-   "object": "create:item/wrench",
-   "sheet": "create-item-items.tools-silhouette-001",
+   "target": "create:item/goggles_model",
+   "kind": "guided",
+   "object": "create:item/goggles_model",
+   "sheet": "create-item-items.wearables-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -814,14 +822,6 @@
    "target": "create:item/goggles",
    "kind": "silhouette",
    "object": "create:item/goggles",
-   "sheet": "create-item-items.wearables-silhouette-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "create:item/goggles_model",
-   "kind": "silhouette",
-   "object": "create:item/goggles_model",
    "sheet": "create-item-items.wearables-silhouette-001",
    "grid": "3x3",
    "canvas": "2048x2048"

@@ -29,7 +29,10 @@
   "faces": {
     "create:item/package/rare_creeper": {
       "part": "top cap and face panel",
-      "direction": "The upper rectangle is a pale wrapped panel with a centered dark creeper face, plus a slightly lighter vertical band through the middle and narrow edge seams."
+      "direction": "The upper rectangle is a pale wrapped panel with a centered dark creeper face, plus a slightly lighter vertical band through the middle and narrow edge seams.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
     }
   },
   "shared": [],

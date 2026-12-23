@@ -30,7 +30,10 @@
   "faces": {
     "create:item/package/rare_jinx": {
       "part": "top cap",
-      "direction": "A small pale tan top surface with a neat central seam and soft fold at the edge, reading as the parcel’s wrapped crown rather than a lid."
+      "direction": "A small pale tan top surface with a neat central seam and soft fold at the edge, reading as the parcel’s wrapped crown rather than a lid.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
     }
   },
   "shared": [],

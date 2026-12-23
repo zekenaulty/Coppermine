@@ -37,7 +37,14 @@
     },
     "create:block/brass_door_side": {
       "part": "The thin side strip that runs the full height, with repeating hinge-edge bands and alternating structural bands across the door’s thickness.",
-      "direction": "Paint a narrow vertical mechanical strip made of alternating brass and dark brown bands, with no window and no new fittings."
+      "direction": "Paint a narrow vertical mechanical strip made of alternating brass and dark brown bands, with no window and no new fittings.",
+      "alone": true,
+      "preserve": [
+        "Each band of the guide is a thin strip of the door's edge seen from the side: a narrow band of its frame material running the full width, painted flat in place, with the magenta gaps between bands left magenta"
+      ],
+      "avoid": [
+        "A whole door, panels, windows, hinges or handles: these strips are only the door's edges"
+      ]
     },
     "create:block/brass_door_top": {
       "part": "The upper half of the door leaf, including the smaller glazed opening set into the solid panel area.",

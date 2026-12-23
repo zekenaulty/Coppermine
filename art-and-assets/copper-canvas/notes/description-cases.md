@@ -203,3 +203,8 @@ A ranking of every guided face by how far its painting departs from the game's l
 - **Layout lost:** the polished stones, painted as tiles from a grey square, lost their bevelled frames and read as plain stone. They are now guided.
 
 Repairs are face-level words, plus `guided` (and `"wrap": "x"` for the crust sides). The polished and pinion repairs also edit their records. The scans are quick to rerun after a paint wave; see the commit that added this case.
+
+## 22. Squares copied from the guide, and strips painted as objects
+- **Grid copies.** Where the game's texture draws a curve or diagonal as a staircase of pixels (glazed terracotta swirls, the emerald block's bevels, ore gems), the model sometimes painted the staircase itself under a paint texture. `finish` now reports a grid score; see `related-projects.md`. The repair is a face-level keep line: "paint the curve, swirl or slanted edge it stands for, in the same place".
+- **Edge strips.** Create's door-side textures are stacks of thin edge strips with magenta gaps. Because their records describe a door, four of them came back as whole doors with windows, hinges and handles, cut into strips. They are now `alone` (case 20), with words that each band is a strip of the door's edge.
+

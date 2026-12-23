@@ -26,7 +26,13 @@
   "faces": {
     "create:block/palettes/rose_quartz_side": {
       "part": "entire mineral face",
-      "direction": "A full-square field of interlocking rose quartz facets, with larger pale blush blocks, mid-pink planes, and deeper magenta seams arranged as an abstract stone surface."
+      "direction": "A full-square field of interlocking rose quartz facets, with larger pale blush blocks, mid-pink planes, and deeper magenta seams arranged as an abstract stone surface.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],

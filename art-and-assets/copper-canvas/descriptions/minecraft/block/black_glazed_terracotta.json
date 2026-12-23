@@ -26,7 +26,13 @@
   "faces": {
     "minecraft:block/black_glazed_terracotta": {
       "part": "single all-over tile face",
-      "direction": "A full-face ornamental terracotta pattern of dark charcoal ground interrupted by angular brick-red bands and blocks, with a few muted grey-black shapes tying the motif together across the square."
+      "direction": "A full-face ornamental terracotta pattern of dark charcoal ground interrupted by angular brick-red bands and blocks, with a few muted grey-black shapes tying the motif together across the square.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],

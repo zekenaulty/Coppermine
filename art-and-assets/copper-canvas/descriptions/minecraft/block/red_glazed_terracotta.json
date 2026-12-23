@@ -27,7 +27,13 @@
   "faces": {
     "minecraft:block/red_glazed_terracotta": {
       "part": "entire block face",
-      "direction": "A seamless red glazed terracotta mosaic of angular tiles and stepped shapes fills the whole square, with darker red blocks and lighter coral-red patches arranged as an abstract repeating pattern."
+      "direction": "A seamless red glazed terracotta mosaic of angular tiles and stepped shapes fills the whole square, with darker red blocks and lighter coral-red patches arranged as an abstract repeating pattern.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],

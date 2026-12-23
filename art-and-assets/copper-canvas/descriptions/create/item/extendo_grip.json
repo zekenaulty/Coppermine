@@ -30,7 +30,10 @@
   "faces": {
     "create:item/extendo_grip": {
       "part": "main shaft and grip body",
-      "direction": "A long brass-and-alloy body with dark vertical seams and a few narrow iron bands, reading as the central extender form rather than a solid slab."
+      "direction": "A long brass-and-alloy body with dark vertical seams and a few narrow iron bands, reading as the central extender form rather than a solid slab.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
     }
   },
   "shared": [

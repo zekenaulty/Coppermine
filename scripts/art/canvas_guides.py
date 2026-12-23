@@ -4,6 +4,8 @@ Guides are drawn here, never copied from another pack: a layout guide is flat gr
 and a silhouette is only the outline of a game texture's alpha channel, so no third-party pixels are sent. A guided
 request (mod art whose UV layout must survive) enlarges the mod's own texture, and says so in its source log.
 """
+import re
+
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -380,8 +382,25 @@ def checks(master, source):
         drawn, light = src[..., 3] >= 128, src[..., :3].max(axis=-1) >= 60
     total = max(int(drawn.sum()), 1)
     dark = drawn & light & (rgba[..., :3].max(axis=-1) < 28)
-    return {"dark_intrusion": round(float(dark.sum()) / total, 4),
-            "magenta": round(float((spill_mask(rgba) & drawn).sum()) / total, 4)}
+    found = {"dark_intrusion": round(float(dark.sum()) / total, 4),
+             "magenta": round(float((spill_mask(rgba) & drawn).sum()) / total, 4)}
+    if source is not None and 8 <= min(source.size) and max(source.size) <= 64:
+        found["grid"] = round(grid_score(master, source.width, source.height), 2)
+    return found
+
+
+def grid_score(image, width, height, k=8):
+    """How much a painting's edges sit on the game texture's pixel grid: brightness steps across the grid lines
+    over steps everywhere else, with the painting reduced to k pixels per game pixel. Paintings score about 1.2;
+    a painting that copied the game's pixels as squares (the first birch log trial) scored 4. Designs made of
+    straight lines on the grid (target, crafting table) also score high, so a high score asks for a look."""
+    lum = np.asarray(image.convert("L").resize((width * k, height * k), Image.BOX), dtype=np.float64)
+    gx, gy = np.abs(np.diff(lum, axis=1)), np.abs(np.diff(lum, axis=0))
+    on_x = np.zeros(gx.shape[1], bool)
+    on_x[k - 1::k] = True
+    on_y = np.zeros(gy.shape[0], bool)
+    on_y[k - 1::k] = True
+    return float((gx[:, on_x].mean() + gy[on_y].mean()) / (gx[:, ~on_x].mean() + gy[~on_y].mean() + 1e-6))
 
 
 def despill(image, rounds=128):
@@ -457,3 +476,45 @@ def frame(base, frames, index, size):
     game = np.asarray(frames[index].convert("RGBA").resize((size, size), Image.NEAREST), dtype=np.float64)
     out[change] = game[change]
     return Image.fromarray(np.clip(out + .5, 0, 255).astype(np.uint8), "RGBA")
+
+
+STATE_ENDING = re.compile(r"(_?\d+|_on|_off|_lit|_unlit|_powered|_unpowered|_active|_inactive)$")
+
+
+def variant_stem(resource):
+    """A texture's family within its folder: its name without state endings (level_3, side0, lamp_on, bulb_lit_powered)."""
+    folder, _, name = resource.rpartition("/")
+    while True:
+        shorter = STATE_ENDING.sub("", name)
+        if shorter == name:
+            return f"{folder}/{name}"
+        name = shorter
+
+
+def source_difference(base, member):
+    """The share of visible pixels where two game textures differ, and the mask of those pixels (None if their sizes
+    differ)."""
+    if base.size != member.size:
+        return 1.0, None
+    a = np.asarray(base.convert("RGBA")).astype(np.int16)
+    b = np.asarray(member.convert("RGBA")).astype(np.int16)
+    visible = (a[..., 3] > 0) | (b[..., 3] > 0)
+    differ = visible & (np.abs(a - b).max(axis=-1) > 8)
+    return float(differ.sum()) / max(int(visible.sum()), 1), differ
+
+
+def compose_variant(base_painting, member_painting, differ):
+    """A near-identical variant drawn from its family's base painting: the base everywhere, the member's own painting
+    where their game textures differ (grown by a quarter of a game pixel and softened), so on/off states, levels and
+    counters match instead of each being painted on its own (after linkiez/minecraft-lora's variant harmonising)."""
+    size = base_painting.size
+    member = member_painting.convert("RGBA").resize(size, Image.LANCZOS) if member_painting.size != size \
+        else member_painting.convert("RGBA")
+    cell = size[0] / differ.shape[1]
+    mask = Image.fromarray((differ * 255).astype(np.uint8)).resize(size, Image.NEAREST)
+    grow = max(int(cell / 4) | 1, 3)
+    mask = mask.filter(ImageFilter.MaxFilter(grow)).filter(ImageFilter.GaussianBlur(cell / 8))
+    m = np.asarray(mask).astype(np.float64)[..., None] / 255
+    out = np.asarray(base_painting.convert("RGBA")).astype(np.float64) * (1 - m) + np.asarray(member).astype(np.float64) * m
+    return Image.fromarray(np.clip(out + .5, 0, 255).astype(np.uint8))
+

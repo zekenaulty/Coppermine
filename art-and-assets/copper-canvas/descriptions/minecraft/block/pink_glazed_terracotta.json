@@ -26,7 +26,13 @@
   "faces": {
     "minecraft:block/pink_glazed_terracotta": {
       "part": "full block tile",
-      "direction": "A seamless ceramic square with a pale pink center, darker rose shapes around the perimeter, and mirrored angular patches that radiate inward from the edges. The surface reads as glazed fired clay with no opening or separate components."
+      "direction": "A seamless ceramic square with a pale pink center, darker rose shapes around the perimeter, and mirrored angular patches that radiate inward from the edges. The surface reads as glazed fired clay with no opening or separate components.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],

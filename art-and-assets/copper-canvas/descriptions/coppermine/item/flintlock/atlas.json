@@ -35,7 +35,10 @@
   "faces": {
     "coppermine:item/flintlock/atlas": {
       "part": "up, down, north, south, east, west",
-      "direction": "row 1, a full-width painted swatch at the top of the atlas"
+      "direction": "row 1, a full-width painted swatch at the top of the atlas",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
     }
   },
   "shared": [],

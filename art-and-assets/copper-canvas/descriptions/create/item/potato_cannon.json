@@ -32,7 +32,10 @@
   "faces": {
     "create:item/potato_cannon": {
       "part": "main barrel and front muzzle",
-      "direction": "A long copper cylinder runs across the top-left portion, with a circular dark muzzle opening at the forward end and a few darker seam lines breaking up the tube."
+      "direction": "A long copper cylinder runs across the top-left portion, with a circular dark muzzle opening at the forward end and a few darker seam lines breaking up the tube.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
     }
   },
   "shared": [

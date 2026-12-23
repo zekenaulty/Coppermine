@@ -28,7 +28,13 @@
   "faces": {
     "create:block/blaze_inert": {
       "part": "south, east, west face regions of the inert core",
-      "direction": "These visible side regions should be painted as dark smoked-red body mass with uneven ember patches, with the warmer highlight concentrated toward the upper edge and a deeper maroon base below."
+      "direction": "These visible side regions should be painted as dark smoked-red body mass with uneven ember patches, with the warmer highlight concentrated toward the upper edge and a deeper maroon base below.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],

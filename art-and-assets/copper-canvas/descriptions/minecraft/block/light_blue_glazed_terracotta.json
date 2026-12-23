@@ -27,7 +27,13 @@
   "faces": {
     "minecraft:block/light_blue_glazed_terracotta": {
       "part": "full tile face",
-      "direction": "A seamless glazed ceramic square with a light-blue ground, a pale diagonal stripe cutting across it, and deep blue angular shapes stepping around the stripe in a mirrored decorative pattern. The surface should read as painted kiln-glaze with crisp edge work and no visible seams, openings, or raised relief."
+      "direction": "A seamless glazed ceramic square with a light-blue ground, a pale diagonal stripe cutting across it, and deep blue angular shapes stepping around the stripe in a mirrored decorative pattern. The surface should read as painted kiln-glaze with crisp edge work and no visible seams, openings, or raised relief.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],

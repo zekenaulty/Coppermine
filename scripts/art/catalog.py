@@ -192,6 +192,15 @@ INDIVIDUAL_KINDS = {"door", "layout", "overlay", "panorama", "face"}
 SHEET_LAYOUT = {"grid": "3x3", "canvas": "2048x2048"}
 
 
+def model_drawn(sources):
+    """Item textures that model parts draw with explicit UVs (Create's wrench, the spyglass model, package skins):
+    texture sheets folded around a 3D model, so they paint guided from their own layout, never as an icon."""
+    found = set()
+    for namespace in sorted({name.split("/")[1] for name in sources.index if name.startswith("assets/")}):
+        found |= {t for t in sources.uses(namespace) if ":item/" in t}
+    return found
+
+
 def production(plans, out, art, sources):
     """Paint plans from catalogue plans and descriptions: one entry per texture, individual or on a sheet of nine
     textures that share a family and kind. Undescribed objects are listed and left out. Recolor and derive entries
@@ -199,6 +208,7 @@ def production(plans, out, art, sources):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     summary = {}
+    drawn = model_drawn(sources)
     for path in sorted(Path(p) for p in plans):
         jobs = json.loads(path.read_text(encoding="utf-8"))["jobs"]
         alone, grouped, missing, carried = [], defaultdict(list), [], []
@@ -211,6 +221,8 @@ def production(plans, out, art, sources):
                 missing.append(job["object"])
                 continue
             for entry in art.entries(job["object"]):
+                if entry["kind"] == "silhouette" and entry["target"] in drawn:
+                    entry = dict(entry, kind="guided")  # a 3D model's texture sheet, not an inventory icon
                 source = sources.image(entry["target"])
                 if (record["family"] in INDIVIDUAL_FAMILIES or entry["kind"] in INDIVIDUAL_KINDS
                         or entry.get("regions") or entry.get("boxes") or entry.get("anchors")

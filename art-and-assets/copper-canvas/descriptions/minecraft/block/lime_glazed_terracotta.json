@@ -27,7 +27,13 @@
   "faces": {
     "minecraft:block/lime_glazed_terracotta": {
       "part": "tile face",
-      "direction": "A full-face ceramic glaze pattern with lime-green ground, pale yellow-green bands, and small warmer yellow accents arranged as an abstract crossing motif."
+      "direction": "A full-face ceramic glaze pattern with lime-green ground, pale yellow-green bands, and small warmer yellow accents arranged as an abstract crossing motif.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],

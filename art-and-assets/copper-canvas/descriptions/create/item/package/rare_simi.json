@@ -33,7 +33,10 @@
   "faces": {
     "create:item/package/rare_simi": {
       "part": "top cap",
-      "direction": "A tan paper top face with soft folded edges and a small continuation of the wrapping, kept plain and slightly creased."
+      "direction": "A tan paper top face with soft folded edges and a small continuation of the wrapping, kept plain and slightly creased.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
     }
   },
   "shared": [],

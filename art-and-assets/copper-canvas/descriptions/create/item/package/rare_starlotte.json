@@ -29,7 +29,10 @@
   "faces": {
     "create:item/package/rare_starlotte": {
       "part": "top panel",
-      "direction": "A light beige wrapped cap with a central folded band and a few soft turquoise and tan accents, reading like the parcel’s decorated crown rather than a separate object. No opening or glass is shown."
+      "direction": "A light beige wrapped cap with a central folded band and a few soft turquoise and tan accents, reading like the parcel’s decorated crown rather than a separate object. No opening or glass is shown.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
     }
   },
   "shared": [],

@@ -27,7 +27,13 @@
   "faces": {
     "minecraft:block/cyan_glazed_terracotta": {
       "part": "entire cube face",
-      "direction": "A seamless tiled ceramic surface made of angular cyan and teal shards, crossed by dark charcoal blocks and a few pale grey highlights, arranged as a mirrored ornamental lattice."
+      "direction": "A seamless tiled ceramic surface made of angular cyan and teal shards, crossed by dark charcoal blocks and a few pale grey highlights, arranged as a mirrored ornamental lattice.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
     }
   },
   "shared": [],
