@@ -6,6 +6,7 @@ import dev.zythis.coppermine.worldedit.common.WorldEditItems;
 import dev.zythis.coppermine.worldedit.server.WorldEditServerState;
 import dev.zythis.coppermine.worldedit.server.WorldEditShapeOps;
 import java.util.ArrayDeque;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -21,7 +22,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** #397: cones and pyramids, solid and hollow, and the shapes they share commands with. */
+/** #397: cones, pyramids, configurable hollow shell thickness, and the shapes they share commands with. */
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public class WorldEditShapeGameTests {
@@ -434,6 +435,231 @@ public class WorldEditShapeGameTests {
             h.assertTrue(rejected, "player without a WorldEdit Wand was allowed to run /" + cmd);
         }
         h.assertTrue(solid(h, base, from, to).isEmpty(), "unauthorized pyramid command placed blocks");
+        h.succeed();
+    }
+
+    /** #397: shell thickness scales monotonically across sphere, ellipsoid, cylinder, cone and pyramid, and caps at solid. */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void configurableShellThicknessScalesMonotonicallyAcrossAllHollowShapes(GameTestHelper h) {
+        // Sphere
+        var sSolid = new HashSet<>(WorldEditShapeOps.sphereCells(5, 0));
+        var s1 = new HashSet<>(WorldEditShapeOps.sphereCells(5, 1));
+        var s2 = new HashSet<>(WorldEditShapeOps.sphereCells(5, 2));
+        var s5 = new HashSet<>(WorldEditShapeOps.sphereCells(5, 5));
+        h.assertTrue(s1.equals(new HashSet<>(WorldEditShapeOps.sphereCells(5, 1)))
+            && s2.containsAll(s1) && sSolid.containsAll(s2) && s1.size() < s2.size() && s2.size() < sSolid.size(),
+            "sphere shell thickness did not grow monotonically");
+        h.assertTrue(s5.equals(sSolid) && !s1.contains(BlockPos.ZERO) && !s2.contains(BlockPos.ZERO)
+            && s5.contains(BlockPos.ZERO), "sphere center/cap mismatch for thickness 1/2/5");
+
+        // Ellipsoid
+        var eSolid = new HashSet<>(WorldEditShapeOps.ellipsoidCells(5, 4, 3, 0));
+        var e1 = new HashSet<>(WorldEditShapeOps.ellipsoidCells(5, 4, 3, 1));
+        var e2 = new HashSet<>(WorldEditShapeOps.ellipsoidCells(5, 4, 3, 2));
+        var e3 = new HashSet<>(WorldEditShapeOps.ellipsoidCells(5, 4, 3, 3));
+        h.assertTrue(e2.containsAll(e1) && eSolid.containsAll(e2) && e1.size() < e2.size() && e2.size() < eSolid.size()
+            && e3.equals(eSolid), "ellipsoid shell thickness mismatch");
+
+        // Cylinder
+        var cSolid = new HashSet<>(WorldEditShapeOps.cylinderCells(5, 4, 3, 0));
+        var c1 = new HashSet<>(WorldEditShapeOps.cylinderCells(5, 4, 3, 1));
+        var c2 = new HashSet<>(WorldEditShapeOps.cylinderCells(5, 4, 3, 2));
+        var c4 = new HashSet<>(WorldEditShapeOps.cylinderCells(5, 4, 3, 4));
+        h.assertTrue(c2.containsAll(c1) && cSolid.containsAll(c2) && c1.size() < c2.size() && c2.size() < cSolid.size()
+            && c4.equals(cSolid), "cylinder shell thickness mismatch");
+        h.assertTrue(!c1.contains(BlockPos.ZERO) && !c1.contains(new BlockPos(0, 2, 0))
+            && !c2.contains(BlockPos.ZERO) && !c2.contains(new BlockPos(0, 2, 0)),
+            "hollow cylinder must stay open at both ends");
+
+        // Cone
+        var kSolid = new HashSet<>(WorldEditShapeOps.coneCells(5, 4, 6, 0));
+        var k1 = new HashSet<>(WorldEditShapeOps.coneCells(5, 4, 6, 1));
+        var k2 = new HashSet<>(WorldEditShapeOps.coneCells(5, 4, 6, 2));
+        var k6 = new HashSet<>(WorldEditShapeOps.coneCells(5, 4, 6, 6));
+        h.assertTrue(k1.equals(new HashSet<>(WorldEditShapeOps.coneCells(5, 4, 6, true))),
+            "cone thickness 1 diverged from coneCells(..., true)");
+        h.assertTrue(k2.containsAll(k1) && kSolid.containsAll(k2) && k1.size() < k2.size() && k2.size() < kSolid.size()
+            && k6.equals(kSolid) && !k1.contains(BlockPos.ZERO) && !k2.contains(BlockPos.ZERO),
+            "cone shell thickness mismatch");
+
+        // Pyramid
+        var pSolid = new HashSet<>(WorldEditShapeOps.pyramidCells(4, 4, 5, 0));
+        var p1 = new HashSet<>(WorldEditShapeOps.pyramidCells(4, 4, 5, 1));
+        var p2 = new HashSet<>(WorldEditShapeOps.pyramidCells(4, 4, 5, 2));
+        var p3 = new HashSet<>(WorldEditShapeOps.pyramidCells(4, 4, 5, 3));
+        var p4 = new HashSet<>(WorldEditShapeOps.pyramidCells(4, 4, 5, 4));
+        var p5 = new HashSet<>(WorldEditShapeOps.pyramidCells(4, 4, 5, 5));
+        h.assertTrue(p1.size() == 81 && p2.size() == 130 && p3.size() == 155 && p4.size() == 164
+            && p5.size() == 165 && p5.equals(pSolid),
+            "pyramid thickness counts mismatch: " + p1.size() + "," + p2.size() + "," + p3.size() + "," + p4.size() + "," + p5.size());
+        h.assertTrue(p2.containsAll(p1) && p3.containsAll(p2) && p4.containsAll(p3) && pSolid.containsAll(p4),
+            "pyramid shell thickness did not nest monotonically");
+        h.succeed();
+    }
+
+    /** #397: thick hollow cones and pyramids enforce at least {@code thickness} solid layers to outside air and leave bases open. */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void thickHollowConesAndPyramidsKeepMinimumWallDepthAndOpenBase(GameTestHelper h) {
+        int thickness = 2;
+        int[][] coneSizes = {{5, 5, 6}, {6, 4, 5}};
+        for (var s : coneSizes) {
+            verifyRoofDepth(h, "cone " + s[0] + "x" + s[1] + "x" + s[2], s[0], s[1], s[2], thickness,
+                new HashSet<>(WorldEditShapeOps.coneCells(s[0], s[1], s[2], 0)),
+                new HashSet<>(WorldEditShapeOps.coneCells(s[0], s[1], s[2], 1)),
+                new HashSet<>(WorldEditShapeOps.coneCells(s[0], s[1], s[2], thickness)));
+        }
+        int[][] pyramidSizes = {{4, 4, 5}, {5, 3, 5}, {6, 6, 3}};
+        for (var s : pyramidSizes) {
+            verifyRoofDepth(h, "pyramid " + s[0] + "x" + s[1] + "x" + s[2], s[0], s[1], s[2], thickness,
+                new HashSet<>(WorldEditShapeOps.pyramidCells(s[0], s[1], s[2], 0)),
+                new HashSet<>(WorldEditShapeOps.pyramidCells(s[0], s[1], s[2], 1)),
+                new HashSet<>(WorldEditShapeOps.pyramidCells(s[0], s[1], s[2], thickness)));
+        }
+        h.succeed();
+    }
+
+    private static void verifyRoofDepth(
+            GameTestHelper h, String label, int rx, int rz, int height, int thickness,
+            Set<BlockPos> solid, Set<BlockPos> shell1, Set<BlockPos> shellT) {
+        h.assertTrue(shellT.containsAll(shell1) && solid.containsAll(shellT), label + " shell nesting invalid");
+        h.assertTrue(!shellT.contains(BlockPos.ZERO), label + " closed its base center");
+        for (int x = -rx; x <= rx; x++) for (int z = -rz; z <= rz; z++) {
+            if (!solid.contains(new BlockPos(x, 0, z))) continue;
+            int topY = -1;
+            for (int y = 0; y < height; y++) if (solid.contains(new BlockPos(x, y, z))) topY = y;
+            h.assertTrue(shellT.contains(new BlockPos(x, topY, z)), label + " left column " + x + "," + z + " unroofed");
+        }
+        // Exact BFS inward from outside air via (+-X, +-Z, -Y), matching roofShellCells' (+-X, +-Z, +Y) exterior distance.
+        var dist = new HashMap<BlockPos, Integer>();
+        var queue = new ArrayDeque<BlockPos>();
+        Direction[] toOutside = {Direction.EAST, Direction.WEST, Direction.SOUTH, Direction.NORTH, Direction.UP};
+        Direction[] toInside = {Direction.EAST, Direction.WEST, Direction.SOUTH, Direction.NORTH, Direction.DOWN};
+        for (var cell : solid) {
+            for (var d : toOutside) {
+                if (!solid.contains(cell.relative(d))) {
+                    dist.put(cell, 1);
+                    queue.add(cell);
+                    break;
+                }
+            }
+        }
+        while (!queue.isEmpty()) {
+            var at = queue.poll();
+            int nextDist = dist.get(at) + 1;
+            for (var d : toInside) {
+                var next = at.relative(d);
+                if (solid.contains(next) && dist.putIfAbsent(next, nextDist) == null) queue.add(next);
+            }
+        }
+        for (var cell : solid) {
+            int depth = dist.get(cell);
+            boolean expected = depth <= thickness;
+            h.assertTrue(shellT.contains(cell) == expected,
+                label + " cell " + cell + " depth=" + depth + " mismatch for thickness=" + thickness);
+        }
+    }
+
+    /** #397: all five shape commands accept {@code --hollow <thickness>} in either flag order, reject 0, and undo cleanly. */
+    @GameTest(template = "works_lot", timeoutTicks = 40)
+    public static void shapeCommandsAcceptHollowThicknessInEitherFlagOrderAndUndo(GameTestHelper h) throws Exception {
+        var p = editor(h, "ShellThicknessMaker");
+        var low = new BlockPos(5, 1, 5);
+        var high = new BlockPos(19, 12, 19);
+        clear(h, low, high);
+        var center = new BlockPos(12, 6, 12);
+        var centerAbs = xyz(h.absolutePos(center));
+        var base = new BlockPos(12, 1, 12);
+        var baseAbs = xyz(h.absolutePos(base));
+
+        // Sphere (both flag orders)
+        var sphereExpected = new HashSet<>(WorldEditShapeOps.sphereCells(4, 2));
+        for (var cmd : List.of("we shape sphere stone 4 --hollow 2 --at " + centerAbs,
+                               "we shape sphere stone 4 --at " + centerAbs + " --hollow 2")) {
+            h.assertTrue(run(p, cmd) == 1 && solid(h, center, low, high).equals(sphereExpected), cmd + " mismatch");
+            h.assertTrue(run(p, "worldedit undo") == 1 && solid(h, center, low, high).isEmpty(), "undo left sphere");
+        }
+
+        // Ellipsoid
+        h.assertTrue(run(p, "we shape ellipsoid stone 4 3 3 --hollow 2 --at " + centerAbs) == 1
+            && solid(h, center, low, high).equals(new HashSet<>(WorldEditShapeOps.ellipsoidCells(4, 3, 3, 2))),
+            "ellipsoid --hollow 2 mismatch");
+        h.assertTrue(run(p, "worldedit undo") == 1 && solid(h, center, low, high).isEmpty(), "undo left ellipsoid");
+
+        // Cylinder (cyl and cylinder, both flag orders)
+        var cylExpected = new HashSet<>(WorldEditShapeOps.cylinderCells(4, 4, 3, 2));
+        for (var cmd : List.of("we shape cyl stone 4 4 3 --hollow 2 --at " + baseAbs,
+                               "we shape cylinder stone 4 4 3 --at " + baseAbs + " --hollow 2")) {
+            h.assertTrue(run(p, cmd) == 1 && solid(h, base, low, high).equals(cylExpected), cmd + " mismatch");
+            h.assertTrue(h.getBlockState(base).isAir() && h.getBlockState(base.above(2)).isAir(), "thick cylinder not open at both ends");
+            h.assertTrue(run(p, "worldedit undo") == 1 && solid(h, base, low, high).isEmpty(), "undo left cylinder");
+        }
+
+        // Cone
+        h.assertTrue(run(p, "we shape cone stone 4 4 5 --hollow 2 --at " + baseAbs) == 1
+            && solid(h, base, low, high).equals(new HashSet<>(WorldEditShapeOps.coneCells(4, 4, 5, 2))),
+            "cone --hollow 2 mismatch");
+        h.assertTrue(run(p, "worldedit undo") == 1 && solid(h, base, low, high).isEmpty(), "undo left cone");
+
+        // Pyramid (shorthand and rectangular)
+        h.assertTrue(run(p, "we shape pyramid sandstone 4 --hollow 2 --at " + baseAbs) == 1
+            && solid(h, base, low, high).equals(new HashSet<>(WorldEditShapeOps.pyramidCells(4, 4, 5, 2))),
+            "pyramid shorthand --hollow 2 mismatch");
+        h.assertTrue(run(p, "worldedit undo") == 1 && solid(h, base, low, high).isEmpty(), "undo left shorthand pyramid");
+
+        h.assertTrue(run(p, "we shape pyramid stone 4 3 5 --at " + baseAbs + " --hollow 2") == 1
+            && solid(h, base, low, high).equals(new HashSet<>(WorldEditShapeOps.pyramidCells(4, 3, 5, 2))),
+            "rectangular pyramid --hollow 2 mismatch");
+        h.assertTrue(run(p, "worldedit undo") == 1 && solid(h, base, low, high).isEmpty(), "undo left rectangular pyramid");
+
+        // Thickness 0 is rejected.
+        boolean rejected = false;
+        try {
+            run(p, "we shape sphere stone 4 --hollow 0 --at " + centerAbs);
+        } catch (CommandSyntaxException expected) {
+            rejected = true;
+        }
+        h.assertTrue(rejected && solid(h, center, low, high).isEmpty(), "--hollow 0 was not rejected");
+        h.succeed();
+    }
+
+    /** #397: a two-block-thick cylinder tower and cone roof seal tightly and stay open inside. */
+    @GameTest(template = "works_lot", timeoutTicks = 40)
+    public static void thickHollowTowerAndConeRoofSealWithTwoBlockWalls(GameTestHelper h) throws Exception {
+        var p = editor(h, "ThickTowerBuilder");
+        var center = new BlockPos(12, 1, 12);
+        var low = new BlockPos(5, 1, 5);
+        var high = new BlockPos(19, 12, 19);
+        clear(h, low, high);
+        for (int x = 5; x <= 19; x++) for (int z = 5; z <= 19; z++) h.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
+
+        h.assertTrue(run(p, "we shape cyl stone_bricks 5 5 5 --hollow 2 --at " + xyz(h.absolutePos(center))) == 1,
+            "the thick tower failed");
+        h.assertTrue(run(p, "we shape cone spruce_planks 6 6 6 --hollow 2 --at " + xyz(h.absolutePos(center.above(5)))) == 1,
+            "the thick cone roof failed");
+        h.assertTrue(h.getBlockState(center.east(5)).is(Blocks.STONE_BRICKS)
+            && h.getBlockState(center.east(4)).is(Blocks.STONE_BRICKS)
+            && h.getBlockState(center.east(2)).isAir(),
+            "tower wall was not at least two blocks thick with open interior");
+
+        var inside = new HashSet<BlockPos>();
+        var queue = new ArrayDeque<BlockPos>();
+        queue.add(center);
+        inside.add(center);
+        while (!queue.isEmpty()) {
+            var at = queue.poll();
+            h.assertTrue(at.getX() > low.getX() && at.getX() < high.getX() && at.getZ() > low.getZ() && at.getZ() < high.getZ()
+                && at.getY() < high.getY(), "air inside the thick tower leaks out at " + at.subtract(center));
+            for (var d : Direction.values()) {
+                var next = at.relative(d);
+                if (next.getY() < 1 || next.getY() > high.getY() || !h.getBlockState(next).isAir() || !inside.add(next)) continue;
+                queue.add(next);
+            }
+        }
+        h.assertTrue(inside.contains(center.above(7)), "the thick cone roof is not open inside below the cap");
+        h.assertTrue(h.getBlockState(center.above(10)).is(Blocks.SPRUCE_PLANKS), "the thick cone roof has no tip");
+
+        h.assertTrue(run(p, "worldedit undo") == 1 && run(p, "worldedit undo") == 1, "undo failed");
+        h.assertTrue(solid(h, center, low, high).isEmpty(), "undo left part of the thick tower");
         h.succeed();
     }
 }
