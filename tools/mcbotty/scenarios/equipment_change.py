@@ -9,8 +9,8 @@ Repairs are priced in ninths of an ingot, a copper block is worth 81, and mendin
   full-inventory  a one-point repair from a Compressed Copper Block (729 ninths) with the inventory full when the bench
                   quotes: "Make room for 3 stacks of change", the result stays empty and a click takes nothing; then two
                   stacks of stone are cleared and the same click pays 8 blocks, 8 ingots and 8 nuggets
-  filled-after-quote  the block repair quoted with room, then every slot filled before the click: records whether the
-                  bench refuses or pays and where the change goes
+  filled-after-quote  the block repair quoted with room, then every slot filled before the click: the bench asks for
+                  room again and takes nothing (#496; before it, the change dropped at the player's feet)
   invest          an undamaged tool and one Compressed Copper Block (81 ingots): the tool's investment rises, and the
                   change plus what was invested adds up to 81 ingots
   crafting-grid   a tool with 1 damage and a copper block in a crafting table: mended, with the change left in the grid

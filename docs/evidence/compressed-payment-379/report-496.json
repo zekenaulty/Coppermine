@@ -1,0 +1,24 @@
+{
+ "filled-after-quote": {
+  "loaded": {
+   "0": "1 coppermine:omni_tool",
+   "1": "1 minecraft:copper_block",
+   "2": "1 coppermine:omni_tool"
+  },
+  "full_click_bench": {
+   "0": "1 coppermine:omni_tool",
+   "1": "1 minecraft:copper_block",
+   "2": ""
+  },
+  "full_click_drops": [],
+  "counts": {
+   "copper_block": 0,
+   "copper_ingot": 0,
+   "copper_nugget": 0,
+   "compressed_copper_block_1": 0,
+   "omni_tool": 0,
+   "stone": 2304
+  },
+  "tool": "no components"
+ }
+}
