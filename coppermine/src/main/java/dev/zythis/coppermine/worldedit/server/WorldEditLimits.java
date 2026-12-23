@@ -12,7 +12,20 @@ public final class WorldEditLimits {
     }
 
     public static long volume(BlockPos min, BlockPos max) {
-        return (long) (max.getX() - min.getX() + 1) * (max.getY() - min.getY() + 1) * (max.getZ() - min.getZ() + 1);
+        long dx = (long) max.getX() - min.getX() + 1L;
+        long dy = (long) max.getY() - min.getY() + 1L;
+        long dz = (long) max.getZ() - min.getZ() + 1L;
+        if (dx <= 0 || dy <= 0 || dz <= 0) {
+            return 0;
+        }
+        return multiplySaturating(multiplySaturating(dx, dy), dz);
+    }
+
+    private static long multiplySaturating(long a, long b) {
+        if (a > Long.MAX_VALUE / b) {
+            return Long.MAX_VALUE;
+        }
+        return a * b;
     }
 
     public static boolean allow(CommandSourceStack source, long positions, String what) {

@@ -39,6 +39,11 @@ The wand never breaks or uses the clicked block.
 | `/we sel mode <cuboid\|poly\|convex>` | Changes the selection mode. |
 | `/we sel pos1 [x y z]`, `/we sel pos2 [x y z]` | Sets a cuboid corner to the given position, or to the block you are looking at. |
 | `/we sel expand <amount> [north\|south\|east\|west\|up\|down]` | Grows a cuboid on all six faces, or only on one face when a direction is given. |
+| `/we sel contract <amount> [north\|south\|east\|west\|up\|down]` | Shrinks a cuboid on all six faces, or only on one face when a direction is given. Refuses if an axis would become empty. |
+| `/we sel shift <amount> [north\|south\|east\|west\|up\|down]` | Shifts a cuboid, poly or convex selection (defaults to your facing) without moving blocks. |
+| `/we sel inset <amount> [--h\|--v]` | Shrinks a cuboid on all axes, horizontally only (`--h`), or vertically only (`--v`). |
+| `/we sel outset <amount> [--h\|--v]` | Grows a cuboid on all axes, horizontally only (`--h`), or vertically only (`--v`). |
+| `/we sel size` | Reports dimensions, total blocks, non-air blocks and bounds of the selection. |
 | `/we sel point add`, `/we sel point undo`, `/we sel point close` | Adds, removes or closes poly and convex points. Closing requires at least three points. |
 | `/we sel y <minY> <maxY>` | Sets the height of a poly or convex prism. |
 | `/we sel clear` | Clears the selection. |
@@ -69,6 +74,10 @@ These commands use the current cuboid, poly or convex selection. Each one can be
 | `/we outline <pattern>` | Places only the edges. |
 | `/we hollow <pattern> [--air <pattern>]` | Makes a shell and fills the interior, with air by default. |
 | `/we overlay <pattern>` | Replaces the top solid block of each column. |
+| `/we center <pattern>` | Places at the exact center block(s) of the selection's bounding box (1–8 blocks depending on odd/even axes). |
+| `/we size` | Reports dimensions, total blocks, non-air blocks and bounds (alias of `/we sel size`). |
+| `/we count <mask>` | Counts blocks matching the mask inside the selection. |
+| `/we distr [--top <n>]` | Shows block distribution sorted by count (default top 10). |
 | `/we stack <count> [direction]` | Repeats the selection, its full size each time, in the facing or given direction. |
 | `/we move <distance> <direction> [--leaveAir]` | Moves the blocks. `--leaveAir` leaves the original blocks in place. |
 
@@ -98,9 +107,9 @@ Solid is the default. `--hollow [thickness]` and `--at` can follow the size in e
 
 | Shape | Origin and axis | Solid | `--hollow [thickness]` |
 | --- | --- | --- | --- |
-| Sphere, ellipsoid | Centered on the origin. Each radius counts out from the center block. | Every block within the radii. | A closed shell `thickness` blocks thick (default `1`). Stays solid when `thickness` reaches or exceeds a radius. |
-| Cylinder | The origin is the center of the bottom layer; it rises `height` layers. `rx` runs east–west, `rz` north–south. | Every layer is the full ellipse. | A wall `thickness` blocks thick (default `1`), **open at both ends**. Stays solid when `thickness` reaches or exceeds `rx` or `rz`. |
-| Cone | The origin is the center of the base layer; it rises `height` layers. Layer *y* (0 is the base) has the radii scaled by (height − y) / height, so the base has the full radii and the top layer is a one-block tip. | Every block of every layer. | The roof surface `thickness` blocks thick (default `1`): every cell within `thickness` horizontal or upward steps of outside air. Closed from above and around, shallow cones step down without gaps, and the **base is open**. |
+| Sphere, ellipsoid | Centered on the origin. Each radius counts out from the center block. | Every block whose center lies within the radii plus half a block, as in upstream WorldEdit, so the outline is round with no single-block nubs at the poles. | A closed shell `thickness` blocks thick (default `1`). Stays solid when `thickness` reaches or exceeds a radius. |
+| Cylinder | The origin is the center of the bottom layer; it rises `height` layers. `rx` runs east–west, `rz` north–south. | Every layer is the full ellipse, measured to the radii plus half a block as upstream does (radius 2 is 21 blocks a layer, 3 is 37). | A wall `thickness` blocks thick (default `1`), **open at both ends**. Stays solid when `thickness` reaches or exceeds `rx` or `rz`. |
+| Cone | The origin is the center of the base layer; it rises `height` layers. It is a stack of cylinder layers: the base matches a cylinder of the same radii, and the whole radii shrink evenly to a one-block tip on the top layer (a height of `radius + 1` steps in one block a layer). | Every block of every layer. | The roof surface `thickness` blocks thick (default `1`): every cell within `thickness` horizontal or upward steps of outside air. Closed from above and around, shallow cones step down without gaps, and the **base is open**. |
 | Pyramid | The origin is the center of the base layer; `rx` runs east–west, `rz` north–south, rising `height` layers. The one-argument `<radius>` shorthand sets `rx = rz = radius` and `height = radius + 1` for a 45° slope; the top layer is a one-block tip for `height > 1`. | Every block of every layer. | The roof surface `thickness` blocks thick (default `1`): every cell within `thickness` horizontal or upward steps of outside air. Closed from above and around across steep, 45° and shallow slopes, and the **base is open** (a one-high pyramid stays solid). |
 | Line | Starts at the origin and runs `length` blocks. | — | — |
 

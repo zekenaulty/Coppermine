@@ -8,13 +8,18 @@ import dev.zythis.coppermine.worldedit.server.undo.EditOperation;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public final class WorldEditRegionOps {
     private WorldEditRegionOps() {
@@ -276,6 +281,152 @@ public final class WorldEditRegionOps {
             changes.set(target, block.state(), block.data());
         }
 
+        return changes.commit();
+    }
+
+    /**
+     * Returns true when every chunk intersecting {@code selection} at a valid build height is already loaded,
+     * avoiding synchronous chunk loads (#397).
+     */
+    public static boolean areSelectionChunksLoaded(ServerLevel level, SelectionState selection) {
+        BlockPos min = selection.getMin();
+        BlockPos max = selection.getMax();
+        if (max.getY() < level.getMinBuildHeight() || min.getY() >= level.getMaxBuildHeight()) {
+            return true;
+        }
+        return level.hasChunksAt(min.getX(), min.getZ(), max.getX(), max.getZ());
+    }
+
+    /** Bounding dimensions and block counts for a selection (#397). */
+    public record RegionStats(long width, long height, long depth, long totalBlocks, long nonAirBlocks) {
+    }
+
+    /** Per-block count entry returned by {@link #distribution} (#397). */
+    public record BlockCount(ResourceLocation blockId, long count) {
+    }
+
+    /** Measures bounding dimensions, total interior blocks, and non-air blocks for any selection mode (#397). */
+    public static RegionStats measure(ServerLevel level, SelectionState selection) {
+        if (!areSelectionChunksLoaded(level, selection)) {
+            throw new IllegalStateException("Selection spans unloaded chunks.");
+        }
+        BlockPos min = selection.getMin();
+        BlockPos max = selection.getMax();
+        long width = (long) max.getX() - min.getX() + 1L;
+        long height = (long) max.getY() - min.getY() + 1L;
+        long depth = (long) max.getZ() - min.getZ() + 1L;
+        long total = 0;
+        long nonAir = 0;
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (long y = min.getY(); y <= max.getY(); y++) {
+            for (long z = min.getZ(); z <= max.getZ(); z++) {
+                for (long x = min.getX(); x <= max.getX(); x++) {
+                    pos.set((int) x, (int) y, (int) z);
+                    if (!selection.contains(pos)) {
+                        continue;
+                    }
+                    total++;
+                    if (!level.getBlockState(pos).isAir()) {
+                        nonAir++;
+                    }
+                }
+            }
+        }
+        return new RegionStats(width, height, depth, total, nonAir);
+    }
+
+    /** Counts blocks inside {@code selection} matching {@code mask} (#397). */
+    public static long count(ServerLevel level, SelectionState selection, BlockMask mask) {
+        if (!areSelectionChunksLoaded(level, selection)) {
+            throw new IllegalStateException("Selection spans unloaded chunks.");
+        }
+        BlockPos min = selection.getMin();
+        BlockPos max = selection.getMax();
+        long matched = 0;
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (long y = min.getY(); y <= max.getY(); y++) {
+            for (long z = min.getZ(); z <= max.getZ(); z++) {
+                for (long x = min.getX(); x <= max.getX(); x++) {
+                    pos.set((int) x, (int) y, (int) z);
+                    if (!selection.contains(pos)) {
+                        continue;
+                    }
+                    if (mask == null || mask.test(level.getBlockState(pos))) {
+                        matched++;
+                    }
+                }
+            }
+        }
+        return matched;
+    }
+
+    /** Returns block counts inside {@code selection}, sorted by descending count then block id (#397). */
+    public static List<BlockCount> distribution(ServerLevel level, SelectionState selection) {
+        if (!areSelectionChunksLoaded(level, selection)) {
+            throw new IllegalStateException("Selection spans unloaded chunks.");
+        }
+        BlockPos min = selection.getMin();
+        BlockPos max = selection.getMax();
+        Map<ResourceLocation, Long> counts = new HashMap<>();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (long y = min.getY(); y <= max.getY(); y++) {
+            for (long z = min.getZ(); z <= max.getZ(); z++) {
+                for (long x = min.getX(); x <= max.getX(); x++) {
+                    pos.set((int) x, (int) y, (int) z);
+                    if (!selection.contains(pos)) {
+                        continue;
+                    }
+                    ResourceLocation id = BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock());
+                    counts.merge(id, 1L, Long::sum);
+                }
+            }
+        }
+        List<BlockCount> result = new ArrayList<>(counts.size());
+        for (Map.Entry<ResourceLocation, Long> entry : counts.entrySet()) {
+            result.add(new BlockCount(entry.getKey(), entry.getValue()));
+        }
+        result.sort(Comparator.comparingLong(BlockCount::count).reversed().thenComparing(BlockCount::blockId));
+        return result;
+    }
+
+    /**
+     * Exact center cell(s) of a bounding box (1–8 blocks depending on odd/even axes), overflow-safe on negative and
+     * extreme coordinates (#397).
+     */
+    public static List<BlockPos> centerCells(BlockPos min, BlockPos max) {
+        long sumX = (long) min.getX() + max.getX();
+        long sumY = (long) min.getY() + max.getY();
+        long sumZ = (long) min.getZ() + max.getZ();
+        long x0 = Math.floorDiv(sumX, 2L);
+        long x1 = Math.floorDiv(sumX + 1L, 2L);
+        long y0 = Math.floorDiv(sumY, 2L);
+        long y1 = Math.floorDiv(sumY + 1L, 2L);
+        long z0 = Math.floorDiv(sumZ, 2L);
+        long z1 = Math.floorDiv(sumZ + 1L, 2L);
+        List<BlockPos> cells = new ArrayList<>(8);
+        for (long y = y0; y <= y1; y++) {
+            for (long z = z0; z <= z1; z++) {
+                for (long x = x0; x <= x1; x++) {
+                    cells.add(new BlockPos((int) x, (int) y, (int) z));
+                }
+            }
+        }
+        return cells;
+    }
+
+    /** Places {@code pattern} at the exact center cell(s) of {@code selection}'s bounding box (#397). */
+    public static EditOperation center(
+            ServerLevel level,
+            SelectionState selection,
+            BlockPattern pattern,
+            RandomSource random) {
+        if (!areSelectionChunksLoaded(level, selection)) {
+            throw new IllegalStateException("Selection spans unloaded chunks.");
+        }
+        EditSession changes = EditSession.fill(level);
+        for (BlockPos cell : centerCells(selection.getMin(), selection.getMax())) {
+            changes.set(cell, pattern.pick(random));
+        }
         return changes.commit();
     }
 

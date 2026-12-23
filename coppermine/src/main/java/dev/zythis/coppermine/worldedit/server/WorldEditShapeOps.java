@@ -45,6 +45,8 @@ public final class WorldEditShapeOps {
     /**
      * The cells of a sphere as offsets from its center (#397). {@code shellThickness <= 0} produces a solid sphere;
      * positive thickness keeps a closed shell of that radial thickness, staying solid when {@code shellThickness >= radius}.
+     * A cell is in when its center lies within {@code radius + 1/2} of the center, as upstream WorldEdit and our brushes
+     * measure it, so the outline is round with no one-block nubs at the poles.
      */
     public static List<BlockPos> sphereCells(int radius, int shellThickness) {
         List<BlockPos> cells = new ArrayList<>();
@@ -52,19 +54,19 @@ public final class WorldEditShapeOps {
             return cells;
         }
 
-        long r2 = (long) radius * (long) radius;
         boolean useHollow = shellThickness > 0 && radius > shellThickness;
-        long inner = useHollow ? (long) (radius - shellThickness) : 0L;
-        long inner2 = inner * inner;
+        long outer = halfStep(radius);
+        long inner = useHollow ? halfStep(radius - shellThickness) : 0L;
 
         for (int y = -radius; y <= radius; y++) {
             for (int z = -radius; z <= radius; z++) {
                 for (int x = -radius; x <= radius; x++) {
-                    long dist2 = (long) x * x + (long) y * y + (long) z * z;
-                    if (dist2 > r2) {
+                    // Four times the squared distance against (2r + 1)²: the radius plus half a block, in integers.
+                    long dist4 = 4L * ((long) x * x + (long) y * y + (long) z * z);
+                    if (dist4 > outer * outer) {
                         continue;
                     }
-                    if (useHollow && dist2 < inner2) {
+                    if (useHollow && dist4 < inner * inner) {
                         continue;
                     }
                     cells.add(new BlockPos(x, y, z));
@@ -102,7 +104,7 @@ public final class WorldEditShapeOps {
     /**
      * The cells of an ellipsoid as offsets from its center (#397). {@code shellThickness <= 0} produces a solid
      * ellipsoid; positive thickness keeps a closed shell shrinking each axis by {@code shellThickness}, staying solid
-     * when {@code shellThickness} reaches or exceeds any radius.
+     * when {@code shellThickness} reaches or exceeds any radius. Each radius gains half a block, as for {@link #sphereCells}.
      */
     public static List<BlockPos> ellipsoidCells(int rx, int ry, int rz, int shellThickness) {
         List<BlockPos> cells = new ArrayList<>();
@@ -110,30 +112,17 @@ public final class WorldEditShapeOps {
             return cells;
         }
 
-        double rx2 = (double) rx * rx;
-        double ry2 = (double) ry * ry;
-        double rz2 = (double) rz * rz;
-
         boolean useHollow = shellThickness > 0 && rx > shellThickness && ry > shellThickness && rz > shellThickness;
-        double innerRx2 = useHollow ? (double) (rx - shellThickness) * (rx - shellThickness) : 0.0;
-        double innerRy2 = useHollow ? (double) (ry - shellThickness) * (ry - shellThickness) : 0.0;
-        double innerRz2 = useHollow ? (double) (rz - shellThickness) * (rz - shellThickness) : 0.0;
 
         for (int y = -ry; y <= ry; y++) {
             for (int z = -rz; z <= rz; z++) {
                 for (int x = -rx; x <= rx; x++) {
-                    double dx = x;
-                    double dy = y;
-                    double dz = z;
-                    double norm = (dx * dx) / rx2 + (dy * dy) / ry2 + (dz * dz) / rz2;
-                    if (norm > 1.0) {
+                    if (!inRoundedEllipsoid(x, y, z, rx, ry, rz)) {
                         continue;
                     }
-                    if (useHollow) {
-                        double innerNorm = (dx * dx) / innerRx2 + (dy * dy) / innerRy2 + (dz * dz) / innerRz2;
-                        if (innerNorm < 1.0) {
-                            continue;
-                        }
+                    if (useHollow && inRoundedEllipsoid(x, y, z,
+                            rx - shellThickness, ry - shellThickness, rz - shellThickness)) {
+                        continue;
                     }
                     cells.add(new BlockPos(x, y, z));
                 }
@@ -173,7 +162,8 @@ public final class WorldEditShapeOps {
     /**
      * The cells of a cylinder as offsets from its base center, base layer first (#397). {@code shellThickness <= 0}
      * produces a solid cylinder; positive thickness keeps a wall open at both ends, staying solid when
-     * {@code shellThickness} reaches or exceeds either horizontal radius.
+     * {@code shellThickness} reaches or exceeds either horizontal radius. Every layer is the same rounded ellipse
+     * ({@link #inRoundedEllipse}), as upstream WorldEdit's cylinder.
      */
     public static List<BlockPos> cylinderCells(int rx, int rz, int height, int shellThickness) {
         List<BlockPos> cells = new ArrayList<>();
@@ -181,26 +171,16 @@ public final class WorldEditShapeOps {
             return cells;
         }
 
-        double rx2 = (double) rx * rx;
-        double rz2 = (double) rz * rz;
         boolean useHollow = shellThickness > 0 && rx > shellThickness && rz > shellThickness;
-        double innerRx2 = useHollow ? (double) (rx - shellThickness) * (rx - shellThickness) : 0.0;
-        double innerRz2 = useHollow ? (double) (rz - shellThickness) * (rz - shellThickness) : 0.0;
 
         for (int y = 0; y < height; y++) {
             for (int z = -rz; z <= rz; z++) {
                 for (int x = -rx; x <= rx; x++) {
-                    double dx = x;
-                    double dz = z;
-                    double norm = (dx * dx) / rx2 + (dz * dz) / rz2;
-                    if (norm > 1.0) {
+                    if (!inRoundedEllipse(x, z, rx, rz)) {
                         continue;
                     }
-                    if (useHollow) {
-                        double innerNorm = (dx * dx) / innerRx2 + (dz * dz) / innerRz2;
-                        if (innerNorm < 1.0) {
-                            continue;
-                        }
+                    if (useHollow && inRoundedEllipse(x, z, rx - shellThickness, rz - shellThickness)) {
+                        continue;
                     }
                     cells.add(new BlockPos(x, y, z));
                 }
@@ -239,9 +219,11 @@ public final class WorldEditShapeOps {
     }
 
     /**
-     * The cells of a cone as offsets from its base center, base layer first (#397). Layer {@code y} (0 is the base) is
-     * the ellipse of radii {@code rx·(height−y)/height} and {@code rz·(height−y)/height}, always including its center.
-     * So the base has the full radii, each layer sits inside the one below, and the top layer is the tip.
+     * The cells of a cone as offsets from its base center, base layer first (#397). It is a stack of cylinder layers:
+     * layer {@code y} (0 is the base) is the rounded ellipse ({@link #inRoundedEllipse}) of whole radii shrinking evenly
+     * from {@code rx} and {@code rz} at the base to 0 at the top ({@link #coneLayerRadius}). So the base matches a
+     * cylinder of the same radii, every layer is a clean circle or ellipse with no one-block nubs, each sits inside the
+     * one below, and the top layer is a one-block tip.
      *
      * <p>Hollow keeps the roof surface, one block thick: every cell open to the side or to the top. The cone stays
      * closed from above and around, a shallow cone steps down without gaps, and the base is left open. It can sit on a
@@ -266,13 +248,54 @@ public final class WorldEditShapeOps {
         if (y < 0 || y >= height) {
             return false;
         }
-        if (x == 0 && z == 0) {
-            return true;
+        return inRoundedEllipse(x, z, coneLayerRadius(rx, y, height), coneLayerRadius(rz, y, height));
+    }
+
+    /**
+     * The whole radius of cone layer {@code y}: {@code radius} at the base, 0 at the top layer, and in between the even
+     * taper {@code radius·(height−1−y)/(height−1)} rounded to the nearest whole block, halves down so small cones stay
+     * pointed. Whole radii keep every layer a clean cylinder slice; a one-high cone is its full base.
+     */
+    public static int coneLayerRadius(int radius, int y, int height) {
+        if (height <= 1) {
+            return radius;
         }
-        // x²/(rx·s)² + z²/(rz·s)² <= 1 with s = (height−y)/height, multiplied through by (rx·rz·height)².
-        long left = ((long) x * x * rz * rz + (long) z * z * rx * rx) * height * height;
-        long scale = (long) rx * rz * (height - y);
-        return left <= scale * scale;
+        long steps = height - 1L;
+        long twice = 2L * radius * (steps - y) - steps;
+        return twice <= 0 ? 0 : (int) ((twice + 2 * steps - 1) / (2 * steps));
+    }
+
+    /**
+     * Whether {@code (x, z)} lies in the ellipse of radii {@code rx + 1/2} and {@code rz + 1/2}: upstream WorldEdit's
+     * cylinder test, so a radius-{@code r} circle is round, with flat sides at least three blocks long instead of a
+     * single block at each axis. A negative radius holds nothing. Exact integers: 4x²(2rz+1)² + 4z²(2rx+1)² <= ((2rx+1)(2rz+1))².
+     */
+    static boolean inRoundedEllipse(int x, int z, int rx, int rz) {
+        if (rx < 0 || rz < 0) {
+            return false;
+        }
+        long a = halfStep(rx);
+        long b = halfStep(rz);
+        return 4L * x * x * b * b + 4L * z * z * a * a <= a * a * b * b;
+    }
+
+    /**
+     * The three-axis {@link #inRoundedEllipse}. The products stay within a long: the shape commands cap the bounding
+     * volume (2rx+1)(2ry+1)(2rz+1) at worldEdit.maxBlocks, at most 50 million.
+     */
+    static boolean inRoundedEllipsoid(int x, int y, int z, int rx, int ry, int rz) {
+        if (rx < 0 || ry < 0 || rz < 0) {
+            return false;
+        }
+        long a = halfStep(rx);
+        long b = halfStep(ry);
+        long c = halfStep(rz);
+        return 4L * x * x * b * b * c * c + 4L * y * y * a * a * c * c + 4L * z * z * a * a * b * b <= a * a * b * b * c * c;
+    }
+
+    /** Twice the radius plus half a block: {@code 2r + 1}, so half-block radii stay whole numbers. */
+    private static long halfStep(int radius) {
+        return 2L * radius + 1;
     }
 
     /**
