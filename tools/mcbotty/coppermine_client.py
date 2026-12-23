@@ -5,8 +5,10 @@ python coppermine_client.py build REV [REV ...] [--blind RUN_DIR] [--offline]
     With --blind and two or more revisions, the builds get random labels sealed in RUN_DIR (see blind.py).
 python coppermine_client.py prepare NAME --bridge-jar JAR
     Rebuild runs/qa-client-NAME from tools/mcbotty/template and the MineClient Bridge jar.
-python coppermine_client.py launch NAME DIGEST [--log FILE] [--offline]
+python coppermine_client.py launch NAME DIGEST [--log FILE] [--offline] [--window WIDTHxHEIGHT]
     Run that staged jar in runs/qa-client-NAME through runClient -PqaClient=NAME. Blocks until the client exits.
+    --window sizes the game window (default 854x480). GUI scale N needs a window at least 320N x 240N, so scale 3
+    needs 960x720 or larger.
 
 prepare deletes only folders it made itself, which carry a marker file. Played worlds in runs/coppermine-client are
 never used. launch always turns on the bridge's process-local input, so nothing reaches the real keyboard or mouse.
@@ -100,12 +102,41 @@ def build(revision, offline, root=ROOT):
     return {"commit": commit, "digest": digest, "revision": revision}
 
 
-def launch(name, digest, log=None, offline=False, root=ROOT):
+def window_size(text):
+    match = re.fullmatch(r"(\d{3,4})x(\d{3,4})", text or "")
+    if not match:
+        raise SystemExit("--window takes WIDTHxHEIGHT, such as 1280x720")
+    return int(match[1]), int(match[2])
+
+
+def size_window(target, width, height):
+    """Size a client's window. NeoForge opens its early loading window at the size in config/fml.toml and Minecraft
+    keeps that window, so the vanilla overrideWidth and overrideHeight options alone do not change it."""
+    fml = target / "config/fml.toml"
+    text = fml.read_text(encoding="utf-8") if fml.is_file() else ""
+    for key, value in (("earlyWindowWidth", width), ("earlyWindowHeight", height)):
+        line = f"{key} = {value}"
+        text, found = re.subn(rf"(?m)^{key}\s*=.*$", line, text)
+        if not found:
+            text += ("" if text.endswith("\n") or not text else "\n") + line + "\n"
+    fml.parent.mkdir(parents=True, exist_ok=True)
+    fml.write_text(text, encoding="utf-8")
+    options = target / "options.txt"
+    lines = options.read_text(encoding="utf-8").splitlines() if options.is_file() else []
+    wanted = {"overrideWidth": width, "overrideHeight": height}
+    lines = [f"{line.split(':', 1)[0]}:{wanted[line.split(':', 1)[0]]}" if line.split(":", 1)[0] in wanted else line
+             for line in lines]
+    lines += [f"{key}:{value}" for key, value in wanted.items() if not any(l.startswith(key + ":") for l in lines)]
+    options.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def launch(name, digest, log=None, offline=False, root=ROOT, window=(854, 480)):
     if not re.fullmatch(r"[a-f0-9]{64}", digest):
         raise SystemExit("digest must be a 64-character sha256")
     target = client_dir(name, root)
     if not (target / MARKER).is_file():
         raise SystemExit(f"prepare {name} first")
+    size_window(target, *window)
     env = dict(os.environ, MINECLIENT_BRIDGE_ISOLATED_INPUT="true")
     command = gradle(root, offline) + ["-Pcoppermine", f"-PcopperPlay={digest}", f"-PqaClient={name}", "runClient",
                                        "--console=plain"]
@@ -131,6 +162,7 @@ def main(argv):
     p.add_argument("digest")
     p.add_argument("--log")
     p.add_argument("--offline", action="store_true")
+    p.add_argument("--window", default="854x480", help="WIDTHxHEIGHT, such as 1280x720 for GUI scale 3")
     args = parser.parse_args(argv)
 
     if args.cmd == "build":
@@ -145,7 +177,7 @@ def main(argv):
     if args.cmd == "prepare":
         print("prepared", prepare(args.name, args.bridge_jar))
         return 0
-    return launch(args.name, args.digest, args.log, args.offline)
+    return launch(args.name, args.digest, args.log, args.offline, window=window_size(args.window))
 
 
 if __name__ == "__main__":

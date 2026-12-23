@@ -44,7 +44,7 @@ python tools/mcbotty/mcbotty.py --game-dir runs/qa-client-pilot --evidence .loca
 ```
 
 1. `build` compiles each revision in its own worktree, `.local/mcbotty/build-tree`, and stages each jar for `-PcopperPlay`. It refuses a revision whose `pack.lock.json` or `coppermine/mods.lock.json` differs from this checkout's, because the client takes its base game and other mods from this checkout.
-2. `launch` blocks until the client exits, so run it in the background.
+2. `launch` blocks until the client exits, so run it in the background. `--window 1280x720` sets the window size; the default, 854x480, allows GUI scale 2 at most, and scale 3 needs at least 960x720. NeoForge's early loading window decides the size, so `launch` writes it to the client's `config/fml.toml` as well as `options.txt`.
 3. Repeat `prepare`, `launch` and the scenario for each label.
 4. Compare frames with `framediff.py` and look at them.
 5. Write the verdict, then run `blind.py unseal`.
@@ -62,7 +62,7 @@ Useful CLI commands while writing a scenario:
 Each action is appended to `actions.jsonl` in the evidence folder.
 
 ## Known limits
-- **Fixed window size.** The client window opens at 854×480 (GUI 427×240 at scale 2), whatever `options.txt` asks. It is the same every run, so diffs work, but GUI-scale checks need a resize path.
+- **Window size is set at launch.** The window opens at 854×480 (GUI 427×240 at scale 2) unless `launch --window` asks for another size, and it stays that size for the run. Compare frames only between runs at the same size.
 - **One client at a time.** Every client takes the bridge port from `template/config/mineclient-bridge.json`.
 - **No world snapshots yet.** A run starts from a fresh world. Restoring saved test worlds belongs to #446.
 - **Possible gaps in screen coverage.** Screens without widget labels may need positions from `widgets`. Text the bridge does not expose has to be read from frames.

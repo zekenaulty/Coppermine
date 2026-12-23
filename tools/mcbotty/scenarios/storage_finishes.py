@@ -53,7 +53,7 @@ def run(session, world):
         session.act("setup", "command", f"setblock {x} -60 4 coppermine:{tier}_barrel[facing=up]{nbt(finish)}")
         time.sleep(0.2)
     session.act("setup", "raw-key", "key.keyboard.f1", "click")
-    session.act("overview", "command", "tp @s 0.5 -54 -7 0 40")
+    session.act("overview", "command", "tp @s 0.5 -50 -4 0 60")
     session.frame("overview", 40)
     for index, (tier, finish) in enumerate(LOOKS):
         x = x_of(index) + 0.5
@@ -84,7 +84,9 @@ def grid(evidence):
             x, y = 10 + c * (2 * cell_w + 14), 10 + r * (cell_h + label + 12)
             for k, kind in enumerate(("chest", "barrel")):
                 frame = Image.open(evidence / f"{kind}-{name(tier, finish)}.png").convert("RGB")
-                sheet.paste(frame.crop((317, 70, 537, 270)), (x + k * cell_w, y))
+                scale = frame.width / 854  # the crop was picked on the default 854x480 window
+                box = tuple(round(v * scale) for v in (317, 70, 537, 270))
+                sheet.paste(frame.crop(box).resize((cell_w, cell_h)), (x + k * cell_w, y))
             draw.text((x + 4, y + cell_h + 4), name(tier, finish), fill=(235, 235, 235))
     sheet.save(evidence / "grid.png")
 
