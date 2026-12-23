@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "visible-surface-check-before-repainting",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "candidate",
+  "title": "Trace a visible texture defect to its layer before regenerating art",
+  "trigger": "texture edge seam missing mark low contrast real renderer replay repaint regenerate",
+  "guidance": "When an exact texture replay still shows an edge, missing mark or low-contrast label in a real renderer, trace the failing pixel back through the visible layer, orientation, crop, sampling and display before painting again. Compare a flat and a directional fixture alongside the delivered asset. A seam score can drop while a repeated band or reversed feature gets worse. Verify a focused correction with the same camera.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/337",
+      "note": "Isolated client comparison of versions 05 to 06b."
+    },
+    {
+      "kind": "offline_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/337",
+      "note": "Source replay on six faces, two selections and five tiers."
+    }
+  ],
+  "recheck": "Reinspect the model and renderer after changes to UVs, resource priority, shaders or export filters. Never carry one material's measurements to another.",
+  "tags": [
+    "texture",
+    "seam",
+    "renderer",
+    "retexture",
+    "art"
+  ],
+  "recorded_on": "2026-12-23"
+}

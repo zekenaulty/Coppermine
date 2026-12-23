@@ -1,5 +1,6 @@
 """Offline tests for scripts/agent_skills.py."""
 
+import json
 import shutil
 import tempfile
 import unittest
@@ -20,6 +21,22 @@ See [the guide](../../../docs/guide.md) and `docs/guide.md`.
 py -3 scripts/tool.py check
 ```
 """
+
+
+LESSON = {
+    "schema_version": 1,
+    "id": "demo-lesson",
+    "scope": "demo",
+    "kind": "practice",
+    "status": "accepted",
+    "title": "Check the guide first",
+    "trigger": "guide demo checker",
+    "guidance": "Read the guide before running the tool.",
+    "evidence": [{"kind": "source_review", "reference": "docs/guide.md"}],
+    "recheck": "The guide changes.",
+    "tags": ["guide"],
+    "recorded_on": "2026-12-23",
+}
 
 
 class AgentSkillsTest(unittest.TestCase):
@@ -77,6 +94,47 @@ class AgentSkillsTest(unittest.TestCase):
         agent_skills.sync(self.root)
         self.assertFalse((self.root / ".claude/skills/demo-skill").exists())
         self.assertTrue(hand_written.exists(), "sync must leave hand-written Claude skills alone")
+        self.assertEqual(agent_skills.check(self.root), [])
+
+    def lane(self, **changes):
+        """Write a learning lane holding one lesson, with the given fields changed (None removes)."""
+        base = self.root / ".agents" / "learning"
+        (base / "records").mkdir(parents=True, exist_ok=True)
+        (base / "scope.json").write_text('{"schema_version": 1, "scope": "demo"}', encoding="utf-8")
+        lesson = {**LESSON, **changes}
+        lesson = {k: v for k, v in lesson.items() if v is not None}
+        path = base / "records" / "demo-lesson.json"
+        path.write_text(json.dumps(lesson), encoding="utf-8")
+        agent_skills.sync(self.root)
+        return path
+
+    def test_valid_lesson_passes(self):
+        self.lane()
+        self.assertEqual(agent_skills.check(self.root), [])
+        self.assertEqual(len(agent_skills.lessons(self.root)), 1)
+
+    def test_lesson_rules(self):
+        cases = {
+            "unknown fields extra": {"extra": 1},
+            "missing fields recheck": {"recheck": None},
+            "differs from the file name": {"id": "other-lesson"},
+            "differs from scope.json": {"scope": "elsewhere"},
+            "status must be one of": {"status": "done"},
+            "keeps a lesson a candidate": {"evidence": [{"kind": "report", "reference": "PR 1"}]},
+            "needs a user_instruction": {"kind": "preference"},
+            "evidence path docs/gone.md is missing": {"evidence": [{"kind": "source_review", "reference": "docs/gone.md"}]},
+            "supersedes unknown lesson": {"supersedes": ["old-lesson"]},
+            "recorded_on must be": {"recorded_on": "December 23"},
+            "local user path": {"guidance": "See C:\\Users\\someone\\notes.txt"},
+        }
+        for expected, changes in cases.items():
+            with self.subTest(expected):
+                self.lane(**changes)
+                problems = "\n".join(agent_skills.check(self.root))
+                self.assertIn(expected, problems)
+
+    def test_candidate_may_rest_on_a_report(self):
+        self.lane(status="candidate", evidence=[{"kind": "report", "reference": "PR 1"}])
         self.assertEqual(agent_skills.check(self.root), [])
 
     def test_repository_skills_are_consistent(self):

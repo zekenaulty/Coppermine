@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "qa-server-stop-hang-after-landing",
+  "scope": "coppermine",
+  "kind": "technical",
+  "status": "candidate",
+  "title": "A QA server stop once hung right after a player landed in fresh terrain",
+  "trigger": "server stop hang saving worlds chunk unload processUnloads rtp landing fresh terrain restart",
+  "guidance": "Once in eight stops, a server stop about half a second after an rtp landing in freshly generated terrain spun forever in vanilla chunk unloading, with no Coppermine code in the stack. Scenarios that restart the server should wait with a timeout, save a thread dump and end only their own server process, as two_players.py does. It may be a vanilla race; it is not yet reproduced.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/two-players-263-387",
+      "note": "Thread dump summary and the seven clean stops."
+    }
+  ],
+  "recheck": "Repeat land-then-stop many times on a fresh world before calling it a vanilla race or a Coppermine bug.",
+  "tags": [
+    "server",
+    "hang",
+    "chunks",
+    "rtp",
+    "mcbotty"
+  ],
+  "recorded_on": "2026-12-23"
+}

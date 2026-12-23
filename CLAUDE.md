@@ -10,9 +10,12 @@ Shared skills live in `.agents/skills/`, where Codex and Antigravity read them. 
 
 | Skill | Use it for |
 | --- | --- |
+| `copperline-issue-flow` | Claiming an issue, PR bodies, CI on the exact head, review threads, merging, evidence and closing |
 | `copperline-verify` | CI GameTest runs and their logs, local compiles, Python and quest checks, test evidence |
 | `copperline-quests` | Quest cards, the journal, rewards and the Supply Shelf |
-| `copperline-playtest` | Client checks, instances and saves, the Proving Ground, evidence and bug reports |
+| `copperline-playtest` | Client checks, McBotty runs, instances and saves, the Proving Ground, evidence and bug reports |
 | `copperline-retexture` | Sprites, models, the painted collection and paid image requests |
 | `copperline-villages` | Village buildings and pools, job houses, studio districts, WorldEdit templates, Proving Ground exports |
 | `copperline-underworks` | Dungeon rooms and encounters, studio drafts, the room library, fight halls and survey vault ruins |
+
+Lessons that would save the next agent time go in the shared [learning lane](.agents/learning/MEMORY.md), not only in your own memory. Your private memory can't reach Codex or Antigravity.
