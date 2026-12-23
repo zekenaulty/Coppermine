@@ -52,6 +52,8 @@ python tools/mcbotty/mcbotty.py --game-dir runs/qa-client-pilot --evidence .loca
 Other scenarios:
 
 - `scenarios/storage_finishes.py --world` (#426) makes a Superflat world, places every chest and barrel look in a row, and saves a frame per look, the hotbar items and a labelled `grid.png`.
+- `scenarios/worldedit_round_shapes.py` (#397) builds discs, a sphere, an ellipsoid, two cones and the round tower from `docs/worldedit.md` at y 100, then saves top-down, eye-level and tower frames. It clears its own space first, so it can run again in the same world.
+- `scenarios/quest_glance_cards.py` (#434) opens the six prototype glance cards in the quest book, open and completed, through `/ftbquests open_book <id>`, and tries Tab, the arrows and Escape. Frame names carry the GUI scale. To capture another scale, change `guiScale` in the client's `options.txt` between launches.
 6. Copy the frames you cite into `docs/evidence/<topic>/`. Lossless WebP keeps them small.
 
 Useful CLI commands while writing a scenario:
