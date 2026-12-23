@@ -58,7 +58,13 @@
       "part": "up",
       "direction": "The top face is a full square of grass viewed from above, filled with short blades and subtle tonal clumps. Keep the surface even and closed, with only organic variation in the turf texture.",
       "avoid": [
-        "Square paving, tiles, a grid of patches, stones or snow: the top is a fine even carpet of short grass blades"
+        "Square paving, tiles, a grid of patches, stones or snow: the top is a fine even carpet of short grass blades",
+        "Horizontal bands or stripes, or a lighter or darker strip along any edge: the game turns this face at random, so any band shows as a zigzag"
+      ],
+      "alone": true,
+      "individual": true,
+      "preserve": [
+        "Grass seen from directly above, short blades in soft clumps edge to edge, the same in every direction, with no band, edge, soil or horizon"
       ]
     }
   },

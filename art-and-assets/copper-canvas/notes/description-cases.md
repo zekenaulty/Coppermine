@@ -220,3 +220,10 @@ The image model refused TNT's side and two sheets of Coppermine gun parts for `s
 
 **Check after a describe run:** look for subjects that dramatise, such as danger, harm or weapons. A face rarely needs them, and they reach every face of the record.
 
+
+## 24. A top painted as a side shows as a zigzag in the world
+The first McBotty scene of Test 1 showed every grass field as a green zigzag, like parquet. The grass top had been painted as a side view: blades over a soil band. The game turns grass tops at random, so the bands of neighbouring blocks met at right angles. Its avoid line ("a fine even carpet of short grass blades") had not been enough against the record's subject, a grass block with dirt sides. Podzol's top had the same band.
+
+Both now paint `alone`, with a keep line for the surface "seen from directly above … edge to edge, the same in every direction" and an avoid naming the zigzag. Farmland's rows stay: they are its furrows.
+
+**Check after a paint run:** compare the spread of row brightness with that of column brightness on each square block face. A top that is far more banded than its game texture has probably been painted from the side. Only a scene shows the zigzag; a single tile looks like an ordinary side.

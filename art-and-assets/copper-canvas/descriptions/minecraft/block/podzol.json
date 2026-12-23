@@ -38,7 +38,13 @@
       "part": "top humus layer",
       "direction": "A dark mottled forest-floor surface of brown earth and decomposed organic matter, broken into irregular patches of olive-brown, umber, and muted gold-brown with no single repeated motif.",
       "avoid": [
-        "A dirt band, an earth wall or a side view: this is the top seen from above, podzol edge to edge"
+        "A dirt band, an earth wall or a side view: this is the top seen from above, podzol edge to edge",
+        "Horizontal bands or stripes, or a lighter or darker strip along any edge: the game turns this face at random, so any band shows as a zigzag"
+      ],
+      "alone": true,
+      "individual": true,
+      "preserve": [
+        "Podzol seen from directly above, the same mottled brown litter of needles and leaf scraps edge to edge, with no band, edge or soil wall"
       ]
     }
   },
