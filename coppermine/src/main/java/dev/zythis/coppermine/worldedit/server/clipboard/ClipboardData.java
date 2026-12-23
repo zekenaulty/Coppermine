@@ -2,6 +2,7 @@ package dev.zythis.coppermine.worldedit.server.clipboard;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Predicate;
 
 import net.minecraft.core.BlockPos;
 
@@ -36,6 +37,14 @@ public final class ClipboardData {
 
     public BlockPos getPivotOffset() {
         return pivotOffset;
+    }
+
+    /**
+     * The same box and pivot with only the cells {@code keep} accepts. A paste leaves the world as it is where a
+     * cell was dropped.
+     */
+    public ClipboardData keeping(Predicate<ClipboardBlock> keep) {
+        return new ClipboardData(origin, maxOffset, blocks.stream().filter(keep).toList(), pivotOffset);
     }
 
     public void setPivotOffset(BlockPos pivotOffset) {
