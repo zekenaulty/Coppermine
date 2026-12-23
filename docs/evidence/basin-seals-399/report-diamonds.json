@@ -1,0 +1,194 @@
+{
+ "summary": {
+  "cases": 6,
+  "passed": 4
+ },
+ "results": [
+  {
+   "case": "diamond",
+   "loads": [
+    [
+     "coppermine:fired_carbon_pellet",
+     16
+    ],
+    [
+     "minecraft:quartz",
+     2
+    ]
+   ],
+   "filter": "minecraft:diamond",
+   "filter_set": "minecraft:diamond",
+   "running_while_loading": false,
+   "heated": true,
+   "press_rpm": 32.0,
+   "loaded": {
+    "coppermine:fired_carbon_pellet": 16,
+    "minecraft:quartz": 2
+   },
+   "final": {
+    "minecraft:diamond": 2
+   },
+   "expected": {
+    "minecraft:diamond": 2
+   },
+   "pass": true
+  },
+  {
+   "case": "diamond-unfiltered",
+   "loads": [
+    [
+     "coppermine:fired_carbon_pellet",
+     16
+    ],
+    [
+     "minecraft:quartz",
+     2
+    ]
+   ],
+   "filter": null,
+   "filter_set": null,
+   "running_while_loading": false,
+   "heated": true,
+   "press_rpm": 32.0,
+   "loaded": {
+    "coppermine:fired_carbon_pellet": 16,
+    "minecraft:quartz": 2
+   },
+   "final": {
+    "minecraft:diamond": 2
+   },
+   "expected": {
+    "minecraft:diamond": 2
+   },
+   "pass": true
+  },
+  {
+   "case": "diamond-unfiltered-9",
+   "loads": [
+    [
+     "coppermine:fired_carbon_pellet",
+     64
+    ],
+    [
+     "coppermine:fired_carbon_pellet",
+     8
+    ],
+    [
+     "minecraft:quartz",
+     9
+    ]
+   ],
+   "filter": null,
+   "filter_set": null,
+   "running_while_loading": false,
+   "heated": true,
+   "press_rpm": 32.0,
+   "loaded": {
+    "coppermine:fired_carbon_pellet": 64,
+    "minecraft:quartz": 9
+   },
+   "final": {
+    "minecraft:diamond_block": 1
+   },
+   "expected": {
+    "minecraft:diamond": 9
+   },
+   "pass": false
+  },
+  {
+   "case": "diamond-spare-quartz",
+   "loads": [
+    [
+     "coppermine:fired_carbon_pellet",
+     16
+    ],
+    [
+     "minecraft:quartz",
+     6
+    ]
+   ],
+   "filter": null,
+   "filter_set": null,
+   "running_while_loading": false,
+   "heated": true,
+   "press_rpm": 32.0,
+   "loaded": {
+    "coppermine:fired_carbon_pellet": 16,
+    "minecraft:quartz": 6
+   },
+   "final": {
+    "minecraft:diamond": 2,
+    "minecraft:quartz_block": 1
+   },
+   "expected": {
+    "minecraft:diamond": 2,
+    "minecraft:quartz": 4
+   },
+   "pass": false
+  },
+  {
+   "case": "diamond-filtered-9",
+   "loads": [
+    [
+     "coppermine:fired_carbon_pellet",
+     64
+    ],
+    [
+     "coppermine:fired_carbon_pellet",
+     8
+    ],
+    [
+     "minecraft:quartz",
+     9
+    ]
+   ],
+   "filter": "minecraft:diamond",
+   "filter_set": "minecraft:diamond",
+   "running_while_loading": false,
+   "heated": true,
+   "press_rpm": 32.0,
+   "loaded": {
+    "coppermine:fired_carbon_pellet": 64,
+    "minecraft:quartz": 9
+   },
+   "final": {
+    "minecraft:diamond": 9
+   },
+   "expected": {
+    "minecraft:diamond": 9
+   },
+   "pass": true
+  },
+  {
+   "case": "diamond-filtered-spare",
+   "loads": [
+    [
+     "coppermine:fired_carbon_pellet",
+     16
+    ],
+    [
+     "minecraft:quartz",
+     6
+    ]
+   ],
+   "filter": "minecraft:diamond",
+   "filter_set": "minecraft:diamond",
+   "running_while_loading": false,
+   "heated": true,
+   "press_rpm": 32.0,
+   "loaded": {
+    "coppermine:fired_carbon_pellet": 16,
+    "minecraft:quartz": 6
+   },
+   "final": {
+    "minecraft:quartz": 4,
+    "minecraft:diamond": 2
+   },
+   "expected": {
+    "minecraft:diamond": 2,
+    "minecraft:quartz": 4
+   },
+   "pass": true
+  }
+ ]
+}

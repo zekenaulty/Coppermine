@@ -4,13 +4,13 @@
 
 The facts read are the advancements every Hub-sensitive award goes through: `first_turn`, `geared_line`, `heavy_line`, `field_work`, `gear_train` and `solar_kindled`. Each was read with `execute if entity @s[advancements={…}]`.
 
-[exhibits.webp](exhibits.webp): Hub exhibit on the left, its copy outside the Hub on the right.
+[exhibits.webp](exhibits.webp): Hub exhibit on the left, its copy outside the Hub on the right. [omni-inspections.webp](omni-inspections.webp): the three Hub exhibits inspected with an Omni-Tool, the other tool #414 names.
 
 | | Hub exhibit, survival visitor | Copy 100 blocks east, outside the claimed columns |
 |---|---|---|
-| Water wheel, crouch-use with copper | "Hub exhibit · water wheel turning at 8 RPM", signs nothing | "Water wheel witnessed at 8 RPM", signs `first_turn` |
-| Stressometer | "Hub exhibit · 256 RPM, 1024 SU from 4 working water wheels", signs nothing | Two-stage gear train reading, signs `gear_train` and `geared_line` |
-| Millstone | "Hub exhibit · this millstone runs on its water mill and has milled a batch", signs nothing | "Work for the works", signs `field_work` |
+| Water wheel, crouch-use with copper, then with an Omni-Tool | "Hub exhibit · water wheel turning at 8 RPM", signs nothing; the Omni-Tool gets the same | "Water wheel witnessed at 8 RPM", signs `first_turn` |
+| Stressometer, copper then Omni-Tool | "Hub exhibit · 256 RPM, 1024 SU from 4 working water wheels", signs nothing, with either | Two-stage gear train reading, signs `gear_train` and `geared_line` |
+| Millstone, copper then Omni-Tool | "Hub exhibit · this millstone runs on its water mill and has milled a batch", signs nothing, with either | "Work for the works", signs `field_work` |
 | Solar receiver, `blaze=kindled`, 9 of 9 panels | 60 s within its 24-block witness box: nothing. A visitor's hand use is stopped by the Hub's claim protection. With the visitor made its **owner** (`/data merge … {Owner:…}`) and 30 s more beside it: no Skyfire message, nothing signed | The clone carries the same owner. About 4 s after the visitor switched to survival, "Skyfire focused" signed `solar_kindled`: the same passive path the Hub refused |
 
 **Facts:**
