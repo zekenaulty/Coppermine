@@ -1,0 +1,197 @@
+{
+ "hub": [
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Random teleport is unavailable here or in your current state."
+ ],
+ "stone_gate": [
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Dev has the following entity data: \"coppermine:home_stone\"",
+  "Coppermine  Nearby village: 4096, 63, 160 · 160 blocks from your team's first arrival. Village compass bearings include this settlement."
+ ],
+ "stone_dimension": "coppermine:home_stone",
+ "stone_rtp": {
+  "chat": [
+   "Gamerule sendCommandFeedback is now set to: true",
+   "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+   "Teleported to 3704, 52, -264."
+  ],
+  "seconds": 1.0,
+  "from": [
+   4096.5,
+   64.0,
+   0.5
+  ],
+  "to": [
+   3704.5,
+   52.0,
+   -263.5
+  ],
+  "distance": 473,
+  "landing": {
+   "floor_not_air": true,
+   "floor_not_water": true,
+   "floor_not_lava": true,
+   "feet_air": true,
+   "head_air": true
+  }
+ },
+ "sky_gate": [
+  "Coppermine  Nearby village: 4096, 63, 0 · 0 blocks from your team's first arrival. Village compass bearings include this settlement.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Dev has the following entity data: \"coppermine:home_sky\""
+ ],
+ "sky_dimension": "coppermine:home_sky",
+ "sky_rtp": {
+  "chat": [
+   "Gamerule sendCommandFeedback is now set to: true",
+   "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+   "Teleported to 3752, 78, 456."
+  ],
+  "seconds": 1.0,
+  "from": [
+   4096.5,
+   64.0,
+   0.5
+  ],
+  "to": [
+   3752.5,
+   78.0,
+   456.5
+  ],
+  "distance": 571,
+  "landing": {
+   "floor_not_air": true,
+   "floor_not_water": true,
+   "floor_not_lava": true,
+   "feet_air": true,
+   "head_air": true
+  }
+ },
+ "ocean_gate": [
+  "Coppermine  Nearby village: 4096, 63, 0 · 0 blocks from your team's first arrival. Village compass bearings include this settlement.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Dev has the following entity data: \"coppermine:home_ocean\""
+ ],
+ "ocean_dimension": "coppermine:home_ocean",
+ "ocean_rtp": {
+  "chat": [
+   "Gamerule sendCommandFeedback is now set to: true",
+   "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+   "Teleported to 2945, 67, -723."
+  ],
+  "seconds": 1.0,
+  "from": [
+   4096.5,
+   64.0,
+   0.5
+  ],
+  "to": [
+   2945.5,
+   67.0,
+   -722.5
+  ],
+  "distance": 1359,
+  "landing": {
+   "floor_not_air": true,
+   "floor_not_water": true,
+   "floor_not_lava": true,
+   "feet_air": true,
+   "head_air": true
+  }
+ },
+ "wilds_gate": [
+  "Coppermine  Nearby village: 16617, 65, 659 · 128 blocks from your team's first arrival. Village compass bearings include this settlement.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Dev has the following entity data: \"coppermine:wilds\""
+ ],
+ "wilds_dimension": "coppermine:wilds",
+ "wilds_rtp": {
+  "chat": [
+   "Gamerule sendCommandFeedback is now set to: true",
+   "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+   "Teleported to 17376, 75, 1752."
+  ],
+  "seconds": 1.0,
+  "from": [
+   16745.5,
+   63.9375,
+   659.5
+  ],
+  "to": [
+   17376.5,
+   75.0,
+   1752.5
+  ],
+  "distance": 1262,
+  "landing": {
+   "floor_not_air": true,
+   "floor_not_water": true,
+   "floor_not_lava": true,
+   "feet_air": true,
+   "head_air": true
+  }
+ },
+ "rules": {
+  "reload": [
+   "Gamerule sendCommandFeedback is now set to: true",
+   "Reloading!"
+  ],
+  "right_after_trip": [
+   "Gamerule sendCommandFeedback is now set to: true",
+   "Random teleport is cooling down: 4 seconds remaining."
+  ],
+  "twice": [
+   "Gamerule sendCommandFeedback is now set to: true",
+   "Running function mcbotty:rtp_twice",
+   "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+   "Already searching for a random destination."
+  ],
+  "cancel": [
+   "Gamerule sendCommandFeedback is now set to: true",
+   "Running function mcbotty:rtp_then_cancel",
+   "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+   "Random teleport cancelled.",
+   "Gamerule sendCommandFeedback is now set to: true",
+   "No random teleport pending.",
+   "Gamerule sendCommandFeedback is now set to: true",
+   "Random teleport is cooling down: 3 seconds remaining."
+  ],
+  "cancel_moved": 0.0,
+  "dimension_change": [
+   "Gamerule sendCommandFeedback is now set to: true",
+   "Running function mcbotty:rtp_then_hub",
+   "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+   "Random teleport cancelled after changing worlds."
+  ],
+  "dimension_after": "minecraft:overworld",
+  "position_after": [
+   0.5,
+   64.0,
+   31.5
+  ],
+  "disconnect_attempts": [
+   {
+    "chat_before_quit": [
+     "Gamerule sendCommandFeedback is now set to: true",
+     "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+     "Teleported to 15223, 90, 803."
+    ],
+    "pending_at_quit": false,
+    "dimension": "coppermine:wilds",
+    "moved": 1529.0
+   },
+   {
+    "chat_before_quit": [
+     "Gamerule sendCommandFeedback is now set to: true",
+     "Searching for a safe destination. Use /coppermine rtp cancel to stop."
+    ],
+    "pending_at_quit": true,
+    "dimension": "coppermine:wilds",
+    "moved": 0.0
+   }
+  ],
+  "disconnect_dimension": "coppermine:wilds",
+  "disconnect_moved": 0.0,
+  "disconnect_pending_at_quit": true
+ }
+}
