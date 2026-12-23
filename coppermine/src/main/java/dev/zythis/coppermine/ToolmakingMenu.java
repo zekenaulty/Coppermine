@@ -569,13 +569,20 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
                 ||plannedAdvanced!=advanced()||plan.materialUse()>plannedMaterial.getCount()){
             replan(sp);broadcastChanges();return false;
         }
+        // The inventory can fill after the quote, from a pickup or a command. Ask for room again, as the quote does,
+        // rather than take the work and drop its change at the player's feet (#379).
+        if(!changeFits(sp,plan)){replan(sp);broadcastChanges();return false;}
         return true;
+    }
+    /** Whether {@code used}'s change still fits the player's inventory, as {@link #roomForChange} checked at the quote. */
+    private boolean changeFits(ServerPlayer sp,Plan used){
+        return used.result().isEmpty()||!used.givesChange()||fits(sp.getInventory().items,used.changeFor(inputs.getItem(MATERIAL)));
     }
     private void pay(ServerPlayer sp,Plan used){
         // Resolve the change from the material before it is spent; it never exceeds what the spent items were worth.
         var back=used.changeFor(inputs.getItem(MATERIAL));
         if(used.materialUse()>0)inputs.removeItem(MATERIAL,used.materialUse());
-        // The quote checked there was room. Anything the inventory lost room for since lands at the player's feet.
+        // The quote and the take both checked there was room; anything that still finds none lands at the player's feet.
         for(var stack:back)sp.getInventory().placeItemBackInInventory(stack);
     }
     /** A quote whose change would not fit the player's inventory becomes a request to make room (#379). */
@@ -759,6 +766,7 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
         var slot=slots.get(index);if(!slot.hasItem()||!slot.mayPickup(p))return ItemStack.EMPTY;
         var s=slot.getItem();var copy=s.copy();
         if(index==RESULT){
+            if(p instanceof ServerPlayer sp&&!changeFits(sp,batch)){replan(sp);broadcastChanges();return ItemStack.EMPTY;}
             var output=batch.result().copy();
             if(output.isEmpty()||!(playerInventory.showingBelt()?playerInventory.moveToBelt(output):moveItemStackTo(output,PLAYER_FIRST,PLAYER_END,true)))return ItemStack.EMPTY;
             plan=batch;
