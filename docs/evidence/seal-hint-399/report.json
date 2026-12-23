@@ -1,0 +1,43 @@
+{
+ "normal": {
+  "difficulty": [
+   "Industry • normal — Working machines and an XP shop for proven parts"
+  ],
+  "inventory_screen": "CreativeModeInventoryScreen",
+  "jei_screen": "RecipesGui",
+  "pass_screens": true
+ },
+ "easy": {
+  "request": [
+   "Queued easy for this world. Recipes and shop stay on normal until the server restarts or you reopen the world. /reload keeps the current profile."
+  ],
+  "difficulty": [
+   "Industry • easy — Direct assemblies and replacement parts"
+  ],
+  "inventory_screen": "CreativeModeInventoryScreen",
+  "jei_screen": "RecipesGui",
+  "pass_screens": true
+ },
+ "expert": {
+  "request": [
+   "Queued expert for this world. Recipes and shop stay on easy until the server restarts or you reopen the world. /reload keeps the current profile."
+  ],
+  "difficulty": [
+   "Industry • expert — Specialized production lines and restricted replacements"
+  ],
+  "inventory_screen": "CreativeModeInventoryScreen",
+  "jei_screen": "RecipesGui",
+  "pass_screens": true
+ },
+ "extreme": {
+  "request": [
+   "Queued extreme for this world. Recipes and shop stay on expert until the server restarts or you reopen the world. /reload keeps the current profile."
+  ],
+  "difficulty": [
+   "Industry • extreme — Factory-scale assemblies and volume-based shop access"
+  ],
+  "inventory_screen": "CreativeModeInventoryScreen",
+  "jei_screen": "RecipesGui",
+  "pass_screens": true
+ }
+}
