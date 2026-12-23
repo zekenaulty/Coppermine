@@ -101,7 +101,10 @@ def request(job, key, timeout=(15, 420)):
         response = requests.post("https://api.openai.com/v1/images/" + endpoint, headers=headers, timeout=timeout,
                                  allow_redirects=False, **call)
     except requests.RequestException as exc:
-        raise RuntimeError(f"Image request interrupted ({type(exc).__name__}), outcome unknown") from None
+        # The reason and timing help tell a dropped upload from a dropped generation; neither carries the key.
+        reason = str(exc).replace("\n", " ")[:200]
+        raise RuntimeError(f"Image request interrupted ({type(exc).__name__} after "
+                           f"{time.monotonic() - started:.0f}s: {reason}), outcome unknown") from None
     receipt = {"http_status": response.status_code, "request_id": response.headers.get("x-request-id"),
                "seconds": round(time.monotonic() - started, 1), "endpoint": endpoint}
     if response.status_code != 200:

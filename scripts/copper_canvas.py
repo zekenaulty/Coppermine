@@ -126,6 +126,61 @@ class Sources:
                 found.add(value if ":" in value else "minecraft:" + value)
         return {t for t in found if self.has(t)}
 
+    def regions(self, texture):
+        """The rectangles of a texture that its namespace's models sample, from their elements' face UVs, as
+        [((x0, y0, x1, y1), "Element faces; ...")] in the texture's pixels, largest first. Faces sharing a
+        rectangle are merged. Faces with no explicit uv (sampled by position) are left out."""
+        namespace = texture.split(":", 1)[0]
+        width = self.image(texture).width
+        found = {}
+        prefix = f"assets/{namespace}/models/"
+        for name in self.index:
+            if not (name.startswith(prefix) and name.endswith(".json")):
+                continue
+            model = f"{namespace}:{name[len(prefix):-5]}"
+            slots, elements = self.model_textures(model)
+            for element in elements:
+                for side, face in element.get("faces", {}).items():
+                    value, depth = face.get("texture"), 0
+                    while isinstance(value, str) and value.startswith("#") and depth < 8:
+                        value, depth = slots.get(value[1:]), depth + 1
+                    if not isinstance(value, str) or (value if ":" in value else "minecraft:" + value) != texture:
+                        continue
+                    if "uv" not in face:
+                        continue
+                    u0, v0, u1, v1 = (round(c * width / 16) for c in face["uv"])
+                    rect = (min(u0, u1), min(v0, v1), max(u0, u1), max(v0, v1))
+                    if rect[2] > rect[0] and rect[3] > rect[1]:
+                        part = (element.get("name") or "part").rstrip("0123456789") or "part"
+                        found.setdefault(rect, {}).setdefault(part, set()).add(side)
+        # Models that share a texture often sample the same surface a pixel apart: merge mostly-overlapping rectangles.
+        area = lambda r: (r[2] - r[0]) * (r[3] - r[1])
+        merged = True
+        while merged:
+            merged = False
+            for one in list(found):
+                for two in list(found):
+                    if one >= two:
+                        continue
+                    overlap = (max(0, min(one[2], two[2]) - max(one[0], two[0]))
+                               * max(0, min(one[3], two[3]) - max(one[1], two[1])))
+                    if overlap >= 0.75 * min(area(one), area(two)):
+                        union = (min(one[0], two[0]), min(one[1], two[1]), max(one[2], two[2]), max(one[3], two[3]))
+                        parts = found.pop(one)
+                        for part, sides in found.pop(two).items():
+                            parts.setdefault(part, set()).update(sides)
+                        for part, sides in found.pop(union, {}).items():
+                            parts.setdefault(part, set()).update(sides)
+                        found[union] = parts
+                        merged = True
+                        break
+                if merged:
+                    break
+        order = ["up", "down", "north", "south", "east", "west"]
+        return [(rect, "; ".join(f"{part} {', '.join(sorted(sides, key=order.index))}"
+                                 for part, sides in sorted(parts.items())))
+                for rect, parts in sorted(found.items(), key=lambda kv: (-area(kv[0]), kv[0]))]
+
     def textures_of(self, block):
         """Every texture a block's states, its partial models and its item draw."""
         namespace, name = block.split(":", 1)
@@ -159,8 +214,23 @@ def style(name=DEFAULT_STYLE, art=None):
     art = art or Art(ART)
     data, source = art.style(name)
     words = json.loads((art.root / "profiles.json").read_text(encoding="utf-8"))
-    words.update(common=data["text"], scene=data.get("scene", data["text"]), style_id=name, style_source=source)
+    words.update(common=data["text"], scene=data.get("scene", data["text"]), style_id=name, style_source=source,
+                 reference=data.get("reference"), reference_image=data.get("reference_image"))
     return words
+
+
+def reference_image(words, library):
+    """The style's reference illustration from the private library, at most 1024 wide; None when it has none."""
+    if not words.get("reference_image"):
+        return None
+    path = library.root / words["reference_image"]
+    if not path.is_file():
+        # Never paint a different prompt silently: the style names a reference, so it must be there.
+        raise FileNotFoundError(f"style {words['style_id']} needs its reference image at {path}")
+    image = Image.open(path).convert("RGB")
+    if image.width > 1024:
+        image = image.resize((1024, round(image.height * 1024 / image.width)), Image.LANCZOS)
+    return canvas.png(image)
 
 
 def recorded_rules(entry, words, art):
@@ -196,6 +266,13 @@ def build(entry, library, sources, words, art=None):
         if entry.get("boxes"):
             images.append((f"face legend of {target}", canvas.png(guides.uv_legend(source, entry["boxes"]))))
             parts.append(words["legend"])
+        elif entry.get("regions"):
+            # Which rectangle is which surface comes from the game's model, never from a guess.
+            found = sources.regions(target)
+            images.append((f"region legend of {target}", canvas.png(guides.region_legend(source, [r for r, _ in found]))))
+            listing = "; ".join(f"{n} = {label} (pixels {r[0]},{r[1]} to {r[2]},{r[3]})"
+                                for n, (r, label) in enumerate(found, 1))
+            parts.append(words["regions"].format(n=len(images), regions=listing))
     elif kind == "silhouette":
         images.append((f"silhouette of {target}", canvas.png(guides.silhouette(source))))
     elif kind == "door":
@@ -203,6 +280,10 @@ def build(entry, library, sources, words, art=None):
         style_of = entry.get("guide", "silhouette" if target.startswith("minecraft:") else "guided")
         images.append((f"door layout of {target} and {entry['bottom']}", canvas.png(guides.door(source, bottom, style_of))))
         parts[1] = words["kinds"]["door_" + style_of]
+    reference = reference_image(words, library) if entry.get("reference", True) else None
+    if reference is not None:
+        images.append((f"style reference {words['reference_image']}", reference))
+        parts.append(words["reference"].format(n=len(images)))
     for anchor in entry.get("anchors", []):
         image = Image.open(library.master_path(anchor)).convert("RGB").resize((512, 512), Image.LANCZOS)
         images.append((f"style anchor {anchor}", canvas.png(image)))
@@ -271,14 +352,22 @@ def finish_one(entry, painted, source, tint, library=None):
     else:
         master = painted
     strength = entry.get("calibrate", 0.6 if entry["target"].startswith("minecraft:") else 0.0)
-    if tint:
-        master = guides.neutral(master, source)
-    elif strength:
-        master = guides.calibrate(master, source, strength)
     alpha = source is not None and source.getchannel("A").getextrema()[0] < 255
     if alpha:
         master = guides.apply_alpha(master, source, 1024)
-    record = {"kind": kind, "wrap": kind in WRAP, "tint": tint, "alpha": alpha, "calibrate": strength}
+    found = guides.checks(master, source)
+    if alpha and kind in ("guided", "silhouette", "face"):  # kinds whose guide is drawn on magenta; door halves are faces
+        # Before any colour change: calibration would shift leftover magenta out of reach and skew its statistics.
+        master = guides.despill(master)
+    if tint or strength:
+        rgb = master.convert("RGB")
+        rgb = guides.neutral(rgb, source) if tint else guides.calibrate(rgb, source, strength)
+        master = guides.apply_alpha(rgb, source, 1024) if alpha else rgb
+    record = {"kind": kind, "wrap": kind in WRAP, "tint": tint, "alpha": alpha, "calibrate": strength, "checks": found}
+    if found["dark_intrusion"] > 0.02 or found["magenta"] > 0.02:
+        # A refill hides a part painted in the wrong place, so large ones are reported for review, never trusted.
+        print(f"check {entry['target']}: {found['dark_intrusion']:.1%} near-black where the game's texture is light, "
+              f"{found['magenta']:.1%} guide magenta refilled; look at it before using it")
     return master, record
 
 
@@ -293,6 +382,8 @@ def selected(plan, only, art=None):
                             for e in (art or Art(ART)).entries(entry["object"])]
             except KeyError as exc:
                 print(f"missing description: {exc.args[0]}")
+        elif entry.get("rejected"):
+            print(f"rejected {entry['target']}: {entry['rejected']}")
         elif entry["kind"] != "derive":
             entries.append(entry)
     return [e for e in entries if not only or e["target"] in only or e.get("object") in only]
@@ -315,7 +406,7 @@ def paint(args):
     plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
     words = style(plan.get("style", DEFAULT_STYLE), art)
     register_derived(plan, library)
-    paid = 0
+    paid, failed = 0, []
     spent, count = library.spent()
     print(f"Library {library.root}: {count} paid requests so far, about ${spent:.2f}")
     for entry in selected(plan, args.only, art):
@@ -324,6 +415,10 @@ def paint(args):
             continue
         if any(not library.master_path(a).is_file() for a in entry.get("anchors", [])):
             print(f"skip {entry['target']}: an anchor has no master yet")
+            continue
+        if animated(entry["target"], sources) or (entry.get("bottom") and animated(entry["bottom"], sources)):
+            # One square master would freeze the game's frames; animated textures wait for an animation profile.
+            print(f"skip {entry['target']}: animated (frames and .mcmeta need their own profile)")
             continue
         job, source, tint = build(entry, library, sources, words, art)
         saved, new = library.raw(job), False
@@ -340,7 +435,12 @@ def paint(args):
             if spent + 0.06 > args.budget:
                 print(f"stop: --budget ${args.budget:.2f} would be passed before {entry['target']}")
                 break
-            saved, new = library.paint(job)
+            try:
+                saved, new = library.paint(job)
+            except RuntimeError as exc:  # one failed request never stops the run; its job keeps a pending marker
+                failed.append(entry["target"])
+                print(f"failed {entry['target']}: {exc}")
+                continue
             paid += 1
             spent, count = library.spent()
         for master, record, resource in finish(entry, saved, source, tint, library, sources):
@@ -354,8 +454,9 @@ def paint(args):
                 note = " " + tiling.describe(tiling.seam_report(canvas.shrink(master, 64, wrap=True)))
             print(f"{'painted' if new else 'master'} {resource} -> {path.name}{note}")
     spent, count = library.spent()
-    print(f"{paid} new paid request(s); library total {count}, about ${spent:.2f}")
-    return 0
+    print(f"{paid} new paid request(s); library total {count}, about ${spent:.2f}"
+          + (f"; failed: {', '.join(failed)}" if failed else ""))
+    return 1 if failed else 0
 
 
 def refinish(args):
@@ -381,6 +482,11 @@ def refinish(args):
     return 0
 
 
+def animated(resource, sources):
+    """Whether the game animates this texture: it has an .mcmeta beside it."""
+    return Sources.entry(resource, suffix=".png.mcmeta") in sources.index
+
+
 def masters(library, only=None):
     for record_path in sorted((library.root / "masters").glob("*/**/*.json")):
         record = json.loads(record_path.read_text(encoding="utf-8"))
@@ -403,11 +509,16 @@ def pack(args):
     library, sources = canvas.Library(), Sources()
     out = Path(args.out)
     written = 0
+    skipped = []
     for record, path in masters(library, args.only):
         resource = record["resource"]
-        source = sources.image(resource) if sources.has(resource) else None
+        if not sources.has(resource) or animated(resource, sources):
+            # Only textures the game draws, and only still ones: an animated texture keeps the game's own frames.
+            skipped.append(resource)
+            continue
+        source = sources.image(resource)
         # A texture keeps its proportion to the game's own: a 32-pixel atlas is twice an ordinary face.
-        width = (source.width if source is not None else 16) * args.size // 16
+        width = source.width * args.size // 16
         if "gui/title/background/" in resource:
             width = 512 if args.size <= 32 else 1024  # the title panorama is a screen backdrop, not a block face
         image = edition(Image.open(path), record, width, source)
@@ -429,7 +540,8 @@ def pack(args):
     description = f"Copper & Canvas {args.name} ({args.size}x)"
     (out / "pack.mcmeta").write_text(json.dumps({"pack": {"pack_format": PACK_FORMAT, "description": description}},
                                                 indent=2), encoding="utf-8")
-    print(f"{written} textures at {args.size} px in {out}")
+    print(f"{written} textures at {args.size} px in {out}"
+          + (f"; left to the game: {', '.join(skipped)}" if skipped else ""))
     return 0
 
 

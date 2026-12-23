@@ -53,9 +53,17 @@ openings, orientation, silhouette and anything a player relies on to recognise i
 - composition, palette, details, character and extra_direction hold creative choices. Another style could reuse the \
 observations with new creative choices.
 - Do not invent functional ports, openings, parts or markings the original lacks.
+- Name materials from what the sprites show (wood is brown with grain, alloy is pale grey). Never ask to avoid a material \
+the sprites show, and never put a detail that belongs to one face (an opening, a socket) in text that applies to all.
 - Choose one family and the materials from the given lists. Their shared text is applied separately, so don't repeat it; \
 describe only what is particular to this object. Suggest a missing material in new_material_suggestions.
-- faces: one entry for each texture the object owns, saying what that texture shows and what is particular to it.
+- faces: one entry for each texture the object owns. Say concretely what its sprite shows: its parts, materials and \
+layout as they appear (for example "a riveted alloy frame around dark timber boards"), and whether it shows fire, glass \
+or an opening. Never write only "the side face" or "top face".
+- When a texture lists model_regions, it is an atlas: each rectangle is one flat surface of a 3D model, named by \
+its element and the faces it is drawn on. Say in its face direction what each region is as a physical part (for \
+example "the hub's end grain", "the side of a tooth bar") and how it should be painted. Never describe it as a \
+picture of the whole object.
 - Put anything you are unsure of in uncertain.
 Keep every text field to one or two plain sentences."""
 
@@ -83,8 +91,13 @@ def faces_of(sources, asset):
 
 def facts(sources, texture):
     image = sources.image(texture)
-    return {"texture": texture, "size": list(image.size), "alpha": image.getchannel("A").getextrema()[0] < 255,
-            "animated": sources.read(texture, ".mcmeta") is not None, "biome_tint": copper_canvas.grey(image)}
+    found = {"texture": texture, "size": list(image.size), "alpha": image.getchannel("A").getextrema()[0] < 255,
+             "animated": sources.read(texture, ".mcmeta") is not None, "biome_tint": copper_canvas.grey(image)}
+    regions = sources.regions(texture) if hasattr(sources, "regions") else []
+    if regions:
+        # The model's own map of the atlas: element names and the faces each rectangle is drawn on.
+        found["model_regions"] = [{"pixels": list(rect), "drawn_on": label} for rect, label in regions]
+    return found
 
 
 def picture(image, size=256):

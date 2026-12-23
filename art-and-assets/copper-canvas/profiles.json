@@ -14,5 +14,6 @@
   },
   "anchor": "Image {n} is an approved {name} texture from this pack, given only to match its palette, brushwork, edge treatment, contrast and level of detail; do not copy its subject or layout.",
   "tint": "Paint it in neutral greys only, with no colour at all, because the game tints it by biome; keep a full range of light and dark values.",
-  "legend": "Image 2 is a face legend for the same layout: each rectangle is one face of one part of the character model, filled with a flat colour for its side and labelled with the part and side (front faces the viewer; top is seen from above). Use it only to know which way each region faces; paint nothing from it."
+  "legend": "Image 2 is a face legend for the same layout: each rectangle is one face of one part of the character model, filled with a flat colour for its side and labelled with the part and side (front faces the viewer; top is seen from above). Use it only to know which way each region faces; paint nothing from it.",
+  "regions": "Image {n} numbers the rectangles of this texture that the game's 3D model samples, each filled with a flat colour: {regions}. Every numbered rectangle is one flat surface of the model, seen straight on: paint each as the surface it names, edge to edge, and keep every boundary where it is. Never draw the whole object or an icon of it inside the texture. Paint nothing from the colours or numbers."
 }

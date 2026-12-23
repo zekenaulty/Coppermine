@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/cogwheel",
+  "name": "Cogwheel",
+  "family": "machinery.create",
+  "materials": [
+    "honey_oak"
+  ],
+  "identity": "Create's small cogwheel, built in game from a square wooden hub, a square wooden wheel plate and four crossing wooden bars whose ends stick out as the teeth. Its texture is an atlas of those flat surfaces, not a picture of a cog.",
+  "art_direction": {
+    "composition": "Each numbered region of the atlas is one flat wooden surface, painted edge to edge as that surface seen straight on.",
+    "palette": "Warm honey-brown wood throughout, with darker seams and end grain and slightly brighter worn edges on the teeth.",
+    "details": "Long surfaces carry straight grain along their length; end surfaces (the hub's top and the tooth tips) show end grain with growth rings; joints between boards are thin dark lines.",
+    "character": "Sturdy, hand-cut and well used, like a mill gear shaped with a chisel."
+  },
+  "preserve": [
+    "Every numbered region keeps its rectangle and is filled edge to edge as one flat surface",
+    "Grain runs along the length of each long strip",
+    "Transparent parts of the atlas stay empty"
+  ],
+  "avoid": [
+    "A picture of a whole cog, wheel or gear icon anywhere in the atlas",
+    "Metal, alloy or rivets on the cogwheel atlas",
+    "Teeth outlines drawn inside a region"
+  ],
+  "faces": {
+    "create:block/cogwheel": {
+      "part": "Atlas of the hub, wheel plate and tooth bars",
+      "direction": "Region 1 is the wheel plate's broad face: three or four honey oak boards side by side with straight grain and thin dark joints. Region 3 is the hub's end: end grain with growth rings around a small dark square axle hole. Regions 2 and 4 are the long faces of the tooth bars and regions 5 and 6 the edges of the plate and hub: straight grain running along each strip's length. Region 8 is the tooth tips: end grain, worn smooth at the corners. Region 7 is a narrow strip of the same wood.",
+      "regions": true
+    },
+    "create:block/cogwheel_axis": {
+      "part": "The vertical axle and its narrow surrounding collar on the separate axis atlas.",
+      "direction": "The shaft through the cog: a slim pale andesite alloy rod running straight from top to bottom, centred, with brighter worn edges; transparent on both sides."
+    }
+  },
+  "shared": [
+    "create:block/axis_top",
+    "minecraft:block/stripped_spruce_log_top"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f397dd61779a3c63242b1ef46ae3ebd4664f6949ce6b15c1e70e52185b457c46",
+    "suggested_materials": [
+      "copper-steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "282efc5c793196d87d1e73b28367cbaa31b951d9cb2a95a147d205fdfc63f9ee",
+      "identity": "60b4ff0aae3c8a10fe8a5dead23157f46e005fa8e0b2c6466469b66470319bec",
+      "art_direction": "c25c624588b177b338a6ede2780ce97fb7ae69dc412d29552bc2bd6976360acb",
+      "preserve": "6fbc15ddf803ce69d8f40ab6c8eb32e81481ecc2b209b3b827848abce60a27f3",
+      "avoid": "0415f5349deed59b3c66a7eeb8a03b1105bc575942212ee3cb8e5a91d1a66ac1",
+      "faces": "6e940f0036aa7240aeb4adf7d22d2a8c81cd521250707855cca6e9de0916d68e",
+      "shared": "ea77a51c4060625176f896ef77bc847762193f82b0623c9d9827d5084abe27af",
+      "uncertain": "322ddb70b748d403fdcd7e6f0a79b28dda26869fcf89824e52eeed220d036208"
+    }
+  }
+}

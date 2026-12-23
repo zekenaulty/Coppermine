@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/large_cogwheel",
+  "name": "Large Cogwheel",
+  "family": "machinery.create",
+  "materials": [
+    "honey_oak"
+  ],
+  "identity": "Create's large cogwheel, built in game from a broad square wooden wheel plate, a square hub frame of narrow boards and eight long wooden bars whose ends stick out as the teeth. Its texture is an atlas of those flat surfaces, not a picture of a cog.",
+  "art_direction": {
+    "composition": "Each numbered region of the atlas is one flat wooden surface, painted edge to edge as that surface seen straight on.",
+    "palette": "Warm honey-brown wood throughout, with darker seams and end grain and slightly brighter worn edges on the teeth.",
+    "details": "Long surfaces carry straight grain along their length; end surfaces (the hub's top and the tooth tips) show end grain with growth rings; joints between boards are thin dark lines.",
+    "character": "Heavy, hand-cut and well used, like the main gear of a watermill."
+  },
+  "preserve": [
+    "Every numbered region keeps its rectangle and is filled edge to edge as one flat surface",
+    "Grain runs along the length of each long strip",
+    "Transparent parts of the atlas stay empty"
+  ],
+  "avoid": [
+    "A picture of a whole cog, wheel or gear icon anywhere in the atlas",
+    "Metal, alloy or rivets",
+    "Teeth outlines drawn inside a region"
+  ],
+  "faces": {
+    "create:block/large_cogwheel": {
+      "part": "Atlas of the wheel plate, hub frame and tooth bars",
+      "direction": "Region 1 is the wheel plate's broad face: wide honey oak boards with straight grain and thin dark joints; its centre square (pixels 3 to 17) is also the hub's face, so give it a slightly raised square block with its own board joints and a small dark square axle hole in the middle. Regions 2 and 3 are the long faces of the tooth bars and region 5 the plate's edge: straight grain along each strip. Regions 4 and 6 to 9 are narrow boards of the hub frame, standing upright in the atlas: grain runs up and down. Region 10 is the tooth tips: end grain, worn smooth at the corners.",
+      "regions": true
+    }
+  },
+  "shared": [
+    "create:block/axis_top",
+    "create:block/cogwheel_axis",
+    "minecraft:block/stripped_spruce_log"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9ed668a0c8676b719e81b0d4b3fc5b9576b488de8e8f4bf969e45019cc1d2503",
+    "suggested_materials": [
+      "aged_iron"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "282efc5c793196d87d1e73b28367cbaa31b951d9cb2a95a147d205fdfc63f9ee",
+      "identity": "1146b363571c9f469bec6d5f67d01cee86e5040cb7c6b2aa9b2ca33211ecf67b",
+      "art_direction": "d784ce26d7cd0250babfe80d0d96fab5c9c75736df6171ccfadbcf6ba0664a10",
+      "preserve": "0925927847999a4cf1c3ab0282e90e75ccb1a97564d708e6b03bc2bffc050137",
+      "avoid": "0571bb66adc80531d0e8fe81ef03e3d2fa552acb327cac6a256cd2fe08c65eb2",
+      "faces": "ef21ac7c1adf2c3347b0f964b41fcd34a9e3baf779e81e4308f4647d4b63f30e",
+      "shared": "9bf0d910682f0c9e1f584fb38bd4eaf9eff8d24b0dd4524a26b0d60f58c39eca",
+      "uncertain": "37ab9277aa3637cace9fd49f7c35d0303ce7d8971e573036e137cf8226ec8ca7"
+    }
+  }
+}

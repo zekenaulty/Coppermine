@@ -20,6 +20,8 @@ Shots (HUD hidden, spectator camera, settled):
   floor-<block>, wall-stone, wall-deepslate, aerial                          noon studies
   night-wide, night-workshop, night-interior, night-assembly                 the same cameras at midnight
   hotbar                                                                     nine items in the hotbar, HUD on
+  title                                                                      only when named in --only: quits to
+                                                                             the title screen to show its panorama
 and contact.png, every shot labelled on one sheet (needs Pillow).
 """
 import argparse
@@ -30,7 +32,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ui  # noqa: E402
-from origin_waypoint import join_latest  # noqa: E402
+from origin_waypoint import join_latest, quit_to_title  # noqa: E402
 
 GROUND = -61
 NATURAL = ["dirt", "stone", "deepslate", "cobblestone", "sand", "gravel"]
@@ -171,6 +173,11 @@ def capture(session, only=None):
         session.act("hotbar", "command", "gamemode creative")
         session.act("hotbar", "command", "tp @s 0.5 -60 -5 0 -10")
         session.frame("hotbar", 30)
+    if only and "title" in only:
+        # The title screen's panorama: leave the world, let the menu settle, and frame it. Run it last.
+        quit_to_title(session)
+        time.sleep(4)
+        session.frame("title", 30)
     session.act("done", "release-all")
 
 
@@ -178,7 +185,7 @@ def contact(evidence, width=320):
     """Every shot, scaled to WIDTH and labelled, on one sheet."""
     from PIL import Image, ImageDraw
     evidence = Path(evidence)
-    names = [name for name, _, _ in shots()] + ["hotbar"]
+    names = [name for name, _, _ in shots()] + ["hotbar", "title"]
     frames = [(name, Image.open(evidence / f"{name}.png").convert("RGB")) for name in names
               if (evidence / f"{name}.png").is_file()]
     if not frames:

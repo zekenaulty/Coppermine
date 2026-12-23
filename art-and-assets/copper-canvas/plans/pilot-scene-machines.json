@@ -125,7 +125,8 @@
       "anchors": [
         "create:block/andesite_casing",
         "minecraft:block/stripped_spruce_log"
-      ]
+      ],
+      "rejected": "Painted as cog icons instead of the UV atlas of wooden strips, with black where the game draws wood; renders as a black disc in game (scene P2-pilot-506). Repaint from a description."
     },
     {
       "target": "create:block/large_cogwheel",
@@ -134,7 +135,8 @@
       "anchors": [
         "create:block/andesite_casing",
         "create:block/cogwheel"
-      ]
+      ],
+      "rejected": "Painted as cog icons instead of the UV atlas of wooden strips, with black where the game draws wood; renders as a black disc in game (scene P2-pilot-506). Repaint from a description."
     },
     {
       "target": "create:block/mechanical_press_top",

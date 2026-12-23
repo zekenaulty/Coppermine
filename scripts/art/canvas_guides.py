@@ -266,6 +266,31 @@ def uv_legend(source, boxes):
     return image
 
 
+REGION_COLOURS = [(230, 120, 40), (60, 150, 230), (90, 190, 90), (220, 200, 60), (170, 90, 210), (60, 200, 200),
+                  (230, 90, 140), (140, 110, 70), (120, 120, 220), (200, 140, 100)]
+
+
+def region_legend(source, rects):
+    """A legend for a block-model atlas: each rectangle the model samples filled with a flat colour and numbered
+    1, 2, ... in the order given (largest first, so smaller ones draw on top), on magenta. rects in texels."""
+    from PIL import ImageDraw, ImageFont
+    scale = SIZE // source.width
+    image = Image.new("RGB", (SIZE, source.height * scale), MAGENTA)
+    draw = ImageDraw.Draw(image)
+    try:
+        font = ImageFont.truetype("arialbd.ttf", max(14, scale * 3))
+    except OSError:
+        font = ImageFont.load_default()
+    for number, (x0, y0, x1, y1) in enumerate(rects, 1):
+        box = (x0 * scale, y0 * scale, x1 * scale - 1, y1 * scale - 1)
+        draw.rectangle(box, fill=REGION_COLOURS[(number - 1) % len(REGION_COLOURS)], outline=(20, 20, 20), width=3)
+        label = str(number)
+        left, top, right, bottom = draw.textbbox((0, 0), label, font=font)
+        draw.text(((box[0] + box[2] - right - left) / 2, (box[1] + box[3] - bottom - top) / 2), label,
+                  fill=(255, 255, 255), font=font, stroke_width=2, stroke_fill=(0, 0, 0))
+    return image
+
+
 def wrap_horizontally(image, band=0.08):
     """Quilt a wide painting against itself across its left and right edges only, so it wraps around 360 degrees."""
     from art import tiling
@@ -299,3 +324,54 @@ def cube_faces(panorama, size=1024):
                   + pano[v1, u0] * (1 - fu) * fv + pano[v1, u1] * fu * fv)
         faces.append(Image.fromarray(np.clip(pixels + .5, 0, 255).astype(np.uint8)))
     return faces
+
+
+def spill_mask(rgba):
+    """Opaque pixels of guide magenta at any brightness: green far below red and blue, which stay close."""
+    r, g, b, a = (rgba[..., i].astype(np.float64) for i in range(4))
+    return (a > 0) & (g < 0.3 * np.minimum(r, b)) & (np.abs(r - b) < 0.25 * np.maximum(r, b)) & (np.minimum(r, b) > 40)
+
+
+def checks(master, source):
+    """What a finish should not hide (after the lantern study in the tile lab): the share of the game's drawn
+    pixels that came out near-black where the game's texture isn't dark (paint missing or moved, background
+    showing through), and the share still magenta before despill refills it."""
+    rgba = np.asarray(master.convert("RGBA")).astype(np.float64)
+    h, w = rgba.shape[:2]
+    if source is None:
+        drawn, light = rgba[..., 3] > 0, np.ones((h, w), bool)
+    else:
+        src = np.asarray(source.convert("RGBA").resize((w, h), Image.NEAREST)).astype(np.float64)
+        drawn, light = src[..., 3] >= 128, src[..., :3].max(axis=-1) >= 60
+    total = max(int(drawn.sum()), 1)
+    dark = drawn & light & (rgba[..., :3].max(axis=-1) < 28)
+    return {"dark_intrusion": round(float(dark.sum()) / total, 4),
+            "magenta": round(float((spill_mask(rgba) & drawn).sum()) / total, 4)}
+
+
+def despill(image, rounds=128):
+    """Refill opaque pixels that kept the guide's magenta (where a painting and the game's cut-out don't quite meet)
+    from their opaque, non-magenta neighbours. Only magenta hues count (dark edges included), so violet and pink paint stay.
+    Paint travels at most `rounds` pixels (an eighth of a 1024 master, the tile lab's bound); anything further stays
+    magenta for review."""
+    rgba = np.asarray(image.convert("RGBA")).astype(np.float64)
+    a = rgba[..., 3]
+    spill = spill_mask(rgba)
+    if not spill.any():
+        return image
+    good = (a > 0) & ~spill
+    colour = np.where(good[..., None], rgba[..., :3], 0.0)
+    for _ in range(rounds):
+        if not (spill & ~good).any():
+            break
+        total = np.zeros_like(colour)
+        count = np.zeros(good.shape)
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                total += np.roll(np.roll(colour, dy, 0), dx, 1)
+                count += np.roll(np.roll(good, dy, 0), dx, 1)
+        fill = spill & ~good & (count > 0)
+        colour[fill] = total[fill] / count[fill][:, None]
+        good = good | fill
+    rgba[..., :3] = np.where(spill[..., None], colour, rgba[..., :3])
+    return Image.fromarray(np.clip(rgba + .5, 0, 255).astype(np.uint8), "RGBA")

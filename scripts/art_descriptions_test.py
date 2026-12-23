@@ -93,7 +93,8 @@ class DescriptionsTest(unittest.TestCase):
         shutil.copy(REAL / "profiles.json", art / "profiles.json")
         self.art, self.sources = Art(art), FakeSources()
         self.library = canvas.Library(self.root / "library")
-        self.library.root.mkdir()
+        (self.library.root / "references").mkdir(parents=True)
+        Image.new("RGB", (60, 40), (200, 150, 90)).save(self.library.root / "references/clockwork-caretaker.png")
 
     def run_quiet(self, function, *a, **k):
         with contextlib.redirect_stdout(io.StringIO()) as out:
@@ -136,13 +137,17 @@ class DescriptionsTest(unittest.TestCase):
         entry = self.art.entries("t:block/gate")[0]
         job, _, _ = copper_canvas.build(entry, self.library, self.sources, words, self.art)
         prompt = job.prompt
-        order = [words["common"], words["kinds"]["door_guided"], "Honey oak:", "Doors:", "Subject: A gate.",
+        self.assertEqual([label for label, _ in job.images][1], "style reference references/clockwork-caretaker.png")
+        order = [words["common"], words["kinds"]["door_guided"], "Image 2 is a Copper & Canvas illustration", "Honey oak:", "Doors:", "Subject: A gate.",
                  "This texture (upper half): Glazed upper panel.", "Its lower half (lower half): Two raised panels.",
                  "Keep exactly: Window opening.", "Avoid: Hardware."]
         positions = [prompt.index(text) for text in order]
         self.assertEqual(positions, sorted(positions))
         again, _, _ = copper_canvas.build(entry, self.library, self.sources, words, self.art)
         self.assertEqual(again.name(), job.name())
+        (self.library.root / "references/clockwork-caretaker.png").unlink()
+        with self.assertRaises(FileNotFoundError):
+            copper_canvas.build(entry, self.library, self.sources, words, self.art)
 
     def test_hand_edits_change_the_prompt_and_survive_a_refresh(self):
         self.generate(Caller(), target=["t:block/loam"])
@@ -172,6 +177,12 @@ class DescriptionsTest(unittest.TestCase):
             "rules": copper_canvas.recorded_rules(entry, words, self.art)})
         found = self.art.affected(material="soil", library=self.library)
         self.assertEqual(found, [("t:block/loam", "t:block/loam", "painted")])
+        # A finish setting on the family reaches the plan entries but not the prompt, so nothing goes stale.
+        family = self.art.layer_path("families", self.art.record("t:block/loam")["family"])
+        settings = json.loads(family.read_text(encoding="utf-8"))
+        family.write_text(json.dumps(dict(settings, calibrate=0.5)), encoding="utf-8")
+        self.assertEqual(self.art.entries("t:block/loam")[0]["calibrate"], 0.5)
+        self.assertEqual(self.art.affected(material="soil", library=self.library)[0][2], "painted")
         soil = self.art.layer_path("materials", "soil")
         oak = self.art.layer_path("materials", "honey_oak").read_bytes()
         soil.write_text(json.dumps({"id": "soil", "text": "Darker soil."}), encoding="utf-8")

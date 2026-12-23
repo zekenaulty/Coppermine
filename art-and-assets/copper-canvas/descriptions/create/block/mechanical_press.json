@@ -6,48 +6,47 @@
     "andesite_alloy",
     "stained_timber",
     "forged_iron",
-    "brass"
+    "honey_oak"
   ],
-  "identity": "A vertical mechanical press with a broad square head, a narrow central pole, and a stout base block, all kept in the same centered, industrial silhouette. The head face reads as the press opening while the side and top textures preserve the flat metal framing and panel structure players use to recognize the machine.",
+  "identity": "Create's mechanical press: a cased machine block of pale andesite alloy framing around dark stained timber boards, with a dark iron press head that slides down on a pole beneath it.",
   "art_direction": {
-    "composition": "Build the press from heavy stone-brick mass and pale alloy framing, with forged-iron inserts marking the working core and edge hardware. Keep the forms blocky and symmetrical, with crisp chamfers and a compact, engineered weight.",
-    "palette": "Cool grey stone and alloy dominate, with darker iron in the recesses and only a restrained warm tint in the worn contact areas. Use high-value contrast at the center opening and quieter mid-greys on the surrounding casing.",
-    "details": "The head should read as a framed square plate with a dark central press throat, surrounded by layered stepped metal. The pole and side pieces should stay narrow and mechanical, with clean rivets, subtle wear, and no extra openings or fittings.",
+    "composition": "Each face keeps the original's exact regions: alloy frames, timber panels, iron sockets and the transparent margins. Blocky and symmetrical, with crisp chamfers and a compact, engineered weight.",
+    "palette": "Pale grey-green alloy, warm dark brown timber and dark graphite iron; the pole's blocks are lighter honey wood. Restrained warm wear only where parts touch.",
+    "details": "Rivets along the alloy frames and at their corners; the iron sockets are plain dark recesses with chamfered rims. No face gains an opening, window, fitting, bracket or emblem the original doesn't have.",
     "character": "Sturdy, disciplined, and a little austere, like a workshop machine built for force rather than flourish. Let the metal feel precise and utilitarian, with just enough polish on touched edges to suggest repeated use.",
-    "shadowing": "Group shadows into two or three bold planes around the inner opening and under overlaps, keeping the rest of the face evenly lit.",
-    "surface_treatment": "Use chipped alloy edges, faint hammering, and darker sheltered seams, but avoid decorative engraving or excessive grime."
+    "shadowing": "Two or three bold shadow shapes inside recessed frames and sockets; the rest of each face evenly lit.",
+    "surface_treatment": "Chipped alloy edges, faint hammering on iron, straight timber grain and darker sheltered seams; no engraving or heavy grime."
   },
   "preserve": [
-    "Keep the centered square head, narrow vertical pole, and compact base arrangement exactly readable.",
-    "Preserve the dark central opening on the head texture and the framed, layered outline around it.",
-    "Keep the side, pole, top, and bottom textures aligned to a machine made of separate stacked parts.",
-    "Do not add ports, vents, labels, extra bolts, or new moving parts."
+    "Every region of every face stays where it is in the original: frames, panels, sockets and the transparent margins",
+    "The top and the underside both show the dark I-shaped shaft socket in a pale alloy frame",
+    "No ports, vents, windows, labels, emblems, brackets or new moving parts"
   ],
   "avoid": [
-    "Avoid wood grain, copper glow, or ornate steampunk filigree.",
-    "Avoid perspective, scene lighting, or background context.",
-    "Avoid soft organic curves that would weaken the square industrial silhouette."
+    "Stone, brick, copper and brass",
+    "Perspective, scene lighting or background context",
+    "Ornate steampunk filigree"
   ],
   "faces": {
     "create:block/mechanical_press_bottom": {
       "part": "Underside base face",
-      "direction": "Bottom view of the press base block"
+      "direction": "Vertical dark stained timber boards with dark edges at left and right, a short dark iron bar near the top and the bottom, and in the centre a pale alloy frame around the same dark I-shaped shaft socket."
     },
     "create:block/mechanical_press_head": {
       "part": "Main press head with central throat",
-      "direction": "Front-facing head panel"
+      "direction": "Two pieces on a transparent sheet: a narrow dark iron bar along the top, and below it a square dark iron press plate with a recessed square inside a recessed square, like a stamp face. Plain dark iron only."
     },
     "create:block/mechanical_press_pole": {
       "part": "Vertical support pole",
-      "direction": "Side view of the narrow shaft"
+      "direction": "Two pieces: on the left, a plain column of light honey wood blocks with vertical grain separated by three pale alloy bands, with no sockets or fittings at its ends; on the right, a narrow smooth pale alloy rod of short stacked segments, metal rather than stone. The transparent margins stay empty."
     },
     "create:block/mechanical_press_side": {
       "part": "Side housing and banded support",
-      "direction": "Lateral face of the machine"
+      "direction": "A riveted andesite alloy frame around a plain panel of vertical dark stained timber boards, with nothing in the middle of the panel. The transparent strip along the bottom stays empty."
     },
     "create:block/mechanical_press_top": {
       "part": "Top cap and frame",
-      "direction": "Top view of the press assembly"
+      "direction": "All pale andesite alloy, no wood: a square riveted alloy frame, a darker shadowed alloy band inside it, and an inner stepped alloy frame around a dark iron I-shaped shaft socket at the centre, as in the original."
     }
   },
   "shared": [

@@ -55,6 +55,11 @@ class Art:
         """A rule's source, as a path relative to the art folder, and the hash of that whole file."""
         return path.relative_to(self.root).as_posix(), sha(path.read_bytes())
 
+    def rule_source(self, folder, ident):
+        """A shared layer's path relative to the art folder. Its rules are hashed by the words they put in a prompt,
+        so a setting that never reaches the prompt (a family's calibration) doesn't make masters stale."""
+        return self.layer_path(folder, ident).relative_to(self.root).as_posix()
+
     # Records ---------------------------------------------------------------------------------------------------
     def record_path(self, asset):
         namespace, rest = asset.split(":", 1)
@@ -94,8 +99,8 @@ class Art:
                 continue
             kind = face.get("kind") or ("silhouette" if ":item/" in texture else family.get("kind", "guided"))
             entry = {"target": texture, "kind": kind, "object": asset}
-            for key in ("layout", "anchors", "base", "boxes", "calibrate", "quality"):
-                value = face.get(key, family.get(key) if key in ("layout", "anchors") else None)
+            for key in ("layout", "anchors", "base", "boxes", "regions", "calibrate", "quality"):
+                value = face.get(key, family.get(key) if key in ("layout", "anchors", "calibrate") else None)
                 if value is not None:
                     entry[key] = value
             if kind == "door":
@@ -115,9 +120,9 @@ class Art:
         found = []
         for material in record["materials"]:
             data = self.layer("materials", material)
-            found.append(("material", *self.source(self.layer_path("materials", material)), data["text"]))
+            found.append(("material", self.rule_source("materials", material), sha(data["text"]), data["text"]))
         family = self.layer("families", record["family"])
-        found.append(("family", *self.source(self.layer_path("families", record["family"])), family["text"]))
+        found.append(("family", self.rule_source("families", record["family"]), sha(family["text"]), family["text"]))
         direction = " ".join(f"{key.replace('_', ' ').capitalize()}: {value.rstrip('.')}."
                              for key, value in record["art_direction"].items() if value)
         subject = f"Subject: {record['identity'].rstrip('.')}. {direction}".strip()
@@ -128,7 +133,8 @@ class Art:
             face = record["faces"][name]
             part = f" ({face['part'].rstrip('.')})" if face.get("part") else ""
             label = "This texture" if name == texture else "Its lower half"
-            found.append(("face", source, sha(face), f"{label}{part}: {face['direction'].rstrip('.')}."))
+            words = {key: face.get(key) for key in ("part", "direction", "linked")}  # not finish settings like calibrate
+            found.append(("face", source, sha(words), f"{label}{part}: {face['direction'].rstrip('.')}."))
         keep = list(record.get("preserve", [])) + [p for n in faces for p in record["faces"][n].get("preserve", [])]
         if keep:
             found.append(("preserve", source, sha(keep), "Keep exactly: " + "; ".join(k.rstrip(".") for k in keep) + "."))

@@ -10,6 +10,7 @@ What lives in the repository:
 | `profiles.json` | Technical profiles: the text for each job kind, the anchor, legend and tint sentences. |
 | `materials/`, `families/` | Shared rules: one material (honey oak, forged iron, copper) or one family of objects (doors, Create machinery) per file. A family also sets its default job kind. |
 | `descriptions/<namespace>/<kind>/<name>.json` | One editable art brief per object ([#506](https://github.com/zekenaulty/Coppermine/issues/506)): identity, art direction, faces, what to keep and avoid. |
+| `notes/description-cases.md` | Running notes on failures the descriptions can prevent (materials, atlases, state-only faces, animation) and where each stands. |
 | `plans/*.json` | What to paint: `{"object": ASSET}` entries painted from descriptions, or older entries with a target, kind and brief. |
 | [`scripts/copper_canvas.py`](../../scripts/copper_canvas.py) | Paint, finish, pack, review, the source log, and the textures of a block. |
 | [`scripts/art_descriptions.py`](../../scripts/art_descriptions.py) | Write, preview, validate and trace the descriptions. |
@@ -36,7 +37,8 @@ Each object's brief is a small JSON record that survives across runs ([#506](htt
 - **Edit freely.** A changed record changes the next prompt offline. `generate` only fills missing records, so a rerun makes no calls and leaves every file byte-identical. Ordinary paints never describe anything; they report a missing record instead.
 - **Refresh on purpose.** `generate --target ASSET --refresh` writes `NAME.proposed.json` beside the record and prints the diff. `accept --target ASSET` takes it, but keeps any field you edited since it was generated.
 - **See where a prompt came from.** `preview --target ASSET` prints each rule's layer, source file and hash, the images and the full prompt.
-- **Trace a shared rule.** Every master records the hashes of the rules it was painted from. `affected --material copper` lists the textures a rule reaches and whether each is painted or stale. `validate` checks every layer and record and lists stale masters. Neither buys or repaints anything.
+- **Atlases come with their map.** A face with `"regions": true` sends a numbered legend of the rectangles the game's models sample, read from their elements' face UVs, with each region's element and faces listed in the prompt. The description then names each region as a physical surface ("region 3 is the hub's end grain"). The describer receives the same map as `model_regions`.
+- **Trace a shared rule.** Every master records the hashes of the rules it was painted from: the words each layer put in the prompt, so a finish setting such as a family's `calibrate` never makes a master stale. `affected --material copper` lists the textures a rule reaches and whether each is painted or stale. `validate` checks every layer and record and lists stale masters. Neither buys or repaints anything.
 - **Account for everything.** `coverage --out CSV` gives every texture in the game, the mods and Coppermine as described, derived, or a gap.
 
 ## The look
@@ -49,7 +51,11 @@ The approved style (`styles/copper-canvas.json`, version 2.0) combines three thi
 
 Chunky angular facets; dark local-color ink that tapers to fine broken strokes; two or three bold shadow shapes; translucent gouache over quiet planes. Exquisite craftsmanship alternates with areas of rest, and light is even. Materials carry the rest. Honey oak, forged iron, slate and copper each have their own file, written from the studies Zeke approved on #504.
 
-Each finish pulls a vanilla texture's painting part of the way (60%) toward the game's own average colour, lightness and contrast. Players then still know oak by its colour, and the pack stays even in value. Only those statistics are used, never the game's pixels. Mod textures keep their painted colour unless a plan entry sets `calibrate`.
+Each finish pulls a vanilla texture's painting part of the way (60%) toward the game's own average colour, lightness and contrast. Players then still know oak by its colour, and the pack stays even in value. Only those statistics are used, never the game's pixels. Mod textures keep their painted colour unless a family, face or plan entry sets `calibrate`; Create machinery uses 0.5, so painted machines sit with unpainted ones.
+
+### Style reference
+
+`styles/copper-canvas.json` names a reference illustration, the owner's version of The Door Keeper. It is kept in the private library at `references/clockwork-caretaker.png`, never in Git. Every request in that style sends it as a labelled image to match ink, paint handling, palette and detail, never its subject or scene. If a style names a reference that isn't there, the build stops rather than send a different prompt. A plan entry can set `"reference": false` to leave it out.
 
 ### Anchors
 
@@ -69,6 +75,8 @@ Each kind decides what images go with the prompt, labelled "Image 1", "Image 2" 
 | `silhouette` | a flat grey shape on magenta, made from the game texture's alpha only | Cut to the game's alpha. Used for items, glass, torches and other cut-outs. |
 | `door` | both halves of a door stacked as one tall guide (silhouette or enlarged) | Split back into the upper and lower textures, each cut to its alpha. One request paints a matching door. |
 | `derive` | no request | Rebuilt at pack time from another texture's master, texel by texel. Used for Create's connected casings (`*_connected`) and short variants. |
+
+Where a painting and the game's cut-out don't quite meet, leftover guide magenta is refilled from neighbouring paint (`despill`); only strong magenta counts, so violet and pink paint stay.
 
 A grey game texture that the game tints by biome (grass, leaves) is painted in neutral greys and matched to the original's grey level. `textures` reports such a texture as `grey`.
 
@@ -112,6 +120,19 @@ This is the whole workflow for one block, from the list of its textures to the b
    ```
 
 7. **Repair it.** If a finish or a guide that is never sent changes, `finish PLAN` rebuilds the masters for free. If the painting itself is wrong, edit the description, a material or the brief, check it with `preview`, and paint again.
+
+## Checks and limits
+
+Lessons from the tile lab's torch and lantern studies (`D:\maze-quest\MazeQuestTileLab`, `LANTERNS.md` and `TORCHES.md`) apply here:
+
+- **A finish never hides a misplaced part.** Every finish records `checks` in the master's record:
+  - `dark_intrusion`: the share of drawn pixels that came out near-black where the game's texture is light (paint missing or moved, background showing through);
+  - `magenta`: guide magenta left inside the cut-out.
+
+  `despill` refills only the magenta, from neighbouring paint. Above 2% either one prints a `check` line: look at the master before using it. Filling a large gap can leave a part in the wrong place, so a refill is never evidence of a repair.
+- **The whole atlas, not icons.** A guided atlas (a cogwheel's strips, an entity's skin) must keep every region where the game samples it. A painting that draws the object instead of its atlas is rejected: give the plan entry `"rejected": "reason"`, and `paint`, `finish` and `pack` leave it out. Its master moves to `history/` with a `-rejected` note.
+- **Animated textures wait.** 182 game, mod and Coppermine textures animate through an `.mcmeta` (lanterns, fire, fluids, some machines). One square master would freeze their frames, so `paint` skips them and `pack` leaves them to the game. Following the lab, their profile will paint one master from the first frame and carry each frame's light changes across from the game's own frames, keeping the `.mcmeta` timing exactly. A flame that moves is painted as one sheet of registered frames.
+- **See it in game.** Flat masters hid both cogwheel failures; McBotty's pack scene showed them at once.
 
 ## Editions
 

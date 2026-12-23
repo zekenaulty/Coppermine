@@ -1,4 +1,5 @@
 """Offline tests for Copper & Canvas (#504). No API key, network or Minecraft install needed."""
+import contextlib
 import io
 import json
 from pathlib import Path
@@ -136,6 +137,59 @@ class GuidesTest(unittest.TestCase):
         self.assertTrue((derived[96:, 64:, :3] == enlarged[32:, :, :3]).all())
         self.assertTrue((derived[64:96, 64:, 3] == 0).all())
 
+    def test_despill_refills_leftover_magenta_but_keeps_violet_paint(self):
+        rgba = np.zeros((16, 16, 4), np.uint8)
+        rgba[..., :3], rgba[..., 3] = (120, 90, 60), 255
+        rgba[6:9, 6:9, :3] = (250, 10, 245)   # magenta left by the guide
+        rgba[11, 4:12, :3] = (69, 9, 71)       # dark magenta where paint met the guide's edge
+        rgba[0:3, 0:3, :3] = (150, 90, 200)   # violet paint
+        rgba[12:, :, 3] = 0                   # cut out by the game's alpha
+        out = np.asarray(guides.despill(Image.fromarray(rgba, "RGBA")))
+        self.assertTrue(np.allclose(out[7, 7, :3], (120, 90, 60), atol=1))
+        self.assertTrue(np.allclose(out[11, 8, :3], (120, 90, 60), atol=1))
+        self.assertTrue((out[0:3, 0:3] == rgba[0:3, 0:3]).all())
+        self.assertTrue((out[12:, :, 3] == 0).all())
+
+    def test_checks_report_black_where_the_game_draws_and_leftover_magenta(self):
+        source = Image.new("RGBA", (16, 16), (150, 110, 70, 255))
+        source.paste((0, 0, 0, 0), (0, 12, 16, 16))       # transparent strip, never counted
+        master = Image.new("RGBA", (64, 64), (140, 100, 60, 255))
+        master.paste((5, 5, 5, 255), (0, 0, 64, 12))       # a quarter of the drawn area came out black
+        master.paste((250, 0, 250, 255), (0, 40, 8, 48))   # some guide magenta
+        master.paste((0, 0, 0, 255), (0, 48, 64, 64))      # black where the game draws nothing
+        found = guides.checks(master, source)
+        self.assertAlmostEqual(found["dark_intrusion"], 12 / 48, places=3)
+        self.assertAlmostEqual(found["magenta"], 64 / (64 * 48), places=3)
+
+    def test_regions_come_from_the_models_element_uvs(self):
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, root)
+        assets = root / "res"
+        textures = assets / "assets/t/textures/block"
+        models = assets / "assets/t/models/block"
+        textures.mkdir(parents=True)
+        models.mkdir(parents=True)
+        Image.new("RGBA", (32, 32), (120, 80, 40, 255)).save(textures / "cog.png")
+        bar = {"texture": "#cog", "uv": [7, 6, 16, 7.5]}
+        model = {"textures": {"cog": "t:block/cog"}, "elements": [
+            {"name": "Hub", "faces": {"up": {"texture": "#cog", "uv": [0, 0, 4, 4]}, "down": {"texture": "#cog", "uv": [0, 0, 4, 4]}}},
+            {"name": "Gear", "faces": {"up": bar, "north": {"texture": "#cog"}}},
+            {"name": "Gear2", "faces": {"down": dict(bar, uv=[7, 6, 16, 7])}}]}  # a pixel apart: merged
+        (models / "cog.json").write_text(json.dumps(model), encoding="utf-8")
+        sources = copper_canvas.Sources(client_jar=root / "none.jar", mod_cache=root / "none", coppermine=assets)
+        self.assertEqual(sources.regions("t:block/cog"), [((0, 0, 8, 8), "Hub up, down"), ((14, 12, 32, 15), "Gear up, down")])
+        legend = guides.region_legend(sources.image("t:block/cog"), [r for r, _ in sources.regions("t:block/cog")])
+        self.assertEqual(legend.size, (1024, 1024))
+        self.assertEqual(legend.getpixel((900, 900)), guides.MAGENTA)
+
+    def test_rejected_plan_entries_are_never_painted(self):
+        plan = {"jobs": [{"target": "create:block/cogwheel", "kind": "guided", "brief": "x", "rejected": "cog icons"},
+                         {"target": "minecraft:block/stone", "kind": "tile", "brief": "y"}]}
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            chosen = copper_canvas.selected(plan, None)
+        self.assertEqual([e["target"] for e in chosen], ["minecraft:block/stone"])
+        self.assertIn("rejected create:block/cogwheel: cog icons", out.getvalue())
+
     def test_door_halves_split_back_where_they_were_drawn(self):
         top, bottom = Image.new("RGBA", (16, 16), (200, 0, 0, 255)), Image.new("RGBA", (16, 16), (0, 0, 200, 255))
         layout = guides.door(top, bottom, "guided")
@@ -151,6 +205,8 @@ class PlanTest(unittest.TestCase):
         self.root = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.root)
         self.library = canvas.Library(self.root)
+        (self.root / "references").mkdir()
+        Image.new("RGB", (60, 40), (200, 150, 90)).save(self.root / "references/clockwork-caretaker.png")
         self.words = copper_canvas.style()
         self.library.save_master("minecraft:block/stone", Image.new("RGB", (64, 64), "grey"), {"kind": "tile"})
         grey = Image.fromarray(np.dstack([np.tile(np.arange(16, dtype=np.uint8) * 8, (16, 1))] * 3 +
@@ -163,8 +219,10 @@ class PlanTest(unittest.TestCase):
                  "anchors": ["minecraft:block/stone"]}
         job, source, tint = copper_canvas.build(entry, self.library, self.sources, self.words)
         self.assertEqual([label for label, _ in job.images], ["layout of create:block/gearbox",
+                                                              "style reference references/clockwork-caretaker.png",
                                                               "style anchor minecraft:block/stone"])
-        self.assertIn("Image 2 is an approved stone texture", job.prompt)
+        self.assertIn("Image 2 is a Copper & Canvas illustration given as a style reference only", job.prompt)
+        self.assertIn("Image 3 is an approved stone texture", job.prompt)
         self.assertTrue(job.prompt.endswith("Subject: a gearbox"))
         self.assertFalse(tint)
 
