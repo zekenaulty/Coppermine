@@ -61,6 +61,7 @@ Other scenarios:
 - `scenarios/basin_seals.py` (#399) reruns the basin report under a hand-cranked Mechanical Press: seals from balanced and uneven loads, with and without a Ceramic Seal filter, loads arriving at a turning press, and diamonds over a lit Blaze Burner. It drops each stack onto the basin in order, cranks until nothing changes, and reads the basin's saved contents.
 - `scenarios/origin_waypoint.py` (#459) makes a world on an old build (`--phase make`), then reopens it on the build under test (`--phase check`). It checks for FTB Chunks' gray dev-mode beam at 0, 65, 0 from #452's camera, then adds a player waypoint at the same spot and follows it through the Waypoint Manager, a Nether trip and a rejoin. Its camera frames keep the HUD on, because FTB Chunks draws no waypoint beams under F1.
 - `scenarios/field_manual.py` (#386) opens every copy of the Field Manual in a fresh Hub world, as a survival player: the starter copy, the entrance lectern, `/coppermine guide`, a crafted copy and the crafted copy after rejoining. It saves each copy's first and last page.
+- `scenarios/project_find_memory.py` (#390) checks a placed Project Table's Find through Item sides, reopening, right-click clearing and a rejoin. It reads each step's visible drawer items from the screen's slots. It then fits a Work Belt with a table and drawer and repeats Find on the belt's workbench. JEI's recipe view isn't driven: JEI ignores the bridge's cursor.
 
 Useful CLI commands while writing a scenario:
 - `widgets` lists the open screen's buttons with their positions.
