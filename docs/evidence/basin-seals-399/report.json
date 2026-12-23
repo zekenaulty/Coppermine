@@ -1,0 +1,336 @@
+{
+ "summary": {
+  "cases": 11,
+  "passed": 11,
+  "failed": []
+ },
+ "results": [
+  {
+   "case": "seals-8-4",
+   "loads": [
+    [
+     "coppermine:quartz_chips",
+     8
+    ],
+    [
+     "coppermine:clay_dust",
+     4
+    ]
+   ],
+   "filter": null,
+   "filter_set": null,
+   "running_while_loading": false,
+   "heated": false,
+   "press_rpm": 32.0,
+   "loaded": {
+    "coppermine:quartz_chips": 8,
+    "coppermine:clay_dust": 4
+   },
+   "final": {
+    "coppermine:ceramic_seal": 4
+   },
+   "expected": {
+    "coppermine:ceramic_seal": 4
+   },
+   "pass": true
+  },
+  {
+   "case": "seals-4-8",
+   "loads": [
+    [
+     "coppermine:clay_dust",
+     4
+    ],
+    [
+     "coppermine:quartz_chips",
+     8
+    ]
+   ],
+   "filter": null,
+   "filter_set": null,
+   "running_while_loading": false,
+   "heated": false,
+   "press_rpm": 32.0,
+   "loaded": {
+    "coppermine:clay_dust": 4,
+    "coppermine:quartz_chips": 8
+   },
+   "final": {
+    "coppermine:ceramic_seal": 4
+   },
+   "expected": {
+    "coppermine:ceramic_seal": 4
+   },
+   "pass": true
+  },
+  {
+   "case": "seals-5-2",
+   "loads": [
+    [
+     "coppermine:quartz_chips",
+     5
+    ],
+    [
+     "coppermine:clay_dust",
+     2
+    ]
+   ],
+   "filter": null,
+   "filter_set": null,
+   "running_while_loading": false,
+   "heated": false,
+   "press_rpm": 32.0,
+   "loaded": {
+    "coppermine:quartz_chips": 5,
+    "coppermine:clay_dust": 2
+   },
+   "final": {
+    "coppermine:quartz_chips": 1,
+    "coppermine:ceramic_seal": 2
+   },
+   "expected": {
+    "coppermine:ceramic_seal": 2,
+    "coppermine:quartz_chips": 1
+   },
+   "pass": true
+  },
+  {
+   "case": "seals-4-3",
+   "loads": [
+    [
+     "coppermine:quartz_chips",
+     4
+    ],
+    [
+     "coppermine:clay_dust",
+     3
+    ]
+   ],
+   "filter": null,
+   "filter_set": null,
+   "running_while_loading": false,
+   "heated": false,
+   "press_rpm": 32.0,
+   "loaded": {
+    "coppermine:quartz_chips": 4,
+    "coppermine:clay_dust": 3
+   },
+   "final": {
+    "coppermine:clay_dust": 1,
+    "coppermine:ceramic_seal": 2
+   },
+   "expected": {
+    "coppermine:ceramic_seal": 2,
+    "coppermine:clay_dust": 1
+   },
+   "pass": true
+  },
+  {
+   "case": "uneven-4-1",
+   "loads": [
+    [
+     "coppermine:quartz_chips",
+     4
+    ],
+    [
+     "coppermine:clay_dust",
+     1
+    ]
+   ],
+   "filter": null,
+   "filter_set": null,
+   "running_while_loading": false,
+   "heated": false,
+   "press_rpm": 32.0,
+   "loaded": {
+    "coppermine:quartz_chips": 4,
+    "coppermine:clay_dust": 1
+   },
+   "final": {
+    "coppermine:clay_dust": 1,
+    "minecraft:quartz": 1
+   },
+   "expected": {
+    "minecraft:quartz": 1,
+    "coppermine:clay_dust": 1
+   },
+   "pass": true
+  },
+  {
+   "case": "uneven-2-4",
+   "loads": [
+    [
+     "coppermine:quartz_chips",
+     2
+    ],
+    [
+     "coppermine:clay_dust",
+     4
+    ]
+   ],
+   "filter": null,
+   "filter_set": null,
+   "running_while_loading": false,
+   "heated": false,
+   "press_rpm": 32.0,
+   "loaded": {
+    "coppermine:quartz_chips": 2,
+    "coppermine:clay_dust": 4
+   },
+   "final": {
+    "coppermine:quartz_chips": 2,
+    "minecraft:clay_ball": 1
+   },
+   "expected": {
+    "minecraft:clay_ball": 1,
+    "coppermine:quartz_chips": 2
+   },
+   "pass": true
+  },
+  {
+   "case": "filtered-4-1",
+   "loads": [
+    [
+     "coppermine:quartz_chips",
+     4
+    ],
+    [
+     "coppermine:clay_dust",
+     1
+    ]
+   ],
+   "filter": "coppermine:ceramic_seal",
+   "filter_set": "coppermine:ceramic_seal",
+   "running_while_loading": false,
+   "heated": false,
+   "press_rpm": 32.0,
+   "loaded": {
+    "coppermine:quartz_chips": 4,
+    "coppermine:clay_dust": 1
+   },
+   "final": {
+    "coppermine:quartz_chips": 2,
+    "coppermine:ceramic_seal": 1
+   },
+   "expected": {
+    "coppermine:ceramic_seal": 1,
+    "coppermine:quartz_chips": 2
+   },
+   "pass": true
+  },
+  {
+   "case": "filtered-2-4",
+   "loads": [
+    [
+     "coppermine:quartz_chips",
+     2
+    ],
+    [
+     "coppermine:clay_dust",
+     4
+    ]
+   ],
+   "filter": "coppermine:ceramic_seal",
+   "filter_set": "coppermine:ceramic_seal",
+   "running_while_loading": false,
+   "heated": false,
+   "press_rpm": 32.0,
+   "loaded": {
+    "coppermine:quartz_chips": 2,
+    "coppermine:clay_dust": 4
+   },
+   "final": {
+    "coppermine:clay_dust": 3,
+    "coppermine:ceramic_seal": 1
+   },
+   "expected": {
+    "coppermine:ceramic_seal": 1,
+    "coppermine:clay_dust": 3
+   },
+   "pass": true
+  },
+  {
+   "case": "running-chips-first",
+   "loads": [
+    [
+     "coppermine:quartz_chips",
+     4
+    ],
+    [
+     "coppermine:clay_dust",
+     2
+    ]
+   ],
+   "filter": null,
+   "filter_set": null,
+   "running_while_loading": true,
+   "heated": false,
+   "press_rpm": 32.0,
+   "loaded": null,
+   "final": {
+    "coppermine:clay_dust": 2,
+    "minecraft:quartz": 1
+   },
+   "expected": {
+    "minecraft:quartz": 1,
+    "coppermine:clay_dust": 2
+   },
+   "pass": true
+  },
+  {
+   "case": "running-dust-first",
+   "loads": [
+    [
+     "coppermine:clay_dust",
+     2
+    ],
+    [
+     "coppermine:quartz_chips",
+     4
+    ]
+   ],
+   "filter": null,
+   "filter_set": null,
+   "running_while_loading": true,
+   "heated": false,
+   "press_rpm": 32.0,
+   "loaded": null,
+   "final": {
+    "coppermine:ceramic_seal": 2
+   },
+   "expected": {
+    "coppermine:ceramic_seal": 2
+   },
+   "pass": true
+  },
+  {
+   "case": "diamond",
+   "loads": [
+    [
+     "coppermine:fired_carbon_pellet",
+     16
+    ],
+    [
+     "minecraft:quartz",
+     2
+    ]
+   ],
+   "filter": "minecraft:diamond",
+   "filter_set": "minecraft:diamond",
+   "running_while_loading": false,
+   "heated": true,
+   "press_rpm": 32.0,
+   "loaded": {
+    "coppermine:fired_carbon_pellet": 16,
+    "minecraft:quartz": 2
+   },
+   "final": {
+    "minecraft:diamond": 2
+   },
+   "expected": {
+    "minecraft:diamond": 2
+   },
+   "pass": true
+  }
+ ]
+}

@@ -58,6 +58,7 @@ Other scenarios:
 - `scenarios/storage_slots.py` (#392) opens every chest and barrel tier and checks its capacity against the block's own saved items, read back with `/data get`. It also checks Find (Ctrl+F, Enter, a hopper taking a match, inventory hotkeys), the sort key and the Sort button, the chest's and kit's JEI pages, and a block on top. It prints a JSON report as well as saving frames.
 - `scenarios/storage_kit_repaint.py` (#426) upgrades placed containers with finished and plain kits, beside a container placed from a finished item. It captures the row before, right after, and after Save and Quit and rejoining, and records the contents and screens.
 - `scenarios/wrench_preview.py` (#400) clicks the nine regions of a side, top and bottom face on a furnace, a log and stairs, in Wrench mode and with Ctrl held in Smart mode. It aims each click with an exact yaw and pitch, captures the preview and the result, reads the state with `execute if block`, and checks the preview colour from the frame against what the click did.
+- `scenarios/basin_seals.py` (#399) reruns the basin report under a hand-cranked Mechanical Press: seals from balanced and uneven loads, with and without a Ceramic Seal filter, loads arriving at a turning press, and diamonds over a lit Blaze Burner. It drops each stack onto the basin in order, cranks until nothing changes, and reads the basin's saved contents.
 
 Useful CLI commands while writing a scenario:
 - `widgets` lists the open screen's buttons with their positions.
