@@ -1,0 +1,83 @@
+{
+ "left_alt": {
+  "before": {
+   "oak_log": 26,
+   "birch_log": 16,
+   "stone": 20,
+   "work_belt": 1
+  },
+  "ctrl": {
+   "oak_log": 26,
+   "birch_log": 16,
+   "stone": 20,
+   "work_belt": 1
+  },
+  "bound": {
+   "oak_log": 23,
+   "birch_log": 16,
+   "stone": 20,
+   "work_belt": 1
+  },
+  "bound_all": {
+   "birch_log": 16,
+   "stone": 20,
+   "work_belt": 1
+  }
+ },
+ "left_shift": {
+  "before": {
+   "oak_log": 26,
+   "birch_log": 16,
+   "stone": 20,
+   "work_belt": 1
+  },
+  "ctrl": {
+   "oak_log": 26,
+   "birch_log": 16,
+   "stone": 20,
+   "work_belt": 1
+  },
+  "bound": {
+   "oak_log": 26,
+   "birch_log": 16,
+   "stone": 20,
+   "work_belt": 1
+  },
+  "bound_all": {
+   "birch_log": 16,
+   "oak_log": 26,
+   "stone": 20,
+   "work_belt": 1
+  }
+ },
+ "reset_default": {
+  "before": {
+   "oak_log": 26,
+   "birch_log": 16,
+   "stone": 20,
+   "work_belt": 1
+  },
+  "single": {
+   "oak_log": 16,
+   "birch_log": 16,
+   "stone": 20,
+   "work_belt": 1
+  },
+  "double": {
+   "birch_log": 16,
+   "stone": 20,
+   "work_belt": 1
+  },
+  "picked_up": {
+   "birch_log": 16,
+   "work_belt": 1
+  },
+  "carried": {
+   "work_belt": 1
+  },
+  "closed_inventory": {
+   "stone": 20,
+   "work_belt": 1
+  }
+ }
+}
