@@ -63,6 +63,7 @@ Other scenarios:
 - `scenarios/field_manual.py` (#386) opens every copy of the Field Manual in a fresh Hub world, as a survival player: the starter copy, the entrance lectern, `/coppermine guide`, a crafted copy and the crafted copy after rejoining. It saves each copy's first and last page.
 - `scenarios/project_find_memory.py` (#390) checks a placed Project Table's Find through Item sides, reopening, right-click clearing and a rejoin. It reads each step's visible drawer items from the screen's slots. It then fits a Work Belt with a table and drawer and repeats Find on the belt's workbench. JEI's recipe view isn't driven: JEI ignores the bridge's cursor.
 - `scenarios/hub_no_progress.py` (#387) works in an Expert Hub world as a survival visitor. It inspects the gallery's water wheel, stressometer and millstone, and waits by the Kindled solar exhibit. It then rejoins and reads the progress advancements, which should be unchanged. Next it clones the same rigs outside the Hub's claimed columns and inspects them, and they should count.
+- `scenarios/worldedit_corner_cases.py` (#452) covers the rest of the first-corner checks: pos2 first, the `sel pos1`/`pos2` commands, moving a lone corner, `show off`/`on`, a refused region edit with one corner, the completed box, a one-block box and clearing. Then it covers polygon and convex points clicked with the wand, before and after closing.
 
 Useful CLI commands while writing a scenario:
 - `widgets` lists the open screen's buttons with their positions.
