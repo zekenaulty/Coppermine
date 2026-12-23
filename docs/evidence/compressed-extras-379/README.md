@@ -5,14 +5,14 @@
 | Case | What went in | What happened | Result |
 |---|---|---|---|
 | Nugget repair | A Copper Omni-Tool with 3 damage and 9 copper nuggets | "Repair 3 durability for 1." The take mended the tool and left 8 nuggets | Pass |
-| Nuggets, undamaged tool | An undamaged tool and 9 nuggets | No result and no "Invest instead" button; nothing was taken | Pass: nuggets never invest (#425). The status reads "Incompatible material", though; see below |
+| Nuggets, undamaged tool | An undamaged tool and 9 nuggets | No result and no "Invest instead" button; nothing was taken | Pass: nuggets never invest (#425). The status read "Incompatible material", fixed in #497; see below |
 | Nuggets with Invest | 3 damage and 9 nuggets | The bench never shows "Invest instead" with nuggets, so it stays a repair. The tool has no `invested` record afterwards | Pass |
 | Loose ingots against a compressed block | 100 damage, mended once with 3 copper ingots and once with one Compressed Copper Block (81 ingots) | "Repair 100 durability for 2." with ingots, "for 1." with the block. Both spent 10 ninths. The ingots gave back 1 ingot and 8 nuggets; the block gave back 8 blocks, 7 ingots and 8 nuggets | Pass: the same price either way |
 | Tier-2 batch | 150 damage and one tier-2 Compressed Copper Block (729 ingots, 6,561 ninths), shift-clicked from the result | Fully mended. Change: 8 Compressed Copper Blocks, 8 blocks, 7 ingots and 3 nuggets, 6,546 ninths in the fewest pieces | Pass: 6,546 + 15 = 6,561 |
 | Queued fuel | A furnace lit by one Compressed Charcoal (8 charcoal in reserve), then one coal placed in its fuel slot, run at `/tick rate 100` | Across two burn boundaries the reserve fell from 8 to 6 and the coal stayed in the slot | Pass: the reserve burns first |
 
 ## The "Incompatible material" status
-With an undamaged tool and nuggets the bench says "Incompatible material", although the same nuggets mend that tool once it's worn. The bench correctly does nothing, but the reason is wrong. A follow-up PR gives that case its own status.
+With an undamaged tool and nuggets the bench says "Incompatible material", although the same nuggets mend that tool once it's worn. The bench correctly does nothing, but the reason was wrong. #497 gives that case its own status: "Nothing to mend · this only repairs". Armor and pistols mend only with core ingots, so "Incompatible material" stays right for them.
 
 ## Not covered here
 - Armor, pistol and shotgun payment in a client. GameTests cover them.
