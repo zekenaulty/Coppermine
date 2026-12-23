@@ -286,4 +286,37 @@ public final class CompressedFuelGameTests {
         h.assertTrue(!CompressedFuel.hasReserve(kiln.furnace), "the broken furnace kept its reserve");
         h.succeed();
     }
+
+    /**
+     * The owner found the reserve hard to see in play (#379). Compressed fuel says how it burns on its tooltip, nothing
+     * else does, and Jade's reserve lines name the count and that breaking returns it. Each matches the lang file.
+     */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void compressedFuelExplainsItsReserve(GameTestHelper h) throws Exception {
+        for (var base : new Item[] {Items.COAL_BLOCK, Items.CHARCOAL, Items.COBBLESTONE, Items.IRON_BLOCK}) {
+            var stack = block(base, 2);
+            var lines = new java.util.ArrayList<Component>();
+            stack.getItem().appendHoverText(stack, Item.TooltipContext.EMPTY, lines, net.minecraft.world.item.TooltipFlag.Default.NORMAL);
+            boolean shown = lines.stream().anyMatch(line -> line.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t
+                    && t.getKey().equals(CompressedFuel.FUEL_KEY));
+            h.assertTrue(shown == CompressedFuel.burns(stack, RecipeType.SMELTING), base + (shown ? " shows" : " lacks") + " the fuel line");
+        }
+        h.assertTrue(CompressedFuel.burns(block(Items.CHARCOAL, 1), RecipeType.SMELTING)
+                && !CompressedFuel.burns(block(Items.IRON_BLOCK, 1), RecipeType.SMELTING), "charcoal should burn and iron should not");
+        var reserve = CompressedFuel.reserveLines(Items.CHARCOAL, 7);
+        h.assertTrue(reserve.size() == 2 && reserve.getFirst().getString().equals("Fuel reserve: 7 × " + new ItemStack(Items.CHARCOAL).getHoverName().getString()),
+                "unexpected reserve lines " + reserve.stream().map(Component::getString).toList());
+        h.assertTrue(CompressedFuel.reserveLines(Items.CHARCOAL, 0).isEmpty() && CompressedFuel.reserveLines(Items.AIR, 5).isEmpty(),
+                "an empty reserve should show nothing");
+        try (var in = CompressedFuelGameTests.class.getResourceAsStream("/assets/coppermine/lang/en_us.json")) {
+            h.assertTrue(in != null, "the English lang file is not on the classpath");
+            var lang = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+            for (var pair : java.util.List.of(java.util.List.of(CompressedFuel.FUEL_KEY, CompressedFuel.FUEL), java.util.List.of(CompressedFuel.RESERVE_KEY, CompressedFuel.RESERVE_TEXT),
+                    java.util.List.of(CompressedFuel.RESERVE_BREAK_KEY, CompressedFuel.RESERVE_BREAK)))
+                h.assertTrue(lang.has(pair.get(0)) && lang.get(pair.get(0)).getAsString().equals(pair.get(1)), pair.get(0) + " differs from its fallback");
+            // Jade asserts every provider has a config name; without one a development client fails to open screens.
+            h.assertTrue(lang.has("config.jade.plugin_coppermine.fuel_reserve"), "the Jade fuel reserve provider has no config name");
+        }
+        h.succeed();
+    }
 }
