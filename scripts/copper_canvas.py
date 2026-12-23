@@ -389,15 +389,21 @@ def selected(plan, only, art=None):
     return [e for e in entries if not only or e["target"] in only or e.get("object") in only]
 
 
-def retire_rejected(plan, library, art=None, dry_run=False):
-    """Move the masters of a plan's rejected entries into history, so pack can never ship them. An object entry
-    marked rejected retires every face of that object."""
+def retire_rejected(plan, library, art=None, dry_run=False, plan_name=None):
+    """Move the masters a plan painted from its rejected entries into history, so pack can never ship them. An
+    object entry marked rejected retires every face of that object. A master painted by another plan (a repaint
+    of the same texture) is the rejection's replacement and stays."""
     for entry in plan["jobs"]:
         if not entry.get("rejected"):
             continue
         targets = [entry["target"]] if "target" in entry else \
             [e["target"] for e in (art or Art(ART)).entries(entry["object"])]
         for target in targets:
+            record_path = library.master_path(target).with_suffix(".json")
+            if not record_path.is_file():
+                continue
+            if json.loads(record_path.read_text(encoding="utf-8")).get("plan") != plan_name:
+                continue
             if dry_run:
                 if library.master_path(target).exists():
                     print(f"would retire rejected master {target} to history")
@@ -423,7 +429,7 @@ def paint(args):
     words = style(plan.get("style", DEFAULT_STYLE), art)
     if not args.dry_run:  # a dry run writes nothing
         register_derived(plan, library)
-    retire_rejected(plan, library, art, dry_run=args.dry_run)
+    retire_rejected(plan, library, art, dry_run=args.dry_run, plan_name=Path(args.plan).name)
     paid, failed = 0, []
     spent, count = library.spent()
     print(f"Library {library.root}: {count} paid requests so far, about ${spent:.2f}")
@@ -481,7 +487,7 @@ def refinish(args):
     library, sources, art = canvas.Library(), Sources(), Art(ART)
     plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
     words = style(plan.get("style", DEFAULT_STYLE), art)
-    retire_rejected(plan, library, art)
+    retire_rejected(plan, library, art, plan_name=Path(args.plan).name)
     for entry in selected(plan, args.only, art):
         try:
             job, source, tint = build(entry, library, sources, words, art)

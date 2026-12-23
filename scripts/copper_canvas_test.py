@@ -97,12 +97,17 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual({Image.open(p).getpixel((0, 0)) for p in kept}, {(255, 0, 0), (0, 255, 0)})
 
     def test_a_rejected_entry_retires_its_master_so_pack_never_ships_it(self):
-        self.library.save_master("create:block/cogwheel", Image.new("RGB", (4, 4)), {"kind": "guided"})
         plan = {"jobs": [{"target": "create:block/cogwheel", "kind": "guided", "brief": "x", "rejected": "cog icons"}]}
+        # A repaint by another plan is the replacement, not the rejected painting.
+        self.library.save_master("create:block/cogwheel", Image.new("RGB", (4, 4)), {"kind": "guided", "plan": "new.json"})
         with contextlib.redirect_stdout(io.StringIO()):
-            copper_canvas.retire_rejected(plan, self.library, dry_run=True)
+            copper_canvas.retire_rejected(plan, self.library, plan_name="old.json")
+        self.assertTrue(self.library.master_path("create:block/cogwheel").exists())
+        self.library.save_master("create:block/cogwheel", Image.new("RGB", (4, 4)), {"kind": "guided", "plan": "old.json"})
+        with contextlib.redirect_stdout(io.StringIO()):
+            copper_canvas.retire_rejected(plan, self.library, dry_run=True, plan_name="old.json")
             self.assertTrue(self.library.master_path("create:block/cogwheel").exists())
-            copper_canvas.retire_rejected(plan, self.library)
+            copper_canvas.retire_rejected(plan, self.library, plan_name="old.json")
         self.assertFalse(self.library.master_path("create:block/cogwheel").exists())
         self.assertEqual(list(copper_canvas.masters(self.library)), [])
         notes = list((self.root / "history" / "create" / "block").glob("cogwheel-*-rejected.txt"))
