@@ -234,10 +234,11 @@ class Art:
             if painted.get("style"):
                 current.add(("style", *self.source(self.layer_path("styles", painted["style"]))))
             # A master painted since profiles were tracked also records its technical profile's words.
-            kinds = json.loads((self.root / "profiles.json").read_text(encoding="utf-8"))["kinds"]
+            profiles = json.loads((self.root / "profiles.json").read_text(encoding="utf-8"))
             for layer, source, _ in painted["rules"]:
                 if layer == "profile":
-                    text = kinds.get(source.split("#", 1)[1])
+                    key = source.split("#", 1)[1]
+                    text = profiles["kinds"].get(key) or (profiles.get(key) if key != "kinds" else None)
                     current.add(("profile", source, sha(text) if text else "missing"))
         except (KeyError, ValueError) as exc:
             return [str(exc)]

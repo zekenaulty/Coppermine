@@ -24,6 +24,7 @@ import io
 import json
 import sys
 import zipfile
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
@@ -240,10 +241,11 @@ def profile_key(entry):
     return entry["kind"]
 
 
-def recorded_rules(entry, words, art):
+def recorded_rules(entry, words, art, on_sheet=False):
     """The rules a master is painted from, as [layer, source, hash], for stale checks."""
-    key = profile_key(entry)
-    rules = [["style", *words["style_source"]], ["profile", f"profiles.json#{key}", sha(words["kinds"][key])]]
+    key = "sheet" if on_sheet else profile_key(entry)
+    profile = words["sheet"] if on_sheet else words["kinds"][key]
+    rules = [["style", *words["style_source"]], ["profile", f"profiles.json#{key}", sha(profile)]]
     if entry.get("object"):
         rules += [[layer, source, digest] for layer, source, digest, _ in art.rules(entry["object"], entry["target"])]
     return rules
@@ -308,6 +310,148 @@ def build(entry, library, sources, words, art=None):
     return job, source, tint
 
 
+SHEET = {"columns": 3, "rows": 2, "cell": 512, "inset": 16, "size": "1536x1024"}
+
+
+def cell_box(n):
+    """Where cell n of a sheet is painted, as (left, top, right, bottom): a 480 square inside its 512 cell."""
+    cell, inset = SHEET["cell"], SHEET["inset"]
+    row, column = divmod(n, SHEET["columns"])
+    x, y = column * cell + inset, row * cell + inset
+    return x, y, x + cell - 2 * inset, y + cell - 2 * inset
+
+
+def cell_guide(entry, source):
+    """A cell's own guide: the kind's usual guide, or a plain grey square for kinds painted from words alone."""
+    if entry["kind"] == "guided":
+        return guides.enlarged(source)
+    if entry["kind"] == "silhouette":
+        return guides.silhouette(source)
+    return Image.new("RGB", (16, 16), (160, 160, 160))
+
+
+def build_sheet(name, entries, library, sources, words, art=None):
+    """One request that paints up to six textures, each in its own cell of a 3 by 2 sheet.
+
+    Image 1 holds every cell's guide on magenta; the style reference follows. Material and family words shared by
+    the cells are said once, then each cell's own words. Returns the job and, per cell, (source, tint, hash): the
+    hash covers everything that decides that cell's painting except its position, so a cell repainted on another
+    sheet, or alone, still counts as current."""
+    art = art or Art(ART)
+    if not 1 <= len(entries) <= SHEET["columns"] * SHEET["rows"]:
+        raise ValueError(f"sheet {name} has {len(entries)} cells; it holds 1 to {SHEET['columns'] * SHEET['rows']}")
+    width, height = (int(v) for v in SHEET["size"].split("x"))
+    guide = Image.new("RGB", (width, height), guides.MAGENTA)
+    shared, cells, info = [], [], []
+    for n, entry in enumerate(entries):
+        target, kind = entry["target"], entry["kind"]
+        if kind not in words["sheet"]["cells"]:
+            raise ValueError(f"{target}: a {kind} texture can't be painted on a sheet")
+        source = sources.image(target) if sources.has(target) else None
+        tint = entry.get("tint", bool(source is not None and grey(source) and kind != "guided"))
+        box = cell_box(n)
+        piece = cell_guide(entry, source).resize((box[2] - box[0], box[3] - box[1]), Image.NEAREST)
+        guide.paste(piece, box[:2])
+        own = []
+        if entry.get("object"):
+            for layer, _, _, text in art.rules(entry["object"], target):
+                if layer in ("material", "family"):
+                    shared += [text] if text not in shared else []
+                else:
+                    own.append(text)
+        else:
+            own.append("Subject: " + entry["brief"])
+        if tint:
+            own.append(words["tint"])
+        body = words["sheet"]["cells"][kind] + " " + " ".join(own)
+        row, column = divmod(n, SHEET["columns"])
+        cells.append(f"Cell {n + 1} (row {row + 1}, column {column + 1}): {body}")
+        shared_here = [t for layer, _, _, t in (art.rules(entry["object"], target) if entry.get("object") else [])
+                       if layer in ("material", "family")]
+        info.append((source, tint, sha({"body": body, "shared": shared_here, "guide": sha(canvas.png(piece)),
+                                        "common": words["common"], "sheet": words["sheet"]["text"],
+                                        "reference": words.get("reference_image"),
+                                        "quality": entry.get("quality", "high")})))
+    parts = [words["common"], words["sheet"]["text"].format(count=len(entries), columns=SHEET["columns"],
+                                                             rows=SHEET["rows"])]
+    images = [(f"sheet guide {name}", canvas.png(guide))]
+    reference = reference_image(words, library) if entries[0].get("reference", True) else None
+    if reference is not None:
+        images.append((f"style reference {words['reference_image']}", reference))
+        parts.append(words["reference"].format(n=len(images)))
+    if shared:
+        parts.append(words["sheet"]["shared"] + " " + " ".join(shared))
+    parts += cells
+    if len(entries) < SHEET["columns"] * SHEET["rows"]:
+        parts.append(words["sheet"]["empty"])
+    job = canvas.Job(prompt=" ".join(parts), quality=entries[0].get("quality", "high"), images=images,
+                     size=SHEET["size"], tags={"sheet": name, "targets": [e["target"] for e in entries]})
+    return job, info
+
+
+def finish_sheet(name, entries, raw, info, library, sources):
+    """Cut a painted sheet into its cells and finish each as its own kind. Returns (master, record, resource,
+    entry) per cell; masters keep the cell's painted size (480, or less after a tile's seam)."""
+    painted = Image.open(io.BytesIO(raw)).convert("RGB")
+    width, height = (int(v) for v in SHEET["size"].split("x"))
+    if painted.size != (width, height):
+        painted = painted.resize((width, height), Image.LANCZOS)
+    done = []
+    for n, (entry, (source, tint, digest)) in enumerate(zip(entries, info)):
+        master, record = finish_one(entry, painted.crop(cell_box(n)), source, tint, library, size=None)
+        record.update(kind=entry["kind"], anchors=[], sheet=name, cell=n + 1, cell_sha256=digest,
+                      layout=layout_source(entry, entry["target"], sources))
+        done.append((master, record, entry["target"], entry))
+    return done
+
+
+def units(entries):
+    """Plan entries grouped into requests, in plan order: entries naming the same "sheet" paint together."""
+    found, sheets = [], {}
+    for entry in entries:
+        name = entry.get("sheet")
+        if name is None:
+            found.append((None, [entry]))
+        elif name in sheets:
+            sheets[name].append(entry)
+        else:
+            sheets[name] = [entry]
+            found.append((name, sheets[name]))
+    return found
+
+
+def current_cell(library, target, name, digest):
+    """Whether a texture's master was painted for this sheet from exactly these words and guide."""
+    path = library.master_path(target).with_suffix(".json")
+    if not path.is_file():
+        return False
+    record = json.loads(path.read_text(encoding="utf-8"))
+    return record.get("sheet") == name and record.get("cell_sha256") == digest
+
+
+def prepare(name, entries, library, sources, words, art, repaint=False):
+    """The request for one unit and how to finish its response: (job, finisher), or (None, None) when every cell
+    of a sheet is current. A sheet that isn't saved as a whole paints only its cells that changed: several as a
+    smaller sheet, one alone as an ordinary request."""
+    if name is None:
+        entry = entries[0]
+        job, source, tint = build(entry, library, sources, words, art)
+        return job, lambda raw: [d + (entry,) for d in finish(entry, raw, source, tint, library, sources)]
+    job, info = build_sheet(name, entries, library, sources, words, art)
+    if repaint and library.raw(job) is None:
+        changed = [(e, i) for e, i in zip(entries, info) if not current_cell(library, e["target"], name, i[2])]
+        if not changed:
+            return None, None
+        if len(changed) == 1:
+            entry, (_, _, digest) = changed[0]
+            single, finisher = prepare(None, [entry], library, sources, words, art)
+            return single, lambda raw: [(m, dict(r, sheet=name, cell_sha256=digest), res, e)
+                                        for m, r, res, e in finisher(raw)]
+        if len(changed) < len(entries):
+            return prepare(name, [e for e, _ in changed], library, sources, words, art, repaint)
+    return job, lambda raw: finish_sheet(name, entries, raw, info, library, sources)
+
+
 def finish(entry, raw, source, tint, library, sources):
     """Turn a response into masters. Returns (resource, master, record) for each texture the job paints."""
     kind = entry["kind"]
@@ -348,7 +492,8 @@ def layout_source(entry, resource, sources):
     return "none" 
 
 
-def finish_one(entry, painted, source, tint, library=None):
+def finish_one(entry, painted, source, tint, library=None, size=1024):
+    """One painted texture to a master. size is the master's width when the source has alpha (None: as painted)."""
     kind = entry["kind"]
     if kind == "tile":
         master = canvas.seamless(painted)
@@ -362,7 +507,7 @@ def finish_one(entry, painted, source, tint, library=None):
     strength = entry.get("calibrate", 0.6 if entry["target"].startswith("minecraft:") else 0.0)
     alpha = source is not None and source.getchannel("A").getextrema()[0] < 255
     if alpha:
-        master = guides.apply_alpha(master, source, 1024)
+        master = guides.apply_alpha(master, source, size)
     found = guides.checks(master, source)
     if alpha and kind in ("guided", "silhouette", "face"):  # kinds whose guide is drawn on magenta; door halves are faces
         # Before any colour change: calibration would shift leftover magenta out of reach and skew its statistics.
@@ -370,7 +515,7 @@ def finish_one(entry, painted, source, tint, library=None):
     if tint or strength:
         rgb = master.convert("RGB")
         rgb = guides.neutral(rgb, source) if tint else guides.calibrate(rgb, source, strength)
-        master = guides.apply_alpha(rgb, source, 1024) if alpha else rgb
+        master = guides.apply_alpha(rgb, source, size) if alpha else rgb
     record = {"kind": kind, "wrap": kind in WRAP, "tint": tint, "alpha": alpha, "calibrate": strength, "checks": found}
     if found["dark_intrusion"] > 0.02 or found["magenta"] > 0.02:
         # A refill hides a part painted in the wrong place, so large ones are reported for review, never trusted.
@@ -436,60 +581,88 @@ def register_derived(plan, library):
     return found["derive"]
 
 
+def paintable(entry, library, sources):
+    """Whether an entry can be painted now; says why not."""
+    if entry["kind"] == "overlay" and not library.master_path(entry["base"]).is_file():
+        print(f"skip {entry['target']}: paint its base {entry['base']} first")
+    elif any(not library.master_path(a).is_file() for a in entry.get("anchors", [])):
+        print(f"skip {entry['target']}: an anchor has no master yet")
+    elif animated(entry["target"], sources) or (entry.get("bottom") and animated(entry["bottom"], sources)):
+        # One square master would freeze the game's frames; animated textures wait for an animation profile.
+        print(f"skip {entry['target']}: animated (frames and .mcmeta need their own profile)")
+    else:
+        return True
+    return False
+
+
+def keep(done, job, plan_name, library, sources, words, art, verb):
+    """Save a unit's finished masters with the record of what painted them."""
+    for master, record, resource, entry in done:
+        record.update(job=job.name(), origin=sources.origin(resource) if sources.has(resource) else None,
+                      plan=plan_name, style=words["style_id"], object=entry.get("object"), target=entry["target"],
+                      prompt_sha256=sha(job.prompt.encode("utf-8")),
+                      rules=recorded_rules(entry, words, art, on_sheet="cell" in record))
+        path = library.save_master(resource, master, record)
+        note = ""
+        if record["wrap"]:
+            note = " " + tiling.describe(tiling.seam_report(canvas.shrink(master, 64, wrap=True)))
+        print(f"{verb} {resource} -> {path.name}{note}")
+
+
 def paint(args):
     library, sources, art = canvas.Library(), Sources(), Art(ART)
     plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
     words = style(plan.get("style", DEFAULT_STYLE), art)
+    plan_name = Path(args.plan).name
     if not args.dry_run:  # a dry run writes nothing
         register_derived(plan, library)
-    retire_rejected(plan, library, art, dry_run=args.dry_run, plan_name=Path(args.plan).name)
-    paid, failed = 0, []
+    retire_rejected(plan, library, art, dry_run=args.dry_run, plan_name=plan_name)
     spent, count = library.spent()
     print(f"Library {library.root}: {count} paid requests so far, about ${spent:.2f}")
-    for entry in selected(plan, args.only, art):
-        if entry["kind"] == "overlay" and not library.master_path(entry["base"]).is_file():
-            print(f"skip {entry['target']}: paint its base {entry['base']} first")
+    todo = []
+    for name, group in units(selected(plan, args.only, art)):
+        group = [entry for entry in group if paintable(entry, library, sources)]
+        if not group:
             continue
-        if any(not library.master_path(a).is_file() for a in entry.get("anchors", [])):
-            print(f"skip {entry['target']}: an anchor has no master yet")
+        label = f"sheet {name}" if name else group[0]["target"]
+        job, finisher = prepare(name, group, library, sources, words, art, repaint=True)
+        if job is None:
+            print(f"current {label}: every cell is painted from its present words")
             continue
-        if animated(entry["target"], sources) or (entry.get("bottom") and animated(entry["bottom"], sources)):
-            # One square master would freeze the game's frames; animated textures wait for an animation profile.
-            print(f"skip {entry['target']}: animated (frames and .mcmeta need their own profile)")
-            continue
-        job, source, tint = build(entry, library, sources, words, art)
-        saved, new = library.raw(job), False
-        if args.dry_run and saved is not None:
-            print(f"saved {entry['target']} (job {job.name()[:12]})")
-            continue
-        if saved is None:
+        saved = library.raw(job)
+        if saved is not None:
             if args.dry_run:
-                print(f"would paint {entry['target']} ({entry['kind']}, {len(job.images)} images, job {job.name()[:12]})")
-                continue
-            if paid >= args.max_requests:
-                print(f"stop: --max-requests {args.max_requests} reached before {entry['target']}")
-                break
-            if spent + 0.06 > args.budget:
-                print(f"stop: --budget ${args.budget:.2f} would be passed before {entry['target']}")
-                break
+                print(f"saved {label} (job {job.name()[:12]})")
+            else:
+                keep(finisher(saved), job, plan_name, library, sources, words, art, "master")
+            continue
+        if args.dry_run:
+            what = f"{len(job.tags['targets'])} cells" if "sheet" in job.tags else group[0]["kind"]
+            print(f"would paint {label} ({what}, {len(job.images)} images, job {job.name()[:12]})")
+            continue
+        todo.append((label, job, finisher))
+    allowed = []
+    for label, job, finisher in todo:
+        if len(allowed) >= args.max_requests:
+            print(f"stop: --max-requests {args.max_requests} reached before {label}")
+            break
+        if spent + 0.07 * (len(allowed) + 1) > args.budget:
+            print(f"stop: --budget ${args.budget:.2f} would be passed before {label}")
+            break
+        allowed.append((label, job, finisher))
+    paid, failed = 0, []
+    # Requests wait on the network, so several run side by side; masters are saved here, one at a time.
+    with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+        futures = {pool.submit(library.paint, job): (label, job, finisher) for label, job, finisher in allowed}
+        for future in as_completed(futures):
+            label, job, finisher = futures[future]
             try:
-                saved, new = library.paint(job)
-            except RuntimeError as exc:  # one failed request never stops the run; its job keeps a pending marker
-                failed.append(entry["target"])
-                print(f"failed {entry['target']}: {exc}")
-                continue
-            paid += 1
-            spent, count = library.spent()
-        for master, record, resource in finish(entry, saved, source, tint, library, sources):
-            record.update(job=job.name(), origin=sources.origin(resource) if sources.has(resource) else None,
-                          plan=Path(args.plan).name, style=words["style_id"], object=entry.get("object"),
-                          target=entry["target"], prompt_sha256=sha(job.prompt.encode("utf-8")),
-                          rules=recorded_rules(entry, words, art))
-            path = library.save_master(resource, master, record)
-            note = ""
-            if record["wrap"]:
-                note = " " + tiling.describe(tiling.seam_report(canvas.shrink(master, 64, wrap=True)))
-            print(f"{'painted' if new else 'master'} {resource} -> {path.name}{note}")
+                saved, new = future.result()
+                paid += new
+                keep(finisher(saved), job, plan_name, library, sources, words, art, "painted" if new else "master")
+            except Exception as exc:  # one failed request never stops the run; its job keeps a pending marker
+                failed.append(label)
+                print(f"failed {label}: {type(exc).__name__}: {exc}")
     spent, count = library.spent()
     print(f"{paid} new paid request(s); library total {count}, about ${spent:.2f}"
           + (f"; failed: {', '.join(failed)}" if failed else ""))
@@ -501,22 +674,16 @@ def refinish(args):
     plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
     words = style(plan.get("style", DEFAULT_STYLE), art)
     retire_rejected(plan, library, art, plan_name=Path(args.plan).name)
-    for entry in selected(plan, args.only, art):
+    for name, group in units(selected(plan, args.only, art)):
         try:
-            job, source, tint = build(entry, library, sources, words, art)
+            job, finisher = prepare(name, group, library, sources, words, art)
         except FileNotFoundError:
             continue
         saved = library.raw(job)
         if saved is None:
-            print(f"not painted: {entry['target']}")
+            print(f"not painted{' as one sheet' if name else ''}: {name or group[0]['target']}")
             continue
-        for master, record, resource in finish(entry, saved, source, tint, library, sources):
-            record.update(job=job.name(), origin=sources.origin(resource) if sources.has(resource) else None,
-                          plan=Path(args.plan).name, style=words["style_id"], object=entry.get("object"),
-                          target=entry["target"], prompt_sha256=sha(job.prompt.encode("utf-8")),
-                          rules=recorded_rules(entry, words, art))
-            library.save_master(resource, master, record)
-            print(f"finished {resource}")
+        keep(finisher(saved), job, Path(args.plan).name, library, sources, words, art, "finished")
     return 0
 
 
@@ -680,6 +847,7 @@ def main(argv=None):
     p.add_argument("--max-requests", type=int, default=1)
     p.add_argument("--budget", type=float, default=5.0, help="stop before the library's estimated total passes this")
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--workers", type=int, default=1, help="requests to run side by side")
     p = sub.add_parser("finish")
     p.add_argument("plan")
     p.add_argument("--only", nargs="+")

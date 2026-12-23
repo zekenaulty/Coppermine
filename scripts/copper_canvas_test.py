@@ -36,6 +36,9 @@ class FakeSources:
     def image(self, resource):
         return self.images[resource].copy()
 
+    def origin(self, resource):
+        return "test"
+
 
 class LibraryTest(unittest.TestCase):
     def setUp(self):
@@ -292,6 +295,63 @@ class PlanTest(unittest.TestCase):
         cut = texture(alpha=True)
         image = copper_canvas.edition(master, dict(record, alpha=True), 32, cut)
         self.assertEqual(image.getchannel("A").getextrema(), (0, 255))
+
+    def sheet_entries(self):
+        self.sources.images.update({"a:item/cog": texture(alpha=True, seed=5), "a:item/gear": texture(alpha=True, seed=6)})
+        return [{"target": "a:item/cog", "kind": "silhouette", "brief": "a cog", "sheet": "s1"},
+                {"target": "minecraft:block/grass_block_top", "kind": "tile", "brief": "grass", "sheet": "s1"},
+                {"target": "a:item/gear", "kind": "silhouette", "brief": "a gear", "sheet": "s1"}]
+
+    def test_entries_naming_a_sheet_paint_together_in_plan_order(self):
+        entries = self.sheet_entries()
+        found = copper_canvas.units([entries[0], {"target": "a:block/x", "kind": "tile", "brief": "x"}] + entries[1:])
+        self.assertEqual([(name, [e["target"] for e in group]) for name, group in found],
+                         [("s1", ["a:item/cog", "minecraft:block/grass_block_top", "a:item/gear"]), (None, ["a:block/x"])])
+
+    def test_a_sheet_guides_each_cell_and_says_each_cells_words(self):
+        job, info = copper_canvas.build_sheet("s1", self.sheet_entries(), self.library, self.sources, self.words)
+        self.assertEqual(job.size, "1536x1024")
+        self.assertEqual([label for label, _ in job.images],
+                         ["sheet guide s1", "style reference references/clockwork-caretaker.png"])
+        self.assertIn("Cell 1 (row 1, column 1): an object painted to fill exactly its grey shape", job.prompt)
+        self.assertIn("Cell 3 (row 1, column 3):", job.prompt)
+        self.assertIn(self.words["sheet"]["empty"], job.prompt)
+        self.assertEqual([tint for _, tint, _ in info], [False, True, False])  # the grey grass is painted neutral
+        guide = Image.open(io.BytesIO(job.images[0][1])).convert("RGB")
+        box = copper_canvas.cell_box(1)
+        self.assertEqual(guide.getpixel((box[0] + 5, box[1] + 5)), (160, 160, 160))  # the tile's grey square
+        self.assertEqual(guide.getpixel((box[0] - 4, box[1] + 5)), (255, 0, 255))   # the margin between cells
+        self.assertEqual(guide.getpixel((1536 - 40, 1024 - 40)), (255, 0, 255))     # unused cell
+
+    def test_a_painted_sheet_is_cut_into_its_cells(self):
+        entries = self.sheet_entries()
+        job, finisher = copper_canvas.prepare("s1", entries, self.library, self.sources, self.words, None)
+        sheet = Image.new("RGB", (1536, 1024), (255, 0, 255))
+        for n, colour in enumerate([(200, 60, 40), (90, 160, 70), (40, 70, 200)]):
+            sheet.paste(colour, copper_canvas.cell_box(n))
+        done = finisher(canvas.png(sheet))
+        self.assertEqual([resource for _, _, resource, _ in done], [e["target"] for e in entries])
+        cog, record, _, _ = done[0]
+        self.assertEqual(cog.size, (480, 480))
+        self.assertEqual((record["sheet"], record["cell"]), ("s1", 1))
+        self.assertEqual(cog.convert("RGB").getpixel((240, 400)), (200, 60, 40))
+        self.assertLess(done[1][0].size[0], 480)  # the tile lost a band to its seam
+
+    def test_only_changed_cells_of_a_sheet_are_repainted(self):
+        entries = self.sheet_entries()
+        job, info = copper_canvas.build_sheet("s1", entries, self.library, self.sources, self.words)
+        for entry, (_, _, digest) in zip(entries[:2], info[:2]):
+            self.library.save_master(entry["target"], Image.new("RGB", (8, 8)), {"sheet": "s1", "cell_sha256": digest})
+        single, _ = copper_canvas.prepare("s1", entries, self.library, self.sources, self.words, None, repaint=True)
+        self.assertEqual(single.size, "1024x1024")  # the one changed cell, alone
+        self.assertEqual(single.tags["target"], "a:item/gear")
+        self.library.save_master("a:item/gear", Image.new("RGB", (8, 8)), {"sheet": "s1", "cell_sha256": info[2][2]})
+        self.assertEqual(copper_canvas.prepare("s1", entries, self.library, self.sources, self.words, None,
+                                               repaint=True), (None, None))
+        entries[0]["brief"] = "a brass cog"  # new words: that cell and the other changed one repaint as a sheet
+        entries[2]["brief"] = "a brass gear"
+        smaller, _ = copper_canvas.prepare("s1", entries, self.library, self.sources, self.words, None, repaint=True)
+        self.assertEqual(smaller.tags["targets"], ["a:item/cog", "a:item/gear"])
 
 
 if __name__ == "__main__":

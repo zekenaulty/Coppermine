@@ -20,6 +20,7 @@ import hashlib
 import io
 import json
 import os
+import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -118,6 +119,9 @@ def request(job, key, timeout=(15, 420)):
     return base64.b64decode(body["data"][0]["b64_json"], validate=True), receipt
 
 
+_LEDGER = threading.Lock()  # paint may run requests side by side; ledger lines are written one at a time
+
+
 class Library:
     def __init__(self, root=LIBRARY):
         self.root = Path(root)
@@ -168,7 +172,7 @@ class Library:
         row = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "job": folder.name, "model": job.model,
                "quality": job.quality, "size": job.size, "images": len(job.images), "usage": receipt.get("usage"),
                "usd": round(cost(receipt.get("usage")), 5), "tags": job.tags}
-        with (self.root / "ledger.jsonl").open("a", encoding="utf-8") as ledger:
+        with _LEDGER, (self.root / "ledger.jsonl").open("a", encoding="utf-8") as ledger:
             ledger.write(json.dumps(row, sort_keys=True) + "\n")
         pending.unlink()
         return data, True
