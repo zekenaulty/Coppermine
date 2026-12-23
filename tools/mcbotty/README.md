@@ -1,17 +1,18 @@
 # McBotty
 
-McBotty lets an agent look at Coppermine in a real Minecraft client without taking over anyone's computer (#401, #447). It drives one disposable client through [MineClient Bridge](https://github.com/Campione01/MineClient-Bridge)'s loopback HTTP API, with process-local virtual input, and keeps frames as evidence. Each frame is tied to the action and game tick that produced it.
+McBotty lets an agent look at Coppermine in a real Minecraft client without taking over anyone's computer (#401, #447). It drives disposable clients, one or two at a time, through [MineClient Bridge](https://github.com/Campione01/MineClient-Bridge)'s loopback HTTP API, with process-local virtual input, and keeps frames as evidence. Each frame is tied to the action and game tick that produced it.
 
 The first run was a blind before/after test of #454. McBotty identified the fixed build without knowing which was which, and found a bug on the way (#459). See `docs/evidence/worldedit-452-first-corner/`.
 
 ## Rules
 - **Ask first.** Launching a client on the owner's desktop still needs the owner's OK (AGENTS.md).
-- **Disposable folders only.** McBotty runs in `runs/qa-client-<name>`.
-  - It never uses `runs/coppermine-client`, where Play Coppermine keeps played worlds, or the shared install.
-  - `prepare` deletes only folders that carry its own `.mcbotty-disposable` marker.
+- **Disposable folders only.** McBotty runs in `runs/qa-client-<name>`, and its two-player server in `runs/qa-server-<name>`.
+  - It never uses `runs/coppermine-client` or `runs/coppermine-server`, where Play Coppermine keeps played worlds, or the shared install.
+  - `prepare` and `prepare-server` delete only folders that carry its own `.mcbotty-disposable` marker.
 - **Virtual input is always on.** `launch` sets `MINECLIENT_BRIDGE_ISOLATED_INPUT=true`, so keys and clicks stay inside the client process. Nothing reaches the real keyboard or mouse, and the window can sit behind other work.
-- **Loopback only.** The CLI refuses a bridge host other than loopback.
-- **The bridge token stays secret.** The CLI reads it from the game folder for each request and never prints or logs it. Never paste it anywhere.
+- **Loopback only.** The CLI refuses a bridge host other than loopback. The QA server is offline-mode, so it listens on 127.0.0.1 only, and `rcon.py` refuses a server that doesn't.
+- **Secrets stay secret.** The bridge token (in each client's `config/mineclient-bridge.token`) and the QA server's RCON password (random, in its `server.properties`) are read from their folders for each request and never printed or logged. Never paste them anywhere.
+- **No new EULA acceptance.** `prepare-server` copies the operator's already accepted `eula.txt`, as `scripts/check_demo_export.py` does. It never writes `eula=true` itself.
 - **Judge blind.** For before/after claims, write the verdict before opening the label mapping. `blind.py unseal` refuses until a verdict file exists.
 
 ## Files
@@ -21,12 +22,13 @@ The first run was a blind before/after test of #454. McBotty identified the fixe
 | `ui.py` | Scripted-run helpers: find widgets by label, cycle buttons, create a world. |
 | `framediff.py` | Pixel diffs between frames. |
 | `blind.py` | Random labels with a sealed mapping. |
+| `rcon.py` | A loopback RCON client for scenarios that read or set up the server's side. |
 | `coppermine_client.py` | The Coppermine glue: build revisions into play jars, and prepare and launch QA clients. |
 | `template/` | The QA client's starting `options.txt` and bridge config. |
 | `scenarios/` | Scripted checks, one file each. |
 | `mcbotty_test.py` | Unit tests, run in CI. |
 
-`mcbotty.py`, `ui.py`, `framediff.py` and `blind.py` contain nothing Coppermine-specific.
+`mcbotty.py`, `ui.py`, `rcon.py`, `framediff.py` and `blind.py` contain nothing Coppermine-specific.
 
 ## Set up the bridge once
 Build MineClient Bridge from reviewed source, pinned at commit `d825eb5` (mod 1.1.8), outside this checkout. Use its own Gradle with JDK 21, and pass the resulting `mineclient-bridge-neoforge-1.21.1-1.1.8.jar` to `prepare`. Don't use prebuilt jars from elsewhere. The source review is on #401.
@@ -71,6 +73,28 @@ Other scenarios:
 - `scenarios/compressed_extras.py` (#379) covers the rest of #414's client lines for compressed stock: nugget repairs that never invest, the same price from loose ingots and from a compressed block, a shift-clicked tier-2 batch with its change, and a queued fuel waiting behind the compressed reserve.
 - `scenarios/wand_modes.py` (#222) follows #414's two Builder's Wand lines. It chooses Stone Bricks, cycles the modes by Shift-use (and by crouch-scroll with `--scroll`), and places Lines and Columns from every face it names. Each click is aimed at one face, checked against the crosshair, and framed before and after. It records the bricks used, Building marks and the wand's work. It then reaches Grade II with a frame for the chime's subtitle, builds in creative, repairs on an anvil, and checks two wands across a relog. Subtitles are turned on once through Accessibility Settings, whose option rows are not reported as widgets.
 - `scenarios/seal_hint.py` (#399) frames the Ceramic Seal's tooltip and JEI pages, Compacting and Information, in each difficulty mode. Between modes it switches with `/coppermine difficulty set` and reopens the world. JEI's R key works from the creative inventory; the survival Work Belt screen keeps R for itself.
+- `scenarios/two_players.py` (#263, #387) runs two players on the QA server. It covers random travel beside a second player: requests in the same tick, a cancel, a kick and a dimension change while the other player's search goes on. It also covers a pending search across a restart, and travel from inside someone else's claim. For that, FTB Chunks' `no_wilderness` is on for the Wilds only, so the only permitted columns are claimed ones. Then it waits beside the Hub's Skyfire receiver and a copy outside the Hub, with a bystander, a teammate, and the owner in another dimension. Alpha is the operator; Bravo is an ordinary player, and everything they do goes through their own clients. The scenario restarts the server three times itself.
+
+## Two players
+Multiplayer checks need two clients and a server. Singleplayer's Open to LAN doesn't work here: the integrated server checks each joining player with Mojang's session server, and the development clients have no real account. So the two clients meet on a local dedicated server instead: offline mode, loopback only, started from the same staged jar by `runServer`. Nothing extra is downloaded.
+
+```
+python tools/mcbotty/coppermine_client.py prepare-server pair --eula-file runs/guidance-server/eula.txt --seed 263
+python tools/mcbotty/coppermine_client.py launch-server pair <digest> --heap 3G --log .local/mcbotty/pair/server.log
+python tools/mcbotty/rcon.py --server-dir runs/qa-server-pair --wait list
+python tools/mcbotty/coppermine_client.py prepare alpha --bridge-jar <bridge jar> --user QA_Alpha --port 38122
+python tools/mcbotty/coppermine_client.py prepare bravo --bridge-jar <bridge jar> --user QA_Bravo --port 38123
+python tools/mcbotty/coppermine_client.py launch alpha <digest> --heap 4G --log .local/mcbotty/pair/alpha.log
+python tools/mcbotty/coppermine_client.py launch bravo <digest> --heap 4G --log .local/mcbotty/pair/bravo.log
+python tools/mcbotty/scenarios/two_players.py --alpha runs/qa-client-alpha --bravo runs/qa-client-bravo --server runs/qa-server-pair --digest <digest> --evidence .local/mcbotty/pair/run
+```
+
+- **Each client is its own player.** `prepare --user` sets the client's offline name (the development default is `Dev`, and two `Dev`s would kick each other off). `--port` gives it its own bridge port, written to its bridge config, so the CLI finds the right client from the game folder alone.
+- **The server.** `prepare-server` writes `server.properties` for a loopback, offline-mode server on port 25601 with RCON on 25611. The world uses the Hub preset (`--level-type coppermine:hub`) unless told otherwise. `function-permission-level=4` lets a scenario's datapack functions kick or stop in a chosen tick. The server loads mods one at a time, like the GameTest server, because FTB's parallel mod constructors can lose Architectury packet codecs.
+- **Launch order.** Start the server, then the clients, each `launch` in the background. Three Gradle runs share the checkout, and each needs its own daemon. With two clients and the server, cap the heaps (`--heap`): 4G per client and 3G for the server fit in about 12 GB.
+- **Driving two sessions.** Make one `ui.Session(game_dir, evidence, name)` per client, each with its own evidence folder, and drive both from one script. `Session.join_server(address)` joins by Direct Connection from the title screen, the server list or a disconnect screen. `Session.disconnect()` leaves through the pause menu. `chat_mark()` and `chat_since(mark)` read that client's own chat. `ui.together(step, step)` runs steps at once and waits for both.
+- **The server's side.** `rcon.Rcon.for_server(server_dir).command(text)` runs a command and returns the reply text, so a scenario reads positions, advancements and claims without needing a player to be an operator. `rcon.py --server-dir DIR COMMAND` does the same from the shell.
+- **Restarts.** A scenario can stop the server through RCON, or with a function that stops it a set number of ticks after something else, and launch it again. The clients see a disconnect screen, and `join_server` brings them back.
 
 Useful CLI commands while writing a scenario:
 - `widgets` lists the open screen's buttons with their positions.
@@ -81,7 +105,7 @@ Each action is appended to `actions.jsonl` in the evidence folder.
 
 ## Known limits
 - **Window size is set at launch.** The window opens at 854×480 (GUI 427×240 at scale 2) unless `launch --window` asks for another size, and it stays that size for the run. Compare frames only between runs at the same size.
-- **One client at a time.** Every client takes the bridge port from `template/config/mineclient-bridge.json`.
+- **Ports.** The template's bridge port is 38121. A second client needs `prepare --port`, or the two collide.
 - **No world snapshots yet.** A run starts from a fresh world. Restoring saved test worlds belongs to #446.
 - **Possible gaps in screen coverage.** Screens without widget labels may need positions from `widgets`. Text the bridge does not expose has to be read from frames.
 - **Held keys and modifiers.** The bridge reads keys from its own virtual key table, so `raw-key KEY down` and `up` hold a key the way `Screen.hasControlDown()` and JEI's key modifiers see it. Keys posted to the window by the operating system are ignored while input isolation is on.

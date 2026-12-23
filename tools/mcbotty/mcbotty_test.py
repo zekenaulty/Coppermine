@@ -1,9 +1,12 @@
 import contextlib
 import io
 import json
+import socket
+import struct
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -12,6 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blind  # noqa: E402
 import coppermine_client  # noqa: E402
 import mcbotty  # noqa: E402
+import rcon  # noqa: E402
+import ui  # noqa: E402
 
 TOKEN = "token-that-must-never-be-logged"
 PNG = b"\x89PNG\r\n\x1a\nnot-really-an-image"
@@ -224,6 +229,195 @@ class DisposableClients(unittest.TestCase):
             coppermine_client.launch("pilot", "not-a-digest", root=self.root)
         with self.assertRaises(SystemExit):
             coppermine_client.launch("pilot", "0" * 64, root=self.root)
+
+
+class TwoPlayers(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.template = self.root / "template"
+        (self.template / "config").mkdir(parents=True)
+        (self.template / "config/mineclient-bridge.json").write_text('{"enabled":true,"host":"127.0.0.1","port":38121}',
+                                                                     encoding="utf-8")
+        (self.template / "options.txt").write_text("guiScale:2\n", encoding="utf-8")
+        self.jar = self.root / "bridge.jar"
+        self.jar.write_bytes(b"jar")
+        self.eula = self.root / "accepted-eula.txt"
+        self.eula.write_text("#By changing the setting below to TRUE you are indicating your agreement\neula=true\n",
+                             encoding="utf-8")
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_each_client_gets_its_own_player_name_and_bridge_port(self):
+        target = coppermine_client.prepare("bravo", self.jar, self.root, self.template, user="QA_Bravo", bridge_port=38123)
+        self.assertEqual(json.loads((target / "config/mineclient-bridge.json").read_text(encoding="utf-8"))["port"], 38123)
+        self.assertEqual(coppermine_client.client_user(target), "QA_Bravo")
+        self.assertEqual(mcbotty.Bridge(target, self.root / "ev").base, "http://127.0.0.1:38123")
+        plain = coppermine_client.prepare("pilot", self.jar, self.root, self.template)
+        self.assertIsNone(coppermine_client.client_user(plain))
+        self.assertEqual(json.loads((plain / "config/mineclient-bridge.json").read_text(encoding="utf-8"))["port"], 38121)
+        for user in ("QA Bravo", "ab", "x" * 17, "bravo-1"):
+            with self.assertRaises(SystemExit):
+                coppermine_client.prepare("bravo", self.jar, self.root, self.template, user=user)
+        for bad in (80, 70000, "38123"):
+            with self.assertRaises(SystemExit):
+                coppermine_client.prepare("bravo", self.jar, self.root, self.template, bridge_port=bad)
+
+    def test_a_server_folder_needs_an_accepted_eula_and_stays_on_loopback(self):
+        unaccepted = self.root / "eula.txt"
+        unaccepted.write_text("eula=false\n", encoding="utf-8")
+        with self.assertRaises(SystemExit):
+            coppermine_client.prepare_server("pair", unaccepted, self.root)
+        with self.assertRaises(SystemExit):
+            coppermine_client.prepare_server("pair", self.root / "missing.txt", self.root)
+        self.assertFalse((self.root / "runs/qa-server-pair").exists())
+        target = coppermine_client.prepare_server("pair", self.eula, self.root, seed="263")
+        self.assertEqual(target, self.root / "runs/qa-server-pair")
+        self.assertEqual((target / "eula.txt").read_bytes(), self.eula.read_bytes())
+        values = rcon.properties(target)
+        self.assertEqual((values["server-ip"], values["online-mode"], values["enable-rcon"]), ("127.0.0.1", "false", "true"))
+        self.assertEqual((values["server-port"], values["rcon.port"], values["level-type"], values["level-seed"]),
+                         ("25601", "25611", "coppermine:hub", "263"))
+        first = values["rcon.password"]
+        self.assertGreaterEqual(len(first), 24)
+        self.assertIn("maxThreads = 1", (target / "config/fml.toml").read_text(encoding="utf-8"))
+        target = coppermine_client.prepare_server("pair", self.eula, self.root)
+        self.assertNotEqual(rcon.properties(target)["rcon.password"], first)
+
+    def test_a_server_folder_mcbotty_did_not_make_is_never_replaced(self):
+        played = self.root / "runs/qa-server-pair"
+        (played / "world").mkdir(parents=True)
+        with self.assertRaises(SystemExit):
+            coppermine_client.prepare_server("pair", self.eula, self.root)
+        self.assertTrue((played / "world").is_dir())
+        for name in ("../coppermine-server", "Pair", ""):
+            with self.assertRaises(SystemExit):
+                coppermine_client.server_dir(name, self.root)
+        for bad in ({"server_port": 25601, "rcon_port": 25601}, {"level_type": "hub; op"}, {"seed": "1 2"}):
+            with self.assertRaises(SystemExit):
+                coppermine_client.prepare_server("fresh", self.eula, self.root, **bad)
+
+    def test_launches_need_a_prepared_folder_a_digest_and_a_sane_heap(self):
+        with self.assertRaises(SystemExit):
+            coppermine_client.launch_server("pair", "0" * 64, root=self.root)
+        coppermine_client.prepare_server("pair", self.eula, self.root)
+        with self.assertRaises(SystemExit):
+            coppermine_client.launch_server("pair", "not-a-digest", root=self.root)
+        for bad in ("3", "3g", "0G", "100G"):
+            with self.assertRaises(SystemExit):
+                coppermine_client.heap_size(bad)
+        self.assertEqual(coppermine_client.heap_size("3G"), "3G")
+
+    def test_together_runs_steps_at_once_and_raises_after_all_finish(self):
+        started, finished = [], []
+
+        def step(name, fail=False):
+            started.append(name)
+            time.sleep(0.2)
+            finished.append(name)
+            if fail:
+                raise SystemExit(f"{name} failed")
+            return name
+
+        begin = time.monotonic()
+        self.assertEqual(ui.together(lambda: step("a"), lambda: step("b")), ["a", "b"])
+        self.assertLess(time.monotonic() - begin, 0.39)
+        finished.clear()
+        with self.assertRaises(SystemExit):
+            ui.together(lambda: step("c", fail=True), lambda: step("d"))
+        self.assertEqual(sorted(finished), ["c", "d"])
+
+
+class FakeRcon(threading.Thread):
+    """Answers like a vanilla server: a login packet, then one reply per command, split into 4096-character parts."""
+    PASSWORD = "secret-that-must-never-print"
+
+    def __init__(self):
+        super().__init__(daemon=True)
+        self.listener = socket.socket()
+        self.listener.bind(("127.0.0.1", 0))
+        self.listener.listen(1)
+        self.port = self.listener.getsockname()[1]
+        self.commands = []
+
+    @staticmethod
+    def exactly(conn, count):
+        data = b""
+        while len(data) < count:
+            chunk = conn.recv(count - len(data))
+            if not chunk:
+                raise OSError("client left")
+            data += chunk
+        return data
+
+    def read(self, conn):
+        size = struct.unpack("<i", self.exactly(conn, 4))[0]
+        data = self.exactly(conn, size)
+        request_id, kind = struct.unpack("<ii", data[:8])
+        return request_id, kind, data[8:-2].decode("utf-8")
+
+    def run(self):
+        while True:
+            try:
+                conn, _ = self.listener.accept()
+            except OSError:
+                return
+            with conn:
+                try:
+                    request_id, kind, text = self.read(conn)
+                    conn.sendall(rcon.packet(request_id if text == self.PASSWORD else -1, 2, ""))
+                    while True:
+                        request_id, kind, text = self.read(conn)
+                        self.commands.append(text)
+                        reply = "x" * 5000 if text == "long" else f"ran {text}"
+                        for start in range(0, len(reply), 4096):
+                            conn.sendall(rcon.packet(request_id, 0, reply[start:start + 4096]))
+                except (OSError, struct.error):
+                    continue
+
+
+class Rcon(unittest.TestCase):
+    def setUp(self):
+        self.server = FakeRcon()
+        self.server.start()
+        self.temp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.temp.name)
+
+    def tearDown(self):
+        self.server.listener.close()
+        self.temp.cleanup()
+
+    def write(self, ip="127.0.0.1", password=FakeRcon.PASSWORD):
+        (self.dir / "server.properties").write_text(
+            f"server-ip={ip}\nenable-rcon=true\nrcon.port={self.server.port}\nrcon.password={password}\n", encoding="utf-8")
+
+    def test_commands_and_long_replies_come_back_whole(self):
+        self.write()
+        client = rcon.Rcon.for_server(self.dir, timeout=5)
+        self.assertEqual(client.command("list"), "ran list")
+        self.assertEqual(client.command("long"), "x" * 5000)
+        client.close()
+        self.assertEqual(self.server.commands, ["list", "long"])
+
+    def test_a_wrong_password_or_a_public_server_is_refused(self):
+        self.write(password="wrong")
+        with self.assertRaises(SystemExit):
+            rcon.Rcon.for_server(self.dir, timeout=5).command("list")
+        self.write(ip="")
+        with self.assertRaises(SystemExit):
+            rcon.Rcon.for_server(self.dir)
+        self.write(ip="0.0.0.0")
+        with self.assertRaises(SystemExit):
+            rcon.Rcon.for_server(self.dir)
+
+    def test_the_cli_prints_the_reply_and_never_the_password(self):
+        self.write()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rcon.main(["--server-dir", str(self.dir), "time", "query", "daytime"])
+        self.assertEqual(out.getvalue().strip(), "ran time query daytime")
+        self.assertNotIn(FakeRcon.PASSWORD, out.getvalue())
 
 
 try:
