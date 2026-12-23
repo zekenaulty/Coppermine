@@ -12,8 +12,8 @@ A look is a tier, or a tier with one of its finishes (read from StorageFinish.ja
 Only the metal is drawn; the wood underneath is the active pack's vanilla chest and barrel. Every metal has a
 five-tone ramp (border, shadow, face, light, glint): a border in a dark shade of the metal runs along its inside, so trim reads
 against the wood whatever its hue. Tiers also differ in shape, so two metals of similar colour on different tiers
-still look different: Copper has thin rims, Iron adds corner plates and a strap, Gold widens the rims, Diamond and
-Netherite carry larger plates and riveted straps. No image library is needed.
+still look different: Copper has thin rims, Iron adds corner plates, Gold widens the rims, Diamond and Netherite
+carry larger plates and rivets. Barrels keep two hoops on every tier. No image library is needed.
 """
 import argparse
 import json
@@ -45,13 +45,13 @@ PALETTES = {
 }
 
 # Shape by tier: rim = metal pixels on each face edge before the ink line; plate = corner plate size on side faces
-# (0 for none); strap = a horizontal strap across the body; rivets = glint pixels along straps and hoops.
+# (0 for none); rivets = glint pixels along the chest's top and base edges and the barrel's hoops.
 SHAPES = {
-    "copper": dict(rim=1, plate=0, strap=False, rivets=False),
-    "iron": dict(rim=1, plate=3, strap=True, rivets=False),
-    "gold": dict(rim=2, plate=3, strap=True, rivets=False),
-    "diamond": dict(rim=2, plate=4, strap=True, rivets=True),
-    "netherite": dict(rim=2, plate=4, strap=True, rivets=True),
+    "copper": dict(rim=1, plate=0, rivets=False),
+    "iron": dict(rim=1, plate=3, rivets=False),
+    "gold": dict(rim=2, plate=3, rivets=False),
+    "diamond": dict(rim=2, plate=4, rivets=True),
+    "netherite": dict(rim=2, plate=4, rivets=True),
 }
 
 
@@ -72,10 +72,13 @@ def rgba(hex_colour):
     return tuple(bytes.fromhex(hex_colour)) + (255,)
 
 
+CLEAR = (0, 0, 0, 0)
+
+
 class Canvas:
     def __init__(self, width, height):
         self.width, self.height = width, height
-        self.pixels = [[(0, 0, 0, 0)] * width for _ in range(height)]
+        self.pixels = [[CLEAR] * width for _ in range(height)]
 
     def put(self, x, y, colour):
         if 0 <= x < self.width and 0 <= y < self.height:
@@ -133,12 +136,12 @@ def frame(face, t, **rims):
                 face.put(wx, wy, t["ink"])
 
 
-def plates(face, t, size):
-    """Square plates in the four corners with an ink edge and a glinting rivet; none smaller than three pixels."""
+def plates(face, t, size, rows=("top", "bottom")):
+    """Square plates in the corners of the named rows, with an ink edge and a glinting rivet; none under three pixels."""
     if size < 3:
         return
     w, h = face.width, face.height
-    for cx, cy in ((0, 0), (w - size, 0), (0, h - size), (w - size, h - size)):
+    for cx, cy in [(x, y) for row, y in (("top", 0), ("bottom", h - size)) if row in rows for x in (0, w - size)]:
         for dy in range(size):
             for dx in range(size):
                 inner_x = dx if cx == 0 else size - 1 - dx
@@ -175,12 +178,17 @@ def chest(tier, metal):
             plates(face, t, min(shape["plate"], 4))
         for x0 in (0, 14, 28, 42):
             face = Face(canvas, x0, top + 14, 14, height, True)
-            # Side faces keep one-pixel rims top and bottom so the wood shows; the corner posts carry the tier's rim.
-            frame(face, t, top=1, bottom=1, left=rim, right=rim)
-            if not lid:
-                if shape["strap"]:
-                    strap(face, t, height // 2, shape["rivets"])
-                plates(face, t, min(shape["plate"], 3))
+            # Vanilla's lid (y 9..14) overlaps its body (y 0..10) by a row, in the same plane on all four sides, so
+            # neither trim paints that row: two different colours there flicker. It shows the pack's own seam line.
+            # Plates and rivets go only on the chest's outer corners and edges, so lid and body read as one box.
+            seam, edge = (height - 1, 0) if lid else (0, height - 1)
+            frame(face, t, top=1 if lid else 0, bottom=0 if lid else 1, left=rim, right=rim)
+            plates(face, t, min(shape["plate"], 3), rows=("top",) if lid else ("bottom",))
+            if shape["rivets"]:
+                for wx in (4, face.width - 5):
+                    face.put(wx, edge, t["glint"])
+            for wx in range(face.width):
+                face.put(wx, seam, CLEAR)
     latch(canvas, t)
     return canvas
 

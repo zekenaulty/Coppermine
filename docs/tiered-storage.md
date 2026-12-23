@@ -62,7 +62,7 @@ Every side exposes all the slots to hoppers, Create funnels and chutes, Coppermi
 
 ## Appearance
 
-Each tier wears vanilla wood under a metal trim, and each finish has its own trim in its metal's colours. The wood comes from the active resource pack, so a pack that repaints vanilla chests and barrels repaints these too. Copper has plain rims. Iron adds corner plates and a strap across the body. Gold widens the rims. Diamond and Netherite carry larger plates and riveted straps. A darker shade of each metal borders its trim, so the metal stands apart from the wood.
+Each tier wears vanilla wood under a metal trim, and each finish has its own trim in its metal's colours. The wood comes from the active resource pack, so a pack that repaints vanilla chests and barrels repaints these too. Copper has plain rims. Iron adds plates on the outer corners. Gold widens the rims. Diamond and Netherite carry larger plates and rivets. Barrels have two hoops on every tier. Chests leave the row where vanilla's lid overlaps its body to the pack's own seam line, since two trims in one plane would flicker. A darker shade of each metal borders its trim, so the metal stands apart from the wood.
 
 Every look is a plain texture file, so a resource pack can repaint any one of them:
 
