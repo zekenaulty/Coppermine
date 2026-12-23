@@ -728,6 +728,8 @@ public final class WorldEditShapeCommands {
                 return Long.MAX_VALUE;
             }
         }
-        return boundingVolume(totalSteps, thickness, thickness);
+        long pad = thickness - 1L;
+        long spanWithBrush = totalSteps > Long.MAX_VALUE - pad ? Long.MAX_VALUE : totalSteps + pad;
+        return boundingVolume(spanWithBrush, thickness, thickness);
     }
 }

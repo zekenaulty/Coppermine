@@ -520,56 +520,62 @@ public final class WorldEditShapeOps {
         return true;
     }
 
-    /** Pure relative disc offsets perpendicular to {@code axis} with exact diameter {@code thickness} (#397). */
-    private static List<BlockPos> discOffsets(Direction.Axis axis, int thickness) {
-        if (thickness <= 0) {
+    /** Pure relative disc offsets perpendicular to {@code axis} with exact diameter {@code thickness}, capped at {@code maxCells} (#397). */
+    private static List<BlockPos> discOffsets(Direction.Axis axis, int thickness, int maxCells) {
+        if (thickness <= 0 || maxCells <= 0) {
             return List.of();
         }
         if (thickness == 1) {
             return List.of(BlockPos.ZERO);
         }
-        int minOff = -((thickness - 1) / 2);
-        int maxOff = thickness / 2;
+        long minOff = -(((long) thickness - 1L) / 2L);
+        long maxOff = (long) thickness / 2L;
         double center = (minOff + maxOff) / 2.0;
         double rSq = (thickness / 2.0) * (thickness / 2.0);
         List<BlockPos> offsets = new ArrayList<>();
-        for (int u = minOff; u <= maxOff; u++) {
+        for (long u = minOff; u <= maxOff; u++) {
             double du = u - center;
-            for (int v = minOff; v <= maxOff; v++) {
+            for (long v = minOff; v <= maxOff; v++) {
                 double dv = v - center;
                 if (du * du + dv * dv <= rSq) {
                     offsets.add(switch (axis) {
-                        case X -> new BlockPos(0, u, v);
-                        case Y -> new BlockPos(u, 0, v);
-                        case Z -> new BlockPos(u, v, 0);
+                        case X -> new BlockPos(0, (int) u, (int) v);
+                        case Y -> new BlockPos((int) u, 0, (int) v);
+                        case Z -> new BlockPos((int) u, (int) v, 0);
                     });
+                    if (offsets.size() >= maxCells) {
+                        return offsets;
+                    }
                 }
             }
         }
         return offsets;
     }
 
-    /** Pure 3D ball brush offsets with exact diameter {@code thickness} (#397). */
-    private static List<BlockPos> ballOffsets(int thickness) {
-        if (thickness <= 0) {
+    /** Pure 3D ball brush offsets with exact diameter {@code thickness}, capped at {@code maxCells} (#397). */
+    private static List<BlockPos> ballOffsets(int thickness, int maxCells) {
+        if (thickness <= 0 || maxCells <= 0) {
             return List.of();
         }
         if (thickness == 1) {
             return List.of(BlockPos.ZERO);
         }
-        int minOff = -((thickness - 1) / 2);
-        int maxOff = thickness / 2;
+        long minOff = -(((long) thickness - 1L) / 2L);
+        long maxOff = (long) thickness / 2L;
         double center = (minOff + maxOff) / 2.0;
         double rSq = (thickness / 2.0) * (thickness / 2.0);
         List<BlockPos> offsets = new ArrayList<>();
-        for (int dy = minOff; dy <= maxOff; dy++) {
+        for (long dy = minOff; dy <= maxOff; dy++) {
             double oy = dy - center;
-            for (int dz = minOff; dz <= maxOff; dz++) {
+            for (long dz = minOff; dz <= maxOff; dz++) {
                 double oz = dz - center;
-                for (int dx = minOff; dx <= maxOff; dx++) {
+                for (long dx = minOff; dx <= maxOff; dx++) {
                     double ox = dx - center;
                     if (ox * ox + oy * oy + oz * oz <= rSq) {
-                        offsets.add(new BlockPos(dx, dy, dz));
+                        offsets.add(new BlockPos((int) dx, (int) dy, (int) dz));
+                        if (offsets.size() >= maxCells) {
+                            return offsets;
+                        }
                     }
                 }
             }
@@ -585,7 +591,7 @@ public final class WorldEditShapeOps {
         if (direction == null || length <= 0 || thickness <= 0) {
             return List.of();
         }
-        List<BlockPos> disc = discOffsets(direction.getAxis(), thickness);
+        List<BlockPos> disc = discOffsets(direction.getAxis(), thickness, Integer.MAX_VALUE);
         Set<BlockPos> cells = new LinkedHashSet<>();
         int sx = direction.getStepX();
         int sy = direction.getStepY();
@@ -624,7 +630,7 @@ public final class WorldEditShapeOps {
         if (points == null || points.isEmpty() || thickness <= 0 || maxCells <= 0) {
             return List.of();
         }
-        List<BlockPos> brush = ballOffsets(thickness);
+        List<BlockPos> brush = ballOffsets(thickness, maxCells);
         Set<BlockPos> cells = new LinkedHashSet<>();
         if (points.size() == 1) {
             BlockPos only = points.get(0);
@@ -671,7 +677,7 @@ public final class WorldEditShapeOps {
             return polylineCells(dedup, false, thickness, maxCells);
         }
 
-        List<BlockPos> brush = ballOffsets(thickness);
+        List<BlockPos> brush = ballOffsets(thickness, maxCells);
         Set<BlockPos> cells = new LinkedHashSet<>();
         int m = dedup.size();
         int segments = closed ? m : m - 1;

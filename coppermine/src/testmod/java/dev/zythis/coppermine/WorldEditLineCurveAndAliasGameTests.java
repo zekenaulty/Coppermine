@@ -153,8 +153,9 @@ public class WorldEditLineCurveAndAliasGameTests {
         // /we help overview, shapes topic, and unknown topic guard
         p.messages.clear();
         h.assertTrue(run(p, "we help") == 1, "/we help failed");
-        h.assertTrue(p.messages.stream().anyMatch(m -> m.contains("shapes") && m.contains("/we cyl")),
-            "help overview missing shapes summary: " + p.messages);
+        String overviewText = String.join("\n", p.messages);
+        h.assertTrue(overviewText.contains("shapes") && overviewText.contains("/we cyl"),
+            "help overview missing shapes summary: " + overviewText);
         p.messages.clear();
         h.assertTrue(run(p, "we help shapes") == 1, "/we help shapes failed");
         String shapesText = String.join("\n", p.messages);
@@ -294,6 +295,24 @@ public class WorldEditLineCurveAndAliasGameTests {
             "oversized directional line allowed");
         h.assertTrue(run(p, "we shape line stone 5000 east --thickness 30 --at " + coords(loadedAbs)) == 0,
             "oversized thick directional line allowed");
+
+        // Huge brush thickness on coincident/short paths at y=1000 (outside build height) must reject immediately
+        var high = new BlockPos(loadedAbs.getX(), 1000, loadedAbs.getZ());
+        sel.clear();
+        sel.setMode(SelectionMode.CUBOID);
+        sel.getCuboid().setPos1(high);
+        sel.getCuboid().setPos2(high);
+        h.assertTrue(run(p, "we line stone --thickness 700") == 0,
+            "coincident selection line with thickness 700 was allowed");
+        sel.clear();
+        sel.setMode(SelectionMode.POLY);
+        sel.getPoly().addPoint(high);
+        sel.getPoly().addPoint(high.east(1));
+        sel.getPoly().addPoint(high.east(1).south(1));
+        h.assertTrue(run(p, "we curve stone --thickness 700") == 0,
+            "short poly curve with thickness 700 was allowed");
+        h.assertTrue(WorldEditShapeOps.polylineCells(List.of(BlockPos.ZERO), false, 700, 100).size() == 100,
+            "direct polylineCells did not cap ballOffsets allocation at maxCells");
 
         // Unloaded directional line end & build origin
         var farEast = loadedAbs.east(100_000);
