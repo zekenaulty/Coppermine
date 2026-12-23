@@ -170,11 +170,11 @@ public class WorldEditTerrainGameTests {
             h.setBlock(new BlockPos(6, 2, z), Blocks.STONE);
         }
 
-        // Water basin
+        // Water basin: connected water along x=2 with seagrass, waterlogged stair, and waterlogged chest on x=3
         h.setBlock(new BlockPos(2, 2, 2), Blocks.WATER);
+        h.setBlock(new BlockPos(2, 2, 3), Blocks.WATER);
         h.setBlock(new BlockPos(2, 2, 4), Blocks.WATER);
-        h.setBlock(new BlockPos(3, 2, 4), Blocks.WATER);
-        h.setBlock(new BlockPos(2, 2, 3), Blocks.SEAGRASS);
+        h.setBlock(new BlockPos(3, 2, 4), Blocks.SEAGRASS);
         var stairLocal = new BlockPos(3, 2, 2);
         h.setBlock(stairLocal, Blocks.OAK_STAIRS.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true));
         var chestLocal = new BlockPos(3, 2, 3);
@@ -190,8 +190,9 @@ public class WorldEditTerrainGameTests {
         // Standard drain: removes water only, keeps waterlogged, seagrass, chest contents, and lava
         h.assertTrue(run(p, "we drain 5 --at " + coords(waterOrigin)) == 1, "we drain failed");
         h.assertTrue(h.getBlockState(new BlockPos(2, 2, 2)).isAir()
-            && h.getBlockState(new BlockPos(3, 2, 4)).isAir(), "water not drained");
-        h.assertTrue(h.getBlockState(new BlockPos(2, 2, 3)).is(Blocks.SEAGRASS), "seagrass removed without --waterlogged");
+            && h.getBlockState(new BlockPos(2, 2, 3)).isAir()
+            && h.getBlockState(new BlockPos(2, 2, 4)).isAir(), "water not drained");
+        h.assertTrue(h.getBlockState(new BlockPos(3, 2, 4)).is(Blocks.SEAGRASS), "seagrass removed without --waterlogged");
         h.assertTrue(h.getBlockState(stairLocal).getValue(BlockStateProperties.WATERLOGGED),
             "stair un-waterlogged without --waterlogged");
         h.assertTrue(h.getBlockState(chestLocal).getValue(BlockStateProperties.WATERLOGGED),
@@ -204,6 +205,7 @@ public class WorldEditTerrainGameTests {
         h.assertTrue(run(p, "we drain 5 --waterlogged --at " + coords(waterOrigin)) == 1, "we drain --waterlogged failed");
         h.assertTrue(h.getBlockState(new BlockPos(2, 2, 2)).isAir()
             && h.getBlockState(new BlockPos(2, 2, 3)).isAir()
+            && h.getBlockState(new BlockPos(2, 2, 4)).isAir()
             && h.getBlockState(new BlockPos(3, 2, 4)).isAir(), "water or seagrass not drained");
         h.assertTrue(h.getBlockState(stairLocal).is(Blocks.OAK_STAIRS)
             && !h.getBlockState(stairLocal).getValue(BlockStateProperties.WATERLOGGED),
@@ -223,7 +225,9 @@ public class WorldEditTerrainGameTests {
         // Undo restores water, seagrass, and waterlogged chest with diamonds
         h.assertTrue(run(p, "we undo") == 1, "undo drain --waterlogged failed");
         h.assertTrue(h.getBlockState(new BlockPos(2, 2, 2)).is(Blocks.WATER)
-            && h.getBlockState(new BlockPos(2, 2, 3)).is(Blocks.SEAGRASS)
+            && h.getBlockState(new BlockPos(2, 2, 3)).is(Blocks.WATER)
+            && h.getBlockState(new BlockPos(2, 2, 4)).is(Blocks.WATER)
+            && h.getBlockState(new BlockPos(3, 2, 4)).is(Blocks.SEAGRASS)
             && h.getBlockState(stairLocal).getValue(BlockStateProperties.WATERLOGGED)
             && h.getBlockState(chestLocal).getValue(BlockStateProperties.WATERLOGGED),
             "undo drain --waterlogged did not restore fluid/waterlogged states");
@@ -316,10 +320,10 @@ public class WorldEditTerrainGameTests {
         sel.getCuboid().setPos2(h.absolutePos(new BlockPos(200, 200, 200)));
         h.assertTrue(run(p, "we smooth 1") == 0, "oversized smooth selection was allowed");
 
-        // Unloaded chunk checks via ctx origin and direct API
+        // Unloaded chunk checks via build origin and direct API
         var farPos = new BlockPos(100_000, 1, 0);
         h.assertTrue(!h.getLevel().hasChunkAt(farPos), "far test chunk unexpectedly loaded");
-        h.assertTrue(run(p, "we ctx origin set 100000 1 0") == 1, "setting ctx origin failed");
+        WorldEditServerState.setBuildOrigin(p.getUUID(), farPos);
         for (var cmd : List.of("we fill stone 3", "we fillr stone 3", "we drain 3")) {
             h.assertTrue(run(p, cmd) == 0, "unloaded terrain command was allowed: " + cmd);
         }
