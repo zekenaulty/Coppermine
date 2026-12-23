@@ -89,6 +89,35 @@ public class WorldEditClipboardGameTests {
     }
 
     @GameTest(template = "test_room")
+    public static void cutKeepsATorchOnItsSupportUntilBothAreTakenAndUndoRestoresBoth(GameTestHelper h) throws Exception {
+        var p = editor(h, "Lamplighter");
+        var support = new BlockPos(2, 2, 2);
+        var torch = support.above();
+        h.setBlock(support, Blocks.STONE);
+        h.setBlock(torch, Blocks.TORCH);
+        var selection = WorldEditServerState.getSelections().getOrCreate(p.getUUID());
+        selection.clear();
+        selection.getCuboid().setPos1(h.absolutePos(support));
+        selection.getCuboid().setPos2(h.absolutePos(torch));
+
+        h.assertTrue(run(p, "worldedit cut") == 1, "cut failed");
+        h.assertTrue(h.getBlockState(support).isAir() && h.getBlockState(torch).isAir(), "the cut left a block behind");
+        var dropped = h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(torch)).inflate(4));
+        h.assertTrue(dropped.isEmpty(), "the cut knocked the torch off and dropped " + dropped.size() + " items");
+
+        var target = h.absolutePos(new BlockPos(5, 2, 2));
+        h.assertTrue(run(p, "worldedit paste --at pos " + target.getX() + " " + target.getY() + " " + target.getZ()) == 1,
+                "paste failed");
+        h.assertTrue(h.getLevel().getBlockState(target).is(Blocks.STONE) && h.getLevel().getBlockState(target.above()).is(Blocks.TORCH),
+                "the pasted cut lost its torch");
+
+        h.assertTrue(run(p, "worldedit undo 2") == 1, "undo failed");
+        h.assertTrue(h.getBlockState(support).is(Blocks.STONE) && h.getBlockState(torch).is(Blocks.TORCH),
+                "undo restored " + h.getBlockState(support) + " under " + h.getBlockState(torch));
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
     public static void aMaskedCutTakesOnlyMatchingBlocksAndLeavesItsPattern(GameTestHelper h) throws Exception {
         var p = editor(h, "Lumberjack");
         row(h, 1, Blocks.OAK_LOG, Blocks.STONE, Blocks.BIRCH_LOG);

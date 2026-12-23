@@ -2,6 +2,7 @@ package dev.zythis.coppermine.worldedit.server.clipboard;
 
 import dev.zythis.coppermine.worldedit.common.selection.SelectionState;
 import dev.zythis.coppermine.worldedit.server.pattern.BlockMask;
+import dev.zythis.coppermine.worldedit.server.pattern.BlockPattern;
 import dev.zythis.coppermine.worldedit.server.undo.EditSession;
 import dev.zythis.coppermine.worldedit.server.undo.EditOperation;
 
@@ -12,6 +13,7 @@ import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -55,6 +57,45 @@ public final class WorldEditClipboardOps {
         }
 
         return new ClipboardData(min, maxOffset, blocks, pivotOffset);
+    }
+
+    /**
+     * Clears what a cut copied and fills it with {@code leave}, as one undo step. The removal runs like a paste,
+     * without shape updates until every block is written, so a torch is not knocked off its support before its own
+     * write: it would drop an item the clipboard already holds and be missing from the undo record. The leave
+     * pattern then goes in as an ordinary fill over the same positions, so its fences and panes connect; for air
+     * that second pass changes nothing.
+     */
+    public static EditOperation cut(ServerLevel level, SelectionState selection, BlockMask mask, BlockPattern leave,
+            RandomSource random) {
+        BlockPos min = selection.getMin();
+        BlockPos max = selection.getMax();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        List<BlockPos> taken = new ArrayList<>();
+        for (int y = min.getY(); y <= max.getY(); y++) {
+            for (int z = min.getZ(); z <= max.getZ(); z++) {
+                for (int x = min.getX(); x <= max.getX(); x++) {
+                    pos.set(x, y, z);
+                    if (selection.contains(pos) && mask.test(level.getBlockState(pos))) {
+                        taken.add(pos.immutable());
+                    }
+                }
+            }
+        }
+
+        EditSession removal = EditSession.copy(level);
+        BlockState air = Blocks.AIR.defaultBlockState();
+        taken.forEach(cell -> removal.set(cell, air));
+        EditOperation removed = removal.commit();
+
+        EditSession fill = EditSession.fill(level);
+        taken.forEach(cell -> fill.set(cell, leave.pick(random)));
+        EditOperation filled = fill.commit();
+
+        // Undo replays in reverse and keeps the last write to a position, so each block returns to its original.
+        List<dev.zythis.coppermine.worldedit.server.undo.BlockChange> changes = new ArrayList<>(removed.changes());
+        changes.addAll(filled.changes());
+        return new EditOperation(level.dimension(), changes);
     }
 
     /**

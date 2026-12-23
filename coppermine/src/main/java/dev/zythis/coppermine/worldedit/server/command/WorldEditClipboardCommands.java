@@ -14,7 +14,6 @@ import dev.zythis.coppermine.worldedit.server.pattern.BlockMask;
 import dev.zythis.coppermine.worldedit.server.pattern.BlockPattern;
 import dev.zythis.coppermine.worldedit.server.preview.WorldEditPreviewManager;
 import dev.zythis.coppermine.worldedit.server.undo.EditOperation;
-import dev.zythis.coppermine.worldedit.server.WorldEditRegionOps;
 
 import java.util.EnumSet;
 
@@ -232,12 +231,13 @@ public final class WorldEditClipboardCommands {
         }
 
         ClipboardData clipboard = WorldEditClipboardOps.copy(source.getLevel(), selection, pivotOffset, mask);
-        EditOperation operation = WorldEditRegionOps.replaceBlocks(source.getLevel(), selection, mask, leave,
+        EditOperation operation = WorldEditClipboardOps.cut(source.getLevel(), selection, mask, leave,
                 source.getLevel().getRandom());
         WorldEditServerState.setClipboard(player.getUUID(), clipboard);
         WorldEditCommandUtil.recordEdit(player, operation);
 
-        long changed = operation.size();
+        // A position cleared and then refilled is one replaced block.
+        long changed = operation.changes().stream().map(change -> change.pos()).distinct().count();
         BlockPos offset = clipboard.getPivotOffset();
         source.sendSuccess(() -> Component.literal("Cut " + clipboard.getBlockCount() + " blocks"
                 + matched(clipboard, maskText) + " to the clipboard and replaced " + changed
