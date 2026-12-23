@@ -3,10 +3,13 @@ package dev.zythis.coppermine;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
 import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -107,6 +110,27 @@ public final class CompressedFuel {
     /** Whether {@code furnace}'s fuel this tick came from its reserve, so the fuel slot is not spent. */
     public static boolean drewReserve(AbstractFurnaceBlockEntity furnace) {
         return drawn == furnace;
+    }
+
+    /** The compressed block's tooltip line when its base is furnace fuel (#379). */
+    static final String FUEL_KEY = "block.coppermine.compression.fuel";
+    static final String FUEL = "Furnace fuel: burns one %s at a time. The furnace keeps the rest in reserve and drops it if broken.";
+    /** What Jade shows for a furnace's reserve (#379): the reserve lives on the server, so players can't see it otherwise. */
+    static final String RESERVE_KEY = "jade.coppermine.fuel_reserve";
+    static final String RESERVE_TEXT = "Fuel reserve: %s × %s";
+    static final String RESERVE_BREAK_KEY = "jade.coppermine.fuel_reserve.break";
+    static final String RESERVE_BREAK = "Breaking the furnace returns the unused fuel.";
+
+    public static Component fuelLine(ItemStack stack) {
+        var base = ResourceCompression.base(stack);
+        return Component.translatableWithFallback(FUEL_KEY, FUEL, new ItemStack(base).getHoverName()).withStyle(ChatFormatting.GRAY);
+    }
+
+    /** The lines Jade shows for a furnace holding {@code units} of {@code base} in reserve; none for an empty reserve. */
+    public static List<Component> reserveLines(Item base, long units) {
+        if (units <= 0 || base == null || base == Items.AIR) return List.of();
+        return List.of(Component.translatableWithFallback(RESERVE_KEY, RESERVE_TEXT, units, new ItemStack(base).getHoverName()),
+            Component.translatableWithFallback(RESERVE_BREAK_KEY, RESERVE_BREAK).withStyle(ChatFormatting.GRAY));
     }
 
     /** Drops a removed furnace's reserve as compressed blocks, highest tiers first, adding up to exactly what it held. */
