@@ -9,6 +9,7 @@ loopback, and never prints or logs the password. Nothing here knows about any pa
 import argparse
 import socket
 import struct
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -26,6 +27,33 @@ def properties(server_dir):
             key, value = line.split("=", 1)
             values[key.strip()] = value.strip()
     return values
+
+
+def listener(port, host="127.0.0.1"):
+    """The id of the process listening on host:port, or None. Uses netstat on Windows and lsof elsewhere."""
+    try:
+        if sys.platform == "win32":
+            lines = subprocess.run(["netstat", "-ano", "-p", "TCP"], capture_output=True, text=True, timeout=30).stdout
+            for fields in (line.split() for line in lines.splitlines()):
+                if len(fields) == 5 and fields[3] == "LISTENING" and fields[1] == f"{host}:{port}":
+                    return int(fields[4])
+            return None
+        out = subprocess.run(["lsof", "-nP", f"-iTCP@{host}:{port}", "-sTCP:LISTEN", "-t"],
+                             capture_output=True, text=True, timeout=30).stdout.split()
+        return int(out[0]) if out else None
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+
+
+def server_process(server_dir):
+    """The process that listens on both this folder's game port and its RCON port, on loopback, or None.
+    Holding both ports from a disposable folder's server.properties is what identifies the folder's own server."""
+    values = properties(server_dir)
+    host = values.get("server-ip") or ""
+    if host not in ("127.0.0.1", "localhost"):
+        return None
+    game = listener(values.get("server-port", "25565"))
+    return game if game is not None and game == listener(values.get("rcon.port", "25575")) else None
 
 
 def packet(request_id, kind, text):
@@ -142,7 +170,7 @@ class Rcon:
             except OSError:
                 return True
             time.sleep(2)
-        raise SystemExit("the server still answers after stop")
+        raise TimeoutError("the server still answers after stop")
 
 
 def main(argv):

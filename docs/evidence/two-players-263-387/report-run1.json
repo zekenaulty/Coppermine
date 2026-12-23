@@ -1,0 +1,705 @@
+{
+ "players": {
+  "alpha": "QA_Alpha",
+  "bravo": "QA_Bravo"
+ },
+ "profile_request": "Queued expert for this world. Recipes and shop stay on normal until the server restarts or you reopen the world. /reload keeps the current profile.\n",
+ "profile_after_restart": "Industry • expert — Specialized production lines and restricted replacements\nUse JEI and the Project Table for current recipes. Quest examples use Normal. Check /coppermine shop parts for live prices and production counts.\nBefore Refinery Works, run cobbled deepslate through the rolls and cobble through an unmeshed Quarry on Full line. Crouch-use paper to observe an automated run.\neasy — Direct assemblies and replacement parts\nnormal — Working machines and an XP shop for proven parts\nextreme — Factory-scale assemblies and volume-based shop access\n/coppermine difficulty set <mode> • restart to apply, or cancel before restart.\n",
+ "online_after_restart": "There are 2 of a max of 4 players online: QA_Alpha, QA_Bravo\n",
+ "alpha_gate_chat": [
+  "Coppermine  Opening a prepared Wilds clearing. Stay near this gate until your home is ready.",
+  "Coppermine  Your Wilds home is ready, with a native village 128 blocks away at 16617, 65, 659.",
+  "Home in the Wilds.",
+  "Coppermine  Nearby village: 16617, 65, 659 · 128 blocks from your team's first arrival. Village compass bearings include this settlement."
+ ],
+ "alpha_home": {
+  "dimension": "coppermine:wilds",
+  "pos": [
+   16745.5,
+   63.94,
+   659.5
+  ]
+ },
+ "bravo_gate_chat": [
+  "Coppermine  Wilds 190s · 4 active · fresh clearing for 0s, 123/125 chunks ready · 347 rejected, last reason Predicted clearing below sea level. Stay near the gate.",
+  "Coppermine  Your Wilds home is ready, with a native village 160 blocks away at 32399, 84, -955.",
+  "Home in the Wilds.",
+  "Coppermine  Nearby village: 32399, 84, -955 · 160 blocks from your team's first arrival. Village compass bearings include this settlement."
+ ],
+ "bravo_home": {
+  "dimension": "coppermine:wilds",
+  "pos": [
+   32399.5,
+   66.94,
+   -1114.5
+  ]
+ },
+ "homes_apart": 15754,
+ "functions": "There are 4 data pack(s) enabled: [create:dynamic_data (built-in)], [vanilla (built-in)], [mod_data], [file/mcbotty (world)]\n",
+ "pair_together": {
+  "alpha": {
+   "chat": [
+    "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+    "Teleported to 15535, 63, -951."
+   ],
+   "from": [
+    16745.5,
+    63.94,
+    659.5
+   ],
+   "to": [
+    15535.5,
+    63.0,
+    -950.5
+   ],
+   "moved": 2014,
+   "dimension": "coppermine:wilds",
+   "landing": {
+    "floor_not_air": true,
+    "floor_not_water": true,
+    "feet_air": true,
+    "head_air": true
+   }
+  },
+  "bravo": {
+   "chat": [
+    "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+    "Teleported to 31538, 67, -1093."
+   ],
+   "from": [
+    32399.5,
+    66.94,
+    -1114.5
+   ],
+   "to": [
+    31538.5,
+    67.0,
+    -1092.5
+   ],
+   "moved": 861,
+   "dimension": "coppermine:wilds",
+   "landing": {
+    "floor_not_air": true,
+    "floor_not_water": true,
+    "feet_air": true,
+    "head_air": true
+   }
+  }
+ },
+ "pair_cancel_0": {
+  "alpha": {
+   "chat": [
+    "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+    "Teleported to 17337, 67, 165.",
+    "No random teleport pending."
+   ],
+   "from": [
+    16745.5,
+    63.94,
+    659.5
+   ],
+   "to": [
+    17337.5,
+    67.0,
+    165.5
+   ],
+   "moved": 771,
+   "dimension": "coppermine:wilds",
+   "landing": {
+    "floor_not_air": true,
+    "floor_not_water": true,
+    "feet_air": true,
+    "head_air": true
+   }
+  },
+  "bravo": {
+   "chat": [
+    "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+    "Teleported to 31836, 92, -150."
+   ],
+   "from": [
+    32399.5,
+    66.94,
+    -1114.5
+   ],
+   "to": [
+    31836.5,
+    91.88,
+    -149.5
+   ],
+   "moved": 1117,
+   "dimension": "coppermine:wilds",
+   "landing": {
+    "floor_not_air": true,
+    "floor_not_water": true,
+    "feet_air": false,
+    "head_air": true
+   }
+  }
+ },
+ "pair_cancel_1": {
+  "alpha": {
+   "chat": [
+    "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+    "Random teleport cancelled."
+   ],
+   "from": [
+    16745.5,
+    63.94,
+    659.5
+   ],
+   "to": [
+    16745.5,
+    63.94,
+    659.5
+   ],
+   "moved": 0,
+   "dimension": "coppermine:wilds"
+  },
+  "bravo": {
+   "chat": [
+    "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+    "Teleported to 30905, 64, -305."
+   ],
+   "from": [
+    32399.5,
+    66.94,
+    -1114.5
+   ],
+   "to": [
+    30905.5,
+    64.0,
+    -304.5
+   ],
+   "moved": 1699,
+   "dimension": "coppermine:wilds",
+   "landing": {
+    "floor_not_air": true,
+    "floor_not_water": true,
+    "feet_air": true,
+    "head_air": true
+   }
+  }
+ },
+ "pair_cancel": {
+  "alpha": {
+   "chat": [
+    "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+    "Random teleport cancelled."
+   ],
+   "from": [
+    16745.5,
+    63.94,
+    659.5
+   ],
+   "to": [
+    16745.5,
+    63.94,
+    659.5
+   ],
+   "moved": 0,
+   "dimension": "coppermine:wilds"
+  },
+  "bravo": {
+   "chat": [
+    "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+    "Teleported to 30905, 64, -305."
+   ],
+   "from": [
+    32399.5,
+    66.94,
+    -1114.5
+   ],
+   "to": [
+    30905.5,
+    64.0,
+    -304.5
+   ],
+   "moved": 1699,
+   "dimension": "coppermine:wilds",
+   "landing": {
+    "floor_not_air": true,
+    "floor_not_water": true,
+    "feet_air": true,
+    "head_air": true
+   }
+  }
+ },
+ "pair_kick_0": {
+  "alpha": {
+   "chat": [
+    "Searching for a safe destination. Use /coppermine rtp cancel to stop."
+   ],
+   "in_world": false,
+   "from": [
+    16745.5,
+    63.94,
+    659.5
+   ],
+   "after_rejoin": [
+    16745.5,
+    63.94,
+    659.5
+   ],
+   "moved_after_rejoin": 0
+  },
+  "bravo": {
+   "chat": [
+    "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+    "QA_Alpha left the game",
+    "Teleported to 30641, 77, -820."
+   ],
+   "from": [
+    32399.5,
+    66.94,
+    -1114.5
+   ],
+   "to": [
+    30641.5,
+    77.0,
+    -819.5
+   ],
+   "moved": 1783,
+   "dimension": "coppermine:wilds",
+   "landing": {
+    "floor_not_air": true,
+    "floor_not_water": true,
+    "feet_air": true,
+    "head_air": true
+   }
+  },
+  "alpha_screen": "net.minecraft.client.gui.screens.DisconnectedScreen"
+ },
+ "pair_kick": {
+  "alpha": {
+   "chat": [
+    "Searching for a safe destination. Use /coppermine rtp cancel to stop."
+   ],
+   "in_world": false,
+   "from": [
+    16745.5,
+    63.94,
+    659.5
+   ],
+   "after_rejoin": [
+    16745.5,
+    63.94,
+    659.5
+   ],
+   "moved_after_rejoin": 0
+  },
+  "bravo": {
+   "chat": [
+    "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+    "QA_Alpha left the game",
+    "Teleported to 30641, 77, -820."
+   ],
+   "from": [
+    32399.5,
+    66.94,
+    -1114.5
+   ],
+   "to": [
+    30641.5,
+    77.0,
+    -819.5
+   ],
+   "moved": 1783,
+   "dimension": "coppermine:wilds",
+   "landing": {
+    "floor_not_air": true,
+    "floor_not_water": true,
+    "feet_air": true,
+    "head_air": true
+   }
+  },
+  "alpha_screen": "net.minecraft.client.gui.screens.DisconnectedScreen"
+ },
+ "pair_hub_0": {
+  "alpha": {
+   "chat": [
+    "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+    "Random teleport cancelled after changing worlds."
+   ],
+   "from": [
+    16745.5,
+    63.94,
+    659.5
+   ],
+   "to": [
+    0.5,
+    64.0,
+    31.5
+   ],
+   "moved": 16757,
+   "dimension": "minecraft:overworld"
+  },
+  "bravo": {
+   "chat": [
+    "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+    "Teleported to 32209, 76, 302."
+   ],
+   "from": [
+    32399.5,
+    66.94,
+    -1114.5
+   ],
+   "to": [
+    32209.5,
+    76.0,
+    302.5
+   ],
+   "moved": 1430,
+   "dimension": "coppermine:wilds",
+   "landing": {
+    "floor_not_air": true,
+    "floor_not_water": true,
+    "feet_air": true,
+    "head_air": true
+   }
+  }
+ },
+ "pair_hub": {
+  "alpha": {
+   "chat": [
+    "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+    "Random teleport cancelled after changing worlds."
+   ],
+   "from": [
+    16745.5,
+    63.94,
+    659.5
+   ],
+   "to": [
+    0.5,
+    64.0,
+    31.5
+   ],
+   "moved": 16757,
+   "dimension": "minecraft:overworld"
+  },
+  "bravo": {
+   "chat": [
+    "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+    "Teleported to 32209, 76, 302."
+   ],
+   "from": [
+    32399.5,
+    66.94,
+    -1114.5
+   ],
+   "to": [
+    32209.5,
+    76.0,
+    302.5
+   ],
+   "moved": 1430,
+   "dimension": "coppermine:wilds",
+   "landing": {
+    "floor_not_air": true,
+    "floor_not_water": true,
+    "feet_air": true,
+    "head_air": true
+   }
+  }
+ },
+ "restart": {
+  "attempt": 1,
+  "from": [
+   32399.5,
+   66.94,
+   -1114.5
+  ],
+  "chat_before_stop": [
+   "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+   "Hello from FTB Library!"
+  ],
+  "pending_at_stop": true,
+  "after_restart": [
+   32399.5,
+   66.94,
+   -1114.5
+  ],
+  "moved_by_restart": 0,
+  "dimension_after_restart": "coppermine:wilds",
+  "next_rtp": {
+   "chat": [
+    "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+    "Teleported to 32654, 72, -261."
+   ],
+   "seconds": 2.5,
+   "to": [
+    32654.5,
+    72.0,
+    -260.5
+   ],
+   "moved": 891,
+   "landing": {
+    "floor_not_air": true,
+    "floor_not_water": true,
+    "feet_air": true,
+    "head_air": true
+   }
+  }
+ },
+ "hub_solo_before": {
+  "alpha": {
+   "quarry/solar_kindled": false,
+   "hydraulics/first_turn": false,
+   "hydraulics/gear_train": false,
+   "hydraulics/field_work": false
+  },
+  "bravo": {
+   "quarry/solar_kindled": false,
+   "hydraulics/first_turn": false,
+   "hydraulics/gear_train": false,
+   "hydraulics/field_work": false
+  }
+ },
+ "hub_receiver_owned": "Modified block data of 19, 64, 18\n",
+ "hub_bystander": {
+  "kindled": true,
+  "owner": "19, 64, 18 has the following block data: [I; 1679442464, -333366409, -2034852553, -2136616947]\n",
+  "alpha_dimension": "coppermine:wilds",
+  "bravo_distance": 2.9,
+  "chat": {
+   "alpha": [],
+   "bravo": []
+  },
+  "facts": {
+   "alpha": {
+    "quarry/solar_kindled": false,
+    "hydraulics/first_turn": false,
+    "hydraulics/gear_train": false,
+    "hydraulics/field_work": false
+   },
+   "bravo": {
+    "quarry/solar_kindled": false,
+    "hydraulics/first_turn": false,
+    "hydraulics/gear_train": false,
+    "hydraulics/field_work": false
+   }
+  }
+ },
+ "copy": "Successfully cloned 378 block(s)\n",
+ "copy_receiver_owned": "Nothing changed. The specified properties already have these values\n",
+ "copy_bystander": {
+  "kindled": true,
+  "owner": "119, 64, 18 has the following block data: [I; 1679442464, -333366409, -2034852553, -2136616947]\n",
+  "alpha_dimension": "coppermine:wilds",
+  "bravo_distance": 2.9,
+  "chat": {
+   "alpha": [],
+   "bravo": []
+  },
+  "facts": {
+   "alpha": {
+    "quarry/solar_kindled": true,
+    "hydraulics/first_turn": false,
+    "hydraulics/gear_train": false,
+    "hydraulics/field_work": false
+   },
+   "bravo": {
+    "quarry/solar_kindled": false,
+    "hydraulics/first_turn": false,
+    "hydraulics/gear_train": false,
+    "hydraulics/field_work": false
+   }
+  }
+ },
+ "claims_origin": [
+  32399,
+  66,
+  -1115
+ ],
+ "claims_rules": {
+  "config": [
+   "no_wilderness: false",
+   "no_wilderness_dimensions: [\"coppermine:wilds\"]",
+   "max_claimed_chunks: 20000"
+  ],
+  "claim_spot": "Claimed chunks: 25\n",
+  "claim_east": "Claimed chunks: 4225\n",
+  "claim_west": "Claimed chunks: 4225\n",
+  "spot_info": "Location: coppermine:wilds [2024, -70]\nOwner: QA_Alpha / 641a4220ec213b7786b69d3780a5d00d\nForce Loaded: false\n",
+  "party_create": [
+   "Incorrect argument for command",
+   "...ams party create McBotty_Pair<--[HERE]"
+  ],
+  "party_invite": [
+   "<QA_Alpha @McBotty_Pair> Invited QA_Bravo"
+  ],
+  "party_join": [
+   "<System @McBotty_Pair> QA_Bravo has joined your party!",
+   "Coppermine  Nearby village: 16646, 65, 652 · 99 blocks from your team's first arrival. Village compass bearings include this settlement."
+  ],
+  "party_info": "== McBotty_Pair [party] ==\nLong Team ID: 56cd9e46-f0f4-4932-a136-b6100a1a4a73\nShort Team ID: McBotty_Pair#56cd9e46\nOwner: QA_Alpha\nMembers:\n- QA_Alpha\n- QA_Bravo\n"
+ },
+ "claims_none": {
+  "chat": [
+   "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+   "No safe random destination found. Try again after 5 seconds."
+  ],
+  "seconds": 23.6,
+  "from": [
+   32399.5,
+   66.0,
+   -1114.5
+  ],
+  "to": [
+   32399.5,
+   66.0,
+   -1114.5
+  ],
+  "moved": 0
+ },
+ "claims_no_access": {
+  "chat": [
+   "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+   "No safe random destination found. Try again after 5 seconds."
+  ],
+  "seconds": 23.6,
+  "from": [
+   32399.5,
+   66.0,
+   -1114.5
+  ],
+  "to": [
+   32399.5,
+   66.0,
+   -1114.5
+  ],
+  "moved": 0
+ },
+ "claims_owner": {
+  "chat": [
+   "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+   "Teleported to 31290, 64, -1335."
+  ],
+  "seconds": 1.0,
+  "from": [
+   32399.5,
+   66.0,
+   -1114.5
+  ],
+  "to": [
+   31290.5,
+   64.0,
+   -1334.5
+  ],
+  "moved": 1131,
+  "landing": {
+   "floor_not_air": true,
+   "floor_not_water": true,
+   "feet_air": true,
+   "head_air": true
+  },
+  "in_alpha_claims": true,
+  "claim_info": "Location: coppermine:wilds [1955, -84]\nOwner: QA_Alpha / 641a4220ec213b7786b69d3780a5d00d\nForce Loaded: false\n"
+ },
+ "claims_teammate": {
+  "chat": [
+   "Searching for a safe destination. Use /coppermine rtp cancel to stop.",
+   "Teleported to 30768, 69, -1626."
+  ],
+  "seconds": 12.0,
+  "from": [
+   32399.5,
+   66.0,
+   -1114.5
+  ],
+  "to": [
+   30768.5,
+   69.0,
+   -1625.5
+  ],
+  "moved": 1709,
+  "landing": {
+   "floor_not_air": true,
+   "floor_not_water": true,
+   "feet_air": true,
+   "head_air": true
+  },
+  "in_alpha_claims": true,
+  "claim_info": "Location: coppermine:wilds [1923, -102]\nOwner: McBotty_Pair / 56cd9e46f0f44932a136b6100a1a4a73\nForce Loaded: false\n"
+ },
+ "team_check": "== McBotty_Pair [party] ==\nLong Team ID: 56cd9e46-f0f4-4932-a136-b6100a1a4a73\nShort Team ID: McBotty_Pair#56cd9e46\nOwner: QA_Alpha\nMembers:\n- QA_Alpha\n- QA_Bravo\n",
+ "hub_team_before": {
+  "alpha": {
+   "quarry/solar_kindled": true,
+   "hydraulics/first_turn": false,
+   "hydraulics/gear_train": false,
+   "hydraulics/field_work": false
+  },
+  "bravo": {
+   "quarry/solar_kindled": false,
+   "hydraulics/first_turn": false,
+   "hydraulics/gear_train": false,
+   "hydraulics/field_work": false
+  }
+ },
+ "hub_teammate": {
+  "kindled": true,
+  "owner_set": "Nothing changed. The specified properties already have these values\n",
+  "owner": "19, 64, 18 has the following block data: [I; 1679442464, -333366409, -2034852553, -2136616947]\n",
+  "alpha_dimension": "coppermine:wilds",
+  "bravo_distance": 2.9,
+  "chat": {
+   "alpha": [],
+   "bravo": []
+  },
+  "facts": {
+   "alpha": {
+    "quarry/solar_kindled": true,
+    "hydraulics/first_turn": false,
+    "hydraulics/gear_train": false,
+    "hydraulics/field_work": false
+   },
+   "bravo": {
+    "quarry/solar_kindled": false,
+    "hydraulics/first_turn": false,
+    "hydraulics/gear_train": false,
+    "hydraulics/field_work": false
+   }
+  }
+ },
+ "copy_teammate": {
+  "kindled": true,
+  "owner_set": "Nothing changed. The specified properties already have these values\n",
+  "owner": "119, 64, 18 has the following block data: [I; 1679442464, -333366409, -2034852553, -2136616947]\n",
+  "alpha_dimension": "coppermine:wilds",
+  "bravo_distance": 2.9,
+  "chat": {
+   "alpha": [],
+   "bravo": []
+  },
+  "facts": {
+   "alpha": {
+    "quarry/solar_kindled": true,
+    "hydraulics/first_turn": false,
+    "hydraulics/gear_train": false,
+    "hydraulics/field_work": false
+   },
+   "bravo": {
+    "quarry/solar_kindled": true,
+    "hydraulics/first_turn": false,
+    "hydraulics/gear_train": false,
+    "hydraulics/field_work": false
+   }
+  }
+ },
+ "hub_team_rejoined": {
+  "alpha": {
+   "quarry/solar_kindled": true,
+   "hydraulics/first_turn": false,
+   "hydraulics/gear_train": false,
+   "hydraulics/field_work": false
+  },
+  "bravo": {
+   "quarry/solar_kindled": true,
+   "hydraulics/first_turn": false,
+   "hydraulics/gear_train": false,
+   "hydraulics/field_work": false
+  }
+ }
+}

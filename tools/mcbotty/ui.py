@@ -177,7 +177,10 @@ class Session:
                 self.click("join", "Join Server")
                 typed = True
             elif name == "DisconnectedScreen":
+                # Numbered after any frames already in the folder, so a resumed scenario keeps the earlier ones.
                 self.disconnects += 1
+                while (self.bridge.evidence / f"{self.name.lower()}-disconnected-{self.disconnects}.png").exists():
+                    self.disconnects += 1
                 self.frame(f"{self.name.lower()}-disconnected-{self.disconnects}")
                 self.click("join", "Back")
                 typed = False

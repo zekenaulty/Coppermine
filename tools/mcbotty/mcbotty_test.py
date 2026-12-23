@@ -1,6 +1,8 @@
 import contextlib
 import io
 import json
+import os
+import shutil
 import socket
 import struct
 import sys
@@ -418,6 +420,22 @@ class Rcon(unittest.TestCase):
             rcon.main(["--server-dir", str(self.dir), "time", "query", "daytime"])
         self.assertEqual(out.getvalue().strip(), "ran time query daytime")
         self.assertNotIn(FakeRcon.PASSWORD, out.getvalue())
+
+    @unittest.skipUnless(sys.platform == "win32" or shutil.which("lsof"), "needs netstat or lsof")
+    def test_a_hung_server_is_found_only_by_holding_both_of_its_ports(self):
+        game = socket.socket()
+        game.bind(("127.0.0.1", 0))
+        game.listen()
+        try:
+            port = game.getsockname()[1]
+            self.write()
+            with (self.dir / "server.properties").open("a", encoding="utf-8") as out:
+                out.write(f"server-port={port}\n")
+            self.assertEqual(rcon.server_process(self.dir), os.getpid())
+            game.close()
+            self.assertIsNone(rcon.server_process(self.dir))
+        finally:
+            game.close()
 
 
 try:

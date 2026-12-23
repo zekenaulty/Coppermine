@@ -16,7 +16,8 @@ more if the restart case has to retry) by stopping it and launching DIGEST again
             then Alpha is kicked (a disconnect); both, then Alpha is sent to the Hub (a dimension change). Bravo's
             search should finish each time, and Alpha should stay where it was
   restart   Bravo starts an rtp and the server stops 21 ticks later; after the restart Bravo has not moved, and its
-            next rtp travels as usual. Retried if the trip finished before the stop
+            next rtp travels as usual. Retried if the trip finished before the stop or never started (a cooldown).
+            A server that hangs while stopping is recorded in shutdown_hangs, with a thread dump, and ended
   hub-solo  the Hub's Kindled Skyfire receiver, made Alpha's while Alpha is in its Wilds home and Bravo (not on
             Alpha's team) is beside it, then 30 s; then the same rig cloned 100 blocks east, outside the Hub, made
             Alpha's the same way. Only Alpha, the owner, should sign solar_kindled, and only from the copy
@@ -31,7 +32,10 @@ report.json holds each step's chat (per player), RCON replies, positions and ver
 import argparse
 import json
 import math
+import os
 import re
+import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -75,7 +79,10 @@ class Server:
         self.address = f"127.0.0.1:{props.get('server-port', '25565')}"
         self.evidence = Path(evidence)
         self.digest, self.heap = digest, heap
-        self.launches = 0
+        # Server logs are numbered per evidence folder; a resumed scenario carries on after the highest one.
+        logs = self.evidence.parent.glob(f"{self.evidence.name}-server-*.log")
+        self.launches = max((int(n) for n in (log.stem.rsplit("-", 1)[1] for log in logs) if n.isdigit()), default=0)
+        self.hangs = []
 
     def run(self, step, command):
         reply = self.rcon.command(command)
@@ -101,10 +108,58 @@ class Server:
     def uuid(self, player):
         return re.search(r"\[I; (-?\d+), (-?\d+), (-?\d+), (-?\d+)\]", self.run("uuid", f"data get entity {player} UUID")).groups()
 
-    def stop(self, step):
-        with (self.evidence / "server-commands.jsonl").open("a", encoding="utf-8") as out:
-            out.write(json.dumps({"step": step, "command": "stop", "wall": time.strftime("%Y-%m-%dT%H:%M:%S")}) + "\n")
-        self.rcon.stop()
+    def stop(self, step, function=None):
+        """Stop the server, by RCON or by running a function that stops it, and wait until it is gone. A server that
+        still answers three minutes later is recorded in self.hangs and ended; returns that record, or None."""
+        if function:
+            self.run(step, f"function {function}")
+        else:
+            with (self.evidence / "server-commands.jsonl").open("a", encoding="utf-8") as out:
+                out.write(json.dumps({"step": step, "command": "stop",
+                                      "wall": time.strftime("%Y-%m-%dT%H:%M:%S")}) + "\n")
+            try:
+                self.rcon.command("stop")
+            except (ConnectionError, OSError):
+                pass
+        self.rcon.close()
+        try:
+            self.rcon.wait_stopped(180)
+            return None
+        except TimeoutError:
+            return self.end_hung(step)
+
+    def end_hung(self, step):
+        """The server began to stop but did not finish. Keep who it still lists and its threads, then end the process
+        that holds both of this folder's loopback ports. Players were saved before the hang; chunks since the last
+        autosave are lost, which is fine for a disposable QA world."""
+        hang = {"step": step, "wall": time.strftime("%Y-%m-%dT%H:%M:%S"), "launch": self.launches}
+        try:
+            hang["still_listed"] = self.run(step, "list")
+        except (ConnectionError, OSError) as error:
+            hang["still_listed"] = f"no reply: {error}"
+        finally:
+            self.rcon.close()
+        pid = rcon.server_process(self.dir)
+        if pid is None:
+            raise SystemExit("the server still answers after stop, and no single process holds its ports")
+        home = os.environ.get("JAVA_HOME")
+        jstack = shutil.which("jstack") or (shutil.which("jstack", path=str(Path(home) / "bin")) if home else None)
+        if jstack:
+            dump = self.evidence / f"server-hang-{len(self.hangs) + 1}.jstack"
+            with open(dump, "w", encoding="utf-8") as out:
+                subprocess.run([str(jstack), str(pid)], stdout=out, stderr=subprocess.STDOUT, timeout=120)
+            hang["threads"] = dump.name
+            text = dump.read_text(encoding="utf-8", errors="replace")
+            server = re.search(r'^"Server thread".*?\n\n', text, re.S | re.M)
+            if server:
+                hang["server_thread"] = [line.strip() for line in server.group(0).splitlines()[1:12]]
+        # A JVM's own shutdown hook would wait for the stuck server thread, so end it outright.
+        os.kill(pid, getattr(signal, "SIGKILL", signal.SIGTERM))
+        self.rcon.wait_stopped(60)
+        hang["ended"] = True
+        self.hangs.append(hang)
+        print(f"server hung while stopping ({step}); ended it", file=sys.stderr)
+        return hang
 
     def launch(self):
         """Start DIGEST in the server folder again, in the background, and wait until it answers RCON."""
@@ -139,18 +194,14 @@ class Pair:
 
     def restart(self, step, before_start=None, stop_function=None):
         """Stop the server (by RCON, or by a function that stops it), optionally change its files, start it again and
-        bring both players back."""
-        if stop_function:
-            self.server.run(step, f"function {stop_function}")
-            self.server.rcon.close()
-            self.server.rcon.wait_stopped()
-        else:
-            self.server.stop(step)
+        bring both players back. Returns the hang record if the server had to be ended, else None."""
+        hang = self.server.stop(step, stop_function)
         time.sleep(10)  # let the old server's Gradle run finish and release the world
         if before_start:
             before_start()
         self.server.launch()
         self.join()
+        return hang
 
 
 def say(session, step, command):
@@ -340,16 +391,23 @@ def pairs(pair, report):
 # -------------------------------------------------------------------------------------------------------- restart
 def restart_case(pair, report):
     server, bravo = pair.server, pair.bravo
-    # The case counts only if Bravo's search was still waiting when the server stopped; a trip that finished within
-    # the 21 ticks is retried, up to three restarts.
-    for attempt in range(3):
+    # The case counts only if Bravo's search had started and was still waiting when the server stopped. A trip that
+    # finished within the 21 ticks, or a request that never started (a cooldown), is retried, up to four restarts.
+    # Every attempt is kept, across runs of this phase, in restart_attempts.
+    attempts = report.setdefault("restart_attempts", [])
+    for attempt in range(4):
         gather(pair)
         before = server.pos(bravo.name)
         mark = bravo.chat_mark()
         result = report["restart"] = {"attempt": attempt, "from": before}
-        pair.restart("restart-pending", stop_function="mcbotty:bravo_rtp_then_stop")
-        result["chat_before_stop"] = bravo.chat_since(mark)
-        result["pending_at_stop"] = not any("Teleported to" in line for line in result["chat_before_stop"])
+        attempts.append(result)
+        hang = pair.restart("restart-pending", stop_function="mcbotty:bravo_rtp_then_stop")
+        if hang:
+            result["shutdown_hang"] = {key: hang.get(key) for key in ("wall", "still_listed", "threads")}
+        chat = result["chat_before_stop"] = bravo.chat_since(mark)
+        result["started"] = any("Searching for a safe destination" in line for line in chat)
+        result["pending_at_stop"] = result["started"] and not any(
+            word in line for line in chat for word in DONE if word != "Already searching")
         result["after_restart"] = server.pos(bravo.name)
         result["moved_by_restart"] = distance(before, result["after_restart"])
         result["dimension_after_restart"] = server.dimension(bravo.name)
@@ -536,6 +594,8 @@ def main():
     pair = Pair(args)
     out = pair.evidence / "report.json"
     report = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+    # Every server that hung while stopping, across runs of this scenario on the same evidence folder.
+    pair.server.hangs = report.setdefault("shutdown_hangs", [])
     steps = {"setup": setup, "homes": homes, "pairs": pairs, "restart": restart_case, "hub-solo": hub_solo,
              "claims": claims, "hub-team": hub_team}
     for phase in (PHASES if args.phase == ["all"] else args.phase):
