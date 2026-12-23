@@ -57,13 +57,23 @@ Running notes for [#506](https://github.com/zekenaulty/Coppermine/issues/506), k
 
 **Status:** fixed by hand edit. A face could carry a `state` hint generated from blockstates (lit, powered, open) so the describer sees it.
 
-## 6. Cut-outs that don't register
+## 6. Cut-outs that don't register (the oak door)
 
-**Seen:** door windows painted slightly off the game's cut-out leave a sliver of painted frame inside each pane, and the hinge crosses a window. The item door shows the same offset.
+**Seen:** the owner judged the first door unacceptable: "the blurs add depth and the graphic itself is damaged".
+- The painter turned each pane into a recessed, shaded box with a tan back wall and soft shadows.
+- It moved the window up, and darkened the door's edges with a blurred gradient.
+- The game's cut-out then punched the holes where the panes belong, leaving shaded sills inside them and cutting the muntins and the hinge.
+- Code (despill) could only hide this; the fix belongs in the text.
 
-**Description fix:** limited. Words help ("the four panes sit exactly on the cut-out"), but the real fix is spatial. The tile lab's lantern study found native higher-resolution references reduce drift, and part-fitting into model UV regions can recover a misplaced part. That fitting is still experimental there.
+**Text repairs, then reruns:**
+1. **Profiles:** every cut-out kind now says magenta is empty space the game cuts away: no shadow, glow, glaze, blur or recess, and crisp edges. The door profile says the magenta squares are holes straight through the door, with no glass, back wall, sill or recess.
+2. **Door family:** painted flat and evenly lit: no depth-of-field blur, vignette, cast shadow or darkened edges. Hinges cross only solid wood.
+3. **Oak door record:** "lighter in focus" and "heavier shadow" are gone; the panes are holes on the magenta squares.
 
-**Status:** open; measured by the finish `checks`.
+   Result: the blur and the dark edges went, and the hinge moved to the rail. The panes were still painted as boxes, placed slightly high.
+4. **The record chose the guided layout** (`"guide": "guided"` on the face): the enlarged original instead of a bare silhouette. The painter now follows the original's frame and cross bars, and the holes line up. The near-black check fell from 0.99% to 0.28%. A thin sill remains at the foot of the upper panes.
+
+**Lesson:** a silhouette leaves the painter free to design its own window. Where a cut-out's place matters, the description should pick the guided layout. Profiles are now tracked in stale checks (`profiles.json#<kind>`), so changing one flags masters painted since tracking began.
 
 ## 7. Animated textures
 

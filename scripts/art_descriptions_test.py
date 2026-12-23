@@ -190,6 +190,15 @@ class DescriptionsTest(unittest.TestCase):
         family.write_text(json.dumps(dict(settings, calibrate=0.5)), encoding="utf-8")
         self.assertEqual(self.art.entries("t:block/loam")[0]["calibrate"], 0.5)
         self.assertEqual(self.art.affected(material="soil", library=self.library)[0][2], "painted")
+        # The technical profile's words are tracked too: changing the tile profile flags the master.
+        profiles_path = self.art.root / "profiles.json"
+        saved = profiles_path.read_text(encoding="utf-8")
+        profiles = json.loads(saved)
+        profiles["kinds"]["tile"] += " Keep it calm."
+        profiles_path.write_text(json.dumps(profiles), encoding="utf-8")
+        self.assertEqual(self.art.affected(material="soil", library=self.library)[0][2], "stale")
+        profiles_path.write_text(saved, encoding="utf-8")
+        self.assertEqual(self.art.affected(material="soil", library=self.library)[0][2], "painted")
         soil = self.art.layer_path("materials", "soil")
         oak = self.art.layer_path("materials", "honey_oak").read_bytes()
         soil.write_text(json.dumps({"id": "soil", "text": "Darker soil."}), encoding="utf-8")

@@ -99,7 +99,7 @@ class Art:
                 continue
             kind = face.get("kind") or ("silhouette" if ":item/" in texture else family.get("kind", "guided"))
             entry = {"target": texture, "kind": kind, "object": asset}
-            for key in ("layout", "anchors", "base", "boxes", "regions", "calibrate", "quality"):
+            for key in ("layout", "anchors", "base", "boxes", "regions", "guide", "calibrate", "quality"):
                 value = face.get(key, family.get(key) if key in ("layout", "anchors", "calibrate") else None)
                 if value is not None:
                     entry[key] = value
@@ -233,6 +233,12 @@ class Art:
                        self.rules(painted["object"], painted["target"])}
             if painted.get("style"):
                 current.add(("style", *self.source(self.layer_path("styles", painted["style"]))))
+            # A master painted since profiles were tracked also records its technical profile's words.
+            kinds = json.loads((self.root / "profiles.json").read_text(encoding="utf-8"))["kinds"]
+            for layer, source, _ in painted["rules"]:
+                if layer == "profile":
+                    text = kinds.get(source.split("#", 1)[1])
+                    current.add(("profile", source, sha(text) if text else "missing"))
         except (KeyError, ValueError) as exc:
             return [str(exc)]
         recorded = {tuple(rule) for rule in painted["rules"]}

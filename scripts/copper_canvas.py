@@ -233,9 +233,17 @@ def reference_image(words, library):
     return canvas.png(image)
 
 
+def profile_key(entry):
+    """The technical profile a plan entry is painted with: its kind, or for a door the guide it uses."""
+    if entry["kind"] == "door":
+        return "door_" + entry.get("guide", "silhouette" if entry["target"].startswith("minecraft:") else "guided")
+    return entry["kind"]
+
+
 def recorded_rules(entry, words, art):
     """The rules a master is painted from, as [layer, source, hash], for stale checks."""
-    rules = [["style", *words["style_source"]]]
+    key = profile_key(entry)
+    rules = [["style", *words["style_source"]], ["profile", f"profiles.json#{key}", sha(words["kinds"][key])]]
     if entry.get("object"):
         rules += [[layer, source, digest] for layer, source, digest, _ in art.rules(entry["object"], entry["target"])]
     return rules
@@ -277,9 +285,9 @@ def build(entry, library, sources, words, art=None):
         images.append((f"silhouette of {target}", canvas.png(guides.silhouette(source))))
     elif kind == "door":
         bottom = sources.image(entry["bottom"])
-        style_of = entry.get("guide", "silhouette" if target.startswith("minecraft:") else "guided")
-        images.append((f"door layout of {target} and {entry['bottom']}", canvas.png(guides.door(source, bottom, style_of))))
-        parts[1] = words["kinds"]["door_" + style_of]
+        key = profile_key(entry)
+        images.append((f"door layout of {target} and {entry['bottom']}", canvas.png(guides.door(source, bottom, key[5:]))))
+        parts[1] = words["kinds"][key]
     reference = reference_image(words, library) if entry.get("reference", True) else None
     if reference is not None:
         images.append((f"style reference {words['reference_image']}", reference))

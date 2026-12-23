@@ -8,12 +8,12 @@
   ],
   "identity": "A two-block oak door with a shallow timber frame, a left-side hinge strip, a right-side handle edge, and a four-pane upper window pattern. The lower leaf stays solid with panel divisions, while the upper leaf keeps the window openings and the door item shows the whole closed leaf upright.",
   "art_direction": {
-    "composition": "Build it as a straight-on flat wooden door made of two stacked textures that read as one object when placed together. Keep the upper half lighter in focus with the window crossbars and the lower half more solid and weighty, with the same framing and side hardware positions preserved.",
-    "palette": "Warm honey oak with deeper brown joints and framing, plus cool dark iron for the fittings and a small pale metal accent for the latch or hinge edge. Keep the wood luminous and earthy, with subdued contrast so the openings remain easy to read.",
+    "composition": "A straight-on flat wooden door made of two stacked textures that read as one object when placed together, the upper half with its four panes and the lower half solid boards, with the same framing and side hardware positions.",
+    "palette": "Warm honey oak with deeper brown joints and framing, and cool dark iron for the fittings. Even light; contrast comes from joints and ink, not shadow.",
     "details": "Two substantial forged iron strap hinges with tapered spear-shaped ends cross the boards from the hinge side, fixed with faceted rivets, and a heavy iron ring pull sits at the handle edge; broad plank faces with hand-planed facets and darker seams between boards.",
     "character": "A sturdy frontier door with a crafted, clockwork-world feel: practical, familiar, and a little refined by careful joinery. It should feel built rather than ornate, with the wood doing most of the visual work.",
-    "upper_leaf_openings": "Keep the four-pane window arrangement clearly cut out on the top texture, with the crossbars centered and the surrounding frame thick enough to read at a glance.",
-    "lower_leaf_solidity": "Treat the lower texture as solid boards and frame panels, giving it more uninterrupted timber area and slightly heavier shadow at the panel recesses.",
+    "upper_leaf_openings": "The four panes are holes: flat magenta exactly where Image 1 has them, divided by a cross of flat oak bars exactly as wide as the grey bars between the squares, inside a plain oak frame.",
+    "lower_leaf_solidity": "The lower texture is solid boards and frame panels, with crisp darker joints.",
     "item_icon": "The inventory icon should present the whole closed door as a single upright silhouette, preserving the side hinge strip and the window placement while simplifying tiny wear marks."
   },
   "preserve": [
@@ -27,7 +27,9 @@
     "Adding extra windows, knobs, braces, or cutouts not present in the original layout.",
     "Changing the number or placement of the window panes.",
     "Making the door look metal, stone, or heavily ornate.",
-    "Introducing perspective, background, text, or scene elements."
+    "Glass, a recessed window box, a sill, shadow or blur inside the panes",
+    "Blurred, vignetted or darkened edges",
+    "Introducing perspective, background, text or scene elements"
   ],
   "faces": {
     "minecraft:block/oak_door_bottom": {
@@ -37,11 +39,12 @@
     },
     "minecraft:block/oak_door_top": {
       "part": "Upper door leaf, showing the four-pane window openings and surrounding frame.",
-      "direction": "Straight-on front view; preserve the cutout window positions and the top rail thickness."
+      "direction": "Straight-on front view: the four panes stay flat magenta holes exactly on the magenta squares of Image 1, divided by the cross of bars the original draws; the top rail and frame around them flat oak, and the upper strap hinge crosses the solid rail above the panes, never a pane.",
+      "guide": "guided"
     },
     "minecraft:item/oak_door": {
       "part": "Inventory representation of the full closed door, combining the upper windowed half and lower solid half in one icon.",
-      "direction": "Front-facing upright door icon with the same silhouette and hardware positions."
+      "direction": "Front-facing upright door icon with the same silhouette and hardware positions; its four panes stay flat magenta holes exactly where the shape has them."
     }
   },
   "shared": [],
