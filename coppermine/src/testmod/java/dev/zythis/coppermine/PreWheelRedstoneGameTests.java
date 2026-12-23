@@ -72,7 +72,7 @@ public final class PreWheelRedstoneGameTests {
     private static final int GRIT_PER_DUST = 4, CRAFTER_DUST = 56, REWARD_DUST = 6, RPM = 8;
     /** All 56 dust from zero, and what is left after the 6 dust the quest cards give a solo player first. */
     private static final int GOAL = CRAFTER_DUST * GRIT_PER_DUST, AFTER_REWARDS = (CRAFTER_DUST - REWARD_DUST) * GRIT_PER_DUST;
-    private static final long[] SEEDS = {432, 1432, 2432, 3432, 4432, 5432, 6432, 7432};
+    static final long[] SEEDS = {432, 1432, 2432, 3432, 4432, 5432, 6432, 7432};
     private static final long LIMIT = 2_000_000;
 
     private static Item grit() {
@@ -92,7 +92,7 @@ public final class PreWheelRedstoneGameTests {
     }
 
     /** A gearbox at x carrying the shaft on east and turning a Millstone above it. */
-    private static BlockPos millstone(GameTestHelper h, int x) {
+    static BlockPos millstone(GameTestHelper h, int x) {
         var level = h.getLevel();
         var gearbox = h.absolutePos(new BlockPos(x, 4, 4));
         level.setBlockAndUpdate(gearbox, AllBlocks.GEARBOX.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
@@ -112,7 +112,7 @@ public final class PreWheelRedstoneGameTests {
         return settled(h, gauge, machines, RPM);
     }
 
-    private static Map<String, Object> settled(GameTestHelper h, BlockPos gauge, List<BlockPos> machines, int rpm) {
+    static Map<String, Object> settled(GameTestHelper h, BlockPos gauge, List<BlockPos> machines, int rpm) {
         var level = h.getLevel();
         var meter = HydraulicRigGameTests.meter(level, gauge);
         h.assertTrue(meter != null && Math.abs(meter.getSpeed()) == rpm && !meter.isOverStressed(),
@@ -142,7 +142,7 @@ public final class PreWheelRedstoneGameTests {
     }
 
     /** Takes everything the handler lets go of, by item. */
-    private static Map<Item, Integer> drain(IItemHandler inventory) {
+    static Map<Item, Integer> drain(IItemHandler inventory) {
         var taken = new LinkedHashMap<Item, Integer>();
         for (int slot = 0; slot < inventory.getSlots(); slot++) {
             var stack = inventory.extractItem(slot, 64, false);
@@ -157,7 +157,7 @@ public final class PreWheelRedstoneGameTests {
 
     // ---------------- the milling run ----------------
 
-    private record Run(long seed, long ticksAfterRewards, long milledAfterRewards, long ticks, long milled,
+    record Run(long seed, long ticksAfterRewards, long milledAfterRewards, long ticks, long milled,
                        int grit, long starvedMillTicks, long millTicks, long supplied) {
         Map<String, Object> json() {
             var out = new LinkedHashMap<String, Object>();
@@ -179,7 +179,7 @@ public final class PreWheelRedstoneGameTests {
      * With them, the Millstones share only what the crucibles have made. Afterwards the Millstones finish what they
      * hold, uncounted, so the next seed starts idle.
      */
-    private static Run run(GameTestHelper h, long seed, List<BlockPos> millAt, List<BlockPos> crucibleAt) {
+    static Run run(GameTestHelper h, long seed, List<BlockPos> millAt, List<BlockPos> crucibleAt) {
         var level = h.getLevel();
         var grit = grit();
         var mills = millAt.stream().map(at -> (MillstoneBlockEntity) level.getBlockEntity(at)).toList();
@@ -254,12 +254,12 @@ public final class PreWheelRedstoneGameTests {
         LogUtils.getLogger().info(MARKER + new GsonBuilder().disableHtmlEscaping().create().toJson(report));
     }
 
-    private static void restoreRandom(GameTestHelper h) {
+    static void restoreRandom(GameTestHelper h) {
         h.getLevel().random.setSeed(RandomSource.create().nextLong());
     }
 
     /** The test recipe is the one Create picks for Cobbled Deepslate, with exactly the yields under test. */
-    private static Map<String, Object> experiment(GameTestHelper h) {
+    static Map<String, Object> experiment(GameTestHelper h) {
         var holder = h.getLevel().getRecipeManager().byKey(Copperline.id("test/millstone_deepslate_redstone_experiment")).orElse(null);
         h.assertTrue(holder != null && holder.value() instanceof MillingRecipe, "the test Millstone recipe did not load");
         var recipe = (MillingRecipe) holder.value();
@@ -646,7 +646,7 @@ public final class PreWheelRedstoneGameTests {
      * Up to four Deepslate Core crucibles past the Millstones. A gearbox at (5,4,4) turns two on the line, at x = 6
      * and 7, and two on a branch either side of it, at z = 3 and 5. The first ones listed are used first.
      */
-    private static List<BlockPos> crucibleBank(GameTestHelper h, int count) {
+    static List<BlockPos> crucibleBank(GameTestHelper h, int count) {
         var level = h.getLevel();
         level.setBlockAndUpdate(h.absolutePos(new BlockPos(5, 4, 4)), AllBlocks.GEARBOX.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
         var spots = List.of(Map.entry(new BlockPos(6, 4, 4), Direction.NORTH), Map.entry(new BlockPos(5, 4, 3), Direction.EAST),

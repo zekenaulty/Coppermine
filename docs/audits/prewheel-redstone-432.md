@@ -116,6 +116,7 @@ The Nether generates normally on every start ([world starts](../world-starts.md)
 6. **The press's iron block is the heaviest early sifting bill:** 81 iron nuggets, 324 cobble through the Fiber Mesh, unless pockets pay raw iron.
 7. **The 21-crafter grid needs two small water wheels at 8 RPM.** It draws 336 SU, and one small wheel gives 256 (see [Seven tubes to a working pair](#seven-tubes-to-a-working-pair)).
 8. **Gearing doesn't close the gap to the wheels.** Two Millstones at 256 RPM on an industrial mill reach 56 dust in 6.5 minutes. A hopper-fed pair at 8 RPM takes about 2 minutes on a fifth of the deepslate (see [Geared production](#geared-production-speed-supply-and-stress)).
+9. **An Industrial Heavy Water Mill can be built before the wheels on Expert and Extreme.** No prerequisite is missing. Gathering about 400 logs and 336 andesite is the main cost (see [An Industrial Heavy Water Mill before the wheels](#an-industrial-heavy-water-mill-before-the-wheels)).
 
 ## Geared production: speed, supply and stress
 
@@ -243,3 +244,97 @@ After the wheels, deepslate supply limits redstone, not processing. One Deepslat
 | Extreme | 336 SU | overstressed | runs | 887 ticks (44 s) | yes |
 
 **A first water wheel can't turn the wheel grid alone.** At 8 RPM the 21 crafters draw 336 SU, and one small water wheel supplies 256 SU. A second small wheel is enough. Quest and JEI guidance should say so where it teaches powering the crafters.
+
+## An Industrial Heavy Water Mill before the wheels
+
+The owner's second request of 22 December. In each fresh profile, can a player build an Industrial Heavy Water Mill before any Crushing Wheels, and what does it cost? [`HeavyMillBeforeWheelsGameTests`](../../coppermine/src/testmod/java/dev/zythis/coppermine/HeavyMillBeforeWheelsGameTests.java) runs the build on Expert and on Extreme. CI run 51201372399 (the build lines match run 51199531191 exactly) measured it. **Measurement only.** Balance and rewards are unchanged.
+
+How each run builds the mill:
+1. **A fresh player.** None of the hydraulic lessons and no Crushing Wheel knowledge. Every input starts as gathered oak logs, andesite, iron ingots or copper ingots. Buckets are crafted, filled with water, and refilled when the table hands them back.
+2. **Recipes.**
+   - Each part uses the profile's own recipe if the profile ships one. Both profiles have one in this chain: the gear stage, with one Mill Bushing on Expert and two on Extreme.
+   - Every other part uses one of 24 live recipes. For each, the test checks that a crafting grid laid out for it makes that recipe and no other.
+3. **The workshop comes first:** a Project Table, a Mechanical Press, a Mechanical Saw and a small water wheel to turn them. The test fails if anything is pressed before the press exists, or cut before the saw exists.
+4. **The Project Table refuses the heavy plan before the lesson.** The click returns nothing and the table reports the heavy-line knowledge as missing.
+5. **The gauge lesson on the player's own rig.** Four large water wheels in a flume drive six doubling stages, all taken from the stock.
+   - Copper on a wheel hub signs the first reading, whose reward is the gauges.
+   - Copper on the gauge at 256 RPM signs `geared_line` and `heavy_line`.
+   - The rig's 4 wheels and 12 cogs then go back into the stock and into the mills.
+6. **Fabrication at the table:** 16 Heavy, then 4 Advanced, then 1 Industrial Heavy Water Mill. The table returned all 15 empty buckets.
+7. **Under load.** The fabricated item is placed as the mill and geared to 256 RPM. It then drives two Deepslate Core crucibles and two Millstones for one 56-dust run on the first seed.
+
+Fixtures are not in the bill:
+- the flume's stone and water;
+- the two gauges, which the test places itself because quest claims don't run in GameTests;
+- the copper ingot held for the inspections, which goes back into the stock;
+- the load: two Millstones, two crucibles and their gearboxes.
+
+| | Expert | Extreme |
+|---|---|---|
+| Project Table before the lesson | refused (heavy line missing) | refused (heavy line missing) |
+| Lesson reading | 256 RPM, 2,048 SU, 4 large wheels, 6 stages | same |
+| Earned | `first_turn`, `geared_line`, `heavy_line` | same |
+| Gear stages | 96, one bushing each | 96, two bushings each |
+| Mill Bushings (Pressure Frames cut) | 96 (12) | 192 (24) |
+| Fabricated | 16 Heavy, 4 Advanced, 1 Industrial | same |
+| Under load | 256 RPM, 4,096 of 32,768 SU, no overstress | same |
+| 56 dust on the first seed | 7,491 ticks (6.2 minutes), 880 deepslate, Millstones idle 0.1% | same |
+
+### Setup bill
+
+The workshop is built once and kept. The mill column includes the lesson rig, because the rig's wheels and cogs end up in the mills.
+
+| | Workshop (both profiles) | Mill on Expert | Mill on Extreme |
+|---|---:|---:|---:|
+| Oak logs | 8 | 396 | 396 |
+| Andesite | 8 | 328 | 328 |
+| Iron ingots | 14 | 70 | 94 |
+| Copper ingots | 1 | 12 | 24 |
+| Crafting-grid crafts | 20 | 1,209 | 1,221 |
+| Logs stripped with an axe | 8 | 396 | 396 |
+| Casings applied by hand | 2 | 42 | 42 |
+| Items pressed | 3 | 36 | 72 |
+| Frames cut | 0 | 12 | 24 |
+| Buckets filled | 0 | 15 | 15 |
+
+In total, Expert gathers 404 oak logs, 336 andesite, 84 iron ingots and 13 copper ingots. Extreme gathers 404, 336, 108 and 25.
+
+The chain also crafts 64 large water wheels, 96 large cogwheels, 200 cogwheels, 26 gearboxes and 44 Andesite Casings. Each run leaves a few spares: 6 shafts, 3 buckets, 6 iron nuggets, a plank and 4 slabs.
+
+### Machine time
+
+Measured on creative motors at each speed:
+
+| Job | 8 RPM | 256 RPM |
+|---|---:|---:|
+| One ingot put on a depot under a press | 129 ticks | 13 ticks |
+| A stack on a depot, per sheet | 228.8 ticks (8 ingots) | 11.0 ticks (64 ingots) |
+| One Pressure Frame put into an upward saw | 196 ticks | 19 ticks |
+| Frames fed as the saw empties, per frame | 214.3 ticks (12 frames) | 20.9 ticks (24 frames) |
+| Stress drawn | press 64 SU, saw 32 SU | press 2,048 SU, saw 1,024 SU |
+
+A depot stack is pressed one item per stroke, and at 8 RPM each item takes longer than a fresh single load. The saw accepted one frame at a time.
+
+On the workshop's small water wheel at 8 RPM, the press and saw draw 96 of its 256 SU. Pressing single loads and cutting one frame after another, in series:
+
+| | Expert | Extreme |
+|---|---:|---:|
+| Pressing | 39 × 129 = 5,031 ticks (4.2 minutes) | 75 × 129 = 9,675 ticks (8.1 minutes) |
+| Cutting | 2,572 ticks for 12 frames (2.1 minutes, measured) | about 5,140 ticks for 24 frames (4.3 minutes) |
+| Machine time | about 6.3 minutes | about 12.4 minutes |
+
+At 256 RPM the same work takes under 40 seconds on Expert and about 70 seconds on Extreme. A press and a saw at 256 RPM need 3,072 SU, though, which is more than the lesson rig's 2,048 SU.
+
+**Running time.** The fabricated mill's line reached 56 dust in 7,491 ticks (6.2 minutes) on the first seed, inside the 5.8–7.1 minute range the placed mill gave in [Geared production](#geared-production-speed-supply-and-stress).
+
+### What it shows
+
+1. **No prerequisite blocks the build on Expert or Extreme.** The Geared Large Water Wheel fallback was not needed. The chain uses pressing, cutting, applying casings by hand and stripping logs. No Crushing Wheel, crushing recipe or redstone input appears anywhere in it.
+2. **The gauges come from the first reading's reward.** Crafting a gauge instead takes a compass, which needs one redstone dust. On Extreme that is the one place this chain touches redstone, and only if the player skips the reward.
+3. **Gathering is the real cost, not machine time:**
+   - 404 oak logs, 336 andesite and 84 (Expert) or 108 (Extreme) iron ingots;
+   - 1,229 (Expert) or 1,241 (Extreme) crafting-grid crafts;
+   - 404 logs stripped by hand and 44 casings applied by hand.
+
+   Extreme's extra bushings add 24 iron, 12 copper, 36 presses and 12 cuts.
+4. **The lesson rig itself gives 2,048 SU at 256 RPM.** The finished Industrial Heavy Water Mill gives 32,768 SU at the same speed.
