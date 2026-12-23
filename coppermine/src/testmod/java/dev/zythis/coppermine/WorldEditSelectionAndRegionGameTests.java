@@ -9,6 +9,7 @@ import dev.zythis.coppermine.worldedit.server.WorldEditLimits;
 import dev.zythis.coppermine.worldedit.server.WorldEditRegionOps;
 import dev.zythis.coppermine.worldedit.server.WorldEditServerState;
 import dev.zythis.coppermine.worldedit.server.pattern.BlockMask;
+import dev.zythis.coppermine.worldedit.server.pattern.WorldEditPatternParser;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -361,6 +362,39 @@ public class WorldEditSelectionAndRegionGameTests {
                 new BlockPos(-30_000_000, -2048, -30_000_000),
                 new BlockPos(29_999_999, 2047, 29_999_999)) == Long.MAX_VALUE,
             "WorldEditLimits.volume overflowed instead of saturating");
+
+        // Fully unloaded shifted selection: commands return 0 and direct ops throw without loading chunks
+        selectCuboid(h, p, new BlockPos(1, 1, 1), new BlockPos(1, 1, 1));
+        h.assertTrue(run(p, "we sel shift 100000 east") == 1, "shift to unloaded chunk failed");
+        h.assertTrue(!h.getLevel().hasChunkAt(sel.getMin()), "shifted test chunk unexpectedly loaded");
+        for (var cmd : List.of("we sel size", "we size", "we count stone", "we distr", "we center stone")) {
+            h.assertTrue(run(p, cmd) == 0, "unloaded selection command was allowed: " + cmd);
+        }
+        h.assertTrue(!h.getLevel().hasChunkAt(sel.getMin()), "selection command loaded unloaded chunk");
+        var stonePattern = WorldEditPatternParser.parsePattern("stone");
+        for (Runnable directCall : List.<Runnable>of(
+                () -> WorldEditRegionOps.measure(h.getLevel(), sel),
+                () -> WorldEditRegionOps.count(h.getLevel(), sel, BlockMask.ANY),
+                () -> WorldEditRegionOps.distribution(h.getLevel(), sel),
+                () -> WorldEditRegionOps.center(h.getLevel(), sel, stonePattern, h.getLevel().getRandom()))) {
+            boolean threw = false;
+            try {
+                directCall.run();
+            } catch (IllegalStateException expected) {
+                threw = true;
+            }
+            h.assertTrue(threw, "direct WorldEditRegionOps call accepted unloaded selection");
+        }
+        h.assertTrue(!h.getLevel().hasChunkAt(sel.getMin()), "direct WorldEditRegionOps call loaded unloaded chunk");
+
+        // Partially unloaded expanded selection within maxBlocks: must reject without loading chunks
+        selectCuboid(h, p, new BlockPos(1, 1, 1), new BlockPos(1, 1, 1));
+        h.assertTrue(run(p, "we sel expand 100000 east") == 1, "expand into unloaded chunk failed");
+        h.assertTrue(!h.getLevel().hasChunkAt(sel.getMax()), "expanded test far chunk unexpectedly loaded");
+        for (var cmd : List.of("we size", "we count stone", "we distr", "we center stone")) {
+            h.assertTrue(run(p, cmd) == 0, "partially unloaded selection command was allowed: " + cmd);
+        }
+        h.assertTrue(!h.getLevel().hasChunkAt(sel.getMax()), "partially unloaded command loaded far chunk");
 
         var noWand = CopperlineGameTests.actor(h.getLevel(), new GameProfile(UUID.randomUUID(), "NoWandSel"));
         var stand = h.absolutePos(new BlockPos(0, 1, 0));

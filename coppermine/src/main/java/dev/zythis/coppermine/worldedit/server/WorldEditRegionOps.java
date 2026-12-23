@@ -284,6 +284,19 @@ public final class WorldEditRegionOps {
         return changes.commit();
     }
 
+    /**
+     * Returns true when every chunk intersecting {@code selection} at a valid build height is already loaded,
+     * avoiding synchronous chunk loads (#397).
+     */
+    public static boolean areSelectionChunksLoaded(ServerLevel level, SelectionState selection) {
+        BlockPos min = selection.getMin();
+        BlockPos max = selection.getMax();
+        if (max.getY() < level.getMinBuildHeight() || min.getY() >= level.getMaxBuildHeight()) {
+            return true;
+        }
+        return level.hasChunksAt(min.getX(), min.getZ(), max.getX(), max.getZ());
+    }
+
     /** Bounding dimensions and block counts for a selection (#397). */
     public record RegionStats(long width, long height, long depth, long totalBlocks, long nonAirBlocks) {
     }
@@ -294,6 +307,9 @@ public final class WorldEditRegionOps {
 
     /** Measures bounding dimensions, total interior blocks, and non-air blocks for any selection mode (#397). */
     public static RegionStats measure(ServerLevel level, SelectionState selection) {
+        if (!areSelectionChunksLoaded(level, selection)) {
+            throw new IllegalStateException("Selection spans unloaded chunks.");
+        }
         BlockPos min = selection.getMin();
         BlockPos max = selection.getMax();
         long width = (long) max.getX() - min.getX() + 1L;
@@ -321,6 +337,9 @@ public final class WorldEditRegionOps {
 
     /** Counts blocks inside {@code selection} matching {@code mask} (#397). */
     public static long count(ServerLevel level, SelectionState selection, BlockMask mask) {
+        if (!areSelectionChunksLoaded(level, selection)) {
+            throw new IllegalStateException("Selection spans unloaded chunks.");
+        }
         BlockPos min = selection.getMin();
         BlockPos max = selection.getMax();
         long matched = 0;
@@ -343,6 +362,9 @@ public final class WorldEditRegionOps {
 
     /** Returns block counts inside {@code selection}, sorted by descending count then block id (#397). */
     public static List<BlockCount> distribution(ServerLevel level, SelectionState selection) {
+        if (!areSelectionChunksLoaded(level, selection)) {
+            throw new IllegalStateException("Selection spans unloaded chunks.");
+        }
         BlockPos min = selection.getMin();
         BlockPos max = selection.getMax();
         Map<ResourceLocation, Long> counts = new HashMap<>();
@@ -398,6 +420,9 @@ public final class WorldEditRegionOps {
             SelectionState selection,
             BlockPattern pattern,
             RandomSource random) {
+        if (!areSelectionChunksLoaded(level, selection)) {
+            throw new IllegalStateException("Selection spans unloaded chunks.");
+        }
         EditSession changes = EditSession.fill(level);
         for (BlockPos cell : centerCells(selection.getMin(), selection.getMax())) {
             changes.set(cell, pattern.pick(random));

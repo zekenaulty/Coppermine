@@ -2,6 +2,7 @@ package dev.zythis.coppermine.worldedit.server.command;
 
 import dev.zythis.coppermine.worldedit.common.selection.SelectionState;
 import dev.zythis.coppermine.worldedit.server.WorldEditLimits;
+import dev.zythis.coppermine.worldedit.server.WorldEditRegionOps;
 import dev.zythis.coppermine.worldedit.server.WorldEditServerState;
 import dev.zythis.coppermine.worldedit.server.pattern.BlockMask;
 import dev.zythis.coppermine.worldedit.server.pattern.BlockPattern;
@@ -30,6 +31,11 @@ public final class WorldEditCommandUtil {
             return null;
         }
         if (!WorldEditLimits.allow(source, WorldEditLimits.volume(selection.getMin(), selection.getMax()), "The selection")) {
+            return null;
+        }
+        if (!WorldEditRegionOps.areSelectionChunksLoaded(source.getLevel(), selection)) {
+            source.sendFailure(Component.literal(
+                    "Selection spans unloaded chunks. Move closer or shrink the selection."));
             return null;
         }
         return selection;
