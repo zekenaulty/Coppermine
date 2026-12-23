@@ -392,7 +392,7 @@ def selected(plan, only, art=None):
                             for e in (art or Art(ART)).entries(entry["object"])]
             except KeyError as exc:
                 print(f"missing description: {exc.args[0]}")
-        elif entry["kind"] != "derive":
+        elif entry["kind"] not in ("derive", "recolor"):
             entries.append(entry)
     return [e for e in entries if not only or e["target"] in only or e.get("object") in only]
 
@@ -420,15 +420,20 @@ def retire_rejected(plan, library, art=None, dry_run=False, plan_name=None):
 
 
 def register_derived(plan, library):
-    """Record textures a mod composes from another texture; pack rebuilds them from that texture's master."""
-    path = library.root / "derived.json"
-    known = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
-    for entry in plan["jobs"]:
-        if entry.get("kind") == "derive":
-            known[entry["target"]] = entry["from"]
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(known, indent=2, sort_keys=True), encoding="utf-8")
-    return known
+    """Record textures built at pack time from another texture's master: ones a mod composes from pieces of
+    another (derive, in derived.json) and colour variants (recolor, in recolored.json)."""
+    found = {}
+    for kind, name in (("derive", "derived.json"), ("recolor", "recolored.json")):
+        path = library.root / name
+        known = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+        for entry in plan["jobs"]:
+            if entry.get("kind") == kind and not entry.get("rejected"):
+                known[entry["target"]] = entry["from"]
+        if known:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(known, indent=2, sort_keys=True), encoding="utf-8")
+        found[kind] = known
+    return found["derive"]
 
 
 def paint(args):
@@ -566,6 +571,21 @@ def pack(args):
             continue
         image = guides.derive(Image.open(master), sources.image(base_name), sources.image(target_name),
                               sources.image(base_name).width * args.size // 16)
+        target = out / Sources.entry(target_name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        image.save(target)
+        written += 1
+    recolored = library.root / "recolored.json"
+    for target_name, base_name in (json.loads(recolored.read_text(encoding="utf-8")).items() if recolored.is_file() else []):
+        master = library.master_path(base_name)
+        if (args.only and target_name not in args.only and base_name not in args.only) or not master.is_file() \
+                or library.master_path(target_name).is_file() or animated(target_name, sources):
+            continue  # a variant painted in its own right wins over its recolour
+        record = json.loads(master.with_suffix(".json").read_text(encoding="utf-8"))
+        variant = guides.recolor(Image.open(master), sources.image(base_name), sources.image(target_name))
+        target_source = sources.image(target_name)
+        image = edition(variant, dict(record, alpha=target_source.getchannel("A").getextrema()[0] < 255),
+                        target_source.width * args.size // 16, target_source)
         target = out / Sources.entry(target_name)
         target.parent.mkdir(parents=True, exist_ok=True)
         image.save(target)

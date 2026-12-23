@@ -176,6 +176,21 @@ class GuidesTest(unittest.TestCase):
         self.assertTrue((out[0:3, 0:3] == rgba[0:3, 0:3]).all())
         self.assertTrue((out[12:, :, 3] == 0).all())
 
+    def test_recolor_lands_on_the_variants_colour_and_keeps_ink_neutral(self):
+        rng = np.random.default_rng(3)
+        def game(rgb):
+            pixels = np.clip(np.array(rgb, float) + rng.normal(0, 8, (16, 16, 3)), 0, 255).astype(np.uint8)
+            return Image.fromarray(pixels, "RGB").convert("RGBA")
+        oak, teal = game((190, 150, 90)), game((40, 140, 130))
+        master = np.array(Image.new("RGB", (64, 64), (200, 140, 70)))
+        master[30:34] = (40, 40, 40)  # an ink joint
+        variant = np.asarray(guides.recolor(Image.fromarray(master), oak, teal)).astype(int)
+        body = variant[:28].reshape(-1, 3).mean(axis=0)
+        self.assertGreater(body[1], body[0] + 40)   # teal: green and blue well above red
+        self.assertGreater(body[2], body[0] + 40)
+        joint = variant[31, 10]
+        self.assertLess(max(joint) - min(joint), 25)  # the ink stays close to grey
+
     def test_checks_report_black_where_the_game_draws_and_leftover_magenta(self):
         source = Image.new("RGBA", (16, 16), (150, 110, 70, 255))
         source.paste((0, 0, 0, 0), (0, 12, 16, 16))       # transparent strip, never counted

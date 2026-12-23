@@ -193,6 +193,38 @@ def calibrate(image, source, strength=0.6):
     return Image.fromarray((_rgb(shifted) + .5).astype(np.uint8))
 
 
+def _stats(source):
+    """Lab mean, lightness spread and colour spread of a game texture's solid pixels."""
+    rgba = np.asarray(source.convert("RGBA"), dtype=np.float64)
+    solid = rgba[..., 3] >= 128
+    lab = _lab(rgba[..., :3][solid] if solid.any() else rgba[..., :3].reshape(-1, 3))
+    return lab.mean(axis=0), max(lab[..., 0].std(), 2.0), max(float(np.hypot(lab[..., 1].std(), lab[..., 2].std())), 1.0)
+
+
+def recolor(master, base, target, keep=0.3):
+    """A colour variant from one painted master (red wool from white wool, spruce planks from oak): the painting
+    lands on the game variant's average colour, keeps `keep` of its own lean away from the game's base, and its
+    lightness and colour variation scale as the game variant's do against the base. Brushwork and layout stay;
+    only the game textures' statistics are used, never their pixels."""
+    (base_mean, base_l, base_c), (goal_mean, goal_l, goal_c) = _stats(base), _stats(target)
+    lab = _lab(np.asarray(master.convert("RGB"), dtype=np.float64))
+    own = lab.reshape(-1, 3).mean(axis=0)
+    shifted = np.empty_like(lab)
+    shifted[..., 0] = goal_mean[0] + keep * (own[0] - base_mean[0]) + (lab[..., 0] - own[0]) * (goal_l / base_l)
+    # Colour as a complex number a + ib. A coloured master is turned and scaled so its mean lands on the goal and a
+    # colourless pixel (an ink joint) stays colourless; a near-neutral master (white wool) takes the goal's hue
+    # by a plain shift, so its shadows are dyed too. Between the two the methods blend.
+    z = lab[..., 1] + 1j * lab[..., 2]
+    o = complex(own[1], own[2])
+    g = complex(goal_mean[1], goal_mean[2]) + keep * (o - complex(base_mean[1], base_mean[2]))
+    turned = z * (g / o) if abs(o) > 1e-6 else z
+    shifted_z = (z - o) * (goal_c / base_c) + g
+    w = float(np.clip((abs(o) - 4) / 10, 0, 1))
+    z2 = w * turned + (1 - w) * shifted_z
+    shifted[..., 1], shifted[..., 2] = z2.real, z2.imag
+    return Image.fromarray((_rgb(shifted) + .5).astype(np.uint8))
+
+
 def derive(master, base, derived, size):
     """Rebuild a texture that a mod composes from pieces of another (a connected-texture sheet, a short or piston
     variant) from the painted master of that other texture.

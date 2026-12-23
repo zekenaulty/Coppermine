@@ -75,6 +75,7 @@ Each kind decides what images go with the prompt, labelled "Image 1", "Image 2" 
 | `silhouette` | a flat grey shape on magenta, made from the game texture's alpha only | Cut to the game's alpha. Used for items, glass, torches and other cut-outs. |
 | `door` | both halves of a door stacked as one tall guide (silhouette or enlarged) | Split back into the upper and lower textures, each cut to its alpha. One request paints a matching door. |
 | `derive` | no request | Rebuilt at pack time from another texture's master, texel by texel. Used for Create's connected casings (`*_connected`) and short variants. |
+| `recolor` | no request | A colour variant rebuilt at pack time from one painted master (`{"target": "minecraft:block/red_wool", "kind": "recolor", "from": "minecraft:block/white_wool"}`). The painting changes as the game's variant differs from the game's base: its average lands on the variant's colour, ink stays neutral, brushwork and layout stay. Used for dyed families and woods that share a layout. A variant painted in its own right wins. |
 
 Where a painting and the game's cut-out don't quite meet, leftover guide magenta is refilled from neighbouring paint (`despill`); only strong magenta counts, so violet and pink paint stay.
 
