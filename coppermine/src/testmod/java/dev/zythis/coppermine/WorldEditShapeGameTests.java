@@ -54,8 +54,10 @@ public class WorldEditShapeGameTests {
         for (var at : BlockPos.betweenClosed(from, to)) h.setBlock(at, Blocks.AIR);
     }
 
+    /** The rounded ellipse of radii rx + 1/2 and rz + 1/2, as upstream WorldEdit's cylinder (#397). */
     private static boolean inEllipse(int x, int z, int rx, int rz) {
-        return (long) x * x * rz * rz + (long) z * z * rx * rx <= (long) rx * rx * rz * rz;
+        long a = 2L * rx + 1, b = 2L * rz + 1;
+        return 4L * x * x * b * b + 4L * z * z * a * a <= a * a * b * b;
     }
 
     /** #397: a solid cone has the full base, nests each layer inside the one below and ends in a one-block tip. */
@@ -66,7 +68,12 @@ public class WorldEditShapeGameTests {
             h.assertTrue(cone.contains(new BlockPos(x, 0, z)) == inEllipse(x, z, 3, 2),
                 "the base of a 3 by 2 cone " + (inEllipse(x, z, 3, 2) ? "misses " : "has ") + x + "," + z);
         h.assertTrue(cone.contains(new BlockPos(3, 0, 0)) && cone.contains(new BlockPos(0, 0, 2))
-            && !cone.contains(new BlockPos(3, 0, 1)) && !cone.contains(new BlockPos(0, 0, 3)), "the unequal radii are not kept");
+            && cone.contains(new BlockPos(3, 0, 1)) && cone.contains(new BlockPos(3, 0, -1))
+            && !cone.contains(new BlockPos(3, 0, 2)) && !cone.contains(new BlockPos(0, 0, 3)),
+            "the unequal radii are not kept, or the base has a one-block nub");
+        var base = new HashSet<>(WorldEditShapeOps.cylinderCells(3, 2, 1, 0));
+        h.assertTrue(cone.stream().filter(c -> c.getY() == 0).collect(java.util.stream.Collectors.toSet()).equals(base),
+            "the base of a 3 by 2 cone is not the base of a 3 by 2 cylinder");
         for (var cell : cone) {
             h.assertTrue(cell.getY() >= 0 && cell.getY() < 4, "a cone cell sits outside its height: " + cell);
             if (cell.getY() > 0) h.assertTrue(cone.contains(cell.below()), "cone cell " + cell + " overhangs the layer below");
@@ -75,19 +82,76 @@ public class WorldEditShapeGameTests {
         h.assertTrue(top.equals(List.of(new BlockPos(0, 3, 0))), "the cone does not end in a one-block tip: " + top);
 
         // Small radii and heights still make sensible cones.
-        h.assertTrue(WorldEditShapeOps.coneCells(1, 1, 1, false).size() == 5, "a radius-one, one-high cone is not a five-block cross");
+        h.assertTrue(WorldEditShapeOps.coneCells(1, 1, 1, false).size() == 9, "a radius-one, one-high cone is not a three-by-three square");
         var spire = new HashSet<>(WorldEditShapeOps.coneCells(1, 1, 3, false));
-        h.assertTrue(spire.size() == 7 && spire.contains(new BlockPos(0, 2, 0)) && spire.contains(new BlockPos(0, 1, 0)),
-            "a radius-one, three-high cone is not a cross with a two-block spire: " + spire);
-        // Hollow, the spire keeps its arms, shaft and tip, and leaves its base open in the middle.
+        h.assertTrue(spire.size() == 11 && spire.contains(new BlockPos(0, 2, 0)) && spire.contains(new BlockPos(0, 1, 0)),
+            "a radius-one, three-high cone is not a three-by-three base with a two-block spire: " + spire);
+        // Hollow, the spire keeps its base ring, shaft and tip, and leaves its base open in the middle.
         var hollowSpire = new HashSet<>(spire);
         hollowSpire.remove(BlockPos.ZERO);
         h.assertTrue(new HashSet<>(WorldEditShapeOps.coneCells(1, 1, 3, true)).equals(hollowSpire),
-            "a hollow spire is not its arms, shaft and tip: " + WorldEditShapeOps.coneCells(1, 1, 3, true));
+            "a hollow spire is not its base ring, shaft and tip: " + WorldEditShapeOps.coneCells(1, 1, 3, true));
         h.assertTrue(new HashSet<>(WorldEditShapeOps.coneCells(2, 2, 1, true)).equals(new HashSet<>(WorldEditShapeOps.coneCells(2, 2, 1, false))),
             "a one-high hollow cone is not the full disc");
         h.assertTrue(WorldEditShapeOps.coneCells(0, 2, 3, false).isEmpty() && WorldEditShapeOps.coneCells(2, 2, 0, true).isEmpty(),
             "a cone without size placed blocks");
+        h.succeed();
+    }
+
+    /**
+     * #397: round shapes measure radius plus half a block, as upstream WorldEdit and our brushes do. So every circle and
+     * ellipse has flat sides at least three blocks long at its axes instead of a one-block nub, and a cone is a stack of
+     * cylinder layers whose whole radii shrink evenly to a one-block tip.
+     */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void roundShapesHaveNoOneBlockNubs(GameTestHelper h) {
+        for (int r = 1; r <= 8; r++) {
+            var cylinder = new HashSet<>(WorldEditShapeOps.cylinderCells(r, r, 1, 0));
+            var sphere = new HashSet<>(WorldEditShapeOps.sphereCells(r, 0));
+            for (var shape : List.of(cylinder, sphere)) {
+                String name = (shape == cylinder ? "cylinder" : "sphere") + " of radius " + r;
+                h.assertTrue(shape.contains(new BlockPos(r, 0, 0)) && !shape.contains(new BlockPos(r + 1, 0, 0)),
+                    "the " + name + " does not reach exactly its radius");
+                h.assertTrue(shape.contains(new BlockPos(r, 0, 1)) && shape.contains(new BlockPos(r, 0, -1))
+                    && shape.contains(new BlockPos(1, 0, r)) && shape.contains(new BlockPos(-1, 0, r)),
+                    "the " + name + " has a one-block nub at an axis");
+            }
+            h.assertTrue(sphere.contains(new BlockPos(0, r, 1)) && sphere.contains(new BlockPos(1, r, 0)),
+                "the sphere of radius " + r + " has a one-block nub at its pole");
+        }
+        // Upstream's cylinder sizes: radius 2 is 21 blocks a layer, 3 is 37, 5 is 97.
+        h.assertTrue(WorldEditShapeOps.cylinderCells(2, 2, 1, 0).size() == 21 && WorldEditShapeOps.cylinderCells(3, 3, 1, 0).size() == 37
+            && WorldEditShapeOps.cylinderCells(5, 5, 1, 0).size() == 97, "a cylinder layer is not upstream's size");
+        var ellipsoid = new HashSet<>(WorldEditShapeOps.ellipsoidCells(5, 3, 4, 0));
+        h.assertTrue(ellipsoid.contains(new BlockPos(5, 0, 1)) && ellipsoid.contains(new BlockPos(1, 3, 0))
+            && ellipsoid.contains(new BlockPos(0, 1, 4)), "the ellipsoid has a one-block nub at an axis");
+
+        int[][] cones = {{5, 5, 5}, {5, 3, 4}, {6, 6, 7}, {8, 4, 3}, {4, 4, 9}};
+        for (var size : cones) {
+            int rx = size[0], rz = size[1], height = size[2];
+            var cone = new HashSet<>(WorldEditShapeOps.coneCells(rx, rz, height, 0));
+            int lastX = Integer.MAX_VALUE, lastZ = Integer.MAX_VALUE;
+            for (int y = 0; y < height; y++) {
+                int layerX = -1, layerZ = -1;
+                for (var cell : cone) if (cell.getY() == y) {
+                    layerX = Math.max(layerX, cell.getX());
+                    layerZ = Math.max(layerZ, cell.getZ());
+                }
+                var layer = new HashSet<BlockPos>();
+                for (var cell : cone) if (cell.getY() == y) layer.add(new BlockPos(cell.getX(), 0, cell.getZ()));
+                var slice = new HashSet<BlockPos>();
+                for (int x = -layerX; x <= layerX; x++) for (int z = -layerZ; z <= layerZ; z++)
+                    if (inEllipse(x, z, layerX, layerZ)) slice.add(new BlockPos(x, 0, z));
+                h.assertTrue(layer.equals(slice),
+                    "layer " + y + " of the " + rx + " by " + rz + " by " + height + " cone is not a cylinder slice");
+                h.assertTrue(layerX <= lastX && layerZ <= lastZ, "the " + rx + " by " + rz + " by " + height + " cone widens at layer " + y);
+                lastX = layerX;
+                lastZ = layerZ;
+            }
+            h.assertTrue(lastX == 0 && lastZ == 0, "the " + rx + " by " + rz + " by " + height + " cone does not end in a one-block tip");
+        }
+        // Whole radii fall evenly: one block a layer when the height is the radius plus one.
+        for (int y = 0; y < 7; y++) h.assertTrue(WorldEditShapeOps.coneLayerRadius(6, y, 7) == 6 - y, "a 6-wide, 7-high cone does not taper one block a layer");
         h.succeed();
     }
 
