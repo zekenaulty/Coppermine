@@ -422,8 +422,40 @@ public final class FlintlockTiersAndUpgradesGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "test_room", timeoutTicks = 60)
+    /**
+     * #275: the shock arc once found no candidates at all, so its area query couldn't see the room's zombies yet. Hold
+     * the room's chunks and start only once their entities have loaded, so every area query below sees its fixtures.
+     */
+    @GameTest(template = "test_room", timeoutTicks = 200)
     public static void shiftWheelBeltSelectionAndAllSpecialRoundEffectsWorkInRealCombat(GameTestHelper h) {
+        var level = h.getLevel();
+        var box = h.getBounds();
+        var chunks = new java.util.ArrayList<net.minecraft.world.level.ChunkPos>();
+        for (int x = (int) Math.floor(box.minX) >> 4; x <= (int) Math.floor(box.maxX) >> 4; x++)
+            for (int z = (int) Math.floor(box.minZ) >> 4; z <= (int) Math.floor(box.maxZ) >> 4; z++)
+                chunks.add(new net.minecraft.world.level.ChunkPos(x, z));
+        for (var chunk : chunks) TestChunkHolds.hold(level, chunk.x, chunk.z);
+        h.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener() {
+            private boolean released;
+            private void release() {
+                if (released) return;
+                released = true;
+                for (var chunk : chunks) TestChunkHolds.release(level, chunk.x, chunk.z);
+            }
+            @Override public void testStructureLoaded(net.minecraft.gametest.framework.GameTestInfo info) {}
+            @Override public void testPassed(net.minecraft.gametest.framework.GameTestInfo info, net.minecraft.gametest.framework.GameTestRunner runner) { release(); }
+            @Override public void testFailed(net.minecraft.gametest.framework.GameTestInfo info, net.minecraft.gametest.framework.GameTestRunner runner) { release(); }
+            @Override public void testAddedForRerun(net.minecraft.gametest.framework.GameTestInfo previous,
+                    net.minecraft.gametest.framework.GameTestInfo next, net.minecraft.gametest.framework.GameTestRunner runner) { release(); }
+        });
+        TestChunkHolds.prepareEntityTerrain(level, chunks);
+        h.startSequence()
+            .thenWaitUntil(() -> { for (var chunk : chunks) TestChunkHolds.assertEntitiesReady(h, level, chunk); })
+            .thenExecute(() -> roundEffects(h))
+            .thenSucceed();
+    }
+
+    private static void roundEffects(GameTestHelper h) {
         var player = actor(h, "Effects");
         var pistol = pistolWithHits(0);
         player.setItemInHand(MAIN, pistol);
@@ -531,7 +563,6 @@ public final class FlintlockTiersAndUpgradesGameTests {
                 + ", n2=" + near2.getHealth() + ", far=" + far.getHealth() + "; arc candidates before the shot " + seen
                 + ", difficulty " + h.getLevel().getDifficulty());
         primary.discard(); near1.discard(); near2.discard(); far.discard();
-        h.succeed();
     }
 
     @GameTest(template = "test_room", timeoutTicks = 40)
