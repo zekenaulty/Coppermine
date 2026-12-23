@@ -7,7 +7,7 @@ description: Finds Copperline art in Google Drive or local checkouts, updates re
 
 ## Spending money
 
-Image requests are paid. They are `copperline_pack.py paint`, `block_textures.py build`, and any script that calls the OpenAI Images or Responses API. **Ask the owner before any paid request**, unless the standing authorization below covers it. Then cap it with `--max-requests 1` and read the receipt before deciding to spend again. Keep `OPENAI_API_KEY` in the process environment only, never in a file, prompt or log. Planning, assembling, updating from saved artwork, and the procedural scripts are free and offline.
+Image requests are paid. They are `copperline_pack.py paint`, `block_textures.py build`, `copper_canvas.py paint`, and any script that calls the OpenAI Images or Responses API. **Ask the owner before any paid request**, unless the standing authorization below covers it. Then cap it with `--max-requests 1` and read the receipt before deciding to spend again. Keep `OPENAI_API_KEY` in the process environment only, never in a file, prompt or log. Planning, assembling, updating from saved artwork, and the procedural scripts are free and offline.
 
 **Claude's standing art authorization ([#449](https://github.com/zekenaulty/Coppermine/issues/449)).** The owner has authorized Claude to use the OpenAI API for necessary Coppermine artwork, within reason. It doesn't extend to other agents, who still ask first. It doesn't override a task's own restriction, such as #268's decision to use no paid artwork.
 
@@ -15,6 +15,19 @@ Image requests are paid. They are `copperline_pack.py paint`, `block_textures.py
 - Keep the one-request cap per invocation. Inspect the output and its receipt before spending again.
 - No dollar ceiling was set, so this is neither unlimited spending nor a budget. Ask before large batches, repeated costly retries or uncertain scope.
 - Report the requests made and their receipts on the issue or PR, without API keys or private account details.
+
+## Copper & Canvas: one block at a time
+
+[Copper & Canvas](../../../art-and-assets/copper-canvas/README.md) ([#504](https://github.com/zekenaulty/Coppermine/issues/504)) is the original pack painted from full-size masters into 16× to 512× editions. Use it for a new or repaired block texture unless a procedural script owns the asset.
+
+1. Describe the object first ([#506](https://github.com/zekenaulty/Coppermine/issues/506)). Run `python scripts/art_descriptions.py generate --target <namespace:block/name>` with `PYTHONPATH=scripts`. It makes one small text request and only for a missing record. Correct the record by hand, especially family and materials, and check it with `preview`. Shared materials and families live in their own files; `affected` lists what a change to one reaches.
+2. Run `python scripts/copper_canvas.py textures <block>`. It lists every texture the block's states, partial models and item draw, including textures borrowed from other namespaces, with size, alpha, animation and biome tint.
+3. Add `{"object": "<asset>"}` to a plan under `art-and-assets/copper-canvas/plans/`; the description supplies each face's [job kind](../../../art-and-assets/copper-canvas/README.md#job-kinds) and text. Add a `derive` entry for each Create connected or short variant.
+4. Run `paint` with `--dry-run` first, then with `--max-requests` and `--budget`. A saved job is never paid for twice.
+5. Check `review`, write an edition with `pack --size 64`, and see it in game: McBotty's `pack_scene.py` captures fixed views ([visual QA](../copperline-playtest/SKILL.md)).
+6. Rebuild finishes for free with `finish`. Repaint only after editing the description, a shared rule or the anchors; `validate` lists masters painted from rules that have since changed.
+
+Reference images go out as labelled layout guides or style anchors, never as a base to retouch. Third-party packs are never sent.
 
 ## Find the right collection
 
@@ -53,6 +66,7 @@ Search connected Google Drive for the **Copperline Assets** folder and list its 
 | Refreshing defaults from a finished 64× ZIP | `scripts/art/bake_collection.py <zip>`; validate first, then add `--write` | [docs/copperline-art.md](../../../docs/copperline-art.md) |
 | Conduit casings and rails | `scripts/art/conduit_windows.py`, then `node scripts/art/conduit_rails.mjs --models-only` | [docs/copperline-art.md](../../../docs/copperline-art.md) |
 | Multi-part item models such as guns, tools and equipment, plus machine parts and GUIs | Procedural scripts in `scripts/art/`, for example `flintlock.py`, `omni_tool.py`, `equipment.py` and `work_belt.py` | The script's docstring and its feature doc |
+| Copper & Canvas pack textures and editions | `scripts/art_descriptions.py` for the briefs, then `scripts/copper_canvas.py` (`textures`, `paint`, `finish`, `pack`, `review`, `log`) with plans in `art-and-assets/copper-canvas/plans` | [art-and-assets/copper-canvas/README.md](../../../art-and-assets/copper-canvas/README.md) |
 | Watchable machine mechanisms | Design guidance | [docs/clockwork-machine-art.md](../../../docs/clockwork-machine-art.md), [docs/machine-visuals.md](../../../docs/machine-visuals.md) |
 
 ## Rules

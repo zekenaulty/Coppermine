@@ -1,0 +1,83 @@
+{
+  "asset": "create:block/mechanical_press",
+  "name": "Mechanical Press",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "stained_timber",
+    "forged_iron",
+    "honey_oak"
+  ],
+  "identity": "Create's mechanical press: a cased machine block of pale andesite alloy framing around dark stained timber boards, with a dark iron press head that slides down on a pole beneath it.",
+  "art_direction": {
+    "composition": "Each face keeps the original's exact regions: alloy frames, timber panels, iron sockets and the transparent margins. Blocky and symmetrical, with crisp chamfers and a compact, engineered weight.",
+    "palette": "Pale grey-green alloy, warm dark brown timber and dark graphite iron; the pole's blocks are lighter honey wood. Restrained warm wear only where parts touch.",
+    "details": "Rivets along the alloy frames and at their corners; the iron sockets are plain dark recesses with chamfered rims. No face gains an opening, window, fitting, bracket or emblem the original doesn't have.",
+    "character": "Sturdy, disciplined, and a little austere, like a workshop machine built for force rather than flourish. Let the metal feel precise and utilitarian, with just enough polish on touched edges to suggest repeated use.",
+    "shadowing": "Two or three bold shadow shapes inside recessed frames and sockets; the rest of each face evenly lit.",
+    "surface_treatment": "Chipped alloy edges, faint hammering on iron, straight timber grain and darker sheltered seams; no engraving or heavy grime."
+  },
+  "preserve": [
+    "Every region of every face stays where it is in the original: frames, panels, sockets and the transparent margins",
+    "The top and the underside both show the dark I-shaped shaft socket in a pale alloy frame",
+    "No ports, vents, windows, labels, emblems, brackets or new moving parts"
+  ],
+  "avoid": [
+    "Stone, brick, copper and brass",
+    "Perspective, scene lighting or background context",
+    "Ornate steampunk filigree"
+  ],
+  "faces": {
+    "create:block/mechanical_press_bottom": {
+      "part": "Underside base face",
+      "direction": "Vertical dark stained timber boards with dark edges at left and right, a short dark iron bar near the top and the bottom, and in the centre a pale alloy frame around the same dark I-shaped shaft socket."
+    },
+    "create:block/mechanical_press_head": {
+      "part": "Main press head with central throat",
+      "direction": "Two pieces on a transparent sheet: a narrow dark iron bar along the top, and below it a square dark iron press plate with a recessed square inside a recessed square, like a stamp face. Plain dark iron only."
+    },
+    "create:block/mechanical_press_pole": {
+      "part": "Vertical support pole",
+      "direction": "Two pieces: on the left, a plain column of light honey wood blocks with vertical grain separated by three pale alloy bands, with no sockets or fittings at its ends; on the right, a narrow smooth pale alloy rod of short stacked segments, metal rather than stone. The transparent margins stay empty."
+    },
+    "create:block/mechanical_press_side": {
+      "part": "Side housing and banded support",
+      "direction": "A riveted andesite alloy frame around a plain panel of vertical dark stained timber boards, with nothing in the middle of the panel. The transparent strip along the bottom stays empty."
+    },
+    "create:block/mechanical_press_top": {
+      "part": "Top cap and frame",
+      "direction": "All pale andesite alloy, no wood: a square riveted alloy frame, a darker shadowed alloy band inside it, and an inner stepped alloy frame around a dark iron I-shaped shaft socket at the centre, as in the original."
+    }
+  },
+  "shared": [
+    "create:block/axis",
+    "create:block/axis_top",
+    "create:block/gearbox",
+    "create:block/gearbox_top"
+  ],
+  "uncertain": [
+    "The bottom texture appears simpler and more ambiguous than the other faces, so its internal divisions are interpreted conservatively.",
+    "The pole texture has limited visible detail; keep it minimal rather than inventing new structure."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8143ab307f257a38e8db2c636a677f3962a3d9a31122d72c0da53331fa5114f5",
+    "suggested_materials": [
+      "cast_steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "fc612911888ab1ff48eafcbafc6d9e8158f593b045a90d8e1a4292018e895b3c",
+      "identity": "fc6047ef8735840a46cb0e43e6263d581b444cd2345a38f5a7c3682cb85e6b0a",
+      "art_direction": "137e8558911bb1f976069c612d736988bbbc4ebd33caafd1e5eac85e91e30162",
+      "preserve": "d616611a8bfa9b5133295beccb6a433c6cd76bd8ecbd015c2efe2988dafe07a1",
+      "avoid": "305d463e7689ed421bc8b4a44bb0d46f5d6ecbcf003cb66c3a572ade347d9803",
+      "faces": "5aa87ca2389b8c933810d075d12022191922b065fb1507bc6beba7bd649b397c",
+      "shared": "200e00c99a34d8217468bfecfa020f135d6c719b1e83cfc8963852e623d07abc",
+      "uncertain": "6de7887769c49d2d9f2c55db84ab0e41d8ffc320edc963ac785581c49b432fe8"
+    }
+  }
+}

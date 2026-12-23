@@ -1,0 +1,80 @@
+{
+  "asset": "coppermine:block/integrated_kiln",
+  "name": "Integrated Kiln",
+  "family": "machinery.coppermine",
+  "materials": [
+    "stone_brick",
+    "copper",
+    "forged_iron"
+  ],
+  "identity": "An integrated kiln block built into a compact square face, with a shallow central fire opening framed by a thick surround and a separate vented front variant for the lit state. The silhouette stays blocky and centered, with the opening and frame exactly where a player expects the kiln to read as a heat source.",
+  "art_direction": {
+    "composition": "Use a sturdy stone-brick body with a darker, heat-sooted central cavity and copper trim at the top edge. Keep the front panel boxed and symmetrical, while the side reads as layered masonry with broad quiet planes and the top as a bright copper cap.",
+    "palette": "Cool grey masonry against warm copper and amber firelight, with soot-black recesses and a few muted orange heat accents. The lit state should flare from deep orange at the core into yellow-white at the center without changing the block’s structure.",
+    "details": "The front texture must preserve the rectangular kiln mouth, its thick frame, and the darker lower lip; the lit version replaces the black opening with glowing flame shapes while keeping the same opening size and placement. The side is plain stacked stone with gentle tonal bands, and the top is a smooth copper sheet with subtle wear and a soft gradient.",
+    "character": "A practical frontier furnace, solid and hardworking, with a faint handcrafted precision rather than ornament. It should feel hot, durable, and built to be trusted at a glance.",
+    "front": "Keep the firebox centered and low, with the frame slightly inset and the surrounding masonry darker near the opening.",
+    "front_lit": "Use a bright ember core and simple flame blocks, but do not alter the outline of the opening or add extra vents.",
+    "side": "Treat it as a calm masonry field with only mild heat-darkening and a few structural seams.",
+    "top": "Make the copper cap broad and uninterrupted, with a soft directional sheen and minimal detail."
+  },
+  "preserve": [
+    "Integrated kiln must read as a square machine block with a single central front opening.",
+    "The front opening stays centered and rectangular in both unlit and lit states.",
+    "The lit texture must keep the same geometry as the unlit front, only changing the interior glow.",
+    "The side and top remain plain block faces with no new ports, holes, or fittings."
+  ],
+  "avoid": [
+    "Do not add handles, hinges, grates, pipes, or extra vents.",
+    "Do not reshape the opening, move it, or add decorative emblems.",
+    "Do not make the top mechanical; it should stay a simple capped surface."
+  ],
+  "faces": {
+    "coppermine:block/integrated_kiln_front": {
+      "part": "Unlit front face with the centered fire opening and its thick surrounding frame.",
+      "direction": "Straight-on front view, symmetrical and compact."
+    },
+    "coppermine:block/integrated_kiln_front_lit": {
+      "part": "Lit front face with the same opening filled by bright flame and ember glow.",
+      "direction": "Same layout as the unlit front, preserving every edge and frame."
+    },
+    "coppermine:block/integrated_kiln_side": {
+      "part": "Plain masonry side with layered stone tones and subtle heat wear.",
+      "direction": "Side face only, no openings or attachments."
+    },
+    "coppermine:block/integrated_kiln_top": {
+      "part": "Flat copper top cap with a smooth warmed finish and light wear.",
+      "direction": "A dark iron grate of vertical bars in a copper-trimmed frame over a cold, dark flue, as in the original; no fire, flame or glow, because this face never lights."
+    }
+  },
+  "shared": [
+    "coppermine:block/project_table_copper",
+    "coppermine:block/quarry_band",
+    "minecraft:block/iron_block"
+  ],
+  "uncertain": [
+    "The exact material split between stone and alloy on the body is only partially visible, so the surrounding casing may be interpreted as stone-brick with alloy-like trim.",
+    "The side face appears mostly uniform, so small seam placement can be adjusted as long as the block remains plain."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f06a1f87399d41ed59203913a3a028567f3dd889ee3dc83c70d034d66d2c39bc",
+    "suggested_materials": [
+      "cinder_brick"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "4d449e553898b4fbb92416809f796dac4faf109f0150403b083389e70269b677",
+      "identity": "e597dd83d68ea98c3941357b57a3c5ae66b08877fa6443dcce05a86320a56369",
+      "art_direction": "7aa099c946c90e68dfda2ce1b89350e3842f875b06e149a334f43b1957f43365",
+      "preserve": "0ba1ad319f124c196aa6ea030a2372bdda6004c1482166fc2fc031e9b74ed46d",
+      "avoid": "f93042f5bf869358fb5042dff9d80b0626e88393ed682b75faa2205b851b0032",
+      "faces": "032ee2eb0809d5e3c896a62ba0b2f0719d49a867dc3ac1e543cc7c116d977360",
+      "shared": "d5b20d3923e0ac68f3d3ad1267a2631e2f5392f6fea9c462079f0671b62f54cb",
+      "uncertain": "90b5cedbdc3c1d70d103803aad9aedf11265d0af4ef199413d81251363854f14"
+    }
+  }
+}

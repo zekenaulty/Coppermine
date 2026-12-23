@@ -1,0 +1,240 @@
+"""Offline tests for Copper & Canvas art descriptions (#506). Model responses are mocked; nothing is bought."""
+import contextlib
+import io
+import json
+from pathlib import Path
+import shutil
+import tempfile
+import types
+import unittest
+
+try:
+    from PIL import Image
+except ModuleNotFoundError:
+    raise unittest.SkipTest("art descriptions need Pillow") from None
+
+from art import canvas
+from art.descriptions import Art, sha
+import art_descriptions
+import copper_canvas
+
+REAL = Path(copper_canvas.ART)
+
+
+class FakeSources:
+    """Two objects: a two-part door (with its item) and a plain block, plus a texture the block shares."""
+    def __init__(self):
+        solid = Image.new("RGBA", (16, 16), (150, 110, 70, 255))
+        windowed = solid.copy()
+        windowed.paste((0, 0, 0, 0), (4, 2, 12, 7))
+        self.images = {"t:block/gate_top": windowed, "t:block/gate_bottom": solid, "t:item/gate": windowed,
+                       "t:block/loam": Image.new("RGBA", (16, 16), (120, 90, 60, 255)),
+                       "t:block/pebbles": Image.new("RGBA", (16, 16), (128, 128, 128, 255))}
+        self.index = {f"assets/t/textures/{k.split(':')[1]}.png": None for k in self.images}
+
+    def has(self, resource):
+        return resource in self.images
+
+    def image(self, resource):
+        return self.images[resource].copy()
+
+    def read(self, resource, suffix=""):
+        return None
+
+    def json(self, resource, folder):
+        return {"block.t.gate": "Garden Gate"} if folder == "lang" else None
+
+    def textures_of(self, block):
+        return {"t:gate": {"t:block/gate_top", "t:block/gate_bottom", "t:item/gate"},
+                "t:loam": {"t:block/loam", "t:block/pebbles"}}[block]
+
+
+def answer(asset):
+    if asset == "t:block/gate":
+        faces = [{"texture": "t:block/gate_top", "part": "upper half", "direction": "Glazed upper panel."},
+                 {"texture": "t:block/gate_bottom", "part": "lower half", "direction": "Two raised panels."},
+                 {"texture": "t:item/gate", "part": "icon", "direction": "The whole gate, small."}]
+        family, materials = "architecture.doors", ["honey_oak", "forged_iron"]
+    else:
+        faces = [{"texture": "t:block/loam", "part": "", "direction": "Loose loam."}]
+        family, materials = "terrain.soil", ["soil"]
+    return {"identity": f"A {asset.split('/')[-1]}.", "family": family, "materials": materials,
+            "composition": "Even.", "palette": "Brown.", "details": "Crumbs.", "character": "Calm.",
+            "extra_direction": [{"aspect": "Wood", "text": "Straight grain."}], "preserve": ["Window opening"],
+            "avoid": ["Hardware"], "faces": faces, "uncertain": [], "new_material_suggestions": []}
+
+
+class Caller:
+    def __init__(self, fail=()):
+        self.calls, self.fail = [], set(fail)
+
+    def __call__(self, model, prompt, images, schema, key):
+        asset = next(a for a in ("t:block/gate", "t:block/loam") if a in prompt)
+        self.calls.append(asset)
+        if asset in self.fail:
+            raise RuntimeError("model unavailable")
+        return answer(asset), {"input_tokens": 1000, "output_tokens": 500}
+
+
+def args(**values):
+    base = dict(target=None, plan=None, refresh=False, dry_run=False, max_calls=5, model=art_descriptions.MODEL,
+                style="copper-canvas", overwrite_edits=False, material=None, family=None, out=None)
+    base.update(values)
+    return types.SimpleNamespace(**base)
+
+
+class DescriptionsTest(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.root)
+        art = self.root / "art"
+        for part in ("styles", "materials", "families"):
+            shutil.copytree(REAL / part, art / part)
+        shutil.copy(REAL / "profiles.json", art / "profiles.json")
+        self.art, self.sources = Art(art), FakeSources()
+        self.library = canvas.Library(self.root / "library")
+        (self.library.root / "references").mkdir(parents=True)
+        Image.new("RGB", (60, 40), (200, 150, 90)).save(self.library.root / "references/clockwork-caretaker.png")
+
+    def run_quiet(self, function, *a, **k):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            code = function(*a, **k)
+        return code, out.getvalue()
+
+    def generate(self, caller, **values):
+        return self.run_quiet(art_descriptions.generate, args(**values), self.art, self.sources, self.library, caller)
+
+    def test_missing_records_are_written_once_and_reruns_make_no_calls(self):
+        caller = Caller()
+        self.generate(caller, target=["t:block/gate", "t:block/loam"])
+        self.assertEqual(caller.calls, ["t:block/gate", "t:block/loam"])
+        paths = [self.art.record_path(a) for a in ("t:block/gate", "t:block/loam")]
+        before = [p.read_bytes() for p in paths]
+        code, out = self.generate(caller, target=["t:block/gate", "t:block/loam"])
+        self.assertEqual((code, len(caller.calls)), (0, 2))
+        self.assertIn("0 missing record(s)", out)
+        self.assertEqual([p.read_bytes() for p in paths], before)
+        rows = (self.library.root / "ledger.jsonl").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(self.art.validate(self.sources), [])
+
+    def test_a_new_library_folder_is_made_before_any_paid_call(self):
+        self.library = canvas.Library(self.root / "fresh" / "library")
+        code, _ = self.generate(Caller(), target=["t:block/loam"])
+        self.assertEqual(code, 0)
+        self.assertTrue(self.art.record_path("t:block/loam").is_file())
+        self.assertEqual(len((self.library.root / "ledger.jsonl").read_text(encoding="utf-8").splitlines()), 1)
+
+    def test_door_halves_link_and_resolve_into_one_request(self):
+        self.generate(Caller(), target=["t:block/gate"])
+        record = self.art.record("t:block/gate")
+        self.assertEqual(record["faces"]["t:block/gate_bottom"]["linked"], "t:block/gate_top")
+        self.assertEqual(record["art_direction"]["wood"], "Straight grain.")
+        entries = {e["target"]: e for e in self.art.entries("t:block/gate")}
+        self.assertEqual(sorted(entries), ["t:block/gate_top", "t:item/gate"])
+        self.assertEqual((entries["t:block/gate_top"]["kind"], entries["t:block/gate_top"]["bottom"]),
+                         ("door", "t:block/gate_bottom"))
+        self.assertEqual(entries["t:item/gate"]["kind"], "silhouette")
+        layers = [layer for layer, _, _, _ in self.art.rules("t:block/gate", "t:block/gate_top")]
+        self.assertEqual(layers, ["material", "material", "family", "object", "face", "face", "preserve", "avoid"])
+
+    def test_prompt_is_built_broad_to_specific_in_the_image_path(self):
+        self.generate(Caller(), target=["t:block/gate"])
+        words = copper_canvas.style("copper-canvas", self.art)
+        entry = self.art.entries("t:block/gate")[0]
+        job, _, _ = copper_canvas.build(entry, self.library, self.sources, words, self.art)
+        prompt = job.prompt
+        self.assertEqual([label for label, _ in job.images][1], "style reference references/clockwork-caretaker.png")
+        order = [words["common"], words["kinds"]["door_guided"], "Image 2 is a Copper & Canvas illustration", "Honey oak:", "Doors:", "Subject: A gate.",
+                 "This texture (upper half): Glazed upper panel.", "Its lower half (lower half): Two raised panels.",
+                 "Keep exactly: Window opening.", "Avoid: Hardware."]
+        positions = [prompt.index(text) for text in order]
+        self.assertEqual(positions, sorted(positions))
+        again, _, _ = copper_canvas.build(entry, self.library, self.sources, words, self.art)
+        self.assertEqual(again.name(), job.name())
+        (self.library.root / "references/clockwork-caretaker.png").unlink()
+        with self.assertRaises(FileNotFoundError):
+            copper_canvas.build(entry, self.library, self.sources, words, self.art)
+
+    def test_hand_edits_change_the_prompt_and_survive_a_refresh(self):
+        self.generate(Caller(), target=["t:block/loam"])
+        path = self.art.record_path("t:block/loam")
+        record = json.loads(path.read_text(encoding="utf-8"))
+        record["identity"] = "Dark, crumbly garden loam."
+        path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+        edited = path.read_bytes()
+        texts = [text for _, _, _, text in self.art.rules("t:block/loam", "t:block/loam")]
+        self.assertIn("Subject: Dark, crumbly garden loam.", texts[2])
+        _, out = self.generate(Caller(), target=["t:block/loam"], refresh=True)
+        self.assertEqual(path.read_bytes(), edited)
+        self.assertTrue(path.with_suffix(".proposed.json").is_file())
+        self.assertIn("-  \"identity\": \"Dark, crumbly garden loam.\"", out)
+        self.run_quiet(art_descriptions.accept, args(target="t:block/loam"), self.art)
+        accepted = self.art.record("t:block/loam")
+        self.assertEqual(accepted["identity"], "Dark, crumbly garden loam.")
+        self.assertEqual(accepted["provenance"]["revision"], 2)
+        self.assertFalse(path.with_suffix(".proposed.json").exists())
+
+    def test_a_shared_rule_change_lists_and_flags_dependents_without_repainting(self):
+        self.generate(Caller(), target=["t:block/gate", "t:block/loam"])
+        words = copper_canvas.style("copper-canvas", self.art)
+        entry = self.art.entries("t:block/loam")[0]
+        self.library.save_master("t:block/loam", Image.new("RGB", (8, 8)), {
+            "kind": "tile", "style": "copper-canvas", "object": "t:block/loam", "target": "t:block/loam",
+            "rules": copper_canvas.recorded_rules(entry, words, self.art)})
+        found = self.art.affected(material="soil", library=self.library)
+        self.assertEqual(found, [("t:block/loam", "t:block/loam", "painted")])
+        # A finish setting on the family reaches the plan entries but not the prompt, so nothing goes stale.
+        family = self.art.layer_path("families", self.art.record("t:block/loam")["family"])
+        settings = json.loads(family.read_text(encoding="utf-8"))
+        family.write_text(json.dumps(dict(settings, calibrate=0.5)), encoding="utf-8")
+        self.assertEqual(self.art.entries("t:block/loam")[0]["calibrate"], 0.5)
+        self.assertEqual(self.art.affected(material="soil", library=self.library)[0][2], "painted")
+        # The technical profile's words are tracked too: changing the tile profile flags the master.
+        profiles_path = self.art.root / "profiles.json"
+        saved = profiles_path.read_text(encoding="utf-8")
+        profiles = json.loads(saved)
+        profiles["kinds"]["tile"] += " Keep it calm."
+        profiles_path.write_text(json.dumps(profiles), encoding="utf-8")
+        self.assertEqual(self.art.affected(material="soil", library=self.library)[0][2], "stale")
+        profiles_path.write_text(saved, encoding="utf-8")
+        self.assertEqual(self.art.affected(material="soil", library=self.library)[0][2], "painted")
+        soil = self.art.layer_path("materials", "soil")
+        oak = self.art.layer_path("materials", "honey_oak").read_bytes()
+        soil.write_text(json.dumps({"id": "soil", "text": "Darker soil."}), encoding="utf-8")
+        self.assertEqual(self.art.affected(material="soil", library=self.library)[0][2], "stale")
+        self.assertEqual(self.art.layer_path("materials", "honey_oak").read_bytes(), oak)
+        code, out = self.run_quiet(art_descriptions.validate, args(), self.art, self.sources, self.library)
+        self.assertIn("stale: t:block/loam: painted before a change to materials/soil.json", out)
+        self.assertEqual(code, 0)
+
+    def test_failures_are_isolated_and_a_rerun_resumes(self):
+        code, out = self.generate(Caller(fail={"t:block/gate"}), target=["t:block/gate", "t:block/loam"])
+        self.assertEqual(code, 1)
+        self.assertIn("failed t:block/gate", out)
+        self.assertIsNone(self.art.record("t:block/gate"))
+        self.assertIsNotNone(self.art.record("t:block/loam"))
+        caller = Caller()
+        self.generate(caller, target=["t:block/gate", "t:block/loam"])
+        self.assertEqual(caller.calls, ["t:block/gate"])
+
+    def test_dry_run_counts_and_estimates_without_calls(self):
+        caller = Caller()
+        code, out = self.generate(caller, target=["t:block/gate", "t:block/loam"], dry_run=True)
+        self.assertEqual((code, caller.calls), (0, []))
+        self.assertIn("would make 2 text request(s)", out)
+
+    def test_validation_reports_bad_references_and_double_owners(self):
+        self.generate(Caller(), target=["t:block/gate", "t:block/loam"])
+        path = self.art.record_path("t:block/loam")
+        record = json.loads(path.read_text(encoding="utf-8"))
+        record["materials"].append("unobtainium")
+        record["faces"]["t:block/gate_top"] = {"direction": "Stolen."}
+        path.write_text(json.dumps(record), encoding="utf-8")
+        problems = "\n".join(self.art.validate(self.sources))
+        self.assertIn("unknown material unobtainium", problems)
+        self.assertIn("t:block/gate_top is owned by t:block/gate, t:block/loam", problems)
+
+
+if __name__ == "__main__":
+    unittest.main()

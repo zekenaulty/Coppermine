@@ -1,0 +1,409 @@
+"""Copper & Canvas (#504): input images for requests, and the finishes that turn responses into masters.
+
+Guides are drawn here, never copied from another pack: a layout guide is flat grey shapes in a repeating pattern,
+and a silhouette is only the outline of a game texture's alpha channel, so no third-party pixels are sent. A guided
+request (mod art whose UV layout must survive) enlarges the mod's own texture, and says so in its source log.
+"""
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+from art import tiling
+
+SIZE = 1024
+MAGENTA = (255, 0, 255)
+
+
+def _canvas(tone=150):
+    return Image.new("RGB", (SIZE, SIZE), (tone, tone, tone))
+
+
+def bricks(rows=4, columns=2, joint=1 / 64, offset=0.5, tones=(150, 176)):
+    """A running bond that repeats on every side: rows of bricks, every other row shifted by offset of a brick."""
+    image = _canvas(70)
+    draw = ImageDraw.Draw(image)
+    height, width, gap = SIZE / rows, SIZE / columns, SIZE * joint
+    for row in range(rows):
+        shift = (row % 2) * offset * width
+        for column in range(-1, columns + 1):
+            left = column * width + shift
+            tone = tones[(row + column) % len(tones)]
+            for dx in (-SIZE, 0, SIZE):
+                box = (left + dx + gap / 2, row * height + gap / 2, left + dx + width - gap / 2,
+                       (row + 1) * height - gap / 2)
+                draw.rectangle(box, fill=(tone, tone, tone))
+    return image
+
+
+def planks(rows=4, splits=((0.0,), (0.5,), (0.25,), (0.75,)), joint=1 / 96, tones=(140, 160, 150, 170)):
+    """Horizontal boards, each row with its own end joints, repeating on every side."""
+    image = _canvas(60)
+    draw = ImageDraw.Draw(image)
+    height, gap = SIZE / rows, SIZE * joint
+    for row in range(rows):
+        cuts = sorted(splits[row % len(splits)])
+        edges = [c * SIZE for c in cuts] + [cuts[0] * SIZE + SIZE]
+        for index, (left, right) in enumerate(zip(edges, edges[1:])):
+            tone = tones[(row + index) % len(tones)]
+            for dx in (-SIZE, 0):
+                draw.rectangle((left + dx + gap / 2, row * height + gap / 2, right + dx - gap / 2,
+                                (row + 1) * height - gap / 2), fill=(tone, tone, tone))
+    return image
+
+
+def grid(count=2, joint=1 / 48, tones=(150, 168)):
+    """count x count square tiles, the joints falling on the canvas edges so the grid continues."""
+    image = _canvas(70)
+    draw = ImageDraw.Draw(image)
+    step, gap = SIZE / count, SIZE * joint
+    for row in range(count):
+        for column in range(count):
+            tone = tones[(row + column) % len(tones)]
+            draw.rectangle((column * step + gap / 2, row * step + gap / 2, (column + 1) * step - gap / 2,
+                            (row + 1) * step - gap / 2), fill=(tone, tone, tone))
+    return image
+
+
+LAYOUTS = {"bricks": bricks, "planks": planks, "grid": grid}
+
+
+def layout(name, **options):
+    return LAYOUTS[name](**options)
+
+
+def silhouette(source):
+    """The source's alpha as a flat grey shape on magenta, at full size. Only the outline is sent."""
+    alpha = source.getchannel("A").resize((SIZE, SIZE), Image.NEAREST)
+    image = Image.new("RGB", (SIZE, SIZE), MAGENTA)
+    image.paste((160, 160, 160), mask=alpha.point(lambda a: 255 if a >= 128 else 0))
+    return image
+
+
+def enlarged(source):
+    """A mod texture enlarged with nearest neighbour; transparent areas shown flat magenta."""
+    frame = source.crop((0, 0, source.width, source.width)) if source.height > source.width else source
+    big = frame.resize((SIZE, SIZE), Image.NEAREST).convert("RGBA")
+    image = Image.new("RGB", (SIZE, SIZE), MAGENTA)
+    image.paste(big.convert("RGB"), mask=big.getchannel("A").point(lambda a: 255 if a >= 128 else 0))
+    return image
+
+
+DOOR = (1024, 1536)
+DOOR_X = 128  # the door fills x 128..896: two 768-pixel squares, upper above lower
+
+
+def door(top, bottom, style="silhouette"):
+    """Both halves of a door stacked as one tall picture on magenta, so one request paints a matching door."""
+    make = silhouette if style == "silhouette" else enlarged
+    half = DOOR_X * 6
+    image = Image.new("RGB", DOOR, MAGENTA)
+    image.paste(make(top).resize((half, half), Image.NEAREST), (DOOR_X, 0))
+    image.paste(make(bottom).resize((half, half), Image.NEAREST), (DOOR_X, half))
+    return image
+
+
+def split_door(painted):
+    """The upper and lower halves of a painted door, each as a 1024-pixel square."""
+    half = DOOR_X * 6
+    painted = painted.convert("RGB").resize(DOOR, Image.LANCZOS)
+    top = painted.crop((DOOR_X, 0, DOOR_X + half, half)).resize((SIZE, SIZE), Image.LANCZOS)
+    bottom = painted.crop((DOOR_X, half, DOOR_X + half, 2 * half)).resize((SIZE, SIZE), Image.LANCZOS)
+    return top, bottom
+
+
+def apply_alpha(image, source, size=None):
+    """Put the source's own alpha on a painted image, scaled to size with nearest neighbour (texel-exact)."""
+    size = size or image.size[0]
+    frame = source.crop((0, 0, source.width, source.width)) if source.height > source.width else source
+    alpha = frame.getchannel("A").resize((size, size), Image.NEAREST)
+    result = image.convert("RGB").resize((size, size), Image.LANCZOS).convert("RGBA")
+    result.putalpha(alpha)
+    return result
+
+
+def overlay(base, painted, border=0.16, feather=0.04):
+    """Keep the base exactly near all four edges and take the painted image inside, so a variant (an ore, moss,
+    cracks) sits on the same repeating base and joins its neighbours like the base does."""
+    size = base.size[0]
+    painted = painted.convert("RGB").resize((size, size), Image.LANCZOS)
+    inner, soft = int(size * border), max(1, int(size * feather))
+    mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(mask).rectangle((inner, inner, size - inner, size - inner), fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(soft))
+    return Image.composite(painted, base.convert("RGB"), mask)
+
+
+def neutral(image, source=None):
+    """Grey version of a painting for a texture the game tints. With the game's own texture, its mean and spread
+    of grey are matched, so the tinted result is as bright as the game expects."""
+    grey = np.asarray(image.convert("L"), dtype=np.float64)
+    mean, spread = 150.0, 45.0
+    if source is not None:
+        rgba = np.asarray(source.convert("RGBA"), dtype=np.float64)
+        solid = rgba[..., 3] >= 128
+        values = rgba[..., :3].mean(axis=-1)[solid] if solid.any() else rgba[..., :3].mean(axis=-1).ravel()
+        mean, spread = float(values.mean()), float(max(values.std(), 8.0))
+    matched = (grey - grey.mean()) / max(grey.std(), 1.0) * spread + mean
+    return Image.fromarray(np.clip(matched + .5, 0, 255).astype(np.uint8)).convert("RGB")
+
+
+def periodic(image):
+    return tiling.make_periodic(image.convert("RGB"))
+
+
+def _lab(rgb):
+    """sRGB (0-255) to CIE Lab, D65."""
+    c = rgb / 255.0
+    c = np.where(c > 0.04045, ((c + 0.055) / 1.055) ** 2.4, c / 12.92)
+    xyz = c @ np.array([[0.4124, 0.2126, 0.0193], [0.3576, 0.7152, 0.1192], [0.1805, 0.0722, 0.9505]])
+    xyz /= np.array([0.95047, 1.0, 1.08883])
+    f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116)
+    return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], axis=-1)
+
+
+def _rgb(lab):
+    fy = (lab[..., 0] + 16) / 116
+    fx, fz = fy + lab[..., 1] / 500, fy - lab[..., 2] / 200
+    f = np.stack([fx, fy, fz], axis=-1)
+    xyz = np.where(f ** 3 > 0.008856, f ** 3, (f - 16 / 116) / 7.787) * np.array([0.95047, 1.0, 1.08883])
+    c = xyz @ np.array([[3.2406, -0.9689, 0.0557], [-1.5372, 1.8758, -0.2040], [-0.4986, 0.0415, 1.0570]])
+    c = np.where(c > 0.0031308, 1.055 * np.clip(c, 0, None) ** (1 / 2.4) - 0.055, 12.92 * c)
+    return np.clip(c * 255, 0, 255)
+
+
+def calibrate(image, source, strength=0.6):
+    """Pull a painting's average colour, lightness and contrast part of the way toward the game's own texture, so a
+    material keeps the colour players know it by and the pack stays even in value. Only statistics of the source
+    are used, never its pixels."""
+    if strength <= 0 or source is None:
+        return image
+    rgba = np.asarray(source.convert("RGBA"), dtype=np.float64)
+    solid = rgba[..., 3] >= 128
+    target = _lab(rgba[..., :3][solid] if solid.any() else rgba[..., :3].reshape(-1, 3))
+    lab = _lab(np.asarray(image.convert("RGB"), dtype=np.float64))
+    # Measure the painting only where the game shows it, so a magenta backdrop never counts.
+    kept = np.asarray(source.getchannel("A").resize(image.size, Image.NEAREST)) >= 128
+    painted = lab[kept] if kept.any() else lab.reshape(-1, 3)
+    mean, spread = painted.mean(axis=0), painted[..., 0].std()
+    goal, goal_spread = target.mean(axis=0), max(target[..., 0].std(), 4.0)
+    shifted = lab.copy()
+    # Lightness: move the mean, and the spread half as far (painted detail keeps some of its own contrast).
+    scale = 1 + strength * 0.5 * (goal_spread * 1.25 / max(spread, 1e-6) - 1)
+    shifted[..., 0] = (lab[..., 0] - mean[0]) * scale + mean[0] + strength * (goal[0] - mean[0])
+    shifted[..., 1:] = lab[..., 1:] + strength * (goal[1:] - mean[1:])
+    return Image.fromarray((_rgb(shifted) + .5).astype(np.uint8))
+
+
+def _stats(source):
+    """Lab mean, lightness spread and colour spread of a game texture's solid pixels."""
+    rgba = np.asarray(source.convert("RGBA"), dtype=np.float64)
+    solid = rgba[..., 3] >= 128
+    lab = _lab(rgba[..., :3][solid] if solid.any() else rgba[..., :3].reshape(-1, 3))
+    return lab.mean(axis=0), max(lab[..., 0].std(), 2.0), max(float(np.hypot(lab[..., 1].std(), lab[..., 2].std())), 1.0)
+
+
+def recolor(master, base, target, keep=0.3):
+    """A colour variant from one painted master (red wool from white wool, spruce planks from oak): the painting
+    lands on the game variant's average colour, keeps `keep` of its own lean away from the game's base, and its
+    lightness and colour variation scale as the game variant's do against the base. Brushwork and layout stay;
+    only the game textures' statistics are used, never their pixels."""
+    (base_mean, base_l, base_c), (goal_mean, goal_l, goal_c) = _stats(base), _stats(target)
+    lab = _lab(np.asarray(master.convert("RGB"), dtype=np.float64))
+    own = lab.reshape(-1, 3).mean(axis=0)
+    shifted = np.empty_like(lab)
+    shifted[..., 0] = goal_mean[0] + keep * (own[0] - base_mean[0]) + (lab[..., 0] - own[0]) * (goal_l / base_l)
+    # Colour as a complex number a + ib. A coloured master is turned and scaled so its mean lands on the goal and a
+    # colourless pixel (an ink joint) stays colourless; a near-neutral master (white wool) takes the goal's hue
+    # by a plain shift, so its shadows are dyed too. Between the two the methods blend.
+    z = lab[..., 1] + 1j * lab[..., 2]
+    o = complex(own[1], own[2])
+    g = complex(goal_mean[1], goal_mean[2]) + keep * (o - complex(base_mean[1], base_mean[2]))
+    turned = z * (g / o) if abs(o) > 1e-6 else z
+    shifted_z = (z - o) * (goal_c / base_c) + g
+    w = float(np.clip((abs(o) - 4) / 10, 0, 1))
+    z2 = w * turned + (1 - w) * shifted_z
+    shifted[..., 1], shifted[..., 2] = z2.real, z2.imag
+    return Image.fromarray((_rgb(shifted) + .5).astype(np.uint8))
+
+
+def derive(master, base, derived, size):
+    """Rebuild a texture that a mod composes from pieces of another (a connected-texture sheet, a short or piston
+    variant) from the painted master of that other texture.
+
+    base and derived are the mod's own images. Each derived texel is traced to the base texel it copies: the same
+    local position when the colours match, otherwise the nearest base texel of the same colour, preferring the same
+    column. The painted master is resampled to the base's texel grid at the edition size, and each derived texel
+    takes the painted block of its source texel. Transparent texels stay transparent.
+    """
+    base = np.asarray(base.convert("RGBA"), dtype=np.int64)
+    derived = np.asarray(derived.convert("RGBA"), dtype=np.int64)
+    bw = base.shape[1]
+    r = max(1, size // bw)
+    painted = np.asarray(master.convert("RGB").resize((bw * r, bw * r), Image.LANCZOS))
+    colours = {}
+    for y in range(base.shape[0]):
+        for x in range(bw):
+            colours.setdefault(tuple(base[y, x]), []).append((x, y))
+    flat = base.reshape(-1, 4)
+    out = np.zeros((derived.shape[0] * r, derived.shape[1] * r, 4), dtype=np.uint8)
+    for y in range(derived.shape[0]):
+        for x in range(derived.shape[1]):
+            texel = derived[y, x]
+            if texel[3] == 0:
+                continue
+            lx, ly = x % bw, y % bw
+            options = colours.get(tuple(texel))
+            if options is None:
+                distance = ((flat[:, :3] - texel[:3]) ** 2).sum(axis=1)
+                nearest = distance.min()
+                options = [(i % bw, i // bw) for i in np.flatnonzero(distance == nearest)]
+            bx, by = min(options, key=lambda p: (p != (lx, ly), abs(p[0] - lx) * 4 + abs(p[1] - ly)))
+            out[y * r:(y + 1) * r, x * r:(x + 1) * r, :3] = painted[by * r:(by + 1) * r, bx * r:(bx + 1) * r]
+            out[y * r:(y + 1) * r, x * r:(x + 1) * r, 3] = texel[3]
+    return Image.fromarray(out, "RGBA")
+
+
+FACE_COLOURS = {"front": (214, 92, 72), "back": (72, 110, 196), "left": (92, 170, 96), "right": (200, 170, 60),
+                "top": (170, 110, 190), "bottom": (90, 170, 180)}
+
+
+def box_faces(u, v, w, h, d):
+    """The six faces of a Minecraft model box at texture offset (u, v), as (name, x0, y0, x1, y1) in texels."""
+    return [("top", u + d, v, u + d + w, v + d), ("bottom", u + d + w, v, u + d + 2 * w, v + d),
+            ("right", u, v + d, u + d, v + d + h), ("front", u + d, v + d, u + d + w, v + d + h),
+            ("left", u + d + w, v + d, u + 2 * d + w, v + d + h), ("back", u + 2 * d + w, v + d, u + 2 * d + 2 * w, v + d + h)]
+
+
+def uv_legend(source, boxes):
+    """A face-ID legend for an entity atlas: each face of each named box filled with its side's colour and
+    labelled with the part and side, on magenta. boxes is a list of (part, u, v, w, h, d) in texels."""
+    from PIL import ImageDraw, ImageFont
+    scale = SIZE // source.width
+    image = Image.new("RGB", (SIZE, source.height * scale), MAGENTA)
+    draw = ImageDraw.Draw(image)
+    try:
+        font = ImageFont.truetype("arial.ttf", max(10, scale * 2))
+    except OSError:
+        font = ImageFont.load_default()
+    for part, u, v, w, h, d in boxes:
+        for side, x0, y0, x1, y1 in box_faces(u, v, w, h, d):
+            if x1 <= x0 or y1 <= y0:
+                continue
+            box = (x0 * scale, y0 * scale, x1 * scale - 1, y1 * scale - 1)
+            draw.rectangle(box, fill=FACE_COLOURS[side], outline=(30, 30, 30), width=2)
+            label = f"{part}\n{side}"
+            left, top, right, bottom = draw.multiline_textbbox((0, 0), label, font=font)
+            if right - left < box[2] - box[0] - 4 and bottom - top < box[3] - box[1] - 4:
+                draw.multiline_text(((box[0] + box[2] - right) / 2, (box[1] + box[3] - bottom) / 2), label,
+                                    fill=(255, 255, 255), font=font, align="center")
+    return image
+
+
+REGION_COLOURS = [(230, 120, 40), (60, 150, 230), (90, 190, 90), (220, 200, 60), (170, 90, 210), (60, 200, 200),
+                  (230, 90, 140), (140, 110, 70), (120, 120, 220), (200, 140, 100)]
+
+
+def region_legend(source, rects):
+    """A legend for a block-model atlas: each rectangle the model samples filled with a flat colour and numbered
+    1, 2, ... in the order given (largest first, so smaller ones draw on top), on magenta. rects in texels."""
+    from PIL import ImageDraw, ImageFont
+    scale = SIZE // source.width
+    image = Image.new("RGB", (SIZE, source.height * scale), MAGENTA)
+    draw = ImageDraw.Draw(image)
+    try:
+        font = ImageFont.truetype("arialbd.ttf", max(14, scale * 3))
+    except OSError:
+        font = ImageFont.load_default()
+    for number, (x0, y0, x1, y1) in enumerate(rects, 1):
+        box = (x0 * scale, y0 * scale, x1 * scale - 1, y1 * scale - 1)
+        draw.rectangle(box, fill=REGION_COLOURS[(number - 1) % len(REGION_COLOURS)], outline=(20, 20, 20), width=3)
+        label = str(number)
+        left, top, right, bottom = draw.textbbox((0, 0), label, font=font)
+        draw.text(((box[0] + box[2] - right - left) / 2, (box[1] + box[3] - bottom - top) / 2), label,
+                  fill=(255, 255, 255), font=font, stroke_width=2, stroke_fill=(0, 0, 0))
+    return image
+
+
+def wrap_horizontally(image, band=0.08):
+    """Quilt a wide painting against itself across its left and right edges only, so it wraps around 360 degrees."""
+    from art import tiling
+    rgb = np.asarray(image.convert("RGB"), dtype=np.float64)
+    width = max(16, int(round(rgb.shape[1] * band)))
+    x, _ = tiling._quilt_axis(rgb, rgb.shape[1] - width, 0, width)
+    return Image.fromarray(np.clip(x + .5, 0, 255).astype(np.uint8))
+
+
+def cube_faces(panorama, size=1024):
+    """The six faces of Minecraft's title-screen cube map from one equirectangular painting (360 degrees across,
+    180 degrees down, horizon at mid-height). Order as the game names them: front, right, back, left, up, down."""
+    pano = np.asarray(panorama.convert("RGB"), dtype=np.float64)
+    height, width = pano.shape[:2]
+    b, a = (np.mgrid[0:size, 0:size] + .5) / size * 2 - 1
+    one = np.ones_like(a)
+    directions = [(a, -b, one), (one, -b, -a), (-a, -b, -one), (-one, -b, a), (a, one, b), (a, -one, -b)]
+    faces = []
+    for dx, dy, dz in directions:
+        lon = np.arctan2(dx, dz)
+        lat = np.arctan2(dy, np.hypot(dx, dz))
+        u = (lon / (2 * np.pi) + .5) * width - .5
+        v = np.clip((.5 - lat / np.pi) * height - .5, 0, height - 1)
+        u0 = np.floor(u).astype(int)
+        v0 = np.floor(v).astype(int)
+        fu, fv = (u - u0)[..., None], (v - v0)[..., None]
+        u0 %= width
+        u1 = (u0 + 1) % width
+        v1 = np.minimum(v0 + 1, height - 1)
+        pixels = (pano[v0, u0] * (1 - fu) * (1 - fv) + pano[v0, u1] * fu * (1 - fv)
+                  + pano[v1, u0] * (1 - fu) * fv + pano[v1, u1] * fu * fv)
+        faces.append(Image.fromarray(np.clip(pixels + .5, 0, 255).astype(np.uint8)))
+    return faces
+
+
+def spill_mask(rgba):
+    """Opaque pixels of guide magenta at any brightness: green far below red and blue, which stay close."""
+    r, g, b, a = (rgba[..., i].astype(np.float64) for i in range(4))
+    return (a > 0) & (g < 0.3 * np.minimum(r, b)) & (np.abs(r - b) < 0.25 * np.maximum(r, b)) & (np.minimum(r, b) > 40)
+
+
+def checks(master, source):
+    """What a finish should not hide (after the lantern study in the tile lab): the share of the game's drawn
+    pixels that came out near-black where the game's texture isn't dark (paint missing or moved, background
+    showing through), and the share still magenta before despill refills it."""
+    rgba = np.asarray(master.convert("RGBA")).astype(np.float64)
+    h, w = rgba.shape[:2]
+    if source is None:
+        drawn, light = rgba[..., 3] > 0, np.ones((h, w), bool)
+    else:
+        src = np.asarray(source.convert("RGBA").resize((w, h), Image.NEAREST)).astype(np.float64)
+        drawn, light = src[..., 3] >= 128, src[..., :3].max(axis=-1) >= 60
+    total = max(int(drawn.sum()), 1)
+    dark = drawn & light & (rgba[..., :3].max(axis=-1) < 28)
+    return {"dark_intrusion": round(float(dark.sum()) / total, 4),
+            "magenta": round(float((spill_mask(rgba) & drawn).sum()) / total, 4)}
+
+
+def despill(image, rounds=128):
+    """Refill opaque pixels that kept the guide's magenta (where a painting and the game's cut-out don't quite meet)
+    from their opaque, non-magenta neighbours. Only magenta hues count (dark edges included), so violet and pink paint stay.
+    Paint travels at most `rounds` pixels (an eighth of a 1024 master, the tile lab's bound); anything further stays
+    magenta for review."""
+    rgba = np.asarray(image.convert("RGBA")).astype(np.float64)
+    a = rgba[..., 3]
+    spill = spill_mask(rgba)
+    if not spill.any():
+        return image
+    good = (a > 0) & ~spill
+    colour = np.where(good[..., None], rgba[..., :3], 0.0)
+    for _ in range(rounds):
+        if not (spill & ~good).any():
+            break
+        total = np.zeros_like(colour)
+        count = np.zeros(good.shape)
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                total += np.roll(np.roll(colour, dy, 0), dx, 1)
+                count += np.roll(np.roll(good, dy, 0), dx, 1)
+        fill = spill & ~good & (count > 0)
+        colour[fill] = total[fill] / count[fill][:, None]
+        good = good | fill
+    rgba[..., :3] = np.where(spill[..., None], colour, rgba[..., :3])
+    return Image.fromarray(np.clip(rgba + .5, 0, 255).astype(np.uint8), "RGBA")

@@ -1,0 +1,635 @@
+{
+  "about": "Style pilot, round 3: Create machinery, Coppermine machines and storage, doors and the first items, anchored on the approved heroes.",
+  "style": "copper-canvas-v1",
+  "jobs": [
+    {
+      "target": "create:block/brass_casing",
+      "kind": "guided",
+      "brief": "a brass casing: a frame of polished golden brass bars with neat rivets around the edge, set over a centre of dark-stained timber boards; warmer and a little more refined than the andesite casing.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/copper_casing",
+      "kind": "guided",
+      "brief": "a copper casing: a frame of warm, hand-polished copper plates with rivets, around a recessed centre of dark iron-grey plate with fine vertical seams; fingerprints of wear on the copper.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper"
+      ]
+    },
+    {
+      "target": "create:block/railway_casing",
+      "kind": "guided",
+      "brief": "a railway casing: a narrow frame of brass trim around a smooth, dark slate-grey steel plate with softly rounded corners.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/railway_casing_side",
+      "kind": "guided",
+      "brief": "the side of a railway casing: a narrow frame of brass trim around a smooth, dark slate-grey steel plate with softly rounded corners.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "create:block/railway_casing"
+      ]
+    },
+    {
+      "target": "create:block/shadow_steel_casing",
+      "kind": "guided",
+      "brief": "a shadow steel casing: deep violet-black steel with a faint purple sheen, an inset panel with a softly engraved square at its centre.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/creative_casing",
+      "kind": "guided",
+      "brief": "a creative casing: a frame of iridescent pink-violet metal around a dark mesh studded with tiny glowing violet points.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/brass_casing_connected",
+      "kind": "derive",
+      "from": "create:block/brass_casing"
+    },
+    {
+      "target": "create:block/copper_casing_connected",
+      "kind": "derive",
+      "from": "create:block/copper_casing"
+    },
+    {
+      "target": "create:block/railway_casing_connected",
+      "kind": "derive",
+      "from": "create:block/railway_casing"
+    },
+    {
+      "target": "create:block/shadow_steel_casing_connected",
+      "kind": "derive",
+      "from": "create:block/shadow_steel_casing"
+    },
+    {
+      "target": "create:block/railway_casing_side_connected",
+      "kind": "derive",
+      "from": "create:block/railway_casing_side"
+    },
+    {
+      "target": "create:block/gearbox",
+      "kind": "guided",
+      "brief": "the side of a gearbox: a frame of pale andesite alloy with rivets around a dark timber panel with a round, black axle opening at its centre.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/gearbox_top",
+      "kind": "guided",
+      "brief": "the top of a gearbox: a frame of pale andesite alloy with rivets around a square of dark timber with a raised, square wooden boss at its centre.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/axis",
+      "kind": "guided",
+      "brief": "the side of a steel drive shaft: a smooth cylindrical rod of grey steel running from top to bottom through the middle, with a soft polished highlight along it.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/axis_top",
+      "kind": "guided",
+      "brief": "the cut end of a steel drive shaft: a small square of grey steel with a bright rim.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/cogwheel_axis",
+      "kind": "guided",
+      "brief": "the side of a steel drive shaft through a cogwheel: a smooth cylindrical rod of grey steel running from top to bottom through the middle, with a soft polished highlight.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "create:block/axis"
+      ]
+    },
+    {
+      "target": "create:block/cogwheel",
+      "kind": "guided",
+      "brief": "the unfolded surfaces of a small wooden cogwheel: the faces, edges and teeth of a spruce wood gear with clear grain, a darker hub ring and slightly worn tooth tips.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/stripped_spruce_log"
+      ],
+      "rejected": "Painted as cog icons instead of the UV atlas of wooden strips, with black where the game draws wood; renders as a black disc in game (scene P2-pilot-506). Repaint from a description."
+    },
+    {
+      "target": "create:block/large_cogwheel",
+      "kind": "guided",
+      "brief": "the unfolded surfaces of a large wooden cogwheel: the faces, rim and teeth of a spruce wood gear with clear grain, a darker hub and slightly worn tooth tips.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "create:block/cogwheel"
+      ],
+      "rejected": "Painted as cog icons instead of the UV atlas of wooden strips, with black where the game draws wood; renders as a black disc in game (scene P2-pilot-506). Repaint from a description."
+    },
+    {
+      "target": "create:block/mechanical_press_top",
+      "kind": "guided",
+      "brief": "the top of a mechanical press: a riveted frame of pale andesite alloy around a dark recess shaped like a slot for an I-beam.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/mechanical_press_bottom",
+      "kind": "guided",
+      "brief": "the underside of a mechanical press: dark timber housing with a riveted andesite alloy frame and a dark I-shaped slot where the press head passes.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/mechanical_press_side",
+      "kind": "guided",
+      "brief": "the side of a mechanical press housing: a riveted frame of pale andesite alloy around dark timber boards.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/mechanical_press_head",
+      "kind": "guided",
+      "brief": "the parts of a mechanical press head: heavy dark iron plates with a square pressing face, bevelled edges and bolts.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/mechanical_press_pole",
+      "kind": "guided",
+      "brief": "the parts of a mechanical press pole: a timber pole bound with brass-coloured bands, and the grey steel faces of its guide.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/mixer_base_side",
+      "kind": "guided",
+      "brief": "the side of a mechanical mixer housing: a riveted andesite alloy frame around dark timber boards.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/mixer_head",
+      "kind": "guided",
+      "brief": "the parts of a mechanical mixer head: andesite alloy whisk blades and a grey steel spindle.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/basin",
+      "kind": "guided",
+      "brief": "the unfolded surfaces of a basin: a heavy tub of dark iron-grey metal with thick riveted walls, its inner floor and rim.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/basin_canal",
+      "kind": "guided",
+      "brief": "the surfaces of a basin's pouring canal: dark iron-grey metal with a worn inner channel.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "create:block/basin"
+      ]
+    },
+    {
+      "target": "create:block/creative_motor",
+      "kind": "guided",
+      "brief": "the surfaces of a creative motor: a dark metal housing with violet iridescent trim and a glowing violet core.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/fluid_tank",
+      "kind": "guided",
+      "brief": "the side of a copper fluid tank: riveted copper sheet in horizontal bands with soft dents and patches of handled shine.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper"
+      ]
+    },
+    {
+      "target": "create:block/fluid_tank_top",
+      "kind": "guided",
+      "brief": "the top of a copper fluid tank: a copper hatch with crossed reinforcing ribs, rivets and a central boss.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "create:block/fluid_tank"
+      ]
+    },
+    {
+      "target": "create:block/fluid_tank_inner",
+      "kind": "guided",
+      "brief": "the inside wall of a copper tank: copper sheet with a diagonal brace and darker, unpolished patches.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "create:block/fluid_tank"
+      ]
+    },
+    {
+      "target": "create:block/fluid_tank_window",
+      "kind": "guided",
+      "brief": "a tall window frame of a copper fluid tank: a narrow copper frame with a thin pale blue glass edge.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "create:block/fluid_tank"
+      ]
+    },
+    {
+      "target": "create:block/fluid_tank_window_single",
+      "kind": "guided",
+      "brief": "a tall window frame of a single copper fluid tank: a narrow copper frame with a thin pale blue glass edge.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "create:block/fluid_tank"
+      ]
+    },
+    {
+      "target": "create:block/depot_side",
+      "kind": "guided",
+      "brief": "the side of a depot: a band of riveted andesite alloy above and below a strip of dark timber.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/depot_top",
+      "kind": "guided",
+      "brief": "the top of a depot: a raised rim of pale andesite alloy around a flat, worn steel platform with a square inset.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/millstone",
+      "kind": "guided",
+      "brief": "the surfaces of a millstone: pale grey stone grinding wheels with cut radial grooves, and a dark timber drive housing with an axle opening.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/stone"
+      ]
+    },
+    {
+      "target": "create:block/crushing_wheel_plates",
+      "kind": "guided",
+      "brief": "the plates of a crushing wheel: pale stone with steel studs, and a dark opening.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/industrial_iron_block",
+      "kind": "guided",
+      "brief": "industrial iron: riveted dark grey iron plates in horizontal courses with a soft oiled sheen.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/waterwheel_metal",
+      "kind": "guided",
+      "brief": "metal fittings: grey steel brackets and plates with bolts.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/andesite_door_top",
+      "kind": "door",
+      "brief": "an andesite door for a workshop: a riveted frame of pale andesite alloy around tall glazed panels in the upper half and timber panels in the lower half, with a brass handle.",
+      "bottom": "create:block/andesite_door_bottom",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "create:block/andesite_door_side",
+      "kind": "guided",
+      "brief": "the narrow edge of an andesite door: a strip of pale andesite alloy with rivets.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "coppermine:block/integrated_kiln_front",
+      "kind": "guided",
+      "brief": "the front of an integrated kiln: a heavy stone-brick furnace face with a copper-trimmed firebox opening, dark and cold inside, and copper bands above and below.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper",
+        "minecraft:block/stone_bricks"
+      ]
+    },
+    {
+      "target": "coppermine:block/integrated_kiln_front_lit",
+      "kind": "guided",
+      "brief": "the front of an integrated kiln at work: a heavy stone-brick furnace face with a copper-trimmed firebox opening full of glowing orange coals and warm light, copper bands above and below.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper",
+        "coppermine:block/integrated_kiln_front"
+      ]
+    },
+    {
+      "target": "coppermine:block/integrated_kiln_side",
+      "kind": "guided",
+      "brief": "the side of an integrated kiln: courses of heat-darkened stone brick between copper bands.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper",
+        "minecraft:block/stone_bricks"
+      ]
+    },
+    {
+      "target": "coppermine:block/integrated_kiln_top",
+      "kind": "guided",
+      "brief": "the top of an integrated kiln: a copper-framed iron grate over a dark flue.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper"
+      ]
+    },
+    {
+      "target": "coppermine:block/cobbleforge",
+      "kind": "guided",
+      "brief": "a cobbleforge: a block of fused rubble, chunks of grey stone with fragments of copper and teal mineral, pressed and heat-fused together.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper",
+        "minecraft:block/cobblestone"
+      ]
+    },
+    {
+      "target": "coppermine:block/project_table_copper",
+      "kind": "guided",
+      "brief": "a burnished copper surface with a soft diagonal sheen and fine handling marks.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper"
+      ]
+    },
+    {
+      "target": "coppermine:block/quarry_band",
+      "kind": "guided",
+      "brief": "a band of dark, weathered copper with streaks of brown patina.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper"
+      ]
+    },
+    {
+      "target": "minecraft:block/barrel_side",
+      "kind": "guided",
+      "brief": "the side of an oak barrel: vertical staves of honey-brown oak bound by two dark iron hoops.",
+      "anchors": [
+        "minecraft:block/oak_planks"
+      ]
+    },
+    {
+      "target": "minecraft:block/barrel_top",
+      "kind": "guided",
+      "brief": "the lid of an oak barrel: round-cut oak boards in a frame of oak staves, with a small iron latch.",
+      "anchors": [
+        "minecraft:block/oak_planks",
+        "minecraft:block/barrel_side"
+      ]
+    },
+    {
+      "target": "minecraft:block/barrel_bottom",
+      "kind": "guided",
+      "brief": "the bottom of an oak barrel: plain oak boards in a frame of oak staves.",
+      "anchors": [
+        "minecraft:block/oak_planks",
+        "minecraft:block/barrel_side"
+      ]
+    },
+    {
+      "target": "minecraft:block/barrel_top_open",
+      "kind": "guided",
+      "brief": "an open oak barrel seen from above: a frame of oak staves around a dark interior.",
+      "anchors": [
+        "minecraft:block/oak_planks",
+        "minecraft:block/barrel_side"
+      ]
+    },
+    {
+      "target": "coppermine:block/storage/copper_barrel_side",
+      "kind": "guided",
+      "brief": "two broad hoops of warm copper for a reinforced barrel, with rivets; only the metal parts.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper",
+        "minecraft:block/barrel_side"
+      ]
+    },
+    {
+      "target": "coppermine:block/storage/copper_barrel_top",
+      "kind": "guided",
+      "brief": "a rim around the lid of warm copper for a reinforced barrel, with rivets; only the metal parts.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper",
+        "minecraft:block/barrel_side"
+      ]
+    },
+    {
+      "target": "coppermine:block/storage/copper_barrel_bottom",
+      "kind": "guided",
+      "brief": "a rim around the base of warm copper for a reinforced barrel, with rivets; only the metal parts.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper",
+        "minecraft:block/barrel_side"
+      ]
+    },
+    {
+      "target": "coppermine:block/storage/iron_barrel_side",
+      "kind": "guided",
+      "brief": "two broad hoops of grey wrought iron for a reinforced barrel, with rivets; only the metal parts.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper",
+        "minecraft:block/barrel_side"
+      ]
+    },
+    {
+      "target": "coppermine:block/storage/iron_barrel_top",
+      "kind": "guided",
+      "brief": "a rim around the lid of grey wrought iron for a reinforced barrel, with rivets; only the metal parts.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper",
+        "minecraft:block/barrel_side"
+      ]
+    },
+    {
+      "target": "coppermine:block/storage/iron_barrel_bottom",
+      "kind": "guided",
+      "brief": "a rim around the base of grey wrought iron for a reinforced barrel, with rivets; only the metal parts.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper",
+        "minecraft:block/barrel_side"
+      ]
+    },
+    {
+      "target": "coppermine:block/storage/gold_barrel_side",
+      "kind": "guided",
+      "brief": "two broad hoops of bright gold for a reinforced barrel, with rivets; only the metal parts.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper",
+        "minecraft:block/barrel_side"
+      ]
+    },
+    {
+      "target": "coppermine:block/storage/gold_barrel_top",
+      "kind": "guided",
+      "brief": "a rim around the lid of bright gold for a reinforced barrel, with rivets; only the metal parts.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper",
+        "minecraft:block/barrel_side"
+      ]
+    },
+    {
+      "target": "coppermine:block/storage/gold_barrel_bottom",
+      "kind": "guided",
+      "brief": "a rim around the base of bright gold for a reinforced barrel, with rivets; only the metal parts.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper",
+        "minecraft:block/barrel_side"
+      ]
+    },
+    {
+      "target": "coppermine:block/storage/diamond_barrel_side",
+      "kind": "guided",
+      "brief": "two broad hoops of pale cyan diamond-set steel for a reinforced barrel, with rivets; only the metal parts.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper",
+        "minecraft:block/barrel_side"
+      ]
+    },
+    {
+      "target": "coppermine:block/storage/diamond_barrel_top",
+      "kind": "guided",
+      "brief": "a rim around the lid of pale cyan diamond-set steel for a reinforced barrel, with rivets; only the metal parts.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper",
+        "minecraft:block/barrel_side"
+      ]
+    },
+    {
+      "target": "coppermine:block/storage/diamond_barrel_bottom",
+      "kind": "guided",
+      "brief": "a rim around the base of pale cyan diamond-set steel for a reinforced barrel, with rivets; only the metal parts.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper",
+        "minecraft:block/barrel_side"
+      ]
+    },
+    {
+      "target": "coppermine:block/storage/netherite_barrel_side",
+      "kind": "guided",
+      "brief": "two broad hoops of dark smoky netherite for a reinforced barrel, with rivets; only the metal parts.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper",
+        "minecraft:block/barrel_side"
+      ]
+    },
+    {
+      "target": "coppermine:block/storage/netherite_barrel_top",
+      "kind": "guided",
+      "brief": "a rim around the lid of dark smoky netherite for a reinforced barrel, with rivets; only the metal parts.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper",
+        "minecraft:block/barrel_side"
+      ]
+    },
+    {
+      "target": "coppermine:block/storage/netherite_barrel_bottom",
+      "kind": "guided",
+      "brief": "a rim around the base of dark smoky netherite for a reinforced barrel, with rivets; only the metal parts.",
+      "anchors": [
+        "create:block/andesite_casing",
+        "minecraft:block/cut_copper",
+        "minecraft:block/barrel_side"
+      ]
+    },
+    {
+      "target": "minecraft:block/oak_door_top",
+      "kind": "door",
+      "brief": "an oak door: honey-brown oak boards in a sturdy frame, four small window panes in the upper half and two raised panels in the lower half, with a dark iron handle.",
+      "bottom": "minecraft:block/oak_door_bottom",
+      "anchors": [
+        "minecraft:block/oak_planks"
+      ]
+    },
+    {
+      "target": "minecraft:block/grass_block_side",
+      "kind": "face",
+      "brief": "the side of a grass block: the same loose brown earth as the dirt texture, with a short fringe of grass roots and blades along the top edge.",
+      "anchors": [
+        "minecraft:block/dirt"
+      ]
+    },
+    {
+      "target": "minecraft:block/grass_block_side_overlay",
+      "kind": "silhouette",
+      "brief": "a fringe of short grass blades hanging down from the top edge, filling exactly the grey shape.",
+      "anchors": [
+        "minecraft:block/dirt"
+      ]
+    },
+    {
+      "target": "minecraft:item/iron_pickaxe",
+      "kind": "silhouette",
+      "brief": "an iron pickaxe: a steel pick head with a bright worn edge on a smooth wooden handle wrapped with a leather grip.",
+      "anchors": [
+        "create:block/andesite_casing"
+      ]
+    },
+    {
+      "target": "minecraft:item/oak_door",
+      "kind": "silhouette",
+      "brief": "an oak door seen as an inventory icon: honey-brown oak boards with small window panes at the top and a dark iron handle.",
+      "anchors": [
+        "minecraft:block/oak_planks"
+      ]
+    },
+    {
+      "target": "minecraft:block/torch",
+      "kind": "silhouette",
+      "brief": "a torch: a short wooden stick with a bright flame-tip of glowing yellow-orange at the top.",
+      "anchors": [
+        "minecraft:block/oak_planks"
+      ]
+    }
+  ]
+}
