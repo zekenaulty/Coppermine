@@ -248,7 +248,7 @@
     "“If the wheel has to turn, I’d rather the stream did the turning.” Ada added this after a winter of cranking by hand.",
     "Pick a place for a small press. A water wheel beside moving water makes a steady drive. A hand crank on a small, lightly loaded setup lets you test indoors. Choose which fits the workshop, and leave a way to reach the depot.",
     "Use JEI to find the parts and Create’s Ponder scene on the mechanical press to see the motion. File this sketch after you choose a layout. Press commissioning is available either way.",
-    "Hint 1. Keep the first drive short. A press can accept a shaft along its horizontal axle. Confirm the wheel or crank is turning before adding more machinery."
+    "Hint 1. Keep the first drive short. A press takes a Shaft on either side of its horizontal axis. Confirm the wheel or crank is turning before adding more machinery."
   ],
   "quest.095ED48C720D4862.title": "Read the route book",
   "quest.095ED48C720D4862.quest_desc": [
@@ -378,7 +378,7 @@
   "quest.5CD6DAA72FC8191E.quest_subtitle": "Open a sample without a press or a mesh",
   "quest.5CD6DAA72FC8191E.quest_desc": [
     "Ada kept two receipts folded around a pinch of grit. Both say “one measure of iron fines.” One clerk paid out twice what the other did. “Before somebody loses their job,” she wrote, “I’d like to see their pans.”",
-    "Put gravel into the top of a turning Create Millstone. Right-click it to collect iron fines and flint. A hand crank on the bottom shaft can run a small test. For steady batches, drive the bottom axle or mesh a turning cogwheel with the side.",
+    "Put gravel into the top of a turning Create Millstone. Right-click it to collect iron fines and flint. A hand crank on the bottom shaft can run a small test. For steady batches, drive the bottom Shaft or mesh a turning cogwheel with the side.",
     "Only have cobblestone? Mill it to sand, put the sand back through for gravel, then mill the gravel. Start with two gravel if you want to compare both receipts. Keep the flint.",
     "Ada wiped a black streak from the lip of the pan. Coal dust sometimes turns up with the flint: each milled gravel has an 18.75% (three-in-sixteen) chance. One pinch in the fuel slot fires one item, even a whole pile of fines. Save eight pinches to make a piece of coal in the crafting grid."
   ],
@@ -409,7 +409,7 @@
   "quest.62AC850A1CD7B382.quest_subtitle": "Make the crushing shed earn its floor space",
   "quest.62AC850A1CD7B382.quest_desc": [
     "A mill can sift out the iron. The crusher breaks the rest of the gravel open. Lay out three sample spaces for a single run.",
-    "Mount the two Crushing Wheels at the same height with one empty block between them and parallel horizontal axles. Looking straight at both faces, the left wheel should turn clockwise and the right counterclockwise. Their inner edges both move down into the gap.",
+    "Mount the two Crushing Wheels at the same height with one empty block between them and parallel horizontal Shafts. Looking straight at both faces, the left wheel should turn clockwise and the right counterclockwise. Their inner edges both move down into the gap.",
     "One simple drive uses a separate water wheel and shaft behind each crusher. Stagger the drives to keep the water streams apart. Use opposite currents, then check the inner edges. Drop one gravel into the gap from above and catch the fines below. Stay clear of the gap yourself.",
     "Hold iron, copper and zinc fines together. Each crushed gravel gives one of each and one Clay Dust. Set aside four clay dust and craft them into a clay ball. Each gravel through the wheels also has a 70% chance of a Coal Dust. Sand through the wheels gives a whole clay ball and sometimes gold fines. Gold is unnecessary for this ledger."
   ],
@@ -449,9 +449,9 @@
     "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"A Compound Gearbox packs the same speed-up into one case.\"}]}",
     "",
     "Before Ada packs any gearing into a case, she wants to see you build it in the open. When a Large Cogwheel drives a small Cogwheel tooth to tooth, the small one turns twice as fast and the other way round. Two such pairs in a row give four times the speed, turning the original way.",
-    "Drive a Large Cogwheel, A, from any source: a hand crank, a water wheel or a shaft from your drive. Mesh a small Cogwheel, B, diagonally against A on a parallel axle, one block across and one block up or down. Put a second Large Cogwheel, C, on B’s axle, the next block along. Mesh a small Cogwheel, D, diagonally against C the same way.",
-    "A → B doubles and reverses. B and C share an axle. C → D doubles and reverses again.",
-    "Run a shaft from D’s axle to a Speedometer or Stressometer. While it turns, crouch-use a copper ingot (or a working Omni-Tool) on the gauge. Ada traces the drive back to its source. Two cogs side by side on one axle do not mesh, and a train driven from the small end slows down instead. A Compound Gearbox is the case, not the lesson. Hub exhibits only give a reading.",
+    "Drive a Large Cogwheel, A, from any source: a hand crank, a water wheel or a shaft from your drive. Mesh a small Cogwheel, B, diagonally against A, one block across and one block up or down, with its Shaft parallel to A’s. Mount a second Large Cogwheel, C, on the same Shaft as B, the next block along. Mesh a small Cogwheel, D, diagonally against C the same way.",
+    "A → B doubles and reverses. B and C share a Shaft. C → D doubles and reverses again.",
+    "Run a Shaft from D to a Speedometer or Stressometer. While it turns, crouch-use a copper ingot (or a working Omni-Tool) on the gauge. Ada traces the drive back to its source. Two cogs side by side on one Shaft do not mesh, and a train driven from the small end slows down instead. A Compound Gearbox is the case, not the lesson. Hub exhibits only give a reading.",
     "A passing reading opens the Compound Gearbox plans at your Project Table. Each tier packs one more large and small cog pair into an andesite case.",
     "Hint 1. Engineer’s Goggles show each cog’s speed. B and D should each read twice the large cog that drives them.",
     "Hint 2. If the gauge reads four times the input but the card stays open, look between the cogs for a belt, gearbox or Compound Gearbox. Only cogs meshing directly count."
@@ -470,7 +470,7 @@
   "quest.696BF1B9CCD63E67.quest_subtitle": "Take a reading from a wheel under water power",
   "quest.696BF1B9CCD63E67.quest_desc": [
     "Ada needs glass beside the quarry’s watercourse. A window there would let the crew see the current from the dry side. She has found a flour mill to copy. The first page of its ledger has a chalk mark drawn on a wheel.",
-    "Run water past the rim of a Create Water Wheel or Large Water Wheel. On an upright wheel, let the stream push along one side. A flat wheel works too. Point its axle straight up and run the water sideways past one edge of the rim.",
+    "Run water past the rim of a Create Water Wheel or Large Water Wheel. On an upright wheel, let the stream push along one side. A flat wheel works too. Point its Shaft straight up and run the water sideways past one edge of the rim.",
     "Once water is turning the wheel, hold a copper ingot (or a working Omni-Tool) in your main hand, crouch and use it on the wheel’s central hub. An existing wheel outside the Hub qualifies. The Hub's exhibit wheels only give a reading. Claim the Speedometer and Stressometer on this card, once per crew."
   ],
   "reward.23109AE409F99A36.title": "The millwright’s speed dial",
@@ -480,8 +480,8 @@
   "quest.5C310F7DBF51E103.quest_subtitle": "Measure 256 RPM from a bank of four wheels",
   "quest.5C310F7DBF51E103.quest_desc": [
     "“It goes round” was all the old ledger said about the quarry drive. Ada has ruled two columns. RPM tells you how fast the shaft turns. Stress capacity, in SU, tells you how much machinery it can carry at that speed.",
-    "Connect at least four water-driven Create wheels to one network. Four ordinary wheels turning the same way give 8 RPM and 1,024 SU. Drive a large cogwheel from their shaft. Mesh a small cog diagonally with it on parallel axles. The small cog turns twice as fast.",
-    "Put another large cog on the small cog’s axle, one block along, and repeat. Five doublings turn 8 into 256 RPM. Four large wheels start at 4 RPM and take six doublings. Shafts, bends, flat wheels and an existing mill house are all fine.",
+    "Connect at least four water-driven Create wheels to one network. Four ordinary wheels turning the same way give 8 RPM and 1,024 SU. Drive a large cogwheel from their shaft. Mesh a small cog diagonally with it, their Shafts parallel. The small cog turns twice as fast.",
+    "Put another large cog on the small cog’s Shaft, one block along, and repeat. Five doublings turn 8 into 256 RPM. Four large wheels start at 4 RPM and take six doublings. Shafts, bends, flat wheels and an existing mill house are all fine.",
     "To pack that gearing into one block, fabricate a Compound Gearbox at your Project Table once Four times as fast is done (check Compound Gearbox in JEI). On Normal, the first tier takes an andesite casing, a large cogwheel, a small cogwheel and two shafts, and each upgrade adds another cog pair and shaft (Easy omits the extra shaft per stage; Expert adds one Mill Bushing per stage and Extreme adds two). The five-stage (32×) case takes 8 RPM to 256; the six-stage (64×) case takes 4 RPM to 256. Connect the wheel shaft to LOW and the gauge to HIGH. JEI also accepts already-crafted Mill Gear Stages and trains.",
     "Connect a Create Speedometer or Stressometer to the fast output. With this network powered only by its waterwheels, crouch-use a copper ingot on the turning gauge. Either direction counts. A passing reading opens the Compact Water Mill plan at your Project Table.",
     "Hint 1. Gearing leaves the same SU budget. If the line stops when you attach a machine, disconnect that load and check the gauge. Slow the machine’s branch or add wheel capacity.",
@@ -491,7 +491,7 @@
   "quest.388774C2133CAF01.title": "Glass for the wheelhouse",
   "quest.388774C2133CAF01.quest_subtitle": "Put the portable drive to work on one batch",
   "quest.388774C2133CAF01.quest_desc": [
-    "Set a Compact or Heavy Water Mill over a narrow channel. The block directly below the case needs water flowing along its horizontal axle. Aim the shaft along the race. Swap the direction of flow to reverse the output. A sealed Advanced or Industrial mill needs no channel and can go anywhere.",
+    "Set a Compact or Heavy Water Mill over a narrow channel. The block directly below the case needs water flowing in line with its horizontal Shaft. Aim the shaft along the race. Swap the direction of flow to reverse the output. A sealed Advanced or Industrial mill needs no channel and can go anywhere.",
     "Use the shaft or gears to drive a Create Millstone with only water mills supplying power. Any Compact, Heavy, Advanced or Industrial mill counts. Feed the Millstone one cobblestone, or anything else it can mill, and let it finish the batch. Leave the drive running. Hold your copper ingot or Omni-Tool, crouch and use it on the Millstone itself. A hopper can take the output before you inspect it. If something is wrong, the inspection says what.",
     "Mill cobblestone and fire the sand into glass if you want Ada’s window. Put the glass beside the channel where you can see the water from the walkway. Only the working mill and its batch go in the ledger."
   ],
@@ -675,7 +675,7 @@
     "By hand over flowing water, one roll spends four blocks of the feed. The Quarry Refinery on Full line and the Advanced Refinery on Gravel crush roll the gravel recipe once per cobblestone charge."
   ],
   "quest.2CD94D5FCAA609A6.title": "Four stones in a stream",
-  "quest.2CD94D5FCAA609A6.quest_subtitle": "Recover the minerals for your first moving axle",
+  "quest.2CD94D5FCAA609A6.quest_subtitle": "Recover the minerals for your first turning Shaft",
   "quest.2CD94D5FCAA609A6.quest_desc": [
     "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Rinse four cobblestone through a Fiber Mesh in flowing water.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Claim: \", \"color\": \"gray\", \"bold\": true}, {\"text\": \"nothing. This card pays no items.\"}]}",
@@ -723,7 +723,7 @@
     "By hand over flowing water, one roll spends four blocks of the feed. The Quarry Refinery on Full line and the Advanced Refinery on Gravel crush roll the gravel recipe once per cobblestone charge."
   ],
   "quest.35CACCA8DFA659DF.title": "The copper streak",
-  "quest.35CACCA8DFA659DF.quest_subtitle": "Read the axle after a mixed ore batch",
+  "quest.35CACCA8DFA659DF.quest_subtitle": "Read the Shaft after a mixed ore batch",
   "quest.35CACCA8DFA659DF.quest_desc": [
     "The crushing shed and the mill both handled the same grey gravel. Only the shed sent a copper sample. Ada asks you to sign the drawing at the machine that did the work.",
     "Run ordinary gravel through a powered native Create Crushing Wheel pair. After it pays its metal fines, crouch-use paper on either Crushing Wheel. You do not need to catch the output, rebuild your drive, or keep the wheels spinning. For your first wheel pair see The Assay Office.",

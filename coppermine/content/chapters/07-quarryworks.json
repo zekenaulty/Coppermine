@@ -194,7 +194,7 @@
     {
       "id": "roll_trial",
       "title": "The copper streak",
-      "subtitle": "Read the axle after a mixed ore batch",
+      "subtitle": "Read the Shaft after a mixed ore batch",
       "icon": "create:crushing_wheel",
       "x": -6,
       "y": 2,
@@ -338,7 +338,7 @@
     {
       "id": "first_hand_sift",
       "title": "Four stones in a stream",
-      "subtitle": "Recover the minerals for your first moving axle",
+      "subtitle": "Recover the minerals for your first turning Shaft",
       "icon": "coppermine:fiber_mesh",
       "x": -8,
       "y": 0,
