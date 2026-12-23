@@ -35,4 +35,26 @@ public final class SealHintGameTests {
         }
         h.succeed();
     }
+
+    /** The Fired Carbon Pellet's filter hint (#399): last on the pellet, not on the unfired one, and the same in the lang file. */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void theFiredPelletTellsPlayersToFilterForDiamond(GameTestHelper h) throws Exception {
+        for (var name : java.util.List.of("carbon_pellet", "fired_carbon_pellet")) {
+            var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(Copperline.id(name));
+            var lines = new java.util.ArrayList<net.minecraft.network.chat.Component>();
+            item.appendHoverText(new net.minecraft.world.item.ItemStack(item), net.minecraft.world.item.Item.TooltipContext.EMPTY, lines,
+                    net.minecraft.world.item.TooltipFlag.Default.NORMAL);
+            boolean last = !lines.isEmpty() && lines.getLast().getContents() instanceof TranslatableContents t
+                    && t.getKey().equals(AssayContent.DIAMOND_FILTER_KEY) && AssayContent.DIAMOND_FILTER.equals(t.getFallback());
+            h.assertTrue(last == name.equals("fired_carbon_pellet"), name + (last ? " shows" : " lacks") + " the Diamond filter hint");
+        }
+        try (var in = SealHintGameTests.class.getResourceAsStream("/assets/coppermine/lang/en_us.json")) {
+            h.assertTrue(in != null, "the English lang file is not on the classpath");
+            var lang = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+            h.assertTrue(lang.has(AssayContent.DIAMOND_FILTER_KEY)
+                    && lang.get(AssayContent.DIAMOND_FILTER_KEY).getAsString().equals(AssayContent.DIAMOND_FILTER),
+                    "the lang file's Diamond filter hint differs from the tooltip's fallback");
+        }
+        h.succeed();
+    }
 }

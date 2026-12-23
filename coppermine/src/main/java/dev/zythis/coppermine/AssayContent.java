@@ -28,16 +28,22 @@ public final class AssayContent {
         MATERIALS.add(material("clay_dust","clay_dust"));
         MATERIALS.add(material("quartz_chips","quartz_chips"));
         MATERIALS.add(material("luminous_grit","luminous_grit"));
-        for(String name:List.of("lapis_concentrate","carbon_pellet","fired_carbon_pellet"))MATERIALS.add(material(name,name));
+        for(String name:List.of("lapis_concentrate","carbon_pellet"))MATERIALS.add(material(name,name));
+        MATERIALS.add(material("fired_carbon_pellet","fired_carbon_pellet",DIAMOND_FILTER_HINT));
         ITEMS.register(bus);
         bus.addListener(AssayContent::creative);
     }
+    /** Owner decision on #399: Create still compacts nine diamonds in an unfiltered basin, so tell players to filter. */
+    static final String DIAMOND_FILTER_HINT="diamond_filter";
+    static final String DIAMOND_FILTER_KEY="item.coppermine.assay."+DIAMOND_FILTER_HINT;
+    static final String DIAMOND_FILTER="Set the basin's output filter to Diamond. Otherwise, a running press can compact nine diamonds into a Diamond Block.";
     private static DeferredHolder<Item,Item> material(String id,String... hints){
         return ITEMS.register(id,()->new Item(new Item.Properties()){
             @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flag){
                 super.appendHoverText(stack,context,lines,flag);
                 for(String hint:hints)
-                    lines.add(Component.translatable("item.coppermine.assay."+hint).withStyle(ChatFormatting.GRAY));
+                    lines.add((hint.equals(DIAMOND_FILTER_HINT)?Component.translatableWithFallback(DIAMOND_FILTER_KEY,DIAMOND_FILTER)
+                            :Component.translatable("item.coppermine.assay."+hint)).withStyle(ChatFormatting.GRAY));
             }
         });
     }

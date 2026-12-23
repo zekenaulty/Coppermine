@@ -889,6 +889,7 @@
   "item.coppermine.assay.carbon_pellet": "Fire the pressed pellet in a furnace or kiln.",
   "item.coppermine.fired_carbon_pellet": "Fired Carbon Pellet",
   "item.coppermine.assay.fired_carbon_pellet": "Press eight with one quartz in a heated basin to grow a diamond.",
+  "item.coppermine.assay.diamond_filter": "Set the basin's output filter to Diamond. Otherwise, a running press can compact nine diamonds into a Diamond Block.",
   "message.coppermine.sifting.running_water": "Aim the mesh into a horizontal current, one block downstream of the source.",
   "message.coppermine.sifting.hand_yield": "Sifted %s %s with %s",
   "jei.coppermine.sifting.by_hand": "Every mesh works in your main hand on horizontal flowing water. One sift pays four matching cobblestone, sand or gravel. Offhand selects the feed and pays first; an equipped Work Belt tops up the same material. With no offhand feed, the belt prefers cobble, then sand, then gravel. All meshes share a two-second cooldown and stay intact. Hand Sifting pages show the loaded yields per handful; Mining yield bonuses can add materials. Fiber plus cobble still gives andesite and an iron nugget for the first mill.",
