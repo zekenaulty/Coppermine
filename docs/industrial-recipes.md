@@ -26,6 +26,15 @@ A Fiber Mesh and a handful of four sand in running water supply the chips and du
 
 For one **pair of banks**, budget 6 frames, 4 regulators, 2 additional seals, 2 additional smooth stone and 2 additional glass. That expands to 12 iron sheets, 10 copper sheets, 6 seals, 6 smooth stone and 6 glass. These are the parts alone. The machine still needs its ordinary working components. The recipe book unlocks the grid recipes as you collect their ingredients. The six part IDs stay registered in every world so a later profile change preserves existing stock.
 
+### Cutting Mill Bushings
+
+A Pressure Frame becomes eight Mill Bushings at a **Mechanical Saw** facing up. This cut is the same on every difficulty: difficulty never changes saw recipes. Expert gear stages take 1 bushing each and Extreme stages take 2, so one frame covers eight Expert stages or four Extreme ones.
+
+* **At a saw.** Power the saw with a water wheel or a Hand Crank, then drop a frame on top. A [companion](companion.md) can turn the crank for you. The saw cuts a frame in about 10 seconds at 8 RPM and about 1 second at 256 RPM.
+* **With an Artisan.** Power the Artisan and drag a Mill Bushing from JEI onto its screen. It picks Process mode and the saw cut by itself. Put frames in its table's drawer. The Artisan uses a Mechanical Saw or an Omni-Tool fitted with a **Saw Arbor**, taking either from its tool slot, its buffer or the drawer. It takes about 10 seconds per frame at 32 RPM and about 1.3 seconds at 256 RPM.
+
+A Mechanical Saw does not wear. An arbor Omni-Tool loses one durability per frame and learns one woodcutting. Either way, the Artisan gains one point of Cutting practice per frame. These figures come from the GameTests for #432 and #398.
+
 ### Pressing in a basin
 
 Load chips and dust two to one, for example 8 chips and 4 dust, then turn the crank. Every pair becomes seals, in either loading order, up to full stacks of 64 chips and 32 dust.
