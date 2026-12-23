@@ -210,6 +210,8 @@ public final class ResourceCompression {
             lines.add(Component.translatable("block.coppermine.compression.unpack", previous).withStyle(ChatFormatting.AQUA));
             if (PACK.containsKey(BuiltInRegistries.ITEM.getKey(this)))
                 lines.add(Component.translatable("block.coppermine.compression.more").withStyle(ChatFormatting.GRAY));
+            if (CompressedFuel.burns(stack, net.minecraft.world.item.crafting.RecipeType.SMELTING))
+                lines.add(CompressedFuel.fuelLine(stack));
         }
     }
 }
