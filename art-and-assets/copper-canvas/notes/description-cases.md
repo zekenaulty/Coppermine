@@ -104,3 +104,20 @@ Running notes for [#506](https://github.com/zekenaulty/Coppermine/issues/506), k
 **Seen:** Create's andesite door has `andesite_door_side`, an edge strip, as well as its two halves. The door family made every face a door half, so the record failed (`needs exactly one linked lower half`).
 
 **Fix:** a face in the door family with no linked lower half and no kind of its own is painted as an ordinary guided face.
+
+## 11. Shared materials read as objects
+
+**Seen:** a few Coppermine textures are bare materials that dozens of machine models sample: `quarry_band` (43 models), `project_table_copper` (38), `power/power_trim` (22), `quarry_iron` (14).
+- The catalogue gave `project_table_copper` to the project table by its name, and the describer called it an atlas of drawer parts. It was painted as a table front with drawers, which would have shown on every machine that uses it as plain copper.
+- `quarry_iron` was described with a dozen invented parts (sills, pins, guards, a bearing cheek).
+- The same record pass found the project table's felt top painted as a metal mesh.
+
+**Description fix:**
+- `quarry_band` and `project_table_copper` are now `"kind": "tile"` faces described as plain sheets that show no object.
+- `quarry_iron` is described as what its sprite shows: a framed plate with four bolts.
+- The table top is felt.
+
+Before painting, check any texture many models use (count `Sources.textures_of` across blocks): Create's axis, gearbox, casings and Coppermine's materials above.
+
+**Status:** records repaired; `project_table_copper` and `project_table_top` repaint on the next Coppermine run.
+

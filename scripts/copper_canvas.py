@@ -23,6 +23,7 @@ import argparse
 import io
 import json
 import sys
+import threading
 import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -63,6 +64,9 @@ class Sources:
             if path.suffix in (".png", ".json", ".mcmeta"):
                 self.index[path.relative_to(coppermine).as_posix()] = ("file", path)
         self._archives = {}
+        self._json = {}
+        self._uses = {}
+        self._lock = threading.Lock()
 
     @staticmethod
     def entry(resource, folder="textures", suffix=".png"):
@@ -93,8 +97,34 @@ class Sources:
         return self.entry(resource) in self.index
 
     def json(self, resource, folder):
+        """A parsed JSON resource, read once. Callers must not change what it returns."""
         name = self.entry(resource, folder, ".json")
-        return json.loads(self.raw(name)) if name in self.index else None
+        if name not in self._json:
+            self._json[name] = json.loads(self.raw(name)) if name in self.index else None
+        return self._json[name]
+
+    def uses(self, namespace):
+        """{texture: [(part, side, uv)]}: every element face with an explicit uv in NAMESPACE's models, by the
+        texture it draws. Built once per namespace; regions() reads it for each texture."""
+        with self._lock:
+            if namespace not in self._uses:
+                found = {}
+                prefix = f"assets/{namespace}/models/"
+                for name in self.index:
+                    if not (name.startswith(prefix) and name.endswith(".json")):
+                        continue
+                    slots, elements = self.model_textures(f"{namespace}:{name[len(prefix):-5]}")
+                    for element in elements:
+                        part = (element.get("name") or "part").rstrip("0123456789") or "part"
+                        for side, face in element.get("faces", {}).items():
+                            value, depth = face.get("texture"), 0
+                            while isinstance(value, str) and value.startswith("#") and depth < 8:
+                                value, depth = slots.get(value[1:]), depth + 1
+                            if isinstance(value, str) and "uv" in face:
+                                texture = value if ":" in value else "minecraft:" + value
+                                found.setdefault(texture, []).append((part, side, face["uv"]))
+                self._uses[namespace] = found
+            return self._uses[namespace]
 
     def model_textures(self, model, seen=None):
         """Textures a model draws, following parents across namespaces."""
@@ -134,26 +164,11 @@ class Sources:
         namespace = texture.split(":", 1)[0]
         width = self.image(texture).width
         found = {}
-        prefix = f"assets/{namespace}/models/"
-        for name in self.index:
-            if not (name.startswith(prefix) and name.endswith(".json")):
-                continue
-            model = f"{namespace}:{name[len(prefix):-5]}"
-            slots, elements = self.model_textures(model)
-            for element in elements:
-                for side, face in element.get("faces", {}).items():
-                    value, depth = face.get("texture"), 0
-                    while isinstance(value, str) and value.startswith("#") and depth < 8:
-                        value, depth = slots.get(value[1:]), depth + 1
-                    if not isinstance(value, str) or (value if ":" in value else "minecraft:" + value) != texture:
-                        continue
-                    if "uv" not in face:
-                        continue
-                    u0, v0, u1, v1 = (round(c * width / 16) for c in face["uv"])
-                    rect = (min(u0, u1), min(v0, v1), max(u0, u1), max(v0, v1))
-                    if rect[2] > rect[0] and rect[3] > rect[1]:
-                        part = (element.get("name") or "part").rstrip("0123456789") or "part"
-                        found.setdefault(rect, {}).setdefault(part, set()).add(side)
+        for part, side, uv in self.uses(namespace).get(texture, []):
+            u0, v0, u1, v1 = (round(c * width / 16) for c in uv)
+            rect = (min(u0, u1), min(v0, v1), max(u0, u1), max(v0, v1))
+            if rect[2] > rect[0] and rect[3] > rect[1]:
+                found.setdefault(rect, {}).setdefault(part, set()).add(side)
         # Models that share a texture often sample the same surface a pixel apart: merge mostly-overlapping rectangles.
         area = lambda r: (r[2] - r[0]) * (r[3] - r[1])
         merged = True
