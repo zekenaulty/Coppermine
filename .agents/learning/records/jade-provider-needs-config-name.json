@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "jade-provider-needs-config-name",
+  "scope": "coppermine",
+  "kind": "technical",
+  "status": "accepted",
+  "title": "Every new Jade provider needs a config.jade.plugin_coppermine.<uid> lang name",
+  "trigger": "jade provider IBlockComponentProvider IServerDataProvider registerBlockComponent CopperlineJade crosshair OutOfMemoryError Missing config translation",
+  "guidance": "When adding a provider to compat/CopperlineJade.java, add `config.jade.plugin_coppermine.<uid path>` to en_us.json in the same change. Jade asserts that every provider has a config name. A development client (runClient, so every McBotty run) then throws on every screen it opens, keeps reloading and runs out of heap. Headless GameTests never load Jade's client config, so CI passes without it. The first symptom was an OutOfMemoryError during world creation, not the missing key. Read the log above the first OOM for `Missing config translation` before raising the heap.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/pull/511",
+      "note": "Two McBotty clients (3G and 4G heap) ran out of memory until the fuel_reserve provider got its config name."
+    },
+    {
+      "kind": "source_review",
+      "reference": "coppermine/src/main/java/dev/zythis/coppermine/compat/CopperlineJade.java",
+      "note": "Providers garden_pot, gate_guide, machine_readout and fuel_reserve each have a config.jade.plugin_coppermine name."
+    }
+  ],
+  "recheck": "Jade versions other than 15.10.x may stop asserting. Check Jade's config screen code, or start a dev client, before relying on this.",
+  "tags": [
+    "jade",
+    "lang",
+    "mcbotty",
+    "client",
+    "oom",
+    "integration"
+  ],
+  "recorded_on": "2026-12-23"
+}
