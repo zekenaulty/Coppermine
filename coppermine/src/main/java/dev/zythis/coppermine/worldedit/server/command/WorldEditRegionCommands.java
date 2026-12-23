@@ -13,6 +13,8 @@ import dev.zythis.coppermine.worldedit.server.pattern.BlockMask;
 import dev.zythis.coppermine.worldedit.server.pattern.BlockPattern;
 import dev.zythis.coppermine.worldedit.server.undo.EditOperation;
 
+import java.util.Locale;
+
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -37,6 +39,10 @@ public final class WorldEditRegionCommands {
         root.then(buildOverlay());
         root.then(buildStack());
         root.then(buildMove());
+        root.then(buildSize());
+        root.then(buildCount());
+        root.then(buildDistr());
+        root.then(buildCenter());
         return root;
     }
 
@@ -390,5 +396,118 @@ public final class WorldEditRegionCommands {
         WorldEditNetwork.sendSelection(player, selection);
         source.sendSuccess(() -> Component.literal("Moved " + changed + " blocks."), false);
         return changed > 0 ? 1 : 0;
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> buildSize() {
+        return Commands.literal("size")
+                .executes(context -> measureSelection(context.getSource()));
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> buildCount() {
+        return Commands.literal("count")
+                .then(Commands.argument("mask", TokenStringArgumentType.token())
+                        .executes(context -> countBlocks(
+                                context.getSource(),
+                                TokenStringArgumentType.getString(context, "mask"))));
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> buildDistr() {
+        return Commands.literal("distr")
+                .executes(context -> distribution(context.getSource(), 10))
+                .then(Commands.literal("--top")
+                        .then(Commands.argument("n", IntegerArgumentType.integer(1))
+                                .executes(context -> distribution(
+                                        context.getSource(),
+                                        IntegerArgumentType.getInteger(context, "n")))));
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> buildCenter() {
+        return Commands.literal("center")
+                .then(Commands.argument("pattern", TokenStringArgumentType.token())
+                        .executes(context -> center(
+                                context.getSource(),
+                                TokenStringArgumentType.getString(context, "pattern"))));
+    }
+
+    static int measureSelection(CommandSourceStack source) throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        var selection = WorldEditCommandUtil.getSelectionOrWarn(source, player);
+        if (selection == null) {
+            return 0;
+        }
+        var stats = WorldEditRegionOps.measure(source.getLevel(), selection);
+        BlockPos min = selection.getMin();
+        BlockPos max = selection.getMax();
+        String msg = "Selection (" + selection.getMode().token() + "): "
+                + stats.width() + "x" + stats.height() + "x" + stats.depth() + ", "
+                + stats.totalBlocks() + " blocks (" + stats.nonAirBlocks() + " non-air), from "
+                + formatPos(min) + " to " + formatPos(max) + ".";
+        source.sendSuccess(() -> Component.literal(msg), false);
+        return 1;
+    }
+
+    private static int countBlocks(CommandSourceStack source, String maskText) throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        var selection = WorldEditCommandUtil.getSelectionOrWarn(source, player);
+        if (selection == null) {
+            return 0;
+        }
+        BlockMask mask = WorldEditCommandUtil.parseMaskOrWarn(source, maskText);
+        if (mask == null) {
+            return 0;
+        }
+        long matched = WorldEditRegionOps.count(source.getLevel(), selection, mask);
+        source.sendSuccess(() -> Component.literal("Counted " + matched + " matching blocks."), false);
+        return 1;
+    }
+
+    private static int distribution(CommandSourceStack source, int top) throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        var selection = WorldEditCommandUtil.getSelectionOrWarn(source, player);
+        if (selection == null) {
+            return 0;
+        }
+        var entries = WorldEditRegionOps.distribution(source.getLevel(), selection);
+        long total = 0;
+        for (var entry : entries) {
+            total += entry.count();
+        }
+        long finalTotal = total;
+        source.sendSuccess(() -> Component.literal(
+                "Distribution over " + finalTotal + " blocks (" + entries.size() + " types):"), false);
+        int shown = Math.min(top, entries.size());
+        for (int i = 0; i < shown; i++) {
+            var entry = entries.get(i);
+            double pct = total == 0 ? 0.0 : (entry.count() * 100.0) / total;
+            String line = String.format(Locale.ROOT, "  %.1f%% (%d) %s", pct, entry.count(), entry.blockId());
+            source.sendSuccess(() -> Component.literal(line), false);
+        }
+        if (entries.size() > shown) {
+            int remaining = entries.size() - shown;
+            source.sendSuccess(() -> Component.literal("  ... and " + remaining + " more."), false);
+        }
+        return 1;
+    }
+
+    private static int center(CommandSourceStack source, String patternText) throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        var selection = WorldEditCommandUtil.getSelectionOrWarn(source, player);
+        if (selection == null) {
+            return 0;
+        }
+        BlockPattern pattern = WorldEditCommandUtil.parsePatternOrWarn(source, patternText);
+        if (pattern == null) {
+            return 0;
+        }
+        EditOperation operation = WorldEditRegionOps.center(
+                source.getLevel(), selection, pattern, source.getLevel().getRandom());
+        long changed = operation.size();
+        WorldEditCommandUtil.recordEdit(player, operation);
+        source.sendSuccess(() -> Component.literal("Centered " + changed + " blocks."), false);
+        return changed > 0 ? 1 : 0;
+    }
+
+    private static String formatPos(BlockPos pos) {
+        return pos.getX() + " " + pos.getY() + " " + pos.getZ();
     }
 }

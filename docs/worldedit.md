@@ -39,6 +39,11 @@ The wand never breaks or uses the clicked block.
 | `/we sel mode <cuboid\|poly\|convex>` | Changes the selection mode. |
 | `/we sel pos1 [x y z]`, `/we sel pos2 [x y z]` | Sets a cuboid corner to the given position, or to the block you are looking at. |
 | `/we sel expand <amount> [north\|south\|east\|west\|up\|down]` | Grows a cuboid on all six faces, or only on one face when a direction is given. |
+| `/we sel contract <amount> [north\|south\|east\|west\|up\|down]` | Shrinks a cuboid on all six faces, or only on one face when a direction is given. Refuses if an axis would become empty. |
+| `/we sel shift <amount> [north\|south\|east\|west\|up\|down]` | Shifts a cuboid, poly or convex selection (defaults to your facing) without moving blocks. |
+| `/we sel inset <amount> [--h\|--v]` | Shrinks a cuboid on all axes, horizontally only (`--h`), or vertically only (`--v`). |
+| `/we sel outset <amount> [--h\|--v]` | Grows a cuboid on all axes, horizontally only (`--h`), or vertically only (`--v`). |
+| `/we sel size` | Reports dimensions, total blocks, non-air blocks and bounds of the selection. |
 | `/we sel point add`, `/we sel point undo`, `/we sel point close` | Adds, removes or closes poly and convex points. Closing requires at least three points. |
 | `/we sel y <minY> <maxY>` | Sets the height of a poly or convex prism. |
 | `/we sel clear` | Clears the selection. |
@@ -69,6 +74,10 @@ These commands use the current cuboid, poly or convex selection. Each one can be
 | `/we outline <pattern>` | Places only the edges. |
 | `/we hollow <pattern> [--air <pattern>]` | Makes a shell and fills the interior, with air by default. |
 | `/we overlay <pattern>` | Replaces the top solid block of each column. |
+| `/we center <pattern>` | Places at the exact center block(s) of the selection's bounding box (1–8 blocks depending on odd/even axes). |
+| `/we size` | Reports dimensions, total blocks, non-air blocks and bounds (alias of `/we sel size`). |
+| `/we count <mask>` | Counts blocks matching the mask inside the selection. |
+| `/we distr [--top <n>]` | Shows block distribution sorted by count (default top 10). |
 | `/we stack <count> [direction]` | Repeats the selection, its full size each time, in the facing or given direction. |
 | `/we move <distance> <direction> [--leaveAir]` | Moves the blocks. `--leaveAir` leaves the original blocks in place. |
 
