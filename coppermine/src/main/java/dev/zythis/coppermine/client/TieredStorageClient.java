@@ -13,6 +13,7 @@ import dev.zythis.coppermine.TieredStorageEntity;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -22,35 +23,50 @@ import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.model.Material;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Block;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 /**
- * Tiered chests and barrels (#392) wear vanilla wood under a metal trim tinted with their tier's anchor colour, or with
- * the metal they were made from when it isn't the anchor (#426). The chest reuses vanilla's chest model and lid motion;
- * the barrel tints its block model's trim layer.
+ * Tiered chests and barrels (#392) wear vanilla wood under a metal trim drawn for their look: the tier's own metal, or
+ * the metal they were made from when it isn't the anchor (#426). Each look is its own texture, named
+ * {@code <tier>} or {@code <tier>_<finish>} ({@link #look}), so a resource pack can repaint any one and the wood still
+ * follows the pack's vanilla chest and barrel. The chest reuses vanilla's chest model and lid motion and lays
+ * {@code entity/chest/storage/<look>} over the wood; the barrel's block model lays
+ * {@code block/storage/<look>_barrel_<face>} over vanilla's barrel ({@link FinishedBarrelModel}).
  */
 @EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class TieredStorageClient {
-    private static final Material TRIM = new Material(Sheets.CHEST_SHEET,
-            ResourceLocation.fromNamespaceAndPath("coppermine", "entity/chest/tiered_trim"));
+    private static final Map<String, Material> CHEST_TRIMS = new java.util.concurrent.ConcurrentHashMap<>();
 
     private TieredStorageClient() {}
 
     static int opaque(StorageTier tier, StorageFinish finish) { return 0xFF000000 | StorageFinish.color(tier, finish); }
+
+    /** A look's file name: the tier, then the finish when it has one of that tier, such as {@code iron_bronze}. */
+    static String look(StorageTier tier, StorageFinish finish) {
+        finish = StorageFinish.forTier(tier, finish);
+        return finish == null ? tier.id() : tier.id() + "_" + finish.id();
+    }
+
+    static Material chestTrim(StorageTier tier, StorageFinish finish) {
+        return CHEST_TRIMS.computeIfAbsent(look(tier, finish), look -> new Material(Sheets.CHEST_SHEET,
+                ResourceLocation.fromNamespaceAndPath("coppermine", "entity/chest/storage/" + look)));
+    }
 
     private static StorageFinish finish(ItemStack stack) { return stack.get(TieredStorageContent.FINISH.get()); }
 
@@ -62,17 +78,20 @@ public final class TieredStorageClient {
         event.register(TieredStorageContent.MENU.get(), TieredStorageScreen::new);
     }
 
-    @SubscribeEvent static void blockColors(RegisterColorHandlersEvent.Block event) {
-        event.register((state, level, pos, tint) -> tint == 0 && state.getBlock() instanceof TieredBarrelBlock barrel
-                ? opaque(barrel.tier(), level != null && pos != null && level.getBlockEntity(pos) instanceof TieredStorageEntity storage
-                        ? storage.finish() : null)
-                : -1, TieredStorageContent.BARRELS.values().stream().map(h -> h.get()).toArray(Block[]::new));
+    /** Barrels with finishes draw each finish's hoops, placed and in hand. */
+    @SubscribeEvent static void barrelModels(ModelEvent.ModifyBakingResult event) {
+        var models = event.getModels();
+        for (var holder : TieredStorageContent.BARRELS.values()) {
+            TieredBarrelBlock barrel = holder.get();
+            for (var state : barrel.getStateDefinition().getPossibleStates())
+                models.computeIfPresent(BlockModelShaper.stateToModelLocation(state),
+                        (key, model) -> new FinishedBarrelModel(model, barrel.tier(), event.getTextureGetter()));
+            models.computeIfPresent(ModelResourceLocation.inventory(BuiltInRegistries.ITEM.getKey(barrel.asItem())),
+                    (key, model) -> new FinishedBarrelModel(model, barrel.tier(), event.getTextureGetter()));
+        }
     }
 
     @SubscribeEvent static void itemColors(RegisterColorHandlersEvent.Item event) {
-        event.register((stack, tint) -> tint == 0 && stack.getItem() instanceof BlockItem item
-                && item.getBlock() instanceof TieredBarrelBlock barrel ? opaque(barrel.tier(), finish(stack)) : -1,
-                TieredStorageContent.BARRELS.values().stream().map(h -> h.get()).toArray(Block[]::new));
         event.register((stack, tint) -> tint == 0 && stack.getItem() instanceof StorageUpgrade.Kit kit ? opaque(kit.tier(), finish(stack)) : -1,
                 TieredStorageContent.KITS.values().stream().map(h -> h.get()).toArray(StorageUpgrade.Kit[]::new));
     }
@@ -84,7 +103,7 @@ public final class TieredStorageClient {
         }, TieredStorageContent.CHESTS.values().stream().map(h -> h.get().asItem()).toArray(net.minecraft.world.item.Item[]::new));
     }
 
-    /** Vanilla's single chest, drawn twice: plain wood, then the tier's trim. */
+    /** Vanilla's single chest, drawn twice: plain wood, then the look's trim. */
     static final class ChestRenderer implements BlockEntityRenderer<TieredStorageEntity> {
         private final ModelPart lid, bottom, lock;
 
@@ -108,7 +127,7 @@ public final class TieredStorageClient {
             lid.xRot = -(open * ((float) Math.PI / 2));
             lock.xRot = lid.xRot;
             draw(pose, Sheets.CHEST_LOCATION.buffer(buffers, RenderType::entityCutout), light, overlay, -1);
-            draw(pose, TRIM.buffer(buffers, RenderType::entityCutout), light, overlay, opaque(block.tier(), chest.finish()));
+            draw(pose, chestTrim(block.tier(), chest.finish()).buffer(buffers, RenderType::entityCutout), light, overlay, -1);
             pose.popPose();
         }
 

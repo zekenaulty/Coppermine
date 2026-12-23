@@ -23,6 +23,8 @@ import net.minecraft.world.level.block.entity.ContainerOpenersCounter;
 import net.minecraft.world.level.block.entity.LidBlockEntity;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.client.model.data.ModelData;
+import net.neoforged.neoforge.client.model.data.ModelProperty;
 
 /**
  * The storage core shared by tiered chests and barrels (#392): capacity from the block's tier, saving, the lock and
@@ -33,6 +35,8 @@ public final class TieredStorageEntity extends RandomizableContainerBlockEntity 
     /** The metal of the trim when it isn't the tier's anchor metal (#426); null for the tier's own look. */
     private StorageFinish finish;
     private static final String FINISH_TAG = "Finish";
+    /** The finish a barrel's block model draws its hoops in (#426); absent for the tier's own look. */
+    public static final ModelProperty<StorageFinish> FINISH_MODEL = new ModelProperty<>();
     private final ChestLidController lid = new ChestLidController();
     private final ContainerOpenersCounter openers = new ContainerOpenersCounter() {
         @Override protected void onOpen(Level level, BlockPos pos, BlockState state) {
@@ -139,10 +143,17 @@ public final class TieredStorageEntity extends RandomizableContainerBlockEntity 
         repaint(readFinish(packet.getTag()));
     }
 
-    /** A barrel's hoops are tinted in its block model, so a new finish needs the block redrawn. */
+    /** A barrel's hoops come from its block model's data, so a new finish needs fresh data and the block redrawn. */
     private void repaint(StorageFinish next) {
         finish = StorageFinish.forTier(tier(), next);
-        if (level != null && level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_IMMEDIATE);
+        if (level != null && level.isClientSide) {
+            requestModelDataUpdate();
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_IMMEDIATE);
+        }
+    }
+
+    @Override public ModelData getModelData() {
+        return finish == null ? ModelData.EMPTY : ModelData.builder().with(FINISH_MODEL, finish).build();
     }
 
     @Override public void startOpen(Player player) {
