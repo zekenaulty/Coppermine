@@ -84,7 +84,7 @@ class Job:
         return digest(encode(record))
 
 
-def request(job, key, timeout=(15, 420)):
+def request(job, key, timeout=(120, 420)):  # a long connect/write limit: several uploads may share the line
     """One request with no retries, redirects or alternate hosts. Returns the PNG bytes and a receipt."""
     import requests
 

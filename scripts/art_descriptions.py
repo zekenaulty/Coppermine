@@ -39,6 +39,7 @@ import copper_canvas
 from copper_canvas import ART, DEFAULT_STYLE, Sources
 
 MODEL = "gpt-5.4-mini"
+DETAIL = "high"  # low detail misread small sprites: a round mechanism as square, timber as plate (#504)
 RATES = {"gpt-5.4-mini": (0.75e-6, 4.5e-6)}  # USD per input and output token, from OpenAI's model page, Dec 2026
 ESTIMATE = (6000, 1500)  # tokens in and out for one object, for dry-run estimates
 MAX_IMAGES = 10
@@ -84,6 +85,8 @@ def faces_of(sources, asset):
     """The textures an object owns (named after it) and those it shares with other objects."""
     namespace, kind, name = split(asset)
     textures = sources.textures_of(f"{namespace}:{name}") if kind in ("block", "item") else {asset}
+    if not textures and sources.has(asset):
+        textures = {asset}  # a texture no block or item is named after is its own object
     stem = name.split("/")[-1]
     own = sorted(t for t in textures if t.split("/")[-1] == stem or t.split("/")[-1].startswith(stem + "_"))
     return own, sorted(set(textures) - set(own))
@@ -168,7 +171,7 @@ def call(model, prompt, images, schema_, key, timeout=(15, 300)):
     """One text-only Responses request. Returns the parsed JSON and the usage."""
     import requests
     content = [{"type": "input_text", "text": prompt}] + [
-        {"type": "input_image", "detail": "low", "image_url": "data:image/png;base64," + base64.b64encode(data).decode()}
+        {"type": "input_image", "detail": DETAIL, "image_url": "data:image/png;base64," + base64.b64encode(data).decode()}
         for _, data in images]
     body = {"model": model, "input": [{"role": "user", "content": content}],
             "text": {"format": {"type": "json_schema", "name": "art_description", "strict": True, "schema": schema_}}}

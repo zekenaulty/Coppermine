@@ -337,6 +337,38 @@ class PlanTest(unittest.TestCase):
         self.assertEqual(cog.convert("RGB").getpixel((240, 400)), (200, 60, 40))
         self.assertLess(done[1][0].size[0], 480)  # the tile lost a band to its seam
 
+    def test_a_recolour_can_vary_another_recolour(self):
+        self.sources.images.update({"a:block/andesite_cut": texture(seed=1), "a:block/asurine_cut": texture(seed=1),
+                                    "a:block/asurine_cut_more": texture(seed=1)})
+        self.library.save_master("a:block/andesite_cut", Image.new("RGB", (64, 64), (120, 120, 110)),
+                                 {"kind": "tile", "wrap": True, "alpha": False})
+        chain = {"a:block/asurine_cut": "a:block/andesite_cut", "a:block/asurine_cut_more": "a:block/asurine_cut"}
+        image, record = copper_canvas.painting("a:block/asurine_cut_more", self.library, self.sources, chain)
+        self.assertEqual(image.size, (64, 64))
+        self.assertTrue(record["wrap"])
+        self.assertIsNone(copper_canvas.painting("a:block/nothing", self.library, self.sources, chain))
+
+    def test_catalogue_reads_variant_words_from_names(self):
+        from art import catalog
+        self.assertEqual(catalog.variant("minecraft:block/light_blue_wool"), ("dye", "minecraft:block/#_wool", "light_blue"))
+        self.assertEqual(catalog.variant("minecraft:block/dark_oak_planks"), ("wood", "minecraft:block/#_planks", "dark_oak"))
+        self.assertEqual(catalog.variant("minecraft:block/weathered_cut_copper"), ("copper", "minecraft:block/cut_copper", "weathered"))
+        self.assertEqual(catalog.variant("create:block/palettes/stone_types/cut/scoria_cut")[2], "scoria")
+        self.assertIsNone(catalog.variant("minecraft:block/diorite"))  # the game's own stones are painted each
+        self.assertIsNone(catalog.variant("minecraft:block/blackstone"))
+
+    def test_sheet_layouts_fit_square_cells_to_the_canvas(self):
+        nine = copper_canvas.sheet_layout({"grid": "3x3", "canvas": "1024x1024"})
+        self.assertEqual((nine["cell"], nine["inset"]), (341, 11))
+        self.assertEqual(copper_canvas.cell_box(8, nine), (693, 693, 1012, 1012))
+        self.assertEqual(copper_canvas.cell_box(3), (16, 528, 496, 1008))  # default: 3x2 cells of 512
+        entries = [dict(e, grid="2x2", canvas="1024x1024") for e in self.sheet_entries()]
+        job, _ = copper_canvas.build_sheet("s1", entries, self.library, self.sources, self.words)
+        self.assertEqual(job.size, "1024x1024")
+        self.assertIn("2 columns by 2 rows", job.prompt)
+        with self.assertRaises(ValueError):
+            copper_canvas.build_sheet("s1", entries * 2, self.library, self.sources, self.words)
+
     def test_only_changed_cells_of_a_sheet_are_repainted(self):
         entries = self.sheet_entries()
         job, info = copper_canvas.build_sheet("s1", entries, self.library, self.sources, self.words)

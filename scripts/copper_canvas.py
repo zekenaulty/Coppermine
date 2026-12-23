@@ -310,13 +310,25 @@ def build(entry, library, sources, words, art=None):
     return job, source, tint
 
 
-SHEET = {"columns": 3, "rows": 2, "cell": 512, "inset": 16, "size": "1536x1024"}
+SHEET = {"grid": "3x2", "canvas": "1536x1024", "margin": 1 / 32}
 
 
-def cell_box(n):
-    """Where cell n of a sheet is painted, as (left, top, right, bottom): a 480 square inside its 512 cell."""
-    cell, inset = SHEET["cell"], SHEET["inset"]
-    row, column = divmod(n, SHEET["columns"])
+def sheet_layout(entry=None):
+    """A sheet's grid and canvas, from its entries' "grid" and "canvas" (default 3x2 on 1536x1024): square cells
+    as large as fit, each painted inside a magenta margin of 1/32 of the cell."""
+    entry = entry or {}
+    columns, rows = (int(v) for v in entry.get("grid", SHEET["grid"]).split("x"))
+    width, height = (int(v) for v in entry.get("canvas", SHEET["canvas"]).split("x"))
+    cell = min(width // columns, height // rows)
+    return {"columns": columns, "rows": rows, "width": width, "height": height, "cell": cell,
+            "inset": max(4, round(cell * SHEET["margin"])), "size": f"{width}x{height}"}
+
+
+def cell_box(n, layout=None):
+    """Where cell n of a sheet is painted, as (left, top, right, bottom); 480 square in a 512 cell by default."""
+    layout = layout or sheet_layout()
+    cell, inset = layout["cell"], layout["inset"]
+    row, column = divmod(n, layout["columns"])
     x, y = column * cell + inset, row * cell + inset
     return x, y, x + cell - 2 * inset, y + cell - 2 * inset
 
@@ -327,6 +339,9 @@ def cell_guide(entry, source):
         return guides.enlarged(source)
     if entry["kind"] == "silhouette":
         return guides.silhouette(source)
+    if entry["kind"] == "layout":
+        options = dict(entry.get("layout", {}))
+        return guides.layout(options.pop("name"), **options)
     return Image.new("RGB", (16, 16), (160, 160, 160))
 
 
@@ -338,10 +353,11 @@ def build_sheet(name, entries, library, sources, words, art=None):
     hash covers everything that decides that cell's painting except its position, so a cell repainted on another
     sheet, or alone, still counts as current."""
     art = art or Art(ART)
-    if not 1 <= len(entries) <= SHEET["columns"] * SHEET["rows"]:
-        raise ValueError(f"sheet {name} has {len(entries)} cells; it holds 1 to {SHEET['columns'] * SHEET['rows']}")
-    width, height = (int(v) for v in SHEET["size"].split("x"))
-    guide = Image.new("RGB", (width, height), guides.MAGENTA)
+    layout = sheet_layout(entries[0])
+    capacity = layout["columns"] * layout["rows"]
+    if not 1 <= len(entries) <= capacity:
+        raise ValueError(f"sheet {name} has {len(entries)} cells; it holds 1 to {capacity}")
+    guide = Image.new("RGB", (layout["width"], layout["height"]), guides.MAGENTA)
     shared, cells, info = [], [], []
     for n, entry in enumerate(entries):
         target, kind = entry["target"], entry["kind"]
@@ -349,8 +365,10 @@ def build_sheet(name, entries, library, sources, words, art=None):
             raise ValueError(f"{target}: a {kind} texture can't be painted on a sheet")
         source = sources.image(target) if sources.has(target) else None
         tint = entry.get("tint", bool(source is not None and grey(source) and kind != "guided"))
-        box = cell_box(n)
-        piece = cell_guide(entry, source).resize((box[2] - box[0], box[3] - box[1]), Image.NEAREST)
+        box = cell_box(n, layout)
+        # Flat guides keep hard edges; a layout guide's greys are smooth, so it is resampled smoothly.
+        resample = Image.LANCZOS if kind == "layout" else Image.NEAREST
+        piece = cell_guide(entry, source).convert("RGB").resize((box[2] - box[0], box[3] - box[1]), resample)
         guide.paste(piece, box[:2])
         own = []
         if entry.get("object"):
@@ -364,7 +382,7 @@ def build_sheet(name, entries, library, sources, words, art=None):
         if tint:
             own.append(words["tint"])
         body = words["sheet"]["cells"][kind] + " " + " ".join(own)
-        row, column = divmod(n, SHEET["columns"])
+        row, column = divmod(n, layout["columns"])
         cells.append(f"Cell {n + 1} (row {row + 1}, column {column + 1}): {body}")
         shared_here = [t for layer, _, _, t in (art.rules(entry["object"], target) if entry.get("object") else [])
                        if layer in ("material", "family")]
@@ -372,8 +390,8 @@ def build_sheet(name, entries, library, sources, words, art=None):
                                         "common": words["common"], "sheet": words["sheet"]["text"],
                                         "reference": words.get("reference_image"),
                                         "quality": entry.get("quality", "high")})))
-    parts = [words["common"], words["sheet"]["text"].format(count=len(entries), columns=SHEET["columns"],
-                                                             rows=SHEET["rows"])]
+    parts = [words["common"], words["sheet"]["text"].format(count=len(entries), columns=layout["columns"],
+                                                             rows=layout["rows"])]
     images = [(f"sheet guide {name}", canvas.png(guide))]
     reference = reference_image(words, library) if entries[0].get("reference", True) else None
     if reference is not None:
@@ -382,24 +400,29 @@ def build_sheet(name, entries, library, sources, words, art=None):
     if shared:
         parts.append(words["sheet"]["shared"] + " " + " ".join(shared))
     parts += cells
-    if len(entries) < SHEET["columns"] * SHEET["rows"]:
+    if len(entries) < capacity:
         parts.append(words["sheet"]["empty"])
     job = canvas.Job(prompt=" ".join(parts), quality=entries[0].get("quality", "high"), images=images,
-                     size=SHEET["size"], tags={"sheet": name, "targets": [e["target"] for e in entries]})
+                     size=layout["size"], tags={"sheet": name, "targets": [e["target"] for e in entries]})
     return job, info
 
 
 def finish_sheet(name, entries, raw, info, library, sources):
     """Cut a painted sheet into its cells and finish each as its own kind. Returns (master, record, resource,
-    entry) per cell; masters keep the cell's painted size (480, or less after a tile's seam)."""
+    entry) per cell; masters keep the cell's painted size (480 by default, less after a tile's seam). Each record
+    keeps the canvas size the model returned and the cell's crop, before any resizing."""
     painted = Image.open(io.BytesIO(raw)).convert("RGB")
-    width, height = (int(v) for v in SHEET["size"].split("x"))
-    if painted.size != (width, height):
-        painted = painted.resize((width, height), Image.LANCZOS)
+    layout = sheet_layout(entries[0])
+    returned = list(painted.size)
+    if painted.size != (layout["width"], layout["height"]):
+        painted = painted.resize((layout["width"], layout["height"]), Image.LANCZOS)
     done = []
     for n, (entry, (source, tint, digest)) in enumerate(zip(entries, info)):
-        master, record = finish_one(entry, painted.crop(cell_box(n)), source, tint, library, size=None)
+        box = cell_box(n, layout)
+        master, record = finish_one(entry, painted.crop(box), source, tint, library, size=None)
         record.update(kind=entry["kind"], anchors=[], sheet=name, cell=n + 1, cell_sha256=digest,
+                      grid=f"{layout['columns']}x{layout['rows']}", canvas=layout["size"], returned=returned,
+                      crop=list(box),
                       layout=layout_source(entry, entry["target"], sources))
         done.append((master, record, entry["target"], entry))
     return done
@@ -595,14 +618,22 @@ def paintable(entry, library, sources):
     return False
 
 
-def keep(done, job, plan_name, library, sources, words, art, verb):
-    """Save a unit's finished masters with the record of what painted them."""
+def keep(done, job, plan_name, library, sources, words, art, verb, out=None):
+    """Save a unit's finished masters with the record of what painted them; with out, into that folder (one
+    sub-folder per sheet or single request) instead of the library's masters, so trials never replace a master."""
     for master, record, resource, entry in done:
         record.update(job=job.name(), origin=sources.origin(resource) if sources.has(resource) else None,
                       plan=plan_name, style=words["style_id"], object=entry.get("object"), target=entry["target"],
-                      prompt_sha256=sha(job.prompt.encode("utf-8")),
+                      prompt_sha256=sha(job.prompt.encode("utf-8")), resource=resource,
                       rules=recorded_rules(entry, words, art, on_sheet="cell" in record))
-        path = library.save_master(resource, master, record)
+        if out is None:
+            path = library.save_master(resource, master, record)
+        else:
+            namespace, rest = resource.split(":", 1)
+            path = Path(out) / (record.get("sheet") or "single") / namespace / f"{rest}.png"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            master.save(path)
+            path.with_suffix(".json").write_text(json.dumps(record, indent=2, sort_keys=True), encoding="utf-8")
         note = ""
         if record["wrap"]:
             note = " " + tiling.describe(tiling.seam_report(canvas.shrink(master, 64, wrap=True)))
@@ -625,7 +656,7 @@ def paint(args):
         if not group:
             continue
         label = f"sheet {name}" if name else group[0]["target"]
-        job, finisher = prepare(name, group, library, sources, words, art, repaint=True)
+        job, finisher = prepare(name, group, library, sources, words, art, repaint=args.out is None)
         if job is None:
             print(f"current {label}: every cell is painted from its present words")
             continue
@@ -634,7 +665,7 @@ def paint(args):
             if args.dry_run:
                 print(f"saved {label} (job {job.name()[:12]})")
             else:
-                keep(finisher(saved), job, plan_name, library, sources, words, art, "master")
+                keep(finisher(saved), job, plan_name, library, sources, words, art, "master", args.out)
             continue
         if args.dry_run:
             what = f"{len(job.tags['targets'])} cells" if "sheet" in job.tags else group[0]["kind"]
@@ -659,7 +690,8 @@ def paint(args):
             try:
                 saved, new = future.result()
                 paid += new
-                keep(finisher(saved), job, plan_name, library, sources, words, art, "painted" if new else "master")
+                keep(finisher(saved), job, plan_name, library, sources, words, art, "painted" if new else "master",
+                     args.out)
             except Exception as exc:  # one failed request never stops the run; its job keeps a pending marker
                 failed.append(label)
                 print(f"failed {label}: {type(exc).__name__}: {exc}")
@@ -710,6 +742,21 @@ def edition(image, record, size, source):
     return rgb
 
 
+def painting(resource, library, sources, recolored, depth=0):
+    """A texture's full-size painting and record: its own master, else a recolour of the texture it varies, whose
+    own painting may itself be a recolour (Create's asurine bricks from andesite's). None when nothing is painted."""
+    master = library.master_path(resource)
+    if master.is_file():
+        return Image.open(master), json.loads(master.with_suffix(".json").read_text(encoding="utf-8"))
+    base = recolored.get(resource)
+    found = painting(base, library, sources, recolored, depth + 1) if base and depth < 4 else None
+    if found is None:
+        return None
+    target = sources.image(resource)
+    image = guides.recolor(found[0], sources.image(base), target)
+    return image, dict(found[1], alpha=target.getchannel("A").getextrema()[0] < 255)
+
+
 def pack(args):
     library, sources = canvas.Library(), Sources()
     out = Path(args.out)
@@ -731,28 +778,28 @@ def pack(args):
         target.parent.mkdir(parents=True, exist_ok=True)
         image.save(target)
         written += 1
-    derived = library.root / "derived.json"
-    for target_name, base_name in (json.loads(derived.read_text(encoding="utf-8")).items() if derived.is_file() else []):
-        master = library.master_path(base_name)
-        if (args.only and target_name not in args.only and base_name not in args.only) or not master.is_file():
+    recolored_path, derived_path = library.root / "recolored.json", library.root / "derived.json"
+    recolored = json.loads(recolored_path.read_text(encoding="utf-8")) if recolored_path.is_file() else {}
+    derived = json.loads(derived_path.read_text(encoding="utf-8")) if derived_path.is_file() else {}
+    for target_name, base_name in derived.items():
+        found = painting(base_name, library, sources, recolored)
+        if (args.only and target_name not in args.only and base_name not in args.only) or found is None:
             continue
-        image = guides.derive(Image.open(master), sources.image(base_name), sources.image(target_name),
+        image = guides.derive(found[0], sources.image(base_name), sources.image(target_name),
                               sources.image(base_name).width * args.size // 16)
         target = out / Sources.entry(target_name)
         target.parent.mkdir(parents=True, exist_ok=True)
         image.save(target)
         written += 1
-    recolored = library.root / "recolored.json"
-    for target_name, base_name in (json.loads(recolored.read_text(encoding="utf-8")).items() if recolored.is_file() else []):
-        master = library.master_path(base_name)
-        if (args.only and target_name not in args.only and base_name not in args.only) or not master.is_file() \
+    for target_name, base_name in recolored.items():
+        if (args.only and target_name not in args.only and base_name not in args.only) \
                 or library.master_path(target_name).is_file() or animated(target_name, sources):
             continue  # a variant painted in its own right wins over its recolour
-        record = json.loads(master.with_suffix(".json").read_text(encoding="utf-8"))
-        variant = guides.recolor(Image.open(master), sources.image(base_name), sources.image(target_name))
+        found = painting(target_name, library, sources, recolored)
+        if found is None:
+            continue
         target_source = sources.image(target_name)
-        image = edition(variant, dict(record, alpha=target_source.getchannel("A").getextrema()[0] < 255),
-                        target_source.width * args.size // 16, target_source)
+        image = edition(found[0], found[1], target_source.width * args.size // 16, target_source)
         target = out / Sources.entry(target_name)
         target.parent.mkdir(parents=True, exist_ok=True)
         image.save(target)
@@ -848,6 +895,7 @@ def main(argv=None):
     p.add_argument("--budget", type=float, default=5.0, help="stop before the library's estimated total passes this")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--workers", type=int, default=1, help="requests to run side by side")
+    p.add_argument("--out", help="save finished textures in this folder instead of the library's masters (trials)")
     p = sub.add_parser("finish")
     p.add_argument("plan")
     p.add_argument("--only", nargs="+")

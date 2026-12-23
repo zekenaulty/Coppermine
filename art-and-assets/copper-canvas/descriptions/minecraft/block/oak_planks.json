@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/oak_planks",
+  "name": "Oak Planks",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak"
+  ],
+  "identity": "A single repeating oak plank surface made of horizontal board bands with staggered seams and subtle knotting, used uniformly on every face of the cube. The texture is a flat, seamless wood tile with no openings or hardware.",
+  "art_direction": {
+    "composition": "Paint it as a rhythmic field of sawn boards in alternating lengths, with each plank slightly offset so the seams do not line up. Keep the surface flat and evenly tiled, with board edges and joint lines carrying the structure.",
+    "palette": "Warm honey and muted amber wood tones, with mid-brown grain, soft tan highlights, and deeper brown seams and knots.",
+    "details": "Use long flowing grain, a few small knots, and darker joint lines between planks. Let the boards vary gently in tone and grain direction while staying calm and readable at a distance.",
+    "character": "Bright, practical timber with a hand-finished workshop feel, neat but not polished, like durable flooring or wall sheathing in a clockwork settlement.",
+    "grain": "Make the grain broad and organic, with sweeping arcs that differ from plank to plank rather than a uniform stripe pattern.",
+    "seams": "Emphasize the seams as thin darker gaps and slightly shadowed joints, but keep them subtle enough to tile cleanly."
+  },
+  "preserve": [
+    "One 16x16 seamless wood plank tile that fills the full sprite.",
+    "Horizontal row-like board arrangement with visible separations between planks.",
+    "Overall oak timber identity and warm brown coloration.",
+    "No hardware, no openings, no carved symbols, no extra framing."
+  ],
+  "avoid": [
+    "Metal fittings, nails, straps, or inlaid stone.",
+    "Wide black cracks, heavy weathering, or dramatic knots that would dominate the tile.",
+    "Perspective, scene elements, or any single-board silhouette that would break tiling."
+  ],
+  "faces": {
+    "minecraft:block/oak_planks": {
+      "part": "the full tile used for all cube faces",
+      "direction": "up, down, north, south, east, west"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "79edbdab3329d68d17bdf0071ea6479506947f224e97f09089eb6edf73b6e381",
+    "suggested_materials": [],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "14b7261e92f4b559fa582cbe61e7a67cfb57a92da9d95b0739c12e0e0f3a349e",
+      "identity": "ab89a4f94617c3f035909299837a3344bced8d582f1b75a97d3966ca906253f2",
+      "art_direction": "4baaa774650fb4cb5be824fec2b924628e69675d09175fc73ff658b690d4e77f",
+      "preserve": "16fbbd9c66c77912b9af60125ac56dbc6ac0dca47cb3517592ad7c7ab84c1d54",
+      "avoid": "fa1d73ed768b825b07644052c7029ad69988827317088714ccec3c50f3f750c9",
+      "faces": "2a97a28ead55173103de7ab41d3b7d228050c4017fed1e64d67343f5573a88c4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}
