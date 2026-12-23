@@ -1,5 +1,5 @@
 {
- "about": "Paint plan for minecraft-block (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-block.json and the descriptions: 343 individual, 552 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "about": "Paint plan for minecraft-block (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-block.json and the descriptions: 344 individual, 552 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
  "undescribed": [],
  "jobs": [
   {
@@ -1755,6 +1755,11 @@
   },
   {
    "target": "minecraft:block/tnt_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/tnt"
+  },
+  {
+   "target": "minecraft:block/tnt_side",
    "kind": "guided",
    "object": "minecraft:block/tnt"
   },

@@ -208,3 +208,11 @@ Repairs are face-level words, plus `guided` (and `"wrap": "x"` for the crust sid
 - **Grid copies.** Where the game's texture draws a curve or diagonal as a staircase of pixels (glazed terracotta swirls, the emerald block's bevels, ore gems), the model sometimes painted the staircase itself under a paint texture. `finish` now reports a grid score; see `related-projects.md`. The repair is a face-level keep line: "paint the curve, swirl or slanted edge it stands for, in the same place".
 - **Edge strips.** Create's door-side textures are stacks of thin edge strips with magenta gaps. Because their records describe a door, four of them came back as whole doors with windows, hinges and handles, cut into strips. They are now `alone` (case 20), with words that each band is a strip of the door's edge.
 
+## 23. Refusals come from the words around a face
+The image model refused TNT's side and two sheets of Coppermine gun parts for `safety_violations=[violence]`. `copper_canvas` records a refusal in `refused.json` with that category, plus a ledger row at $0.
+
+- **TNT.** The describer's subject called it "a compact explosive crate", "dangerous" and "hazardous from the fuse mark", and every face's prompt carried those words. Lumina painted the same side without a refusal from its own words only (#504). The side is now `alone`, with a keep line for the lettering already in the guide, and it painted cleanly.
+- **Guns.** The shotgun sheet's prompt said "gun" 30 times and "weapon" 14, and the mixed sheet showed flintlock shapes in its guide. One part, the body, was tried alone, on its own and from its own words, and was refused again. The gun parts keep Coppermine's own textures (`keep_original`), and the wording is not adjusted further to get them past the check.
+
+**Check after a describe run:** look for subjects that dramatise, such as danger, harm or weapons. A face rarely needs them, and they reach every face of the record.
+

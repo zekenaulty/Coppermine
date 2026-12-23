@@ -35,7 +35,10 @@
     "minecraft:block/tnt_side": {
       "part": "wrapped side band",
       "direction": "A red upper strip, a pale grey-white middle band with dark navy blocky shapes, and a red lower strip, all laid in horizontal layers across the face.",
-      "keep_original": "The image model refused this face (Dec 23); the pack keeps the game's own texture"
+      "alone": true,
+      "preserve": [
+        "The blocky dark navy TNT lettering already in the guide's middle band, exactly in place; no other lettering"
+      ]
     },
     "minecraft:block/tnt_top": {
       "part": "top cap",
