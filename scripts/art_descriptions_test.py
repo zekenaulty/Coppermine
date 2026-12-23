@@ -118,6 +118,13 @@ class DescriptionsTest(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertEqual(self.art.validate(self.sources), [])
 
+    def test_a_new_library_folder_is_made_before_any_paid_call(self):
+        self.library = canvas.Library(self.root / "fresh" / "library")
+        code, _ = self.generate(Caller(), target=["t:block/loam"])
+        self.assertEqual(code, 0)
+        self.assertTrue(self.art.record_path("t:block/loam").is_file())
+        self.assertEqual(len((self.library.root / "ledger.jsonl").read_text(encoding="utf-8").splitlines()), 1)
+
     def test_door_halves_link_and_resolve_into_one_request(self):
         self.generate(Caller(), target=["t:block/gate"])
         record = self.art.record("t:block/gate")

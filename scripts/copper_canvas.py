@@ -376,17 +376,33 @@ def selected(plan, only, art=None):
     object with no description is reported and skipped, never described automatically."""
     entries = []
     for entry in plan["jobs"]:
-        if "object" in entry and "target" not in entry:
+        if entry.get("rejected"):
+            print(f"rejected {entry.get('target') or entry['object']}: {entry['rejected']}")
+        elif "object" in entry and "target" not in entry:
             try:
                 entries += [dict(e, **{k: v for k, v in entry.items() if k != "object"})
                             for e in (art or Art(ART)).entries(entry["object"])]
             except KeyError as exc:
                 print(f"missing description: {exc.args[0]}")
-        elif entry.get("rejected"):
-            print(f"rejected {entry['target']}: {entry['rejected']}")
         elif entry["kind"] != "derive":
             entries.append(entry)
     return [e for e in entries if not only or e["target"] in only or e.get("object") in only]
+
+
+def retire_rejected(plan, library, art=None, dry_run=False):
+    """Move the masters of a plan's rejected entries into history, so pack can never ship them. An object entry
+    marked rejected retires every face of that object."""
+    for entry in plan["jobs"]:
+        if not entry.get("rejected"):
+            continue
+        targets = [entry["target"]] if "target" in entry else \
+            [e["target"] for e in (art or Art(ART)).entries(entry["object"])]
+        for target in targets:
+            if dry_run:
+                if library.master_path(target).exists():
+                    print(f"would retire rejected master {target} to history")
+            elif library.reject(target, entry["rejected"]):
+                print(f"retired rejected master {target} to history")
 
 
 def register_derived(plan, library):
@@ -405,7 +421,9 @@ def paint(args):
     library, sources, art = canvas.Library(), Sources(), Art(ART)
     plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
     words = style(plan.get("style", DEFAULT_STYLE), art)
-    register_derived(plan, library)
+    if not args.dry_run:  # a dry run writes nothing
+        register_derived(plan, library)
+    retire_rejected(plan, library, art, dry_run=args.dry_run)
     paid, failed = 0, []
     spent, count = library.spent()
     print(f"Library {library.root}: {count} paid requests so far, about ${spent:.2f}")
@@ -463,6 +481,7 @@ def refinish(args):
     library, sources, art = canvas.Library(), Sources(), Art(ART)
     plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
     words = style(plan.get("style", DEFAULT_STYLE), art)
+    retire_rejected(plan, library, art)
     for entry in selected(plan, args.only, art):
         try:
             job, source, tint = build(entry, library, sources, words, art)

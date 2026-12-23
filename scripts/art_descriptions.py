@@ -244,6 +244,7 @@ def generate(args, art=None, sources=None, library=None, caller=call):
     if not key and caller is call:
         raise SystemExit("Set OPENAI_API_KEY in the environment for description requests.")
     made, failed = 0, []
+    library.root.mkdir(parents=True, exist_ok=True)  # before any paid call, so its ledger can always be written
     for target in todo:
         if made >= args.max_calls:
             print(f"stop: --max-calls {args.max_calls} reached before {target}")

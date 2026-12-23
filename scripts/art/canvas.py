@@ -177,6 +177,31 @@ class Library:
         namespace, path = resource.split(":", 1)
         return self.root / "masters" / namespace / f"{path}.png"
 
+    @staticmethod
+    def history_name(history, stem, suffix=""):
+        """A history name no earlier entry has: saves within one second get -2, -3 and so on."""
+        base = f"{stem}-{time.strftime('%Y%m%d-%H%M%S')}"
+        name, n = base + suffix, 1
+        while any((history / f"{name}{ext}").exists() for ext in (".png", ".json", ".txt")):
+            n += 1
+            name = f"{base}-{n}{suffix}"
+        return name
+
+    def reject(self, resource, reason):
+        """Move a rejected master out of masters/ into history/ with a -rejected note, so no edition ships it.
+        Returns whether there was a master to move."""
+        target = self.master_path(resource)
+        if not target.exists():
+            return False
+        history = self.root / "history" / target.relative_to(self.root / "masters").parent
+        history.mkdir(parents=True, exist_ok=True)
+        name = self.history_name(history, target.stem, "-rejected")
+        target.replace(history / f"{name}.png")
+        if target.with_suffix(".json").exists():
+            target.with_suffix(".json").replace(history / f"{name}.json")
+        (history / f"{name}.txt").write_text(f"Rejected: {reason}\n", encoding="utf-8")
+        return True
+
     def save_master(self, resource, image, record):
         target = self.master_path(resource)
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -188,10 +213,10 @@ class Library:
             # Keep every earlier master beside the new one; nothing approved is ever overwritten silently.
             history = self.root / "history" / target.relative_to(self.root / "masters").parent
             history.mkdir(parents=True, exist_ok=True)
-            stamp = time.strftime("%Y%m%d-%H%M%S")
-            target.replace(history / f"{target.stem}-{stamp}.png")
+            name = self.history_name(history, target.stem)
+            target.replace(history / f"{name}.png")
             if previous.exists():
-                previous.replace(history / f"{target.stem}-{stamp}.json")
+                previous.replace(history / f"{name}.json")
         target.write_bytes(data)
         previous.write_bytes(encode(record))
         return target
