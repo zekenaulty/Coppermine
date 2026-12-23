@@ -87,12 +87,19 @@ public final class TieredStorageScreen extends AbstractContainerScreen<TieredSto
                 return true;
             }
         }
-        if (find != null && key == GLFW.GLFW_KEY_F && hasControlDown()) {
-            setFocused(find);
-            find.moveCursorToEnd(false);
-            return true;
-        }
+        if (focusFind(key)) return true;
         return super.keyPressed(key, scancode, modifiers);
+    }
+
+    /**
+     * Ctrl+F moves the keys to Find. {@link TieredStorageFindInput} calls this before other mods see the press,
+     * because JEI binds the same keys to its own search box and handles key presses before the screen does.
+     */
+    boolean focusFind(int key) {
+        if (find == null || key != GLFW.GLFW_KEY_F || !hasControlDown()) return false;
+        setFocused(find);
+        find.moveCursorToEnd(false);
+        return true;
     }
 
     /** Merges and orders everything in this chest or barrel, not just the rows on screen. */
