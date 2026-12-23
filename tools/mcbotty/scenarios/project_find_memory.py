@@ -7,7 +7,7 @@ planks, stone, birch log, dark oak planks and cobblestone. Find "oak" should lea
 
 Placed table, in order (each step records whether Find is open and which items the drawer shows):
   typed        Find, then type "oak"
-  jei          R over the oak log opens JEI's recipe view; Escape returns
+  jei          R over JEI's ingredient list opens its recipe view; Escape returns (R over a drawer slot sorts it)
   sides        More… > Item sides, then ‹ Tasks > Workbench
   reopened     close the table, put oak saplings in the drawer, open it again: the search applies to them
   right_click  right-click the Find field: the search clears, Find stays open
@@ -15,7 +15,7 @@ Placed table, in order (each step records whether Find is open and which items t
   rejoined     Find "oak" again, Save and Quit, rejoin, open: the whole drawer, Find closed
 Belt workbench, in survival: crouch-use the placed table holding a Project Table, then a Barrel Drawer, with a Work
 Belt in the off hand; swap the belt to the main hand (F) and use it, which opens the belt's workbench, the same
-table E opens when the belt is worn. Shift-click oak log, oak planks, stone and birch log into its drawer, Find
+table E opens when the belt is worn. Ctrl+Shift-click oak log, oak planks, stone and birch log into its drawer, Find
 "oak", close, use the belt again:
   worn_typed, worn_reopened
 Frames: P*-*.png. report.json holds every step.
@@ -99,11 +99,15 @@ def slot_point(session, item):
     return left + slot["x"] + 8, top + slot["y"] + 8
 
 
-def shift_click(session, item):
+def store(session, item):
+    """Ctrl+Shift-click: in the belt's workbench this stores into the drawer. A plain Shift-click there moves between
+    the hotbar and the backpack instead (#132)."""
     x, y = slot_point(session, item)
+    session.act("stock", "raw-key", "key.keyboard.left.control", "down")
     session.act("stock", "raw-key", "key.keyboard.left.shift", "down")
     session.act("stock", "mouse", "click", "--x", x, "--y", y)
     session.act("stock", "raw-key", "key.keyboard.left.shift", "up")
+    session.act("stock", "raw-key", "key.keyboard.left.control", "up")
     time.sleep(0.4)
 
 
@@ -117,15 +121,20 @@ def placed(session, report):
     session.act("jei", "raw-key", "key.keyboard.escape", "click")  # unfocus Find: JEI ignores keys while it has focus
     time.sleep(0.5)
     report["unfocused"] = view(session)
-    x, y = slot_point(session, "minecraft:oak_log")
-    session.act("jei", "mouse", "move", "--x", x, "--y", y)
-    time.sleep(0.4)
+    # R over a menu slot is Coppermine's sort key (SortShortcut), so JEI's R works only over JEI's own ingredient list,
+    # on the right of the screen. Its cells touch, so any point inside the grid is over an item; near the right edge
+    # and below the page arrows is inside it on every layout seen so far.
+    width = session.screen().get("gui_width", 640)
+    session.act("jei", "mouse", "move", "--x", width - 60, "--y", 100)
+    time.sleep(0.6)
+    session.frame("P2-jei-hover", 3)
     session.act("jei", "raw-key", "key.keyboard.r", "click")
     time.sleep(1.2)
     report["jei_screen"] = session.screen_class().split(".")[-1]
+    session.act("jei", "mouse", "move", "--x", 4, "--y", 4)
     session.frame("P2-jei", 3)
     if report["jei_screen"].endswith(TABLE):
-        # JEI did not open (it ignores the bridge's cursor), and Find is unfocused, so Escape would close the table.
+        # JEI did not open, and Find is unfocused, so Escape would close the table.
         report["jei"] = "not opened"
     else:
         session.act("jei", "raw-key", "key.keyboard.escape", "click")
@@ -216,7 +225,7 @@ def worn(session, report):
         close(session)
         return
     for item in ("oak_log", "oak_planks", "stone", "birch_log"):
-        shift_click(session, f"minecraft:{item}")
+        store(session, f"minecraft:{item}")
     report["worn_stocked"] = view(session)
     find(session, "oak")
     report["worn_typed"] = view(session)
@@ -225,6 +234,85 @@ def worn(session, report):
     use_belt(session)
     report["worn_reopened"] = view(session)
     session.frame("P8-worn-reopened", 3)
+    close(session)
+
+
+def slot_count(session, item):
+    """Count of item in the first visible menu slot holding it, or 0."""
+    for slot in session.screen().get("slots", []):
+        if slot.get("active") and slot["item"]["id"] == item:
+            return slot["item"].get("count", 1)
+    return 0
+
+
+def worn_extras(session, report):
+    """#390's right-click and tooltip lines, in the combined belt view, with "oak" remembered from worn():
+      field_tip      the Find field's tooltip
+      carried        holding a picked-up stack, right-click the field: the search clears, and the stack is neither
+                     dropped nor split into a slot
+      right_click    right-click the field: cleared, Find open and focused, the whole drawer back
+      reopened       close and reopen: still cleared
+      button_tip     the Find button's tooltip
+      outside        right-click a backpack stack: it still picks up half, as usual"""
+    from field_manual import say
+    session.act("extras", "command", "item replace entity @s inventory.0 with minecraft:cobblestone 8")
+    time.sleep(0.4)
+    use_belt(session)
+    report["extras_start"] = view(session)
+    box = find_box(session)
+    if not (box and box.get("visible")):
+        report["extras"] = "Find was not open with the remembered search"
+        close(session)
+        return
+    fx, fy = box["x"] + 20, box["y"] + 6
+    session.act("tip", "mouse", "move", "--x", fx, "--y", fy)
+    time.sleep(0.8)
+    session.frame("P9-worn-field-tip", 3)
+
+    # Pick the cobblestone up, right-click the field while carrying it, then put it back where it was.
+    cx, cy = slot_point(session, "minecraft:cobblestone")
+    session.act("carried", "mouse", "click", "--x", cx, "--y", cy)
+    time.sleep(0.4)
+    picked = slot_count(session, "minecraft:cobblestone") == 0
+    session.act("carried", "mouse", "click", "--x", fx, "--y", fy, "--button", 1)
+    time.sleep(0.6)
+    report["carried_view"] = view(session)
+    session.frame("P10-worn-carried-right-click", 3)
+    session.act("carried", "mouse", "click", "--x", cx, "--y", cy)
+    time.sleep(0.4)
+    back = slot_count(session, "minecraft:cobblestone")
+    dropped = "Test passed" in " ".join(say(session, "carried", "execute if entity @e[type=item,distance=..8]"))
+    report["carried"] = {"picked_up": picked, "back_in_slot": back, "dropped_item": dropped,
+                         "pass": picked and back == 8 and not dropped}
+
+    # The search is already clear; type it again so this right-click is judged on its own.
+    find(session, "oak")
+    report["extras_typed"] = view(session)
+    session.act("clear", "raw-key", "key.keyboard.escape", "click")  # unfocus, as a player clicking elsewhere would
+    time.sleep(0.4)
+    session.act("clear", "mouse", "click", "--x", fx, "--y", fy, "--button", 1)
+    time.sleep(0.6)
+    report["extras_right_click"] = view(session)
+    session.frame("P11-worn-right-clicked", 3)
+    close(session)
+    use_belt(session)
+    report["extras_reopened"] = view(session)
+
+    button = next((w for _, w in widgets(session) if mcbotty.label_of(w) == "Find"), None)
+    if button:
+        session.act("tip", "mouse", "move", "--x", button["x"] + button["width"] // 2, "--y", button["y"] + 6)
+        time.sleep(0.8)
+        session.frame("P12-worn-find-button-tip", 3)
+    report["find_button_seen"] = bool(button)
+
+    cx, cy = slot_point(session, "minecraft:cobblestone")
+    session.act("outside", "mouse", "click", "--x", cx, "--y", cy, "--button", 1)
+    time.sleep(0.4)
+    half_left = slot_count(session, "minecraft:cobblestone")
+    session.act("outside", "mouse", "click", "--x", cx, "--y", cy)
+    time.sleep(0.4)
+    report["outside"] = {"left_after_right_click": half_left, "after_putting_back": slot_count(session, "minecraft:cobblestone"),
+                         "pass": half_left == 4 and slot_count(session, "minecraft:cobblestone") == 8}
     close(session)
 
 
@@ -248,6 +336,7 @@ def main():
     try:
         placed(session, report)
         worn(session, report)
+        worn_extras(session, report)
     finally:
         out = Path(args.evidence) / "report.json"
         out.write_text(json.dumps(report, indent=1), encoding="utf-8")
