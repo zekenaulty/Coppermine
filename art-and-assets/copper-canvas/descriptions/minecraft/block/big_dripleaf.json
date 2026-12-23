@@ -1,0 +1,66 @@
+{
+  "asset": "minecraft:block/big_dripleaf",
+  "name": "Big Dripleaf",
+  "family": "flora.plants",
+  "materials": [
+    "foliage"
+  ],
+  "identity": "A large hinged dripleaf: a broad flat leaf blade with a narrow upright stem and a small pointed tip section, seen as a thin plant block with transparent cutout edges.",
+  "art_direction": {
+    "composition": "Keep the plant as a simple cut-out silhouette with one flat leaf slab, a slender stem texture, and a separate tip strip; preserve the translucent empty space around the irregular leaf edge and the split layout of blade, stem, tip, and top surfaces.",
+    "palette": "Use layered spring greens from yellow-green highlights to deeper olive shadows, with a few darker seam tones and no unrelated accent colours.",
+    "details": "Paint the leaf as broad, slightly blocky foliage with chunky overlapping segments and soft internal shading, letting the edge read as a living leaf rather than a solid plate. The stem stays thin and vertical, while the tip and top faces remain lighter and flatter to suggest a fresher upper surface.",
+    "character": "A calm, botanical, hand-painted leaf block with a tidy mechanical clarity, like a cultivated canopy in a clockwork garden.",
+    "transparency": "Leave the sprite’s background fully empty except for the leaf form itself, so the cutout silhouette reads cleanly in-game.",
+    "surface": "Give the blade a subtle painted grain of leaf veins in large blocks, not fine botanical detail, to fit the voxel scale."
+  },
+  "preserve": [
+    "The object is a big dripleaf plant block with a broad leaf blade, narrow stem, and pointed tip.",
+    "The side textures only occupy the upper band of the blade, the stem texture runs vertically, and the top texture covers the full flat leaf surface.",
+    "The sprite must keep transparent cutout edges and the same silhouette orientation players rely on for recognition."
+  ],
+  "avoid": [
+    "Do not add flowers, pots, roots, or a thicker trunk.",
+    "Do not invent a visible vein network, veins should stay implied by shading only.",
+    "Do not turn the blade into a round lily pad or add extra lobes beyond the original silhouette."
+  ],
+  "faces": {
+    "minecraft:block/big_dripleaf_side": {
+      "part": "blade side band",
+      "direction": "A narrow horizontal strip of upper leaf tissue with a stepped, leafy edge and a deeper shadow band beneath it, sitting against empty transparency below."
+    },
+    "minecraft:block/big_dripleaf_stem": {
+      "part": "stem face",
+      "direction": "A thin vertical stem with blocky leaf-green segments and darker inner joints, broken by the plant’s cutout shape on both sides."
+    },
+    "minecraft:block/big_dripleaf_tip": {
+      "part": "leaf tip band",
+      "direction": "A short upper strip of the leaf’s pointed tip, lighter and flatter than the side band, with the same clean empty transparency below."
+    },
+    "minecraft:block/big_dripleaf_top": {
+      "part": "top leaf surface",
+      "direction": "The full broad top of the dripleaf blade, painted as a flat quilt of green planes with darker outer margins and a central seam-like shading, all within the leaf silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c90c567cdf5b4d38c3390285edfcf8a2b6878ac640014e6ed9d2044426eeb8f8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "3076deba36708a4efa1601fe6b49466921b336d40ebcf2218c8b864a354719a3",
+      "identity": "24a498a8853daaa3a83f925831cc621806e2d71dd20973569c2c78f53cd63208",
+      "art_direction": "1af2c6f9cee12a32eeaeb472b382efc4fddd64b1b806d27bf045df2c40ee2977",
+      "preserve": "056dc2f557da69cc36c0d88fe3cd30193bc7b385227ed787d7d2e7f69f6bb2ab",
+      "avoid": "2630fd9025c9b45272f8ef489e8669658accaf9bbdb45313239c3fa03ad63176",
+      "faces": "d07e91adbda8dea755786ed78cb5c1f265ea72614e1352116c0fe1c853a8c51c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

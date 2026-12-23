@@ -1,0 +1,78 @@
+{
+  "asset": "minecraft:block/campfire",
+  "name": "Campfire",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak",
+    "stained_timber",
+    "organic",
+    "gold"
+  ],
+  "identity": "A small campfire with crossed wooden logs and a central flame, shown as a block, a lit log variant, and an inventory icon. The block reads as a low fire pit of stacked fuel with the fire rising from the middle; the logs keep their horizontal, crossed arrangement and the lit state keeps the same silhouette.",
+  "art_direction": {
+    "composition": "Keep the logs as a compact crossed bundle with clear top, side, and end-grain regions, and let the flame sit tightly in the center without changing the object’s low, squat profile. Use bold comic shadow shapes under the upper log faces and around the base, with warmer glow concentrated only in the lit regions.",
+    "palette": "Warm honey-brown wood, darker brown joints, and a bright fire palette of amber, gold, and white-hot core accents. The unlit version stays earthy and smoky, while the lit log and icon pick up soot-dark edges and a little warm orange reflection.",
+    "details": "Preserve the campfire’s open central flame, the crossed-log silhouette, and the difference between cold wood and lit wood. Keep the inventory icon as a simple front-facing mound of logs with a centered flame and no extra hardware or stand.",
+    "character": "Hand-crafted and rustic, like a frontier cookfire built from tidy split logs. The mood should feel lively and functional, with a controlled flame rather than a wild bonfire.",
+    "fire_animation": "Design the fire as layered tongues that narrow upward, with bright center cores and jagged outer flares that read cleanly in motion.",
+    "wood_treatment": "Give the logs broad sawn boards and darkened seams, with charred edges only where the fire touches.",
+    "smoke/heat_feel": "Suggest heat by warming the lower glow and sooty darkening near the wood, not by adding a separate smoke plume in the sprite."
+  },
+  "preserve": [
+    "Crossed log bundle with one log visible above the other.",
+    "Central flame positioned between the logs.",
+    "Low campfire silhouette with no added pan, grate, or chimney.",
+    "Separate cold log sprite and lit log sprite, with the lit version still reading as the same object."
+  ],
+  "avoid": [
+    "Do not add a metal frame, pot, tripod, or cooking rack.",
+    "Do not turn the fire into a lantern flame or torch flame.",
+    "Do not introduce new openings, sockets, or hanging parts.",
+    "Do not make the icon into a scene or background object."
+  ],
+  "faces": {
+    "minecraft:block/campfire_fire": {
+      "part": "central flame",
+      "direction": "A vertical stack of flame tongues with a bright white-gold core and orange outer petals, repeating in a narrow column for the animated fire sprite.",
+      "kind": "guided"
+    },
+    "minecraft:block/campfire_log": {
+      "part": "unlit log bundle",
+      "direction": "A crossed pair of brown logs with a lighter top face, darker side band, and small end-cap patches on the lower corners; the sprite keeps the wood as a solid, cold bundle with no fire showing.",
+      "kind": "guided"
+    },
+    "minecraft:block/campfire_log_lit": {
+      "part": "lit log bundle",
+      "direction": "A similar crossed log mass, but darkened and smoke-stained across the faces with a warm glow tint in the upper region and a darker underside for the lit state."
+    },
+    "minecraft:item/campfire": {
+      "part": "inventory icon",
+      "direction": "A front-facing small campfire mound with two brown logs laid in a shallow cradle and a bright flame rising from the center, framed by a simple dark base shape and no scene around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact amount of char and soot on the lit log faces could vary slightly while keeping the same layout."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e9f15969a179705f828b80b9a03d0a2368652da298cab017ef8455ea86006609",
+    "suggested_materials": [
+      "charred_wood"
+    ],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "26c8a88bebc244f505c9522d2e49affcbab1a989bafa374c0b0ff5619a4110b5",
+      "identity": "c5857858ae8fb1342642dd64d8d8a80cc701376fecc053a9ce98e0f872bca17c",
+      "art_direction": "796490a1a741bdffa912a7000b4878498e419ef428f773b9f1614b9c5720f5de",
+      "preserve": "8714539e558bf8afe15f19861878f260d6b07e0b968f1a2aecf0e899ead2d859",
+      "avoid": "791efdb81b8443810f94e2cec015d4885189f7483626864462bbeafb29a24289",
+      "faces": "4fefbb92f22a515cd162c6fec42c5a8ac8a7a0d32d43223d80b723e2b797a1c1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6ba5cab450485f559ae98b6b87f8dfb0010d825b308664c6a6922ff651310e10"
+    }
+  }
+}

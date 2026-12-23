@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/kiln_liner",
+  "name": "Kiln Liner",
+  "family": "machinery.coppermine",
+  "materials": [
+    "fired_clay",
+    "stone",
+    "brass"
+  ],
+  "identity": "A kiln liner: a compact curved insert or brick-lined vessel piece with an open dark cavity along the lower front and a rounded top rim. Its silhouette is squat and angled, with the hollow visible as a black interior at the lower edge.",
+  "art_direction": {
+    "composition": "Paint it as a small, heavy refractory liner with a warm clay body, a darker heat-baked lower chamber, and a pale rim catching light across the top. Keep the form chunky and slightly faceted, like a hand-shaped industrial ceramic part.",
+    "palette": "Hot terracotta, burnt umber, soot brown, muted ochre, and a few pale cream highlights on the upper edge.",
+    "details": "Use broad baked-clay planes with darker scorched shading toward the lower cavity and seams, plus a few crisp angular highlight facets on the rim. The opening must read clearly as a dark hollow, with no extra fittings or markings.",
+    "character": "Weathered and heat-hardened, like a small workshop component that has spent long hours beside fire.",
+    "lighting": "Reserve the brightest tones for the upper lip and a couple of worn edges, while the interior stays nearly black and flat.",
+    "surface": "Suggest slight unevenness and hand-formed ceramic tension rather than perfect machining."
+  },
+  "preserve": [
+    "Compact kiln-liner silhouette with a single dark opening at the lower front.",
+    "Rounded top rim and squat, angled body.",
+    "No added ports, straps, handles, or decorative text."
+  ],
+  "avoid": [
+    "Metal grates, bolts, or mechanical vents.",
+    "Glossy glaze, patterned ornament, or glass-like transparency."
+  ],
+  "faces": {
+    "coppermine:item/kiln_liner": {
+      "part": "Entire inventory icon",
+      "direction": "Front-on view of the kiln liner as one small curved refractory piece, with the dark hollow occupying the lower opening and the upper rim and outer shell wrapped around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ccd24dd14dc7066dd4f55afd0f47df0ae95d6fa450d8f7872da540d60288c45f",
+    "suggested_materials": [
+      "ceramic"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "61c3ce4afe1c0ae921141840a5673e1fd6ca5e3fac1db3b7c00a333b8204e754",
+      "identity": "551d0cb8f9648250ad5d96b47d11ba2f6cac8440e50407cfcf4379e96c4fcd08",
+      "art_direction": "0a14b7625c34ebcd80d52b36953a0669246a018d40dc7c2db83934ac858e5bdd",
+      "preserve": "386d90227d6b750aba90ab2c3ffc9762663d1ff130bab002ede32a9ce99a8caa",
+      "avoid": "4455d2f6ca9b1bb4b408ef7ff6396bf5b9f8db3da9ace9b91447c8012e3f9287",
+      "faces": "7625dafdd12eba8d8bb0dc4a90b067650c6ed4c02c8c3e3b7c67b40418427c78",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

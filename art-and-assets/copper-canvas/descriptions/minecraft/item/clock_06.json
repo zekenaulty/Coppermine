@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/clock_06",
+  "name": "Clock 06",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "paper"
+  ],
+  "identity": "A round hanging clock icon with a golden rim and a visible blue-and-gold dial, shown as a single inventory item on transparent background. It reads as a full circular clock face with a small dark indicator area on the left and a lower golden center hub.",
+  "art_direction": {
+    "composition": "Paint it as a flat circular medallion with a bright metal rim, a luminous dial, and a compact central pivot that keeps the simple readable clock silhouette. The face should feel decorative and precise, with bold blocks of color and only a little shading to suggest depth.",
+    "palette": "Rich yellow gold, warm amber shadows, creamy highlight notes, deep cobalt blue on the upper dial, and a near-black indicator segment for contrast.",
+    "details": "Keep the round outline, the thick golden border, the blue field across the upper half, the darker left-side sector, and the small central hub exactly where they are. Preserve the simple icon-like readability and the clean transparent surround, with no added hands, numbers, or extra fittings.",
+    "character": "A polished, clockwork-jewel look: compact, bright, and slightly ornate, like a crafted instrument plate rather than a literal wall clock.",
+    "shading": "Use broad comic-style shadow masses under the rim and around the lower edge, with crisp highlights on the upper gold.",
+    "surface": "Let the gold feel hand-finished and gently worn at the edges, while the dial remains smooth and flat."
+  },
+  "preserve": [
+    "Circular clock silhouette.",
+    "Gold rim surrounding the dial.",
+    "Blue upper face area and darker left segment.",
+    "Small central hub and simple clock-face layout.",
+    "Transparent background around the icon."
+  ],
+  "avoid": [
+    "Numbers, tick marks, or readable hands.",
+    "Extra straps, frame hardware, or a wall-mounted form.",
+    "Any background scene or border outside the item shape."
+  ],
+  "faces": {
+    "minecraft:item/clock_06": {
+      "part": "entire clock icon",
+      "direction": "A round gold-rimmed dial with a blue upper field, a dark left wedge, and a small golden center hub, all packed into a single compact medallion shape with transparent corners around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2aa0d5d61f27332cd6791a2b2d8e393a179c3c03bc19fd03ac3172494bc20a67",
+    "suggested_materials": [
+      "glass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2acd22f338076a830decef9955f92f2d9cc51d60e674ca33637e7cac879aba68",
+      "identity": "4d28084083cb69db6bc531041a6321b95f7226aefe60a78b8fce2d86a327ea0a",
+      "art_direction": "f264f1764ed330c8734fa99340dfb6ffcfe1567ca33029eabb5104607bde8fb3",
+      "preserve": "ea395b43c7adc8e05ad6a9a0d0bdb4ddb86ef312542b5cb2e59675466dabd665",
+      "avoid": "4c4924089bf6d1d7cd75c1bcddf6c20fb9d7ac5b7bc90f192c2c78257979906d",
+      "faces": "3b6bf266b7dfea1178bb2976e6de4ee982501957ebded1ab6f4da4447a1def12",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

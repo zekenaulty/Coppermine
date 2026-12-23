@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/bell_top",
+  "name": "Bell Top",
+  "family": "architecture.metal",
+  "materials": [
+    "gold",
+    "iron"
+  ],
+  "identity": "The upper bell cap of a hanging bell, shown as a small circular top piece with a centered mounting boss and the rest of the sprite transparent. It reads as the bell’s top-only texture, not the full bell body.",
+  "art_direction": {
+    "composition": "A compact rounded cap with a simple central raised boss, painted as a flat icon on transparent ground. Keep the silhouette minimal and centered, with no extra hardware beyond the bell’s top form.",
+    "palette": "Warm golden metal with a slightly deeper amber center and brighter rim highlights, set against empty transparency. Use restrained shading and soft coppery warmth rather than harsh contrast.",
+    "details": "The sprite shows a circular top plate with a small centered bump or boss, and no holes, straps, clapper, or side flares. The metal should feel gently worn and polished at the crown, with a quiet shadow ring around the boss.",
+    "character": "Solid, ceremonial, and slightly antique, like a well-kept bell fitting in a clockwork town. Keep it tidy and readable at a glance.",
+    "finish": "Paint the raised center a touch brighter so the bell top reads clearly in inventory and on the block model.",
+    "shadow": "Use only one or two soft internal shadow shapes to suggest curvature; do not add a cast shadow or outline outside the form."
+  },
+  "preserve": [
+    "A small centered top boss is the key recognizable feature.",
+    "The texture is only the bell’s top piece, with the rest transparent.",
+    "The object stays front-facing and compact, with no added openings or attachments."
+  ],
+  "avoid": [
+    "Do not add a clapper, seams, rivets, straps, or hanging hardware.",
+    "Do not turn the sprite into a full bell body or a domed cap with side flanges.",
+    "Do not place details across the transparent area."
+  ],
+  "faces": {
+    "minecraft:block/bell_top": {
+      "part": "top cap",
+      "direction": "A compact round metal cap with a small centered boss, filling only the upper-left area of the sprite and fading to transparency elsewhere."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original top boss is exactly circular or slightly octagonal is not fully legible at this resolution."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1a8d7505deaa818ab3b42189f41c03fd896ab22f74754a9461a5d6e054de5bbf",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "4e490c2eff8d31f7a6190b1eba63d7ec3c4e58470b9321247fd91de09f9d5e71",
+      "identity": "2f0ded8eade43f64c6cd5751dde66705a6023bc1dba08dd3fba3d8cf1addf689",
+      "art_direction": "fe737d35a270751450ae2a50f2ad6bfd8b1b851c534ee7a71a0df010d55e9378",
+      "preserve": "3fd6ac223bae1060542012204f1b2cf292dae7865b1d5c69ed35b274f9bd466e",
+      "avoid": "d2b0fe5f5c24fb57c2cf82a3b0d0e7bc5159ac81ffc8f6aa678134acc0170179",
+      "faces": "a405f19d7590455bc06dc3a3f44a32d58a437a5d107c0464489215a54bf6dbb6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f0ae0f29982a7b3446ab46b7dce863b70e85aae7b8ea92e0b3734ded342ad3b3"
+    }
+  }
+}

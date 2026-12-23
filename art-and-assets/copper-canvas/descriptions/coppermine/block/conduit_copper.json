@@ -1,0 +1,54 @@
+{
+  "asset": "coppermine:block/conduit_copper",
+  "name": "Conduit Copper",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A compact solid copper conduit block: a square face with a framed outer rim and a recessed central panel, read as a single machine block with no openings or moving parts. Its silhouette is a plain cube face with slightly brighter corner accents and a centered inset square.",
+  "art_direction": {
+    "composition": "Paint it as a flat, centered copper plate inset within a darker copper border, with the middle panel softly stepped and the corners catching brighter wear. Keep the whole face symmetrical and blocky, with only subtle bevels and no added hardware.",
+    "palette": "Warm salmon copper with orange-peach midtones, deeper rusted orange in the border and seams, and small bright highlights on the lower corners and raised edges.",
+    "details": "Use broad, clean copper planes with faint hammered variation and a few soft seam lines suggesting a forged or cast frame. The center should feel slightly smoother and lighter than the rim, like a polished conduit core sitting inside a heavier housing.",
+    "character": "Sturdy, engineered, and a little luminous in tone, like a maintained power component in a clockwork workshop.",
+    "surface_treatment": "Keep the texture abstract and geometric, with blocky tonal shifts rather than visible mechanical parts or symbols.",
+    "lighting": "Let the lower corners and outer rim read a touch brighter, as if polished by handling, while the center stays calm and even."
+  },
+  "preserve": [
+    "One square block-face texture with a distinct outer border and a recessed central square.",
+    "Symmetrical copper layout with brighter corner accents and no openings, sockets, or separate fittings.",
+    "Solid, uninterrupted silhouette suitable for a conduit block face."
+  ],
+  "avoid": [
+    "Do not add vents, grilles, screws, pipes, runes, or visible internal mechanisms.",
+    "Do not depict fire, glass, holes, or any through-opening.",
+    "Do not turn the face into a framed emblem or a detailed device panel."
+  ],
+  "faces": {
+    "coppermine:block/conduit_copper": {
+      "part": "The whole visible block face, including the outer frame and central inset panel.",
+      "direction": "Show the face as a copper plate with a darker rim around a lighter inner square, and paint the corners with the brightest wear while keeping the middle smoother and slightly recessed."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6ccd1335873c75a4e3635c71247f2e7de59dbb3e3d44f0f001eebe1d2440be7f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "7131782ef399bc71236ac3f71313b130c9a6acfb563c8148945a5f5eec9cb374",
+      "art_direction": "6754859788ef63d9cea5c8f07b13737262b96743119422b0417f6389d94ee190",
+      "preserve": "a77855a1de447096d92650527e80831402b390a1fc83f9cf131d45dce1b1ce3d",
+      "avoid": "8232c3c906ec51c5bf4b206c0340cc5afd1c1beaa97e3f2bdfe83c79704865af",
+      "faces": "3c74ce063e60597239050663e9a7d8088280d66d1ed0996e5204ffc2bfceee9b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

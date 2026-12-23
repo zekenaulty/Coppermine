@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/armor/leggings/lining_3",
+  "name": "Lining 3",
+  "family": "items.wearables",
+  "materials": [
+    "wool",
+    "iron"
+  ],
+  "identity": "Padded leggings lining sprite for the lower body armour layer, shown as a tiny front-facing fabric insert with one small grey fastening patch slightly left of center. The rest is transparent space, so the shape reads as a minimal interior lining rather than a full garment.",
+  "art_direction": {
+    "composition": "Paint the lining as a very small, restrained textile insert with a single compact padded panel and a narrow fastening or seam patch beside it. Keep the silhouette sparse and centered in the square, with the transparent areas left empty.",
+    "palette": "Soft muted grey-green for the pad against transparent space, with subtle cool shading and a tiny hint of worn metal on the fastening patch.",
+    "details": "Use a smooth felted wool look for the padding, with only a few quiet fibre strokes and a clean rectangular edge. The small patch should feel like a simple iron attachment, flat and functional, with no extra ornaments.",
+    "character": "Plain, utilitarian, and lightly worn, like hidden gear that exists to support the outer armour rather than to be seen.",
+    "edge_treatment": "Keep the visible patch crisp and blocky, with slightly softened corners and a subdued hand-painted finish.",
+    "surface_treatment": "Let the fabric read as compressed lining material, not as quilted armor, with minimal folds and no repeated motif."
+  },
+  "preserve": [
+    "One small grey patch positioned slightly left of center.",
+    "Large transparent negative space around the object.",
+    "A front-facing leggings lining silhouette with no added straps, pockets, or openings."
+  ],
+  "avoid": [
+    "Adding any extra armour plates, buckles, ties, or seams that are not visible in the sprite.",
+    "Filling the empty canvas with background art or patterns."
+  ],
+  "faces": {
+    "coppermine:item/armor/leggings/lining_3": {
+      "part": "the small interior lining panel",
+      "direction": "front view"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the grey patch represents metal hardware or a denser fabric panel."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "aa2d41312a521335d12e3c995f612d7f4822b6daa147904120dfdff101a27c05",
+    "suggested_materials": [
+      "felt"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "9803ab26aca6926a87c55ad002fd1baac3a2470210e7cf47addf5a15dcc69364",
+      "identity": "76391475abae7d55386a268fa92bea77f2a24c3e5c84558db28bc797caa0a16c",
+      "art_direction": "6e307fe2bf20520124a59199c8e8f6bb1a518f6ef9645c4cf3328aa19783357b",
+      "preserve": "dbc1469cd0634317a288852921e3e80f19d7a15c6349fb13dc54af63b9874e79",
+      "avoid": "75049243dec2e72c5b78006aeb7ed43c91f09226727eb5085223477913d9a80c",
+      "faces": "7eba37cd8c937a5f155b89300b7329e37871e4b7dfac63870b3bdc0a03a13608",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "541e2d6afda66fa9eee5c3dcdcd08400d41d5199d524939c7004d4c175956ea3"
+    }
+  }
+}

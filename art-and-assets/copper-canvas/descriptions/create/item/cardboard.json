@@ -1,0 +1,56 @@
+{
+  "asset": "create:item/cardboard",
+  "name": "Cardboard",
+  "family": "items.goods",
+  "materials": [
+    "paper"
+  ],
+  "identity": "A single cardboard sheet or cutout seen as an inventory item, roughly rectangular with uneven, torn-looking edges and a slightly bulged, hand-cut silhouette. It reads as plain packaging board with no printing, tabs, holes, or fasteners.",
+  "art_direction": {
+    "composition": "Paint it as a flat, lightweight cardboard piece with layered paper mass and irregular edge thickness, keeping the sprite as one isolated object. Give the face subtle fold-softened planes and a few corner nicks so it feels cut from stacked board rather than a perfect card.",
+    "palette": "Warm tan, beige, and pale kraft-brown with darker cocoa edging and small muted ochre shifts across the surface. Keep the tones dry and matte, with only gentle midtone variation.",
+    "details": "Show a slightly uneven central face with softly faceted shading and darker, thicker edges that imply compressed paper layers. The outline should stay lopsided and organic, like a simple shipping-cardboard scrap rather than a clean rectangle.",
+    "character": "Plain, utilitarian, and a little rough around the edges, like a worn packing piece salvaged from a workshop.",
+    "finish": "Use quiet paper fibres and soft shadow blocks instead of gloss or hard specular highlights.",
+    "silhouette": "Preserve the irregular cutout shape and the thicker lower-right and upper-right edge masses that make it feel like a compact cardboard scrap."
+  },
+  "preserve": [
+    "Single cardboard item only, with no extra objects or markings.",
+    "Irregular rounded-rect silhouette with slightly lumpy corners and uneven edge thickness.",
+    "Flat inventory-icon presentation on transparent background."
+  ],
+  "avoid": [
+    "Printed labels, logos, tape, staples, or corrugation lines.",
+    "Any holes, folds that read as structural hinges, or added straps/tabs.",
+    "Bright saturation or metallic sheen."
+  ],
+  "faces": {
+    "create:item/cardboard": {
+      "part": "whole item",
+      "direction": "A single cardboard scrap filling the icon, with a tan front face broken into soft angular planes and darker brown edging around the perimeter. The sprite shows only the object itself on transparent space, with no openings or attached parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "838e724100ecfe33dc0e52fff87ee0bc4492dae6cca88f6fd6d33655ebbe4edb",
+    "suggested_materials": [
+      "corrugated cardboard"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "fab0ace1197b9531dd90046bc86a76a0e185fd1d93ec849c30825ecd245d8f12",
+      "identity": "ad736af043140f46b609c1c6a4384a96c3fd6be91e6c115224f46420f8349557",
+      "art_direction": "a89ee22cfacc7d9e500aadf7c7637838718e53869647f6927489cf695de7554c",
+      "preserve": "4b115699130a3bd36f5fff1609d85942995fbee28c8b03b1b76b7a0eb7f4e64e",
+      "avoid": "ff691538dfec49476cb61814e9eaeb1b95f51d41d219fce05b6b7239ae117626",
+      "faces": "d84db6d89353895385cbe3d45229ba4b8b0eb20aa0bb019d0a3d8eb5e0bb2906",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

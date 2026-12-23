@@ -1,0 +1,62 @@
+{
+  "asset": "coppermine:item/golem_radio",
+  "name": "Golem Radio",
+  "family": "items.goods",
+  "materials": [
+    "copper",
+    "brass",
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact copper radio receiver with a squat square body, a dark face panel, and a short angled antenna rising from the top-right corner.",
+  "art_direction": {
+    "composition": "A blocky little tabletop set with a copper shell, a darker inset front, and a single slim antenna capped in brass. The silhouette stays simple and chunky, with the top-heavy antenna breaking the square shape.",
+    "palette": "Warm salmon copper, muted brass, dark graphite metal, and a small cool teal accent in the display area, with pale grey edging below.",
+    "details": "The front shows a recessed central screen or speaker window framed by copper, with a teal band across the middle and a darker upper cavity. The base is a cool grey metal strip, while the sides and top are shaded with hard angular facets and a few polished highlights.",
+    "character": "Small, sturdy, and slightly old-fashioned, like a field communicator built for a clockwork workshop or golem yard.",
+    "surface": "Keep the copper broad and hand-finished, with stronger dark contouring where the frame overlaps the inset face.",
+    "screen": "Paint the central display area as a simple glowing teal band, not a detailed readout.",
+    "antenna": "Make the antenna feel like a rigid metal rod with a brass tip and a darker shaft."
+  },
+  "preserve": [
+    "Square compact body.",
+    "Single angled antenna attached at the top-right.",
+    "Dark inset front panel with a teal horizontal center band.",
+    "Pale grey lower strip along the base.",
+    "No extra knobs, ports, or side openings."
+  ],
+  "avoid": [
+    "Do not add buttons, dials, speakers, or sockets that are not visible.",
+    "Do not turn the front into a full window or elaborate grille.",
+    "Do not change the antenna into a loop, wire, or second mast."
+  ],
+  "faces": {
+    "coppermine:item/golem_radio": {
+      "part": "the whole item sprite",
+      "direction": "front-on inventory view with the body, inset face, base strip, and antenna all visible in one flat image"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3de5f9dd2c27b54bb116bf8852ed2fcb78b74ecf48bf3e0c3ff77a3674c694c3",
+    "suggested_materials": [
+      "painted_wood"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "4856ab53c60fa9cf12ee9e2bf1eb0201fcd40fc59b518c2050d4797443080129",
+      "identity": "957517cf7b333ee003116a5c799b08fd8ab6ae90ee4681706f83fa4da8ab1f45",
+      "art_direction": "594aae5bf449af68ac00d1559d60926d754362f78bd566d6a1fca4370ebd279d",
+      "preserve": "372ab79b7029052a9345c82d57ef917a08c566c830dfbafa00aa959f6177f978",
+      "avoid": "4732b37a6567022290b1a6c057d702fff98ded59b43b9a3e6884c9bfa1c3b4aa",
+      "faces": "061cb5af8068faa67a97503c161452fff8079f5b5a8bca4fa690dcb57113087d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

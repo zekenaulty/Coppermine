@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/cracked_polished_blackstone_bricks",
+  "name": "Cracked Polished Blackstone Bricks",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone_brick",
+    "netherrack"
+  ],
+  "identity": "A cracked polished blackstone bricks block: a solid masonry surface of dark fitted stone bricks with scattered crack seams and chipped highlights. It is a full cube texture with no openings, fittings, or directional features beyond the repeating brick-and-crack layout.",
+  "art_direction": {
+    "composition": "Build the surface from irregular dark brick courses, each block slightly offset in tone and edge crispness, with a few thin cracked seams breaking the otherwise tight masonry grid. Keep the look heavy and compact, with angular facet shapes and restrained highlights on the brick faces.",
+    "palette": "Deep black-purple stone, dusky charcoal, muted plum-grey, and small cool lilac-grey highlights. Cracks read as darker gaps with only sparse pale edge catches.",
+    "details": "Make the bricks feel polished yet worn, as if the surface has been dressed smooth and then fractured in places. Use bold shadow masses between bricks and a few sharp lighter facets to imply chipped corners and mineral sheen.",
+    "character": "Severe, ancient, and architectural, with a slightly volcanic mood rather than a clean modern finish.",
+    "surface_rhythm": "Let the brick pattern stay readable but uneven, with no single brick dominating the tile and no decorative motif.",
+    "cracking": "Place cracks as irregular dark fissures that interrupt a few bricks without turning the whole block into rubble."
+  },
+  "preserve": [
+    "Solid cube masonry with no openings or hardware.",
+    "Dark polished blackstone brick look with visible crack damage.",
+    "Readability as a repeating block texture for all six faces."
+  ],
+  "avoid": [
+    "Mortar lines that look bright or sandy.",
+    "Large rubble holes, gaps, or broken-through cavities.",
+    "Any copper, iron, or wood elements."
+  ],
+  "faces": {
+    "minecraft:block/cracked_polished_blackstone_bricks": {
+      "part": "entire block face",
+      "direction": "A compact field of dark polished blackstone bricks laid in a tight grid, with scattered cracked seams and chipped facets breaking the otherwise smooth masonry. The sprite is mostly charcoal and black-purple stone with a few cool grey-violet highlights on worn edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ce23e039f29a1ac19fa63bfd2a896e1d3fe64486c8ff9cf4ef436366373d6136",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "fabcb7a2b20f26bcbe41f7e0f530ded5c3509a838fa16cdd591793d1c1febc77",
+      "identity": "b69cc3a17c54ad3f0c253bcb10688968f001870af9b89f79aa20086b80ade786",
+      "art_direction": "b577849f4907011668d0e04821cc4487b9dc4abc0162e78e629e4b6e64bc09a6",
+      "preserve": "0b5ce3e5a82b4191d949bf1b9cd18f4f026bcd4742be7a132469a99ac4bc2b1e",
+      "avoid": "1505ac05485ef597cd9797dad203c6559b762d621d5eca78d9a3b29f2815adde",
+      "faces": "78110ec12b537ceee854df6436548eb30e013ce6a943ddaaf540574c4a958cae",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

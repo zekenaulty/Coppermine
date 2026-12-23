@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/netherite_chestplate",
+  "name": "Netherite Chestplate",
+  "family": "items.wearables",
+  "materials": [
+    "iron",
+    "slate"
+  ],
+  "identity": "A heavy netherite chestplate shown as a front-facing inventory icon, with broad shoulder plates, a central breast panel, and a short lower hem. The neck opening is a shallow notch at the top center and the silhouette stays symmetrical and armor-like.",
+  "art_direction": {
+    "composition": "Build it as a compact, front-on chest armor icon with chunky angular planes and a dark central cavity under the collar. Keep the chest broad at the shoulders, tapering down into a small lower tab, with the material reading as dense forged metal rather than cloth or leather.",
+    "palette": "Near-black charcoal, cool slate grey, and muted violet-grey highlights with tiny silvery edge picks. Use restrained contrast and keep the brightest values only on worn ridges and the upper shoulder facets.",
+    "details": "Shape the surface from stacked metal panels and beveled edges, with darker seams under the collar, across the chest fold, and around the armholes. Let the worn highlights sit on the upper shoulders and center chest, while the lower edge and recessed joints stay heavier and darker.",
+    "character": "Severe, forged, and compact, like blackened workshop armor built for endurance. The finish should feel dense and slightly polished by use, not glossy.",
+    "readability": "Preserve the clear chestplate silhouette, including the top neck notch, wide shoulder spreads, and the short bottom protrusion.",
+    "surface": "Use angular hammered facets and controlled edge wear to suggest a tough exotic alloy without adding ornament."
+  },
+  "preserve": [
+    "Front-facing chestplate silhouette with symmetrical shoulders.",
+    "Open neck notch at the top center.",
+    "Broad torso section narrowing to a short lower tab.",
+    "Arm openings and lower hem placement as shown by the sprite."
+  ],
+  "avoid": [
+    "Adding straps, buckles, seams, insignia, or vents not present in the sprite.",
+    "Making it look like fabric, leather, or a helmet."
+  ],
+  "faces": {
+    "minecraft:item/netherite_chestplate": {
+      "part": "inventory icon",
+      "direction": "A front-on chest armor shape with dark metallic shoulder masses, a central breast plate, a shallow top neck opening, and a short lower hem tab. The sprite reads as a symmetrical, blocky torso guard with layered beveled planes and no extra fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "87fd738ad0c1c46746bad09b8a2bb2bff56db2739ed72e5f56d5b54ceb8b98fa",
+    "suggested_materials": [
+      "netherite"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "ddbc706befe947e335b16c0b544b57fac80bd87248a9701e29761f7c297b1e12",
+      "identity": "8923e6d797bf919c6a180ac54c9436e19ab79e69881a980729bf2c20ad006c15",
+      "art_direction": "c389bb15e8f20b97ba76b18647457cefc7eeee70e5513b48c4563f655f8520e5",
+      "preserve": "d90b85ae9294c596be6cd4311eed5ec0920e02c307d8c3a580adc60649a4bed5",
+      "avoid": "a3051241e604bfa3b0bcffe004ae2d324ae78fe5591ba1b3696a5a2021354bb0",
+      "faces": "0469d2318c3cb02541696d1cfc29c37aad24ebab8ec30a0454182512a42b7f65",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/valve_handle/valve_handle_cyan",
+  "name": "Valve Handle Cyan",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "glass"
+  ],
+  "identity": "A compact cyan valve handle for a Create machine, shown as a single small turning knob with a central square hub and a short vertical stem beneath it. The silhouette is a blocky cross-like handle with a small lower mounting section and transparent background around it.",
+  "art_direction": {
+    "composition": "Keep the handle centered and compact, with the roundish cyan grip read as a solid mechanical cap around a darker core. Paint the stem and hub as a separate fitted piece below, preserving the tiny lower mount and the open transparent corners around the sprite.",
+    "palette": "Use teal-cyan body color with darker blue-green shadows, a muted grey mechanical core, and a small bright highlight on the upper edges. Keep the overall feel cool and industrial, with only a little warm copper-like tint in the contact wear if desired.",
+    "details": "Show a slightly faceted cyan grip with a darker recessed center, plus a narrow vertical shaft and small square base beneath it. The object should feel like a precise clockwork control, with crisp edges and subtle worn contact highlights rather than decorative ornament.",
+    "character": "Tight, utilitarian, and pleasantly engineered, like a hand-sized control on a refined machine. It should read instantly as a turnable valve handle, not a generic knob.",
+    "rendering": "Use bold dark contouring where the grip overlaps the hub, then soften into flat luminous planes across the cyan faces.",
+    "state": "Keep it unpowered and static, with no glow, smoke, or motion cues."
+  },
+  "preserve": [
+    "Single centered valve handle with a cyan grip and darker central hub.",
+    "Short vertical stem and lower mount remain beneath the grip.",
+    "Transparent background around the object; no extra attachments or markings.",
+    "Blocky, symmetrical mechanical silhouette as drawn."
+  ],
+  "avoid": [
+    "Any added pipes, sockets, bolts, or text.",
+    "Round organic knob shapes that lose the crisp mechanical geometry.",
+    "Glow, sparks, or other lighting effects."
+  ],
+  "faces": {
+    "create:block/valve_handle/valve_handle_cyan": {
+      "part": "main grip and stem",
+      "direction": "A cyan cross-like handle body with darker teal shading, a grey central hub, and a short lower shaft ending in a small square mount; the sprite includes transparent background around the object."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a7ee82487f4f3d002e51dfcbe787f59319e91f27fe34217aed70c548b657dced",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "0ec4080f03d9d23529f6dc63feba490b0161716198c1e41f7e0d8f7cc59f5e5f",
+      "identity": "9c78a720ebe658e7aea214f86ccf4324f2c66aaff46ae6c54040613f7ad89817",
+      "art_direction": "0458aa3fad886f76d55b8beb53c082200aa316713f41231fe69ad0f4c9ef695d",
+      "preserve": "121db3bd2dbe3916236d113e58023ccb859af722376ac8a58c45afb145969d9b",
+      "avoid": "f6a7246cd89504bedf2d3061e4fd29c2621117a36d1cca1d782b5826b6bb3676",
+      "faces": "5e49210992a7ed35599a225ac35b61df8ca3e969adf556b95a54d948fe6b83fd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

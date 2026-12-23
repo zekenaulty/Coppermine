@@ -1,0 +1,59 @@
+{
+  "asset": "create:item/glass_door",
+  "name": "Glass Door",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "andesite_alloy"
+  ],
+  "identity": "A single glass door item, shown front-on as a slim rectangular leaf with a pale frame and transparent panel, including the cutout/handle opening shape the original item uses.",
+  "art_direction": {
+    "composition": "Keep the door as a centered upright rectangle with a thin enclosing frame and a mostly open interior pane, preserving the original silhouette and the small inset cutaway near the upper-left and lower-right areas. Paint it as a flat item icon with crisp edges, clear voids, and no extra hardware or ornamental additions.",
+    "palette": "Pale blue-green glass with cool grey alloy framing, softened by a little brighter edge catch and faint milky streaking in the clear area.",
+    "details": "Use translucent glass for the large central panel and reserve a narrow, pale structural rim around it, with the cutout areas staying cleanly transparent. Keep the piece spare and readable, with subtle hand-painted variation only in the glass sheen and the metal edge.",
+    "character": "Clean, light, and engineered like a precision workshop panel, but still airy and delicate rather than heavy.",
+    "lighting": "Keep the glass evenly lit with only gentle edge highlights and no glow or shadow spill beyond the item's shape."
+  },
+  "preserve": [
+    "Single-item icon silhouette: a vertical rectangular glass door leaf.",
+    "Thin outer frame around the perimeter.",
+    "Large transparent central pane.",
+    "Small inset opening/cutaway near the upper-left interior edge.",
+    "Small inset detail near the lower-right interior edge.",
+    "No added hinges, handle, straps, or extra openings."
+  ],
+  "avoid": [
+    "Opaque full-panel glazing that removes the clear center.",
+    "Wooden planks or solid timber framing.",
+    "Decorative leaded patterns or multiple panes."
+  ],
+  "faces": {
+    "create:item/glass_door": {
+      "part": "entire icon",
+      "direction": "A slim vertical door leaf with a pale frame surrounding a mostly clear center, plus the original small interior cutouts that read as the door's openings and fittings. The sprite should stay flat and orthographic, with transparent glass areas and a cool alloy rim."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9d2385ddbed1a34824001404efc0b4e14f67e5cf291c61cd781b25c801159057",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "cee31c5950934eacdd89a1dc911aff775070cb7d040ac0d957f068399993d7e6",
+      "identity": "5d0c5fb5ada04f454382bb766662e3975e94afcb2ec02683329e258d4c5847b7",
+      "art_direction": "1f9801bc352bba551200b90a2e6d71d5c9c809cb7b2047573179065beb476d93",
+      "preserve": "af9ce6cdb5033c0229389387eb813e98e6954b20d8f1c0224bd128051f9bd893",
+      "avoid": "8c888185a9eee133a4ec85a7cc4d58b592ac0fc359be98318efa379d47c31218",
+      "faces": "7c7921c752ab5bd4d9fb90cc93e651b9a90ee329135f4741e93d78a948f557c0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

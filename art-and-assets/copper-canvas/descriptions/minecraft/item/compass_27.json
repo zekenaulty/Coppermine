@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/compass_27",
+  "name": "Compass 27",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "stone",
+    "redstone"
+  ],
+  "identity": "A small round handheld compass icon with a dark circular body, a bright inner face, and a red needle angled to the right. It reads as a simple navigation tool with a clipped metallic rim and a pale lower-left highlight.",
+  "art_direction": {
+    "composition": "Paint it as a compact frontal inventory icon: a near-circular outer case, a lighter inner dial, and a single red directional needle laid across the face. Keep the silhouette chunky and slightly squashed, with the lower-left edge catching a bright metallic glint.",
+    "palette": "Cool charcoal and graphite with pale grey highlights, a narrow white gleam, and a vivid red needle accent. Use muted metal tones overall so the red remains the clearest focal point.",
+    "details": "The body should have a dark ring-like casing with stepped grey facets around the edge and a soft light patch near the lower-left. The center stays darker and flatter, while the needle is a clean angular red bar crossing the right half of the face.",
+    "character": "Sturdy, utilitarian, and slightly worn, like a reliable navigation instrument from a clockwork expedition kit. Keep the design readable at a glance and crisp against transparency.",
+    "surface_treatment": "Use bold comic-shadow shapes on the rim and tiny broken highlights on the metal, with the dial kept smoother and quieter than the casing.",
+    "needle": "Make the red needle feel precise and mechanical, not glowing, with a sharp tapered end and a slightly thicker hub."
+  },
+  "preserve": [
+    "round compass silhouette",
+    "dark outer casing around a lighter inner dial",
+    "red needle on the right side of the face",
+    "bright lower-left highlight",
+    "transparent background"
+  ],
+  "avoid": [
+    "adding text, numbers, or cardinal letters",
+    "adding a lid, handle, or extra buttons",
+    "making the red element into a glow or flame",
+    "turning it into a flat coin-like disc"
+  ],
+  "faces": {
+    "minecraft:item/compass_27": {
+      "part": "inventory icon",
+      "direction": "A compact circular compass body with a dark outer ring, a lighter inner dial, a bright lower-left metal glint, and a red needle angled to the right across the face; keep the background transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a547bd0991fd62b2294304756a48ecb339cf4e6a75eb092d560842c4073d8ff4",
+    "suggested_materials": [
+      "tarnished steel"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "6654f63dceac7a925dadeaf5eab603f7344f5f95aaa42bdc1b24b155b6c4756a",
+      "identity": "aab5c1dedbaebc8048e514aa4c5307fd530a983fec78fe3eb23ec7412dd3ae3d",
+      "art_direction": "ea214a783817dec36817922a152eafa0532d14f5d722e7d8256444e38a3015cc",
+      "preserve": "644fb72ac11482e8a707ed85403d42fc7075695efb7ef3abf05482f56f41a9fa",
+      "avoid": "75132ef05fb123ac52c8eb6c44ae9e9970d4076bf86d74a2a33c51a70cc3cb80",
+      "faces": "4fadaee6683ec450d601503d3079694d6a80bcd8977735a67d119a1952cd8021",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

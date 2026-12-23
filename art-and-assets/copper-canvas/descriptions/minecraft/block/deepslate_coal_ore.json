@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/deepslate_coal_ore",
+  "name": "Deepslate Coal Ore",
+  "family": "terrain.ore",
+  "materials": [
+    "slate"
+  ],
+  "identity": "A block of deepslate coal ore: a dark deepslate stone mass with coal embedded as scattered black mineral clusters across the face. It should read as a mined-in ore block, with no borders, fittings, or separate parts.",
+  "art_direction": {
+    "composition": "Keep the surface as an even deepslate field broken by irregular coal pockets and flecks, with the ore clusters distributed across the block in the same general balance as the original. Make the host rock feel dense and chipped, while the coal sits as deep matte black inclusions with sharp but natural edges.",
+    "palette": "Blue-black deepslate with cool charcoal shadows, muted slate-grey planes, and near-black coal accents. The contrast should stay restrained and mineral, with only slight cool highlights on broken rock edges.",
+    "details": "Use chunky angular stone facets and sparse fracture lines, with the coal appearing in small clustered patches rather than a single vein. Preserve the readable ore scatter and avoid any sense of polish, metal, or glowing material.",
+    "character": "Heavy, cold, and subterranean, with the quiet toughness of deep mined stone. The coal should feel embedded and ancient rather than glossy or decorative.",
+    "surface_rhythm": "Break the face into broad, quiet stone plates interrupted by darker coal deposits, leaving some calmer deepslate areas between clusters.",
+    "material_rendering": "Paint the coal as opaque, soot-black mineral lumps with hard edges and minimal shine, contrasting against the flatter slate host."
+  },
+  "preserve": [
+    "A single square ore block with no openings or attached hardware.",
+    "Dark deepslate host rock with scattered coal inclusions across the face.",
+    "The overall sparse, irregular distribution of coal clusters and the blocky silhouette."
+  ],
+  "avoid": [
+    "Any bright metal or copper tones.",
+    "Veins, seams, or markings that imply a crafted object or separate layers.",
+    "Glossy crystals, glowing seams, or repeated ornamental patterns."
+  ],
+  "faces": {
+    "minecraft:block/deepslate_coal_ore": {
+      "part": "full block face",
+      "direction": "An even deepslate surface broken by irregular coal clusters and specks, with broad slate-grey plates and darker charcoal pockets scattered across the square."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "588df64d499811f18a113be1d09e6d795333e0eb2e13a172935e7dfeb9d96449",
+    "suggested_materials": [],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "d114b25d9519e3f126b03ccf68e83f35eb370af8075ddd40226c571080c49873",
+      "identity": "58b762bfc72bd5c8b20058dc2e771138e65f07e4bc06ab306f2d1a05eceec575",
+      "art_direction": "c1c37868998071ce8ee1a99850c8e750cbb803d0e1478eb315dae69b6c1e8294",
+      "preserve": "1401495a779c25594a1d2be95287830713e142fc25ff416fda68c5bbfdfe5917",
+      "avoid": "830c7c73b37894098ad0283b8ca415aa398bdbdf3c92f667b6b82896035c3000",
+      "faces": "14fc37fad03c7131c0cca770a090c2a662c608ad8ebf491c22f4e66445e9d4ef",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

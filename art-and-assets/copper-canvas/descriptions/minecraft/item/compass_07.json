@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/compass_07",
+  "name": "Compass 07",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "stone",
+    "redstone"
+  ],
+  "identity": "A round handheld compass seen as an inventory icon, with a dark casing, a grey face, and a red needle band near the top. The lower-left white wedge and the central dark opening/needle area are key to reading its state.",
+  "art_direction": {
+    "composition": "Keep the compact circular silhouette with a slightly flattened top and the dark rim enclosing the dial. Preserve the red needle band across the upper middle, the pale highlight at lower left, and the darker central interior shape.",
+    "palette": "Use cool charcoal and graphite for the shell, mid-grey for the dial plate, a sharp red accent for the needle band, and a small white highlight wedge for the reflective lower-left area. Keep the colours muted and mechanical, with only one vivid signal colour.",
+    "details": "Paint the body as a worn metal instrument with stepped, pixel-friendly facets and a simple flat dial. The red band should read as a clear directional indicator, while the lower-left white shape acts as a bright reflected patch rather than a separate part.",
+    "character": "Make it feel like a rugged clockwork navigator’s compass, practical and slightly worn rather than ornate. It should look compact, legible, and precise at a glance.",
+    "shading": "Use a bold shadow mass under the upper rim and a smaller one around the lower edge, keeping the center readable.",
+    "finish": "Add faint wear on the outer ring and tiny bright edges where the metal catches light."
+  },
+  "preserve": [
+    "Round compass silhouette with a dark outer rim.",
+    "Grey central face with a red horizontal band near the top.",
+    "Small pale highlight at lower left.",
+    "Dark central opening/needle area and overall front-on inventory framing."
+  ],
+  "avoid": [
+    "Extra markings, numbers, letters, or decorative compass roses.",
+    "Adding a needle tip that breaks the current simple band arrangement or changing the object into a watch-like device."
+  ],
+  "faces": {
+    "minecraft:item/compass_07": {
+      "part": "entire icon",
+      "direction": "A compact round compass body with a dark rim, a grey dial surface, a red band across the upper middle, a bright white lower-left highlight, and a dark recessed center."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the central dark shape is meant to be an actual opening or simply the recessed needle housing."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ab05aa26d0b05c65b916318ccd8c00b0064a54b1fdf1db818daa61d5c8d9e00f",
+    "suggested_materials": [
+      "rubber"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "6654f63dceac7a925dadeaf5eab603f7344f5f95aaa42bdc1b24b155b6c4756a",
+      "identity": "a8a2e8add10bf3f1ff438772b3daee196611fcebfc1699ca893acdc59a373981",
+      "art_direction": "4edf616dc839b8c1db1aef14738333fd799faad3c9901e28a663823acb09f824",
+      "preserve": "325ab2e0391a19ccbd3d6fce17352f720ee1538e52fa8f4ab3e570b39ecc10ad",
+      "avoid": "2c5a829b68133f8f8fd0e325d288ee50cb13328769d181b318265c14cc6dc4c8",
+      "faces": "cf3417bc2f1ccd1511181b3425e26fc913d81aa6bdbabf059bce898fa30f01f0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "01b77849c1f447f2eff121756d8ad90de6f261ebb82baa6c6c74dd0fb77346f9"
+    }
+  }
+}

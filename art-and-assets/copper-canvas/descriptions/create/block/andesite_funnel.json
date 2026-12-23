@@ -1,0 +1,84 @@
+{
+  "asset": "create:block/andesite_funnel",
+  "name": "Andesite Funnel",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "redstone"
+  ],
+  "identity": "A compact andesite funnel with a square back housing, a centered throat, and a flared mouth/inner cavity that reads as a small machine hopper from every angle. Its state variants keep the same silhouette while the internal banding and back panel shift to show neutral, pull, push, powered, or unpowered behavior.",
+  "art_direction": {
+    "composition": "Build the body from pale andesite-alloy plates with crisp chamfers, then reserve darker iron for the inner moving throat and status bands. Keep the funnel opening centered and square in the main sprites, with the frame, back plate, and internal column segments placed exactly as the atlas lays them out.",
+    "palette": "Muted grey-green alloy, cool graphite iron, and a redstone-accented powered state. Use broad quiet planes with a few darker seam shadows and small bright worn edges.",
+    "details": "The front-facing funnel opening should stay a dark square void with a thin rim, while the surrounding plates show blocky layered metal and a narrow vertical internal strip. Powered and flow-direction sprites should swap in deep red inset panels or bars without changing the object's outline.",
+    "character": "Sturdy, industrial, and slightly soot-worn, like a workshop part designed for reliable sorting rather than decoration.",
+    "surface": "Paint the alloy as matte and slightly granular, with only a few polished nicks on edges and corners.",
+    "mechanical_emphasis": "Let the inner throat and directional states read as separate stacked inserts, not as painted symbols or labels."
+  },
+  "preserve": [
+    "Recognisable funnel form with a square back section and a centered opening/throat.",
+    "Separate frame, back, neutral, powered, pull, push, and unpowered textures with their own layouts preserved.",
+    "No new openings, sockets, or fittings beyond the original funnel shape and its visible cavity."
+  ],
+  "avoid": [
+    "Do not turn the funnel into a pipe, nozzle, or hopper with extra ports.",
+    "Do not add text, gauges, bolts that imply new parts, or ornate trim that changes the silhouette."
+  ],
+  "faces": {
+    "create:block/funnel/andesite_funnel": {
+      "part": "The main body atlas for the funnel, including the square back housing, side plates, top/back sections, and the internal throat pieces.",
+      "direction": "Show the back housing as layered alloy plates with darker inner recesses and the central throat as a narrow vertical insert; the square opening areas should remain visibly hollow or dark where the model expects them."
+    },
+    "create:block/funnel/andesite_funnel_frame": {
+      "part": "The outer frame ring and inner rim of the funnel opening.",
+      "direction": "Paint a clean alloy border around the opening with a darker inner lip, keeping the frame thin, squared, and mechanically precise."
+    },
+    "create:block/funnel/andesite_funnel_neutral": {
+      "part": "The neutral-state funnel surfaces, including the inner X-like bracing, outer shell, and small top inserts.",
+      "direction": "Keep the central cavity dark and the surrounding shell in muted alloy tones, with the inner braces reading as crossed structural metal rather than decoration."
+    },
+    "create:block/funnel/andesite_funnel_powered": {
+      "part": "The powered-state back and body panels that signal active redstone operation.",
+      "direction": "Use strong red inset bands or glowing-looking redstone planes within the same metal housing, while leaving the outer shape and bracket positions unchanged."
+    },
+    "create:block/funnel/andesite_funnel_pull": {
+      "part": "The pull-direction state, with its external side and top segments plus the long front-facing section.",
+      "direction": "Emphasize the pull state with darker directional bands and a slightly more recessed central strip, but keep all plates aligned to the original funnel geometry."
+    },
+    "create:block/funnel/andesite_funnel_push": {
+      "part": "The push-direction state, mirroring the pull atlas with its own directional panel arrangement.",
+      "direction": "Paint the push state as a companion variant with the same alloy structure, using the redstone/dark band placements to read as forward drive without altering the silhouette."
+    },
+    "create:block/funnel/andesite_funnel_unpowered": {
+      "part": "The unpowered-state back and body panels, matching the powered atlas without active redstone coloration.",
+      "direction": "Render the same mechanical sections in cold alloy and dark iron tones, with no lit accents and the interior remaining subdued and inert."
+    }
+  },
+  "shared": [
+    "create:block/andesite_block",
+    "create:block/funnel/funnel_back",
+    "create:block/funnel/funnel_closed",
+    "create:block/funnel/funnel_open"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e7a11ab4bba902557ac7c6d0a7c48f38dd67aef63fff5509c594212a34b3a269",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "093ed22c86b59d2a9110e7ba9d0f7c3b7dc2fb5769f294dde9ddf21070eb727e",
+      "identity": "324eb0859241e6233d93496640b0fdaa88d1235cf41b7cfdfb2f37243a6bb452",
+      "art_direction": "f1e4619459e4956e1dbdd47f9e794e5cdcfdb5064337e3e6974ee64214542e34",
+      "preserve": "f7339dd5719013bfd3b80c1ef619a57845b55b06a19f7dfe45ab10001b3c7a0f",
+      "avoid": "ef6dafda4477dee10d3feeabd0b938a23acb3fff5f4ffe580731acceb961f5b0",
+      "faces": "e2146fa5e2db34c2460815d46778515569eeeb12b1399f9e64febc3fbd9ed605",
+      "shared": "1b58ea3a49137f2b90bdd12bb280a6ecb30100c855fabc0ae480625fb285ae78",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/blaze_active",
+  "name": "Blaze Active",
+  "family": "architecture.lighting",
+  "materials": [
+    "gold",
+    "copper"
+  ],
+  "identity": "The active Blaze block: a compact, floating fire-core with four directional faces and separate top and bottom faces, all reading as the same burning mass. It has no extra openings, fittings, or attached parts beyond the blaze body itself.",
+  "art_direction": {
+    "composition": "Paint it as a hot, faceted fire-clump with layered flame tongues and ember blocks crossing the square. Keep the face layout distinct by direction, but make every side feel like one continuous, animated blaze rather than a container or machine.",
+    "palette": "Bright sulfur-yellow, molten gold, and deep ember browns with small copper-orange transitions; the darkest areas sit in the core and between flame folds.",
+    "details": "Use broad angular flame shapes, with brighter outer tongues and a darker, denser center that reads as active heat. Let the upper and lower faces differ slightly in flare and density, but keep the object compact and symmetrical enough to be recognized at a glance.",
+    "character": "Aggressive and volatile, like a contained furnace-flame with sharp, cartoonish heat flicker.",
+    "lighting": "Suggest internal glow through color contrast only; do not add any halo outside the block silhouette.",
+    "surface": "Keep the surface painterly and faceted, with bold shadow wedges and a few crisp bright highlights on flame ridges."
+  },
+  "preserve": [
+    "Single cube-sized blaze body with four side directions plus distinct top and bottom textures.",
+    "No added ports, hardware, eyes, or external frame.",
+    "Maintain the fiery, active appearance rather than a solid material block."
+  ],
+  "avoid": [
+    "Any smoke plume, spark trail, or halo extending beyond the cube.",
+    "Mechanical parts, metal rims, or lantern-like enclosure.",
+    "Text, symbols, or face-like features."
+  ],
+  "faces": {
+    "create:block/blaze_active": {
+      "part": "south, east, and west side faces of the blaze body",
+      "direction": "Side view of a layered flame mass with bright yellow upper tongues, a darker orange-brown middle band, and deeper ember patches toward the lower and inner folds."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "705a6b80dab84570dec6246d0a3ff1d452e174a9fc231671bf1d16bb79f9aa87",
+    "suggested_materials": [
+      "ember"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "aeaf15053822b5f17e85fe2bd397094a22220bfe115c027660c7161d7cd622c3",
+      "identity": "6b2af8fd7d6b1f72c582243275e3074fa928a1f99ab845376b85500fdaaba33c",
+      "art_direction": "462a4843c88f45aed1ea636031d6373ccd315f5029e250d2c95806a455d60912",
+      "preserve": "3f831939b9cb59422157609718582445949e5bbd872fef9899e5b42050561429",
+      "avoid": "eda8cb5f1b664c3d2f802f1f2e33a9fd69c39069b5cc996cffcb34cbb82457d9",
+      "faces": "1c7fd02e8d774b93d53258caf87093f88eceb1ccea0f9c5ccc8a8a3c56d26f34",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

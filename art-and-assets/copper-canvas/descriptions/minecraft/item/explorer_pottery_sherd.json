@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/explorer_pottery_sherd",
+  "name": "Explorer Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A single broken pottery sherd shard, roughly square with an uneven stepped outline and a small notch on the right edge. It is front-facing as an inventory item, with a broad lighter clay body behind a darker etched or painted motif clustered in the lower-left half.",
+  "art_direction": {
+    "composition": "Paint it as one compact shard with chunky asymmetrical edges and a flat, cut-out silhouette. Keep the body readable as a ceramic fragment, with the decoration sitting inside the shard rather than as a separate emblem.",
+    "palette": "Warm terracotta and dusty clay browns with deeper chocolate accents, plus a few muted reddish-brown transitions. Use the bright magenta background only as transparency, not as a colour in the shard.",
+    "details": "The visible design should feel like a weathered explorer-themed carving or paint block, built from angular bands and blocks rather than fine linework. Emphasize chipped edges, uneven wear, and slightly darker recesses in the motif while leaving broad quiet clay planes elsewhere.",
+    "character": "Ancient, travel-worn, and practical, like a recovered fragment from a lost map or journal vessel. It should look sturdy despite being broken, with a handmade archaeological feel.",
+    "surface_treatment": "Use soft ceramic shading and a few broken-edge chips to suggest age, but keep the icon clean and legible at small size.",
+    "motif_style": "Shape the darker marking as an abstract explorer mark with blocky geometry and no readable text or symbols beyond the shard’s own ornament."
+  },
+  "preserve": [
+    "Single pottery shard item only.",
+    "Uneven broken shard silhouette with a larger mass toward the upper-right and a lower-left decorated area.",
+    "One cohesive ceramic fragment with no handles, holes, or extra pieces."
+  ],
+  "avoid": [
+    "Do not add any functional openings, sockets, or attached parts.",
+    "Do not copy the original pixel pattern exactly or introduce readable letters, maps, or compass marks.",
+    "Do not make it look like a whole pot, plate, or tablet."
+  ],
+  "faces": {
+    "minecraft:item/explorer_pottery_sherd": {
+      "part": "entire shard icon",
+      "direction": "A single irregular ceramic fragment with a lighter clay base, darker painted or impressed decoration concentrated in the lower-left and center, and a stepped broken edge with a small protrusion on the right."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original decoration is abstract at this resolution; treat it as a weathered explorer motif rather than a literal scene."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "04ced7ff5db97fc8b463116fa0fae173523ee63783778a007afbf5dd5fba0210",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "4f35e438bcb9c887fe7373eb9ef750203d2e683ac50181008900d513848b1ed4",
+      "art_direction": "cca579274da14b2b4aed8fb98b4b93d615fb20d21876ce2ba7c491c24bea695f",
+      "preserve": "5f7e4c5e3dbed073bb4049509fec54f8a8b312bd88b0266b5470a6dbc9a09148",
+      "avoid": "7ae3ede24fc052177cad04c1baf199f339894d05095dbdd40eaf34bcf830f8a1",
+      "faces": "c0b80cdede771c65390fd43ef4c599eee7b2f84c7d5356b6b422e496809cab79",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f145462eaccbfd8dcafb2b8a844489bcb0b9e20abec37b205d00e9ecceb8190c"
+    }
+  }
+}

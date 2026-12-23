@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/hatch_open",
+  "name": "Hatch Open",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "An open hatch leaf seen as a square opening framed by metal, with a dark recessed void in the center and pale side rails around it.",
+  "art_direction": {
+    "composition": "Keep the sprite as a simple flat hatch opening: a central dark square inset within a thin metal border, with the opening taking most of the face and the frame only visible around the edges. The silhouette should stay strictly square and centered, reading as an open hinged panel rather than a solid block.",
+    "palette": "Use cool graphite iron for the dark leaf and a pale grey alloy for the frame, with restrained edge highlights and soft corner wear. Keep the overall value low and muted so the opening reads clearly against the rim.",
+    "details": "The interior should be nearly featureless and very dark, with only faint panel shading to suggest depth. The border is a narrow, straight metal surround with slightly lighter side strips and tiny worn corners, no extra hardware or hinge details drawn on this texture.",
+    "character": "Make it feel like a sturdy workshop hatch in a clockwork factory: utilitarian, compact, and crisply engineered. The mood is clean and mechanical rather than rustic or ornate.",
+    "shading": "Use a bold inner shadow around the opening and softer, lighter edges on the frame so the recess reads immediately at game distance.",
+    "surface": "Suggest brushed metal and a little corner chipping, but keep the center flat and dark without visible patterning."
+  },
+  "preserve": [
+    "A centered square open hatch with a dark void occupying most of the sprite.",
+    "A thin metal frame around all four sides, with the side rails and lower edge clearly visible.",
+    "No added openings, latches, handles, or hinges on this texture.",
+    "Flat orthographic layout with the opening staying square and upright."
+  ],
+  "avoid": [
+    "Do not turn the opening into a window with glass.",
+    "Do not add straps, bolts, or decorative trim beyond the original rim.",
+    "Do not imply perspective or a thick 3D box exterior on this texture."
+  ],
+  "faces": {
+    "create:block/hatch_open": {
+      "part": "open hatch leaf",
+      "direction": "A square dark central opening fills most of the sprite, framed by a thin pale metal border on all sides with the lower edge and side strips slightly lighter than the recess. The center reads as an empty opening, while the rim is brushed iron with small worn corners and no visible fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1a9157d759b3a6c0e9f3978d825c55d49d7a521e1ec6956fbe1b4c7d08554d32",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "b8fff8d4d1344d8188ba199a20b44121cc44aab3acd86479d9462014bc8e0085",
+      "art_direction": "4d92041d567111da11303e70333e18ad4559688ec60b53243b3b75edd27dfb82",
+      "preserve": "03a5ae04628029c063a72dac4604e10668c1fa50818566bae347ece96dc5fce8",
+      "avoid": "4b707153082e28f61f3ae9cc3d79723f58c0074ee8d7b77f0a4c9d300dc77a65",
+      "faces": "3c25c0a322a9194d1d35159a70d09f7ce11cb7d3099f2531b93fca7efbea8fa0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

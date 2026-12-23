@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:block/azalea",
+  "name": "Azalea",
+  "family": "flora.plants",
+  "materials": [
+    "foliage",
+    "organic"
+  ],
+  "identity": "A small azalea plant block with a leafy canopy sprite on the sides and a denser top-down leaf mass on the top and bottom faces. The side sprites also include a tiny brown stem that reaches down from the foliage.",
+  "art_direction": {
+    "composition": "Build it as a loose cluster of simple leaf shapes with a few darker gaps, keeping the silhouette compact and bushy. Let the side view read as a leafy tuft with a short stem anchored low in the sprite.",
+    "palette": "Use fresh olive and moss greens with slightly darker shadow greens, and a small warm brown stem. Keep the colours natural but gently varied, with soft highlighted leaf edges and quiet mid-green midtones.",
+    "details": "The side textures should show layered leaf blocks across the upper area and open empty space below, with the stem centered low and only visible where the original does. The top texture should be an even mosaic of overlapping leaves with no stem and no extra flowers, fruit, or branches.",
+    "character": "A neat, vigorous sapling-like shrub with a bright spring canopy and a simple natural silhouette.",
+    "surface": "Paint the leaves in chunky angular patches with subtle tonal shifts, so the canopy feels hand-painted rather than flatly patterned.",
+    "readability": "Keep the lower empty area clean on the side sprites so the plant still reads clearly against other blocks."
+  },
+  "preserve": [
+    "A compact azalea plant shape with leafy upper mass.",
+    "A small brown stem only on the side views, positioned low beneath the leaves.",
+    "The top and bottom textures are fully leafy and do not show the stem.",
+    "Alpha-cut plant silhouette with empty transparent space around the shape."
+  ],
+  "avoid": [
+    "Adding flowers, buds, berries, or extra branches.",
+    "Turning the plant into a full bush with a thicker trunk or pot-like base.",
+    "Putting stem details on the top face or inventing openings or hardware."
+  ],
+  "faces": {
+    "minecraft:block/azalea_plant": {
+      "part": "side tuft with stem",
+      "direction": "A leafy azalea cluster fills the upper portion in mottled greens, while a narrow brown stem drops from the center-lower area into the transparent cutout below."
+    },
+    "minecraft:block/azalea_side": {
+      "part": "side tuft without stem view",
+      "direction": "A similar dense green leaf mass covers the upper area with layered patches and dark gaps, but the lower transparent space is cleaner and the stem is not visible here."
+    },
+    "minecraft:block/azalea_top": {
+      "part": "top canopy",
+      "direction": "A full top-down mat of overlapping green leaves covers the whole square in small blocky patches, with no stem or other break in the foliage."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "429ccf601dcff9d9d791f269ea55026925d11ab14ed756dd5b8868f404822af7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "846ee0d219dd87982d45c5a2fecc5fbc9080b350c4f085a14f8c847346d7807c",
+      "identity": "a7f503b40ee0daa4e54ed6525f45381b3134b00e35f890cb8847b458677d75ff",
+      "art_direction": "b95206cf1ed4a9b7a7ce7a8a26361ace1200854982cd0b3e2352b2c701568ba9",
+      "preserve": "84b3e235f3158e1a1731396e05571264c7c653a510b7c9850da497629b972f1f",
+      "avoid": "d10042575206f99ae002d767bd2f121b872d5f876025a79019bbc90b4bb05949",
+      "faces": "df82834ddf627b0d710515f6f89268e7880e0f85b3e347d5712d0a4de80dc73e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

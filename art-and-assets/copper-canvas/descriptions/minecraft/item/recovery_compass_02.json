@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/recovery_compass_02",
+  "name": "Recovery Compass 02",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "glass",
+    "redstone"
+  ],
+  "identity": "A compact recovery compass seen as a front-on inventory icon: a dark circular compass body with a bright cyan central needle and a pale segmented rim, with a small darker base tab at the bottom.",
+  "art_direction": {
+    "composition": "Keep the object centered and symmetrical, with the ring enclosing the dark inner face and the cyan needle cutting diagonally across the middle. Preserve the small lower tab and the bright highlights on the rim, while giving the metal and glass-like parts a more hand-painted clockwork finish.",
+    "palette": "Cool graphite grey, pale silver, near-black teal interior, and vivid cyan accents, with tiny white specular hits and a few muted turquoise shadows.",
+    "details": "Paint the outer ring as faceted metal segments with a clean, mechanical edge and small worn highlights. Let the inner dial stay dark and quiet so the cyan needle reads sharply, and keep the bottom tab as a separate darker piece rather than blending it into the ring.",
+    "character": "Precise, useful, and slightly arcane, like a navigational instrument built for a clockwork world.",
+    "surface": "Use crisp comic ink on the contours and a few bold shadow shapes inside the rim, but keep the overall icon flat and readable.",
+    "glow": "The cyan center should feel luminous but contained, with no halo outside the compass silhouette."
+  },
+  "preserve": [
+    "Circular compass silhouette with a thick outer ring.",
+    "Diagonal cyan needle or pointer crossing the center.",
+    "Small darker bottom tab attached beneath the ring.",
+    "High-contrast readable center against the darker inner field."
+  ],
+  "avoid": [
+    "Adding extra buttons, markings, text, or a visible map face.",
+    "Changing the object into a pocket watch, lens, or unrelated device."
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_02": {
+      "part": "inventory icon",
+      "direction": "A front-on compact compass with a segmented silver-grey metal rim, a dark nearly black inner dial, a bright cyan diagonal needle at the center, and a small darker base tab beneath the circle; the cyan areas read as lit inlaid parts rather than open holes."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "86a0e08bd9d14a29da0c3dfe41205a28bdc9df061f9398c0a049f28b275ce01c",
+    "suggested_materials": [
+      "teal_glass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "936bfba579a9929ef38c2b785b5586ed26a7bde527b39b8e0dde19388f94c6ba",
+      "identity": "0eede4004853dd26168131bd31bb3ec20e0ef5cd86a0d0f12d6d17c4dff9f9dc",
+      "art_direction": "30279fadd30ec3d5f6f115db6736edadb24e86ea16a80c8da2a180bc94539e87",
+      "preserve": "4e3a61d270410bef90961a52cd29edfa111aff93194571fb2b182324ecb0dd8a",
+      "avoid": "9d6ef70c0716d55721882ef41d1e684ae0e5f4a54ecf5f10acf59190889ccda8",
+      "faces": "efe96375c898e8acbe87a67d429f0bff53a8cbf3218beb23856b6ed91603de0e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

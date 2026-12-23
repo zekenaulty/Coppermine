@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/copper_fines",
+  "name": "Copper Fines",
+  "family": "items.materials",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A small scattered pile of copper fines: several irregular little clumps and chips, each separate from the others with empty space between them. The sprite is an inventory item on a transparent background, with no container, handle, or other attached hardware.",
+  "art_direction": {
+    "composition": "Paint the fines as chunky faceted fragments and tiny nuggets arranged in a loose diagonal scatter. Keep each piece compact and distinct, with a few brighter faces and darker undersides to read as loose metallic grit.",
+    "palette": "Warm salmon copper with peach highlights, deep brown-red shadows, and a few dull, oxidized seam tones.",
+    "details": "Give the pieces a granular, broken-metal look rather than smooth beads, with crisp angular edges and small surface nicks. Use bold shadow shapes under the upper-left lit facets so the clumps read clearly at inventory scale.",
+    "character": "Messy, useful refinery scrap: warm, slightly rough copper dust and chips that still catch light brightly.",
+    "readability": "Preserve the separate scattered clumps and the clear negative space between them so the item stays legible as loose fines.",
+    "lighting": "Light should stay simple and even, with only small local shadows and no glow or sparkle beyond the metal highlights."
+  },
+  "preserve": [
+    "Several distinct copper clumps scattered across the sprite.",
+    "Irregular, pebble-like pieces with no container or support.",
+    "Transparent background with the item floating alone."
+  ],
+  "avoid": [
+    "Any sack, bowl, tray, or bottle.",
+    "Smooth spherical pellets or uniform dust clouding the shape.",
+    "Text, labels, or extra props."
+  ],
+  "faces": {
+    "coppermine:item/copper_fines": {
+      "part": "the upper copper clump and its tiny adjacent chip",
+      "direction": "front sprite area, upper half"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "59a7c5dd66ba924a52ee7f10eb480e20c82f2b3f8538d4cf7302c422ebc6bdcc",
+    "suggested_materials": [
+      "copper dust"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "2c8bcf8b4e18f9ad18bc5b3a8a4d1a3d1cfbb5536f3cb7be2f51cb3c2d6e22c3",
+      "art_direction": "716905ed28536d9c35db0f1596ed90c5144d1db16e9842043f2a05cddde68715",
+      "preserve": "9892776f028d243e48f1500a06a916793cd8651d2a2dcf2b51cbdbe157f1eec6",
+      "avoid": "2a2e332e83ba6dd0a0d3361496817e8f5c2400ea5c53b55f3bbab00b37e8ac3c",
+      "faces": "a181b616adbaf6edbb0b57dc5f0a977c7a770c4608ff093070bb2d0214e8d019",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

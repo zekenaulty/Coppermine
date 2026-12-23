@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/machine_base_top",
+  "name": "Machine Base Top",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "forged_iron",
+    "copper"
+  ],
+  "identity": "Top face of a Create machine base: a square metal frame with a dark central opening or socket. The outer rim stays square and centered, with a smaller recessed square in the middle.",
+  "art_direction": {
+    "composition": "Paint it as a layered machine cap with an outer pale alloy border, a darker inner frame, and a clean black void at the center. Keep the geometry strictly concentric and blocky, with the frame reading as a shallow recess around the opening.",
+    "palette": "Pale grey alloy, charcoal iron, muted warm brown-copper tones, and a near-black center. Keep the contrast crisp but restrained, with only a little edge wear and no bright glow.",
+    "details": "The sprite is dominated by a square border, then a second inset square frame, then the central opening. Use tight chamfers, subtle rivet-like marks, and worn contact edges to suggest a robust clockwork machine part.",
+    "character": "Solid, engineered, and slightly industrial, like a protected access hatch on a heavy workshop base. The mood should be precise and utilitarian rather than decorative.",
+    "surface_treatment": "Let the outer metal read as matte and slightly granular, while the inner frame is darker and more polished from use.",
+    "edge_wear": "Add tiny chips and bright rubbed edges only along the corners and exposed rims, keeping the center void perfectly flat and opaque."
+  },
+  "preserve": [
+    "Square overall silhouette.",
+    "Concentric outer frame, inner frame, and central opening.",
+    "Opening remains centered and fully dark.",
+    "No extra ports, latches, or markings.",
+    "Flat top-view texture with clean orthographic layout."
+  ],
+  "avoid": [
+    "Do not turn the center into a panel, lens, or grille.",
+    "Do not add side fittings, bolts, arrows, symbols, or text.",
+    "Do not introduce perspective, depth blur, or lighting effects beyond small local shading."
+  ],
+  "faces": {
+    "create:block/machine_base_top": {
+      "part": "outer rim",
+      "direction": "A square pale alloy border with slightly chamfered corners, faint scratches, and a neat industrial edge framing the whole sprite."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a8f9d17810d61b75a313737690368a06436ffe51dfce35bfe4d9ac42a5bb0361",
+    "suggested_materials": [
+      "dark steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "5aa4116229a241a9292af19474a84becc90ff82a3da5a8298c9a0819bb8f4200",
+      "identity": "77058288f5a964c77467e132e23a418331aa171b5b2412ef7f3047308dcbcb16",
+      "art_direction": "3df1063995d5dcf9d0217a38e0df7aada463debb4996d150e3290891c8e4c6e0",
+      "preserve": "5035bae8b8896e36ed3ee2c1e8cafa1f3a416b066d9cc18dafb5956b347b5c3f",
+      "avoid": "75fd0eb589d6ebedb910a248c3ced7d63ce1f0abbba745c58bee5c736f046953",
+      "faces": "100f012057351f84f745457dc5509ca580f85d35bc736fab5756c50b602f2a93",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

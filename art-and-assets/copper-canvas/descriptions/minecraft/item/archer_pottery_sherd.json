@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/archer_pottery_sherd",
+  "name": "Archer Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A single broken pottery shard for the archer motif, shown as one irregular shard silhouette with a bent upper mass, a narrower waist, and a wider lower point. The visible design sits centered on the shard and reads as an angular bow-and-arrow-like emblem embedded in the clay surface.",
+  "art_direction": {
+    "composition": "Paint it as a flat inventory icon cut from warm terracotta clay, with the shard’s broken outline preserved and the emblem kept compact within the center. Use chunky angular planes and a few hard-edged shadow masses so the mark feels carved or inlaid rather than printed.",
+    "palette": "Warm clay browns and muted reddish terracotta, with darker umber shadows and only small shifts of value to separate the emblem from the shard body.",
+    "details": "The shard should feel worn and ancient, with chipped edges and a slightly uneven fired surface, but no cracks that change its silhouette. Keep the central archer marking simple, bold, and geometric, like a kiln-fired pattern pressed into the clay.",
+    "character": "Dry, archaeological, and purposeful, like a field find from a lost potter’s workshop with a martial emblem.",
+    "rendering": "Keep the magenta background as transparency and let the shard edge stay crisp against it. Avoid gloss; the piece should read as matte ceramic with subtle baked grain."
+  },
+  "preserve": [
+    "One irregular pottery sherd silhouette with a broken, asymmetrical outline.",
+    "A centered archer-themed emblem occupying the middle of the shard.",
+    "The emblem must remain compact and legible as a single motif on the shard."
+  ],
+  "avoid": [
+    "Any added holes, handles, lugs, or functional openings.",
+    "Text, borders, extra symbols, or decorative repetition.",
+    "Glossy glaze, metallic trim, or a fully symmetrical plate shape."
+  ],
+  "faces": {
+    "minecraft:item/archer_pottery_sherd": {
+      "part": "entire sherd icon",
+      "direction": "An irregular terracotta shard with a central darker archer motif made of angular clay-toned shapes, framed by broken edges and a slightly varied fired surface."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact historical shape of the archer emblem is stylized; keep it readable but not overly literal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f0d3b1cda7b8daad29028288ed6c0d6146636c538af5e07a9446d9f80362bd89",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "ed063fc6411e31e2e735aec6d628efe9be616268438bbf07700a3354844c9205",
+      "art_direction": "3b453b9ae220874faffa840f2bbe32c2eeb7b046969e11ca1be5def7c51c9e32",
+      "preserve": "268a2f1160e95e0781d826f464d5a95856256827ecb90e6d13b962582d8c1bba",
+      "avoid": "93ecbf412487e5d2b9fb008b2d03c02c7d6303014e0a6a67d2b8474e0c3f7878",
+      "faces": "bd5673002bf06408dbeb21f1b864f432ddee939af6f59b17fb5fa6f71c5e7bcf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9b88112e0c9e1a841e237411da419f22f060b7ce057a072be75ad2e0028b3e50"
+    }
+  }
+}

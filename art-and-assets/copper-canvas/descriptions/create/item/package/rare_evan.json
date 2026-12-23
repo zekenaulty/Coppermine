@@ -1,0 +1,57 @@
+{
+  "asset": "create:item/package/rare_evan",
+  "name": "Rare Evan",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "honey_oak"
+  ],
+  "identity": "A bundled package tied up as a small rectangular parcel, with a tall front face and a narrower side face wrapped around it. The front reads as a simple face-like bundle with two dark square tie spots near the top and a pale central knot or label mark; the object is vertical and boxy.",
+  "art_direction": {
+    "composition": "Paint it as a compact wrapped parcel made of cream paper or cloth with warm honey-oak bands and seams, keeping the flat, upright silhouette and the two dark upper tie points. Use soft hand-painted folds and a few bold shadow planes to separate the wrapped layers from the center strip and lower band.",
+    "palette": "Muted cream, tan and warm honey-brown, with dark umber accents for the tie spots and seams. Keep the palette light and plain, with only gentle shading and slightly richer brown at overlaps.",
+    "details": "The upper area is lighter and more bundled, with a vertical central band and a small pale knot-like patch in the middle of the front. The lower half is a plainer wrapped section with horizontal banding and a subtle seam line around the base.",
+    "character": "A tidy, carefully tied delivery parcel with a handcrafted, rare-item feel. It should look sturdy but modest, like a special package rather than a decorated gift.",
+    "surface_treatment": "Keep the materials matte and softly fibrous, with only a few crisp ink contours where the folds overlap.",
+    "readability": "Preserve the face-like arrangement of the two dark upper tie spots so the item remains instantly recognizable at inventory size."
+  },
+  "preserve": [
+    "Vertical rectangular parcel silhouette.",
+    "Two dark square tie spots near the top of the front face.",
+    "Pale central knot/label mark on the front.",
+    "Wrapped banding and seam structure continuing around the sides.",
+    "Simple plain lower wrapping with no extra hardware or openings."
+  ],
+  "avoid": [
+    "Any added straps, buckles, tags or printed text.",
+    "Turning it into a box, crate, bottle or pouch.",
+    "Extra decorative patterning or repeated motifs."
+  ],
+  "faces": {
+    "create:item/package/rare_evan": {
+      "part": "top cap",
+      "direction": "A pale cream top surface with a central vertical seam and warm tan wrapping folded around it, accented by small dark tie squares near the upper corners of the front edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c6cdcf63e117b5490d8523e64fc52e5ede56c76a4c161a264429901e0a42c31c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "64af5c35157825c27d48a2661a5b4275f3345ba3c9f2e9d95dca022841054900",
+      "identity": "41f1a63ac58054b8fe265a17f026e8f87102850655861abde12fcc9788247de7",
+      "art_direction": "ccb721817d72ab36347b6893320c1e078c7861bb577a20b6fb644499dcec1923",
+      "preserve": "65b258d3650c1c451aaa9950d9f7203fd246566cba5ac7fb206e4b4179c7463e",
+      "avoid": "170beb22545cc115ba09a16ff953d4163d107ee8587d7518ae4a9c648eb507b1",
+      "faces": "a5b8e0035c6970667179b5375c19846353ae2a5319fdbdb366c8ff9957285081",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "asset": "minecraft:block/carrots",
+  "name": "Carrots",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A growing carrot crop stage, shown as a low tuft of green carrot tops that becomes fuller across the four growth textures. It has no visible soil mound or root body in these sprites, only the plant leaves emerging near the lower edge.",
+  "art_direction": {
+    "composition": "Paint the crop as a compact cut-out plant silhouette with pixel clusters concentrated low in the sprite and expanding upward and outward over the later stages. Keep the shape readable at a glance, with the final stage suggesting a small dense tuft and a hint of orange root at the base.",
+    "palette": "Use layered carrot greens from deep shadowed leaf bases to brighter yellow-green tips, with a small orange root note only in the fullest stage. Keep the tones earthy and natural, with soft shifts rather than loud contrast.",
+    "details": "Each stage should read as a stronger crop without changing the plant’s placement: early stages are a few short leaf blocks, later stages add thicker overlapping leaves and more height. Preserve the transparent background and the simple, blocky leaf masses that define the crop’s growth state.",
+    "character": "Fresh, sprouting, and slightly unruly, like a practical kitchen-garden crop in a hand-painted clockwork world.",
+    "shading": "Use small clustered shadows under overlapping leaves and keep the top edges a touch lighter for a lively, sunlit plant feel.",
+    "growth_progression": "Make each successive texture visibly denser and taller, while keeping the same grounded base position and overall carrot-crop silhouette."
+  },
+  "preserve": [
+    "Crop plant only, with transparent background around it.",
+    "The low placement of the leaves and the progression from sparse to dense growth across the four stages.",
+    "The final stage's visible orange carrot roots at the base of the foliage."
+  ],
+  "avoid": [
+    "Do not add a pot, soil block, planter, or any extra ground under the plant.",
+    "Do not turn it into a whole carrot item or a flowering plant."
+  ],
+  "faces": {
+    "minecraft:block/carrots_stage0": {
+      "part": "young tops",
+      "direction": "A tiny sprout of carrot leaves sits low in the sprite, made of a few short green blocks with open magenta transparency around it. The shape is sparse and flat, with no visible root and only the first hint of foliage."
+    },
+    "minecraft:block/carrots_stage1": {
+      "part": "early tops",
+      "direction": "A wider cluster of green leaf blocks spreads left and right near the bottom, with a slightly taller middle and more overlapping foliage. The plant still reads as a small sprout, but denser and more established than stage 0."
+    },
+    "minecraft:block/carrots_stage2": {
+      "part": "mid-growth tops",
+      "direction": "A fuller tangle of carrot greens fills more of the lower half, with several leaf blades rising in uneven heights and darker bases tucked beneath. The sprite stays transparent above the foliage, letting the plant feel airy but vigorous."
+    },
+    "minecraft:block/carrots_stage3": {
+      "part": "mature tops and roots",
+      "direction": "A dense tuft of layered green leaves rises higher and wider, and small orange root shapes show at the bottom beneath the foliage. The plant looks fully grown while still cut out cleanly against transparent background."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "17d7bf1eca6fa9e6e7edb8df030a0724b8f4cc601d889bd6e9ea3579217d2e5b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "8c8364671e8e258630a77637c95ef90e6939ef89f4573cd05112f8c10d59f518",
+      "art_direction": "8e09ad02cab111955af2fcf7ab607b89a5b5a2ecad345ea742f285ee93a2d5c8",
+      "preserve": "2ac043bf54bd20411bf4135ab04b25f558a1cca1a674d5e430b13c91f6c8c294",
+      "avoid": "cb2bcf1ebd16d47c963e93f40177e2338af541a219171d492b9a9a193c1bde97",
+      "faces": "6939e1eeab6cd8184e283115dd02b37bf12760b20a0013fbc493b658b1b38529",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

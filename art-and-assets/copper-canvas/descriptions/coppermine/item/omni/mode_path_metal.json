@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/omni/mode_path_metal",
+  "name": "Mode Path Metal",
+  "family": "items.goods",
+  "materials": [
+    "paper"
+  ],
+  "identity": "A transparent mode-path icon sprite for the Coppermine item atlas, with no visible symbol or body in the observed texture. It reads as an empty indexed placeholder rather than a physical object, so its silhouette is effectively nothing.",
+  "art_direction": {
+    "composition": "Leave the canvas fully transparent, preserving only the fact that this is a single atlas icon with no drawn shape, mass, or internal parts. Any visible treatment should be limited to a faint suggestion of placeholder UI space if needed, not an object.",
+    "palette": "No visible colour treatment; keep the sprite effectively blank and invisible, with only transparency.",
+    "details": "Do not add any emblem, frame, border, or markings, since the observed sprite contains none. The texture should remain a pure empty cell in the atlas.",
+    "character": "A deliberately vacant utility icon, meant to disappear cleanly in the interface rather than depict an item. It should feel like an internal technical placeholder, not a crafted object.",
+    "transparency": "Preserve full transparency across the entire 16x16 area.",
+    "readability": "Ensure nothing becomes legible as a tool, token, or material icon."
+  },
+  "preserve": [
+    "The texture is a fully transparent 16x16 sprite.",
+    "No visible object, outline, symbol, or fill is present."
+  ],
+  "avoid": [
+    "Any drawn shape or icon.",
+    "Borders, labels, shading, or decorative elements."
+  ],
+  "faces": {
+    "coppermine:item/omni/mode_path_metal": {
+      "part": "The entire atlas cell is empty and represents no physical surface.",
+      "direction": "all faces are absent; keep the full square transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether this placeholder is intentionally invisible in all contexts or only in the current atlas preview."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2f4a65f496ffbba57f16cc19628e7b2bd5eba9492b7cc9ab50a7ee3ad255f698",
+    "suggested_materials": [
+      "transparent UI space"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "fab0ace1197b9531dd90046bc86a76a0e185fd1d93ec849c30825ecd245d8f12",
+      "identity": "c314b058df930eaa1f451d165bf9aa292617235ea1696c5996f17bd86852c029",
+      "art_direction": "1a1488d7dfffaa5032645f56dec81dbb3ba5194ea162caccfbca82ea58463040",
+      "preserve": "de4d5a4020de568d0c5b897b31d0310ff81bc7f6398eb001d7db919b569f2cf7",
+      "avoid": "aa8bb1e2e5ff8cc6fad62493849474b4336b69311d41c7385f77b0598d1fae09",
+      "faces": "a1aabeeee578e7c2a056626b7a3d5fecd55f898e16ada69b6dd9b7a82b8e65d9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8dd7f042bf1990a5ae9b335784cba716a63b058785e9820e889f6c36843398d6"
+    }
+  }
+}

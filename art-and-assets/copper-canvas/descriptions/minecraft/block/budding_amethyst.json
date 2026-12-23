@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/budding_amethyst",
+  "name": "Budding Amethyst",
+  "family": "terrain.ore",
+  "materials": [
+    "crystal",
+    "stone"
+  ],
+  "identity": "A budding amethyst block: a compact mineral block with no openings, hardware, or separate parts, read as a single faceted crystal-bearing stone. Its whole silhouette is a plain cube texture, and the state it must preserve is the scattered budding crystal patches embedded across the surface.",
+  "art_direction": {
+    "composition": "Use a dense field of angular amethyst facets broken by darker mineral seams, with the budding crystals appearing as small lighter nodes scattered irregularly rather than as a repeated pattern. Keep the surface flat and blocklike, but let the crystal clusters feel like they are growing out of the host rock.",
+    "palette": "Lavender, violet, and plum with pale pink-violet highlights and deeper indigo-purple recesses. The host stone should sit quietly under the gem colour, with only a few bright crystalline flashes to keep the block readable.",
+    "details": "Paint the surface as clustered crystal growths embedded in a mineral matrix, with hard-edged facet changes and a few brighter budding points suggesting fresh growth. Keep the overall texture busy but controlled, with no emblem, seams, or manufactured structure.",
+    "character": "Magical but geological, like a living mineral seam that has started to bloom. It should feel precious, cold, and slightly luminous without becoming a light source.",
+    "surface_rhythm": "Break the cube into irregular crystal plates and small budding nodes, avoiding any grid-like repeat.",
+    "highlighting": "Use a few sharp pale highlights on select facets, but keep the glow subtle and local to the crystal surfaces."
+  },
+  "preserve": [
+    "Single full cube block with no cutouts or openings.",
+    "Scattered budding crystal patches across the surface.",
+    "Faceted amethyst-bearing mineral appearance.",
+    "No added hardware, seams, labels, or structural parts."
+  ],
+  "avoid": [
+    "Do not turn it into a lamp, ore vein, or carved ornament.",
+    "Do not add metallic trims, frames, or visible mechanisms.",
+    "Do not make the surface uniformly smooth or uniformly glowing."
+  ],
+  "faces": {
+    "minecraft:block/budding_amethyst": {
+      "part": "cube surface",
+      "direction": "A lavender mineral face built from uneven amethyst facets and darker purple seams, with several small pale budding crystal spots scattered across the area. The paint should suggest embedded crystal growths rather than a single centered gem or a tiled pattern."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "03189a0fda1b18a2a66c7659879bb7d871b3692e309755139acdf2aa6d251c7d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "6187e30d7a24fc0c4af5026166b27d35d781aaa91e12be10d5e09352af7bb301",
+      "identity": "b9a2e433ab8f43fb66993ef11e8248cdd5f2459d8fe1bec64336242fe7b015a0",
+      "art_direction": "f43d184189a172130b2d398dacbd6fc508a889181a1a3afaaf4baa5aa3a26061",
+      "preserve": "e6fa45b357315be5ad57b48593b4e6f36aa6dcdf158da18ce8ed39ad704398f0",
+      "avoid": "8c2d20ca1395f2217051275da7856b6d3cb46e92a3c160e4f6b0912ac151a753",
+      "faces": "0db3bc57c1d5b1b30419eed1fda0ccb4254bc5d0eeec88e87240c198da7a2ee2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:block/acacia_leaves",
+  "name": "Acacia Leaves",
+  "family": "flora.leaves",
+  "materials": [
+    "foliage"
+  ],
+  "identity": "A single block of acacia leaves, read as a dense leafy canopy cube with transparent holes throughout. The whole 16x16 sprite is one repeating leaf mass used on all six faces, with no separate edges, twigs, or fruit.",
+  "art_direction": {
+    "composition": "Build a tight lattice of overlapping leaf clusters that fills the square while leaving irregular cut-out gaps for transparency. Keep the pattern blocky and evenly distributed, so the cube reads as foliage from every side without a distinct top or front.",
+    "palette": "Use muted acacia greens with a slightly dusty olive cast, deeper olive in overlaps, and lighter yellow-green touches on exposed leaf planes. Preserve the bright magenta background only as transparent-key placeholder in the source, not as visible colour in the texture.",
+    "details": "Paint small leaf masses as simple angular shapes with soft-edged interior shading and dark gaps between clusters. Let the silhouette stay irregular but compact, with no stems, flowers, or branchlets breaking the leaf canopy.",
+    "character": "Dry, sun-warmed acacia foliage with a slightly sparse savanna feel and crisp graphic contrast.",
+    "shading": "Group the leaf shadows into a few bold shapes, with darker contact tones where clusters overlap and lighter planes on exposed leaf faces.",
+    "surface": "Keep the texture lively but not busy; vary the leaf tiles subtly so it feels natural rather than tiled."
+  },
+  "preserve": [
+    "A leafy cube made of dense overlapping leaves.",
+    "Transparent holes scattered through the sprite, matching the original leaf-cutout layout.",
+    "The same leaf mass used across the full block, with no distinct openings or hardware."
+  ],
+  "avoid": [
+    "Do not add branches, logs, flowers, berries, or vines.",
+    "Do not turn the sprite into a solid opaque block or a framed hedge."
+  ],
+  "faces": {
+    "minecraft:block/acacia_leaves": {
+      "part": "leaf canopy tile",
+      "direction": "A full square of overlapping leaf clusters and cut-out gaps, forming the complete block face with the same foliage pattern on every side. The sprite shows only leaves and transparent openings, with no stems or other structural parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fc4820bca5e859289fd3724003291b3270e05d08592221d99ce4bb7d7d735a57",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ed49d1394511895c8dbce720082c3183dcbde63ee6d1827c24ba986053d3e641",
+      "materials": "3076deba36708a4efa1601fe6b49466921b336d40ebcf2218c8b864a354719a3",
+      "identity": "4899ecc7e18dbd22eaa32c6fb057abb9899a424afba9d48abb29c5760a3a4516",
+      "art_direction": "e372ea4d24a648e28fcb2885facc05e730a0ab1048bf965e9fc5f32318851a78",
+      "preserve": "3e895668e3e29fb387b74fae26363139e29841cb0fdbe0bdb3e84784116a2b7f",
+      "avoid": "bfa1921c2f56bc3169a4455523164d9b686593d5524c9d4a35f9c3ed7e3975db",
+      "faces": "3302819597f9bd5c1ba867f1cf06f9a3c1285cab3b809bf742c66b3790eba9d2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

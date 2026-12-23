@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/vault/vault_front_medium",
+  "name": "Vault Front Medium",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "Front panel of a Create vault, seen as a square metal hatch with a recessed dark center and a tiny inset item icon at lower left. The main face is framed by a chunky rounded metal border with small corner fasteners, and the central opening is a large uninterrupted square zone.",
+  "art_direction": {
+    "composition": "A flat orthographic vault-front sprite with a strong square silhouette, heavy outer frame, and a large central inset panel occupying most of the face. Keep the small corner fittings and the separate lower-left inset tile clearly readable, while the main panel stays broad and calm.",
+    "palette": "Cool grey-green alloy and charcoal iron with soft blue-violet shading in the center, brighter worn edges, and faint silvery highlights on corners and seams.",
+    "details": "Use crisp chamfered edging, narrow shadow bands under the frame lips, and subtle panel wear where hands would strike or latch the vault. The center should read as a solid recessed door face rather than glass, with the tiny lower-left square rendered as a distinct inset detail or indicator tile.",
+    "character": "Sturdy, engineered, and slightly monolithic, like a precision-built safe face from a clockwork workshop.",
+    "surface_treatment": "Give the border a plated, riveted look with soft scuffs on exposed edges and darker grime tucked into the joints.",
+    "center_panel": "Paint the central field as a broad cool-toned metal slab with gentle gradient depth and minimal ornament, so the frame carries most of the visual weight.",
+    "tiny_inset_tile": "Treat the small lower-left square as a separate miniature metal plate with the same material family, but simpler and slightly brighter for legibility."
+  },
+  "preserve": [
+    "Square front-facing vault silhouette.",
+    "Heavy outer frame wrapping the main face.",
+    "Small corner fittings at the frame corners.",
+    "Large central recessed panel occupying most of the texture.",
+    "Separate small inset square near the lower-left corner."
+  ],
+  "avoid": [
+    "Any windows, grilles, hinges, handles, or extra openings.",
+    "Round or irregular silhouette changes.",
+    "Adding text, labels, symbols, or decorative motifs not present in the original layout."
+  ],
+  "faces": {
+    "create:block/vault/vault_front_medium": {
+      "part": "main front plate",
+      "direction": "A broad square metal face with a darker recessed center, surrounded by a thick rounded frame and small corner fasteners; the surface stays mostly solid with no opening or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1752e454a30132b15175b110fcf2b9b70ecdfeef586edbc08c7923437de52406",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "da6493a3489b314ba670af1c614714fc205a94061a46df6e49e1685ebe0d9f09",
+      "art_direction": "dcfc64a6d7c6b7eafd32a8f74e201dae26118bf1165e0a54522f827a59c8f1d6",
+      "preserve": "0dd2cf31040e5a7965e490e18140217f0f7c4ecef9ebd38fbb1afaee58f31c4a",
+      "avoid": "d94729347abf333e45809af1146c7fcda869e24bac98d2e0a85aeca907b187a7",
+      "faces": "7c042215a0cee153e35baf1262dfc641259c9e30361da72467ee53308ea06909",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

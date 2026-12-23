@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/diamond_chestplate",
+  "name": "Diamond Chestplate",
+  "family": "items.wearables",
+  "materials": [
+    "crystal",
+    "iron"
+  ],
+  "identity": "A front-view diamond chestplate icon with a broad shoulder span, a shallow central neck cutout at the top, and a tapered torso that narrows to a point at the bottom. The silhouette must read as wearable armor with symmetrical arm openings and no added straps, buckles, or extra panels.",
+  "art_direction": {
+    "composition": "Paint the chestplate as faceted gem armor with crisp angular planes and a compact, centered build. Keep the top shoulders wide and squared, the neck notch open, and the lower body narrowing into a short pointed skirt.",
+    "palette": "Bright aqua and cyan crystal tones with deeper teal in the outer contours and undercuts, plus small pale highlights on upper facets. Use cool dark edging to define the openings and lower tip, with a few near-white glints for polished hardness.",
+    "details": "The sprite shows a single front-facing chestplate shape with a central neck gap, two raised shoulder masses, and a narrow lower point. Its surface should feel like cut gem plates over an armored core, with simple facet breaks rather than seams or decoration.",
+    "character": "Clean, valuable, and slightly futuristic, like ceremonial armor forged from enchanted crystal. It should feel hard, glossy, and protective, while still readable instantly in inventory scale.",
+    "surface_treatment": "Use large flat crystal facets with only a few sharp internal transitions, so the icon stays legible at small size.",
+    "edge_treatment": "Darken overlaps and the underside of the shoulders to give the chestplate a solid, layered construction."
+  },
+  "preserve": [
+    "Front-on wearable chestplate silhouette.",
+    "Wide shoulder tops and symmetrical arm openings.",
+    "Central neck cutout at the top.",
+    "Tapered body ending in a centered lower point.",
+    "Single inventory icon with no extra attachments."
+  ],
+  "avoid": [
+    "Closed collar or sealed neckline.",
+    "Added straps, belts, rivets, or hanging ornaments.",
+    "Asymmetrical shoulder shapes.",
+    "Any opening other than the original neck and arm cutouts."
+  ],
+  "faces": {
+    "minecraft:item/diamond_chestplate": {
+      "part": "the whole inventory icon front",
+      "direction": "front view showing the chestplate body, shoulders, neck opening, and lower point as one unified wear piece"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d8cf13530fac93d8cf08541bc745e494382886ea914b24b4c45753e98e763c48",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "a1237e4ac347f934dd4473cbacb1bb406b8ce843fd3c2cee54a25642975dc0a3",
+      "identity": "443e5ddc9090266add9be740d5da953680b60c54821ca3f639be798019df5b1a",
+      "art_direction": "316cb9269ef9b37df7aae1435f000440163a4c35da44e9c85748c10789c16363",
+      "preserve": "ead6206c09cf36d588b8a6fafff3815ba68d91dbf436f21e234cc0ea707cd985",
+      "avoid": "a48b663e0cb8e4df5ffdbf21f3527fe47d842faa7ab2e061d8a57a4cbfff8f74",
+      "faces": "9c5fbae725010b096c8c04e894b64b06820556d2c8bda38f9747bcccfddd1070",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

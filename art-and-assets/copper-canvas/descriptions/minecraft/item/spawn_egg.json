@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/spawn_egg",
+  "name": "Spawn Egg",
+  "family": "items.goods",
+  "materials": [
+    "stone",
+    "iron"
+  ],
+  "identity": "A small oval spawn egg icon, front-on in inventory view, with a pale central shell shape and scattered darker patches around it. The silhouette is compact and irregular, readable as a freestanding egg with no openings or mechanical parts.",
+  "art_direction": {
+    "composition": "Paint the egg as a single rounded object with a light core and separate dark blotches stepping around the shell. Keep the overall shape simple and centered, with the patches making the identity rather than any surface relief.",
+    "palette": "Use a mostly pale grey-white body with cool grey patches and small darker charcoal accents. Keep the contrast moderate and the illumination even, with soft graphic shadows rather than shine.",
+    "details": "The sprite should read as an icon, not a physical scene, with the shell occupying most of the canvas and the patches arranged asymmetrically. Leave the edges crisp and the interior forms chunky so the egg stays legible at small size.",
+    "character": "Give it a slightly clockwork-world feel through deliberate angular patch shapes and clean painted contours, while still keeping the object organic and simple.",
+    "surface_treatment": "Let the pale shell have subtle hand-painted variation, but keep the dark markings flat and clearly separated from the base color.",
+    "silhouette": "Preserve the egg's compact oval mass and uneven spotted pattern; do not add seams, cracks, or extra features."
+  },
+  "preserve": [
+    "Single spawn egg icon as a compact oval object.",
+    "Asymmetric dark spotting around the pale shell.",
+    "Transparent background around the egg."
+  ],
+  "avoid": [
+    "Do not add eyes, limbs, a face, or any interior object.",
+    "Do not turn it into a cracked shell, gem, or mechanical capsule."
+  ],
+  "faces": {
+    "minecraft:item/spawn_egg": {
+      "part": "whole egg icon",
+      "direction": "A centered oval shell with a pale body and scattered dark patches placed around the surface, shown as a flat inventory sprite on transparent space."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "246147955678699aeaa0a00fa56860ab7df6dd5dbd78c9b29f3ce79385c082e7",
+    "suggested_materials": [
+      "chalk"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2ce497713241749c6456013c520084635451945c0aeef0f6971ef46d9cf7ebca",
+      "identity": "f5cd0b8c08820d494eeb520480053c2b6d547cf47e1c31824bc83118b7334df3",
+      "art_direction": "a8d9fdb6e7d2d49b74cf806b83f1eff2e9ce01052ab65ac8381eb8bdf604c2cc",
+      "preserve": "aba3979f3faae05ef004ea14823a2326557a84938ad682398d983f9d7a4e33c7",
+      "avoid": "0e747f9ca98d889fd290b7fa1f7496db1877c489e9173abf2e74aff0877e5449",
+      "faces": "b16dcb5472b4cd9b6f9bf675ac38a403cb2bab305f4c1844ea7b32429b633268",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

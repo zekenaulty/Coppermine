@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/flintlock/loader",
+  "name": "Loader",
+  "family": "items.tools",
+  "materials": [
+    "brass",
+    "honey_oak"
+  ],
+  "identity": "A small flintlock loader accessory, shown as a compact angled metal-and-wood piece with a short horizontal arm and a slightly larger blocky end. It has no visible text, ports, or extra fittings beyond this simple silhouette.",
+  "art_direction": {
+    "composition": "Paint it as a tiny mechanical tool in one clear cluster, with the longer brown element leading into the brighter metallic end. Keep the shape sparse and readable, using a couple of strong facets and a clean edge highlight rather than busy detail.",
+    "palette": "Warm honey-brown wood against pale golden brass, with restrained midtones and a little brighter gleam on the metal edge. Use soft shadow blocks and avoid any heavy weathering.",
+    "details": "The sprite reads as a small stepped form: a short rectangular wooden section, then a brighter metal block at one end, both set at a slight diagonal. Preserve the simple two-part silhouette and the compact, stubby proportions.",
+    "character": "Practical and hand-made, like a carefully fitted gun accessory from a frontier workshop. It should feel sturdy, lightly polished, and exact rather than ornate.",
+    "shape": "Keep the object tiny and blocky, with the wood and brass masses clearly separated and no new protrusions.",
+    "rendering": "Use confident ink-like outlines and a couple of flat shadow planes to suggest volume without over-modeling."
+  },
+  "preserve": [
+    "Compact diagonal silhouette.",
+    "Two-part layout with a longer wooden section and a brass end block.",
+    "No added openings, holes, labels, or mechanical attachments."
+  ],
+  "avoid": [
+    "Complex ornament.",
+    "Extra fittings or straps.",
+    "Soft rounded weapon-like shaping."
+  ],
+  "faces": {
+    "coppermine:item/flintlock/loader": {
+      "part": "the loader body",
+      "direction": "the full sprite area"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f03453379a9a97d1597de0c6dc0c90b502fe44e6543a9e45f1c4fd19529b67c2",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "fc6758775a9cc7df30622b3927d93a414ee2443142bcb98d6607189c77d8a799",
+      "identity": "f1ce6feab8085c46d3746b3ca2cee917e7af408fa0e6e589f6b760e48f336419",
+      "art_direction": "9b6b761b0db33ff01fbf8438fbb4e875dcf001be94ac7640d50276f0204e3eca",
+      "preserve": "85b2d06d92dccf6dce58f01b72cf7741b8058c954ccc277ee74668187b43443c",
+      "avoid": "d2b8b8ee0136ef17ddbf836b700d953b513dfa01b9dba2ac5cb23485fb60ddd5",
+      "faces": "d97998ee84d08b2f83693900c2822a9c7ec35e34f7d050d257994f204d49b812",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

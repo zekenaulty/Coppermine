@@ -1,0 +1,71 @@
+{
+  "asset": "create:block/redstone_requester",
+  "name": "Redstone Requester",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "redstone"
+  ],
+  "identity": "A compact Create redstone requester block with a checker-like top grille, a plain blue-grey body, and a darker lower face panel that changes from dark red when powered to nearly black when unpowered.",
+  "art_direction": {
+    "composition": "Keep the block as a simple upright cube with the same top grille, side body, and lower indicator panel placement the game uses. Paint the forms as a clean mechanical housing with crisp edges and a clear state change only in the lower glowing strip.",
+    "palette": "Blue-grey metal plates, pale grey edge trim, muted iron shadows, and a restrained red indicator that reads as redstone when active.",
+    "details": "The top reads as a small gridded intake or interface plate set into the upper face, while the sides stay mostly smooth with narrow lighter borders. The lower front panel is a distinct dark inset band that becomes a red-lit strip in the powered texture and remains dark when unpowered.",
+    "character": "Functional, compact, and industrial, like a tidy clockwork control block with a quiet mechanical presence.",
+    "surface_treatment": "Use matte metal planes with subtle worn highlights on edges and around the grille, but keep the body calm and uncluttered.",
+    "state_cue": "Make the powered version read through the lower red band only; do not add extra lights, wires, or symbols."
+  },
+  "preserve": [
+    "Upright cube silhouette.",
+    "Top face grille/opening-like pattern stays on the upper face.",
+    "Mostly smooth blue-grey side body with pale edge framing.",
+    "Lower dark inset panel at the bottom front area.",
+    "Powered and unpowered versions differ only by the lower red glow strip."
+  ],
+  "avoid": [
+    "Extra sockets, ports, buttons, or labels.",
+    "Adding openings to faces that are not already open or gridded.",
+    "Changing the object into a lamp, chest, or machine with moving arms.",
+    "Decorative markings or cables across the whole block."
+  ],
+  "faces": {
+    "create:block/redstone_requester": {
+      "part": "upper face grille",
+      "direction": "A square checker-grid plate fills the upper region, with pale grey lattice cells over a darker backing and a narrow blue-grey lip beneath it."
+    },
+    "create:block/redstone_requester_powered": {
+      "part": "powered side panel",
+      "direction": "A tall blue-grey metal face with darker side borders and a bright redstone bar glowing along the bottom edge inside the panel."
+    },
+    "create:block/redstone_requester_unpowered": {
+      "part": "unpowered side panel",
+      "direction": "The same tall blue-grey metal face and border layout as the powered version, but the bottom inset bar is deep maroon and unlit instead of glowing."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the top grille is unclear; treat it as a readout or vent-like mechanical plate without implying a specific mechanism."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fbea3ac422ac52217d13a9fadff9a365db3736114f31da7c9d2c20fec7399956",
+    "suggested_materials": [
+      "darkened steel"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "093ed22c86b59d2a9110e7ba9d0f7c3b7dc2fb5769f294dde9ddf21070eb727e",
+      "identity": "310c41bd87a1fadaf23415bc48f58a260ef9a52b78b91d9c9eb22704037db97a",
+      "art_direction": "65f94c248121469430473659cfc405f3f3b5c9de0eea009bc37ec40dd6e9534a",
+      "preserve": "8f5bae70929a8f4168dcc79c81298ae0b5c6d531d4c414ab85b79a3d42cee218",
+      "avoid": "a77cfe5b7c55ada40ea22f65b7b84e37d6f0eb783cd6604a833909f81cea8683",
+      "faces": "e71126967f6565c16129e5728500b1e0a07fc1ad9ec5d816529e2d487ea1f961",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4d5e386e4dd4c2dc0f67cb856baeee51a626686e6a08701c76084f2a09a9a246"
+    }
+  }
+}

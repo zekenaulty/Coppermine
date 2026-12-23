@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/contact_side_powered",
+  "name": "Contact Side Powered",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "redstone"
+  ],
+  "identity": "Create contact side powered: a compact dark mechanical contact plate with a bright red powered band centered across the face and grey metal bars capping the top and bottom.",
+  "art_direction": {
+    "composition": "Paint it as a flat square metal contact with a heavy dark body, a raised grey top rail and matching bottom rail, and a central horizontal red-lit strip. Keep the arrangement blocky and symmetrical, with the power state reading clearly as the bright middle band.",
+    "palette": "Cool graphite and smoky grey metal against a saturated red inner strip, with small silvery edge accents and muted shadow planes.",
+    "details": "The sprite reads as a shallow industrial plate: dark metal fills most of the square, while the top and bottom edges are reinforced by broad grey bars. The powered state is shown only by the vivid red horizontal inset across the upper-middle, not by any glow beyond the block shape.",
+    "character": "Sturdy, functional, and slightly heated, like a live contact plate on a clockwork machine.",
+    "lighting": "Keep the red band vivid and self-contained, with no spill or halo past the square silhouette.",
+    "finish": "Use crisp riveted edges and subtle wear on the grey metal, while the dark field stays matte and quiet."
+  },
+  "preserve": [
+    "Square 16x16 contact plate silhouette.",
+    "Top and bottom grey metal bars spanning the width.",
+    "Dark central body with one horizontal red powered strip near the upper half.",
+    "No extra openings, ports, or markings."
+  ],
+  "avoid": [
+    "Adding wires, arrows, buttons, or separate sockets.",
+    "Making the red area into flames, glass, or a gradient glow outside the plate.",
+    "Changing the object from a flat contact plate into a full machine block."
+  ],
+  "faces": {
+    "create:block/contact_side_powered": {
+      "part": "The full sprite on the short side and side faces of the contact plate.",
+      "direction": "A dark iron-like plate with a wide grey cap along the top edge, a matching grey bar along the bottom edge, and a bold red powered band across the upper middle, all centered within the square."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "520fb9f7502c45ad9210319e4872ef59dbbac019add60bfd2f1e317ff28e238a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "c13af300818715b454cacba2119c059ec4799fc2efee0fd5b08551d2c2b1103d",
+      "identity": "d371e45748cddeb27eb3b806b77fd141f1e2c0cda0135723512d1fb8d363544d",
+      "art_direction": "26365fd5b92f0d9e4011c0d9fbd061924211e8b924d54d8f09485dd415653dd6",
+      "preserve": "f27c4f96b0e2815fb9655a290c10ba9c5c2cd4583ff7feb9ff7b8be5f5001ca5",
+      "avoid": "1e1e31b11f0c1b314e59dadcf84fb0608058719abc91940251b4887d82107042",
+      "faces": "a6b8dbe7771e338b8d95bde5e4ac2576bdf59211113911cd2e5717241bcf1793",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/basalt",
+  "name": "Basalt",
+  "family": "terrain.rock",
+  "materials": [
+    "stone",
+    "slate"
+  ],
+  "identity": "Basalt is a solid natural rock block with no openings, fittings, or landmark features; it reads as a heavy dark volcanic stone used on all visible faces.",
+  "art_direction": {
+    "composition": "Build it as a dense, repeating rock surface of broken angular slabs and stacked mineral planes, with the side face feeling more vertically banded and the top face more cross-cut and blocky. Keep the silhouette plain and the texture quiet, so the block relies on contrast in chipped facets rather than any special ornament.",
+    "palette": "Cool charcoal, blue-grey, and muted graphite with a few lighter slate chips and thin ink-dark seams; keep the overall tone dark and dry rather than glossy.",
+    "details": "Use sharp fractured plates, subtle striation, and irregular chunky patches to suggest cooled volcanic layering. Let the shadow shapes stay bold but sparse, with only small highlights on a few broken edges.",
+    "character": "Stoic, heavy, and ancient, like an exposed fragment of cooled lava turned into a clean craft-texture.",
+    "surface_rhythm": "Keep the repeated noise low and even, with no obvious pattern or mossy variation; the material should feel geologic and inert.",
+    "edge_treatment": "Reserve the brightest marks for rare chipped corners and fracture edges, not for broad flat fields."
+  },
+  "preserve": [
+    "A full solid cube of basalt with no holes, seams, hardware, or decorative inserts.",
+    "The side texture should read as a vertical rock face, and the top texture should read as a flatter cross-section of the same stone.",
+    "Both textures must stay dark, faceted, and naturally irregular, with no added material layers or manmade structure."
+  ],
+  "avoid": [
+    "Do not introduce bricks, carved bands, metal trim, crystals, or vegetation.",
+    "Do not make the top or side face look like a single picture panel; each should be an even repeating block texture."
+  ],
+  "faces": {
+    "minecraft:block/basalt_side": {
+      "part": "vertical stone body",
+      "direction": "A dark, vertically weighted rock face made of irregular stacked basalt planes, with long broken facets and a few cool slate-grey chips interrupting the charcoal base."
+    },
+    "minecraft:block/basalt_top": {
+      "part": "cross-cut top cap",
+      "direction": "A flatter cut surface of the same basalt, showing a denser mosaic of angular stone fragments and dark seams with slightly lighter fractured patches scattered across the plane."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8e6a473f87c039a89a16f744108f477fd0152901e948db295fce6062438633d7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "288d5fe1bb895e31cfa8e817642ec3d6ae5e250d3091e1b9b9f6005bd2582015",
+      "identity": "16aa8646dc4c322965cfb7b5d68edf927c032544982f971dfe289ec13d7a2a14",
+      "art_direction": "381533336f53436369941efeb186836d7743ff3da3fd93cea5f6b6295179058e",
+      "preserve": "ca667d1f6e4037b665e4c0d27b3ced13404c90d1a2c8106f5148c70581698e67",
+      "avoid": "d5baf5bfb56f951cf69d667967c50fd87e6b8bec4fd0ba429ecce6b3aff9d703",
+      "faces": "b774eeba8758b61922aff6c5788db8003d4a79b687c395c0ac280464482891a5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

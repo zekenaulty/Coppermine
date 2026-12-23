@@ -1,0 +1,65 @@
+{
+  "asset": "create:block/industrial_iron_window",
+  "name": "Industrial Iron Window",
+  "family": "architecture.glass",
+  "materials": [
+    "iron",
+    "glass",
+    "andesite_alloy"
+  ],
+  "identity": "An industrial iron window: a square metal frame with a central mullion and clear glazing set inside it. The atlas shows one side-facing window sprite and one end-cap sprite, both read as the same framed opening from different model regions.",
+  "art_direction": {
+    "composition": "Keep the boxy, centered window silhouette with a thick outer iron frame, a narrow vertical divider, and two glazed openings on the main face. Preserve the separate end piece as a framed square with clear center and no added hardware.",
+    "palette": "Cool grey iron with pale glass and slight blue-green reflections, plus a few darker soot-toned shadows in the recesses. Use restrained contrast so the frame reads sturdy and engineered rather than decorative.",
+    "details": "Paint the frame as rolled iron with crisp chamfers, small wear on exposed edges, and darker joints where pieces meet. The glass should stay clear and lightly streaked, with only soft pale tinting and no opaque patterning.",
+    "character": "Practical, industrial and a little severe, like a workshop window built to survive heat, dust and machinery. It should feel precise and heavy despite the transparent center.",
+    "finish": "Use hand-colored metallic planes with strong outline emphasis at overlaps and a few bright edge catches on the frame.",
+    "glass": "Let the panes stay mostly clear, with subtle cloudy variation and faint cool reflections rather than strong opacity."
+  },
+  "preserve": [
+    "Square window silhouette with a thick surrounding frame.",
+    "Central vertical mullion dividing the opening into left and right panes.",
+    "Separate end texture that reads as the window's square cap/opening face.",
+    "No extra hinges, latches, handles, or shutters."
+  ],
+  "avoid": [
+    "Adding wood, curtains, bars, or decorative tracery.",
+    "Turning the center into a solid panel or adding extra openings.",
+    "Round shapes or ornate residential window styling."
+  ],
+  "faces": {
+    "create:block/palettes/industrial_iron_window": {
+      "part": "main framed window body",
+      "direction": "A square iron window frame with a darker outer border, lighter inner metal edging, and a central vertical bar splitting two clear panes. The left and right glass areas each show pale translucent fill with slight streaking and a few brighter catches, while the metal edges stay heavy and straight."
+    },
+    "create:block/palettes/industrial_iron_window_end": {
+      "part": "window end cap",
+      "direction": "A square frontal cap with a thick grey iron border enclosing a clear central opening or pane. The frame is plain and mechanical, with crisp corners and a slightly darker inner edge around the glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite reads as a framed industrial glazing unit, but the exact in-world mounting context is not visible from the textures alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "19c33a1459b1be845f6181b9e64e65249f5a76cd9cd59f01f8d032d8215d46a3",
+    "suggested_materials": [
+      "None"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "d2025a25912e7f098c1b6e8858bb2f5c46404b3e98e71611c191bf0065dc3bbe",
+      "identity": "b09627865e3543ba5c0bcd397e7e86e73387b562bf2bf39f17c08ba8de702c2c",
+      "art_direction": "78f8d827028a1e74dd54565a6a5789df5a529c552b13f711e4780abbf29930e6",
+      "preserve": "4606b2642d3941cd207017b967cb9ef16378e8629398979f2b52fefc8faedf92",
+      "avoid": "9916348c6bb2d93f29d36a39dfed686ada3cd58d7f03ff92407d98aea91afa62",
+      "faces": "7a971596fe7c468b340ed5da1eabee0db3c304685fca6bcea95bcbc78093d361",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "cb6edde9f29fac665834eee76589b9dd7dec8164075e266d90db520a933f23b8"
+    }
+  }
+}

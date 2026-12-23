@@ -1,0 +1,77 @@
+{
+  "asset": "create:block/weathered_iron_window",
+  "name": "Weathered Iron Window",
+  "family": "architecture.glass",
+  "materials": [
+    "iron",
+    "glass"
+  ],
+  "identity": "A weathered iron window block with a thin dark iron frame and a central pane area that reads as glass or tinted glazing. The main atlas face is a broad framed window opening with two vertical mullion-like bars dividing the middle, while the end textures are square glazed window ends set inside a simple iron border.",
+  "art_direction": {
+    "composition": "Keep the window as a flat, square framed opening with the same bar positions and the same clear central glazing area. Preserve the compact iron border and the subtle corner fasteners on the end faces, with no extra hardware or openings.",
+    "palette": "Use cool worn iron browns and greys against saturated magenta-violet glass tones, with slightly different tints across the end textures. The frame should stay darker and earthier than the luminous pane, with small pale catches on worn edges.",
+    "details": "Paint the iron as matte, weathered metal with softened corners, darker seams, and restrained edge wear. The glazing should stay translucent-looking in spirit, with a smooth colored field and only gentle internal variation, not a patterned pane.",
+    "character": "Sturdy and industrial, but with a jewel-like window glow that feels handcrafted rather than sterile. The finish should suggest age, soot, and handled metal without adding grime that obscures the silhouette.",
+    "surface_treatment": "Let the frame carry the strongest contour lines and the pane remain flatter and quieter, so the window reads clearly at a glance.",
+    "lighting_feel": "Keep the glazed areas evenly lit and bright, with no cast shadow or scene effects beyond the object itself."
+  },
+  "preserve": [
+    "The square window silhouette and the thin surrounding frame.",
+    "The central glazing area and the two narrow vertical bars in the main atlas face.",
+    "The corner fastener blocks on the end textures.",
+    "The distinction between the darker frame and the brighter pane area."
+  ],
+  "avoid": [
+    "Adding hinges, handles, latches, or extra openings.",
+    "Turning the glass into a patterned grille or solid plate.",
+    "Changing the number or placement of the vertical divisions.",
+    "Using heavy grime or cracks that obscure the window shape."
+  ],
+  "faces": {
+    "create:block/palettes/weathered_iron_window": {
+      "part": "main framed window",
+      "direction": "A dark iron border surrounds a wide central pane area, with two vertical bars splitting the middle into three glass sections and brown worn corners anchoring the frame."
+    },
+    "create:block/palettes/weathered_iron_window_1_end": {
+      "part": "window end face",
+      "direction": "A square glazed end with a full surrounding iron border and four small lighter corner pads, rendered in a bright pink-violet tint."
+    },
+    "create:block/palettes/weathered_iron_window_2_end": {
+      "part": "window end face",
+      "direction": "A square glazed end with the same iron border and corner pads, but painted in a softer pink-magenta tint with slightly lighter central glazing."
+    },
+    "create:block/palettes/weathered_iron_window_3_end": {
+      "part": "window end face",
+      "direction": "A square glazed end with the same border structure, shown in a deeper muted rose-violet tone and clear corner fasteners."
+    },
+    "create:block/palettes/weathered_iron_window_4_end": {
+      "part": "window end face",
+      "direction": "A square glazed end with the same iron frame and corner pads, using a cooler purple-violet tint and a smooth, even pane."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the bright center should read as fully clear glass or a strongly tinted glazing layer in-game."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9ca51bc7e78ed9f38ecbc4f45f5e57ea32c74aa8304cf85f2a7b00a94b4e2a41",
+    "suggested_materials": [
+      "tinted_glass"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "df9db0d584f143a8a38810dd6bc380ef2ea74369168a7c95b85dc4c23d15dbdd",
+      "identity": "d454cd71a5748f4cf92c3614def22ede2aa79df7f6c1b075f4f0aa1364c38b73",
+      "art_direction": "adbfe2da2bbc3d424c938fe3151488f49453d60bc41795165e3234c840848caa",
+      "preserve": "92bd60c81a9b416ff24436d19c2fcafb104b73cd85b83fd8f435ea918bd64188",
+      "avoid": "35b797c8b3a401ab6ff1d6e3045efb56f1fafc16a303a955c0e899085c80d5dd",
+      "faces": "52deaff2c86f2b5bbc1171603823511ee096b867f1cd00e067a568f4db75f5fc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "1e39ab55914eff96c649378e7a4bbbd68234891b7901739d1a18bd8514b97757"
+    }
+  }
+}

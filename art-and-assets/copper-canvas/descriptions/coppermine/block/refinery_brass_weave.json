@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:block/refinery_brass_weave",
+  "name": "Refinery Brass Weave",
+  "family": "machinery.coppermine",
+  "materials": [
+    "brass",
+    "andesite_alloy",
+    "forged_iron"
+  ],
+  "identity": "A square brass refinery weave insert, shown as a fitted metal sorting tray with a lattice of openings across the center and a solid brass border around it.",
+  "art_direction": {
+    "composition": "Paint it as a flat, orthographic hardware tile: a warm brass frame surrounding a compact woven grid, with the center reading as a recessed mesh or grate and the corners reinforced by darker fittings.",
+    "palette": "Golden brass, muted pale alloy-grey, and deep charcoal shadow in the weave; keep the center cooler and darker than the rim, with small bright highlights at the corners.",
+    "details": "The sprite shows a square frame enclosing an even crisscrossed weave with four dark openings in the middle row and column, plus small bright corner accents. Keep the silhouette strictly square and let the grid feel mechanically fitted rather than decorative.",
+    "character": "Precise, sturdy, and workshop-made, with a refined refinery feel rather than ornate filigree.",
+    "surface_read": "Use heavier contour ink on the outer frame and thinner broken strokes inside the weave so the grid stays readable at a glance.",
+    "wear": "Add slight polish on the brass edges and a few subdued scuffs on the crossing bars, but keep the center clean and functional."
+  },
+  "preserve": [
+    "Square 16x16 fitted tray silhouette.",
+    "Outer brass border surrounding the entire piece.",
+    "Central woven lattice with open dark cells.",
+    "Bright corner fittings and darker inner grid structure."
+  ],
+  "avoid": [
+    "Round or hexagonal framing.",
+    "Extra ports, hinges, handles, or labels.",
+    "Dense ornament that would hide the weave openings."
+  ],
+  "faces": {
+    "coppermine:block/refinery_brass_weave": {
+      "part": "removable sorting tray up; sample of fitted weave north",
+      "direction": "flat sprite showing the full tray face"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the dark center reads as open voids or a darkened weave surface in-engine."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2249bb4db730c3db18d7654fbc934b191dc05c8966c5f638fe4e56a78ca86586",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "0f907b4ca7ef5bd1daf7acd9afdc848bcbb81f47034f55dff5689c49fba19855",
+      "identity": "5f015ef1fa73011fe0cdf3e5311c3621946267fd948cf69c8cfc476d475cf915",
+      "art_direction": "6c145981890111040c747d8f2cfa1b8cb0f4f1362959c0f5c0270169ed00aa5e",
+      "preserve": "564297f7db505ccda5a61b657d015c095b0f757b7b6b60fc30b724387e0a0804",
+      "avoid": "c78657654248fa8826acc8f1069fc1b3a3ea6c612e8bc2383ff1071da96ce591",
+      "faces": "147630692154c6fff126c065062880e958eb72b890f0a95c93a6c765b73efcb5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c19b6a1bf0e0e0f54f340c9a620623ea4f2a9f1ed45d3b7a789360c7f3269ea5"
+    }
+  }
+}

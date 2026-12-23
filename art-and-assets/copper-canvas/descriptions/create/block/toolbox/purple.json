@@ -1,0 +1,63 @@
+{
+  "asset": "create:block/toolbox/purple",
+  "name": "Purple",
+  "family": "machinery.create",
+  "materials": [
+    "stained_timber",
+    "brass",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact purple Create toolbox with a rectangular body, metal-rimmed edges, a front storage compartment, and a small side latch/handle detail kept in its original positions. The sprite reads as a closed utility box rather than an open container, with the top and lower body divided into distinct modeled regions.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy workshop box of dark stained timber panels banded by pale alloy and brass trim, with the largest face broken into two stacked body sections. Keep the forms crisp and blocky, with a slightly heavier visual weight along the lower half and the front detail panel standing out as a functional inset.",
+    "palette": "Deep plum and charcoal-violet body tones, warm brown wood, honey-brass highlights, and small pale alloy accents; use muted shadows and a few bright polished edges to keep it readable at inventory scale.",
+    "details": "The front panel should feel like a recessed utility hatch or drawer face set into the wood, while the narrow side face carries a small vertical fitting. Use a couple of bright brass corner caps and slender metal seams to suggest a hand-built machine tool without adding extra hardware.",
+    "character": "A practical, well-kept toolbox with a refined clockwork-workshop feel: solid, slightly worn, and neatly assembled, with the purple body acting as a distinctive painted finish rather than exposed material.",
+    "edge_treatment": "Let the metal trim catch light with small bright facets, while the wood stays matte and softly grained.",
+    "surface_wear": "Add light scuffing around touched edges and the front inset, but keep the silhouette clean and the parts clearly separated."
+  },
+  "preserve": [
+    "Rectangular toolbox silhouette.",
+    "Two-part body reading with upper and lower regions preserved.",
+    "Front inset storage face stays on the same face and at the same scale.",
+    "Small side fitting/latch remains on the narrow side face.",
+    "Brass corner accents and edge hardware stay in their original positions."
+  ],
+  "avoid": [
+    "Do not add new openings, hinges, labels, or extra drawers.",
+    "Do not turn it into a chest, barrel, or open crate.",
+    "Do not change the face layout or move the inset detail to another side."
+  ],
+  "faces": {
+    "create:block/toolbox/purple": {
+      "part": "top cap",
+      "direction": "A dark plum top surface with two small brass corner caps and a few muted seam bands crossing the lid area."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact functional purpose of the small side fitting is unclear from the sprite, so keep it as a simple hardware detail rather than naming it too specifically."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5c1192e3e0e54109cd39eb0de863fddbc81a114449148e707d647d4133cbb197",
+    "suggested_materials": [
+      "oxidized_copper"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "5aa89c4b1bf8faad81bfcfad0a0243a7a50e343fc21cc2b1f9e6f30b1ef12035",
+      "identity": "5f0f0d5234d4e6bb1b9d3656199244620284b29ad8b5e80e2d58bf5c8884e54d",
+      "art_direction": "d86a4b759e704fe2a5792b2f5bf227918c363e52c37695e4319c7738407a3a86",
+      "preserve": "4fa052ece218da7f61717c3cfc0c7c2ab143a8640de832fa9a11c94fb9fe30f4",
+      "avoid": "7dcbef8814c7734a2d7521e42f9eb059baf0ff8b9c33a2bce8cb9c6f0e98fac2",
+      "faces": "71a6c46984ad1714c9e9f393073e0c651ecd5b1134e85925db4b2f9411d6bc11",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9fc64d93f2ef814ac379cd30db99c97b2c225b1efe671888363314d27d8437a5"
+    }
+  }
+}

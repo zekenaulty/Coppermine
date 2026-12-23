@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/bracket_plate_metal",
+  "name": "Bracket Plate Metal",
+  "family": "architecture.metal",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "A square metal bracket plate for a Create-style machine, read as a flat inset panel framed by thicker edge metal. It shows one broad central plate with small edge pieces on the right and top, and its silhouette stays blocky and mechanical.",
+  "art_direction": {
+    "composition": "Paint it as a dark forged-iron plate with a slightly raised rim and inset center, keeping the right-side attachment strip and the tiny top-right corner cap distinct. Use crisp chamfered edges, a few rivet-like interruptions, and heavier overlap shadows where the frame meets the inset.",
+    "palette": "Cool graphite grey with lighter worn edges, muted charcoal recesses, and tiny silvery scuffs on corners and contact faces.",
+    "details": "The surface should feel hammered and engineered, with subtle panel variation rather than a smooth sheet. Keep the center flatter and quieter than the border, and let the right edge read as a separate fitted metal piece.",
+    "character": "Sturdy, utilitarian, and slightly worn, like a precise bracket from a clockwork assembly.",
+    "lighting": "Use even flat lighting with only small local shadows along the inner border and at the right-side join.",
+    "wear": "Show gentle polishing on edges and corners, but no dents or decorative ornament."
+  },
+  "preserve": [
+    "Square bracket-plate silhouette",
+    "Broad central plate inset inside a surrounding frame",
+    "Small right-side vertical strip reaching the lower half",
+    "Tiny top-right cap piece",
+    "No openings, holes, or extra fittings"
+  ],
+  "avoid": [
+    "Rivets that imply a different mechanism",
+    "Glossy chrome shine",
+    "Bevels so deep that the plate reads as a container",
+    "Any text, symbols, or panel labels"
+  ],
+  "faces": {
+    "create:block/bracket_plate_metal": {
+      "part": "The main plate surface shown across the large shared regions for the up, down, east, and west faces",
+      "direction": "Paint this as the broad central forged-iron panel, slightly darker in the middle with a worn rim and faint hammered facets. Keep it flat and uninterrupted except for the frame boundary and the soft overlap shadow where the border tucks over it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f07f7864594b60eaa0867d7cd2085004720a869f0f587a96071b7916955ec59e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "c21e855edb406b36a75f187633b518066aa19ef69561cf7d915a3de0b3265732",
+      "art_direction": "60bd5c4897e547a79288f1a6cdf9bd00de64d871489c6161f41388362d59523b",
+      "preserve": "5c5f75cdd4c84cf21e389e2890da1187ac89ea6f7a3662d7cf9585426d31f0e9",
+      "avoid": "25b97fd7d68a3ad6fa8450bd8b9d018605390c41100dcf3033b19d1d9ad219ce",
+      "faces": "3613fcd3e341e97ea494cf4f4a75b94a0fa102b8de658b25d74f039c26ad7aa2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

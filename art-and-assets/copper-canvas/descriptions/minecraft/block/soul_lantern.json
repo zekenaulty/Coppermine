@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:block/soul_lantern",
+  "name": "Soul Lantern",
+  "family": "architecture.lighting",
+  "materials": [
+    "iron",
+    "glass"
+  ],
+  "identity": "A small hanging soul lantern with a dark metal frame, a top suspension cap, a central glowing glass chamber, and a lower frame ending in a pointed little foot. It reads as a compact lantern with the light contained inside the body and the hook aligned above the lantern.",
+  "art_direction": {
+    "composition": "Keep the lantern vertically symmetrical and compact, with the top hanger, body cage, and bottom point clearly separated by the original silhouette. The glowing core should sit centered inside the frame, while the outer metal stays dark and narrow.",
+    "palette": "Cold cyan and pale aqua for the inner flame, with cool grey iron around it and deep shadowed charcoal in the frame recesses. The lit centre should be the brightest area, fading to softer teal and then to near-black metal.",
+    "details": "Give the frame crisp hammered edges, restrained wear on the corners, and a slightly soot-darkened look around the inner chamber. The glass should feel translucent and cool, with a small bright core that suggests an ethereal flame rather than ordinary fire.",
+    "character": "Quiet, uncanny, and refined: a little lantern that feels engineered for a dim workshop or crypt, not a cheerful torch. It should look precise and slightly austere, with the glow held neatly inside.",
+    "animation": "Let the inner glow pulse subtly across the block texture without changing the silhouette or adding a halo beyond the lantern body."
+  },
+  "preserve": [
+    "Hanging lantern silhouette with top suspension piece and narrow bottom point.",
+    "Central enclosed light source inside the lantern body.",
+    "Dark outer frame surrounding the glowing centre.",
+    "Symmetrical, front-facing readability of the lantern shape."
+  ],
+  "avoid": [
+    "Any open flame outside the lantern body.",
+    "Extra brackets, chains, or sockets not present in the sprite.",
+    "A warm yellow torch-like palette.",
+    "Asymmetric body changes that would obscure the lantern's state."
+  ],
+  "faces": {
+    "minecraft:block/soul_lantern": {
+      "part": "main lantern body",
+      "direction": "The sprite shows a vertically centered hanging lantern: a small top cap and short suspension stem above a narrow dark body, a bright cyan core in the middle, and a pointed lower base. The outer shell is a dark iron cage around a pale glowing chamber, with the light concentrated in the center and no visible open flame outside the frame."
+    },
+    "minecraft:item/soul_lantern": {
+      "part": "inventory lantern icon",
+      "direction": "The icon shows the full lantern front-on as a compact dark hanging lamp with a short top hanger and a pointed bottom. The middle glows with a cyan-white soul light inside a darker iron housing, with clear symmetry and no extra parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original outer frame should read more as iron or darkened metal alloy; use iron as the safest choice."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e2221aab8e72c8c06e536f5105253486fe4fa01ec46d59d4d93719d73bed950f",
+    "suggested_materials": [
+      "darkened_iron"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "df9db0d584f143a8a38810dd6bc380ef2ea74369168a7c95b85dc4c23d15dbdd",
+      "identity": "649aed5487e6a92f30d6a4cf2dda838baff13991980765e71e41c5de9e063f39",
+      "art_direction": "ee0b5c18bc72359e6fa1652c8eedd2cae56aeba21fd95b3dec64d84708641f7d",
+      "preserve": "bd627479805662c2a266486442987472ea62207948af44d75dda3cdfc13ab537",
+      "avoid": "34c6729d7f42a4059f263738188976a00cf57c769f4c6a60a85cd54f84d09d9c",
+      "faces": "0dc0cf539da5af22cc630df130699dbd608536e1ae28a5a8da9b404d3f83e6df",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c63f2e7b48456b400797a6db2bc466e666e372e9a133d0f8dc78954d58bc7626"
+    }
+  }
+}

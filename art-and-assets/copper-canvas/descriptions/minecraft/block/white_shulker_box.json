@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/white_shulker_box",
+  "name": "White Shulker Box",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "stone"
+  ],
+  "identity": "A closed white shulker box: a compact square storage block with a smooth top lid and a slightly recessed lower body, read as a single sealed container. Its silhouette is a simple cube with the lid line implied by the original layout, and it should remain unmistakably unopened.",
+  "art_direction": {
+    "composition": "Paint it as a pale insulated metal container with softly chamfered paneling and a faint seam between lid and base. Keep the form minimal and blocky, with only the box's own edges and closure line carrying the shape.",
+    "palette": "Cold white and very light grey with faint blue-grey shadowing, small darker seams, and subtle worn silver along edges.",
+    "details": "Use a nearly plain surface with gentle tonal variation, light brushed-metal texture, and only a few quiet edge accents. The object should feel clean, sturdy, and mechanical rather than decorative.",
+    "character": "A tidy clockwork storage crate, practical and austere, with a smooth lacquered shell and restrained industrial finish.",
+    "lighting": "Keep the shading flat and even, with just a soft darker fold at the lid junction and mild edge definition."
+  },
+  "preserve": [
+    "One closed shulker box block, square and compact.",
+    "The lid-and-base structure must remain readable as a sealed container.",
+    "No added openings, handles, latches, or protrusions."
+  ],
+  "avoid": [
+    "Any visible contents or an opened state.",
+    "Heavy ornament, wood grain, cloth texture, or grilles.",
+    "Ports, vents, or extra fittings not present on the original."
+  ],
+  "faces": {
+    "minecraft:block/white_shulker_box": {
+      "part": "main box body",
+      "direction": "A pale nearly white square panel with soft grey modulation and a faint central seam impression, reading as the broad outer shell of a closed container."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "78f304eac64dbeb1e1f16832015adae69855d230ca4a865d9f70adf1e3e6fb91",
+    "suggested_materials": [
+      "ceramic"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "a6040a665e854a8b47804b55a5be3c911f7c82b01fa763d3e8c5a9fd7b0a3d90",
+      "identity": "7c0a1074e05724f4588646b2a01bcff0a46a974dfe45ddfe9cb73cf1efab4ae5",
+      "art_direction": "86f2dfc2d1871f0fde0a3143f56c25e79bb423220c54bf6a4b895812eff16682",
+      "preserve": "af1c8301b8a19e1d8473a7f122e26e69ac88584183c30d1f109e3089a67b14c9",
+      "avoid": "1a08253f4c79c2dfac41d9bcd275da52ceb0ea07e09ddbd230acdd523e71ae37",
+      "faces": "b85e4a554b94379547c062924bc4a1ba6b37d1be1d75a1635381e57acdbbc591",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

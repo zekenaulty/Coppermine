@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/light_blue_glazed_terracotta",
+  "name": "Light Blue Glazed Terracotta",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A glazed terracotta block with a bright light-blue ceramic field and a repeating diagonal arrow-like motif that crosses the face in white and dark blue angular bands. The same tile reads as a seamless decorative block on every side, with no openings or hardware.",
+  "art_direction": {
+    "composition": "Treat the sprite as one flat ceramic tile design with crisp geometric shapes laid cleanly across the square, keeping the pattern bold and centered with strong diagonal movement. Give it a hand-painted glaze feel: smooth color blocks, sharp edges, and slight tonal variation within the blues and whites.",
+    "palette": "Light sky blue, turquoise-blue, cobalt, and pale white highlights, with a few deeper navy accents to anchor the motif. Keep the overall value bright and cool, like sunlit glazed ceramic.",
+    "details": "Paint the diagonal emblem as interlocking chevrons and triangular shards rather than a literal picture, with the pale band acting like a glazed inlay or fracture line. Preserve the abrupt high-contrast geometry and the clean tile-like symmetry implied by the original.",
+    "character": "Fresh, clean, and ornamental, like a workshop-made ceramic panel with a lively clockwork-era graphic rhythm. It should feel precise and decorative rather than natural or rustic.",
+    "surface_finish": "Use glossy glaze impressions only in the colour modeling, not with actual reflected hotspots or depth.",
+    "pattern_rhythm": "Keep the motif bold enough to read from a distance, but make the edges hand-painted and slightly imperfect on close inspection."
+  },
+  "preserve": [
+    "Square terracotta tile with one continuous decorative pattern across the full face.",
+    "Bright light-blue base with white diagonal bands and darker blue accents.",
+    "No openings, joints, hardware, or separate parts; the image is one seamless block texture.",
+    "Strong geometric contrast and the original motif's diagonal flow."
+  ],
+  "avoid": [
+    "Literal symbols, text, icons, or added ornament that changes the pattern into a different design.",
+    "Brick joints, stone chips, wood grain, metal fittings, or any sense of separate panels."
+  ],
+  "faces": {
+    "minecraft:block/light_blue_glazed_terracotta": {
+      "part": "full tile face",
+      "direction": "A seamless glazed ceramic square with a light-blue ground, a pale diagonal stripe cutting across it, and deep blue angular shapes stepping around the stripe in a mirrored decorative pattern. The surface should read as painted kiln-glaze with crisp edge work and no visible seams, openings, or raised relief."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f8ec90de512b2900ddf729cb12b6015dcd60086513df7d3ca75a58dc243d28c0",
+    "suggested_materials": [
+      "glazed_clay"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "6353ce0a150aeff6b2111dfe0c2ed6d34be31dc1f3e9ca1ebf5c798783351203",
+      "art_direction": "062389bc9670d6f3a9251d6a4e5e204b422d0d354191c2ed78d23da52098cc10",
+      "preserve": "71235a676822c0ab8adfc5fdd3fb84c42498985fb1a259c41844b884619a431e",
+      "avoid": "e833b9eb08904b089e145a7eef69ce72b095741e123f695d8bb75728fc9ffa57",
+      "faces": "a15baf63811744a06b85d366339c19a787e80a70fddb7d15d702a0bfa10550fc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

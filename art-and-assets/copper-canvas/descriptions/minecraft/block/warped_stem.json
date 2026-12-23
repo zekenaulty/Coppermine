@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/warped_stem",
+  "name": "Warped Stem",
+  "family": "flora.wood",
+  "materials": [
+    "organic",
+    "crystal"
+  ],
+  "identity": "A warped stem block: a tall, wood-like fungal trunk with a straight cut end on the top texture and a patterned vertical side texture. It reads as a single organic column with no openings or fittings.",
+  "art_direction": {
+    "composition": "Paint the side as a continuous vertical stem with dense mottled striping and irregular banding that suggests fibrous growth, kept flat and graphic from edge to edge. Paint the top as concentric square growth rings around a small center, like a cut stem end with a cool inner core.",
+    "palette": "Blue-green and teal with deep cyan shadows, punctuated by dark violet and near-black seams; the top can be a lighter turquoise on the outer rings with a darker central square.",
+    "details": "Keep the side texture busy but non-repeating at a glance, with broken vertical streaks and small blocky patches that feel organic rather than planked. The top should stay clearly radial and layered, with crisp square ring steps and subtle variation between bands.",
+    "character": "Alien botanical and slightly luminous, like a cultivated fungal trunk from a damp clockwork forest.",
+    "surface_feel": "Use matte, fibrous shading on the sides and a smoother, cut-wood feel on the end face.",
+    "contrast": "Let the darker seam colors sit in narrow channels and between bands, while the brighter teal planes hold most of the form."
+  },
+  "preserve": [
+    "Tall vertical stem silhouette with no side openings",
+    "Side texture is a continuous organic bark-like pattern running the full height",
+    "Top texture is a square cut end with concentric ring structure and central core"
+  ],
+  "avoid": [
+    "Added knots, branch stubs, or hollow cavities",
+    "Plank seams, metal bands, or carved markings",
+    "Any explicit perspective or 3D casting shadow"
+  ],
+  "faces": {
+    "minecraft:block/warped_stem": {
+      "part": "stem side wrap",
+      "direction": "A full-height vertical bark-like skin of irregular teal and blue-green bands, with dark purple-black seams and blocky fibrous patches running straight along the trunk."
+    },
+    "minecraft:block/warped_stem_top": {
+      "part": "cut stem end",
+      "direction": "A flat cut cross-section with concentric square growth rings in layered turquoise tones, ending in a darker central square core and a thin outer rim."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ac16eb8fea9959d67f52626161d35f79d1efba17f6033121fa260dc6624f809a",
+    "suggested_materials": [
+      "bioluminescent_fungus"
+    ],
+    "generated": {
+      "family": "ea3afdc24acc2ee25cfee65326aef519bae973def88e73a648e26d689b60ea40",
+      "materials": "764df3246da9054de640bf2626c6a9dee17ddd64bd9a419a9e982cf5c79bec90",
+      "identity": "49533f963b70e1a4f39f00f40e49e2a1d5575ea5f76057283cdce28d592c3ccf",
+      "art_direction": "d5e6b1d51b57e6e28c53b36939f606826b1376e2e8117d3c194de8783fc2f79f",
+      "preserve": "843571a4431ba87efa408183f7c3f1bd34006379568eb1223704f88dd79f8d4c",
+      "avoid": "9a6a12c86c7b491c31633ee2e4e96a098b4457684170f95c366294cdd1dfecd7",
+      "faces": "8e0dc33605464444b6247d9064fc6bf43a3c743f62913cd337188e6d4c07d50a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

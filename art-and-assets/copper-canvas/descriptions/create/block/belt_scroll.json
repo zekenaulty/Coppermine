@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/belt_scroll",
+  "name": "Belt Scroll",
+  "family": "architecture.metal",
+  "materials": [
+    "leather",
+    "iron"
+  ],
+  "identity": "A narrow hanging belt-scroll panel: a dark vertical leather strap with small pale clasp segments near the lower middle and a simple looped top, read as Create’s belt_scroll block texture. The silhouette stays long and rectangular with no openings or extra fittings.",
+  "art_direction": {
+    "composition": "Paint it as a centered vertical strap with subdued side borders and a few lighter attachment marks breaking the darkness near the lower third. Keep the form flat and utilitarian, with the leather mass doing most of the visual work and the metal only in the tiny fastener accents.",
+    "palette": "Deep umber and charcoal leather, with muted grey-iron highlights and a few dusty tan wear notes. Keep the contrast low and the surface dark, with only small light beats to separate the hardware.",
+    "details": "Use long vertical grain and soft worn edges to suggest tension along the belt, with the lower clasp marks crisp but understated. The surface should feel stitched, strapped, and slightly scuffed, without any text or emblem.",
+    "character": "Practical, workmanlike, and slightly weathered, like a compact machine part strapped from heavy use. It should feel sturdy rather than decorative, with the elegance coming from its simple proportions.",
+    "surface_rhythm": "Break the dark field with subtle alternating bands of sheen and matte wear so the strap reads as layered leather, not plain paint.",
+    "hardware": "Keep the pale fastener marks small and regular, like restrained iron fittings or belt holes, without turning them into ornate buckles."
+  },
+  "preserve": [
+    "Tall narrow belt-scroll silhouette.",
+    "Simple strap-like vertical layout with darker sides and a few pale fastening marks low in the sprite.",
+    "No openings, no text, no extra attachments beyond the observed belt hardware cues."
+  ],
+  "avoid": [
+    "Do not add a buckle mechanism, pouch, or hanging tool.",
+    "Do not introduce stitching patterns that repeat loudly or any emblem, label, or scroll writing."
+  ],
+  "faces": {
+    "create:block/belt_scroll": {
+      "part": "entire belt-scroll panel",
+      "direction": "front and back UV area; single continuous strap surface with the same vertical reading on the sprite"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale lower segments are perforations, clips, or stitched attachment points."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7e2db73b6ec75a4cc80ebcdb59ee9506f30189fbecfdf1c1ea2fa32afc1bed56",
+    "suggested_materials": [
+      "darkened leather"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "6d24352819fc492a7edddf3ad194f5059e4d290d6bea38bf64a139146d611c65",
+      "identity": "7ca90e97bf1410b44677a16553c998e30f522784690e7307771bac538fd90768",
+      "art_direction": "6aeb509dd286f67ddea7fb2a69e5eb85009c318da4f032281f425d97e214548b",
+      "preserve": "2f10893812265221bc3022ca8d73e6b74a51264fbed2eb1cf180655f0ad610ca",
+      "avoid": "5709b641450d46fc3b91d3500cdfbfd4720fb7358f4f8dad289a2afa285cd8e2",
+      "faces": "b1f04f03ae10e35385ba05b0313cff4ce556cbc3e6e2afc8a263d46636005f61",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c583f2662f8c39443c34271d0e243f487c5a7d68d9ce180352cdc8a912994908"
+    }
+  }
+}

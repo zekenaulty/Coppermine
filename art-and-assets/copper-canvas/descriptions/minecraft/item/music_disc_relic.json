@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/music_disc_relic",
+  "name": "Music Disc",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "leather",
+    "copper"
+  ],
+  "identity": "A circular record disc seen as a small inventory icon, with a central label area and a dark ringed body around it. The silhouette is a slightly irregular round disk with the hole-free center visually marked by a bright emblem rather than an opening.",
+  "art_direction": {
+    "composition": "Paint it as a compact antique phonograph record with a dark, slightly faceted outer shell and a lighter center label set into the middle. Keep the shape simple and flat, with only a few bold shadow shapes to imply thickness.",
+    "palette": "Deep brown and burnt umber for the disc body, with a pale sky-blue to cyan center mark and muted warm highlights. Use restrained contrast so the disc reads as old and tactile rather than glossy.",
+    "details": "The face shows a broad circular platter with a darker outer rim, a lighter brown inner field, and a small bright blue emblem at the center. Let the label feel like a decorative inlay or printed medallion, with soft wear at the edges and no extra text or markings.",
+    "character": "Ancient, ceremonial, and slightly mechanical, like a recovered artifact from a clockwork archive. It should feel treasured and worn, not modern or flashy.",
+    "surface": "Use subtle radial grain and gentle scuffing to suggest a pressed material surface, with the brightest accents reserved for the central emblem.",
+    "shape": "Keep the disc convincingly round and centered in the square icon, with the top-left and lower-right edges reading as slightly protruding rim sections."
+  },
+  "preserve": [
+    "It is a single music disc item icon.",
+    "The object is circular and fills most of the square sprite.",
+    "There is a central blue marking/label on the face.",
+    "The outer body is darker than the center.",
+    "No opening, hole, handle, or separate parts are shown."
+  ],
+  "avoid": [
+    "Do not add grooves, spokes, or visible text.",
+    "Do not turn it into a cassette, coin, or gear.",
+    "Do not introduce perspective, background, or scene elements."
+  ],
+  "faces": {
+    "minecraft:item/music_disc_relic": {
+      "part": "disc face",
+      "direction": "A dark brown circular record body with a slightly thicker rim, a lighter inner band, and a small cyan-blue center emblem set into the middle."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the disc body is ambiguous from the sprite; it may read as lacquered wood, leather, or compacted material."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0b47f93b650c87872d448be3f288ef497739759370bfaf6d39a881ddc2fde219",
+    "suggested_materials": [
+      "lacquered_wood"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f5004292d225ff0b0518b5311111997b9e49918db1e034ec8afcffd03d7dee",
+      "identity": "c028bd51dff22c9d429a38d5d80db5b72c8d485a642e1f704a6f93b49160ffbc",
+      "art_direction": "25a635d66bb5db8ac65677a3cfdbd78f792031c6795bc232804e6ba4ff001367",
+      "preserve": "c46630a7a187f2a00ea5877e499bfbcb1eab8ed57285a18520ae265acd29a0c2",
+      "avoid": "387fe1f90904d4246d6e800ae7d1161ae2f5166315cd7ee33d0f9f067c5d7eed",
+      "faces": "687d312d958225159c201f5fcda3a32d2db3cafacd1f6604990a6830088ca7ca",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "3a43453c9f6216073822a3c2e6db04b077a1070870df9c5b672809bfd273637c"
+    }
+  }
+}

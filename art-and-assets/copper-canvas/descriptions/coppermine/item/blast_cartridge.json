@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/blast_cartridge",
+  "name": "Blast Cartridge",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "copper",
+    "brass"
+  ],
+  "identity": "A compact blast cartridge, read as a squat metal canister with a rounded top and a blocky lower body, shown front-on as a single inventory item.",
+  "art_direction": {
+    "composition": "A small cylindrical cartridge with a pale metal cap, darker banded body, and four short dark feet or clamps around the base. The silhouette stays chunky and centered, with the top slightly domed and the lower edge stepped by the fittings.",
+    "palette": "Cool grey metal with teal shadowing, a thin warm copper-red band, and small brass-gold accents in the highlights.",
+    "details": "Paint the upper shell as a smooth pale metal mass with crisp facet breaks and a bright rim, then deepen the lower half into a darker wrapped band with a narrow warm stripe around the middle. Keep the little black supports and side clamps visible at the bottom corners so the item still reads as a blast cartridge at a glance.",
+    "character": "Hard-edged, utilitarian, and a little volatile, like a precision-made charge container from a frontier machine shop.",
+    "surface_treatment": "Use polished contact highlights on the cap and worn darker corners on the base fittings, with only a few compact shadow shapes.",
+    "color_rhythm": "Let the warm band act as the visual center, balanced by cooler steel tones above and below."
+  },
+  "preserve": [
+    "Single compact cartridge shape with a rounded top and blocky lower body.",
+    "Dark base supports/clamps at the lower left and lower right, plus small side protrusions.",
+    "Central warm band across the middle of the object.",
+    "Front-on inventory icon silhouette with no added openings or extra hardware."
+  ],
+  "avoid": [
+    "Do not turn it into a shell, bottle, or grenade.",
+    "Do not add labels, text, smoke, flame, fuse, or visible mouth/opening."
+  ],
+  "faces": {
+    "coppermine:item/blast_cartridge": {
+      "part": "The whole inventory icon, including the domed upper shell, middle band, and lower clamps.",
+      "direction": "Show a pale metal top with cool grey facets, a darker teal-grey lower body, a thin warm copper-red belt around the center, and small black foot-like fittings at the bottom edges. Keep the form compact and centered so the cartridge reads as a sturdy charged canister."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "53cda7ca47bbcb55f33a24099925b45da0ba94da28f6b8a596ae9c7e2f709d2e",
+    "suggested_materials": [
+      "charcoal_steel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "4b920c4dadcddf6c9d6101534a97e552c0c109fd884be6aeb212ff9755f89f9e",
+      "identity": "b37474119ca4ca54e83c18ec4f91d54a86fa97dfe364eeec7695e83cefe1d0a1",
+      "art_direction": "0157f33135e91ef984905cefb7a687ae7cdb7ffdc508b474c95e27145ed84a47",
+      "preserve": "9d97891fb7acf7d5a6e720d5b42c0f719b7eb295a0dca0e707cb8fb927d6888e",
+      "avoid": "e608523787da0a6a4f2774e8ce575de96dd28b044393964f66b6720f507495e1",
+      "faces": "7a1fb534236cd8bf7a518a217f4deff924ac91cd0b51ea50432555a2d829f86b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:block/crusher_flutes_east",
+  "name": "Crusher Flutes East",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A fluted crusher drum piece for the east-facing side, read as the drum’s core, crown and rolling surface all in one compact square. It is a mechanical coppermine component with vertical fluting and a cylindrical silhouette implied by the repeating bands.",
+  "art_direction": {
+    "composition": "Build the sprite around two pale vertical flutes separated by darker channels, with heavier rim bands at the top and bottom and a darker center mass behind them. Keep the form symmetrical and industrial, with crisp edge accents and no extra fittings.",
+    "palette": "Muted copper-green and blue-grey machinery tones with pale alloy highlights, deep charcoal seams, and a narrow warm copper accent along the lower edge.",
+    "details": "The face should read as a fluted roller surface: two bright raised ribs, dark grooves beside them, and a subdued central body that suggests worn rotation. Add slight oxidation in the recesses and hard metallic highlights on the ridges, while keeping the surface flat and icon-like.",
+    "character": "Sturdy frontier machinery, worn smooth at the contact faces and slightly damp with oil in the grooves, but still precise and engineered.",
+    "lighting": "Use even light with only small contact shadows inside the flutes and under the rim bands.",
+    "wear": "Show subtle polishing on the raised ribs and darker grime in the channels to imply repeated crushing."
+  },
+  "preserve": [
+    "The object is a single square machine texture for Crusher Flutes East.",
+    "The layout is vertically oriented with two prominent light flutes and darker side bands.",
+    "The sprite must remain symmetrical and clearly read as a fluted rolling drum component."
+  ],
+  "avoid": [
+    "Do not add bolts, vents, handles, or ports not present in the source layout.",
+    "Do not turn the face into a full scene or a separate multi-part assembly."
+  ],
+  "faces": {
+    "coppermine:block/crusher_flutes_east": {
+      "part": "east",
+      "direction": "The full square atlas region, interpreted as the east roll core, crown, and fluted rolling drum surface. Paint the two pale vertical ribs, the darker central body, and the warm lower edge band as one integrated mechanical face."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact underlying model shape is only implied by the atlas region, so the interpretation of the core and crown should stay conservative."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e0925e8e8c3ad45b0f037ca7e09ee7dfe24aa9ec528c686b0f5cb52d9680b88b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "4225f2dd3eb975610a4cd1078e0f91a2a14ff486b9ff54f509ba9eadd331a2e1",
+      "identity": "a066e9e1f353ea4f7d590c1a69b39d78034b2a9c0195e554e9308a017fd66c06",
+      "art_direction": "35674b18e6382971a646101cc6aad5c935994e87ddf6506bd3cbd2a9d065d221",
+      "preserve": "3b5c1ffaf5b325e3e68fa98e083484b3d2c87552688b3d6261dcd5ce88ba10f9",
+      "avoid": "ef1bb57aa454a1e7674eec5ed0d2d828067b6a9048a0d64f4c64a05f863b9f13",
+      "faces": "b6a9d55c20752ff140241656a6ba1083fffdc75bf4482f03c45b22dda25ae162",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4406d9c1dced00b0f06005613e2269f6d3ce468f4914fcea040b2fea5e787179"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "asset": "coppermine:item/uncured_leather",
+  "name": "Uncured Leather",
+  "family": "items.goods",
+  "materials": [
+    "leather"
+  ],
+  "identity": "A single inventory item: an uncured leather hide, cut as a roughly square pelt with uneven, scalloped edges and a slightly tapered lower tip. It reads as one flat piece of skin with no straps, seams, or fasteners.",
+  "art_direction": {
+    "composition": "Front-on centered icon of a tanned hide with a broad central panel, darker edge shading, and irregular protruding corners that suggest the natural outline of the pelt. Keep the silhouette blocky and readable, with the lower edge slightly fuller than the top.",
+    "palette": "Warm tan and honey-brown leather with muted olive undertones in the center, darker umber at the rim, and small golden highlights on the upper facets.",
+    "details": "Show soft hide grain, a few subtle creases, and gentle tonal variation across the surface; keep the texture plain and utilitarian rather than stitched or decorated. The edges should feel slightly rough and organic, with no added markings.",
+    "character": "Dry, workable, and rustic, like a freshly prepared hide awaiting crafting.",
+    "lighting": "Use even icon lighting with a faint brightening on the upper-left planes and deeper shadow in the lower and side recesses."
+  },
+  "preserve": [
+    "Single hide silhouette centered in the icon.",
+    "Irregular rounded-square outline with small side protrusions and darker edge notches.",
+    "No holes, seams, buckles, or straps."
+  ],
+  "avoid": [
+    "Buckles, stitching, tooling marks, or folded layers.",
+    "A framed parchment look or anything that makes it read as paper instead of leather."
+  ],
+  "faces": {
+    "coppermine:item/uncured_leather": {
+      "part": "front",
+      "direction": "The whole item silhouette: a flat hide surface with the central body, uneven edge lobes, and small lower protrusions all painted together as one object."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c3a17d6ecfc0b0e26eda54bcbaa5b5aca27df6de4733b74a0ecbaeaad111a4f1",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "6add565f970b1e427a1f695d606e27580e7e718079ff1fde4cb1253de511486e",
+      "identity": "a214a0bff2e8a92470a0505cb3442ac2b41f90f8e978ba561e6723b2b1ed98fa",
+      "art_direction": "d4d5eabfdad1027084d7f83436a0a440ff623e02ada507764f33de8b4cf4b744",
+      "preserve": "2dca062ecdce9de08ec6a7a84df8c40a7bfdc1037193a4e20dcf0d215bd8d7a7",
+      "avoid": "0e1c95d7576f3a474d830b13f8fd52c3511b1f3ef2cce88b05bc3c0aeb5c904f",
+      "faces": "2e87fa5b134c9202022ed95db09668d82b16878b7b95654c32983489d8ea8d3a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

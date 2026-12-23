@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/valve_handle/valve_handle_gray",
+  "name": "Valve Handle Gray",
+  "family": "architecture.metal",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A compact gray valve handle: a square cap with a darker central socket on one face, and a short rectangular stem below it. Its silhouette is blocky and mechanical, with the handle’s body reading as a small metal control piece rather than a knob or wheel.",
+  "art_direction": {
+    "composition": "Paint it as a simple industrial fitting with a pale alloy body and darker iron inset, keeping the square cap and lower stem separated by crisp edges. The form should feel dense and machined, with only small bevels and worn corners to suggest use.",
+    "palette": "Muted grey-green alloy, cool graphite shadow, and a slightly brighter mid-grey highlight on the raised top planes. Keep the contrast restrained and utilitarian, with the central recess noticeably darker than the surround.",
+    "details": "The upper face is a flat square with a recessed dark center, while the lower piece is a narrow vertical shaft with a lighter mid-band and a darker base. Use clean planar shading and a few chipped edge accents to give the part a robust cast-metal look.",
+    "character": "Plain, sturdy, and functional, like a well-used machine control from a clockwork workshop. It should read instantly as a valve handle, with no decorative flourish.",
+    "surface": "Use matte hammered-metal planes with tiny worn edges, not glossy paint.",
+    "shadowing": "Group the recess and underside into one or two bold shadow shapes, leaving the rest evenly lit."
+  },
+  "preserve": [
+    "Square top cap with a dark central recessed area.",
+    "Short vertical stem below the cap.",
+    "Blocky, symmetrical mechanical silhouette.",
+    "No added holes, levers, labels, or extra fittings."
+  ],
+  "avoid": [
+    "Round knob shapes.",
+    "Decorative trim or ornate embossing.",
+    "Perspective rendering or cast shadow outside the object."
+  ],
+  "faces": {
+    "create:block/valve_handle/valve_handle_gray": {
+      "part": "top cap",
+      "direction": "A square grey metal cap with a darker inset center, framed by lighter outer edges and a subtle bevel around the perimeter."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e0a3630e243388ce402013f3c97d71449154d3f9af24102e314395dde6f867d1",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "fa20f6376a3c9bea0cd496ea690b93d5c2ed695a9f9ea655b1b7dc751ad20653",
+      "art_direction": "47728efe05567a82b80e63f4d9a1584053c46cc765f5814ffe9559433fd91c2e",
+      "preserve": "0a4a2978cffbb62495ea2dee4d4c2410f3c5816306a32584ebb35842ec102fdd",
+      "avoid": "be2532377bf2772b491a5d3eb3a49632fba4a75c4991827b550ef9a9793d558e",
+      "faces": "09e415a851d5e1f8d643f5337a73bc2f0dc5363100f35673e9a307f10bac7d8b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

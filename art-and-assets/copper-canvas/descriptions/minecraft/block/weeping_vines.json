@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:block/weeping_vines",
+  "name": "Weeping Vines",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A hanging weeping vine strand made of a thin upper stem with several drooping offshoots below. The sprite reads as a vertical plant cut-out with open transparent space around the stems.",
+  "art_direction": {
+    "composition": "Keep the form narrow and descending, with a main central strand and a few staggered side twigs that hang at different lengths. The silhouette should feel delicate and uneven, like a trailing creeper swaying downward from a ceiling edge.",
+    "palette": "Use deep vine reds and dark maroon shadows with a few brighter crimson accents, set against transparent empty space. Keep the colour mass concentrated in the stems so the negative space stays dominant and readable.",
+    "details": "Paint the stems as smooth organic lengths with small angular bends and tapered ends, and let each offshoot feel slightly different in thickness. Add only a little bright edge highlighting and darker inner shading where strands overlap.",
+    "character": "Slender, somber, and slightly twisted, with a damp cavern-plant mood rather than a lush leafy one.",
+    "readability": "Preserve the clear hanging shape and the staggered lengths so players can recognize the vine at a glance.",
+    "silhouette": "Keep the upper attachment area compact and the lower tips uneven, with no extra bulk or bulb-like growths."
+  },
+  "preserve": [
+    "A vertical hanging plant with a thin upper connection and several downward-drooping strands.",
+    "Transparent cut-out background around the stems.",
+    "The distinction between the straighter main strand and the shorter side offshoots.",
+    "A simple, plant-like silhouette with no added pot, leaves, or flowers."
+  ],
+  "avoid": [
+    "Leaves, blossoms, fruit, or thorns.",
+    "Thick trunk-like massing or a bushy canopy.",
+    "Any added supports, hooks, or wall hardware."
+  ],
+  "faces": {
+    "minecraft:block/weeping_vines": {
+      "part": "main hanging strand",
+      "direction": "A narrow downward vine made of dark red stems with a few short drooping branches, leaving most of the square empty around it."
+    },
+    "minecraft:block/weeping_vines_plant": {
+      "part": "upper plant strands",
+      "direction": "Several separate vine lengths crossing and hanging through the square, with darker maroon stems and a few brighter red accents on the bends and tips."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact number of tiny side nubs may vary slightly, but the overall hanging vine read should stay the same."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6f08bd2ded5a958c135a967cf6ee1795309d099c96aa2a1ffc03c1b2f0ae7c5f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "061cbce8fcc8a75cf7a68baf3c3b629bef0ca513d752f6af7043e3d12c2e0049",
+      "art_direction": "d5569c663f9b9a46c80ac739294d6412ea77b41c45bec605c308afd2df15568b",
+      "preserve": "aabaf811013fe8f8c2e3fb7dc943f00fe172ff66f6e1b34dba1aaf4d16603978",
+      "avoid": "6923656c10cfc9090197be516152b9798f63c01082f2f12306e3438ee9d1e534",
+      "faces": "6b8223a0b6ad8f457b411b2a5f73c2b3f95dfd99357dcea80e044f3f2e55e30b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c79920244dc829988b745d2827e076062e3e3d5545abe2a36d885fdba63780e5"
+    }
+  }
+}

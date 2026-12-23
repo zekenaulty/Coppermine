@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/iron_nugget",
+  "name": "Iron Nugget",
+  "family": "items.materials",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A small irregular iron nugget, seen as a single inventory icon with a compact, blocky silhouette and no holes or attached parts. It reads as a chunky metal fragment with a brighter top mass and a darker lower mass.",
+  "art_direction": {
+    "composition": "Paint it as a tiny hammered shard with one broad pale face and a darker underside, using angular facets and crisp edge breaks to keep the nugget solid and weighty. Let the shape feel slightly uneven and hand-forged rather than rounded.",
+    "palette": "Cool grey iron with a pale silvery highlight, mid-grey body and a charcoal-shadowed base; keep the overall value range narrow and metallic.",
+    "details": "Use a few flat planes and a small contact shadow to describe the nugget’s faceted lumpiness, with the brightest area concentrated along the upper-left mass and the deepest tone tucked under the lower edge. Preserve the simple two-tiered silhouette and the sense of a single loose metal piece.",
+    "character": "A plain industrial scrap fragment, tidy and utilitarian rather than precious. It should feel like a piece broken off from machinery or stock metal.",
+    "surface": "Give the top face a smooth worn sheen and the lower edge a slightly rougher, darker finish."
+  },
+  "preserve": [
+    "single nugget icon",
+    "compact irregular chunk silhouette",
+    "brighter upper portion with darker lower portion",
+    "no openings, fittings, or markings"
+  ],
+  "avoid": [
+    "gem-like sparkle",
+    "rounded bead shape",
+    "extra parts or settings",
+    "highly reflective chrome finish"
+  ],
+  "faces": {
+    "minecraft:item/iron_nugget": {
+      "part": "entire nugget icon",
+      "direction": "A small faceted iron fragment with a pale silvery upper mass, a mid-grey body, and a darker charcoal lower edge, laid out as one compact irregular shape on transparent space."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8f315f695624b2145d7361ecbd42f19057e4eddf1f90a4e953bf192636d9d2d6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "b5225c66cba01727c7cba948f5bb78b1f18e62c08753bd209e5f06fbbda01815",
+      "art_direction": "31dc146b78d3ecc624cb0e4da3722a8a896d4b178ff3adb0ee05504f747ea693",
+      "preserve": "fd1734c41a4c92028a700ebbc282cca66c8dc4e7587f9b16d48bee8a7de7dea2",
+      "avoid": "858d15a6467034ea0079ae75e8e9b0090d70c0ee7e39f815c4e87193da5ffe2e",
+      "faces": "cc58cfcf4a02dc27e23b45b8d1133b5f84bdda5d759fafbcecea111cbb78dbff",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

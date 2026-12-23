@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:item/clock_45",
+  "name": "Clock 45",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron",
+    "slate"
+  ],
+  "identity": "A round pocket clock or watch face, seen front-on, with a gold rim, dark upper face, blue-slate left section, grey right section, and a small central hub area that reads as the clock’s hands and inner mechanism. The silhouette is a near circle with a slight lower bulge from the casing, and the sprite is transparent outside the object.",
+  "art_direction": {
+    "composition": "Paint it as a compact circular timepiece with a thick gold casing and a segmented dial inside, using bold comic shadow shapes to separate the dark upper field from the brighter lower half. Keep the object centered and self-contained, with the interior forms arranged like a mechanical clock face rather than a generic ornament.",
+    "palette": "Warm gold, amber yellow, deep charcoal, muted slate blue, and cool grey, with bright highlights on the rim and softer midtones inside. Use a clean magenta-free transparent background around the sprite.",
+    "details": "The outer ring is a bright gold frame with slightly darker corners and a heavier lower edge, while the face inside is divided into a dark upper mass, a blue-toned left wedge, and a grey right wedge. The center should feel like a small clock hub with the suggestion of hands or layered plates, but no numbers, labels, or extra markings.",
+    "character": "A sturdy little clockwork pocket piece, ornamental but practical, with the mood of a polished brass-and-iron instrument from a Victorian workshop. It should feel precise, warm, and slightly antique rather than luminous or magical.",
+    "shading": "Use two or three strong shadow shapes to describe the recessed dial and the overlap of the inner parts, while leaving the gold rim broadly lit.",
+    "surface": "Give the metal a hand-painted sheen with restrained wear, keeping edges crisp and the face readable at small size."
+  },
+  "preserve": [
+    "Circular clock/watch silhouette",
+    "Gold outer casing around the edge",
+    "Dark upper dial area",
+    "Blue-toned left interior section",
+    "Grey right interior section",
+    "Central clock hub/readable hand area",
+    "Transparent empty background outside the object"
+  ],
+  "avoid": [
+    "Numbers or text",
+    "Additional buttons, lugs, chains, or straps",
+    "Glow or halo effects",
+    "Perspective tilt or three-quarter view",
+    "Extra openings or mechanical ports"
+  ],
+  "faces": {
+    "minecraft:item/clock_45": {
+      "part": "full inventory icon",
+      "direction": "A front-on circular timepiece sprite with a thick gold rim, a dark upper dial, a blue left inner field, a grey right inner field, and a small central hub suggesting the hands or mechanism. The artwork should stay open and transparent outside the watch shape, with no lettering or extra fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7579d4c54ce197d642a3505fac01f018e1984b7015aeb42ae4533a24107b5efc",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "4380524a578e57e2d22f704cf4f1078de4612e5297b19a6acfef86c111692518",
+      "identity": "2ed23adae6d14a4d4e558d24921945c53eed37b6034e3452ba212c6f46f091b5",
+      "art_direction": "198a3c8629e79f4ea10be916ff2914be5d8f831718fade0da8c67ed1d4d9d7a6",
+      "preserve": "740a1047722dd7c90959fb21480b4dfdf0e0f98ede63557fb469e2e55c1edec3",
+      "avoid": "0c0a5c7c2c30a3746fbf315a0a494805e8ef32f7a6cfcfb9d274a6d0f28952f4",
+      "faces": "4206f3a34548a8817db3654b2952f4646d763cf4e710d500a58b33ed1904b984",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

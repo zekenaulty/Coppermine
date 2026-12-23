@@ -1,0 +1,73 @@
+{
+  "asset": "coppermine:block/industrial_battery",
+  "name": "Industrial Battery",
+  "family": "machinery.coppermine",
+  "materials": [
+    "iron",
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "Industrial battery block with a wrapped band texture and a separate shell texture, built as a compact power unit for the Coppermine machinery set. It reads as a rectangular metal battery body with a repeated vertical band pattern and a front shell panel that carries the indicator window state.",
+  "art_direction": {
+    "composition": "Keep the battery as a tight, boxy industrial module with the band texture forming repeated strapped sections around the body and the shell texture remaining a single centered front panel. Preserve the clear distinction between the wrapping band surface and the main shell face, with the shell’s inset indicator area staying vertically stacked and aligned.",
+    "palette": "Cold grey-black metal balanced by bright copper-orange bands, with muted dark seams and a small high-contrast indicator glow when present. Use subdued industrial tones overall, letting the copper accents and status lights carry the visual emphasis.",
+    "details": "The band sprite shows repeating horizontal copper straps over dark metal, with chunky block divisions and strong contrast between bright band edges and deep recessed gaps. The shell sprite is a plain dark housing with a narrow centered inset window area that can read as an unlit, red-lit, yellow-lit, or green-lit battery status panel depending on the shared gauge state.",
+    "character": "Sturdy, utilitarian, and slightly rugged, like a frontier power cell bolted into a workshop line. It should feel weighty and dependable rather than polished or scientific.",
+    "surface_treatment": "Paint the metal with crisp chamfered edges, a few worn highlights, and restrained grime in seams to suggest heavy use without adding rust.",
+    "indicator_handling": "Treat the central shell indicator as a small, neatly framed status insert; keep it compact and legible rather than turning it into a large screen."
+  },
+  "preserve": [
+    "Rectangular industrial battery silhouette.",
+    "Two distinct owned textures: wrapped band surface and separate shell surface.",
+    "Vertical centered indicator area on the shell, aligned in the middle of the face.",
+    "No added ports, vents, handles, or extra fittings."
+  ],
+  "avoid": [
+    "Do not turn the band into cables, coils, or segmented tubes.",
+    "Do not add knobs, labels, screws, or access hatches that are not present.",
+    "Do not change the object into a lantern, tank, or generator."
+  ],
+  "faces": {
+    "coppermine:block/power/industrial_battery_band": {
+      "part": "all wrapped sides",
+      "direction": "The wrapped band surface around the battery body, painted as repeated horizontal metal straps and recessed dark gaps."
+    },
+    "coppermine:block/power/industrial_battery_shell": {
+      "part": "front shell face",
+      "direction": "The main shell face, showing the centered inset indicator panel on a dark industrial housing."
+    }
+  },
+  "shared": [
+    "coppermine:block/power/battery_coil",
+    "coppermine:block/power/battery_gauge_0",
+    "coppermine:block/power/battery_gauge_1",
+    "coppermine:block/power/battery_gauge_2",
+    "coppermine:block/power/battery_gauge_3",
+    "coppermine:block/power/power_trim",
+    "coppermine:block/quarry_band"
+  ],
+  "uncertain": [
+    "The exact in-world orientation of the shell face versus side faces is not fully inferable from the sprites alone, so keep the panel centered and symmetrical. The shared gauge states may control the indicator color or fill, but the base shell should stay visually consistent."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "16445b539a7cf9eee2374a6c528c00fb9e49fbe3410835b0b567dda126dbf3e3",
+    "suggested_materials": [
+      "darkened steel"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "dd9343a91c0ed5251fa827ce0f33cbbab2ae8451234d2e06c844a4b42f2b9bfa",
+      "identity": "3ef765595f619ad069ab82869aeaee96608519bd95daadd97cff41528a6f93b8",
+      "art_direction": "ddd0e86ebb147f87e7ba3ef185940385e144a390148e34745cc51b82ef033977",
+      "preserve": "c0a997c1e303da6a0cd4ee80f7e7bab02418571a2b812ecac94ed5e587a06637",
+      "avoid": "2378b0723e9b155a95e92ebfa9770d6d42a689fbc2e3ad76e02ccf1965e1809c",
+      "faces": "6675d3f2a9e3e95bde68ddd82bc8027322f673e5bae8aa1c76e1aec89d144a72",
+      "shared": "02f4caf9d3c2d509c78883a7e8dff0da4c161728a1463b19cd13525783e90a77",
+      "uncertain": "03971790524424437f61d8064086fd25afc0823870f8d936d078b5e5edfdaf10"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/stripped_warped_stem",
+  "name": "Stripped Warped Stem",
+  "family": "flora.wood",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A stripped warped stem log block: a smooth cyan-green side texture and a concentric ring end texture for the cut face. It is a simple cuboid with no openings, fittings, or separate parts beyond side and end grain.",
+  "art_direction": {
+    "composition": "Paint it as a clean, stripped trunk with broad vertical grain on the sides and a centered ring pattern on the cut end. Keep the forms flat and blocky, with soft pixel variation and no bark plates.",
+    "palette": "Use cool warped teal and sea-green tones, with slightly darker mossy shadows and a muted turquoise core. The end face should read as a darker square ring against a lighter teal field.",
+    "details": "The side texture should feel like smoothed wood fibers with subtle vertical streaking and a few darker patches for depth. The top texture should show a square growth-ring target with a small central core, simplified and evenly lit.",
+    "character": "Freshly stripped, alien-wood calm; smooth, damp-looking, and slightly luminescent without any actual glow. Quiet, organic, and crafted rather than rough.",
+    "surface": "Keep the side faces nearly uniform, with only gentle banding and a few soft seams to suggest lengthwise grain.",
+    "end_grain": "Make the cut face a clear concentric-ring motif with a square framing shape, but keep it understated and geometric."
+  },
+  "preserve": [
+    "One continuous side texture for the stem body.",
+    "One distinct end-grain texture for the cut top and bottom.",
+    "No bark, knots, leaves, or added hardware.",
+    "Simple block silhouette with readable wood orientation."
+  ],
+  "avoid": [
+    "Do not add roots, hollow centers, sap drips, or cracks.",
+    "Do not introduce metal, bindings, or decorative carving.",
+    "Do not make the end face circular; keep it square and voxel-native."
+  ],
+  "faces": {
+    "minecraft:block/stripped_warped_stem": {
+      "part": "stem side body",
+      "direction": "A smooth turquoise trunk surface with soft vertical grain bands and a few darker teal patches, filling the full side tile evenly."
+    },
+    "minecraft:block/stripped_warped_stem_top": {
+      "part": "cut end grain",
+      "direction": "A square end face with concentric ring blocks around a small central core, painted in layered teal shades with a darker outer frame."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ebb4a88e166ef7334343a8f7ba1a9ab90d8c81cc74fb6767a0aeaf2256ff00bd",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ea3afdc24acc2ee25cfee65326aef519bae973def88e73a648e26d689b60ea40",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "d34eddb97e178440d9006f2283948feab23408b3944b9c9d7db61844f8ac46a2",
+      "art_direction": "085f7b09632e8a565afcfa04f76f3a4f0f5f9fdbf1718d5b4f9d3868c4e783c9",
+      "preserve": "b93a02bafe14dddc5575dfc6abb01e8021a9ac582bf0b7c596ffb1af71a2d8fc",
+      "avoid": "23c345472e6574ee9b570b85ead8c3b10d898e15b6b0afa930eafe075da51071",
+      "faces": "3c5c553b4dc9ed36ab69b50ce9078550c42d511462e4bc85a1f6eeb6d353da05",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

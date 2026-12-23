@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/flintlock/magazine",
+  "name": "Magazine",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A small detachable magazine for a flintlock mechanism, shown as a simple narrow rectangular cartridge body with a tiny lighter top section. It has no visible markings, openings, or moving parts in the sprite.",
+  "art_direction": {
+    "composition": "Keep it as a compact, upright blocky component with a plain main body and a slightly different cap or feed end at the top. The silhouette should stay minimal and mechanical, with crisp edges and only a little shading to suggest its form.",
+    "palette": "Muted pale grey metal with a cooler steel-grey body and a slightly lighter, greener-grey cap, all under even neutral light. Use restrained contrast and a few brighter worn edges so it reads clearly at inventory size.",
+    "details": "Paint the body as a neat metal rectangle with subtle chamfered edges and tiny wear on corners, and give the top section a distinct lighter metal cap. Use one bold shadow shape to separate the upper piece from the main body, with the rest left clean and plain.",
+    "character": "Functional and precise, like a small engineered module built to be handled and swapped quickly. It should feel sturdy, compact, and utilitarian rather than decorative.",
+    "shape": "Keep the sprite centered with a vertical, upright orientation and a narrow rectangular profile.",
+    "surface": "Use smooth rolled metal and fine edge highlights rather than cloth, wood, or glass cues."
+  },
+  "preserve": [
+    "Single detachable magazine object with one compact upright silhouette.",
+    "Distinct lighter top section above the main body.",
+    "No extra fittings, ports, or decorations beyond the observed simple form."
+  ],
+  "avoid": [
+    "Adding seams, buttons, cartridges, or latches not visible in the sprite.",
+    "Turning it into a box, canister, or fully open container.",
+    "Heavy texture noise or ornate mechanical detail that would distract at icon scale."
+  ],
+  "faces": {
+    "coppermine:item/flintlock/magazine": {
+      "part": "The whole magazine body, including the small upper cap section",
+      "direction": "Front-on inventory icon view; paint the main lower rectangle as the bulk of the magazine and the lighter small rectangle near the top as its distinct upper component, with a clean metal finish and only minimal edge wear."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the small lighter top section is a cap, feed lip, or another mechanical interface."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "864ca19a7d8b08083c61a6ddf675e28bbb66fe264d20cd6187ad294f4dff14cb",
+    "suggested_materials": [
+      "spring_steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "cc961e2562bf82705168bbb3fc8c8b68321bd7452c76db0b00e110f97c297d4b",
+      "art_direction": "320804b3878c2465321b17d1b05085756bfe5dac69a09aa6202f6f3b842b181d",
+      "preserve": "0050434b24f23cc34f875554b013eee600926469ad7b72ce91000a4baae76d64",
+      "avoid": "57d870207a18a91646b1d32fdbee30e010cded089caf7653dd79911f91d3d79f",
+      "faces": "645039fd28bc3238e10e9695f68d9a5cd9a25a775050423748bc0e2d34e0f04f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e1080c0e6a5818526124d5afe3536e418527eb87aeaf719edca3cb22916df7fc"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "asset": "coppermine:item/incendiary_cartridge",
+  "name": "Incendiary Cartridge",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "copper",
+    "stone",
+    "redstone"
+  ],
+  "identity": "A compact incendiary cartridge or shell round, seen as a single inventory item with a rounded metal body, a dark band around the middle, and small protruding base tabs. Its silhouette is squat and almost circular, with a brighter cap above and a darker lower section that reads as the cartridge's ignition or loaded end.",
+  "art_direction": {
+    "composition": "Paint it as a small forged-metal canister with a pale cap, a darker central band, and warm orange-hot accents around the lower rim. Keep the form centered and symmetrical, with crisp separations between the top shell, body band, and base details.",
+    "palette": "Cool grey metal balanced by copper orange, amber highlights, and a narrow dark charcoal band. Use a few bright warm glints to suggest heat without making the whole item glow.",
+    "details": "The upper half is a rounded pale metal dome with layered grey planes and a faint darker crown on one side. The middle wraps with a strong orange-red band and small dark side protrusions, while the bottom edge has short black stubs that anchor the cartridge's mechanical look.",
+    "character": "Tough, industrial, and slightly volatile, like ammunition built for a frontier furnace or cannon. It should feel dense and functional, with a hint of contained heat rather than open flame.",
+    "surface": "Use hammered metal facets and subtle wear on the bright edges, with the warm band painted as lacquered or heat-stained metal rather than fire.",
+    "readability": "Keep the top cap, middle charge band, and lower tabs clearly separated at a glance so the item remains instantly identifiable in inventory."
+  },
+  "preserve": [
+    "Single compact cartridge shape with a rounded top and broader lower body.",
+    "Dark horizontal band around the middle.",
+    "Small dark protrusions at the lower sides and bottom.",
+    "No added handles, labels, vents, or extra fittings.",
+    "Overall vertical, centered inventory-item silhouette."
+  ],
+  "avoid": [
+    "Do not turn it into a bottle, grenade, candle, or rocket.",
+    "Do not add text, insignia, fuse strands, or visible flame.",
+    "Do not change the item into a hollow container or open shell."
+  ],
+  "faces": {
+    "coppermine:item/incendiary_cartridge": {
+      "part": "The whole inventory sprite of the cartridge",
+      "direction": "front-on: a pale rounded metal cap at the top, a darker blue-grey shoulder beneath it, a vivid orange-red mid band, and two small dark side protrusions with short feet at the lower edge; no openings or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the lower dark stubs is unclear; they may be base contacts, fins, or mounting lugs."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "becbc2c31f983a75815dd93532fa64f0f7784d9657bcd88ff0f6e395e5dc0de1",
+    "suggested_materials": [
+      "charcoal steel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "1a680c1ac9057fb9366a2c9855591455c577441b8657152ebb749bf73fa82952",
+      "identity": "d44f909a96d00d5763d4c0f127bafe9071e90c77e5a2db8f4bb3b370494c18a8",
+      "art_direction": "53716a34dbbeb0e2a080d7891a662e4f4661237d4f0dc4bd7d93dc8de8df8115",
+      "preserve": "205819b40fadeb8dcf1e06531b34e121da181cf38dd296647c5d4046185b452c",
+      "avoid": "c6197dbe9c10ccb910f6a411bf9a4c315c5eae6cb55a1ddf69ad2712b27535f4",
+      "faces": "029dc32f439e41d8d2fbf6cc835405264d5f00e875a9c288b26788e3ae4bbae6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "27bdae946d17dd88ce4c0800bf5181535e1174e6d88bfaf5de5162b9941af60e"
+    }
+  }
+}

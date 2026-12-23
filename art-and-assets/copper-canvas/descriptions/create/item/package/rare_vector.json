@@ -1,0 +1,59 @@
+{
+  "asset": "create:item/package/rare_vector",
+  "name": "Rare Vector",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "stained_timber"
+  ],
+  "identity": "A small wrapped package or parcel, shown as a cubic box with a tied top and taped faces. It reads as a rare delivery item rather than a container, with flat panel seams and a compact silhouette players can recognize at a glance.",
+  "art_direction": {
+    "composition": "Paint it as a neat tan parcel built from paper-wrapped faces over a brown wooden core, with darker seam lines and a few vivid blue marking patches placed exactly where the original sprite shows them. Keep the form boxy and tidy, with the top and bottom faces distinct from the narrow side faces and the front and back faces carrying the main label-like marks.",
+    "palette": "Muted parchment tan and warm wood brown, accented by saturated cobalt-blue markings and slightly darker fold shadows. Keep the look dry, crisp and courier-made, with only small local shading and no glossy finish.",
+    "details": "The top and bottom surfaces each show a centered blue shape set into the wrapping, while the broad vertical faces carry blue patching and a simple banded split through the middle. The narrow side face is mostly plain tan wood-paper with a small blue block near the upper-left, and the lower band on the front-facing side has the strongest blue emblem-like mark.",
+    "character": "A precise, valuable shipment with a brisk industrial courier feel, like a rare component sealed for transport. It should feel useful, official and slightly mysterious, not decorative.",
+    "shape_language": "Keep the edges squared and the seams aligned so the package reads as a compact cube rather than a soft bundle.",
+    "marking_style": "Render the blue markings as simple stencil-like patches and symbols with hard edges, not handwriting or ornate emblems."
+  },
+  "preserve": [
+    "Cubic parcel silhouette with six mapped faces.",
+    "Blue markings placed only where the sprite shows them.",
+    "Plain tan wrapping/wood surfaces on the unmarked areas.",
+    "Horizontal banding and seam breaks across the middle faces.",
+    "No extra straps, seals, labels, handles, or openings."
+  ],
+  "avoid": [
+    "Do not add text, stamps, or logos not implied by the sprite.",
+    "Do not introduce folds that make it look like cloth or a sack.",
+    "Do not add windows, latches, hinges, or visible contents."
+  ],
+  "faces": {
+    "create:item/package/rare_vector": {
+      "part": "top cap",
+      "direction": "A tan upper face with a centered blue V-like patch near the back edge and a small blue block toward the lower-right, divided by crisp seam lines into wrapped panels."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the tan areas are meant to read more as paper wrapping or thin timber slats; keep them in the paper-to-wood range so the object stays legible."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bbd58c01bbdaa4485c213c1a3c08c698603b8a4cfcda1f7c0af0a2207dee1f8e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "552fbe6e7d47cc8e1dfbb2fd6544e588bf97f76778bb074c17a4e9610a889a4b",
+      "identity": "fb8602c71c9a93b6987315647cd66efcd92a2942a6bc513225b12503c9f212d8",
+      "art_direction": "a89b8f84e8b73eebd4d0bc051114b6ba658b71e9aefcb21819a051035eb685f9",
+      "preserve": "4326304c25ac8874435ace1f60cae1816caf84be926e32d6d8902da668dc16dd",
+      "avoid": "a879fe5c945eede40e5e86070f1f0b473be0d23aa4ad34e3dc4610c58c6182da",
+      "faces": "3f2e80f86785119cee02d9f9a4df823bc0b808cb24ee9c26d8eaa3fece8b4253",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e4782ade5d6a9ce7eaa8cb9ed56aa1359b1da2c081c8ee80778ef8823e32efeb"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "asset": "coppermine:block/conduit_copper_span",
+  "name": "Conduit Copper Span",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A compact copper conduit span block, read as a flat structural panel of the conduit system. Its whole face is a warm copper field with subtle vertical banding and no openings, fittings, or cutouts.",
+  "art_direction": {
+    "composition": "Keep it as a simple uninterrupted square texture with soft vertical plank-like divisions and a few lighter central patches for worn hand-burnished copper. Use chunky angular facets and restrained contact shading so it still reads as a machine surface, not a decorative tile.",
+    "palette": "Salmon copper with peach-orange mids, darker burnt-copper seams, and a few brighter polished highlights.",
+    "details": "Paint the surface as broad copper plates or spans with slightly different sheen across the vertical bands, giving the block a worked industrial feel. The image should stay mostly plain, with only quiet tonal variation and no separate hardware.",
+    "character": "Sturdy, warm, and slightly weathered, like a conduit component that has seen regular use and polishing.",
+    "surface_rhythm": "Use the vertical bands to suggest joined copper segments rather than a single flat sheet.",
+    "lighting": "Keep the highlights soft and centered, with only mild edge darkening from overlaps."
+  },
+  "preserve": [
+    "Single full-face square texture for the block.",
+    "Overall copper block identity with no visible apertures, sockets, or mounted parts.",
+    "Vertical banded layout and the plain industrial silhouette."
+  ],
+  "avoid": [
+    "Do not add holes, vents, pipes, rivets, seams that imply separate parts, or any emblem.",
+    "Do not turn it into wood, stone, or glass."
+  ],
+  "faces": {
+    "coppermine:block/conduit_copper_span": {
+      "part": "entire exposed face of the span block",
+      "direction": "all visible sides use the same flat copper plating impression, with vertical bands running through the square and a few lighter worn patches"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "752fee45ea41c9169cbb5a25b42942021db7748c82029cb34a3b9c6bfe4f5dc9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "d98bae4e810ad05aff57191499b21867338a929faef909694940c87803e42db5",
+      "art_direction": "4279e305abdf954c05ca93243212e57ad10ffae3991ba1f15415171e928b503e",
+      "preserve": "5543853f50da11716c2a5b38d2eb69f836f598c880b248c585f12bcc4ab33cdc",
+      "avoid": "27067610910dd41c8bddf0f3db91841e87afcbfcc6ec58dd1563c0032f7a16fa",
+      "faces": "2bddd9b0a67a5f9322db9a65c0c853d8cb2cc27cbdab2f4b9ac80e428a72511e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

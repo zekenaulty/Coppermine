@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/girder",
+  "name": "Girder",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A metal girder segment from Create: a compact lattice beam with a central hollow opening and a few inset braces, read as a structural connector rather than a solid block. Its silhouette is mostly rectangular with cut-out negative space and repeated frame pieces that keep the beam recognisable from every face.",
+  "art_direction": {
+    "composition": "Build it from rolled iron and pale alloy plates with crisp chamfers, using the repeated sprite regions as separate beam faces, brace strips, and the open core. Keep the structure chunky and mechanical, with bold overlap shadows and small worn highlights where parts meet.",
+    "palette": "Cool graphite grey and pale grey-green metal, with slightly brighter worn edges and darker seams in the recesses. Use restrained tonal shifts so the open voids and inset joints read clearly against the heavier frame.",
+    "details": "Show a rigid industrial beam with flat plate segments, narrow reinforcing strips, and a square-to-round open cavity that stays dark and empty. Let the joints feel riveted and machined, with only small chips, scratches, and softened contact wear.",
+    "character": "Practical, engineered, and slightly austere, like a load-bearing part from a clockwork factory. It should feel sturdy and exact rather than decorative.",
+    "surface_treatment": "Paint the broad faces as matte metal plates with subtle grain and a few scuffed edges, while the thinner braces get sharper highlights and darker overlap lines.",
+    "construction": "Keep the lattice logic visible in each region: frame on the outer rectangles, braces on the narrow strips, and the open center as a clean dark cut-through."
+  },
+  "preserve": [
+    "Rectangular metal girder silhouette with a central opening.",
+    "Repeated brace-and-frame layout across the texture regions.",
+    "Dark hollow interior and hard structural edges.",
+    "No extra ports, fittings, or decorative ornaments beyond the original beam parts."
+  ],
+  "avoid": [
+    "Wood grain, stone masonry, or pipe-like fittings.",
+    "Adding new holes, bolts, or side attachments not present in the sprite.",
+    "Soft organic curves or ornate industrial decoration."
+  ],
+  "faces": {
+    "create:block/girder": {
+      "part": "main upper beam and core frame",
+      "direction": "A broad metal band with a dark central recess, segmented by thin horizontal seams and a few blocky brace joints. The surface reads as layered iron plates over a pale structural alloy base, with the opening kept clearly black and empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite suggests a dark circular hole on one region and a few small inset plate details; their exact 3D assignment is ambiguous from the atlas layout."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6401f9f1c36fba50dfbdf7b4600a6fcd3727bba2d834672fd778d36fcd131a5a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "7684af6227085ceb2d28b416f7c7a614c52106eb1edb662feafc1b4b4d7a0462",
+      "art_direction": "7fbcdfaa447f8a080179862f746fbd2f0eaf8e618ef2512178d7629618b3f873",
+      "preserve": "ed6d491f5b35e9d37d29693e6078115ceb7020fd44eef183ebd6170286d2d3e0",
+      "avoid": "d4bc6c53ad6d11542fed5119b40998fe88664c6b6f42382c6c28feb04c28adbf",
+      "faces": "83db292edc748885fafb24d1e2e6b63697ec1230c731a72a733a5013cb02016d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a53d49c81ee0611450893fb65b47b95962611be44764af2f9a56a2484427bd49"
+    }
+  }
+}

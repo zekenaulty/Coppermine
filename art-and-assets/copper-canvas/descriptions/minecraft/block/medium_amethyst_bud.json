@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:block/medium_amethyst_bud",
+  "name": "Medium Amethyst Bud",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A medium amethyst bud: a small clustered crystal bloom with a central pointed bud and two shorter side points, all rising from a tiny base. It is a transparent, cut-out object with no frame or backing and the magenta background is only the sprite transparency key.",
+  "art_direction": {
+    "composition": "Keep the silhouette compact and gemlike, with one taller center crystal and two lower side crystals stepping down symmetrically. Use faceted planes and crisp edge highlights to make the bud read as a mineral growth rather than a flower.",
+    "palette": "Soft lavender and violet body tones with deeper purple in the shadowed core and pale pink-lilac highlights on the upper facets. Keep the shading simple and luminous, with the brightest accents near the tips.",
+    "details": "The sprite shows a small three-pronged crystal cluster on a tiny base, with the middle point highest and the two outer points lower and slightly wider. Let the lower half feel denser and darker, and reserve sharp bright facets for the upper edges and tips.",
+    "character": "Precious, delicate and slightly magical, like a mineral that has just begun to bloom. It should feel polished by nature rather than carved by hand.",
+    "shading": "Use bold, clean shadow shapes rather than many tiny facets, so the bud stays readable at small size.",
+    "edges": "Keep the outer contour crisp and stepped, with a few bright rim accents on the upper crystal edges."
+  },
+  "preserve": [
+    "Small amethyst bud silhouette with one central taller point and two shorter side points.",
+    "Transparent cut-out sprite with no added frame, stem, socket or extra attachments.",
+    "Original proportions and placement of the crystal cluster within the 16x16 square."
+  ],
+  "avoid": [
+    "Do not add a flower stem, leaf, container, or any decorative mount.",
+    "Do not turn the bud into a full geode, cluster, or blocky mineral chunk."
+  ],
+  "faces": {
+    "minecraft:block/medium_amethyst_bud": {
+      "part": "single bud sprite",
+      "direction": "A compact amethyst crystal cluster with one taller center point, two shorter side points, and a small base, drawn as a transparent cut-out on the sprite canvas."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9cde0f09f85524255bb644bfc1ee2479edaf5f2a8a6fac09951c9a0ae32f89b4",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "e657be2e46e4eed656e02ffa45800b53500cf2984f3c0e099d0cd8a5c829d187",
+      "art_direction": "ee7cd8511210eea1331d0585b3dc9102d2bf587d64929d42f3c7b4c80741edf8",
+      "preserve": "cb4ad36568344c50dfcd3c5fa47b32ed82051bd7decbeaada50b5af1e9a8945c",
+      "avoid": "cbc1c76db31522127c9bb952d0f4b461a69562f16b5b53bb5c18b3d6cb033438",
+      "faces": "6d07a8397e26fd831f232817e3df6fc8207531c3050f9514d4622096558b5f9e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

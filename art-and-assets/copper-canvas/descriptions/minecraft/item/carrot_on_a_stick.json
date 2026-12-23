@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/carrot_on_a_stick",
+  "name": "Carrot on a Stick",
+  "family": "items.food",
+  "materials": [
+    "honey_oak",
+    "organic",
+    "stone"
+  ],
+  "identity": "A bent wooden fishing rod-like stick with a carrot tied near the lower end, angled up toward the upper right. The sprite has a single shaft, a small line of binding at the carrot, and no extra parts or openings.",
+  "art_direction": {
+    "composition": "Keep the long diagonal shaft slender and slightly stepped, with the carrot hanging close to the lower-left portion of the stick. Make the form read instantly as a carrot-on-a-stick icon in inventory scale.",
+    "palette": "Warm brown wood against bright carrot orange and muted green leaves, with a small grey binding accent and dark outline shadows. The overall read should be playful and earthy, with a little worn utility.",
+    "details": "Paint the shaft as a simple hand-carved stick with a few blocky facets and darker overlap shadows. The carrot should be compact and vivid, with a tiny green tuft and a pale tie where it meets the rod.",
+    "character": "A rough, practical bait-and-hook tool with a slightly whimsical farmhand feel. It should look handmade, lightweight, and ready for use.",
+    "silhouette": "Preserve the clear diagonal silhouette and the separate carrot mass near the lower end.",
+    "material_contrast": "Keep the wood matte and subdued while the carrot stays brighter and more saturated."
+  },
+  "preserve": [
+    "Single diagonal stick form.",
+    "Carrot attached near the lower end of the stick.",
+    "Small binding area where carrot meets the stick.",
+    "No additional fittings, blades, or openings."
+  ],
+  "avoid": [
+    "Do not turn it into a full fishing rod with reel or hook details.",
+    "Do not add extra vegetables, cords, or metal hardware beyond the tiny tie implied by the original."
+  ],
+  "faces": {
+    "minecraft:item/carrot_on_a_stick": {
+      "part": "entire inventory icon",
+      "direction": "A slender brown shaft runs diagonally from lower left toward upper right, with a compact orange carrot clustered near the lower end and a tiny green tuft at its tip."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact tie material is ambiguous at this scale; treat it as a small neutral fastening rather than a distinct object."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6813f3ca8469a143f9dac6b18445f4e89ebd0085915d656792ef05af096473ee",
+    "suggested_materials": [
+      "string"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "1d928dab2532d8537b21a477f6e340876300c0c7c282ce7af28bfcb8f26ab905",
+      "identity": "ae03de351e112bebb357037dcf1313b66a9f50c3b9815d0729311da3aea0c843",
+      "art_direction": "19f2a5b04075de0b8ad92b9799e4215c77dd70a478a06cb7e6ab032549ea28ee",
+      "preserve": "f20eb0655ce0f851e5b566815af7ca41e81e020ab241b5f193c43906ecb5b504",
+      "avoid": "cff2ea117e441b01d3cc9f78f89eec32481c7732f59db75fedfc8e2d3b8b1e1c",
+      "faces": "abfbced1c80fbdb84489b1ae19790c8f8d3f55ad1005ea244a9f62d3924aa212",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9fd78ba40c4fa2219e37e1da3654415a11d3fb8ee5057602f3c13f7653a28232"
+    }
+  }
+}

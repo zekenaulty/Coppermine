@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/vault/vault_side_large",
+  "name": "Vault Side Large",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "Large vault side panel: a tall rectangular metal wall section with a central horizontal seam, narrow bands at the top and bottom, and two vertical columns of small square fasteners or latches set into the surface. The sprite is a single flat side texture with no openings, and the hardware stays fixed in place as part of the panel's face.",
+  "art_direction": {
+    "composition": "Paint it as a broad forged-iron sheet with calm vertical plate segments, a strong midline joint, and thin reinforced caps at the top and bottom. Keep the whole surface flat and orthographic, with the metal’s structure suggested by seams, rivets and restrained wear rather than by heavy depth.",
+    "palette": "Cool graphite iron and pale alloy grey, with muted blue-grey body colour and bright worn edges on the bands and fittings. Use small darker recesses around seams and a few silvery highlights on exposed ridges.",
+    "details": "The face should read as a sturdy vault shell: vertical paneling, twin rows of square bolt heads, and crisp trim strips that frame the upper, middle and lower zones. Let the shading stay subtle and mechanical, with only light scuffing and contact wear near the fasteners and joints.",
+    "character": "Stolid, engineered, and a little austere, like a secure clockwork barrier built for a workshop strongroom.",
+    "wear": "Use selective edge polish and tiny chips on the trim, keeping the main plate largely clean and intact.",
+    "structure": "Emphasize the mid seam and the two horizontal bands so the panel feels assembled from interlocking vault components."
+  },
+  "preserve": [
+    "Tall rectangular side panel silhouette.",
+    "Central horizontal seam and separate top and bottom trim bands.",
+    "Two vertical columns of small square fasteners/latches.",
+    "No openings, windows, or moving parts added beyond the existing hardware placement."
+  ],
+  "avoid": [
+    "Organic wood grain or masonry blocks.",
+    "Curved or ornate framing that changes the hard industrial read.",
+    "Extra holes, sockets, vents, or new fittings."
+  ],
+  "faces": {
+    "create:block/vault/vault_side_large": {
+      "part": "upper panel field",
+      "direction": "A broad iron face with narrow vertical plate divisions, a slim bright cap along the top edge, and a small square fastener set left of center and another near the right side."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1f9df418e6350dddcf58df015a15814b647636d4c4706e8b5dae1fce41747e19",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "b51a418293c29d7c9ddaa07bd5a3520bbf5defcd2db2ca46ce4c85057d5ac4ea",
+      "art_direction": "fa27afd3f43993d9b8f3de211a634caa8ce6309646a48d599354aceb3d74042e",
+      "preserve": "0b79f4685a2b2268464436718068ec809cdf4bcad8d6d730edd98cb3e8c0c2d1",
+      "avoid": "a7733606ab012c0a514ce0f0a48c722cca77394445fb00aa8ec3b0c19403ead7",
+      "faces": "e5db2a99352c4cee313c1ab72b5ae24a7f39133f4eaeb3b34128f78258cd1f20",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

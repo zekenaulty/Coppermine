@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/attached_pumpkin_stem",
+  "name": "Attached Pumpkin Stem",
+  "family": "flora.plants",
+  "materials": [
+    "foliage"
+  ],
+  "identity": "A pumpkin stem in its attached state, a bent greenish stalk with the hooked tip pressed toward the pumpkin connection. The sprite reads as one thin stem silhouette with a small branching bend and a short lower shaft, tinted by biome.",
+  "art_direction": {
+    "composition": "Paint it as a single cut-out plant sprite with a narrow upright stalk, a leftward hook near the upper third, and a short lower stem dropping straight down. Keep the form compact and readable, with the attached bend clearly distinct from the ordinary stem version.",
+    "palette": "Muted pumpkin-vine greens with olive shadow shapes, a slightly yellowed highlight edge, and a darker mossy core in the shaded turns.",
+    "details": "Use chunky angular facets and small shadow blocks to suggest a crisp, living stem rather than a smooth rod. Keep the alpha cutout clean, with only the stalk itself visible and no added fruit, soil, or surrounding plant matter.",
+    "character": "A sturdy, slightly crooked vine joint, as if tension is pulling it toward the pumpkin it feeds. It should feel fresh, simple, and organic, with a subtle handcrafted Copper & Canvas charm.",
+    "lighting": "Keep the lighting even and flat, with one or two small contact-shadow shapes only where the stem bends back on itself.",
+    "tint": "Allow the biome tint to shift the greens gently, but preserve a clear darker core and lighter edge to keep the stem legible."
+  },
+  "preserve": [
+    "This is the attached pumpkin stem, not the free-standing stem.",
+    "Keep the thin, bent stalk silhouette and the short lower shaft.",
+    "Preserve the single-cutout sprite with transparent background and no extra parts."
+  ],
+  "avoid": [
+    "Do not add a pumpkin, leaf, flower, tendril, or soil base.",
+    "Do not turn it into a thick vine, a branch, or a full crop plant.",
+    "Do not add markings, textures of wood bark, or any port-like opening."
+  ],
+  "faces": {
+    "minecraft:block/attached_pumpkin_stem": {
+      "part": "stem body",
+      "direction": "A narrow bent stalk with a small hooked branch near the upper portion and a short descending shaft below, all shown as one flat plant silhouette on transparent background."
+    }
+  },
+  "shared": [
+    "minecraft:block/pumpkin_stem"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2c5ee9027ccdece14a535701669b5639139635ccb85ed1754477e82f69e508fc",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "3076deba36708a4efa1601fe6b49466921b336d40ebcf2218c8b864a354719a3",
+      "identity": "056a56f0af7f3712a768bd038e345adddad5c7db6e0d6994e9474e5ed7200f81",
+      "art_direction": "4c8818ae665141022f2a0d9ae46af1f9c21e32b1168cfc4ae4b82e49efd3558b",
+      "preserve": "520160575df4d9dd4a19f89c48419cc59fa304857b91934b1cca701fff0da048",
+      "avoid": "1a843b19aecad2f2e60d7fe667ff68437e92ddf69578229697913f03c5cca903",
+      "faces": "e965320f7c3e31d88d4ffd8f10c23d23b999e47b1717d0adbad0516c986a39af",
+      "shared": "259128eed84bf73b531f33ec3a637323d5498b5c1b073cad333dc5e384a0933f",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

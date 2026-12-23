@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:block/conduit_shaft",
+  "name": "Conduit Shaft",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "gold"
+  ],
+  "identity": "A vertical copper conduit shaft segment, a smooth cylindrical pipe-like core with narrow bright metal edging at the far left and right, repeating as the same texture on the up, down, north, and south faces. The silhouette reads as a rounded shaft with a bright central seam and darker copper body, with no openings or fittings.",
+  "art_direction": {
+    "composition": "Paint as a tall vertical copper run with a glowing central band, flanked by darker brushed copper planes and thin luminous trim at both edges. Keep the form plain and industrial, with the shaft itself doing all the recognition through its banding and bevels.",
+    "palette": "Warm salmon-copper body, orange-brown shadowing, and narrow gold highlights along the edges; the center line is brighter and slightly peach-toned. Use richer amber in recesses and restrained verdigris only if needed in tiny seam hints.",
+    "details": "The sprite is a single uninterrupted vertical strip with the same visual language across the full square, dominated by a bright central column and darker copper on both sides. Add subtle hammered-metal grain, slim edge bevels, and softly worn highlights, but no extra seams, ports, or attachments.",
+    "character": "Clean, refined clockwork metal with a warm furnace-bright core and polished but slightly weathered edges. It should feel like a manufactured conduit piece, sturdy and precise rather than decorative.",
+    "lighting": "Use gentle metallic sheen rather than emissive glow; the bright center should read as reflected light, not a powered opening.",
+    "surface": "Keep the texture vertically legible with long brushed strokes and minimal interruption, so the shaft reads clearly at a glance."
+  },
+  "preserve": [
+    "Single full-face shaft texture used identically on up, down, north, and south.",
+    "Vertical orientation with a bright central stripe and darker copper sides.",
+    "Thin bright metallic borders at the extreme left and right edges.",
+    "No openings, sockets, vents, handles, or separate hardware."
+  ],
+  "avoid": [
+    "Round holes or conduit mouths.",
+    "Riveted panels, straps, or segmented rings.",
+    "Heavy corrosion, pits, or ornate ornament.",
+    "Any text, symbols, or extra attachments."
+  ],
+  "faces": {
+    "coppermine:block/conduit_shaft": {
+      "part": "the shaft's main body running vertically through the full square",
+      "direction": "all four drawn-on faces, treated as one continuous cylindrical side surface with the same vertical copper banding"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the edge trim is intended as brass or polished copper; treat it as bright warm metal edging."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e52f88d84f3e60c6da7e5eecb304c5ea82e514565772a8c041c9eccf1330f258",
+    "suggested_materials": [
+      "polished_copper"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "ca51d96becb896b15f08ee62170ee32c165a5615b17188c763c7e0fe2af264ad",
+      "identity": "266c1c30f95f2b204e1fb7c0068cd28401063094e1d205403c95dd4c68c52822",
+      "art_direction": "7472fbf9e098e109d792f34c7dfd2aef1052a055b7805b9956c9cdfe44b42a9d",
+      "preserve": "5dffd4b39df4ce45a60bf019e1e3b7cf3d259625adf0cd3b3288039753fc4681",
+      "avoid": "d3663d0c669bb77088415a4dc79c031f2515083e1fe92a4e552d04a30017cd19",
+      "faces": "619403265217f1d0905f320f57431da8d22a0782d8bc4a4d541a90be97d0e33c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ec761d68b8d42b48e97877496980a02394dd912a061211b757b3a30951f62192"
+    }
+  }
+}

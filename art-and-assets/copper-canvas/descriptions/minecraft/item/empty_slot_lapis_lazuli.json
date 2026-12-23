@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/empty_slot_lapis_lazuli",
+  "name": "Empty Slot Lapis Lazuli",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A transparent inventory-slot marker shaped as a chunky lapis lazuli emblem, drawn as a single outlined glyph with open empty center and stepped corners.",
+  "art_direction": {
+    "composition": "Keep the icon as a flat, pixel-like symbol centered in its square, with the magenta placeholder treated as transparent emptiness around and through the form. The visible mark should read as a simple lapis-toned inset frame or rune-like slot token, not a full object.",
+    "palette": "Rich lapis blue-violet with darker indigo shadowing and a few brighter cobalt edges, set against full transparency.",
+    "details": "Paint the symbol with crisp stepped contours and small rectangular notches, preserving the hollow interior and the asymmetric upper-right and lower-left breaks. Let the fill stay broad and plain, with only minimal facet shading so it reads cleanly at inventory scale.",
+    "character": "Mechanical and jewel-like, like a tiny schematic badge stamped from polished lapis and left intentionally empty.",
+    "silhouette": "Preserve the blocky, angular outline and the central void exactly; the recognition cue is the hollow slot shape, not surface ornament.",
+    "shading": "Use only a few bold shadow shapes and a thin bright rim on select edges, keeping the interior flat enough to read clearly at 16x16."
+  },
+  "preserve": [
+    "Single 16x16 icon with transparent background.",
+    "Hollow, stepped lapis-slot silhouette with the same overall placement and asymmetry.",
+    "No added text, frame, or extra parts."
+  ],
+  "avoid": [
+    "Do not turn it into a gem, gem shard, or full item form.",
+    "Do not add any new openings, ports, rivets, or decorative motifs beyond the observed shape."
+  ],
+  "faces": {
+    "minecraft:item/empty_slot_lapis_lazuli": {
+      "part": "inventory icon",
+      "direction": "A flat hollow emblem made of a thick angular lapis-toned outline with a central empty cutout, stepped corners, and a broken lower-left and upper-right contour."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite reads as a UI placeholder or slot emblem rather than a physical crafted item; keep the interpretation abstract and icon-like."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9a20dc7647014731fe35589c91fc13abf47436571979fa5ce5d45eebdda29ef7",
+    "suggested_materials": [
+      "lapis_lazuli"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "b9143ec4e2e779d23045970fba96d138dc2cbf71e5e19ff37270bd60f3aef45a",
+      "art_direction": "e2f6aed1a84ff3cc689bf1e344ac1ba987097cd6d9d2ed07ee1f9b7371205cb5",
+      "preserve": "d7dbf2198c1efa636f8e25911dd8e5dc182a788b6c9f1acdc523897e2a312219",
+      "avoid": "642f12f16ee4336b004a4b6da4e77134a80594cafdd0c4f3cd0979f980c308db",
+      "faces": "1cafd42c364b6051d0a5f819418a4787378eb72ab932a483132188a33a2f2611",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b43215e9ab8aaab2f6f4c2ba0c3c15a57c47edb61b0ae2926a9dfc57ed0f494d"
+    }
+  }
+}

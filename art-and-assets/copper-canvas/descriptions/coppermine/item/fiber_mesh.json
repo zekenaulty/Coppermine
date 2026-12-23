@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/fiber_mesh",
+  "name": "Fiber Mesh",
+  "family": "items.materials",
+  "materials": [
+    "honey_oak",
+    "andesite_alloy",
+    "paper"
+  ],
+  "identity": "A small square fiber mesh item, read as a woven or lattice-like panel with a bordered frame and a pale knotted center. It is shown front-on as a single inventory icon with transparent corners around the square shape.",
+  "art_direction": {
+    "composition": "A compact square with a warm wood-toned outer border, a cool pale-grey lattice across the middle, and a few darker tie points that suggest the mesh intersections. Keep the silhouette crisp and flat, with the center read as woven structure rather than a solid plate.",
+    "palette": "Honey-brown and tan around the edge, muted grey-green in the woven core, with small charcoal joints and a couple of bright pale highlights. Use restrained contrast so the mesh reads cleanly against transparency.",
+    "details": "The sprite shows a square frame enclosing a regular grid of fibre strands, with the woven areas alternating between light and darker grey blocks. There are visible open gaps at the corners and along the grid, and no extra fittings, text, or decoration.",
+    "character": "Practical and handmade, like a durable utility mesh cut from coarse fibres and lightly edged with wood. It should feel sturdy but lightweight, with simple workshop craft rather than ornament.",
+    "texture": "Paint the strands with flat, slightly fibrous strokes and small shadow blocks where threads cross, keeping the weave readable at a glance."
+  },
+  "preserve": [
+    "Square item silhouette with transparent background",
+    "Outer warm-brown border around the mesh",
+    "Central pale woven grid with darker crossing joints",
+    "Front-facing flat icon layout"
+  ],
+  "avoid": [
+    "Adding any new holes, handles, cords, or hardware",
+    "Making the mesh look like cloth drape or a full sheet of fabric",
+    "Perspective tilt or 3D depth"
+  ],
+  "faces": {
+    "coppermine:item/fiber_mesh": {
+      "part": "the whole item face",
+      "direction": "Front view: a bordered square mesh panel with a warm wood-toned rim, a pale woven lattice filling most of the center, and darker nodes at the strand crossings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "21f473f81f1516399b1ba079b4f33f8ab114911d2c40cfe5a49ae91217979985",
+    "suggested_materials": [
+      "fiber"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "23789eb3f2731d3a5dfb0d9bf2aedfac5ca2771670e4f0ac13fbffb8641b6711",
+      "identity": "adbb10ec1b356b6e13d629070dae2eb04933b0ef13d4bbdd1bb8c34714c0d454",
+      "art_direction": "185c4f23309ec8fd90a876db4ce3a7b67ddc60af7511a8bde9274f239d5dbff5",
+      "preserve": "f680e449a7a59795787fc9eab82fd82beb2f0ce2154df66da9663396d7256d3c",
+      "avoid": "6fb2c6683a10f5948d26882e49482936fe5bdec54beff9b399214eca27c5b95e",
+      "faces": "383b43129ba974c97d8894afe7197d0db785127048c815185525b707fc685922",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

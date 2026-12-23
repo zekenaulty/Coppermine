@@ -1,0 +1,81 @@
+{
+  "asset": "create:block/andesite_door",
+  "name": "Andesite Door",
+  "family": "architecture.doors",
+  "materials": [
+    "andesite_alloy",
+    "stained_timber",
+    "iron",
+    "glass"
+  ],
+  "identity": "A hinged andesite door leaf for a Create machine, built as a two-block tall doorway panel with a central seam and visible fold line. It reads as a solid metal-and-timber industrial door with a framed outer border, paired inner panels, and the hinge/handle layout kept exactly where the original places them.",
+  "art_direction": {
+    "composition": "Use a square, flat orthographic door layout with a heavy grey alloy frame around warm brown wooden infill. Keep the central vertical split, the narrow metal spine, and the lower hardware accents aligned to the original silhouette and state.",
+    "palette": "Cool pale grey-green metal, darker graphite joints, and muted brown timber, with small brushed highlights and restrained shadow blocks. For the lit item icon, add a cool cyan-blue sheen across the glassy inset areas while keeping the rest subdued.",
+    "details": "The block textures should emphasize crisp chamfers, riveted corners, and slightly worn contact edges on the alloy frame, while the wood panels stay smooth with long straight grain. The side texture is mostly narrow bands and joints, and the item icon shows the full door front-on with a centered inset window-like opening and the same metal frame language.",
+    "character": "Plain, sturdy, and engineered rather than decorative, like workshop hardware made to survive repeated use. It should feel precise, weighty, and clean, with only modest wear at edges and moving joints.",
+    "metal_language": "Use pale matte alloy for the frame and darker graphite shading in overlap zones; keep the rivet and seam structure crisp but sparse.",
+    "wood_language": "Render the inset panels as straight-grained stained boards with softened edges, avoiding rustic knots or carved ornament.",
+    "item_icon": "The inventory icon should read immediately as the same door, with the front face centered and the opening/inset shape clearly visible."
+  },
+  "preserve": [
+    "Two-block-tall hinged door leaf.",
+    "Central vertical split between the two halves.",
+    "Top, bottom, and side frame positions as in the original.",
+    "Hinge/strap and handle placement exactly where the original shows them.",
+    "No new holes, ports, or fittings.",
+    "The door’s silhouette and state readability."
+  ],
+  "avoid": [
+    "Decorative motifs or engraving.",
+    "Extra panels, vents, or mechanical ports not in the source.",
+    "Perspective, background, or scene elements.",
+    "Heavy damage, rust blooms, or ornate fantasy trim."
+  ],
+  "faces": {
+    "create:block/andesite_door_bottom": {
+      "part": "east, west",
+      "direction": "The lower half of the door, showing the main framed leaf with two broad wooden infill sections and the central seam between them. Paint the outer border as pale andesite alloy with darker inner edges, and keep the wood panels warm and vertical-grained.",
+      "linked": "create:block/andesite_door_top"
+    },
+    "create:block/andesite_door_side": {
+      "part": "north, south",
+      "direction": "The thin edge profile of the door, broken into stacked horizontal bands that indicate the top edge, central body, and lower edge. Keep it mostly grey metal with narrow darker joints and only the original banding, with no openings or added hardware."
+    },
+    "create:block/andesite_door_top": {
+      "part": "east, west",
+      "direction": "The upper half of the door, matching the lower half’s framed construction but reserved for the top leaf region. Show the same metal edging and wood infill logic, with the upper border and seam alignment preserved exactly."
+    },
+    "create:item/andesite_door": {
+      "part": "inventory icon",
+      "direction": "The inventory icon of the full door, front-on and centered, with the warm brown door face framed by pale alloy and a narrow pale inset opening/transparent panel in the middle. Keep the icon crisp and readable, with the same industrial hinge-and-frame language as the block textures."
+    }
+  },
+  "shared": [
+    "create:block/andesite_casing"
+  ],
+  "uncertain": [
+    "Whether the item icon’s pale center is intended as glass or a stylized opening; keep it light and readable without inventing new structure."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0f097cc1f16d702716511395149f491e1c1cf6f26d0042a212fb72f02aac2b2c",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "54de03f50076110c4289d8a199c080095561db8d02bdcda16c59875681336924",
+      "identity": "13662a033a4f2b9e56c1e46a8b397b4957444a3bfa3fdfe4e91d3cca1ff0159b",
+      "art_direction": "aa636e193c54dc387698204ff5525aa78842f7f25b5cb721a47fbefc2030a8ae",
+      "preserve": "1bea9ce6d35e7bf907f3e98b3d8679bbadb4e2cdea95a7df18c3105cba6917d2",
+      "avoid": "d2d89b7bc8ca7086bd66c49784d9d8bd2b7e2ff9f4c3a3cf702c8103c03e218f",
+      "faces": "6007852a2af20f9ef327d1221f3d3f1f52e432baedba513aa05160728bec6f57",
+      "shared": "15b3bdf2d1efd77250d964b0aefeb340fae60ffd1875984cc6a74d1df2e0b0ca",
+      "uncertain": "03df451aac9c8ecb64f85ee08535beac9c5f0ec9c30d362bd8593499e317bab8"
+    }
+  }
+}

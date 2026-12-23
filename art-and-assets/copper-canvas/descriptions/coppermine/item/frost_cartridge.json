@@ -1,0 +1,63 @@
+{
+  "asset": "coppermine:item/frost_cartridge",
+  "name": "Frost Cartridge",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "glass",
+    "slate"
+  ],
+  "identity": "A compact frost cartridge, like a small capped canister or tank section with a rounded body and dark fittings at the lower corners. Its silhouette is squat and slightly faceted, with a pale top, a darker lower band, and two black side tabs that read as mounting or grip points.",
+  "art_direction": {
+    "composition": "Paint it as a small, dense mechanical component with a cool pale cap and a darker mid-body, keeping the chunky rounded octagonal profile. Use bold contact shadows where the side tabs meet the shell and leave the center planes broad and calm.",
+    "palette": "Cold blue-grey and silver-white, with deeper slate shadows and a few near-black accents; keep the look frosty, metallic, and subdued.",
+    "details": "The sprite reads as a sealed cartridge rather than a bottle, with no visible nozzle or label. Keep the lower black protrusions as part of the object’s recognisable shape, and suggest a chilly glazed surface with only a few bright edge hits.",
+    "character": "Sturdy, refrigerated, and utilitarian, like a precision fuel cell made for keeping something frozen.",
+    "surface": "Use smooth metallic planes broken by a few faceted highlights, with the brightest area near the upper left and cooler shadow mass below.",
+    "edges": "Keep the outline crisp and slightly irregular, so the object feels hand-built rather than perfectly machined."
+  },
+  "preserve": [
+    "Small rounded cartridge shape.",
+    "Pale top cap with a darker middle band.",
+    "Two dark lower side protrusions/tabs, one on each side.",
+    "No opening, spout, or visible moving parts.",
+    "Front-on item icon with transparent background."
+  ],
+  "avoid": [
+    "Adding labels, seams that imply a lid, or any nozzle-like opening.",
+    "Turning it into a bottle, potion, or grenade shape.",
+    "Adding extra attachments beyond the two lower side tabs."
+  ],
+  "faces": {
+    "coppermine:item/frost_cartridge": {
+      "part": "Whole item sprite",
+      "direction": "Front-on inventory view of the cartridge body, showing the pale frosted cap above a darker blue-grey shell with black lower side tabs; paint the upper planes brightest and keep the center mass rounded and sealed."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material read is partly ambiguous; it may be a frosted metal-and-glass cartridge with dark iron fittings.",
+    "The pale top highlight could represent ice or a reflective cap rather than a separate part."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cf33a58a68ba0e801bf8ccd3e5c2255912d58057046211c6217d5280119f6368",
+    "suggested_materials": [
+      "blue ice"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "936fd613902636b0088fca01a9ee52b5ee6fe2cdbba3a4efd08f03c0bbaf619e",
+      "identity": "55415de653b95f4c7ff44174cdb5161241480f014c089c2881c7246655552847",
+      "art_direction": "3654df81fc37f1e64d7bd300b5ac356b707df1a32f961a7b4412d9679b017777",
+      "preserve": "fa0e2d204eb3bdc72e60308701d18d4fcaabe7719bead463670d0f0582bd8265",
+      "avoid": "3e593df50eba3ac12b8fef5c597e147cbc2851798ed76f7fc73f616dc699e9b5",
+      "faces": "e8b7a7e96ae645cee2c245a59de0f568206d643dc533d8c88bc1011cce40b076",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c19355b70847c69d2eee84bf82b7e3333d1abedb6071b194833cfa3a6e8e2688"
+    }
+  }
+}

@@ -1,0 +1,7094 @@
+{
+ "about": "Paint plan for minecraft-block (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-block.json and the descriptions: 344 individual, 552 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "undescribed": [],
+ "jobs": [
+  {
+   "target": "minecraft:block/acacia_door_top",
+   "kind": "door",
+   "object": "minecraft:block/acacia_door",
+   "bottom": "minecraft:block/acacia_door_bottom"
+  },
+  {
+   "target": "minecraft:item/acacia_door",
+   "kind": "silhouette",
+   "object": "minecraft:block/acacia_door"
+  },
+  {
+   "target": "minecraft:block/acacia_trapdoor",
+   "kind": "guided",
+   "object": "minecraft:block/acacia_trapdoor",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/amethyst_block",
+   "kind": "guided",
+   "object": "minecraft:block/amethyst_block"
+  },
+  {
+   "target": "minecraft:block/amethyst_cluster",
+   "kind": "guided",
+   "object": "minecraft:block/amethyst_cluster"
+  },
+  {
+   "target": "minecraft:block/ancient_debris_side",
+   "kind": "guided",
+   "object": "minecraft:block/ancient_debris"
+  },
+  {
+   "target": "minecraft:block/ancient_debris_top",
+   "kind": "guided",
+   "object": "minecraft:block/ancient_debris"
+  },
+  {
+   "target": "minecraft:block/andesite",
+   "kind": "tile",
+   "object": "minecraft:block/andesite"
+  },
+  {
+   "target": "minecraft:block/bamboo_door_top",
+   "kind": "door",
+   "object": "minecraft:block/bamboo_door",
+   "bottom": "minecraft:block/bamboo_door_bottom"
+  },
+  {
+   "target": "minecraft:item/bamboo_door",
+   "kind": "silhouette",
+   "object": "minecraft:block/bamboo_door"
+  },
+  {
+   "target": "minecraft:block/bamboo_fence",
+   "kind": "guided",
+   "object": "minecraft:block/bamboo_fence",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/bamboo_fence_particle",
+   "kind": "layout",
+   "object": "minecraft:block/bamboo_fence",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/bamboo_fence_gate",
+   "kind": "guided",
+   "object": "minecraft:block/bamboo_fence_gate"
+  },
+  {
+   "target": "minecraft:block/bamboo_fence_gate_particle",
+   "kind": "guided",
+   "object": "minecraft:block/bamboo_fence_gate"
+  },
+  {
+   "target": "minecraft:block/bamboo_mosaic",
+   "kind": "layout",
+   "object": "minecraft:block/bamboo_mosaic",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/bamboo_trapdoor",
+   "kind": "guided",
+   "object": "minecraft:block/bamboo_trapdoor"
+  },
+  {
+   "target": "minecraft:block/basalt_side",
+   "kind": "tile",
+   "object": "minecraft:block/basalt"
+  },
+  {
+   "target": "minecraft:block/basalt_top",
+   "kind": "tile",
+   "object": "minecraft:block/basalt"
+  },
+  {
+   "target": "minecraft:block/bedrock",
+   "kind": "tile",
+   "object": "minecraft:block/bedrock"
+  },
+  {
+   "target": "minecraft:block/beehive_end",
+   "kind": "layout",
+   "object": "minecraft:block/beehive",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/beehive_front",
+   "kind": "layout",
+   "object": "minecraft:block/beehive",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/beehive_front_honey",
+   "kind": "layout",
+   "object": "minecraft:block/beehive",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/beehive_side",
+   "kind": "layout",
+   "object": "minecraft:block/beehive",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/birch_door_top",
+   "kind": "door",
+   "object": "minecraft:block/birch_door",
+   "bottom": "minecraft:block/birch_door_bottom"
+  },
+  {
+   "target": "minecraft:item/birch_door",
+   "kind": "silhouette",
+   "object": "minecraft:block/birch_door"
+  },
+  {
+   "target": "minecraft:block/birch_log",
+   "kind": "guided",
+   "object": "minecraft:block/birch_log"
+  },
+  {
+   "target": "minecraft:block/birch_log_top",
+   "kind": "guided",
+   "object": "minecraft:block/birch_log"
+  },
+  {
+   "target": "minecraft:block/birch_trapdoor",
+   "kind": "layout",
+   "object": "minecraft:block/birch_trapdoor",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/black_concrete_powder",
+   "kind": "tile",
+   "object": "minecraft:block/black_concrete_powder"
+  },
+  {
+   "target": "minecraft:block/black_glazed_terracotta",
+   "kind": "guided",
+   "object": "minecraft:block/black_glazed_terracotta"
+  },
+  {
+   "target": "minecraft:block/blackstone",
+   "kind": "tile",
+   "object": "minecraft:block/blackstone"
+  },
+  {
+   "target": "minecraft:block/blackstone_top",
+   "kind": "tile",
+   "object": "minecraft:block/blackstone"
+  },
+  {
+   "target": "minecraft:block/blast_furnace_front_on",
+   "kind": "guided",
+   "object": "minecraft:block/blast_furnace"
+  },
+  {
+   "target": "minecraft:block/blue_concrete_powder",
+   "kind": "tile",
+   "object": "minecraft:block/blue_concrete_powder"
+  },
+  {
+   "target": "minecraft:block/blue_glazed_terracotta",
+   "kind": "guided",
+   "object": "minecraft:block/blue_glazed_terracotta"
+  },
+  {
+   "target": "minecraft:block/blue_ice",
+   "kind": "tile",
+   "object": "minecraft:block/blue_ice"
+  },
+  {
+   "target": "minecraft:block/bone_block_side",
+   "kind": "tile",
+   "object": "minecraft:block/bone_block"
+  },
+  {
+   "target": "minecraft:block/bone_block_top",
+   "kind": "tile",
+   "object": "minecraft:block/bone_block"
+  },
+  {
+   "target": "minecraft:block/bricks",
+   "kind": "guided",
+   "object": "minecraft:block/bricks"
+  },
+  {
+   "target": "minecraft:block/brown_concrete_powder",
+   "kind": "tile",
+   "object": "minecraft:block/brown_concrete_powder"
+  },
+  {
+   "target": "minecraft:block/brown_glazed_terracotta",
+   "kind": "guided",
+   "object": "minecraft:block/brown_glazed_terracotta"
+  },
+  {
+   "target": "minecraft:block/budding_amethyst",
+   "kind": "guided",
+   "object": "minecraft:block/budding_amethyst"
+  },
+  {
+   "target": "minecraft:block/calcite",
+   "kind": "tile",
+   "object": "minecraft:block/calcite"
+  },
+  {
+   "target": "minecraft:block/campfire_fire",
+   "kind": "guided",
+   "object": "minecraft:block/campfire",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/campfire_log",
+   "kind": "guided",
+   "object": "minecraft:block/campfire",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/campfire_log_lit",
+   "kind": "layout",
+   "object": "minecraft:block/campfire",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:item/campfire",
+   "kind": "silhouette",
+   "object": "minecraft:block/campfire",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/cherry_door_top",
+   "kind": "door",
+   "object": "minecraft:block/cherry_door",
+   "bottom": "minecraft:block/cherry_door_bottom"
+  },
+  {
+   "target": "minecraft:item/cherry_door",
+   "kind": "silhouette",
+   "object": "minecraft:block/cherry_door"
+  },
+  {
+   "target": "minecraft:block/cherry_log",
+   "kind": "guided",
+   "object": "minecraft:block/cherry_log"
+  },
+  {
+   "target": "minecraft:block/cherry_log_top",
+   "kind": "guided",
+   "object": "minecraft:block/cherry_log"
+  },
+  {
+   "target": "minecraft:block/cherry_trapdoor",
+   "kind": "guided",
+   "object": "minecraft:block/cherry_trapdoor"
+  },
+  {
+   "target": "minecraft:block/chiseled_bookshelf_empty",
+   "kind": "layout",
+   "object": "minecraft:block/chiseled_bookshelf",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/chiseled_bookshelf_occupied",
+   "kind": "layout",
+   "object": "minecraft:block/chiseled_bookshelf",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/chiseled_bookshelf_side",
+   "kind": "layout",
+   "object": "minecraft:block/chiseled_bookshelf",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/chiseled_bookshelf_top",
+   "kind": "layout",
+   "object": "minecraft:block/chiseled_bookshelf",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/chiseled_deepslate",
+   "kind": "guided",
+   "object": "minecraft:block/chiseled_deepslate"
+  },
+  {
+   "target": "minecraft:block/chiseled_nether_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/chiseled_nether_bricks"
+  },
+  {
+   "target": "minecraft:block/chiseled_polished_blackstone",
+   "kind": "guided",
+   "object": "minecraft:block/chiseled_polished_blackstone"
+  },
+  {
+   "target": "minecraft:block/chiseled_quartz_block",
+   "kind": "guided",
+   "object": "minecraft:block/chiseled_quartz_block"
+  },
+  {
+   "target": "minecraft:block/chiseled_quartz_block_top",
+   "kind": "guided",
+   "object": "minecraft:block/chiseled_quartz_block"
+  },
+  {
+   "target": "minecraft:block/chiseled_red_sandstone",
+   "kind": "guided",
+   "object": "minecraft:block/chiseled_red_sandstone"
+  },
+  {
+   "target": "minecraft:block/chiseled_sandstone",
+   "kind": "guided",
+   "object": "minecraft:block/chiseled_sandstone"
+  },
+  {
+   "target": "minecraft:block/chiseled_stone_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/chiseled_stone_bricks"
+  },
+  {
+   "target": "minecraft:block/chiseled_tuff",
+   "kind": "guided",
+   "object": "minecraft:block/chiseled_tuff"
+  },
+  {
+   "target": "minecraft:block/chiseled_tuff_top",
+   "kind": "guided",
+   "object": "minecraft:block/chiseled_tuff"
+  },
+  {
+   "target": "minecraft:block/chiseled_tuff_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/chiseled_tuff_bricks"
+  },
+  {
+   "target": "minecraft:block/chiseled_tuff_bricks_top",
+   "kind": "guided",
+   "object": "minecraft:block/chiseled_tuff_bricks"
+  },
+  {
+   "target": "minecraft:block/clay",
+   "kind": "tile",
+   "object": "minecraft:block/clay"
+  },
+  {
+   "target": "minecraft:block/coal_block",
+   "kind": "tile",
+   "object": "minecraft:block/coal_block"
+  },
+  {
+   "target": "minecraft:block/coal_ore",
+   "kind": "guided",
+   "object": "minecraft:block/coal_ore"
+  },
+  {
+   "target": "minecraft:block/coarse_dirt",
+   "kind": "tile",
+   "object": "minecraft:block/coarse_dirt"
+  },
+  {
+   "target": "minecraft:block/cobbled_deepslate",
+   "kind": "tile",
+   "object": "minecraft:block/cobbled_deepslate"
+  },
+  {
+   "target": "minecraft:block/cobblestone",
+   "kind": "tile",
+   "object": "minecraft:block/cobblestone"
+  },
+  {
+   "target": "minecraft:block/composter_bottom",
+   "kind": "layout",
+   "object": "minecraft:block/composter",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/composter_compost",
+   "kind": "guided",
+   "object": "minecraft:block/composter",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/composter_ready",
+   "kind": "guided",
+   "object": "minecraft:block/composter",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/composter_side",
+   "kind": "layout",
+   "object": "minecraft:block/composter",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/composter_top",
+   "kind": "guided",
+   "object": "minecraft:block/composter",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/copper_door_top",
+   "kind": "door",
+   "object": "minecraft:block/copper_door",
+   "bottom": "minecraft:block/copper_door_bottom"
+  },
+  {
+   "target": "minecraft:item/copper_door",
+   "kind": "silhouette",
+   "object": "minecraft:block/copper_door"
+  },
+  {
+   "target": "minecraft:block/copper_ore",
+   "kind": "guided",
+   "object": "minecraft:block/copper_ore"
+  },
+  {
+   "target": "minecraft:block/cracked_deepslate_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/cracked_deepslate_bricks"
+  },
+  {
+   "target": "minecraft:block/cracked_deepslate_tiles",
+   "kind": "guided",
+   "object": "minecraft:block/cracked_deepslate_tiles"
+  },
+  {
+   "target": "minecraft:block/cracked_nether_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/cracked_nether_bricks"
+  },
+  {
+   "target": "minecraft:block/cracked_polished_blackstone_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/cracked_polished_blackstone_bricks"
+  },
+  {
+   "target": "minecraft:block/cracked_stone_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/cracked_stone_bricks"
+  },
+  {
+   "target": "minecraft:block/crimson_door_top",
+   "kind": "door",
+   "object": "minecraft:block/crimson_door",
+   "bottom": "minecraft:block/crimson_door_bottom"
+  },
+  {
+   "target": "minecraft:item/crimson_door",
+   "kind": "silhouette",
+   "object": "minecraft:block/crimson_door"
+  },
+  {
+   "target": "minecraft:block/crimson_nylium",
+   "kind": "tile",
+   "object": "minecraft:block/crimson_nylium"
+  },
+  {
+   "target": "minecraft:block/crimson_nylium_side",
+   "kind": "tile",
+   "object": "minecraft:block/crimson_nylium"
+  },
+  {
+   "target": "minecraft:block/crimson_stem",
+   "kind": "guided",
+   "object": "minecraft:block/crimson_stem"
+  },
+  {
+   "target": "minecraft:block/crimson_stem_top",
+   "kind": "guided",
+   "object": "minecraft:block/crimson_stem"
+  },
+  {
+   "target": "minecraft:block/crimson_trapdoor",
+   "kind": "guided",
+   "object": "minecraft:block/crimson_trapdoor"
+  },
+  {
+   "target": "minecraft:block/crying_obsidian",
+   "kind": "tile",
+   "object": "minecraft:block/crying_obsidian"
+  },
+  {
+   "target": "minecraft:block/cut_red_sandstone",
+   "kind": "guided",
+   "object": "minecraft:block/cut_red_sandstone"
+  },
+  {
+   "target": "minecraft:block/cut_sandstone",
+   "kind": "guided",
+   "object": "minecraft:block/cut_sandstone"
+  },
+  {
+   "target": "minecraft:block/cyan_concrete_powder",
+   "kind": "tile",
+   "object": "minecraft:block/cyan_concrete_powder"
+  },
+  {
+   "target": "minecraft:block/cyan_glazed_terracotta",
+   "kind": "guided",
+   "object": "minecraft:block/cyan_glazed_terracotta"
+  },
+  {
+   "target": "minecraft:block/dark_oak_door_top",
+   "kind": "door",
+   "object": "minecraft:block/dark_oak_door",
+   "bottom": "minecraft:block/dark_oak_door_bottom"
+  },
+  {
+   "target": "minecraft:item/dark_oak_door",
+   "kind": "silhouette",
+   "object": "minecraft:block/dark_oak_door"
+  },
+  {
+   "target": "minecraft:block/dark_oak_log",
+   "kind": "guided",
+   "object": "minecraft:block/dark_oak_log"
+  },
+  {
+   "target": "minecraft:block/dark_oak_log_top",
+   "kind": "guided",
+   "object": "minecraft:block/dark_oak_log"
+  },
+  {
+   "target": "minecraft:block/dark_oak_trapdoor",
+   "kind": "layout",
+   "object": "minecraft:block/dark_oak_trapdoor",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/dark_prismarine",
+   "kind": "guided",
+   "object": "minecraft:block/dark_prismarine"
+  },
+  {
+   "target": "minecraft:block/dead_tube_coral_block",
+   "kind": "tile",
+   "object": "minecraft:block/dead_tube_coral_block"
+  },
+  {
+   "target": "minecraft:block/debug",
+   "kind": "guided",
+   "object": "minecraft:block/debug"
+  },
+  {
+   "target": "minecraft:block/deepslate",
+   "kind": "tile",
+   "object": "minecraft:block/deepslate"
+  },
+  {
+   "target": "minecraft:block/deepslate_top",
+   "kind": "tile",
+   "object": "minecraft:block/deepslate"
+  },
+  {
+   "target": "minecraft:block/deepslate_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/deepslate_bricks"
+  },
+  {
+   "target": "minecraft:block/deepslate_coal_ore",
+   "kind": "guided",
+   "object": "minecraft:block/deepslate_coal_ore"
+  },
+  {
+   "target": "minecraft:block/deepslate_copper_ore",
+   "kind": "guided",
+   "object": "minecraft:block/deepslate_copper_ore"
+  },
+  {
+   "target": "minecraft:block/deepslate_diamond_ore",
+   "kind": "guided",
+   "object": "minecraft:block/deepslate_diamond_ore"
+  },
+  {
+   "target": "minecraft:block/deepslate_emerald_ore",
+   "kind": "guided",
+   "object": "minecraft:block/deepslate_emerald_ore"
+  },
+  {
+   "target": "minecraft:block/deepslate_gold_ore",
+   "kind": "guided",
+   "object": "minecraft:block/deepslate_gold_ore"
+  },
+  {
+   "target": "minecraft:block/deepslate_iron_ore",
+   "kind": "guided",
+   "object": "minecraft:block/deepslate_iron_ore"
+  },
+  {
+   "target": "minecraft:block/deepslate_lapis_ore",
+   "kind": "guided",
+   "object": "minecraft:block/deepslate_lapis_ore"
+  },
+  {
+   "target": "minecraft:block/deepslate_redstone_ore",
+   "kind": "guided",
+   "object": "minecraft:block/deepslate_redstone_ore"
+  },
+  {
+   "target": "minecraft:block/deepslate_tiles",
+   "kind": "tile",
+   "object": "minecraft:block/deepslate_tiles"
+  },
+  {
+   "target": "minecraft:block/diamond_block",
+   "kind": "guided",
+   "object": "minecraft:block/diamond_block"
+  },
+  {
+   "target": "minecraft:block/diamond_ore",
+   "kind": "guided",
+   "object": "minecraft:block/diamond_ore"
+  },
+  {
+   "target": "minecraft:block/diorite",
+   "kind": "tile",
+   "object": "minecraft:block/diorite"
+  },
+  {
+   "target": "minecraft:block/dirt",
+   "kind": "tile",
+   "object": "minecraft:block/dirt"
+  },
+  {
+   "target": "minecraft:block/dirt_path_side",
+   "kind": "guided",
+   "object": "minecraft:block/dirt_path"
+  },
+  {
+   "target": "minecraft:block/dirt_path_top",
+   "kind": "tile",
+   "object": "minecraft:block/dirt_path"
+  },
+  {
+   "target": "minecraft:block/dragon_egg",
+   "kind": "tile",
+   "object": "minecraft:block/dragon_egg"
+  },
+  {
+   "target": "minecraft:block/dripstone_block",
+   "kind": "tile",
+   "object": "minecraft:block/dripstone_block"
+  },
+  {
+   "target": "minecraft:block/emerald_block",
+   "kind": "guided",
+   "object": "minecraft:block/emerald_block"
+  },
+  {
+   "target": "minecraft:block/emerald_ore",
+   "kind": "guided",
+   "object": "minecraft:block/emerald_ore"
+  },
+  {
+   "target": "minecraft:block/end_portal_frame_eye",
+   "kind": "guided",
+   "object": "minecraft:block/end_portal_frame"
+  },
+  {
+   "target": "minecraft:block/end_portal_frame_side",
+   "kind": "guided",
+   "object": "minecraft:block/end_portal_frame"
+  },
+  {
+   "target": "minecraft:block/end_portal_frame_top",
+   "kind": "guided",
+   "object": "minecraft:block/end_portal_frame"
+  },
+  {
+   "target": "minecraft:block/end_stone",
+   "kind": "tile",
+   "object": "minecraft:block/end_stone"
+  },
+  {
+   "target": "minecraft:block/end_stone_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/end_stone_bricks"
+  },
+  {
+   "target": "minecraft:block/farmland",
+   "kind": "tile",
+   "object": "minecraft:block/farmland"
+  },
+  {
+   "target": "minecraft:block/farmland_moist",
+   "kind": "tile",
+   "object": "minecraft:block/farmland"
+  },
+  {
+   "target": "minecraft:block/furnace_front",
+   "kind": "guided",
+   "object": "minecraft:block/furnace"
+  },
+  {
+   "target": "minecraft:block/furnace_front_on",
+   "kind": "guided",
+   "object": "minecraft:block/furnace"
+  },
+  {
+   "target": "minecraft:block/furnace_side",
+   "kind": "guided",
+   "object": "minecraft:block/furnace"
+  },
+  {
+   "target": "minecraft:block/furnace_top",
+   "kind": "guided",
+   "object": "minecraft:block/furnace"
+  },
+  {
+   "target": "minecraft:block/gilded_blackstone",
+   "kind": "tile",
+   "object": "minecraft:block/gilded_blackstone"
+  },
+  {
+   "target": "minecraft:block/gold_ore",
+   "kind": "guided",
+   "object": "minecraft:block/gold_ore"
+  },
+  {
+   "target": "minecraft:block/granite",
+   "kind": "tile",
+   "object": "minecraft:block/granite"
+  },
+  {
+   "target": "minecraft:block/grass_block_side",
+   "kind": "tile",
+   "object": "minecraft:block/grass_block"
+  },
+  {
+   "target": "minecraft:block/grass_block_side_overlay",
+   "kind": "guided",
+   "object": "minecraft:block/grass_block"
+  },
+  {
+   "target": "minecraft:block/grass_block_snow",
+   "kind": "tile",
+   "object": "minecraft:block/grass_block"
+  },
+  {
+   "target": "minecraft:block/grass_block_top",
+   "kind": "tile",
+   "object": "minecraft:block/grass_block"
+  },
+  {
+   "target": "minecraft:block/gravel",
+   "kind": "tile",
+   "object": "minecraft:block/gravel"
+  },
+  {
+   "target": "minecraft:block/gray_concrete_powder",
+   "kind": "tile",
+   "object": "minecraft:block/gray_concrete_powder"
+  },
+  {
+   "target": "minecraft:block/gray_glazed_terracotta",
+   "kind": "guided",
+   "object": "minecraft:block/gray_glazed_terracotta"
+  },
+  {
+   "target": "minecraft:block/green_concrete_powder",
+   "kind": "tile",
+   "object": "minecraft:block/green_concrete_powder"
+  },
+  {
+   "target": "minecraft:block/green_glazed_terracotta",
+   "kind": "guided",
+   "object": "minecraft:block/green_glazed_terracotta"
+  },
+  {
+   "target": "minecraft:block/ice",
+   "kind": "tile",
+   "object": "minecraft:block/ice"
+  },
+  {
+   "target": "minecraft:block/iron_ore",
+   "kind": "guided",
+   "object": "minecraft:block/iron_ore"
+  },
+  {
+   "target": "minecraft:block/jungle_door_top",
+   "kind": "door",
+   "object": "minecraft:block/jungle_door",
+   "bottom": "minecraft:block/jungle_door_bottom"
+  },
+  {
+   "target": "minecraft:item/jungle_door",
+   "kind": "silhouette",
+   "object": "minecraft:block/jungle_door"
+  },
+  {
+   "target": "minecraft:block/jungle_log",
+   "kind": "guided",
+   "object": "minecraft:block/jungle_log"
+  },
+  {
+   "target": "minecraft:block/jungle_log_top",
+   "kind": "guided",
+   "object": "minecraft:block/jungle_log"
+  },
+  {
+   "target": "minecraft:block/jungle_trapdoor",
+   "kind": "guided",
+   "object": "minecraft:block/jungle_trapdoor",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/kelp",
+   "kind": "silhouette",
+   "object": "minecraft:block/kelp"
+  },
+  {
+   "target": "minecraft:block/ladder",
+   "kind": "guided",
+   "object": "minecraft:block/ladder",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/lantern",
+   "kind": "guided",
+   "object": "minecraft:block/lantern"
+  },
+  {
+   "target": "minecraft:block/lapis_block",
+   "kind": "guided",
+   "object": "minecraft:block/lapis_block"
+  },
+  {
+   "target": "minecraft:block/lapis_ore",
+   "kind": "guided",
+   "object": "minecraft:block/lapis_ore"
+  },
+  {
+   "target": "minecraft:block/large_amethyst_bud",
+   "kind": "guided",
+   "object": "minecraft:block/large_amethyst_bud"
+  },
+  {
+   "target": "minecraft:block/light_blue_concrete_powder",
+   "kind": "tile",
+   "object": "minecraft:block/light_blue_concrete_powder"
+  },
+  {
+   "target": "minecraft:block/light_blue_glazed_terracotta",
+   "kind": "guided",
+   "object": "minecraft:block/light_blue_glazed_terracotta"
+  },
+  {
+   "target": "minecraft:block/light_gray_concrete_powder",
+   "kind": "tile",
+   "object": "minecraft:block/light_gray_concrete_powder"
+  },
+  {
+   "target": "minecraft:block/light_gray_glazed_terracotta",
+   "kind": "guided",
+   "object": "minecraft:block/light_gray_glazed_terracotta"
+  },
+  {
+   "target": "minecraft:block/lime_concrete_powder",
+   "kind": "tile",
+   "object": "minecraft:block/lime_concrete_powder"
+  },
+  {
+   "target": "minecraft:block/lime_glazed_terracotta",
+   "kind": "guided",
+   "object": "minecraft:block/lime_glazed_terracotta"
+  },
+  {
+   "target": "minecraft:block/lodestone_side",
+   "kind": "guided",
+   "object": "minecraft:block/lodestone"
+  },
+  {
+   "target": "minecraft:block/lodestone_top",
+   "kind": "guided",
+   "object": "minecraft:block/lodestone"
+  },
+  {
+   "target": "minecraft:block/magenta_concrete_powder",
+   "kind": "tile",
+   "object": "minecraft:block/magenta_concrete_powder"
+  },
+  {
+   "target": "minecraft:block/magenta_glazed_terracotta",
+   "kind": "guided",
+   "object": "minecraft:block/magenta_glazed_terracotta"
+  },
+  {
+   "target": "minecraft:block/mangrove_door_top",
+   "kind": "door",
+   "object": "minecraft:block/mangrove_door",
+   "bottom": "minecraft:block/mangrove_door_bottom"
+  },
+  {
+   "target": "minecraft:item/mangrove_door",
+   "kind": "silhouette",
+   "object": "minecraft:block/mangrove_door"
+  },
+  {
+   "target": "minecraft:block/mangrove_log",
+   "kind": "guided",
+   "object": "minecraft:block/mangrove_log"
+  },
+  {
+   "target": "minecraft:block/mangrove_log_top",
+   "kind": "guided",
+   "object": "minecraft:block/mangrove_log"
+  },
+  {
+   "target": "minecraft:block/mangrove_roots_side",
+   "kind": "guided",
+   "object": "minecraft:block/mangrove_roots"
+  },
+  {
+   "target": "minecraft:block/mangrove_roots_top",
+   "kind": "guided",
+   "object": "minecraft:block/mangrove_roots"
+  },
+  {
+   "target": "minecraft:block/mangrove_trapdoor",
+   "kind": "guided",
+   "object": "minecraft:block/mangrove_trapdoor"
+  },
+  {
+   "target": "minecraft:block/moss_block",
+   "kind": "tile",
+   "object": "minecraft:block/moss_block"
+  },
+  {
+   "target": "minecraft:block/mossy_cobblestone",
+   "kind": "guided",
+   "object": "minecraft:block/mossy_cobblestone"
+  },
+  {
+   "target": "minecraft:block/mossy_stone_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/mossy_stone_bricks"
+  },
+  {
+   "target": "minecraft:block/mud",
+   "kind": "tile",
+   "object": "minecraft:block/mud"
+  },
+  {
+   "target": "minecraft:block/mud_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/mud_bricks"
+  },
+  {
+   "target": "minecraft:block/muddy_mangrove_roots_side",
+   "kind": "guided",
+   "object": "minecraft:block/muddy_mangrove_roots"
+  },
+  {
+   "target": "minecraft:block/muddy_mangrove_roots_top",
+   "kind": "guided",
+   "object": "minecraft:block/muddy_mangrove_roots"
+  },
+  {
+   "target": "minecraft:block/mushroom_block_inside",
+   "kind": "tile",
+   "object": "minecraft:block/mushroom_block_inside"
+  },
+  {
+   "target": "minecraft:block/mycelium_side",
+   "kind": "tile",
+   "object": "minecraft:block/mycelium"
+  },
+  {
+   "target": "minecraft:block/mycelium_top",
+   "kind": "tile",
+   "object": "minecraft:block/mycelium"
+  },
+  {
+   "target": "minecraft:block/nether_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/nether_bricks"
+  },
+  {
+   "target": "minecraft:block/nether_gold_ore",
+   "kind": "guided",
+   "object": "minecraft:block/nether_gold_ore"
+  },
+  {
+   "target": "minecraft:block/nether_quartz_ore",
+   "kind": "guided",
+   "object": "minecraft:block/nether_quartz_ore"
+  },
+  {
+   "target": "minecraft:block/netherrack",
+   "kind": "tile",
+   "object": "minecraft:block/netherrack"
+  },
+  {
+   "target": "minecraft:block/note_block",
+   "kind": "layout",
+   "object": "minecraft:block/note_block",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/oak_door_top",
+   "kind": "door",
+   "object": "minecraft:block/oak_door",
+   "guide": "guided",
+   "bottom": "minecraft:block/oak_door_bottom"
+  },
+  {
+   "target": "minecraft:item/oak_door",
+   "kind": "silhouette",
+   "object": "minecraft:block/oak_door"
+  },
+  {
+   "target": "minecraft:item/oak_hanging_sign",
+   "kind": "silhouette",
+   "object": "minecraft:block/oak_hanging_sign",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/oak_log",
+   "kind": "guided",
+   "object": "minecraft:block/oak_log"
+  },
+  {
+   "target": "minecraft:block/oak_log_top",
+   "kind": "guided",
+   "object": "minecraft:block/oak_log"
+  },
+  {
+   "target": "minecraft:block/oak_planks",
+   "kind": "layout",
+   "object": "minecraft:block/oak_planks",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/oak_trapdoor",
+   "kind": "guided",
+   "object": "minecraft:block/oak_trapdoor",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/obsidian",
+   "kind": "tile",
+   "object": "minecraft:block/obsidian"
+  },
+  {
+   "target": "minecraft:block/orange_concrete_powder",
+   "kind": "tile",
+   "object": "minecraft:block/orange_concrete_powder"
+  },
+  {
+   "target": "minecraft:block/orange_glazed_terracotta",
+   "kind": "guided",
+   "object": "minecraft:block/orange_glazed_terracotta"
+  },
+  {
+   "target": "minecraft:block/packed_ice",
+   "kind": "tile",
+   "object": "minecraft:block/packed_ice"
+  },
+  {
+   "target": "minecraft:block/packed_mud",
+   "kind": "tile",
+   "object": "minecraft:block/packed_mud"
+  },
+  {
+   "target": "minecraft:block/pink_concrete_powder",
+   "kind": "tile",
+   "object": "minecraft:block/pink_concrete_powder"
+  },
+  {
+   "target": "minecraft:block/pink_glazed_terracotta",
+   "kind": "guided",
+   "object": "minecraft:block/pink_glazed_terracotta"
+  },
+  {
+   "target": "minecraft:block/podzol_side",
+   "kind": "tile",
+   "object": "minecraft:block/podzol"
+  },
+  {
+   "target": "minecraft:block/podzol_top",
+   "kind": "tile",
+   "object": "minecraft:block/podzol"
+  },
+  {
+   "target": "minecraft:block/pointed_dripstone_down_base",
+   "kind": "guided",
+   "object": "minecraft:block/pointed_dripstone"
+  },
+  {
+   "target": "minecraft:block/pointed_dripstone_down_frustum",
+   "kind": "guided",
+   "object": "minecraft:block/pointed_dripstone"
+  },
+  {
+   "target": "minecraft:block/pointed_dripstone_down_middle",
+   "kind": "guided",
+   "object": "minecraft:block/pointed_dripstone"
+  },
+  {
+   "target": "minecraft:block/pointed_dripstone_down_tip",
+   "kind": "guided",
+   "object": "minecraft:block/pointed_dripstone"
+  },
+  {
+   "target": "minecraft:block/pointed_dripstone_down_tip_merge",
+   "kind": "guided",
+   "object": "minecraft:block/pointed_dripstone"
+  },
+  {
+   "target": "minecraft:block/pointed_dripstone_up_base",
+   "kind": "guided",
+   "object": "minecraft:block/pointed_dripstone"
+  },
+  {
+   "target": "minecraft:block/pointed_dripstone_up_frustum",
+   "kind": "guided",
+   "object": "minecraft:block/pointed_dripstone"
+  },
+  {
+   "target": "minecraft:block/pointed_dripstone_up_middle",
+   "kind": "guided",
+   "object": "minecraft:block/pointed_dripstone"
+  },
+  {
+   "target": "minecraft:block/pointed_dripstone_up_tip",
+   "kind": "guided",
+   "object": "minecraft:block/pointed_dripstone"
+  },
+  {
+   "target": "minecraft:block/pointed_dripstone_up_tip_merge",
+   "kind": "guided",
+   "object": "minecraft:block/pointed_dripstone"
+  },
+  {
+   "target": "minecraft:item/pointed_dripstone",
+   "kind": "silhouette",
+   "object": "minecraft:block/pointed_dripstone"
+  },
+  {
+   "target": "minecraft:block/polished_andesite",
+   "kind": "guided",
+   "object": "minecraft:block/polished_andesite"
+  },
+  {
+   "target": "minecraft:block/polished_basalt_side",
+   "kind": "tile",
+   "object": "minecraft:block/polished_basalt"
+  },
+  {
+   "target": "minecraft:block/polished_basalt_top",
+   "kind": "tile",
+   "object": "minecraft:block/polished_basalt"
+  },
+  {
+   "target": "minecraft:block/polished_blackstone",
+   "kind": "tile",
+   "object": "minecraft:block/polished_blackstone"
+  },
+  {
+   "target": "minecraft:block/polished_blackstone_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/polished_blackstone_bricks"
+  },
+  {
+   "target": "minecraft:block/polished_deepslate",
+   "kind": "tile",
+   "object": "minecraft:block/polished_deepslate"
+  },
+  {
+   "target": "minecraft:block/polished_diorite",
+   "kind": "tile",
+   "object": "minecraft:block/polished_diorite"
+  },
+  {
+   "target": "minecraft:block/polished_granite",
+   "kind": "tile",
+   "object": "minecraft:block/polished_granite"
+  },
+  {
+   "target": "minecraft:block/polished_tuff",
+   "kind": "tile",
+   "object": "minecraft:block/polished_tuff"
+  },
+  {
+   "target": "minecraft:block/powder_snow",
+   "kind": "tile",
+   "object": "minecraft:block/powder_snow"
+  },
+  {
+   "target": "minecraft:block/prismarine_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/prismarine_bricks"
+  },
+  {
+   "target": "minecraft:block/pumpkin_side",
+   "kind": "tile",
+   "object": "minecraft:block/pumpkin"
+  },
+  {
+   "target": "minecraft:block/pumpkin_top",
+   "kind": "tile",
+   "object": "minecraft:block/pumpkin"
+  },
+  {
+   "target": "minecraft:block/purple_concrete_powder",
+   "kind": "tile",
+   "object": "minecraft:block/purple_concrete_powder"
+  },
+  {
+   "target": "minecraft:block/purple_glazed_terracotta",
+   "kind": "guided",
+   "object": "minecraft:block/purple_glazed_terracotta"
+  },
+  {
+   "target": "minecraft:block/purpur_block",
+   "kind": "guided",
+   "object": "minecraft:block/purpur_block"
+  },
+  {
+   "target": "minecraft:block/purpur_pillar",
+   "kind": "guided",
+   "object": "minecraft:block/purpur_pillar"
+  },
+  {
+   "target": "minecraft:block/purpur_pillar_top",
+   "kind": "guided",
+   "object": "minecraft:block/purpur_pillar"
+  },
+  {
+   "target": "minecraft:block/quartz_block_side",
+   "kind": "guided",
+   "object": "minecraft:block/quartz_block"
+  },
+  {
+   "target": "minecraft:block/quartz_block_top",
+   "kind": "guided",
+   "object": "minecraft:block/quartz_block"
+  },
+  {
+   "target": "minecraft:block/quartz_block_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/quartz_block_bottom"
+  },
+  {
+   "target": "minecraft:block/quartz_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/quartz_bricks"
+  },
+  {
+   "target": "minecraft:block/quartz_pillar",
+   "kind": "guided",
+   "object": "minecraft:block/quartz_pillar"
+  },
+  {
+   "target": "minecraft:block/quartz_pillar_top",
+   "kind": "guided",
+   "object": "minecraft:block/quartz_pillar"
+  },
+  {
+   "target": "minecraft:block/raw_copper_block",
+   "kind": "guided",
+   "object": "minecraft:block/raw_copper_block"
+  },
+  {
+   "target": "minecraft:block/raw_gold_block",
+   "kind": "guided",
+   "object": "minecraft:block/raw_gold_block"
+  },
+  {
+   "target": "minecraft:block/raw_iron_block",
+   "kind": "guided",
+   "object": "minecraft:block/raw_iron_block"
+  },
+  {
+   "target": "minecraft:block/red_concrete_powder",
+   "kind": "tile",
+   "object": "minecraft:block/red_concrete_powder"
+  },
+  {
+   "target": "minecraft:block/red_glazed_terracotta",
+   "kind": "guided",
+   "object": "minecraft:block/red_glazed_terracotta"
+  },
+  {
+   "target": "minecraft:block/red_nether_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/red_nether_bricks"
+  },
+  {
+   "target": "minecraft:block/red_sand",
+   "kind": "tile",
+   "object": "minecraft:block/red_sand"
+  },
+  {
+   "target": "minecraft:block/red_sandstone",
+   "kind": "guided",
+   "object": "minecraft:block/red_sandstone"
+  },
+  {
+   "target": "minecraft:block/red_sandstone_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/red_sandstone"
+  },
+  {
+   "target": "minecraft:block/red_sandstone_top",
+   "kind": "guided",
+   "object": "minecraft:block/red_sandstone"
+  },
+  {
+   "target": "minecraft:block/redstone_ore",
+   "kind": "guided",
+   "object": "minecraft:block/redstone_ore"
+  },
+  {
+   "target": "minecraft:block/reinforced_deepslate_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/reinforced_deepslate"
+  },
+  {
+   "target": "minecraft:block/reinforced_deepslate_side",
+   "kind": "guided",
+   "object": "minecraft:block/reinforced_deepslate"
+  },
+  {
+   "target": "minecraft:block/reinforced_deepslate_top",
+   "kind": "guided",
+   "object": "minecraft:block/reinforced_deepslate"
+  },
+  {
+   "target": "minecraft:block/respawn_anchor_top",
+   "kind": "guided",
+   "object": "minecraft:block/respawn_anchor"
+  },
+  {
+   "target": "minecraft:block/rooted_dirt",
+   "kind": "tile",
+   "object": "minecraft:block/rooted_dirt"
+  },
+  {
+   "target": "minecraft:block/sand",
+   "kind": "tile",
+   "object": "minecraft:block/sand"
+  },
+  {
+   "target": "minecraft:block/sandstone",
+   "kind": "guided",
+   "object": "minecraft:block/sandstone"
+  },
+  {
+   "target": "minecraft:block/sandstone_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/sandstone"
+  },
+  {
+   "target": "minecraft:block/sandstone_top",
+   "kind": "guided",
+   "object": "minecraft:block/sandstone"
+  },
+  {
+   "target": "minecraft:block/scaffolding_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/scaffolding",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/scaffolding_side",
+   "kind": "guided",
+   "object": "minecraft:block/scaffolding",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/scaffolding_top",
+   "kind": "guided",
+   "object": "minecraft:block/scaffolding",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/sculk_catalyst_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/sculk_catalyst"
+  },
+  {
+   "target": "minecraft:block/sculk_catalyst_side",
+   "kind": "guided",
+   "object": "minecraft:block/sculk_catalyst"
+  },
+  {
+   "target": "minecraft:block/sculk_catalyst_side_bloom",
+   "kind": "guided",
+   "object": "minecraft:block/sculk_catalyst"
+  },
+  {
+   "target": "minecraft:block/sculk_catalyst_top",
+   "kind": "guided",
+   "object": "minecraft:block/sculk_catalyst"
+  },
+  {
+   "target": "minecraft:block/sculk_catalyst_top_bloom",
+   "kind": "guided",
+   "object": "minecraft:block/sculk_catalyst"
+  },
+  {
+   "target": "minecraft:block/sculk_sensor_tendril_active",
+   "kind": "guided",
+   "object": "minecraft:block/sculk_sensor"
+  },
+  {
+   "target": "minecraft:block/sculk_sensor_tendril_inactive",
+   "kind": "guided",
+   "object": "minecraft:block/sculk_sensor"
+  },
+  {
+   "target": "minecraft:block/sculk_shrieker_can_summon_inner_top",
+   "kind": "guided",
+   "object": "minecraft:block/sculk_shrieker"
+  },
+  {
+   "target": "minecraft:block/sculk_shrieker_inner_top",
+   "kind": "guided",
+   "object": "minecraft:block/sculk_shrieker"
+  },
+  {
+   "target": "minecraft:block/seagrass",
+   "kind": "silhouette",
+   "object": "minecraft:block/seagrass"
+  },
+  {
+   "target": "minecraft:block/slime_block",
+   "kind": "tile",
+   "object": "minecraft:block/slime_block"
+  },
+  {
+   "target": "minecraft:block/smoker_front_on",
+   "kind": "guided",
+   "object": "minecraft:block/smoker"
+  },
+  {
+   "target": "minecraft:block/smooth_basalt",
+   "kind": "tile",
+   "object": "minecraft:block/smooth_basalt"
+  },
+  {
+   "target": "minecraft:block/smooth_stone",
+   "kind": "tile",
+   "object": "minecraft:block/smooth_stone"
+  },
+  {
+   "target": "minecraft:block/smooth_stone_slab_side",
+   "kind": "guided",
+   "object": "minecraft:block/smooth_stone_slab"
+  },
+  {
+   "target": "minecraft:block/snow",
+   "kind": "tile",
+   "object": "minecraft:block/snow"
+  },
+  {
+   "target": "minecraft:block/soul_campfire_fire",
+   "kind": "guided",
+   "object": "minecraft:block/soul_campfire"
+  },
+  {
+   "target": "minecraft:block/soul_campfire_log_lit",
+   "kind": "guided",
+   "object": "minecraft:block/soul_campfire"
+  },
+  {
+   "target": "minecraft:block/soul_lantern",
+   "kind": "guided",
+   "object": "minecraft:block/soul_lantern"
+  },
+  {
+   "target": "minecraft:block/soul_sand",
+   "kind": "tile",
+   "object": "minecraft:block/soul_sand"
+  },
+  {
+   "target": "minecraft:block/soul_soil",
+   "kind": "tile",
+   "object": "minecraft:block/soul_soil"
+  },
+  {
+   "target": "minecraft:block/spruce_door_top",
+   "kind": "door",
+   "object": "minecraft:block/spruce_door",
+   "bottom": "minecraft:block/spruce_door_bottom"
+  },
+  {
+   "target": "minecraft:item/spruce_door",
+   "kind": "silhouette",
+   "object": "minecraft:block/spruce_door"
+  },
+  {
+   "target": "minecraft:block/spruce_trapdoor",
+   "kind": "layout",
+   "object": "minecraft:block/spruce_trapdoor",
+   "layout": {
+    "name": "planks"
+   }
+  },
+  {
+   "target": "minecraft:block/stone",
+   "kind": "tile",
+   "object": "minecraft:block/stone"
+  },
+  {
+   "target": "minecraft:block/stone_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/stone_bricks"
+  },
+  {
+   "target": "minecraft:block/stonecutter_saw",
+   "kind": "guided",
+   "object": "minecraft:block/stonecutter"
+  },
+  {
+   "target": "minecraft:block/stripped_acacia_log",
+   "kind": "guided",
+   "object": "minecraft:block/stripped_acacia_log"
+  },
+  {
+   "target": "minecraft:block/stripped_acacia_log_top",
+   "kind": "guided",
+   "object": "minecraft:block/stripped_acacia_log"
+  },
+  {
+   "target": "minecraft:block/stripped_bamboo_block",
+   "kind": "guided",
+   "object": "minecraft:block/stripped_bamboo_block"
+  },
+  {
+   "target": "minecraft:block/stripped_bamboo_block_top",
+   "kind": "guided",
+   "object": "minecraft:block/stripped_bamboo_block"
+  },
+  {
+   "target": "minecraft:block/stripped_cherry_log",
+   "kind": "guided",
+   "object": "minecraft:block/stripped_cherry_log"
+  },
+  {
+   "target": "minecraft:block/stripped_cherry_log_top",
+   "kind": "guided",
+   "object": "minecraft:block/stripped_cherry_log"
+  },
+  {
+   "target": "minecraft:block/stripped_crimson_stem",
+   "kind": "guided",
+   "object": "minecraft:block/stripped_crimson_stem"
+  },
+  {
+   "target": "minecraft:block/stripped_crimson_stem_top",
+   "kind": "guided",
+   "object": "minecraft:block/stripped_crimson_stem"
+  },
+  {
+   "target": "minecraft:block/stripped_jungle_log",
+   "kind": "guided",
+   "object": "minecraft:block/stripped_jungle_log"
+  },
+  {
+   "target": "minecraft:block/stripped_jungle_log_top",
+   "kind": "guided",
+   "object": "minecraft:block/stripped_jungle_log"
+  },
+  {
+   "target": "minecraft:block/stripped_mangrove_log",
+   "kind": "guided",
+   "object": "minecraft:block/stripped_mangrove_log"
+  },
+  {
+   "target": "minecraft:block/stripped_mangrove_log_top",
+   "kind": "guided",
+   "object": "minecraft:block/stripped_mangrove_log"
+  },
+  {
+   "target": "minecraft:block/stripped_oak_log",
+   "kind": "guided",
+   "object": "minecraft:block/stripped_oak_log"
+  },
+  {
+   "target": "minecraft:block/stripped_oak_log_top",
+   "kind": "guided",
+   "object": "minecraft:block/stripped_oak_log"
+  },
+  {
+   "target": "minecraft:block/stripped_spruce_log",
+   "kind": "guided",
+   "object": "minecraft:block/stripped_spruce_log"
+  },
+  {
+   "target": "minecraft:block/stripped_spruce_log_top",
+   "kind": "guided",
+   "object": "minecraft:block/stripped_spruce_log"
+  },
+  {
+   "target": "minecraft:block/stripped_warped_stem",
+   "kind": "guided",
+   "object": "minecraft:block/stripped_warped_stem"
+  },
+  {
+   "target": "minecraft:block/stripped_warped_stem_top",
+   "kind": "guided",
+   "object": "minecraft:block/stripped_warped_stem"
+  },
+  {
+   "target": "minecraft:block/suspicious_gravel_0",
+   "kind": "tile",
+   "object": "minecraft:block/suspicious_gravel"
+  },
+  {
+   "target": "minecraft:block/suspicious_gravel_1",
+   "kind": "tile",
+   "object": "minecraft:block/suspicious_gravel"
+  },
+  {
+   "target": "minecraft:block/suspicious_gravel_2",
+   "kind": "tile",
+   "object": "minecraft:block/suspicious_gravel"
+  },
+  {
+   "target": "minecraft:block/suspicious_gravel_3",
+   "kind": "tile",
+   "object": "minecraft:block/suspicious_gravel"
+  },
+  {
+   "target": "minecraft:block/suspicious_sand_0",
+   "kind": "tile",
+   "object": "minecraft:block/suspicious_sand"
+  },
+  {
+   "target": "minecraft:block/suspicious_sand_1",
+   "kind": "tile",
+   "object": "minecraft:block/suspicious_sand"
+  },
+  {
+   "target": "minecraft:block/suspicious_sand_2",
+   "kind": "tile",
+   "object": "minecraft:block/suspicious_sand"
+  },
+  {
+   "target": "minecraft:block/suspicious_sand_3",
+   "kind": "tile",
+   "object": "minecraft:block/suspicious_sand"
+  },
+  {
+   "target": "minecraft:block/target_side",
+   "kind": "guided",
+   "object": "minecraft:block/target"
+  },
+  {
+   "target": "minecraft:block/target_top",
+   "kind": "guided",
+   "object": "minecraft:block/target"
+  },
+  {
+   "target": "minecraft:block/terracotta",
+   "kind": "guided",
+   "object": "minecraft:block/terracotta"
+  },
+  {
+   "target": "minecraft:block/tnt_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/tnt"
+  },
+  {
+   "target": "minecraft:block/tnt_side",
+   "kind": "guided",
+   "object": "minecraft:block/tnt"
+  },
+  {
+   "target": "minecraft:block/tnt_top",
+   "kind": "guided",
+   "object": "minecraft:block/tnt"
+  },
+  {
+   "target": "minecraft:block/tuff",
+   "kind": "tile",
+   "object": "minecraft:block/tuff"
+  },
+  {
+   "target": "minecraft:block/tuff_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/tuff_bricks"
+  },
+  {
+   "target": "minecraft:block/warped_door_top",
+   "kind": "door",
+   "object": "minecraft:block/warped_door",
+   "bottom": "minecraft:block/warped_door_bottom"
+  },
+  {
+   "target": "minecraft:item/warped_door",
+   "kind": "silhouette",
+   "object": "minecraft:block/warped_door"
+  },
+  {
+   "target": "minecraft:block/warped_nylium",
+   "kind": "tile",
+   "object": "minecraft:block/warped_nylium"
+  },
+  {
+   "target": "minecraft:block/warped_nylium_side",
+   "kind": "tile",
+   "object": "minecraft:block/warped_nylium"
+  },
+  {
+   "target": "minecraft:block/warped_stem",
+   "kind": "guided",
+   "object": "minecraft:block/warped_stem"
+  },
+  {
+   "target": "minecraft:block/warped_stem_top",
+   "kind": "guided",
+   "object": "minecraft:block/warped_stem"
+  },
+  {
+   "target": "minecraft:block/warped_trapdoor",
+   "kind": "guided",
+   "object": "minecraft:block/warped_trapdoor"
+  },
+  {
+   "target": "minecraft:block/white_concrete_powder",
+   "kind": "tile",
+   "object": "minecraft:block/white_concrete_powder"
+  },
+  {
+   "target": "minecraft:block/white_glazed_terracotta",
+   "kind": "guided",
+   "object": "minecraft:block/white_glazed_terracotta"
+  },
+  {
+   "target": "minecraft:block/white_terracotta",
+   "kind": "guided",
+   "object": "minecraft:block/white_terracotta"
+  },
+  {
+   "target": "minecraft:block/yellow_concrete_powder",
+   "kind": "tile",
+   "object": "minecraft:block/yellow_concrete_powder"
+  },
+  {
+   "target": "minecraft:block/yellow_glazed_terracotta",
+   "kind": "guided",
+   "object": "minecraft:block/yellow_glazed_terracotta"
+  },
+  {
+   "target": "minecraft:block/white_concrete",
+   "kind": "tile",
+   "object": "minecraft:block/white_concrete",
+   "sheet": "minecraft-block-architecture.cloth-tile-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/white_wool",
+   "kind": "tile",
+   "object": "minecraft:block/white_wool",
+   "sheet": "minecraft-block-architecture.cloth-tile-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/barrel_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/barrel",
+   "sheet": "minecraft-block-architecture.furnishing-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/barrel_side",
+   "kind": "guided",
+   "object": "minecraft:block/barrel",
+   "sheet": "minecraft-block-architecture.furnishing-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/barrel_top",
+   "kind": "guided",
+   "object": "minecraft:block/barrel",
+   "sheet": "minecraft-block-architecture.furnishing-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/barrel_top_open",
+   "kind": "guided",
+   "object": "minecraft:block/barrel",
+   "sheet": "minecraft-block-architecture.furnishing-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/bell_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/bell",
+   "sheet": "minecraft-block-architecture.furnishing-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/blast_furnace_front",
+   "kind": "guided",
+   "object": "minecraft:block/blast_furnace",
+   "sheet": "minecraft-block-architecture.furnishing-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/blast_furnace_side",
+   "kind": "guided",
+   "object": "minecraft:block/blast_furnace",
+   "sheet": "minecraft-block-architecture.furnishing-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/blast_furnace_top",
+   "kind": "guided",
+   "object": "minecraft:block/blast_furnace",
+   "sheet": "minecraft-block-architecture.furnishing-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/bookshelf",
+   "kind": "guided",
+   "object": "minecraft:block/bookshelf",
+   "sheet": "minecraft-block-architecture.furnishing-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/brewing_stand",
+   "kind": "guided",
+   "object": "minecraft:block/brewing_stand",
+   "sheet": "minecraft-block-architecture.furnishing-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/brewing_stand_base",
+   "kind": "guided",
+   "object": "minecraft:block/brewing_stand",
+   "sheet": "minecraft-block-architecture.furnishing-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cartography_table_side1",
+   "kind": "guided",
+   "object": "minecraft:block/cartography_table",
+   "sheet": "minecraft-block-architecture.furnishing-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cartography_table_side2",
+   "kind": "guided",
+   "object": "minecraft:block/cartography_table",
+   "sheet": "minecraft-block-architecture.furnishing-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cartography_table_side3",
+   "kind": "guided",
+   "object": "minecraft:block/cartography_table",
+   "sheet": "minecraft-block-architecture.furnishing-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cartography_table_top",
+   "kind": "guided",
+   "object": "minecraft:block/cartography_table",
+   "sheet": "minecraft-block-architecture.furnishing-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/crafting_table_front",
+   "kind": "guided",
+   "object": "minecraft:block/crafting_table",
+   "sheet": "minecraft-block-architecture.furnishing-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/crafting_table_side",
+   "kind": "guided",
+   "object": "minecraft:block/crafting_table",
+   "sheet": "minecraft-block-architecture.furnishing-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/crafting_table_top",
+   "kind": "guided",
+   "object": "minecraft:block/crafting_table",
+   "sheet": "minecraft-block-architecture.furnishing-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/enchanting_table_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/enchanting_table",
+   "sheet": "minecraft-block-architecture.furnishing-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/enchanting_table_side",
+   "kind": "guided",
+   "object": "minecraft:block/enchanting_table",
+   "sheet": "minecraft-block-architecture.furnishing-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/enchanting_table_top",
+   "kind": "guided",
+   "object": "minecraft:block/enchanting_table",
+   "sheet": "minecraft-block-architecture.furnishing-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/fletching_table_front",
+   "kind": "guided",
+   "object": "minecraft:block/fletching_table",
+   "sheet": "minecraft-block-architecture.furnishing-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/fletching_table_side",
+   "kind": "guided",
+   "object": "minecraft:block/fletching_table",
+   "sheet": "minecraft-block-architecture.furnishing-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/fletching_table_top",
+   "kind": "guided",
+   "object": "minecraft:block/fletching_table",
+   "sheet": "minecraft-block-architecture.furnishing-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/flower_pot",
+   "kind": "guided",
+   "object": "minecraft:block/flower_pot",
+   "sheet": "minecraft-block-architecture.furnishing-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/glow_item_frame",
+   "kind": "guided",
+   "object": "minecraft:block/glow_item_frame",
+   "sheet": "minecraft-block-architecture.furnishing-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/grindstone_pivot",
+   "kind": "guided",
+   "object": "minecraft:block/grindstone",
+   "sheet": "minecraft-block-architecture.furnishing-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/grindstone_round",
+   "kind": "guided",
+   "object": "minecraft:block/grindstone",
+   "sheet": "minecraft-block-architecture.furnishing-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/grindstone_side",
+   "kind": "guided",
+   "object": "minecraft:block/grindstone",
+   "sheet": "minecraft-block-architecture.furnishing-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/honeycomb_block",
+   "kind": "guided",
+   "object": "minecraft:block/honeycomb_block",
+   "sheet": "minecraft-block-architecture.furnishing-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/item_frame",
+   "kind": "guided",
+   "object": "minecraft:block/item_frame",
+   "sheet": "minecraft-block-architecture.furnishing-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/jukebox_side",
+   "kind": "guided",
+   "object": "minecraft:block/jukebox",
+   "sheet": "minecraft-block-architecture.furnishing-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/jukebox_top",
+   "kind": "guided",
+   "object": "minecraft:block/jukebox",
+   "sheet": "minecraft-block-architecture.furnishing-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/lectern_base",
+   "kind": "guided",
+   "object": "minecraft:block/lectern",
+   "sheet": "minecraft-block-architecture.furnishing-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/lectern_front",
+   "kind": "guided",
+   "object": "minecraft:block/lectern",
+   "sheet": "minecraft-block-architecture.furnishing-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/lectern_sides",
+   "kind": "guided",
+   "object": "minecraft:block/lectern",
+   "sheet": "minecraft-block-architecture.furnishing-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/lectern_top",
+   "kind": "guided",
+   "object": "minecraft:block/lectern",
+   "sheet": "minecraft-block-architecture.furnishing-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/loom_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/loom",
+   "sheet": "minecraft-block-architecture.furnishing-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/loom_front",
+   "kind": "guided",
+   "object": "minecraft:block/loom",
+   "sheet": "minecraft-block-architecture.furnishing-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/loom_side",
+   "kind": "guided",
+   "object": "minecraft:block/loom",
+   "sheet": "minecraft-block-architecture.furnishing-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/loom_top",
+   "kind": "guided",
+   "object": "minecraft:block/loom",
+   "sheet": "minecraft-block-architecture.furnishing-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/shulker_box",
+   "kind": "guided",
+   "object": "minecraft:block/shulker_box",
+   "sheet": "minecraft-block-architecture.furnishing-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/smithing_table_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/smithing_table",
+   "sheet": "minecraft-block-architecture.furnishing-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/smithing_table_front",
+   "kind": "guided",
+   "object": "minecraft:block/smithing_table",
+   "sheet": "minecraft-block-architecture.furnishing-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/smithing_table_side",
+   "kind": "guided",
+   "object": "minecraft:block/smithing_table",
+   "sheet": "minecraft-block-architecture.furnishing-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/smithing_table_top",
+   "kind": "guided",
+   "object": "minecraft:block/smithing_table",
+   "sheet": "minecraft-block-architecture.furnishing-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/smoker_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/smoker",
+   "sheet": "minecraft-block-architecture.furnishing-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/smoker_front",
+   "kind": "guided",
+   "object": "minecraft:block/smoker",
+   "sheet": "minecraft-block-architecture.furnishing-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/smoker_side",
+   "kind": "guided",
+   "object": "minecraft:block/smoker",
+   "sheet": "minecraft-block-architecture.furnishing-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/smoker_top",
+   "kind": "guided",
+   "object": "minecraft:block/smoker",
+   "sheet": "minecraft-block-architecture.furnishing-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/trial_spawner_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/trial_spawner",
+   "sheet": "minecraft-block-architecture.furnishing-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/trial_spawner_side_active",
+   "kind": "guided",
+   "object": "minecraft:block/trial_spawner",
+   "sheet": "minecraft-block-architecture.furnishing-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/trial_spawner_side_active_ominous",
+   "kind": "guided",
+   "object": "minecraft:block/trial_spawner",
+   "sheet": "minecraft-block-architecture.furnishing-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/trial_spawner_side_inactive",
+   "kind": "guided",
+   "object": "minecraft:block/trial_spawner",
+   "sheet": "minecraft-block-architecture.furnishing-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/trial_spawner_side_inactive_ominous",
+   "kind": "guided",
+   "object": "minecraft:block/trial_spawner",
+   "sheet": "minecraft-block-architecture.furnishing-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/trial_spawner_top_active",
+   "kind": "guided",
+   "object": "minecraft:block/trial_spawner",
+   "sheet": "minecraft-block-architecture.furnishing-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/trial_spawner_top_active_ominous",
+   "kind": "guided",
+   "object": "minecraft:block/trial_spawner",
+   "sheet": "minecraft-block-architecture.furnishing-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/trial_spawner_top_ejecting_reward",
+   "kind": "guided",
+   "object": "minecraft:block/trial_spawner",
+   "sheet": "minecraft-block-architecture.furnishing-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/trial_spawner_top_ejecting_reward_ominous",
+   "kind": "guided",
+   "object": "minecraft:block/trial_spawner",
+   "sheet": "minecraft-block-architecture.furnishing-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/trial_spawner_top_inactive",
+   "kind": "guided",
+   "object": "minecraft:block/trial_spawner",
+   "sheet": "minecraft-block-architecture.furnishing-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/trial_spawner_top_inactive_ominous",
+   "kind": "guided",
+   "object": "minecraft:block/trial_spawner",
+   "sheet": "minecraft-block-architecture.furnishing-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/vault_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/vault",
+   "sheet": "minecraft-block-architecture.furnishing-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/vault_bottom_ominous",
+   "kind": "guided",
+   "object": "minecraft:block/vault",
+   "sheet": "minecraft-block-architecture.furnishing-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/vault_front_ejecting",
+   "kind": "guided",
+   "object": "minecraft:block/vault",
+   "sheet": "minecraft-block-architecture.furnishing-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/vault_front_ejecting_ominous",
+   "kind": "guided",
+   "object": "minecraft:block/vault",
+   "sheet": "minecraft-block-architecture.furnishing-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/vault_front_off",
+   "kind": "guided",
+   "object": "minecraft:block/vault",
+   "sheet": "minecraft-block-architecture.furnishing-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/vault_front_off_ominous",
+   "kind": "guided",
+   "object": "minecraft:block/vault",
+   "sheet": "minecraft-block-architecture.furnishing-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/vault_front_on",
+   "kind": "guided",
+   "object": "minecraft:block/vault",
+   "sheet": "minecraft-block-architecture.furnishing-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/vault_front_on_ominous",
+   "kind": "guided",
+   "object": "minecraft:block/vault",
+   "sheet": "minecraft-block-architecture.furnishing-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/vault_side_off",
+   "kind": "guided",
+   "object": "minecraft:block/vault",
+   "sheet": "minecraft-block-architecture.furnishing-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/vault_side_off_ominous",
+   "kind": "guided",
+   "object": "minecraft:block/vault",
+   "sheet": "minecraft-block-architecture.furnishing-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/vault_side_on",
+   "kind": "guided",
+   "object": "minecraft:block/vault",
+   "sheet": "minecraft-block-architecture.furnishing-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/vault_side_on_ominous",
+   "kind": "guided",
+   "object": "minecraft:block/vault",
+   "sheet": "minecraft-block-architecture.furnishing-guided-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/vault_top",
+   "kind": "guided",
+   "object": "minecraft:block/vault",
+   "sheet": "minecraft-block-architecture.furnishing-guided-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/vault_top_ejecting",
+   "kind": "guided",
+   "object": "minecraft:block/vault",
+   "sheet": "minecraft-block-architecture.furnishing-guided-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/vault_top_ejecting_ominous",
+   "kind": "guided",
+   "object": "minecraft:block/vault",
+   "sheet": "minecraft-block-architecture.furnishing-guided-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/vault_top_ominous",
+   "kind": "guided",
+   "object": "minecraft:block/vault",
+   "sheet": "minecraft-block-architecture.furnishing-guided-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/bell",
+   "kind": "silhouette",
+   "object": "minecraft:block/bell",
+   "sheet": "minecraft-block-architecture.furnishing-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/brewing_stand",
+   "kind": "silhouette",
+   "object": "minecraft:block/brewing_stand",
+   "sheet": "minecraft-block-architecture.furnishing-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/flower_pot",
+   "kind": "silhouette",
+   "object": "minecraft:block/flower_pot",
+   "sheet": "minecraft-block-architecture.furnishing-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/glow_item_frame",
+   "kind": "silhouette",
+   "object": "minecraft:block/glow_item_frame",
+   "sheet": "minecraft-block-architecture.furnishing-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/item_frame",
+   "kind": "silhouette",
+   "object": "minecraft:block/item_frame",
+   "sheet": "minecraft-block-architecture.furnishing-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/beacon",
+   "kind": "guided",
+   "object": "minecraft:block/beacon",
+   "sheet": "minecraft-block-architecture.glass-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/frosted_ice_0",
+   "kind": "guided",
+   "object": "minecraft:block/frosted_ice",
+   "sheet": "minecraft-block-architecture.glass-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/frosted_ice_1",
+   "kind": "guided",
+   "object": "minecraft:block/frosted_ice",
+   "sheet": "minecraft-block-architecture.glass-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/frosted_ice_2",
+   "kind": "guided",
+   "object": "minecraft:block/frosted_ice",
+   "sheet": "minecraft-block-architecture.glass-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/frosted_ice_3",
+   "kind": "guided",
+   "object": "minecraft:block/frosted_ice",
+   "sheet": "minecraft-block-architecture.glass-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/glass",
+   "kind": "guided",
+   "object": "minecraft:block/glass",
+   "sheet": "minecraft-block-architecture.glass-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/glass_pane_top",
+   "kind": "guided",
+   "object": "minecraft:block/glass_pane",
+   "sheet": "minecraft-block-architecture.glass-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/tinted_glass",
+   "kind": "guided",
+   "object": "minecraft:block/tinted_glass",
+   "sheet": "minecraft-block-architecture.glass-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/white_stained_glass",
+   "kind": "guided",
+   "object": "minecraft:block/white_stained_glass",
+   "sheet": "minecraft-block-architecture.glass-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/white_stained_glass_pane_top",
+   "kind": "guided",
+   "object": "minecraft:block/white_stained_glass_pane",
+   "sheet": "minecraft-block-architecture.glass-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/black_candle",
+   "kind": "guided",
+   "object": "minecraft:block/black_candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/black_candle_lit",
+   "kind": "guided",
+   "object": "minecraft:block/black_candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/brown_candle",
+   "kind": "guided",
+   "object": "minecraft:block/brown_candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/brown_candle_lit",
+   "kind": "guided",
+   "object": "minecraft:block/brown_candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/candle",
+   "kind": "guided",
+   "object": "minecraft:block/candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/candle_lit",
+   "kind": "guided",
+   "object": "minecraft:block/candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/copper_bulb",
+   "kind": "guided",
+   "object": "minecraft:block/copper_bulb",
+   "sheet": "minecraft-block-architecture.lighting-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/copper_bulb_lit",
+   "kind": "guided",
+   "object": "minecraft:block/copper_bulb",
+   "sheet": "minecraft-block-architecture.lighting-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/copper_bulb_lit_powered",
+   "kind": "guided",
+   "object": "minecraft:block/copper_bulb",
+   "sheet": "minecraft-block-architecture.lighting-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/copper_bulb_powered",
+   "kind": "guided",
+   "object": "minecraft:block/copper_bulb",
+   "sheet": "minecraft-block-architecture.lighting-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cyan_candle",
+   "kind": "guided",
+   "object": "minecraft:block/cyan_candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cyan_candle_lit",
+   "kind": "guided",
+   "object": "minecraft:block/cyan_candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/end_rod",
+   "kind": "guided",
+   "object": "minecraft:block/end_rod",
+   "sheet": "minecraft-block-architecture.lighting-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/glowstone",
+   "kind": "guided",
+   "object": "minecraft:block/glowstone",
+   "sheet": "minecraft-block-architecture.lighting-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/gray_candle",
+   "kind": "guided",
+   "object": "minecraft:block/gray_candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/gray_candle_lit",
+   "kind": "guided",
+   "object": "minecraft:block/gray_candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/green_candle",
+   "kind": "guided",
+   "object": "minecraft:block/green_candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/green_candle_lit",
+   "kind": "guided",
+   "object": "minecraft:block/green_candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/jack_o_lantern",
+   "kind": "guided",
+   "object": "minecraft:block/jack_o_lantern",
+   "sheet": "minecraft-block-architecture.lighting-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/light_blue_candle",
+   "kind": "guided",
+   "object": "minecraft:block/light_blue_candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/light_blue_candle_lit",
+   "kind": "guided",
+   "object": "minecraft:block/light_blue_candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/light_gray_candle",
+   "kind": "guided",
+   "object": "minecraft:block/light_gray_candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/light_gray_candle_lit",
+   "kind": "guided",
+   "object": "minecraft:block/light_gray_candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/lime_candle",
+   "kind": "guided",
+   "object": "minecraft:block/lime_candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/lime_candle_lit",
+   "kind": "guided",
+   "object": "minecraft:block/lime_candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/ochre_froglight_side",
+   "kind": "guided",
+   "object": "minecraft:block/ochre_froglight",
+   "sheet": "minecraft-block-architecture.lighting-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/ochre_froglight_top",
+   "kind": "guided",
+   "object": "minecraft:block/ochre_froglight",
+   "sheet": "minecraft-block-architecture.lighting-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/pearlescent_froglight_side",
+   "kind": "guided",
+   "object": "minecraft:block/pearlescent_froglight",
+   "sheet": "minecraft-block-architecture.lighting-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/pearlescent_froglight_top",
+   "kind": "guided",
+   "object": "minecraft:block/pearlescent_froglight",
+   "sheet": "minecraft-block-architecture.lighting-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/red_candle",
+   "kind": "guided",
+   "object": "minecraft:block/red_candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/red_candle_lit",
+   "kind": "guided",
+   "object": "minecraft:block/red_candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/redstone_torch",
+   "kind": "guided",
+   "object": "minecraft:block/redstone_torch",
+   "sheet": "minecraft-block-architecture.lighting-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/redstone_torch_off",
+   "kind": "guided",
+   "object": "minecraft:block/redstone_torch",
+   "sheet": "minecraft-block-architecture.lighting-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/shroomlight",
+   "kind": "guided",
+   "object": "minecraft:block/shroomlight",
+   "sheet": "minecraft-block-architecture.lighting-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/soul_torch",
+   "kind": "guided",
+   "object": "minecraft:block/soul_torch",
+   "sheet": "minecraft-block-architecture.lighting-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/torch",
+   "kind": "guided",
+   "object": "minecraft:block/torch",
+   "sheet": "minecraft-block-architecture.lighting-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/verdant_froglight_side",
+   "kind": "guided",
+   "object": "minecraft:block/verdant_froglight",
+   "sheet": "minecraft-block-architecture.lighting-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/verdant_froglight_top",
+   "kind": "guided",
+   "object": "minecraft:block/verdant_froglight",
+   "sheet": "minecraft-block-architecture.lighting-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/white_candle",
+   "kind": "guided",
+   "object": "minecraft:block/white_candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/white_candle_lit",
+   "kind": "guided",
+   "object": "minecraft:block/white_candle",
+   "sheet": "minecraft-block-architecture.lighting-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/black_candle",
+   "kind": "silhouette",
+   "object": "minecraft:block/black_candle",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/brown_candle",
+   "kind": "silhouette",
+   "object": "minecraft:block/brown_candle",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/candle",
+   "kind": "silhouette",
+   "object": "minecraft:block/candle",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/cyan_candle",
+   "kind": "silhouette",
+   "object": "minecraft:block/cyan_candle",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/gray_candle",
+   "kind": "silhouette",
+   "object": "minecraft:block/gray_candle",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/green_candle",
+   "kind": "silhouette",
+   "object": "minecraft:block/green_candle",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/lantern",
+   "kind": "silhouette",
+   "object": "minecraft:block/lantern",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light",
+   "kind": "silhouette",
+   "object": "minecraft:block/light",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light_00",
+   "kind": "silhouette",
+   "object": "minecraft:block/light",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light_01",
+   "kind": "silhouette",
+   "object": "minecraft:block/light",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light_02",
+   "kind": "silhouette",
+   "object": "minecraft:block/light",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light_03",
+   "kind": "silhouette",
+   "object": "minecraft:block/light",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light_04",
+   "kind": "silhouette",
+   "object": "minecraft:block/light",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light_05",
+   "kind": "silhouette",
+   "object": "minecraft:block/light",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light_06",
+   "kind": "silhouette",
+   "object": "minecraft:block/light",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light_07",
+   "kind": "silhouette",
+   "object": "minecraft:block/light",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light_08",
+   "kind": "silhouette",
+   "object": "minecraft:block/light",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light_09",
+   "kind": "silhouette",
+   "object": "minecraft:block/light",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light_10",
+   "kind": "silhouette",
+   "object": "minecraft:block/light",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light_11",
+   "kind": "silhouette",
+   "object": "minecraft:block/light",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light_12",
+   "kind": "silhouette",
+   "object": "minecraft:block/light",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light_13",
+   "kind": "silhouette",
+   "object": "minecraft:block/light",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light_14",
+   "kind": "silhouette",
+   "object": "minecraft:block/light",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light_15",
+   "kind": "silhouette",
+   "object": "minecraft:block/light",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light_blue_candle",
+   "kind": "silhouette",
+   "object": "minecraft:block/light_blue_candle",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light_gray_candle",
+   "kind": "silhouette",
+   "object": "minecraft:block/light_gray_candle",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/lime_candle",
+   "kind": "silhouette",
+   "object": "minecraft:block/lime_candle",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/red_candle",
+   "kind": "silhouette",
+   "object": "minecraft:block/red_candle",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/soul_lantern",
+   "kind": "silhouette",
+   "object": "minecraft:block/soul_lantern",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/white_candle",
+   "kind": "silhouette",
+   "object": "minecraft:block/white_candle",
+   "sheet": "minecraft-block-architecture.lighting-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/anvil",
+   "kind": "guided",
+   "object": "minecraft:block/anvil",
+   "sheet": "minecraft-block-architecture.metal-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/anvil_top",
+   "kind": "guided",
+   "object": "minecraft:block/anvil",
+   "sheet": "minecraft-block-architecture.metal-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/bell_side",
+   "kind": "guided",
+   "object": "minecraft:block/bell_side",
+   "sheet": "minecraft-block-architecture.metal-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/bell_top",
+   "kind": "guided",
+   "object": "minecraft:block/bell_top",
+   "sheet": "minecraft-block-architecture.metal-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cauldron_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/cauldron",
+   "sheet": "minecraft-block-architecture.metal-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cauldron_inner",
+   "kind": "guided",
+   "object": "minecraft:block/cauldron",
+   "sheet": "minecraft-block-architecture.metal-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cauldron_side",
+   "kind": "guided",
+   "object": "minecraft:block/cauldron",
+   "sheet": "minecraft-block-architecture.metal-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cauldron_top",
+   "kind": "guided",
+   "object": "minecraft:block/cauldron",
+   "sheet": "minecraft-block-architecture.metal-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/chain",
+   "kind": "guided",
+   "object": "minecraft:block/chain",
+   "sheet": "minecraft-block-architecture.metal-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/chipped_anvil_top",
+   "kind": "guided",
+   "object": "minecraft:block/chipped_anvil",
+   "sheet": "minecraft-block-architecture.metal-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/chiseled_copper",
+   "kind": "guided",
+   "object": "minecraft:block/chiseled_copper",
+   "sheet": "minecraft-block-architecture.metal-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/conduit",
+   "kind": "guided",
+   "object": "minecraft:block/conduit",
+   "sheet": "minecraft-block-architecture.metal-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/copper_block",
+   "kind": "guided",
+   "object": "minecraft:block/copper_block",
+   "sheet": "minecraft-block-architecture.metal-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/copper_grate",
+   "kind": "guided",
+   "object": "minecraft:block/copper_grate",
+   "sheet": "minecraft-block-architecture.metal-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/copper_trapdoor",
+   "kind": "guided",
+   "object": "minecraft:block/copper_trapdoor",
+   "sheet": "minecraft-block-architecture.metal-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cut_copper",
+   "kind": "guided",
+   "object": "minecraft:block/cut_copper",
+   "sheet": "minecraft-block-architecture.metal-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/damaged_anvil_top",
+   "kind": "guided",
+   "object": "minecraft:block/damaged_anvil",
+   "sheet": "minecraft-block-architecture.metal-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/gold_block",
+   "kind": "guided",
+   "object": "minecraft:block/gold_block",
+   "sheet": "minecraft-block-architecture.metal-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/heavy_core",
+   "kind": "guided",
+   "object": "minecraft:block/heavy_core",
+   "sheet": "minecraft-block-architecture.metal-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/iron_bars",
+   "kind": "guided",
+   "object": "minecraft:block/iron_bars",
+   "sheet": "minecraft-block-architecture.metal-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/iron_block",
+   "kind": "guided",
+   "object": "minecraft:block/iron_block",
+   "sheet": "minecraft-block-architecture.metal-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/iron_door_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/iron_door",
+   "sheet": "minecraft-block-architecture.metal-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/iron_door_top",
+   "kind": "guided",
+   "object": "minecraft:block/iron_door",
+   "sheet": "minecraft-block-architecture.metal-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/iron_trapdoor",
+   "kind": "guided",
+   "object": "minecraft:block/iron_trapdoor",
+   "sheet": "minecraft-block-architecture.metal-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/lightning_rod",
+   "kind": "guided",
+   "object": "minecraft:block/lightning_rod",
+   "sheet": "minecraft-block-architecture.metal-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/lightning_rod_on",
+   "kind": "guided",
+   "object": "minecraft:block/lightning_rod",
+   "sheet": "minecraft-block-architecture.metal-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/netherite_block",
+   "kind": "guided",
+   "object": "minecraft:block/netherite_block",
+   "sheet": "minecraft-block-architecture.metal-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/redstone_lamp",
+   "kind": "guided",
+   "object": "minecraft:block/redstone_lamp",
+   "sheet": "minecraft-block-architecture.metal-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/redstone_lamp_on",
+   "kind": "guided",
+   "object": "minecraft:block/redstone_lamp",
+   "sheet": "minecraft-block-architecture.metal-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/respawn_anchor_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/respawn_anchor",
+   "sheet": "minecraft-block-architecture.metal-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/respawn_anchor_side0",
+   "kind": "guided",
+   "object": "minecraft:block/respawn_anchor",
+   "sheet": "minecraft-block-architecture.metal-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/respawn_anchor_side1",
+   "kind": "guided",
+   "object": "minecraft:block/respawn_anchor",
+   "sheet": "minecraft-block-architecture.metal-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/respawn_anchor_side2",
+   "kind": "guided",
+   "object": "minecraft:block/respawn_anchor",
+   "sheet": "minecraft-block-architecture.metal-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/respawn_anchor_side3",
+   "kind": "guided",
+   "object": "minecraft:block/respawn_anchor",
+   "sheet": "minecraft-block-architecture.metal-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/respawn_anchor_side4",
+   "kind": "guided",
+   "object": "minecraft:block/respawn_anchor",
+   "sheet": "minecraft-block-architecture.metal-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/respawn_anchor_top_off",
+   "kind": "guided",
+   "object": "minecraft:block/respawn_anchor",
+   "sheet": "minecraft-block-architecture.metal-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sculk_sensor_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/sculk_sensor",
+   "sheet": "minecraft-block-architecture.metal-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sculk_sensor_side",
+   "kind": "guided",
+   "object": "minecraft:block/sculk_sensor",
+   "sheet": "minecraft-block-architecture.metal-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sculk_sensor_top",
+   "kind": "guided",
+   "object": "minecraft:block/sculk_sensor",
+   "sheet": "minecraft-block-architecture.metal-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/spawner",
+   "kind": "guided",
+   "object": "minecraft:block/spawner",
+   "sheet": "minecraft-block-architecture.metal-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/stonecutter_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/stonecutter",
+   "sheet": "minecraft-block-architecture.metal-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/stonecutter_side",
+   "kind": "guided",
+   "object": "minecraft:block/stonecutter",
+   "sheet": "minecraft-block-architecture.metal-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/stonecutter_top",
+   "kind": "guided",
+   "object": "minecraft:block/stonecutter",
+   "sheet": "minecraft-block-architecture.metal-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/white_shulker_box",
+   "kind": "guided",
+   "object": "minecraft:block/white_shulker_box",
+   "sheet": "minecraft-block-architecture.metal-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/cauldron",
+   "kind": "silhouette",
+   "object": "minecraft:block/cauldron",
+   "sheet": "minecraft-block-architecture.metal-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/chain",
+   "kind": "silhouette",
+   "object": "minecraft:block/chain",
+   "sheet": "minecraft-block-architecture.metal-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/iron_door",
+   "kind": "silhouette",
+   "object": "minecraft:block/iron_door",
+   "sheet": "minecraft-block-architecture.metal-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/soul_campfire",
+   "kind": "silhouette",
+   "object": "minecraft:block/soul_campfire",
+   "sheet": "minecraft-block-architecture.metal-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/debug2",
+   "kind": "guided",
+   "object": "minecraft:block/debug2",
+   "sheet": "minecraft-block-effects.overlay-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/destroy_stage_0",
+   "kind": "guided",
+   "object": "minecraft:block/destroy_stage_0",
+   "sheet": "minecraft-block-effects.overlay-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/destroy_stage_1",
+   "kind": "guided",
+   "object": "minecraft:block/destroy_stage_1",
+   "sheet": "minecraft-block-effects.overlay-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/destroy_stage_2",
+   "kind": "guided",
+   "object": "minecraft:block/destroy_stage_2",
+   "sheet": "minecraft-block-effects.overlay-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/destroy_stage_3",
+   "kind": "guided",
+   "object": "minecraft:block/destroy_stage_3",
+   "sheet": "minecraft-block-effects.overlay-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/destroy_stage_4",
+   "kind": "guided",
+   "object": "minecraft:block/destroy_stage_4",
+   "sheet": "minecraft-block-effects.overlay-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/destroy_stage_5",
+   "kind": "guided",
+   "object": "minecraft:block/destroy_stage_5",
+   "sheet": "minecraft-block-effects.overlay-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/destroy_stage_6",
+   "kind": "guided",
+   "object": "minecraft:block/destroy_stage_6",
+   "sheet": "minecraft-block-effects.overlay-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/destroy_stage_7",
+   "kind": "guided",
+   "object": "minecraft:block/destroy_stage_7",
+   "sheet": "minecraft-block-effects.overlay-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/destroy_stage_8",
+   "kind": "guided",
+   "object": "minecraft:block/destroy_stage_8",
+   "sheet": "minecraft-block-effects.overlay-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/destroy_stage_9",
+   "kind": "guided",
+   "object": "minecraft:block/destroy_stage_9",
+   "sheet": "minecraft-block-effects.overlay-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/frogspawn",
+   "kind": "guided",
+   "object": "minecraft:block/frogspawn",
+   "sheet": "minecraft-block-effects.overlay-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/redstone_dust_overlay",
+   "kind": "guided",
+   "object": "minecraft:block/redstone_dust_overlay",
+   "sheet": "minecraft-block-effects.overlay-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/water_overlay",
+   "kind": "guided",
+   "object": "minecraft:block/water_overlay",
+   "sheet": "minecraft-block-effects.overlay-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/structure_void",
+   "kind": "silhouette",
+   "object": "minecraft:block/structure_void",
+   "sheet": "minecraft-block-effects.overlay-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/bamboo_block",
+   "kind": "guided",
+   "object": "minecraft:block/bamboo_block",
+   "sheet": "minecraft-block-flora.blocks-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/bamboo_block_top",
+   "kind": "guided",
+   "object": "minecraft:block/bamboo_block",
+   "sheet": "minecraft-block-flora.blocks-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/bee_nest_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/bee_nest",
+   "sheet": "minecraft-block-flora.blocks-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/bee_nest_front",
+   "kind": "guided",
+   "object": "minecraft:block/bee_nest",
+   "sheet": "minecraft-block-flora.blocks-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/bee_nest_front_honey",
+   "kind": "guided",
+   "object": "minecraft:block/bee_nest",
+   "sheet": "minecraft-block-flora.blocks-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/bee_nest_side",
+   "kind": "guided",
+   "object": "minecraft:block/bee_nest",
+   "sheet": "minecraft-block-flora.blocks-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/bee_nest_top",
+   "kind": "guided",
+   "object": "minecraft:block/bee_nest",
+   "sheet": "minecraft-block-flora.blocks-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/brain_coral_block",
+   "kind": "guided",
+   "object": "minecraft:block/brain_coral_block",
+   "sheet": "minecraft-block-flora.blocks-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/brown_mushroom_block",
+   "kind": "guided",
+   "object": "minecraft:block/brown_mushroom_block",
+   "sheet": "minecraft-block-flora.blocks-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/bubble_coral_block",
+   "kind": "guided",
+   "object": "minecraft:block/bubble_coral_block",
+   "sheet": "minecraft-block-flora.blocks-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/carved_pumpkin",
+   "kind": "guided",
+   "object": "minecraft:block/carved_pumpkin",
+   "sheet": "minecraft-block-flora.blocks-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/chorus_flower",
+   "kind": "guided",
+   "object": "minecraft:block/chorus_flower",
+   "sheet": "minecraft-block-flora.blocks-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/chorus_flower_dead",
+   "kind": "guided",
+   "object": "minecraft:block/chorus_flower",
+   "sheet": "minecraft-block-flora.blocks-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/chorus_plant",
+   "kind": "guided",
+   "object": "minecraft:block/chorus_plant",
+   "sheet": "minecraft-block-flora.blocks-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dead_brain_coral_block",
+   "kind": "guided",
+   "object": "minecraft:block/dead_brain_coral_block",
+   "sheet": "minecraft-block-flora.blocks-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dead_bubble_coral_block",
+   "kind": "guided",
+   "object": "minecraft:block/dead_bubble_coral_block",
+   "sheet": "minecraft-block-flora.blocks-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dead_fire_coral_block",
+   "kind": "guided",
+   "object": "minecraft:block/dead_fire_coral_block",
+   "sheet": "minecraft-block-flora.blocks-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dead_horn_coral_block",
+   "kind": "guided",
+   "object": "minecraft:block/dead_horn_coral_block",
+   "sheet": "minecraft-block-flora.blocks-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dried_kelp_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/dried_kelp_bottom",
+   "sheet": "minecraft-block-flora.blocks-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dried_kelp_side",
+   "kind": "guided",
+   "object": "minecraft:block/dried_kelp_side",
+   "sheet": "minecraft-block-flora.blocks-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dried_kelp_top",
+   "kind": "guided",
+   "object": "minecraft:block/dried_kelp_top",
+   "sheet": "minecraft-block-flora.blocks-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/hay_block_side",
+   "kind": "guided",
+   "object": "minecraft:block/hay_block",
+   "sheet": "minecraft-block-flora.blocks-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/hay_block_top",
+   "kind": "guided",
+   "object": "minecraft:block/hay_block",
+   "sheet": "minecraft-block-flora.blocks-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/horn_coral_block",
+   "kind": "guided",
+   "object": "minecraft:block/horn_coral_block",
+   "sheet": "minecraft-block-flora.blocks-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/mushroom_stem",
+   "kind": "guided",
+   "object": "minecraft:block/mushroom_stem",
+   "sheet": "minecraft-block-flora.blocks-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/nether_wart_block",
+   "kind": "guided",
+   "object": "minecraft:block/nether_wart_block",
+   "sheet": "minecraft-block-flora.blocks-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/red_mushroom_block",
+   "kind": "guided",
+   "object": "minecraft:block/red_mushroom_block",
+   "sheet": "minecraft-block-flora.blocks-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sponge",
+   "kind": "guided",
+   "object": "minecraft:block/sponge",
+   "sheet": "minecraft-block-flora.blocks-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/tube_coral_block",
+   "kind": "guided",
+   "object": "minecraft:block/tube_coral_block",
+   "sheet": "minecraft-block-flora.blocks-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/warped_wart_block",
+   "kind": "guided",
+   "object": "minecraft:block/warped_wart_block",
+   "sheet": "minecraft-block-flora.blocks-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/flowering_azalea_side",
+   "kind": "guided",
+   "object": "minecraft:block/flowering_azalea",
+   "sheet": "minecraft-block-flora.leaves-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/glow_lichen",
+   "kind": "silhouette",
+   "object": "minecraft:block/glow_lichen",
+   "sheet": "minecraft-block-flora.leaves-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/acacia_leaves",
+   "kind": "tile",
+   "object": "minecraft:block/acacia_leaves",
+   "sheet": "minecraft-block-flora.leaves-tile-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/azalea_leaves",
+   "kind": "tile",
+   "object": "minecraft:block/azalea_leaves",
+   "sheet": "minecraft-block-flora.leaves-tile-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/birch_leaves",
+   "kind": "tile",
+   "object": "minecraft:block/birch_leaves",
+   "sheet": "minecraft-block-flora.leaves-tile-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cherry_leaves",
+   "kind": "tile",
+   "object": "minecraft:block/cherry_leaves",
+   "sheet": "minecraft-block-flora.leaves-tile-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dark_oak_leaves",
+   "kind": "tile",
+   "object": "minecraft:block/dark_oak_leaves",
+   "sheet": "minecraft-block-flora.leaves-tile-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/fire_coral_block",
+   "kind": "tile",
+   "object": "minecraft:block/fire_coral_block",
+   "sheet": "minecraft-block-flora.leaves-tile-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/flowering_azalea_leaves",
+   "kind": "tile",
+   "object": "minecraft:block/flowering_azalea_leaves",
+   "sheet": "minecraft-block-flora.leaves-tile-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/flowering_azalea_top",
+   "kind": "tile",
+   "object": "minecraft:block/flowering_azalea",
+   "sheet": "minecraft-block-flora.leaves-tile-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/jungle_leaves",
+   "kind": "tile",
+   "object": "minecraft:block/jungle_leaves",
+   "sheet": "minecraft-block-flora.leaves-tile-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/mangrove_leaves",
+   "kind": "tile",
+   "object": "minecraft:block/mangrove_leaves",
+   "sheet": "minecraft-block-flora.leaves-tile-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/oak_leaves",
+   "kind": "tile",
+   "object": "minecraft:block/oak_leaves",
+   "sheet": "minecraft-block-flora.leaves-tile-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/spruce_leaves",
+   "kind": "tile",
+   "object": "minecraft:block/spruce_leaves",
+   "sheet": "minecraft-block-flora.leaves-tile-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/acacia_sapling",
+   "kind": "silhouette",
+   "object": "minecraft:block/acacia_sapling",
+   "sheet": "minecraft-block-flora.plants-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/allium",
+   "kind": "silhouette",
+   "object": "minecraft:block/allium",
+   "sheet": "minecraft-block-flora.plants-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/attached_melon_stem",
+   "kind": "silhouette",
+   "object": "minecraft:block/attached_melon_stem",
+   "sheet": "minecraft-block-flora.plants-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/attached_pumpkin_stem",
+   "kind": "silhouette",
+   "object": "minecraft:block/attached_pumpkin_stem",
+   "sheet": "minecraft-block-flora.plants-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/azalea_plant",
+   "kind": "silhouette",
+   "object": "minecraft:block/azalea",
+   "sheet": "minecraft-block-flora.plants-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/azalea_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/azalea",
+   "sheet": "minecraft-block-flora.plants-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/azalea_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/azalea",
+   "sheet": "minecraft-block-flora.plants-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/azure_bluet",
+   "kind": "silhouette",
+   "object": "minecraft:block/azure_bluet",
+   "sheet": "minecraft-block-flora.plants-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/bamboo_large_leaves",
+   "kind": "silhouette",
+   "object": "minecraft:block/bamboo",
+   "sheet": "minecraft-block-flora.plants-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/bamboo_singleleaf",
+   "kind": "silhouette",
+   "object": "minecraft:block/bamboo_singleleaf",
+   "sheet": "minecraft-block-flora.plants-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/bamboo_small_leaves",
+   "kind": "silhouette",
+   "object": "minecraft:block/bamboo",
+   "sheet": "minecraft-block-flora.plants-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/bamboo_stage0",
+   "kind": "silhouette",
+   "object": "minecraft:block/bamboo_stage0",
+   "sheet": "minecraft-block-flora.plants-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/bamboo_stalk",
+   "kind": "silhouette",
+   "object": "minecraft:block/bamboo",
+   "sheet": "minecraft-block-flora.plants-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/beetroots_stage0",
+   "kind": "silhouette",
+   "object": "minecraft:block/beetroots",
+   "sheet": "minecraft-block-flora.plants-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/beetroots_stage1",
+   "kind": "silhouette",
+   "object": "minecraft:block/beetroots",
+   "sheet": "minecraft-block-flora.plants-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/beetroots_stage2",
+   "kind": "silhouette",
+   "object": "minecraft:block/beetroots",
+   "sheet": "minecraft-block-flora.plants-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/beetroots_stage3",
+   "kind": "silhouette",
+   "object": "minecraft:block/beetroots",
+   "sheet": "minecraft-block-flora.plants-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/big_dripleaf_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/big_dripleaf",
+   "sheet": "minecraft-block-flora.plants-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/big_dripleaf_stem",
+   "kind": "silhouette",
+   "object": "minecraft:block/big_dripleaf",
+   "sheet": "minecraft-block-flora.plants-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/big_dripleaf_tip",
+   "kind": "silhouette",
+   "object": "minecraft:block/big_dripleaf",
+   "sheet": "minecraft-block-flora.plants-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/big_dripleaf_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/big_dripleaf",
+   "sheet": "minecraft-block-flora.plants-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/birch_sapling",
+   "kind": "silhouette",
+   "object": "minecraft:block/birch_sapling",
+   "sheet": "minecraft-block-flora.plants-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/blue_orchid",
+   "kind": "silhouette",
+   "object": "minecraft:block/blue_orchid",
+   "sheet": "minecraft-block-flora.plants-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/brain_coral",
+   "kind": "silhouette",
+   "object": "minecraft:block/brain_coral",
+   "sheet": "minecraft-block-flora.plants-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/brain_coral_fan",
+   "kind": "silhouette",
+   "object": "minecraft:block/brain_coral_fan",
+   "sheet": "minecraft-block-flora.plants-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/brown_mushroom",
+   "kind": "silhouette",
+   "object": "minecraft:block/brown_mushroom",
+   "sheet": "minecraft-block-flora.plants-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/bubble_coral",
+   "kind": "silhouette",
+   "object": "minecraft:block/bubble_coral",
+   "sheet": "minecraft-block-flora.plants-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/bubble_coral_fan",
+   "kind": "silhouette",
+   "object": "minecraft:block/bubble_coral_fan",
+   "sheet": "minecraft-block-flora.plants-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cactus_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/cactus",
+   "sheet": "minecraft-block-flora.plants-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cactus_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/cactus",
+   "sheet": "minecraft-block-flora.plants-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cactus_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/cactus",
+   "sheet": "minecraft-block-flora.plants-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/carrots_stage0",
+   "kind": "silhouette",
+   "object": "minecraft:block/carrots",
+   "sheet": "minecraft-block-flora.plants-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/carrots_stage1",
+   "kind": "silhouette",
+   "object": "minecraft:block/carrots",
+   "sheet": "minecraft-block-flora.plants-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/carrots_stage2",
+   "kind": "silhouette",
+   "object": "minecraft:block/carrots",
+   "sheet": "minecraft-block-flora.plants-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/carrots_stage3",
+   "kind": "silhouette",
+   "object": "minecraft:block/carrots",
+   "sheet": "minecraft-block-flora.plants-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cave_vines",
+   "kind": "silhouette",
+   "object": "minecraft:block/cave_vines",
+   "sheet": "minecraft-block-flora.plants-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cave_vines_lit",
+   "kind": "silhouette",
+   "object": "minecraft:block/cave_vines",
+   "sheet": "minecraft-block-flora.plants-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cave_vines_plant",
+   "kind": "silhouette",
+   "object": "minecraft:block/cave_vines_plant",
+   "sheet": "minecraft-block-flora.plants-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cave_vines_plant_lit",
+   "kind": "silhouette",
+   "object": "minecraft:block/cave_vines_plant",
+   "sheet": "minecraft-block-flora.plants-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cherry_sapling",
+   "kind": "silhouette",
+   "object": "minecraft:block/cherry_sapling",
+   "sheet": "minecraft-block-flora.plants-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cobweb",
+   "kind": "silhouette",
+   "object": "minecraft:block/cobweb",
+   "sheet": "minecraft-block-flora.plants-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cocoa_stage0",
+   "kind": "silhouette",
+   "object": "minecraft:block/cocoa",
+   "sheet": "minecraft-block-flora.plants-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cocoa_stage1",
+   "kind": "silhouette",
+   "object": "minecraft:block/cocoa",
+   "sheet": "minecraft-block-flora.plants-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cocoa_stage2",
+   "kind": "silhouette",
+   "object": "minecraft:block/cocoa",
+   "sheet": "minecraft-block-flora.plants-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cornflower",
+   "kind": "silhouette",
+   "object": "minecraft:block/cornflower",
+   "sheet": "minecraft-block-flora.plants-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/crimson_fungus",
+   "kind": "silhouette",
+   "object": "minecraft:block/crimson_fungus",
+   "sheet": "minecraft-block-flora.plants-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/crimson_roots",
+   "kind": "silhouette",
+   "object": "minecraft:block/crimson_roots",
+   "sheet": "minecraft-block-flora.plants-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/crimson_roots_pot",
+   "kind": "silhouette",
+   "object": "minecraft:block/crimson_roots_pot",
+   "sheet": "minecraft-block-flora.plants-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dandelion",
+   "kind": "silhouette",
+   "object": "minecraft:block/dandelion",
+   "sheet": "minecraft-block-flora.plants-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dark_oak_sapling",
+   "kind": "silhouette",
+   "object": "minecraft:block/dark_oak_sapling",
+   "sheet": "minecraft-block-flora.plants-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dead_brain_coral",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_brain_coral",
+   "sheet": "minecraft-block-flora.plants-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dead_brain_coral_fan",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_brain_coral_fan",
+   "sheet": "minecraft-block-flora.plants-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dead_bubble_coral",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_bubble_coral",
+   "sheet": "minecraft-block-flora.plants-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dead_bubble_coral_fan",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_bubble_coral_fan",
+   "sheet": "minecraft-block-flora.plants-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dead_bush",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_bush",
+   "sheet": "minecraft-block-flora.plants-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dead_fire_coral",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_fire_coral",
+   "sheet": "minecraft-block-flora.plants-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dead_fire_coral_fan",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_fire_coral_fan",
+   "sheet": "minecraft-block-flora.plants-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dead_horn_coral",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_horn_coral",
+   "sheet": "minecraft-block-flora.plants-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dead_horn_coral_fan",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_horn_coral_fan",
+   "sheet": "minecraft-block-flora.plants-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dead_tube_coral",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_tube_coral",
+   "sheet": "minecraft-block-flora.plants-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dead_tube_coral_fan",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_tube_coral_fan",
+   "sheet": "minecraft-block-flora.plants-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/fern",
+   "kind": "silhouette",
+   "object": "minecraft:block/fern",
+   "sheet": "minecraft-block-flora.plants-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/fire_coral",
+   "kind": "silhouette",
+   "object": "minecraft:block/fire_coral",
+   "sheet": "minecraft-block-flora.plants-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/fire_coral_fan",
+   "kind": "silhouette",
+   "object": "minecraft:block/fire_coral_fan",
+   "sheet": "minecraft-block-flora.plants-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/hanging_roots",
+   "kind": "silhouette",
+   "object": "minecraft:block/hanging_roots",
+   "sheet": "minecraft-block-flora.plants-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/horn_coral",
+   "kind": "silhouette",
+   "object": "minecraft:block/horn_coral",
+   "sheet": "minecraft-block-flora.plants-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/horn_coral_fan",
+   "kind": "silhouette",
+   "object": "minecraft:block/horn_coral_fan",
+   "sheet": "minecraft-block-flora.plants-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/jungle_sapling",
+   "kind": "silhouette",
+   "object": "minecraft:block/jungle_sapling",
+   "sheet": "minecraft-block-flora.plants-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/large_fern_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/large_fern",
+   "sheet": "minecraft-block-flora.plants-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/large_fern_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/large_fern",
+   "sheet": "minecraft-block-flora.plants-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/lilac_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/lilac",
+   "sheet": "minecraft-block-flora.plants-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/lilac_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/lilac",
+   "sheet": "minecraft-block-flora.plants-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/lily_of_the_valley",
+   "kind": "silhouette",
+   "object": "minecraft:block/lily_of_the_valley",
+   "sheet": "minecraft-block-flora.plants-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/lily_pad",
+   "kind": "silhouette",
+   "object": "minecraft:block/lily_pad",
+   "sheet": "minecraft-block-flora.plants-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/mangrove_propagule",
+   "kind": "silhouette",
+   "object": "minecraft:block/mangrove_propagule",
+   "sheet": "minecraft-block-flora.plants-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/mangrove_propagule_hanging",
+   "kind": "silhouette",
+   "object": "minecraft:block/mangrove_propagule",
+   "sheet": "minecraft-block-flora.plants-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/melon_stem",
+   "kind": "silhouette",
+   "object": "minecraft:block/melon_stem",
+   "sheet": "minecraft-block-flora.plants-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/nether_sprouts",
+   "kind": "silhouette",
+   "object": "minecraft:block/nether_sprouts",
+   "sheet": "minecraft-block-flora.plants-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/nether_wart_stage0",
+   "kind": "silhouette",
+   "object": "minecraft:block/nether_wart",
+   "sheet": "minecraft-block-flora.plants-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/nether_wart_stage1",
+   "kind": "silhouette",
+   "object": "minecraft:block/nether_wart",
+   "sheet": "minecraft-block-flora.plants-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/nether_wart_stage2",
+   "kind": "silhouette",
+   "object": "minecraft:block/nether_wart",
+   "sheet": "minecraft-block-flora.plants-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/oak_sapling",
+   "kind": "silhouette",
+   "object": "minecraft:block/oak_sapling",
+   "sheet": "minecraft-block-flora.plants-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/orange_tulip",
+   "kind": "silhouette",
+   "object": "minecraft:block/orange_tulip",
+   "sheet": "minecraft-block-flora.plants-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/oxeye_daisy",
+   "kind": "silhouette",
+   "object": "minecraft:block/oxeye_daisy",
+   "sheet": "minecraft-block-flora.plants-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/peony_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/peony",
+   "sheet": "minecraft-block-flora.plants-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/peony_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/peony",
+   "sheet": "minecraft-block-flora.plants-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/pink_petals",
+   "kind": "silhouette",
+   "object": "minecraft:block/pink_petals",
+   "sheet": "minecraft-block-flora.plants-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/pink_petals_stem",
+   "kind": "silhouette",
+   "object": "minecraft:block/pink_petals",
+   "sheet": "minecraft-block-flora.plants-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/pink_tulip",
+   "kind": "silhouette",
+   "object": "minecraft:block/pink_tulip",
+   "sheet": "minecraft-block-flora.plants-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sheet": "minecraft-block-flora.plants-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_bottom_stage_1",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sheet": "minecraft-block-flora.plants-silhouette-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_bottom_stage_2",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sheet": "minecraft-block-flora.plants-silhouette-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_bottom_stage_3",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sheet": "minecraft-block-flora.plants-silhouette-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_bottom_stage_4",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sheet": "minecraft-block-flora.plants-silhouette-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sheet": "minecraft-block-flora.plants-silhouette-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sheet": "minecraft-block-flora.plants-silhouette-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_top_stage_3",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sheet": "minecraft-block-flora.plants-silhouette-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_top_stage_4",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sheet": "minecraft-block-flora.plants-silhouette-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/poppy",
+   "kind": "silhouette",
+   "object": "minecraft:block/poppy",
+   "sheet": "minecraft-block-flora.plants-silhouette-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/potatoes_stage0",
+   "kind": "silhouette",
+   "object": "minecraft:block/potatoes",
+   "sheet": "minecraft-block-flora.plants-silhouette-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/potatoes_stage1",
+   "kind": "silhouette",
+   "object": "minecraft:block/potatoes",
+   "sheet": "minecraft-block-flora.plants-silhouette-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/potatoes_stage2",
+   "kind": "silhouette",
+   "object": "minecraft:block/potatoes",
+   "sheet": "minecraft-block-flora.plants-silhouette-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/potatoes_stage3",
+   "kind": "silhouette",
+   "object": "minecraft:block/potatoes",
+   "sheet": "minecraft-block-flora.plants-silhouette-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/potted_azalea_bush_plant",
+   "kind": "silhouette",
+   "object": "minecraft:block/potted_azalea_bush",
+   "sheet": "minecraft-block-flora.plants-silhouette-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/potted_azalea_bush_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/potted_azalea_bush",
+   "sheet": "minecraft-block-flora.plants-silhouette-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/potted_azalea_bush_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/potted_azalea_bush",
+   "sheet": "minecraft-block-flora.plants-silhouette-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/potted_flowering_azalea_bush_plant",
+   "kind": "silhouette",
+   "object": "minecraft:block/potted_flowering_azalea_bush",
+   "sheet": "minecraft-block-flora.plants-silhouette-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/potted_flowering_azalea_bush_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/potted_flowering_azalea_bush",
+   "sheet": "minecraft-block-flora.plants-silhouette-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/potted_flowering_azalea_bush_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/potted_flowering_azalea_bush",
+   "sheet": "minecraft-block-flora.plants-silhouette-013",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/pumpkin_stem",
+   "kind": "silhouette",
+   "object": "minecraft:block/pumpkin_stem",
+   "sheet": "minecraft-block-flora.plants-silhouette-013",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/red_mushroom",
+   "kind": "silhouette",
+   "object": "minecraft:block/red_mushroom",
+   "sheet": "minecraft-block-flora.plants-silhouette-013",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/red_tulip",
+   "kind": "silhouette",
+   "object": "minecraft:block/red_tulip",
+   "sheet": "minecraft-block-flora.plants-silhouette-013",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/rose_bush_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/rose_bush",
+   "sheet": "minecraft-block-flora.plants-silhouette-013",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/rose_bush_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/rose_bush",
+   "sheet": "minecraft-block-flora.plants-silhouette-013",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sea_pickle",
+   "kind": "silhouette",
+   "object": "minecraft:block/sea_pickle",
+   "sheet": "minecraft-block-flora.plants-silhouette-013",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/short_grass",
+   "kind": "silhouette",
+   "object": "minecraft:block/short_grass",
+   "sheet": "minecraft-block-flora.plants-silhouette-013",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/small_amethyst_bud",
+   "kind": "silhouette",
+   "object": "minecraft:block/small_amethyst_bud",
+   "sheet": "minecraft-block-flora.plants-silhouette-013",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/small_dripleaf_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/small_dripleaf",
+   "sheet": "minecraft-block-flora.plants-silhouette-014",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/small_dripleaf_stem_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/small_dripleaf",
+   "sheet": "minecraft-block-flora.plants-silhouette-014",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/small_dripleaf_stem_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/small_dripleaf",
+   "sheet": "minecraft-block-flora.plants-silhouette-014",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/small_dripleaf_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/small_dripleaf",
+   "sheet": "minecraft-block-flora.plants-silhouette-014",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/spore_blossom",
+   "kind": "silhouette",
+   "object": "minecraft:block/spore_blossom",
+   "sheet": "minecraft-block-flora.plants-silhouette-014",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/spore_blossom_base",
+   "kind": "silhouette",
+   "object": "minecraft:block/spore_blossom",
+   "sheet": "minecraft-block-flora.plants-silhouette-014",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/spruce_sapling",
+   "kind": "silhouette",
+   "object": "minecraft:block/spruce_sapling",
+   "sheet": "minecraft-block-flora.plants-silhouette-014",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sugar_cane",
+   "kind": "silhouette",
+   "object": "minecraft:block/sugar_cane",
+   "sheet": "minecraft-block-flora.plants-silhouette-014",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sunflower_back",
+   "kind": "silhouette",
+   "object": "minecraft:block/sunflower",
+   "sheet": "minecraft-block-flora.plants-silhouette-014",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sunflower_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/sunflower",
+   "sheet": "minecraft-block-flora.plants-silhouette-015",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sunflower_front",
+   "kind": "silhouette",
+   "object": "minecraft:block/sunflower",
+   "sheet": "minecraft-block-flora.plants-silhouette-015",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sunflower_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/sunflower",
+   "sheet": "minecraft-block-flora.plants-silhouette-015",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sweet_berry_bush_stage0",
+   "kind": "silhouette",
+   "object": "minecraft:block/sweet_berry_bush",
+   "sheet": "minecraft-block-flora.plants-silhouette-015",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sweet_berry_bush_stage1",
+   "kind": "silhouette",
+   "object": "minecraft:block/sweet_berry_bush",
+   "sheet": "minecraft-block-flora.plants-silhouette-015",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sweet_berry_bush_stage2",
+   "kind": "silhouette",
+   "object": "minecraft:block/sweet_berry_bush",
+   "sheet": "minecraft-block-flora.plants-silhouette-015",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sweet_berry_bush_stage3",
+   "kind": "silhouette",
+   "object": "minecraft:block/sweet_berry_bush",
+   "sheet": "minecraft-block-flora.plants-silhouette-015",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/tall_grass_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/tall_grass",
+   "sheet": "minecraft-block-flora.plants-silhouette-015",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/tall_grass_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/tall_grass",
+   "sheet": "minecraft-block-flora.plants-silhouette-015",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/torchflower",
+   "kind": "silhouette",
+   "object": "minecraft:block/torchflower",
+   "sheet": "minecraft-block-flora.plants-silhouette-016",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/torchflower_crop_stage0",
+   "kind": "silhouette",
+   "object": "minecraft:block/torchflower_crop",
+   "sheet": "minecraft-block-flora.plants-silhouette-016",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/torchflower_crop_stage1",
+   "kind": "silhouette",
+   "object": "minecraft:block/torchflower_crop",
+   "sheet": "minecraft-block-flora.plants-silhouette-016",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/tube_coral",
+   "kind": "silhouette",
+   "object": "minecraft:block/tube_coral",
+   "sheet": "minecraft-block-flora.plants-silhouette-016",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/tube_coral_fan",
+   "kind": "silhouette",
+   "object": "minecraft:block/tube_coral_fan",
+   "sheet": "minecraft-block-flora.plants-silhouette-016",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/turtle_egg",
+   "kind": "silhouette",
+   "object": "minecraft:block/turtle_egg",
+   "sheet": "minecraft-block-flora.plants-silhouette-016",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/turtle_egg_slightly_cracked",
+   "kind": "silhouette",
+   "object": "minecraft:block/turtle_egg",
+   "sheet": "minecraft-block-flora.plants-silhouette-016",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/turtle_egg_very_cracked",
+   "kind": "silhouette",
+   "object": "minecraft:block/turtle_egg",
+   "sheet": "minecraft-block-flora.plants-silhouette-016",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/twisting_vines",
+   "kind": "silhouette",
+   "object": "minecraft:block/twisting_vines",
+   "sheet": "minecraft-block-flora.plants-silhouette-016",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/twisting_vines_plant",
+   "kind": "silhouette",
+   "object": "minecraft:block/twisting_vines",
+   "sheet": "minecraft-block-flora.plants-silhouette-017",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/vine",
+   "kind": "silhouette",
+   "object": "minecraft:block/vine",
+   "sheet": "minecraft-block-flora.plants-silhouette-017",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/warped_fungus",
+   "kind": "silhouette",
+   "object": "minecraft:block/warped_fungus",
+   "sheet": "minecraft-block-flora.plants-silhouette-017",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/warped_roots",
+   "kind": "silhouette",
+   "object": "minecraft:block/warped_roots",
+   "sheet": "minecraft-block-flora.plants-silhouette-017",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/warped_roots_pot",
+   "kind": "silhouette",
+   "object": "minecraft:block/warped_roots_pot",
+   "sheet": "minecraft-block-flora.plants-silhouette-017",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/weeping_vines",
+   "kind": "silhouette",
+   "object": "minecraft:block/weeping_vines",
+   "sheet": "minecraft-block-flora.plants-silhouette-017",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/weeping_vines_plant",
+   "kind": "silhouette",
+   "object": "minecraft:block/weeping_vines",
+   "sheet": "minecraft-block-flora.plants-silhouette-017",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/wheat_stage0",
+   "kind": "silhouette",
+   "object": "minecraft:block/wheat",
+   "sheet": "minecraft-block-flora.plants-silhouette-017",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/wheat_stage1",
+   "kind": "silhouette",
+   "object": "minecraft:block/wheat",
+   "sheet": "minecraft-block-flora.plants-silhouette-017",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/wheat_stage2",
+   "kind": "silhouette",
+   "object": "minecraft:block/wheat",
+   "sheet": "minecraft-block-flora.plants-silhouette-018",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/wheat_stage3",
+   "kind": "silhouette",
+   "object": "minecraft:block/wheat",
+   "sheet": "minecraft-block-flora.plants-silhouette-018",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/wheat_stage4",
+   "kind": "silhouette",
+   "object": "minecraft:block/wheat",
+   "sheet": "minecraft-block-flora.plants-silhouette-018",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/wheat_stage5",
+   "kind": "silhouette",
+   "object": "minecraft:block/wheat",
+   "sheet": "minecraft-block-flora.plants-silhouette-018",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/wheat_stage6",
+   "kind": "silhouette",
+   "object": "minecraft:block/wheat",
+   "sheet": "minecraft-block-flora.plants-silhouette-018",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/wheat_stage7",
+   "kind": "silhouette",
+   "object": "minecraft:block/wheat",
+   "sheet": "minecraft-block-flora.plants-silhouette-018",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/white_tulip",
+   "kind": "silhouette",
+   "object": "minecraft:block/white_tulip",
+   "sheet": "minecraft-block-flora.plants-silhouette-018",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/wither_rose",
+   "kind": "silhouette",
+   "object": "minecraft:block/wither_rose",
+   "sheet": "minecraft-block-flora.plants-silhouette-018",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/bamboo",
+   "kind": "silhouette",
+   "object": "minecraft:block/bamboo",
+   "sheet": "minecraft-block-flora.plants-silhouette-018",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/kelp",
+   "kind": "silhouette",
+   "object": "minecraft:block/kelp",
+   "sheet": "minecraft-block-flora.plants-silhouette-019",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/mangrove_propagule",
+   "kind": "silhouette",
+   "object": "minecraft:block/mangrove_propagule",
+   "sheet": "minecraft-block-flora.plants-silhouette-019",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/nether_sprouts",
+   "kind": "silhouette",
+   "object": "minecraft:block/nether_sprouts",
+   "sheet": "minecraft-block-flora.plants-silhouette-019",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/nether_wart",
+   "kind": "silhouette",
+   "object": "minecraft:block/nether_wart",
+   "sheet": "minecraft-block-flora.plants-silhouette-019",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/pink_petals",
+   "kind": "silhouette",
+   "object": "minecraft:block/pink_petals",
+   "sheet": "minecraft-block-flora.plants-silhouette-019",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/pitcher_plant",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_plant",
+   "sheet": "minecraft-block-flora.plants-silhouette-019",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/sea_pickle",
+   "kind": "silhouette",
+   "object": "minecraft:block/sea_pickle",
+   "sheet": "minecraft-block-flora.plants-silhouette-019",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/seagrass",
+   "kind": "silhouette",
+   "object": "minecraft:block/seagrass",
+   "sheet": "minecraft-block-flora.plants-silhouette-019",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/sugar_cane",
+   "kind": "silhouette",
+   "object": "minecraft:block/sugar_cane",
+   "sheet": "minecraft-block-flora.plants-silhouette-019",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/turtle_egg",
+   "kind": "silhouette",
+   "object": "minecraft:block/turtle_egg",
+   "sheet": "minecraft-block-flora.plants-silhouette-020",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/wheat",
+   "kind": "silhouette",
+   "object": "minecraft:block/wheat",
+   "sheet": "minecraft-block-flora.plants-silhouette-020",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cake_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/cake",
+   "sheet": "minecraft-block-items.food-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cake_inner",
+   "kind": "silhouette",
+   "object": "minecraft:block/cake",
+   "sheet": "minecraft-block-items.food-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cake_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/cake",
+   "sheet": "minecraft-block-items.food-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cake_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/cake",
+   "sheet": "minecraft-block-items.food-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/melon_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/melon",
+   "sheet": "minecraft-block-items.food-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/melon_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/melon",
+   "sheet": "minecraft-block-items.food-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/cake",
+   "kind": "silhouette",
+   "object": "minecraft:block/cake",
+   "sheet": "minecraft-block-items.food-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sniffer_egg_not_cracked_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/sniffer_egg",
+   "sheet": "minecraft-block-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sniffer_egg_not_cracked_east",
+   "kind": "silhouette",
+   "object": "minecraft:block/sniffer_egg",
+   "sheet": "minecraft-block-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sniffer_egg_not_cracked_north",
+   "kind": "silhouette",
+   "object": "minecraft:block/sniffer_egg",
+   "sheet": "minecraft-block-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sniffer_egg_not_cracked_south",
+   "kind": "silhouette",
+   "object": "minecraft:block/sniffer_egg",
+   "sheet": "minecraft-block-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sniffer_egg_not_cracked_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/sniffer_egg",
+   "sheet": "minecraft-block-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sniffer_egg_not_cracked_west",
+   "kind": "silhouette",
+   "object": "minecraft:block/sniffer_egg",
+   "sheet": "minecraft-block-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sniffer_egg_slightly_cracked_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/sniffer_egg",
+   "sheet": "minecraft-block-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sniffer_egg_slightly_cracked_east",
+   "kind": "silhouette",
+   "object": "minecraft:block/sniffer_egg",
+   "sheet": "minecraft-block-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sniffer_egg_slightly_cracked_north",
+   "kind": "silhouette",
+   "object": "minecraft:block/sniffer_egg",
+   "sheet": "minecraft-block-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sniffer_egg_slightly_cracked_south",
+   "kind": "silhouette",
+   "object": "minecraft:block/sniffer_egg",
+   "sheet": "minecraft-block-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sniffer_egg_slightly_cracked_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/sniffer_egg",
+   "sheet": "minecraft-block-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sniffer_egg_slightly_cracked_west",
+   "kind": "silhouette",
+   "object": "minecraft:block/sniffer_egg",
+   "sheet": "minecraft-block-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sniffer_egg_very_cracked_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/sniffer_egg",
+   "sheet": "minecraft-block-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sniffer_egg_very_cracked_east",
+   "kind": "silhouette",
+   "object": "minecraft:block/sniffer_egg",
+   "sheet": "minecraft-block-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sniffer_egg_very_cracked_north",
+   "kind": "silhouette",
+   "object": "minecraft:block/sniffer_egg",
+   "sheet": "minecraft-block-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sniffer_egg_very_cracked_south",
+   "kind": "silhouette",
+   "object": "minecraft:block/sniffer_egg",
+   "sheet": "minecraft-block-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sniffer_egg_very_cracked_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/sniffer_egg",
+   "sheet": "minecraft-block-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sniffer_egg_very_cracked_west",
+   "kind": "silhouette",
+   "object": "minecraft:block/sniffer_egg",
+   "sheet": "minecraft-block-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/bamboo_sign",
+   "kind": "silhouette",
+   "object": "minecraft:block/bamboo_sign",
+   "sheet": "minecraft-block-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/barrier",
+   "kind": "silhouette",
+   "object": "minecraft:block/barrier",
+   "sheet": "minecraft-block-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/birch_sign",
+   "kind": "silhouette",
+   "object": "minecraft:block/birch_sign",
+   "sheet": "minecraft-block-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/dark_oak_hanging_sign",
+   "kind": "silhouette",
+   "object": "minecraft:block/dark_oak_hanging_sign",
+   "sheet": "minecraft-block-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/dark_oak_sign",
+   "kind": "silhouette",
+   "object": "minecraft:block/dark_oak_sign",
+   "sheet": "minecraft-block-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/oak_sign",
+   "kind": "silhouette",
+   "object": "minecraft:block/oak_sign",
+   "sheet": "minecraft-block-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/sniffer_egg",
+   "kind": "silhouette",
+   "object": "minecraft:block/sniffer_egg",
+   "sheet": "minecraft-block-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/honey_block_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/honey_block",
+   "sheet": "minecraft-block-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/honey_block_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/honey_block",
+   "sheet": "minecraft-block-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/honey_block_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/honey_block",
+   "sheet": "minecraft-block-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/medium_amethyst_bud",
+   "kind": "silhouette",
+   "object": "minecraft:block/medium_amethyst_bud",
+   "sheet": "minecraft-block-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/redstone_block",
+   "kind": "silhouette",
+   "object": "minecraft:block/redstone_block",
+   "sheet": "minecraft-block-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/wet_sponge",
+   "kind": "silhouette",
+   "object": "minecraft:block/wet_sponge",
+   "sheet": "minecraft-block-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/activator_rail",
+   "kind": "guided",
+   "object": "minecraft:block/activator_rail",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/activator_rail_on",
+   "kind": "guided",
+   "object": "minecraft:block/activator_rail",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/calibrated_sculk_sensor_amethyst",
+   "kind": "guided",
+   "object": "minecraft:block/calibrated_sculk_sensor",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/calibrated_sculk_sensor_input_side",
+   "kind": "guided",
+   "object": "minecraft:block/calibrated_sculk_sensor",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/calibrated_sculk_sensor_top",
+   "kind": "guided",
+   "object": "minecraft:block/calibrated_sculk_sensor",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/comparator",
+   "kind": "guided",
+   "object": "minecraft:block/comparator",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/comparator_on",
+   "kind": "guided",
+   "object": "minecraft:block/comparator",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/crafter_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/crafter",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/crafter_east",
+   "kind": "guided",
+   "object": "minecraft:block/crafter",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/crafter_east_crafting",
+   "kind": "guided",
+   "object": "minecraft:block/crafter",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/crafter_east_triggered",
+   "kind": "guided",
+   "object": "minecraft:block/crafter",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/crafter_north",
+   "kind": "guided",
+   "object": "minecraft:block/crafter",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/crafter_north_crafting",
+   "kind": "guided",
+   "object": "minecraft:block/crafter",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/crafter_south",
+   "kind": "guided",
+   "object": "minecraft:block/crafter",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/crafter_south_triggered",
+   "kind": "guided",
+   "object": "minecraft:block/crafter",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/crafter_top",
+   "kind": "guided",
+   "object": "minecraft:block/crafter",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/crafter_top_crafting",
+   "kind": "guided",
+   "object": "minecraft:block/crafter",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/crafter_top_triggered",
+   "kind": "guided",
+   "object": "minecraft:block/crafter",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/crafter_west",
+   "kind": "guided",
+   "object": "minecraft:block/crafter",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/crafter_west_crafting",
+   "kind": "guided",
+   "object": "minecraft:block/crafter",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/crafter_west_triggered",
+   "kind": "guided",
+   "object": "minecraft:block/crafter",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/daylight_detector_inverted_top",
+   "kind": "guided",
+   "object": "minecraft:block/daylight_detector",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/daylight_detector_side",
+   "kind": "guided",
+   "object": "minecraft:block/daylight_detector",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/daylight_detector_top",
+   "kind": "guided",
+   "object": "minecraft:block/daylight_detector",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/detector_rail",
+   "kind": "guided",
+   "object": "minecraft:block/detector_rail",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/detector_rail_on",
+   "kind": "guided",
+   "object": "minecraft:block/detector_rail",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dispenser_front",
+   "kind": "guided",
+   "object": "minecraft:block/dispenser",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dispenser_front_vertical",
+   "kind": "guided",
+   "object": "minecraft:block/dispenser",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dropper_front",
+   "kind": "guided",
+   "object": "minecraft:block/dropper",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/dropper_front_vertical",
+   "kind": "guided",
+   "object": "minecraft:block/dropper",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/hopper_inside",
+   "kind": "guided",
+   "object": "minecraft:block/hopper",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/hopper_outside",
+   "kind": "guided",
+   "object": "minecraft:block/hopper",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/hopper_top",
+   "kind": "guided",
+   "object": "minecraft:block/hopper",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/jigsaw_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/jigsaw",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/jigsaw_lock",
+   "kind": "guided",
+   "object": "minecraft:block/jigsaw",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/jigsaw_side",
+   "kind": "guided",
+   "object": "minecraft:block/jigsaw",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/jigsaw_top",
+   "kind": "guided",
+   "object": "minecraft:block/jigsaw",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/lever",
+   "kind": "guided",
+   "object": "minecraft:block/lever",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/observer_back",
+   "kind": "guided",
+   "object": "minecraft:block/observer",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/observer_back_on",
+   "kind": "guided",
+   "object": "minecraft:block/observer",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/observer_front",
+   "kind": "guided",
+   "object": "minecraft:block/observer",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/observer_side",
+   "kind": "guided",
+   "object": "minecraft:block/observer",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/observer_top",
+   "kind": "guided",
+   "object": "minecraft:block/observer",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/piston_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/piston",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/piston_inner",
+   "kind": "guided",
+   "object": "minecraft:block/piston",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/piston_side",
+   "kind": "guided",
+   "object": "minecraft:block/piston",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/piston_top",
+   "kind": "guided",
+   "object": "minecraft:block/piston",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/piston_top_sticky",
+   "kind": "guided",
+   "object": "minecraft:block/piston_top_sticky",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/powered_rail",
+   "kind": "guided",
+   "object": "minecraft:block/powered_rail",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/powered_rail_on",
+   "kind": "guided",
+   "object": "minecraft:block/powered_rail",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/rail",
+   "kind": "guided",
+   "object": "minecraft:block/rail",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/rail_corner",
+   "kind": "guided",
+   "object": "minecraft:block/rail",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/redstone_dust_dot",
+   "kind": "guided",
+   "object": "minecraft:block/redstone_dust_dot",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/redstone_dust_line0",
+   "kind": "guided",
+   "object": "minecraft:block/redstone_dust_line0",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/redstone_dust_line1",
+   "kind": "guided",
+   "object": "minecraft:block/redstone_dust_line1",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/repeater",
+   "kind": "guided",
+   "object": "minecraft:block/repeater",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/repeater_on",
+   "kind": "guided",
+   "object": "minecraft:block/repeater",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sculk_shrieker_bottom",
+   "kind": "guided",
+   "object": "minecraft:block/sculk_shrieker",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sculk_shrieker_side",
+   "kind": "guided",
+   "object": "minecraft:block/sculk_shrieker",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sculk_shrieker_top",
+   "kind": "guided",
+   "object": "minecraft:block/sculk_shrieker",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/structure_block",
+   "kind": "guided",
+   "object": "minecraft:block/structure_block",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/structure_block_corner",
+   "kind": "guided",
+   "object": "minecraft:block/structure_block",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/structure_block_data",
+   "kind": "guided",
+   "object": "minecraft:block/structure_block",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/structure_block_load",
+   "kind": "guided",
+   "object": "minecraft:block/structure_block",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/structure_block_save",
+   "kind": "guided",
+   "object": "minecraft:block/structure_block",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/tripwire",
+   "kind": "guided",
+   "object": "minecraft:block/tripwire",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/tripwire_hook",
+   "kind": "guided",
+   "object": "minecraft:block/tripwire_hook",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/comparator",
+   "kind": "silhouette",
+   "object": "minecraft:block/comparator",
+   "sheet": "minecraft-block-mechanisms.redstone-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/hopper",
+   "kind": "silhouette",
+   "object": "minecraft:block/hopper",
+   "sheet": "minecraft-block-mechanisms.redstone-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/repeater",
+   "kind": "silhouette",
+   "object": "minecraft:block/repeater",
+   "sheet": "minecraft-block-mechanisms.redstone-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/acacia_log",
+   "kind": "recolor",
+   "from": "minecraft:block/oak_log"
+  },
+  {
+   "target": "minecraft:block/acacia_log_top",
+   "kind": "recolor",
+   "from": "minecraft:block/oak_log_top"
+  },
+  {
+   "target": "minecraft:block/acacia_planks",
+   "kind": "recolor",
+   "from": "minecraft:block/oak_planks"
+  },
+  {
+   "target": "minecraft:block/bamboo_planks",
+   "kind": "recolor",
+   "from": "minecraft:block/oak_planks"
+  },
+  {
+   "target": "minecraft:block/birch_planks",
+   "kind": "recolor",
+   "from": "minecraft:block/oak_planks"
+  },
+  {
+   "target": "minecraft:block/black_concrete",
+   "kind": "recolor",
+   "from": "minecraft:block/white_concrete"
+  },
+  {
+   "target": "minecraft:block/black_shulker_box",
+   "kind": "recolor",
+   "from": "minecraft:block/white_shulker_box"
+  },
+  {
+   "target": "minecraft:block/black_stained_glass",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass"
+  },
+  {
+   "target": "minecraft:block/black_stained_glass_pane_top",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass_pane_top"
+  },
+  {
+   "target": "minecraft:block/black_terracotta",
+   "kind": "recolor",
+   "from": "minecraft:block/white_terracotta"
+  },
+  {
+   "target": "minecraft:block/black_wool",
+   "kind": "recolor",
+   "from": "minecraft:block/white_wool"
+  },
+  {
+   "target": "minecraft:block/blue_candle",
+   "kind": "recolor",
+   "from": "minecraft:block/white_candle"
+  },
+  {
+   "target": "minecraft:block/blue_candle_lit",
+   "kind": "recolor",
+   "from": "minecraft:block/white_candle_lit"
+  },
+  {
+   "target": "minecraft:block/blue_concrete",
+   "kind": "recolor",
+   "from": "minecraft:block/white_concrete"
+  },
+  {
+   "target": "minecraft:block/blue_shulker_box",
+   "kind": "recolor",
+   "from": "minecraft:block/white_shulker_box"
+  },
+  {
+   "target": "minecraft:block/blue_stained_glass",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass"
+  },
+  {
+   "target": "minecraft:block/blue_stained_glass_pane_top",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass_pane_top"
+  },
+  {
+   "target": "minecraft:block/blue_terracotta",
+   "kind": "recolor",
+   "from": "minecraft:block/white_terracotta"
+  },
+  {
+   "target": "minecraft:block/blue_wool",
+   "kind": "recolor",
+   "from": "minecraft:block/white_wool"
+  },
+  {
+   "target": "minecraft:block/brown_candle",
+   "kind": "recolor",
+   "from": "minecraft:block/white_candle"
+  },
+  {
+   "target": "minecraft:block/brown_concrete",
+   "kind": "recolor",
+   "from": "minecraft:block/white_concrete"
+  },
+  {
+   "target": "minecraft:block/brown_shulker_box",
+   "kind": "recolor",
+   "from": "minecraft:block/white_shulker_box"
+  },
+  {
+   "target": "minecraft:block/brown_stained_glass",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass"
+  },
+  {
+   "target": "minecraft:block/brown_stained_glass_pane_top",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass_pane_top"
+  },
+  {
+   "target": "minecraft:block/brown_terracotta",
+   "kind": "recolor",
+   "from": "minecraft:block/white_terracotta"
+  },
+  {
+   "target": "minecraft:block/brown_wool",
+   "kind": "recolor",
+   "from": "minecraft:block/white_wool"
+  },
+  {
+   "target": "minecraft:block/cherry_log_top",
+   "kind": "recolor",
+   "from": "minecraft:block/oak_log_top"
+  },
+  {
+   "target": "minecraft:block/cherry_planks",
+   "kind": "recolor",
+   "from": "minecraft:block/oak_planks"
+  },
+  {
+   "target": "minecraft:block/crimson_planks",
+   "kind": "recolor",
+   "from": "minecraft:block/oak_planks"
+  },
+  {
+   "target": "minecraft:block/cyan_candle",
+   "kind": "recolor",
+   "from": "minecraft:block/white_candle"
+  },
+  {
+   "target": "minecraft:block/cyan_concrete",
+   "kind": "recolor",
+   "from": "minecraft:block/white_concrete"
+  },
+  {
+   "target": "minecraft:block/cyan_shulker_box",
+   "kind": "recolor",
+   "from": "minecraft:block/white_shulker_box"
+  },
+  {
+   "target": "minecraft:block/cyan_stained_glass",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass"
+  },
+  {
+   "target": "minecraft:block/cyan_stained_glass_pane_top",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass_pane_top"
+  },
+  {
+   "target": "minecraft:block/cyan_terracotta",
+   "kind": "recolor",
+   "from": "minecraft:block/white_terracotta"
+  },
+  {
+   "target": "minecraft:block/cyan_wool",
+   "kind": "recolor",
+   "from": "minecraft:block/white_wool"
+  },
+  {
+   "target": "minecraft:block/dark_oak_log",
+   "kind": "recolor",
+   "from": "minecraft:block/oak_log"
+  },
+  {
+   "target": "minecraft:block/dark_oak_planks",
+   "kind": "recolor",
+   "from": "minecraft:block/oak_planks"
+  },
+  {
+   "target": "minecraft:block/exposed_chiseled_copper",
+   "kind": "recolor",
+   "from": "minecraft:block/chiseled_copper"
+  },
+  {
+   "target": "minecraft:block/exposed_copper",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_block"
+  },
+  {
+   "target": "minecraft:block/exposed_copper_bulb",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_bulb"
+  },
+  {
+   "target": "minecraft:block/exposed_copper_bulb_lit",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_bulb_lit"
+  },
+  {
+   "target": "minecraft:block/exposed_copper_bulb_lit_powered",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_bulb_lit_powered"
+  },
+  {
+   "target": "minecraft:block/exposed_copper_bulb_powered",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_bulb_powered"
+  },
+  {
+   "target": "minecraft:block/exposed_copper_door_bottom",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_door_bottom"
+  },
+  {
+   "target": "minecraft:block/exposed_copper_door_top",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_door_top"
+  },
+  {
+   "target": "minecraft:block/exposed_copper_grate",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_grate"
+  },
+  {
+   "target": "minecraft:block/exposed_copper_trapdoor",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_trapdoor"
+  },
+  {
+   "target": "minecraft:block/exposed_cut_copper",
+   "kind": "recolor",
+   "from": "minecraft:block/cut_copper"
+  },
+  {
+   "target": "minecraft:block/gray_candle",
+   "kind": "recolor",
+   "from": "minecraft:block/white_candle"
+  },
+  {
+   "target": "minecraft:block/gray_concrete",
+   "kind": "recolor",
+   "from": "minecraft:block/white_concrete"
+  },
+  {
+   "target": "minecraft:block/gray_shulker_box",
+   "kind": "recolor",
+   "from": "minecraft:block/white_shulker_box"
+  },
+  {
+   "target": "minecraft:block/gray_stained_glass",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass"
+  },
+  {
+   "target": "minecraft:block/gray_stained_glass_pane_top",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass_pane_top"
+  },
+  {
+   "target": "minecraft:block/gray_terracotta",
+   "kind": "recolor",
+   "from": "minecraft:block/white_terracotta"
+  },
+  {
+   "target": "minecraft:block/gray_wool",
+   "kind": "recolor",
+   "from": "minecraft:block/white_wool"
+  },
+  {
+   "target": "minecraft:block/green_candle",
+   "kind": "recolor",
+   "from": "minecraft:block/white_candle"
+  },
+  {
+   "target": "minecraft:block/green_concrete",
+   "kind": "recolor",
+   "from": "minecraft:block/white_concrete"
+  },
+  {
+   "target": "minecraft:block/green_shulker_box",
+   "kind": "recolor",
+   "from": "minecraft:block/white_shulker_box"
+  },
+  {
+   "target": "minecraft:block/green_stained_glass",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass"
+  },
+  {
+   "target": "minecraft:block/green_stained_glass_pane_top",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass_pane_top"
+  },
+  {
+   "target": "minecraft:block/green_terracotta",
+   "kind": "recolor",
+   "from": "minecraft:block/white_terracotta"
+  },
+  {
+   "target": "minecraft:block/green_wool",
+   "kind": "recolor",
+   "from": "minecraft:block/white_wool"
+  },
+  {
+   "target": "minecraft:block/jungle_log_top",
+   "kind": "recolor",
+   "from": "minecraft:block/oak_log_top"
+  },
+  {
+   "target": "minecraft:block/jungle_planks",
+   "kind": "recolor",
+   "from": "minecraft:block/oak_planks"
+  },
+  {
+   "target": "minecraft:block/light_blue_candle",
+   "kind": "recolor",
+   "from": "minecraft:block/white_candle"
+  },
+  {
+   "target": "minecraft:block/light_blue_concrete",
+   "kind": "recolor",
+   "from": "minecraft:block/white_concrete"
+  },
+  {
+   "target": "minecraft:block/light_blue_shulker_box",
+   "kind": "recolor",
+   "from": "minecraft:block/white_shulker_box"
+  },
+  {
+   "target": "minecraft:block/light_blue_stained_glass",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass"
+  },
+  {
+   "target": "minecraft:block/light_blue_stained_glass_pane_top",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass_pane_top"
+  },
+  {
+   "target": "minecraft:block/light_blue_terracotta",
+   "kind": "recolor",
+   "from": "minecraft:block/white_terracotta"
+  },
+  {
+   "target": "minecraft:block/light_blue_wool",
+   "kind": "recolor",
+   "from": "minecraft:block/white_wool"
+  },
+  {
+   "target": "minecraft:block/light_gray_candle",
+   "kind": "recolor",
+   "from": "minecraft:block/white_candle"
+  },
+  {
+   "target": "minecraft:block/light_gray_concrete",
+   "kind": "recolor",
+   "from": "minecraft:block/white_concrete"
+  },
+  {
+   "target": "minecraft:block/light_gray_shulker_box",
+   "kind": "recolor",
+   "from": "minecraft:block/white_shulker_box"
+  },
+  {
+   "target": "minecraft:block/light_gray_stained_glass",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass"
+  },
+  {
+   "target": "minecraft:block/light_gray_stained_glass_pane_top",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass_pane_top"
+  },
+  {
+   "target": "minecraft:block/light_gray_terracotta",
+   "kind": "recolor",
+   "from": "minecraft:block/white_terracotta"
+  },
+  {
+   "target": "minecraft:block/light_gray_wool",
+   "kind": "recolor",
+   "from": "minecraft:block/white_wool"
+  },
+  {
+   "target": "minecraft:block/lime_candle",
+   "kind": "recolor",
+   "from": "minecraft:block/white_candle"
+  },
+  {
+   "target": "minecraft:block/lime_concrete",
+   "kind": "recolor",
+   "from": "minecraft:block/white_concrete"
+  },
+  {
+   "target": "minecraft:block/lime_shulker_box",
+   "kind": "recolor",
+   "from": "minecraft:block/white_shulker_box"
+  },
+  {
+   "target": "minecraft:block/lime_stained_glass",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass"
+  },
+  {
+   "target": "minecraft:block/lime_stained_glass_pane_top",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass_pane_top"
+  },
+  {
+   "target": "minecraft:block/lime_terracotta",
+   "kind": "recolor",
+   "from": "minecraft:block/white_terracotta"
+  },
+  {
+   "target": "minecraft:block/lime_wool",
+   "kind": "recolor",
+   "from": "minecraft:block/white_wool"
+  },
+  {
+   "target": "minecraft:block/magenta_candle",
+   "kind": "recolor",
+   "from": "minecraft:block/white_candle"
+  },
+  {
+   "target": "minecraft:block/magenta_candle_lit",
+   "kind": "recolor",
+   "from": "minecraft:block/white_candle_lit"
+  },
+  {
+   "target": "minecraft:block/magenta_concrete",
+   "kind": "recolor",
+   "from": "minecraft:block/white_concrete"
+  },
+  {
+   "target": "minecraft:block/magenta_shulker_box",
+   "kind": "recolor",
+   "from": "minecraft:block/white_shulker_box"
+  },
+  {
+   "target": "minecraft:block/magenta_stained_glass",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass"
+  },
+  {
+   "target": "minecraft:block/magenta_stained_glass_pane_top",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass_pane_top"
+  },
+  {
+   "target": "minecraft:block/magenta_terracotta",
+   "kind": "recolor",
+   "from": "minecraft:block/white_terracotta"
+  },
+  {
+   "target": "minecraft:block/magenta_wool",
+   "kind": "recolor",
+   "from": "minecraft:block/white_wool"
+  },
+  {
+   "target": "minecraft:block/mangrove_planks",
+   "kind": "recolor",
+   "from": "minecraft:block/oak_planks"
+  },
+  {
+   "target": "minecraft:block/orange_candle",
+   "kind": "recolor",
+   "from": "minecraft:block/white_candle"
+  },
+  {
+   "target": "minecraft:block/orange_candle_lit",
+   "kind": "recolor",
+   "from": "minecraft:block/white_candle_lit"
+  },
+  {
+   "target": "minecraft:block/orange_concrete",
+   "kind": "recolor",
+   "from": "minecraft:block/white_concrete"
+  },
+  {
+   "target": "minecraft:block/orange_shulker_box",
+   "kind": "recolor",
+   "from": "minecraft:block/white_shulker_box"
+  },
+  {
+   "target": "minecraft:block/orange_stained_glass",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass"
+  },
+  {
+   "target": "minecraft:block/orange_stained_glass_pane_top",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass_pane_top"
+  },
+  {
+   "target": "minecraft:block/orange_terracotta",
+   "kind": "recolor",
+   "from": "minecraft:block/white_terracotta"
+  },
+  {
+   "target": "minecraft:block/orange_wool",
+   "kind": "recolor",
+   "from": "minecraft:block/white_wool"
+  },
+  {
+   "target": "minecraft:block/oxidized_chiseled_copper",
+   "kind": "recolor",
+   "from": "minecraft:block/chiseled_copper"
+  },
+  {
+   "target": "minecraft:block/oxidized_copper",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_block"
+  },
+  {
+   "target": "minecraft:block/oxidized_copper_bulb",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_bulb"
+  },
+  {
+   "target": "minecraft:block/oxidized_copper_bulb_lit",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_bulb_lit"
+  },
+  {
+   "target": "minecraft:block/oxidized_copper_bulb_lit_powered",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_bulb_lit_powered"
+  },
+  {
+   "target": "minecraft:block/oxidized_copper_bulb_powered",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_bulb_powered"
+  },
+  {
+   "target": "minecraft:block/oxidized_copper_door_bottom",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_door_bottom"
+  },
+  {
+   "target": "minecraft:block/oxidized_copper_door_top",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_door_top"
+  },
+  {
+   "target": "minecraft:block/oxidized_copper_grate",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_grate"
+  },
+  {
+   "target": "minecraft:block/oxidized_copper_trapdoor",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_trapdoor"
+  },
+  {
+   "target": "minecraft:block/oxidized_cut_copper",
+   "kind": "recolor",
+   "from": "minecraft:block/cut_copper"
+  },
+  {
+   "target": "minecraft:block/pink_candle",
+   "kind": "recolor",
+   "from": "minecraft:block/white_candle"
+  },
+  {
+   "target": "minecraft:block/pink_candle_lit",
+   "kind": "recolor",
+   "from": "minecraft:block/white_candle_lit"
+  },
+  {
+   "target": "minecraft:block/pink_concrete",
+   "kind": "recolor",
+   "from": "minecraft:block/white_concrete"
+  },
+  {
+   "target": "minecraft:block/pink_shulker_box",
+   "kind": "recolor",
+   "from": "minecraft:block/white_shulker_box"
+  },
+  {
+   "target": "minecraft:block/pink_stained_glass",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass"
+  },
+  {
+   "target": "minecraft:block/pink_stained_glass_pane_top",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass_pane_top"
+  },
+  {
+   "target": "minecraft:block/pink_terracotta",
+   "kind": "recolor",
+   "from": "minecraft:block/white_terracotta"
+  },
+  {
+   "target": "minecraft:block/pink_wool",
+   "kind": "recolor",
+   "from": "minecraft:block/white_wool"
+  },
+  {
+   "target": "minecraft:block/purple_candle",
+   "kind": "recolor",
+   "from": "minecraft:block/white_candle"
+  },
+  {
+   "target": "minecraft:block/purple_candle_lit",
+   "kind": "recolor",
+   "from": "minecraft:block/white_candle_lit"
+  },
+  {
+   "target": "minecraft:block/purple_concrete",
+   "kind": "recolor",
+   "from": "minecraft:block/white_concrete"
+  },
+  {
+   "target": "minecraft:block/purple_shulker_box",
+   "kind": "recolor",
+   "from": "minecraft:block/white_shulker_box"
+  },
+  {
+   "target": "minecraft:block/purple_stained_glass",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass"
+  },
+  {
+   "target": "minecraft:block/purple_stained_glass_pane_top",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass_pane_top"
+  },
+  {
+   "target": "minecraft:block/purple_terracotta",
+   "kind": "recolor",
+   "from": "minecraft:block/white_terracotta"
+  },
+  {
+   "target": "minecraft:block/purple_wool",
+   "kind": "recolor",
+   "from": "minecraft:block/white_wool"
+  },
+  {
+   "target": "minecraft:block/red_candle",
+   "kind": "recolor",
+   "from": "minecraft:block/white_candle"
+  },
+  {
+   "target": "minecraft:block/red_concrete",
+   "kind": "recolor",
+   "from": "minecraft:block/white_concrete"
+  },
+  {
+   "target": "minecraft:block/red_shulker_box",
+   "kind": "recolor",
+   "from": "minecraft:block/white_shulker_box"
+  },
+  {
+   "target": "minecraft:block/red_stained_glass",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass"
+  },
+  {
+   "target": "minecraft:block/red_stained_glass_pane_top",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass_pane_top"
+  },
+  {
+   "target": "minecraft:block/red_terracotta",
+   "kind": "recolor",
+   "from": "minecraft:block/white_terracotta"
+  },
+  {
+   "target": "minecraft:block/red_wool",
+   "kind": "recolor",
+   "from": "minecraft:block/white_wool"
+  },
+  {
+   "target": "minecraft:block/spruce_log",
+   "kind": "recolor",
+   "from": "minecraft:block/oak_log"
+  },
+  {
+   "target": "minecraft:block/spruce_log_top",
+   "kind": "recolor",
+   "from": "minecraft:block/oak_log_top"
+  },
+  {
+   "target": "minecraft:block/spruce_planks",
+   "kind": "recolor",
+   "from": "minecraft:block/oak_planks"
+  },
+  {
+   "target": "minecraft:block/stripped_acacia_log_top",
+   "kind": "recolor",
+   "from": "minecraft:block/stripped_oak_log_top"
+  },
+  {
+   "target": "minecraft:block/stripped_birch_log",
+   "kind": "recolor",
+   "from": "minecraft:block/stripped_oak_log"
+  },
+  {
+   "target": "minecraft:block/stripped_birch_log_top",
+   "kind": "recolor",
+   "from": "minecraft:block/stripped_oak_log_top"
+  },
+  {
+   "target": "minecraft:block/stripped_cherry_log_top",
+   "kind": "recolor",
+   "from": "minecraft:block/stripped_oak_log_top"
+  },
+  {
+   "target": "minecraft:block/stripped_dark_oak_log",
+   "kind": "recolor",
+   "from": "minecraft:block/stripped_oak_log"
+  },
+  {
+   "target": "minecraft:block/stripped_dark_oak_log_top",
+   "kind": "recolor",
+   "from": "minecraft:block/stripped_oak_log_top"
+  },
+  {
+   "target": "minecraft:block/stripped_jungle_log_top",
+   "kind": "recolor",
+   "from": "minecraft:block/stripped_oak_log_top"
+  },
+  {
+   "target": "minecraft:block/stripped_spruce_log_top",
+   "kind": "recolor",
+   "from": "minecraft:block/stripped_oak_log_top"
+  },
+  {
+   "target": "minecraft:block/warped_planks",
+   "kind": "recolor",
+   "from": "minecraft:block/oak_planks"
+  },
+  {
+   "target": "minecraft:block/weathered_chiseled_copper",
+   "kind": "recolor",
+   "from": "minecraft:block/chiseled_copper"
+  },
+  {
+   "target": "minecraft:block/weathered_copper",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_block"
+  },
+  {
+   "target": "minecraft:block/weathered_copper_bulb",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_bulb"
+  },
+  {
+   "target": "minecraft:block/weathered_copper_bulb_lit",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_bulb_lit"
+  },
+  {
+   "target": "minecraft:block/weathered_copper_bulb_lit_powered",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_bulb_lit_powered"
+  },
+  {
+   "target": "minecraft:block/weathered_copper_bulb_powered",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_bulb_powered"
+  },
+  {
+   "target": "minecraft:block/weathered_copper_door_bottom",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_door_bottom"
+  },
+  {
+   "target": "minecraft:block/weathered_copper_door_top",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_door_top"
+  },
+  {
+   "target": "minecraft:block/weathered_copper_grate",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_grate"
+  },
+  {
+   "target": "minecraft:block/weathered_copper_trapdoor",
+   "kind": "recolor",
+   "from": "minecraft:block/copper_trapdoor"
+  },
+  {
+   "target": "minecraft:block/weathered_cut_copper",
+   "kind": "recolor",
+   "from": "minecraft:block/cut_copper"
+  },
+  {
+   "target": "minecraft:block/yellow_candle",
+   "kind": "recolor",
+   "from": "minecraft:block/white_candle"
+  },
+  {
+   "target": "minecraft:block/yellow_candle_lit",
+   "kind": "recolor",
+   "from": "minecraft:block/white_candle_lit"
+  },
+  {
+   "target": "minecraft:block/yellow_concrete",
+   "kind": "recolor",
+   "from": "minecraft:block/white_concrete"
+  },
+  {
+   "target": "minecraft:block/yellow_shulker_box",
+   "kind": "recolor",
+   "from": "minecraft:block/white_shulker_box"
+  },
+  {
+   "target": "minecraft:block/yellow_stained_glass",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass"
+  },
+  {
+   "target": "minecraft:block/yellow_stained_glass_pane_top",
+   "kind": "recolor",
+   "from": "minecraft:block/white_stained_glass_pane_top"
+  },
+  {
+   "target": "minecraft:block/yellow_terracotta",
+   "kind": "recolor",
+   "from": "minecraft:block/white_terracotta"
+  },
+  {
+   "target": "minecraft:block/yellow_wool",
+   "kind": "recolor",
+   "from": "minecraft:block/white_wool"
+  }
+ ]
+}

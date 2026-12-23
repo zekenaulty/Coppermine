@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/polished_deepslate",
+  "name": "Polished Deepslate",
+  "family": "terrain.rock",
+  "materials": [
+    "slate"
+  ],
+  "identity": "Polished deepslate is a solid building block of dressed dark stone, used as a full cube with no openings, fittings or asymmetry. It reads as the same material on every face, with a steady block silhouette and only the texture changing across the surfaces.",
+  "art_direction": {
+    "composition": "Paint it as a compact field of polished slate slabs with broad, interlocking chipped planes and shallow seam breaks. Keep the surface orderly and repeatable, with quiet variation in the stone blocks rather than any carved motif.",
+    "palette": "Deep blue-black slate, smoky charcoal midtones, and a few cooler grey fracture highlights. Use restrained contrast so the block feels dense, refined and slightly cooled.",
+    "details": "Show layered slate plates with angular edges, thin dark joints, and occasional pale wear along the breaks. Let the pattern feel hand-dressed and mineral, with no border, ornament, or face-specific feature.",
+    "character": "Heavy, refined, and architectural, like a carefully finished quarry stone in a clockwork city wall.",
+    "surface_rhythm": "Use chunky horizontal and diagonal slab shapes that lock together, with bold shadow masses and smaller chipped accents tucked into recesses.",
+    "finish": "Give it a polished but not glossy stone finish, so the faces stay matte and readable under even light."
+  },
+  "preserve": [
+    "Single full cube block with the same material on all six faces.",
+    "No openings, joints, hardware, markings, or directional features.",
+    "Dark deepslate silhouette and dense stone identity."
+  ],
+  "avoid": [
+    "Anything that reads as bricks, tiles, metal, wood, or moss.",
+    "Strong bevels that make it look carved into a separate object.",
+    "Surface cracks large enough to suggest damage or an overlay."
+  ],
+  "faces": {
+    "minecraft:block/polished_deepslate": {
+      "part": "full cube surface",
+      "direction": "An even spread of dark slate planes and narrow seams, with broad layered stone shapes and a few lighter worn edges; no openings or fittings. The same polished stone treatment should read cleanly across the entire atlas region."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "984efdd628a390aece8a2c66ff8a08c6db1ff51038c0ecc8f17fa09e1de0611f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "d114b25d9519e3f126b03ccf68e83f35eb370af8075ddd40226c571080c49873",
+      "identity": "e190992cb7fa4ad2a482bc612a22810d8d004c395217e39057ccd61b6988bd68",
+      "art_direction": "25afff85628231acd424ba0cf2a09a78bf359e78d1cd1cfdebe8807590850222",
+      "preserve": "e217606fce2adadb46587d4461e93ce11a4cd64ef417560ba7db3e6451eb90e4",
+      "avoid": "6935492c41383fce89acf7fe1569d198555b982027d9cfec715b4e9abefeb87c",
+      "faces": "8f8cca4eb7931c7fd3a9e4d6514a023497190b4fd899da3ed663eec37b3be20a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

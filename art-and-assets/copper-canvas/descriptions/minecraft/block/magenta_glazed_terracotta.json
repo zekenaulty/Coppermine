@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/magenta_glazed_terracotta",
+  "name": "Magenta Glazed Terracotta",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A glazed terracotta block with a bold magenta geometric motif that reads as a centered cross-like medallion and mirrored corner bands. The same 16×16 design is used for every face, so the block stays rotationally plain but visually busy.",
+  "art_direction": {
+    "composition": "Paint it as a flat ceramic tile field with crisp, tiled geometry and a compact symmetrical ornament centered in the square. Keep the whole face filled edge to edge by the repeating terracotta pattern, with no frame or depth cues beyond the painted geometry.",
+    "palette": "Vivid magenta and pink-lilac terracotta tones, with lighter blush highlights and deeper plum-magenta accents for the central motif. Use a smooth matte ceramic look with only small shifts in value to keep the pattern readable.",
+    "details": "The sprite shows a mirrored angular ornament: pale pink bands stepping inward from the edges, a darker magenta core, and a central vertical stem that anchors the design. Preserve the blocky, four-way symmetry and the clean tile-like borders between color regions.",
+    "character": "Make it feel like an ornate kiln-fired tile from a clockwork temple, decorative but strict, with a confident emblematic rhythm. The design should feel handcrafted yet mechanically exact, like a patterned plate stamped for a fitted block face.",
+    "surface_treatment": "Use matte ceramic color blocks with slight pigment variation, not glossy glass or painted metal.",
+    "symmetry": "Keep the motif perfectly mirrored and centered so the face reads identically from any side."
+  },
+  "preserve": [
+    "Single 16×16 tile design used on all six faces.",
+    "Centered magenta geometric motif with mirrored left-right and top-bottom symmetry.",
+    "Outer edge bands and pale corner accents that frame the central shape.",
+    "Blocky terracotta silhouette with no openings, seams, or separate parts."
+  ],
+  "avoid": [
+    "Any literal image, text, symbol, or pictorial scene.",
+    "Asymmetrical flourishes, borders that suggest a frame, or beveled 3D depth.",
+    "Tiles, cracks, or grout that would break the clean ornamental layout."
+  ],
+  "faces": {
+    "minecraft:block/magenta_glazed_terracotta": {
+      "part": "full tile face",
+      "direction": "A flat ceramic square filled with a mirrored magenta ornament: pale pink edge bands, stepped side bars, and a darker central cross-like core with a vertical stem. The surface is opaque and fully tiled, with no opening, glass, or separate inset."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6c213d1ab11f94b3d52ffe0be8a4c8d9aa5121f8e179aff713ad27f431ba7926",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "112585c00bcacb86bf1e6e3431cc935fe5add6ada9c46b1c9684e8a83896896e",
+      "art_direction": "c72b7c7bde5eeb53a88d6a0aa725a522dfa7df4997123d86b2b46333b9487de6",
+      "preserve": "74914f2b2046dda3557d2c45425b234932ca8ce864081d3f5e3b5615602e93ce",
+      "avoid": "6a70174575b1839a828dc170a49ce99d55a7eae05066ee0c2f0a049d9f616883",
+      "faces": "64343963c76e557dad71d234b763390f6f7f28ae07db18d5a8c8893b6878ba66",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

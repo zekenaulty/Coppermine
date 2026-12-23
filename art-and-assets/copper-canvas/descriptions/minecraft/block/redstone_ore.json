@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/redstone_ore",
+  "name": "Redstone Ore",
+  "family": "terrain.ore",
+  "materials": [
+    "stone",
+    "redstone"
+  ],
+  "identity": "A grey stone ore block with scattered redstone seams and clustered glowing red crystals embedded across the face.",
+  "art_direction": {
+    "composition": "Keep the block as a flat quarry-stone field interrupted by irregular redstone clusters, with the mineral patches broken into small faceted bites rather than clean veins. The glow should sit inside the clusters only, leaving most of the rock quiet and matte.",
+    "palette": "Cool mid-grey stone with vivid scarlet redstone accents and a few pale pink-lit highlights in the mineral cores.",
+    "details": "The stone reads as broad chipped planes with sparse dark fractures, while the ore appears in three or four separated deposits of jagged red crystals. Use small bright centers and softer pink lower faces to suggest luminous mineral without turning the whole block into a lit object.",
+    "character": "Crude, mineral-rich, and slightly volatile, like ore freshly exposed in a deep mine shaft.",
+    "lighting": "Let the redstone glint concentrate in the ore clusters only, with no halo spilling into the surrounding rock.",
+    "surface_rhythm": "Keep the stone mostly even and repeating, reserving the strongest contrast for the embedded crystal patches."
+  },
+  "preserve": [
+    "Grey stone host block with no frame, border, or machinery parts.",
+    "Redstone clusters appear as separate embedded deposits distributed across the face.",
+    "Overall silhouette remains a plain cube face with no openings or protrusions."
+  ],
+  "avoid": [
+    "Any extra metal fittings, cracks forming a pattern, or decorative gemstone look.",
+    "Making the mineral a single central blob instead of scattered clusters."
+  ],
+  "faces": {
+    "minecraft:block/redstone_ore": {
+      "part": "ore face",
+      "direction": "A flat grey stone surface broken by several irregular redstone clusters, each cluster showing bright red tops with softer pink lower facets embedded in the rock."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2d795cf66460e6e99a5e6a31b9b7e09edc19706a87527325fc43e5ee6d92fede",
+    "suggested_materials": [],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "2413528cf35681dba9a0ecc7d66aff1694c00025bdf0987aa73637f0c38ae539",
+      "identity": "f87f1165e8be3b71be7d2f9efb1ed088536ed2c29c63ad7360bbffd2a6ca0bf1",
+      "art_direction": "977202de3def2ee7495d2cbf0afd3bd5cd38f8afa476c29f915beeac08055494",
+      "preserve": "76d5b59e3ce6d17916e88042f94c21d5c1bc259f05b7901d2420b1b48d37f514",
+      "avoid": "8b9fa50c254b481ab52a7a0a500461653ad7f1517232175395dbda532ac61f7b",
+      "faces": "3bb81085254765c1c8da8001926f16825fa7daeab862985240f1872cefe119dc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/toolbox/green",
+  "name": "Green",
+  "family": "architecture.furnishing",
+  "materials": [
+    "stained_timber",
+    "brass",
+    "forged_iron"
+  ],
+  "identity": "A compact green toolbox with a hinged lid, front latch area, and small side hardware, shown as a single closed storage block. Its silhouette is a squat rectangular chest with a slightly inset top and a distinct front panel split across the layout.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy workshop box with dark green stained boards as the main body, warmer timber panels where the construction breaks into lids and sides, and bright brass fittings at the corners and latch. Keep the box crisp and blocky, with the metal accents reading as small functional hardware rather than decoration.",
+    "palette": "Deep olive and muted forest green with warm brown timber, amber brass highlights, and a few darker graphite touches in the joints.",
+    "details": "Show the top as a long hinged lid with two small brass hinge tabs near the back edge, and keep the front face divided into a larger lower storage body and a narrower upper lip. Add a central latch plate and a small inset handle area on the front, with darker seams and gentle wear where hands would grip.",
+    "character": "Practical, well-kept, and a little old-fashioned, like a trusted mechanic's box from a clockwork workshop.",
+    "wear": "Use restrained edge wear only on the metal touchpoints and the most exposed board corners; keep the flats broad and calm.",
+    "shadow": "Group the lid recesses and lower seam into two or three bold shadow shapes, leaving the rest evenly lit."
+  },
+  "preserve": [
+    "Closed toolbox form with a squat rectangular silhouette.",
+    "Top lid panel and lower body remain clearly separated.",
+    "Brass corner fittings and hinge tabs stay near the top edge.",
+    "Front latch/handle area stays centered on the front face.",
+    "Side hardware remains small and minimal, without adding new openings."
+  ],
+  "avoid": [
+    "Do not turn it into a chest, barrel, or open container.",
+    "Do not add extra straps, vents, labels, or windows.",
+    "Do not exaggerate the hardware into large industrial bolts."
+  ],
+  "faces": {
+    "create:block/toolbox/green": {
+      "part": "top lid and back hinge strip",
+      "direction": "A dark green lid panel with two small brass hinge tabs near the rear edge and a subtle central seam, painted as a flat closed top with clean board planes."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "702670a05b0cf437c3ec5adb3a1965a67209d002012fe6cdfe5d4b4c9af72872",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "ec4973924c5948395e2ebc9032b0b9c1163afd9979d85bbc65d4525372ff6179",
+      "identity": "92730f6f473ea4b61731eb8cf65d761c73dafb96234e12bfb068cbf51e97acbf",
+      "art_direction": "294ba61e57a3f0dc6bb06a4bfec9fe8910c7b10f916d269846d214981579c895",
+      "preserve": "c0ce671bd385b6a51f8eaab2250586dad9ce186e230b3bf28de0372d03f643dd",
+      "avoid": "994aaedf6d306e7dbdb57acd378efd0fcab4b66825d3b5fbaaaa4d3937f701f7",
+      "faces": "56466eca34320671bac2a7791e29fc0f51ad77ae2b8cc23851bfa9f79399c18a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

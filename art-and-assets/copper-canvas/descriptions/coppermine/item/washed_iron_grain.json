@@ -1,0 +1,55 @@
+{
+  "asset": "coppermine:item/washed_iron_grain",
+  "name": "Washed Iron Grain",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "stone"
+  ],
+  "identity": "A small pile of washed iron grain, shown as three separate rounded nuggets or clumps of pale iron material.",
+  "art_direction": {
+    "composition": "Use three compact, faceted forms with soft rounded tops and darker undersides, spaced apart so the sprite reads as loose material rather than one solid chunk. Keep the silhouette simple and chunky, with each piece turning slightly different directions.",
+    "palette": "Pale iron grey with warm off-white highlights and a few cool charcoal shadows, all against transparency. The finish should feel freshly washed and slightly matte, with restrained bright rims on the top edges.",
+    "details": "Paint each clump as a little mineral mass with uneven flat facets and subtle tonal bands, including one larger piece at lower left, one medium piece at upper right, and one small piece at lower right. Let the brightest planes sit on the upper surfaces and keep the lowest edges darker and denser.",
+    "character": "Clean, heavy, and utilitarian, like refined ore feed ready for processing.",
+    "readability": "Preserve the three-piece arrangement and the empty space between them so the item stays instantly readable at inventory scale."
+  },
+  "preserve": [
+    "Three separate pale iron clumps.",
+    "Large piece at lower left, medium piece at upper right, small piece at lower right.",
+    "Rounded nugget silhouette with no tools, container, or additional hardware."
+  ],
+  "avoid": [
+    "Adding a background, bowl, crate, or any support shape.",
+    "Making it look like a single ingot, dust pile, or liquid."
+  ],
+  "faces": {
+    "coppermine:item/washed_iron_grain": {
+      "part": "The lower-left clump, the largest grain piece, with a bright upper face and a darker base shadow.",
+      "direction": "Paint it as a rounded iron nugget with a pale highlight across the top and a blocky grey underside."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2a2e4f72eb0e4867ccb92be2530a2dcfc9b19a0cc3e7366ab038c80e599e7059",
+    "suggested_materials": [
+      "washed_iron"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "a6040a665e854a8b47804b55a5be3c911f7c82b01fa763d3e8c5a9fd7b0a3d90",
+      "identity": "b25f6731b762fa0ccbced88f84792c01a14f9a53ff536cd7caa1ac6ffc756870",
+      "art_direction": "233011f85bfd032780edb8341f0de1f5117a981e9ef3d5b75d777f2650aa964e",
+      "preserve": "5ee3de30fbcda1b039726589b2e065c91d33825d694c36e41ec95eddce89ff80",
+      "avoid": "4666fc61505b196b4822bd4dc8e425b24890eb423af581d5dc30136a2af1d2d6",
+      "faces": "73af5c62796bad0714f48449b8a0d970ce912fdbbb129dc3e4ea99f460b11e30",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

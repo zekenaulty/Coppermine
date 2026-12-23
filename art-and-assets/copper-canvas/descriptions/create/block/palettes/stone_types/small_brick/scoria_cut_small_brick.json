@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/palettes/stone_types/small_brick/scoria_cut_small_brick",
+  "name": "Scoria Cut Small Brick",
+  "family": "architecture.masonry",
+  "materials": [
+    "netherrack"
+  ],
+  "identity": "A cut small brick block of scoria, a compact masonry unit with irregular brick faces and dark mortar seams. It reads as a solid block with no openings or fittings, and the same texture wraps all visible sides.",
+  "art_direction": {
+    "composition": "Use a tight masonry pattern of offset small bricks, each brick slightly different in shape and tone, with thin dark seams between them. Keep the block uniformly face-bound and flat-lit, with the joints doing most of the visual structure.",
+    "palette": "Deep brown-red scoria with muted plum and charcoal shadows, plus sparse warm rust notes and a few softened ash-brown highlights.",
+    "details": "Give the brick faces chipped edges, porous volcanic grain, and quiet heat-darkened recesses so the surface feels dense and rough. Keep the silhouette clean and blocky, with no decorative trim or landmarks beyond the brick pattern.",
+    "character": "Heavy, kiln-scorched stonework with a weathered volcanic feel, sturdy and utilitarian rather than refined.",
+    "surface_rhythm": "Let the brick sizes vary subtly so the pattern feels hand-laid, but keep the courses clean enough to read instantly as cut masonry.",
+    "lighting": "Use only small contact shadows in the seams and shallow faceting; avoid any glossy sheen or bright mineral sparkle."
+  },
+  "preserve": [
+    "A solid full-block masonry cube with no holes, handles, frames, or attached hardware.",
+    "The texture is a small-brick scoria pattern that continues across the whole visible surface.",
+    "Dark seam lines and offset brick layout must remain the main recognition cue."
+  ],
+  "avoid": [
+    "Any carved symbols, cracks that open into gaps, or added mortar blobs.",
+    "Smooth polished stone, metal edging, or a tiled pattern that reads like manufactured paneling."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/small_brick/scoria_cut_small_brick": {
+      "part": "full block wrap",
+      "direction": "An offset field of small scoria bricks fills the entire atlas, with uneven brick rectangles in dark brown-red volcanic stone and thin charcoal joints between them. The surface should show chipped, porous brick faces and a few softer shadowed bricks to keep the block readable as cut masonry."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c291d56b2be69fa6cd33806127d666ece958e15300f8805240692532cdead3d5",
+    "suggested_materials": [
+      "scoria"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "6298e63beadec1c4286ebaee45ef37f221d6272d2b2556c489f30e889ae1d0c8",
+      "identity": "6e2ef12b46b269c6bea230f65808db99b544757b534bb22372ca0385b2921b49",
+      "art_direction": "1c1a3856b60c71433dc0d85a424c9824d658d554da99ea94de4f5fcb8e449521",
+      "preserve": "0bdfadf3fb6fbc60aa8e153f99d29109ca2d55cb63b68122a14ca5743bdb1516",
+      "avoid": "69f172db2d5410a2366262d7789a5ce73436e4438bde79541fff549e2ffa52b4",
+      "faces": "67d698f20fa6e131a6f6a2c319829d41de4d7991d9f8caa8da1d2f731e7cee8b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

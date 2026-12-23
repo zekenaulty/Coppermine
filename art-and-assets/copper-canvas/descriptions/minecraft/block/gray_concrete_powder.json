@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/gray_concrete_powder",
+  "name": "Gray Concrete Powder",
+  "family": "terrain.loose",
+  "materials": [
+    "fired_clay",
+    "stone"
+  ],
+  "identity": "A single block of gray concrete powder, shown as a flat, loose-looking stone-grey mass with no distinct hardware or cut parts. It reads as a simple placeable terrain block with an even, grainy surface and no openings or state changes.",
+  "art_direction": {
+    "composition": "Keep the sprite as a quiet, full-canvas field of compacted powdery grains with soft irregular patches and no emblem or border. Build it from clustered pebble-like facets and muted tonal breaks rather than strong seams.",
+    "palette": "Dark neutral charcoal-grey with slightly lighter slatey patches and a few cooler mid-grey notes; overall matte and dusty.",
+    "details": "Use subtle grain, tiny specks, and blocky mottled shapes to suggest fine concrete dust packed into a solid cube. Preserve the plain, landmark-free feel and avoid any visible joints, cracks, or decorative patterning.",
+    "character": "Stoic, utilitarian, and dry, like a weathered industrial aggregate block in a clockwork world.",
+    "surface_rhythm": "Keep the variation low-contrast and evenly dispersed so the block still repeats cleanly beside copies of itself.",
+    "material_read": "Let the surface feel powdery and compacted rather than polished, with soft angular faceting instead of smooth gradients."
+  },
+  "preserve": [
+    "A single uniform cube block with no openings, frame, or attached parts.",
+    "The gray concrete powder identity and its plain, mottled gray surface.",
+    "Evenly lit, full-canvas treatment with no border or background."
+  ],
+  "avoid": [
+    "Any hardware, seams, labels, or ornamental geometry.",
+    "Bright highlights, metallic shine, or strong stone veining.",
+    "Repeating motifs, symbols, or large contrasting patches."
+  ],
+  "faces": {
+    "minecraft:block/gray_concrete_powder": {
+      "part": "overall block surface",
+      "direction": "A dense field of compact gray powder granules and soft angular mottling, with small lighter and darker patches that stay abstract and evenly distributed."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5dcf1d55929a08442356e7e00cb8ac35e06f5417a17213feab7deffa53bf3f61",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "8de9efaf933475d611458bd485d73d5209ea3b9ab7213ce3a48adcf2e051f0bc",
+      "identity": "118f0e3f1b66583a0ffbcdda7d3d2368e3109370559627d35dd551ba2d49d46d",
+      "art_direction": "8ee7fb22070bd9a3bd5d5fba2707ff45c3866d15ebbead864f7949852d48c920",
+      "preserve": "fe2ea979839ad63544a5c443fdc66ba1b26b504a9bc2f9b86a72d6ed4ced3f46",
+      "avoid": "db91c08c39e86a3727653c1f3bd19b19302c192b849c09a439f6a36b640c352a",
+      "faces": "4e977150b14899cbaa56d3c407bb49585e7d91f49fc0fbb4df17dc876a26486a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "asset": "create:block/clipboard",
+  "name": "Clipboard",
+  "family": "architecture.furnishing",
+  "materials": [
+    "honey_oak",
+    "forged_iron",
+    "paper",
+    "iron"
+  ],
+  "identity": "A handheld clipboard, shown as a flat plank board with a grey metal clip clamped along the top edge, and a separate written-state variant that adds the paper sheet under the clip.",
+  "art_direction": {
+    "composition": "Keep the board a tall rounded rectangle with a slightly thicker top cap and the clip centered at the upper edge. The blank and filled variants should share the same board silhouette and metal hardware, with the filled version replacing the empty wood field with a sheet of paper and hand-marked writing blocks.",
+    "palette": "Warm honey oak body, dark brown edge shading, pale paper cream for the written face, and cool grey iron for the clip with brighter worn highlights.",
+    "details": "The blank sprite is mostly plain wood grain with a small grey clamp plate at the top and darker side edging. The filled sprite keeps that structure but overlays a paper sheet with a few short brown note marks beneath the clip; the item icon should read as the same clipboard tipped slightly in view with the metal clip visible and no extra fittings.",
+    "character": "Practical and hand-made, like workshop stationery kept on a busy engineer’s bench, with sturdy timber and a clipped, useful metal top.",
+    "surface_treatment": "Paint the wood with broad hand-planed grain and soft tonal shifts, leaving generous quiet areas so the clipboard reads cleanly at inventory size.",
+    "metal_finish": "Make the clip a compact forged-iron piece with crisp bevels, small wear brightening on the edges, and a simple rectangular jaw.",
+    "written_state": "On the filled variant, show the paper as a light inset panel with a few blocky brown strokes rather than legible text or a full page of notes."
+  },
+  "preserve": [
+    "Tall vertical clipboard silhouette with rounded lower corners and a narrow top cap.",
+    "Grey metal clip centered on the top edge.",
+    "Blank and filled block textures must keep the same layout, with the filled version adding paper and writing while preserving the clip position.",
+    "No new openings, pockets, fasteners, or extra attachments beyond the original clipboard hardware."
+  ],
+  "avoid": [
+    "Do not turn it into a bound notebook, sign, or tablet.",
+    "Do not add a pen, straps, rings, or decorative embossing.",
+    "Do not place writing marks on the blank variant."
+  ],
+  "faces": {
+    "create:block/clipboard_model_blank": {
+      "part": "up",
+      "direction": "The main front face is the clipboard’s wooden board, painted as a smooth honey-oak panel with gentle grain and a softly darker edge band, leaving the center mostly clear and uncluttered."
+    },
+    "create:block/clipboard_model_filled": {
+      "part": "up",
+      "direction": "The main front face is the clipboard’s papered writing surface, with cream paper filling the board area and a few short brown note strokes placed across the center under the clip."
+    },
+    "create:item/clipboard": {
+      "part": "inventory icon",
+      "direction": "The item sprite shows the clipboard in a compact angled view, with the honey-oak board, grey clip at the top, and the rounded lower body filling most of the icon; the written variant should still read as the same board with a small paper face and a few note marks."
+    }
+  },
+  "shared": [
+    "create:block/belt/andesite_belt_casing"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "193b4d67c2f8b29699529523f865b35f98880a29761a7b7aef13076990db697c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "c1044b617793a273386a0141123e4f6c793c18473b2746d8264e411deb735c1a",
+      "identity": "af06c1238a807e25a732c9bdcf234a479cfa6f6e6b53099d8cad6aaddae42dba",
+      "art_direction": "143836965ca6c1823db8d1aa8c48ceb79ec6a09839f5cb3d9e0f91f10016b209",
+      "preserve": "eebac373405601d800eb9c3bd313b299c7701fb9018bb6880516adf95c3c02b6",
+      "avoid": "4261e860d39fdb3e0055788e8c7bc3a3b63797f1d11554871b467951615c3dd7",
+      "faces": "e3f5449b2a7ddf5690b9bf7501aae4375897e055f2b1e9f427ea0862c8a475e8",
+      "shared": "e33fc8b9ea6ea7120bb88e56262114076d3dc9841b38b2b70841f1a0592da740",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/bone_block",
+  "name": "Bone Block",
+  "family": "terrain.rock",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A carved bone block: a solid cube of pale bone material with no openings, fittings, or separate parts, read as a mineralized skeletal stone block. The side and top textures are both abstract bone surfaces, with the top subtly different from the sides for block orientation.",
+  "art_direction": {
+    "composition": "Build the cube from broad quiet planes of chalky bone-stone with only faint irregular mottling and soft tonal shifts. Keep the surfaces nearly uniform so the block reads as a simple natural resource, not a crafted object.",
+    "palette": "Pale cream, parchment beige, and muted bone-grey with very soft warm shadows and barely-there speckling.",
+    "details": "Use tiny cloudy patches and gentle edge darkening to suggest dense bone without introducing cracks, sockets, or decorative carving. The top may feel slightly more centered and ring-like in its texture, while the sides stay flatter and more even.",
+    "character": "Dry, ancient, and fossil-like, with a calm archaeological feel rather than a clean polished look.",
+    "surface_treatment": "Let the texture be mostly smooth and matte, with only subtle grain and soft irregularities so it tiles quietly in a block field.",
+    "orientation_cue": "Keep the top face visually distinct from the side face by a mild central emphasis and slightly different mottling, while preserving the same bone material across both."
+  },
+  "preserve": [
+    "Solid cube silhouette with no openings, handles, seams, or hardware.",
+    "Bone-block read: pale organic stone coloration and plain skeletal material feel.",
+    "Top texture distinct from side texture, matching Minecraft block orientation.",
+    "Flat orthographic layout that tiles cleanly in all directions."
+  ],
+  "avoid": [
+    "Any visible cavities, teeth, joints, or skull-like features.",
+    "Panel lines, boards, metal fittings, or crafted block construction.",
+    "Strong veins, cracks, or high-contrast stains that would make it read as rock or marble instead of bone."
+  ],
+  "faces": {
+    "minecraft:block/bone_block_side": {
+      "part": "side face",
+      "direction": "A nearly uniform chalky bone surface with faint cloudy mottling and very soft tonal variation, no openings or seams."
+    },
+    "minecraft:block/bone_block_top": {
+      "part": "top face",
+      "direction": "A slightly more centered bone pattern with a subtle pale ring-like emphasis and quiet mottling, still flat and solid with no holes or structure."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6369381c1cc4e4169c22ab7fbb865503c836f7516b8eda45e5e1cc3c625c1525",
+    "suggested_materials": [
+      "bone"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "dd16dd818f10d817674626281aeac6fb6704438719195f30de7603007fbdfea5",
+      "identity": "248e2fd8e096cdcc5b4e77e68081f67898a053edd8d5714b3b8e8d8e08cc1a3e",
+      "art_direction": "5c03006e58078bf2449da971a74f74a23cf3172548dccbcfcbc9a1f9200d1de8",
+      "preserve": "9a3702c6463cf8e0b52c1db51eaf6bc01487db1e4cb7b2316905c1849bdcf897",
+      "avoid": "7282ce5a3676ae76b33fb6db57c51c0fbc5f0b4d3b352be1caf009e12b9e8317",
+      "faces": "10a3d8ce9284570d78e12eb9c4f608b48d200242107505985ed2b47ddbf9033d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

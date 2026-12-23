@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/book",
+  "name": "Book",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "leather"
+  ],
+  "identity": "A closed, slightly tilted book seen as a small inventory icon, with a brown cover, a darker spine edge, and a pale page block along the lower front edge. It reads as a simple bound volume with no straps, clasp, or visible title.",
+  "art_direction": {
+    "composition": "Keep the compact closed-book silhouette, with the cover wrapping around the top and back and the page block exposed along the lower front edge. Preserve the diagonal orientation and the chunky, readable outline.",
+    "palette": "Use warm chestnut brown for the cover, deep umber for the spine and shadowed folds, and off-white parchment for the page edges. Keep the contrast modest and earthy, with a few brighter paper highlights.",
+    "details": "Paint a worn leather-bound feel with slightly softened corners and a thicker dark fold where the cover turns around the spine. The page block should look layered and slightly uneven, but still cleanly legible at inventory scale.",
+    "character": "A humble, well-used field journal rather than a pristine tome, with handmade warmth and a practical, adventurous mood.",
+    "surface_treatment": "Give the cover subtle grain and gentle scuffing, with inked shadow shapes under the overhangs and between the cover and pages.",
+    "lighting": "Keep the lighting even and flat, with only small contact shadows to separate the cover planes from the page edge."
+  },
+  "preserve": [
+    "Closed book silhouette.",
+    "Diagonal inventory orientation.",
+    "Pale page block visible along the lower front edge.",
+    "Dark cover mass with a deeper spine side.",
+    "No visible clasp, straps, or open pages."
+  ],
+  "avoid": [
+    "Open pages or a readable title.",
+    "Metal fittings, bookmarks, or decorative emblems.",
+    "Hard perspective or scene-like rendering."
+  ],
+  "faces": {
+    "minecraft:item/book": {
+      "part": "entire icon",
+      "direction": "A compact closed book with a brown leather cover wrapping the upper and back masses, and a pale page block exposed along the lower front edge. The sprite shows a darker spine-side fold, simple corner shading, and no clasp, text, or extra hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d1b9b908702c1717b80e9fe4c9b87f87647a78fd723968d8e151f4a138ddaa39",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "7327d9c964a4bbbd2cec74c455a75bb8f18be07f485cd35d501262f8b35097bf",
+      "identity": "222900406707ec648ff453ac604b9763ec855230317485caec08a2848fd3e311",
+      "art_direction": "6e611d315f584702a7d29c963f6371f6a37fc4f28276c51b58568e1649fd68ce",
+      "preserve": "06f73bd4f6641aa8b15f6b88039fef905d16511a21c47a4ceb1b94333fb482dc",
+      "avoid": "c9e36a3432b386817518ec94dac6a0e7f03b7d53e424b18de7c41c3370c85b5f",
+      "faces": "72298caf5e82f212c9b57953154f6436522157691b273667f7a113a1eaf8a6fc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

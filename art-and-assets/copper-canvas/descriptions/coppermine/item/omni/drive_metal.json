@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/omni/drive_metal",
+  "name": "Drive Metal",
+  "family": "items.materials",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A small, blank metallic drive item rendered as a single flat inventory icon, with no visible mechanism, text, ports, or cutouts; the whole sprite is just one solid keyed shape with transparency around it.",
+  "art_direction": {
+    "composition": "Paint it as a compact, self-contained metal component with a clean silhouette and no internal divisions, fittings, or markings. Keep the form simple and readable as an abstract drive piece rather than a machine housing.",
+    "palette": "Use warm salmon copper with subtle peach highlights and a few restrained turquoise hints in seams or worn specks, but keep the overall surface mostly uniform. Let the metal read as polished and purpose-made, with gentle tonal variation only.",
+    "details": "The sprite should remain an uninterrupted copper object silhouette, filled evenly and framed by empty transparent space. No labels, holes, bolts, or panel lines appear anywhere on the texture.",
+    "character": "Give it the feel of a precise clockwork part: modest, engineered, and slightly refined rather than decorative. It should look like a compact drive module or metal token from a mechanical workshop.",
+    "finish": "Use crisp edge highlights and tiny worn scuffs, but avoid any ornate engraving or visible circuitry.",
+    "readability": "Keep the shape immediately legible at inventory size, with strong contrast between the object and transparent background."
+  },
+  "preserve": [
+    "Single inventory icon with transparency around the object",
+    "No openings, ports, handles, markings, or moving parts",
+    "Compact drive-like silhouette only"
+  ],
+  "avoid": [
+    "Extra hardware details not present in the source",
+    "Text, symbols, seams that imply a mechanism, or visible internal cavities"
+  ],
+  "faces": {
+    "coppermine:item/omni/drive_metal": {
+      "part": "the entire item silhouette",
+      "direction": "all views"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source image appears fully keyed out, so the exact silhouette of the item is not visible."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "679246aa1dc68b39ae2fcbbb8cbe0deed7b32d21fafc2dcf47c3045de7c2c26d",
+    "suggested_materials": [
+      "copper"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "b157cc3a9d3c2ae5af6ae922abd605de31831536126490f11e453f832f2b8f0f",
+      "art_direction": "041db7021a6d7515ae61ea1177443991897c10c499b89c14984fa9605952c225",
+      "preserve": "99cff25a81a2e1a4cd30da90c5d1257e602907f311437ec9bfa68f02e9aa59ee",
+      "avoid": "a6d0fcfa881a52e378186465ed32042b7bba6ed9388c57e975d005245770529e",
+      "faces": "528716ac2f78ca386c4ae4b69837f0a02b9c9b47b13059daa977ebf849323c54",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "0f4f71617a3e957a5114b3fddc12932ce5da4512ecfcefe061bcad36503c11d3"
+    }
+  }
+}

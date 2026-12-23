@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/oak_log",
+  "name": "Oak Log",
+  "family": "flora.wood",
+  "materials": [
+    "bark",
+    "honey_oak"
+  ],
+  "identity": "A single oak log block, aligned upright with bark on the four side faces and cut wood on the top and bottom ends. The side texture reads as a vertical trunk surface, while the end texture shows a flat sawn cross-section with concentric growth rings.",
+  "art_direction": {
+    "composition": "Paint the side faces as a tall bark cylinder translated into flat UV space, with long vertical furrows, plate-like ridges, and a few darker knots or scars breaking the rhythm. Paint the end face as a centered circular cut with rings radiating from a small core, keeping the square outline and clean bark border around it.",
+    "palette": "Warm honey browns and muted tan highlights, with darker umber grooves and a pale sapwood ring on the cut end. Keep the contrast moderate and earthy, with richer shadows only in the bark fissures and ring recesses.",
+    "details": "The bark should feel rough and split into stacked plates, with strong vertical flow and irregular dark seams. The cut end should read as a smooth timber disc with visible annual rings and a slightly lighter outer band, not as bark.",
+    "character": "Sturdy, natural, and lightly weathered, like a freshly cut but seasoned oak trunk from a craft world. It should feel hand-painted and legible at a glance, with enough grain variation to avoid flatness.",
+    "surface_handling": "Use bold bark-shadow shapes and a few broken ink strokes to suggest depth without over-texturing the entire face.",
+    "cut_end": "Keep the ring pattern centered and calm, with subtle tonal steps rather than high-contrast spiral lines."
+  },
+  "preserve": [
+    "The block must remain a simple log with four bark sides and circular cut ends.",
+    "The bark texture must run vertically on the side faces.",
+    "The top and bottom faces must show a centered wood cross-section with growth rings.",
+    "The silhouette and orientation must stay as a plain upright trunk block."
+  ],
+  "avoid": [
+    "Do not add branches, leaves, roots, knots that protrude, or any hollow center.",
+    "Do not turn the side into planks or boards, and do not place rings on the bark faces.",
+    "Do not add metal bands, carvings, labels, or any invented openings."
+  ],
+  "faces": {
+    "minecraft:block/oak_log": {
+      "part": "The trunk’s side surface on the four vertical faces.",
+      "direction": "Show rough bark in long vertical furrows and broken plates, with darker seams and a few irregular knot marks; this face has no opening or glass."
+    },
+    "minecraft:block/oak_log_top": {
+      "part": "The cut end grain on the top and bottom faces.",
+      "direction": "Show a flat sawn timber disk with concentric growth rings, a small centered core, and a pale outer sapwood band; this face is solid wood with no opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6e944631d1e9fadbb840794e62d98260fd16a921d8236083df650c7607e84042",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ea3afdc24acc2ee25cfee65326aef519bae973def88e73a648e26d689b60ea40",
+      "materials": "ca91efd50e789f10e9934d911bcc2c9f0a5394e1b4943b60f0bd28542ed0224b",
+      "identity": "b23bad70d4ca94ad11e6968f3cf51b6f5bb862fe790a9388e3ea2cb31c256c9f",
+      "art_direction": "ff1331efa79af90725d57d03d2c0891e933b703223d55435129008d1ac79eaaa",
+      "preserve": "74baf213b1b1eafb46a5318ecdeb2433101f98d9cdfcdedb353898645ba12435",
+      "avoid": "55296275aa554fd0648937d012600b9e26b58f8533fff38475f5c3bbfd6b0076",
+      "faces": "f8a00bbbbabdce3cfe49121097fb07c720c39eb42776765fca0bd7918be672d0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

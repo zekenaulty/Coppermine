@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/bogey/top",
+  "name": "Top",
+  "family": "machinery.create",
+  "materials": [
+    "honey_oak",
+    "forged_iron",
+    "copper"
+  ],
+  "identity": "The top cap of a Create bogey, seen as a flat square assembly with a central wooden deck and metal fittings around the lower edge. It has three model regions: the top face is the main deck, and the east-west and north-south side strips are the raised edge bands around it.",
+  "art_direction": {
+    "composition": "Paint it as a compact mechanical plate with a warm plank core and slim iron edging, keeping the square silhouette and the low side bands that define the bogey top. Let the lower strips read as separate wrapped edge pieces rather than extra blocks, with the top face staying broader and calmer than the sides.",
+    "palette": "Warm honey-brown wood against cool graphite iron, with a few coppery accents and muted olive-green wear in the lower side assemblies. Use soft highlights on the wood and brighter wear on the metal edges, keeping the overall value midtone and steady.",
+    "details": "The top region shows broad wooden slats with darker seams and a small metal fastening strip at the lower edge. The side regions are narrow banded assemblies with dark iron framing, tiny rivets, and a greenish mechanical inset on the south-facing strip, all kept within the sprite's rectangular layout.",
+    "character": "Sturdy, practical, and slightly worn, like a well-used machine part from a frontier workshop. It should feel hand-built and precise rather than ornate.",
+    "finish": "Use crisp chamfers on the metal and gentle plank variation on the wood, with only light localized grime in the recesses.",
+    "readability": "Keep the lower edge assemblies distinct so the viewer can read the separate side bands at a glance."
+  },
+  "preserve": [
+    "Square bogey-top silhouette.",
+    "Central wooden deck on the top region.",
+    "Narrow metal side bands on the east-west and north-south regions.",
+    "The greenish mechanical inset visible on the lower side strip.",
+    "No added openings, sockets, or extra fittings."
+  ],
+  "avoid": [
+    "Do not turn the side strips into full-depth walls or boxy housings.",
+    "Do not add handles, holes, or rails that are not present.",
+    "Do not introduce perspective or background elements."
+  ],
+  "faces": {
+    "create:block/bogey/top": {
+      "part": "anchor up",
+      "direction": "top face showing the main deck of the bogey cap, painted as broad wooden slats with dark joints and a thin metal fastening strip along the lower edge"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the green inset on the lower side strip is unclear; keep it as an abstract mechanical detail rather than naming a port."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5ff36384ca9e60fc16af23c6b70be060427973ec9e6b1a68cc2f03beeb9387c5",
+    "suggested_materials": [
+      "verdigris_brass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "82896ad03f6a8e322a1fe40928051d39db91b5f94a3334000f15975782137499",
+      "identity": "d2516012ce2ba5e81d270549e0ea8cdc5e9fd872a0a6189fdc4d6000a9a6ca87",
+      "art_direction": "50ed0ce16f7e822a4e3a485bf0632996dd98bdb4cef2244b1fdbf1720dcc9ecb",
+      "preserve": "6d7a4caa64157642b6651d7580aca632d159527caa4c5941c543a95fb9b208bf",
+      "avoid": "cdd5ef1d69a145832b647c74a529b6ade17883de57431be3f0e7b9d204248106",
+      "faces": "27f674c7adca2c27c2159b315be14eb5280f1ab1312f6bd97dbbbed43c81424f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "0d253202fdb3fe315c47dbc2462dde649c4276f3c90a422a1dde0e6b8baf110a"
+    }
+  }
+}

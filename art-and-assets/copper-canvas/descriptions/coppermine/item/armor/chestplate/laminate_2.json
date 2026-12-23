@@ -1,0 +1,55 @@
+{
+  "asset": "coppermine:item/armor/chestplate/laminate_2",
+  "name": "Laminate 2",
+  "family": "items.wearables",
+  "materials": [
+    "andesite_alloy"
+  ],
+  "identity": "A front-facing chestplate armor icon shaped like a sleeveless torso cuirass with shoulder tops and a broad lower body, shown as a single cut-out sprite.",
+  "art_direction": {
+    "composition": "Keep the chestplate’s full silhouette exactly: broad chest, narrower waist, raised shoulder areas, and the central neck opening implied by the armor cut. The sprite is almost entirely transparent, with only two small pale alloy patches placed across the upper chest area.",
+    "palette": "Mostly empty transparency with a couple of cool pale grey-green alloy notes, restrained and minimal against the pack’s flat background.",
+    "details": "Paint the two visible patches as tiny beveled laminate sections with crisp edges and slight tonal separation, one slightly left of center and one to the right. Let them read as sparse metal surface fragments rather than a filled chestplate, with no extra ornament or interior detail.",
+    "character": "Bare, experimental, and unfinished-looking, like a nearly invisible prototype laminate piece catching just a few planes of light.",
+    "opacity": "Preserve the large transparent areas exactly; do not fill the empty space with body shading or cloth.",
+    "surface": "Keep the visible alloy patches flat and clean, with only subtle chamfers and no rivets or seams beyond the sprite’s tiny shapes."
+  },
+  "preserve": [
+    "Front-on chestplate silhouette with shoulder tops and torso coverage.",
+    "Two small opaque patches in the upper chest area, separated by empty transparency.",
+    "Large transparent body and background space exactly as shown."
+  ],
+  "avoid": [
+    "Adding straps, buckles, emblems, stitching, or a full painted torso.",
+    "Filling in missing armor mass or inventing extra plates, holes, or fasteners."
+  ],
+  "faces": {
+    "coppermine:item/armor/chestplate/laminate_2": {
+      "part": "The front of the chestplate, including the upper torso area where the visible laminate patches sit.",
+      "direction": "Show the front armor plane as mostly transparent, with two small pale alloy fragments placed in the upper chest region and no added structure elsewhere."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale patches represent highlights on a larger laminate surface or isolated armor fragments."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "14d0f2dd21a9fb6ffe550c22eec59f759b7028b05406db4bb313bcfb4d428a1b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "106a78296b07d54bd9aa2e0eeeaa00a7e567d866ef9d1494d87a13a858320d32",
+      "identity": "d35fc038546a6ec4acb351cf560ca0f734627522cdd1001aa997da830a8a444d",
+      "art_direction": "13d3a734cd1c2b0382eda598e47fb0d55f2ef32ad8d9c8782b6573e3b1def777",
+      "preserve": "aa4ce3399ee735fc44f9912806783baf343c0fdedc8a9598577de01a97b2c4c9",
+      "avoid": "27f71a96697b53ff6aa9812468c6de6d80208b4527fcf63bd2c06a0ef976bf5f",
+      "faces": "5554cb6dfa210936dc458855179f7da0435d105440b29f2d00dc237fc2582fa8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d6da6722e3953fda8a550b8a9e95243dffbc65e31e2ec4ddfe97d49223c0b149"
+    }
+  }
+}

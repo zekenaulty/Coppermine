@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/rotten_flesh",
+  "name": "Rotten Flesh",
+  "family": "items.goods",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A lumpy scrap of rotten flesh, shown as a single irregular organic chunk with no separate parts or openings. It reads as a loose inventory item, angled diagonally with a thick central mass and uneven protrusions.",
+  "art_direction": {
+    "composition": "Paint it as one torn, ragged piece with chunky folds and a few protruding lobes, keeping the silhouette compact and asymmetrical. Use bold shadow masses under the overhangs and small lighter planes on the upper ridges to suggest damp, decayed volume.",
+    "palette": "Deep brown-red meat with muddy chestnut shadows, rusty orange midtones, and a few dull tan highlights where the flesh is thinnest. Keep the colours murky and bruised, with only slight warm variation and no fresh pink.",
+    "details": "Surface detail should suggest leathery decay, coarse uneven texture, and dried-to-moist transitions rather than veins or gore. The form should feel soft, collapsed, and slightly fibrous, with blunt edges and a worn, rotten look.",
+    "character": "Nasty, stale, and inert, like a discarded scrap from a swampy creature. The mood is plain and ugly rather than graphic.",
+    "lighting": "Keep the lighting even and flat, with one or two simple contact shadows to separate the lobes and little specular shine.",
+    "shape_read": "Preserve the clear diagonal item silhouette and the chunky stepped massing so it remains instantly recognisable in a small inventory slot."
+  },
+  "preserve": [
+    "Single rotten-flesh scrap item.",
+    "Diagonal orientation and compact irregular silhouette.",
+    "Chunky lobes and uneven protrusions with no added parts or markings."
+  ],
+  "avoid": [
+    "Bones, teeth, slime, insects, or any extra anatomical features.",
+    "Fresh meat colors, gloss, or wet gore.",
+    "Symmetrical shaping or a clean cut appearance."
+  ],
+  "faces": {
+    "minecraft:item/rotten_flesh": {
+      "part": "entire item sprite",
+      "direction": "One irregular, brown-red rotten flesh scrap with a thick central chunk and smaller protruding lumps around it; the sprite should show no openings, sockets, or attached parts, only decayed organic mass with darker recesses and lighter worn planes."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "02013182958d7881f13497f0e831288d39b4e2748d94b52fdd48b1fa404c3949",
+    "suggested_materials": [
+      "decayed_flesh"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "7921c4e7db68917c1d7172c866a31e11ee0daf1ea5766967589c1dd3b926f3f4",
+      "art_direction": "48b1e2aada3ba35e816a230ea1d4299828f57c7e7b4feb9dce890d0cd3c4092e",
+      "preserve": "56659007f428892a4e856b74fe1c3fe098192ffccdc3d1b470c602ad2dc1a539",
+      "avoid": "a9fa2715e4eae1cc2706d8cc3ae3b599406d25bdd6db5c5922b40237a9e207cd",
+      "faces": "16bd31296d2dc1414f4460d13bdd963a750adbc22f595aff72f859fa635f8222",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

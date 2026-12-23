@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/storage_upgrade_overlay",
+  "name": "Storage Upgrade Overlay",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "stone_brick"
+  ],
+  "identity": "A simple storage-upgrade badge, drawn as a centered pale vertical inlay with a dark cap and a square dark surround. It reads like a small mechanical emblem or panel insert rather than a full object, and the magenta is transparent space.",
+  "art_direction": {
+    "composition": "Keep the icon as a compact symmetrical mark: a pale central shaft dropping from a small top block, enclosed by a thin square frame that opens slightly at the lower middle. The shape should stay flat and readable as an overlay, with crisp corners and no extra hardware.",
+    "palette": "Muted pale ivory on dark charcoal-grey, with slight warm-grey variation and heavy transparency around the form. The contrast should stay sharp so the symbol remains legible over any background.",
+    "details": "Paint the top as a small capped element, the center as a straight vertical bar, and the surrounding outline as a squared border with open corners implied by the cutout. Use bold shadow blocks only where the icon thickens, keeping the interior mostly flat and calm.",
+    "character": "Clean, utilitarian, and slightly archaic, like a workshop mark for storage reinforcement. It should feel engineered and precise rather than decorative.",
+    "transparency": "Treat the magenta background as fully empty alpha, not part of the design.",
+    "finish": "Give the visible shapes a matte, lightly worn plate-like look with only minimal highlight."
+  },
+  "preserve": [
+    "Centered vertical pale bar with a small top cap",
+    "Dark surrounding square frame and lower horizontal base",
+    "Transparent cutout background",
+    "Flat overlay silhouette with no added parts"
+  ],
+  "avoid": [
+    "Any text, symbols, or numbers",
+    "Adding openings, hinges, bolts, or ports",
+    "Making it look three-dimensional or like a full item render"
+  ],
+  "faces": {
+    "coppermine:item/storage_upgrade_overlay": {
+      "part": "Entire overlay sprite",
+      "direction": "front view of the icon"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the icon is meant to imply a storage lock, reinforcement plate, or upgrade inset"
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "88b31df4f0737ee8fb37b71900808b7be09532068e125c97b76494c54c2a5d13",
+    "suggested_materials": [
+      "chalk"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "3fa50933759c94d4b9796b3029690f6837c290ac29d12eaa4dbc45cb366b8010",
+      "identity": "e720d05fed2242c32955d0094d1b6d168dd85b7243e13df9f14f921acf9e76e2",
+      "art_direction": "c03318adcff1dea142023aeb2ecead18610c6514520ece6de5aaa06700dfe304",
+      "preserve": "7fbff38e2298b518e2823e9df886543be96aac3a6c019ab6214f7669067e8c82",
+      "avoid": "1e8089e9df4333c9a6cdcad4909d46d03d5000022cd98c0a0ca0e8fb4f7630f8",
+      "faces": "732385fb71e55402c93894e81c66e98575fcecb5fc5a4a75c5358ebddf795ba9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "37b3ba0cf2ac7dd7140ab8bdc28f2cf6c04b2a24fb54cfd78abd7b7cafbbca7b"
+    }
+  }
+}

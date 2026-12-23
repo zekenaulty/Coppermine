@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/warped_roots_pot",
+  "name": "Warped Roots Pot",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small potted clump of warped roots: thin teal stems and branching rootlets rising from the centre, with empty space around the silhouette. It reads as a planted decorative sprout rather than a full pot, and the image contains only the roots form on transparency.",
+  "art_direction": {
+    "composition": "Paint the cluster as a loose vertical tuft of twisting root stems, with a few side branches crossing and separating so the silhouette stays airy. Keep the centre denser and the outer tips thinner, with the whole shape compact and upright.",
+    "palette": "Use luminous warped teal and blue-green notes with darker shadowed greens in the recesses, set against transparent empty space. Let the colours shift subtly between cool sea-green highlights and deeper muted cyan.",
+    "details": "Make the individual root strands angular and slightly faceted, with chunky pixel clusters where stems thicken and small breaks where the shape opens up. Preserve the asymmetry of the branching, so the top sprouts feel taller and the lower roots feel more tangled.",
+    "character": "Give it an alien, damp, fungal-root character: delicate but uncanny, like something growing in a hidden swamp or Nether garden. The overall mood should be fresh and bioluminescent rather than woody or earthy.",
+    "material_feel": "Treat the roots as soft organic growth with a smooth, moist look and only light surface variation, not bark or leaves."
+  },
+  "preserve": [
+    "Single transparent sprite containing only the potted warped roots silhouette.",
+    "Upright cluster of thin branching roots centered in the square.",
+    "Teal/blue-green coloration with darker inner strokes and no extra pot rim, soil, or added ornament."
+  ],
+  "avoid": [
+    "Do not add a visible pot, dirt mound, or any container shape.",
+    "Do not turn the roots into leaves, vines, or bark-like wood."
+  ],
+  "faces": {
+    "minecraft:block/warped_roots_pot": {
+      "part": "root cluster sprite",
+      "direction": "A compact central tuft of warped roots with several thin branching stems, drawn as one cut-out plant silhouette on transparency. The sprite shows no container or ground; only the organic roots form with small openings between strands."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "066af78aae69f1862abaac0f22cface017832ecff9a268d93742a2f42c46ad01",
+    "suggested_materials": [
+      "warped_roots"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "0b69c2ff50b9f1eee00881c95cffbfe205aa1fba4b7d131ad68a6a734c87f106",
+      "art_direction": "d54197f2cc450b202b3006fa308c261cf43603ee9846d4f3a8fe7c297075e80e",
+      "preserve": "cf82ec183b729a9f9c0183eeb0837bbed722782b60541472e0abb601d4c25f5e",
+      "avoid": "790b93cf95c160a85ef509c209fe119975c73f1159b54d6b449d48b2c867caff",
+      "faces": "29cad3aaa2b49079a03037dfebeef3ba7606fe0fedd3b369c12e72a0585ada28",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/lingering_potion",
+  "name": "Lingering Potion",
+  "family": "items.goods",
+  "materials": [
+    "glass",
+    "stone"
+  ],
+  "identity": "A small round lingering potion bottle icon with a short neck and corked top, seen front-on as a compact flask silhouette. The bottle body is filled by the shared potion color shape while this sprite contributes the pale bottle outline and glass contours that frame it.",
+  "art_direction": {
+    "composition": "Paint the bottle as a simple rounded flask with a narrow neck, keeping the original cutout silhouette and the way the body wraps around the shared potion fill. Let the outline read as a clear glass vessel with a few crisp darker contour strokes and small highlight planes.",
+    "palette": "Cool pale glass greys and muted blue-white highlights against transparent empty space, with the shared potion fill intended to sit inside the bottle shape.",
+    "details": "Keep the neck centered above the round body, with the bottle’s rim and shoulders clearly legible and the lower curve broad and compact. The sprite should stay airy and readable, with only a few strong shadow blocks and no extra fittings or labels.",
+    "character": "A tidy alchemical vial, light and slightly refined, with a clean mechanical simplicity rather than ornate fantasy decoration.",
+    "readability": "Preserve the clear bottle outline and the open transparent areas so the potion layer can read cleanly through it.",
+    "surface": "Use translucent glass-like planes and a small bright rim on the neck and shoulder edges."
+  },
+  "preserve": [
+    "Short neck above a rounded bottle body.",
+    "Transparent interior area for the shared potion fill.",
+    "Simple front-on inventory icon silhouette with no side view or added accessories."
+  ],
+  "avoid": [
+    "Adding any stopper details beyond the existing neck/top shape.",
+    "Turning the bottle into a lantern, canister, or other container with ports.",
+    "Decorative markings, labels, or extra metal fittings."
+  ],
+  "faces": {
+    "minecraft:item/lingering_potion": {
+      "part": "bottle silhouette",
+      "direction": "A compact round flask body with a short neck and corked top, drawn as pale glass contouring around the transparent interior and the shared potion fill. The sprite shows the bottle outline, shoulder curve, and base mass, with no extra opening beyond the neck."
+    }
+  },
+  "shared": [
+    "minecraft:item/potion_overlay"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2d4fad35e081563ec80dff4944a9bfdeea1321750e2df6a69ff11e6136d4d2cf",
+    "suggested_materials": [
+      "clear potion glass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "c2609888bee33d0a60e5fe193bc0827a7d910d9a35560a529043b533721cd761",
+      "identity": "6610b8bced985409ccfd3802d8d56168f64fbfc1aeb49bb89d2bb2ab6cc319d4",
+      "art_direction": "b41167caf7d4bb6eb93088117b0a8e00dcac1927e56e3bb7be97a6e2cee5c8f2",
+      "preserve": "0749b854a5851cbcf162530ad1144d463c7105af5af1ba49025ad6851d0f320a",
+      "avoid": "abd8d69947886d0f96cc43c9b3ce4c89669bd50e63eb50fb5f4dc197a2091ac3",
+      "faces": "4a6e4ea3d93abdd9a1d06b68645733d3c4968467ca90e528f51c946d63b29b91",
+      "shared": "afb73753b5fe95450b018b4f49c858b01ef25be625675ae801cf8901ee30cd43",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

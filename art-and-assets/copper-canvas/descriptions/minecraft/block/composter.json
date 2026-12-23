@@ -1,0 +1,78 @@
+{
+  "asset": "minecraft:block/composter",
+  "name": "Composter",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak",
+    "organic"
+  ],
+  "identity": "A squat wooden composter with a square open mouth, vertical slatted sides, and a solid bottom base. The top face is a rim around a hollow center, with separate compost-state fills for the opening.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy timber bin made from broad vertical boards with darker seams and a squared inner cavity. Keep the silhouette plain and blocky, with the top rim framing the opening and the bottom as a solid cap.",
+    "palette": "Warm honey-brown wood with darker cocoa joints, plus muted earthy compost tones from deep brown to olive and pale straw. The ready state should feel brighter and more mottled than the dark compost fill.",
+    "details": "The side texture is a repeated set of wide vertical wooden slats with a darker frame around the perimeter. The bottom is a simple wood end with subtle grain, while the top is a square rim with an empty center; the compost and ready textures only live inside that opening and should read as layered organic fill, not a lid or solid block.",
+    "character": "A humble utilitarian bin, handmade and slightly worn, with a practical rural workshop feel. Give it careful plank grain and a little irregularity so it feels built rather than carved.",
+    "surface_treatment": "Use crisp comic-style contour lines and broad shadow bands to separate slats, then soften the wood with painted grain and subtle variation.",
+    "compost_fill": "The compost fill should look like loose, lumpy organic matter packed into the opening, while the ready fill should read as lighter, richer compost with pale flecks and more visual energy."
+  },
+  "preserve": [
+    "Square compost bin silhouette with a hollow top opening.",
+    "Vertical wooden slat sides with a surrounding frame.",
+    "Solid wood bottom face.",
+    "Separate open-mouth fill textures for compost and ready states."
+  ],
+  "avoid": [
+    "Adding handles, metal hoops, hinges, or any extra fittings.",
+    "Turning the top into a lid or cover.",
+    "Changing the object into a barrel or chest.",
+    "Putting compost texture on the outer wood faces."
+  ],
+  "faces": {
+    "minecraft:block/composter_bottom": {
+      "part": "bottom cap",
+      "direction": "A flat square wooden base with simple plank grain and darker edge seams, shown as a solid end face with no opening."
+    },
+    "minecraft:block/composter_compost": {
+      "part": "lower compost fill",
+      "direction": "A packed organic fill for the cavity, with dark earthy clumps, uneven patches, and small leafy fragments filling the open center.",
+      "kind": "guided"
+    },
+    "minecraft:block/composter_ready": {
+      "part": "ready compost fill",
+      "direction": "A fuller, lighter compost mass in the cavity, mottled with pale straw-like flecks and richer earthy chunks to signal the ready state.",
+      "kind": "guided"
+    },
+    "minecraft:block/composter_side": {
+      "part": "outer side wall",
+      "direction": "Vertical wooden slats and frame members around the body, with alternating narrow boards, dark seams, and a sturdy square outline."
+    },
+    "minecraft:block/composter_top": {
+      "part": "top rim",
+      "direction": "A square timber rim framing an empty central opening, with the opening left clear and the wood border thicker at the edges.",
+      "kind": "guided"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6048313e36cdc1b0c000d2197146c7b5af5285fee978709618ef7eaf017d63d6",
+    "suggested_materials": [
+      "mulch"
+    ],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "fae13cfe4210404fafe2a5016b4e08466cde300c2a9b6fea387e5a4c57c507ff",
+      "identity": "96d224ab7278cbf103007c37f5332d95b9ce00d3abae51e4fb8bf7f80498135c",
+      "art_direction": "08c5e4832fe618d972fe5dbec0cb922b9c1fb7f9cabc61b231eb19824e7a4331",
+      "preserve": "17ad6b9fdffcc47a0549f0d7569a1e5423918aa369dacaea42a1759283745e3e",
+      "avoid": "b2b845626378539afb50c6f0cf9174a80ad608cd97ed4dc5bc8b3f2258a75363",
+      "faces": "4d5e7765a8e5df0c84e451bb1a3f992be2a4b64a4b8c7595e0adac1131c1f658",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

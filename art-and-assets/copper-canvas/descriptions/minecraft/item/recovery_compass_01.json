@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/recovery_compass_01",
+  "name": "Recovery Compass 01",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "copper",
+    "crystal"
+  ],
+  "identity": "A small handheld recovery compass icon with a circular metal rim, dark inner face, and a bright cyan needle/center piece. It is front-on as a single inventory item sprite with transparent corners around the round body.",
+  "art_direction": {
+    "composition": "Keep the compass as a compact round disc with a thick outer ring, dark central field, and a narrow luminous cyan compass element cutting through the middle. Preserve the top notch, bottom weight, and the overall symmetric silhouette that reads instantly as a compass.",
+    "palette": "Cool iron-grey and charcoal with a vivid cyan-blue inner glow, plus a few pale highlights on the rim. Use restrained metallic warmth only if needed in tiny accent seams.",
+    "details": "Paint the rim as hammered grey metal with a few bright worn edges and darker joints around the circle. The center should stay nearly black, with a sharp cyan directional shard and small light blocks that feel like a navigational core rather than a face or symbol.",
+    "character": "Precise, utilitarian, and slightly uncanny, like a clockwork navigation tool that has been tuned to a lost signal. It should feel clean, readable, and engineered rather than ornate.",
+    "lighting": "Make the cyan inner element appear self-lit, but keep the glow contained inside the compass shape with no spill into the transparent background."
+  },
+  "preserve": [
+    "Circular compass silhouette with a thick outer ring.",
+    "Dark central face with a bright cyan compass element in the middle.",
+    "Top and bottom weight/notch shapes that anchor the icon's orientation.",
+    "Transparent background around the object; no added frame or scene."
+  ],
+  "avoid": [
+    "Adding hands, map markings, numbers, or runes.",
+    "Turning it into a pocket watch, gem, or lens.",
+    "Adding extra buttons, ports, straps, or hanging parts."
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_01": {
+      "part": "outer rim and bezel",
+      "direction": "A thick circular metal ring in layered grey tones, with brighter worn segments, darker seams, and a few chunky angular facets around the edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the cyan element is not fully clear; treat it as the compass's key navigational core."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cdcc588c065fcb3c93c64e7f3a12b160e9abaaa488ea46caf730e5ce2e3970d0",
+    "suggested_materials": [
+      "darkened steel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d9e563a4a5086288a55efaa56621a79a796852cf4bf1f4b2064e95446762c685",
+      "identity": "693b1ec12ca3569e7a17662c8aa77ff685d7996297f1f367e4e5a6180833f719",
+      "art_direction": "15722041ebb963cd635a38ba5e4df7f2e455e8a64011aa39e3c6c7b695851111",
+      "preserve": "a3b3b7d376f861be9b1287d06f9ec820f4aa3574d3cfa3d7dada401d1962d156",
+      "avoid": "da159c8ad7961e146da2c5c487c0443e5130a9fe06ddc36e693784535097ad8a",
+      "faces": "54f0299966ce70ad0c68129f66fe4b9bdb05659e58f3f3c7e90fac7764d7d162",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "894cb5ccffd4f8b471c6d0d8007b7570ee308028027eff5a40aff80ce1da20bc"
+    }
+  }
+}

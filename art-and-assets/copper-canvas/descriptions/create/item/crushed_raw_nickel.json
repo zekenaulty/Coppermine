@@ -1,0 +1,55 @@
+{
+  "asset": "create:item/crushed_raw_nickel",
+  "name": "Crushed Raw Nickel",
+  "family": "items.materials",
+  "materials": [
+    "crystal",
+    "stone"
+  ],
+  "identity": "A small loose pile of crushed raw nickel, shown as an irregular cluster of broken pale metallic chunks with a few darker shadowed gaps between pieces. It reads as a mined ore product rather than a single ingot or nugget.",
+  "art_direction": {
+    "composition": "Arrange the sprite as a compact, uneven heap with several angular fragments overlapping and a couple of tiny separations that keep the mass from becoming a perfect silhouette. Keep the edges jagged and asymmetrical, with the brightest planes sitting near the center and the darker facets tucking under them.",
+    "palette": "Use a muted nickel range of chalky pale yellow-grey, warm off-white highlights, and subdued olive-grey shadows. Keep the contrast modest and mineral, with only a few brighter facelets to suggest fresh breaks.",
+    "details": "Paint the chunks with flat fractured facets, each piece slightly different in angle and size, and let the shading gather in the seams where fragments touch. The overall look should be dry, chipped, and granular, with no polished finish or machinery-like regularity.",
+    "character": "It should feel like a freshly crushed, hand-sorted metallic material: raw, dense, and a little dusty, but still valuable.",
+    "rendering": "Keep the silhouette readable at inventory scale, with bold clustered forms and quiet interior faceting rather than tiny speckle."
+  },
+  "preserve": [
+    "An irregular pile-like silhouette made of multiple broken fragments.",
+    "Pale nickel body color with darker recesses between pieces.",
+    "No container, handle, or other functional object parts."
+  ],
+  "avoid": [
+    "Do not make it into a single smooth lump, nugget, or ingot.",
+    "Do not add text, labels, tools, or a background scene."
+  ],
+  "faces": {
+    "create:item/crushed_raw_nickel": {
+      "part": "inventory icon cluster",
+      "direction": "A compact heap of angular crushed chunks, with several pale broken faces and darker gaps tucked between the fragments. The sprite shows the material as a loose mineral mass with no extra fittings or openings. "
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "eb41052685b66332dc6c9ecee5c921e198427e5a096cb17438fbef04532d2e46",
+    "suggested_materials": [
+      "nickel"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "6187e30d7a24fc0c4af5026166b27d35d781aaa91e12be10d5e09352af7bb301",
+      "identity": "e822dfebcdebd314c7f00bbe3c5c8f3265f5f9aed68e422588c3aafddb7f15d1",
+      "art_direction": "aafeac7648fb204d6291657c9c9b049e5acc7eeeb336a1fd733b4d2f2dbb2ad1",
+      "preserve": "3fb203f8141d6105c3b99c0ba7820fa75f9d16ea31f05e29288c112ef33ab57c",
+      "avoid": "d780c2b62e94d51fd877e4cd805eb08d190ef16ed981dc17aa75184a6b819ae6",
+      "faces": "649ad68309e9429f6ad77422bf232cefead6b562c0fc15669c4e621f3ef7441a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

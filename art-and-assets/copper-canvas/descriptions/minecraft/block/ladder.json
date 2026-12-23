@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/ladder",
+  "name": "Ladder",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak"
+  ],
+  "identity": "A simple wall-mounted ladder: two vertical side rails with four evenly spaced rungs crossing between them, shown as a single flat sprite with transparent gaps around and between the bars. It reads as a climbable wooden ladder, oriented for attachment to a surface rather than standing free.",
+  "art_direction": {
+    "composition": "Keep the silhouette very narrow and rectangular, with the rails implied by the outer ends of each rung and the open voids between them. Paint it as a clean, utilitarian ladder with flat orthographic spacing and no extra hardware or bevels beyond the wood structure itself.",
+    "palette": "Warm honey-brown wood with slightly darker joints and muted midtone grain, using only small contrast shifts so the ladder stays readable against transparency.",
+    "details": "Each rung should be a single horizontal plank with modest thickness, slightly darker at the underside and where it meets the side rails. Use subtle grain variation and a few cut-fibre hints, but keep the overall look plain, sturdy, and uncluttered.",
+    "character": "Practical and hand-made, with the straightforward charm of workshop joinery. It should feel durable and climbable, not decorative.",
+    "lighting": "Use even flat lighting with tiny contact shadows where rungs overlap the side rails.",
+    "edges": "Keep the outer ends squared off and simple, with only a light worn edge to suggest use."
+  },
+  "preserve": [
+    "Two vertical rails with four horizontal rungs.",
+    "Transparent gaps between the rungs and around the ladder silhouette.",
+    "No added brackets, hooks, nails, or rope.",
+    "The object remains a narrow wall ladder with the same overall proportions and orientation."
+  ],
+  "avoid": [
+    "Any extra structural pieces beyond the rails and rungs.",
+    "Rounded logs or heavy timber beams that would change the ladder's slender read.",
+    "Decorative carving, metal fittings, or visible fasteners."
+  ],
+  "faces": {
+    "minecraft:block/ladder": {
+      "part": "full ladder sprite",
+      "direction": "A narrow ladder made of two vertical side rails and four evenly spaced horizontal rungs, all in warm wood with open transparent gaps between the bars and around the outline. The rungs are slightly thicker at the ends where they meet the rails, with simple grain and a few darker worn accents; no openings, fire, glass, or extra fittings are shown.",
+      "kind": "guided"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e950d39e80d1e770047da62abdf8d017bde09672583750fba2cbd2b43915ca28",
+    "suggested_materials": [
+      "bamboo"
+    ],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "14b7261e92f4b559fa582cbe61e7a67cfb57a92da9d95b0739c12e0e0f3a349e",
+      "identity": "717ee2fe19491c8942661a61a7dbd9343f04ea75cf6a2012438052ad506a8e8f",
+      "art_direction": "987bb847df7db9df364f983aac5207464c10dfa636adafba10117d185d4c0073",
+      "preserve": "369b8c1e154d6cab29f4bb4ba779b06040d69736c19a0d54c61ef2def25bee88",
+      "avoid": "89785ba25d1702f00361f85179e99f445e3a89a93af96410221d3446fa6abc76",
+      "faces": "f5830ef728736966224db7a94b1eda8663113be3147c5718394e58cecbf5d097",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

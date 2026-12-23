@@ -1,0 +1,62 @@
+{
+  "asset": "coppermine:item/armor/chestplate/base_3",
+  "name": "Base 3",
+  "family": "items.wearables",
+  "materials": [
+    "copper",
+    "gold",
+    "andesite_alloy",
+    "glass"
+  ],
+  "identity": "A front-facing chestplate armor icon with a broad shoulder line, a narrow neck notch at the top center, and a tapered torso that flares at the chest and narrows toward the waist.",
+  "art_direction": {
+    "composition": "Paint the chestplate as a compact, symmetrical harness with layered plate bands and a dark central core, keeping the top notch and lower taper clearly readable. Let the metal version act as a tiny inset highlight plate on the upper left-center, separate from the main body.",
+    "palette": "Use warm copper, muted brass-gold, and pale alloy grey against deep blue-black shadow shapes, with a few cool teal accents and restrained worn highlights.",
+    "details": "The main sprite should read as overlapping plated segments with angular shoulders, a central sternum plate, and heavier lower panels; edges are crisp and slightly chamfered. The metal overlay is a small, isolated bright patch rather than a full-frame mask, suggesting a polished fitting or inset emblem.",
+    "character": "Sturdy frontier engineering, more utilitarian than ceremonial, with a hand-forged, clockwork-adjacent feel.",
+    "surface_treatment": "Use bold shadow blocks under the shoulders and along the center seam, then soften the middle planes with subtle hand-painted variation and worn edge sheen.",
+    "material_contrast": "Keep the main armor darker and earthier, while the tiny metal texture reads cleaner and brighter, like a separate insert or reinforcing plate."
+  },
+  "preserve": [
+    "Front-facing chestplate silhouette with two shoulders, a central neck opening, and a tapered lower point.",
+    "Symmetrical layout that clearly reads as torso armor rather than a tool or block.",
+    "Two distinct owned textures, one for the armor body and one small metal overlay."
+  ],
+  "avoid": [
+    "Adding straps, buckles, or openings that are not visible in the sprite.",
+    "Turning the metal texture into a full armor silhouette or a separate item form."
+  ],
+  "faces": {
+    "coppermine:item/armor/chestplate/base_3": {
+      "part": "The full chestplate body, including the shoulder mass, chest plate, and lower torso taper.",
+      "direction": "Show a layered copper-and-alloy harness with a dark central breast area, brighter edge planes on the shoulders, and a pointed lower skirt; keep the shape compact and symmetrical with no extra openings beyond the neck cutout."
+    },
+    "coppermine:item/armor/chestplate/base_3_metal": {
+      "part": "The small metal inset or trim region used by the model.",
+      "direction": "Paint this as a tiny bright metal patch, like a polished reinforcing plate or clasp detail, isolated on a flat field rather than as a full object image."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The small metal texture may function as a trim/overlay map rather than a standalone visible layer in-game."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "65b5280e0f5bcc258491ca817731d39476b6378bf7eda3f29255db096c29643d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "12fbf9a654b021b911253d0f4554593507a9076c371cbca6120c62a0f38b9cc8",
+      "identity": "e4afa621201616d2227168755773d66983441eb7b17cedf4f21906d6359aafd5",
+      "art_direction": "ddc8ce2d4ec68f7187e846a4e1243cd2c9f76ed470b5d570fd3ffef9703a9fd8",
+      "preserve": "d9ff393eff9e65ef2fb06288266aaa19b0195a4c068f807f7b89ffa48ab280e7",
+      "avoid": "b61a51ffdfb093c230aca159ef04b04a2eba712cd82c310193c64246b67a9f9a",
+      "faces": "e7ce03e931fe26a3a818c383cf891f6613cebacf8680995b5239a9ac88f5521d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b843e584bab1715bbade0a4c8eaf5288596cde4ae423f37bbaeafd07d3869da9"
+    }
+  }
+}

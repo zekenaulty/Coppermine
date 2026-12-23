@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/empty_slot_shovel",
+  "name": "Empty Slot Shovel",
+  "family": "items.tools",
+  "materials": [
+    "iron"
+  ],
+  "identity": "Empty shovel slot icon: a tiny diagonal shovel silhouette reduced to a few dark grey blocks, with no handle detail or blade interior, floating on transparent magenta. The shape reads as a shovel placeholder rather than a usable tool, and the background itself is not part of the object.",
+  "art_direction": {
+    "composition": "Keep the icon minimal and pixel-clear, preserving the diagonal shovel-like outline and sparse blocky massing. Treat the form as a flat inventory symbol with empty space around and through it.",
+    "palette": "Neutral dark grey for the shovel mark against full transparency, with no added colour except the pack's magenta placeholder background in the source layout.",
+    "details": "Use a few crisp, stepped pixels to suggest the shovel's head and short handle fragment, keeping the mark compact and legible at small size. Leave the rest empty so the icon remains clearly an empty-slot indicator.",
+    "character": "Plain, utilitarian, and slightly mechanical, like a missing-tool marker in a clockwork inventory.",
+    "readability": "Prioritise the recognisable shovel silhouette over surface detail; the icon should still read instantly when shrunk.",
+    "edge_treatment": "Keep edges angular and pixel-stepped, with no soft shading or ornamental flourish."
+  },
+  "preserve": [
+    "Diagonal shovel icon silhouette",
+    "Very sparse dark grey marks only",
+    "Transparent background around the symbol",
+    "No extra handle, blade, or decoration"
+  ],
+  "avoid": [
+    "Full shovel rendering",
+    "Metal shine or wood grain",
+    "Any added text, border, or frame",
+    "Turning the placeholder into a real item icon"
+  ],
+  "faces": {
+    "minecraft:item/empty_slot_shovel": {
+      "part": "inventory icon mark",
+      "direction": "A tiny stepped shovel-shaped glyph made of a few dark grey pixels, arranged diagonally with a small head and short shaft fragment, on transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the source uses the magenta as a temporary atlas background rather than an intended visible colour"
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7bf8bbf6d8c921e00b94d8c39a0b5123e689645f1fb3613b4762c92ac567617b",
+    "suggested_materials": [
+      "void"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "0fdccbe274a043c5fbd3989805551b2cf2732e1c28daf018a6e6ee10aa12db3d",
+      "art_direction": "1b5cad07204a4d9e2de3d877b95fce8e4915029e2aa74d168f42e3cea4506205",
+      "preserve": "27c408c54c50ed8e5281a9734584c657fe02925f351773bbc2f3abf9f7fd4ce6",
+      "avoid": "8eb3576633bdcf683cb1fcc110bcddfd44091ba1b7179f957576e6f628f03c30",
+      "faces": "1c9b351a60452e13e92ff787f111920da7d80995b8138f831211543c0fc32311",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "0ba9fb22ff0a564386d7a474a1fa83fcacd06d726e1cbb8301d1261c3bafbf54"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/polished_basalt",
+  "name": "Polished Basalt",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A polished basalt block, a solid rectangular stone with a darker side texture and a lighter top texture. It reads as a clean, mined stone surface with no seams, openings, or added hardware.",
+  "art_direction": {
+    "composition": "Keep the block's plain, massive silhouette and the clear difference between the vertical side face and the horizontal top face. The texture should feel like a tight stone mosaic rather than a layered masonry block.",
+    "palette": "Use cool basalt greys with a near-black outer rim, medium grey body planes, and a paler grey top highlight. Keep the contrast restrained and mineral, with no warm tones.",
+    "details": "The side face should show broad vertical bands and chunky rectangular stone patches, with darker edge strips framing the face. The top face should show a concentric, blocky spiral-like stone pattern with a pale center and darker outer ring, all rendered as flat stone facets.",
+    "character": "Heavy, tidy, and inert, like a smoothed volcanic block cut from dense rock. It should feel austere and engineered by nature rather than by masonry.",
+    "surface": "Build the surface from large, simple faceted patches with only subtle speckling and hard-edged tonal shifts.",
+    "lighting": "Keep the lighting even and the relief graphic, with small local shadows only where tone changes between facets."
+  },
+  "preserve": [
+    "A cube-like stone block with two distinct textures: one for the sides and one for the top.",
+    "The side texture is vertically oriented and the top texture is a flat overhead pattern.",
+    "No openings, joints, fittings, or decorative elements."
+  ],
+  "avoid": [
+    "Do not turn it into cut bricks, tiles, or polished metal.",
+    "Do not add cracks, glow, ore flecks, or visible hardware."
+  ],
+  "faces": {
+    "minecraft:block/polished_basalt_side": {
+      "part": "main side face",
+      "direction": "A vertical field of dark basalt-grey stone with broad, blocky lighter columns and darker border strips at the edges, arranged as stacked faceted patches."
+    },
+    "minecraft:block/polished_basalt_top": {
+      "part": "top cap",
+      "direction": "A flat overhead stone pattern with a square-centered, spiral-like arrangement of pale and mid-grey basalt facets, ringed by darker outer blocks and clean edge framing."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6b3de65e61ec1f5a574fbf44248b921b8dc613fd830f8fb41cd421dbac1ad3f5",
+    "suggested_materials": [
+      "basalt"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "24e87682f2fac93536e6c0299f8409d4a6192c44464e52e980621709207ddf26",
+      "art_direction": "50fd8196acf24e3887ed57c4558ba116dde8b7af145e29715a8c6f1eee2bf11d",
+      "preserve": "9c652a0e22cd7f7937d03e2ca9b5c2e4f7cb960cc45943a50632261fd861fff1",
+      "avoid": "651198e395aa17978970de6e8ebce0380607efbb79ed5a4adde3c3b670e3b265",
+      "faces": "aa89865b5a18c0d1130f64f48d935a1ad40d99d0502a5c681f5aef236e4847cc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "create:item/tree_fertilizer",
+  "name": "Tree Fertilizer",
+  "family": "items.goods",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A compact clump of tree fertilizer: a dark leafy mass with a few pale blossom-like flecks and a tiny dangling tuft, read as a loose organic seed-and-compost item. It should stay centered and roundish, with the same clustered silhouette and sparse bright accents.",
+  "art_direction": {
+    "composition": "Paint it as a small irregular heap of plant matter, built from overlapping leaf chunks and denser shadowed cores. Keep the outer edge jagged and airy, with a little tail-like protrusion below.",
+    "palette": "Deep forest greens with muted olive highlights, one or two warm cream-white flecks, and near-black green shadows. Use a saturated, gamey contrast against clear empty space.",
+    "details": "The sprite should feel like a compact bundle of decomposing leaves and seed husks, with broad dark shapes broken by a few lighter patches. Preserve the simple read at inventory scale and the overall circular, slightly lopsided silhouette.",
+    "character": "Natural and fertile, like rich compost pressed into a magical planting charm.",
+    "shading": "Group the shadows into a few bold angular patches rather than many tiny speckles.",
+    "surface": "Suggest soft leaf texture and moist organic depth, but keep the forms graphic and readable."
+  },
+  "preserve": [
+    "Compact round cluster silhouette.",
+    "Dark green body with a few pale flecks.",
+    "Small lower tuft/protrusion.",
+    "No tools, no container, no separate parts beyond the clump."
+  ],
+  "avoid": [
+    "Mechanical fittings or vessel shapes.",
+    "Symmetrical icon framing.",
+    "Bright floral detailing or obvious fruit forms."
+  ],
+  "faces": {
+    "create:item/tree_fertilizer": {
+      "part": "inventory icon",
+      "direction": "A small irregular ball of leafy green organic matter with scattered pale cream flecks and darker recessed patches, plus a tiny downward tuft at the lower edge. The sprite reads as a dense plant bundle with no hard shell or container, and the empty background stays clear."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact real-world ingredient the item implies is ambiguous; treat it as generic plant-based fertilizer rather than a specific leaf or seed type."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3f0b343282b5d9d0fb7bef87fdf15c481a272fbbf07fa67906c7d7f9c30bf691",
+    "suggested_materials": [
+      "compost"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "04e87e6a073eef6744560813aed14caad88506a7420ea33777981870dd13d060",
+      "art_direction": "10eabd9e450123c78289de7989211b0a7035ebb7e6cf6bcda842323bf028d8cc",
+      "preserve": "81184f731e25b8571ca786557aa2438d414a7479aa7d3bc6db8fa772c488a8dd",
+      "avoid": "b35c3ad10fd90f6882996db26ae8b552a89be2c7fe9d844c5193ecbd9bb2e2f7",
+      "faces": "4b2be1c3c3d13306f177ba85b80b5e7f5b66da5174251f608d1be80786fc9c61",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c65d27e8beb7180009bd6136b7511598d123776dcbfe80e55708473196d19ccf"
+    }
+  }
+}

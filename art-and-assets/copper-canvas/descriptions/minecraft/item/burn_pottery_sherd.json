@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:item/burn_pottery_sherd",
+  "name": "Burn Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A broken pottery sherd fragment, a roughly trapezoidal shard with an irregular chipped outline and a few jagged breaks. It reads as a single flat item icon with a warmer upper mass and a darker lower base.",
+  "art_direction": {
+    "composition": "Paint it as one compact ceramic fragment filling the icon, with a stepped top edge, a notch on the left, and a broader lower foot that makes the shard feel weighty and broken. Keep the silhouette asymmetrical and slightly tilted, with the clay surface broken into two or three broad planes by shadow.",
+    "palette": "Muted terracotta and burnt umber with softer salmon highlights and deep brown shadow shapes. Keep the color range earthy and restrained, with no glaze shine and only a little lighter wear on the chipped edges.",
+    "details": "Show the shard as matte fired clay with angular facet breaks, subtle grain, and a few darker patches that suggest soot-browned damage. Let the ink contour be strongest along the outer breaks and the interior shading stay simple and blocky.",
+    "character": "A weathered relic fragment with a dry, kiln-baked look, sturdy and plain rather than decorative. It should feel like an archaeological shard rather than a complete vessel piece with visible patterning.",
+    "lighting": "Use even front lighting with only small contact shadows in the recesses and along the broken lower edge.",
+    "shape_language": "Emphasize chunky, broken geometry and keep the shard’s top and lower protrusions clearly separated by shadow shapes."
+  },
+  "preserve": [
+    "Single ceramic shard icon with transparent background.",
+    "Irregular broken silhouette with a wider upper body and darker lower base.",
+    "No added ornament, inscription, handle, or vessel opening."
+  ],
+  "avoid": [
+    "Do not turn it into a pot, bowl, or decorated shard.",
+    "Do not add repeating motifs, borders, text, or metallic parts."
+  ],
+  "faces": {
+    "minecraft:item/burn_pottery_sherd": {
+      "part": "entire shard icon",
+      "direction": "A single broken terracotta fragment with stepped, chipped edges and a darker lower mass, painted as layered fired clay planes with one lighter upper facet and a heavier shadowed base."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "04359ef5a63c34d72e78577d795524e6ef963edf9d5ac72dcbd3e494fdb49ca5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "4d9a6b6534fc6501ab6d522298d681be3ee5b4fca8d956abd66ecc7abe333fcf",
+      "art_direction": "bcd063d3a93923d53c44fa6f8f44df97cff61c2c16bc0531b9bdb906eba2acea",
+      "preserve": "52c31f1fecdfa85d34423cd9b9ee06e7cb10447a58cdd6fcea169d1e8f25daf5",
+      "avoid": "cf281b3de7ed4ea76bcbe64df89f722efd262b9313cfa8943e0aee4ea05691eb",
+      "faces": "fb8dac5c4a309077d9113d59b9195eb234b768535747193cd4381cbdd91e7cc5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

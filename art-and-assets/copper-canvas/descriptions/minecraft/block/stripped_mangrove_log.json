@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/stripped_mangrove_log",
+  "name": "Stripped Mangrove Log",
+  "family": "flora.wood",
+  "materials": [
+    "bark",
+    "organic"
+  ],
+  "identity": "A stripped mangrove log: a smooth barkless wood block used as a trunk section, with one side texture and one circular cut-end texture.",
+  "art_direction": {
+    "composition": "Keep the block as a simple vertical log with a continuous side face and a concentric end-grain face. The side should read as smooth stripped wood with subtle lengthwise grain, while the top and bottom show the cut timber rings centered in a square sprite.",
+    "palette": "Deep mangrove maroon and warm reddish brown, with slightly darker seams and a muted dusty plum cast in shadowed grain.",
+    "details": "Use soft banded grain on the side with faint tonal shifts rather than visible bark ridges. On the end face, paint a square-framed growth-ring pattern with a darker central core and a lighter outer band, all kept flat and tidy.",
+    "character": "Quiet, dense, and organic, like aged wetland timber that has been stripped clean and dried to a smooth satin finish.",
+    "surface_feel": "Keep the side face calm and mostly uninterrupted, with only gentle wood grain and tiny color variation.",
+    "end_grain": "Make the cut face feel like a clean sawed slice, with ring bands that are crisp but not overly contrasted."
+  },
+  "preserve": [
+    "This is a stripped mangrove log block.",
+    "The side texture is continuous wood grain with no bark or fittings.",
+    "The end texture shows centered growth rings and a square framing of the cut face.",
+    "The orientation must still clearly read as a log when placed in the world."
+  ],
+  "avoid": [
+    "Do not add knots, cracks, metal bands, labels, or decorative carving.",
+    "Do not introduce bark plates, hollow centers, or any openings.",
+    "Do not turn the end face into a circular medallion beyond the square sprite layout."
+  ],
+  "faces": {
+    "minecraft:block/stripped_mangrove_log": {
+      "part": "log side",
+      "direction": "A smooth stripped-wood side panel in reddish mangrove brown, laid with soft horizontal-wide UV grain and subtle darker mottling, with no bark texture or openings."
+    },
+    "minecraft:block/stripped_mangrove_log_top": {
+      "part": "cut end grain",
+      "direction": "A square cut face with concentric growth rings and a darker central core, surrounded by a slightly lighter outer wood band and clean flat wood texture."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fc172b8a09b76a8502f5879a1129d5defce6e39de84d4f40d263338a0305522c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ea3afdc24acc2ee25cfee65326aef519bae973def88e73a648e26d689b60ea40",
+      "materials": "0131d13e02d98b7d436572c511f7117905e3a7316e43725fd288f49d9ec48aaf",
+      "identity": "34365afbe941526cf489cddb169a88701ec83bed761c33843fbe9d32d5521f5e",
+      "art_direction": "594021f9416d6ca8d271fdcebc2457291a7d11edf7e64c8c4ccdfc0b0850dea3",
+      "preserve": "4928a8a2902aa8ffdca74e072befa37dfdd1fbad7eeddb23d448f376e3df332f",
+      "avoid": "9e31e7ca7cfbc0680e3b75e4c0c3be7e0394e940f68667f4ff1b83107821a19b",
+      "faces": "85b17e148690b8473aaf9f57a003ffee22c85f4348de82ddb5e636cb4ae985b1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

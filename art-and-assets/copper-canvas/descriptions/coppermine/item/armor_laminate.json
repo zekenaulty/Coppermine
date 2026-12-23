@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/armor_laminate",
+  "name": "Armor Laminate",
+  "family": "items.goods",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A single oval armor laminate plate or emblem, seen front-on as an inventory item with a dark central core, a coppery ring around it, and a pale metal band below. It has no moving parts or openings; the silhouette is compact and rounded with stepped pixel edges.",
+  "art_direction": {
+    "composition": "Paint it as a small layered metal token: a dark bluish center sits inside a warm copper rim, with a pale alloy-and-iron lower band suggesting a clasped or reinforced underside. Keep the form symmetrical enough to read as a crafted component, not a living object.",
+    "palette": "Muted teal-blue core, salmon copper ring, pale grey-green alloy highlights, and cool grey lower metal with restrained warm shine.",
+    "details": "Use heavy contouring at the outer curve and overlap points, then break into softer hand-painted planes inside the ring and lower band. Give the copper a few brighter worn facets and let the lower strip read as stacked metal plates rather than a flat shadow.",
+    "character": "Precision-made and slightly industrial, like a protective component from a clockwork suit or machine casing.",
+    "lighting": "Keep the lighting even and icon-like, with small bright catches on the copper and alloy edges only.",
+    "surface": "The center should feel smooth and dense, while the outer ring and bottom band feel plated and machined."
+  },
+  "preserve": [
+    "Front-facing single-item silhouette",
+    "Rounded oval outline with stepped pixel edges",
+    "Dark central insert surrounded by a copper-colored outer ring",
+    "Pale grey lower metal band/strap beneath the main oval",
+    "No extra ports, holes, seams, or attachments beyond the shown band"
+  ],
+  "avoid": [
+    "Adding texture as a full shield or wearable helmet piece",
+    "Introducing straps, buckles, rivets, or vents not present in the sprite",
+    "Making the lower band into a separate detached object"
+  ],
+  "faces": {
+    "coppermine:item/armor_laminate": {
+      "part": "The full inventory icon",
+      "direction": "front view of the laminate plate, with the dark center, copper outer ring, and pale lower band arranged vertically"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "abec503c37398e97243df152e3498117b2d7d45141b71801c3e4e25673401706",
+    "suggested_materials": [
+      "darkened steel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "4225f2dd3eb975610a4cd1078e0f91a2a14ff486b9ff54f509ba9eadd331a2e1",
+      "identity": "bd5222657af68fa8e3f690de9b0f1e4727e80efeb9db5ea4a57e70e4185104ad",
+      "art_direction": "06bdd9b7312c81505550290c8db61d2afbb95745883a2a1f1e6a4aafcb9a63ba",
+      "preserve": "d683dff5aee3719c04e6e16f220222e784261605f2c255764b9dba511b2c261f",
+      "avoid": "2e16dda26eb886ce7c336fae06381dd6a4666ce0367cdb5a2cda84621fa76ed2",
+      "faces": "46d981acccf848dd749422f7f28e90531b00da76ed2347dd9d71172465134fcf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

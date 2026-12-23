@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/table_cloth/copper",
+  "name": "Copper",
+  "family": "architecture.cloth",
+  "materials": [
+    "copper",
+    "stained_timber"
+  ],
+  "identity": "A copper tablecloth draped over a square work surface, with a bordered top and four hanging side panels. The cloth reads as a single fitted cover with corner fastenings and a slim hem, not a loose banner or curtain.",
+  "art_direction": {
+    "composition": "Keep the cloth as a simple, tailored cover with a darker framed top, vertical side drape, and a slightly heavier lower edge. Let the copper feel like a worn workshop textile with metallic warmth rather than bright polished plate.",
+    "palette": "Deep salmon-copper body, muted rose highlights, and darker bronze-brown shadows, with small turquoise verdigris notes tucked into seams and corners. Use a restrained, even lighting that leaves broad quiet planes and only a few bold shadow shapes.",
+    "details": "The top texture shows a rectangular bordered cloth with a centered field and small corner clamps or stitched tabs at the edges. The side texture is a hanging panel with a central vertical seam/overlap and narrow side bands, while the thin edge strips stay plain and continuous.",
+    "character": "Practical and workshop-made, with a hand-finished, slightly worn elegance rather than decoration. It should feel fitted to a machine table and quietly reflective in the copper accents.",
+    "surface_treatment": "Break the copper into soft fabric-like planes, but keep a faint metallic sheen along folds and edges so it still reads as copper cloth.",
+    "construction": "Emphasize the square top border and the vertical hanging panels as separate sewn or fastened pieces, with no extra motifs."
+  },
+  "preserve": [
+    "Square table-cloth silhouette with a fitted top and hanging sides.",
+    "Corner fasteners or tabs present near the upper corners.",
+    "Central hanging side seam/overlap and narrow vertical edge strips.",
+    "No openings, handles, or extra fittings beyond the original cloth construction."
+  ],
+  "avoid": [
+    "Do not turn it into a plain metal plate or a loose hanging curtain.",
+    "Do not add repeating embroidery, symbols, or decorative patterns.",
+    "Do not introduce new straps, ports, or hardware not implied by the sprite."
+  ],
+  "faces": {
+    "create:block/table_cloth/copper": {
+      "part": "main cover top",
+      "direction": "A square top cloth with a darker framed border around a central copper field, and small corner fastenings tucked near the edges. Paint it as taut fabric with subtle weave and metallic warmth, not as rigid plate.",
+      "kind": "guided"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact fastening method at the corners is a little ambiguous; it may be stitched tabs or small metal clips.",
+    "The side panel’s central division could read as a seam or overlap rather than a literal opening."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f35b7fefc10e08c94ba12c5c9edee3c9c92a841c2aeb90be0f57cc8d75a3bdff",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "72518d324e4cd3795d6edd14ac6e1ebe7d449c682a5a6a6447cfa715fa9840b8",
+      "identity": "a341b8a730e53f8db14b4d54469acfd05b4bb65acbf19a15d1f159716c4699b0",
+      "art_direction": "d1e6b3748f51dd1aff8e723d748e1b7c57fa43aadee5c93344486784dffa2e27",
+      "preserve": "e961c2de54ae7af3caf1b4c13c91cc8601430873bf9fdb7a7c111ac2006013ae",
+      "avoid": "d3d8f34c541df47d4646a64f39c536242577b8a668ef06c64e43c19edcc9725d",
+      "faces": "89f481e69c216baa34bed7adbb786d533bf8a55238de1179051228b5fc9d513f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5545cf7a9cefce75b764e63bca7799078243c2d2990017a43b62c054088ca1b7"
+    }
+  }
+}

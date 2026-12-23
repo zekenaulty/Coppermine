@@ -1,0 +1,4150 @@
+{
+ "about": "Paint plan for minecraft-item (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-item.json and the descriptions: 0 individual, 488 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "undescribed": [],
+ "jobs": [
+  {
+   "target": "minecraft:item/chest_minecart",
+   "kind": "silhouette",
+   "object": "minecraft:item/chest_minecart",
+   "sheet": "minecraft-item-architecture.furnishing-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/hopper_minecart",
+   "kind": "silhouette",
+   "object": "minecraft:item/hopper_minecart",
+   "sheet": "minecraft-item-architecture.metal-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/empty_slot_redstone_dust",
+   "kind": "silhouette",
+   "object": "minecraft:item/empty_slot_redstone_dust",
+   "sheet": "minecraft-item-effects.overlay-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/spawn_egg_overlay",
+   "kind": "silhouette",
+   "object": "minecraft:item/spawn_egg_overlay",
+   "sheet": "minecraft-item-effects.overlay-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/glow_berries",
+   "kind": "silhouette",
+   "object": "minecraft:item/glow_berries",
+   "sheet": "minecraft-item-flora.plants-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/apple",
+   "kind": "silhouette",
+   "object": "minecraft:item/apple",
+   "sheet": "minecraft-item-items.food-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/baked_potato",
+   "kind": "silhouette",
+   "object": "minecraft:item/baked_potato",
+   "sheet": "minecraft-item-items.food-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/beef",
+   "kind": "silhouette",
+   "object": "minecraft:item/beef",
+   "sheet": "minecraft-item-items.food-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/beetroot",
+   "kind": "silhouette",
+   "object": "minecraft:item/beetroot",
+   "sheet": "minecraft-item-items.food-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/beetroot_soup",
+   "kind": "silhouette",
+   "object": "minecraft:item/beetroot_soup",
+   "sheet": "minecraft-item-items.food-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/bread",
+   "kind": "silhouette",
+   "object": "minecraft:item/bread",
+   "sheet": "minecraft-item-items.food-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/carrot",
+   "kind": "silhouette",
+   "object": "minecraft:item/carrot",
+   "sheet": "minecraft-item-items.food-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/carrot_on_a_stick",
+   "kind": "silhouette",
+   "object": "minecraft:item/carrot_on_a_stick",
+   "sheet": "minecraft-item-items.food-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/chicken",
+   "kind": "silhouette",
+   "object": "minecraft:item/chicken",
+   "sheet": "minecraft-item-items.food-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/chorus_fruit",
+   "kind": "silhouette",
+   "object": "minecraft:item/chorus_fruit",
+   "sheet": "minecraft-item-items.food-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/cocoa_beans",
+   "kind": "silhouette",
+   "object": "minecraft:item/cocoa_beans",
+   "sheet": "minecraft-item-items.food-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/cod",
+   "kind": "silhouette",
+   "object": "minecraft:item/cod",
+   "sheet": "minecraft-item-items.food-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/cooked_beef",
+   "kind": "silhouette",
+   "object": "minecraft:item/cooked_beef",
+   "sheet": "minecraft-item-items.food-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/cooked_chicken",
+   "kind": "silhouette",
+   "object": "minecraft:item/cooked_chicken",
+   "sheet": "minecraft-item-items.food-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/cooked_cod",
+   "kind": "silhouette",
+   "object": "minecraft:item/cooked_cod",
+   "sheet": "minecraft-item-items.food-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/cooked_mutton",
+   "kind": "silhouette",
+   "object": "minecraft:item/cooked_mutton",
+   "sheet": "minecraft-item-items.food-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/cooked_porkchop",
+   "kind": "silhouette",
+   "object": "minecraft:item/cooked_porkchop",
+   "sheet": "minecraft-item-items.food-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/cooked_rabbit",
+   "kind": "silhouette",
+   "object": "minecraft:item/cooked_rabbit",
+   "sheet": "minecraft-item-items.food-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/cooked_salmon",
+   "kind": "silhouette",
+   "object": "minecraft:item/cooked_salmon",
+   "sheet": "minecraft-item-items.food-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/cookie",
+   "kind": "silhouette",
+   "object": "minecraft:item/cookie",
+   "sheet": "minecraft-item-items.food-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/dried_kelp",
+   "kind": "silhouette",
+   "object": "minecraft:item/dried_kelp",
+   "sheet": "minecraft-item-items.food-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/fermented_spider_eye",
+   "kind": "silhouette",
+   "object": "minecraft:item/fermented_spider_eye",
+   "sheet": "minecraft-item-items.food-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/glistering_melon_slice",
+   "kind": "silhouette",
+   "object": "minecraft:item/glistering_melon_slice",
+   "sheet": "minecraft-item-items.food-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/golden_apple",
+   "kind": "silhouette",
+   "object": "minecraft:item/golden_apple",
+   "sheet": "minecraft-item-items.food-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/golden_carrot",
+   "kind": "silhouette",
+   "object": "minecraft:item/golden_carrot",
+   "sheet": "minecraft-item-items.food-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/melon_slice",
+   "kind": "silhouette",
+   "object": "minecraft:item/melon_slice",
+   "sheet": "minecraft-item-items.food-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/mushroom_stew",
+   "kind": "silhouette",
+   "object": "minecraft:item/mushroom_stew",
+   "sheet": "minecraft-item-items.food-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/mutton",
+   "kind": "silhouette",
+   "object": "minecraft:item/mutton",
+   "sheet": "minecraft-item-items.food-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/pitcher_pod",
+   "kind": "silhouette",
+   "object": "minecraft:item/pitcher_pod",
+   "sheet": "minecraft-item-items.food-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/poisonous_potato",
+   "kind": "silhouette",
+   "object": "minecraft:item/poisonous_potato",
+   "sheet": "minecraft-item-items.food-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/popped_chorus_fruit",
+   "kind": "silhouette",
+   "object": "minecraft:item/popped_chorus_fruit",
+   "sheet": "minecraft-item-items.food-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/porkchop",
+   "kind": "silhouette",
+   "object": "minecraft:item/porkchop",
+   "sheet": "minecraft-item-items.food-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/potato",
+   "kind": "silhouette",
+   "object": "minecraft:item/potato",
+   "sheet": "minecraft-item-items.food-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/pumpkin_pie",
+   "kind": "silhouette",
+   "object": "minecraft:item/pumpkin_pie",
+   "sheet": "minecraft-item-items.food-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/pumpkin_seeds",
+   "kind": "silhouette",
+   "object": "minecraft:item/pumpkin_seeds",
+   "sheet": "minecraft-item-items.food-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/rabbit",
+   "kind": "silhouette",
+   "object": "minecraft:item/rabbit",
+   "sheet": "minecraft-item-items.food-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/rabbit_stew",
+   "kind": "silhouette",
+   "object": "minecraft:item/rabbit_stew",
+   "sheet": "minecraft-item-items.food-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/salmon",
+   "kind": "silhouette",
+   "object": "minecraft:item/salmon",
+   "sheet": "minecraft-item-items.food-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/suspicious_stew",
+   "kind": "silhouette",
+   "object": "minecraft:item/suspicious_stew",
+   "sheet": "minecraft-item-items.food-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/sweet_berries",
+   "kind": "silhouette",
+   "object": "minecraft:item/sweet_berries",
+   "sheet": "minecraft-item-items.food-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/tropical_fish",
+   "kind": "silhouette",
+   "object": "minecraft:item/tropical_fish",
+   "sheet": "minecraft-item-items.food-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/angler_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/angler_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/archer_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/archer_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/armadillo_scute",
+   "kind": "silhouette",
+   "object": "minecraft:item/armadillo_scute",
+   "sheet": "minecraft-item-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/armor_stand",
+   "kind": "silhouette",
+   "object": "minecraft:item/armor_stand",
+   "sheet": "minecraft-item-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/arms_up_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/arms_up_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/axolotl_bucket",
+   "kind": "silhouette",
+   "object": "minecraft:item/axolotl_bucket",
+   "sheet": "minecraft-item-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/bamboo_chest_raft",
+   "kind": "silhouette",
+   "object": "minecraft:item/bamboo_chest_raft",
+   "sheet": "minecraft-item-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/bamboo_raft",
+   "kind": "silhouette",
+   "object": "minecraft:item/bamboo_raft",
+   "sheet": "minecraft-item-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/beetroot_seeds",
+   "kind": "silhouette",
+   "object": "minecraft:item/beetroot_seeds",
+   "sheet": "minecraft-item-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/bolt_armor_trim_smithing_template",
+   "kind": "silhouette",
+   "object": "minecraft:item/bolt_armor_trim_smithing_template",
+   "sheet": "minecraft-item-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/bone",
+   "kind": "silhouette",
+   "object": "minecraft:item/bone",
+   "sheet": "minecraft-item-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/book",
+   "kind": "silhouette",
+   "object": "minecraft:item/book",
+   "sheet": "minecraft-item-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/bowl",
+   "kind": "silhouette",
+   "object": "minecraft:item/bowl",
+   "sheet": "minecraft-item-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/brewer_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/brewer_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/broken_elytra",
+   "kind": "silhouette",
+   "object": "minecraft:item/broken_elytra",
+   "sheet": "minecraft-item-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/bucket",
+   "kind": "silhouette",
+   "object": "minecraft:item/bucket",
+   "sheet": "minecraft-item-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/bundle",
+   "kind": "silhouette",
+   "object": "minecraft:item/bundle",
+   "sheet": "minecraft-item-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/bundle_filled",
+   "kind": "silhouette",
+   "object": "minecraft:item/bundle_filled",
+   "sheet": "minecraft-item-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/burn_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/burn_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_00",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock",
+   "sheet": "minecraft-item-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_01",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_01",
+   "sheet": "minecraft-item-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_02",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_02",
+   "sheet": "minecraft-item-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_03",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_03",
+   "sheet": "minecraft-item-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_04",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_04",
+   "sheet": "minecraft-item-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_05",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_05",
+   "sheet": "minecraft-item-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_06",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_06",
+   "sheet": "minecraft-item-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_07",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_07",
+   "sheet": "minecraft-item-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_08",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_08",
+   "sheet": "minecraft-item-items.goods-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_09",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_09",
+   "sheet": "minecraft-item-items.goods-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_10",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_10",
+   "sheet": "minecraft-item-items.goods-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_11",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_11",
+   "sheet": "minecraft-item-items.goods-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_12",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_12",
+   "sheet": "minecraft-item-items.goods-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_13",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_13",
+   "sheet": "minecraft-item-items.goods-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_14",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_14",
+   "sheet": "minecraft-item-items.goods-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_15",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_15",
+   "sheet": "minecraft-item-items.goods-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_16",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_16",
+   "sheet": "minecraft-item-items.goods-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_17",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_17",
+   "sheet": "minecraft-item-items.goods-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_18",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_18",
+   "sheet": "minecraft-item-items.goods-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_19",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_19",
+   "sheet": "minecraft-item-items.goods-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_20",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_20",
+   "sheet": "minecraft-item-items.goods-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_21",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_21",
+   "sheet": "minecraft-item-items.goods-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_22",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_22",
+   "sheet": "minecraft-item-items.goods-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_23",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_23",
+   "sheet": "minecraft-item-items.goods-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_24",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_24",
+   "sheet": "minecraft-item-items.goods-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_25",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_25",
+   "sheet": "minecraft-item-items.goods-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_26",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_26",
+   "sheet": "minecraft-item-items.goods-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_27",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_27",
+   "sheet": "minecraft-item-items.goods-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_28",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_28",
+   "sheet": "minecraft-item-items.goods-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_29",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_29",
+   "sheet": "minecraft-item-items.goods-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_30",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_30",
+   "sheet": "minecraft-item-items.goods-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_31",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_31",
+   "sheet": "minecraft-item-items.goods-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_32",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_32",
+   "sheet": "minecraft-item-items.goods-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_33",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_33",
+   "sheet": "minecraft-item-items.goods-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_34",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_34",
+   "sheet": "minecraft-item-items.goods-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_35",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_35",
+   "sheet": "minecraft-item-items.goods-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_36",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_36",
+   "sheet": "minecraft-item-items.goods-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_37",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_37",
+   "sheet": "minecraft-item-items.goods-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_38",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_38",
+   "sheet": "minecraft-item-items.goods-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_39",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_39",
+   "sheet": "minecraft-item-items.goods-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_40",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_40",
+   "sheet": "minecraft-item-items.goods-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_41",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_41",
+   "sheet": "minecraft-item-items.goods-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_42",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_42",
+   "sheet": "minecraft-item-items.goods-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_43",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_43",
+   "sheet": "minecraft-item-items.goods-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_44",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_44",
+   "sheet": "minecraft-item-items.goods-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_45",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_45",
+   "sheet": "minecraft-item-items.goods-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_46",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_46",
+   "sheet": "minecraft-item-items.goods-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_47",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_47",
+   "sheet": "minecraft-item-items.goods-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_48",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_48",
+   "sheet": "minecraft-item-items.goods-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_49",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_49",
+   "sheet": "minecraft-item-items.goods-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_50",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_50",
+   "sheet": "minecraft-item-items.goods-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_51",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_51",
+   "sheet": "minecraft-item-items.goods-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_52",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_52",
+   "sheet": "minecraft-item-items.goods-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_53",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_53",
+   "sheet": "minecraft-item-items.goods-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_54",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_54",
+   "sheet": "minecraft-item-items.goods-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_55",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_55",
+   "sheet": "minecraft-item-items.goods-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_56",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_56",
+   "sheet": "minecraft-item-items.goods-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_57",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_57",
+   "sheet": "minecraft-item-items.goods-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_58",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_58",
+   "sheet": "minecraft-item-items.goods-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_59",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_59",
+   "sheet": "minecraft-item-items.goods-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_60",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_60",
+   "sheet": "minecraft-item-items.goods-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_61",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_61",
+   "sheet": "minecraft-item-items.goods-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_62",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_62",
+   "sheet": "minecraft-item-items.goods-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clock_63",
+   "kind": "silhouette",
+   "object": "minecraft:item/clock_63",
+   "sheet": "minecraft-item-items.goods-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/coast_armor_trim_smithing_template",
+   "kind": "silhouette",
+   "object": "minecraft:item/coast_armor_trim_smithing_template",
+   "sheet": "minecraft-item-items.goods-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/cod_bucket",
+   "kind": "silhouette",
+   "object": "minecraft:item/cod_bucket",
+   "sheet": "minecraft-item-items.goods-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/command_block_minecart",
+   "kind": "silhouette",
+   "object": "minecraft:item/command_block_minecart",
+   "sheet": "minecraft-item-items.goods-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_00",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_00",
+   "sheet": "minecraft-item-items.goods-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_01",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_01",
+   "sheet": "minecraft-item-items.goods-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_03",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_03",
+   "sheet": "minecraft-item-items.goods-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_04",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_04",
+   "sheet": "minecraft-item-items.goods-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_05",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_05",
+   "sheet": "minecraft-item-items.goods-silhouette-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_07",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_07",
+   "sheet": "minecraft-item-items.goods-silhouette-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_10",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_10",
+   "sheet": "minecraft-item-items.goods-silhouette-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_11",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_11",
+   "sheet": "minecraft-item-items.goods-silhouette-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_12",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_12",
+   "sheet": "minecraft-item-items.goods-silhouette-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_13",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_13",
+   "sheet": "minecraft-item-items.goods-silhouette-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_14",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_14",
+   "sheet": "minecraft-item-items.goods-silhouette-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_15",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_15",
+   "sheet": "minecraft-item-items.goods-silhouette-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_16",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass",
+   "sheet": "minecraft-item-items.goods-silhouette-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_17",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_17",
+   "sheet": "minecraft-item-items.goods-silhouette-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_18",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_18",
+   "sheet": "minecraft-item-items.goods-silhouette-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_19",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_19",
+   "sheet": "minecraft-item-items.goods-silhouette-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_20",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_20",
+   "sheet": "minecraft-item-items.goods-silhouette-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_22",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_22",
+   "sheet": "minecraft-item-items.goods-silhouette-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_23",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_23",
+   "sheet": "minecraft-item-items.goods-silhouette-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_24",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_24",
+   "sheet": "minecraft-item-items.goods-silhouette-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_25",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_25",
+   "sheet": "minecraft-item-items.goods-silhouette-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_26",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_26",
+   "sheet": "minecraft-item-items.goods-silhouette-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_28",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_28",
+   "sheet": "minecraft-item-items.goods-silhouette-013",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_30",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_30",
+   "sheet": "minecraft-item-items.goods-silhouette-013",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/creeper_banner_pattern",
+   "kind": "silhouette",
+   "object": "minecraft:item/creeper_banner_pattern",
+   "sheet": "minecraft-item-items.goods-silhouette-013",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/danger_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/danger_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-013",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/disc_fragment_5",
+   "kind": "silhouette",
+   "object": "minecraft:item/disc_fragment_5",
+   "sheet": "minecraft-item-items.goods-silhouette-013",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/dragon_breath",
+   "kind": "silhouette",
+   "object": "minecraft:item/dragon_breath",
+   "sheet": "minecraft-item-items.goods-silhouette-013",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/dune_armor_trim_smithing_template",
+   "kind": "silhouette",
+   "object": "minecraft:item/dune_armor_trim_smithing_template",
+   "sheet": "minecraft-item-items.goods-silhouette-013",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/egg",
+   "kind": "silhouette",
+   "object": "minecraft:item/egg",
+   "sheet": "minecraft-item-items.goods-silhouette-013",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/empty_armor_slot_helmet",
+   "kind": "silhouette",
+   "object": "minecraft:item/empty_armor_slot_helmet",
+   "sheet": "minecraft-item-items.goods-silhouette-013",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/empty_armor_slot_shield",
+   "kind": "silhouette",
+   "object": "minecraft:item/empty_armor_slot_shield",
+   "sheet": "minecraft-item-items.goods-silhouette-014",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/empty_slot_diamond",
+   "kind": "silhouette",
+   "object": "minecraft:item/empty_slot_diamond",
+   "sheet": "minecraft-item-items.goods-silhouette-014",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/empty_slot_emerald",
+   "kind": "silhouette",
+   "object": "minecraft:item/empty_slot_emerald",
+   "sheet": "minecraft-item-items.goods-silhouette-014",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/empty_slot_ingot",
+   "kind": "silhouette",
+   "object": "minecraft:item/empty_slot_ingot",
+   "sheet": "minecraft-item-items.goods-silhouette-014",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/empty_slot_quartz",
+   "kind": "silhouette",
+   "object": "minecraft:item/empty_slot_quartz",
+   "sheet": "minecraft-item-items.goods-silhouette-014",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/empty_slot_smithing_template_armor_trim",
+   "kind": "silhouette",
+   "object": "minecraft:item/empty_slot_smithing_template_armor_trim",
+   "sheet": "minecraft-item-items.goods-silhouette-014",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/empty_slot_smithing_template_netherite_upgrade",
+   "kind": "silhouette",
+   "object": "minecraft:item/empty_slot_smithing_template_netherite_upgrade",
+   "sheet": "minecraft-item-items.goods-silhouette-014",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/enchanted_book",
+   "kind": "silhouette",
+   "object": "minecraft:item/enchanted_book",
+   "sheet": "minecraft-item-items.goods-silhouette-014",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/ender_eye",
+   "kind": "silhouette",
+   "object": "minecraft:item/ender_eye",
+   "sheet": "minecraft-item-items.goods-silhouette-014",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/experience_bottle",
+   "kind": "silhouette",
+   "object": "minecraft:item/experience_bottle",
+   "sheet": "minecraft-item-items.goods-silhouette-015",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/explorer_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/explorer_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-015",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/eye_armor_trim_smithing_template",
+   "kind": "silhouette",
+   "object": "minecraft:item/eye_armor_trim_smithing_template",
+   "sheet": "minecraft-item-items.goods-silhouette-015",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/feather",
+   "kind": "silhouette",
+   "object": "minecraft:item/feather",
+   "sheet": "minecraft-item-items.goods-silhouette-015",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/filled_map",
+   "kind": "silhouette",
+   "object": "minecraft:item/filled_map",
+   "sheet": "minecraft-item-items.goods-silhouette-015",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/filled_map_markings",
+   "kind": "silhouette",
+   "object": "minecraft:item/filled_map",
+   "sheet": "minecraft-item-items.goods-silhouette-015",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/firework_rocket",
+   "kind": "silhouette",
+   "object": "minecraft:item/firework_rocket",
+   "sheet": "minecraft-item-items.goods-silhouette-015",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/flow_armor_trim_smithing_template",
+   "kind": "silhouette",
+   "object": "minecraft:item/flow_armor_trim_smithing_template",
+   "sheet": "minecraft-item-items.goods-silhouette-015",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/flow_banner_pattern",
+   "kind": "silhouette",
+   "object": "minecraft:item/flow_banner_pattern",
+   "sheet": "minecraft-item-items.goods-silhouette-015",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/flow_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/flow_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-016",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/flower_banner_pattern",
+   "kind": "silhouette",
+   "object": "minecraft:item/flower_banner_pattern",
+   "sheet": "minecraft-item-items.goods-silhouette-016",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/friend_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/friend_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-016",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/furnace_minecart",
+   "kind": "silhouette",
+   "object": "minecraft:item/furnace_minecart",
+   "sheet": "minecraft-item-items.goods-silhouette-016",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/glass_bottle",
+   "kind": "silhouette",
+   "object": "minecraft:item/glass_bottle",
+   "sheet": "minecraft-item-items.goods-silhouette-016",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/globe_banner_pattern",
+   "kind": "silhouette",
+   "object": "minecraft:item/globe_banner_pattern",
+   "sheet": "minecraft-item-items.goods-silhouette-016",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/glow_ink_sac",
+   "kind": "silhouette",
+   "object": "minecraft:item/glow_ink_sac",
+   "sheet": "minecraft-item-items.goods-silhouette-016",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/goat_horn",
+   "kind": "silhouette",
+   "object": "minecraft:item/goat_horn",
+   "sheet": "minecraft-item-items.goods-silhouette-016",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/guster_banner_pattern",
+   "kind": "silhouette",
+   "object": "minecraft:item/guster_banner_pattern",
+   "sheet": "minecraft-item-items.goods-silhouette-016",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/guster_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/guster_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-017",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/heart_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/heart_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-017",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/heartbreak_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/heartbreak_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-017",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/honey_bottle",
+   "kind": "silhouette",
+   "object": "minecraft:item/honey_bottle",
+   "sheet": "minecraft-item-items.goods-silhouette-017",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/honeycomb",
+   "kind": "silhouette",
+   "object": "minecraft:item/honeycomb",
+   "sheet": "minecraft-item-items.goods-silhouette-017",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/host_armor_trim_smithing_template",
+   "kind": "silhouette",
+   "object": "minecraft:item/host_armor_trim_smithing_template",
+   "sheet": "minecraft-item-items.goods-silhouette-017",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/howl_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/howl_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-017",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/ink_sac",
+   "kind": "silhouette",
+   "object": "minecraft:item/ink_sac",
+   "sheet": "minecraft-item-items.goods-silhouette-017",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/knowledge_book",
+   "kind": "silhouette",
+   "object": "minecraft:item/knowledge_book",
+   "sheet": "minecraft-item-items.goods-silhouette-017",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/lava_bucket",
+   "kind": "silhouette",
+   "object": "minecraft:item/lava_bucket",
+   "sheet": "minecraft-item-items.goods-silhouette-018",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/lead",
+   "kind": "silhouette",
+   "object": "minecraft:item/lead",
+   "sheet": "minecraft-item-items.goods-silhouette-018",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/leather",
+   "kind": "silhouette",
+   "object": "minecraft:item/leather",
+   "sheet": "minecraft-item-items.goods-silhouette-018",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/lingering_potion",
+   "kind": "silhouette",
+   "object": "minecraft:item/lingering_potion",
+   "sheet": "minecraft-item-items.goods-silhouette-018",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/map",
+   "kind": "silhouette",
+   "object": "minecraft:item/map",
+   "sheet": "minecraft-item-items.goods-silhouette-018",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/melon_seeds",
+   "kind": "silhouette",
+   "object": "minecraft:item/melon_seeds",
+   "sheet": "minecraft-item-items.goods-silhouette-018",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/milk_bucket",
+   "kind": "silhouette",
+   "object": "minecraft:item/milk_bucket",
+   "sheet": "minecraft-item-items.goods-silhouette-018",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/minecart",
+   "kind": "silhouette",
+   "object": "minecraft:item/minecart",
+   "sheet": "minecraft-item-items.goods-silhouette-018",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/miner_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/miner_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-018",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/mojang_banner_pattern",
+   "kind": "silhouette",
+   "object": "minecraft:item/mojang_banner_pattern",
+   "sheet": "minecraft-item-items.goods-silhouette-019",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/mourner_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/mourner_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-019",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/music_disc_11",
+   "kind": "silhouette",
+   "object": "minecraft:item/music_disc_11",
+   "sheet": "minecraft-item-items.goods-silhouette-019",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/music_disc_13",
+   "kind": "silhouette",
+   "object": "minecraft:item/music_disc_13",
+   "sheet": "minecraft-item-items.goods-silhouette-019",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/music_disc_5",
+   "kind": "silhouette",
+   "object": "minecraft:item/music_disc_5",
+   "sheet": "minecraft-item-items.goods-silhouette-019",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/music_disc_blocks",
+   "kind": "silhouette",
+   "object": "minecraft:item/music_disc_blocks",
+   "sheet": "minecraft-item-items.goods-silhouette-019",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/music_disc_cat",
+   "kind": "silhouette",
+   "object": "minecraft:item/music_disc_cat",
+   "sheet": "minecraft-item-items.goods-silhouette-019",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/music_disc_chirp",
+   "kind": "silhouette",
+   "object": "minecraft:item/music_disc_chirp",
+   "sheet": "minecraft-item-items.goods-silhouette-019",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/music_disc_creator",
+   "kind": "silhouette",
+   "object": "minecraft:item/music_disc_creator",
+   "sheet": "minecraft-item-items.goods-silhouette-019",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/music_disc_creator_music_box",
+   "kind": "silhouette",
+   "object": "minecraft:item/music_disc_creator_music_box",
+   "sheet": "minecraft-item-items.goods-silhouette-020",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/music_disc_far",
+   "kind": "silhouette",
+   "object": "minecraft:item/music_disc_far",
+   "sheet": "minecraft-item-items.goods-silhouette-020",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/music_disc_mall",
+   "kind": "silhouette",
+   "object": "minecraft:item/music_disc_mall",
+   "sheet": "minecraft-item-items.goods-silhouette-020",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/music_disc_mellohi",
+   "kind": "silhouette",
+   "object": "minecraft:item/music_disc_mellohi",
+   "sheet": "minecraft-item-items.goods-silhouette-020",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/music_disc_otherside",
+   "kind": "silhouette",
+   "object": "minecraft:item/music_disc_otherside",
+   "sheet": "minecraft-item-items.goods-silhouette-020",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/music_disc_pigstep",
+   "kind": "silhouette",
+   "object": "minecraft:item/music_disc_pigstep",
+   "sheet": "minecraft-item-items.goods-silhouette-020",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/music_disc_precipice",
+   "kind": "silhouette",
+   "object": "minecraft:item/music_disc_precipice",
+   "sheet": "minecraft-item-items.goods-silhouette-020",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/music_disc_relic",
+   "kind": "silhouette",
+   "object": "minecraft:item/music_disc_relic",
+   "sheet": "minecraft-item-items.goods-silhouette-020",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/music_disc_stal",
+   "kind": "silhouette",
+   "object": "minecraft:item/music_disc_stal",
+   "sheet": "minecraft-item-items.goods-silhouette-020",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/music_disc_strad",
+   "kind": "silhouette",
+   "object": "minecraft:item/music_disc_strad",
+   "sheet": "minecraft-item-items.goods-silhouette-021",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/music_disc_wait",
+   "kind": "silhouette",
+   "object": "minecraft:item/music_disc_wait",
+   "sheet": "minecraft-item-items.goods-silhouette-021",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/music_disc_ward",
+   "kind": "silhouette",
+   "object": "minecraft:item/music_disc_ward",
+   "sheet": "minecraft-item-items.goods-silhouette-021",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/name_tag",
+   "kind": "silhouette",
+   "object": "minecraft:item/name_tag",
+   "sheet": "minecraft-item-items.goods-silhouette-021",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/nautilus_shell",
+   "kind": "silhouette",
+   "object": "minecraft:item/nautilus_shell",
+   "sheet": "minecraft-item-items.goods-silhouette-021",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/netherite_upgrade_smithing_template",
+   "kind": "silhouette",
+   "object": "minecraft:item/netherite_upgrade_smithing_template",
+   "sheet": "minecraft-item-items.goods-silhouette-021",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/oak_boat",
+   "kind": "silhouette",
+   "object": "minecraft:item/oak_boat",
+   "sheet": "minecraft-item-items.goods-silhouette-021",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/oak_chest_boat",
+   "kind": "silhouette",
+   "object": "minecraft:item/oak_chest_boat",
+   "sheet": "minecraft-item-items.goods-silhouette-021",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/ominous_bottle",
+   "kind": "silhouette",
+   "object": "minecraft:item/ominous_bottle",
+   "sheet": "minecraft-item-items.goods-silhouette-021",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/ominous_trial_key",
+   "kind": "silhouette",
+   "object": "minecraft:item/ominous_trial_key",
+   "sheet": "minecraft-item-items.goods-silhouette-022",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/painting",
+   "kind": "silhouette",
+   "object": "minecraft:item/painting",
+   "sheet": "minecraft-item-items.goods-silhouette-022",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/paper",
+   "kind": "silhouette",
+   "object": "minecraft:item/paper",
+   "sheet": "minecraft-item-items.goods-silhouette-022",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/piglin_banner_pattern",
+   "kind": "silhouette",
+   "object": "minecraft:item/piglin_banner_pattern",
+   "sheet": "minecraft-item-items.goods-silhouette-022",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/plenty_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/plenty_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-022",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/potion",
+   "kind": "silhouette",
+   "object": "minecraft:item/potion",
+   "sheet": "minecraft-item-items.goods-silhouette-022",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/potion_overlay",
+   "kind": "silhouette",
+   "object": "minecraft:item/potion",
+   "sheet": "minecraft-item-items.goods-silhouette-022",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/powder_snow_bucket",
+   "kind": "silhouette",
+   "object": "minecraft:item/powder_snow_bucket",
+   "sheet": "minecraft-item-items.goods-silhouette-022",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/prize_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/prize_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-022",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/pufferfish",
+   "kind": "silhouette",
+   "object": "minecraft:item/pufferfish",
+   "sheet": "minecraft-item-items.goods-silhouette-023",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/pufferfish_bucket",
+   "kind": "silhouette",
+   "object": "minecraft:item/pufferfish_bucket",
+   "sheet": "minecraft-item-items.goods-silhouette-023",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/rabbit_foot",
+   "kind": "silhouette",
+   "object": "minecraft:item/rabbit_foot",
+   "sheet": "minecraft-item-items.goods-silhouette-023",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/rabbit_hide",
+   "kind": "silhouette",
+   "object": "minecraft:item/rabbit_hide",
+   "sheet": "minecraft-item-items.goods-silhouette-023",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/raiser_armor_trim_smithing_template",
+   "kind": "silhouette",
+   "object": "minecraft:item/raiser_armor_trim_smithing_template",
+   "sheet": "minecraft-item-items.goods-silhouette-023",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_00",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_00",
+   "sheet": "minecraft-item-items.goods-silhouette-023",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_01",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_01",
+   "sheet": "minecraft-item-items.goods-silhouette-023",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_02",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_02",
+   "sheet": "minecraft-item-items.goods-silhouette-023",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_04",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_04",
+   "sheet": "minecraft-item-items.goods-silhouette-023",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_05",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_05",
+   "sheet": "minecraft-item-items.goods-silhouette-024",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_06",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_06",
+   "sheet": "minecraft-item-items.goods-silhouette-024",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_07",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_07",
+   "sheet": "minecraft-item-items.goods-silhouette-024",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_08",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_08",
+   "sheet": "minecraft-item-items.goods-silhouette-024",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_09",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_09",
+   "sheet": "minecraft-item-items.goods-silhouette-024",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_10",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_10",
+   "sheet": "minecraft-item-items.goods-silhouette-024",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_11",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_11",
+   "sheet": "minecraft-item-items.goods-silhouette-024",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_12",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_12",
+   "sheet": "minecraft-item-items.goods-silhouette-024",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_13",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_13",
+   "sheet": "minecraft-item-items.goods-silhouette-024",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_14",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_14",
+   "sheet": "minecraft-item-items.goods-silhouette-025",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_15",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_15",
+   "sheet": "minecraft-item-items.goods-silhouette-025",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_16",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass",
+   "sheet": "minecraft-item-items.goods-silhouette-025",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_17",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_17",
+   "sheet": "minecraft-item-items.goods-silhouette-025",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_18",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_18",
+   "sheet": "minecraft-item-items.goods-silhouette-025",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_19",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_19",
+   "sheet": "minecraft-item-items.goods-silhouette-025",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_21",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_21",
+   "sheet": "minecraft-item-items.goods-silhouette-025",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_22",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_22",
+   "sheet": "minecraft-item-items.goods-silhouette-025",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_23",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_23",
+   "sheet": "minecraft-item-items.goods-silhouette-025",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_24",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_24",
+   "sheet": "minecraft-item-items.goods-silhouette-026",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_25",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_25",
+   "sheet": "minecraft-item-items.goods-silhouette-026",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_26",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_26",
+   "sheet": "minecraft-item-items.goods-silhouette-026",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_27",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_27",
+   "sheet": "minecraft-item-items.goods-silhouette-026",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_29",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_29",
+   "sheet": "minecraft-item-items.goods-silhouette-026",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_30",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_30",
+   "sheet": "minecraft-item-items.goods-silhouette-026",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_31",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_31",
+   "sheet": "minecraft-item-items.goods-silhouette-026",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/rib_armor_trim_smithing_template",
+   "kind": "silhouette",
+   "object": "minecraft:item/rib_armor_trim_smithing_template",
+   "sheet": "minecraft-item-items.goods-silhouette-026",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/rotten_flesh",
+   "kind": "silhouette",
+   "object": "minecraft:item/rotten_flesh",
+   "sheet": "minecraft-item-items.goods-silhouette-026",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/saddle",
+   "kind": "silhouette",
+   "object": "minecraft:item/saddle",
+   "sheet": "minecraft-item-items.goods-silhouette-027",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/salmon_bucket",
+   "kind": "silhouette",
+   "object": "minecraft:item/salmon_bucket",
+   "sheet": "minecraft-item-items.goods-silhouette-027",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/scrape_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/scrape_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-027",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/sentry_armor_trim_smithing_template",
+   "kind": "silhouette",
+   "object": "minecraft:item/sentry_armor_trim_smithing_template",
+   "sheet": "minecraft-item-items.goods-silhouette-027",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/shaper_armor_trim_smithing_template",
+   "kind": "silhouette",
+   "object": "minecraft:item/shaper_armor_trim_smithing_template",
+   "sheet": "minecraft-item-items.goods-silhouette-027",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/shelter_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/shelter_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-027",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/shulker_shell",
+   "kind": "silhouette",
+   "object": "minecraft:item/shulker_shell",
+   "sheet": "minecraft-item-items.goods-silhouette-027",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/skull_banner_pattern",
+   "kind": "silhouette",
+   "object": "minecraft:item/skull_banner_pattern",
+   "sheet": "minecraft-item-items.goods-silhouette-027",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/skull_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/skull_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-027",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/snort_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/snort_pottery_sherd",
+   "sheet": "minecraft-item-items.goods-silhouette-028",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/snout_armor_trim_smithing_template",
+   "kind": "silhouette",
+   "object": "minecraft:item/snout_armor_trim_smithing_template",
+   "sheet": "minecraft-item-items.goods-silhouette-028",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/snowball",
+   "kind": "silhouette",
+   "object": "minecraft:item/snowball",
+   "sheet": "minecraft-item-items.goods-silhouette-028",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/spawn_egg",
+   "kind": "silhouette",
+   "object": "minecraft:item/spawn_egg",
+   "sheet": "minecraft-item-items.goods-silhouette-028",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/spider_eye",
+   "kind": "silhouette",
+   "object": "minecraft:item/spider_eye",
+   "sheet": "minecraft-item-items.goods-silhouette-028",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/spire_armor_trim_smithing_template",
+   "kind": "silhouette",
+   "object": "minecraft:item/spire_armor_trim_smithing_template",
+   "sheet": "minecraft-item-items.goods-silhouette-028",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/splash_potion",
+   "kind": "silhouette",
+   "object": "minecraft:item/splash_potion",
+   "sheet": "minecraft-item-items.goods-silhouette-028",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/sugar",
+   "kind": "silhouette",
+   "object": "minecraft:item/sugar",
+   "sheet": "minecraft-item-items.goods-silhouette-028",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/tadpole_bucket",
+   "kind": "silhouette",
+   "object": "minecraft:item/tadpole_bucket",
+   "sheet": "minecraft-item-items.goods-silhouette-028",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/tide_armor_trim_smithing_template",
+   "kind": "silhouette",
+   "object": "minecraft:item/tide_armor_trim_smithing_template",
+   "sheet": "minecraft-item-items.goods-silhouette-029",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/tnt_minecart",
+   "kind": "silhouette",
+   "object": "minecraft:item/tnt_minecart",
+   "sheet": "minecraft-item-items.goods-silhouette-029",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/torchflower_seeds",
+   "kind": "silhouette",
+   "object": "minecraft:item/torchflower_seeds",
+   "sheet": "minecraft-item-items.goods-silhouette-029",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/totem_of_undying",
+   "kind": "silhouette",
+   "object": "minecraft:item/totem_of_undying",
+   "sheet": "minecraft-item-items.goods-silhouette-029",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/trial_key",
+   "kind": "silhouette",
+   "object": "minecraft:item/trial_key",
+   "sheet": "minecraft-item-items.goods-silhouette-029",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/tropical_fish_bucket",
+   "kind": "silhouette",
+   "object": "minecraft:item/tropical_fish_bucket",
+   "sheet": "minecraft-item-items.goods-silhouette-029",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/turtle_scute",
+   "kind": "silhouette",
+   "object": "minecraft:item/turtle_scute",
+   "sheet": "minecraft-item-items.goods-silhouette-029",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/vex_armor_trim_smithing_template",
+   "kind": "silhouette",
+   "object": "minecraft:item/vex_armor_trim_smithing_template",
+   "sheet": "minecraft-item-items.goods-silhouette-029",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/ward_armor_trim_smithing_template",
+   "kind": "silhouette",
+   "object": "minecraft:item/ward_armor_trim_smithing_template",
+   "sheet": "minecraft-item-items.goods-silhouette-029",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/water_bucket",
+   "kind": "silhouette",
+   "object": "minecraft:item/water_bucket",
+   "sheet": "minecraft-item-items.goods-silhouette-030",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/wayfinder_armor_trim_smithing_template",
+   "kind": "silhouette",
+   "object": "minecraft:item/wayfinder_armor_trim_smithing_template",
+   "sheet": "minecraft-item-items.goods-silhouette-030",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/wild_armor_trim_smithing_template",
+   "kind": "silhouette",
+   "object": "minecraft:item/wild_armor_trim_smithing_template",
+   "sheet": "minecraft-item-items.goods-silhouette-030",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/wind_charge",
+   "kind": "silhouette",
+   "object": "minecraft:item/wind_charge",
+   "sheet": "minecraft-item-items.goods-silhouette-030",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/writable_book",
+   "kind": "silhouette",
+   "object": "minecraft:item/writable_book",
+   "sheet": "minecraft-item-items.goods-silhouette-030",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/written_book",
+   "kind": "silhouette",
+   "object": "minecraft:item/written_book",
+   "sheet": "minecraft-item-items.goods-silhouette-030",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/amethyst_shard",
+   "kind": "silhouette",
+   "object": "minecraft:item/amethyst_shard",
+   "sheet": "minecraft-item-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/black_dye",
+   "kind": "silhouette",
+   "object": "minecraft:item/black_dye",
+   "sheet": "minecraft-item-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/blade_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/blade_pottery_sherd",
+   "sheet": "minecraft-item-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/blaze_powder",
+   "kind": "silhouette",
+   "object": "minecraft:item/blaze_powder",
+   "sheet": "minecraft-item-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/blaze_rod",
+   "kind": "silhouette",
+   "object": "minecraft:item/blaze_rod",
+   "sheet": "minecraft-item-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/blue_dye",
+   "kind": "silhouette",
+   "object": "minecraft:item/blue_dye",
+   "sheet": "minecraft-item-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/bone_meal",
+   "kind": "silhouette",
+   "object": "minecraft:item/bone_meal",
+   "sheet": "minecraft-item-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/breeze_rod",
+   "kind": "silhouette",
+   "object": "minecraft:item/breeze_rod",
+   "sheet": "minecraft-item-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/brick",
+   "kind": "silhouette",
+   "object": "minecraft:item/brick",
+   "sheet": "minecraft-item-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/brown_dye",
+   "kind": "silhouette",
+   "object": "minecraft:item/brown_dye",
+   "sheet": "minecraft-item-items.materials-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/charcoal",
+   "kind": "silhouette",
+   "object": "minecraft:item/charcoal",
+   "sheet": "minecraft-item-items.materials-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/clay_ball",
+   "kind": "silhouette",
+   "object": "minecraft:item/clay_ball",
+   "sheet": "minecraft-item-items.materials-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/coal",
+   "kind": "silhouette",
+   "object": "minecraft:item/coal",
+   "sheet": "minecraft-item-items.materials-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_08",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_08",
+   "sheet": "minecraft-item-items.materials-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_09",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_09",
+   "sheet": "minecraft-item-items.materials-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/copper_ingot",
+   "kind": "silhouette",
+   "object": "minecraft:item/copper_ingot",
+   "sheet": "minecraft-item-items.materials-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/cyan_dye",
+   "kind": "silhouette",
+   "object": "minecraft:item/cyan_dye",
+   "sheet": "minecraft-item-items.materials-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/diamond",
+   "kind": "silhouette",
+   "object": "minecraft:item/diamond",
+   "sheet": "minecraft-item-items.materials-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/echo_shard",
+   "kind": "silhouette",
+   "object": "minecraft:item/echo_shard",
+   "sheet": "minecraft-item-items.materials-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/emerald",
+   "kind": "silhouette",
+   "object": "minecraft:item/emerald",
+   "sheet": "minecraft-item-items.materials-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/empty_slot_amethyst_shard",
+   "kind": "silhouette",
+   "object": "minecraft:item/empty_slot_amethyst_shard",
+   "sheet": "minecraft-item-items.materials-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/empty_slot_lapis_lazuli",
+   "kind": "silhouette",
+   "object": "minecraft:item/empty_slot_lapis_lazuli",
+   "sheet": "minecraft-item-items.materials-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/end_crystal",
+   "kind": "silhouette",
+   "object": "minecraft:item/end_crystal",
+   "sheet": "minecraft-item-items.materials-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/ender_pearl",
+   "kind": "silhouette",
+   "object": "minecraft:item/ender_pearl",
+   "sheet": "minecraft-item-items.materials-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/fire_charge",
+   "kind": "silhouette",
+   "object": "minecraft:item/fire_charge",
+   "sheet": "minecraft-item-items.materials-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/firework_star",
+   "kind": "silhouette",
+   "object": "minecraft:item/firework_star",
+   "sheet": "minecraft-item-items.materials-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/firework_star_overlay",
+   "kind": "silhouette",
+   "object": "minecraft:item/firework_star",
+   "sheet": "minecraft-item-items.materials-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/flint",
+   "kind": "silhouette",
+   "object": "minecraft:item/flint",
+   "sheet": "minecraft-item-items.materials-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/ghast_tear",
+   "kind": "silhouette",
+   "object": "minecraft:item/ghast_tear",
+   "sheet": "minecraft-item-items.materials-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/glowstone_dust",
+   "kind": "silhouette",
+   "object": "minecraft:item/glowstone_dust",
+   "sheet": "minecraft-item-items.materials-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/gold_ingot",
+   "kind": "silhouette",
+   "object": "minecraft:item/gold_ingot",
+   "sheet": "minecraft-item-items.materials-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/gold_nugget",
+   "kind": "silhouette",
+   "object": "minecraft:item/gold_nugget",
+   "sheet": "minecraft-item-items.materials-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/gray_dye",
+   "kind": "silhouette",
+   "object": "minecraft:item/gray_dye",
+   "sheet": "minecraft-item-items.materials-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/green_dye",
+   "kind": "silhouette",
+   "object": "minecraft:item/green_dye",
+   "sheet": "minecraft-item-items.materials-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/gunpowder",
+   "kind": "silhouette",
+   "object": "minecraft:item/gunpowder",
+   "sheet": "minecraft-item-items.materials-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/heart_of_the_sea",
+   "kind": "silhouette",
+   "object": "minecraft:item/heart_of_the_sea",
+   "sheet": "minecraft-item-items.materials-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/iron_ingot",
+   "kind": "silhouette",
+   "object": "minecraft:item/iron_ingot",
+   "sheet": "minecraft-item-items.materials-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/iron_nugget",
+   "kind": "silhouette",
+   "object": "minecraft:item/iron_nugget",
+   "sheet": "minecraft-item-items.materials-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/lapis_lazuli",
+   "kind": "silhouette",
+   "object": "minecraft:item/lapis_lazuli",
+   "sheet": "minecraft-item-items.materials-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light_blue_dye",
+   "kind": "silhouette",
+   "object": "minecraft:item/light_blue_dye",
+   "sheet": "minecraft-item-items.materials-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/light_gray_dye",
+   "kind": "silhouette",
+   "object": "minecraft:item/light_gray_dye",
+   "sheet": "minecraft-item-items.materials-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/lime_dye",
+   "kind": "silhouette",
+   "object": "minecraft:item/lime_dye",
+   "sheet": "minecraft-item-items.materials-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/magenta_dye",
+   "kind": "silhouette",
+   "object": "minecraft:item/magenta_dye",
+   "sheet": "minecraft-item-items.materials-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/magma_cream",
+   "kind": "silhouette",
+   "object": "minecraft:item/magma_cream",
+   "sheet": "minecraft-item-items.materials-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/nether_brick",
+   "kind": "silhouette",
+   "object": "minecraft:item/nether_brick",
+   "sheet": "minecraft-item-items.materials-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/nether_star",
+   "kind": "silhouette",
+   "object": "minecraft:item/nether_star",
+   "sheet": "minecraft-item-items.materials-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/netherite_ingot",
+   "kind": "silhouette",
+   "object": "minecraft:item/netherite_ingot",
+   "sheet": "minecraft-item-items.materials-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/netherite_scrap",
+   "kind": "silhouette",
+   "object": "minecraft:item/netherite_scrap",
+   "sheet": "minecraft-item-items.materials-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/orange_dye",
+   "kind": "silhouette",
+   "object": "minecraft:item/orange_dye",
+   "sheet": "minecraft-item-items.materials-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/phantom_membrane",
+   "kind": "silhouette",
+   "object": "minecraft:item/phantom_membrane",
+   "sheet": "minecraft-item-items.materials-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/pink_dye",
+   "kind": "silhouette",
+   "object": "minecraft:item/pink_dye",
+   "sheet": "minecraft-item-items.materials-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/prismarine_crystals",
+   "kind": "silhouette",
+   "object": "minecraft:item/prismarine_crystals",
+   "sheet": "minecraft-item-items.materials-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/prismarine_shard",
+   "kind": "silhouette",
+   "object": "minecraft:item/prismarine_shard",
+   "sheet": "minecraft-item-items.materials-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/purple_dye",
+   "kind": "silhouette",
+   "object": "minecraft:item/purple_dye",
+   "sheet": "minecraft-item-items.materials-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/quartz",
+   "kind": "silhouette",
+   "object": "minecraft:item/quartz",
+   "sheet": "minecraft-item-items.materials-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/raw_copper",
+   "kind": "silhouette",
+   "object": "minecraft:item/raw_copper",
+   "sheet": "minecraft-item-items.materials-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/raw_gold",
+   "kind": "silhouette",
+   "object": "minecraft:item/raw_gold",
+   "sheet": "minecraft-item-items.materials-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/raw_iron",
+   "kind": "silhouette",
+   "object": "minecraft:item/raw_iron",
+   "sheet": "minecraft-item-items.materials-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/red_dye",
+   "kind": "silhouette",
+   "object": "minecraft:item/red_dye",
+   "sheet": "minecraft-item-items.materials-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/redstone",
+   "kind": "silhouette",
+   "object": "minecraft:item/redstone",
+   "sheet": "minecraft-item-items.materials-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/sheaf_pottery_sherd",
+   "kind": "silhouette",
+   "object": "minecraft:item/sheaf_pottery_sherd",
+   "sheet": "minecraft-item-items.materials-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/silence_armor_trim_smithing_template",
+   "kind": "silhouette",
+   "object": "minecraft:item/silence_armor_trim_smithing_template",
+   "sheet": "minecraft-item-items.materials-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/slime_ball",
+   "kind": "silhouette",
+   "object": "minecraft:item/slime_ball",
+   "sheet": "minecraft-item-items.materials-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/stick",
+   "kind": "silhouette",
+   "object": "minecraft:item/stick",
+   "sheet": "minecraft-item-items.materials-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/string",
+   "kind": "silhouette",
+   "object": "minecraft:item/string",
+   "sheet": "minecraft-item-items.materials-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/wheat_seeds",
+   "kind": "silhouette",
+   "object": "minecraft:item/wheat_seeds",
+   "sheet": "minecraft-item-items.materials-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/white_dye",
+   "kind": "silhouette",
+   "object": "minecraft:item/white_dye",
+   "sheet": "minecraft-item-items.materials-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/yellow_dye",
+   "kind": "silhouette",
+   "object": "minecraft:item/yellow_dye",
+   "sheet": "minecraft-item-items.materials-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/arrow",
+   "kind": "silhouette",
+   "object": "minecraft:item/arrow",
+   "sheet": "minecraft-item-items.tools-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/bow",
+   "kind": "silhouette",
+   "object": "minecraft:item/bow",
+   "sheet": "minecraft-item-items.tools-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/bow_pulling_0",
+   "kind": "silhouette",
+   "object": "minecraft:item/bow_pulling_0",
+   "sheet": "minecraft-item-items.tools-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/bow_pulling_1",
+   "kind": "silhouette",
+   "object": "minecraft:item/bow_pulling_1",
+   "sheet": "minecraft-item-items.tools-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/bow_pulling_2",
+   "kind": "silhouette",
+   "object": "minecraft:item/bow_pulling_2",
+   "sheet": "minecraft-item-items.tools-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/brush",
+   "kind": "silhouette",
+   "object": "minecraft:item/brush",
+   "sheet": "minecraft-item-items.tools-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_02",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_02",
+   "sheet": "minecraft-item-items.tools-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_06",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_06",
+   "sheet": "minecraft-item-items.tools-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_21",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_21",
+   "sheet": "minecraft-item-items.tools-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_27",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_27",
+   "sheet": "minecraft-item-items.tools-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_29",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_29",
+   "sheet": "minecraft-item-items.tools-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/compass_31",
+   "kind": "silhouette",
+   "object": "minecraft:item/compass_31",
+   "sheet": "minecraft-item-items.tools-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/crossbow_arrow",
+   "kind": "silhouette",
+   "object": "minecraft:item/crossbow_arrow",
+   "sheet": "minecraft-item-items.tools-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/crossbow_firework",
+   "kind": "silhouette",
+   "object": "minecraft:item/crossbow_firework",
+   "sheet": "minecraft-item-items.tools-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/crossbow_pulling_0",
+   "kind": "silhouette",
+   "object": "minecraft:item/crossbow_pulling_0",
+   "sheet": "minecraft-item-items.tools-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/crossbow_pulling_1",
+   "kind": "silhouette",
+   "object": "minecraft:item/crossbow_pulling_1",
+   "sheet": "minecraft-item-items.tools-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/crossbow_pulling_2",
+   "kind": "silhouette",
+   "object": "minecraft:item/crossbow_pulling_2",
+   "sheet": "minecraft-item-items.tools-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/crossbow_standby",
+   "kind": "silhouette",
+   "object": "minecraft:item/crossbow",
+   "sheet": "minecraft-item-items.tools-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/diamond_axe",
+   "kind": "silhouette",
+   "object": "minecraft:item/diamond_axe",
+   "sheet": "minecraft-item-items.tools-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/diamond_hoe",
+   "kind": "silhouette",
+   "object": "minecraft:item/diamond_hoe",
+   "sheet": "minecraft-item-items.tools-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/diamond_pickaxe",
+   "kind": "silhouette",
+   "object": "minecraft:item/diamond_pickaxe",
+   "sheet": "minecraft-item-items.tools-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/diamond_shovel",
+   "kind": "silhouette",
+   "object": "minecraft:item/diamond_shovel",
+   "sheet": "minecraft-item-items.tools-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/diamond_sword",
+   "kind": "silhouette",
+   "object": "minecraft:item/diamond_sword",
+   "sheet": "minecraft-item-items.tools-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/empty_slot_axe",
+   "kind": "silhouette",
+   "object": "minecraft:item/empty_slot_axe",
+   "sheet": "minecraft-item-items.tools-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/empty_slot_hoe",
+   "kind": "silhouette",
+   "object": "minecraft:item/empty_slot_hoe",
+   "sheet": "minecraft-item-items.tools-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/empty_slot_pickaxe",
+   "kind": "silhouette",
+   "object": "minecraft:item/empty_slot_pickaxe",
+   "sheet": "minecraft-item-items.tools-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/empty_slot_shovel",
+   "kind": "silhouette",
+   "object": "minecraft:item/empty_slot_shovel",
+   "sheet": "minecraft-item-items.tools-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/empty_slot_sword",
+   "kind": "silhouette",
+   "object": "minecraft:item/empty_slot_sword",
+   "sheet": "minecraft-item-items.tools-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/fishing_rod",
+   "kind": "silhouette",
+   "object": "minecraft:item/fishing_rod",
+   "sheet": "minecraft-item-items.tools-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/fishing_rod_cast",
+   "kind": "silhouette",
+   "object": "minecraft:item/fishing_rod_cast",
+   "sheet": "minecraft-item-items.tools-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/flint_and_steel",
+   "kind": "silhouette",
+   "object": "minecraft:item/flint_and_steel",
+   "sheet": "minecraft-item-items.tools-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/golden_axe",
+   "kind": "silhouette",
+   "object": "minecraft:item/golden_axe",
+   "sheet": "minecraft-item-items.tools-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/golden_hoe",
+   "kind": "silhouette",
+   "object": "minecraft:item/golden_hoe",
+   "sheet": "minecraft-item-items.tools-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/golden_pickaxe",
+   "kind": "silhouette",
+   "object": "minecraft:item/golden_pickaxe",
+   "sheet": "minecraft-item-items.tools-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/golden_shovel",
+   "kind": "silhouette",
+   "object": "minecraft:item/golden_shovel",
+   "sheet": "minecraft-item-items.tools-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/golden_sword",
+   "kind": "silhouette",
+   "object": "minecraft:item/golden_sword",
+   "sheet": "minecraft-item-items.tools-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/iron_axe",
+   "kind": "silhouette",
+   "object": "minecraft:item/iron_axe",
+   "sheet": "minecraft-item-items.tools-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/iron_hoe",
+   "kind": "silhouette",
+   "object": "minecraft:item/iron_hoe",
+   "sheet": "minecraft-item-items.tools-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/iron_pickaxe",
+   "kind": "silhouette",
+   "object": "minecraft:item/iron_pickaxe",
+   "sheet": "minecraft-item-items.tools-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/iron_shovel",
+   "kind": "silhouette",
+   "object": "minecraft:item/iron_shovel",
+   "sheet": "minecraft-item-items.tools-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/iron_sword",
+   "kind": "silhouette",
+   "object": "minecraft:item/iron_sword",
+   "sheet": "minecraft-item-items.tools-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/mace",
+   "kind": "silhouette",
+   "object": "minecraft:item/mace",
+   "sheet": "minecraft-item-items.tools-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/netherite_axe",
+   "kind": "silhouette",
+   "object": "minecraft:item/netherite_axe",
+   "sheet": "minecraft-item-items.tools-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/netherite_hoe",
+   "kind": "silhouette",
+   "object": "minecraft:item/netherite_hoe",
+   "sheet": "minecraft-item-items.tools-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/netherite_pickaxe",
+   "kind": "silhouette",
+   "object": "minecraft:item/netherite_pickaxe",
+   "sheet": "minecraft-item-items.tools-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/netherite_shovel",
+   "kind": "silhouette",
+   "object": "minecraft:item/netherite_shovel",
+   "sheet": "minecraft-item-items.tools-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/netherite_sword",
+   "kind": "silhouette",
+   "object": "minecraft:item/netherite_sword",
+   "sheet": "minecraft-item-items.tools-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_03",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_03",
+   "sheet": "minecraft-item-items.tools-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_20",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_20",
+   "sheet": "minecraft-item-items.tools-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/recovery_compass_28",
+   "kind": "silhouette",
+   "object": "minecraft:item/recovery_compass_28",
+   "sheet": "minecraft-item-items.tools-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/shears",
+   "kind": "silhouette",
+   "object": "minecraft:item/shears",
+   "sheet": "minecraft-item-items.tools-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/spectral_arrow",
+   "kind": "silhouette",
+   "object": "minecraft:item/spectral_arrow",
+   "sheet": "minecraft-item-items.tools-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/spyglass",
+   "kind": "silhouette",
+   "object": "minecraft:item/spyglass",
+   "sheet": "minecraft-item-items.tools-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/spyglass_model",
+   "kind": "silhouette",
+   "object": "minecraft:item/spyglass_model",
+   "sheet": "minecraft-item-items.tools-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/stone_axe",
+   "kind": "silhouette",
+   "object": "minecraft:item/stone_axe",
+   "sheet": "minecraft-item-items.tools-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/stone_hoe",
+   "kind": "silhouette",
+   "object": "minecraft:item/stone_hoe",
+   "sheet": "minecraft-item-items.tools-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/stone_pickaxe",
+   "kind": "silhouette",
+   "object": "minecraft:item/stone_pickaxe",
+   "sheet": "minecraft-item-items.tools-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/stone_shovel",
+   "kind": "silhouette",
+   "object": "minecraft:item/stone_shovel",
+   "sheet": "minecraft-item-items.tools-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/stone_sword",
+   "kind": "silhouette",
+   "object": "minecraft:item/stone_sword",
+   "sheet": "minecraft-item-items.tools-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/tipped_arrow_base",
+   "kind": "silhouette",
+   "object": "minecraft:item/tipped_arrow",
+   "sheet": "minecraft-item-items.tools-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/tipped_arrow_head",
+   "kind": "silhouette",
+   "object": "minecraft:item/tipped_arrow",
+   "sheet": "minecraft-item-items.tools-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/trident",
+   "kind": "silhouette",
+   "object": "minecraft:item/trident",
+   "sheet": "minecraft-item-items.tools-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/warped_fungus_on_a_stick",
+   "kind": "silhouette",
+   "object": "minecraft:item/warped_fungus_on_a_stick",
+   "sheet": "minecraft-item-items.tools-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/wooden_axe",
+   "kind": "silhouette",
+   "object": "minecraft:item/wooden_axe",
+   "sheet": "minecraft-item-items.tools-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/wooden_hoe",
+   "kind": "silhouette",
+   "object": "minecraft:item/wooden_hoe",
+   "sheet": "minecraft-item-items.tools-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/wooden_pickaxe",
+   "kind": "silhouette",
+   "object": "minecraft:item/wooden_pickaxe",
+   "sheet": "minecraft-item-items.tools-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/wooden_shovel",
+   "kind": "silhouette",
+   "object": "minecraft:item/wooden_shovel",
+   "sheet": "minecraft-item-items.tools-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/wooden_sword",
+   "kind": "silhouette",
+   "object": "minecraft:item/wooden_sword",
+   "sheet": "minecraft-item-items.tools-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/chainmail_boots",
+   "kind": "silhouette",
+   "object": "minecraft:item/chainmail_boots",
+   "sheet": "minecraft-item-items.wearables-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/chainmail_chestplate",
+   "kind": "silhouette",
+   "object": "minecraft:item/chainmail_chestplate",
+   "sheet": "minecraft-item-items.wearables-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/chainmail_helmet",
+   "kind": "silhouette",
+   "object": "minecraft:item/chainmail_helmet",
+   "sheet": "minecraft-item-items.wearables-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/chainmail_leggings",
+   "kind": "silhouette",
+   "object": "minecraft:item/chainmail_leggings",
+   "sheet": "minecraft-item-items.wearables-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/diamond_boots",
+   "kind": "silhouette",
+   "object": "minecraft:item/diamond_boots",
+   "sheet": "minecraft-item-items.wearables-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/diamond_chestplate",
+   "kind": "silhouette",
+   "object": "minecraft:item/diamond_chestplate",
+   "sheet": "minecraft-item-items.wearables-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/diamond_helmet",
+   "kind": "silhouette",
+   "object": "minecraft:item/diamond_helmet",
+   "sheet": "minecraft-item-items.wearables-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/diamond_horse_armor",
+   "kind": "silhouette",
+   "object": "minecraft:item/diamond_horse_armor",
+   "sheet": "minecraft-item-items.wearables-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/diamond_leggings",
+   "kind": "silhouette",
+   "object": "minecraft:item/diamond_leggings",
+   "sheet": "minecraft-item-items.wearables-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/elytra",
+   "kind": "silhouette",
+   "object": "minecraft:item/elytra",
+   "sheet": "minecraft-item-items.wearables-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/empty_armor_slot_boots",
+   "kind": "silhouette",
+   "object": "minecraft:item/empty_armor_slot_boots",
+   "sheet": "minecraft-item-items.wearables-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/empty_armor_slot_chestplate",
+   "kind": "silhouette",
+   "object": "minecraft:item/empty_armor_slot_chestplate",
+   "sheet": "minecraft-item-items.wearables-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/empty_armor_slot_leggings",
+   "kind": "silhouette",
+   "object": "minecraft:item/empty_armor_slot_leggings",
+   "sheet": "minecraft-item-items.wearables-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/golden_boots",
+   "kind": "silhouette",
+   "object": "minecraft:item/golden_boots",
+   "sheet": "minecraft-item-items.wearables-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/golden_chestplate",
+   "kind": "silhouette",
+   "object": "minecraft:item/golden_chestplate",
+   "sheet": "minecraft-item-items.wearables-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/golden_helmet",
+   "kind": "silhouette",
+   "object": "minecraft:item/golden_helmet",
+   "sheet": "minecraft-item-items.wearables-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/golden_horse_armor",
+   "kind": "silhouette",
+   "object": "minecraft:item/golden_horse_armor",
+   "sheet": "minecraft-item-items.wearables-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/golden_leggings",
+   "kind": "silhouette",
+   "object": "minecraft:item/golden_leggings",
+   "sheet": "minecraft-item-items.wearables-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/iron_boots",
+   "kind": "silhouette",
+   "object": "minecraft:item/iron_boots",
+   "sheet": "minecraft-item-items.wearables-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/iron_chestplate",
+   "kind": "silhouette",
+   "object": "minecraft:item/iron_chestplate",
+   "sheet": "minecraft-item-items.wearables-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/iron_helmet",
+   "kind": "silhouette",
+   "object": "minecraft:item/iron_helmet",
+   "sheet": "minecraft-item-items.wearables-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/iron_horse_armor",
+   "kind": "silhouette",
+   "object": "minecraft:item/iron_horse_armor",
+   "sheet": "minecraft-item-items.wearables-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/iron_leggings",
+   "kind": "silhouette",
+   "object": "minecraft:item/iron_leggings",
+   "sheet": "minecraft-item-items.wearables-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/leather_boots",
+   "kind": "silhouette",
+   "object": "minecraft:item/leather_boots",
+   "sheet": "minecraft-item-items.wearables-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/leather_boots_overlay",
+   "kind": "silhouette",
+   "object": "minecraft:item/leather_boots",
+   "sheet": "minecraft-item-items.wearables-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/leather_chestplate",
+   "kind": "silhouette",
+   "object": "minecraft:item/leather_chestplate",
+   "sheet": "minecraft-item-items.wearables-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/leather_chestplate_overlay",
+   "kind": "silhouette",
+   "object": "minecraft:item/leather_chestplate",
+   "sheet": "minecraft-item-items.wearables-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/leather_helmet",
+   "kind": "silhouette",
+   "object": "minecraft:item/leather_helmet",
+   "sheet": "minecraft-item-items.wearables-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/leather_helmet_overlay",
+   "kind": "silhouette",
+   "object": "minecraft:item/leather_helmet",
+   "sheet": "minecraft-item-items.wearables-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/leather_horse_armor",
+   "kind": "silhouette",
+   "object": "minecraft:item/leather_horse_armor",
+   "sheet": "minecraft-item-items.wearables-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/leather_leggings",
+   "kind": "silhouette",
+   "object": "minecraft:item/leather_leggings",
+   "sheet": "minecraft-item-items.wearables-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/leather_leggings_overlay",
+   "kind": "silhouette",
+   "object": "minecraft:item/leather_leggings",
+   "sheet": "minecraft-item-items.wearables-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/netherite_boots",
+   "kind": "silhouette",
+   "object": "minecraft:item/netherite_boots",
+   "sheet": "minecraft-item-items.wearables-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/netherite_chestplate",
+   "kind": "silhouette",
+   "object": "minecraft:item/netherite_chestplate",
+   "sheet": "minecraft-item-items.wearables-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/netherite_helmet",
+   "kind": "silhouette",
+   "object": "minecraft:item/netherite_helmet",
+   "sheet": "minecraft-item-items.wearables-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/netherite_leggings",
+   "kind": "silhouette",
+   "object": "minecraft:item/netherite_leggings",
+   "sheet": "minecraft-item-items.wearables-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/turtle_helmet",
+   "kind": "silhouette",
+   "object": "minecraft:item/turtle_helmet",
+   "sheet": "minecraft-item-items.wearables-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/wolf_armor",
+   "kind": "silhouette",
+   "object": "minecraft:item/wolf_armor",
+   "sheet": "minecraft-item-items.wearables-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/wolf_armor_overlay",
+   "kind": "silhouette",
+   "object": "minecraft:item/wolf_armor",
+   "sheet": "minecraft-item-items.wearables-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:item/acacia_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_boat"
+  },
+  {
+   "target": "minecraft:item/acacia_chest_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_chest_boat"
+  },
+  {
+   "target": "minecraft:item/acacia_hanging_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_hanging_sign"
+  },
+  {
+   "target": "minecraft:item/acacia_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_sign"
+  },
+  {
+   "target": "minecraft:item/bamboo_hanging_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_hanging_sign"
+  },
+  {
+   "target": "minecraft:item/birch_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_boat"
+  },
+  {
+   "target": "minecraft:item/birch_chest_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_chest_boat"
+  },
+  {
+   "target": "minecraft:item/birch_hanging_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_hanging_sign"
+  },
+  {
+   "target": "minecraft:item/black_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/blue_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/brown_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/cherry_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_boat"
+  },
+  {
+   "target": "minecraft:item/cherry_chest_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_chest_boat"
+  },
+  {
+   "target": "minecraft:item/cherry_hanging_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_hanging_sign"
+  },
+  {
+   "target": "minecraft:item/cherry_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_sign"
+  },
+  {
+   "target": "minecraft:item/crimson_hanging_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_hanging_sign"
+  },
+  {
+   "target": "minecraft:item/crimson_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_sign"
+  },
+  {
+   "target": "minecraft:item/cyan_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/dark_oak_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_boat"
+  },
+  {
+   "target": "minecraft:item/dark_oak_chest_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_chest_boat"
+  },
+  {
+   "target": "minecraft:item/exposed_copper_door",
+   "kind": "recolor",
+   "from": "minecraft:item/copper_door"
+  },
+  {
+   "target": "minecraft:item/gray_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/green_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/jungle_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_boat"
+  },
+  {
+   "target": "minecraft:item/jungle_chest_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_chest_boat"
+  },
+  {
+   "target": "minecraft:item/jungle_hanging_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_hanging_sign"
+  },
+  {
+   "target": "minecraft:item/jungle_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_sign"
+  },
+  {
+   "target": "minecraft:item/light_blue_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/light_gray_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/lime_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/magenta_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/mangrove_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_boat"
+  },
+  {
+   "target": "minecraft:item/mangrove_chest_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_chest_boat"
+  },
+  {
+   "target": "minecraft:item/mangrove_hanging_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_hanging_sign"
+  },
+  {
+   "target": "minecraft:item/mangrove_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_sign"
+  },
+  {
+   "target": "minecraft:item/orange_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/oxidized_copper_door",
+   "kind": "recolor",
+   "from": "minecraft:item/copper_door"
+  },
+  {
+   "target": "minecraft:item/pink_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/purple_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/red_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/spruce_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_boat"
+  },
+  {
+   "target": "minecraft:item/spruce_chest_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_chest_boat"
+  },
+  {
+   "target": "minecraft:item/spruce_hanging_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_hanging_sign"
+  },
+  {
+   "target": "minecraft:item/spruce_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_sign"
+  },
+  {
+   "target": "minecraft:item/warped_hanging_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_hanging_sign"
+  },
+  {
+   "target": "minecraft:item/warped_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_sign"
+  },
+  {
+   "target": "minecraft:item/weathered_copper_door",
+   "kind": "recolor",
+   "from": "minecraft:item/copper_door"
+  },
+  {
+   "target": "minecraft:item/yellow_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/palettes/stone_types/layered/andesite_cut_layered",
+  "name": "Andesite Cut Layered",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone",
+    "andesite_alloy"
+  ],
+  "identity": "A flat cut-and-layered andesite stone tile used in Create’s palette system, with an irregular mosaic of broad pale slabs and darker fractured bands. It reads as a single decorative stone texture with no openings, hardware, or separate parts.",
+  "art_direction": {
+    "composition": "Build the surface from staggered angular stone plates, letting lighter and darker fields interlock in a layered quarry-cut rhythm. Keep the layout non-directional and blocklike, with a few larger quiet planes broken by smaller stepped seams.",
+    "palette": "Muted grey-green and cool stone greys, with pale chalky highlights and restrained blue-grey shadows. The overall value range should stay low and natural, avoiding strong contrast.",
+    "details": "Give the face crisp chipped edges, faint mineral speckling, and subtle layered striations that suggest cut strata rather than brick joints. Use one or two bold shadow groupings and then soften them into quiet midtone plates.",
+    "character": "Sturdy, engineered stone with a clean industrial quarry feel, more refined than raw rock but still rugged and heavy.",
+    "surface_rhythm": "Let the darker areas collect along broken seams and around the edges of the larger slabs, as if the block were assembled from fitted stone layers.",
+    "surface_finish": "Keep the texture matte and slightly granular, with small planar shifts instead of obvious repeats or ornament."
+  },
+  "preserve": [
+    "Single 16x16 stone palette texture.",
+    "Layered cut-stone look with irregular broad blocks and darker interstitial seams.",
+    "No added functional features, openings, or distinct object silhouette."
+  ],
+  "avoid": [
+    "Do not turn it into bricks, tiles, metal, or patterned masonry.",
+    "Do not add cracks that read as damage, moss, ore, or visible tooling marks."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/layered/andesite_cut_layered": {
+      "part": "entire atlas tile",
+      "direction": "A compact patchwork of cut andesite slabs in staggered rectangular masses, with pale central plates and darker surrounding seams that imply layered stone."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f20e7b5b7bb6dabe3fd5bcf43e5860783b6921c6057bd67c5f36b195b0f49a08",
+    "suggested_materials": [
+      "andesite"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "c4ff997944dd8e9fae4f312473ef5373d941aa5cfd765aa6ccfdf3230e48f011",
+      "identity": "665d9f344084b69194e64ad5a58fa4d47d5c2160595880910f86697b071c8d4f",
+      "art_direction": "21294e643561b5e792223a088c22b204b1eeac5d2b0e45102ccae5daebc0d916",
+      "preserve": "15e01500c000d023d79b72cc63d86351e110952fa2d915993622edde79f86c72",
+      "avoid": "5c43bb961ad2bfad1aeba6be9d871e05f26bd64116bfb08e5c6bc7c882613e41",
+      "faces": "7234217864d62726511ebcc6bfe816dfd170d1fc8e21166677f3acf430ee9c58",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

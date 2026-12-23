@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/diodes/pulse_timer/idle",
+  "name": "Idle",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "copper",
+    "crystal",
+    "iron"
+  ],
+  "identity": "A square Create pulse timer block, seen as a compact top-mounted mechanism with a central cap, a pale square frame, side crystal-like indicators, and dark red vertical connector bars at the top and bottom. The silhouette stays strictly square and symmetrical, with the central element clearly set inside the surrounding ring.",
+  "art_direction": {
+    "composition": "Paint it as a flat mechanical plate with a recessed center, a broad pale alloy border, and two vertical accent bars aligned top and bottom. Keep the layout symmetrical and tidy, with the middle reading as the active timing core and the side insets as polished indicator elements.",
+    "palette": "Pale grey alloy, warm brass-gold center, soft copper-brown shadows, lavender crystal accents, and deep wine-red connector marks. Use gentle tonal shifts rather than high contrast, with a few brighter worn edges on the frame.",
+    "details": "The center is a small square brass-like cap with a darker inner square, nested inside a pale beveled surround. On the left and right are vertical translucent-looking purple panels with light centers, while the top and bottom carry short dark red bars that punctuate the otherwise calm frame.",
+    "character": "Precise, compact, and clockwork-clean, like a calibrated device waiting in stillness. It should feel engineered and readable rather than decorative.",
+    "surface_finish": "Keep the metal mostly matte with a few polished contact edges, and let the crystal panels glow only through color, not with any spill or halo.",
+    "geometry": "Preserve the strict square symmetry and the clear separation between the center cap, side indicators, and top/bottom bars."
+  },
+  "preserve": [
+    "Square 16x16 block icon with a centered inner square.",
+    "Pale outer frame on all sides.",
+    "Purple vertical indicator bands on the left and right.",
+    "Dark red connector bars at the top and bottom.",
+    "No openings, sockets, or extra fittings added."
+  ],
+  "avoid": [
+    "Any perspective tilt or 3D scene treatment.",
+    "Extra gears, hands, numbers, or text.",
+    "Asymmetry in the side panels or corner structure."
+  ],
+  "faces": {
+    "create:block/diodes/pulse_timer/idle": {
+      "part": "entire atlas tile",
+      "direction": "A square top-down mechanical face with a pale grey alloy border, a warm brass central square, lavender side indicator strips, and short dark red bars centered at the top and bottom. The surface is flat and symmetrical, with crisp material blocks and no openings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cdeb8ec96d9be5dd94fbc24a67bc7ca2909db15c965ef2009daf9508b8cd138e",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "14eeabea12223764591019a89625d50ff5d38d933d5bcd9c02787d3d1c4f6e0e",
+      "identity": "0bab5a97b09dc55a7cfb9cf85926201f38f242863532ce199eb3a02530de9e4d",
+      "art_direction": "1d6f2fb15b2194e8fa987ea4a5a8ac6228e9ca86cedffc0a6902a4c00bcc8998",
+      "preserve": "442e00e26880e0c347146867e98a39f1091b52b3b751bdb421132ccd22d36a0a",
+      "avoid": "22c9fde534bab432015401017808d8b9a64d7d94de7301618fd0a63493a9a206",
+      "faces": "e0bc91ee561b62bdff178b61d51ebbb2417477559d1a7db201215c1c02780bf0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

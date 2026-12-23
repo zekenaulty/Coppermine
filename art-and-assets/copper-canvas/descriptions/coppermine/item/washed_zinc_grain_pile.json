@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/washed_zinc_grain_pile",
+  "name": "Pile of Washed Zinc Grains",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A small conical pile of washed zinc grains, shown as a loose heap of pale metallic lumps with empty transparent space around it. It has no container or base; the shape is just the piled grains themselves.",
+  "art_direction": {
+    "composition": "Build the heap from chunky angular pebbles that stack into a low triangular mound, with the largest masses near the lower edge and a few lighter bits perched on top. Keep the silhouette irregular but clearly piled, with separated clusters and small gaps that read as loose granules rather than one solid object.",
+    "palette": "Use pale zinc-grey and cool blue-grey shadows, with bright near-white highlights on the upper facets and deep graphite edging in the overlap shadows. Keep the tone clean and washed, slightly matte, with only a faint metallic sheen.",
+    "details": "Paint the grains as faceted rounded chips with crisp light-catching planes and dark undersides, leaving transparent holes between the clumps. The sprite should feel like a tidy heap of rinsed metal granules, not a dust cloud or a bag of ore.",
+    "character": "Neat, cool, and utilitarian, with a freshly washed look and tidy piled mass. The form should feel light and granular but still metallic and substantial.",
+    "readability": "Make the pile instantly read as loose zinc grains from its broken, stepped outline and small separated clusters."
+  },
+  "preserve": [
+    "A single pile-shaped heap with transparent background.",
+    "No added tools, container, label, or support.",
+    "Keep the object as loose grains rather than a solid block."
+  ],
+  "avoid": [
+    "Do not add a sack, bowl, tray, or any other holder.",
+    "Do not turn the grains into a powdery smear or a flat icon.",
+    "Do not add text, symbols, or extra markings."
+  ],
+  "faces": {
+    "coppermine:item/washed_zinc_grain_pile": {
+      "part": "The entire sprite is the heap itself, with each cluster representing a small mass of washed zinc grains.",
+      "direction": "Paint the top and visible upper clusters with the brightest zinc-grey highlights, then step down into cooler midtones and dark seam shadows between the lumps. Keep the lower-left and lower-right grains as separate physical pieces, not a continuous platform, and leave the background transparent around the pile."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "166e174f49c51f2912a7c78beb6bcb618458e9ce24cee5b301be49fac3c6f059",
+    "suggested_materials": [
+      "zinc"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "a7f8c434c789c7301d20432bbfb904b1717b6846c4a2909e8a1afdcf83c912c9",
+      "art_direction": "b5d6e29175e81ad05745f593c3ef28186e127052b9147bfd7d98b4bc640b1d03",
+      "preserve": "f24d00de557cde0b83517956bb9922a8942693d620356068f71641fca2d8235d",
+      "avoid": "e0b95fdcaa279d133765c178d06b5f71d57d6183ec60eb3d5c65e3c10625f9ee",
+      "faces": "2991871d37fd9a28c743041b0b2ddb93aad3b2886529c44eaaa499b8770f4d26",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

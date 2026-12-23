@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/belt/black_scroll",
+  "name": "Black Scroll",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "iron"
+  ],
+  "identity": "A narrow hanging black scroll or belt-strip, shown as a tall rectangular sheet with a dark field and scattered pale diagonal flecks. It reads as a single flat object with no openings, hardware or separate parts.",
+  "art_direction": {
+    "composition": "Keep the sprite as a vertical, cloth-like strip with irregular diagonal banding and small worn highlights, slightly denser at the upper and lower ends. Let the texture feel folded and weathered rather than printed or patterned.",
+    "palette": "Near-black charcoal with muted brown-grey undertones, broken by sparse warm beige and grey-tan scuffs.",
+    "details": "Paint the surface as matte and aged, with uneven wear, soft creases and a few sharp, slanted streaks that suggest tension along the length. Preserve the simple silhouette and the sparse, staggered light marks without adding symbols or seams.",
+    "character": "Severe, utilitarian and well-used, like a darkened strip of ledger paper or a soot-stained binding from a clockwork workshop.",
+    "surface_rhythm": "Use irregular vertical spacing between the lighter marks so the strip feels hand-aged and not mechanically repeated.",
+    "material_feel": "Keep the body mostly flat and dark, with only slight sheen on the palest scuffs to imply rubbed edges."
+  },
+  "preserve": [
+    "Tall 16x32 vertical strip silhouette.",
+    "Dark overall body with scattered pale diagonal marks.",
+    "No text, emblem, buckle, opening or framed border."
+  ],
+  "avoid": [
+    "Bright highlights or glossy leather shine.",
+    "Repeating motif, lettering or stitched decoration.",
+    "Adding hardware, tabs, or a visible loop."
+  ],
+  "faces": {
+    "create:block/belt/black_scroll": {
+      "part": "entire scroll strip",
+      "direction": "Front-facing sprite of the full hanging strip, showing the main body of the object as one continuous vertical surface with scattered worn flecks and no separate fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original intends paper, leather, or fabric; treat it as a dark worn strip with only subtle material cues."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4363b919cfeb47ce2ac3d49322b0d2cc5548bff10c8f972ec29ee0d84fbe0d22",
+    "suggested_materials": [
+      "tarred_cloth"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "921ec55ad8d14a9d0b2e22399e6ad4a5bd5ce6b70edb738ddf4cb873043ff842",
+      "identity": "ef10006ba7f688d28c39e024fa4b9db62815bd659c18647c058ae6dbafe1ee90",
+      "art_direction": "4c0d1c4f4d86b597e1fefcad044d3842bc4beda8ae5430145ffab65e7e8ee7a4",
+      "preserve": "59be8645ac0d79b2cb0046014b32989fdb5a72c63ae33bddc3cda9a990902199",
+      "avoid": "45a1edd159409671ce167ca7e308aaac05aae45029f1c2c28ac9d301a5fba559",
+      "faces": "4f1cb60e10b66af381eb46f4b7a909251451c134aadfc35b473d0b6adb59bf4d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "96f2e3610a257bafdbb4de7b1aed721a746ba3637293e2567d97a36a7d3fb87f"
+    }
+  }
+}

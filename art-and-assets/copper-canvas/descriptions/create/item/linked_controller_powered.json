@@ -1,0 +1,62 @@
+{
+  "asset": "create:item/linked_controller_powered",
+  "name": "Linked Controller Powered",
+  "family": "items.goods",
+  "materials": [
+    "honey_oak",
+    "stone",
+    "redstone",
+    "andesite_alloy"
+  ],
+  "identity": "A powered Linked Controller: a compact brown-handled controller block with a central dark body and a brighter energized accent on one side. It reads as a single handheld/placed device with three atlas regions for its top/bottom, east/west, and north/south faces.",
+  "art_direction": {
+    "composition": "Keep the object as a squat, rectangular controller with a broad upper mass and a narrower lower stem, all rendered as one compact icon. Preserve the asymmetrical side accent and the distinct face mapping between the three atlas regions.",
+    "palette": "Deep walnut brown with muted grey metal framing, a small saturated red energized section, and restrained cool-grey edge notes. Use low-contrast midtones overall so the red accent stands out without becoming a glow.",
+    "details": "The main body should feel like dark stained timber or bakelite with slightly softened edges and a few beveled plane changes. Add crisp metallic corner hints and a small bright power mark on the side region, but keep the silhouette blocky and readable.",
+    "character": "A sturdy clockwork remote with a charged, ready state; practical, slightly industrial, and quietly lit from within by redstone energy.",
+    "surface": "Paint the broad brown areas with subtle grain and hand-finished variation, while the grey trim stays harder and more machined.",
+    "state": "Make the powered side accent visibly energized in red, but contain it tightly within the sprite so it does not become a halo."
+  },
+  "preserve": [
+    "Compact controller silhouette with a broad upper body and narrower lower portion.",
+    "Three distinct texture regions matching the atlas layout: top/bottom, east/west, and north/south.",
+    "The powered red accent on the side region.",
+    "No added holes, ports, buttons, labels, or extra fittings beyond what the original suggests."
+  ],
+  "avoid": [
+    "A glassy, translucent look.",
+    "Any extra switches, sockets, screens, or wiring.",
+    "A circular or wand-like silhouette."
+  ],
+  "faces": {
+    "create:item/linked_controller_powered": {
+      "part": "controller top and bottom cap",
+      "direction": "A broad dark-brown face with soft wood-like grain and a few muted grey edge planes, shaped as the widest part of the controller body."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original reads more like a small handheld controller than a mounted block, so keep the form generic and functional rather than device-specific."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ba84add09d89c3db5a3e0c22b649562609f20792375f668ab4e2138df40d2e45",
+    "suggested_materials": [
+      "ebonwood"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "b7192877b766b9d9dde7dda983780fdf19d8d24e0106bc613c8c08fbff75ce66",
+      "identity": "d11c76ad4eaef08924b1c9d2386c3e9f8c453de2a1456fdd110d02de6eb41680",
+      "art_direction": "0133e23678ed4f45d7973c23c59d71133d7ec4d7519d0777d4d9b919ddeed54c",
+      "preserve": "94969052c911bb6ad5ff9ad87ea0f8d501a379b021e65cf8a43b3983d7dd5c97",
+      "avoid": "72ce5165edc5d9c193fea14b0e3e8d15fe45e2faf67f0b8a001ddb20eb71e7e6",
+      "faces": "2b869702647406d2b1cb8a6cb3f51dc8fbe08042bf3dd25d8b6c4e4c78a910f1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9ef5380df2e4eac83cfbfcf0f9a0c308c38d23b98a6a2d57bea52068b68c5b51"
+    }
+  }
+}

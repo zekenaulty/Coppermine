@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/ladder_andesite_hoop",
+  "name": "Ladder Andesite Hoop",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A slim vertical ladder made of two pale andesite-alloy rails with paired hoop braces near the top and lower section. The model reads as a narrow climbable frame, with the hoops wrapping around the rails and no extra fittings or openings.",
+  "art_direction": {
+    "composition": "Keep the sprite mostly open and minimal, with the ladder rails occupying the long vertical strip and the hoop pieces clustered on the upper-right and mid-right atlas regions. Paint the metal as a clean industrial frame with crisp chamfers, small edge wear, and slightly darker contact shadows where the hoops meet the rails.",
+    "palette": "Pale grey-green alloy against a darker graphite-metal accent, with subtle cool highlights and restrained shadow blocks. Use quiet neutral tones so the silhouette and hoop geometry stay legible at a glance.",
+    "details": "The rails should feel like straight, evenly spaced ladder members, while the hoops are compact curved bands with a hard mechanical edge and a little polished wear. Preserve the asymmetry of the atlas layout, with the top hoop details packed above the lower hoop details, and keep the look rigid, precise, and factory-made.",
+    "character": "A compact Create-style utility piece: sturdy, engineered, and slightly worn from repeated use. It should feel functional rather than decorative, with confident metalwork and very little visual noise.",
+    "surface_treatment": "Use matte alloy planes with tiny chips, fine scratches, and a few brighter rubbed edges on the most handled parts.",
+    "shadow_design": "Group shadows into small angular blocks beneath overlaps and inside the hoop curves, leaving the rest of the metal flat and readable."
+  },
+  "preserve": [
+    "A single narrow ladder form occupying the long vertical body of the sprite.",
+    "Two hoop assemblies placed on the right side, one near the top and one lower down.",
+    "The hoops wrap around the ladder rather than becoming separate rings or attachments elsewhere.",
+    "No added openings, sockets, handles, labels, or extra hardware beyond the ladder and hoop pieces."
+  ],
+  "avoid": [
+    "Wood grain, rope, or painted striping.",
+    "Any lantern-like glow or glass elements.",
+    "Complex ornamentation or extra braces not implied by the sprite."
+  ],
+  "faces": {
+    "create:block/ladder_andesite_hoop": {
+      "part": "ladder rails and backface strip",
+      "direction": "A long vertical run of pale alloy ladder structure, with the rails and inner backface sharing the same slim industrial metal look and only small changes in edge wear and shading along the length."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c314fa57520613ac7b4c9202d5cd608546fe7c846514152e5f1f64c64629a704",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "60e87ba951fea22f4d04c9617c0cf8a9936356cb10ecdf2b897b92a1acf79c96",
+      "art_direction": "9c2081f6636857a327b071b30f62e188f8ab3b64e8a076fb445fc74c91e96552",
+      "preserve": "b19baf6e1ee1fa9244fad9c9fff72bb9ab298f4a1a483cfb91f9f13637bfa99c",
+      "avoid": "16b797ca2cec232a93c2fa8926cd479bae6f594164360cf883d841f4bed7c108",
+      "faces": "ae832e81a3c6bdcaf4d3feda162827dccb13817f51ba370158b616faedf60bd5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

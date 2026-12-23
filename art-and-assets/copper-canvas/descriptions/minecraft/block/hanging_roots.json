@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:block/hanging_roots",
+  "name": "Hanging Roots",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A thin curtain of dangling hanging roots, made of many narrow root strands descending from the top and tapering into empty space below. It reads as a sparse, see-through plant sprite with irregular gaps and no container or base.",
+  "art_direction": {
+    "composition": "Paint a loose vertical cascade of root filaments that starts dense near the top edge and breaks into scattered strands lower down. Keep the silhouette airy and ragged, with the lower half mostly open space.",
+    "palette": "Use muted earthy browns with warm pink-ochre notes, plus darker root shading and a few pale dusty highlights. Let the colour feel dry and natural rather than lush or glossy.",
+    "details": "Each strand should feel thin, uneven and slightly segmented, with small knots and bends implied by the pixel clusters. Preserve the transparent cut-out look so the roots never form a solid mass.",
+    "character": "Fragile, subterranean and delicate, like a few rootlets hanging from damp soil overhead. The mood should be natural and quiet rather than decorative.",
+    "spacing": "Keep generous gaps between strands so the sprite stays readable at small scale.",
+    "paint_handling": "Use soft earthy shading with crisp edges on the darkest overlaps, but avoid any hard geometric patterning."
+  },
+  "preserve": [
+    "A hanging, downward-drifting silhouette made of many separate root strands.",
+    "Strong transparency with empty space dominating the lower portion.",
+    "No pot, stem cluster, flowers, or ground contact."
+  ],
+  "avoid": [
+    "Turning it into vines, moss, or a solid curtain.",
+    "Adding leaves, flowers, bulbs, or any new attachment point."
+  ],
+  "faces": {
+    "minecraft:block/hanging_roots": {
+      "part": "root curtain sprite",
+      "direction": "A sparse vertical mass of thin hanging roots descending from the top edge, with irregular brown and pinkish root segments and large transparent gaps below."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cb05ae93f9552671417692103ea23c358fbfc8f1c63b6710ee9293f88aa526a2",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "5de3cbfd6835f762a72012131e841113aee9b98097c1420e787739b4c7df045e",
+      "art_direction": "68887f2e67fcc8eb7e0d4949161a2212f1ffa4e37367270c0524ed1e975237d5",
+      "preserve": "3713cfc5bb5b019c3c375722d8f77465f9cc3c1273a91bad4ac6f24f53449472",
+      "avoid": "1f7eb7d0860cdd5c816c7cc37af1b2f9c53782d486b7be355a7fe2b8ca2251f3",
+      "faces": "a9c8c835c65c638a3a44434c1a67ccc9731c3604f355b597c37aaa6f851cab79",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:block/twisting_vines",
+  "name": "Twisting Vines",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "Twisting vines: a thin hanging vine strand with a gentle S-curve, tapering into small offshoots and leaf-like side segments as it climbs. The two textures are the vine strand and its plant variant, each a single vertical cut-out sprite with no container or base.",
+  "art_direction": {
+    "composition": "Paint it as a slender, twisting climber made of stacked angular segments and tiny lateral nubs, with the body reading as one continuous sprout rather than separate leaves. Keep the silhouette airy and irregular, with the vine narrowing and stepping as it rises.",
+    "palette": "Use vivid teal and blue-green tones with deeper sea-green shadow planes and brighter aqua highlights. Keep the colours luminous but restrained, with a cool jungle feel and only small dark accents at overlaps.",
+    "details": "Emphasise the alternating bends, short protruding side tufts, and the uneven taper along the stem. The texture should feel soft and living, with simple leaf-like shapes and no flowers, thorns, or bark-like ridging.",
+    "character": "Make it feel light, fresh, and slightly magical, like a hanging growth in a damp clockwork greenhouse. It should read clearly as a climbing plant at a glance, with a clean silhouette against empty space.",
+    "shadow": "Group the shading into a few bold faceted shapes on the inner bends and under the protrusions, leaving broad flat areas of colour elsewhere.",
+    "linework": "Use darker contour strokes only where segments overlap or turn, then let them break into smaller strokes along the stem to preserve a hand-painted comic precision."
+  },
+  "preserve": [
+    "A single narrow vine strand with an open transparent background.",
+    "The original overall S-shaped climb and the small side offshoots on the strand.",
+    "The two distinct textures: the main twisting vines sprite and the plant variant sprite.",
+    "No added pot, soil, trellis, flower, or fruit."
+  ],
+  "avoid": [
+    "Dense leaf clusters that would make it read as a bush or canopy.",
+    "Any wood-like bark texture or thick trunk mass.",
+    "Symmetrical repeating patterns or decorative motifs."
+  ],
+  "faces": {
+    "minecraft:block/twisting_vines": {
+      "part": "main vine strand",
+      "direction": "A slim vertical cut-out vine with a zigzagging central stem, a few short side growths, and a darker inner edge that defines the twists."
+    },
+    "minecraft:block/twisting_vines_plant": {
+      "part": "plant variant strand",
+      "direction": "A similar hanging vine silhouette with slightly different segment spacing and offshoot placement, still a single airy stalk with teal planes and darker overlap shadows."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the two sprites are intended to differ only in subtle segmentation and shading rather than silhouette.",
+    "The exact botanical species; treat it as an abstract twisting vine rather than a specific plant."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "375ada67bffa19d09bfbeccd9aff506cc1dc44e72480f82962aa0418bc7e7a43",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "d0e1ed2ac3e86d7ab93970c822871a2f7e1c8bd3fa0b5f6eb70b0fb694734851",
+      "art_direction": "b77c3c3b8fa5553afb4989657e06ef1a19c4922f8a615644e0b38a2b6595ebf9",
+      "preserve": "ba068c42571540a01ade25e8222213a65da54b8ac8d57c61e63ca39a6dd1502d",
+      "avoid": "74609f9c91c293bcc5cf6bc31fd5287fa0379a7ed6568aebf91e8e88cf51b0b7",
+      "faces": "d86e1339193f941a3bfb3d0c1b3710ef2bb2ab69a05f653758255c90db9efb61",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a85d58ce46463f0103eb1434aa987f08714299bd80f2345c385bb7c6f82a04af"
+    }
+  }
+}

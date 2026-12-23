@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/dark_oak_trapdoor",
+  "name": "Dark Oak Trapdoor",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak",
+    "stained_timber"
+  ],
+  "identity": "A square dark oak trapdoor made of four inset wooden panels arranged in a 2x2 grid, with a simple framed border around them. It reads as a hinged access panel for a floor, wall, or ceiling opening.",
+  "art_direction": {
+    "composition": "Keep the trapdoor as a flat, square wooden leaf with the same four-panel layout and outer frame, preserving the clean block silhouette and the small central panel recesses. The surface should stay evenly lit and readable, with the panel structure carrying the depth instead of any added hardware.",
+    "palette": "Deep walnut-brown boards with slightly lighter honey-brown highlights on the raised panel rims, and darker coffee-brown joints and recesses. Use restrained warmth so the wood feels dense, aged, and practical.",
+    "details": "Paint each quadrant as a recessed wooden panel with softened corners and a faint inner bevel, separated by narrow darker seams. Let the grain be subtle and straight, with only slight variation between panels so the grid remains the main read.",
+    "character": "Sturdy, old, and workmanlike, like a well-used hatch cut from heavy dark timber. It should feel plain but solid, with a quiet handcrafted finish.",
+    "shadowing": "Use two or three compact shadow shapes to suggest the panel recesses and the surrounding frame, keeping them close to the joints.",
+    "finish": "Give the wood a matte, slightly burnished surface with minimal shine, as if handled often but not polished."
+  },
+  "preserve": [
+    "Square trapdoor silhouette.",
+    "Four inset panels in a 2x2 arrangement.",
+    "Outer wooden frame around the panels.",
+    "No added cutouts, handles, hinges, or holes in the texture."
+  ],
+  "avoid": [
+    "Do not turn it into a full door with straps or metal fittings.",
+    "Do not add visible grain so strong that it overwhelms the panel grid.",
+    "Do not add openings, glass, or decorative motifs."
+  ],
+  "faces": {
+    "minecraft:block/dark_oak_trapdoor": {
+      "part": "full trapdoor leaf",
+      "direction": "A square wooden face with four recessed panels in a 2x2 layout, each panel framed by a darker border and separated by narrow seams. The sprite shows only wood and panel depth, with no opening, glass, or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "efd9796a93afa8193e6b6cba742eb601e50df61caaeeb7a38b68a57c8095ef53",
+    "suggested_materials": [],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "aad8c0fa840b901536a24ab971b6f8f100f8a4872395d97e4293de6c50d0a86e",
+      "identity": "7792a25309d3fc658b1a586c55f059173057572a2507f5df5ad9992bd54122b7",
+      "art_direction": "35a3f069fe91299303028534dd17b8cba5d6e480dfb5d0cd4b6d4d0c3fc88044",
+      "preserve": "31b7cb608644369085ef33882b8e61241c7ebb1653299bf006f41bf55232c1a0",
+      "avoid": "7432b48ad30592c8e609dbcda42f3cf634e0e15fc3a02510f20378176422970c",
+      "faces": "e9a49d253066622fe8f830805b1a2196998f5a8e85ccec6c6e204658f7debf38",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

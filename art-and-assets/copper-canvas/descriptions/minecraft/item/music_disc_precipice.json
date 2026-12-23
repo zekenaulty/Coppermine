@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/music_disc_precipice",
+  "name": "Music Disc",
+  "family": "items.goods",
+  "materials": [
+    "stone",
+    "crystal"
+  ],
+  "identity": "A round music disc with a small central hole, shown as a flat inventory icon with a dark inner aperture and a stepped, slightly offset label-like centre. The silhouette is circular with clipped pixel corners and a few brighter colour blocks suggesting a carved emblem or surface inlay.",
+  "art_direction": {
+    "composition": "Paint it as a compact circular disc with a muted grey body, a darker core opening, and a simple central band of coloured inlay that sits across the middle. Keep the flat icon read and the hole clearly visible, with the rim slightly heavier than the centre.",
+    "palette": "Mostly cool slate-grey and muted charcoal, with restrained accents of dusty coral, teal-green, and a little warm pink-orange.",
+    "details": "Use chunky, clean planes with soft, deliberate pixel edges and a few broad shadow blocks rather than fine noise. The disc should feel worn, stamped, and ceremonial, with the coloured centre reading like a subtle engraved motif rather than a printed image.",
+    "character": "Ancient and enigmatic, like a recovered archive disc from a clockwork ruin.",
+    "surface_finish": "Give the grey areas a matte mineral look with only tiny bright catches at the rim and centre edges.",
+    "inlay_treatment": "Treat the coloured centre as an abstract mechanical mark or enamel inset, not as text or a scene."
+  },
+  "preserve": [
+    "Round disc silhouette with a clear central hole.",
+    "Flat top-down inventory-icon presentation.",
+    "Muted grey body with a darker central opening and small colour accents placed across the middle."
+  ],
+  "avoid": [
+    "Do not add text, symbols, grooves, or radial spokes that are not already implied.",
+    "Do not turn it into a 3D scene, perspective object, or a reflective metal coin."
+  ],
+  "faces": {
+    "minecraft:item/music_disc_precipice": {
+      "part": "full disc icon",
+      "direction": "A compact round record fills the sprite, with a dark circular centre opening and a blocky grey rim around it. Across the middle sits a small offset band of muted coral, teal, and pinkish-grey blocks, as if a worn inset or emblem is embedded in the surface."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the inner coloured area is meant to read as a decorative inlay, wear pattern, or printed label fragment."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5f94698e62fb47816e1bd08ea82fb3915153dad798ea30704e536bb6fee4d1f4",
+    "suggested_materials": [
+      "slate glass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2cdf6966311a96785316a50fa54630954e2bbcb4cd43ff6b5d94d8f8c9e420da",
+      "identity": "eb1c18dc367e0ee786cd534f6927714d7fd824be591ccd43f7893ed85d8015eb",
+      "art_direction": "8e498146b1ac735ec0decd0b428da03a9950b32759c5714690006fc09e0dbd18",
+      "preserve": "83ca7f637bb289e02b049042afee1688e46eefbc46328eba85b66322fde53011",
+      "avoid": "80857795aed68721224d8dbbd6ec60a45966caf1c1534970b3d8b76f6b82298a",
+      "faces": "ba879f82d4d850db8e58b11e24bdad546cfe2a855b00340e79349a74908656e1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "46a4660c438fe0a986fb5065d39ebb16cd527a0858b7fdd27ae17f8fdc20bea2"
+    }
+  }
+}

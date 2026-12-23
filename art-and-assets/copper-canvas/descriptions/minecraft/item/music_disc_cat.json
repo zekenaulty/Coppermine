@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/music_disc_cat",
+  "name": "Music Disc",
+  "family": "items.goods",
+  "materials": [
+    "stone",
+    "redstone"
+  ],
+  "identity": "A small vinyl music disc with a dark round record body and a central label/slot shape, shown as a single inventory icon. The silhouette is a slightly flattened circle with a broad dark rim and a centered bright emblem, readable at a glance as a record.",
+  "art_direction": {
+    "composition": "Paint it as a compact circular disc with a chunky outer ring and a slightly inset center mark, keeping the icon bold and simple. Use the silhouette and center contrast to do the recognition work rather than fine surface detail.",
+    "palette": "Near-black charcoal and deep graphite for the disc, with a vivid cat-green center accent and only a few muted grey highlights. Keep the colours flat and iconic, with the bright centre the strongest note.",
+    "details": "Show a dark record body with subtle stepped facets around the rim and a centered bright green label shape that cuts cleanly through the middle. The surface should feel smooth and manufactured, with only a little worn sheen and no text or grooves that read as literal printing.",
+    "character": "Plain, slightly retro, and mechanical, like a treasured little record in a clockwork archive. The strong green center gives it a playful, signal-light character against the sober dark shell.",
+    "rendering": "Keep the disc centered with crisp edges and a few blocky grey reflections, using minimal shading so it stays legible at inventory size."
+  },
+  "preserve": [
+    "Single round music disc silhouette.",
+    "Dark outer disc with a brighter central label shape.",
+    "No extra attachments, holes, text, or separate parts beyond the record and center mark."
+  ],
+  "avoid": [
+    "Do not add a jewel, spindle, or case.",
+    "Do not turn the center mark into a literal cat image or lettering.",
+    "Do not add perspective tilt or background elements."
+  ],
+  "faces": {
+    "minecraft:item/music_disc_cat": {
+      "part": "record body and center label",
+      "direction": "A dark circular disc fills most of the sprite, with a slightly irregular grey rim and a bright green central shape that sits flat and centered. The rest is a smooth charcoal surface with a few stepped grey facets for sheen, and no readable text or extra hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "433aded0016c812f33050d1b95845ac821e536bd43a36ade35a4f5381804d7ac",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2413528cf35681dba9a0ecc7d66aff1694c00025bdf0987aa73637f0c38ae539",
+      "identity": "df214702916c4d40d25788c869df9a72eb0797c505144e7c15a8dadbca0e31f0",
+      "art_direction": "2075741d4fa9142c755a4ba55fd3209db8193eff95aeb6616fdcd9a999a55078",
+      "preserve": "79e52fec90810f19a6cf938b88347e9d244fd5c9f04c26f6fc94a34566d0fdaa",
+      "avoid": "09d6ab2667dde9aff499cb97edbcd990f68532c20c056abc53b7bc169407a18a",
+      "faces": "1c4ed22c0df3987e71b8be45cafbea1737acf672b3d3f59a530dc38903975479",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

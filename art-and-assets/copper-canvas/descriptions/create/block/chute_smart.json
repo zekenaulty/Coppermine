@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/chute_smart",
+  "name": "Chute Smart",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A Create smart chute block: a compact square metal chute front with a dark central opening and a broad lower lip, framed by warm mechanical housing. The silhouette stays blocky and centered, with the opening and layered trim exactly where the original places them.",
+  "art_direction": {
+    "composition": "Paint it as a front-on workshop module with a warm copper body, a dark recessed chute mouth in the middle, and a heavy grey base plate below. Keep the upper frame broad and symmetrical, with crisp metal bands and a simple stacked construction.",
+    "palette": "Warm honeyed copper and brass-like amber for the housing, deep red-brown shadow in the opening, and cool grey alloy and iron for the lower mechanical base. Use strong dark contours at overlaps, then soften the panels with luminous midtones and a few bright worn edges.",
+    "details": "The top half reads as a copper-faced panel with pale angular trim and a centered square framing shape around the middle. The lower half is a darker mechanical trough: a rectangular maroon chute aperture above a stepped grey iron-and-alloy sill with compact side blocks.",
+    "character": "Sturdy, engineered, and slightly refined, like a precision sorting chute in a clockwork factory. Give it a clean utilitarian feel with careful wear on contact edges and no decorative ornament beyond the machine's built-in structure.",
+    "surface_treatment": "Use neat chamfers, small edge highlights, and restrained scuffs where items would slide or strike, while keeping the face planar and readable.",
+    "shadow_design": "Group the recess and base shadows into two bold shapes, leaving the copper panels mostly open and evenly lit."
+  },
+  "preserve": [
+    "Front-on square chute block silhouette.",
+    "Centered dark chute opening in the upper-middle area.",
+    "Broad lower grey base/lip spanning the width.",
+    "Symmetrical left-right layout and stacked mechanical bands."
+  ],
+  "avoid": [
+    "Adding extra holes, handles, or side ports.",
+    "Turning the opening into glass, fire, or a visible pipe.",
+    "Decorative lettering, gauges, or unrelated attachments."
+  ],
+  "faces": {
+    "create:block/chute_smart": {
+      "part": "Single atlas face for the chute's visible sides and front-facing surfaces.",
+      "direction": "The upper body should show a warm copper housing with pale trim bands and a centered dark chute mouth, while the lower portion becomes a heavy grey iron-and-alloy sill with layered mechanical plates."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7c6866a7bcb6ff877afa5aa6a954c7493cbe4338dc2331e015b253053e0c39dd",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "4225f2dd3eb975610a4cd1078e0f91a2a14ff486b9ff54f509ba9eadd331a2e1",
+      "identity": "bf5149c85a3fea929ef5fabb13d55178417ad0f43a932b8a5f8e6e321770f38e",
+      "art_direction": "7c52ae41aedf6f351b9979ee9c06723cc958789334dc9d19e3b9e85e6101e2ec",
+      "preserve": "f80a1a08eb8993807af4e1b1ecfcc5dd5a372a0a0105b456b28f29446472b1b4",
+      "avoid": "b531c50133b6bfc7a5154667d55cc3277d4bcf11bcbe73b70e201e22b3b83d1f",
+      "faces": "9496f03ea00c529da7e0b67753c9e7a03acdc3ac7a145787bee86b193e80d1cd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

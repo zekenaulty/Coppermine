@@ -1,0 +1,71 @@
+{
+  "asset": "minecraft:block/enchanting_table",
+  "name": "Enchanting Table",
+  "family": "architecture.furnishing",
+  "materials": [
+    "crystal",
+    "leather",
+    "gold",
+    "paper",
+    "stone_brick"
+  ],
+  "identity": "Enchanting table: a compact pedestal table with a dark, starry-looking base, a central blocky support on the sides, and a rounder red top inset with bright corner accents. The silhouette and part placement must stay readable as the familiar magical table block with no extra openings or fittings.",
+  "art_direction": {
+    "composition": "Interpret it as an arcane workstation built from a dark stone core, a jewel-like top plate, and small luminous corner inlays. Keep the forms flat and emblematic, with strong graphic contrast and a ceremonial, hand-crafted feel.",
+    "palette": "Deep violet-black, wine red, turquoise glow, and a few pale icy highlights, with muted shadows and saturated accent corners. Let the dark body stay quiet so the top ring and corner lights read immediately.",
+    "details": "The underside is almost entirely dark, with sparse violet patches like polished shadowed stone. The side texture keeps a central red vertical block and bright cyan corner blocks near the top edge, while the top texture shows a circular red field with a darker center and turquoise corners at the outer edges.",
+    "character": "Mysterious, refined, and slightly ritualistic, like a scholar’s tool made by a clockwork artisan. It should feel precious rather than rustic, with controlled glow and disciplined geometry.",
+    "surface_treatment": "Use smooth stone-like planes with jewel-toned accents and crisp edge highlights, not carved ornament or visible mechanism.",
+    "top_reading": "Make the top feel like an inset magical disk or plate, with the circular red center clearly distinct from the surrounding corners."
+  },
+  "preserve": [
+    "Keep the block as a low, square enchanting table with a distinct top, sides, and underside.",
+    "Preserve the bright corner accents on the side and top textures, and the central red support shape on the side texture.",
+    "Preserve the mostly dark bottom texture and the visible central dark circle on the top texture.",
+    "Do not add ports, handles, drawers, hinges, text, or extra openings."
+  ],
+  "avoid": [
+    "No books, runes, glyphs, or floating pages on the sprites.",
+    "No perspective, scene elements, shadows cast outside the block, or border frames."
+  ],
+  "faces": {
+    "minecraft:block/enchanting_table_bottom": {
+      "part": "underside plate",
+      "direction": "A mostly black underside with scattered violet-purple blocks suggesting a dark mineral or lacquered base, kept flat and evenly filled."
+    },
+    "minecraft:block/enchanting_table_side": {
+      "part": "outer side wall and support",
+      "direction": "A dark lower body with a centered red vertical support shape rising into a shallow T-like cap, flanked by pale turquoise glowing corner insets near the top edge; the rest stays nearly black."
+    },
+    "minecraft:block/enchanting_table_top": {
+      "part": "top face and inset disk",
+      "direction": "A circular red central field with a darker maroon core, surrounded by bright turquoise corner blocks at the outer corners of the square sprite; no opening, only the stylized inlaid tabletop."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite reads as a magical table with very stylized atlas mapping, so the exact material of the body is ambiguous; treat it as dark stone or mineral-lacquered casing.",
+    "The bright corner regions may be intended as glow or gem insets rather than literal metal pieces."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fd1d6ea4816cdda2326c9b5b0b5ebdb5011dc1c50d4651f02c44b4ee29e8a044",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "852fc97fe0798f859ec9370deffb028ce9188a2d18f4023256bd28bce488a990",
+      "identity": "9dbf9d5ffb109090ec7e25743ce91f0cf41dfb6494befbb132b567173efd3306",
+      "art_direction": "33f7d868fa9172d1b2181fe126a96470915a6d77b03377cb36de367078e9f082",
+      "preserve": "2568d302372d72a496713747207c927631bdae5c88255c0f587c825241960ac3",
+      "avoid": "8f3c369ff9912e9a4a27d3ba6dec542b1f3a2388bc384aeaaf803836cba37762",
+      "faces": "e6b01e91857069cb1af14d88b9bd627797e5c672373da34a2dc56dc1f607275e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4cbb4ad17482f120f77f954911d3a0efbe5bcd6d3be4c3053fdd9a9faca994d2"
+    }
+  }
+}

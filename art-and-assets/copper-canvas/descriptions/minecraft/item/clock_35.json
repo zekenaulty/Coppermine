@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/clock_35",
+  "name": "Clock 35",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron",
+    "crystal"
+  ],
+  "identity": "A round pocket clock icon with a bright gold bezel and a dark clock face, shown front-on as a simple inventory item. The face has a yellow center hand and a cool blue-gray shadowed half, with no extra parts or housing beyond the circular case.",
+  "art_direction": {
+    "composition": "Keep the object as a compact circular medallion, with the thick golden rim enclosing the dark dial and the small central hand-like mark. Preserve the strong round silhouette and the centered, readable clock face.",
+    "palette": "Rich yellow gold with amber shadows, a charcoal-black dial, and a small cool blue-gray accent for the shaded sector. Use warm highlights on the rim and a few restrained darker tones to keep the face legible.",
+    "details": "Paint the bezel as a polished gold ring with chunky, faceted edges and slight wear at the outer contour. Inside, keep the dial plain and dark, with the central indicator and shaded sector arranged exactly as a clock face icon requires.",
+    "character": "A sturdy clockwork relic, more like a precision instrument than a delicate watch, with bold comic readability and a faintly mechanical sheen. It should feel compact, valuable, and slightly old-fashioned.",
+    "shape_language": "Use a clean circular silhouette with a thick outer rim and a simple inner dial, avoiding any extra filigree or straps.",
+    "surface_treatment": "Give the gold a hand-painted metallic glow with crisp edge highlights and broad shadow shapes, while the dark dial stays matte and calm."
+  },
+  "preserve": [
+    "Round clock silhouette.",
+    "Gold outer rim surrounding the face.",
+    "Dark central dial with a small yellow hand/indicator.",
+    "Cool blue-gray shaded sector on the face.",
+    "Single front-facing inventory icon with transparent background."
+  ],
+  "avoid": [
+    "Adding numbers, roman numerals, or decorative markings.",
+    "Turning it into a full pocket watch with chain, crown, or loop.",
+    "Changing the basic circular layout or moving the central indicator."
+  ],
+  "faces": {
+    "minecraft:item/clock_35": {
+      "part": "inventory icon face",
+      "direction": "A front-on circular clock with a thick gold bezel, a dark nearly black dial, a bright yellow central hand, and a cool blue-gray shaded segment on one side; the interior is opaque and reads as a simple clock face rather than a window."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a1ede3456440cabfc4d7e226fdf9f6f130a98d22185fb69571cb8448531d2e57",
+    "suggested_materials": [
+      "clockwork alloy"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2da0ad0656f50fe0ab47a7efc2e47bc9d17a286ee4b18a7ea90b6e9da9e881c3",
+      "identity": "dc97942596b6c404bbea3459f9410a974a94f5450be456617d15ed6afeb2aebc",
+      "art_direction": "f6e9091061d56f160998f26e318aa325a221cae42b334bd516298f6b415108a2",
+      "preserve": "77d30524f6760cd2701f9cce5203ae69f482778d897597638b975294b2b622b0",
+      "avoid": "e4496aa0b0d57b3522898f6b9120b5ecc56a2285de54f248519765d46c758ef7",
+      "faces": "3c79d73ceee52976244b1944e72ab6f5fde46cdcc137a9e222b52043c5cf597d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

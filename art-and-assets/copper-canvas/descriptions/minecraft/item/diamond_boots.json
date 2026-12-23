@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/diamond_boots",
+  "name": "Diamond Boots",
+  "family": "items.wearables",
+  "materials": [
+    "crystal",
+    "leather"
+  ],
+  "identity": "A pair of diamond boots shown as two separate boot icons, left boot and right boot, each upright and front-facing with the ankle opening at the top and the toe pointing down. The silhouette is compact and blocky, with the shaft above a wider foot and a small inward notch between them.",
+  "art_direction": {
+    "composition": "Paint the boots as faceted gem armour with a simple leather-like inner rim and sole cues, keeping the split left-right arrangement and the chunky stepped outline. Use clean, angular highlights on the gem surfaces and a darker shaded lower edge to read the form at inventory scale.",
+    "palette": "Bright cyan and teal crystal tones with deep blue-green shadows, against a transparent background. Keep the highlight crisp and cool, with only a small white glint on each boot.",
+    "details": "Each boot should read as a single wearable item icon, not a scene, with no extra straps, laces, buckles, or seams beyond the original blocky boot shape. Preserve the clear open ankle and the distinct front-facing orientation of both boots.",
+    "character": "A sleek, enchanted armoured look: polished, cold, and jewel-like rather than soft or clothy. The pair should feel sturdy but elegant, with a little sparkle at the top edge and heavier shading around the heel and toe.",
+    "shading": "Use one or two bold shadow shapes per boot to define the ankle, instep, and toe, with minimal interior noise.",
+    "finish": "Give the crystal surfaces a glossy, gem-cut impression while keeping the edges readable and pixel-clean."
+  },
+  "preserve": [
+    "Two separate boots only, left and right, not joined into a single garment.",
+    "Open top cuffs at the ankle, with the opening clearly visible on each boot.",
+    "Blocky boot silhouette with a taller upper section and a wider foot section.",
+    "Front-facing inventory icon orientation and the original left-right spacing."
+  ],
+  "avoid": [
+    "Adding soles with tread, buckles, straps, studs, or stitching details not present in the sprite.",
+    "Turning the boots sideways, adding perspective, or merging them into a worn character view.",
+    "Using a background, frame, text, or any extra object around the boots."
+  ],
+  "faces": {
+    "minecraft:item/diamond_boots": {
+      "part": "left boot icon",
+      "direction": "A front-facing boot with a dark teal outline, a bright cyan shaft, a paler highlight on the upper leg, and a darker foot with a stepped toe and heel. The top edge is open and lightly rimmed, and the lower half bends inward at the ankle before widening into the foot."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8abf31c683474f0cb70f230905efaa8b434a823ce826128565cca6f48bb6e967",
+    "suggested_materials": [
+      "diamond"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "7cddbf8927b232a056448939ecab9328f6e6cf455423b5518312e55bbcb31146",
+      "identity": "7acf83e1b91aa85de86630dd0c6f1c64605dc93886c6312e559d655d93605d7b",
+      "art_direction": "255db151db9dadcfd5d3997003272219974d62a4f29c80aaee3c1e756b94a1de",
+      "preserve": "8cc1d05b7879c7d894d82830f4071a7e0ee4ad7f6a3ab820e58727a383847463",
+      "avoid": "ed062b193922e11ec47eb96a8f9e83cca2f0fcdeae8111023495347d6821f385",
+      "faces": "f399281ab011766d892ebfde4b04a90926057fb955e2c145599a2e9b9c35b4d7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

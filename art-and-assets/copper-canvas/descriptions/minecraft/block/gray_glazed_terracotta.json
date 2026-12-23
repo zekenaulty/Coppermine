@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/gray_glazed_terracotta",
+  "name": "Gray Glazed Terracotta",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone",
+    "fired_clay"
+  ],
+  "identity": "A glazed terracotta block with a hard, tiled ornamental pattern that reads as a flat stone-ceramic surface. The design is rotational and seamless for all six faces, so the block should feel like one continuous decorative tile when repeated.",
+  "art_direction": {
+    "composition": "Paint it as a dense geometric mineral mosaic: dark slate-grey fields broken by angular light-grey and blue-grey wedges, with a few stepped cross-like turns that keep the pattern visually balanced. Keep the surface flat and clean, with crisp tile seams implied only by the pattern rather than by raised relief.",
+    "palette": "Muted charcoal, cool grey, blue-grey, and pale stone-grey, with low contrast and a slightly weathered ceramic softness.",
+    "details": "The sprite should read as a repeating ornamental tile with interlocking arrow, notch, and corner shapes that continue cleanly across edges. Use subtle hand-painted variation inside each block of colour, but keep the overall design crisp and symmetrical enough to register instantly in-game.",
+    "character": "Cool, reserved, and architectural, like a workshop floor tile or fortress inlay with a quiet mechanical rhythm.",
+    "surface": "Use small broken shadow shapes and sharp faceted colour blocks rather than any organic texture or obvious brush motif.",
+    "repeatability": "Make the motif tile seamlessly so adjacent blocks align into a larger decorative pattern without a visible seam."
+  },
+  "preserve": [
+    "A single 16x16 square tile texture used on all six block faces.",
+    "The original dark grey base with scattered lighter grey and blue-grey angular patterning.",
+    "The flat, non-emissive ceramic look with no openings, hardware, or depth cues."
+  ],
+  "avoid": [
+    "Any literal carving, embossing, or relief that would imply a 3D raised pattern.",
+    "Warm hues, floral motifs, cracks, text, symbols, or unrelated metal fittings."
+  ],
+  "faces": {
+    "minecraft:block/gray_glazed_terracotta": {
+      "part": "seamless block face",
+      "direction": "A dark charcoal ceramic field broken by angular light-grey and blue-grey tile shapes, arranged as a continuous ornamental pattern that can rotate onto any side without revealing a separate edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "19dc2d9fd46041e591b03c05fb0796062d2ad7a947efc0a7591a9d3dfbbf25b1",
+    "suggested_materials": [
+      "glazed_clay"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "7e4fe3ee8d9335f9603045eab1e8cb646fd8cadbdddcf3227532932bf31d0942",
+      "identity": "b5861eb98c30e87c1d44cde0479878c0ea32326499d5dc9f5390b4b5799ed7ce",
+      "art_direction": "b443c3fdcbba10f0beefd1d09322b826770095272d97e1f0820a2263e1c92e24",
+      "preserve": "3de846883595460f1549e9e44643574abc3523d2e6d578e52dd66c59a4e34354",
+      "avoid": "3da9aa97bbf9211e46a201bdeb0745459c35c5f2e4096824f41d3474c8485008",
+      "faces": "d54a27605ead70ba1ae2e7dbce927ebf10b4db3a57056412a070fac1ecfddcbe",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

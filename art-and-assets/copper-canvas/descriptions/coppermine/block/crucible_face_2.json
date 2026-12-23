@@ -1,0 +1,64 @@
+{
+  "asset": "coppermine:block/crucible_face_2",
+  "name": "Crucible Face 2",
+  "family": "machinery.coppermine",
+  "materials": [
+    "stone",
+    "fired_clay",
+    "copper",
+    "netherrack"
+  ],
+  "identity": "A square crucible face with a dark recessed interior opening centered inside a light stone or clay surround. The opening is a simple rectangular mouth set into a thicker outer rim, with the lower interior edge warmer and brighter than the top.",
+  "art_direction": {
+    "composition": "Keep the centered opening, the thick surrounding frame, and the slight inward recess exactly as shown. Paint the surround as a sturdy built casing with a darker inner cavity and a warm bottom lip, using a few bold shadow shapes to sell depth.",
+    "palette": "Muted grey-brown casing with beige stone or clay tones, a near-black cavity, and a low ember-like warmth in the lower recess. Use subdued coppery warmth only as a subtle inner accent, not a bright glow.",
+    "details": "The face reads as a small furnace or crucible mouth: square, heavy, and inset, with the opening occupying the middle and the frame wrapping tightly around it. Preserve the strong contrast between the dark center and the lighter outer border, with the bottom of the recess slightly orange-brown.",
+    "character": "Sturdy frontier workshop machinery, practical and heat-worn, with a sober mineral look and just a hint of hot interior life.",
+    "surface_treatment": "Use chipped, matte planes with crisp edge lines and a little soot-darkening around the opening.",
+    "lighting": "Keep the inner cavity dark except for the warmer lower band; no external glow spills past the face."
+  },
+  "preserve": [
+    "Centered rectangular opening",
+    "Thick surrounding rim on all sides",
+    "Inset recess with visible inner cavity",
+    "Warmer lower interior band",
+    "Overall square silhouette"
+  ],
+  "avoid": [
+    "Extra ports, grates, handles, or side fittings",
+    "A round or flared mouth",
+    "Any text, markings, or decorative motifs",
+    "Strong glow halo outside the opening"
+  ],
+  "faces": {
+    "coppermine:block/crucible_face_2": {
+      "part": "front",
+      "direction": "The full crucible mouth face, including the outer frame and the recessed opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the warm lower band represents exposed embers, reflected copper, or a heated lining."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f67487af613f688260d7041a22df2e207c223bebfb2a6c72fbcc2068e890ab9e",
+    "suggested_materials": [
+      "heat-darkened ceramic"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "3385299713bc5fbf130c3f4a612c71a0b7be60b5b6527c44ac4351dab54fb941",
+      "identity": "b2dd7dd84e54dc271f6f1c6d642f1b80ad015487ae822e8f77b72f9775159155",
+      "art_direction": "6f91236a566c982696342cbf8ae648e4ccc081c128746366f98153a805cae92e",
+      "preserve": "f9d4e0d2e50f307b87b9b6bbcd96d2ccf4247cb6d70a754e00b0df8293da5465",
+      "avoid": "d761426fcc34e0f38abf923683708e0ee691b0de7d67409e72f5c46396e740e8",
+      "faces": "a344d135fe8ca51330028cafa659abc0c5be969a92e9781ebee63731d6f153e5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7f36ec15487728b41d18145b5685b518a5c363bb40f2a6fa8a155f50b3956949"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "asset": "create:block/flywheel",
+  "name": "Flywheel",
+  "family": "machinery.create",
+  "materials": [
+    "stained_timber",
+    "stone_brick",
+    "iron",
+    "gold"
+  ],
+  "identity": "A Create flywheel: a rotating wheel assembly with a central gear body and a slim axle connection. Its sprite is mostly the wheel hardware itself, with the axis parts continuing through the centre.",
+  "art_direction": {
+    "composition": "Build it as a compact mechanical wheel with a broad timber rim and a darker iron core, keeping the axle area thin and centred. Give the metal a few bright wear edges and the wood a warm polished sheen, while the mass of the wheel stays heavy and readable.",
+    "palette": "Warm honey-brown timber, muted brass-gold accents, and cool grey iron shadows, with the palette concentrated toward the centre and softened on the outer ring. Keep the overall look restrained and engineered, not decorative.",
+    "details": "The wheel reads as a stacked, blocky mechanism with a narrow vertical axis running through the middle and a darker inner housing below it. Use crisp seams, chamfered edges, and a few bold shadow shapes to separate the ring, hub, and gear case.",
+    "character": "Sturdy and purposeful, like a workshop flywheel built to store momentum rather than to look ornate. It should feel weighty, machined, and slightly worn from constant use.",
+    "surface": "Let the timber ring show long board grain and subtle plank joins, with darker joints where parts overlap.",
+    "metal": "Paint the inner mechanism as hammered iron with compact, angular shadows and small bright rim highlights on edges that would be touched by motion."
+  },
+  "preserve": [
+    "Keep the object recognisably a flywheel with a central axle connection.",
+    "Preserve the narrow vertical axis area and the stacked mechanical core at the centre.",
+    "Preserve the large wheel-like mass and the separate inner gear-case regions around it.",
+    "Preserve the silhouette as a compact rotating machine part with no added pipes, sockets, or attachments."
+  ],
+  "avoid": [
+    "Do not add extra openings, vents, handles, or fasteners not shown by the sprite.",
+    "Do not turn the flywheel into a full machine frame or a decorative emblem.",
+    "Do not introduce perspective, scenery, text, or background elements."
+  ],
+  "faces": {
+    "create:block/flywheel": {
+      "part": "outer wheel and hub",
+      "direction": "The sprite shows a broad horizontal wheel body with warm timber bands across the top and a darker mechanical core below, plus a bright narrow vertical axis line through the middle. Paint the wheel as layered wood and metal segments with clean separations, and keep the centre denser and darker than the rim."
+    }
+  },
+  "shared": [
+    "create:block/axis",
+    "create:block/axis_top"
+  ],
+  "uncertain": [
+    "The shared axis textures suggest a very slim shaft continuation, but the exact material treatment of that shared part is handled separately.",
+    "The lower dark region may be an underside housing or a shadowed gear block; keep it compact and mechanical either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c6c46281ff4b5a5c0bb63ad19c923a5df65287b262087fd971bf64c354559c83",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "94255f9ad0b76bec2e2e73c6dad01ee98371039cf77552c38382b0d1f019e334",
+      "identity": "ade01ef0f4ff7072c062b70687f2f5009773d4a7d84413cbedbb49db6c76ee09",
+      "art_direction": "0fc7622366e4a40e3cc4bb3e5892a048c76fb64f0f1e826a64169dbb4e511a1c",
+      "preserve": "bff1c33311422de132c0a94fbfca926e3d96069368d9bf27e4ef3f14c21a9fd0",
+      "avoid": "21d86d4c5df6567c044e93fcb0ba5a22c322c4502aaa5c2cef56b52eb3d95cd4",
+      "faces": "73feac2cd295e62b7df01da492c3402322bfe8b100ddf79f06c9853a8201aa64",
+      "shared": "b7ec3c8c65a93dc2bb70cf1decc965cd9da49c7b577f2da0f6790fdd8393bbd0",
+      "uncertain": "22174f525a4e1327f4f5df699ec9b079cb67e3bc28a0b38e2ba3149867bae09a"
+    }
+  }
+}

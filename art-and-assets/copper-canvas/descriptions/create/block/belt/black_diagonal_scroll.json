@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/belt/black_diagonal_scroll",
+  "name": "Black Diagonal Scroll",
+  "family": "machinery.create",
+  "materials": [
+    "leather",
+    "stained_timber",
+    "andesite_alloy"
+  ],
+  "identity": "A narrow belt scroll or wrapped strap panel shown as a tall rectangular sprite, with a dark diagonal banding pattern and lighter tan edge tabs at the top. It reads as a Create belt part with no openings, hardware, or separate moving components.",
+  "art_direction": {
+    "composition": "Keep the sprite as a flat, vertically oriented strip with the diagonal dark band running across the length and the small lighter attachments concentrated near the top. Paint it as layered strap material with crisp overlap shadows and a few compressed folds, not as a loose cloth banner.",
+    "palette": "Near-black charcoal, muted brown-black, smoky taupe, and a few pale beige highlights for the upper fasteners and worn edges.",
+    "details": "The surface should feel worn and compressed, with broken diagonal seams, faint stitching or pressed joins, and small matte highlights along the creases. Let the darkest bands stay broad and graphic, with only modest texture inside the lighter areas.",
+    "character": "Compact, utilitarian, and a little grimy, like a heavily used machine belt or scroll wrap in a soot-dark workshop.",
+    "contrast": "Use strong dark-light separation so the diagonal pattern remains readable at inventory scale.",
+    "wear": "Add subtle abrasion on the raised edges and at the upper tabs, but keep the silhouette clean."
+  },
+  "preserve": [
+    "Tall 16x32 sprite with a mostly black diagonal banded body.",
+    "Small lighter attachment tabs or capped ends near the top edge.",
+    "No windows, ports, holes, text, or extra fittings beyond the original layout."
+  ],
+  "avoid": [
+    "Bright colours or decorative ornament.",
+    "Loose fabric fringes, buckles, or mechanical parts not present in the original."
+  ],
+  "faces": {
+    "create:block/belt/black_diagonal_scroll": {
+      "part": "The full vertical body of the belt-scroll sprite, including the dark diagonal wrap pattern and the lighter top tabs.",
+      "direction": "Paint the body as layered blackened strap material with diagonal bands crossing the surface, and render the upper tabs as slightly lighter worn tips or clamps; keep the ends closed and opaque with no opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the item is ambiguous from the sprite alone; it may represent a belt component rather than a scroll in a literal paper sense."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f751fae8329514793eeff96da1306932e1e2158fe9cf16327070d2ea5e4344b5",
+    "suggested_materials": [
+      "tarred leather"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "34736d0857e85c124bbbe8500b95c779f343f47e61568e0ee27164ca59abca3b",
+      "identity": "75311765dadcc6a68b30edc7ed257634cffaef94ab2894b8e1f41c9a6a41da68",
+      "art_direction": "ea57e77b4d59fea7ee5e465c205f072f6384ec20ab745be473d7c51a1742b926",
+      "preserve": "1d90d6f12ae970343c23360513f2f11c7d238da2a2e9ab296af17a04e49e5360",
+      "avoid": "519e9679418d20166f10f690571734bcbde82689b3d9cb6f2bbf99eb2369bc6c",
+      "faces": "c97b133918c495434466524dbe28662f6fc37ff09e7d4cac5244bcfb3f35bc4c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ea59d5d0f1055798d3bf7dd8bf18c2c7fb9d630f8105fe811fc57662791f73dc"
+    }
+  }
+}

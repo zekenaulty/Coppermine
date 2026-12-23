@@ -1,0 +1,66 @@
+{
+  "asset": "minecraft:block/lantern",
+  "name": "Lantern",
+  "family": "architecture.lighting",
+  "materials": [
+    "iron",
+    "glass",
+    "copper"
+  ],
+  "identity": "A hanging lantern with a dark metal body, bright glass glow inside, a small top loop and a tiny lower hanger. The block sprite keeps a tall central lantern form with the lit core on the broad faces and slimmer side strips for the narrow faces; the item sprite shows the same lantern front-on as a single hanging object.",
+  "art_direction": {
+    "composition": "Keep the lantern compact and slightly tapered, with a rigid iron cage-like shell around a warm glowing core. Let the top loop and lower hook read as separate metal fittings, and keep the body cleanly centered with clear vertical symmetry.",
+    "palette": "Use cool graphite iron for the frame, pale amber glass for the lit body, and a small copper accent at the top fitting. The glow should read warm yellow-orange against the darker shell, with only subtle edge sheen on the metal.",
+    "details": "Paint the broad faces as a lantern chamber with a bright central glow panel framed by dark metal, while the narrow side faces stay slimmer and more structural. The top and bottom regions should remain small metal fittings, with the light contained inside the lantern body and no halo beyond its silhouette.",
+    "character": "A sturdy workshop lantern, practical and hand-forged, with a cozy furnace warmth rather than a magical flare. It should feel mechanical, well-worn, and neatly built.",
+    "lighting": "Keep the luminous center strongest in the middle and softer toward the edges, with the metal frame staying opaque and dark.",
+    "metal_finish": "Use fine worn highlights on corners and joins, but avoid ornate filigree; the silhouette should stay simple and readable."
+  },
+  "preserve": [
+    "Vertical lantern silhouette with a centered body",
+    "Small top hanging loop",
+    "Small lower hanger or finial",
+    "Warm illuminated center inside the body",
+    "Distinct broad-face and narrow-side layouts",
+    "No extra openings, ports, or side fittings"
+  ],
+  "avoid": [
+    "Glass panes that read as a window instead of a lantern chamber",
+    "Large decorative crown, handle, or chain",
+    "Spilled light halo outside the object",
+    "Extra cutouts or vents not present in the original"
+  ],
+  "faces": {
+    "minecraft:block/lantern": {
+      "part": "north, south, east, west",
+      "direction": "broad faces and narrow faces of the lantern body"
+    },
+    "minecraft:item/lantern": {
+      "part": "front",
+      "direction": "the whole inventory lantern, shown front-on with its hanging top and glowing body"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0334a0a9e0ddcf93e52a49d2b76f22cdb1fca04e240357d0353240d1af24514b",
+    "suggested_materials": [
+      "candlewax"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "f20c3abd15617ff9fdb6b7811b5af97af2e84a37ba730771b7430191c35a327d",
+      "identity": "04ca4d8db10d687aa61b4c44ff83277a1b9d253ef8d75cfd98529f5febcbf2bd",
+      "art_direction": "d9474297df1dc60e8c29dfc86b31e415a7027f6af71c01fcd6238ae4f6ce19fa",
+      "preserve": "4b40cb2912ca433ac0df24ba841b3781c2c88a9d3e9dd7f87fde1796fc4e6568",
+      "avoid": "cfee31b5b49734917435321539ea4d2036cb066c02cf7df5d48cf40b8bf3d7a3",
+      "faces": "52a71aa89b00b82a9894c230eb5759a6d7fa8872c66ec7d53b933c7bc675f132",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

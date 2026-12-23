@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/melon",
+  "name": "Melon",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A cut melon block: a square fruit with flat sides and a separate top face, both reading as juicy rind rather than carved parts. The side texture stays vertically banded, while the top texture becomes a mottled radial patchwork with no openings or hardware.",
+  "art_direction": {
+    "composition": "Paint it as a chunky, ripe melon with broad faceted color blocks and comic-plate shadow shapes, keeping the blocky voxel rhythm visible. Use soft, juicy transitions between greens and yellow-greens so the fruit feels fresh and dense without adding seams or stickers.",
+    "palette": "Lively lime, olive, and yellow-green with deeper green shadows and small warm highlights. Keep the overall value medium-bright and saturated, with only modest contrast.",
+    "details": "On the side sprite, show tall irregular vertical stripes and blotches that suggest rind bands, with darker green lanes alternating against brighter yellow-green panels. On the top sprite, arrange the colour as a mottled checker of uneven patches and a faint circular spread, like the cut top surface of a melon seen straight on.",
+    "character": "Fresh, plump, and garden-ripe, with a simple cheerful readability. The finish should feel moist and organic, but still graphic and clean for a voxel block.",
+    "surface": "Keep the texture broad and blocky, with a few sharp-edged shapes rather than fine speckling.",
+    "lighting": "Use even light and small local shadows only, so the rind pattern stays clear and flatly readable."
+  },
+  "preserve": [
+    "Square melon block silhouette and plain full-block coverage.",
+    "Side face with vertical banding; top face with mottled patchwork distinct from the side.",
+    "No stems, leaves, slices, seeds, labels, or carved openings."
+  ],
+  "avoid": [
+    "Do not turn the melon into a cut fruit wedge or add an edible interior.",
+    "Do not add any extra hardware, borders, or decorative motifs."
+  ],
+  "faces": {
+    "minecraft:block/melon_side": {
+      "part": "fruit side",
+      "direction": "A vertical rind field with irregular lime and olive bands, broken into chunky rectangular patches that read as stacked organic strips."
+    },
+    "minecraft:block/melon_top": {
+      "part": "top cap",
+      "direction": "A flat top surface made of mottled green-yellow blocks in a loose radial scatter, like the rind seen across the crown of the fruit."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7be76ed1ff4cab3453f67faaa1daa755b03a77a3ee0c299799a0f1750268233f",
+    "suggested_materials": [
+      "rind_flesh"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "f754c79fca6938c16091b99cb234211432ff74a4273563f25f56d2da758e7a4d",
+      "art_direction": "5c599664336fd41e1dcc0c32c438a77b8a2d64cd7565034b06b39c5e90521e02",
+      "preserve": "5e15d386019c2dd71c5ab085a88b00b9a89771800b474ab2d81bddd044e0600a",
+      "avoid": "fbfa871cf803c5cc21a474f7109f733f625bd3440e7bc71828d214f3c76e397e",
+      "faces": "29897183ed756881d5469fc2e9989e0ce9af718c2c53c9d06965c37b31f681e2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

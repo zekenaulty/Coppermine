@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/cave_vines_plant",
+  "name": "Cave Vines Plant",
+  "family": "flora.plants",
+  "materials": [
+    "foliage",
+    "organic"
+  ],
+  "identity": "A dangling cave vine plant, shown as a thin irregular strand with clustered leaflets and a few small hanging berry nodes, meant to read as a vertical hanging plant rather than a full stem. The lit version keeps the same silhouette and positions, with the berry points glowing warmly.",
+  "art_direction": {
+    "composition": "Paint the vine as a loose, asymmetric hanging strand with stepped leaf clusters and tiny berry accents spaced down the length. Keep the silhouette airy and cut-out, with empty space around and between the leaves.",
+    "palette": "Deep mossy greens with olive and muted yellow-green highlights, plus warm amber-orange glow in the lit texture. The unlit version stays subdued and earthy; the lit version adds bright ember-like points without changing the plant's overall colors.",
+    "details": "Use chunky leaf shapes with darker underside shading and crisp edges against transparency. The glow should sit only in the berry nodes, while the rest remains matte and vegetal.",
+    "character": "Spare, cave-grown and slightly wild, with a quiet bioluminescent accent in the lit state. It should feel delicate and natural, not ornamental.",
+    "lighting": "In the lit texture, make only the berry nodes glow with small bright cores and soft surrounding warmth; do not create a halo beyond the plant's shape.",
+    "silhouette": "Preserve the irregular hanging profile and the scattered gaps between leaf clusters so the plant reads clearly at a glance."
+  },
+  "preserve": [
+    "Thin dangling plant silhouette with clustered leaves and a few berry nodes",
+    "Same overall shape and placement in both textures",
+    "Transparent empty space around the plant",
+    "Lit state only changes the berries, not the plant's structure"
+  ],
+  "avoid": [
+    "Thickening the vine into a stem or stalk",
+    "Adding flowers, roots, pots, or extra branches",
+    "Turning the glow into an external aura or background light",
+    "Repeating a decorative pattern across the whole sprite"
+  ],
+  "faces": {
+    "minecraft:block/cave_vines_plant": {
+      "part": "full hanging vine",
+      "direction": "A narrow vertical tangle of olive-green leaf clusters and brownish vine segments, with a few small berry nodes tucked among the leaves and lots of transparent space around the strand."
+    },
+    "minecraft:block/cave_vines_plant_lit": {
+      "part": "full hanging vine, lit",
+      "direction": "The same hanging vine layout, but the berry nodes become bright amber-orange lights while the leaves and vine stay dark and natural, with no change to the cut-out silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "52ecb25b82bc26b419a03b0845ba452926386608ad5a26312e9ff67abdfd66f2",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "846ee0d219dd87982d45c5a2fecc5fbc9080b350c4f085a14f8c847346d7807c",
+      "identity": "06ccc36e96a82dd87f74811d2c9fb011f66d8eb225772ff0341e64a6077732ba",
+      "art_direction": "f2d29d1adc0fc4e3f64cec42010ae2f9af34d9d84c39f38df611bc64a54bbde0",
+      "preserve": "3a743bdaf6dbe0bbb123371267b05fd901b9628033e451b87d17527c5c49f892",
+      "avoid": "c5de038635b351da6687ef8ec7ad3df44b7a9eb5e7554833f23edf8f0352daa4",
+      "faces": "d463083bdccfbe497b531662c7ab89276e445b7a9f8eb896c6111bd76dc293bd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

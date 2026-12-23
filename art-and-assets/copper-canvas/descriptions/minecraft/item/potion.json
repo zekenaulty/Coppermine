@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:item/potion",
+  "name": "Potion",
+  "family": "items.goods",
+  "materials": [
+    "glass",
+    "iron",
+    "organic"
+  ],
+  "identity": "A small round potion bottle with a short neck, capped top, and a squat bulbous body tapering to a flat base. The overlay is the same bottle silhouette’s contents layer, with a separate fill shape inside the glass body.",
+  "art_direction": {
+    "composition": "Paint it as a clear, hand-blown vial with a compact neck and rounded shoulders, then give the liquid a bold, simple fill shape that follows the bottle’s inner contour. Keep the silhouette readable at a glance and let the glass edge and liquid mass do most of the recognition.",
+    "palette": "Use cool pale glass with soft blue-grey highlights, a small warm cap accent, and a vivid saturated liquid colour that can be tinted by biome use. Keep the metal or cork top restrained and the bottle body luminous but not glossy.",
+    "details": "The bottle should read as a tiny inventory icon with a distinct neck, shoulder, and lower bulb, while the overlay is only the internal potion fill and its little highlight shapes. Preserve the transparent glass impression with a few faint streaks and a bright rim along the edge.",
+    "character": "Give it a clean alchemical feel: practical, slightly arcane, and neatly made rather than ornate. The bottle should feel sturdy enough for adventuring, with the liquid as the most expressive element.",
+    "overlay_handling": "On the overlay texture, paint only the liquid mass and its small highlight blocks; leave the outer bottle shape to the base texture."
+  },
+  "preserve": [
+    "The bottle’s overall flask silhouette with a short neck above a round body.",
+    "The separate cap/top area at the mouth.",
+    "The glass container remaining transparent around the filled potion interior.",
+    "The overlay texture acting only as the internal liquid layer, not redefining the bottle outline."
+  ],
+  "avoid": [
+    "Do not add extra handles, labels, seals, or side fittings.",
+    "Do not turn the bottle into a vial with a long neck or a wide jar shape.",
+    "Do not place any markings or decorative text on the glass."
+  ],
+  "faces": {
+    "minecraft:item/potion": {
+      "part": "bottle body and neck",
+      "direction": "A compact glass flask with a narrow neck, rounded shoulders, and a bulbous lower body, finished with a small top closure and simple translucent highlights along the glass edge."
+    },
+    "minecraft:item/potion_overlay": {
+      "part": "liquid fill",
+      "direction": "A separate inner fill shape that sits inside the bottle body, with blocky highlight patches and no outer glass outline, showing only the potion contents."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the cap is intended as cork or metal in the original sprite; keep it as a small top closure without emphasizing the material too strongly."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4535a11d5c37bd35bf8e465fa5d59697318cd487dff1369981f5f89197fbfdae",
+    "suggested_materials": [
+      "cork"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "ffeee7d587fd32fe320352de3fb5f0f7a5eefd2f6fcba6282ea39564e02d93e3",
+      "identity": "fd449cb1a9e04fdc0b716af2bc4319c4aa0a38e5b9af70df8fd2d2f06b74e439",
+      "art_direction": "be0b6f420109b73d8a53e092503bf2dc5cc6dcc25bc7f2abc94839892f023808",
+      "preserve": "8b54fd0eb90e48259341b109422642038f28c034863db936dbced7a8147f0b63",
+      "avoid": "ace1656b810981989d0ff891540e7e2f5826e3cde1c3c729f77e279c8e6b36f5",
+      "faces": "8e68dceabbee09a2aaf0da8bd051b7ff0d079cdf559f1a103dc41da4b5c08447",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "10336ae614458b74e235e720b97ad40049fe2de195a4a39b942dc9d46aaef1df"
+    }
+  }
+}

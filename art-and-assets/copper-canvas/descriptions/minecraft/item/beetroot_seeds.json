@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/beetroot_seeds",
+  "name": "Beetroot Seeds",
+  "family": "items.goods",
+  "materials": [
+    "organic",
+    "soil"
+  ],
+  "identity": "A small loose seed item for beetroot, shown as a few scattered seed kernels on transparent space. It reads as a compact, irregular handful with no container or stem, and the silhouette depends on several separated seed clumps.",
+  "art_direction": {
+    "composition": "Paint it as four tiny seed clusters floating apart on clear transparency, each cluster made of a few chunky angular kernels with soft rounded edges. Keep the forms simple and discrete so the item remains readable at inventory size.",
+    "palette": "Earthy tan, muted brown and deeper olive-brown shadows, with a natural seed-like variation rather than a uniform tone.",
+    "details": "Use small highlight planes on the upper faces and darker undersides to suggest dry seed coats. Leave plenty of empty alpha around the seeds, and keep the whole sprite sparse and lightweight.",
+    "character": "Plain, rustic, and agricultural, like freshly threshed seed saved for planting.",
+    "shape_language": "Keep each kernel tiny and bean-like, with slightly irregular angles and a few darker ends.",
+    "readability": "Make the separate clumps clearly distinct so the item stays recognizable even at a glance."
+  },
+  "preserve": [
+    "A handful of small beetroot seeds with separated clumps.",
+    "Transparent empty space around and between the seed clusters.",
+    "No added tool, pouch, plant, or background."
+  ],
+  "avoid": [
+    "Do not turn the item into a full beetroot, a crop sprig, or a pile with a base.",
+    "Do not add text, borders, or any container shape."
+  ],
+  "faces": {
+    "minecraft:item/beetroot_seeds": {
+      "part": "seed clusters",
+      "direction": "A sparse arrangement of four tiny seed clumps, each a few rounded triangular kernels in tan and brown with simple shadowing and open transparent gaps between them."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d67f038816c6a6a945d69b97f3db128c0dafaa6c9f4179e07ef55a66ed93893f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "45a52f64de575d169b5616b1cb5fe777a535e578f13822b79833304538b430e6",
+      "identity": "54a0f55aa6152679846a4b5f3e3d10fa4cb324fa6f375c9237cac5662445ee0e",
+      "art_direction": "8876a518fa609b5990e431848ecc069558dec902d65582ed6016cbcd0f5c864d",
+      "preserve": "310619ca8592b2db9569c5b6c18bfcff5323c00a5fa6eb87e4913878b5f52661",
+      "avoid": "416d36dc98b1c83ce61ed883697b14f176308008956c0d3d3d68dd111a1f9aee",
+      "faces": "75ae9dd069d90d66619b464c124c9f521c7b25587eb37bab5ba00fc15f45637b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

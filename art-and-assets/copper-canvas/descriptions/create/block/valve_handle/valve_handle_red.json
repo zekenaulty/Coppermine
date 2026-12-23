@@ -1,0 +1,53 @@
+{
+  "asset": "create:block/valve_handle/valve_handle_red",
+  "name": "Valve Handle Red",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "redstone"
+  ],
+  "identity": "A small red valve handle knob with a square, inset top face and a short vertical stem below it. It reads as a simple industrial control piece rather than a wheel, with the handle centered and no extra openings.",
+  "art_direction": {
+    "composition": "Keep the form compact and blocky, with the upper knob broader than the stem and the top recess clearly centered. Use crisp chamfered edges, a slightly worn metallic shaft, and a saturated red body that feels bolted into a machine.",
+    "palette": "Deep machine red with dark maroon shadows, cool grey iron on the stem, and a few pale worn highlights on edges. Let the red dominate, with the metal reading as a functional core rather than a second main colour.",
+    "details": "Paint the top as a flat red cap with a darker inset square that suggests the turned handle seat. The lower section should be a short iron shaft with a muted, brushed finish and a hard transition where it meets the red housing.",
+    "character": "Compact, sturdy, and purpose-built, like a hand control on a press or pipe system. It should feel slightly worn from use but still precise and readable at a glance.",
+    "lighting": "Use small edge highlights and a restrained contact shadow under the cap to keep the control legible without making it look glossy."
+  },
+  "preserve": [
+    "Single centered valve handle silhouette with a square top and a short vertical lower stem.",
+    "The dark inset on the upper face, placed in the middle of the top surface.",
+    "The object’s plain, functional industrial read with no added knobs, holes, or side fittings."
+  ],
+  "avoid": [
+    "Do not add a circular wheel, spokes, or a lever arm.",
+    "Do not introduce extra sockets, pipes, bolts, or decorative markings not present in the sprite."
+  ],
+  "faces": {
+    "create:block/valve_handle/valve_handle_red": {
+      "part": "top cap",
+      "direction": "A square red top plate with a darker centered recess and a slightly raised border, finished in smooth painted metal with hard pixel-clean edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fc8349b5fad7cfc1a8986d2cccca1ca427607256449689b32d063623f8eeb041",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "c13af300818715b454cacba2119c059ec4799fc2efee0fd5b08551d2c2b1103d",
+      "identity": "64df047674efc38eac810db819c4097e248d144341e4bf51fdd65d2f1568df7d",
+      "art_direction": "055b75a91233a227cbab3fc2fde0b939b656605116521baf592e9fe321929a2b",
+      "preserve": "d9eb75b9a0a956aea8acf7dfb06259351684cc9b3a5cab1baec8bad497b1ad20",
+      "avoid": "97b4eeff3e87c588e27163b837dafdbf25be4f9c4a11ed717cc3ae1846edf6dc",
+      "faces": "a3241ea2bbfb3cefbf1ae8cda123a382df4208ca88de81dff2b5e951d8baba75",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

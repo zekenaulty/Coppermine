@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/creeper_banner_pattern",
+  "name": "Banner Pattern",
+  "family": "items.goods",
+  "materials": [
+    "paper"
+  ],
+  "identity": "A single inventory icon for the Creeper banner pattern: a small folded paper template with a cut-out or printed creeper-like emblem centered on it. It reads as a flat pattern item, not a usable tool or container.",
+  "art_direction": {
+    "composition": "A compact, slightly tilted paper plaque fills most of the square, with a pale cream body and a darker tan backing edge peeking around the upper and right sides. The central motif is a bold, blocky creeper-like silhouette set into the paper as a darker emblem with light interior shapes.",
+    "palette": "Cream paper, muted tan, and soft grey-brown shading, with crisp contrast and no background scenery. Keep the item bright and readable against transparent space.",
+    "details": "Preserve the small, irregular paper edges and the layered look of a banner-pattern card, with the motif sitting centrally and dominating the icon. Use chunky angular shading and a few broken strokes to suggest folded thickness and worn craft-paper texture.",
+    "character": "Precise, utilitarian, and a little archaic, like a guild stencil or artisan template kept in a tool drawer.",
+    "finish": "Paint it as a flat inventory icon with clean transparent margins, not as a scene or document page.",
+    "motif": "Keep the central creeper-like form abstract and emblematic, with clear blocky geometry rather than character detail."
+  },
+  "preserve": [
+    "Single paper pattern item with transparent background.",
+    "Central creeper-banner emblem occupying the middle of the sprite.",
+    "Slightly irregular folded-card silhouette and layered edge reads."
+  ],
+  "avoid": [
+    "Adding text, labels, seals, or extra symbols.",
+    "Turning it into a banner, map, or book page.",
+    "Introducing metallic fittings, handles, or any functional opening."
+  ],
+  "faces": {
+    "minecraft:item/creeper_banner_pattern": {
+      "part": "entire inventory icon",
+      "direction": "A small cream paper template with a darker tan offset edge and a centered blocky creeper emblem made from pale and brown shapes, all cut cleanly to the item silhouette. No glass, fire, or opening is shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale central area is intended as cut paper or printed ink; treat it as a bold paper emblem either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2e5f82534d9e5f005bbef47350a85899c78acb491746ff60e8accc73aa720ca4",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "fab0ace1197b9531dd90046bc86a76a0e185fd1d93ec849c30825ecd245d8f12",
+      "identity": "5071cd17e24093bf8570eaaef3f4c8fe0f71453cc4b14980b638d682369ba0bd",
+      "art_direction": "5574c006401b13a96a0acdeb543355fee0d681496069723f2744c9647bba3395",
+      "preserve": "4aa8b8bdbf82e7a9fee8854c0a401a2f6b4eaf2e480bb5d3c48d664597b4ecd8",
+      "avoid": "f875c1aaed311ef39783f7b3c1a333bb712fd7852a3a2146b6513db5db29cf3f",
+      "faces": "0d43d0fe1e597a8e15a3e2fd19848307109534f230203e217c0adea35841cacb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ab2220f15eee5a6d7b987443e160bd5787effa3406c079d98fae18f4d864d87f"
+    }
+  }
+}

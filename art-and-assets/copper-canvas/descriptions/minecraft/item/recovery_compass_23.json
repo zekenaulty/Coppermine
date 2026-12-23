@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/recovery_compass_23",
+  "name": "Recovery Compass 23",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "crystal",
+    "redstone"
+  ],
+  "identity": "A compact recovery compass item shown as a round metal instrument with a dark central face and a bright cyan needle-like inlay. Its silhouette is a circular bezel around a recessed core, with the compass state read from the angled turquoise highlight across the face.",
+  "art_direction": {
+    "composition": "A flat, centered inventory icon with a heavy ring frame and a darker inner disk, keeping the object crisp and symmetrical. The luminous directional element cuts across the face as the main accent, while the rest stays mechanically restrained.",
+    "palette": "Cool iron greys and charcoal black balanced by a vivid cyan-blue glow, with small white highlights on the rim and center. Keep the overall mood technical and precise, with strong contrast against the dark core.",
+    "details": "Paint the outer rim as stepped iron segments with bright worn edges and a few pale chips. Set the interior as a deep shadowed cavity with a clean turquoise directional bar and a small pale marker at the lower center.",
+    "character": "Precise, tool-like and slightly mysterious, like a recovered instrument from a clockwork expedition kit. It should feel engineered rather than magical, with the glow controlled and minimal.",
+    "lighting": "Let the cyan element read as an internal luminous insert, not a bloom or halo.",
+    "finish": "Use sharp ink contours and small polished highlights to separate the ring from the dark interior."
+  },
+  "preserve": [
+    "Circular compass silhouette with a surrounding metal bezel.",
+    "Dark central face recessed inside the ring.",
+    "Bright cyan directional inlay crossing the face diagonally.",
+    "Small pale center mark near the bottom interior.",
+    "No added hands, text, numbers, or extra openings."
+  ],
+  "avoid": [
+    "Large soft glow spilling beyond the object.",
+    "Wood, cloth, or decorative ornamentation.",
+    "Extra needles or multiple compass arms."
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_23": {
+      "part": "outer bezel",
+      "direction": "A round iron rim with stepped grey segments, bright worn corners, and a few darker joints, framing the instrument like a compact mechanical ring."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "595a738d56f8e58cdc1ae3e418b1a3bf2beb407909e9f7de883c9729e91e22fa",
+    "suggested_materials": [
+      "glowing crystal"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "ce457fdd755e99fd502f61f86cec1fa5ac729c9df98346d30c7ee964e95a6740",
+      "identity": "efa16a39f7e4c7e4943bb328ef414809a309940be784522d9915f497b6d1d6ce",
+      "art_direction": "6167b3c4049deb7c2e4ed2fbb4a236bc7b197203291f6eb9b4ea9ff01c79a2c0",
+      "preserve": "36470446738e5c3dd95db151c02617005c6189bd7c988f691ea3947f344653f4",
+      "avoid": "c8758bbab084f2eae4407798e9a31967d78d32d3db05a286b673b73f08086813",
+      "faces": "34a4cff3d92666a2a4472feab157edbdb0c74431bf148f748a29971ae65b570e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

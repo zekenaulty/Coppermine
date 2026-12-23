@@ -1,0 +1,77 @@
+{
+  "asset": "minecraft:block/grass_block",
+  "name": "Grass Block",
+  "family": "terrain.soil",
+  "materials": [
+    "soil",
+    "foliage",
+    "ice"
+  ],
+  "identity": "A grass block: a cube of dirt with a grassy upper cap and green turf wrapping the upper band of the four vertical sides, plus a snowy variant that swaps the top cap for a pale snow layer while keeping the dirt side body. The block reads as a simple terrain cube with no openings, fittings or extra protrusions.",
+  "art_direction": {
+    "composition": "Keep the cube as a plain terrain block with a crisp green crown on top and a short grass fringe along the upper edge of the side faces, then let the lower side remain mostly brown dirt. The snowy version should preserve the same silhouette while replacing the top with a thin cold snow cover that sits flat across the full square.",
+    "palette": "Earthy umber and sienna below, fresh spring greens above, with a cool pale blue-white snow layer in the winter variant. Use soft biome-tinted variation in the grass and restrained darker seams where the turf meets soil.",
+    "details": "On the top face, paint a dense but simple carpet of short grass blades with scattered tonal shifts and a few darker gaps, leaving the surface readable as a flat square. On the side faces, show a grassy overhang at the top edge above speckled dirt; for the overlay, keep only the grass fringe and blade tips, and for the snow texture, replace the top with smooth snow and a frosty lip that still reveals the dirt side beneath.",
+    "character": "Clean, lively, and natural, like a well-kept patch of hillside turf cut into a block. The mood should stay simple and legible, with gentle hand-painted variation rather than heavy texture noise.",
+    "top_read": "Make the top feel like a living turf mat, with short blades clustered in uneven tufts rather than a repeating pattern.",
+    "side_read": "Let the upper green band slightly overhang the dirt visually, so the block still reads instantly as grass over soil.",
+    "snow_variant": "Treat the snowy top as a thin cold crust laid over the grass block, bright and matte, without changing the side layout."
+  },
+  "preserve": [
+    "Cube silhouette and flat square top.",
+    "Green grass band around the upper rim of the four side faces.",
+    "Brown dirt body on the lower side faces.",
+    "Separate snowy top variant with the same side layout.",
+    "Biome-tinted grass appearance on the top and overlay textures."
+  ],
+  "avoid": [
+    "Adding stones, roots, flowers, or other landmarks that would change the block's plain terrain read.",
+    "Turning the side overlay into a full side illustration instead of a thin grass fringe.",
+    "Introducing openings, hardware, or carved edges.",
+    "Making the snow variant alter the side body or add extra snow drifts beyond the top cap."
+  ],
+  "faces": {
+    "minecraft:block/grass_block_side": {
+      "part": "north, south, east, west",
+      "direction": "Each side face shows the lower dirt body and, across the upper strip, the grass-covered rim that wraps around the block. Paint the dirt as mottled earth with a clear horizontal transition into the green turf band at the top."
+    },
+    "minecraft:block/grass_block_side_overlay": {
+      "part": "north, south, east, west",
+      "direction": "This is the translucent grass fringe that sits over the top edge of the side faces, showing only the blades and hanging edge of turf. Keep the shape narrow and irregular, with no dirt body underneath in the overlay itself.",
+      "kind": "guided"
+    },
+    "minecraft:block/grass_block_snow": {
+      "part": "north, south, east, west",
+      "direction": "The side face keeps the same dirt body and upper edge layout, but the top is visually capped by pale snow and a frosty lip. Show a cold white-blue top edge that reads as a snow layer resting on the block."
+    },
+    "minecraft:block/grass_block_top": {
+      "part": "up",
+      "direction": "The top face is a full square of grass viewed from above, filled with short blades and subtle tonal clumps. Keep the surface even and closed, with only organic variation in the turf texture."
+    }
+  },
+  "shared": [
+    "minecraft:block/dirt"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "374530bbfd984f50ee2918f64fc2605769fe5d411e189514cd1f0b22ca6e9ef8",
+    "suggested_materials": [
+      "turf"
+    ],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "c7370504985a4b3eea73ed6170287eef21cda59e6a083f3f44faedcfbbd4f714",
+      "identity": "2c0ec8b69d3bd82b7791f272bd12555944c0be7549c365d4a6babcf7af6788a0",
+      "art_direction": "32d4452247ecd03bd9914d687b1958ff147a6d2985a161ef263c918be266a292",
+      "preserve": "1840b8a619bcd3a8ea85b689b62652e177d7f89877a869ff1ccfb86280ba5ca7",
+      "avoid": "72b90690f466ff8ae79c8715dc869ba1b4f751fb4453efdad2bb1bd4c03fb5ee",
+      "faces": "a097e671cf8de8698af2e8e12a7ac823c2c20ff8aa349b283aaf1ca41384f18e",
+      "shared": "10bd518145c05875d837382d75fa42ae5fee233bda92ffea9d01e97e4b603d69",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

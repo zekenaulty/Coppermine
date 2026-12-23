@@ -1,0 +1,56 @@
+{
+  "asset": "create:item/cardboard_sword",
+  "name": "Cardboard Sword",
+  "family": "items.tools",
+  "materials": [
+    "paper",
+    "stained_timber"
+  ],
+  "identity": "A simple cardboard sword item, shown as a short diagonal blade with a blocky guard/handle base at the lower-left and a pointed tip toward the upper-right. The silhouette is narrow and toy-like, with one clear grip end and no extra openings or fittings.",
+  "art_direction": {
+    "composition": "Paint it as a cut-and-fold cardboard prop with flat panels, taped-looking edges, and a few stepped facets to keep the chunky voxel read. Give the blade broad planar faces and the grip end a slightly darker, denser block to separate handle from blade.",
+    "palette": "Warm tan and honey-brown cardboard tones with lighter beige highlights on the upper facets and deeper brown in the lower-left grip and underside. Keep the contrast modest and matte, with gentle paper-like variation rather than strong wear.",
+    "details": "Use soft corrugation cues and subtle crease bands to suggest folded cardboard without adding printed markings. Let the edges read as slightly compressed and frayed in places, but keep the overall shape clean and readable as a handmade sword.",
+    "character": "A playful makeshift training sword, more craft-room than battlefield, with a light improvised feel.",
+    "surface": "Add faint panel shifts and tiny tonal breaks to imply stacked cardboard layers along the shaft.",
+    "edge_treatment": "Sharpen the point and the lower-left block with darker contour accents so the item reads clearly at inventory size."
+  },
+  "preserve": [
+    "Diagonal sword orientation from lower-left hilt to upper-right tip.",
+    "Single continuous blade shape with a compact handle/guard mass at the lower-left end.",
+    "No openings, sockets, or separate moving parts."
+  ],
+  "avoid": [
+    "Metal sheen or sharp forged weapon detailing.",
+    "Printed text, logos, labels, or heavy battle damage."
+  ],
+  "faces": {
+    "create:item/cardboard_sword": {
+      "part": "full item sprite",
+      "direction": "A single diagonal cardboard blade with stepped tan panels, a darker brown grip block at the lower-left, and a lighter pointed tip at the upper-right; the surface is flat and matte with simple cardboard shading and no openings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3586b5f89aa8cc287fc09a68c4e58836f021d7c93cd6b2961cee403751ff59d3",
+    "suggested_materials": [
+      "cardboard"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "552fbe6e7d47cc8e1dfbb2fd6544e588bf97f76778bb074c17a4e9610a889a4b",
+      "identity": "7b302150331c0bbf64419debb7942a131b4f0ec37160681a3ea6f472997b3d35",
+      "art_direction": "95c4c37c62690d61c0cac13bbbd99506f7925739ea0be1fe3846796fcc6c9ee7",
+      "preserve": "cd6f98c93e61ed2e592df2e295f872edf3acd7e9f8f1a22abbf7430632338887",
+      "avoid": "013d343f01268fafb8a1710bb9d1b10e1a054a3300b5f82bcc97e12d400ff2c7",
+      "faces": "677c60c1ab34b759df80208ae65209e1641fe6ea2fe0a6530bc320f2504b02d5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

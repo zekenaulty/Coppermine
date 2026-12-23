@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/industrial_iron_block",
+  "name": "Block of Industrial Iron",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A solid industrial iron block, a heavy machine-grade cube with a distinct top face and matching wrapped side faces.",
+  "art_direction": {
+    "composition": "Keep the block as a compact square mass with a framed perimeter and a recessed central panel on both the side texture and the top texture. The design should read as layered pressed plates rather than an open machine part.",
+    "palette": "Use cool graphite grey, smoky steel, and paler worn iron highlights, with slightly darker seams and softened mid-greys in the recesses. Keep the look matte and industrial, with only small bright edge catches.",
+    "details": "The side face shows a squared border, then a broad inset field built from stepped iron plates and shallow concentric framing, with the center slightly darker than the rim. The top face shows a similar framed square with a vertical industrial plate motif, reading as pressed metal and not as a window or hatch.",
+    "character": "Make it feel sturdy, engineered, and utilitarian, like a forged structural block from a clockwork foundry. The surface should feel worn at contact points but otherwise clean and deliberate.",
+    "surface_treatment": "Use crisp chamfered edges, subtle rivet-like pixel accents, and a few muted scuffs to suggest handled metal without adding extra hardware.",
+    "shadowing": "Group the recess shadows into a few bold shapes so the center panel feels recessed while the outer rim stays readable at a glance."
+  },
+  "preserve": [
+    "Solid cube silhouette with no openings, cutouts, or protruding fittings.",
+    "Side texture must read as the four vertical faces of the same block, and the top texture must stay a separate top surface.",
+    "Keep the framed industrial panel layout and the strong central inset on both textures."
+  ],
+  "avoid": [
+    "Do not add vents, bolts that imply separate attachments, handles, pipes, or seams that break the block into smaller parts.",
+    "Do not introduce glass, glow, rust blooms, or decorative ornamentation."
+  ],
+  "faces": {
+    "create:block/industrial_iron_block": {
+      "part": "wrapped side face",
+      "direction": "A square iron panel with a darker outer frame, a recessed inner field, and layered stepped bands that pull the eye toward the center. The sprite shows broad cool-grey plates with faint wear on the edges and no opening or fire."
+    },
+    "create:block/industrial_iron_block_top": {
+      "part": "top cap",
+      "direction": "A matching iron top with a framed border and a vertical central plate arrangement, like pressed sheet metal laid into a square housing. The face is all solid metal, with pale worn highlights on raised edges and no opening or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0907ecb2c3bfdb8f50f39c2005a5de749db83054c2bcae8d904839b1c2c22b70",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "6b6c2c84f27be739efc32c9411fecdcd95b51a64243dc6da99e49bc3b0162b31",
+      "art_direction": "8002c15ecb2f45cf9cf0187b6227308b7c926fed06eadaa88f5a63a1ccd1fb80",
+      "preserve": "0beb5adc7484cc19b3f6ecdce75b762b57974c836fa396da46ce438a7672aeb2",
+      "avoid": "6fe509dad3a6831b0d925bf1b3e7a217dade78fab71f505bf202c0281ad9d1ae",
+      "faces": "25757e6908bee5dfe47ea023cee4b289cd6982f86075355b699a2075d6f289a1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

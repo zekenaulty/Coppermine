@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/spring_cell_core",
+  "name": "Spring Cell Core",
+  "family": "machinery.coppermine",
+  "materials": [
+    "iron",
+    "brass",
+    "copper"
+  ],
+  "identity": "A compact cylindrical spring cell core, read as a metal cartridge with a dark central chamber and capped ends.",
+  "art_direction": {
+    "composition": "Front-on inventory icon of a short stacked device: bright metal caps at top and bottom, a darker outer body, and a warm brass core visible through the center. Keep the silhouette strictly rectangular in the sprite, with the middle segment visually heavier and the caps slightly protruding.",
+    "palette": "Cool graphite and pale iron with muted brass-gold accents, a little warm brown in the core, and tiny worn highlights on edges.",
+    "details": "The top and bottom are silver-grey caps with crisp dark edging, while the center is a layered brass column broken by a darker vertical band. Paint the core with alternating light and shadowed metal facets so it reads as a sprung mechanism rather than a solid ingot.",
+    "character": "Practical and engineered, like a compact energy cell from a frontier workshop, with clean wear and no ornamental flourish.",
+    "surface_treatment": "Use small chamfers, edge shine, and restrained contact wear on the caps and band edges; keep the central brass slightly duller and more mechanical than decorative.",
+    "value_structure": "Hold the outer body in darker midtones so the bright end caps and pale central band separate clearly at inventory size."
+  },
+  "preserve": [
+    "Single small cartridge-like object with a dark outer body.",
+    "Bright metal cap at the top and matching cap at the bottom.",
+    "Central vertical core visible in the middle of the object.",
+    "No openings, sockets, handles, or side attachments.",
+    "Straight-on icon silhouette as a compact upright block."
+  ],
+  "avoid": [
+    "Do not add screws, gauges, pipes, or exposed wiring.",
+    "Do not turn it into a lantern, battery, or flask shape.",
+    "Do not make the center transparent or glass-like."
+  ],
+  "faces": {
+    "coppermine:item/spring_cell_core": {
+      "part": "Whole sprite",
+      "direction": "front view inventory icon; the top cap, central spring chamber, and bottom cap are all visible in one upright stacked silhouette"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "90d174071e4fa9f9923df30dfd71e3d7560ae6d35254dab928f0427ffca73fb7",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "55f66e08c38b53e364a890d8019303f8eec2722329b9a09ae4f70d738eb12f34",
+      "identity": "7df170643612c1770dbe5af6ab6b1526cfebe5733612bed691affb924639103a",
+      "art_direction": "9f892408d53fa79f5007562627384564aea119f1ec1041b9fb555cc45347c91d",
+      "preserve": "ba89d5c839b6004d767fdbc838d593d7424e5e634da225de8692728824376bba",
+      "avoid": "6b923e84c2f45f293de9ac0abb452d5964fee5c3befa9e922854205f56a4f535",
+      "faces": "44a2ae25a64d9b81237387fbce9e8a8922ec0cff77521af2fc376bfc4c4ffcc7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

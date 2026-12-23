@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/polished_granite",
+  "name": "Polished Granite",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "Polished granite block, a single solid cube with the same stone face used on all sides. It reads as a compact, uniform building block with no openings, fittings, or directional features.",
+  "art_direction": {
+    "composition": "Tight, evenly tiled stone surface with broad pixel facets and soft mottled variation across the whole square. Keep the block visually calm and seamless so it repeats cleanly from face to face.",
+    "palette": "Warm rosy brown granite with muted clay-red and beige-grey flecks, slightly darker in the recesses and a touch lighter on raised facets.",
+    "details": "Paint a hand-smoothed mineral surface with clustered speckling and blocky facet shifts rather than cracks or veins. The texture should feel polished but still stony, with subtle tonal patches and no strong border.",
+    "character": "Solid, earthy, and quietly refined, like a quarried block that has been rubbed smooth by craft rather than by shine.",
+    "surface_rhythm": "Use irregular pixel clusters to suggest polished mineral grain, keeping the pattern low-contrast and non-repeating at a glance.",
+    "lighting": "Keep the illumination even and neutral, with only gentle local shading inside the mottled stone planes."
+  },
+  "preserve": [
+    "Single cube block with one seamless stone texture applied to every face.",
+    "No seams, holes, frames, hardware, or distinct top/bottom markings.",
+    "Overall silhouette remains a plain full block."
+  ],
+  "avoid": [
+    "Do not add veins, crystals, chips, mortar joints, or carved geometry.",
+    "Do not make the stone glossy, wet, metallic, or glassy.",
+    "Do not introduce directional features that would make one face read differently from another."
+  ],
+  "faces": {
+    "minecraft:block/polished_granite": {
+      "part": "shared block face",
+      "direction": "A warm granite plane with softly mottled rose-brown stone, scattered beige-grey flecks, and slightly darker patches that break up the surface without forming a pattern. No opening, glass, or fire is shown; it is a solid mineral face meant to tile evenly on every side."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "95ed4739a100cb7574bda9ea44ce30685b429c7b0b582ce38c5f4793eb346bbc",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "a8432af19461e39c6f612c3ceaf5758232f919c0f83c122618e8934bf5c9a1c5",
+      "art_direction": "07427e355fefacdda854d4b7a470afe67a9b34b6ecace6d4ef84f14e99664ed0",
+      "preserve": "127674004a7f0dc449fe6e59169dd168d635bb56052d1678568e2685b56c932b",
+      "avoid": "e59d0ad9b3b139e4b8a8020f822bcb6bf29f9fc2bb4e519ce0f756e8372f5b18",
+      "faces": "0945d073db74b9d85c10216168fd48c6a90cd5f8c9678fdb0fe9116cccf07096",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

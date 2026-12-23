@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/armor/chestplate/damper_1",
+  "name": "Damper 1",
+  "family": "items.wearables",
+  "materials": [
+    "paper"
+  ],
+  "identity": "A chestplate armor texture with an almost entirely empty sprite, marked only by two small square cutouts/slots positioned low and separated left and right.",
+  "art_direction": {
+    "composition": "Keep the canvas mostly blank and flat, with the two small pale square marks as the only readable features. Treat them as simple inset highlights rather than a pictured object, preserving their spacing and low placement.",
+    "palette": "Predominantly vivid magenta placeholder field with two soft cream-yellow squares; minimal contrast and no added shading beyond tiny edge softness.",
+    "details": "The sprite reads as a deliberately sparse armor icon, with no straps, seams, or chest contours visible. Paint the two squares as crisp, even blocks with slight hand-painted softness at the edges, leaving the rest empty.",
+    "character": "A placeholder-like, utilitarian sheet with a playful unfinished workshop feel, as if the component is awaiting final plating.",
+    "edge_treatment": "Let the blank field remain uninterrupted to the canvas edges, with no border or frame.",
+    "marking_style": "Make the two squares slightly imperfect and hand-painted, but keep them geometric and clearly separate."
+  },
+  "preserve": [
+    "This is a chestplate armor item texture.",
+    "The sprite is almost entirely empty except for two small square marks.",
+    "The two marks sit low in the sprite and are spaced apart left and right.",
+    "No new straps, openings, ornaments, or chestplate contours."
+  ],
+  "avoid": [
+    "Adding any visible body outline, paneling, or armor plating.",
+    "Turning the marks into buttons, vents, or sockets.",
+    "Introducing extra symbols, gradients, or background elements."
+  ],
+  "faces": {
+    "coppermine:item/armor/chestplate/damper_1": {
+      "part": "The whole chestplate icon field, including the two small low-positioned square marks.",
+      "direction": "Front-facing inventory sprite; paint the field as a flat magenta plane with two small cream square accents near the lower half."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the two squares are purely placeholder markers or represent tiny structural details of the armor item."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9d344614553452700100fe7363c6c47d2e7c2fe0a025667116fe3f89f95eba38",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "fab0ace1197b9531dd90046bc86a76a0e185fd1d93ec849c30825ecd245d8f12",
+      "identity": "a23c85dc1fd28f7bf4722f8741134e527d8ad9832e06d03bcdbda898d6f2feef",
+      "art_direction": "b64c951bf69aa455d9a9420c627b749bc2773e85f2a1d14455c5f842bccd0586",
+      "preserve": "0c0a4ebe96047bae76c869305c9a1ee9e6a85dda2c7afa761941c3f030f5e59a",
+      "avoid": "81f1ffffd4b5ef68626c5078aa7a6ac3c8fa3ee25e62c931c93f92281fdd92d2",
+      "faces": "34357d6cdbbf48b508a93d553ad86945991f6d652f7431c2251741dfccad049a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "3a5d3c6ad21e2d082167d72f82a3ebf85e4c664f2347ba92392afa8a57e85b7f"
+    }
+  }
+}

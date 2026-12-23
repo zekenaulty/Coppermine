@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/splash_potion",
+  "name": "Splash Potion",
+  "family": "items.goods",
+  "materials": [
+    "glass",
+    "organic",
+    "crystal"
+  ],
+  "identity": "A round splash potion bottle viewed as a single inventory icon, with a narrow neck at the upper right, a cork-like top, and a faceted glass body tapering down to a small base. The translucent liquid mass fills most of the flask silhouette, with the shared overlay reserved for the bottle label/emblem layer.",
+  "art_direction": {
+    "composition": "Paint the bottle as a compact, tilted glass flask with a chunky shoulder, short neck and sealed mouth, keeping the silhouette readable at icon size. Let the body read as one clear container with a bold liquid fill and a few hard-edged highlight planes.",
+    "palette": "Use bright alchemical magenta and cool blue-violet for the potion body, with pale glass highlights and a small warm brown cork. Keep the values lively and saturated, but separate the glass rim from the fluid with crisp light accents.",
+    "details": "The sprite should read as a small round bomb-like flask: transparent outer glass, a thick pooled interior colour, and a sealed top angled to the upper right. The bottle surface can have a couple of sharp highlight facets and a darker underside, but no extra fittings or ornaments beyond the original shape.",
+    "character": "Give it a lively, volatile look, like a bottled spell with energetic color and a hand-painted sheen. The glass should feel fragile and glossy, while the liquid feels dense and magical.",
+    "icon_readability": "Keep the neck, shoulder, and cork clearly separated so the item reads instantly in a hotbar or inventory grid.",
+    "material_separation": "Make the glass edge lighter and cooler than the interior fluid, so the bottle outline stays legible over dark or busy backgrounds."
+  },
+  "preserve": [
+    "One splash potion bottle only, with the neck and stopper positioned at the upper right.",
+    "The rounded flask silhouette and the small lower base footprint.",
+    "The translucent bottle body and distinct filled-liquid interior.",
+    "No new openings, handles, labels, or side attachments beyond what the item already shows."
+  ],
+  "avoid": [
+    "Do not turn it into a standing vial, lantern, or bomb with a fuse.",
+    "Do not add text, symbols, or extra hardware.",
+    "Do not change the overall icon into a scene or framed object."
+  ],
+  "faces": {
+    "minecraft:item/splash_potion": {
+      "part": "full bottle icon",
+      "direction": "A compact rounded flask with a short neck and cork at the upper right, a broad glass belly, and a dense colored potion fill inside; the outline is clean and the lower edge is slightly flattened for the base."
+    }
+  },
+  "shared": [
+    "minecraft:item/potion_overlay"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2a980cd27708ee4e1ce1098c7552dcdcee023501481b1826b7475e2ec79838e0",
+    "suggested_materials": [
+      "alchemy_glass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "b368a37ceab5cb939a65ac9b3a1bb1f06e07379afc8c17a23eb798a1f720b617",
+      "identity": "fb6b386ab4768bdc64f2bd53dd0c521a72e1578c8b0ba9814e88027ff49bbeb0",
+      "art_direction": "7992595ad2b20d0c59de7433bac8eb03d0f1c2afc731b0c6824a63940bfcb0e0",
+      "preserve": "4f9e5e1fa00a8751675a918e8749cb5eba79e087d8cee79961d4f28792577ea3",
+      "avoid": "d0fb534d2bc457bc9f4e70828c875272a75facc0840a19291fbe1dc097ed7704",
+      "faces": "141e8ae8d5cc593b4ae96b19a91f40b58fc75df6ee584d2e226b028112f8b3c9",
+      "shared": "afb73753b5fe95450b018b4f49c858b01ef25be625675ae801cf8901ee30cd43",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

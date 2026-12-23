@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:block/yellow_concrete_powder",
+  "name": "Yellow Concrete Powder",
+  "family": "terrain.loose",
+  "materials": [
+    "sand",
+    "fired_clay"
+  ],
+  "identity": "A loose pile of yellow concrete powder, shown as a full 16×16 block face with no hardware, openings, or fittings. It reads as an even solid of granular mineral dust rather than a shaped construction piece.",
+  "art_direction": {
+    "composition": "A softly mottled field of compacted powder with irregular pixel clusters that suggest fine grains pressed together into a blocky surface. Keep the silhouette plain and fully filled, with no borders, seams, or distinct subparts.",
+    "palette": "Bright marigold yellow with slightly deeper golden notes and pale chalky flecks, kept warm and matte under even light. Use subtle tonal variation to avoid flatness, but stay within a single powdered mineral range.",
+    "details": "Paint it as dry, granular concrete dust with a few lighter and darker patches drifting across the face. The texture should feel loose and crumbly in close view, but remain visually quiet and repeatable at block scale.",
+    "character": "Cheerful, sunlit construction material with a soft dusty presence and no shine. It should feel weighty in aggregate yet visually light in colour.",
+    "surface_rhythm": "Break the colour into small uneven blocks and specks so the face feels packed from many grains, not brushed or streaked."
+  },
+  "preserve": [
+    "A completely filled square block face with no openings, cutouts, or attached parts.",
+    "The material must read as yellow concrete powder and nothing else.",
+    "Keep the texture visually simple enough to tile cleanly beside copies of itself."
+  ],
+  "avoid": [
+    "Do not add cracks, inscriptions, borders, tools, or decorative motifs.",
+    "Do not make it glossy, metallic, wet, or cloth-like."
+  ],
+  "faces": {
+    "minecraft:block/yellow_concrete_powder": {
+      "part": "full block face",
+      "direction": "An even field of compacted yellow powder with softly mottled granular patches, like a dry mineral surface packed flat to the edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7398242b02265fcef18c26da39066c1a111a9d0ccac0e1d686c4fe47e670848f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "5b9d1a69b8163e1b453d7ba8c490511055cc4baea4b3e6761d74da2232606851",
+      "identity": "cc2d1bbc4bdf95f5c19a5a26badd411a2823814341249a53d2b732c80bfa34df",
+      "art_direction": "a81bc3b05305a0d86e5c8d259b763c73f282f67bc1b55dab5f34a5574bff91f9",
+      "preserve": "38677e930edfe0c4f7da07e0db4e4826422b8109307a717f7a05a2f5f7c91620",
+      "avoid": "9be400f751c12aced0f6b50da8d9929d94ba0d6dec81dbeedca9447443269a14",
+      "faces": "cd8b1dce79270a82fafd636620283f2b7ecc3724f891c8d55072f9f1fee9dce1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

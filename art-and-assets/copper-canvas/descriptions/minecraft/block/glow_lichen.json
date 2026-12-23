@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/glow_lichen",
+  "name": "Glow Lichen",
+  "family": "flora.leaves",
+  "materials": [
+    "foliage",
+    "crystal"
+  ],
+  "identity": "A thin patch of glow lichen clinging flat to a surface, drawn as scattered little blotches and short branches with empty gaps between them. It reads as an attached overlay rather than a solid block, with no openings or structural parts.",
+  "art_direction": {
+    "composition": "Build it as an irregular, cut-out scatter of small lichen pads, with the clusters drifting diagonally and leaving plenty of open space between them. Keep the silhouette airy and fragmented so the attachment feels delicate and surface-bound.",
+    "palette": "Use a vivid glowing magenta core against cooler grey-green surrounding shapes, with a few softer midtones to suggest luminous mossy growth. Keep the contrast bold and game-readable, while the overall lighting stays flat and even.",
+    "details": "Paint the patches as tiny overlapping leaf-like flecks and stubby little sprouts, with dark gaps breaking up the mass and only slight variation from one clump to the next. The texture should feel alive and radiant without becoming a full plant mat or a repeating pattern.",
+    "character": "Give it a strange bioluminescent, clockwork-algae feel: organic but uncanny, as if the lichen is catching power from hidden copper veins. It should feel fragile, luminous, and a little alien.",
+    "readability": "Keep the clusters clearly separated so the transparency reads cleanly against whatever surface it is placed on.",
+    "glow_impression": "Let the brighter magenta shapes feel like internal luminance, but do not paint an outer halo beyond the lichen’s own silhouette."
+  },
+  "preserve": [
+    "Single 16x16 cut-out sprite with transparent background.",
+    "Scattered glow-lichen clusters distributed across the whole tile.",
+    "Overall irregular surface-attached overlay shape with no added frame, border, or hardware."
+  ],
+  "avoid": [
+    "Do not turn it into a full leafy plant, flower, or vine.",
+    "Do not add stems, roots, or any solid base layer.",
+    "Do not add text, border, or a contained icon-like frame."
+  ],
+  "faces": {
+    "minecraft:block/glow_lichen": {
+      "part": "lichen scatter",
+      "direction": "A full-tile cut-out of irregular attached patches and short branching flecks, with bright magenta masses interrupted by grey-green fragments and empty gaps throughout.",
+      "kind": "silhouette"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite is abstract and blocky; treat the exact branching as flexible while preserving the scattered lichen coverage."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ae981eed74b84ca85df6a691df6fba71672465c46784131936d7201125f65af0",
+    "suggested_materials": [
+      "bioluminescent moss"
+    ],
+    "generated": {
+      "family": "ed49d1394511895c8dbce720082c3183dcbde63ee6d1827c24ba986053d3e641",
+      "materials": "ac67ab1b2ec403e2607a4cc6c9430d01704c2eb2ea30959a507cbc65d9c9e705",
+      "identity": "d282eb8f6a4552a435640494c65d0672b2d66cab259d023b782f3e49971d3f79",
+      "art_direction": "34b39450eae8222713b4b5d213e918aa7d456fac544ae4ec6097c6641804e91e",
+      "preserve": "10c455745ce6e87abf50a70db38c13b9c23431d0030a7652576919f3412ab8d9",
+      "avoid": "62d5ff725d604cc5da1fdc0be6a2c556cd3030d1a4a55f010e487017038a3577",
+      "faces": "459deca4c7d1a70bdea6fdd11634bda860fbe6d074a0a7549f209ed1d7c4836c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "30e15101e7da5a16c21f5e91fa78578e3669965effb3a96d94c2de7e10210217"
+    }
+  }
+}

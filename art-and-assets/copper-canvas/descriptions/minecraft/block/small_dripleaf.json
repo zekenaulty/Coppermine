@@ -1,0 +1,73 @@
+{
+  "asset": "minecraft:block/small_dripleaf",
+  "name": "Small Dripleaf",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A small dripleaf plant, a single tiny leaf on a thin stem with an upright, slightly angled silhouette. Its textures split into side, stem bottom, stem top, and leaf top, with the stem remaining centered and the leaf occupying the small cap-like head.",
+  "art_direction": {
+    "composition": "Paint it as a compact aquatic plant with a narrow vertical stem and a modest broad leaf, keeping the sprite’s sparse shape and empty space around it. Use soft organic greens with a slightly darker core and lighter edge planes, so the plant reads delicate and living rather than lush.",
+    "palette": "Muted olive and leaf green with yellow-green highlights, darker shadow greens in overlaps, and a few soft warm notes to keep the plant from feeling flat.",
+    "details": "Keep the side texture as a thin vertical stem-and-leaf profile, with the upper leaf and stem segments stepping clearly into each other. Preserve the small open gaps and simple silhouette so the plant remains readable at a glance.",
+    "character": "A restrained, tender marsh plant with a hand-painted comic clarity and a calm, natural feel.",
+    "surface": "Use gentle tonal shifts across the leaf and stem, with only a few bold shadow shapes and no busy veining.",
+    "readability": "Keep the plant slender and centered, with the leaf head clearly distinct from the stem in every texture."
+  },
+  "preserve": [
+    "Single small dripleaf plant silhouette.",
+    "Thin stem rising into one compact leaf.",
+    "Separate textures for side, stem bottom, stem top, and top leaf.",
+    "Open transparent background around the plant.",
+    "The leaf and stem positions exactly as implied by the sprites."
+  ],
+  "avoid": [
+    "Adding extra leaves, blossoms, roots, or a pot.",
+    "Turning the stem into a thick stalk or changing the leaf into a broad pad.",
+    "Introducing repeated patterns or heavy texture noise."
+  ],
+  "faces": {
+    "minecraft:block/small_dripleaf_side": {
+      "part": "side profile",
+      "direction": "A narrow upright stem line with the small leaf mass perched above it, drawn as a thin vertical silhouette with a little bend and sparse green blocks around the top."
+    },
+    "minecraft:block/small_dripleaf_stem_bottom": {
+      "part": "lower stem",
+      "direction": "A slim stem segment running vertically through the center, with a few stepped green facets suggesting the lower stalk and its transition upward."
+    },
+    "minecraft:block/small_dripleaf_stem_top": {
+      "part": "upper stem",
+      "direction": "A slightly narrower stem section climbing toward the leaf, with the upper stalk broken into simple angular green planes and a small notch where it meets the head."
+    },
+    "minecraft:block/small_dripleaf_top": {
+      "part": "leaf top",
+      "direction": "A small top-down leaf pad with an asymmetric leafy shape, built from broad green planes and a darker central fold that keeps the canopy-like head readable."
+    }
+  },
+  "shared": [
+    "minecraft:block/big_dripleaf_stem"
+  ],
+  "uncertain": [
+    "The source sprite is very minimal, so the exact edge shape of the leaf is interpreted loosely within the original silhouette."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6a5009e523a5c8d711495f62ee36e8648f42214114d8b72f7aa11f7c92d7719f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "89a622d03772c9e10901e961abd2b0143ca3682e3f45628d85c5265bc497fc11",
+      "art_direction": "092911833d481b97a0f64d3af7a12cbd3b899221d12e8109bf20efa996306149",
+      "preserve": "a8711a961c494d9f138dc383731b1531d98166bd0445bdf5bd03a089e9175ece",
+      "avoid": "d8ede5b6203cbe2f524576a5a9ef6446adbad8348be74d76f2b3d4d3433138e0",
+      "faces": "6cd6f8eb8d969752ca9728e5d3a578a45fa94e66352647d79fc7d3c0365ef524",
+      "shared": "a04eee3ecc5ba5720573858de4416d530915f12fa11f18ec45acf94cc22f9510",
+      "uncertain": "da9f476d22667f2ed2dee0f9036617f291d77ba0c3ae36a54bc37f69da78aea8"
+    }
+  }
+}

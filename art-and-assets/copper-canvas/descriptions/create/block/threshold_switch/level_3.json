@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/threshold_switch/level_3",
+  "name": "Level 3",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "stained_timber",
+    "redstone"
+  ],
+  "identity": "A compact create threshold switch at level 3, shown as a single square face with a bright upper cap, a dark central housing band, and a vertical red indicator running through the middle. The silhouette is flat and blocklike, with a clear top-to-bottom separation that reads as an engaged, advanced state.",
+  "art_direction": {
+    "composition": "Use a bold, centered layout with a bright brass upper plate, a deep brown mechanical body, and a narrow red core aligned vertically. Keep the form symmetrical and heavy, with clean chamfered edges and two strong shadow bands that separate the tiers.",
+    "palette": "Warm brass gold, dark walnut-brown body, and a saturated red central signal, with restrained highlights and muted shadowing. The brass should feel polished but slightly worn, while the body stays matte and dense.",
+    "details": "The upper third is a broad brass panel with a darker red inset at its center, while the lower two-thirds are a darker machine block cut by a bright red vertical strip. Use crisp inked overlaps and small contact shadows to suggest layered parts without adding extra openings or fittings.",
+    "character": "Solid, deliberate, and slightly ceremonial, like a precision gauge locked into its highest threshold. It should feel engineered and readable at a glance rather than decorative.",
+    "surface_treatment": "Paint the brass with broad reflective planes and a few softened wear spots, then keep the lower housing flatter and more absorbent.",
+    "signal_emphasis": "Let the central red element read as the active state, glowing by color alone rather than by bloom or halo."
+  },
+  "preserve": [
+    "Single 16x16 square face covering the whole texture.",
+    "Bright upper cap, dark middle body, and a vertical red center aligned down the sprite.",
+    "Symmetrical blocklike silhouette with no added ports, handles, or cutouts."
+  ],
+  "avoid": [
+    "Any circular gauge imagery or unrelated iconography.",
+    "Extra openings, knobs, or visible mechanisms not present in the sprite.",
+    "Glow spilling beyond the object’s shape."
+  ],
+  "faces": {
+    "create:block/threshold_switch/level_3": {
+      "part": "entire switch face",
+      "direction": "A brass-toned upper cap spans the top, a darker brown mechanical band fills the middle, and a red vertical strip runs through the center from near top to near bottom."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d73a11f39e8e7f40b055012c6e97ee56017749ef41389876044e2fd01ed27c9e",
+    "suggested_materials": [
+      "darkened brass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "af7b0797f7274e8197c48dd3ee2c25132c787c05de096e5c99286ef6b4fb54f0",
+      "identity": "28205e6c7da77cea9fa0a22e147dae45d948e44fbda6614c715ce8ecdde97abb",
+      "art_direction": "18e85370c39d665b70c63e36b133db6e90b869911140f8759f80859a92f404a1",
+      "preserve": "ab53f6ff04ff2b786e52085fdf64ae05467afe2bf42cbb45cb563ed6c914fec0",
+      "avoid": "0d5b0ae050c3a44870b70b195ffed7ac5c21a3b974f9b503279401ddaf86d1f9",
+      "faces": "25d09962836d63c6e30400a60aeda01b731454dbe310a787a26fa00ce3ca1c11",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

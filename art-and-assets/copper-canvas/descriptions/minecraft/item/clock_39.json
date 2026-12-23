@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/clock_39",
+  "name": "Clock 39",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron",
+    "brass"
+  ],
+  "identity": "An inventory clock shown as a small round brass watch face with a thick golden rim and a dark circular dial. The lower half reads as a bright gold underside band, while the face is dominated by the central spinning dial and a small pale pointer shape.",
+  "art_direction": {
+    "composition": "Keep the compact circular silhouette, the heavy outer bezel, and the dark center set within the warm golden body. Preserve the split between the bright lower gold mass and the darker upper dial area, with the small pointer-like highlight near the right side.",
+    "palette": "Rich yellow gold with amber shadows, a dark charcoal dial, and a few cool grey accents for the indicator piece. Use bright polished rims and deeper brown-gold recesses, with only a little muted blue-grey contrast.",
+    "details": "Paint the rim as a rounded brass casing with slightly faceted highlights, then sink the time face into a smooth dark window-like center. Let the pointer and small quadrant accents feel mechanical and precise, like a clockwork instrument rather than a decorative jewel.",
+    "character": "A sturdy handmade navigational timepiece, warm and practical, with a slightly worn but well-kept finish. It should feel like a compact brass instrument from a clockwork workshop.",
+    "surface": "Use bold graphic shadow shapes under the rim and around the dial edge, but keep the center readable and uncluttered.",
+    "finish": "Add subtle wear on the outer gold edge and tiny cool reflections on the indicator piece, without making it look glossy or mirrored."
+  },
+  "preserve": [
+    "Round clock silhouette.",
+    "Thick golden outer rim.",
+    "Dark circular central dial.",
+    "Small pale indicator/pointer shape near the right side.",
+    "Bright gold lower band beneath the dial."
+  ],
+  "avoid": [
+    "Needle spokes, numbers, or readable markings.",
+    "A glass cover that turns the whole face transparent.",
+    "Extra knobs, chains, or hanging fittings."
+  ],
+  "faces": {
+    "minecraft:item/clock_39": {
+      "part": "inventory icon",
+      "direction": "A small round brass clock with a thick golden bezel, a dark upper dial with pale grey indicator shapes, and a bright gold lower band. The sprite shows no text or external hardware, only the clock face and casing."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact mechanism implied by the dark upper shapes is ambiguous; keep them abstract and clock-like rather than literal gears."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "622515782aa42c587e018725b1a8786eaf7c1a84baa376703de60bafb6fe41d1",
+    "suggested_materials": [
+      "dark enamel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "43d13a9a6b482e9078868c264c36c035e81babfc2c5142a7013721fac4e17b81",
+      "identity": "5ecfa2ac99bc634292bfa366457550f7bf172f0f5ec3eed9f243af63161d6f68",
+      "art_direction": "a9a570e4bd8bdc3688f330346e9758947fd6f76ca100b7c39fe4ff0da445ea72",
+      "preserve": "bd9d7cfc505030eaf2cddebafde421f7d403f780aa939262f74534e18336777c",
+      "avoid": "e398e1e0796f5101290f4a683e1d91e2f11a6b5ab22eaaeace1f272e5a000d61",
+      "faces": "21fcc41bd92024394f20fd22802c6f91d424b6b5dca89d13bd502016ca592556",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "0feb7047202e9f213c17211fc9e6d6d9ab96bef74c8580b2c1672785783b429e"
+    }
+  }
+}

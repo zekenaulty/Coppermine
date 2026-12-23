@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/music_disc_creator_music_box",
+  "name": "Music Disc",
+  "family": "items.goods",
+  "materials": [
+    "organic",
+    "paper"
+  ],
+  "identity": "A round vinyl music disc seen as a flat inventory icon, with a centered label and a dark circular rim peeking above and below the disc body. The silhouette is a simple horizontal oval with clipped corners from the pixel art, and the central label reads as the disc's identifying hub area.",
+  "art_direction": {
+    "composition": "Paint it as a compact record-like disc with a warm orange-brown body, a lighter center label, and darker top and bottom rim segments that suggest the disc's edge. Keep the icon simple and symmetrical, with the label centered and the rim only slightly exposed beyond the body.",
+    "palette": "Use dusty terracotta, apricot, honey tan, and a pale creamy center, with deep brown accents at the rim and lower edge. Keep the highlights soft and warm, as if lit by studio light on lacquered material.",
+    "details": "The disc surface should feel smooth and slightly worn, with a broad central highlight and subtle banding that separates the label from the outer playing surface. Preserve the dark circular edge at the top and bottom and the chunky pixel-blocked shape that makes it read instantly as a music disc.",
+    "character": "Give it a handcrafted clockwork-era recording disc feel: warm, practical, and a little antique, like a treasured medium from a brass-and-wood workshop.",
+    "finish": "Use broad, calm color fields with only a few darker contour blocks and one soft bright center glow.",
+    "icon_readability": "Make the center label clearly lighter than the body so the disc remains legible at small size."
+  },
+  "preserve": [
+    "It must remain a single music disc icon.",
+    "Keep the centered lighter label area and the darker rim segments at the top and bottom.",
+    "Preserve the flat, front-on inventory icon view and the disc's horizontal orientation."
+  ],
+  "avoid": [
+    "Do not add text, grooves, holes, spokes, or a case.",
+    "Do not turn it into a full scene or add perspective."
+  ],
+  "faces": {
+    "minecraft:item/music_disc_creator_music_box": {
+      "part": "inventory icon",
+      "direction": "A flat round disc body with a warm brown-orange outer surface, a pale creamy center label, and darker rim blocks visible above and below the main oval. The sprite reads as a smooth record with a slightly raised-looking center band and no extra markings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9f1e60482591e514ac34fe5750ace8ac3fa5dc3cc23473314e0a49bbd940ecea",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "c37fe68fd06e3a4586cf0697449612e264a9dc28129dfd04efd972354dfb51f0",
+      "identity": "eb8390e0a3c0e38185316805d58dbbb7256e6651b2a8c751c596e4a80e61197b",
+      "art_direction": "ebd5358cb31885c06b1a52d73afba15f27d922c58b78431b196eca6ea976711d",
+      "preserve": "abbf683d4cbaded01716e08cdd807d11fd53c0466ce0afdf2d73506389100cf4",
+      "avoid": "76fb8858425d6429b3d81e7b574c4cbcb295a4a197e1ba60d6e65dc0569e9165",
+      "faces": "00f48b4f535bbf8525a0752a159b2e17810014ac0005312ebb70ba67c0e89fa6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

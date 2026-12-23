@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/jungle_trapdoor",
+  "name": "Jungle Trapdoor",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak",
+    "iron"
+  ],
+  "identity": "A square jungle-wood trapdoor panel with a simple cross-braced plank pattern and a small dark latch notch along the lower edge. It reads as a thin hinged wooden shutter with no glass, bars, or extra openings.",
+  "art_direction": {
+    "composition": "Flat front-facing wooden slab with a border frame, central vertical and horizontal brace, and inset plank fields arranged symmetrically. Keep the silhouette clean and rectangular, with the lower latch detail staying small and centered near the bottom edge.",
+    "palette": "Warm honey-brown wood with slightly darker seams and shadowed joints, plus a muted dark iron-grey latch accent. Use subtle tonal shifts in the boards rather than strong contrast, so the panel feels sunlit and crafted.",
+    "details": "Paint the wood as sawn planks with fine grain, softened edges, and a few darker knots or streaks, while the brace areas should feel a touch thicker and more structural. The lower notch should stay a compact metal fitting, understated but clearly darker than the timber.",
+    "character": "Rustic, practical, and slightly weathered, like a hand-made jungle shutter used in a humid workshop or treehouse. It should feel sturdy but light, with the wood doing most of the visual work.",
+    "surface_treatment": "Use chunky angular facets in the plank areas and darker ink at the board overlaps, but keep the overall reading flat and readable.",
+    "metal_accent": "Render the latch as a small, muted iron piece with a simple hard edge, not a large mechanism."
+  },
+  "preserve": [
+    "Square trapdoor silhouette and thin wooden panel form.",
+    "Symmetrical cross-braced plank layout.",
+    "Small dark latch/notch centered near the bottom edge.",
+    "No windows, holes, or extra fittings beyond the original latch detail."
+  ],
+  "avoid": [
+    "Any glass panes or openings.",
+    "Heavy iron straps, rivets, or ornate hardware.",
+    "Changing the object into a solid block or a multi-part door frame."
+  ],
+  "faces": {
+    "minecraft:block/jungle_trapdoor": {
+      "part": "panel face",
+      "direction": "A flat wooden shutter face with a square border, a central cross-brace dividing the surface into four plank fields, and a small dark latch detail near the lower edge.",
+      "kind": "guided"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "583d3c3902d758644b496b869577478529c226505ae3f04ae71ccec17f351aae",
+    "suggested_materials": [
+      "jungle_wood"
+    ],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "be3a9c207cc639d5ba7ed6c64e0e38e318674d47b90465803c9b558607f57fae",
+      "identity": "94d321e6f2ae86fcb72757c4e9112e83bf1dcac5d8ccb1fc63e1c811f1e657c2",
+      "art_direction": "a1d3303326a9a98bfc864027be2ad494e3a98846e1c773fdc5cb5eb5c5767ea7",
+      "preserve": "45cca5d75c600018f28b38a9dacd9cfefb4a43ce464fdb39dbabb94f68b8731e",
+      "avoid": "e303154126a6ddb9f68e645658ca1b8a7e46e24cd1f56f1750a54fd3b8c41294",
+      "faces": "7f45b2259da34a24ec7e052c12e818e76639ebf146e8d45866470954a2b89f05",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

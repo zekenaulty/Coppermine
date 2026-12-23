@@ -1,0 +1,72 @@
+{
+  "asset": "minecraft:block/potted_flowering_azalea_bush",
+  "name": "Potted Flowering Azalea",
+  "family": "flora.plants",
+  "materials": [
+    "foliage",
+    "soil",
+    "fired_clay"
+  ],
+  "identity": "A potted flowering azalea bush with a small leafy canopy rising from a plain flower pot and a compact dirt fill beneath it. It reads as a decorative plant block with no visible stems or extra fittings beyond the pot and soil base.",
+  "art_direction": {
+    "composition": "Keep the bush compact and rounded, with the leaf mass centered above the pot and the trunk-like lower stem only visible where the sprite naturally exposes it. Let the flowers sit as small lavender accents embedded in the leaves rather than as separate blossoms.",
+    "palette": "Fresh spring greens with olive shadows, a few soft lilac blossoms, and a muted brown pot and soil base. Use gentle contrast and slightly varied greens so the plant feels alive without becoming busy.",
+    "details": "The plant sprite is a dense square-ish clump of leaves with a few pale purple flower spots, and the side sprite narrows into a hanging silhouette with small gaps cut out below. The top sprite shows a compact green crown with a couple of lavender blooms near the center, while the pot remains a simple warm terracotta block.",
+    "character": "Small, domestic, and lively, like a cultivated sapling trimmed into a tidy houseplant. It should feel fresh and slightly whimsical, but still grounded in natural foliage.",
+    "leaf_treatment": "Paint the leaves as chunky overlapping shapes with darker underside shadows and lighter upper edges, following the pack’s faceted botanical style.",
+    "blossoms": "Use restrained lilac flower dabs that punctuate the canopy without overpowering the green mass.",
+    "pot": "Keep the pot simple and matte, a clean terracotta support that does not compete with the plant above it."
+  },
+  "preserve": [
+    "A single potted bush silhouette with the foliage above and the pot below.",
+    "The small purple flowers embedded in the leaf mass.",
+    "The cut-out lower gaps and compact dimensions of the side and plant textures.",
+    "The separate top texture for the crown and the side texture for the hanging foliage profile."
+  ],
+  "avoid": [
+    "Adding extra stems, branches, or hanging vines.",
+    "Turning the pot into a decorated planter or adding handles, rims, or patterns.",
+    "Making the blossoms large or clustered into a bouquet.",
+    "Suggesting a flower opening or any new functional part."
+  ],
+  "faces": {
+    "minecraft:block/potted_flowering_azalea_bush_plant": {
+      "part": "front-facing foliage cluster",
+      "direction": "A compact square leaf mass fills most of the sprite, with one small lavender bloom near the upper center and a short brown stem dropping from the lower middle. The lower edge is irregular and open, letting the stem read as part of the plant rather than a separate object."
+    },
+    "minecraft:block/potted_flowering_azalea_bush_side": {
+      "part": "side foliage profile",
+      "direction": "A narrower hanging side view shows layered green leaves with two tiny lavender flower spots, leaving open cut-out space at the bottom edge. The silhouette feels soft and leafy, with no visible pot on this texture."
+    },
+    "minecraft:block/potted_flowering_azalea_bush_top": {
+      "part": "top canopy",
+      "direction": "A top-down green crown fills the center as a rounded leafy square, with two lilac blossoms tucked into the canopy. The texture reads as the upper surface of dense foliage, with no trunk or pot visible."
+    }
+  },
+  "shared": [
+    "minecraft:block/dirt",
+    "minecraft:block/flower_pot"
+  ],
+  "uncertain": [
+    "The exact blossom count and placement are tiny and should stay sparse rather than detailed."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7a1d94ecba604e72f167a1770999eda1f50facedc5f77552daf1713bfcb73cba",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "d3af1953f5c58784b93ed47e1a7f95119197cacd0cef977aad776a0289868c03",
+      "identity": "7753d1746ecac46a804cd1bcbb32c94606a1b177c9509f8c38c65096c961ff5d",
+      "art_direction": "3865f51c2fcc5226a6c9d7d46974fe32766f10c7541e2e751fd4b3e48c096154",
+      "preserve": "a8e745f91cc1ff91c8f8cb6a1ceb9e5b11ca64338ebe79adab0bfa062cf81ff1",
+      "avoid": "50e5e3b395ec72e14152dd5a3b97464ba6d1190777648333636810614defbfa6",
+      "faces": "227b6fc978ef4e707e008e07954afc243c3e226620a76ab4434c752c8c4a3bee",
+      "shared": "791458688f25f9c2045d4cef9d0ac33f9969cb543b605d23ef2afe50ee741af7",
+      "uncertain": "9779fbd3eacd8380b5612c75944dbbcde7b47336618566ea611cbf2572f0cb8a"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "create:item/package/rare_thunder",
+  "name": "Rare Thunder",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "honey_oak",
+    "gold"
+  ],
+  "identity": "A compact parcel or wrapped package tied closed with bright bands, shown as a small box with a top face, bottom face, one narrow end face and two broad side faces. The silhouette reads as a neat rectangular bundle with no opening or visible hardware.",
+  "art_direction": {
+    "composition": "Paint it as a tidy wrapped package built from pale fibrous paper or parchment panels, with warm wooden-looking banding that forms the horizontal wraps and edge trim. Keep the blocky, sealed shape simple and readable, with the banding acting like a formal tied closure rather than straps or mechanical fittings.",
+    "palette": "Soft cream and tan with warm honey-brown bands, lit by small accents of muted gold; keep the contrast gentle and the materials pleasantly dry and orderly.",
+    "details": "Use quiet vertical grain on the narrow face and broader horizontal banding on the main body, with the gold parts appearing as thin bright wraps near the top, middle and lower edge. Add only modest seam shadows and subtle fold pressure where the bands press into the package.",
+    "character": "Make it feel like a carefully prepared rare shipment: dignified, light, and a little ceremonial, with a hand-finished parcel quality rather than a rough crate.",
+    "readability": "Preserve the simple sealed-block silhouette and the clear separation between the wrapped bands and the paper body.",
+    "surface_treatment": "Let the paper stay mostly flat and matte, while the bands get the brightest highlights and the crispest edges."
+  },
+  "preserve": [
+    "Rectangular sealed package silhouette.",
+    "Top and bottom remain solid and closed, with no flap or opening.",
+    "Horizontal wrap bands stay in the same positions across the body faces.",
+    "The narrow end face keeps its simple vertical construction and does not gain extra fittings."
+  ],
+  "avoid": [
+    "No ropes, seals, labels, stamps or text.",
+    "No visible tears, openings, handles or buckles.",
+    "No metallic hardware beyond the simple band-like accents already implied by the sprite."
+  ],
+  "faces": {
+    "create:item/package/rare_thunder": {
+      "part": "top cap",
+      "direction": "A pale paper top panel crossed by bright golden bands near the front edge, with a flat sealed look and small warm highlights where the bands meet the corners."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The object may be intended as a special wrapped delivery item rather than a literal box, but its shape reads most clearly as a compact parcel."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e2a4ba7a9df9867716b2d4bf2a28a56e88f9e843088d3f9853dbae5761a385ac",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "e4fdfbc0b13cfb215d885663cb19423fcbb3f1eb38a29532192683e7bfb03852",
+      "identity": "1e6b7f89a5caeb686450eab6b14f86906f66a40b1ef00572d0a211b01edb8287",
+      "art_direction": "6ae7005006e9071c977af72b2ae806aeeb4d10245343d9f9d3d5a7ec32787b08",
+      "preserve": "709d41667be7e4eedd963c13ed75dfaca8da32f41431ce115ee63888b007d977",
+      "avoid": "1c175fea818183e4147d5f3b1b2f213fd31f4693d61c6c9cf6200b7e4b878be4",
+      "faces": "4959df4953cff72ed5edc47cfbc1a57a4a68afc245c0d66e063a046a1769d71e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c50c51c5693dfa14314eddd8b053fdf8180f9f07732d69f576aabd58ebf50783"
+    }
+  }
+}

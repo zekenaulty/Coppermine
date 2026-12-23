@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/belt/white_diagonal_scroll",
+  "name": "White Diagonal Scroll",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "iron",
+    "paper"
+  ],
+  "identity": "A narrow belt segment with a pale diagonal scroll/strip running down the center, framed by dark mechanical sides and small light fittings at the ends. It reads as a vertical, continuous conveyor-belt panel rather than a loose ribbon.",
+  "art_direction": {
+    "composition": "Paint the sprite as a tall central scroll band crossing the face diagonally, with darker structural borders on both sides and compact end hardware anchoring the strip top and bottom. Keep the layout flat and symmetrical enough to read instantly in-game, while letting the diagonal band carry most of the motion.",
+    "palette": "Muted parchment white against charcoal and iron greys, with a few pale silver highlights and very restrained warm brown undertones in the worn strip. Shadows should stay grouped into bold dark shapes so the diagonal reads clearly from a distance.",
+    "details": "The central strip is the only light element and should feel like thin folded paper or canvas, with slight creases and a worn edge. Surround it with crisp mechanical edging, tight seams, and small pale accents at the top and bottom where the belt hardware grips it.",
+    "character": "Practical, utilitarian, and a little weathered, like a marked component from a clockwork line. The white diagonal should feel deliberate and mechanical rather than decorative.",
+    "surface": "Use broken ink contours and soft hand-painted midtones to suggest layered material without adding extra symbols or text.",
+    "readability": "Preserve the strong diagonal contrast and the dark side rails so the piece remains identifiable at block scale."
+  },
+  "preserve": [
+    "A single vertical 16x32 belt-texture sprite.",
+    "The pale diagonal strip crossing the center.",
+    "Dark bordering structure on both sides.",
+    "Small anchored end details at the top and bottom.",
+    "No added ports, openings, or labels."
+  ],
+  "avoid": [
+    "Turning it into a loose scroll, banner, or paper sheet.",
+    "Adding extra symbols, writing, or ornamental motifs.",
+    "Changing the object into a fully open frame or a plain cloth strip."
+  ],
+  "faces": {
+    "create:block/belt/white_diagonal_scroll": {
+      "part": "The full belt sprite, including the central diagonal strip and the dark structural sides.",
+      "direction": "front, as a flat vertical atlas texture; paint the pale diagonal band as the main readable element and keep the side rails as dark mechanical borders."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale diagonal material is meant to be paper, cloth, or a painted belt insert; keep it visually parchment-like either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3a95a8d15cabcb9beb0909442800890298b7db18a957beae907e6870782dc197",
+    "suggested_materials": [
+      "waxed_canvas"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "2eca1f333026399acc39e6f4d17f4650884bb7e83a7f6817edc2c78653e327d4",
+      "identity": "c7f5dd811b8909958f3b17dd40285407edcd2ba747f2c17db411d1af55ad71f8",
+      "art_direction": "8a139c454daabdc1b37fca9695ea28c9cdd289f8273bb75be1947daa7f95b53c",
+      "preserve": "e639c4191bf78fd056928592d2ead783c45b5fc8e06e67cf0e81e3425756781e",
+      "avoid": "1ab9712417f4f503cfd185d1572888519c386870eba8035530726bd75719d98d",
+      "faces": "814d5bd80acf72c629e30a3bb3a573e8902c35972bc8c769082a26f0510d278d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "83814e70c14b9d58392bcbf230274a8467dce3419e138e81d00f74bd2c78cfc3"
+    }
+  }
+}

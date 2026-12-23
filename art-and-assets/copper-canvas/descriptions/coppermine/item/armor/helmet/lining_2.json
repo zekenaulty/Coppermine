@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/armor/helmet/lining_2",
+  "name": "Lining 2",
+  "family": "items.wearables",
+  "materials": [
+    "wool"
+  ],
+  "identity": "A simple helmet lining insert, shown as a tiny padded cap with one compact body and a small offset lower flap. It is front-on as an item icon, with the silhouette kept minimal and asymmetrical exactly as drawn.",
+  "art_direction": {
+    "composition": "Paint it as a plain felted lining piece with a soft, slightly boxy main mass and a smaller step-like extension below the right side. Keep the form sparse and readable, with no extra trim, seams or hardware.",
+    "palette": "Use a flat magenta placeholder key with subdued lilac and pink-violet shading to suggest textile volume while preserving the sprite's simple, empty look.",
+    "details": "The sprite is mostly empty space, with only a small opaque shape in the lower-left to lower-middle area and a tiny step extending to the right. Keep the edges crisp and the fill solid, with no pattern or visible fasteners.",
+    "character": "Make it feel like a lightweight, utilitarian under-helmet padding piece rather than armor proper, soft and understated.",
+    "edge_treatment": "Use a clean pixel edge and only one or two subtle shadow masses to define the little stepped form."
+  },
+  "preserve": [
+    "Single small lining shape placed in the lower portion of the 16x16 canvas.",
+    "Asymmetrical silhouette with a main block and a short extension to the right on the lower edge.",
+    "Transparent background everywhere outside the object."
+  ],
+  "avoid": [
+    "Any added visor, opening, straps, rivets, or decorative stitching.",
+    "Turning it into a full helmet shell or a symmetrical cap."
+  ],
+  "faces": {
+    "coppermine:item/armor/helmet/lining_2": {
+      "part": "The entire lining insert, including the main padded body and the small lower-right step.",
+      "direction": "Front-on item sprite with a tiny felt-like mass occupying the lower-left to lower-middle area, drawn as one compact shape against transparent empty space."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source appears to be a placeholder-style magenta sprite with very little visible material information."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f8eb0e6594ebca79cf4dd3dde5d33b1b11302d00e9b5b232e2ff94f05fbb8b2c",
+    "suggested_materials": [
+      "felt"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "ed259b73032c376625f259eef7fc5507e699b7b8e79798beb29e863906008a65",
+      "art_direction": "296281d5aee2e5285b6e5d1a2909c0914e7ca0cc07955330ffac1b0eb64a783a",
+      "preserve": "65cdf52c3cb1ddd3618bdebd015b9a2304889bebd83d85cb0e377f89a450d38a",
+      "avoid": "f3c683cfee646573c15effae6c3feff74f4b4d04e88c8dd0cf22dd096b79567d",
+      "faces": "bdec4a525f68adbcc12d7ddf4cc6bbb7502124547a3ac66193940b17b2a4fe24",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5b0e18e253f03aa97e45d3d16be688d53f79acb21e202a0ef941064dc79b6de6"
+    }
+  }
+}

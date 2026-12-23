@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/compass_18",
+  "name": "Compass 18",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "redstone"
+  ],
+  "identity": "A small round hand compass seen as a single inventory icon, with a dark circular body, a lighter silver-grey bezel, and a central red needle shape angled up-right over a grey hub. It is front-on and self-contained, with no extra attachments, text, or visible opening.",
+  "art_direction": {
+    "composition": "Keep the compass as a compact disk with a dark outer shell, a bright rim, and a layered center that reads clearly at small size. Preserve the angled needle and the simple radial symmetry so the item is recognisable at a glance.",
+    "palette": "Use charcoal black, cool grey, pale silver, and a single strong red accent for the needle. Keep the tones muted and slightly weathered, with a clean highlight on the rim and restrained contrast in the center.",
+    "details": "Paint a smooth circular casing with a few blocky faceted highlights and soft metal wear along the edge. The needle should be the clearest colored element, with a compact pivot mark beneath it and no decorative markings around the face.",
+    "character": "Make it feel like a precise clockwork navigator’s tool, sturdy and practical rather than ornate. The finish should suggest a hand-built instrument with a worn metal shell and a sharply readable indicator.",
+    "readability": "Ensure the red needle remains the strongest visual cue and sits clearly against the darker face.",
+    "surface": "Use subtle panel-like shading and small chipped highlights to suggest worked metal without adding extra parts."
+  },
+  "preserve": [
+    "Single round compass silhouette.",
+    "Dark outer body with lighter metallic rim.",
+    "Central pivot area and angled red needle.",
+    "No added straps, buttons, or text.",
+    "Inventory-icon presentation on a plain transparent background."
+  ],
+  "avoid": [
+    "Do not turn it into a full map, dial, or pocket watch.",
+    "Do not add numbers, letters, or cardinal labels.",
+    "Do not introduce a case lid, chain, or extra attachments."
+  ],
+  "faces": {
+    "minecraft:item/compass_18": {
+      "part": "entire icon",
+      "direction": "A compact circular compass with a dark metal body, a pale silver rim, a grey inner plate, and a bright red needle slanting up-right from the center; the rest of the sprite is empty transparent background."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5ad828868354e693a0cfb0e7febc2879792a1a35d851315be24df6f7b6928bb1",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "c13af300818715b454cacba2119c059ec4799fc2efee0fd5b08551d2c2b1103d",
+      "identity": "c756812153ea41c85f91c149ecc52da5b6b20586baa7366baa4a0eba30694124",
+      "art_direction": "34d0aeab22ab3cea42f80a8157ae2fe1e1d519d67ea328ba7c4d4424263a3deb",
+      "preserve": "3d5c3b81ae7d45771567292b9bd2270a11ef6d430da6c73fb64e91c71acf68cc",
+      "avoid": "945b0b7eac226fdb9bbb0cb18e4df1850ea782f4331c59c7e1d901f1d2c1b51c",
+      "faces": "fcaf6b5e7b1fa184897f2960862652478036ecee58dbacc31fa4846e0dbd631e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

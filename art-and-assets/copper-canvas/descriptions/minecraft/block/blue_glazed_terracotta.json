@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/blue_glazed_terracotta",
+  "name": "Blue Glazed Terracotta",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A glazed terracotta block with a bold symmetric blue mosaic pattern that wraps the cube on every face. The design reads as a decorative ceramic tile, with the same tile image repeated across all sides, top and bottom.",
+  "art_direction": {
+    "composition": "Flat ceramic field with a centered, mirrored geometric motif built from blocky blue bands and diamond-like steps. Keep the pattern crisp and orthogonal, with the motif continuing seamlessly across the six cube faces as a repeating wrap.",
+    "palette": "Deep indigo and ultramarine with brighter cobalt accents, set against darker navy shadow shapes and a few violet-blue transitions. The overall feel should be cool, saturated, and evenly lit.",
+    "details": "Paint the glaze as a smooth, slightly glossy ceramic surface with chunky angular facets and hard-edged color blocks. Use small darker seams and inset shadow shapes to make the geometry read like a kiln-fired decorative tile rather than fabric or stone.",
+    "character": "Ornamental and architectural, with a crisp clockwork-era ceramic precision and a calm, cool-blue presence. The motif should feel hand-crafted but regimented, like a patterned floor tile or wall inset.",
+    "surface_handling": "Keep the glaze sleek and even, with only subtle tonal shifts and no visible cracks or damage.",
+    "pattern_rhythm": "Preserve the strong mirrored symmetry and the central cross/diamond impression that makes the block recognizable at a glance."
+  },
+  "preserve": [
+    "A single cube block covered by one continuous decorative glazed pattern on all six faces.",
+    "The blue geometric motif and its mirrored, tiled symmetry.",
+    "Flat orthographic treatment with the texture filling the full 16x16 sprite."
+  ],
+  "avoid": [
+    "Any added seams, borders, or inset panels not present in the original pattern.",
+    "Organic motifs, lettering, or floral ornament.",
+    "Making any one face visually different from the others."
+  ],
+  "faces": {
+    "minecraft:block/blue_glazed_terracotta": {
+      "part": "cube wrap",
+      "direction": "A full-face ceramic tile pattern with a central blue geometric motif, dark navy background blocks, and brighter cobalt bars stepping outward in mirrored symmetry across the square."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f44b6fa7d1dbebcf847508c9544400ce1cc3449aa80eb82aee98a5de6e55d0c0",
+    "suggested_materials": [
+      "glazed_clay"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "a47d86f74e06a9b89c451f614eedec96a40b9ccd66d633c53d7a117e36d2a5ad",
+      "art_direction": "32ca74734b4595f321feca923d6c2bd31e73e7a0ce7d191275afd616039b0294",
+      "preserve": "959395017f1f77576b5403458972bfff7a424dc41d8a4e028f414762b4cfb19b",
+      "avoid": "e5ffddef01e5fb479e3140a488813b976dedc93521242d346cd2d2db1b50fa86",
+      "faces": "4b386e3566f6aa1a4d9c7202dee520155af642077f35b99aa7f6e9778c79586f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

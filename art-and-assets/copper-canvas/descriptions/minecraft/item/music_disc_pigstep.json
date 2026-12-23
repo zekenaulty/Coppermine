@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/music_disc_pigstep",
+  "name": "Music Disc",
+  "family": "items.goods",
+  "materials": [
+    "leather",
+    "gold",
+    "iron"
+  ],
+  "identity": "A single vinyl music disc seen as an inventory icon, round with a central hole and a small bright label area near the middle.",
+  "art_direction": {
+    "composition": "Front-on flat disc silhouette with a dark outer rim, a recessed center opening, and a compact warm label block just off-center. Keep the icon simple and readable, with the disk edge and hole clearly separating the ring from the center.",
+    "palette": "Deep wine brown and near-black for the shell, with amber-gold and orange highlights at the label, plus a few muted maroon transitions. Overall it should feel warm, worn, and slightly glossy rather than metallic.",
+    "details": "Show a clean circular record shape with a crisp central cutout and a thick surrounding band. The face should read as a molded audio disc: smooth, solid, and slightly reflective, with the label concentrated into one small bright patch instead of any text or groove pattern.",
+    "character": "Make it feel like a treasured retro artifact from a clockwork world: compact, warm, and a little mysterious. The disc should look hand-finished and durable, not plastic or glassy.",
+    "surface_treatment": "Use broad flat color planes with only a few soft facet changes, letting the rim and label carry most of the contrast.",
+    "icon_readability": "Preserve the strong silhouette and the visible center hole so it still reads instantly as a music disc at small size."
+  },
+  "preserve": [
+    "Round disc silhouette",
+    "Central hole/opening",
+    "Small bright central label area",
+    "Dark outer rim surrounding the face"
+  ],
+  "avoid": [
+    "Adding any grooves, text, symbols, or numbers",
+    "Turning the disc into a shiny metal coin",
+    "Adding extra holes, tabs, or hardware"
+  ],
+  "faces": {
+    "minecraft:item/music_disc_pigstep": {
+      "part": "disc face",
+      "direction": "A flat circular record body in dark brown and maroon, with a darker outer ring and a compact warm label patch near the center."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9fb6c4af12a7de91c1197a88036224e256e02e5410647da38012318a70b05abd",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "19f3088c9bcf9c05797408661c7bafa7f8f352ad515092d665fa381f6baac4c0",
+      "identity": "817664628d586d8e4f6703349135cfa18843e3279910846a9c8d3501ee573a38",
+      "art_direction": "d5bff4485d47ae61843c47366828b4460c2fc12e3a81319ca42cc08c3c6bb4ba",
+      "preserve": "a467d937df015d88d5248928617c3fceb90ad360c482df03cd61b8b215d922a7",
+      "avoid": "dba935e8befe87cf16fd68a1bb64b38045f69bdde00f78284028a64d22625d4e",
+      "faces": "5fecfab57ac63070411d85e760db66aa1822bc3205aef9bde2699c26b947a40f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

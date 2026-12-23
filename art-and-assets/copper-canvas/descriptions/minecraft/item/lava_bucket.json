@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/lava_bucket",
+  "name": "Lava Bucket",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "netherrack",
+    "copper"
+  ],
+  "identity": "A metal bucket filled to the brim with glowing lava, shown as a single inventory item. The bucket is front-on and centered, with a round open top and a tapered body that narrows to a darker base; the orange-yellow lava sits visibly inside the rim.",
+  "art_direction": {
+    "composition": "Keep the bucket as a compact, slightly tapered metal container with a dark rim, pale side panels and a small shaded base. The lava mass should read as a bright, uneven fill that rises just above the opening without spilling over.",
+    "palette": "Cool grey metal against a vivid molten core of orange, gold and a little red-brown heat shadow. Use dark sootier accents around the rim and deeper shadows under the lip and at the lower corners.",
+    "details": "Paint the metal with simple hammered planes and crisp edge highlights, using a few strong shadow blocks to separate the bucket walls. Inside, the lava should look thick and luminous, with layered warm facets and darker crusty patches near the top.",
+    "character": "Make it feel heavy, hot and industrial rather than magical, with the bucket’s utilitarian form contrasted by the dangerous brightness of the contents.",
+    "readability": "The filled opening must be obvious at a glance, with the bright lava occupying the upper center and the bucket silhouette staying clean and recognisable.",
+    "surface": "Let the metal panels stay plain and functional, with only minimal wear and no extra fittings or embossing."
+  },
+  "preserve": [
+    "Single bucket silhouette with a visible open top.",
+    "Bright lava visible inside the bucket opening.",
+    "Front-facing inventory icon composition and centered placement.",
+    "Dark lower rim and shaded base that keep the container readable."
+  ],
+  "avoid": [
+    "Any handle that changes the bucket's recognised silhouette.",
+    "Spill, flames or smoke extending outside the bucket.",
+    "Extra decorations, labels or embossed symbols."
+  ],
+  "faces": {
+    "minecraft:item/lava_bucket": {
+      "part": "bucket body and lava fill",
+      "direction": "A compact front-on bucket with pale grey metal sides, a darker top rim and base, and a bright molten fill packed inside the opening; the lava shows orange, gold and red heat tones with a small dark crust near the lip."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact metal read could lean iron or steel-like rather than true iron; keep it neutral grey-metal if needed."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "37a2d1c194600e296d07623c41ec2f80f465b047c61a500d6775a39728334c38",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "6535991e7acad2a9c73ee99c28f9eedad99655e1f46d774701f149b9ba38393a",
+      "identity": "9454cc2b7f33ab44aaeac83ad0907911c777b5282538fc068a821449b449f0b5",
+      "art_direction": "76be014b3e38bd6ab9838c122d3f09c4e45ec38502b1c557e3c88971fd922fa2",
+      "preserve": "d84766adc405e65c2eaedbe8fa9f0c5499a42844e6d7c074b96aad4932c407f0",
+      "avoid": "f650c39b9791dd285d6cda06d6edf8884a3d7ec014edded6024694cdb22a85aa",
+      "faces": "f252d4964a20839a6e9730a31347f3aaa0a96f1faa62a4d062e22997d15620ed",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "cc58569abe92a0d658d9db7cd5fbdce27478970de8f8e3e2df6052f80be43733"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:block/orange_concrete_powder",
+  "name": "Orange Concrete Powder",
+  "family": "terrain.loose",
+  "materials": [
+    "sand"
+  ],
+  "identity": "A plain orange powder block used as a terrain-like building material, read as a simple square of loose particulate matter with no tools, seams, or openings.",
+  "art_direction": {
+    "composition": "Keep it as a flat, edge-to-edge field of granular material with only subtle tonal clustering and no emblem, border, or internal structure. The surface should feel softly compacted yet still loose, like packed mineral dust.",
+    "palette": "Warm tangerine and amber-orange with slightly darker ochre flecks and a few lighter sunlit grains.",
+    "details": "Use broad, quiet patches of color variation to suggest powder density rather than distinct shapes. Let the texture stay uniform and unobtrusive so it reads cleanly when repeated beside copies of itself.",
+    "character": "Dry, matte, and earthy, with a simple handmade warmth instead of any glossy or crystalline finish.",
+    "lighting": "Even illumination across the whole square, with only gentle local shade shifts from grain clustering."
+  },
+  "preserve": [
+    "A single uninterrupted square texture with no cutouts, hardware, or identifiable sub-parts.",
+    "Overall orange powder appearance and the lack of any directional features, markings, or openings."
+  ],
+  "avoid": [
+    "Do not add boards, seams, stones, cracks, or any repeated motif.",
+    "Do not introduce perspective, cast shadows, or a framed border."
+  ],
+  "faces": {
+    "minecraft:block/orange_concrete_powder": {
+      "part": "full block surface",
+      "direction": "An even orange granular field with mottled powdery patches, slightly darker clusters, and softer lighter specks dispersed across the square."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d6b3a0c5cda871655346c5b1613ebc56c008d762dfdb7cf8055a362a6fff92f1",
+    "suggested_materials": [
+      "powdered_clay"
+    ],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "8b4f0eae58009470eea930c27b5b62b8907bb5d91d3aabe0410531b20709b66e",
+      "identity": "eddefe733b615420e387f2e99e2a11d7127070a1c6f071ecf7f2f9b1fbcc637a",
+      "art_direction": "43e4ceb5c4eb9fd251f2d04858bceb5606aee276070319d559dabf32422b6035",
+      "preserve": "8d223bbdb22326117e237cc857fb7443abf8538fee581532cca738bedfa0ac58",
+      "avoid": "c7b8f9f4c8c23616dd1c0d5b820aa5958a31593555ad939e894bd26d22a3ac5a",
+      "faces": "dbc8ec58051cf950b57214e4effd8bfaf3c06729dadf02633f49eb8b38e4228a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

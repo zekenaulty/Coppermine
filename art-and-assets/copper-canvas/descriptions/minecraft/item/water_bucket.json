@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/water_bucket",
+  "name": "Water Bucket",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "glass"
+  ],
+  "identity": "A metal bucket filled with water, shown as a small inventory icon with a round open top, a tapered body, and a visible blue water surface inside the rim. The handle is implied by the upper side attachments, and the silhouette stays centered and compact.",
+  "art_direction": {
+    "composition": "Paint it as a chunky forged-iron bucket with a bright blue water fill sitting just below the rim, keeping the simple frontal icon shape and the heavy lower taper. Give the metal a few beveled planes and worn edge highlights, while the water sits as a flat, glossy inset with soft angular shading.",
+    "palette": "Cool iron greys with a saturated cobalt-blue water surface, plus pale silver highlights and a few darker slate shadows.",
+    "details": "Keep the bucket open at the top and visibly filled, with the water occupying the upper interior rather than covering the whole vessel. The body should read as a simple utilitarian pail, not a decorative container, with only subtle wear and no extra fittings.",
+    "character": "Sturdy and practical, with a crisp workshop-made feel and a clean, reassuring blue fill.",
+    "shading": "Use two or three bold shadow shapes to define the lower taper, inner rim, and side planes, with small bright edges where light catches the metal.",
+    "water": "Make the water surface slightly faceted and flat-topped, as a compact blue mass seated inside the bucket opening."
+  },
+  "preserve": [
+    "Open bucket top visible from the front.",
+    "Water fill must remain clearly visible inside the bucket.",
+    "Lower body tapers inward toward the bottom.",
+    "Simple centered inventory-icon silhouette with no extra parts."
+  ],
+  "avoid": [
+    "Do not add a lid, spout, or decorative banding.",
+    "Do not make the water spill, splash, or extend beyond the rim.",
+    "Do not turn it into a glass container or wooden pail."
+  ],
+  "faces": {
+    "minecraft:item/water_bucket": {
+      "part": "entire icon",
+      "direction": "A front-facing iron bucket with a dark open mouth, bright blue water filling the upper cavity, pale side highlights, and a rounded tapered lower body finished with a small dark base shadow."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7c289ced7afa78e2fd7740a1561fcc187c54cdf83183c7a5d95fc30dbd0b3555",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "df9db0d584f143a8a38810dd6bc380ef2ea74369168a7c95b85dc4c23d15dbdd",
+      "identity": "4a15dfb0411c33a9f40b339a86602ecf4b54743b9608362377e87ed3c5b18539",
+      "art_direction": "0443383dee67af69f19084e167cbe87823c8f8f1ae903773b93e77c79027ac21",
+      "preserve": "9a51e03acbd175223c6a5a49dd69cc955680f3199cea2aa7919bc30297194f51",
+      "avoid": "6c80b44dce734886e32767aae23728b58a6b752855e5296804f935436fc18972",
+      "faces": "6558ec29a121abfe8ae1e99c99d6f2c8d17650fb3fb75353e03673e43e461500",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

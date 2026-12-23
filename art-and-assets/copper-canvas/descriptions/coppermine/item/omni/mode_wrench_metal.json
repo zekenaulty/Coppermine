@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/omni/mode_wrench_metal",
+  "name": "Mode Wrench Metal",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact metal mode wrench icon: a narrow handled wrench with a small adjustable head and a clear open cutout at the business end. Keep the diagonal tool silhouette, the head on one end, and the handle tapering to the other.",
+  "art_direction": {
+    "composition": "Paint it as a single clean inventory tool with a sturdy slim shaft and a slightly bulkier wrench head, using crisp overlap shadows and a few worn edge highlights. Let the form read instantly at a glance, with the open jaw and the handle kept distinct from one another.",
+    "palette": "Cool graphite iron and pale alloy grey, with restrained silvery wear on edges and darker protected recesses. Keep the look mechanical, muted, and work-worn rather than glossy.",
+    "details": "The wrench head should show a precise open crescent/jaw and a small central metal body, while the handle stays long, straight, and slightly tapered. Use fine scratches, chamfered edges, and compact shadow shapes to suggest forged construction without adding extra fittings.",
+    "character": "A practical clockwork maintenance tool, sturdy and utilitarian, with a neat engineered profile and no decorative flourish.",
+    "readability": "Make the open head immediately recognizable as a wrench-like mode tool, with the opening clearly cut through the metal form.",
+    "style": "Use confident contour lines and flat painted metal planes, with only subtle wear and no dramatic lighting."
+  },
+  "preserve": [
+    "Single handheld wrench icon with one visible open jaw at the head.",
+    "Diagonal inventory-tool orientation and compact silhouette.",
+    "Separate head and handle, with the head larger than the shaft.",
+    "No extra ports, buttons, text, or ornament beyond the wrench form."
+  ],
+  "avoid": [
+    "Adding a socket, pipe, or hinged mechanism that is not already implied by the wrench head.",
+    "Making it look like a full scene or a multi-part machine.",
+    "Heavy glow, rust bloom, or decorative engravings."
+  ],
+  "faces": {
+    "coppermine:item/omni/mode_wrench_metal": {
+      "part": "The full inventory icon silhouette, including the wrench head and handle in one cut-out sprite.",
+      "direction": "Show the wrench as a single metal tool with the open jaw at one end, the shaft running through the center, and the handle tapering cleanly to the opposite end; keep all empty transparent space outside the tool shape."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact metal alloy finish is not visible in the provided sprite, so the material read should stay generic and lightly mechanical."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f1114bd20834675dc73baf217cce6b1600075b044c1e257484a23f3bec8b660b",
+    "suggested_materials": [
+      "marbled_steel"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "f6a145ed0906f536037df3cc83e15416f477d41fdc31bec35cd9881d6b56e28e",
+      "identity": "a7811a03108cd4349abd42123c8cdead3a9fb1995095d3dd7ea9b95937d4aeb8",
+      "art_direction": "0b230be5715de890174472a7e8fc46c92730afef2b0bfe18725327847f8425da",
+      "preserve": "da671cfa6b01164b83b29354451b7e8357c98fee55b871d09af5bc3498cadb2c",
+      "avoid": "8decb21c8b8814cb8ecd9f45b35fda3c3871a4d2c9a386882b3a737d12687330",
+      "faces": "62bde529a21e5594646f8eeb6b91d226c9830b824e2839bb278b9deb0dbc648e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "389892b098679447cf3ff7998affeb327495e71dc6168577a98500ffb85fe635"
+    }
+  }
+}

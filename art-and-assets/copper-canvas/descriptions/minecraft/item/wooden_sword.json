@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/wooden_sword",
+  "name": "Wooden Sword",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak"
+  ],
+  "identity": "A simple wooden sword inventory icon, angled from lower left to upper right with a short crossguard and a straight tapered blade. The silhouette is a single one-handed weapon with no extra fittings beyond the grip, guard and blade.",
+  "art_direction": {
+    "composition": "Paint it as a compact diagonal tool icon with a small hilt, a modest crossguard, and a broad wooden blade narrowing to a point. Keep the form clean and readable, with chunky planar facets and slightly varied wood tones along the shaft and blade.",
+    "palette": "Use warm brown wood tones from deep umber in shadow to honeyed ochre on raised planes, with darker edging at overlaps and a few softer midtone breaks for carved grain.",
+    "details": "Show subtle carved grain and a lightly worn edge along the blade, with the guard and grip a little darker than the main shaft. The shape should feel carved from a single piece of wood, with only minor surface wear and no metal parts.",
+    "character": "A practical, rustic training sword: sturdy, plain, and slightly rough-hewn rather than polished or heroic.",
+    "lighting": "Keep the shading compact and graphic, with one or two bold shadow masses and a small highlight on the upper-right edges."
+  },
+  "preserve": [
+    "One wooden sword icon only.",
+    "Diagonal lower-left to upper-right orientation.",
+    "Short crossguard, central grip, and straight tapered blade.",
+    "No metal fittings, gems, straps, or extra ornaments."
+  ],
+  "avoid": [
+    "Avoid making it look like a metal sword or a decorative ceremonial blade.",
+    "Avoid rounded cartoon proportions that erase the weapon's clear blade and hilt structure."
+  ],
+  "faces": {
+    "minecraft:item/wooden_sword": {
+      "part": "whole icon",
+      "direction": "A single diagonal wooden sword with a small crossguard near the lower-left hilt, a narrow grip below it, and a straight blade extending to the upper-right tip. The sprite should read as carved wood throughout, with darker overlap shadows at the guard and a slightly broader mid-blade before tapering to the point."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c44b0810a1286923679c2b360993b500674595388aa17ff9dc5fefb62af8f374",
+    "suggested_materials": [
+      "charred_wood"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "14b7261e92f4b559fa582cbe61e7a67cfb57a92da9d95b0739c12e0e0f3a349e",
+      "identity": "9634e6a7e8f7ecb021af2d3fc66dd58466b54d9497c50b40729a55b06db0ed56",
+      "art_direction": "35e2f600559481f9b4a259dc5d8b1c33de4a5fded1efdb152abd29872ea3b596",
+      "preserve": "9fde5a87715bd07f6971e5d1ff63b08b43383f2d96bc6e7986c216991837a912",
+      "avoid": "be36875f47bdca8d1e314d07dc849432fe559f358978605c73792acc865716d7",
+      "faces": "9ac14ff8a3a85c64fa6ab58a0d8cf7333f08b7d7f0cea94da203b62a3a1a374b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

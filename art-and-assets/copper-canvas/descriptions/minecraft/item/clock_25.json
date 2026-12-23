@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/clock_25",
+  "name": "Clock 25",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron",
+    "brass"
+  ],
+  "identity": "A pocket clock face: a circular gold case with a dark round dial, pale hand shapes, and a blue wedge of ticking state on the right side. It is a single inventory icon with no extra parts, openings, or backside details.",
+  "art_direction": {
+    "composition": "Keep the icon as a centered round medallion with a bright metal rim, a deep dark dial, and compact internal hand forms. Use bold simple shapes and a clean silhouette, with the state read mainly through the hand positions and the blue segment on the right.",
+    "palette": "Warm gold, amber shadow, near-black dial, small pale metal highlights, and a muted cobalt-blue state mark. Let the gold carry soft buttery light and keep the dark center flat and readable.",
+    "details": "Paint the outer ring as polished gold with slightly darker lower arcs and tiny worn corners. The face should stay plain and legible, with the left side lighter, the upper center dark, and the right-side blue sector crisp against the dial.",
+    "character": "A sturdy clockwork emblem with a cheerful, handcrafted mechanical feel rather than a glossy modern watch. It should read as precise, old-world, and slightly chunky.",
+    "lighting": "Use flat even light with only small contact shadows under the rim and hand cluster.",
+    "material_contrast": "Separate the bright gold case from the nearly black face using sharp contour contrast and a few reflective highlights."
+  },
+  "preserve": [
+    "Circular gold case filling the sprite with a thick rim.",
+    "Dark round central dial.",
+    "Pale clock hand shapes inside the dial.",
+    "Blue sector on the right side of the face.",
+    "Single icon silhouette with transparent background."
+  ],
+  "avoid": [
+    "Adding numbers, ticks, or extra markings around the rim.",
+    "Turning it into a framed watch, pocket chain, or full device.",
+    "Changing the round proportions into a square or oval object."
+  ],
+  "faces": {
+    "minecraft:item/clock_25": {
+      "part": "inventory icon face",
+      "direction": "A round gold bezel surrounds a dark circular dial, with pale hand shapes clustered in the center and a blue wedge occupying the right side of the face."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2739cef88d077982a127521b3ee34e2b4810aca44b2c409751e87524a3e1abd2",
+    "suggested_materials": [
+      "blue enamel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "43d13a9a6b482e9078868c264c36c035e81babfc2c5142a7013721fac4e17b81",
+      "identity": "fd72182cd06c47eb4f583f607a64c685f5a83dceefed15314a707504bc363fee",
+      "art_direction": "0acb80a57d17d72655bd2140378973e1e2300620a748270eb02375557a1a4c8e",
+      "preserve": "7ac482da182e2ff7440ce9d0b19d119139d0e528748d47e9ea6ed31b526eb9c9",
+      "avoid": "3e83cc5dbaaa20ad4d0d54e8a1079fd6582e68c002e8d9dd5c61853c5269b0a7",
+      "faces": "9c4e0cf7f37976c509904c8f2a4990706d69cf8d099c466cf00446ce2e1d09c4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/omni/impact_2_metal",
+  "name": "Impact 2 Metal",
+  "family": "effects.overlay",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A simple impact-scar overlay sprite for metal items, showing no separate object shape beyond the drawn mark itself. It is a single square texture meant to read as a localized hit effect on metal.",
+  "art_direction": {
+    "composition": "Keep the sprite as one compact impact mark with crisp, irregular fracture shapes and a few radiating chips, centered to sit cleanly over a metallic surface. Leave the rest of the canvas transparent so the overlay reads as a damage accent rather than a full item.",
+    "palette": "Cool grey iron tones with darker creases and a few brighter worn flecks, restrained and mechanical. The mark should feel slightly darker at the core and sharper at the edges, with no glow.",
+    "details": "Paint only the damage marks: a broken, hammered-looking dent with jagged edges, tiny chips, and a few short crack spokes. Use strong contour lines and small shaded facets to make the impact legible at icon size.",
+    "character": "Hard, practical, and utilitarian, like a workshop tool that has struck solid metal. The impression should feel sturdy and worn rather than decorative or explosive.",
+    "transparency": "Most of the sprite must remain empty/transparent so the overlay can be layered onto other items.",
+    "readability": "Keep the silhouette compact and centralized, with clear fracture geometry that reads instantly at 16x16."
+  },
+  "preserve": [
+    "Single overlay texture with transparent surrounding area.",
+    "Localized metal impact marks only; no extra object parts or scene elements.",
+    "Crisp, centered damage shape suitable for layering over metal items."
+  ],
+  "avoid": [
+    "Any full item silhouette or background field.",
+    "Glows, sparks, smoke, flames, or liquid effects.",
+    "Ports, openings, tools, or mechanical fittings."
+  ],
+  "faces": {
+    "coppermine:item/omni/impact_2_metal": {
+      "part": "all directions",
+      "direction": "The entire visible mark area of the overlay, as the damage impression itself."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The reference image appears blank/magenta, so the exact mark layout is not visible and should be treated as an opaque overlay indicator rather than a literal visible sprite."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4d8cb171202b27d3c456bde30df4ec8ac4f7d1124e98896af0bfceea63c5d60a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "ad11f44e44f9e1ba00f32df8796627da329f88ac95ae8498420b9a3949bf2eea",
+      "art_direction": "df521369922ad2ad29d689fb201e1814ed29c6b773b5fed56b7e565c0f150948",
+      "preserve": "ab181f35a88c5197764e4b3935be877f56c601e081169a0d05ccfbb6cdf763d8",
+      "avoid": "6294d199023af4416999f7939d164d1f3376400991f8a3037ed438908fff93b7",
+      "faces": "291431fa96fd30a43507ea7287b648294bc9228ed89257c4c2e0040cba322e24",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "45838a435f2d74c91c4522e84f091540bc9a0a4b8a7c7a48dc275a33cdd6ef68"
+    }
+  }
+}

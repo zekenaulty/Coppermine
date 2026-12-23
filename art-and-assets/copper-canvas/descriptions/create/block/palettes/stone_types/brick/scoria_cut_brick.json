@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/palettes/stone_types/brick/scoria_cut_brick",
+  "name": "Scoria Cut Brick",
+  "family": "architecture.masonry",
+  "materials": [
+    "netherrack",
+    "stone_brick"
+  ],
+  "identity": "A cut scoria brick block from Create’s stone palette, read as a dense volcanic masonry unit with a rougher, darker core and cleaner cut faces. It is a full cube with one repeated atlas texture for all sides, with no openings, fittings, or directional features beyond the brick layout itself.",
+  "art_direction": {
+    "composition": "Build it as a chunky, rectilinear masonry brick with irregular cut faces and a subtly varied surface, keeping the block readable as stacked stone rather than a smooth tile. Let the pattern feel hewn and compact, with the texture organized into broad angular patches and small chipped seams.",
+    "palette": "Deep umber, soot brown, dusty maroon, and near-black plum shadows, with faint warm highlights along a few cut edges. The overall impression should be dark volcanic stone with muted warmth rather than bright red rock.",
+    "details": "Show a scoria-like surface made of uneven blocky stone sections, broken into large faceted patches with darker seams and a few lighter chipped flecks. Keep the face quiet and non-repetitive at a glance, using soft mineral variation and compact shadow masses instead of visible mortar or decorative carving.",
+    "character": "Heavy, heat-weathered, and slightly porous, like a brick cut from cooled lava rock. The mood should be sturdy and archaic, with a handcrafted masonry feel but no overt ornament.",
+    "surface_treatment": "Use broad, readable patches of value separation so the brick feels carved from dense volcanic stone, not painted with fine noise.",
+    "style": "Balance the comic-ink edge clarity with painterly mineral softness, keeping corners crisp and the centers more subdued."
+  },
+  "preserve": [
+    "Full 16x16 cube texture applied uniformly to all six faces.",
+    "Dark scoria brick appearance with cut-stone block geometry.",
+    "No openings, hardware, seams, or special face-specific features."
+  ],
+  "avoid": [
+    "Bright saturated red lava coloration.",
+    "Regular clean brick courses or mortar lines.",
+    "Glossy polish or metal-like sheen."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/brick/scoria_cut_brick": {
+      "part": "universal block face",
+      "direction": "A dark cut-stone surface made of large irregular brick-like stone patches, with one or two deeper seam bands and small chipped lighter flecks across the face. The sprite reads as volcanic masonry with no opening or inset, just a compact rough-hewn stone tile."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bf41a7d11ce1a67191c50c37103c975b4e277eb1d864adf9dd0ef7da66478204",
+    "suggested_materials": [
+      "scoria"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "68347527bed5f559e6113162f6d8821a2fd8ad1291adc46e197ee1fa2ce11f36",
+      "identity": "278f4ea09d4f4cd8ae9e23c6d65b869196c57d3ada6671e8be3b03ce5d1076bd",
+      "art_direction": "fde6a7666e485d458e80e239c702f9513ef0d73086b3a2637e71f6bc40f1cb0a",
+      "preserve": "bfb24ed1d814cf632fd1d0df88203cfe4f5f65f0a977e2026f4d5e9f2a0ee902",
+      "avoid": "d0f67f22a03a338559989c6c5e48a7936cc7ffcb860694a597909ebde29c788a",
+      "faces": "60d20eedb9644c23a778ae81c2332d6331d571ba10e2e748a9892ebba2d40d65",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

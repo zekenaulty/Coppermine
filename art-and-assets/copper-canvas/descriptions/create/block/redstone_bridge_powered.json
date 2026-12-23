@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/redstone_bridge_powered",
+  "name": "Redstone Bridge Powered",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "andesite_alloy",
+    "honey_oak",
+    "iron",
+    "redstone"
+  ],
+  "identity": "A powered redstone bridge block from Create, built as a compact mechanical body with two wooden bridge panels, a central controller block, and a small top-mounted part. Its silhouette is a squat rectangular machine with the controller offset to one side and the bridge spans crossing the body horizontally.",
+  "art_direction": {
+    "composition": "Use a sturdy pale alloy frame to bind the machine together, with warm wooden slats making up the bridge surfaces and small iron bands and braces at the edges. Reserve the powered redstone as a bright, compact indicator inset into the controller and bridge face, keeping the rest dense and mechanical.",
+    "palette": "Pale alloy grey, warm brown wood, cool iron trim, and a vivid red powered accent. Keep the wood broad and readable, with restrained dark seams and small wear marks at joins.",
+    "details": "The powered state should read through the red inset areas on the controller and bridge section, while the rest stays solid and industrial. Keep the top part tiny and technical, with crisp chamfers, rivet-like edges, and only light contact wear on moving faces.",
+    "character": "A precise frontier machine with a calm, energized feel, more engineered bridge mechanism than magical device. It should look dependable and activated, with the red elements as the clearest state cue.",
+    "finish": "Paint the wooden regions in alternating plank-like tones with subtle grain, and keep the metal matte with sharper wear on corners and seams.",
+    "state": "Make the powered redstone appear as a clean, embedded glowing material rather than surface paint, so the active state is instantly legible."
+  },
+  "preserve": [
+    "Keep the overall squat rectangular silhouette and the offset controller/body arrangement.",
+    "Keep the bridge sections horizontal and the small top-mounted part in the upper-right area of the texture layout.",
+    "Keep the red powered accents only where the original places them, especially the small inset indicators on the bridge and controller faces."
+  ],
+  "avoid": [
+    "Do not add new openings, ports, handles, or extra fittings.",
+    "Do not turn the bridge spans into arches, rails, or transparent parts."
+  ],
+  "faces": {
+    "create:block/redstone_bridge_powered": {
+      "part": "controller up",
+      "direction": "A pale alloy-topped mechanical section with a narrow red powered inset and dark metal edging, drawn as a compact upper cap of the controller."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The tiny top-right part is very small; it may be a connector or cap, so keep it understated and technical rather than decorative."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "342bf4a8bfc5f5f9d4f6120636e5b7a81e1c206eeb54cd76c2e62f464975430f",
+    "suggested_materials": [
+      "powered_redstone"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "33156bce956910ecbe0f47ef2269b66d747d30e5620489af4aaa85a860dbfd7e",
+      "identity": "eb46b9e4acd12f8e76562130b58b5b3331914a344cfac321245df25eee922709",
+      "art_direction": "420f6c74504cbaf208b95a2a32771c99708b45058104fb665fc9c5fa2fcbf273",
+      "preserve": "7d06964e46b3ee551023365f0de9fe86319c289a68da66d343692ad2265d5bff",
+      "avoid": "c4fc5aaebec2d5e8fff58cf89db8dac6e9fd009fb3634c6a63df30eff002c6e3",
+      "faces": "756f943963202f4cf96596c70943033f996831024c28bea574ea9fd355c80bf0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "12029c7f92c6ca72f25b2c32786c0361f935d20fed3a7bd98bc2088972f13f28"
+    }
+  }
+}

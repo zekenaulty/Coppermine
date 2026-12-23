@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:item/brick",
+  "name": "Brick",
+  "family": "items.materials",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A single fired clay brick shown as a small chunky inventory item with a stepped top and a darker lower mass, angled so the left face and front face are both readable. It has no holes, labels, or separate fittings; the silhouette is the recognisable rough brick block.",
+  "art_direction": {
+    "composition": "Paint it as one solid handmade brick with faceted planes and a slightly irregular trapezoid profile, keeping the top step and the darker underside exactly where they help define the item’s shape. Let the form read as a compact masonry unit rather than a perfect rectangle.",
+    "palette": "Warm terracotta and russet clay with a deeper burnt umber underside and a few muted salmon highlights on the upper plane. Keep the colours earthy and matte, with only subtle tonal shifts across the brick face.",
+    "details": "Use fine clay grain and a few soft surface variations to suggest fired ceramic, with darker shading tucked under the top lip and along the lower right edge. The edges should stay crisp enough to read in inventory scale, but not perfectly machined.",
+    "character": "Plain, sturdy, and utilitarian, like a hand-formed brick from a kiln or workshop store. The mood should be solid and practical rather than decorative.",
+    "shading": "Group the shadow into two or three bold shapes: under the top step, along the lower base, and in the recessed left edge.",
+    "surface": "Keep the middle planes mostly quiet so the item stays readable at small size, with only a few mottled clay flecks."
+  },
+  "preserve": [
+    "Single brick item silhouette with a stepped upper profile.",
+    "Darker lower portion and lighter upper planes as in the source layout.",
+    "No openings, holes, seams, or added hardware."
+  ],
+  "avoid": [
+    "Do not turn it into a cracked block, full cube, or stacked multi-brick bundle.",
+    "Do not add stamps, inscriptions, mortar lines, or decorative chips."
+  ],
+  "faces": {
+    "minecraft:item/brick": {
+      "part": "main brick body",
+      "direction": "A compact terracotta brick form with a lighter upper mass, a broad mid section, and a darker lower wedge; the sprite shows the angled front-and-left faces as one continuous solid item."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c1b66c86a462394d1fa1a50224a27981104b93fabb6030793a832a11a050083c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "afde2b6833603cff8b3305dffec227346ecce820476b3d2132016bf313405d67",
+      "art_direction": "f15aace1364b1c925c3415d2d7d34e22e724fdea288c5a4fe22e40fb0f7c54c6",
+      "preserve": "5ca2e50b8d2bb799e9f4d8c2d121ad487377b82d4bce7b3818ab84f863fedec9",
+      "avoid": "b96e372825bc37e7b220168dd9a064202e1279256f32353f906a15fbd1eb5d83",
+      "faces": "63c564462a61b9313b0226e6d1a3c7443c099a1c92472cd985a8fc8a9f836738",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

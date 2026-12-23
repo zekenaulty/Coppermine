@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/white_glazed_terracotta",
+  "name": "White Glazed Terracotta",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A glazed terracotta block with a pale white field crossed by a symmetrical diagonal floral/arrow lattice in blue, cyan, grey, and golden yellow. The pattern repeats as one continuous tile across every face, so the block reads as a decorative ceramic surface rather than a framed panel.",
+  "art_direction": {
+    "composition": "Keep the tile as a flat, square ceramic block with a clean repeating motif that aligns seamlessly on all six faces. Use bold angular bands and compact diamond-like blooms that flow across edges without introducing seams, borders, or relief.",
+    "palette": "Warm white ground with bright sky blue, turquoise, soft grey, and sunlit yellow accents; keep the whites creamy rather than stark, and let the blues carry the strongest contrast.",
+    "details": "Paint the motif as crisp glazed strokes and faceted ceramic patches, with slight tonal variation inside each color field and tiny glaze-softened edges. The overall read should be ornamental and geometric, with no added openings, hardware, or depth cues.",
+    "character": "Cheerful kiln-fired ceramic with a hand-painted, old-world tile feeling, but still clean and orderly enough to read instantly in-game.",
+    "surface_rhythm": "Let the diagonal motifs interlock across the tile so the pattern feels continuous when blocks repeat side by side.",
+    "glaze_treatment": "Use a subtle glossy sheen in the lightest whites and brightest blues, but keep it restrained and evenly lit."
+  },
+  "preserve": [
+    "A single square terracotta block with the same ornament on every face.",
+    "The diagonal blue-and-yellow decorative pattern and its symmetrical tile-like arrangement.",
+    "No openings, fittings, seams, or face-specific features; the block remains fully solid."
+  ],
+  "avoid": [
+    "Any frame, inset panel, or raised border around the motif.",
+    "Organic cracks, dirt, or chipped ruin damage that would break the clean glazed look.",
+    "Perspective, cast shadow, or scene elements outside the block texture."
+  ],
+  "faces": {
+    "minecraft:block/white_glazed_terracotta": {
+      "part": "full tile surface",
+      "direction": "A seamless ceramic face with a pale white ground and a mirrored diagonal motif of blue, cyan, grey, and yellow shapes crossing the square; the design is flat and ornamental, with no opening or separate inset."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "50e6bcf197804774ea9a34e8e4f1ac6a29751eaf7ea4a889b8fd1c41fcdc2a07",
+    "suggested_materials": [
+      "glazed_clay"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "d8e18d930ede02d12c9140e43f755cf3e34d5310b4313556a1b5c7e5b47b079c",
+      "art_direction": "483b5deb1d52f7ddf333af8665f4892974f6ae165986183dd7abeb3230e8eee9",
+      "preserve": "5a9421b11b858b1bd24d422c9ae24a85b8278e75eddadcf431b112791da8e630",
+      "avoid": "9833ca194b5e60cf3ccd957a4bbb6f2fc747ac4df9b36abf8b299d57e58785a2",
+      "faces": "3950bcf4fb546fed4b8ec9e099b7116125a69e62b9165e4d00df89526006f3c3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

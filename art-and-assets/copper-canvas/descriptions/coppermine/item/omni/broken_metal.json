@@ -1,0 +1,53 @@
+{
+  "asset": "coppermine:item/omni/broken_metal",
+  "name": "Broken Metal",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A small irregular heap of broken metal fragments, read as scrap or shrapnel for an inventory icon. It has no built-in fittings, openings, or assembled structure, only scattered jagged pieces within a loose silhouette.",
+  "art_direction": {
+    "composition": "Cluster several angular shards and bent slivers into a compact, uneven pile with a few brighter exposed breaks catching light. Keep the shape broken and nonfunctional, with tiny overlaps and gaps that let the pile feel loose rather than solid.",
+    "palette": "Mostly cool grey metal with a few salmon-copper flashes and pale alloy highlights, held together by muted shadow shapes. Let the colors stay small and mechanical, with only occasional warm accents.",
+    "details": "Show fractured edges, torn bends, and chipped planes with crisp ink on overlaps and a few bright worn rims. The overall read should be of salvaged machine debris, not a crafted tool or ingot.",
+    "character": "Rugged, discarded, and slightly menacing, like a piece of workshop wreckage. It should feel compact enough to fit in the hand but chaotic in outline.",
+    "lighting": "Use small contact shadows between shards and a few narrow highlight planes; keep the lighting even and icon-clear."
+  },
+  "preserve": [
+    "The object must remain a single broken-metal inventory icon with an irregular clustered silhouette.",
+    "It must not gain handles, seams, sockets, gears, blades, or any readable machine function."
+  ],
+  "avoid": [
+    "Do not make it look like a nugget, ingot, plate, or intact component.",
+    "Do not add text, symbols, glow, or a background scene."
+  ],
+  "faces": {
+    "coppermine:item/omni/broken_metal": {
+      "part": "The whole icon sprite, showing the entire scrap cluster as one object on transparent space.",
+      "direction": "all views in one flat inventory image"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1a61e318c22f0f076306191402a4bada724a292becbce7ab60b16bff88206cdc",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "dd9343a91c0ed5251fa827ce0f33cbbab2ae8451234d2e06c844a4b42f2b9bfa",
+      "identity": "0f1c9d83c3954e29f26ba066c9bfafc4c39d4770407a6db6ea66d626d6c90d3d",
+      "art_direction": "2e7c600b695bd41a527ef317962be71dc800bc3fad5963695da47b8856eba35d",
+      "preserve": "185dbe3b3a29c9492962592b6b799dab2995a6255c27853d3c4bca7de43f429f",
+      "avoid": "f7be6122b4510cc231a25bed0a5abf06bbbba79a4647be894e5ca4b55b557d65",
+      "faces": "43817912e587d15502fce5b6b9cae5379c01d7764db3d87cc056fc109bfc287d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

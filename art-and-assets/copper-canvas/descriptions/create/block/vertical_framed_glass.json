@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/vertical_framed_glass",
+  "name": "Vertical Framed Glass",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "andesite_alloy"
+  ],
+  "identity": "A vertical framed glass panel with a slender pale frame and two clear glazed panes separated by a central mullion. The glass is see-through and the framing stays straight and upright, reading as a narrow tall window-like insert.",
+  "art_direction": {
+    "composition": "Keep the tall split-pane layout: two vertical clear fields divided by a central strip, with a thin outer frame wrapping the whole shape. Let the frame feel light and engineered, while the panes stay mostly open and transparent with only faint surface streaks.",
+    "palette": "Pale cool glass blues and milky highlights against a soft grey-green alloy frame, with a few brighter edge catches and slightly deeper cool shadows in the joints.",
+    "details": "Paint the mullion, outer border and small corner joins as precise structural lines, leaving the panes mostly clear. Preserve the tiny lower-right glass blemish and the subtle upper-left frame notch-like break in shape, but render them as material variation rather than decoration.",
+    "character": "Clean, technical and airy, like a finely made utility glazing panel in a clockwork workshop.",
+    "surface_treatment": "Use gentle translucent wash on the panes with just a couple of soft streaks, and keep the frame matte with crisp chamfered edges.",
+    "readability": "Make the central divider and outer edge instantly legible at inventory scale; do not thicken the frame beyond its original proportions."
+  },
+  "preserve": [
+    "Vertical rectangular silhouette.",
+    "Two clear panes separated by one central vertical bar.",
+    "Thin outer frame around the full panel.",
+    "See-through glazing with no added openings or fittings.",
+    "Small lower-right glass mark and upper-left frame irregularity as part of the sprite layout."
+  ],
+  "avoid": [
+    "Adding hinges, handles, locks or extra bars.",
+    "Turning the glass opaque or heavily frosted.",
+    "Changing the panel into a multi-pane lattice or arch."
+  ],
+  "faces": {
+    "create:block/palettes/vertical_framed_glass": {
+      "part": "whole panel sprite",
+      "direction": "A tall framed glazing unit with a thin pale alloy border, a central vertical mullion, and two transparent pane areas on either side. The clear fields are mostly empty with faint cool streaks, while the frame reads as a narrow engineered rim."
+    }
+  },
+  "shared": [
+    "create:block/palettes/framed_glass"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "717fc98b3ddb9820e6e362e4738019b830feae7f7d8d9a5175b78c5efb0eeb36",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "cee31c5950934eacdd89a1dc911aff775070cb7d040ac0d957f068399993d7e6",
+      "identity": "0f3a21334e55b2dbe77cfd0d54ac6288453a22ee18e2f3d0087e476d8222c739",
+      "art_direction": "07d554017a20f1b404c14b7b8324fd5cf6caa5d781f9710f131bb5162efcb185",
+      "preserve": "b4887d8959dc26e0016c8f0d37e54d477d46ba728804ae58a3674cf90267ce3c",
+      "avoid": "7a8e14abbc25420dbb4f02cb6c0463c41dbda2fe586d5348a9283f6eb015d319",
+      "faces": "b466d2c6a4e19e3591b0e258da0115151acabb05d6b7e4efffe33fe0923fda77",
+      "shared": "26d22a123e670c359ac54da8f28a7edd258b073ad0ff810bf31aadec4a6a5363",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

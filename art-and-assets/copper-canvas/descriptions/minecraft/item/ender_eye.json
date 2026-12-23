@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/ender_eye",
+  "name": "Eye of Ender",
+  "family": "items.goods",
+  "materials": [
+    "crystal",
+    "organic"
+  ],
+  "identity": "A small circular magical eye gem, seen front-on as a floating disc with a dark vertical slit pupil and a brighter inner iris. The silhouette stays round with a slightly irregular organic edge and transparent background around it.",
+  "art_direction": {
+    "composition": "Paint it as a compact centered emblem with a luminous green iris ring around a dark core, preserving the round eye shape and the small uneven edge facets. Keep the sprite isolated on transparency, with the pupil and iris clearly readable at inventory scale.",
+    "palette": "Use sea-green, yellow-green and teal around a near-black center, with a cooler blue-green outer rim and a few brighter lime highlights. The look should feel wet, arcane and gemlike rather than metallic.",
+    "details": "Give the iris a glassy, faceted sheen and soft radial shading, but keep the form flat and emblematic. A few darker notches and brighter chips at the rim can suggest a living crystal shell without adding any extra features.",
+    "character": "Ancient, watchful and a little uncanny, like a trained eye sealed inside a rune-touched stone. It should feel precious but unsettling.",
+    "lighting": "Use a bright catchlight only as a small highlight within the iris, never as a glow outside the object.",
+    "readability": "Preserve the bold dark slit at the center and the lighter ring around it so the icon reads instantly at tiny size."
+  },
+  "preserve": [
+    "Circular eye-like silhouette.",
+    "Dark vertical slit pupil in the center.",
+    "Bright green iris ring surrounding the pupil.",
+    "Transparent empty background around the object."
+  ],
+  "avoid": [
+    "Any handle, mount, casing or frame.",
+    "Extra pupils, lashes, veins or textual markings.",
+    "A halo, aura or spill of light beyond the sprite."
+  ],
+  "faces": {
+    "minecraft:item/ender_eye": {
+      "part": "whole icon",
+      "direction": "A round green eye gem with a dark vertical slit pupil, a lighter lime iris ring, and a cooler teal outer rim. The sprite is centered on transparency with uneven organic edges and no surrounding holder, socket or setting."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8b1a9612a27ed7572ed3957663da80b74d14f2264dd95b3e7f774227b804ac43",
+    "suggested_materials": [
+      "voidglass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "c6cf2d9332fe5d0ca287c4064cf8d6b5a02d606816f15f878d30dd2a4e54c2b3",
+      "identity": "0dd29f794d13ca1255bd52efd9c685d35409aa8661c0d8c6f581877d0c22ae4b",
+      "art_direction": "c4f9d53654e107baf84797963e2ad570bb9182afe196a06780dfb2de308842c5",
+      "preserve": "73b58be54a8b0f21e936fcf4f12f979ebf66824952eb668017cdcd036806dd48",
+      "avoid": "26295ce164fff44c32871abf12897ae55595018d3bfe28cdb0fa67d09eb6c7b1",
+      "faces": "660c27e6f9a30ff65a9210e818df78caca31761325a938020c5ac59d2a092090",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

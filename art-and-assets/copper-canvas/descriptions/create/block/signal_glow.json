@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/signal_glow",
+  "name": "Signal Glow",
+  "family": "architecture.lighting",
+  "materials": [
+    "crystal",
+    "glass"
+  ],
+  "identity": "A small Create signal glow block for a tube or conduit, built from one square central glow and the four faces of its surrounding tube, with a compact cross-like layout. It reads as a luminous signal node with no openings, fittings, or extra hardware.",
+  "art_direction": {
+    "composition": "Paint it as a strict atlas of glowing panes: one central luminous square for the core, with four surrounding tube-face regions kept visually distinct but harmonised by the same light source. Keep the silhouette compact and geometric, with the glow strongest in the middle and softening slightly across each face.",
+    "palette": "Use saturated magenta, violet, and hot pink with darker plum shadows and a few pale lavender highlights. Let the core feel electrically lit rather than fiery, with clear colour blocks and gentle internal variation.",
+    "details": "The sprite should feel like translucent light panels rather than a solid lamp casing, with crisp edges and faint internal banding. Keep the four tube regions simple and readable, each one a flat illuminated face with small tonal shifts and no extra symbols.",
+    "character": "A bright, arcane signalling element, polished and precise like a compact crystal relay. It should feel modern and mechanical while still vividly magical.",
+    "luminance": "Keep the center and the tube faces visibly lit, but do not add a halo beyond the block’s own shape.",
+    "texture": "Use smooth glassy gradients and tiny faceted variations, avoiding noise or heavy surface detail."
+  },
+  "preserve": [
+    "One compact block with a central square glow and four surrounding tube faces.",
+    "The atlas layout with separate regions for the tube sides and the tube top/bottom.",
+    "No openings, sockets, handles, hinges, or other functional parts.",
+    "The object’s readable state as a glowing signal element."
+  ],
+  "avoid": [
+    "Any flame, ember, smoke, or lantern-like wick.",
+    "Any visible frame, bolts, or industrial housing that would suggest a different machine part.",
+    "Anything that spills light outside the block silhouette."
+  ],
+  "faces": {
+    "create:block/signal_glow": {
+      "part": "tube side faces",
+      "direction": "A set of four square side regions for the tube, each a smooth illuminated panel with slightly varied magenta-violet tones and a faint brighter center."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e7d53427b910f60b2e7c35f69d6a6d813ee4411871ed5328fac452d7e7dadd24",
+    "suggested_materials": [
+      "luminous crystal"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "603424e4c333178154837758f62909c09b703ca3789593e73fa30d7c05330057",
+      "identity": "e3371c1b4f0c5607c533301c31e039aee8c673656e9234dada2a64dd054d5ba8",
+      "art_direction": "9114c04a7d487c3489ff880ec6a82a42ca1b5690ff698bea153106194516bae6",
+      "preserve": "24e99c72cfc0c18c5cc73c141d1a4be946d4ffaa29b12ba5a7d41370d66a891c",
+      "avoid": "d4cc5dc93e55307a8a91fb3b36f703c13e41ae784cdfb22f34e94b5ff031510c",
+      "faces": "d62423b37f0d36588d5cd7e4e8469afb332c2e56c6d25b1c4b0f6014d4af4f58",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

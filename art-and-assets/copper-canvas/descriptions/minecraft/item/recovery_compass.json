@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/recovery_compass",
+  "name": "Recovery Compass",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "redstone",
+    "glass"
+  ],
+  "identity": "A small circular recovery compass viewed as an inventory icon, with a dark central dial set inside a metal ring and a bright cyan inner pointer detail. The silhouette is round and compact, with a short dark lower stem or housing visible beneath the ring.",
+  "art_direction": {
+    "composition": "Keep the compass as a flat, front-on emblem with a heavy outer metal rim, a dark recessed center, and a narrow bright marker crossing the lower interior. Preserve the round profile and the small bottom protrusion that reads as part of the compass body.",
+    "palette": "Cool iron greys and deep charcoal form the body, with a vivid cyan-blue accent for the active compass marker and tiny pale highlights on the rim. The overall mood is technical and slightly luminous, like a precision instrument seen in dim light.",
+    "details": "Paint the ring with chunky chamfered metal facets and small bright edge catches, leaving the center almost black so the cyan marker stands out sharply. Use only a few bold shadow shapes and keep the interior clean and readable at small scale.",
+    "character": "Make it feel like a compact clockwork navigational tool with a faintly magical pulse at its core, precise but not ornate. The design should suggest urgency and direction rather than decoration.",
+    "readability": "Keep the cyan indicator unmistakable at thumbnail size and avoid fine filigree that would muddy the silhouette.",
+    "finish": "Use a lightly worn, handled-metal look on the rim, with restrained gloss only on the brightest edges."
+  },
+  "preserve": [
+    "Circular compass silhouette.",
+    "Dark central dial/recess.",
+    "Bright cyan internal marker detail.",
+    "Small lower protruding body section.",
+    "Front-on inventory icon orientation."
+  ],
+  "avoid": [
+    "Adding extra buttons, needles, or rings not implied by the sprite.",
+    "Turning the center into a visible map face or adding text.",
+    "Introducing an open cavity larger than the original dark dial."
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_16": {
+      "part": "whole icon",
+      "direction": "A compact round iron compass body with a dark recessed center, a bright cyan vertical marker near the middle, and a small lower extension beneath the ring; the rim shows pale metal highlights and teal-tinted glints at the lower left."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact role of the small bright lower shape is ambiguous; treat it as part of the compass's internal indicator or lower body rather than a separate attachment."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "daa6e981d32e1103f5ffc4a3393b13c9afb0f0e1d4c8cf93176bb2bab6690471",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "e6a07ea73e7de647c276d520b096791a146e7fada0dc7916708fdede6ce207c1",
+      "identity": "93446c39aa45f2ad8055d6caf60fd3c4397a055f0a02cd996e1fb71278bb357f",
+      "art_direction": "98b413b74a91cb8c937b1d0965aa6c76c4df08cfd6764500eca66b318dc1131d",
+      "preserve": "eddce3ffe261d14586571065412578b718cdb00c05bac5c729de624f6ef66053",
+      "avoid": "435e4668e8e57441f76ab873b09e708a82c0bc4f8731b1568c3b82fc54bb5fb7",
+      "faces": "9c2344c8163074c21c4cb13ba0dc05fdf50273d9ff9e5bd918200761f558c596",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a8bc812f02c0c91a3a4663e7f12522b0c0b0e754dd337aa330d98dfd17e6eae6"
+    }
+  }
+}

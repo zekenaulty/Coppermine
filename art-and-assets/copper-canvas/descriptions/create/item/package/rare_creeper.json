@@ -1,0 +1,60 @@
+{
+  "asset": "create:item/package/rare_creeper",
+  "name": "Rare Creeper",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "organic"
+  ],
+  "identity": "A strapped parcel or package shaped like a small upright box, with a creeper-face marking on the upper front and a tied or folded-looking lighter band at the center. Its silhouette is a plain rectangular bundle with a separate top and bottom block, and the face marking stays on the upper section only.",
+  "art_direction": {
+    "composition": "Paint it as a simple bundled package in muted pale greenish paper tones, with clean flat planes and a few heavier contour lines at the seams and edges. Keep the upper marked section distinct from the lower wrapped body, and let the whole object feel lightly compressed and hand-tied rather than rigid.",
+    "palette": "Dusty olive and pale moss with deeper sage shadows, a soft cream tie or band, and darker green markings for the face. Use restrained contrast, with the darkest notes reserved for the eyes and mouth cutouts.",
+    "details": "The front and back faces each show a blocky creeper visage only in the upper square area, while the lower section stays plain with subtle horizontal wrapping bands. Side faces are mostly unmarked pale wrapping with gentle fold lines and a narrow mid seam; no extra labels, ports, or hardware.",
+    "character": "A curious contraband parcel, quietly playful and slightly ominous, as if a hazardous gift has been wrapped with care. It should read as a rare special package rather than a creature or container.",
+    "surface_treatment": "Use soft paper-like matte shading with a few slightly darker fold shadows and faint fiber texture, but keep the planes simple and tidy.",
+    "face_marking": "Make the creeper expression bold and centered in the top section, with square eyes and a short mouth shape, not a full portrait."
+  },
+  "preserve": [
+    "Upright rectangular package form.",
+    "Creeper face marking only on the upper front-centered section.",
+    "Separate upper and lower texture regions on the box.",
+    "Plain wrapped sides with no new openings, handles, or closures."
+  ],
+  "avoid": [
+    "Any visible lid, flap opening, buckle, or string hardware that the original does not show.",
+    "Extra logos, text, or decorative patterns beyond the creeper marking and subtle wrap bands.",
+    "Turning it into a creature, crate, or bag shape."
+  ],
+  "faces": {
+    "create:item/package/rare_creeper": {
+      "part": "top cap and face panel",
+      "direction": "The upper rectangle is a pale wrapped panel with a centered dark creeper face, plus a slightly lighter vertical band through the middle and narrow edge seams."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the lighter center band is a tie, seam wrap, or folded paper strip; keep it simple and non-mechanical."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2ef719ee8783f0df5423c93a0e1ec95376c76913fd76a7ceb8e78d6e853b3648",
+    "suggested_materials": [
+      "wrapped paper"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "4ce7c4846bc5077f3d45672f1e8b20e935ee607b71decd8583333ea01b99a31a",
+      "identity": "763c40d107b90e6c5012a17205afef2759f221741d92dfe4d253ad434fa7660b",
+      "art_direction": "e70e2984fb6ecb3fe4c245c7c63c5dffd37ed1f833046a1b1afbef72c2cd414a",
+      "preserve": "bef27acb5f703eac07b7141752a5d3367074f86667f50a81ab15e1f20f93a911",
+      "avoid": "cd22b990b0694e137e2cd685b37467761951d1719a9f949d6aa31244e8811056",
+      "faces": "913d3d281928b1425dc4a19fdec3e8c5977ab654307d006276e18dc331d8192a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4862119c6582b69bf77c102a8923329b809af4b9572982bae97487920e8ec31d"
+    }
+  }
+}

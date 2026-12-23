@@ -1,0 +1,53 @@
+{
+  "asset": "coppermine:item/shotgun/repair",
+  "name": "Repair",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "A tiny shotgun repair icon: a single small angled repair fragment with a brown wooden-looking base and a lighter metal-tipped end, floating alone on transparent space.",
+  "art_direction": {
+    "composition": "Compact diagonal object centered slightly low and left, with a short handle-like body and a pointed repair head. The silhouette stays minimal and readable, with no extra parts or background.",
+    "palette": "Muted honey-brown wood against a pale grey iron tip, kept warm and earthy with a small bright accent on the metal.",
+    "details": "Paint the lower portion as worn wood grain and the upper point as a small forged-iron fitting with a crisp edge. Keep the form tiny, angular, and clearly a repair-related tool component rather than a full weapon.",
+    "character": "Plain, utilitarian, and a little improvised, like a field repair part kept in a workbench kit.",
+    "lighting": "Use a simple top-left highlight and a small shadow shape under the overlap to give the fragment a hand-painted, readable volume."
+  },
+  "preserve": [
+    "Single tiny repair icon on transparent background.",
+    "Diagonal orientation with a short brown body and lighter metal tip.",
+    "No added ports, markings, straps, or extra attachments."
+  ],
+  "avoid": [
+    "Do not turn it into a full shotgun or a detailed weapon.",
+    "Do not add text, labels, sparks, glow, or background props."
+  ],
+  "faces": {
+    "coppermine:item/shotgun/repair": {
+      "part": "The whole item sprite: a short angled repair piece with a brown lower body and a small pale metal head.",
+      "direction": "Front-facing inventory icon view; paint the body as worn wood or handle material and the tip as a compact iron repair fitting with crisp edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a2b409abac05a4779caf1fbb72d6a55031388aceb365a5c5e7202df0abf15756",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "367af44cb9404f41c0a1940bc98372f3b5b7425f1174b9fa03313553f4ffc07b",
+      "identity": "114a79e833f0aa133f054bc9ae070e8fb733d2e5f7a2f0401b1c9a8448a814a9",
+      "art_direction": "82d2603bd715edb0772e165fe43f47d5223cb1f9061d1e478c1b5847b0c3ebf8",
+      "preserve": "432a5e085e075c3685f2e4ad1e7bff53df184b2251054f1d8bc081699e172770",
+      "avoid": "6942e059ed407b47e491e62aa793b3abc962e3514bc15028840bb76a9ea9223b",
+      "faces": "57db7e0309894532445a50e8548fc78fdc0fae95112c8b3ea4be4d01196bb681",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

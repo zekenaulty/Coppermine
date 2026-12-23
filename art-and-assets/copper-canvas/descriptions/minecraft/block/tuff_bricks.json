@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/tuff_bricks",
+  "name": "Tuff Bricks",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A full tuff bricks block: a repeating masonry surface of rough-cut tuff stones laid in staggered rectangular courses. No openings, fittings, or special state are present; it reads as a solid building block from every side.",
+  "art_direction": {
+    "composition": "Use compact rectangular stones with slightly irregular faces and tight mortar seams, keeping the brick pattern orderly but not perfectly uniform. Let the layout repeat cleanly on all faces with subtle shifts in block size and edge shape.",
+    "palette": "Muted tuff greys and greenish-grey stone, with a few warmer beige-grey notes and deep slate seams. Keep the value range modest and earthy, with soft contrast between bricks and joints.",
+    "details": "Paint small pitted chips, shallow fractures, and worn edges on individual bricks, especially along seams and corners. The texture should feel dry, dense, and quarried, with no decorative trim or pronounced beveling.",
+    "character": "Sturdy, ancient, and quietly industrial, like weathered masonry from an old excavation or fortress wall. It should feel heavier and rougher than polished stone brick, but still neatly built.",
+    "surface_read": "Keep the block readable as tuff bricks at a glance through its staggered courses and mottled, porous stone grain.",
+    "lighting": "Use even light with restrained shadowing inside joints and around a few brick edges only."
+  },
+  "preserve": [
+    "Solid brick block with no openings or hardware.",
+    "Repeated masonry pattern across the full texture on all faces.",
+    "Rough tuff-like stone appearance with staggered rectangular courses."
+  ],
+  "avoid": [
+    "Smooth polished stone.",
+    "Large cracks, missing chunks, or exaggerated erosion.",
+    "Any embedded metal, wood, moss, or other added material."
+  ],
+  "faces": {
+    "minecraft:block/tuff_bricks": {
+      "part": "all-over brick face",
+      "direction": "A field of staggered tuff bricks fills the sprite edge to edge, with varied rectangular stones, thin dark joints, and a rough porous surface throughout."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dece03e36a8bec39ad182e239f11fee33fd09bcbc94a52d9631c9439b050ab0a",
+    "suggested_materials": [
+      "tuff"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "9791bd0b426adcbc14bf7e7a8f12ef46caa5dc6ae7d2ab4636687f1dfdafc9d1",
+      "art_direction": "97e3f58ef1587f821d19b9ab38c333cdfa293842cb584c07ea1801ec9166c88c",
+      "preserve": "23b2e1fa871bea2eb53ad2c1fe0debd1a281e0adffc1b115e300f2c4d92434c1",
+      "avoid": "1dc3f4dd07c5b8f3ef556b2062627959cd5ece8e452fe22fd463ec0b427394ad",
+      "faces": "bc907614ae437e99f924df3fc3efd12d18aa4d599d9c819a351a8a84f7a5adb6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

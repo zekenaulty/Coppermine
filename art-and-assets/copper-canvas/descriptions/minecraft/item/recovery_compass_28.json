@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/recovery_compass_28",
+  "name": "Recovery Compass 28",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "glass",
+    "redstone"
+  ],
+  "identity": "A compact round recovery compass with a dark central face, bright cyan pointer shard, and a small white glint near the lower center, all contained within a thick metal ring and short top-and-bottom grips. It reads as a handheld navigation tool rather than a clock, with a clear circular silhouette and a strong directional indicator.",
+  "art_direction": {
+    "composition": "Keep the object as a flat, front-facing circular compass with a heavy outer rim, a dark recessed dial, and a single bright pointer cutting across the face. The shape should stay centered and symmetrical, with the cyan indicator and white highlight remaining the main visual cue.",
+    "palette": "Cool iron greys and charcoal blacks with a vivid cyan-blue indicator and a small white reflective accent. The overall impression should be restrained and mechanical, with the brightest color reserved for the pointer element.",
+    "details": "Paint the rim as segmented wrought metal with chunky faceted edges and small worn highlights, while the inner disk stays very dark and matte. Let the cyan element feel like an inlaid glassy or energized pointer, with only one or two crisp light accents for readability.",
+    "character": "Precise, functional, and slightly mysterious, like a frontier navigational device built for repair work and rescue. It should feel sturdy and reliable rather than ornate.",
+    "surface_treatment": "Use heavier ink on the outer ring overlaps and a softer hand-painted finish inside the dial to separate metal from the dark interior.",
+    "readability": "Preserve the strong diagonal cyan pointer and the small lower white glint so the item remains instantly recognisable at inventory size."
+  },
+  "preserve": [
+    "Circular compass silhouette with a thick outer ring.",
+    "Dark inner face with a bright cyan directional element.",
+    "Small white highlight near the lower center.",
+    "Front-on inventory icon layout with no added parts or text."
+  ],
+  "avoid": [
+    "Extra needles, markings, numbers, or compass rose detailing.",
+    "Adding straps, handles, buttons, or openings not shown in the sprite.",
+    "Turning the face into a map, lens, or clock dial."
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_28": {
+      "part": "outer rim and top cap",
+      "direction": "A segmented iron ring wraps the compass edge with pale grey plates, darker joints, and a small bright cap-like highlight at the top. The metal reads as a worn but precise frame rather than a decorative bezel."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8193160cf5b636ebedcfc396fb4996fd63dd9ed091a6737118b495f8b908de61",
+    "suggested_materials": [
+      "glowglass"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "936bfba579a9929ef38c2b785b5586ed26a7bde527b39b8e0dde19388f94c6ba",
+      "identity": "aecd5dc412a67c1eb6749f2a5c4bb6008e15390597f84b10c548905263e6ddd3",
+      "art_direction": "a12ad2b5e70957e3371d8c677f88b895520c06368b94caebadb03e8dace28e81",
+      "preserve": "2f488e27f9505260f1deae33fc634a92378752ec0b5a14ceffad09dd7de16be1",
+      "avoid": "14b68aaec0a7709cd88a0b3b85e9cb5d6b1bee25bdfcaf89ce99dbed44fd2052",
+      "faces": "5f28c3baedb6b698d5e8a01c14303f8951a353e3787c4f5f7983202a1a827426",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

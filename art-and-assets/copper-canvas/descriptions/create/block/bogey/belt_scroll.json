@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/bogey/belt_scroll",
+  "name": "Belt Scroll",
+  "family": "machinery.create",
+  "materials": [
+    "leather",
+    "iron"
+  ],
+  "identity": "A narrow vertical belt scroll for a bogey, shown as a hanging leather-like strip with a central darker run and small light fastening tabs near the lower middle. It is a single flat sprite with no cutout openings, built to read as a mechanical belt component rather than a loose banner.",
+  "art_direction": {
+    "composition": "Keep the sprite tall and centered, with the belt’s long body filling most of the height and the lower fastening details clustered in a short band below midline. Use strong vertical flow, a darker central lane, and slightly lighter edge strips to suggest worn tension along the belt.",
+    "palette": "Muted brown leather tones with near-black shadow channels and pale grey iron accents, all kept low-saturation and workshop-dim.",
+    "details": "Paint the surface as worn hide with subtle vertical grain, darker seams, and a few narrow pale bars or tabs crossing near the lower section. The piece should feel stiff, utilitarian, and slightly aged, with contact wear strongest along the edges and at the attachment area.",
+    "character": "Rugged and industrial, like a belt part pulled from a clockwork assembly and inked with restrained, hand-painted wear.",
+    "value_read": "Make the center read as the main belt mass, not as a separate strap over a frame.",
+    "material_contrast": "Keep the pale lower accents crisp and metal-like so they stand out from the dark leather body without becoming decorative."
+  },
+  "preserve": [
+    "Tall narrow vertical silhouette.",
+    "Dark central belt body with lighter side margins.",
+    "Small pale fastening details positioned low on the sprite.",
+    "No added holes, buckles, or side fittings beyond what is visible."
+  ],
+  "avoid": [
+    "Turning it into a looped band or ring.",
+    "Adding a background, scene, or perspective.",
+    "Introducing extra mechanical ports, rivets, or ornaments not present in the sprite."
+  ],
+  "faces": {
+    "create:block/bogey/belt_scroll": {
+      "part": "the full belt scroll sprite",
+      "direction": "front view of the hanging belt body, with the central worn strip, side edges, and lower fastening tabs laid out vertically"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6f5e86b41d35447776515ebc796d3ba2c6a932c4b8a6907a4f9853ab0a1fe9ef",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "6d24352819fc492a7edddf3ad194f5059e4d290d6bea38bf64a139146d611c65",
+      "identity": "d56121b5cf81257b6e91b106d837f73e2705f134d185801f0f5834f9730c9255",
+      "art_direction": "6c60ea5d4f0cfbd3500235fe0822e4df0d438b53269a3926e3a2254bb713b147",
+      "preserve": "ba8d328a5c939c6b8e38fa6b804703d8ab1b1707ad24fe11839236352d1d50b0",
+      "avoid": "a4eae685bfbe13255458090eec3d091d03f7039d334f84d88f000db85fbd2688",
+      "faces": "389a1e8e75fad5bc724bc5bed9410b4e29d5f1e6540d4411818d0c36c1fa6b0c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

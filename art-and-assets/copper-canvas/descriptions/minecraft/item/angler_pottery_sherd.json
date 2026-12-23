@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/angler_pottery_sherd",
+  "name": "Angler Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A broken pottery sherd shaped like an irregular shard, seen as a single inventory icon with a jagged silhouette and no separate openings or fittings. It carries an angler motif made from a simple hooked line and bait-like curve, centered within the shard and kept clear against the empty cutout background.",
+  "art_direction": {
+    "composition": "One compact ceramic shard with uneven broken edges, broader at the lower half and narrower toward the top, painted as a flat icon with bold internal shapes. The motif sits diagonally across the face so the shard reads instantly as the angler variant.",
+    "palette": "Muted terracotta, brick brown and deep umber with a few warmer salmon highlights on the raised planes, all kept matte and earthy.",
+    "details": "Use strong dark contouring at overlaps and a couple of stepped shadow shapes to suggest the shard's chips and thickness. Keep the painted mark weathered and simplified, like a kiln-fired symbol rubbed into the clay rather than a literal illustration.",
+    "character": "Weathered and archeological, with a handcrafted, riverbank-find feel rather than polished ornament. The shard should feel aged, chipped and slightly uneven, but still bold and legible at inventory scale.",
+    "readability": "Preserve the recognizable broken shard outline and the centered angler symbol so it reads immediately among other pottery sherds.",
+    "surface_treatment": "Let the clay surface stay mostly flat and quiet, with only subtle pigment shifts and edge wear instead of heavy texture."
+  },
+  "preserve": [
+    "Single pottery sherd silhouette with irregular broken edges",
+    "Angler motif placed within the shard, not extending beyond it",
+    "Empty transparent background around the object"
+  ],
+  "avoid": [
+    "Adding any rim, hole, handle or vessel form",
+    "Turning the motif into a full scene or a fish illustration",
+    "Using bright saturated colors or glossy ceramic shine"
+  ],
+  "faces": {
+    "minecraft:item/angler_pottery_sherd": {
+      "part": "entire shard icon",
+      "direction": "A single broken clay shard fills the sprite as an uneven brown terracotta piece, with darker umber shaping the chipped lower edge and a lighter salmon-brown body across the center. The angler mark sits as a dark, angular hooked motif embedded in the clay surface, with no separate opening, glass, or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3e3aecff69eabd2835dd76a94b8e0ba8740b43b6c72bd57b61310bc1b9e6e2f9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "4b206daf1b3feb9cc198b758e1d044574039fc5f9aea4b8932ff4203d7d42a87",
+      "art_direction": "7ce2530d325ba56433a10a72dbacb5df408c14ade23c083dcc8487f13c992c42",
+      "preserve": "2a2a73cd1ae1321988d6d9034e7e649be28663c673639f5909d1c875d322677d",
+      "avoid": "a4e913b9bbd7ac8c7d648e97982b515b230911c4cedf216ba1a935facd568d70",
+      "faces": "6e3ddbb3dafab2fd885936cde5951594c66c2a1139bd619c0cce95ec5e3bc988",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/horn_coral_fan",
+  "name": "Horn Coral Fan",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small horn coral fan, shown as a cut-out branching coral silhouette with many short stubby lobes rising from a loose base. The sprite is an irregular organic cluster with open gaps between branches and no container or extra hardware.",
+  "art_direction": {
+    "composition": "Paint it as a compact coral frond with chunky angular branches, keeping the asymmetrical spread and the airy holes between tips. Use a single natural mass with layered lobes rather than a flat decal or repeating pattern.",
+    "palette": "Warm yellow-lime, golden ochre, and muted olive shadows with a few brighter sunlit tips. Keep the colour lively but natural, with soft variation across the branches and no strong outline.",
+    "details": "Each lobe should read as a simple coral finger with slightly blocky edges and small overlaps where stems merge. Leave the surrounding transparency clean so the silhouette stays crisp and recognisable as a fan coral.",
+    "character": "Dry, sunlit reef growth with a lightly mineral, organic feel. It should look fragile and airy, not leafy or woody.",
+    "shape_language": "Keep the top and bottom regions identical in treatment, since the atlas piece is shared for both directions; the form should still feel like one coral cluster, not a mirrored object with separate faces."
+  },
+  "preserve": [
+    "Irregular horn coral fan silhouette with multiple short branching lobes",
+    "Transparent gaps between branch clusters",
+    "Single atlas texture used for both up and down regions",
+    "No added base, pot, stem, or enclosure"
+  ],
+  "avoid": [
+    "Turning it into seaweed, leaves, or a flower",
+    "Adding hard mechanical structure or a visible shell",
+    "Filling the sprite as a solid mass without cut-out spaces"
+  ],
+  "faces": {
+    "minecraft:block/horn_coral_fan": {
+      "part": "whole fan atlas",
+      "direction": "A compact cut-out coral cluster with stubby branching lobes in warm yellow-green tones, painted as one organic mass with open transparent gaps between the protrusions. The same coral silhouette should serve both mapped regions and show no opening, fire, or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bfda26f35b773679b81af35056e56a7cb87fbbfb7170d5ac4addc72682d86446",
+    "suggested_materials": [
+      "coral"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "484902a62bb0cc0b72dd37707d18ee1e325dd28509197f28c2c1bd1cad1a515e",
+      "art_direction": "a69ce2a77340dc2f0c38f73c0036557de330046871350c8e7fb9f8092c4cfd7d",
+      "preserve": "f8681c50cc4b45c1954ce58a48decdde58c42295514b86e6b23e8dd374730964",
+      "avoid": "f8358bd0e548818f79d9d66bfba541d6bff2993139dec8fbb5184f1d3cc9106e",
+      "faces": "8b68c9c8c27a10f3599d4bc929d99205f1c21e028d79fc4e61a7af0939ba13db",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

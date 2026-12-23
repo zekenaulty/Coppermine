@@ -1,0 +1,55 @@
+{
+  "asset": "create:item/crushed_raw_aluminum",
+  "name": "Crushed Raw Aluminum",
+  "family": "items.materials",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A small inventory pile of crushed raw aluminum, rendered as a lumpy cluster of broken metallic chunks with no container or handle. It reads as a single resource item, compact and irregular, with a low silhouette and several angular facets catching the light.",
+  "art_direction": {
+    "composition": "Arrange the sprite as overlapping crushed fragments packed into a short mound, with one or two lighter chips protruding above the main mass and darker blocks tucked underneath. Keep the outline compact and asymmetrical, with the heaviest volume centered and the edges breaking into a few sharp, jagged points.",
+    "palette": "Use a pale grey aluminum body with cooler graphite shadows and a few slightly brighter chipped faces. Keep the contrast modest and metallic, with restrained highlights and no warm coloration.",
+    "details": "Paint the surface as fractured alloy pieces with matte, granular faces and a few narrow bright rims on the sharpest edges. Let the gaps between chunks read as dark seams, and keep the overall finish dry and industrial rather than glossy.",
+    "character": "Make it feel like a rough, freshly crushed industrial resource: utilitarian, cold, and slightly rough-hewn, but still clearly metallic and valuable.",
+    "lighting": "Use a simple top-left read of light so the upper planes feel a touch brighter and the lower overlaps settle into deep cool shadow."
+  },
+  "preserve": [
+    "Single compact pile representing crushed raw aluminum.",
+    "Irregular cluster of several angular fragments, not a single ingot or nugget.",
+    "Small inventory icon with a clear silhouette and no extra parts, openings, or fittings."
+  ],
+  "avoid": [
+    "Do not turn it into a smooth bar, sheet, or ore block.",
+    "Do not add tools, markings, text, or any nonmetallic attachments."
+  ],
+  "faces": {
+    "create:item/crushed_raw_aluminum": {
+      "part": "inventory icon",
+      "direction": "A compact heap of broken aluminum chunks packed into a low mound, with a few lighter upper chips and darker undersides forming a jagged silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f3aba5fd15c6b1126ed1f1d113fe1c25ee9fc0ead2986639a8d2f1743e239e2a",
+    "suggested_materials": [
+      "aluminum"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "c3eaaa4bc0eed6f40e8558a21a8f8f07f87f4f4351f963f0c09dd9b0c50cb92f",
+      "art_direction": "60f30aa7b8ec1d8b2158e22ef039b69ec52118a266a444909df542c7bfcdacc6",
+      "preserve": "c362888f56a69c93da7efa81b876a5fa8349e8f1a20ccfd4f3851dc490fbed52",
+      "avoid": "c2e25535ffb9c13a60d485c6c720b7d140ed1bec945c22de34d63aed589c54f2",
+      "faces": "dd741d024370fc4ec7166b45695f9b04f87c6f59141f4f94deb0da1c5c0a32cb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

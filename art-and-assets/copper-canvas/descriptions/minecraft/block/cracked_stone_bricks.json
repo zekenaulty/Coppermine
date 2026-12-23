@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/cracked_stone_bricks",
+  "name": "Cracked Stone Bricks",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone_brick",
+    "stone"
+  ],
+  "identity": "A cracked stone brick block surface made of dressed grey masonry with several dark fracture lines and chipped brick edges.",
+  "art_direction": {
+    "composition": "Keep the block as a flat repeating masonry texture with irregular rectangular bricks and the same broad cracked patterning across the tile. The cracks should break through a few bricks without introducing any border, special emblem, or separate feature.",
+    "palette": "Cool mid-grey stone with slightly darker joints, charcoal crack lines, and a few lighter chipped highlights on the brick faces.",
+    "details": "Paint the bricks as worn dressed blocks with softened corners and faint tool marks, then layer a few jagged fissures that cross the masonry at different angles. Use restrained contrast so the block reads as old and weathered rather than destroyed.",
+    "character": "Quiet, aged, and sturdy, like long-used fortification stone that has taken on hairline damage over time.",
+    "surface_rhythm": "Vary the brick sizes and keep the crack network uneven so the tile does not feel mechanically patterned.",
+    "damage_treatment": "Make the fractures dark and narrow with slight branching, but stop them short of becoming missing chunks or rubble."
+  },
+  "preserve": [
+    "A repeating stone brick masonry surface.",
+    "Visible cracked stone-brick damage across the tile.",
+    "No openings, fittings, or non-masonry elements."
+  ],
+  "avoid": [
+    "Smooth polished stone.",
+    "Large missing holes or collapsed sections.",
+    "Distinctive symbols, moss, or dirt buildup."
+  ],
+  "faces": {
+    "minecraft:block/cracked_stone_bricks": {
+      "part": "entire block face",
+      "direction": "A field of cool grey stone bricks laid in offset courses, with darker mortar seams and a few jagged crack lines crossing several bricks; the surface is flat masonry with chipped edges and no openings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e263962bee4fba2f1e4733671a95925c77a90b93deae6ab4de6459575613c9ae",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "9f093e37c88a1c756ae8ee858a95f2d528fc5e8906ff79f01619c5dca9603fbd",
+      "identity": "22caa73a29709fe62a88bf56c2cf6c0f1b8f7d3c58090d8d97abda17a51aa40b",
+      "art_direction": "53e17cb61a496993b7fd823572074a80cdfa888bf593f0918688b689f7ed91fd",
+      "preserve": "55bac2efbf5efb0b41bb1b442cf9ded2bf9c22dabbae9a457b0af678fab4479f",
+      "avoid": "d95709e01e2bf9575ef6bae6d590bfba9b7d36f18c360feac1da83ccd251d2f9",
+      "faces": "2cadfbde78175df52ffc396e16de1dff796ae0585103b0112e255e78323bd700",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

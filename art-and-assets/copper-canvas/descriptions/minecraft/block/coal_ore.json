@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/coal_ore",
+  "name": "Coal Ore",
+  "family": "terrain.ore",
+  "materials": [
+    "stone"
+  ],
+  "identity": "Coal ore, a grey stone block with scattered dark coal clusters embedded in the rock.",
+  "art_direction": {
+    "composition": "Keep the block as an even stone field with several irregular coal clusters breaking the surface, arranged in the same scattered pattern and scale the sprite shows. The ore should read as embedded mineral seams rather than loose chunks sitting on top.",
+    "palette": "Use cool mid-grey stone with near-black coal masses, very restrained contrast, and a few lighter chipped facets around the clusters. Let the coal sit matte and heavy, with subtle graphite sheen only on a few sharp edges.",
+    "details": "Paint the host rock as a quiet, chipped grey surface with small mineral flecks and soft angular planes. Shape the coal into clustered, jagged deposits with broken outlines and dark internal facets, keeping the overall sprite readable at a glance.",
+    "character": "Hard, subterranean, and slightly sooty, like a quiet industrial seam hidden in bedrock.",
+    "surface_rhythm": "Balance broad calm stone areas against compact coal interruptions so the ore pattern feels sparse and natural.",
+    "shading": "Use only small local shadow shapes under the darkest coal facets and keep the rest evenly lit."
+  },
+  "preserve": [
+    "Grey stone host block across the whole sprite.",
+    "Several dark coal clusters in the same positions and general silhouette as the original.",
+    "No added borders, tools, openings, or extra markings."
+  ],
+  "avoid": [
+    "Turning the ore into a cracked tile, vein map, or sprinkled gravel pattern.",
+    "Making the coal glossy, metallic, or brightly reflective.",
+    "Adding moss, dirt patches, or decorative framing."
+  ],
+  "faces": {
+    "minecraft:block/coal_ore": {
+      "part": "ore block face",
+      "direction": "A flat grey stone surface with scattered embedded coal clusters, each cluster breaking the rock in jagged dark patches and small angular facets; no opening, fire, or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "35e3e075ab892a1bcc173a7063680307311ef5e5c92c499c25c70441329937f8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "0b88d8fa013f134ca3b88d1d7271817511bc0f3737df80ab5986ee397e6035b2",
+      "art_direction": "4a7a3f0071481bff557a7056bf5cf26e2ed87884b2042cd9017fb99b281928d6",
+      "preserve": "bae7a5398c812aa52a312e17977fbd9c023465ec69774e802e8021a67e75751d",
+      "avoid": "3081df0f9893edf81f4d26fa3cc5417288e7dd8588a0075896a3a4ef3ca48275",
+      "faces": "7acc8ec3721b9947af33d52359bed01f5c0fc596292fe7e13b6465b1d43cabe3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

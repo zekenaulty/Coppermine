@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/vault/vault_bottom_small",
+  "name": "Vault Bottom Small",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "The lower half of a Create vault block, shown as a compact dark metal front with vertical paneling and a narrow base band. It reads as the bottom section only, with no opening or moving parts visible on this sprite.",
+  "art_direction": {
+    "composition": "A centered rectangular metal face with broad dark vertical fields, lighter side strips, and a thin horizontal band near the bottom. Keep the blocky symmetry and the simple stacked read of a vault segment.",
+    "palette": "Deep charcoal and slate-grey metal with muted pale grey-green trim, kept low-key and industrial. Small differences in tone should separate the panels without making it bright.",
+    "details": "Paint the surface as worn clockwork casing: smooth central plates, slightly lighter flanking strips, and crisp edge borders. Use restrained highlights and a few soft contact shadows to suggest heavy fitted metal.",
+    "character": "Sturdy, sealed, and utilitarian, like a heavy lower vault module built to hold pressure and weight.",
+    "surface_treatment": "Let the middle read darker and more solid, while the side lanes and lower band carry the clearest edge wear.",
+    "style": "Keep the design flat and legible, with the panel rhythm doing the work rather than added ornament."
+  },
+  "preserve": [
+    "This is the bottom small vault piece, not the full block.",
+    "The sprite is a single front-facing rectangular panel with vertical divisions.",
+    "Keep the dark central mass, lighter side strips, and the narrow lower band arrangement.",
+    "Do not add openings, handles, hinges, or extra fittings."
+  ],
+  "avoid": [
+    "Any visible hole, slot, latch, window, or grille.",
+    "Round or decorative shaping that breaks the blocky vault silhouette.",
+    "Strong perspective, glow, or busy surface noise."
+  ],
+  "faces": {
+    "create:block/vault/vault_bottom_small": {
+      "part": "bottom vault panel",
+      "direction": "A square-front metal plate with a dark central field, lighter vertical side strips, and a thin lower bar; no opening is shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5589b96f9d5b68c9f1742fc233cf0cadb123c7592fd6eb5429482310443cb59e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "96e91b66af132d251ddd99844fbb59ccd96403e338768f0cf8cd08d74113450d",
+      "art_direction": "eb8d7676e3dbf58245f0dc8b36c2ced8f6c51491f2e212c963cb0605dc3f4317",
+      "preserve": "7594ea09014031ed4ba9f91d7dd7329ba59e6325e5a6e0a7bce2be3ebd307c9f",
+      "avoid": "015245195d4bd4d0c76138ffc9d6fdfaf54e1e72dfde640c262a71fd03cfd3c1",
+      "faces": "949f965ed87356bf43697419c4703bc04934b732b2d8f88a5dec083d9a0e00ea",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

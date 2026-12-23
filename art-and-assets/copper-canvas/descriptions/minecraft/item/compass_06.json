@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/compass_06",
+  "name": "Compass 06",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "redstone"
+  ],
+  "identity": "A small round compass seen as an inventory icon, with a dark outer rim and a central needle assembly inside a compact circular body. The needle is angled slightly left, with a red upper arm and pale lower arm, and the icon keeps a clear black border and purple transparent background.",
+  "art_direction": {
+    "composition": "Paint it as a flat hand-colored instrument medallion with chunky faceted metal segments and a crisp central needle. Keep the circular silhouette tight and readable, with the red pointer as the main accent and the rest built from muted grey metal planes.",
+    "palette": "Deep graphite, cool grey, pale silver, and a single strong red needle accent, with tiny off-white highlights and restrained shadow shapes.",
+    "details": "Use angular metal facets and small bright wear marks on the rim, with darker recesses around the center hub. Let the needle feel balanced and precise, as if set in a finely machined casing.",
+    "character": "Compact, utilitarian, and slightly rugged, like a trusted navigation tool from a clockwork expedition.",
+    "finish": "Keep the outer ring matte and weathered, but give the central needle a sharper polished edge so it reads immediately at inventory size.",
+    "shape": "Preserve the flat circular icon silhouette and the angled needle layout without adding markings, compass letters, or extra gauges."
+  },
+  "preserve": [
+    "Round compass silhouette with a dark outer rim.",
+    "Central needle assembly angled slightly left.",
+    "Red upper needle arm and pale lower arm.",
+    "Transparent background around the object."
+  ],
+  "avoid": [
+    "Any letters, cardinal marks, numbers, or map markings.",
+    "Extra hands, gears, straps, or a bulky case.",
+    "Perspective tilt that makes it look like a physical scene rather than an icon."
+  ],
+  "faces": {
+    "minecraft:item/compass_06": {
+      "part": "inventory icon body",
+      "direction": "A compact circular compass face with a dark rim, a grey metal center, and a left-leaning needle made of red and pale segments. The sprite shows no text or bezel decoration beyond the simple layered metal shapes and the transparent background around the object."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0c7bcb95aa8295905b8fb91fd31dc80223799b9e6aa2f58e595792dc9336cff0",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "c13af300818715b454cacba2119c059ec4799fc2efee0fd5b08551d2c2b1103d",
+      "identity": "91ded202110872d1921acb492093a7f18db5f0cfe736f41b36d5bf2d5f55c1c8",
+      "art_direction": "03dab7b54314d66690d49696fdf55d2329007655e799fa2c27f087b4def9383d",
+      "preserve": "e6478a8061484950757035f76a7572171c06b21b91170b75a9320431bae2a6e9",
+      "avoid": "1554f4e44a535961f3216beaec5ee9e90ef34434100c50111ee4ed2510efc23e",
+      "faces": "003f912b3e83bd9fb3bc67d48d19e17735fa7aab86762da268aea96ac76aeec1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

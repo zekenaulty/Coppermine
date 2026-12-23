@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:block/quarry_band",
+  "name": "Quarry Band",
+  "family": "machinery.coppermine",
+  "materials": [
+    "stone",
+    "copper",
+    "brass"
+  ],
+  "identity": "A plain quarry band block: a single solid banded surface used as a repeating structural element, with no openings, fittings, or moving parts. Its silhouette is just the full cube face texture, meant to read as a sturdy wrapped band around quarry stonework.",
+  "art_direction": {
+    "composition": "Paint it as one continuous mineral band with a simple two-tone sweep and soft blocky shading, keeping the surface flat and uninterrupted. Use bold but restrained contour changes to suggest a machined wrap rather than separate panels.",
+    "palette": "Dusty brown stone with muted copper-brown warmth, slightly darker lower planes, and a faint warm highlight near the upper edge. The tone should feel earthy and industrial, with only subtle tonal separation.",
+    "details": "Show a broad upper strip of lighter brown settling into a darker lower field, with gentle stepped pixel transitions and a few quiet darker seam-like strokes. Keep the texture plain and repeat-friendly, with no symbols, bolts, windows, or decorative motifs.",
+    "character": "Heavy, utilitarian, and weathered by quarry dust, but still neatly worked. It should feel like a practical structural band made for a frontier machine or masonry line.",
+    "surface": "Keep the band smooth and nearly featureless, using only low-contrast planar shifts and minimal edge wear.",
+    "style": "Favor a hand-painted industrial plate look over natural rock grain, so the object reads as a manufactured quarry component."
+  },
+  "preserve": [
+    "One uninterrupted 16x16 square texture for all faces of the cube.",
+    "Plain banded appearance with no openings, hardware, or separate subparts.",
+    "A simple upper-to-lower tonal change that preserves the block's readable wrapping band silhouette."
+  ],
+  "avoid": [
+    "Any visible holes, grates, seams that imply moving machinery, or inset ports.",
+    "Strong rock stratification, bricks, or ornate copper detailing.",
+    "Text, symbols, labels, or repeating decorative patterning."
+  ],
+  "faces": {
+    "coppermine:block/quarry_band": {
+      "part": "bare bronze material",
+      "direction": "A plain sheet of dusty, weathered bronze-brown metal, lighter toward the upper left. Many machine models use it as bare material, so it shows no band edge, frame, bolt or object of any kind.",
+      "kind": "tile"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "169a2b5ed67a8dd6d6cf6dac38a299f649781b77aecdaeaa35faf0f1f59b944c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "16b6eb6d9805e84d5941aa0a09ac45af8e528411eb8d30a88d60f08a0678677e",
+      "identity": "103aca602e86f348cc100d4394b0ec2ce3a647ee778f87184e21ff20078ccd37",
+      "art_direction": "11b49585a383e628a7c0ed1d098dbfe924132aabec6ce655fc261cb5d536195a",
+      "preserve": "1d9f9ad0f7d9a5647584943b0222238c0b8674c621f89eebcc43820d2f011f5b",
+      "avoid": "5c12dab0088cd31705785fc5f8cf4eb2b403681f2be534b4c3d7b4ddb4e7a0eb",
+      "faces": "eb3955da013cd01e61e75aa0ff412ebb00d52de7d08de9bd59d64499344ceb37",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

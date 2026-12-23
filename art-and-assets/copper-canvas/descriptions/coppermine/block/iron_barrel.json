@@ -1,0 +1,73 @@
+{
+  "asset": "coppermine:block/iron_barrel",
+  "name": "Iron Barrel",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "A metal barrel block with a squared wooden body, a flat top, and a matching bottom cap; its state is read from the top face, which can show either a closed lid or an open circular mouth. The side keeps the familiar barrel silhouette with horizontal bands, and the bottom is a separate capped face.",
+  "art_direction": {
+    "composition": "Build it as a sturdy iron-clad barrel with broad wooden staves, dark iron hoops, and squared corners that keep the block readable at a glance. Let the metal feel like a practical workshop shell rather than a polished vessel, with the wood visible as the main body between the bands.",
+    "palette": "Cool grey iron against warm brown oak, with muted charcoal seams and only a little highlight on worn edges; the open interior should read as a deep dark brown cavity.",
+    "details": "The side texture shows stacked wooden planks broken by two thick dark hoops, while the top texture is mostly wood with a recessed central area that changes to a round opening when open. The bottom texture is a simpler capped panel with iron edging and no opening.",
+    "character": "Functional, heavy, and workmanlike, like a barrel built for a forge or warehouse instead of a tavern.",
+    "surface_treatment": "Keep the iron bands matte and substantial, with small edge wear and crisp overlap shadows where they cross the wood.",
+    "wood_treatment": "Paint the wooden staves with straight grain and slight tonal variation so the body feels assembled from fitted boards rather than carved from one piece.",
+    "open_state": "For the open top, preserve the square outer frame but replace the center with a dark circular void that sits cleanly inside the rim."
+  },
+  "preserve": [
+    "Blocky barrel silhouette with a square footprint and clearly separated top, side, and bottom faces.",
+    "Two horizontal iron hoops on the side face, positioned exactly as shown.",
+    "Top face must support both closed and open read states, with the opening centered when present.",
+    "Bottom face remains a capped panel, not an opening or hatch.",
+    "No extra handles, spouts, latches, or side openings."
+  ],
+  "avoid": [
+    "Round cask shaping that softens the square voxel edges.",
+    "Extra hardware not present in the sprites.",
+    "A glowing or magical look.",
+    "Changing the position or count of the hoops or opening."
+  ],
+  "faces": {
+    "coppermine:block/storage/iron_barrel_bottom": {
+      "part": "The barrel's underside cap, shown as a flat square panel with a narrow iron frame around the edge and a plain wooden center.",
+      "direction": "Bottom face; paint it as a sealed base with no hole, using a darker rim and simpler wood grain than the side."
+    },
+    "coppermine:block/storage/iron_barrel_side": {
+      "part": "The long side wall of the barrel, made of vertical wooden staves crossed by two broad dark iron hoops.",
+      "direction": "Side face; emphasize the two hoops as solid metal bands and keep the wood boards clearly segmented beneath them."
+    },
+    "coppermine:block/storage/iron_barrel_top": {
+      "part": "The top lid or rimmed opening, with a square wooden border and a centered circular recess/open mouth depending on state.",
+      "direction": "Top face; keep the outer square frame intact and paint the center as either closed wood or a dark round opening set inside the rim."
+    }
+  },
+  "shared": [
+    "minecraft:block/barrel_bottom",
+    "minecraft:block/barrel_side",
+    "minecraft:block/barrel_top",
+    "minecraft:block/barrel_top_open"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9a79d38165b2360654eb7db4423bf5954f688a10a8647f0ab1fc5bb3fe326243",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "7c2904e0cf8c019852446ec43c8e1e3f82a7935ddc51b94a325e2f5e763ad20e",
+      "identity": "fe7309e0c50c76b86a792fed231e51c0afa91852c62d3da6ee96d70683dd7049",
+      "art_direction": "f7f46e71b3e3af7538497d8fb39220c3da8078b8fa3dc5cc26d088d3af3d1b5c",
+      "preserve": "d53c0f09f8f3687918ca46def920c9e0f9e561ebcf0e24f4147f5ef4b93af8f2",
+      "avoid": "cc7b8302a4d933f665f25161517964d938a9cab5c52e8d116693038336d395d5",
+      "faces": "0166f04ad6699b7675f783ae41f67ce186b02fddf73cbabf53ec71846be927e7",
+      "shared": "447ff836e88f57073ecaae397a9f1138fa5be8dce5141d399f04b83e31320942",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

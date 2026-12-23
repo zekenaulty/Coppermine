@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/coal_block",
+  "name": "Block of Coal",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A solid coal block, a dense cube of compressed carbon with no openings or fittings. Its silhouette is a plain full block, read as one dark mineral mass.",
+  "art_direction": {
+    "composition": "Chunky angular facets of near-black rock fill the square with a few broader planes and broken patches of slightly lighter charcoal. Keep the surface dense and heavy, with quiet variation rather than distinct chunks.",
+    "palette": "Near-black charcoal, soot grey, and muted graphite with only the faintest soft highlights.",
+    "details": "Paint it as a compact mineral block with rough, faceted darkness and scattered dull grey flecks. Use restrained contrast so it feels solid and inert, not glossy or metallic.",
+    "character": "Heavy, compressed, and soot-dark, like a mined mass of fuel caught under even light.",
+    "surface_rhythm": "Break the face into irregular, angular dark patches with a few lighter graphite islands, avoiding any repeating pattern.",
+    "finish": "Keep highlights small and matte, with soft-edged planes rather than shine."
+  },
+  "preserve": [
+    "Solid cubic block shape with no cutouts.",
+    "Dark coal mass read as a single material across the whole sprite.",
+    "Irregular mottled patching that gives the block its rocky texture."
+  ],
+  "avoid": [
+    "Any seams, straps, rivets, or manmade structure.",
+    "Glossy reflections or metallic sheen.",
+    "Visible crystal facets or bright sparkles."
+  ],
+  "faces": {
+    "minecraft:block/coal_block": {
+      "part": "entire block face",
+      "direction": "A dense field of near-black coal with irregular charcoal patches and scattered mid-grey flecks, laid as rough mineral planes with no opening or hardware. The sprite reads as one solid compressed fuel block with matte, broken texture across the full square."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The reference is very dark, so the exact balance between black and deep grey is flexible."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7629e9820d3b8b51814a45853eb6ca41463016885f003ddbf162e09143c3cec7",
+    "suggested_materials": [
+      "coal"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "337238c51504eca81ad99f8cd65185c3b333924ae2c007774fd8cba84406a672",
+      "art_direction": "84e49595ad9efe3408cd34f15dadefffcb6c9786c6306ec8998c7c9c36887a1e",
+      "preserve": "a6e522e0cbcad8faf159256f952c208856cbbf22df79f176f892ff5527052f46",
+      "avoid": "9d0030143f65343edfd0b0c10262a1d08474d63a0db2c3d43262afd815ba9c1b",
+      "faces": "378282e22e812b7318fe71be9eb82a1e0d9d3a1d78da89e809ae2b1ccc255b5f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6682884cbe2fca98ab373fefc58176109859229baca73f05d0ed38d600f7141b"
+    }
+  }
+}

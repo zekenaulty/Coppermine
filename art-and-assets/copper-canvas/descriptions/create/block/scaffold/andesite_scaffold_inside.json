@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/scaffold/andesite_scaffold_inside",
+  "name": "Andesite Scaffold Inside",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy"
+  ],
+  "identity": "The inner face of an andesite scaffold panel, a square open-sided construction surface with a darker top band and a large central field below it. The visible scaffold structure is only the cut-in interior texture used on the inside and the no-cull outside sides, so it reads as a flat inset panel rather than a complete block.",
+  "art_direction": {
+    "composition": "A simple geometric scaffold interior with a thick dark cap across the top, a narrow band of small cutouts beneath it, and a broad lower field of solid andesite texture. Keep the silhouette square and utilitarian, with the negative spaces and inset band staying exactly where they appear.",
+    "palette": "Cool pale grey-green andesite alloy with darker charcoal shading at the top and along the inner recesses; the cutout band is a vivid magenta placeholder-like interior tone in the source sprite and should be translated into a strong contrasting accent rather than copied literally.",
+    "details": "Preserve the flat industrial reading, the top-heavy structure, and the row of small openings near the upper third. The lower area should feel like a continuous inner plate with subtle layered faceting and minimal ornament, all evenly lit.",
+    "character": "Sturdy, spare, and mechanical, like a recessed scaffold lining cut from cast alloy and worn at the edges by construction use.",
+    "surface_treatment": "Use crisp faceted shading and small contact shadows to separate the top band from the lower field without making the panel look thick or extruded.",
+    "accent_handling": "Treat the upper cutout strip as a deliberate mechanical void pattern, not decoration, and keep its spacing and rhythm clear."
+  },
+  "preserve": [
+    "Square 16x16 scaffold interior texture.",
+    "Dark top band spanning the full width.",
+    "Small separated openings/breaks in the upper-middle band.",
+    "Large uninterrupted lower panel area.",
+    "Same layout for all four inside-facing directions and the outside no-cull versions."
+  ],
+  "avoid": [
+    "Adding ladders, bolts, straps, or extra framing not present in the sprite.",
+    "Turning the openings into windows, grates, or slots with depth.",
+    "Introducing perspective, scene elements, text, or border effects."
+  ],
+  "faces": {
+    "create:block/scaffold/andesite_scaffold_inside": {
+      "part": "interior scaffold panel",
+      "direction": "A flat square inset with a dark upper cap, a broken row of small cutout shapes just below it, and a broad plain lower field of andesite alloy."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source uses a bright magenta placeholder color for the interior voids; this may need reinterpretation into a pack-appropriate accent while keeping the layout."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e39f3ccf9a1e12b91efae3c10d57e925a65a8d1f407b1a35c62c997fcee13e96",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "106a78296b07d54bd9aa2e0eeeaa00a7e567d866ef9d1494d87a13a858320d32",
+      "identity": "05185e53feeb86ba293c179a7618bdffebd5057749d3c6982cf866d8a9e87715",
+      "art_direction": "dfbb53e202d13bba093f148e32909baf3a9ada33cd65ddc41b8f6091ecc1b735",
+      "preserve": "2aa56ef22d2fcb58fdbc45e0a6460d14928f905c23582ff12d023770855cf96d",
+      "avoid": "7a211d588eb91d794b86946688b41d87cfc5c542a988b02c46b88176d493b84e",
+      "faces": "e9aca74549a4672a13e268942a9d89804a623d924c80e99288e9e3b8c6a46cc2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "daf92b214a3344f5752c2686ef9f0c042ab8c895d3d974c47b66b28ee4e5e22d"
+    }
+  }
+}

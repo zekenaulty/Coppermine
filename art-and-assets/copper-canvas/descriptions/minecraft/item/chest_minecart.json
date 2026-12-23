@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/chest_minecart",
+  "name": "Minecart with Chest",
+  "family": "architecture.furnishing",
+  "materials": [
+    "stained_timber",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A minecart carrying a small chest, seen as one compact inventory icon: the dark open cart rim and wheels below, with a warm wooden chest body rising above it. Keep the chest perched squarely in the cart, with the cart forming the lower silhouette and the chest the upper mass.",
+  "art_direction": {
+    "composition": "Build the icon as a tight stacked object with a boxy chest set into a shallow metal cart cradle. Keep the silhouette chunky and readable, with the chest occupying the top half and the cart’s curved rim and wheel forms wrapped around the lower half.",
+    "palette": "Use warm brown timber with a muted golden cap, set against cool grey iron and pale alloy highlights. Keep the chest richer and warmer than the cart so the cargo reads first, with dark graphite shadows in the undercarriage.",
+    "details": "Show the chest as simple plank faces with a slightly lighter lid top and darker side planes, while the cart reads as a rounded metal shell with angular supports. Add small bright wear on the rim and wheel edges, but no extra fittings beyond the cart-and-chest construction.",
+    "character": "Make it feel hand-built and sturdy, like a little freight contraption from a clockwork workshop. The chest should look practical and well-used, not ornate, with the metal cart giving it a tough mechanical presence.",
+    "shadow": "Group the cart’s underside and inner wheel recesses into two or three bold shadow shapes, leaving the chest top cleaner and brighter.",
+    "surface": "Use broken ink strokes and subtle planar shifts on the wood, with smoother hammered metal on the cart for contrast."
+  },
+  "preserve": [
+    "A chest mounted inside a minecart form.",
+    "The cart’s low, wheeled silhouette beneath the chest.",
+    "The compact, front-on inventory-icon framing and clear separation between wood chest and metal cart."
+  ],
+  "avoid": [
+    "Any extra cargo, rails, handles, latches, or visible opening not present in the sprite.",
+    "A detailed 3D scene or perspective view instead of a flat icon."
+  ],
+  "faces": {
+    "minecraft:item/chest_minecart": {
+      "part": "upper chest body",
+      "direction": "A small wooden chest fills the top of the icon, with a warm plank lid and boxy side faces in brown timber tones."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "48b635e9e1ffe9baef110402d6744dda240130b8bd95abe4919e2093f79f59f1",
+    "suggested_materials": [
+      "charcoal_iron"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "400d2577f1de09924e0ac0ee00cab4a8c52d816a5ddc02ae9f895243ee34beb3",
+      "identity": "148797d84bfda3da331e2255c96ab478e43204dcf03fa4a793d07d70c5d6245b",
+      "art_direction": "9f650a40c25e45dc130a82af079636c04d7bd5c4595d7893bea7c1adcef2532a",
+      "preserve": "ee4dad54b6244260caf3c7fdf494f7c48cd44b392a40a62d055bfa3011b02fe5",
+      "avoid": "32f325ff3a22a789e8651068552758e3142527b40b716e5868366f6b3ef64c1e",
+      "faces": "ceabb565c3e571142368ad2d8281503d657317e38cd1137eeb8fe20d657ea96e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

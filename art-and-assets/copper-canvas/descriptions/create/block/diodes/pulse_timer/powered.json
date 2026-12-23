@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/diodes/pulse_timer/powered",
+  "name": "Powered",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "redstone",
+    "iron"
+  ],
+  "identity": "A powered pulse timer diode top: a square Create circuit plate with a central golden contact, a dark vertical slit at the top edge, purple side indicators, and a red powered mark at the bottom edge. The silhouette stays perfectly square and flat, with the circuit details arranged symmetrically around the center.",
+  "art_direction": {
+    "composition": "Paint it as a compact orthographic circuit tile with a pale alloy frame around the edge, a warm brass core in the middle, and inset purple status bars on the left and right. Keep the top notch and bottom power mark as the two strongest accents, with crisp mechanical geometry and broad quiet planes between them.",
+    "palette": "Cool pale grey frame, muted brass center, violet-purple indicator bands, and a small saturated red power accent, all under even neutral light.",
+    "details": "The center should read as a layered square brass hub with a slightly darker inner square, while the perimeter remains a heavy pale alloy border with tiny chamfered corners. The purple side strips sit vertically near the left and right edges, and the top slit and bottom red segment remain narrow, centered edge features.",
+    "character": "Precise, clockwork, and cleanly engineered, with a slightly worn industrial finish rather than a glossy electronic look.",
+    "shadow": "Use only small contact shadows at overlaps, especially around the central hub and along the inset indicator strips.",
+    "surface_treatment": "Give the frame and core subtle hand-finished imperfections, but keep the layout strict, readable, and symmetrical."
+  },
+  "preserve": [
+    "Square 16x16 circuit tile silhouette.",
+    "Central brass square contact with nested inner square.",
+    "Narrow dark vertical opening/slot at the top edge.",
+    "Purple vertical indicator bars on the left and right edges.",
+    "Small red powered mark centered on the bottom edge.",
+    "Flat top-down sprite layout with no extra parts or openings."
+  ],
+  "avoid": [
+    "Do not add knobs, wires, screws, or extra sockets.",
+    "Do not turn the side purple elements into glass, flames, or pipes.",
+    "Do not blur the symmetry or move the top slit or bottom red mark."
+  ],
+  "faces": {
+    "create:block/diodes/pulse_timer/powered": {
+      "part": "entire circuit tile",
+      "direction": "A square pale alloy border frames the sprite, with a brass central pad, purple vertical side indicators, a narrow dark slit at the top edge, and a red power strip at the bottom edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the top dark slot is unclear; treat it as a recessed circuit detail rather than a separate opening."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e9bcbd1a3395e515a448e24c285dd865c4aa0a82cdc9a2197843dc70763eeece",
+    "suggested_materials": [],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "27cc20d0bd082984b079203d89f7bf2230a15a8e3384452a9bef1562500af7c4",
+      "identity": "12f02ed81debc99492fcc7cd0706a27cda91a08fc7a9e2d3a6b2601d787dc71e",
+      "art_direction": "40c830d7a7c70ba56725540c02149bf47095c2d0c78d0fd5e67ebab20ba91796",
+      "preserve": "ae512e7f7292dcdb81c7df68e24af3027e6743cd8a4d053427596cbee5bc876b",
+      "avoid": "4b5237fb5262e8bb8a615ed90456e5da38905925be4e0cb347464d98e1ca7422",
+      "faces": "46d293159fafadbc0529f8e309d72062da12f9d3f7688cedf1cc801b6be1e432",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4c0f265727ad40b763915ff1db96ebddaf62dbb99da9ca1c1a51b126a980642a"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/sweet_berries",
+  "name": "Sweet Berries",
+  "family": "items.food",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A small cluster of sweet berries, shown as a loose inventory icon with a few bright berries and a couple of short green leaves/stems crossing behind them.",
+  "art_direction": {
+    "composition": "Paint the berries as two rounded red fruits linked by thin dark stems, with one smaller berry tucked lower left and a tiny detached berry or bud near the right. Keep the silhouette airy and scattered, with transparent gaps around the cluster.",
+    "palette": "Deep cherry red berries with muted dark maroon shadows, paired with dull green leaf notes and a few bright pink highlights on the fruit.",
+    "details": "Use chunky comic-like shadow shapes on the berry bodies, but leave the stems and leaves simple and crisp. The icon should read as fresh, sweet fruit rather than a plant sprig or container.",
+    "character": "Juicy, vivid, and slightly wild, with a hand-painted brightness and a few broken, sparkly highlights on the fruit skin.",
+    "alpha": "Preserve the cut-out transparency around the cluster so the sprite feels floating on the inventory background."
+  },
+  "preserve": [
+    "A loose cluster of berries rather than a single fruit.",
+    "Thin green stems/leaves behind and between the berries.",
+    "Small separated berry forms and open transparent gaps within the silhouette."
+  ],
+  "avoid": [
+    "Turning it into a bowl, branch, or leafy plant icon.",
+    "Adding a stem bundle, basket, or any extra object around the berries.",
+    "Making the berries perfectly symmetrical or tightly packed."
+  ],
+  "faces": {
+    "minecraft:item/sweet_berries": {
+      "part": "berry cluster icon",
+      "direction": "Two rounded berry bodies with one smaller berry and short dark stems/leaves crossing behind, all arranged as a compact but airy inventory sprite."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0241108c5f6d954747796e7c4d8aa30d234d14887325797554a6d2f8ea69c976",
+    "suggested_materials": [
+      "juice"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "c0c65bfe90ad2f2ec48c13e29147256af1b3209ce23f7832d85655d5243c9dec",
+      "art_direction": "19e89359de590436aeb20d0f55405c31b1bd4ed088dd5966309af1f10b4eca27",
+      "preserve": "8b2d9d455dd9dca8a2bd1e94c276d2a266b153ecaa05def87af81e83166dccda",
+      "avoid": "b75ec694e2e055e903d59da69f35ebe360e6f662907d3167013d47fabb606479",
+      "faces": "6ea9c15d10261309e61cf8c91949409484fe94e980d152f41efed25b406b9457",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

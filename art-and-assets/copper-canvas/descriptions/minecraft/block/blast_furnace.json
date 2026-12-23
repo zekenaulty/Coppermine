@@ -1,0 +1,73 @@
+{
+  "asset": "minecraft:block/blast_furnace",
+  "name": "Blast Furnace",
+  "family": "architecture.furnishing",
+  "materials": [
+    "stone",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A blast furnace, a squat stone-and-metal smelter with a front fire opening and a compact industrial body.",
+  "art_direction": {
+    "composition": "Keep the block as a low rectangular furnace with a darker upper housing, a lighter base band, and a centered front fire mouth framed by metal. The lit front keeps the same opening and frame, with the glow confined to the mouth area only.",
+    "palette": "Use soot-dark charcoal stone, cool grey metal, and muted pale alloy with restrained warm orange only inside the active front opening.",
+    "details": "The front face reads as a recessed rectangular furnace mouth with a pale metal lip, dark interior slits, and a heavier lower surround. The side face is mostly dark stone with a broad light base panel, while the top is a plain dark cap with subtle blocky wear.",
+    "character": "Make it feel heavy, utilitarian, and heat-soaked, like a frontier smelter built for hard work rather than ornament.",
+    "lit_variant": "For the active texture, replace the front opening darkness with a compact orange-and-gold furnace glow, keeping the surrounding frame unchanged and the light contained within the same opening.",
+    "surface_finish": "Use crisp beveled edges, faint hammered wear, and small soot-darkened corners, but avoid adding extra vents, grilles, or decorative rivets."
+  },
+  "preserve": [
+    "Two-block furnace silhouette with a centered front opening.",
+    "Front opening shape and position, with the same frame and lower lip.",
+    "Dark upper body, lighter lower band, and plain side/top layout.",
+    "No new ports, handles, or extra openings."
+  ],
+  "avoid": [
+    "Do not turn the front into a full grate or add side hatches.",
+    "Do not add flames outside the front mouth or any external halo.",
+    "Do not introduce complex panels that change the furnace's simple blocky read."
+  ],
+  "faces": {
+    "minecraft:block/blast_furnace_front": {
+      "part": "front face and mouth frame",
+      "direction": "A centered rectangular furnace opening sits in a pale metal surround on a darker body, with two narrow black interior slits and a solid lower lip beneath."
+    },
+    "minecraft:block/blast_furnace_front_on": {
+      "part": "lit front face and mouth frame",
+      "direction": "The same front opening is shown with a bright orange furnace glow inside, split into vertical hot bands while the outer frame stays cool grey and unchanged."
+    },
+    "minecraft:block/blast_furnace_side": {
+      "part": "side casing",
+      "direction": "A dark upper stone casing meets a broad lighter lower panel, divided by a straight horizontal seam with no openings or fittings."
+    },
+    "minecraft:block/blast_furnace_top": {
+      "part": "top cap",
+      "direction": "A flat dark stone cap made of quiet blocky planes and subtle tonal shifts, with no holes or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original front is read as a dark interior with vertical slits; keep that impression, but simplify if needed for the pack style."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fbeae6108138b678df38dab2d9e5ca9ada38e5feea9d52024a48569ade2a9cb7",
+    "suggested_materials": [
+      "heat_darkened_stone"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "c6eaceb5dbd006cc55b2d82ae42f07a336f78230aa59d7609e7e68acfcb0b254",
+      "identity": "e47df90ffee5214e45b31285319afa551e3f8463bcb52d70e85c46d6d2e3cf20",
+      "art_direction": "d31208dc85cee8f7cce9c91c28333187951efb1d40f30d1a50d5da7a6a22664b",
+      "preserve": "26590e5823ad508911e3cdc7b2e8bd0a0cd4e4881fa2cabbfc4c47cd4c99f574",
+      "avoid": "3490774b68f6ff9502c4177305331e88f139f9af3f89b736fbe3932d832d1080",
+      "faces": "ed3cd19133ec7b3c14ddbed44ae44ed466b0cc6f51a5c23bd9d6183e2c31bacd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a01ae2e82d1cc1f80d436b2d0e31a2a38eae6da89573c5434c3c581ccdd2cd52"
+    }
+  }
+}

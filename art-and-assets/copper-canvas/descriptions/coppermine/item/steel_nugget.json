@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/steel_nugget",
+  "name": "Steel Nugget",
+  "family": "items.materials",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A small steel nugget, shown as a single compact metal piece with a soft-square silhouette and no openings or fittings.",
+  "art_direction": {
+    "composition": "A tiny rounded chunk with faceted planes, centered on the canvas and slightly broader than tall. Keep the form as one self-contained nugget with a bright top-left catchlight and darker lower mass.",
+    "palette": "Cool steel grey with a pale silvery highlight, deep grey shadow, and a faint warm tint in the midtones.",
+    "details": "Paint the surface as dense metal with a few crisp facets and a soft worn sheen, not as a polished ingot. Let the darkest tones gather along the lower edge and inner right side, with a small bright chip near the upper-left corner.",
+    "character": "Plain, sturdy, and industrial, like a carefully broken fragment of forged metal.",
+    "readability": "Preserve the nugget’s simple blocky silhouette and the clear contrast between the bright top-left face and the darker lower faces."
+  },
+  "preserve": [
+    "Single isolated nugget shape.",
+    "Soft-square outline with slightly irregular corners.",
+    "Bright highlight on the upper-left face.",
+    "Darker shadowing toward the bottom and right.",
+    "No holes, seams, handles, or attachments."
+  ],
+  "avoid": [
+    "Rings, bolts, engravings, or any manufactured hardware.",
+    "A shiny chrome mirror finish.",
+    "An oval or coin-like silhouette."
+  ],
+  "faces": {
+    "coppermine:item/steel_nugget": {
+      "part": "The whole nugget silhouette, including its upper-left lit face, central midtone body, and darker lower-right faces.",
+      "direction": "front view of the item icon; paint it as one compact faceted metal fragment with a pale catchlight and no separate parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a07529cc93f05e72a643f3b3fe9645a07fa4b66ae437382be47113594fb9586d",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "36108ca8354affa19b88c8985be32c9e6f99a8e22bb812260b1752761d3503fb",
+      "art_direction": "a4713aa854622d72be3c614499fe8a476910823a6380f5dd7c28dbb31f966911",
+      "preserve": "bee0548865119225e5a8cfd77e5cba8f2cb781a9365d9d53d14fd13cfa411f32",
+      "avoid": "e2ef2cc3d39600cb71cd4c212b21ba6f4bd7a196774855aa4253a8cb44431a87",
+      "faces": "407cae27c74786cc386675d035df0fc488fdab2a4d2b6294bee1e2affcb36d53",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

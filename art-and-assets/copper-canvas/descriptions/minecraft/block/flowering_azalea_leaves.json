@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/flowering_azalea_leaves",
+  "name": "Flowering Azalea Leaves",
+  "family": "flora.leaves",
+  "materials": [
+    "foliage"
+  ],
+  "identity": "Flowering azalea leaves are a single translucent foliage sprite: a dense leaf mass with small scattered flower accents, read as leafy canopy rather than a solid block. The texture is alpha-cut and repeats as foliage, with no trunk, branch, or hard frame.",
+  "art_direction": {
+    "composition": "Build the sprite from overlapping leaf clusters in mottled greens, punctuated by a few bright flowering patches that sit within the canopy rather than on top of it. Keep the overall silhouette airy and irregular, with dark gaps between clusters and no repeatable motif.",
+    "palette": "Use lively spring greens from yellow-green to deeper olive, with vivid magenta-lilac flower notes and a few muted shadow greens. Keep the contrast playful but not neon, with soft painterly variation inside each cluster.",
+    "details": "Shape the leaves as chunky, layered canopy fragments with crisp cutout edges and small darker recesses between them. Scatter the flowering accents sparingly as tiny blossoms or blossom-like leaf tips so the sprite still reads primarily as foliage.",
+    "character": "Fresh, ornamental, and slightly whimsical, like a flowering canopy in a clockwork garden. It should feel dense but light, with decorative bloom color tucked into the greenery.",
+    "surface": "Paint each leaf cluster with simple angular facets and soft pigment shifts, avoiding any obvious vein pattern or repeated leaf outline.",
+    "spacing": "Leave irregular holes and darker gaps so the foliage has breathable depth when tiled."
+  },
+  "preserve": [
+    "Alpha-cut foliage sprite with transparent background.",
+    "Dense leaf canopy as the primary read.",
+    "Scattered flowering accents within the leaves.",
+    "No trunk, branch, pot, or other support structure."
+  ],
+  "avoid": [
+    "Any hard border or framed silhouette.",
+    "Regular floral repeats or a wreath-like arrangement.",
+    "Large single blossoms that overpower the leaves."
+  ],
+  "faces": {
+    "minecraft:block/flowering_azalea_leaves": {
+      "part": "entire foliage sprite",
+      "direction": "A loose canopy of overlapping leaf clusters in mixed greens, with a few bright magenta-lilac flowering patches embedded among them and dark cutout gaps around the clusters; no solid backing, only leaves and blossoms filling the square."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7b2f528fad9261b0c5e4111a5064881fac2ce9d3e25540daefa8f42334497790",
+    "suggested_materials": [
+      "blossom"
+    ],
+    "generated": {
+      "family": "ed49d1394511895c8dbce720082c3183dcbde63ee6d1827c24ba986053d3e641",
+      "materials": "3076deba36708a4efa1601fe6b49466921b336d40ebcf2218c8b864a354719a3",
+      "identity": "2c3ebb9faaa52dac3324c594faa21da658afa2bc90473023b2f29fd2b6ed7c2b",
+      "art_direction": "a7c61d227eb8de1d521b5e24b4dd941ed86388a7f147949588f4e7f33acbe09b",
+      "preserve": "0e2a9f20b7dc1763623ea99fb442d95867eefd9202cfb06aa9347287c045263d",
+      "avoid": "60827e38756a55c13976f7eff1600191bf7893f8e40953c0553d44c06a6284a0",
+      "faces": "7bac8b630828ff360f9f1f7eec3565f60c7a70e9fc245c0d377c7a6f81509e71",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:block/dispenser",
+  "name": "Dispenser",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "stone",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A square stone-and-metal dispenser block with a single dark central mouth set in a recessed front plate. The front face reads as a compact mechanical housing, while the vertical front variant keeps the same centered opening but stretches the lower panel into a taller, flatter base.",
+  "art_direction": {
+    "composition": "Keep the block squat and symmetrical, with a framed center plate and a small square opening that stays perfectly centered. Use clean, blocky planes and tight edge shading so the mouth reads as a built-in mechanism rather than a decorative hole.",
+    "palette": "Cool mid-grey stone with a slightly lighter, harder front plate and a nearly black central aperture. Add subtle pale worn edges and a few darker seam shadows for a utilitarian, engineered look.",
+    "details": "The front sprite should show a square face bordered by a darker rim, with the central dispenser opening cut into a lighter inner plate. The vertical sprite should preserve the same opening and framing but emphasize the lower half as a broader light-grey panel beneath the darker upper housing.",
+    "character": "Severe, practical, and a little ominous, like a compact automatic launcher built from chiselled stone and iron fittings. It should feel heavy, precise, and ready to click into action.",
+    "surface_treatment": "Use small chipped highlights on corners and faint mineral speckling in the stone, with the darkest shading reserved for the cavity and the inner frame around it.",
+    "mechanical_read": "Make the central opening read as a functional nozzle or launch port, but keep it simple and square with no extra grills, lenses, or buttons."
+  },
+  "preserve": [
+    "Single centered square opening on the front face.",
+    "Square, symmetric silhouette with a framed front plate.",
+    "Vertical front variant keeps the same opening position and general structure.",
+    "No added ports, handles, or side fittings not present in the original."
+  ],
+  "avoid": [
+    "Rounded or organic shaping.",
+    "Extra vents, hinges, screws, or decorative markings.",
+    "Perspective or depth effects that break the flat sprite layout."
+  ],
+  "faces": {
+    "minecraft:block/dispenser_front": {
+      "part": "front face plate",
+      "direction": "A square stone panel with a slightly lighter inner frame and a small black square opening at the center, all set within a darker border; the opening is the only cut-through and reads as the dispenser mouth."
+    },
+    "minecraft:block/dispenser_front_vertical": {
+      "part": "vertical front plate",
+      "direction": "A similar square front with the same centered dark opening, but the lower half becomes a broader pale-grey panel beneath the upper stone housing, giving the face a taller stacked look without changing the opening."
+    }
+  },
+  "shared": [
+    "minecraft:block/furnace_side",
+    "minecraft:block/furnace_top"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f3dca3318b1b894f3859f95531c564744c21c79ac179174073f4231b0b70728e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "c6eaceb5dbd006cc55b2d82ae42f07a336f78230aa59d7609e7e68acfcb0b254",
+      "identity": "53cbeeb2cb45743e5208879b2d604830d7985cb46ab90e3c32a6736ff1ca7d4b",
+      "art_direction": "5e4581e89b91e712579360bc2a08d8215260098a3202742cdfa00a9075affc3c",
+      "preserve": "e739d53ff3bab60506af73f2443e670f5b5436022edc41d57529c2db499b8d13",
+      "avoid": "62f9a4ede18b8abc82fb1f6aa0aeef2b30bb2d65ceb6ee684fdd27edfa365890",
+      "faces": "57196fc1c4d363e3f270f10bbe46216b1e099d693bcf077a7895d75f157fc666",
+      "shared": "d284bef87047c4960be5844c6190125c39ed80cbeec025cdfbcaecb1556ec409",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

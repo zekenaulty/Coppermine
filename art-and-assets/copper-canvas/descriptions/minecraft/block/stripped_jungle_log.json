@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/stripped_jungle_log",
+  "name": "Stripped Jungle Log",
+  "family": "flora.wood",
+  "materials": [
+    "honey_oak",
+    "bark"
+  ],
+  "identity": "A stripped jungle log: a simple timber block with smooth peeled sides and cut end grain on the top and bottom. It has no bark, fittings, or openings; the long face reads as continuous stripped wood grain while the end shows concentric rings.",
+  "art_direction": {
+    "composition": "Keep the block as a clean squared timber volume with even, gently faceted sides and a distinct circular growth-ring end. Let the side texture flow lengthwise, while the end texture centers a soft square-framed ring pattern.",
+    "palette": "Warm honey-brown wood with muted tan and slightly darker caramel accents, plus a denser brown core on the cut ends. Use soft variation rather than strong contrast, with a calm natural timber warmth.",
+    "details": "The side sprite should be a stripped wood surface with long, subtle grain bands and small tonal patches, no knots or bark plates. The top sprite should show a centered log end with ring bands and a slightly darker middle, framed by the cut wood edge.",
+    "character": "Dry, freshly stripped timber with a calm workshop feel: clean, practical, and naturally warm. It should feel like a precise wood block rather than a rough trunk.",
+    "surface_treatment": "Keep the sides mostly smooth with quiet linear grain and only faint dark seams between color blocks.",
+    "end_grain": "Make the top and bottom read clearly as sawn wood, with concentric rings and a softened square outer edge."
+  },
+  "preserve": [
+    "Square log silhouette with uniform thickness.",
+    "Side face is a stripped wood surface, not barked.",
+    "Top and bottom faces show end grain with concentric rings.",
+    "No extra hardware, sockets, holes, or markings."
+  ],
+  "avoid": [
+    "Bark texture on any face.",
+    "Visible knots dominating the surface.",
+    "Any leaves, roots, or attached branches.",
+    "Perspective, shading halos, or decorative carving."
+  ],
+  "faces": {
+    "minecraft:block/stripped_jungle_log": {
+      "part": "long side face",
+      "direction": "A smooth peeled timber side with horizontal-flowing honey wood grain, soft blocky tonal patches, and no bark or openings."
+    },
+    "minecraft:block/stripped_jungle_log_top": {
+      "part": "cut end grain",
+      "direction": "A centered sawn log end with square-framed concentric rings and a slightly darker core, painted as flat end wood with a clean cut edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e976ef56e59835d5f4f687b9f0076dc3c9244c1455e60440af8cf6ba48882b0c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ea3afdc24acc2ee25cfee65326aef519bae973def88e73a648e26d689b60ea40",
+      "materials": "882ec5ce35932b77fb152568ec5246897f3cc0de87066881f11ffa8932bc481f",
+      "identity": "6dc1f11708dc88f5b357ac0bb58ca33629a64dd0817b6ca8d523f70ad1548626",
+      "art_direction": "2817d81f7dba985f4601ae74bae4a883cf7ef17c617e461a2fef84cb5507459f",
+      "preserve": "4f8f96681350b5168f47602d69b541dc0ac5ee59ad97488b5a9db72ec9cff537",
+      "avoid": "208d6734112e0510831846b311f968c3a8b47fad25afae91d9ab913e99163ddf",
+      "faces": "b4720f027807023a66d9423c4e461902feef24b118aaa62ed692a59607912dc3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

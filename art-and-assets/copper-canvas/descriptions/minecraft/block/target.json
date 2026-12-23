@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/target",
+  "name": "Target",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay",
+    "stone_brick"
+  ],
+  "identity": "A target block: a square practice face with concentric red scoring rings around a pale center and a small red bullseye, shown as a flat block side and a matching top. It reads as a simple, centered aim marker with no openings or moving parts.",
+  "art_direction": {
+    "composition": "Keep the square-on, centered target layout with the outer frame, inner ring, pale center and tiny central mark aligned exactly as drawn. The two textures should stay nearly identical in structure, only changing for the block face they represent.",
+    "palette": "Warm chalky cream for the ground, with muted brick red bands and a slightly deeper red center mark; keep the tones matte and evenly lit.",
+    "details": "Paint the concentric rings as clean, blocky painted bands with soft worn variation in the cream fields between them. Give the red areas a hand-painted masonry feel rather than fabric or wood, with crisp edges and slight pigment pooling at corners.",
+    "character": "Plain, sturdy, and game-readable, like a training marker made from painted plastered masonry.",
+    "surface_treatment": "Use flat, even coverage with subtle brush variation and tiny edge wear, not raised relief or wood grain.",
+    "readability": "Preserve the bold square border, nested squares, and centered dot so the block is instantly recognisable at a glance."
+  },
+  "preserve": [
+    "Square target motif with a thick outer border.",
+    "Nested inner squares/rings centered on the face.",
+    "Small solid red center mark.",
+    "Matching layout between side and top textures.",
+    "No openings, hinges, ports, or extra fittings."
+  ],
+  "avoid": [
+    "Wood grain, metal hardware, cloth weave, or organic textures.",
+    "3D perspective tricks or shadows that suggest depth beyond the flat painted face.",
+    "Extra symbols, numbers, or cracks that would alter the target reading."
+  ],
+  "faces": {
+    "minecraft:block/target_side": {
+      "part": "target face field",
+      "direction": "A flat cream square with a bold red outer border, a smaller inner red square, a pale center field, and a tiny red bullseye at the middle."
+    },
+    "minecraft:block/target_top": {
+      "part": "top target face",
+      "direction": "The same centered target layout repeated cleanly: cream ground, red framing bands, and the small red center mark, all aligned as a flat painted square."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ffaab20117ce6e72945dffe1f38c791eb3d28c9dbb307a5c9a4943dc5edf3c98",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "14bc317be0bc3ddd868780ea5e59d70677687de2ac983604e77b1c464f226bc7",
+      "identity": "5f357ac350f10805e88ec8948b336fd402dcc8b7aff91db11bf93a3da2a47763",
+      "art_direction": "ca5a1bf25ad4a9eefee97d399ec81d12e904e9be50173daf27d551a1b46e994d",
+      "preserve": "89b90c3b3751abc1a6b99ab1e2568280fcf7e754566825801475884f5d88d179",
+      "avoid": "60ae38f5f9182a57be4bdb51ebd49f64b6949cda884a6e5f38d5a9d7101c0c62",
+      "faces": "0aca25dcc32854c7a60d91f04184cb18c4466863d59a5931934f818d3cd40ed2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/gold_ore",
+  "name": "Gold Ore",
+  "family": "terrain.ore",
+  "materials": [
+    "stone",
+    "gold"
+  ],
+  "identity": "A mineral ore block of grey host stone shot through with scattered gold deposits, read as a mineable terrain block with no special fittings or openings. The gold appears in small irregular veins and flecks distributed across the face, preserving the classic sparse ore-stud pattern.",
+  "art_direction": {
+    "composition": "A flat square stone face with an even rocky field and a few clustered gold seams breaking through in irregular angular patches. Keep the ore inclusions embedded in the host rather than sitting on top, with the deposits spaced so the block still reads as mostly stone.",
+    "palette": "Cool mid-grey stone with quiet blue-grey shadows, contrasted by rich warm gold that catches the eye in bright yellow-orange facets. Use restrained, even lighting and small dark separations around the gold for clarity.",
+    "details": "Paint the stone as broad chipped planes with fine mineral speckling and sparse fracture lines, then set the gold in jagged clusters with polished highlights and darker amber recesses. The gold should feel embedded and mineral-like, not like metal ornaments or a surface pattern.",
+    "character": "Grounded and valuable, with a rugged quarry feel and bright mineral flashes that suggest depth beneath the rock. The overall mood is sturdy and readable rather than decorative.",
+    "surface_rhythm": "Let the host rock repeat quietly across most of the tile, with the gold clusters interrupting that calm rhythm in a few decisive bursts.",
+    "gold_treatment": "Use faceted, uneven gold shapes with crisp bright cores and tiny isolated specks around the main veins."
+  },
+  "preserve": [
+    "Square ore block silhouette with a plain stone field and embedded gold deposits.",
+    "Sparse, irregular gold clusters placed as the only distinct mineral inclusions.",
+    "No openings, hardware, or separate structural parts."
+  ],
+  "avoid": [
+    "Do not turn the ore into a framed block, nugget pile, or surface decoration.",
+    "Do not add extra minerals, cracks that read as seams, or any tunnel-like voids."
+  ],
+  "faces": {
+    "minecraft:block/gold_ore": {
+      "part": "entire ore face",
+      "direction": "A grey stone surface broken by a few embedded gold clusters in irregular patches and short vein-like streaks, with the gold concentrated in scattered bright islands rather than an even spread. The sprite shows only solid ore and host rock, with no opening or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1efdc4e05ec51144a9a2c521bbac0c7e4e2d1dd2bf9e5b0fa29c2c5629480df0",
+    "suggested_materials": [],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "793d825ddaa94bb1bdceb4f9577f582745757cf0075335f70b0eae6608c49036",
+      "identity": "c39d9ce22fbc48d4adf8d379bca0f0c14c8f158d4e7c10cdbdbbe33696d8175e",
+      "art_direction": "2dc1df994f13ffd61b61c3d15c418fc12f1bbf9a4bddcacde12435e8cc6d777c",
+      "preserve": "93f577bc18736fc620b9c31e3d860fe898eb0da7583062dc41942891a894b85c",
+      "avoid": "035273c7b86e26bb2b9fd29dd794bad448411a5f3765adb7b9ddebc81d8e1136",
+      "faces": "a1bae16caea704547f2bb3fedd1286b8b746a17e9bd11125f484e8768779fc30",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

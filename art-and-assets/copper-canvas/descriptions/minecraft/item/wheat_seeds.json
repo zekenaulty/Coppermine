@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/wheat_seeds",
+  "name": "Wheat Seeds",
+  "family": "items.materials",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small loose cluster of wheat seeds, scattered as separate grains rather than a single container or bundle. The icon reads as a handful of tiny angular kernels floating on transparent space.",
+  "art_direction": {
+    "composition": "Arrange five to six tiny seed kernels in an irregular, lightly drifting cluster with varied spacing and no enclosing shape. Keep the silhouette sparse and airy so the item stays readable at inventory scale.",
+    "palette": "Use earthy yellow-green and olive tones with a few darker brown-green kernels, softly varied like natural grain. Keep the colours muted and matte, with just enough contrast to separate each seed from the empty background.",
+    "details": "Each seed should be a compact faceted grain with a slightly tapered end and a simple shaded underside, painted as a tiny organic object. The cluster should feel natural and hand-sorted, with no repeated motif or decorative pattern.",
+    "character": "Quiet, utilitarian, and freshly harvested, like seed stock kept for planting rather than food. The overall feel should be dry, earthy, and modest.",
+    "shading": "Use tiny contact shadows and one darker face per seed to give each kernel a clipped voxel-like volume without making the icon heavy.",
+    "spacing": "Let the seeds overlap only a little, preserving open gaps so the transparent background still dominates the sprite."
+  },
+  "preserve": [
+    "An isolated cluster of small wheat seeds on transparent background.",
+    "Multiple separate kernels rather than one connected object.",
+    "The loose, scattered arrangement and small overall scale of the item icon."
+  ],
+  "avoid": [
+    "A stalk, leaf, bundle, sack, or any container.",
+    "Symmetry, ornamental patterning, or a single central mass.",
+    "Glossy fruit-like highlights or wet-looking surfaces."
+  ],
+  "faces": {
+    "minecraft:item/wheat_seeds": {
+      "part": "seed cluster icon",
+      "direction": "The sprite shows several tiny irregular kernels scattered loosely across the canvas, each a small angular grain with simple natural shading and no enclosing frame or object body."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9d246927aabff0d674656e99bc0e9483265f9af6e46956aec03ae79f94341def",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "7dad0107e838e7104df2e9804544bf16d5cfaa7ad9f7a74e2e1434cf18d64a65",
+      "art_direction": "a5cb1149e06a870aeda8bd08f39e0f6951e191f0f713cfe4ce94bd0741cc0e1f",
+      "preserve": "7766227316db64f60674d945ac5e89566207223f10a8ac142b0c6a3767ba5ef0",
+      "avoid": "a30b960c0750678e3d4fa0f5eb3778b37d2e3b2f35f13424c3c3c54e3fa4a0ac",
+      "faces": "e87f091ccef7b234b8b8013123f73e1c70e8c5d6f62c851e8ad2ba99fe793596",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

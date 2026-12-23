@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/armor/helmet/damper_1",
+  "name": "Damper 1",
+  "family": "items.wearables",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A single small helmet component called a damper, shown as one compact square sprite with no visible shell, opening, straps or fittings beyond a tiny pale square near the lower-right. Its silhouette is essentially empty transparent canvas with one small solid accent marking the item’s presence.",
+  "art_direction": {
+    "composition": "Keep the sprite nearly all transparent, with a tiny mechanical accent placed low and to the right so the item reads as a minimal helmet insert rather than a full helm. Give that accent a crisp cut-metal look with a little chamfer and wear, framed by lots of open space.",
+    "palette": "Use a vivid magenta placeholder field only as transparency key in the source, while the actual painted material should read as cool pale metal with a small warm-grey highlight and darker seam edge. The visible mark should feel restrained and technical, with no extra colour masses.",
+    "details": "The owned texture contains almost no drawn form, only a small pale block set near the bottom-right quadrant of the 16x16 canvas. Treat it like a tiny mounted metal stop or valve plate, with a hard-edged rectangular shape and a slight tonal shift to suggest thickness.",
+    "character": "Spare, mechanical, and understated, like a tiny precision part in a clockwork helmet assembly. It should feel functional and quiet rather than decorative.",
+    "surface_treatment": "Paint the little visible part with clean panel edges, a faint worn highlight, and one or two delicate shadow strokes only.",
+    "readability": "Preserve the large empty field so the sprite still reads at inventory scale as a nearly blank helmet item with one small identifying mark."
+  },
+  "preserve": [
+    "One 16x16 texture with essentially empty transparent space.",
+    "The small pale square positioned near the lower-right area.",
+    "The object must still read as Damper 1, a helmet-related wearable component."
+  ],
+  "avoid": [
+    "Adding a full helmet silhouette or any extra straps, vents, horns, or openings.",
+    "Filling the canvas with decorative patterning or multiple parts."
+  ],
+  "faces": {
+    "coppermine:item/armor/helmet/damper_1": {
+      "part": "The entire item sprite, with the tiny lower-right mark acting as the only visible physical feature.",
+      "direction": "Front-facing inventory icon area; paint the mark as a small metal plate or stop with crisp corners and minimal wear."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source sprite appears mostly transparent with only a single small visible mark, so the exact functional form is ambiguous."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "37b6648aa38cf65876cd0187c123eb196ffc8388a214a30ee7cc34f064e92b12",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "30a191c5b87a8200b81440ce804059fc6865044fe6ab789563faa6fd1585ca26",
+      "art_direction": "a13e02d319ef23441bca424f7895072b32799023276d3618b5b735e926163dad",
+      "preserve": "034e6be1797fc7ce6f25a66fd7a8b77e3d37078ccb86ab5ec1ba45a19429226a",
+      "avoid": "4c00fee14a72882a94bb72361fd936ead6eb24b1dde19a7bcfe66cc599203950",
+      "faces": "0c45537fef57431fe141e42e65e3acbd2dc8eb56751d3a58d3859baa0c2a9612",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "39548fb6bc80d0f087b2e955f06b9e478d190cf2c3ac8a7de2676e62cdc0017c"
+    }
+  }
+}

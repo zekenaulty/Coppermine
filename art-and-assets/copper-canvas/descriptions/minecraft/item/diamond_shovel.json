@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/diamond_shovel",
+  "name": "Diamond Shovel",
+  "family": "items.tools",
+  "materials": [
+    "crystal",
+    "honey_oak"
+  ],
+  "identity": "A diamond shovel inventory icon: a short brown handle runs diagonally down-left to up-right, ending in a faceted teal-blue shovel head at the upper right. The head is a broad rounded spade with a darker neck where it meets the shaft.",
+  "art_direction": {
+    "composition": "Paint it as a clean diagonal tool icon on a transparent field, with the handle forming the lower-left half and the blade occupying the upper-right tip. Keep the silhouette compact and readable, with the head slightly larger than the handle end and the shaft narrowing toward the blade.",
+    "palette": "Use warm brown wood against luminous cyan-teal crystal tones, with deeper blue-green shadowing and small bright edge catches on the blade. Keep the handle matte and earthy while the head feels polished and gemlike.",
+    "details": "The handle is a simple tapered wooden shaft made of four or five chunky segments, darker toward the butt end and lighter where it meets the head. The shovel head should read as a solid crystalline plate with angular facets and a small darker collar at the joint.",
+    "character": "Sturdy and slightly precious, like a miner's tool made with careful craftsmanship rather than rough utility.",
+    "lighting": "Use a few crisp highlights on the blade and restrained shadow blocks under its lower edge; avoid any glow or sparkle outside the tool's outline.",
+    "shape": "Preserve the classic shovel profile: long handle, short neck, and a rounded spade head angled to the upper right."
+  },
+  "preserve": [
+    "Single shovel icon on transparent background.",
+    "Diagonal orientation from lower left handle to upper right blade.",
+    "Rounded shovel head and narrow wooden shaft.",
+    "Distinct joint where the handle meets the blade."
+  ],
+  "avoid": [
+    "Extra tools, hands, straps, or decorations.",
+    "Metal blade appearance; keep the head gemlike/crystalline.",
+    "Background, text, frame, or drop shadow beyond the tool."
+  ],
+  "faces": {
+    "minecraft:item/diamond_shovel": {
+      "part": "inventory icon",
+      "direction": "A diagonal shovel with a brown wooden shaft stepping up to a teal crystalline spade head, the blade occupying the upper-right end and the handle tapering to a darker butt at the lower-left."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "71896e4d5cc91d187076c33fcdece9df6be05955d9d025d80dfa2acc73633054",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "12c91489147f149b38f888d07659306ac8aac131f5927cf07bdcbe3b3ba0288d",
+      "identity": "765f52f3550c201625b1a4ff7015ccd4b656526534d61fce27f7cee9a1f7dcea",
+      "art_direction": "d9a72deed2074a3c95b8644531f72f43350eb3dbe55e54691db242dc38df7acd",
+      "preserve": "b0cfe2a4538fe237e6b617dd03b0fc91e53fc0a5f7c2d7a4bf7aff304086b4a1",
+      "avoid": "682fdcf034b862d1178d180c4f65ebb0bd86a32990c0fb3214f4daf669040bd9",
+      "faces": "e50d1bac9078a00b7367b6ea1742989726a2e544739295b6bebb51bdda66d767",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

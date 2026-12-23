@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/music_disc_blocks",
+  "name": "Music Disc",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "redstone"
+  ],
+  "identity": "A round black music disc with a hollow center hole, seen as a flat inventory icon at a slight angle, with a dark label area and a small red emblem near the middle. The silhouette stays compact and circular, with the cutout and rim clearly readable.",
+  "art_direction": {
+    "composition": "Paint it as a matte dark disc with broad faceted planes and a crisp central opening, keeping the icon bold and simple. Use a single small red mark as the only lively accent, set against the subdued body.",
+    "palette": "Near-black charcoal and iron grey with a muted scarlet accent, all kept low-key and slightly worn. The red should feel like a stamped inlay or powered mark rather than a glow.",
+    "details": "The face should read as a solid record-like disc with angular shading, subtle edge wear, and a clean round hole. Keep the central red shape compact and asymmetrical, surrounded by quiet dark fields.",
+    "character": "Heavy, utilitarian, and a little ominous, like a machine-age record made for a clockwork archive. It should feel functional rather than decorative.",
+    "shadow": "Group the shading into two or three bold facets so the disc reads clearly at small size.",
+    "surface": "Let the black body have faint tonal variation and soft scratches, but no ring pattern or grooves."
+  },
+  "preserve": [
+    "Round disc silhouette.",
+    "Central hollow hole.",
+    "Single small red mark near the center.",
+    "Flat inventory icon orientation."
+  ],
+  "avoid": [
+    "Adding grooves, labels, text, or visible audio data.",
+    "Turning the center mark into a glowing core.",
+    "Changing the hole into a solid hub or socket."
+  ],
+  "faces": {
+    "minecraft:item/music_disc_blocks": {
+      "part": "disc face",
+      "direction": "A flat dark record surface with broad charcoal planes, a small red emblem near the center, and a clean circular opening cut through it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "884df78b8f048c36c05f42836be910596de442f57a1a7f63cf07a3302ab42c65",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "c13af300818715b454cacba2119c059ec4799fc2efee0fd5b08551d2c2b1103d",
+      "identity": "36ac0133a1f41b45eb49fdf43214bf91cd3212fd44adc2cecf984085edbaeff5",
+      "art_direction": "535effee823a6ca92ff08ded9ea6537d8cf7d5323e2415f17e1cf608f1b85d6c",
+      "preserve": "b325c64696d9084803139c59ae141a84de29dcc2bbc014bfeb7b5bf53f48aa2f",
+      "avoid": "366a666cf0d0bf3006804c018fc6e2b16ef500bfa92d97927499c4646403224b",
+      "faces": "94226acdafa4fecc639a9caffab17f659bf768d5f36c07936834ca526bae3355",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

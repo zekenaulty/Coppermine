@@ -1,0 +1,68 @@
+{
+  "asset": "minecraft:block/dropper",
+  "name": "Dropper",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "stone",
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A cube-shaped dropper block with a square funnel opening centered on the front face, shown in two front states: one with the opening pointed downward and one with the opening pointed horizontally. The rest of the face is a stone-like housing with a recessed inner ring and a compact, symmetric silhouette players read as a dispensing machine.",
+  "art_direction": {
+    "composition": "Build it as a compact mechanical stone block with a framed central socket and a darker inset throat. Keep the front face symmetrical and heavy, with the opening as the clear focal point and the surrounding plates stepping inward in simple geometric layers.",
+    "palette": "Cool mid-grey stone with slightly lighter inner plates, darker charcoal recesses, and a few pale alloy-like edge accents. Use restrained contrast so the mouth reads clearly without becoming a glowing or powered device.",
+    "details": "The front sprite should show a square stone housing with a centered dark aperture and a lighter ring of surrounding plates, with the aperture changing from lower-pointing to horizontal between the two textures. The surface should feel hammered and assembled rather than carved, with small chamfered edges and subtle wear at the corners.",
+    "character": "Sturdy, utilitarian, and compact, like a clockwork ejector built into a workshop wall. It should feel precise and engineered, not decorative or furnace-like.",
+    "surface_treatment": "Give the stone a quiet mottled grain with a few angular chips and softly worn edges, using darker ink only where plates overlap or the opening cuts in.",
+    "mechanical_feel": "Make the central socket read as a simple mechanical throat, as if items are pushed through an internal chamber rather than through a visible pipe or hatch."
+  },
+  "preserve": [
+    "A centered square front opening is the key identifier.",
+    "The front face is a stone-like square block with a framed recess around the opening.",
+    "The two front textures must differ only in the orientation of the opening, matching the original states.",
+    "No added handles, latches, vents, or extra holes."
+  ],
+  "avoid": [
+    "Do not turn the opening into a furnace firebox, grate, or lens.",
+    "Do not add side ports, buttons, or decorative metalwork that changes the silhouette.",
+    "Do not suggest glass, flames, or an exposed interior mechanism beyond the dark socket."
+  ],
+  "faces": {
+    "minecraft:block/dropper_front": {
+      "part": "front face with downward opening",
+      "direction": "A square stone front with a pale framed border and a dark triangular mouth centered low in the middle, the opening pointing down as a compact funnel cut into the face."
+    },
+    "minecraft:block/dropper_front_vertical": {
+      "part": "front face with horizontal opening",
+      "direction": "A matching square stone front with the same pale frame and central recess, but the dark mouth sits horizontally across the center like a narrow slot."
+    }
+  },
+  "shared": [
+    "minecraft:block/furnace_side",
+    "minecraft:block/furnace_top"
+  ],
+  "uncertain": [
+    "The exact in-world material could read as plain stone or a darker alloyed stone; keep the look neutral and utilitarian."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "99131dd46f705cbadce51a0ce2d0345032f018ee4d75bbb62316d80207b62d61",
+    "suggested_materials": [
+      "dark stone"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "2371204f761ade03909c2ded64a18ee4abac14d45bafaa158e2621e13b9ed9c8",
+      "identity": "f454080aaebf32d4b7a4ee686ec08cc49f2f71192b2b013f9ac7b77d1ca4a9ff",
+      "art_direction": "43590f20f62e9746fa1402ba82f562c42f96a1ad352bdaae0c5d28c20d7b1d3e",
+      "preserve": "200d524a1065036f260e19078b0eef56b8e780e9315a5923482c03043f2200e0",
+      "avoid": "e49b104debccc8017cda73ca896324cefe76f8ba7fc8296a9dd976002bccbfac",
+      "faces": "5f07de02f5c319d6688c374ac6d79c0b1e71484961a776cdf2f74265bfc7258f",
+      "shared": "d284bef87047c4960be5844c6190125c39ed80cbeec025cdfbcaecb1556ec409",
+      "uncertain": "91947a3df797af6e74373037c0ee35c13dcf13b10b95acf41560a312f5b46703"
+    }
+  }
+}

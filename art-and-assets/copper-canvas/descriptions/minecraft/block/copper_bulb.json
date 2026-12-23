@@ -1,0 +1,72 @@
+{
+  "asset": "minecraft:block/copper_bulb",
+  "name": "Copper Bulb",
+  "family": "architecture.lighting",
+  "materials": [
+    "copper",
+    "redstone"
+  ],
+  "identity": "A copper bulb block: a square copper-faced lamp with a shallow cross of seams dividing four rounded panels, and a tiny central socket point that marks its lit state. It stays a compact, flat block silhouette with no openings or protruding fittings.",
+  "art_direction": {
+    "composition": "Keep the face divided into four inset copper quadrants by a vertical and horizontal bar, with the central dot as the only distinct state marker. Use a softly beveled, plate-like construction rather than a glass lantern form.",
+    "palette": "Salmon copper body with warm peach highlights, deeper brown-red shadowed seams, and pale yellow-white glow filling the lit quadrants. The powered states add a small deep red core at the center, while the unlit states remain warm and dark.",
+    "details": "Paint each quadrant as a gently recessed panel with darker corners and lighter worn edges, so the bulb reads as a crafted metal light source. The lit versions should glow from within the four panels, while the powered mark stays a sharp red spark at the center without spreading into the rest of the face.",
+    "character": "Mechanical and jewel-like, like a compact lantern plate made for a clockwork wall.",
+    "lit_state": "In lit textures, make the four panels read as illuminated copper windows with bright cream centers and amber edges, keeping the frame darker and intact.",
+    "powered_state": "In powered textures, place a tiny crimson pulse at the center cross intersection; it should read as an electrical signal, not a flame."
+  },
+  "preserve": [
+    "Four-panel square layout divided by a vertical and horizontal cross.",
+    "Compact bulb silhouette with no extra hardware, handles, or visible openings.",
+    "Central state marker position exactly at the intersection of the cross.",
+    "Overall front-on, symmetrical read that identifies it as a copper bulb."
+  ],
+  "avoid": [
+    "Any glass lantern cage, wick, or flame shape.",
+    "Adding side fittings, screws, sockets, or vents not present in the original.",
+    "Turning the center mark into a large glow that overwhelms the panel layout."
+  ],
+  "faces": {
+    "minecraft:block/copper_bulb": {
+      "part": "unlit front plate",
+      "direction": "A square copper face divided into four darker recessed panels by a cross-shaped seam, with a small muted center point and warm shadowed corners."
+    },
+    "minecraft:block/copper_bulb_lit": {
+      "part": "lit front plate",
+      "direction": "The same four-panel copper face, but each quadrant is filled with a bright internal glow, strongest toward the centers and softened at the edges."
+    },
+    "minecraft:block/copper_bulb_lit_powered": {
+      "part": "powered lit front plate",
+      "direction": "The glowing four-panel copper face with a sharp deep-red center spark sitting exactly at the seam intersection, while the quadrants stay brightly lit."
+    },
+    "minecraft:block/copper_bulb_powered": {
+      "part": "powered unlit front plate",
+      "direction": "The dark four-panel copper face with the same central red signal dot, keeping the rest of the plate dim and copper-brown."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the base copper panels should lean more toward smooth polished plate or slightly hammered metal in the pack’s final treatment."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8f569456299f1bce00a514f90aad29850e8847e3e18478aa599276f5e6864e05",
+    "suggested_materials": [
+      "glowing_copper"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "8b8e9bd97694480aa89e6e1dafdd25396a2a3c515912bccc19806945a646e247",
+      "identity": "22a65a207ec2784cacd5a4ff555abaef75781bcd2dba9f7c465a7a2dba3df01a",
+      "art_direction": "dde72baa8ee00708ed074526fc5b0ef4151f0b6abd53ffe233097dac4115842d",
+      "preserve": "0452e2bff5ea6f2b7865b81cc3cc09b9f35524dc3f7d7c5835efcb3d8541c602",
+      "avoid": "763c3879b6363e1e38a60c11c5ef0f0084e124d1e87cd2311e49cf250c869b01",
+      "faces": "8b3160c1d1df27aceacded748afe78dbfac3392dacefb52f96dbd1d83c9c360f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c46f714d933a9d9999abb8c5916dd5708e394b7ca36d3faf307e4067535d101c"
+    }
+  }
+}

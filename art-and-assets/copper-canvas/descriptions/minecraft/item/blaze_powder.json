@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/blaze_powder",
+  "name": "Blaze Powder",
+  "family": "items.materials",
+  "materials": [
+    "gold",
+    "fired_clay"
+  ],
+  "identity": "A loose pile of blaze powder, shown as an inventory icon with no container or added parts. It reads as a compact scatter of glowing yellow-orange powder clumps on transparent space.",
+  "art_direction": {
+    "composition": "Cluster the powder into several uneven shards and puffs, with a denser lower mass and a few floating specks above it. Keep the silhouette jagged and lightweight, with clear empty gaps around the edges.",
+    "palette": "Hot golds, amber, and orange-brown with a few pale cream highlights; tiny shadow notes in deeper rust and burnt umber. The transparent background should stay clean so the powder shape pops sharply.",
+    "details": "Paint the pieces as granular, spark-like fragments rather than a solid lump, with brighter centers and darker warm edges. Let the lower cluster feel hottest and most compact, while the upper flecks stay smaller and more airborne.",
+    "character": "Alchemical, volatile, and slightly magical, like refined ember dust gathered into a usable crafting material.",
+    "lighting": "Use crisp bright highlights on the warmest faces and small darker contact shadows between clumps, but keep the overall icon evenly lit."
+  },
+  "preserve": [
+    "It must remain clearly a loose blaze powder item, not a tool, container, or powder bottle.",
+    "Keep the irregular clustered silhouette with separated upper flecks and a fuller lower mass.",
+    "Preserve the transparent cut-out background and the small-scale inventory-icon read.",
+    "Do not add new parts such as handles, glass, metal fittings, or any visible flame source."
+  ],
+  "avoid": [
+    "A smooth circular mound.",
+    "Liquid, smoke, or a flame halo.",
+    "Hard mechanical geometry or gemstone facets.",
+    "Text, labels, or background scenery."
+  ],
+  "faces": {
+    "minecraft:item/blaze_powder": {
+      "part": "inventory icon",
+      "direction": "A compact scatter of glowing powder clumps, with several bright angular fragments packed into a denser lower cluster and a few smaller flecks hovering above. The sprite shows no opening or fire, just separated warm pieces on transparent space."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "51e9674b20871a4540aa23aacccb13ce1624c905ae5983ee73d81d87eccb7f7a",
+    "suggested_materials": [
+      "ember_dust"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "cafa0033432c3589d9d749511e393ae0abf6d0994125af4ad5c9a04008c8dea0",
+      "identity": "c92e88ad949b5797ca62f5711e914bd9b3e41244b38c2e154bfe05329e0d039e",
+      "art_direction": "639d81fa54d9ad8a40156f4425adf178d0dff0ee1a1604cfab4f20c4f1d66b73",
+      "preserve": "8b3e5928ee0ee38d2aa09801366fd28961de9fefb3f087f90b2d34a5258d1b36",
+      "avoid": "f715a7b2068e6f3577414a5cd29e2c4236b4ce3949c5342ee7a6efe9497644b6",
+      "faces": "39e9f9fd7d018dfc94457844d4807c61c294316b1940a63c8e685d88f3adb766",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

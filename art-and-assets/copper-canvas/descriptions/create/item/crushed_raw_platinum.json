@@ -1,0 +1,58 @@
+{
+  "asset": "create:item/crushed_raw_platinum",
+  "name": "Crushed Raw Platinum",
+  "family": "items.materials",
+  "materials": [
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A small heap of crushed raw platinum, rendered as a loose metallic chunk rather than a tool or ingot. It reads as a roughly oval cluster of broken shards with a slightly raised central mass and a few jutting fragments around the edges.",
+  "art_direction": {
+    "composition": "Paint it as a compact scatter of faceted chips and broken lumps, with the brightest mass near the upper centre and darker fragments tucked underneath and to the right. Keep the silhouette uneven and jagged, with no handle, frame, or separate parts.",
+    "palette": "Cold pale blue-grey metal with a brighter icy highlight and deeper charcoal-grey shadow planes. Use muted steel tones overall, with a faint minty cast to suggest raw platinum rather than polished silver.",
+    "details": "Show chunky fractured facets, a few sharp bright faces, and one or two compressed shadow pockets where the pieces overlap. The object should feel heavy, rough, and mined, with small chipped edges and no decorative finish.",
+    "character": "Crude, dense, and freshly broken from ore, like a hammered cluster of metallic rubble. It should look valuable but unrefined, with a cold industrial sheen.",
+    "surface_treatment": "Use crisp angular planes and broken ink contours to separate the shards, leaving small quiet areas between highlights so the lump still reads as one item.",
+    "lighting": "Keep the lighting flat and even, with only tiny contact shadows under overlaps and no glow or sparkle effects."
+  },
+  "preserve": [
+    "Single item icon made of a compact crushed metal cluster.",
+    "Jagged irregular silhouette with a thicker central mass and smaller fragments around it.",
+    "Cold pale metallic coloration with darker underside shadows.",
+    "No added tools, container, or functional openings."
+  ],
+  "avoid": [
+    "Do not make it look like a nugget, ingot, ore block, or machine part.",
+    "Do not add text, gems, flames, or cloth wrapping.",
+    "Do not smooth it into a polished sphere or coin-like shape."
+  ],
+  "faces": {
+    "create:item/crushed_raw_platinum": {
+      "part": "entire inventory icon",
+      "direction": "A compact heap of broken metallic chunks, with a bright pale central shard cluster, darker lower-left and right shadow pieces, and a few small protruding fragments making the outline uneven."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6821805486d9fdbab8161ac60dfea4415c72dc9bb75ae5d57c0f19644b4451b6",
+    "suggested_materials": [
+      "platinum"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "f6a145ed0906f536037df3cc83e15416f477d41fdc31bec35cd9881d6b56e28e",
+      "identity": "cb841c246e90e6d06524880c76ccb5c8028b7076917e11833116f683cd0b7153",
+      "art_direction": "7783e118faebaf25a5a8829014ab2f2013c97c545974c8976f3f6542827b0ac6",
+      "preserve": "bc27beab473070862d01eecf47a0ba7e572ac0a0647135881f9deecfef703a63",
+      "avoid": "a44eea4053c3c7b7c222bd51280dfbf073f70cb8a5e6251350e6ab21598f6069",
+      "faces": "70b58b5375505477e21f0b763c317c9c7403eedd58a074dd9948a3289d63f60b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

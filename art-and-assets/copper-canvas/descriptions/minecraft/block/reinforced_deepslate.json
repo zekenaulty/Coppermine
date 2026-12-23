@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:block/reinforced_deepslate",
+  "name": "Reinforced Deepslate",
+  "family": "architecture.masonry",
+  "materials": [
+    "slate",
+    "stone"
+  ],
+  "identity": "A sealed deepslate security block made of layered dark stone, heavier and more fortified than ordinary deepslate. It has three distinct faces only: a darker top and bottom cap, and a side face with a central reinforced seam shape rather than any opening.",
+  "art_direction": {
+    "composition": "Blocky, monolithic stone with a dense central core and darker outer banding. The three sprites should read as the same heavy material from different angles, with the side face carrying the strongest structural rhythm.",
+    "palette": "Charcoal slate, soot black, and muted blue-grey stone with a few cooler steel-like highlights and low-sheen mineral variation. Keep the colours subdued and weighty, with slightly lighter broken planes on raised areas.",
+    "details": "Paint the top and bottom as broad, almost solid stone fields with subtle rectangular flow and a darker perimeter, while the side face should feel more compressed and armored, with a central vertical dark band and stepped stone layers around it. Use crisp edge separation and only small contact-shadow shapes so the block still reads as an even, repeatable masonry surface.",
+    "character": "Severe, fortified, and ancient; like a vault stone that has been carved to resist tampering. It should feel cold, dense, and engineered by geology rather than ornament.",
+    "surface_treatment": "Keep the texture mostly planar and quiet, with only a few larger blocky highlights and darker seams to imply the reinforced structure.",
+    "readability": "Make the side face clearly distinct from the top and bottom without adding any new holes, latches, or mechanical details."
+  },
+  "preserve": [
+    "A single full cube block with no openings, sockets, or moving parts.",
+    "Three separate textures: top, side, and bottom.",
+    "The top and bottom should stay visually similar and more closed, while the side face is more banded and structured.",
+    "The object must remain recognizable as reinforced deepslate with a dark, fortified stone silhouette."
+  ],
+  "avoid": [
+    "Any metal fittings, glowing parts, symbols, cracks that imply damage, or invented ports.",
+    "Wood grain, brick courses, or decorative carving.",
+    "Making the face textures look like separate objects rather than one continuous stone block."
+  ],
+  "faces": {
+    "minecraft:block/reinforced_deepslate_bottom": {
+      "part": "bottom cap",
+      "direction": "A dark slate underside with broad charcoal planes and a muted central block shape, framed by slightly lighter edge stones and a heavy, sealed look."
+    },
+    "minecraft:block/reinforced_deepslate_side": {
+      "part": "side wall",
+      "direction": "A compressed vertical stone face with a darker central band, stepped layered slabs, and chunky grey-black patches that suggest reinforcement without any opening."
+    },
+    "minecraft:block/reinforced_deepslate_top": {
+      "part": "top cap",
+      "direction": "A near-solid dark stone top with layered square banding around a slightly raised central mass, edged by softer blue-grey highlights and a heavy sealed finish."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7a4225bf9aa23b20666d4101a1fbcc444a99503d06bb377f557b1739c2f73c74",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "57f4abbbc1ded044bab5e7079d10d24ab7c090ccdd2785131efcb98494bb881a",
+      "identity": "698ea0936ac45b4950c8cd656920604448e994fd3ec6194332641feb1af44ded",
+      "art_direction": "0d5a2f869ae70d703960b7094eaddbc562fcff894650015fc3e59e0fbfdb88f1",
+      "preserve": "adc6f59f5be77464ac3346d8d6b1d33bdd8ee1edad0f516f777f48ef80201f43",
+      "avoid": "042f19797927859d98c13ceefb3715349612f8ecef3d2c3a5e4b6de883f2c71f",
+      "faces": "f4c13b8157624e259d4aa5d3bfe59071bf8167a30943a79319a40ad322d41034",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

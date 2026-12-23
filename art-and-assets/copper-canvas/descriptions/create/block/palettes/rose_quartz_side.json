@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/palettes/rose_quartz_side",
+  "name": "Rose Quartz Side",
+  "family": "terrain.ore",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A flat rose quartz mineral side texture: an irregular mosaic of angular pink and rose facets with no distinct object parts, just a continuous crystalline surface. It reads as a cut gem or polished mineral face used for block siding.",
+  "art_direction": {
+    "composition": "Fill the square with broken vertical and diagonal facet blocks, keeping the surface abstract and mineral-like rather than depicting a specific carved form. Let the larger light facets and darker seams interlock in a tight crystalline pattern that stays evenly distributed to the edges.",
+    "palette": "Soft rose, coral pink, peach blush, and deeper raspberry-magenta shadows, with a few pale creamy highlights for quartz sparkle.",
+    "details": "Use chunky pixel facets with confident separation between light and dark planes, but keep the overall feel smooth and luminous rather than glittery. Preserve the block-wide repeating mineral look: no border, no frame, no symbols, and no visible seams beyond natural crystal fractures.",
+    "character": "Delicate, warm, and gemlike, with a hand-painted polished-stone feel that suggests translucent quartz under even light.",
+    "lighting": "Keep the brightest facets small and scattered, as if catching soft indoor light, with subdued shadows rather than hard contrast."
+  },
+  "preserve": [
+    "Abstract crystalline mosaic covering the full 16x16 square.",
+    "Overall rose quartz identity and warm pink value range.",
+    "No openings, hardware, or literal carved features."
+  ],
+  "avoid": [
+    "Visible repeating motif that looks patterned or textile-like.",
+    "Cool blue or purple bias that overwhelms the rose tone.",
+    "Any added cracks, veins, or inclusions that read as a different mineral."
+  ],
+  "faces": {
+    "create:block/palettes/rose_quartz_side": {
+      "part": "entire mineral face",
+      "direction": "A full-square field of interlocking rose quartz facets, with larger pale blush blocks, mid-pink planes, and deeper magenta seams arranged as an abstract stone surface."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9c313314f8d56217a0f3eb180b917f35063407aba32f68ab145432985b57d4aa",
+    "suggested_materials": [
+      "rose_quartz"
+    ],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "051017c32a46b9c521b88f99c9c1ae9cd48b5600a38a4797f7c1c9aba23a0e8b",
+      "art_direction": "3080c9e43a864810da1ddbd92ccf40cc144cb339a433056e88b3f72b3f3b80f9",
+      "preserve": "dad27a97a979807acde100ba83984fd97d915513e985c060dbb0c874d16a1574",
+      "avoid": "7608212dd5f474f3d667ad1e87c077f2b006fb07769b7fed23980766edd2ae4d",
+      "faces": "57b731515ec0652496d1be2f8452ec2735547ce8afb0be3d74e86e5e87e5acc5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

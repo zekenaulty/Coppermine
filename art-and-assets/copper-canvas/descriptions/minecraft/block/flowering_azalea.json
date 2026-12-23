@@ -1,0 +1,65 @@
+{
+  "asset": "minecraft:block/flowering_azalea",
+  "name": "Flowering Azalea",
+  "family": "flora.leaves",
+  "materials": [
+    "foliage",
+    "organic"
+  ],
+  "identity": "Flowering azalea block, a leafy cube with blossom flecks on the sides and a denser leafy canopy on the top. It reads as a planted shrub block with no openings or hardware.",
+  "art_direction": {
+    "composition": "Build the side as a cut-out leafy face with irregular leaf masses and scattered pink-purple blossom pixels concentrated in the upper half. Build the top as a fuller leaf canopy with a few tiny flower accents and one small brown stem/branch hint near the lower center edge.",
+    "palette": "Use muted spring greens with olive shadows, yellow-green highlights, and soft lilac to magenta blossom notes. Keep the overall look leafy and fresh, with the flowers acting as small bright punctuations rather than a repeating pattern.",
+    "details": "On the side texture, keep the lower edge open where the foliage thins, and let the flower specks sit in separate clusters rather than a band. On the top texture, keep the foliage dense and uneven, with small gaps and a single dark brown trunk-like detail peeking from below.",
+    "character": "Lush, slightly untidy woodland shrubbery with a gentle spring bloom. It should feel soft, living, and compact rather than ornamental or manicured.",
+    "paint_treatment": "Use layered leaf shapes with darker undersides and lighter upper edges, plus a few soft translucent blossom touches.",
+    "silhouette": "Preserve the blocky leafy silhouette and the visible lower stem hint on the top face."
+  },
+  "preserve": [
+    "Blocky leafy cube silhouette",
+    "Side face shows scattered flower pixels among leaves",
+    "Top face is dense foliage with a small brown stem/branch hint near the lower center",
+    "No added ports, seams, or decorative motifs"
+  ],
+  "avoid": [
+    "Do not turn the flowers into large clusters or sprays",
+    "Do not add any pot, trunk, or background scenery",
+    "Do not make the sides symmetrical or heavily patterned"
+  ],
+  "faces": {
+    "minecraft:block/flowering_azalea_side": {
+      "part": "side foliage face",
+      "direction": "A leafy green square with irregular canopy blocks and scattered pink-purple blossom flecks in the upper and middle areas, while the lower edge fades into open foliage with no solid base band.",
+      "kind": "guided"
+    },
+    "minecraft:block/flowering_azalea_top": {
+      "part": "top canopy",
+      "direction": "A full green leaf canopy filling the square, mottled with subtle darker gaps and a few small lilac flower accents, plus a tiny brown stem-like detail near the lower center edge."
+    }
+  },
+  "shared": [
+    "minecraft:block/azalea_plant"
+  ],
+  "uncertain": [
+    "The exact species-like arrangement of the flower pixels is intentionally loose; keep it as a suggestion of blossoms, not a botanical illustration."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "03ce059525ba9bcdff7316af1ca2df420afc08705a1da42f310c1801b61a9d60",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ed49d1394511895c8dbce720082c3183dcbde63ee6d1827c24ba986053d3e641",
+      "materials": "846ee0d219dd87982d45c5a2fecc5fbc9080b350c4f085a14f8c847346d7807c",
+      "identity": "5a3c87722f7bdbe7d87ee5c7003cdc2f2fdb77c049ce0fab0a9df0f842322231",
+      "art_direction": "e6ceab46ada5189b9c5298f9d6bf1f029ff9ea824c098d7501b7eea9b599c548",
+      "preserve": "850a31d603720c7bab92773d2ab328379c7774dc21b54c883ae127c943a5508b",
+      "avoid": "3979a56ceb76f0716d2f85ee5cecf3f168e8e7c7808b42db9ab86da8da83af26",
+      "faces": "8ad46bf4cf4ca5875a9697b4ff726a7075e0bfe46d06e806c5bf1d78ac0a7edf",
+      "shared": "7ded2a1c12f2e19f9e51e484a26e8671ee80e2a91ffdee4173846aa4b76a7e72",
+      "uncertain": "dbae7de93c9cb2418c5feb2f1595412e67c73edacd5547a561837c4a5fb9e233"
+    }
+  }
+}

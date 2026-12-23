@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/clock_01",
+  "name": "Clock 01",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "stone",
+    "paper"
+  ],
+  "identity": "A small round pocket clock or timepiece icon with a golden rim, a blue face, and a single dark hand crossing the lower-left of the dial. It reads as a flat inventory item with a centered circular silhouette and no extra fittings or casing beyond the bezel.",
+  "art_direction": {
+    "composition": "Paint it as a compact circular medallion with a thick warm-gold outer ring, a bright inner dial, and a simple dark hand set off-center against the face. Keep the icon bold and legible at tiny size, with the rim enclosing the dial cleanly and the bottom edge slightly heavier to anchor the form.",
+    "palette": "Buttery gold, clear blue, soft yellow highlights, and a single dark charcoal hand, with a few amber shadows to keep the face luminous and readable.",
+    "details": "The face should feel glassy and polished, with a bright central highlight and subtle stepped shading around the dial to suggest a mechanical instrument rather than a decorative token. The hand is short, blunt, and angular, and the outer ring should have a warm metallic glow with darker brown-gold shading at the lower and side edges.",
+    "character": "Precise, friendly, and mechanical, like a dependable timekeeping charm from a clockwork workshop.",
+    "shape": "Preserve the round silhouette, the centered dial, and the single visible hand crossing the lower-left quadrant.",
+    "readability": "Keep the contrast strong between rim, face, and hand so the time display is instantly legible at inventory scale."
+  },
+  "preserve": [
+    "Circular clock silhouette with a gold rim",
+    "Blue inner dial with bright yellow central area",
+    "Single dark hand positioned across the lower-left portion of the face",
+    "Flat inventory-icon presentation with no extra attachments"
+  ],
+  "avoid": [
+    "Adding numbers, ticks, or decorative markings not present in the sprite",
+    "Turning it into a wall clock, watch case, or device with straps or buttons",
+    "Adding perspective, background scene, or extra hands"
+  ],
+  "faces": {
+    "minecraft:item/clock_01": {
+      "part": "entire clock icon",
+      "direction": "A round golden bezel encloses a blue dial with a bright yellow center and a single dark angular hand, all arranged as one compact flat timepiece."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "488e53a441b6a63ede438e7c4ca4f878f0931a26f8a73234f3e460f942a4f37b",
+    "suggested_materials": [
+      "lapis_lazuli"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d3283983d5e97594c16c662b177b0f85c3388cfce284d206ce1cfc26edb20e23",
+      "identity": "12c5896e70d2cac7e4c214e3d4317fa9852dd79f2f0ba3a846946103ca521029",
+      "art_direction": "c955018ebc0729c90ec52ef57e7f99a2e7a0b1df7859421c0179223d95e4caeb",
+      "preserve": "e9fe2ea5a5454d8598a874498ec6e07ac6985419396b1938138be1f2b44b98ee",
+      "avoid": "fc13889e79737c8870a05d29c94d996d8310ff8d359ba04e2a9ba4e974058dad",
+      "faces": "766333b5e1c4a001f62964b84189ce9f3050f52acedade7d01b0298e7ea89844",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

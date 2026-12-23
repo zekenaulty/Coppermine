@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/orange_glazed_terracotta",
+  "name": "Orange Glazed Terracotta",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "Orange glazed terracotta block, a solid decorative cube with no openings or fittings. The face shown is a single tiled glaze motif that must continue seamlessly across all six sides.",
+  "art_direction": {
+    "composition": "Paint it as a flat ceramic glaze pattern built from interlocking orange, amber and turquoise shapes, with a few pale cream highlights as ceramic breaks. Keep the design bold and geometric so it reads cleanly when repeated across the cube.",
+    "palette": "Dominant vivid orange and burnt amber, balanced by bright turquoise blue-green and small cream accents. Keep the clay base warm and matte, with glaze-like colour blocks sitting crisply on top.",
+    "details": "The sprite should read as a repeating ornamental tile field rather than a single picture, with chunky angular forms, stepped edges and scattered small pale centers. Use strong colour blocking and a few dark contour seams to suggest the terracotta joints without adding any separate hardware.",
+    "character": "Brisk, festive and kiln-fired, like a hand-painted tile from a clockwork workshop shrine. It should feel lively and ornamental, but still mechanically tidy and symmetrical enough for a block texture.",
+    "tiling": "Make the motif feel rotationally consistent so adjacent copies can sit beside each other without obvious seams.",
+    "finish": "Keep the surface mostly matte with only a subtle ceramic sheen in the lighter orange and cream areas."
+  },
+  "preserve": [
+    "Solid cube block with identical texture on all visible faces.",
+    "A single full-face ornamental glaze pattern covering the entire 16x16 sprite.",
+    "No openings, panels, borders, fixtures or directional features."
+  ],
+  "avoid": [
+    "Do not add cracks, chips, dirt or wear that would break the clean glazed look.",
+    "Do not introduce borders, frames, center medallions or any side-specific hardware."
+  ],
+  "faces": {
+    "minecraft:block/orange_glazed_terracotta": {
+      "part": "full block glaze face",
+      "direction": "A seamless ceramic tile pattern filling the whole square, made of interlocking orange blocks, turquoise blocks and a few cream highlights with crisp stepped edges and no opening or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c6aca8bdfd6d0d4935dfd18d20718e2b7b2f69de1646ed491aafbc0ea196ccc5",
+    "suggested_materials": [
+      "glazed_clay"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "cb1adbd961167994afdb107d83bb202762ca55f2bc32581628d9a5567cb6c9f2",
+      "art_direction": "defc7e7fc4615f439dc6b925c9ff3d34e2047a46606ad6d1287d48746c0cd3dc",
+      "preserve": "46ea0b408cdd8ce361e811ea60107149c927f6e875a18be3b6d868a28d6ae130",
+      "avoid": "d147d28865f4c922ba30de50ede9c929f7fadfb56ad59beea1f7063a68a22d3a",
+      "faces": "17670c9664bded176b003ab7980dfab88cc0aaeb4b6e9807d4f64a19fdb42b0c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

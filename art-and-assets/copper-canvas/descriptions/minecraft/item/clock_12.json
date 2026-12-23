@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/clock_12",
+  "name": "Clock 12",
+  "family": "items.goods",
+  "materials": [
+    "brass",
+    "gold",
+    "andesite_alloy"
+  ],
+  "identity": "A round pocket clock face viewed front-on, with a brass outer rim and a simple gold-toned dial filling the circle. A dark hour hand area sits to the left, the upper dial is blue, and the bright lower half is yellow, all inside a single compact silhouette.",
+  "art_direction": {
+    "composition": "Keep the clock as a centered circular medallion with a thick rim and flat face, reading clearly as a hand-held timepiece icon. Preserve the simple quadrant-like dial blocks and the dark hand shape near the left side.",
+    "palette": "Warm brass and gold dominate, with a saturated blue upper field, pale yellow lower field, and a small dark charcoal clock-hand area. Use bright highlights on the rim and restrained shadow shapes to keep the face legible at inventory scale.",
+    "details": "Paint the rim as polished brass with angular facets and a few darker inner seams, while the face stays smooth and graphic. The dial should feel like an inset mechanical plate rather than a realistic watch, with crisp color blocks and no extra markings.",
+    "character": "Compact, precise, and slightly ornate, like a brass timepiece from a clockwork workshop. It should feel sturdy and readable, not delicate or jewel-like.",
+    "lighting": "Use even front lighting with only tiny contact shadows where the rim overlaps the dial.",
+    "shape_language": "Round the silhouette softly, but keep the interior color regions blocky and emblematic for instant recognition."
+  },
+  "preserve": [
+    "Single circular clock icon with a brass outer rim.",
+    "Dark clock-hand shape on the left side of the face.",
+    "Blue upper dial area and bright yellow lower dial area.",
+    "Front-facing inventory icon with no extra parts or openings."
+  ],
+  "avoid": [
+    "Adding numerals, tick marks, or extra hands.",
+    "Turning it into a pocket watch with a loop, chain, or winding crown.",
+    "Introducing perspective, background, or a fully realistic glass lens."
+  ],
+  "faces": {
+    "minecraft:item/clock_12": {
+      "part": "inventory icon face",
+      "direction": "A centered circular clock with a brass rim, a dark hand area on the left, blue upper dial, and yellow lower dial, all arranged as flat color fields inside the round silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact mechanism behind the face is not visible in the sprite, so keep the back implied rather than depicted."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e54713d20273e065d31106602d0c92345f80c5653b04442434b64ca18e12bd64",
+    "suggested_materials": [
+      "clockwork_enamel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "880a31b50bf479457cb1dfa0943d2d0c81f2cb0c8f7ebdbb39fc192d4d939487",
+      "identity": "ff8f88954d91109d6fdce80668937c663541bc9c6032b1e161a3024aee15ec8c",
+      "art_direction": "0748560fa646e0b8bc256d06344e55c15da7a6e48f07cfcdbe435096973447dc",
+      "preserve": "d847d16a5ca79ed3059445608464e837d312421571e47c305b44a795e8273ee0",
+      "avoid": "954e96b4ccca715628de8a260ab5f67afcbd209cbd94d8b29c82dbcec75e5a94",
+      "faces": "6c615069f7c702a05b7a70848b838f8e7b5b3bd03055fdae190274a837519e10",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "fb3504b97196ed05dc6c6e738d0f8129f289b8315c1e67e4b9484e1b9db8a3f3"
+    }
+  }
+}

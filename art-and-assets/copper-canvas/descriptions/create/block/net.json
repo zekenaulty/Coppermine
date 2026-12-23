@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/net",
+  "name": "Net",
+  "family": "architecture.furnishing",
+  "materials": [
+    "wool"
+  ],
+  "identity": "A simple square cargo net panel with an open diamond mesh, used as a Create-style utility block face. Its silhouette is a flat rectangular sheet with transparent holes throughout and no frame, hooks or extra fittings.",
+  "art_direction": {
+    "composition": "Paint the whole atlas region as a repeating woven mesh of thick cord strands, laid in offset rows so the open squares read clearly against transparency. Keep the structure evenly flat and orthographic, with the strand crossings slightly bolder than the spans.",
+    "palette": "Use a vivid magenta-pink cord color with pale lavender-beige highlights on the upper edges and deeper violet shading in the overlaps. Let the empty holes stay fully transparent so the mesh reads as a net rather than a solid cloth.",
+    "details": "The sprite is a continuous checker of cords and openings with no border, hardware, text or emblem. Preserve the regular spacing, the clean square rhythm, and the transparent gaps all the way across the region.",
+    "character": "Tidy, bright, and utilitarian, like dyed rope stretched into a workshop net. It should feel handmade but precise, with bold graphic contrast and little texture noise.",
+    "transparency": "The holes must remain open and see-through, with only the woven strands painted.",
+    "repeat_rhythm": "Keep the mesh pattern regular and uninterrupted so it tiles cleanly as a net surface."
+  },
+  "preserve": [
+    "Flat square net silhouette with full transparency between strands.",
+    "Regular woven diamond mesh covering the entire texture region.",
+    "No frame, knots, clamps, labels, or extra attachments."
+  ],
+  "avoid": [
+    "Solid cloth fills or painted background behind the holes.",
+    "Perspective, sagging drape, or rope ends sticking out.",
+    "Any added border or hardware."
+  ],
+  "faces": {
+    "create:block/net": {
+      "part": "mesh panel",
+      "direction": "A repeating diamond lattice of thick strands crossing in a checker rhythm, with transparent square openings between the cords and no edge frame."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9c511ccc3daee10ac1a26ccca74b6c85e22da5d9c45ab06b217311214e60a29b",
+    "suggested_materials": [
+      "dyed rope"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "a0459e117807e9ac94b4473906403b99e790585aa58cd95e4bbdc4df4587e3ad",
+      "art_direction": "9fcb14cdf6983c05c1d94d7a126afe2dbe284b3eb74cbe30abbec48caaaa09e7",
+      "preserve": "c1f96890ecd4981942336f398ca6d2ecab3c324be5fb3b88494cbda69ba4b760",
+      "avoid": "05bbb1e4e5adaa071a289c74001096d0aed97f3642a2bfbfce557dca30be1bad",
+      "faces": "65d1aa0e5fa545bc1a1037e993f4dcc7fedd944c29b5defc147a0b0c220742b0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

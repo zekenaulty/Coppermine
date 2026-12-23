@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/shotgun/cock_up",
+  "name": "Cock Up",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron",
+    "iron"
+  ],
+  "identity": "A small shotgun cocking piece or cocked hammer icon, shown as a compact metal form with a short head and angled spur. It is isolated on transparency and reads as a single inventory item rather than a full weapon.",
+  "art_direction": {
+    "composition": "Paint it as a tiny angled metal mechanism with a chunky upper block, a narrower lower stem, and a short protruding notch on the right. Keep the silhouette crisp and simple, with the heavier mass centered left and the small spur extending to the right.",
+    "palette": "Cool grey iron with a darker graphite body, bright worn edges, and a few pale highlights to separate the planes. Use restrained shading and a slightly mechanical, hand-forged look rather than a glossy firearm finish.",
+    "details": "The sprite shows one compact metal piece with a stepped profile: a larger upper body, a small lower support, and a short right-pointing catch or nose. Keep the form clean and readable at inventory scale, with no extra screws, markings, or moving parts.",
+    "character": "Tight, purposeful, and engineered, like a small hardened gun part with a crisp clockwork-adjacent profile. It should feel utilitarian and sturdy, not decorative.",
+    "shading": "Use two or three bold shadow shapes to separate the upper block from the lower stem and the right-side spur.",
+    "surface": "Add slight pitting and worn edge glints to imply forged metal, but keep the overall surface smooth and compact."
+  },
+  "preserve": [
+    "Single isolated cocked-shotgun part on transparency.",
+    "Overall silhouette: compact upper mass with a small lower section and a short rightward spur.",
+    "No extra fittings, holes, text, or attached weapon body."
+  ],
+  "avoid": [
+    "Do not turn it into a full shotgun, trigger group, or multi-part mechanism.",
+    "Do not add wood, leather wrap, or decorative ornament."
+  ],
+  "faces": {
+    "coppermine:item/shotgun/cock_up": {
+      "part": "The whole icon, including the main body and protruding right-hand spur.",
+      "direction": "Front-on inventory view of the metal cocking part, with the larger body occupying the left-center and the small notch projecting to the right."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the icon represents the cocking piece itself or a cocked hammer assembly."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "563c4ef1bfd48376059e3a3b31d2752035d6fb82b8a270d11850560343f50ce0",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "7e429ad5a7955fc03f190569e28492834236c5228377f6d257e57a3ab4a2bb58",
+      "identity": "e1cc73e307aecc820127a50c0eeb6da70a5cf67caf2b1d3397501f0fe6e753c2",
+      "art_direction": "db6fea71f413b7c35161638d2e535bb7764138793a75f90664bfe5bc615b0050",
+      "preserve": "2d552c23292b3ece740ee8a262f29158ab87eec7a75e3124b6ebe1362e6fdc9c",
+      "avoid": "d3c6704246b9cf21ff3106255ea76fc15392dbf85ec97745a0d9a3e98b90cbc2",
+      "faces": "3ecf84eb010d19c99d6dd3b3235b7185422119ad0ab8de032b589a44c7e31888",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e9febc020a7ec7df8c6297790c560ba132de666bb6516623f8c0de458a8508e2"
+    }
+  }
+}

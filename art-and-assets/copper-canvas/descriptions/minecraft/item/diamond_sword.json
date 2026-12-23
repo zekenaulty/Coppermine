@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/diamond_sword",
+  "name": "Diamond Sword",
+  "family": "items.tools",
+  "materials": [
+    "crystal",
+    "leather",
+    "forged_iron"
+  ],
+  "identity": "A slim diamond sword, shown diagonally with a short crossguard, small brown grip, and pointed cyan blade ending in a bright tip. The silhouette is a clean one-piece weapon with no sheath, gem setting, or extra fittings.",
+  "art_direction": {
+    "composition": "Keep the blade long and narrow, with a stepped diamond-like profile and a compact guard that reads clearly at a glance. Use a simple wrapped hilt and a small pommel-like end to anchor the shape without clutter.",
+    "palette": "Cool aqua and teal crystal for the blade, deep blue-green shadow planes, a muted brown grip, and a few pale highlights along the edge and tip. Let the blade feel bright and hard against the darker handle.",
+    "details": "The blade should taper in blocky facets from a wider upper section to a sharp point, with darker inner planes near the hilt and a brighter cyan run along the cutting edge. The hilt is a short dark guard around a small grip, with the handle rendered as a compact brown wrap and only minimal metal visible.",
+    "character": "Make it feel precise, expensive, and slightly ceremonial, like a finely forged adventurer's blade from a clockwork world. Crisp edges and restrained shading should give it a clean, iconic read.",
+    "edge_treatment": "Use angular highlights and a few broken ink strokes to suggest polished crystal facets rather than a smooth fantasy glow.",
+    "handle": "Keep the grip compact and understated, with the leather wrap or dark binding occupying only a small lower section."
+  },
+  "preserve": [
+    "Diagonal sword orientation and single centered weapon silhouette.",
+    "Short crossguard between blade and grip.",
+    "Small brown handle section below the guard.",
+    "Bright cyan blade with a pointed tip and darker body near the base."
+  ],
+  "avoid": [
+    "Extra ornaments, engravings, runes, or a jewel in the hilt.",
+    "A broad fantasy broadsword profile or curved blade.",
+    "A full scabbard or separate background elements."
+  ],
+  "faces": {
+    "minecraft:item/diamond_sword": {
+      "part": "blade and hilt icon",
+      "direction": "The sprite shows a diagonal diamond sword with a bright cyan crystalline blade, a darker teal base near the guard, a small brown grip, and a short dark crossguard. The point is at the upper right and the weapon reads as a single clean inventory icon with no visible opening or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3bfeaabaa5d9bca11a22790dd244f24ed5594ed9df67546ea925a7c327d91944",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "0e042b8be9acad69b49782ce3b19439f6657d720e73ec23ae94f76888f9f2bf8",
+      "identity": "8ead87f0982d380e9978a3ac9e23a0ce289967e446e19cce18c4a1b6f6cdbbc0",
+      "art_direction": "4cb1e24aeef3792c0865ae194efe681f60283c8c420eddf5d0966c06ee4b9b3f",
+      "preserve": "d823fd754b58fe7f24eb6eb2e6a5fd2efa55f537a5c10cc086ff209d5e4738b6",
+      "avoid": "f3b030384ac580c8f4beb96527d89a2b4164d72f1641fb961bebe90729da23d2",
+      "faces": "406a786c34a4f83fb51c5945384ab44a7bdd67a7d81ab4797ccccb21477253ee",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

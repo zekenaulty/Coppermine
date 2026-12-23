@@ -1,0 +1,64 @@
+{
+  "asset": "create:item/chromatic_compound",
+  "name": "Chromatic Compound",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A small irregular lump of chromatic compound, read as a single alchemical ingredient with no tools, seams, or functional parts. It is a compact faceted blob in three item states, with the same general silhouette and no openings or attachments.",
+  "art_direction": {
+    "composition": "Use a soft faceted mineral mass with chunky planes and clipped corners, keeping the form compact and slightly asymmetrical. Let the three variants feel like related material states: one opaque and high-contrast, one faint and washed, and one more translucent and tinted.",
+    "palette": "Milky white, pale grey, and soft charcoal for the solid body, with one version carrying a faint pink-violet cast and another a cooler, clearer glow. Keep the colour field luminous and gemlike rather than metallic, with gentle internal variation instead of hard patterning.",
+    "details": "Paint the first sprite as a dense crystalline nugget with broad white facets, grey side planes, and a dark lower-right mass for depth. The second and third sprites should be much lighter and more transparent-looking, with only a few pale lavender or cool-tinted planes floating within the blob and plenty of empty magenta-keyed transparency around it.",
+    "character": "Precious, unstable, and arcane, like a refined reagent that catches light from inside. It should feel delicate and laboratory-made rather than earthy or industrial.",
+    "finish": "Give the surfaces crisp facet edges with soft hand-painted gradients inside each plane, avoiding texture noise that would make it look dusty or granular.",
+    "state_variation": "Make the three textures read as related material stages: the first the richest and darkest, the second the faintest and most diluted, the third the clearest and most luminous."
+  },
+  "preserve": [
+    "Single compact ingredient icon with an irregular rounded-crystalline silhouette.",
+    "Three separate textures with the same object concept and no added parts, labels, or tools.",
+    "Transparent background around the object; keep the sprite isolated within its own shape."
+  ],
+  "avoid": [
+    "Do not add vessels, handles, caps, seams, or machinery-like fittings.",
+    "Do not turn it into powder, liquid, or a patterned gemstone cluster with multiple separate pieces.",
+    "Do not place any text, symbols, or face-like markings on the item."
+  ],
+  "faces": {
+    "create:item/chromatic_compound_0": {
+      "part": "main crystal lump",
+      "direction": "An irregular faceted nugget with bright white upper planes, pale grey side planes, and a dark charcoal underside/right edge that anchors the shape."
+    },
+    "create:item/chromatic_compound_1": {
+      "part": "faint dissolved form",
+      "direction": "A very pale translucent mass with soft pink-violet tinting, broad washed facets, and only a few slightly darker internal planes near the upper-left and lower edge."
+    },
+    "create:item/chromatic_compound_2": {
+      "part": "clear tinted form",
+      "direction": "A lighter crystalline blob with a gentle lavender cast, a brighter top plane, and subtle side shading that leaves most of the sprite airy and translucent."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-world function is unclear from the sprite alone, so the brief keeps the form as an abstract chromatic reagent. The second and third textures may be translucency or tint variants rather than distinct physical shapes."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c76a6edf335e9d0e41e64b9b8cb0e1eab23914fb439459ed7df94a8964e4aed8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "1ac5496610488437ba67127f9a5dc0f13aff7c59b0565d31a9bbcb5a07a665d9",
+      "art_direction": "6601ebe4fe6b4c1b131575d334fef5b5a2d88d365ef822550df968c34368f04a",
+      "preserve": "3239d1dff1474db9dd551f05b5817a302e18cd4c79732233ed1ef65294355b82",
+      "avoid": "0ffbeed9bf3ec7681c9041abbf5576ddcbf9f38f9f5cfad0b1ea667c1a175b36",
+      "faces": "57622d6d2fc5f3a3d1eaf586cb5ffd25c8687308b721705e090f5d76623f5059",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "1d8bb5dff2676e70c676eacc676160adcaf82bd33767c7ba717598fbaeadfdf4"
+    }
+  }
+}

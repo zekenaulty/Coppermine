@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/omni/mode_survey_compass_metal",
+  "name": "Mode Survey Compass Metal",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "brass",
+    "glass"
+  ],
+  "identity": "A flat metal survey compass icon for the omni mode, drawn as a compact circular compass with a ringed body and a central face. It reads as a handheld navigation tool with a clear round silhouette and no extra attachments beyond the compass body.",
+  "art_direction": {
+    "composition": "Keep the compass centered and front-facing, with a round outer shell, a defined inner dial, and a small central pointer or hub. Preserve the simple readable silhouette and the layered circular parts that tell it is a compass at a glance.",
+    "palette": "Use cool iron grey for the body, warm brass for trim and needle details, and pale glass for any clear dial cover. Keep the finish lightly worn with a restrained metallic sheen and a few brighter edges.",
+    "details": "Paint crisp concentric rings, a thin bezel, and a compact central mechanism with careful symmetry. Use small darker seams and tiny highlight chips to suggest machined metal rather than ornate decoration.",
+    "character": "Make it feel like a precise frontier instrument: practical, sturdy, and slightly elegant from careful machining. The mood should be utilitarian but refined, with a measured clockwork quality.",
+    "surface": "Let the metal read as brushed and handled, with subtle wear on raised edges and quieter shading in recesses.",
+    "clarity": "Keep the compass face clean and legible, avoiding clutter so the circular form remains instantly recognisable."
+  },
+  "preserve": [
+    "Round compass silhouette.",
+    "Central dial and pointer structure.",
+    "Front-facing orientation.",
+    "Any clear cover or open face shown by the sprite layout."
+  ],
+  "avoid": [
+    "Extra buttons, knobs, straps, or latches not present in the original.",
+    "Changing the object into a map, pocket watch, or unrelated gauge."
+  ],
+  "faces": {
+    "coppermine:item/omni/mode_survey_compass_metal": {
+      "part": "The whole item sprite, including the compass body and any visible face details.",
+      "direction": "Front view of the handheld compass: a circular metal shell with its central dial area and any thin rim or needle elements laid out flat for the inventory icon."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source image provided no visible pixel detail, so the exact internal dial markings and trim placement are inferred from the item name and should be checked against the actual atlas if available."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a2267a3fd86ab899a6cedd678820401c7e7dbf002660b5f198f95c5d129bbdfd",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "a92970ebcd6c5ec45b6af0dcc7630dbed357f1426c99b4b35940aa48bf1569c1",
+      "identity": "0098a488750ba815db26ec9472959789000feeee72a729e0c2008285172e6980",
+      "art_direction": "731e4619a6b90cfb43bd6ac2aa085e6e04b2b45eb85fd61aaba48c8d0d34146e",
+      "preserve": "78e270f72be0384e1ad0bee94e35dd4f49e0884d7424a6e262c19b9523c5903f",
+      "avoid": "733970436969c0356004e06ebbc18eae144ffb38a2da010b314c386e6cee4562",
+      "faces": "e8edc71ae36f05ffa7a33cc8e279ab927438792016024c893796a6efa0c0ce4e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "1a0d2b9b3d6691a5d9925999b4ee7455a5af970c3e1488b6a6d5522b9db7a9da"
+    }
+  }
+}

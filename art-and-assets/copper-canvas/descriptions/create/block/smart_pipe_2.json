@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/smart_pipe_2",
+  "name": "Smart Pipe 2",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "brass",
+    "andesite_alloy"
+  ],
+  "identity": "A compact copper-toned smart pipe block with a square central opening and a clear front-facing side detail. The silhouette is a simple cube-like fitting with a recessed core and trim that reads as a machine component, not a container.",
+  "art_direction": {
+    "composition": "Build it as a small clockwork pipe body in warm copper with brighter brass edging around the visible opening and fitted collar pieces. Keep the form compact and geometric, with the central hole and face panel as the main recognisable state cues.",
+    "palette": "Use salmon copper, honey brass, and pale alloy-grey accents, with darker brown-copper shadows in the recesses and tiny greenish verdigris hints only in seams. Let the opening read with a deeper warm shadow rather than black void.",
+    "details": "The visible faces should feel machined and clean, with beveled borders, squared framing, and a neatly inset central aperture. Use crisp contact shadows at overlaps, subtle wear on edges, and broad calm planes elsewhere so the pipe stays readable at a glance.",
+    "character": "Precise, engineered, and slightly ornamental, like a hand-built conduit from a workshop line. It should feel sturdy and deliberate rather than industrially brutal.",
+    "surface_handling": "Keep the metal planes flat and graphic, with only light facet shifts and small polished edges where the part is touched most.",
+    "openings": "The main opening must stay centered and clearly hollow, with the surrounding collar framing it tightly rather than suggesting extra sockets."
+  },
+  "preserve": [
+    "A single square pipe body with a central opening.",
+    "The front-facing face includes a distinct inset square detail around the opening.",
+    "The block reads as a compact machine fitting with no added side ports or extra attachments.",
+    "Keep the texture layout faithful to the original model regions on the north/south face and the four side faces."
+  ],
+  "avoid": [
+    "Adding hoses, valves, gauges, or extra mechanical fittings not present in the sprite.",
+    "Turning the inset square detail into a separate panel, button, or screen.",
+    "Darkening the whole block uniformly; preserve clear face separation and readable trim."
+  ],
+  "faces": {
+    "create:block/smart_pipe_2": {
+      "part": "main pipe body face",
+      "direction": "A broad copper side panel with a simple warm-metal plane, edged by the block’s frame and interrupted by the central pipe opening area where the surface steps inward. Keep it mostly smooth, with subtle tonal variation and only minimal seam shading."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-world function of the smart pipe is not visually explicit, so the brief focuses on its pipe-like geometry and machine casing rather than a specific mechanism."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "568e1b5ee1ec1944c4b0c2f4b976b283ee2153483275e6190a89b3052d03d10b",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "a9de1b16404433bbe687d01aa4c29a40773c872bffb6f628ac6c331301690c49",
+      "identity": "46cbc49f34acefed53a1c0cd2c045f491094ba45b9ace333b65c6a2a6dfaee4e",
+      "art_direction": "b9051aea389fd0d2e2508ab6cd8c6a748417fab4f96c07914534c8067b8e7abd",
+      "preserve": "3f495aa8d1f740175576f42c4ff01e57c05780d417912d15aa63c915cb1e5e25",
+      "avoid": "e44a03052ca579f653e373d5b13c3ea542cff6a08c453a4226455460397ae1dd",
+      "faces": "5f835472bf7320812f63c1e8e573c13985179f62bce7c349839f18e52ddf9733",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8e6a011076034a102df28a8ffdb81c6ca2077320eb60df2585ba50b90c1a0abe"
+    }
+  }
+}

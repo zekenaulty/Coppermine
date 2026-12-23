@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/paper",
+  "name": "Paper",
+  "family": "items.goods",
+  "materials": [
+    "paper"
+  ],
+  "identity": "A single sheet of paper, shown as one irregular cut-out page with a slightly skewed rectangular silhouette and gently scalloped corners. It has no folds, printing, binding, or added marks; only the paper shape itself is visible against transparency.",
+  "art_direction": {
+    "composition": "Paint a plain cream paper cut-out with a softly uneven outline and a slight tilt in the silhouette. Keep the center broad and quiet, with thicker edge contouring and faint fiber variation to suggest thin, hand-made stock.",
+    "palette": "Warm cream with very pale beige shading and a slightly brighter central plane; edges can cool subtly toward grey-white where the contour turns. Keep the look simple and light, with no strong tint or decoration.",
+    "details": "Use delicate fiber grain and a few soft shaded facets to give the sheet a crisp but natural feel. The perimeter should read as torn or loosely cut paper, not a rigid geometric card.",
+    "character": "Light, practical, and a little handmade, like a blank sheet waiting to be used in a workshop ledger or schematic packet.",
+    "outline": "Preserve the asymmetrical page silhouette and the four slightly offset corner protrusions so it reads instantly as a single paper item.",
+    "surface": "Keep the middle mostly flat and quiet, with only mild tonal variation and soft edge shading to imply thinness."
+  },
+  "preserve": [
+    "Single paper sheet item.",
+    "Cut-out silhouette with uneven, slightly skewed outline.",
+    "No text, symbols, folds, bindings, or perforations.",
+    "Transparent background around the paper shape."
+  ],
+  "avoid": [
+    "Do not add rulings, stamps, tears, stains, seals, or notebook features.",
+    "Do not turn it into a scroll, map, book page, or stacked sheets."
+  ],
+  "faces": {
+    "minecraft:item/paper": {
+      "part": "entire sheet",
+      "direction": "A lone cream paper page with a broad central body, soft corner offsets, and a slightly irregular contour; the sprite shows no openings, fire, or glass, only the paper shape cut from transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e4d84e681a679e47cb0d9638d2d3d0e627e0f7cbe2639b79c683bfb2a29cdab7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "fab0ace1197b9531dd90046bc86a76a0e185fd1d93ec849c30825ecd245d8f12",
+      "identity": "12fac3aa60f53bb4a1729be11db8e44b59f31973e46236c0771ee90741f6acd0",
+      "art_direction": "ec848daaa5800f98973dd771c71e072f6145ddf929c5127528694537b29d5454",
+      "preserve": "7c3799ff37f9f22a3c29a1929d3553a8b70b78041a86e386d86452318dfd9c1b",
+      "avoid": "6e71a8ffeecef258035127799c0708126ca42db635e6a7988199dfab7f959168",
+      "faces": "0dea1333567ba0b21940acd5b4102e6b08866c056e76e44e48028c04f912e91d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

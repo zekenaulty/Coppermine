@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/pitcher_pod",
+  "name": "Pitcher Pod",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small hanging pitcher pod seed cluster, shown as a compact organic item with a bulbous brown body and a few attached lobes, plus a short dangling stem/point at the lower right. The silhouette is irregular and asymmetrical, with the main pod mass centered and a tiny separate extension near the bottom edge.",
+  "art_direction": {
+    "composition": "Paint it as a single botanical pod with overlapping rounded segments and a slightly flattened top, keeping the compact diagonal lean and the little offshoot at the lower right. Use bold shadow masses under the lobes and a lighter crown on the upper surfaces to read as a ripe seed pod rather than a generic fruit.",
+    "palette": "Deep umber and walnut brown with warm reddish-brown mids, a small ochre-tan highlight near the top, and a darker shadowed base. Keep the look earthy and dry, with subtle variation between the pod segments.",
+    "details": "The sprite shows layered pod sections with a few soft seam-like boundaries, a brighter tan patch near the upper center, and dark creases between the lobes. Edges are chunky and rounded, with the tiny lower-right extension reading as a stem or hooked tip; there is no glass, opening, or fire.",
+    "character": "Make it feel like a mature seed pod from a hardy clockwork garden: compact, tactile, and slightly worn, with a hand-painted natural finish. It should read clearly at inventory scale as a botanical ingredient rather than a decorative fruit.",
+    "shading": "Group the volume into two or three main shadow shapes, preserving the strong dark underside and the lighter top-facing planes.",
+    "surface": "Add slight organic roughness and unevenness in the skin, but keep it smooth enough to read as a seed pod rather than bark or wood."
+  },
+  "preserve": [
+    "Main rounded pod cluster centered in the sprite",
+    "Irregular silhouette with a small lower-right dangling extension",
+    "Upper highlight area and darker lower mass",
+    "Compact, organic item scale and single-object readability"
+  ],
+  "avoid": [
+    "Any added leaves, petals, container parts, or obvious fruit flesh",
+    "Symmetrical redesigns or a perfectly round berry shape",
+    "Open seams, sockets, or functional openings"
+  ],
+  "faces": {
+    "minecraft:item/pitcher_pod": {
+      "part": "whole pod sprite",
+      "direction": "A compact brown seed pod made of several rounded lobes, with a lighter tan crown near the top and darker shaded masses beneath and around the edges. The lower-right corner carries a tiny separate dark extension, and the rest is filled by soft organic brown planes with no opening or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the lower-right extension is a stem, tail, or attached pod fragment"
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "78c7273ab4606dff70254f8489e12c6b0883fe26c781f7ecddba685455418aab",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "896af0d9d9625610d471d3c9e0dc6809a5787159953425049bebc5e1f675e307",
+      "art_direction": "7416f9041b10341ba41c7e5f079b54e62e51bf4e30d213b002e3dc0603313713",
+      "preserve": "e2f6762dc909980fcfe6fb0879ad75a9349127a3d23799470582949cc2cfd56f",
+      "avoid": "a2d83484e2018a42fac6d903ba1b338ba6a88233f6d2395d0abc7592c91d6b55",
+      "faces": "3fca0271b831ca60492e4efc4ed034aab58a6325397414b217a3b1f39d01f1ef",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9c7bef89f194abdd48edf52e98387d966b504a5a9018303082fa45b67acd312e"
+    }
+  }
+}

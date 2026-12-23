@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/compass_23",
+  "name": "Compass 23",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "stone",
+    "redstone"
+  ],
+  "identity": "A small handheld compass with a dark circular rim, a grey face, and a bright red needle over a pale lower highlight. It reads as a single flat inventory icon with no extra parts beyond the ring, dial, and needle.",
+  "art_direction": {
+    "composition": "Keep the round metal housing broad and squat, with the face centered and the needle crossing the dial at a slight angle. Preserve the strong silhouette, the pale lower wedge of reflection, and the compact top tab-like dark cap.",
+    "palette": "Use cool charcoal and slate greys for the body, lighter grey for the dial, and a vivid red accent for the needle. Let the highlight stay small and crisp so the compass feels glossy but subdued.",
+    "details": "Paint the rim as a chunky worn metal ring with hard ink edges and a few bright worn facets. The dial should stay simple and readable, with a clean red pointer and one pale reflective patch anchoring the lower-left interior.",
+    "character": "Make it feel like a sturdy clockwork navigator’s tool, practical and slightly old-fashioned rather than ornate. The surface should suggest reliable use, with restrained shine and a precise, mechanical clarity.",
+    "finish": "Keep the face smooth and nearly featureless apart from the needle and highlight, so the icon reads instantly at small size.",
+    "edge_treatment": "Use heavier contouring on the outer ring and softer transitions inside the dial to separate the housing from the instrument face."
+  },
+  "preserve": [
+    "Circular compass silhouette.",
+    "Dark outer rim and darker top cap area.",
+    "Grey inner dial with a pale lower-left highlight.",
+    "Single red needle across the face.",
+    "No added labels, numbers, or compass markings beyond the observed pointer-like form."
+  ],
+  "avoid": [
+    "Adding a visible glass bezel or frame structure not present in the sprite.",
+    "Introducing extra hands, ticks, or decorative markings.",
+    "Changing the icon into a full map or a pocket watch."
+  ],
+  "faces": {
+    "minecraft:item/compass_23": {
+      "part": "inventory icon",
+      "direction": "A round dark housing encloses a grey dial with a bright red needle angled across the center, plus a pale reflective wedge along the lower-left interior and a small darker cap-like band at the top."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The small dark top segment may be a cap, hinge, or shadowed part of the housing."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9afd945839a2a76564fdee81a24bf1650711a5fe67f20e7cb1b2beaec868cb55",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "6654f63dceac7a925dadeaf5eab603f7344f5f95aaa42bdc1b24b155b6c4756a",
+      "identity": "7792ea85edc06b7fe9fecf3d1c75ee7cd64d34259b390795353c3c2d9c2d4b4a",
+      "art_direction": "5cd77006ad02ea317634ce1813701cf50519988f460598d360916297c54028ce",
+      "preserve": "4dae65afa051aa5bdc740686eccf4ebf1fb56d03a9e5e749a2079368f32e7a5b",
+      "avoid": "e56cdee86f6c3bd0706a1f81f011e6eee591e44b602f758436b7f9b8db85dbc6",
+      "faces": "63c081dbfc833ced46ff39447e541456236a1f8fbec14c738729e5cefb8d255d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "727136c99b6b5c6353689b4d001a4e4faea2ae92dc578b1f759e7ae536ef93fb"
+    }
+  }
+}

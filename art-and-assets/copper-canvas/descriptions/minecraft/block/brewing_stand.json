@@ -1,0 +1,69 @@
+{
+  "asset": "minecraft:block/brewing_stand",
+  "name": "Brewing Stand",
+  "family": "architecture.furnishing",
+  "materials": [
+    "brass",
+    "andesite_alloy",
+    "iron",
+    "copper"
+  ],
+  "identity": "A three-legged brewing stand with a central rod and a small circular tray holding three bottle sockets, plus a separate base plate texture for the stand’s footing. Keep the tall upright silhouette, the three prongs around the top, and the ring-like bottle positions exactly where the game expects them.",
+  "art_direction": {
+    "composition": "Paint it as a compact clockwork alchemical stand with a bright brass spine and darker alloy supports, using crisp metal edges and restrained shadow blocks. Let the form feel engineered rather than magical, with slightly worn contact points and clean separations between the legs, stem, and socket ring.",
+    "palette": "Warm brass, pale grey alloy, muted iron, and a narrow copper accent, with the brightest notes on the top cap and center stem. Keep the body mostly mid-tone and mechanical, with small cool shadows and a few polished highlights.",
+    "details": "The main stand texture shows the upper armature, central stem, and the side bottle holders as separate metal parts, with the top sockets clearly readable against the transparent cutouts. The base texture should read as a low mechanical footing with the three supports and their connecting metal pads arranged in the original layout, all flat and evenly lit.",
+    "character": "A precise frontier-apothecary machine: sturdy, practical, and a little ornate, like a calibrated lab tool built by a clockmaker. It should feel dependable and handcrafted, not decorative or mystical.",
+    "surface_treatment": "Use fine chamfered edges, small rivet hints, and polished wear only where hands would grip or bottles would rest.",
+    "shape_emphasis": "Keep the thin vertical stem and three surrounding prongs easy to read at a glance, with the sockets visually distinct from the frame."
+  },
+  "preserve": [
+    "The object is a brewing stand, with its three bottle positions and central upright support.",
+    "The main sprite must keep the transparent negative spaces and the exact placement of the socket areas.",
+    "The stand’s vertical silhouette and the separate base-footprint texture must remain recognisable and in the same general arrangement."
+  ],
+  "avoid": [
+    "Do not add extra pipes, valves, flames, gauges, or new openings.",
+    "Do not make the bottle sockets look like separate containers or change their count.",
+    "Do not turn the base into a solid block or hide the transparent cutouts in the stand sprite."
+  ],
+  "faces": {
+    "minecraft:block/brewing_stand": {
+      "part": "upper stand and bottle holders",
+      "direction": "The sprite shows the three-pronged top assembly with a central vertical rod, a narrow stem running through the middle, and the side holders positioned as small connected metal arms. The cutout spaces stay empty, and the body should be painted as a slim brass-and-iron mechanism with the socket areas clearly separated from the support frame."
+    },
+    "minecraft:block/brewing_stand_base": {
+      "part": "support base and foot pads",
+      "direction": "The sprite shows the footing geometry as three rounded support areas and the connecting lower pads laid out in a compact mechanical cluster. Paint it as a low metal base with distinct contact surfaces and quiet paneling, not as a full crate or bowl."
+    },
+    "minecraft:item/brewing_stand": {
+      "part": "inventory icon stand",
+      "direction": "The sprite shows the whole stand in a compact front-facing icon shape: three top prongs, a central upright shaft, and a small base beneath. Keep the icon crisp and readable with bright brass accents, dark support metal, and the same bottle-socket silhouette as the block."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The base texture is ambiguous in the source; it appears as the stand’s footing and support geometry rather than a fully distinct attached block."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a1ce6b59cb0619a61efcc968bdc9e436d3145a390636ccf2f468a36d4a559f3b",
+    "suggested_materials": [
+      "pale_enamel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "07e82ca617e0876c5da0c9326ff2d16d46836352ce6af2496d90cb8acb20ee65",
+      "identity": "7e6e53937ffde7c852253545c442aaed74b0b66df92ac216f4642f0dff07cb4c",
+      "art_direction": "9061e159828dd626962e970e24b13f453e34b3dd74a3c8bda40e534e316b8b9b",
+      "preserve": "82cca58582d4f7855f9fd0323117a2a687c19dafcaa7d33da1c8afa1799d47cf",
+      "avoid": "ea6cfddd983e342a2f62ec2af42f5f22e86fb3bc91ea25a7bf7b6d0d8d13c09a",
+      "faces": "5933ba00c84c961fe2b81a7c7fd2e684ff85febe3a911694f1ce56194a577243",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "500083d5f1a56b4c1c431c4b57d3f242da05269a1bde171f95d17f60b22a5904"
+    }
+  }
+}

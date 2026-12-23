@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/contact_back",
+  "name": "Contact Back",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A compact square contact back plate from Create: a flat metal-backed component with a recessed central field and a raised outer rim, seen straight-on as a single block texture. Its silhouette is a simple square frame with the inner square visually set back.",
+  "art_direction": {
+    "composition": "Build it as a square, layered mechanical plate: an outer chamfered frame around a slightly inset center, with the whole design kept planar and centered. The center should read as a worked-metal panel rather than an opening.",
+    "palette": "Cool grey metal with a pale alloy frame, darker graphite recesses, and small silvery worn accents on exposed edges. Keep the contrast crisp but restrained, with broad midtone planes and only a few bold shadow shapes.",
+    "details": "Use angular facets, rivet-like breaks, and fine edge wear to suggest contact and use without adding extra parts. The center should feel busier than the frame, with irregular metal patches and a sturdy industrial finish.",
+    "character": "Practical, engineered, and slightly worn, like a durable machine interface plate handled often in a workshop. It should feel precise and modular rather than decorative.",
+    "surface_treatment": "Give the inner panel a patchwork of slightly different grey planes, as if stamped and assembled from heavy metal pieces.",
+    "edge_wear": "Let the outer rim catch brighter wear on corners and along the top-left and lower-right edges, with darker grime tucked into the joints."
+  },
+  "preserve": [
+    "Square 16x16 single-block texture.",
+    "A continuous outer frame surrounding a centered inner panel.",
+    "No openings, sockets, or cut-through holes.",
+    "Flat orthographic read with the inset center and edge structure clearly legible."
+  ],
+  "avoid": [
+    "Do not turn the center into a hole, window, or exposed mechanism.",
+    "Do not add straps, bolts, handles, or ports that are not implied by the sprite.",
+    "Avoid wood, stone block joints, or decorative ornamentation."
+  ],
+  "faces": {
+    "create:block/contact_back": {
+      "part": "Center down",
+      "direction": "The main recessed contact face in the middle should be painted as a dense worked-metal panel, with irregular grey planes and subtle inset depth inside the frame."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4cb82d2fefa8020e11f504040cdee022b0c26febc14d4a1b154810f5ca8d7c0e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "11eb3670a8fbe3abc5835e33903e3311f884c4ea4b9bd09b9288a8a90b976ca8",
+      "art_direction": "879be9b5584f1adcd0011282e73668b51108af4fe9ec80a01dea16de0a9ce78a",
+      "preserve": "7543dd325d2e4b88b765e957c54d4e2edc472d931f9348526fc56c3949d76f58",
+      "avoid": "8086bf11cad9b0fab5e70eec9b1e4c61f638b434b991c62cdb345bba86c84275",
+      "faces": "ee5722b657aa083a35e26a8cc6323c8eda483e7d7ff927a7189f867d5e34796f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

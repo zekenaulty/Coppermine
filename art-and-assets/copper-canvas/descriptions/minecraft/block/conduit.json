@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:block/conduit",
+  "name": "Conduit",
+  "family": "architecture.metal",
+  "materials": [
+    "andesite_alloy",
+    "gold",
+    "crystal"
+  ],
+  "identity": "A small hollow conduit core: a square, open-faced ring of layered frame pieces around a central void, with the same silhouette and opening on every side. It reads as a compact mechanical relic rather than a solid block.",
+  "art_direction": {
+    "composition": "Build it as a symmetrical square frame with four inset corner clusters, alternating pale metal and warm golden segments around an empty center. Keep the mass broken into chunky facets with clear negative space, so the opening stays the main read.",
+    "palette": "Muted pale alloy, soft tarnished gold, and a few subdued sea-green or grey-blue accents; overall light, mineral, and weathered, with restrained contrast.",
+    "details": "Use crisp chamfers on the outer edges and darker overlap shadows where the layers tuck inward, but keep the center visually open. Add subtle mineral-like variation inside the frame so it feels ancient and energized without drawing extra mechanisms or ports.",
+    "character": "Ancient, precise, and slightly ceremonial, like a clockwork ward sealed into a compact rune-engine housing.",
+    "surface": "Alternate broad quiet planes with a few broken ink-shadow shapes so the frame feels carved and assembled, not painted as one flat ring.",
+    "energy_feel": "Suggest a contained inner charge with cool luminous accents in the recesses, but do not spill glow beyond the object’s own shape."
+  },
+  "preserve": [
+    "Square, symmetrical conduit silhouette.",
+    "Open hollow center / visible void.",
+    "Layered frame structure with four surrounding corner masses.",
+    "Readability as a conduit core rather than a solid gem or cube.",
+    "Single 16x16 sprite with transparent background."
+  ],
+  "avoid": [
+    "Adding extra openings, sockets, pipes, or attachment points.",
+    "Making it look like a lantern, portal, or chest.",
+    "Any face-specific marking that would imply directionality beyond the original symmetry."
+  ],
+  "faces": {
+    "minecraft:block/conduit": {
+      "part": "outer frame",
+      "direction": "A square ring of pale metal and warm gold segments forming the conduit’s perimeter, with chunky inset corners and a hollow center. The sprite should read as layered plates and joints rather than a smooth gem block."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact intended mineral hue of the inner accents is ambiguous in the sprite; a restrained sea-green or cool grey-blue should be safe."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "246b96360ded149ffce33b29b2f2e6583f56a930ebb7157fdb7bd4c1a8a467e7",
+    "suggested_materials": [
+      "prismarine"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "596a27c7a45e675e0cf876c7c183b2932e45fa2459fd81ada7ce6175f6a2bdc3",
+      "identity": "9d71ec354c8cd0893186ebb297d6b87b66cceaa59466fdf4d1e15f031b211c16",
+      "art_direction": "c825ec5f44d4713b941fdf2de9f985876818931bc2cc1e0f031d4f50a6152e5f",
+      "preserve": "e6776f6c686fd01f10337c4f7115f52fb3ee0a44d3fea2559f4597965db8f3c7",
+      "avoid": "a5daa3bc195050d2047383f8b7ef6b7631ff79e996b4dd3c4b8c7ee00dce9c99",
+      "faces": "748004d8bd53286da61e5dacb9a5f474c9467f9e50dea14c6a47b6c980276558",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7878e99864de4da73c35e154017322024425683aae880434613c74e28e5ff48a"
+    }
+  }
+}

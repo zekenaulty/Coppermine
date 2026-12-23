@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/brewer_pottery_sherd",
+  "name": "Brewer Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A broken pottery sherd for brewing, shown as a single irregular shard with a squat, stepped silhouette and no hole or handle. It reads as a fragment of decorated ceramic rather than a whole vessel, with the preserved motif centered on the face.",
+  "art_direction": {
+    "composition": "Paint the shard as a compact cut-out object with a chunky upper shoulder, a narrow waist, and a wider lower break edge. Keep the form flat and readable, with bold dark motif shapes embedded in the ceramic body rather than sitting on top of it.",
+    "palette": "Warm terracotta and clay-brown with darker umber patterning, kept muted and earthy against the transparent background.",
+    "details": "The surface should feel matte and fired, with slight unevenness in the clay and a few soft chipped transitions along the broken edges. The decorative marks should be angular, brewer-like, and abstracted into a simple central emblem without adding text or extra ornament.",
+    "character": "Ancient and utilitarian, like a recovered shard from a workshop jar or ritual crock.",
+    "rendering": "Use a strong silhouette and flat comic-style shading, with the motif darker than the body and the edge chips clearly separated from the interior planes."
+  },
+  "preserve": [
+    "Single broken pottery shard silhouette.",
+    "No openings, handle, or vessel rim.",
+    "Central dark brewer-themed pattern placed within the shard.",
+    "Transparent background around the object."
+  ],
+  "avoid": [
+    "Do not turn it into a whole pot or bottle.",
+    "Do not add lettering, symbols that imply text, or unrelated decoration.",
+    "Do not add extra parts such as a spout, lid, or mounting hardware."
+  ],
+  "faces": {
+    "minecraft:item/brewer_pottery_sherd": {
+      "part": "whole shard face",
+      "direction": "A single irregular terracotta shard with stepped breaks and a dark central brewing motif laid into the clay surface, occupying most of the visible face without reaching beyond the edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact meaning of the dark motif is unclear; keep it as an abstract brewing-related emblem rather than a literal container illustration."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8b3267a64b29f97d0df1111f20f1dce996406a8f2d21b14609c6789771859828",
+    "suggested_materials": [
+      "A dedicated 'ceramic' material for patterned pottery shards."
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "6d6747e0e13f9eef3520d25a52855ce2e4e207e6967a07f83482878019f5bd9d",
+      "art_direction": "e12ac07e1a18f7d3dc340237830fa5f3d04eddbd7af028e0312cf01fb348ce9d",
+      "preserve": "5fb8ef1387b9a1b43e51a1d4804bbf4a7ba8b60e8916b447c03eb42a98a00c89",
+      "avoid": "b68147d87baaa9adb774984fb78b103a20e0f7c92960e7ba15398f2e9d3253df",
+      "faces": "ada936266990020e412a88692e842af642be5feda2c1fc7b71f52dda7bba38d7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "1dcb7ff1a4239f956ae70e7437b0cbaebbfeaa7ae4c22158edd9f170c2ac6786"
+    }
+  }
+}

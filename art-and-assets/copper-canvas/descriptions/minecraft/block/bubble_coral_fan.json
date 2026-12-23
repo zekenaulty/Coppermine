@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/bubble_coral_fan",
+  "name": "Bubble Coral Fan",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A flat bubble coral fan, shown as a low clustered coral spray with many branching tips rising from a narrow base. The silhouette is irregular and spiky, with open empty space around the branches because the sprite is cut out on transparency.",
+  "art_direction": {
+    "composition": "Paint it as a compact fan of overlapping coral branches, stacked in small angular lobes with a few taller central prongs and shorter side nubs. Keep the overall mass dense at the bottom and more broken at the top, with no pot, reef base, or extra stems.",
+    "palette": "Use vivid bubble-magenta and pink-violet tones with slightly darker purple shadows in the recesses and brighter lilac on the upper planes. Let the colour read soft and living rather than metallic, with only a few deep accents to separate the branch clusters.",
+    "details": "Build the branches from chunky faceted forms with gentle translucency implied by lighter inner edges and darker overlap shadows. Keep the edges crisp against transparency, and vary the small lobes so the coral feels organic rather than repetitive.",
+    "character": "Lively, reef-like, and slightly fantastical, with a plush luminous coral feel under even light. The piece should read instantly as bubble coral by its branching fan silhouette and saturated pink-purple hue.",
+    "opacity": "Use cut-out transparency around the coral so only the branches remain visible, with no background fill.",
+    "lighting": "Keep the shading soft and local, with only a couple of bold shadow shapes tucked under overlaps."
+  },
+  "preserve": [
+    "A single coral fan sprite with transparency around it.",
+    "The branching, upward-spreading silhouette with a narrow lower mass and irregular clustered tips.",
+    "No added vessel, rock, or attached substrate.",
+    "The object must remain recognisable as bubble coral fan at a glance."
+  ],
+  "avoid": [
+    "Do not turn it into a planted scene or add any marine floor.",
+    "Do not add extra functional parts, text, or decorative motifs."
+  ],
+  "faces": {
+    "minecraft:block/bubble_coral_fan": {
+      "part": "whole fan sprite",
+      "direction": "An irregular cluster of coral branches fills the square, with layered pink-violet lobes, darker purple overlap gaps, and a few taller tips breaking the top edge of the mass. The sprite is alpha-cut around the branches, so the visible shape is the coral itself with no background or container."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c2d8a24e8ecb0e6fa3644600970e5c34d07e0669bd6c99b8afd3de176e639317",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "730a647549436de0a3c17db79f5ae3884e9cc92c5920125c847d3b093792bb5b",
+      "art_direction": "1668d97ffa16572b9675e9edb6287214e9ee4d5802afd8fb74a7b2fe70e578bd",
+      "preserve": "90eed8d852b76ed0e850ffe286f031d7b5114551ca5394f6adafa8efdbe4bd9d",
+      "avoid": "bf40f010572f768571335a457bb49cb7bf17424cffcb2228ccecce2db3e4a18c",
+      "faces": "5cefe46ca8f6718d0de97730f928b524644a41df67afec0da46ae2b8faec6785",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

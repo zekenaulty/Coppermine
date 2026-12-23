@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/empty_slot_redstone_dust",
+  "name": "Empty Slot Redstone Dust",
+  "family": "effects.overlay",
+  "materials": [
+    "redstone",
+    "stone"
+  ],
+  "identity": "An empty redstone dust slot icon: a small irregular redstone footprint with no dust filling the center, shown as a transparent inventory sprite. The shape is a chunky cross-like cluster with a few detached gray pixels around it, and it must read as an empty slot state rather than placed dust.",
+  "art_direction": {
+    "composition": "Flat pixel icon centered on transparency, with the empty recess as the main subject and the surrounding dust outline kept simple and blocky. Preserve the uneven silhouette and the small stray corner pixels that make the slot state readable at a glance.",
+    "palette": "Muted dark red and charcoal-gray on clear transparency, with only a few slightly brighter red accents at the edges. Keep the tones dry and matte, like powered redstone absent its fill.",
+    "details": "The sprite shows a hollow redstone-dust shape with a central empty gap and a stepped outline around it. The surrounding pixels form a loose, asymmetrical ring with a few separated specks, and there is no container, frame, or background object.",
+    "character": "Read as a utilitarian game-state mark: sparse, low-energy, and slightly worn, as if the dust has been cleared from the slot. It should feel crisp and inventory-clean rather than decorative.",
+    "edge_treatment": "Use broken, jagged pixel edges and tiny tonal shifts to suggest powdered material without making it look like a solid emblem.",
+    "state_readability": "Ensure the emptiness of the center is the most important visual cue, so the icon clearly signals an empty redstone dust slot."
+  },
+  "preserve": [
+    "The icon is a single 16x16 transparent inventory sprite.",
+    "The silhouette is a compact, irregular redstone-dust cluster with an empty center.",
+    "Small detached pixels around the shape remain part of the read.",
+    "Do not add a new object, container, or background."
+  ],
+  "avoid": [
+    "Do not turn it into a full pile of dust.",
+    "Do not add text, borders, or a framed slot.",
+    "Do not imply depth, lighting, or a 3D object."
+  ],
+  "faces": {
+    "minecraft:item/empty_slot_redstone_dust": {
+      "part": "inventory icon",
+      "direction": "A transparent redstone-dust slot mark with a hollow center, stepped outer pixels, and a few detached specks around the lower and side edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a7e0fad8312282a1e63de69f1ccba258d72fe229b0ad7ffc5470e52e35a730d6",
+    "suggested_materials": [
+      "powdered redstone dust as a distinct material category"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "d324cfe16056a3d26bb803680e8e37b3a636fe5ef40dd849059439c5cc13c322",
+      "identity": "554012cecf4560e46c5be65b614efaac22c028492b2bb14a01d8bca36f2e7367",
+      "art_direction": "f10d484cbb5b417f73318c5249656ee47298f3f046c58bd4dc03b7468aa14c65",
+      "preserve": "5e56609aacc17c4c55f666e4b887ae9a386484f43e53b68421003b7c39699add",
+      "avoid": "d265f16ca2ae5ed17c21f44b67239a7635b5f7a2373ca794b6b9b423883ef6f5",
+      "faces": "ee6a9eae9adbd09792b0a5e0fe23a7648000fe7dfac41d996933c55365df2483",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

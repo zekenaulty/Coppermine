@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/large_fern",
+  "name": "Large Fern",
+  "family": "flora.plants",
+  "materials": [
+    "foliage"
+  ],
+  "identity": "A large fern plant, split into bottom and top textures for a two-block tall leafy clump. It has no pot, stem base object, or flowers, only the layered fern fronds that fill the cutout silhouette.",
+  "art_direction": {
+    "composition": "Paint the fern as a compact upright spray of overlapping fronds, with the lower texture carrying the denser base and the upper texture continuing the same growth into a lighter crown. Keep the silhouette airy and irregular, with empty gaps between leaf clusters.",
+    "palette": "Use muted natural greens with a slightly cool cast, shifting from darker shadowed greens in the lower clumps to lighter fresher greens near the tips. Keep the tones soft and non-glossy, with small hand-painted variation across the leaves.",
+    "details": "Each texture should read as separate leaf clusters with crisp cutout edges and a few dark gaps between fronds. Use simple leaf shapes with light upper edges and deeper shadow underneath, avoiding any trunk, soil, or decorative pattern.",
+    "character": "Make it feel like a healthy wild fern: dense, fresh, and lightly untidy, with a calm woodland presence rather than a manicured plant.",
+    "style": "Use broad leafy masses, broken contour lines, and small shadow pockets to suggest overlapping foliage without crowding the sprite.",
+    "state": "The bottom texture should feel fuller and slightly heavier, while the top texture should taper a little and look more open and delicate."
+  },
+  "preserve": [
+    "Two separate textures: bottom and top.",
+    "Cutout plant silhouette with transparent background.",
+    "Overlapping fern fronds with no pot, no stem block, and no added bloom or berry details.",
+    "The lower texture is the base portion; the upper texture continues above it.",
+    "The sprite must remain readable as a large fern at a glance."
+  ],
+  "avoid": [
+    "Do not add flowers, seeds, vines, roots, or ground contact details.",
+    "Do not turn it into a bush, tree canopy, or generic leaf blob.",
+    "Do not include visible soil, potting, or a single central stalk.",
+    "Do not use repeating ornament or patterned leaf veins."
+  ],
+  "faces": {
+    "minecraft:block/large_fern_bottom": {
+      "part": "lower fern cluster",
+      "direction": "A dense base of overlapping fern fronds packed into the lower half, with darker inner gaps and a few lighter leaf tips reaching upward from the center and sides."
+    },
+    "minecraft:block/large_fern_top": {
+      "part": "upper fern cluster",
+      "direction": "A lighter continuation of fern fronds that rises above the base in loose, separated leaf sprays, leaving more negative space between the clusters."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b7eb1421d186307a3ac21952487894522b8d1ba529a635339d7278a38e5ee25f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "3076deba36708a4efa1601fe6b49466921b336d40ebcf2218c8b864a354719a3",
+      "identity": "2f2252b3b448e53759be361fcfb7a669377fec69abc6d789062dfc4fdc7895af",
+      "art_direction": "a8f3f0f1420958bc4241203297ac95399093206ec4ea7f50a53048eff2436948",
+      "preserve": "a0a4c0b19eb1410eb70d98fa5d81e8fde69b613d652ddcff53023dfa37e3f9dd",
+      "avoid": "7d9b5f823712aadccbc5197c030af727f3e83dc0f3fe50c081bc881a0e80218c",
+      "faces": "9f6a1eb035ac80a8c0ded89a726d73f7253847ca850499f2ba32f89b5874de8f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

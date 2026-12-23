@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/brass_storage_matrix",
+  "name": "Brass Storage Matrix",
+  "family": "machinery.coppermine",
+  "materials": [
+    "brass",
+    "forged_iron"
+  ],
+  "identity": "A brass storage matrix: a square framed metal component with a dark central cavity and a small cross-like brass mechanism inside it.",
+  "art_direction": {
+    "composition": "A bright brass outer frame encloses a recessed dark center, with a compact inner brass element set on the diagonal around a black opening. The silhouette is rigid and blocky, reading as a small industrial storage fitting rather than a decorative plate.",
+    "palette": "Warm polished gold-brass with muted amber shadows, set against deep charcoal recesses and tiny silvery edge highlights.",
+    "details": "Keep the square border, the inset central void, and the small cross-shaped inner hardware exactly where they appear. Use strong contrast between the bright frame and the dark interior, with crisp chamfers and a few worn edge gleams.",
+    "character": "Sturdy, precise, and slightly antique, like a compact workshop component built to lock or receive something in its center.",
+    "surface_treatment": "Give the brass a hand-polished look with subtle tonal variation, not a mirror shine.",
+    "shadowing": "Use only a couple of bold contact shadows to describe the recess and the inner mechanism."
+  },
+  "preserve": [
+    "Square brass frame with a centered recessed opening.",
+    "Small inner brass cross/brace arrangement visible inside the cavity.",
+    "Dark central void remains open and clearly readable.",
+    "No extra ports, labels, or external attachments."
+  ],
+  "avoid": [
+    "Making the center look solid or sealed.",
+    "Turning the object into a full box, container, or machine housing.",
+    "Adding screws, handles, or ornament beyond the shown frame and inner brace."
+  ],
+  "faces": {
+    "coppermine:item/brass_storage_matrix": {
+      "part": "The whole item sprite.",
+      "direction": "Front view showing the outer brass border, the dark inset opening, and the small brass cross-like hardware around the center."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9aa8729122000d1c9ecb4baf5b080737fc4bfc9e9e299ce5450b115f8545f1c8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "837f10184c74330d7f13c2d164cc98c61c1ff1714f04fce434a7c1ca9ab13c6d",
+      "identity": "d5ae2b7a5c0a382ee0e2f21f7f7156f867ef11610d97707ed6d341776ba523b2",
+      "art_direction": "59dc08cca0dfa7f9f83c06534f220e17fa0b27aeae67bdab8c1b56ac28a0c72a",
+      "preserve": "57718548a7522d25c1969129e40be6997e27d96fed24e3e4c631246740be800b",
+      "avoid": "1ed8977bdebb6d4e38082ac4de8c1d20150061ff6ba61018d11edec6a8ea60ed",
+      "faces": "5de2a52fe929381369147b18cfd031f0b106e7a8a80eeab878601424c8c77c77",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/bamboo_raft",
+  "name": "Bamboo Raft",
+  "family": "items.goods",
+  "materials": [
+    "honey_oak",
+    "bark"
+  ],
+  "identity": "A small bamboo raft seen as a single inventory icon: a compact oval raft body woven from bamboo slats, with no sail, oarlock, or extra gear. Its silhouette is low and slightly irregular, built from overlapping planks and lashings that read as a hand-built floating platform.",
+  "art_direction": {
+    "composition": "Keep the raft as a tight bundle of interlaced bamboo planks, with the outer edges stepping in and out around a rounded hull-like outline. Use a few darker bindings and shadowed overlaps to separate the layered slats without adding any new parts.",
+    "palette": "Sunlit bamboo yellow, warm honey-gold tan, and olive-brown shadow tones, with darker seams tucked between slats.",
+    "details": "Paint the surface as woven strips and split canes, with alternating bright cane faces and darker underside bands to suggest thickness. Preserve the compact raft shape and the loose, handmade asymmetry that makes it read as bamboo rather than a wooden boat.",
+    "character": "Light, rustic, and travel-worn, like a simple frontier craft made from freshly cut bamboo.",
+    "shadow": "Group the interior overlaps into two or three bold shadow shapes rather than many tiny lines.",
+    "surface": "Let a few slats catch brighter highlight blocks so the weave reads clearly at inventory scale."
+  },
+  "preserve": [
+    "Single raft silhouette with a low, flat profile.",
+    "Overlapping bamboo slats forming the whole body.",
+    "No sail, no canopy, no extra fittings or storage parts."
+  ],
+  "avoid": [
+    "Metal hardware or carved ornament.",
+    "A plank boat silhouette with straight sides.",
+    "Any openings, seats, or oar fixtures not present in the sprite."
+  ],
+  "faces": {
+    "minecraft:item/bamboo_raft": {
+      "part": "raft body icon",
+      "direction": "A compact woven raft seen from above, built from angled bamboo slats in yellow-gold and olive-brown with darker seam lines between strips."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "81fa04e1fec3899f4f878a98dd39ea6550a475cd62da4e13b1c15b5dfbe30346",
+    "suggested_materials": [
+      "bamboo"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "882ec5ce35932b77fb152568ec5246897f3cc0de87066881f11ffa8932bc481f",
+      "identity": "42cb12079fe3f10b6f9862d337dec092e53f141b561aac1d316f1df0b9142319",
+      "art_direction": "493506d5ebab55bc4453f511fae163565ff6d37d9fa38e1479be9183fab9bdf1",
+      "preserve": "4ce0d1badf5e937152f5c8c3c1411979161f6298ef751e73386b59e22480b2aa",
+      "avoid": "e1810b58867a277eafa4f4e6d816e2ce60ceb9acc6d6efd780853c19c7b3d8b8",
+      "faces": "7c03805d2e7bf1de94753c8736abe185e23146ef98666fa4a4ae864f669d0d33",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

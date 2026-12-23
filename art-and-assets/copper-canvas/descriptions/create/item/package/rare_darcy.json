@@ -1,0 +1,63 @@
+{
+  "asset": "create:item/package/rare_darcy",
+  "name": "Rare Darcy",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "stained_timber",
+    "iron",
+    "copper"
+  ],
+  "identity": "A small sealed package or parcel called Rare Darcy, shown as a simple boxy bundle with tied bands and a wrapped front label area. Its icon reads as a compact shipped crate rather than a container with an opening.",
+  "art_direction": {
+    "composition": "Keep the parcel upright and rectangular, with the front face carrying the most character and the side face reading as plainer wrapped wood. The top and bottom are separate capped regions, and the middle banding and seam structure must stay aligned across the box.",
+    "palette": "Soft tan paper, muted brown timber, cool grey strap bands, and a small warm orange accent at the front seal. Use gentle cream highlights and subdued shadow blocks so the package feels rare but not flashy.",
+    "details": "The front face shows a vertical seam-like wrap, two dark narrow slots near the upper half, a central pale panel with a small orange seal or tag, and a darker band near the lower third above a crisscrossed base wrap. The side face is simpler, with a single broad pale-grey strap down the middle over tan wrapped material and fine horizontal board-like grain below.",
+    "character": "Delicate and special, like a neatly prepared shipment with a ceremonial label, but still plainly handmade and functional.",
+    "finish": "Paint the surfaces with flat wrapped-paper planes and slightly worn edges, giving the bundle a handled, parcel-like presence rather than a glossy gift box.",
+    "contrast": "Keep the dark banding and tiny front markings crisp so the item reads clearly at inventory size."
+  },
+  "preserve": [
+    "Upright rectangular package silhouette.",
+    "Front face with upper dark slots, central orange accent, and lower dark band with crossed wrap detail.",
+    "Side face with a central vertical pale-grey strap and simpler tan wrapping.",
+    "Distinct top and bottom cap regions separate from the middle body.",
+    "No lid, hinge, handle, or opening visible."
+  ],
+  "avoid": [
+    "Do not turn it into a chest, crate, or mailbox.",
+    "Do not add text, logos, seals with lettering, or extra hardware.",
+    "Do not invent an opening, latch, or visible contents."
+  ],
+  "faces": {
+    "create:item/package/rare_darcy": {
+      "part": "front panel",
+      "direction": "A tan wrapped face with two narrow dark vertical slits near the top, a soft central pale strip, and a small orange seal-like mark below it above a darker horizontal band. The lower section ends in a crisscrossed wrap pattern, all kept flat and square."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the wrap is ambiguous; it may read as paper or thin timber wrapping. The orange front detail could be a tag, wax seal, or decorative fastening."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c314354351eb9217d1a6063387886c3ed8d410584e72b17509f0bedf7730fe2d",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2da83dd8b558e04fb44f1d1011523dde1a0f9c0b22f0a8578ab7a6b6c27c6a74",
+      "identity": "08a328b7c7dc005c3e044ea17bac7bfa5ecd6a5f69d178b275ffab18e06ef8e3",
+      "art_direction": "61f9976dc9c8de15e8f08872c43a154639c8e8b84aef09c523a494cc381a728c",
+      "preserve": "7ab874498e6a08ae31a1caf4bf461e722be5169dc56eb2bc70b52d955c6849e2",
+      "avoid": "150e6a20fa890dcf535f43ba61cd81cafc564f0417a84e912560579da522d7bd",
+      "faces": "f5666d77d8e5654fffc2611f984eff19d342d863e33a13f97273c0999fc630b4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "07aa3b81c56838f44375f64a8346d678602b0446c8975ed512b4019dd7e6bc13"
+    }
+  }
+}

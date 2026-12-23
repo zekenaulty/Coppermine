@@ -1,0 +1,60 @@
+{
+  "asset": "create:item/package/rare_kryppers",
+  "name": "Rare Kryppers",
+  "family": "items.goods",
+  "materials": [
+    "honey_oak",
+    "paper",
+    "leather"
+  ],
+  "identity": "A small wrapped package or crate bundle for Rare Kryppers, shown as a compact rectangular parcel with a tied band and reinforced top and bottom edges. It reads as a sealed cargo item with a front-facing label-like face and plain plank-sided wrapping around the body.",
+  "art_direction": {
+    "composition": "Keep the object as a squat upright parcel with the same blocky silhouette and the same face layout: a decorated front panel, a plainer side panel, and separate top and bottom caps. The wrapping should feel tightly strapped and neatly packed, with flat painterly planes and crisp edge seams.",
+    "palette": "Use warm honey-brown paper and wood tones with darker umber bands, muted beige highlights, and small teal accents only where the original suggests them. Keep the overall look sunlit, dry, and lightly aged rather than bright or glossy.",
+    "details": "The front face should show the distinctive upper dark notch and the small teal-tinted accents near the top, plus the lighter central seam and the darker horizontal strap across the lower half. The side texture should stay mostly plain vertical wrapping with a pale central strip and soft grain-like banding, while the top and bottom regions remain simple capped surfaces with subtle folds and seams.",
+    "character": "It should feel like a carefully shipped rare good, sturdy and a little rustic, with hand-packed charm rather than industrial precision. Preserve the readable cargo silhouette and the sense of a bundled specialty item.",
+    "surface_treatment": "Paint the wrapping with quiet fibre and board-like grain, keeping the darker bands as bold graphic shapes instead of busy detail.",
+    "aging": "Add only slight wear at corners and seams, enough to suggest handling but not enough to damage the parcel's clean sealed look."
+  },
+  "preserve": [
+    "Upright rectangular package silhouette.",
+    "Separate top, middle body, and bottom sections.",
+    "Dark horizontal band across the lower front.",
+    "Small teal accents near the upper front.",
+    "Plain side face with vertical pale striping.",
+    "No added handles, openings, or new straps."
+  ],
+  "avoid": [
+    "Do not turn it into a box with hinges, latches, or a visible opening.",
+    "Do not add labels, text, seals, or extra hardware not present in the sprite."
+  ],
+  "faces": {
+    "create:item/package/rare_kryppers": {
+      "part": "top cap",
+      "direction": "A flat wrapped top with pale honey-brown paper or timber tones, a darker central notch-like seam, and a neat sealed edge around the rim."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "74527d7791495a3436bbb7775b88f72378fa2936671602f092e89a7d7f1c1cd5",
+    "suggested_materials": [
+      "dyed_paper"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "3eaaf73e01cf4fed568e19cbe79672f51e908869a7edc42ea1b7f98630a9edd5",
+      "identity": "b392af34022a3d9a4fdfa5e60db03f910f7a075f1d403127c399ce6643e38b22",
+      "art_direction": "f0c5db8b7fb1693c4144137b51c5b9bf9e54b8a10e16ad3f0676458c3a91ebf4",
+      "preserve": "0b586f0590653504de2cae79374f2d816ff43b664f494653fe3b8177d9bf6a3e",
+      "avoid": "27eff663ba83a2b8e132e18eb24decb0ad64517358186153f837d48395315052",
+      "faces": "290b8f09cd67565fe67d6c119d4c947cf30d580932062cab47b9ca6b2d1a8783",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

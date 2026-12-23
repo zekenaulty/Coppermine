@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/shotgun/mastery_7",
+  "name": "Mastery 7",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "paper"
+  ],
+  "identity": "A tiny mastery badge or marker for a shotgun, shown as a few small floating glyph-like blocks rather than the weapon itself.",
+  "art_direction": {
+    "composition": "Use a sparse, icon-like arrangement of three small warm blocks, with one short stepped segment near the upper right and two tiny separated marks nearer the center, plus a lone lower-left fleck. Keep the silhouette minimal and readable against transparency, like a simple progression emblem.",
+    "palette": "Bright magenta transparency around soft peach-to-gold marks, with a clean, playful arcade contrast and no extra background tones.",
+    "details": "Paint the marks as flat little inlaid pieces with crisp edges and slight tonal variation, so they feel like a compact rank token. The forms should look deliberately small and abstract, not like a full weapon or a scene.",
+    "character": "Delicate, celebratory, and slightly technical, like a reward emblem stamped in light metal and parchment tones.",
+    "shape_language": "Favor squared, stepped geometry with a few pixel-like offsets rather than curves.",
+    "readability": "Leave lots of empty transparent space so the three clusters separate clearly at inventory size."
+  },
+  "preserve": [
+    "Single 32x32 transparent sprite.",
+    "Three small warm marks: one upper-right stepped shape, two central specks, and one lower-left fleck.",
+    "No added weapon silhouette, handle, barrel, or functional parts."
+  ],
+  "avoid": [
+    "Do not fill the canvas with a solid background.",
+    "Do not add text, numbers, borders, or a framed medallion.",
+    "Do not turn the marks into a realistic shotgun or firearm component."
+  ],
+  "faces": {
+    "coppermine:item/shotgun/mastery_7": {
+      "part": "front",
+      "direction": "the upper-right stepped glyph, a tiny badge-like segment"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source looks extremely abstract, so this may be an icon-like mastery marker rather than a literal object."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6571ffb1211e1ef3353a3c1e3e6877c6eb6247ab36d937e63e40baf5c76e7e4b",
+    "suggested_materials": [
+      "ink"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2acd22f338076a830decef9955f92f2d9cc51d60e674ca33637e7cac879aba68",
+      "identity": "ccaf6061f76be35606e63c1d02323934aabea06fab63a74df64860aab48045f9",
+      "art_direction": "4613d8c44bf39136debc7471f6f86f30c03bf69039809d613262475aa6f6800f",
+      "preserve": "d87684262c651eba2e6445521f29ff2f4922561e2429738a9023e5fc895693e8",
+      "avoid": "f0d0a552a1275873d73be09433e90222cc2dda9f752be31a341efb40442c3712",
+      "faces": "58714ab2450df4d89e5b3df2dd354af0075df382713d2b22b2c3d68d3d047ad4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "1b6c74435697e8b71f2f5279cb7f8da7bac20c1263e9166ba92e8462ef4cecb3"
+    }
+  }
+}

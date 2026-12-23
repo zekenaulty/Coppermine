@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/redstone_dust_dot",
+  "name": "Redstone Dust Dot",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "redstone"
+  ],
+  "identity": "A single redstone dust dot: a tiny centered crossing of powdered redstone that reads as one junction on a surface. It is an isolated top-down mark with no branches, sockets or extra parts.",
+  "art_direction": {
+    "composition": "Keep the mark compact and centered, with a small bright core and a few short powdery arms that imply a node rather than a line. The surrounding canvas stays fully transparent.",
+    "palette": "Deep red mineral dust with pale pink-red highlights and slightly darker crimson shadows, tuned to sit clearly against the biome tint.",
+    "details": "Shape the dot as a loose, cross-like cluster of granular dust with soft, broken edges and a little variation in the arm thickness. Leave the silhouette simple and readable at a glance, with no added symbols or ornament.",
+    "character": "Quiet, functional, and hand-drawn, like a tiny signal mark in a clockwork schematic.",
+    "readability": "Make the center the clearest value break so the dot still reads when very small.",
+    "texture": "Use a powdery, particulate finish rather than a solid painted blob."
+  },
+  "preserve": [
+    "Single centered redstone dust dot.",
+    "No branches beyond the small node shape shown by the original.",
+    "Transparent background around the mark.",
+    "Alpha-cut sprite with no frame or border."
+  ],
+  "avoid": [
+    "Do not turn it into a full wire segment or a powered circuit path.",
+    "Do not add metal, stone, or any other hardware.",
+    "Do not add glow halo, text, or decorative motifs."
+  ],
+  "faces": {
+    "minecraft:block/redstone_dust_dot": {
+      "part": "entire sprite",
+      "direction": "A tiny central dust junction made of pale-to-deep red granular powder, arranged as a compact cross-like dot with short stubby arms and open transparent space around it. It shows no fire, glass, or opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1946f931de111dd8d2c3226c027c5db75321aa3f239dcf53c058ea73425aa68a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "258f0616ff57fb2921368858fdbc026008dbe21a4172183b32c18ff0a4ca5d56",
+      "identity": "77dd28235f67632c2c17108e92bdb6dee6ecb3f3f6e64650c5d88615715b51fe",
+      "art_direction": "d5df5fd7bf4bdc36c19415b9ee127d77ac755719d45e97694b0dfea1194890b9",
+      "preserve": "f3e15d9369986438959b05124218cdc1602c3e7617abaeb989af343e5c8ac46d",
+      "avoid": "8074ba4643042d0208d949c378c78864437a1b335dd1403a0c5db7ae31f0a11a",
+      "faces": "ad9d6fb37f14ff3326e23c93189efb8a12b42a90f6692d54e2e3edd1eb619966",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

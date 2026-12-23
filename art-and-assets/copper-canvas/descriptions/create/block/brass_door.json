@@ -1,0 +1,78 @@
+{
+  "asset": "create:block/brass_door",
+  "name": "Brass Door",
+  "family": "architecture.doors",
+  "materials": [
+    "brass",
+    "honey_oak",
+    "glass"
+  ],
+  "identity": "A two-block brass door with a tall rectangular leaf, gold-toned framing, dark central wood panels, and a narrow glazed inset placed only where the original shows it. The bottom and top halves keep their own matching openings and trims, and the side strip is a stacked hinge/edge band that repeats across the door’s height.",
+  "art_direction": {
+    "composition": "Build the door from a bright brass perimeter, darker inset field, and a few broad horizontal panel bands that read cleanly from a distance. Keep the upper glazed opening small and centered in the top half, with the lower half solid and heavier, while the side texture stays as a narrow vertical structural strip.",
+    "palette": "Warm brass gold against deep brown wood, with pale honey highlights on the frame and a cool blue-white glass accent in the window. Shadows should be compact and angular, with rich midtone browns and restrained luminous highlights.",
+    "details": "Use crisp metal edging on the perimeter and softened wood grain within the broad panels, with the brass brightest on corners and worn contact points. The glazing should read as a clear inset with a pale rim and no extra ornament beyond the original frame and opening.",
+    "character": "A refined clockwork door that feels sturdy, polished, and slightly ceremonial, like a precision-made gateway for a workshop or vault.",
+    "finish": "Paint the brass as smooth and worked, with subtle wear at edges and joints rather than heavy corrosion.",
+    "wood": "Keep the interior panels dark and broad, with only a few clear horizontal divisions and minimal surface clutter.",
+    "glass": "Treat the opening as a small translucent insert with cool streaks and a bright edge, not a reflective mirror."
+  },
+  "preserve": [
+    "Two-block door silhouette with a clear top half and bottom half that belong to the same hinged leaf.",
+    "Small upper window/opening positioned in the top half only, and no extra openings elsewhere.",
+    "Vertical side strip/hinge edge placement exactly along the door’s side, with the frame continuing continuously around the leaf.",
+    "Horizontal panel banding across the solid sections, aligned so the door reads as one connected leaf.",
+    "Flat orthographic layout with the sprite filling the canvas cleanly to the edges."
+  ],
+  "avoid": [
+    "Adding extra handles, locks, bolts, or cutouts not present in the sprite.",
+    "Turning the opening into a large pane or changing its position.",
+    "Breaking the door into separate leaves or altering the two-block proportions."
+  ],
+  "faces": {
+    "create:block/brass_door_bottom": {
+      "part": "The lower half of the door leaf, showing the solid lower panel field enclosed by the brass frame.",
+      "direction": "Draw a broad dark brown wooden face with a bright brass border, keeping the lower section solid and panelled with no opening.",
+      "linked": "create:block/brass_door_top"
+    },
+    "create:block/brass_door_side": {
+      "part": "The thin side strip that runs the full height, with repeating hinge-edge bands and alternating structural bands across the door’s thickness.",
+      "direction": "Paint a narrow vertical mechanical strip made of alternating brass and dark brown bands, with no window and no new fittings."
+    },
+    "create:block/brass_door_top": {
+      "part": "The upper half of the door leaf, including the smaller glazed opening set into the solid panel area.",
+      "direction": "Draw the same brass-framed wooden structure as the lower half, but with a small centered translucent inset in the upper portion and no other openings."
+    },
+    "create:item/brass_door": {
+      "part": "The inventory icon for the whole door, shown as one complete brass-framed leaf with the upper opening visible.",
+      "direction": "Paint a compact front-on icon of the full door with its gold frame, dark central panels, and the small upper glass inset clearly readable."
+    }
+  },
+  "shared": [
+    "create:block/brass_casing"
+  ],
+  "uncertain": [
+    "The exact material of the dark inner field could be stained timber rather than bare wood, but it reads as a dark brown wooden panel overall."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "09d259e6813b16156e5f2ce3e1377dc3e107f686ec48daa99417e0761c398582",
+    "suggested_materials": [
+      "darkened brass"
+    ],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "dac7b8effd872cbe1c981f2f68945b44b6982fb64d61a87ffdf2d8db7b125ce6",
+      "identity": "f8448332e4942ec89302b9040836d249a7777786749f4a23b00059a209f2578a",
+      "art_direction": "de840a11b507ca971dab5155c1588f4d6616e16508466f53d09f96d0f57e8042",
+      "preserve": "206f3bf477ba4ba466609bcf7c05a4f1678c608b5d1a3b865782a26a25d41393",
+      "avoid": "7d888ff6dea7dadbde5ebf2e1dd8255c7cee26860a37bddaee92175144f5d720",
+      "faces": "5a46f09e5d886b31554a81a3046661e9b927b7e9e9621815801a6a1add4d781f",
+      "shared": "13b888c7d8027095b7f934d65093edca0ae353e5b1cc5f774b988b88de9b55f4",
+      "uncertain": "57858c8798d7131d98ee8e2b6ca45814d94871a2c510897190ab0ca077285b2e"
+    }
+  }
+}

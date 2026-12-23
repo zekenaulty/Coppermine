@@ -1,0 +1,81 @@
+{
+  "asset": "coppermine:block/project_table",
+  "name": "Project Table",
+  "family": "architecture.furnishing",
+  "materials": [
+    "copper",
+    "honey_oak",
+    "andesite_alloy"
+  ],
+  "identity": "A compact copper-and-wood project table block with a front-facing work surface, a drawer front on one face, plain plank sides, and a dark teal felt work surface on the top. Its silhouette stays a simple rectangular workstation with visible drawer hardware and no extra openings beyond the modeled inset panel and drawer fronts.",
+  "art_direction": {
+    "composition": "Build it as a sturdy workshop bench with warm wooden body planes, a copper-clad front treatment, and a top inset that reads as a technical mesh bay. Keep the forms blocky and orderly, with the copper detail as the visual focal point and the rest subdued.",
+    "palette": "Use warm salmon copper, deep brown wood, and a restrained pale grey metal accent, with the copper carrying the brightest highlights and the wood staying richly dark. Add only small turquoise verdigris hints in seams and keep the overall value range compact and workshop-like.",
+    "details": "The copper texture should read like a worked plate with separate small regions for the drawer posts, pull, mesh center, and connecting parts, all laid flat and evenly lit. The front and side textures should preserve the table’s layered timber construction and drawer placement, while the top keeps the framed inset panel centered and clearly distinct from the surrounding wood.",
+    "character": "Practical and precise, like a well-used engineer’s bench that has been handled often but kept carefully maintained. The look should feel mechanical and reliable rather than ornate.",
+    "surface_treatment": "Give the wood broad grain with a few hand-planed flats and darker joints, avoiding heavy clutter so the table reads cleanly at gameplay distance.",
+    "metal_finish": "Keep the copper panels matte-bright with crisp edges and slight wear at contact points, letting the inset mesh feel technical and inset rather than decorative."
+  },
+  "preserve": [
+    "Rectangular workstation form.",
+    "Drawer/front hardware placement and the felt top inside its border.",
+    "Plain side and wood-body read with no added ports or openings.",
+    "Copper detailing stays confined to the modeled copper regions and does not spill into the wood faces."
+  ],
+  "avoid": [
+    "Extra knobs, hinges, vents, or sockets not shown in the model.",
+    "Curving furniture shapes or ornate cabinet carving.",
+    "A metal, mesh, grid or glass top: the top is felt"
+  ],
+  "faces": {
+    "coppermine:block/project_table_copper": {
+      "kind": "tile",
+      "part": "bare copper material",
+      "direction": "A plain sheet of warm hammered copper, lighter toward the upper left and deeper toward the lower right. Many machine models use it as bare copper, so it shows no frame, edge, drawer, mesh, rivet or object of any kind."
+    },
+    "coppermine:block/project_table_front": {
+      "part": "The front face shows the main wooden body and its stacked drawer arrangement, with the table reading as a sturdy bench front. Keep the wood boards broad and horizontal, with the drawer separations and hardware placement clearly readable.",
+      "direction": "Show the front as a workbench facade with the drawer divisions where the model places them, and no extra openings or decoration."
+    },
+    "coppermine:block/project_table_side": {
+      "part": "The side face is a plain timber flank with the table’s depth and support structure implied by simple board joints. Use restrained grain and darker lower shading to suggest thickness without adding new fittings.",
+      "direction": "Paint it as the side wall of the bench, with only the original structural breaks and no functional details beyond what the model already draws."
+    },
+    "coppermine:block/project_table_top": {
+      "part": "tabletop",
+      "direction": "A square of dark teal-green felt covering the work surface, inside a narrow warm copper-brown wooden border along all four edges; soft cloth with a faint nap, no mesh, grid, metal or glass."
+    },
+    "coppermine:block/project_table_wood": {
+      "part": "This is the broad wood texture for the table body, with long brown plank-like boards and soft grain flow. Let the boards vary slightly in tone and keep joints and edges clean, aged by use but not damaged.",
+      "direction": "Paint the wood as a continuous plank surface with subtle board separation and a few darker seams, suitable for the table’s larger wooden portions."
+    }
+  },
+  "shared": [
+    "coppermine:block/quarry_band",
+    "minecraft:block/iron_block"
+  ],
+  "uncertain": [
+    "The top inset may be a mesh or grate-like work surface; treat it as a dark technical insert rather than a literal window."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fddaa29bddb1100a146c0208a4dae73b5c308131e9b3f88f3dbf039808a91607",
+    "suggested_materials": [
+      "verdigris_copper"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "ecc4ae09420cfa5eb537563ed500015bd22d74c8399d109f71b39f3057d6e1f7",
+      "identity": "8a3a822872a5743e6ee08d5e1d3af72af4ee8c0992dc8165e4c1e005d7b31f96",
+      "art_direction": "7b319612762bfdf058738705e7d0834bcc56fc018055d9351bcc3031ee82b4b7",
+      "preserve": "0e13bb4af114c895bc7bc1b62bc6fb10d26843a9733f3dfaee17ee46fdaeccff",
+      "avoid": "f36758a9799d8e54b05d69cc043deac6172bd2f8f1c791007094bff0ace6a6ea",
+      "faces": "50ea98b26eddcea5f6e86311ed9c2a406c18d5b27fa240d2f76513bdec581eb7",
+      "shared": "c51a2de06dde23fd035933e2d7b2faa21c6099deeae960c3b8d1c2258a12ee22",
+      "uncertain": "cbdf7a3b572a3e546869ecbc50576cfd92bc5c6dfdcbe53fd2a14c3d4b332766"
+    }
+  }
+}

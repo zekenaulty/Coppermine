@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/contact_side",
+  "name": "Contact Side",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "redstone"
+  ],
+  "identity": "A compact square contact plate for a Create machine, with a dark central body and bright metal bands at the top and bottom. It reads as a mechanical connector face rather than a full block, with no openings or moving parts.",
+  "art_direction": {
+    "composition": "Keep the texture as a centered machine contact: a dark graphite body framed by pale metal bars, with the red core held in a recessed horizontal window across the upper-middle. The form should stay flat, blocky, and symmetrical, with strong edge contrast and quiet midtones around the center.",
+    "palette": "Cool iron greys and pale alloy bands over a deep rust-red contact strip, with restrained dark charcoal shadows and tiny lighter wear on the metallic edges.",
+    "details": "Paint the top and bottom bars as separate horizontal metal caps with slightly worn edges, and keep the red center as a solid inset panel rather than a glowing opening. The surrounding dark body should feel like a heavy machined housing with a few subtle stepped facets and joint seams.",
+    "character": "Sturdy, industrial, and slightly utilitarian, like a precise connector part from a clockwork factory.",
+    "surface_treatment": "Use crisp inked outlines at the silhouette and heavier overlap shadows where the central inset meets the frame.",
+    "finish": "Give the metal bands a brushed, softly reflective sheen, while the body stays matte and dense."
+  },
+  "preserve": [
+    "Square 16x16 contact side icon with a centered horizontal red inset.",
+    "Bright metal band across the top and another across the bottom.",
+    "Dark machine body surrounding the center, symmetrical left-to-right.",
+    "No extra ports, holes, knobs, or attached hardware."
+  ],
+  "avoid": [
+    "Any illusion of a socket, vent, or window opening.",
+    "Asymmetrical fittings or protrusions.",
+    "Text, markings, or glowing halo outside the central red strip."
+  ],
+  "faces": {
+    "create:block/contact_side": {
+      "part": "entire contact side face",
+      "direction": "all four listed sides; the full square atlas tile for the short side and side faces"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "045dfe94bcf8b140b26f8b3c879d5c5fa26e2a7253d9cdf4c49372b311e9c258",
+    "suggested_materials": [
+      "dark steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "edb85dfb6d1dd9f66970dfaf0475aefaf6613fd24317b4d7eb8a7d05f52dd49a",
+      "identity": "869757e81042ab0b0cf8733675c616b0f3b9e72ae0e072f62149b0b91f8948d4",
+      "art_direction": "6e0cf2dfa59366c2489090e9e4d3b5e47628c10f93843804969b4d7db63271c2",
+      "preserve": "68aa305e8d623024adb230c1fb3d1b98cd7c2c0c9895ce1bcc0ee05a2f60c0bf",
+      "avoid": "bae38d677a3d1e204868729cfb497baa4c9f65b48feb8e80682927a7de96fc32",
+      "faces": "5fc3fdca009f071730b716ed160cf5b7d98e35efaa74043499842588bfa7f41b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

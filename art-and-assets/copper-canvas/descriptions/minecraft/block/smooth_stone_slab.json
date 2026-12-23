@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/smooth_stone_slab",
+  "name": "Smooth Stone Slab",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A smooth stone slab shown as a half-height masonry block with a flat top and a full-height side profile split into upper and lower halves. The sprite reads as two stacked regions of plain dressed stone, with the lower portion continuing the same block face and no openings or fittings.",
+  "art_direction": {
+    "composition": "Keep the slab’s simple rectangular silhouette and the clear division between the top half and bottom half of the side texture. Paint it as a calm, even masonry surface with subtle slab seams and slightly different stone planes between the two regions.",
+    "palette": "Cool mid-grey stone with muted blue-grey shading, soft mineral speckling, and a few lighter worn patches on edges and broad planes.",
+    "details": "Use broad chipped stone planes and faint mortar-like jointing only where the slab’s form implies a step between regions. The surface should stay clean and readable, with gentle tonal variation rather than heavy cracks or ornament.",
+    "character": "Quiet, utilitarian cut stone with a precise hand-dressed feel, like a pared-back civic block in a clockwork city.",
+    "lighting": "Keep the shading flat and orthographic, with only small contact shadows and no dramatic falloff.",
+    "surface_rhythm": "Let the upper and lower regions differ slightly in tone and facet placement so the slab reads as layered stone, not a single blank tile."
+  },
+  "preserve": [
+    "Half-block slab silhouette.",
+    "Two stacked side regions corresponding to the upper and lower halves of the slab.",
+    "Plain smooth stone appearance with no openings, sockets, handles, or hardware."
+  ],
+  "avoid": [
+    "Any wood grain, metal fittings, or carved ornament.",
+    "Perspective, bevel-heavy 3D rendering, or strong cast shadows.",
+    "Adding vents, seams, or openings that do not exist on the original block."
+  ],
+  "faces": {
+    "minecraft:block/smooth_stone_slab_side": {
+      "part": "upper slab band",
+      "direction": "A flat dressed-stone band for the top half of the side, painted as a smooth grey masonry plane with slight edge wear and quiet mineral specks."
+    }
+  },
+  "shared": [
+    "minecraft:block/smooth_stone"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ba4268ab5af3ed7bd171e41f2364db7a380ee10aa17e52bb7cc62b9dfe918c0b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "38b5250c755591bf627ddea19d3bf3894091dba171066f37022df30d8c5d4642",
+      "art_direction": "88a190ccf504962771dcc04e754677afdd71185893437f134502b3d0feba04cb",
+      "preserve": "b85133ec31d93617809871bd4a358d96fcbd03e463c3c4edc2db1c6f1fbde26f",
+      "avoid": "8caeeb2c5f262822130904b2f1c14f4b23a46843231a90184c8d03e3d5e3c2cf",
+      "faces": "e4f19ae987259b6c5740f71bb24e3f96e3e331876b7f41e2f965283c18a2e34f",
+      "shared": "02cb8bb90261c802af36abb25d838819288aba128881ecddcb05ae46072ec655",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

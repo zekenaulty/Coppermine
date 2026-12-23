@@ -1,0 +1,54 @@
+{
+  "asset": "coppermine:item/work_belt",
+  "name": "Work Belt",
+  "family": "items.wearables",
+  "materials": [
+    "leather"
+  ],
+  "identity": "A compact brown work belt seen as a single item icon, with a thick looped strap across the top and a rounded pouch-like body hanging below. It reads as a wearable utility belt with one central opening beneath the top loop and no extra hardware beyond its stitched leather form.",
+  "art_direction": {
+    "composition": "Paint it as a small front-facing leather gear icon with a broad top strap, a shadowed opening under the loop, and a squat rounded lower body. Keep the silhouette chunky and slightly asymmetrical, with the strap and pouch clearly separated by the dark opening.",
+    "palette": "Warm tan and tobacco browns with deeper umber shadow masses, lighter sunlit leather planes, and a few muted gold-brown highlights on worn edges.",
+    "details": "Use broad leather panels with soft stitched seams, compressed folds, and a darker inner cavity under the top loop. The surface should feel worn and practical, with gentle shape changes and no metal fittings, pockets, or extra attachments.",
+    "character": "Handmade and sturdy, like a toolbelt softened by use at a frontier workshop.",
+    "lighting": "Keep the highlights restrained and warm, with one brighter upper-left plane and two or three bold shadow blocks defining the belt’s volume."
+  },
+  "preserve": [
+    "A single compact belt-shaped item icon.",
+    "Top strap/loop spanning the width of the object.",
+    "Dark opening beneath the top loop.",
+    "Rounded pouch-like lower body and overall front-facing silhouette."
+  ],
+  "avoid": [
+    "Metal buckles, rings, or rivets.",
+    "Extra pockets, flaps, or dangling straps not shown by the sprite.",
+    "Open compartments beyond the one visible dark opening."
+  ],
+  "faces": {
+    "coppermine:item/work_belt": {
+      "part": "The whole item sprite: the upper looped strap, the dark opening below it, and the rounded lower pouch body.",
+      "direction": "Front-on inventory icon; paint the top strap as a darker leather band, the opening as a deep shadowed gap, and the lower mass as layered leather panels with worn edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c5a251b03b2816be2ec7e4e062e4d711bcf6c78b4ead943b4192536af9225454",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "6add565f970b1e427a1f695d606e27580e7e718079ff1fde4cb1253de511486e",
+      "identity": "2cae94e73e860f4a24e1e8fda953c21fb5094e784a7a0b5a7337f80ed267bcf7",
+      "art_direction": "29b3923f87ffdaf64d04e4a6175be12d186b1b3d813c9729ff34bc4a8f3aea6e",
+      "preserve": "31ca7ea1272e666fdb643088725a2ea8e7470036f1daf1fa924a5f04ac2eb537",
+      "avoid": "88bab56c234d60597b5c9bc70c3aa155a47b0f6f654504da0f74660c7ae994cb",
+      "faces": "704b086effa42aa56642a475a4cd322b293b25e7a8900864f4d9042383e9087b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

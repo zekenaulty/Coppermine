@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/seat/side_cyan",
+  "name": "Side Cyan",
+  "family": "architecture.furnishing",
+  "materials": [
+    "wool",
+    "stained_timber",
+    "andesite_alloy"
+  ],
+  "identity": "A cyan upholstered seat side panel for a Create-style chair or bench, shown as a simple horizontal cushion band with a narrow base strip beneath it. The sprite is an atlas region for the seat's side wrap and must stay as a flat, transparent-backed side texture.",
+  "art_direction": {
+    "composition": "Paint the lower half as a compact side profile with a teal padded cushion above and a slim supporting base below, keeping the sprite's simple stacked bands and centered mass. Leave the upper area transparent.",
+    "palette": "Deep cyan-teal upholstery with a muted tan support band and small pale grey end accents, using subdued shadows and a slightly brighter worn top edge.",
+    "details": "The visible part is a straight upholstered strip with a darker teal left shadow, a broader central teal cushion, and a warm brown-tan trim below. Tiny pale grey corner blocks at the lower edges read as fittings or end caps, while the rest remains open alpha.",
+    "character": "Sturdy, tidy, and slightly plush, like a well-kept industrial seat trimmed for a workshop interior.",
+    "shadow": "Use one bold shadow under the cushion lip and a softer darker band at the left edge to suggest thickness without adding depth beyond the sprite.",
+    "surface": "Give the teal upholstery a soft felted or vinyl-like sheen with subtle tonal variation, not a repeating weave pattern."
+  },
+  "preserve": [
+    "A transparent top half with no added silhouette beyond the drawn lower band.",
+    "A horizontal teal seat side with a lower tan support strip and pale grey end blocks.",
+    "The simple flat atlas layout of one 16x16 region for the side wrap."
+  ],
+  "avoid": [
+    "Any buttons, seams, studs, or tufting not present in the sprite.",
+    "Extra legs, backrests, armrests, or a three-dimensional chair shape in this texture."
+  ],
+  "faces": {
+    "create:block/seat/side_cyan": {
+      "part": "side wrap band",
+      "direction": "A horizontal teal upholstered band across the lower half, with a darker left block, a broader central cushion section, and a slightly brighter right section; beneath it sits a slim warm tan support strip ending in small pale grey corner caps, while the upper half stays transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ec9cfcce04b3180dece0ec51fef21f70ed0991b88c598801c27dcabed3539da7",
+    "suggested_materials": [
+      "vinyl"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "69cf569b1becf6fdc3188f923c05eab4abd3b0f6861756f5a32eb4f67a2bca5d",
+      "identity": "b61083b9eff043b67a0b716da797ad30fa8f90d6106d0247dd6b5024c25be067",
+      "art_direction": "02cb9c8a81f5b17361ee1e06716a6edfc75cb20029d1cf0eb3c60bdc187169dd",
+      "preserve": "2d7f95188bb0c7f9a3d19788a6855265eb10771927845cec156f49a4a3edad4a",
+      "avoid": "96c16b5a9d746a97b07484be27515e00466f7a3495d5a5ccde88946dcde8db6c",
+      "faces": "a3d53857dd37ceff57c762e487538f6d8961b92de3df9967f5df5f638a6e1e95",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

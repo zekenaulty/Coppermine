@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/oak_window",
+  "name": "Oak Window",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "honey_oak"
+  ],
+  "identity": "A square oak-framed window inset with clear glazing, divided by a narrow pale mullion into two tall panes.",
+  "art_direction": {
+    "composition": "Keep the object as a flat, orthographic window sprite with a thick wooden border around two vertical glass openings and a slim central divider. The frame should read as a simple carpenter-made inset, with the transparent areas occupying the two large side bays and the center strip bridging them.",
+    "palette": "Warm honey-oak browns with a pale blue-grey glass tint, softened by light cream highlights along the inner frame edges.",
+    "details": "Paint the frame as sturdy oak boards with visible grain and slightly lighter worn edges, while the two pane areas stay clear with only faint cool streaks. Preserve the strong rectangular silhouette and the narrow middle mullion that cleanly splits the glazing into left and right sections.",
+    "character": "A neat frontier window with clean joinery and a lightly weathered, hand-built feel.",
+    "lighting": "Keep the glass subtle and see-through, with only soft reflective streaks and no added shine burst or fogging.",
+    "woodwork": "Let the oak read as simple sawn framing rather than decorative trim, with restrained grain and square-cut corners."
+  },
+  "preserve": [
+    "Square window silhouette with a full wooden border.",
+    "Two tall clear glass panes separated by one narrow central vertical bar.",
+    "Top, side, and bottom frame pieces remain in place around the glazing.",
+    "No new handles, hinges, latches, or extra openings."
+  ],
+  "avoid": [
+    "Do not turn the glass into opaque colored panes or patterned leaded glazing.",
+    "Do not add shutters, curtains, crossbars, or ornamental carving.",
+    "Do not shift the pane split or change the frame proportions."
+  ],
+  "faces": {
+    "create:block/palettes/oak_window": {
+      "part": "left frame and pane",
+      "direction": "A vertical side bay showing the outer oak frame enclosing the left clear opening, with a pale inner edge and a cool transparent field inside."
+    }
+  },
+  "shared": [
+    "minecraft:block/oak_planks"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bbe73d6c0c1bc10ff0917fc21b87c75d66a6d704d53069ebfc1f94fdd3b96f46",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "a9d95f3be74ee4ef831c5aab2fa44d17550989e7b3f84c59a306e3bf8b954089",
+      "identity": "a5b9b3bfff99ec5eba51c5c93e6cdc1c8d26e2207035a822db5c716bfacaa1ea",
+      "art_direction": "4d007bcc621c8b7cb779374dd8943e0b070eb23f34905beec06bd72f71f8c4ed",
+      "preserve": "d001eba668f39a4ba98278b17e3a0a104b8d65ceba3a3a4c8e2af7ade87106a1",
+      "avoid": "0a47631150d2e9a9736d61f7db9707af6da9a7b675a62550925f9fb12eb7b223",
+      "faces": "b73ed122d8db854a1e8709729cce9941f235022000c3af750f03eb6ae0b9b6a5",
+      "shared": "805283de3f6395ecc24df9a23ff4eedb2f69deac7d7e4bba93ecef9e1716576f",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

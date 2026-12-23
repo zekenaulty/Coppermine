@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/pole_end",
+  "name": "Pole End",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy"
+  ],
+  "identity": "A small centered pole tip/end cap for Create-style shafts, shown as a compact square-cornered nub with a lighter top-left highlight and a darker core. The sprite is alpha-cut around the object, with no other fittings, openings or markings.",
+  "art_direction": {
+    "composition": "A tiny solid cap with a simple stepped light-to-dark face, built to read as the pole’s end rather than a separate block. Keep the silhouette minimal and centered, with the shading concentrated in the middle and one gentle highlight edge.",
+    "palette": "Pale grey-green alloy with cool mid-grey shading and a slightly brighter worn face, under the pack’s neutral illumination.",
+    "details": "Paint it as a plain machined metal end piece: crisp edges, a restrained chamfered feel, and subtle wear only where the face turns. Keep the surrounding transparent area empty so the sprite remains a neat, readable icon.",
+    "character": "Utilitarian and precise, like a small engineered terminus finished by hand and polished by contact.",
+    "lighting": "Use a simple two-step value structure, with the upper-left area lighter and the center/right slightly darker for form.",
+    "finish": "Let the metal feel matte and dense rather than shiny, with only a faint worn brightening at the lightest edge."
+  },
+  "preserve": [
+    "Single centered pole-end shape.",
+    "Transparent background around the object.",
+    "No additional parts, ports, or openings.",
+    "Compact square silhouette with a tiny stepped or rounded-metal impression.",
+    "Simple value contrast with a brighter upper-left area and darker center."
+  ],
+  "avoid": [
+    "Do not add bolts, seams, holes, or sockets.",
+    "Do not turn it into a full rod, cap with hardware, or decorative emblem.",
+    "Do not add text, symbols, or background elements."
+  ],
+  "faces": {
+    "create:block/pole_end": {
+      "part": "pole end cap",
+      "direction": "A small square-cornered metal nub centered in the sprite, with a light upper-left face and a darker central patch that implies the shaft terminus."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c4196c0d052be089e9aac2013de66e513f3dbebf144c1f4b52d04ea5e5269edb",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "106a78296b07d54bd9aa2e0eeeaa00a7e567d866ef9d1494d87a13a858320d32",
+      "identity": "017b80a2a4c37a918d29477f4a75bb23519959e1ac611c09bd4b79efc6c35d07",
+      "art_direction": "03fb30ea325a15b332dcb2d25871f782befc73bd5759788a3e394c1134940cd9",
+      "preserve": "9dee62aabf70afc31dc3567eeb743d6748e71ec347b662d341ec74c4fe19c664",
+      "avoid": "fdd5cb5474466d9806f847b361d15371a4c2e64cc636d5115ea54c4f2a9900ec",
+      "faces": "9ea1283adcb6d3f654c52e97933ea7a570c82bd399521c53e53e1db7dcd60846",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

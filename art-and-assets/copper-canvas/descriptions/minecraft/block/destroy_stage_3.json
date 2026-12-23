@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/destroy_stage_3",
+  "name": "Destroy Stage 3",
+  "family": "effects.overlay",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A translucent block-damage overlay for destroy stage 3, shown as a sparse cracked cross with a few broken fragments around a mostly empty center. It is not a full object; the magenta is empty alpha space and only the dark crack marks should remain.",
+  "art_direction": {
+    "composition": "Thin, angular fracture marks radiate from a small central break, with one longer arm reaching right and a few short offset chips above, left and below. Keep the marks isolated and airy, leaving most of the sprite transparent.",
+    "palette": "Cool graphite and slate-grey crack marks with slight value shifts from dark core lines to lighter chipped edges. The marks should read plainly against transparency, with no filled background.",
+    "details": "Paint the cracks as crisp, broken strokes with tiny blocky offshoots and blunt ends. The cluster should feel like damage spreading through a surface, not a decorative symbol.",
+    "character": "Spare, sharp, and utilitarian, like a quick strike that has only just begun to spider out.",
+    "readability": "Preserve the asymmetrical cross-like layout: a central vertical break, a rightward arm, and smaller detached chips around it.",
+    "opacity": "Keep only the fracture marks opaque; everything else must stay transparent and empty."
+  },
+  "preserve": [
+    "A mostly empty 16x16 alpha sprite with only crack marks visible.",
+    "The central break and its offshoots in roughly the same positions and scale.",
+    "The broken, fragmented silhouette rather than a continuous line."
+  ],
+  "avoid": [
+    "Filling the whole square with color.",
+    "Adding new symbols, borders, texture grain, or any non-crack decoration.",
+    "Turning it into an item, block face, or framed icon."
+  ],
+  "faces": {
+    "minecraft:block/destroy_stage_3": {
+      "part": "damage cracks",
+      "direction": "A sparse cluster of broken fracture marks on transparency, with one longer shard-like branch to the right and smaller chips around the center."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c64e5c898434015dc61450866375f9d4164d40220b2e55e963caf3305fed9e1f",
+    "suggested_materials": [
+      "glass"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "cf88b91dd1aee584cbcc94b77f6d17fa018ba3ac7c8fa42c1174de4e5f965b1a",
+      "art_direction": "d38cb8cf5db991bdcb3b90565b0374ab5cc09e31d0cc802e7da6eb6cd24b7653",
+      "preserve": "587b73c28fbd626ea27af869c6d3372c387b19c32a80be2514bf8641869c99de",
+      "avoid": "fcb38876517c20b5b46359368b53aaa3e050a11196de49455e730705141c42bb",
+      "faces": "ff6ee4a85369fe178a692d595be5cd9b32ef362fafb9619f6378c6c197b2834e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/mushroom_stem",
+  "name": "Mushroom Stem",
+  "family": "flora.blocks",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A mushroom stem block: a pale, nearly white vertical stalk surface with soft irregular beige patches and faint blocky mottling.",
+  "art_direction": {
+    "composition": "Keep the surface calm and simple, with broad pale planes broken by scattered muted patches that drift vertically without forming rings or seams.",
+    "palette": "Creamy off-white and warm light beige, with a few subdued tan flecks and very soft shadowing.",
+    "details": "Paint the stem as an even cutout texture that reads as fleshy and matte, not woody, with only slight tonal variation to suggest natural growth. The surface should stay quiet and organic, with no strong grain, veins, or directional striping.",
+    "character": "Soft, modest, and fungus-like, with a gentle handmade look rather than a hard mineral or bark texture.",
+    "surface_rhythm": "Use a sparse pixel-mottled pattern that feels natural and irregular, leaving plenty of open pale space.",
+    "lighting": "Keep contrast low and the shading subtle so the stem remains readable as a smooth, light fungus body."
+  },
+  "preserve": [
+    "A single mushroom stem block with no openings, fittings, or separate parts.",
+    "The plain upright silhouette and neutral all-over stem appearance.",
+    "The pale base color with scattered warmer beige patches."
+  ],
+  "avoid": [
+    "Bark-like ridges, wood grain, or visible growth rings.",
+    "Motifs, seams, hardware, or anything that makes it read as a manufactured block."
+  ],
+  "faces": {
+    "minecraft:block/mushroom_stem": {
+      "part": "stem surface",
+      "direction": "A pale cream field with soft beige blotches and blocky mottling scattered across the face, kept flat and evenly distributed with no distinct edges or openings."
+    }
+  },
+  "shared": [
+    "minecraft:block/mushroom_block_inside"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d59b9fc5172e41d189fcc4646f807a2a8ebad74494e4c6322a8b6f7060bf3fe0",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "8480c243c11f8599aa7ce37e4f8920a6a2bfa4d941488582b64683bc2953175a",
+      "art_direction": "8349f3dbc51202da37785d53bd3191a3a8da35a2e6b7233aee2b6ac0360f9d07",
+      "preserve": "87a0194f0c8b164eaa229c8a6f8fd281cf7052a5306e664cd74e2ea3d4805f18",
+      "avoid": "eb0a376a108f03bdac26c6d017cfc1d4ec355b9e6c22f7ce0600b0aec7e7836c",
+      "faces": "ea8c227a198b6c1d738691c2703b171290ca1200f5d4d391d91737b1ab86e77a",
+      "shared": "1a750b74f247b6f91efaecb85dd3fd1212bd8c8cda2073c9c3f87bbc4fc12780",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

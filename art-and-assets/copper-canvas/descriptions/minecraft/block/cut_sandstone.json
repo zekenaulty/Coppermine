@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/cut_sandstone",
+  "name": "Cut Sandstone",
+  "family": "architecture.masonry",
+  "materials": [
+    "sand",
+    "stone"
+  ],
+  "identity": "A cut sandstone block with a smooth central field framed by a slightly darker, carved border. It reads as a flat dressed stone slab with no openings, hardware, or separate moving parts.",
+  "art_direction": {
+    "composition": "Keep the block square and front-on, with the upper and lower regions forming two stacked stone bands around a quieter center. Preserve the crisp frame-and-panel structure so the cut edges feel intentional and architectural.",
+    "palette": "Use pale desert cream, warm beige, and soft honeyed tan, with a restrained contrast between the border and the inset field. Shadows should stay subtle and chalky, never muddy or strongly directional.",
+    "details": "The surface should feel finely dressed and slightly porous, with small mottled flecks and gentle blocky variation rather than heavy erosion. Let the border look a touch more worked and linear than the center, with clean seams and calm, even lighting.",
+    "character": "Dry, sunworn, and quietly refined, like a sandstone detail cut for a temple or civic structure. It should feel solid and orderly rather than ornate.",
+    "surface_treatment": "Use softly chipped mineral planes and faint grainy pitting, but keep the silhouette perfectly square and readable at a glance.",
+    "value_structure": "Separate the border from the inset field with a mild value shift and a couple of broad shadow masses, avoiding busy noise."
+  },
+  "preserve": [
+    "Square block silhouette.",
+    "A distinct carved frame around a flatter central panel.",
+    "No openings, sockets, seams, or hardware.",
+    "Overall sandstone material and pale warm coloration."
+  ],
+  "avoid": [
+    "Any rounded or ornate stone carving that changes the block's simple cut-stone read.",
+    "Strong veins, cracks, or decorative motifs.",
+    "Dark shadows that make it look hollow or recessed beyond the original layout."
+  ],
+  "faces": {
+    "minecraft:block/cut_sandstone": {
+      "part": "upper stone band",
+      "direction": "A pale cut-sandstone strip with a slightly darker carved edge and softly mottled mineral texture."
+    }
+  },
+  "shared": [
+    "minecraft:block/sandstone_top"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7de529012f2877a3413dca0b04bb04c0b4131fc4160f93d28e3d54373a28be28",
+    "suggested_materials": [
+      "chalkstone"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "6c272b15f24e826d5c73162a3fa7473fbf10679b328b53ae5b3bacd6dfc0477a",
+      "identity": "e0cd2182d1fb70c89daae4970e5ae19c68339470e3dc9664447f8eb752325b97",
+      "art_direction": "de55c85c3b63b4572fab50d20a5b994e600d8c3716cd9b3ba67ec469f2a79ff6",
+      "preserve": "255f844604002c7e8bfeb660bef71d6d82bea46ea24291aa34190a19398b471b",
+      "avoid": "e6320467ff6a49129da22494a92284d431ac5854fcac636a8fa5c1c2297e85c8",
+      "faces": "11f0c25b49e32c1b10edd99e5dd4991b3436acdbcdb3c5e3dc340daaf1221515",
+      "shared": "49e6758eef62af8c11c1b349535098353540a33c3c7ae9cfafdcc4d151ea3480",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

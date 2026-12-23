@@ -1,0 +1,55 @@
+{
+  "asset": "coppermine:item/omni/honed_2_metal",
+  "name": "Honed 2 Metal",
+  "family": "items.materials",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "A single small honed metal item icon, shown as a simple bright metallic ingot-like piece with one compact rectangular body and no extra attachments.",
+  "art_direction": {
+    "composition": "Paint it as a tiny cleanly cut metal component with a flat central form and crisp chamfered edges, leaving most of the sprite empty around the object for a stark icon read.",
+    "palette": "Use a cool pale graphite-iron body with slightly brighter worn edges and a restrained silver highlight, keeping the look neutral and polished rather than ornate.",
+    "details": "The sprite reads as one centered white-metal block with only a few pixel steps suggesting bevels and thickness; there are no holes, handles, seams, or moving parts. Keep the silhouette compact and symmetrical, with the object floating alone against transparency.",
+    "character": "Plain, precise, and workshop-made, like a finished metal blank waiting to be fitted into a machine.",
+    "lighting": "Use a small bright top-light and a couple of darker underside pixels so the form stays legible without becoming glossy."
+  },
+  "preserve": [
+    "One small isolated metal object centered in the 16x16 icon.",
+    "Compact rectangular silhouette with no openings, fittings, or moving parts.",
+    "Transparent empty background around the object."
+  ],
+  "avoid": [
+    "Adding tools, hooks, rings, bolts, text, or decorative engraving.",
+    "Turning it into a block, plate stack, or mechanical assembly.",
+    "Using strong color shifts or glowing effects."
+  ],
+  "faces": {
+    "coppermine:item/omni/honed_2_metal": {
+      "part": "front",
+      "direction": "The whole item silhouette"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-world use of this item is unclear from the sprite alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "81e65fb4c4e11152d7db8672e69cc1da7bc405c4b4495f0e7be992a3b042b164",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "8c438e9593ca1dd680ef6ef67e92daf42bf124ef5640f16a03a4166ce4475b47",
+      "art_direction": "ffd7b2eb906cdba773b845640a22038896909c3ae0219a9f0f2776c1c6443c33",
+      "preserve": "296c4470a15405e697fcbf32136a689c7e32baa75c2941a6b4770336c6d08f82",
+      "avoid": "9c9d9295f5825748a6025cdd2f47ec9ad844001256ccd77f077f5a291a05622a",
+      "faces": "e8c88be369da706e6220c7a045dbb0d2ac437db5b2519904b2c004b0736f8551",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "097e8085c3607e0f1180d9118291673c76a757d9119efef8db8ea07ddb8aa759"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/honeycomb_block",
+  "name": "Honeycomb Block",
+  "family": "architecture.furnishing",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A full cube of tightly packed honeycomb cells, read as a solid block rather than a container or tool. Its surface is a repeating hexagonal comb pattern that continues seamlessly across the whole texture.",
+  "art_direction": {
+    "composition": "Paint the face as a flat, evenly tiled comb grid with offset hex cells marching in diagonal bands. Keep the block visually dense and uniform, with only the cell rims and recessed pockets defining the form.",
+    "palette": "Warm amber and orange-gold with pale honey highlights and deeper caramel shadows in the cell recesses.",
+    "details": "Use chunky, faceted cell edges and small soft highlight patches on the raised comb walls, with deeper orange shadow shapes tucked into the repeating hollows. The whole sprite should feel waxy, syrup-lit, and tactile, but remain flat and orthographic.",
+    "character": "Bright, sweet, and handmade, with a waxen glow and a carefully patterned mechanical regularity.",
+    "surface_rhythm": "Let the hex pattern repeat cleanly edge to edge, with slight hand-painted variation so the grid does not look mechanically stamped.",
+    "lighting": "Reserve the brightest notes for a few upper facets and keep shadows compact inside the repeating pockets, never as a cast shadow."
+  },
+  "preserve": [
+    "It is a single solid cube texture with no openings, fittings, seams, or separate parts.",
+    "The recognizable honeycomb/hex cell pattern must remain the defining silhouette and surface logic.",
+    "The pattern should tile seamlessly across the full face without introducing borders or icons."
+  ],
+  "avoid": [
+    "Do not add wood grain, metal hardware, labels, or any container-like opening.",
+    "Do not turn it into a jar, hive box, or patterned fabric."
+  ],
+  "faces": {
+    "minecraft:block/honeycomb_block": {
+      "part": "entire cube face",
+      "direction": "a seamless grid of packed hexagonal comb cells, with raised amber rims and recessed honey pockets repeating across the whole sprite"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "51f5369f15901a152eea95ad4d2fc460206ea94b2107c3da2b61d11286615190",
+    "suggested_materials": [
+      "wax"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "0e39fd75f4347e1efc8e251133f5daf93faf3b73a121b73a87eda9cc577c335f",
+      "art_direction": "57d4acb30fd6c45800a8cd6052223f5afebd2a80282ffdb63ea77a36a668bf5b",
+      "preserve": "c30336d24e4b98301d5194231cf465327dd1a21489bcfacfa329e0bb74835b38",
+      "avoid": "cc397646ea3cf1b7ece713ab005199d1c53ef4f3de3184838236e6b98478b537",
+      "faces": "adb5c7339b3a311d962bb074fe2cd060d735958f320ad8cdd86f16e6b107c26c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "asset": "create:block/limestone",
+  "name": "Limestone",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A plain limestone block for a Create stone palette, read as a solid square masonry surface with no openings, fittings or special state. Its silhouette is an even cube face meant to tile seamlessly with copies of itself.",
+  "art_direction": {
+    "composition": "Broad stone planes with soft chipped facets and faint layered bedding, arranged as a quiet repeating mineral surface. Keep the block visually flat and usable as a neutral building stone rather than a carved or assembled object.",
+    "palette": "Pale limestone cream, warm grey-beige and muted chalky tan, with slightly darker seams and gentle mottling.",
+    "details": "Use subtle porous speckling, softened fracture marks and a few quiet tonal patches to suggest sedimentary stone. Shadows should stay minimal and local, with the face remaining evenly lit and easy to repeat.",
+    "character": "Dry, calm and utilitarian, like clean cut limestone from a quarry wall.",
+    "surface_rhythm": "Let the texture breathe with large restful areas broken by a few soft mineral streaks and tiny pits.",
+    "edge_treatment": "Keep the edges crisp in the UV but avoid any ornamental bevel language; the block should feel like a plain cut stone."
+  },
+  "preserve": [
+    "Single limestone cube texture with no visible openings, hardware or separate top/bottom features.",
+    "Neutral, pale sedimentary stone look that reads clearly as limestone.",
+    "Seamless block surface suitable for repeating beside copies of itself."
+  ],
+  "avoid": [
+    "Do not add bricks, tiles, carved decoration, cracks that imply breakage, or any metal fittings.",
+    "Do not introduce perspective, framing, text, labels or a scene background."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/limestone": {
+      "part": "full block face",
+      "direction": "A pale limestone surface of broad cream-grey stone planes with soft cloudy mottling, tiny pits and faint horizontal bedding bands. The whole sprite is a continuous mineral skin with no special inset parts or openings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "233aa09005d65d535e7f1db8df81457956a6a3cdb316f453fdc2995a8cdc5a38",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "41b59e94e2a3c03e084024ba1814eb87eaf196bbd9e06a4380ea51a2f46514ea",
+      "art_direction": "e748965d87931587728093c2dcb074ea27c37a7b6a3f9a499018b717fdf9a4a2",
+      "preserve": "afe910a73a97b61d6106dc38bb1822ea6d4de555c261358aab62a740c22c7ce2",
+      "avoid": "c75b41cc77d5bd7008a00dc87bd3247f676355e5ec050f61c453173c4389febc",
+      "faces": "3388b98f7d7fc4e0a7cf1a6652eff862bb02c863679dd24b46d8efb50a7e34e4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

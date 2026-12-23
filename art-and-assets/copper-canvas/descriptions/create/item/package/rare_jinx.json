@@ -1,0 +1,60 @@
+{
+  "asset": "create:item/package/rare_jinx",
+  "name": "Rare Jinx",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "stained_timber",
+    "iron"
+  ],
+  "identity": "A bundled parcel or package wrapped in wood-toned paper with a dark band around its middle and a tied cord or seal on the front. It reads as a compact rectangular cargo item with flat top, bottom, two broad side panels, and a distinct central wrap that keeps the silhouette readable.",
+  "art_direction": {
+    "composition": "Keep the object as a neat upright boxy bundle with straight edges and a slightly thicker wrapped middle. The front face should show the dark band and tied fastener, while the opposite face stays simpler with vertical wrapping seams and no extra hardware.",
+    "palette": "Use warm tan parchment and pale kraft paper, with a charcoal-to-slate band, muted grey fastening, and small touches of dusty beige shading. Keep the contrast crisp but subdued, like a labeled shipping parcel translated into a clockwork-fantasy package.",
+    "details": "Emphasize layered wrapping, faint fold lines, and the difference between the tighter banded middle and the looser paper above and below it. Add only modest edge wear and a few inked contact shadows where the cord and band press into the parcel.",
+    "character": "A curious rare delivery with a slightly mischievous, enchanted-market feel, but still plainly a handled package. It should look hand-wrapped, practical, and a little secretive rather than decorative.",
+    "front_emphasis": "Make the front panel’s dark wrap and central knot the strongest identifying feature, with the pale top tab visible above it.",
+    "side_clarity": "Let the side faces read as folded paper or wood-grain wrapping with simple vertical structure and no emblem or text."
+  },
+  "preserve": [
+    "Upright rectangular parcel silhouette.",
+    "Dark horizontal band around the upper-middle/front area.",
+    "Visible tied or knotted fastener on the front lower area.",
+    "Simple wrapped faces without added openings, handles, or labels."
+  ],
+  "avoid": [
+    "Do not add a flap, lid, pocket, or any functional opening.",
+    "Do not introduce text, stamps, or decorative symbols.",
+    "Do not turn it into a bottle, crate, or sack shape."
+  ],
+  "faces": {
+    "create:item/package/rare_jinx": {
+      "part": "top cap",
+      "direction": "A small pale tan top surface with a neat central seam and soft fold at the edge, reading as the parcel’s wrapped crown rather than a lid."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact construction of the front fastener is slightly ambiguous; treat it as a tied cord or wrapped seal.",
+    "The material reads partly like paper and partly like thin wood-plank wrapping; keep the surfaces warm and fibrous rather than metallic."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b954d3359aa4bd547a3190345463eaa2afb842d5206e6f3906cc156c1a9cc9d2",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "48b3718ad05b80ebf0d17281208cebcf88a86a295677b0b8ec610e8961136118",
+      "identity": "9e7406d441396702da4862dbabf43000aee28e9c214c3fc75b56987d3fd5e4ed",
+      "art_direction": "ce673fa0cf055090d7a764b63773c6bb63d91040e20d3acc2cc552d1990bbb9c",
+      "preserve": "4471eaf5ba297d1a74d766109c6ba5dabf3cc16ac94cd57787ebacbc51825c48",
+      "avoid": "1ac792125cc3c960f7646e1cbeca3e6f751eb67ad89305eac40f103086cc3fef",
+      "faces": "7543e41803998c23fefa738bb18ebae8b47ffae17d4177685a449ac5e53a6185",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "765c4dbceb33d9dcf24cb5bd60ee33f088256bc0206ca1c132e38fe9b0c1139c"
+    }
+  }
+}

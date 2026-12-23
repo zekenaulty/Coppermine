@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/oak_sign",
+  "name": "Oak Sign",
+  "family": "items.goods",
+  "materials": [
+    "honey_oak"
+  ],
+  "identity": "An oak sign on a short post, shown front-on as a flat hanging board with a centered stem below. The board is a simple rounded rectangle with the support descending from the middle of the bottom edge, and the face is blank except for the wood grain pattern.",
+  "art_direction": {
+    "composition": "Keep the sign as a single readable wooden silhouette with a broad upper panel and a narrow vertical post. Paint it as a warm crafted placard with clear plank-like grain, slightly darker edge shading, and a clean empty face for player use.",
+    "palette": "Warm honey oak with muted tan highlights, deeper brown joints and soft amber midtones. Use subtle variation in the board and post so it feels carved from one piece of wood rather than printed.",
+    "details": "The face should stay mostly clear and plain, with only the wood texture and a few simple darker grain bands. Preserve the centered lower stem and the compact square-ish board proportions so it reads instantly as a sign icon.",
+    "character": "Calm, handmade, and lightly weathered, like a small workshop marker cut from polished oak. Give it a tidy Victorian-mechanical neatness rather than rustic roughness.",
+    "shadow": "Use only small contact shadows where the post meets the board and within the grain recesses; keep the rest evenly lit.",
+    "surface": "Let the grain flow horizontally across the signboard and vertically down the post, with gentle hand-planed facets and no extra fittings."
+  },
+  "preserve": [
+    "Single oak sign silhouette with a rectangular board and centered vertical stem.",
+    "Blank front-facing icon with no text, emblem, hole, strap, or metal hardware.",
+    "Warm wood coloring and visible oak grain layout.",
+    "Readable separation between the larger top board and the narrow lower post."
+  ],
+  "avoid": [
+    "Any added lettering, symbols, nails, rings, chains, or decorative border.",
+    "Changing the object into a hanging plaque, direction board, or framed tablet.",
+    "Adding openings, sockets, hinges, or extra parts not present in the original."
+  ],
+  "faces": {
+    "minecraft:item/oak_sign": {
+      "part": "signboard face",
+      "direction": "A flat wooden panel with horizontal oak grain, slightly darker edge bands, and a few blocky grain patches; the surface is plain and unlettered with no opening or glass."
+    }
+  },
+  "shared": [
+    "minecraft:block/oak_planks"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bcb9587f203719e3eee1d18f19e239b0e77b2fe68ebbda2934db676275d8153c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "14b7261e92f4b559fa582cbe61e7a67cfb57a92da9d95b0739c12e0e0f3a349e",
+      "identity": "623f9888c0aed851fadd8b17e41f65c844317a0e9fa1e48b89abebaad4652175",
+      "art_direction": "af00772bb8e6f7f397792b110d3ea2f686ca90ebc56072d82868a4410f935f4a",
+      "preserve": "e10e79e3d9fb9b568c04134082594de08c85337a35a05953805fb801d5b5b12b",
+      "avoid": "624ac7f0bb7d3beb3ccc5aae443694ed135174b3abd8b038f13a8ddeae8cd0cb",
+      "faces": "5748944bdbe0ac250bba7170339ffec9cfae519583c3d3658045ac1b150ba45b",
+      "shared": "805283de3f6395ecc24df9a23ff4eedb2f69deac7d7e4bba93ecef9e1716576f",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

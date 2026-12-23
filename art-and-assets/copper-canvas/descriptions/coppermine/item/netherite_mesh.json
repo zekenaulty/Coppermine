@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/netherite_mesh",
+  "name": "Netherite Mesh",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "gold"
+  ],
+  "identity": "A small square netherite mesh item, shown as a flat woven metal lattice with a dark border and a pale central weave.",
+  "art_direction": {
+    "composition": "Keep the object as a compact 16x16 inventory icon with a square outer frame and an open lattice filling the center. The mesh should read as layered strips crossing in a tight grid, with brighter edge caps at the corners and a darker surround that keeps the silhouette crisp.",
+    "palette": "Deep charcoal and warm grey for the frame, with pale metallic silver-beige in the weave and a few muted violet-magenta accent pixels from the original sprite’s glow-like highlights. Use high contrast only at the edges and crossings, leaving the middle soft and even.",
+    "details": "Paint the outer rim as a heavy dark metal band with lighter corner blocks, then fill the center with a simplified crisscross mesh of broad strips and small square openings. The weave should feel forged and slightly worn, with subtle variation in each strand and no extra tools, handles, or attachments.",
+    "character": "Sturdy and industrial, like a refined clockwork component meant to be durable rather than ornate. It should feel compact, dense, and mechanically useful, with a clean emblem-like readability.",
+    "surface_treatment": "Use chunky faceted shading on the metal strands and a few tiny wear breaks on the brightest edges, while keeping the center open and readable.",
+    "style": "Let the net feel hand-forged and slightly ceremonial, with restrained accents that echo heat-darkened metal and polished contact points."
+  },
+  "preserve": [
+    "Square item silhouette.",
+    "Dark outer border with lighter corner blocks.",
+    "Central woven mesh pattern with open gaps.",
+    "No added fittings, sockets, or handles."
+  ],
+  "avoid": [
+    "Do not turn it into cloth or rope.",
+    "Do not add a 3D perspective or background.",
+    "Do not fill the central openings with solid material.",
+    "Do not add text, symbols, or extra mechanical parts."
+  ],
+  "faces": {
+    "coppermine:item/netherite_mesh": {
+      "part": "front",
+      "direction": "The full item sprite shows the square outer rim and the central mesh body together, so paint it as one compact woven metal token with a dark border enclosing the lattice."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "372470e8da3471cfdb12185174db3b86e8f3e4783d650561254b93551eb9a412",
+    "suggested_materials": [
+      "darkened steel"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "ca039595ddc469ee8a57d410ae008f83d46eda3adf728a8fdf739c608ffa8ccd",
+      "identity": "55b63c61972b3349f2b4e3d0eac5fc631c73c05555afa2fc9d2ceb81bf66764d",
+      "art_direction": "c3c31f2d4d05928a17a5b06b8b84229621a01a0a138cc0eb789afebc3ea969c6",
+      "preserve": "6383bd1d3496d514b6a81ec98bfc153371e5f4f06e43342c4c7f3b52ed018d2e",
+      "avoid": "acf51b743dd495d1286716ca0cc5d4ef150aaef86103d2f0835d560d19a6a56e",
+      "faces": "9e6848d446283b98e3075b4e387163c8f94449e102fc36af1b29bfb3f1fd50d3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

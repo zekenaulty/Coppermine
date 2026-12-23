@@ -1,0 +1,109 @@
+{
+  "asset": "minecraft:block/pointed_dripstone",
+  "name": "Pointed Dripstone",
+  "family": "terrain.rock",
+  "materials": [
+    "stone",
+    "soil"
+  ],
+  "identity": "A pointed dripstone stalactite/stalagmite segment, tapering to a narrow spike and varying between base, middle, frustum, tip, and merged-tip states for up and down orientations.",
+  "art_direction": {
+    "composition": "Paint it as a slim mineral spear with faceted, irregular sides and a central ridge of lighter stone against darker flanks. Keep each variant's silhouette distinct: broadest at the base pieces, slimmer through the middle, and sharply pointed at the tip pieces.",
+    "palette": "Use warm grey-brown stone with muted umber shadows and a pale sandy mineral highlight, keeping the colors earthy and dry. Let the lighter face read as chalky rock while the darker side carries deeper mineral staining.",
+    "details": "Give the surface broken, chipped planes and subtle layered deposits rather than smooth polish, with small angular facet breaks that emphasize its brittle geology. The merge tips should feel slightly blunted or joined, while the non-merge tips end in a clean, narrow point.",
+    "character": "Dry, sedimentary, and a little brittle, like a mineral spike grown in slow layers from cave drips. The overall mood should be natural and quiet, with strong shape readability over surface fuss.",
+    "shading": "Group the form into a light front plane and a darker receding plane, with only a few compact shadow shapes to keep the taper legible.",
+    "edge_quality": "Use crisp, irregular contour breaks and tiny chipped notches along the silhouette, especially where the spike narrows."
+  },
+  "preserve": [
+    "A single pointed mineral form with separate textures for down and up orientations.",
+    "Distinct base, frustum, middle, tip, and tip-merge states that keep the original taper and silhouette.",
+    "Transparent empty space around the shape, with no added attachments, sockets, or openings."
+  ],
+  "avoid": [
+    "Do not add cracks that read as functional seams or metal fittings.",
+    "Do not turn the object into a crystal, tooth, candle, or stalactite with decorative ornament."
+  ],
+  "faces": {
+    "minecraft:block/pointed_dripstone_down_base": {
+      "part": "downward base section",
+      "direction": "A broad upper chunk of mineral mass tapering downward into the start of the spike, with a fuller left side and darker right side. The sprite shows a solid rock body with no opening, just layered stone planes and an uneven pointed lower end.",
+      "kind": "guided"
+    },
+    "minecraft:block/pointed_dripstone_down_frustum": {
+      "part": "downward frustum section",
+      "direction": "A tapered intermediate segment that narrows more aggressively than the base, with one broad side and one slimmer side. It shows layered stone shading along the length and a clean downward taper with no opening.",
+      "kind": "guided"
+    },
+    "minecraft:block/pointed_dripstone_down_middle": {
+      "part": "downward middle section",
+      "direction": "A slimmer central shaft of the hanging spike, still faceted but more uniform than the base or frustum. The sprite reads as stacked mineral planes with a narrow downward taper and no opening.",
+      "kind": "guided"
+    },
+    "minecraft:block/pointed_dripstone_down_tip": {
+      "part": "downward tip",
+      "direction": "A single sharp hanging point that narrows to a fine end. The sprite shows a compact rock wedge with a crisp pointed bottom and no opening.",
+      "kind": "guided"
+    },
+    "minecraft:block/pointed_dripstone_down_tip_merge": {
+      "part": "downward merged tip",
+      "direction": "A bluntly joined hanging tip with the same narrow spike shape but a slightly merged end. The sprite shows a short stone point with a softened terminal edge and no opening.",
+      "kind": "guided"
+    },
+    "minecraft:block/pointed_dripstone_up_base": {
+      "part": "upward base section",
+      "direction": "A broad lower chunk of mineral mass tapering upward into the spike, with the fuller body below and the point above. The sprite shows layered rock planes and a solid upward end with no opening.",
+      "kind": "guided"
+    },
+    "minecraft:block/pointed_dripstone_up_frustum": {
+      "part": "upward frustum section",
+      "direction": "A tapered intermediate segment that narrows toward the top more than the base piece, with angular mineral shading on both sides. It is a solid rock shaft with an upward taper and no opening.",
+      "kind": "guided"
+    },
+    "minecraft:block/pointed_dripstone_up_middle": {
+      "part": "upward middle section",
+      "direction": "A slimmer central shaft of the rising spike, more even and elongated than the base or frustum. The sprite shows a narrow stone taper with no opening and a pointed upper end.",
+      "kind": "guided"
+    },
+    "minecraft:block/pointed_dripstone_up_tip": {
+      "part": "upward tip",
+      "direction": "A single sharp rising point that narrows to a fine end. The sprite shows a compact rock wedge with a crisp pointed top and no opening.",
+      "kind": "guided"
+    },
+    "minecraft:block/pointed_dripstone_up_tip_merge": {
+      "part": "upward merged tip",
+      "direction": "A bluntly joined rising tip with the same narrow spike silhouette but a slightly merged terminal point. The sprite shows a short stone point with a softened upper end and no opening.",
+      "kind": "guided"
+    },
+    "minecraft:item/pointed_dripstone": {
+      "part": "inventory icon",
+      "direction": "A slender pointed mineral spike shown as a single item, tapering to a sharp tip with a broader root end. It reads as a solid stone shard with no opening, floating cleanly against transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact boundary between stone and sediment is stylized; keep it earthlike but simple.",
+    "The item icon may read slightly differently from the block textures, but it should still be recognizably the same pointed mineral form."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "55e9236b0681fd4f18b756f16df379067d40c0ac5478f3b9d07ce1f95ef7ec9c",
+    "suggested_materials": [
+      "limestone"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "1283d0e2437c46592c21090d02a246e1a901b30a6b1596fd5180cf6a257b04c4",
+      "identity": "8df095d23748312ee7347d6334b97dc24b96eecbda402c0c1cf067234ddd49ca",
+      "art_direction": "2c52e63ce0c80b48284a7afdd3f2077a8e58409cba0ebd95ce4845ebdae3a530",
+      "preserve": "7d78e9005bed0f97b06b3650092e19ee8b015d1b35a24349e50086bc26cb7469",
+      "avoid": "2241fb3900a11e651cbacdd73244670e90e29f2e6e5ff9af8cc4aad07d0d69ee",
+      "faces": "1d7b294df75b61ab2b74f10e3245bef6803246b84880dfea42d870ac431f24a3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "104cfb200c7c248eb12d38b4139ae8b9a68b2024c465bd561e9428b151c9208d"
+    }
+  }
+}

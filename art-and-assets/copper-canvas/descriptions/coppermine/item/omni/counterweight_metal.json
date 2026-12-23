@@ -1,0 +1,54 @@
+{
+  "asset": "coppermine:item/omni/counterweight_metal",
+  "name": "Counterweight Metal",
+  "family": "items.materials",
+  "materials": [
+    "copper",
+    "iron"
+  ],
+  "identity": "A small hanging counterweight made of metal, shown as a single compact inventory icon with no visible holes, straps, or markings. Its silhouette is a simple rounded weight form, centered and read as a solid chunk of hardware.",
+  "art_direction": {
+    "composition": "Paint it as a dense, slightly faceted metal weight with a simple blocky mass and softened edges. Keep the form quiet and utilitarian, with only modest bevels and surface wear to suggest mass.",
+    "palette": "Use warm salmon copper as the main body with muted grey iron accents and shadowing, and keep the overall value mid-dark so it reads as heavy. Let the brightest touches sit only on the most exposed edges and corners.",
+    "details": "The sprite should read as one solid counterweight piece, with subtle planar breaks and a little hand-worn polish where it would be handled. Keep the shape compact and centered, with no extra fittings or openings introduced.",
+    "character": "Sturdy, balanced, and practical, like a machined weight from a clockwork workshop. It should feel engineered rather than decorative.",
+    "surface_treatment": "Use small chamfers, soft scratches, and restrained contact highlights to suggest mass and metal density."
+  },
+  "preserve": [
+    "Single compact counterweight shape",
+    "No visible openings, ports, or straps",
+    "Centered silhouette with clear heavy hardware read"
+  ],
+  "avoid": [
+    "Extra holes or sockets",
+    "Chain links, loops, or hanging hardware",
+    "Decorative engraving or markings"
+  ],
+  "faces": {
+    "coppermine:item/omni/counterweight_metal": {
+      "part": "The entire icon surface of the counterweight body",
+      "direction": "all sides visible in the atlas sprite as one solid metal mass; paint it as a rounded copper weight with iron-toned shadow planes, subtle bevels, and no cutouts or separate fittings"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7ff399be3c39b7e23e10e7c253768b92038403c13e604004ee5295d8aa9358bf",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "1564d6052d23209e71b7c5fc6b822b32ecbdfd14f5d8c4c561a7bd104c40ad53",
+      "identity": "db04dc8b1ead7ed42cbacb55a723ef4345d26b2e28184b975597a81f19cc3132",
+      "art_direction": "65df23e4945d8d8d4da3532ce8b6222ab44fd9907f40a0fd4df1c78d7a49629c",
+      "preserve": "ef4e0fd4b039472620b52fe865c65ee27af5bc84d1f751c8182fd21ceccaf267",
+      "avoid": "775867b22ad9d1d6ba79a0fcafff53e3b03fc3df1a9df375a5e744fbe43d4c76",
+      "faces": "ae86ec864daa4a8447d9f889e05a1fae71c0b179c99d7e907ef1bceaa83908f1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

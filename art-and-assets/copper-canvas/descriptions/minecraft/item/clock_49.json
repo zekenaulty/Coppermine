@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/clock_49",
+  "name": "Clock 49",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "andesite_alloy"
+  ],
+  "identity": "A small round pocket clock or watch face, seen front-on as a simple circular bezel around a dark dial with a bright golden lower half and a blue-gold upper accent. It reads as an icon of a clock rather than a full device, with no hands, numbers or exposed mechanism shown.",
+  "art_direction": {
+    "composition": "Keep the compact circular silhouette and the clear contrast between the dark upper dial and the luminous lower face, with a warm metallic rim wrapping the whole object. Make it feel like a refined clockwork medallion, not a literal printed watch illustration.",
+    "palette": "Rich gold, amber and brass with a deep charcoal dial, a small band of cool blue accent near the top, and a few pale highlights on the rim.",
+    "details": "Use chunky but elegant metallic facets, darker seams where the rim overlaps the dial, and a softly brushed glow across the lower face. Preserve the simple icon-like readability at small size, with the centre staying mostly open and dark above the bright lower sweep.",
+    "character": "A polished, slightly whimsical timepiece with a treasure-like shine and a compact mechanical charm.",
+    "lighting": "Place the brightest highlight on the lower gold arc and keep the upper dial comparatively muted and shadowed.",
+    "edge_treatment": "Let the outer ring read as a continuous metal bezel with only small breaks of darker jointing, never as separate attachments."
+  },
+  "preserve": [
+    "Circular watch-like silhouette.",
+    "Dark upper dial area and bright golden lower area.",
+    "Small cool blue accent near the top-left of the face.",
+    "Continuous metallic rim around the edge.",
+    "No numbers, hands, or readable markings."
+  ],
+  "avoid": [
+    "Extra gears, chains, hinges, or protruding hardware.",
+    "Needles, numerals, tick marks, or text.",
+    "A square or rectangular body."
+  ],
+  "faces": {
+    "minecraft:item/clock_49": {
+      "part": "entire inventory icon",
+      "direction": "A round gold-and-brass clock face with a dark upper dial, a bright yellow lower sweep, and a small blue-gold highlight near the top edge, all contained within a continuous metallic rim."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The object may represent a generic clock icon rather than a specific wearable watch form."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6301d19210dfa2641f8dcf0d560f7a565da96b91ee228f3b8b4145e2a60829aa",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f92d861f4273f1f9180fc4a2d02c1e9c6f54eeaad186084c3f4d6ef24ff5a371",
+      "identity": "d4aa858babbc7bc3e5ef380e946381c366e73804051d1dd20c1f91fabe2ae093",
+      "art_direction": "ff2a0ed7a5f3814c9a2863889073d41d76b9ce174264fe84c9c071d14ba8e272",
+      "preserve": "5d82be1a61eaf2d131d3cbabf1207aebf5e1386a418f1169e384fa93fee2e200",
+      "avoid": "05833f11981573a229d140d0bb6aa121e40a2e49ba9587c65c32b42762889231",
+      "faces": "4f529cc152425c47a7f5eecf75204b295d8686f90d35c2d92f4283c54f1200b8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "dd0cf46c5c14c0dcfd2ad32f10d8168e2121aee2e88c75bd5cbbe89fdd1dfd02"
+    }
+  }
+}

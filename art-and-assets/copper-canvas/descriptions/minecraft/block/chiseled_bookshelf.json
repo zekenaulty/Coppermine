@@ -1,0 +1,68 @@
+{
+  "asset": "minecraft:block/chiseled_bookshelf",
+  "name": "Chiseled Bookshelf",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak",
+    "stained_timber"
+  ],
+  "identity": "A chiseled bookshelf: a waist-high wooden shelf block with a carved front divided into six book slots, shown with empty and occupied states. The front keeps two horizontal rows of three openings, while the side and top are solid timber panels with shallow carved geometry.",
+  "art_direction": {
+    "composition": "Build it as a compact box of warm plank wood with darker carved recesses, using clean rectangular divisions and shallow stepped relief. Keep the front readable as a shelving face, with the slots as dark inset openings and the occupied state as a neat row of colored book spines.",
+    "palette": "Honey oak and muted brown timber, with deep shadowed slot interiors and a few brighter golden edges on the frame. The occupied state adds small vivid book colours—teal, green, gold, violet, magenta, blue, and red—kept as compact blocks inside the openings.",
+    "details": "The empty front shows six dark cubby openings arranged in two rows of three, framed by a lighter wooden border. The occupied front keeps the same slot layout but fills each opening with tightly packed book spines in simple blocky color bands, while the side and top textures stay plain carved wood with subtle paneling.",
+    "character": "Crafted, orderly, and slightly ceremonial, like a workshop cabinet made for valuable reference volumes. Give it a hand-finished, clockwork-world warmth rather than rustic roughness.",
+    "carving": "Use broad angular cut marks and shallow bevels to imply the chiseled pattern without adding extra hardware or latticework.",
+    "books": "Treat the books as compact vertical color blocks with minimal spine detail, so the occupied state reads clearly at a glance."
+  },
+  "preserve": [
+    "The front face must keep six book slots in two rows of three.",
+    "The occupied version must show filled slots, while the empty version keeps the same openings dark and clear.",
+    "The side and top remain solid wood surfaces without added openings, drawers, or fittings."
+  ],
+  "avoid": [
+    "Do not add hinges, handles, metal straps, labels, or extra compartments.",
+    "Do not turn the front openings into glass panes or deep cabinets beyond the original shallow slot layout."
+  ],
+  "faces": {
+    "minecraft:block/chiseled_bookshelf_empty": {
+      "part": "front shelf face",
+      "direction": "A warm wooden front with two horizontal rows of three dark rectangular slot openings, each opening recessed into the frame and left empty."
+    },
+    "minecraft:block/chiseled_bookshelf_occupied": {
+      "part": "front shelf face",
+      "direction": "The same six-slot front, but each opening is filled with compact book spines in bright varied colours, packed into neat vertical blocks within the recesses."
+    },
+    "minecraft:block/chiseled_bookshelf_side": {
+      "part": "side panels",
+      "direction": "A solid carved wood side surface with broad plank-like sections and shallow chiseled relief, no openings or inserted books."
+    },
+    "minecraft:block/chiseled_bookshelf_top": {
+      "part": "top and underside panels",
+      "direction": "A plain wooden cap and base surface with the same warm board texture and subtle carved divisions, kept solid and uninterrupted."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ceab197b2982baf58f9f244141bf42d558f1519f6bb65e15af12f129286851b6",
+    "suggested_materials": [
+      "oak"
+    ],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "aad8c0fa840b901536a24ab971b6f8f100f8a4872395d97e4293de6c50d0a86e",
+      "identity": "7551f45198b85c419c044139ca16f00ead9d8c65ba7ae78d1775e4ded33811fd",
+      "art_direction": "84c4586d7a1ca2317d5679d2b663c04367a6951224d0820cdf6b3b0e1ea9d98c",
+      "preserve": "99e4b3b3d8e998ac837dd54ed5ced947985b19276baa3d3aa83358e24bdba975",
+      "avoid": "4b27ccc208b8a57395d0edb5bda24fdc2496649156aad3ba78e3220dec016a74",
+      "faces": "dfdff71889cb8cb946d6a6bd1bf4e63c0ea9c02cbe501844cca86145fdf06a7f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

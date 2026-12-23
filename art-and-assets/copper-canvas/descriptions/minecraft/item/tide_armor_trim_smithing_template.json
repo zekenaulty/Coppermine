@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/tide_armor_trim_smithing_template",
+  "name": "Smithing Template",
+  "family": "items.goods",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A smithing template item shaped like a small faceted ceremonial plate or shard, with a rounded top and a slightly tapered lower end in a simple front-on inventory silhouette. It reads as the Tide armor trim template by its cool turquoise mineral look and single centered motif-like form.",
+  "art_direction": {
+    "composition": "Paint it as one compact, cut-gem object with stepped polygonal facets and a softly irregular outline, keeping the silhouette broad at the top and narrowing slightly below. Use bold facet planes and a few darker overlap shadows to give it a hand-cut, manufactured relic feel rather than a flat icon.",
+    "palette": "Sea-glass turquoise, aqua, and blue-green with deeper teal shadows and pale mint highlights. Keep the value range luminous but subdued, like polished crystal under even light.",
+    "details": "The sprite shows one solid item with no holes, fittings, text, or separate parts, only angular color breaks that imply cut facets. Preserve the clear bright center, darker outer edges, and the overall smooth rounded-triangle outline.",
+    "character": "Elegant, aquatic, and ancient-tech, like a treasured template carved from cooled magical glass. It should feel refined and slightly precious, not rugged or mechanical.",
+    "finish": "Give the surface a glossy mineral sheen with restrained sparkle in the brightest planes, but no heavy glitter or metallic shine.",
+    "shadowing": "Group the darker tones into a few large facet shadows, keeping the middle luminous and readable at small icon size."
+  },
+  "preserve": [
+    "Single item icon with transparent background.",
+    "Rounded top and slightly narrower lower portion.",
+    "Faceted teal/aqua body with brighter central area and darker outer edges.",
+    "No extra openings, hardware, lettering, or decoration beyond the form itself."
+  ],
+  "avoid": [
+    "Wood grain, metal straps, seams, or any book-like pages.",
+    "Busy patterning or repeated motifs.",
+    "A flat monochrome fill with no facet structure."
+  ],
+  "faces": {
+    "minecraft:item/tide_armor_trim_smithing_template": {
+      "part": "entire item icon",
+      "direction": "A single cut crystal-like template in turquoise and teal, built from broad angular facets with a bright central plane, darker side facets, and a slightly tapered lower end; the sprite reads as one solid translucent mineral object with no openings or attached parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ad2a1d1ac60deda9492e2b9f0ce8ccab5eb15cedd04d719dde50b37b58576e58",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "67e2d4c8b1fd4850e9c9303deade4567750a8cc1586510822d8bc8c8297123ce",
+      "art_direction": "5008b6a0f65a82434641e4d666ff34f43f7535847354040ff086c4cc7041991a",
+      "preserve": "c4926b87b8b6cf3f5050cc9b779895ab8bcb0577aaef7a785f27218c05e1cdbc",
+      "avoid": "c42ebc6c131e54db1a3f7cb385de3f584e322d56cadc1d233fa50ed419d4ca7c",
+      "faces": "300f803caf49896604a25bacb19ae1c4fc6b5f818da5e98f72187e7043a381e7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

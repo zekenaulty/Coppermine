@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/dried_kelp",
+  "name": "Dried Kelp",
+  "family": "items.food",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A single dried kelp leaf, long and slightly curved, with a tapered tip and a broader base, shown as one inventory item on transparent background. It reads as a dark, compressed plant strip rather than a bundle or container.",
+  "art_direction": {
+    "composition": "Paint it as a flat, cut-out leaf strip with a chunky central mass and uneven pointed ends, keeping the silhouette narrow and slightly bent. Use bold shadow blocks to give it a pressed, leathery thickness without adding any new parts.",
+    "palette": "Deep olive-brown and smoky charcoal with muted mossy highlights along a few edges, all kept low-saturation and earthy. Let the form sit in a warm dark range with only small lighter accents to separate planes.",
+    "details": "Keep the surface simple and dried, with a few angular facets and soft irregular edges that suggest shriveled leaf tissue. The item should feel flat and edible, with no gloss, no moisture and no decorative markings.",
+    "character": "Dry, brittle, and sea-plant rustic, like a preserved food item from a clockwork coast. It should feel humble and utilitarian rather than fresh or lush.",
+    "lighting": "Use even illumination with only small contact shadows to describe the item's folds and thickness.",
+    "shape": "Preserve the elongated leaf-like silhouette and the small raised nub at the top."
+  },
+  "preserve": [
+    "One isolated dried kelp item only.",
+    "Long narrow silhouette with a slightly curved body.",
+    "Small top protrusion and darker lower taper.",
+    "Transparent background with no frame or scene."
+  ],
+  "avoid": [
+    "Do not turn it into a bundle, stack, container or tool.",
+    "Do not add stems, veins, labels, water drops or decorative patterns.",
+    "Do not make it bright green or wet-looking."
+  ],
+  "faces": {
+    "minecraft:item/dried_kelp": {
+      "part": "entire item silhouette",
+      "direction": "A single dark dried leaf strip with a thicker central body, a small nub near the top, and a tapered lower end; the sprite shows no opening or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c5d506abaeb86878abc313630ed251d64f22dcb8571d5878183b32615bc8afba",
+    "suggested_materials": [
+      "seaweed"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "52d69cc76a806f39f40376a01550378a5e7dde3a09759bf402fc3fa326f767ce",
+      "art_direction": "347d64e6a8287fe69ee6e194a5d0c3e50c195848e1cd2d2d7afc157e5b9bd31f",
+      "preserve": "1e14d91188bedcb23dde5a0a235ee68f9b760615754d1b3e7fd978fdff28033a",
+      "avoid": "f4314940210a4d46d81aba187e3fbdb3bf45a69b11955707fd72b35ad359badf",
+      "faces": "eeb2e69f63523caa49d1ff313345a65332938d8dded8248e552b363c46697568",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "create:item/cardboard_boots",
+  "name": "Cardboard Boots",
+  "family": "items.wearables",
+  "materials": [
+    "paper",
+    "bark"
+  ],
+  "identity": "A pair of simple cardboard boots shown as an inventory icon, with two separate boot shapes side by side and no laces, buckles, soles or extra hardware. Each boot is a blocky, front-facing cutout with a square cuff and a short foot below it.",
+  "art_direction": {
+    "composition": "Paint the boots as flat carton cutouts with crisp comic contours, each boot occupying its own compact silhouette. Keep the two-piece arrangement and the plain, utilitarian shape readable at a glance.",
+    "palette": "Use warm tan, beige and muted brown with slightly darker crease tones and lighter worn panels, keeping the look dry and fibrous. Let the shading stay modest and boxy, with a few broad tonal steps rather than detailed rendering.",
+    "details": "Show a cardboard-like body with simple folded planes, faint fibre grain and slightly darker edge seams. The upper openings and the ankle-to-toe block shapes should stay clear, but there should be no added stitching, straps or metal parts.",
+    "character": "Plain, handmade, and a little flimsy, like improvised gear assembled from packing material.",
+    "surface": "Suggest corrugated paper thickness through soft layered edges and subtle panel breaks, not through visible corrugation lines.",
+    "shading": "Use one or two compact shadow shapes per boot to keep the form legible without making it look weighted like leather."
+  },
+  "preserve": [
+    "Two separate boots in one sprite, spaced apart horizontally.",
+    "Front-facing inventory icon layout with each boot upright and blocky.",
+    "Simple cardboard silhouette with a cuffed top and short foot, no visible fasteners."
+  ],
+  "avoid": [
+    "Leather texture, seams or straps.",
+    "Metal eyelets, laces, buckles or soles.",
+    "Any perspective tilt, cast shadow or background scene."
+  ],
+  "faces": {
+    "create:item/cardboard_boots": {
+      "part": "left boot icon",
+      "direction": "A compact tan boot made of plain cardboard planes, with a darker outer edge, a lighter central panel near the ankle and a short squared foot below."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source sprite is very minimal, so the exact fold pattern and toe curvature are inferred rather than clearly visible."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "884bac57abad9bd893139374437234a3b9a4723ef344a4029bf8becbea64aa52",
+    "suggested_materials": [
+      "cardboard"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "bbb8c3c29df9d72a5e14d192c6a97599fb50941ea4faedeed5ab1ed33d61b680",
+      "identity": "740485cc3b4ce65c4dc9d295968fc6a3a3c43b2eb39a78b6883431a71001f98b",
+      "art_direction": "68f66b9e5f31a5110f8b2d1b227d8fa8b996ac96ff2ecba944454deccd846459",
+      "preserve": "a0c66f9b1c549b67c52dce0989a5e217b08a97fca1190dd1f2b6a0af27a0899a",
+      "avoid": "513a52e69c0f29aa38802d5f8c5b2fd22d7ea292f7fa9f3e11e326647413acca",
+      "faces": "29bb23cbe85e4cb390847048ba7585c45ae578e3628f2e19be019cafcfd8c403",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ae220c7d30ba3991d88763b75a410702fa928e55846732195d0cb12276583f66"
+    }
+  }
+}

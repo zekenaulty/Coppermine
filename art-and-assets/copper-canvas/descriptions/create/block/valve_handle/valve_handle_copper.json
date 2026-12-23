@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/valve_handle/valve_handle_copper",
+  "name": "Valve Handle Copper",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A small copper valve handle knob, shown as a compact metal shaft and cap with the handle body centered and a square stem/end visible below. It reads as a simple rotating control with no extra ports, markings, or attached machinery.",
+  "art_direction": {
+    "composition": "A chunky copper body with a narrow central stem and darker mechanical insert, arranged as a clean vertical part sprite with the main mass above and the mounting end below. Keep the silhouette simple and readable, with the handle’s form stepping inward at the center.",
+    "palette": "Salmon copper with warm peach highlights, muted brown-red shadowing, and a small amount of pale grey-green alloy for the inner shaft. Use crisp darker seams and a few soft worn highlights rather than bright shine.",
+    "details": "Show polished contact wear on the copper faces, with subtle edge brightening and darker sheltered seams around the stem. The form should feel machined and hand-finished, with compact chamfers and no decorative ornament.",
+    "character": "Sturdy, utilitarian, and slightly worn from use; a precise workshop control rather than a decorative knob.",
+    "lighting": "Keep the copper evenly lit with small local shadows only, so the handle’s volume reads from facets and seam contrast rather than dramatic shading."
+  },
+  "preserve": [
+    "Single valve handle object with a compact copper head and a centered stem.",
+    "Square lower mounting end remains visible and distinct from the main copper body.",
+    "No added openings, ports, labels, or extra fittings."
+  ],
+  "avoid": [
+    "Do not turn it into a wheel, faucet, or pipe fitting.",
+    "Do not add glass, fire, or open cavities."
+  ],
+  "faces": {
+    "create:block/valve_handle/valve_handle_copper": {
+      "part": "main handle body",
+      "direction": "A compact copper block with a darker square recess-like center impression and soft faceted shading around the edges, reading as the knob’s mass rather than a hollow opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7c770761976c07b8360081ed62b33f6de79cc66f9cce73bbcba8f1c8f2e68452",
+    "suggested_materials": [
+      "copper_alloy"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "08666c782f01409405e954cd8e4259593fa5ffce83f1e63f6c4fdcd4e517f04e",
+      "identity": "433c5c4d029deef84e65f4cd087256bc9fd1768f1c2908872b217fa7789dd681",
+      "art_direction": "391d65b694ee189ae0e7633ec040942bfa3c134b27d93c216cab6bd54ca84860",
+      "preserve": "fb518135f4e3eaa45acb6ff526df490a631c67b27e1d6bd735e7a0a74fdc1313",
+      "avoid": "d4e162575c01dcdd0e169952b1475ea007689f19a06aed419bb09a2ae1243833",
+      "faces": "3b383d784ff72a00bdb3b181a68c3e76e8d3ff8f801dcd8405a093b381ed8e25",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

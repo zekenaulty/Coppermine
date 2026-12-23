@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/chiseled_polished_blackstone",
+  "name": "Chiseled Polished Blackstone",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone",
+    "slate"
+  ],
+  "identity": "A single chiseled polished blackstone block face: a square stone panel with a recessed central carved square framed by a darker border and stepped inner outlines. The block reads as a dense decorative masonry surface with no openings or moving parts.",
+  "art_direction": {
+    "composition": "Keep the square, centered ornamental carving with its nested frame-and-pocket layout, preserving the strong outer border and the darker inner recess. Paint it as a heavy carved stone tile with crisp, symmetrical geometry and only shallow relief.",
+    "palette": "Muted charcoal, smoky violet-grey, and cool blue-black stone tones with soft lighter edges on the carved ridges. Let the recesses stay near-black while the raised lines carry slightly lighter mineral highlights.",
+    "details": "Use chunky chiseled facets and clean mortar-like separations to emphasize the engraved geometry. Add subtle chipped edges, faint mineral speckling, and restrained contact shadows around the inner square.",
+    "character": "Ancient, severe, and architectural, like a ritual stone inset made by exacting hands. It should feel cool, heavy, and carefully polished rather than glossy.",
+    "surface_finish": "Keep the face matte with a lightly burnished stone sheen on the highest ridges only.",
+    "carving_depth": "Make the central carving read as shallow but definite, with stepped grooves that stay readable at small scale."
+  },
+  "preserve": [
+    "Square block face with a centered carved motif.",
+    "Outer border frame around the full tile.",
+    "Nested inner square framing and dark central recess.",
+    "Flat, symmetrical layout with no openings, joints, or extra hardware."
+  ],
+  "avoid": [
+    "Glossy metal reflections.",
+    "Organic cracks or rubble-like breakup.",
+    "Any added symbols, holes, or protruding fittings."
+  ],
+  "faces": {
+    "minecraft:block/chiseled_polished_blackstone": {
+      "part": "main tile face",
+      "direction": "A square polished-blackstone slab with a dark outer rim, a stepped inner frame, and a centered recessed carved square that forms the decorative chiseled motif."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3ac77a6131b487542d4ff21bee752ed8895f91284c6bb52fdac0ca5761827e5d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "288d5fe1bb895e31cfa8e817642ec3d6ae5e250d3091e1b9b9f6005bd2582015",
+      "identity": "a4389e20b91fbf850814660f9e2a2b61497cd3e13ab3a51b2eb8e1a3d1830364",
+      "art_direction": "1e75d7e4af8461f8bdca83d5c53e943f99eb2e1e0c3f0644536526e950ced3c9",
+      "preserve": "66b1eac3391e524fb181a0f49129b2503f2bf3fc6753dafa5e8916045d077378",
+      "avoid": "642bf865b85e41da53ae778e58bd15fce230f197331669827a15f2e4f9414286",
+      "faces": "acc5582e63dae2ab29f1316ce3314329a07a858cd21402c953bf3737d666152b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

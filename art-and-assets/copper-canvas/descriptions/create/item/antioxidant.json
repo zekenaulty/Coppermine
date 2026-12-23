@@ -1,0 +1,57 @@
+{
+  "asset": "create:item/antioxidant",
+  "name": "Antioxidant",
+  "family": "items.materials",
+  "materials": [
+    "crystal",
+    "organic",
+    "stone"
+  ],
+  "identity": "A small wedge-shaped antioxidant crystal or seed-like item, angled up toward the right with a faceted upper mass and a darker tapered lower mass. It reads as a single compact pickup with no openings or separate parts.",
+  "art_direction": {
+    "composition": "Paint it as a hand-worked faceted mineral-organic fragment, with the upper half built from pale chipped crystalline planes and the lower half sinking into a darker rootlike mass. Keep the silhouette compact and triangular, with the brightest face near the top-right edge.",
+    "palette": "Muted olive-grey, pale sage, and dusty brown with a small white highlight and a dark maroon underbody.",
+    "details": "Use crisp angular facets and a few soft tonal steps to suggest a glossy, alive mineral rather than a polished gem. The top edge should catch light strongly, while the base stays denser, earthier, and slightly translucent-looking only by color treatment.",
+    "character": "Quiet, medicinal, and alchemical, like a preserved botanical mineral from a laboratory garden.",
+    "shading": "Group the shading into two bold planes: a brighter upper cluster and a shadowed lower wedge, with minimal tiny accents.",
+    "surface": "Let the lighter surfaces feel smooth and mineral, while the darker sections feel more organic and compressed, without adding veins or markings."
+  },
+  "preserve": [
+    "Single small item silhouette.",
+    "Angled orientation leaning up-right.",
+    "Pale faceted top mass with darker tapered lower mass.",
+    "No openings, sockets, or separate attachments."
+  ],
+  "avoid": [
+    "Leaf veins, stems, or flower parts.",
+    "Mechanical fittings, metal bands, or containers.",
+    "Symmetrical gem cuts or a perfectly round shape."
+  ],
+  "faces": {
+    "create:item/antioxidant": {
+      "part": "whole item icon",
+      "direction": "A compact diagonal sprite made of stacked angular planes, with a pale grey-green crystalline cap at the upper-right and a deeper brown-maroon body tapering down-left. The topmost edge has a small bright highlight, and the lower region is a darker solid mass with no opening or hollow."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f6b2d01052edaf2530c40ba77c83678921f2762e7b27ac4203c5cbda9ed158f2",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "bbee9bed998b34bb28a30345aaeff1dcebc5624895ef11b00befb0370be6f52d",
+      "identity": "105e4408bed28bb3bc2539bc3ae5a5f9712542e1f2fd1f633f2de7a0a83aeeae",
+      "art_direction": "5fdf310d71911e15de5c0648d10379b89aa5d26271138df7ffc7a3fe13b5d230",
+      "preserve": "ed4ffed337f7dfe977aa3820f8031673f5d0657e74c833ae907048638e03b318",
+      "avoid": "2032dada6052d39e043350ca53d171297601c7134cbda46a46e186f5a9d78abf",
+      "faces": "d009729c5a51fece5542e14f45423da9dbb66f30a824e73a48a128c2737e3818",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

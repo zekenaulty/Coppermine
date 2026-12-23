@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/copper_bars",
+  "name": "Copper Bars",
+  "family": "architecture.metal",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A slim copper barred grill, made as a vertical stack of narrow metal slats with a central post and no openings beyond the spaces between bars. It reads as a decorative protective barrier rather than a solid plate, with the bar segments aligned straight and the edge strip running continuously through the full height.",
+  "art_direction": {
+    "composition": "Paint the bars as warm copper planes with a slightly darker central spine and thin vertical divisions, keeping the silhouette simple and symmetric. Let the long slats read as separate metal members through alternating light and shadow bands, with the edge texture reserved for the thin border strip.",
+    "palette": "Salmon copper with peach highlights, muted brown-red shadows, and small bright touches on worn edges; the magenta transparency preview should remain empty space in the final art. Keep the overall tone warm and industrial, with only modest verdigris in seams if desired.",
+    "details": "The main sprite shows two broad copper bar fields split by a narrow central rib, with repeated cutouts and thin vertical members along the full height. The edge sprite shows only the slim middle strip, painted as a plain copper edge piece with a small brighter band through the center and no extra fittings.",
+    "character": "Sturdy and airy, like a forged copper safety grille from a clockwork workshop. It should feel hand-made, durable, and lightly polished where it would be touched.",
+    "surface_treatment": "Use crisp inked contour lines on the bar edges and soft faceted shading on the faces, with the darker color gathering in the recesses between slats.",
+    "readability": "Keep the repeating bar pattern clear at a glance and avoid making the openings look like attached ornaments or holes in a frame."
+  },
+  "preserve": [
+    "Vertical barred grill silhouette with two large side field regions and a narrow central strip.",
+    "Transparent gaps between the bars; no added solid panel behind them.",
+    "Separate edge strip texture that runs the full height and matches the central structural line.",
+    "Copper material throughout, with no hinges, handles, latches, or sockets."
+  ],
+  "avoid": [
+    "Do not turn it into a window pane, fence post, cage door, or grate with extra hardware.",
+    "Do not add bolts, brackets, chains, locks, or decorative motifs not present in the layout.",
+    "Do not imply perspective, depth, or 3D tubing beyond the flat bar arrangement."
+  ],
+  "faces": {
+    "create:block/bars/copper_bars": {
+      "part": "east, west regions of the sprite: the two broad bar panels on either side of the center",
+      "direction": "Each side region is a vertical run of copper bars and intervening gaps, painted as repeating slats with warm highlights on the bar faces and darker seams between them."
+    },
+    "create:block/bars/copper_bars_edge": {
+      "part": "up, down, north, south region of the sprite: the thin edge strip that caps the bars",
+      "direction": "Paint this as a narrow copper edge piece, a straight vertical strip with a subtle brighter seam down the middle and plain metal on either side."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact modeled thickness of the bars is not visible in the sprite, so keep the shading modest and front-facing."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3f0aeffd816311dc8c8a4192f5bb0a32caa8e473cdd24f9c1a58c5a979aee31b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "b1d73586fc7d19788e04a9d455e84819fae852ce2ee117be78bb9dc2308e7037",
+      "art_direction": "1783aba9dfb48860811391dceb66c1d9bcb4d66799e1927d39f03f7eb7e86931",
+      "preserve": "4fd4b350cb7118597367873a0a1ba71aaf9ebf89e79475bb96a4708c0c0ce3d4",
+      "avoid": "cbce2b5b3a61b53080c1d9a7320a2050a0b1e2d27829a22029f7323d6aed3270",
+      "faces": "75b1b848bb012e863a8043eb090019d8b469418a51d043695cd966c44a59f595",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "fedc648c3370381379fad4db52051e9c9e7feb1477833bd90cf2b10ae5d3a536"
+    }
+  }
+}

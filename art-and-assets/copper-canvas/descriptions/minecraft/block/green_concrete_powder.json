@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/green_concrete_powder",
+  "name": "Green Concrete Powder",
+  "family": "terrain.loose",
+  "materials": [
+    "sand"
+  ],
+  "identity": "A single block of green concrete powder, read as loose, compacted mineral dust with an even square silhouette and no openings or hardware. Its sprite is a flat, uniform field of particulate texture with no directional features the player needs to read.",
+  "art_direction": {
+    "composition": "Keep the whole 16×16 sprite as a quiet, nearly uniform granular surface, with soft blocky tonal mottling that suggests pressed powder rather than stone or clay. Use broad, low-contrast patches and a few darker grain clusters so it feels dense but still loose.",
+    "palette": "Olive and muted moss greens, with subdued yellow-green notes and small deeper khaki shadows; overall matte and earthy, never glossy.",
+    "details": "The surface should feel like compacted powder with tiny irregular grains and gentle patch transitions, but no visible seams, motifs, or embedded objects. Let the texture stay calm and evenly lit, with only subtle local variation to avoid a flat digital fill.",
+    "character": "Dry, earthy, and slightly chalky, like settled construction dust tinted by mineral pigments. It should read clearly as a powder block while still feeling tactile and hand-painted.",
+    "surface_rhythm": "Break the colour into soft angular blotches and clustered specks, as if the powder has lightly packed unevenly across the face.",
+    "lighting": "Use minimal shadowing and no edge darkening; the whole sprite should remain evenly illuminated and repeat cleanly."
+  },
+  "preserve": [
+    "A single plain cube-block read from its full face, with no cutouts, openings, or attached parts.",
+    "The object must remain recognisably green concrete powder, with an even loose-material appearance and no added ornament."
+  ],
+  "avoid": [
+    "Do not introduce bricks, slabs, seams, tools, plants, or any other structural features.",
+    "Do not make it look wet, glossy, glassy, metallic, or like solid stone."
+  ],
+  "faces": {
+    "minecraft:block/green_concrete_powder": {
+      "part": "entire block face",
+      "direction": "A flat, full-sprite field of compacted green powder with mottled granular patches and soft blocky variation across the whole square."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5ab3df3d94c1eb779315c831566592cf8654c7a8c719c4341fae9b6de31704cd",
+    "suggested_materials": [
+      "None"
+    ],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "8b4f0eae58009470eea930c27b5b62b8907bb5d91d3aabe0410531b20709b66e",
+      "identity": "7cff314460b96ed4778cded4f3497f567140db3beb07f958a763082807b7e902",
+      "art_direction": "a1393860bf8edaceca98966d7402faa6da2ed4be277c425dc736543250c07fbf",
+      "preserve": "309aabedd4e402b592101a4c135f4c7218be69d83efa0293c502fe2db66bc9da",
+      "avoid": "96e652d006637429f4ac6088eae6c4799bf2ddea4ae49a87cb579d5472e29244",
+      "faces": "b09d8a1355ec6db8ba3be3df8b6a7cbbb6c88a14a32ddf2bccd51e993f3ce333",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

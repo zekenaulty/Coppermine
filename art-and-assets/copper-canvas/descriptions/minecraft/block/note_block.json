@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/note_block",
+  "name": "Note Block",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak",
+    "stained_timber"
+  ],
+  "identity": "A wooden note block: a compact cube of plank faces with no openings, fittings, or moving parts. It reads as a solid instrument box, with the same board layout wrapping the block’s visible sides.",
+  "art_direction": {
+    "composition": "Paint it as a tight grid of square boards with alternating tones, keeping the block’s flat cube silhouette and the simple seam rhythm. Let the board faces feel evenly cut and assembled, with only subtle edge darkening and overlap shadows between planks.",
+    "palette": "Warm brown wood in two or three values, from honeyed tan to deeper chestnut, with muted dark joints and very restrained warm shadowing. Keep the overall look earthy and quiet rather than glossy.",
+    "details": "Use chunky angular plank shapes with visible grain direction shifting from board to board, plus thin dark separations where the boards meet. The surface should feel hand-crafted and musical, but without any emblem, metal hardware, or extra ornament.",
+    "character": "Solid, humble, and workshop-made, like a sturdy little sound box from a clockmaker’s bench.",
+    "surface_rhythm": "Keep the repeating board pattern readable but not perfectly uniform; vary tone slightly so each plank feels individually cut.",
+    "lighting": "Use even illumination with small contact shadows only in the joints, and avoid strong gradients or depth effects."
+  },
+  "preserve": [
+    "Cube-shaped block with a plain wooden exterior.",
+    "Visible plank layout made of square-ish boards across the face.",
+    "No openings, sockets, handles, hinges, or other functional hardware."
+  ],
+  "avoid": [
+    "Any printed note, symbol, stripe pattern, or decorative inlay.",
+    "Metal bands, corners, nails, hinges, or carved recesses.",
+    "Glass, fire, glowing parts, or visible interior space."
+  ],
+  "faces": {
+    "minecraft:block/note_block": {
+      "part": "wooden block face",
+      "direction": "A tight checker of warm timber boards with alternating medium and dark brown planks, each square slightly different in grain and tone, separated by thin dark joints."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "48dd0761a5d88795e9ad47508d65434b4f17b3f2b64c65109da5fb014c83a3d5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "aad8c0fa840b901536a24ab971b6f8f100f8a4872395d97e4293de6c50d0a86e",
+      "identity": "831e328ac135ff336a657117bf0576a1071f8c9d2aeca70b538ac5cece18d876",
+      "art_direction": "39e429ed3d2b5f06fa8803ba9f831ebdee83fe3e3e1d41f43e68eba171b6d379",
+      "preserve": "01868adef1d045119abe5db5232040e78a74406a57acd4ff3225c72ff43f75f8",
+      "avoid": "1793a2c419c61b7217bf253ae9b99612f1a86c69e3794f5b80e773c3b217ba6a",
+      "faces": "25a685f6e58caf817c7a2d5a20be3f32e67a60273031a3c6c644a269fd02b8f9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

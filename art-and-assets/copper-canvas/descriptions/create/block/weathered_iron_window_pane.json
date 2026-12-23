@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/weathered_iron_window_pane",
+  "name": "Weathered Iron Window Pane",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "glass"
+  ],
+  "identity": "A weathered iron window pane insert: a thin vertical iron strip centered in the sprite, used as the top/pane texture for the window panel. It reads as the pane’s central mullion or bar, not a full frame, and its geometry must stay a narrow straight strip from top to bottom.",
+  "art_direction": {
+    "composition": "Paint the visible strip as a single slim wrought-iron member with a slightly irregular hammered silhouette and subtle thickness changes along its length. Keep the surrounding canvas transparent, since the object is only this centered bar and not a full window assembly.",
+    "palette": "Muted dark iron browns and graphite greys with faint warm rusting, softened by the pack’s even neutral light. Use a restrained, weathered metallic range rather than bright highlights.",
+    "details": "The strip should feel aged and slightly faceted, with small worn edge catches and a few darker seams suggesting oxidation. Keep it plain and functional, with no extra braces, sockets, or decorative scrollwork.",
+    "character": "Solid, utilitarian, and a little old-fashioned, like a reinforced workshop window element that has seen long use.",
+    "finish": "Give the iron a matte, rubbed surface with only tiny silvery wear marks on the most exposed edges.",
+    "silhouette": "Preserve the exact narrow central vertical placement and the straight rectangular run from top to bottom."
+  },
+  "preserve": [
+    "A single centered vertical strip occupying the middle of the sprite.",
+    "The strip extends continuously from the top edge to the bottom edge.",
+    "The rest of the sprite stays empty/transparent; no frame, glass field, or side bars are added.",
+    "This texture is only one component region, not a complete window."
+  ],
+  "avoid": [
+    "Do not add a full pane grid, mullions, or multiple bars.",
+    "Do not introduce a window opening, latch, hinge, or any new fitting.",
+    "Do not fill the empty areas with background color or scenery."
+  ],
+  "faces": {
+    "create:block/palettes/weathered_iron_window_pane_top": {
+      "part": "central vertical strip",
+      "direction": "A narrow iron bar running straight down the middle of the sprite, slightly weathered and uniformly tall from top to bottom. It is a solid metal element with no opening, glass, or separate inset."
+    }
+  },
+  "shared": [
+    "create:block/palettes/weathered_iron_window"
+  ],
+  "uncertain": [
+    "The shared base window texture may provide the surrounding frame elsewhere; this sprite appears to isolate only the central top strip region."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "29ead396491f4bbe67e96d5aa981854d738aed26feaef012af5ae497c0e7c0c8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "df9db0d584f143a8a38810dd6bc380ef2ea74369168a7c95b85dc4c23d15dbdd",
+      "identity": "2e61a88007809680eae01712f5e2839f0584b5a61dcdc67330766af4fef62ad6",
+      "art_direction": "09a456e0e00ee46e1940107ac4f2908ad3291253a75639b9dd04084984b150ec",
+      "preserve": "64c1a7e23e410e6bd14b0270a03070b100eba378b80d101bdd0e5f0872959488",
+      "avoid": "a1a7b500f4dd67cba155302a7e567ec3ec2baa6d38a916456ed73da11b45be7a",
+      "faces": "dc12859246b9d025a8d562a7bac9df693b2c103ab8cb68edc4172c13eda65389",
+      "shared": "0b73e58dba7d79f9aec23e39212b34dc2564c8764cf606a1356540a5f3eed80a",
+      "uncertain": "0e691a47ec4176e381714188df6fbcf97e6c8a8021bd6face479a2433b22b6f0"
+    }
+  }
+}

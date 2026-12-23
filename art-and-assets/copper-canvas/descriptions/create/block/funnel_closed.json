@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/funnel_closed",
+  "name": "Funnel Closed",
+  "family": "machinery.create",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A closed funnel mouth from Create, seen as a square opening plate with a shallow central seam and no visible spout or side fittings. It reads as a compact inset metal face meant to seal a pipe-like machine opening.",
+  "art_direction": {
+    "composition": "Keep the sprite as a flat, centered square with a darker vertical band running down the middle and slightly lighter side fields. The form should feel like a solid closed cap rather than an open bowl, with only subtle faceting and wear.",
+    "palette": "Use cool graphite iron with muted mid-grey planes, deeper charcoal in the center strip, and tiny silvery edge catches. Keep the value range restrained and mechanical, with no bright accents.",
+    "details": "Paint a smooth industrial metal face with crisp but understated panel breaks, as if folded from rolled iron. The central seam should be the main read, with gentle wear on the corners and darker shading tucked into the middle.",
+    "character": "Sturdy, utilitarian, and slightly worn, like a machine part that blocks flow rather than inviting it. It should feel precise and handmade, with Create’s clean clockwork discipline but no ornament.",
+    "surface_treatment": "Use broad flat planes and a few controlled shadow shapes to suggest slight depth in the middle without adding new openings or hardware.",
+    "edge_wear": "Soften the outer edges with tiny bright scuffs and keep the center seam darker, giving the part a used but intact look."
+  },
+  "preserve": [
+    "Single closed square funnel face with no visible aperture.",
+    "Dark vertical central seam/band exactly through the middle.",
+    "Symmetrical left-right layout with the overall silhouette unchanged."
+  ],
+  "avoid": [
+    "Any open hole, lip, nozzle, or visible inner cavity.",
+    "Extra bolts, pipes, handles, or attachments not shown in the sprite.",
+    "Strong perspective, bevelled frame depth, or decorative markings."
+  ],
+  "faces": {
+    "create:block/funnel_closed": {
+      "part": "front face",
+      "direction": "A flat square iron plate with a darker vertical seam down the center, lighter iron fields on both sides, and no opening or protruding hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ad89dcdf1c72f12906dbd6c4f11ad7d6457db71cd2a5f11f5a196f34c22d0996",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "8886d95679ef12e482cf958b84908eb602bcc4ece5d19ccde6b45e2643a11660",
+      "art_direction": "6cb99bdd8988cd695accf3f2f70bdbd398a5add6836e687b641886083bdceb04",
+      "preserve": "fe2eebb6ec296d163b747db575b71c3134bf0e01fd34fefd284039625ee22313",
+      "avoid": "6d5d7b23b6db6b58b4f517ca1fa56ed54984e1cfa29032689ba7d1f37ab9ff71",
+      "faces": "52d5713784026d6a6fefd831fe69af66b5e2696c56ce661a64d9604a19354068",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

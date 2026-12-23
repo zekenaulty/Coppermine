@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/cobbled_deepslate",
+  "name": "Cobbled Deepslate",
+  "family": "terrain.rock",
+  "materials": [
+    "slate"
+  ],
+  "identity": "A cobbled deepslate block: a compact, irregular stone mass with no openings, hardware, or inset features, meant to read as a mined building block from every side. The single texture is used on all six faces and keeps the same overall broken-stone silhouette and coarse surface pattern.",
+  "art_direction": {
+    "composition": "Use a tight mosaic of angular deepslate chips and fragments, with a few larger blocks breaking up the surface so it feels hand-broken rather than cut. Keep the repeating read dense but varied, with bold dark masses and scattered lighter fracture faces.",
+    "palette": "Charcoal, blue-black slate, and muted graphite greys with a few cool pale chips for fresh breaks. The value range should stay low and moody, with only small bright notes on exposed facets.",
+    "details": "Paint the surface as fractured slate rubble with irregular wedge-shaped stones, thin cracks, and occasional chipped edges catching a faint cool highlight. Let the ink contours thicken at overlaps and soften into broken strokes within each stone, while the shadows stay grouped into a few simple, blocky shapes.",
+    "character": "Heavy, weathered, and mineral, like compact rubble from a dark quarry wall. It should feel sturdy and ancient rather than polished, with a subtle rough-hewn rhythm.",
+    "surface_rhythm": "Keep the chip pattern uneven but not noisy, so the block reads clearly when tiled beside copies of itself.",
+    "lighting": "Use even neutral illumination with only small contact shadows tucked into creases and between fragments."
+  },
+  "preserve": [
+    "Single full-block stone texture applied uniformly to all faces.",
+    "Irregular cobbled deepslate look with no seams, fittings, or openings.",
+    "Dark, fractured mineral surface with scattered lighter chipped facets."
+  ],
+  "avoid": [
+    "Anything that suggests masonry courses, bricks, or cut stone blocks.",
+    "Metal parts, wood grain, or decorative patterning.",
+    "Large contrast spots that would make the block look like ore or glowing rock."
+  ],
+  "faces": {
+    "minecraft:block/cobbled_deepslate": {
+      "part": "full block surface",
+      "direction": "A dense field of broken deepslate chips and slabs, with larger dark fragments interlocked among smaller grey-blue pieces and a few pale worn breaks catching light. The sprite shows only the rocky surface itself, with no openings, fittings, or separate panels."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "15596090baf708c70acb4a8c088cee0cd2f5c07186a77cd80a1852574fb8669b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "d114b25d9519e3f126b03ccf68e83f35eb370af8075ddd40226c571080c49873",
+      "identity": "8031a93dbb889f88400c95339a660296f672e6c62cc15fd1e45a73eececd618f",
+      "art_direction": "9d7c40736d86348d4498548a93ec4f5ab67a4cb29474de5fe49942aa33467d53",
+      "preserve": "03923a4771dda6a0d0c606a2736a07b5f78fa2b61209b074d7f091707dfd13f3",
+      "avoid": "8478183f1d5751cfe7dcb1381b18c1bc367cd98464d20f259345add2c2f9c294",
+      "faces": "045e9bb3f3073370da913e15dcb5799e68f8c8ca2b0f4ac14bb4238b6a2b536d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

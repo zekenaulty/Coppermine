@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/vault/vault_top_medium",
+  "name": "Vault Top Medium",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "stained_timber"
+  ],
+  "identity": "The medium top section of a Create vault, shown as a flat panel with a blue-grey body, pale metal bands at the top and bottom, and a few small round fasteners set into the face. It reads as one modular machine cap piece with repeated vertical seams and no openings.",
+  "art_direction": {
+    "composition": "A broad rectangular cap divided into three vertical sections by faint seams, with thicker pale bands framing the top and bottom edges. The surface is mostly calm and planar, punctuated by small bolts and narrow shadow breaks that suggest layered construction.",
+    "palette": "Muted blue-grey, cool slate-blue, and pale alloy grey with small dark joint lines and soft worn highlights.",
+    "details": "Paint the central field as a slightly darker blue-grey plate with subtle vertical banding and tiny contact wear, while the edge bands are brighter and more metallic. Keep the fasteners small, evenly spaced, and subdued so the piece stays readable as a machine component rather than a container.",
+    "character": "Solid, engineered, and quietly precise, like a heavy clockwork housing built for reliability rather than display.",
+    "surface_treatment": "Use crisp chamfers and restrained rivet shine, with the strongest dark lines only where plates overlap or seams meet.",
+    "wear": "Add light edge polishing on the top and bottom bands, but keep the face mostly matte and evenly lit."
+  },
+  "preserve": [
+    "This is the medium top vault piece from Create.",
+    "The sprite is a single rectangular machine panel with a flat front face.",
+    "Keep the pale top and bottom bands, the vertical panel divisions, and the small circular fasteners in their observed positions.",
+    "Do not add any new openings, handles, windows, vents, or protruding fittings.",
+    "Preserve the modular, centered silhouette and the sense that it is one part of a larger stacked vault assembly."
+  ],
+  "avoid": [
+    "Do not turn the face into wood, cloth, stone, or a decorative chest lid.",
+    "Do not introduce perspective, background, text, labels, or scene elements.",
+    "Do not add large bolts, latches, glass, grilles, or glowing parts."
+  ],
+  "faces": {
+    "create:block/vault/vault_top_medium": {
+      "part": "main front panel",
+      "direction": "A broad blue-grey machine plate with three vertical fields, each separated by faint seams and marked by small round fasteners, with no opening or inset. The center and outer sections should read as solid cladding with subtle wear and dark joint lines."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact internal material structure is not visible; the pale bands may read as alloy trim or reinforced iron rather than a distinct separate part."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "61d3b52d87cdaf6abd301c0edd049c692db9eb33ede915254b45fcbbd717a81e",
+    "suggested_materials": [
+      "painted_steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "752a7b8c793da7aa96aec6aa912053aac026bc045cdc695afb5cb309c39a09d1",
+      "identity": "1e7df9402c16d39fa7b32605ca19dd2443b07a82f559dca5c26f5ef7ad098844",
+      "art_direction": "d761927d433a6279005e97c582a5bb8a948316f8b4b040408ae67e2832af678d",
+      "preserve": "399959f3926d04023992a9d0cece2f006cce834375b4fa37b9f10043b345917d",
+      "avoid": "566141d7e2b692997048c84cbc866d26b55157d518ce2ad9b8c72cfb2a68569e",
+      "faces": "8907442846262e6a8864519636844ee6acca41d7bdce8b668a9ae743aefc06c0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6d3e47d7b479d50cc513102b18b6153825eff6a4ede414fc20616a62b432a413"
+    }
+  }
+}

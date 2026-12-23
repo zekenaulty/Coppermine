@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/redstone_grit",
+  "name": "Redstone Grit",
+  "family": "items.materials",
+  "materials": [
+    "redstone",
+    "stone"
+  ],
+  "identity": "A small loose pile of redstone grit, shown as several scattered chunky fragments with irregular edges and tiny dark gaps between them.",
+  "art_direction": {
+    "composition": "Keep the sprite as a sparse cluster of separate grit pieces rather than one lump, with each fragment reading as a faceted mineral chip on transparent space. Use a few bold shadow planes and bright red cores to make the bits feel crystalline and broken.",
+    "palette": "Deep red mineral dust and ember scarlet set against charcoal-black and smoky grey stone-dark facets, with a few warm orange highlights.",
+    "details": "The pieces should look jagged and granular, with one or two brighter ruby faces and darker underside planes that give each chip a chipped, weighty look. Leave clear empty space around the fragments so the item reads as loose material, not a solid object.",
+    "character": "Crude, volatile, and mechanically useful, like ground mineral spilled from a clockwork device.",
+    "lighting": "Use tiny hot highlights on the red faces and keep the darker facets subdued, as if the grit catches light only on broken edges."
+  },
+  "preserve": [
+    "Several separate grit fragments arranged loosely across the square.",
+    "Transparent gaps between the fragments.",
+    "Irregular chipped silhouettes with no container, tool, or extra hardware.",
+    "The item must still read clearly as redstone grit.",
+    "Single inventory icon, front-on, centered within the sprite."
+  ],
+  "avoid": [
+    "Any pouch, vial, box, or other holder.",
+    "Circular beads or smooth pellets; the grit should stay angular and broken.",
+    "Overly uniform dust clouds or a powder smear that removes the scattered-piece look."
+  ],
+  "faces": {
+    "coppermine:item/redstone_grit": {
+      "part": "the grit cluster as a whole",
+      "direction": "front view icon with scattered mineral chips and empty gaps between them"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0c8e29ffd3208f1b78390e8fc1b627bbc9d8342cde270593bd21cd1be10eae32",
+    "suggested_materials": [
+      "redstone_dust"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "d324cfe16056a3d26bb803680e8e37b3a636fe5ef40dd849059439c5cc13c322",
+      "identity": "8eb09c822621e5d2d57fef6a6be604016c5dceb300a1ad470d6f6762f4a8c020",
+      "art_direction": "44bc3691cdc38df080904a94eed4693eb5ee7daf8ad7f5e6e6e2e24422751712",
+      "preserve": "689f3fcc7e2af7aa26989cf5222e78971e926e472c7d8f4336e7d6452139a01a",
+      "avoid": "c6ede39da8d0393bdacfd2705f37862f563479b8695d818e6d282a04d0451520",
+      "faces": "eef6277a599afcc6b25d28c03fa8cf5738ec438f3e8563468edec99cedd92dca",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "asset": "minecraft:block/black_candle",
+  "name": "Black Candle",
+  "family": "architecture.lighting",
+  "materials": [
+    "wool",
+    "stone"
+  ],
+  "identity": "A single thin black candle on a tiny base, with one block-state sprite for unlit and lit versions and a separate inventory icon. The candle stands upright and narrow, with a small wick on top and no extra fittings or openings.",
+  "art_direction": {
+    "composition": "Paint it as a compact vertical candle with a slightly tapered shaft and a tiny flat base, keeping the silhouette simple and readable. The lit version should stay the same object except for a small flame at the wick.",
+    "palette": "Deep charcoal black with muted violet-blue shadow planes, and a small warm ember glow only in the lit wick and flame. Keep the overall mood dark and subdued, with just a few bright accents.",
+    "details": "Use angular, faceted shading to suggest a waxy body rather than smooth plastic, with soft edge highlights on the candle and stronger contrast where the wick meets the top. For the lit state, add a small upright flame that sits directly on the wick without spilling light beyond the candle's shape.",
+    "character": "Quiet, solemn, and slightly ceremonial, like a hand-poured votive in a clockwork chapel. The black wax should feel matte and dense rather than glossy.",
+    "unlit_sprite": "Show a slim dark candle body with a tiny stubby wick at the top and a small darker base at the bottom, all on transparent background.",
+    "lit_sprite": "Keep the same candle silhouette, but replace the wick tip with a small orange-gold flame and a faint warmer highlight around the upper wax.",
+    "inventory_icon": "Draw the candle as a single upright item with the same dark wax body and small flame-ready wick, centered cleanly with no environment."
+  },
+  "preserve": [
+    "Single upright candle shape with a narrow vertical body.",
+    "Small wick at the top, present in both states.",
+    "Tiny base at the bottom of the block sprite.",
+    "Lit and unlit versions must keep the same silhouette and placement.",
+    "Separate inventory icon showing one candle only."
+  ],
+  "avoid": [
+    "Adding holders, plates, melted drips, or multiple candles.",
+    "Adding halos, smoke, or glow that extends outside the object's outline.",
+    "Turning the candle into a torch, lantern, or pillar with new parts."
+  ],
+  "faces": {
+    "minecraft:block/black_candle": {
+      "part": "candle body",
+      "direction": "A narrow dark wax shaft with a small wick at the top and a short darker base at the bottom, shaded in cool near-black blues with simple vertical faceting. The texture shows no flame and no extra attachment parts."
+    },
+    "minecraft:block/black_candle_lit": {
+      "part": "candle body and flame",
+      "direction": "The same slim dark candle body and wick, but with a small orange flame rising from the top and a warmer highlight near the wick. The flame is contained tightly to the candle and there is no halo or smoke."
+    },
+    "minecraft:item/black_candle": {
+      "part": "inventory candle",
+      "direction": "A single upright black candle icon with a slightly faceted wax body, narrow top wick, and dark lower end. It reads as one clean object on transparent background with no scene or support."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the base is a separate wax foot or just the lower body rendered as a slightly wider foot. The sprite reads as a very small block-footed candle, so keep that ambiguity subtle."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "87990927f3816537274006cd78546760cc6340ed12b927ab6375865a8194c715",
+    "suggested_materials": [
+      "wax"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "31efeda45b8caf2883e66ea85ed0ee5b4bcdac570b16de83d6efe8f7e900880d",
+      "identity": "25b3502214b67cfddc143921a17982796df115fef432618b083566dd346f0882",
+      "art_direction": "205992f31b66a7dc4c419c56f02dbfc684eff261290c9242fd3ccb95b7a76ba7",
+      "preserve": "c8cd9e48e8d20355509c9533aa1cd0667af3a8f5f675f2fc35f856f3f72011df",
+      "avoid": "a4678e39c887963b40d0220b3f7f6dcb9d9585345c95dc1ff3568d40a0651cd5",
+      "faces": "52c32d36643061a1ad3222e3c1c168f2492125dd1694f5f2cbd267c5aef01e8f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "daac277cfe70bd1f6f2c73aee3935aa8f6334031ad51896d8ac24b05e4aaaea1"
+    }
+  }
+}

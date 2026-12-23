@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/gearbox_top",
+  "name": "Gearbox Top",
+  "family": "machinery.create",
+  "materials": [
+    "honey_oak",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A square gearbox top block for Create, read as a flat capped mechanism with a central raised wooden panel inside a metal border. The sprite is one 16×16 atlas tile that stands for the gearbox’s top-facing surfaces and outer sides together, so the central square and rim must remain clearly legible.",
+  "art_direction": {
+    "composition": "Compose a square iron frame around a warm wooden inset, with a smaller raised wooden square centered within it. Keep the silhouette boxy and mechanical, with the frame reading as the perimeter and the timber as the main face, all in straight orthographic blocks.",
+    "palette": "Use muted honey-brown wood against cool grey metal, with darker seams, brushed wear, and a few brighter edge catches. The wood should stay warm and dimensional while the frame stays pale, slightly green-grey, and utilitarian.",
+    "details": "Show bold corner and edge wear on the metal border, with rivet heads spaced around the frame and subtle chamfers on the outer rim. The central timber should have visible grain flow and a slightly darker recessed border around the raised square, but no extra knobs, ports, or markings.",
+    "character": "Sturdy, hand-built, and practical, like a workshop gearbox that has seen long use without becoming ornate. It should feel engineered rather than decorative, with careful machining on the frame and a warm wooden core.",
+    "surface_treatment": "Give the metal a slightly hammered, worn finish with clean bevels and tiny scuffs at the corners.",
+    "wood_treatment": "Paint the timber with flowing grain and modest tonal variation, keeping the center panel distinctly raised from the surrounding field."
+  },
+  "preserve": [
+    "Square gearbox top silhouette with a centered raised square inset",
+    "Thick metal frame around the wooden middle",
+    "Visible rivets around the border",
+    "No openings, sockets, handles, or extra mechanical protrusions"
+  ],
+  "avoid": [
+    "Do not turn it into a chest, hatch, or vented machine",
+    "Do not add pipes, gears, or exposed moving parts",
+    "Do not add perspective, scenery, or decorative ornament"
+  ],
+  "faces": {
+    "create:block/gearbox_top": {
+      "part": "entire gearbox cap tile",
+      "direction": "A square iron rim enclosing a central honey-oak panel, with a smaller raised wooden square in the middle and rivet heads around the border; no opening is shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The atlas region mapping suggests the same square image serves multiple cube faces, but the visible motif should still read as a framed top panel."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "040ed81eaf378d08f449044059611b7c9f53fa590ded31cf2f5e27bba19444c4",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "26f1371fc6c527b5abe23c6d65dda23c5beea72af070df3bd1b6e5943fded532",
+      "identity": "c56b7cac01e9fc6c70434e4f6da46273f1a9f09d34026d53bacb8a8e46343985",
+      "art_direction": "4ec908f9a911d306d011ec9e5adede52269aa72cb3ac0e87eaeb9b267302f317",
+      "preserve": "df14a44fa68df1de99657e215dda9ab37fe1467031c68e3d5ede177472ec1d31",
+      "avoid": "de7066df1e1b6cf2e393e109e9a8d8020b3ad6089850faf97279c28838f2519e",
+      "faces": "4d29d9e4d8dc839b4d3c69d1db477b8ee6c0d9b56c07f044c61061a1460bf181",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2f15881a806983620bf611eba6deb99e0246e8902eed187c17fee57fbf22f860"
+    }
+  }
+}

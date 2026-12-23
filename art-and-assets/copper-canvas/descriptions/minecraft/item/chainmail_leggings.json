@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/chainmail_leggings",
+  "name": "Chainmail Leggings",
+  "family": "items.wearables",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A front-facing pair of chainmail leggings, shown as a wearable item with a waist at the top and two leg tubes descending to a wide open crotch gap. The silhouette is narrow at the waist, broadens into two separated legs, and keeps the chainmail grid visible across the whole piece.",
+  "art_direction": {
+    "composition": "Paint the leggings as a compact front-view icon with a bright waist band, two straight leg shafts, and a central negative-space opening between them. Let the metal read as layered linked rings rather than solid plates, with darker side mass and a pale highlight catching the upper-left shoulder.",
+    "palette": "Cool iron grey with silver-white highlights and charcoal shadows, plus a few softened mid-grey steps to keep the ringwork readable. Keep the overall value range crisp and metallic, not glossy.",
+    "details": "Show a tight chain pattern simplified into chunky interlocking blocks, with the top rim slightly heavier and the legs tapering gently downward. Use small stepped highlights on the upper surfaces and deeper darks along the inner leg edges and outer flanks to preserve the game icon's recognisable gear-like lattice.",
+    "character": "Sturdy, utilitarian armour with a handmade medieval feel, crisp enough to read instantly at inventory size. The mood is cold and practical rather than ornate.",
+    "lighting": "Use one restrained top-left light with a few bright metal picks and no dramatic shine or glow.",
+    "texture": "Keep the chain links abstract and geometric, suggesting woven iron without becoming noisy or photographic."
+  },
+  "preserve": [
+    "Front-facing leggings silhouette with two separated legs and a central open gap.",
+    "Top waist band and leg lengths exactly where the original places them.",
+    "Visible chainmail structure across the whole item, with no added straps, buckles, or extra attachments."
+  ],
+  "avoid": [
+    "Solid cloth panels or plated armour surfaces.",
+    "Extra seams, logos, or decorative edging not present in the original."
+  ],
+  "faces": {
+    "minecraft:item/chainmail_leggings": {
+      "part": "entire inventory icon",
+      "direction": "A front-view pair of iron chain leggings with a bright upper waist section, two straight descending legs, and a black open space between the thighs."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e3fd7f8c4744c7068ddfd4e83daefc49bb7dc7ac35a59f53efcb7e17c086a6aa",
+    "suggested_materials": [
+      "chainmail_iron"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "010de954347eddfc6e472b880f0b01f86d8b916ba8ddc2993da939565d301054",
+      "art_direction": "7e1c82f02f8f238fc5438e415cfbb750f476211670a42f4464121a6b7ca8164f",
+      "preserve": "e0ab8ff5206e7de91b1c7335d8519ade1a5acb7d4c11142c917153db8913c9e0",
+      "avoid": "2fc8fc8e7bfc6cfa474bec228a83a00acd77c1c3a3e43882a861801e368ea765",
+      "faces": "4979b5f9cb26975baf36def3d7441252241584f3240471096b54f88ca83ae869",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/dragon_breath",
+  "name": "Dragon's Breath",
+  "family": "items.goods",
+  "materials": [
+    "crystal",
+    "glass",
+    "organic"
+  ],
+  "identity": "A small suspended flask-like puff of dragon breath: a rounded pale cloud in the lower body with a narrow neck and crossbar-like cap above, all floating in empty space. The silhouette is symmetrical enough to read as a contained magical vapour rather than a solid vessel.",
+  "art_direction": {
+    "composition": "Paint it as a compact magical droplet made from layered translucent vapour and a few denser core lobes, with the upper stem and cap slightly harder-edged than the soft round body. Keep the form centered and floating, with crisp cutout transparency around the edges and no added container.",
+    "palette": "Use luminous magenta, lavender and powder-pink with pale blue-grey highlights, plus a small warm brown accent in the upper stem. Let the centre feel bright and airy while the outer lobes stay richer and more saturated.",
+    "details": "The body should read as a billowing breath cloud with one brighter central puff and darker folds tucked underneath, not as smoke filling a room. Keep the upper stem and cap as the only hard structure, while the lower mass remains soft, translucent and irregular.",
+    "character": "Make it feel volatile, arcane and freshly exhaled, as if it is still warm from a dragon's throat. The mood is delicate and magical, not fiery or destructive.",
+    "edge_treatment": "Use broken ink contours and tiny soft facet-like shifts to suggest layered vapour, with only a few sharp accents where the form turns most strongly.",
+    "transparency": "Leave the surrounding canvas empty and let the sprite's alpha do the work, so the object reads as a floating item with no background box."
+  },
+  "preserve": [
+    "Single centered item silhouette with a narrow top stem/cap and a rounded lower cloud.",
+    "Open empty space around the object; no bottle, vial or extra attachment.",
+    "The object should remain recognisable as dragon breath, with a pale core and brighter tinted outer vapour."
+  ],
+  "avoid": [
+    "Do not turn it into a glass bottle, potion, flame or smoke plume with a trail.",
+    "Do not add labels, runes, wings, faces, or a container shape not present in the sprite."
+  ],
+  "faces": {
+    "minecraft:item/dragon_breath": {
+      "part": "upper stem and cap",
+      "direction": "A short horizontal brownish cap with a small pale support beneath it, sitting above the breath cloud like a simple handled fitting."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact real-world analogue is intentionally ambiguous; it reads more like condensed breath or magical vapour than a physical commodity."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5c7f52afe87b6fd3b83eec7921f4216444e0270e28b89cff03c8ac87417ef8bc",
+    "suggested_materials": [
+      "vapour"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "258f40bed63fcfe4556f30004ac712d744135a4a9d84f670ba09eeb0ce6ab6d3",
+      "identity": "766836c64198d7f39bf594172cc8a71e8de32a79bc9c431d189bb48aa93794e5",
+      "art_direction": "85696f5f79a54d9ff6345998e95ff87d00d01ac218ed6dbd9cc695409bacc6c0",
+      "preserve": "d2197774849c25ef13c738ade9e1979801843759028a70fc8dc82c84276a323d",
+      "avoid": "429551de09916e8441a9e7408630a007be689dbc2dd497a07de986717a03be1f",
+      "faces": "270be9e044747c630bfa380beaca2776b849e1e6451511c2cb9007f3bd0a1c7c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "dfd58baa8117bd500ab6a6696eebfea2ea4dc67144d7f214d496a1e35172423a"
+    }
+  }
+}

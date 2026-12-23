@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/scaffold/copper_scaffold_inside",
+  "name": "Copper Scaffold Inside",
+  "family": "machinery.create",
+  "materials": [
+    "copper"
+  ],
+  "identity": "The inner face of a copper scaffold section, shown as a flat square panel with a warm brown top band and a broad copper body below. A short row of small bright openings or cutouts sits just under the top edge, evenly spaced across the width.",
+  "art_direction": {
+    "composition": "Keep it as a simple front-on scaffold interior tile with a blocky upper beam and one large uninterrupted lower field. Preserve the row of small notches near the top and the square, clean outline of the full 16×16 face.",
+    "palette": "Use salmon copper as the main field, with darker rose-brown shading in the upper band and deeper magenta-tinted shadow shapes for the recessed openings. Let the surface feel worn and luminous rather than rusty, with only slight seam darkening.",
+    "details": "Paint the upper strip as a sturdier beam, then let the lower area read as a smooth inward-facing panel with a few gentle planar shifts. The bright cutouts should stay crisp and geometric, acting as the only strong interruption in the face.",
+    "character": "Compact, utilitarian, and warmly metallic, like a scaffold part polished by use inside a clockwork construction. It should feel engineered and sturdy rather than decorative.",
+    "surface_mood": "Keep the finish matte-lustrous with soft hand-painted variation and minimal clutter, so the face reads clearly at game distance."
+  },
+  "preserve": [
+    "Single square 16×16 interior scaffold texture.",
+    "Warm brown upper band spanning the full width.",
+    "Three small bright cutout/notch shapes just below the top edge, evenly spaced.",
+    "Large uninterrupted copper field occupying most of the lower area.",
+    "No extra fittings, bolts, labels, or openings beyond the shown cutouts."
+  ],
+  "avoid": [
+    "Do not add a frame, handles, straps, or diagonal bracing.",
+    "Do not introduce any new holes, sockets, or mechanical parts.",
+    "Do not turn the lower field into planks, grating, or visible lattice."
+  ],
+  "faces": {
+    "create:block/scaffold/copper_scaffold_inside": {
+      "part": "interior scaffold face",
+      "direction": "A flat square interior panel with a darker brown header band, three small bright notches beneath it, and a broad copper body below with simple planar shading."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "48a1f7fd067995af79621baae5879d6166b7432e7d272098a5030e6bb7f1a599",
+    "suggested_materials": [
+      "polished_copper"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "9e9a1c9c5c8106a1363bbe3d0363000329eca904bfffcbc575e15d251dad3654",
+      "art_direction": "2d4f23673afeaa186286982a564f297d8d9a72ff9572ae49438997ab1a3f077b",
+      "preserve": "53fa5e65915c674067ec196f7529d8ce4dcda8eabdbcf79764224a75e7f8d55a",
+      "avoid": "1b4cbcb30337fa647ffe0983494812e5a3a021952d5863b1b352ee74d1ea4f0c",
+      "faces": "eb244e0326a5100a8630d74a5e13135904de032d0bc0a7a2517ef9fd9b09156e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

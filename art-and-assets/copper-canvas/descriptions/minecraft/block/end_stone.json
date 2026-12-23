@@ -1,0 +1,51 @@
+{
+  "asset": "minecraft:block/end_stone",
+  "name": "End Stone",
+  "family": "terrain.rock",
+  "materials": [
+    "end_stone"
+  ],
+  "identity": "A full 16x16 end stone block texture with no distinct features, openings, or hardware; the whole sprite is one continuous stone surface.",
+  "art_direction": {
+    "composition": "Build an even mineral field of soft, blocky cells that reads as a single cut stone mass, with no landmark, border, or directional motif. Keep the surface quiet and repeating, letting the block’s identity come from its chalky porous structure rather than any large shapes.",
+    "palette": "Pale yellow-grey with warm straw tints, faint olive-beige variation, and a few slightly darker porous flecks.",
+    "details": "Paint small irregular pits and softened angular cells across the whole square, with subtle tonal shifts and no strong seams. Use gentle clustered noise and a matte chalky feel so it repeats cleanly beside itself.",
+    "character": "Dry, ancient, and porous, like weathered alien limestone with a soft dusty glow.",
+    "surface_rhythm": "Keep the variation fine-grained and evenly distributed so the texture reads as natural stone at a distance and detailed mineral crust up close."
+  },
+  "preserve": [
+    "The texture is a seamless full-block surface covering the entire sprite.",
+    "The block must remain recognisable as end stone through its pale yellow-grey porous look and overall quiet, repeating stone pattern."
+  ],
+  "avoid": [
+    "Any cracks, veins, borders, inset shapes, symbols, or hardware.",
+    "Large contrast, strong directional streaks, or features that would make the block look like masonry or ore."
+  ],
+  "faces": {
+    "minecraft:block/end_stone": {
+      "part": "full block surface",
+      "direction": "A continuous face of pale porous stone with soft irregular cell shapes and faint darker flecks scattered across the square."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "186f84763aaf1debd8c72414c8ff6a793947c2101870262649939e77c853e0af",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "dd16dd818f10d817674626281aeac6fb6704438719195f30de7603007fbdfea5",
+      "identity": "8b2b28080bdb41e020ba1df4741472a50b1f93f0bbaa46af5289337114cc293d",
+      "art_direction": "b819662dd2e3a009e2ffd4726f510d9c8b461d6656ab645066b92e8ca61c6496",
+      "preserve": "efaee0efc1098aebe4090e00a57e91d2727446f0d4e0275b20dc0e52fc42b924",
+      "avoid": "a01575cc39bfd35d574d09bcb3b1846edd3b321c27a2c74737425ee6f31757e9",
+      "faces": "5058b655b42a2077bf39c6b5f4d8e1d0820b02abaf250a3251c9a248b9b7951c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

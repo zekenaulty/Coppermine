@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/bogey/belt",
+  "name": "Belt",
+  "family": "machinery.create",
+  "materials": [
+    "leather",
+    "forged_iron"
+  ],
+  "identity": "A short vertical drive belt loop for a Create bogey, shown as a single hanging strip with rounded upper and lower ends and a narrow central body. It has no holes, straps, buckles, or fittings; the silhouette is just the belt itself.",
+  "art_direction": {
+    "composition": "A flat front-on strip with slightly pinched sides and softly rounded ends, painted as one continuous looped belt with subtle edge curvature and no separate hardware. The body reads as stretched leather, with darker side margins and a faint central wear band to suggest tension.",
+    "palette": "Deep brown leather tones with muted charcoal shading and a few pale grey metal-like edge accents. Keep the value range modest, with the belt darker overall and only small lifted highlights on worn ridges.",
+    "details": "Use broad vertical shading to imply the belt's thickness and curve, with gentle worn creases and slightly brighter scuffed edges. Let the top and bottom ends feel compressed and rounded, while the center stays fuller and smoother.",
+    "character": "Practical, worn, and industrial, like a well-used transmission belt in a clockwork workshop.",
+    "surface": "Paint the leather as matte and slightly dry, with fine grain and soft scuffs rather than glossy shine.",
+    "edge_treatment": "Keep the borders crisp but not razor-sharp, with tiny chips of pale wear along the outer contour."
+  },
+  "preserve": [
+    "Single belt silhouette only.",
+    "Vertical orientation.",
+    "Rounded upper and lower ends.",
+    "Narrow central strap body.",
+    "No openings, buckles, hooks, or extra attachments."
+  ],
+  "avoid": [
+    "Any visible seam, stitching, or lacing that suggests a sewn strap.",
+    "Metal rivets, clamps, or clasps.",
+    "A loop with distinct separate layers or a visible hole."
+  ],
+  "faces": {
+    "create:block/bogey/belt": {
+      "part": "front",
+      "direction": "the belt's full front-facing strip"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bef94246ce6c128c5daded9138980f1b065f5fac3fd2f0fdc701674dec46c434",
+    "suggested_materials": [
+      "rubber"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "fabf8e6f2ab3c47732c2825d06667285c00eb2bb0d197b63e18174ec7ea64668",
+      "identity": "aa5f25514572a1b6b36e13f5d8a4403f22592147c792bc49c1638e4a4060b9d3",
+      "art_direction": "bb91dc585ef2681770365cd34ef4fa0bf19bdf1c5871d7e3774481d01893faf4",
+      "preserve": "1e236308afaa101709597cf5033c74bee553d1048fe4d343eb6612a1eedf0888",
+      "avoid": "bcb2cd72acffbca4dae77cb52112704671d620e7213aa725e4ae828bc0e80561",
+      "faces": "df513e6eaccc5692dd4c06c272d601e02bd2968748f6ec0ff5c22a33a91ad358",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

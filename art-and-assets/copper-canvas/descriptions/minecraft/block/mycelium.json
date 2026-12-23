@@ -1,0 +1,65 @@
+{
+  "asset": "minecraft:block/mycelium",
+  "name": "Mycelium",
+  "family": "terrain.soil",
+  "materials": [
+    "soil",
+    "organic"
+  ],
+  "identity": "A mycelium block, a dirt-faced block with a thin fungal crust and a pinkish-grey, lumpy top skin. The side shows a dark upper band under the top crust and a brown earth body below; the top is a mottled cap with no openings or fittings.",
+  "art_direction": {
+    "composition": "Keep the block as a simple cube with the top surface visually distinct from the sides. The side texture should read as layered soil beneath a shallow fungal mat, while the top stays a flat, irregular speckled crust.",
+    "palette": "Muted mauves, dusty plum-grey, and brown earth with a subdued, organic feel. The top leans cooler and greyer than the sides, with the dirt remaining warm brown.",
+    "details": "On the side face, preserve the clear horizontal transition: a darker, thin upper crust over a coarse brown dirt base, with a few grey-violet flecks embedded in the crust. On the top face, paint a dense, low-contrast patchwork of mauve-grey fungal tones with soft blocky variation and no grass blades or flowers.",
+    "character": "Quiet, damp, and slightly subterranean, like soil claimed by a soft fungal growth. It should feel natural and earthy rather than lush or overgrown.",
+    "surface_feel": "Use chunky, blocky patches and soft mineral-like transitions, not fine speckle noise.",
+    "lighting": "Keep the illumination even and flat, with only small contact-shadow shapes to separate the crust from the dirt below."
+  },
+  "preserve": [
+    "The top and side are different textures.",
+    "The side must keep its dark upper band and brown lower earth body.",
+    "No openings, hardware, or ornament beyond the natural fungal crust."
+  ],
+  "avoid": [
+    "Do not add grass blades, flowers, or leaf shapes.",
+    "Do not turn the top into stone, snow, or a patterned tile.",
+    "Do not introduce seams, cracks, or roots that imply a separate structure."
+  ],
+  "faces": {
+    "minecraft:block/mycelium_side": {
+      "part": "side wall",
+      "direction": "A dark mauve-grey crust caps a warm brown dirt wall, with irregular blocky patches and a soft organic transition between the two materials."
+    },
+    "minecraft:block/mycelium_top": {
+      "part": "top cap",
+      "direction": "A flat fungal surface of muted pink-grey and plum-grey mottling, broken into broad uneven patches with a damp earthy read and no visible openings."
+    }
+  },
+  "shared": [
+    "minecraft:block/dirt",
+    "minecraft:block/grass_block_snow",
+    "minecraft:block/grass_block_top"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "36063eb131c31859408db65242027baebb3b50a40125e207004cc41ff7f4556b",
+    "suggested_materials": [
+      "fungus"
+    ],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "1e12b0c3e1eb049513d2172de234d879f6638c17bf97508e73b5fe33b2797ddf",
+      "identity": "c06870a2121dab565639e2da4b79222abd70287561aed0f2c314ca3fe6a45fed",
+      "art_direction": "4b7ecf8e256b25d71245cb3643313f262482745396456564660a9b7611cce9f9",
+      "preserve": "b07ad7848457ad74fb993e886e79d51dd76bcac4150ab415e940f4ee83fb46af",
+      "avoid": "a1469d151df5a26414b7a4674e236578c42595678695eac08bcb031829eda902",
+      "faces": "786a10db73755ba3c884d139a9886938c945a1bc6eb20ce640120f03146fa78e",
+      "shared": "05f36cbe5d0280fda7415fad67b5faeb5d3804b5e614ddf64b5491efdcd6ae5b",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

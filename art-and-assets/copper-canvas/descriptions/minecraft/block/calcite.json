@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/calcite",
+  "name": "Calcite",
+  "family": "terrain.rock",
+  "materials": [
+    "stone",
+    "crystal"
+  ],
+  "identity": "A calcite block: a pale, crystalline stone with an even, speckled mineral surface and no seams, openings, or embedded hardware.",
+  "art_direction": {
+    "composition": "Paint it as a dense mineral field of soft off-white stone planes broken by irregular pale grey crystal patches and a few cooler near-white facets. Keep the surface quiet and repeating, with no directional striations or layered courses.",
+    "palette": "Warm white, chalky ivory, and light grey with a few faint blue-cool highlights in the brightest facets.",
+    "details": "Use broad blocky patches rather than fine speckling, letting the lighter mineral faces read as crystalline rather than dusty. The texture should feel solid and geological, with subtle tonal variation but no dramatic cracks or borders.",
+    "character": "Clean, luminous, and geologic, like a softly polished mineral block that catches light in flat facets.",
+    "surface_rhythm": "Arrange the pale patches so the block feels naturally mottled but still calm enough to tile without drawing attention."
+  },
+  "preserve": [
+    "Single cube block of calcite with an all-over mineral surface.",
+    "No openings, fixtures, or separate parts.",
+    "Even coverage suitable for all visible sides of the block."
+  ],
+  "avoid": [
+    "Wood grain, brick joints, metal fittings, or any artificial patterning.",
+    "Strong veins, large cracks, or obvious banding that would change the block’s identity."
+  ],
+  "faces": {
+    "minecraft:block/calcite": {
+      "part": "full block surface",
+      "direction": "A softly mottled calcite face made of pale stone and crystal patches, with irregular light-grey mineral islands and a few brighter chalk-white facets spread across the whole square. No openings, no frame, and no separate elements; the whole sprite is a single seamless mineral surface."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6c50fbda844e24fab49dd1c2949d2d2d804ea8cb22b205c4c03f01d5131c1351",
+    "suggested_materials": [
+      "calcite"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "2cdf6966311a96785316a50fa54630954e2bbcb4cd43ff6b5d94d8f8c9e420da",
+      "identity": "42143835cc41d4613a3bebdb072576b588f812e9eee95507b0c9529328af3591",
+      "art_direction": "8b8a8a37c2614f295037115f8f62c907a75d8cad52bd4b61b0737bf3ce72423a",
+      "preserve": "31ea1ec65f7b2f7ee1246561ed9d14070d9665a8d17d2e199de74f228ed3f9b4",
+      "avoid": "6aaaa86367071a682fd93daa7879c3a346aee61ebb1ad79ddc4875bc257e012a",
+      "faces": "e1a2fbc34cdfe1de94775b5220a7a763e566a1c9d21b4560b66ad1f8d281ebde",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

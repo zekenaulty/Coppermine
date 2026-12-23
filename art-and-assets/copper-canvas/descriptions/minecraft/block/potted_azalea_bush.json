@@ -1,0 +1,72 @@
+{
+  "asset": "minecraft:block/potted_azalea_bush",
+  "name": "Potted Azalea",
+  "family": "flora.plants",
+  "materials": [
+    "foliage",
+    "organic",
+    "fired_clay",
+    "soil"
+  ],
+  "identity": "A small potted azalea bush: a tiny leafy plant rising from a simple flower pot, with a compact canopy above and a short visible stem below. The foliage is the recognisable body, and the pot is shared with the usual round planter below.",
+  "art_direction": {
+    "composition": "Paint the azalea as a dense, cut-out tuft of overlapping leaf blocks with irregular edges and a short brown stem descending from the centre. Keep the silhouette compact and upright, with the side view showing a slightly narrower, hanging lower edge and the top view reading as a tight leafy mass.",
+    "palette": "Fresh olive and yellow-green leaves with deeper mossy shadow pockets, anchored by a muted brown stem and a warm terracotta pot. Use soft organic variation rather than bright flowers, with the pot and soil staying quieter and earthier beneath the foliage.",
+    "details": "The plant texture should read as layered leaf clusters with a few darker gaps between them, not a full tree canopy. The pot and dirt are shared components, so only the plant sprites should define the azalea itself and its cut-out edges.",
+    "character": "Compact, healthy, and slightly wild, like a neatly kept houseplant with soft uneven leaf masses. It should feel natural and lively, but still restrained and blocky for a decorative indoor planter.",
+    "leaf_shaping": "Keep the leaf clusters chunky and angular, with gentle value changes across the mass to suggest overlapping leaves without any flowers or extra stems.",
+    "stem_treatment": "Let the stem stay narrow and simple, mostly hidden by foliage except where the lower center breaks open in the side sprite.",
+    "pot_relationship": "Treat the planter as a separate lower base, with the bush sitting clearly inside it and never merging into a single mound."
+  },
+  "preserve": [
+    "Compact azalea bush silhouette with leafy crown above a small pot.",
+    "Short central stem visible beneath the foliage in the plant sprite.",
+    "Open transparent background around the plant shape.",
+    "Shared flower pot and dirt remain separate base components."
+  ],
+  "avoid": [
+    "Flowers, buds, berries, or blossoms.",
+    "Extra branches, roots, or a trunk-like shape.",
+    "Any added openings, hardware, or decorative markings on the pot."
+  ],
+  "faces": {
+    "minecraft:block/potted_azalea_bush_plant": {
+      "part": "plant sprite",
+      "direction": "A compact leafy canopy fills the upper area in irregular olive-green clusters, with a short brown stem dropping from the lower centre and transparent space around the silhouette. The leaves overlap in blocky patches with darker seams, and no flowers or separate openings are shown."
+    },
+    "minecraft:block/potted_azalea_bush_side": {
+      "part": "side-facing plant",
+      "direction": "A denser leaf mass sits across the top half with a few lower leaf tips hanging down in the middle, creating a slightly drooping underside. The sprite is mostly foliage with open gaps between clusters and no visible pot in this texture."
+    },
+    "minecraft:block/potted_azalea_bush_top": {
+      "part": "top-down plant crown",
+      "direction": "A compact overhead clump of layered green leaves arranged as a small squareish mound with subtle tonal shifts across the surface. The center stays leafy and continuous, with no flowers, stems, or container details visible."
+    }
+  },
+  "shared": [
+    "minecraft:block/dirt",
+    "minecraft:block/flower_pot"
+  ],
+  "uncertain": [
+    "The exact species details are simplified into generic azalea-like foliage rather than botanical specificity."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d08ec0157ee1c804cf3a55f798838fe371523cd3216adee023fd881336926ae6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "7fb74f335ffda978ec2c244853ea26e017a332409d9d8e5e57f6b4e2eeeaa593",
+      "identity": "e4e7eaf799c7e0ea68669a1b1636c0d475dd01eb1f460c83fe43093f69c57cbc",
+      "art_direction": "73ad79e8994b0d9847b4e147d8cd5d629627fe9f65399aed914d5fb06e4f02cb",
+      "preserve": "97ebba17995c2d83ffb607798760335b12e67500856c9af6045893fa9a5c5a8a",
+      "avoid": "ac233b5763cda67d4f35c78e430670dcbd4e620bd115f193be6599d9ccb5d10b",
+      "faces": "ed86d5afe2cbe296c3b893548767bbc26cf58e7a86487e2b657b6e7847499c3a",
+      "shared": "791458688f25f9c2045d4cef9d0ac33f9969cb543b605d23ef2afe50ee741af7",
+      "uncertain": "1d58525dfeb5f427e41217afc07af4926d522e10456c1a7d0b52883455d6e11d"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/gilded_blackstone",
+  "name": "Gilded Blackstone",
+  "family": "terrain.rock",
+  "materials": [
+    "gold",
+    "stone"
+  ],
+  "identity": "A compact block of gilded blackstone: dark fractured blackstone packed with scattered bright gold flecks across the whole surface. It has no openings or fittings; the recognisable state is a uniform mineral block with a rough, broken silhouette only implied by the texture.",
+  "art_direction": {
+    "composition": "Build the surface from irregular dark stone facets with a few larger broken plates and many tiny angular chips. Scatter the gold as embedded seams and nuggets that catch light in small, sharp flashes rather than as a continuous vein.",
+    "palette": "Near-black charcoal, deep plum-brown shadows, muted slate-grey facets, and vivid amber-gold sparks with a few warm ochre notes.",
+    "details": "Keep the pattern dense but non-repeating, with clustered gold flecks interrupted by quieter dark patches. Use hard, angular highlights on the mineral bits and broad low-contrast planes in the stone so the block reads as heavy and ancient.",
+    "character": "A bruised volcanic stone that feels rare and valuable, like treasure trapped inside cooled ruin rock.",
+    "surface_rhythm": "Let the gold flecks vary from pinpricks to small chips, with some caught along cracks and edge fragments.",
+    "paint_handling": "Use broken ink contours and compact shadow islands to suggest faceted rock without making a visible border or frame."
+  },
+  "preserve": [
+    "Single full-block mineral texture with no openings, hardware, or separate faces to distinguish.",
+    "Dark blackstone body with scattered gold inclusions distributed across the surface."
+  ],
+  "avoid": [
+    "Any carved, plated, or mechanical look.",
+    "Large continuous gold bands or symmetrical gemstone patterns."
+  ],
+  "faces": {
+    "minecraft:block/gilded_blackstone": {
+      "part": "block surface",
+      "direction": "A rough blackstone face with scattered bright gold flecks and small angular mineral chips embedded throughout, reading as a dark fractured rock with irregular metallic glints."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d881c13a2c0304a100ab41bb61bcdc14790e2af7b74180612be8722aa8fc6111",
+    "suggested_materials": [
+      "blackstone"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "305f8a21ac60f96167beff54af98993da74659376d2a49406b5f9fdc64be79aa",
+      "identity": "d07465a8a2d79bf0b87089f6915e11ef11b235f8e2b6224160bca1e68ba98f46",
+      "art_direction": "e9142d8afc5f6241fd726e277fdd6774773700c66e69db31dddf4dbfc1be085e",
+      "preserve": "483ec20c6cd0fe156eb53b5a62a92f986e7344ad2bb2d7e0679593b97eb53415",
+      "avoid": "f5b7ae176751ce9da8f702ec3d267796b40eba12b1d3efff9eb13718230bae46",
+      "faces": "e6675316908d7307932e13bffbabc56cbf4913ac5eac03943a5966c41350b3a9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

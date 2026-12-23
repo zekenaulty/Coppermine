@@ -1,0 +1,80 @@
+{
+  "asset": "minecraft:block/cake",
+  "name": "Cake",
+  "family": "items.food",
+  "materials": [
+    "organic",
+    "wool",
+    "paper",
+    "fired_clay"
+  ],
+  "identity": "A square frosted cake block with a browned base, creamy icing on top, a decorated top surface, and a single bitten corner exposing the inside. The item icon is a compact cake with the same frosting, sides, and exposed interior silhouette as the block form.",
+  "art_direction": {
+    "composition": "Keep the cake as a simple cubic dessert with flat sides, a pale frosted cap, and one visible cut-out bite revealing the inner crumb and lower brown cake. The item icon should read as the same cake in a smaller, front-facing inventory view with the bitten notch clearly visible.",
+    "palette": "Warm biscuit browns for the cake body, creamy off-white frosting, and small vivid red accents on the top decoration. Use soft ivory highlights and gentle toasted shadows rather than sugary gloss.",
+    "details": "The bottom texture is a plain baked-brown underside with subtle mottling and no decoration. The inner texture is a creamy pale cut face with a few red fruit-like flecks, while the side texture shows a dark brown cake body topped by a cream layer and a single bite notch cutting into one corner.",
+    "character": "Homely and appetising, with a hand-baked look and tidy frosting that feels a little rustic rather than glossy. The decoration should feel cheerful and edible, not ornate.",
+    "icing_treatment": "Paint the frosting as thick, matte cream with soft uneven edges and a few shallow drips or nicks, staying within the original blocky silhouette.",
+    "top_decoration": "Use small red berry or candied-fruit squares scattered across the top, with one larger center cluster to anchor the design.",
+    "bite_reveal": "Make the bitten opening read as a clean wedge removal that shows the cake's pale interior and lower brown layer without adding crumbs outside the shape."
+  },
+  "preserve": [
+    "Square cake block silhouette with a single bitten corner opening.",
+    "Frosted top surface with small red decorations.",
+    "Brown cake body visible on the sides and underside.",
+    "Distinct interior face where the bite exposes the cutaway.",
+    "Item icon shows the same cake and bite state, not a different dessert."
+  ],
+  "avoid": [
+    "Adding candles, plates, wrappers, or extra toppings not present in the original.",
+    "Changing the cake into a loaf, tart, or multi-layer pastry.",
+    "Putting the bite opening anywhere except the original corner opening."
+  ],
+  "faces": {
+    "minecraft:block/cake_bottom": {
+      "part": "underside",
+      "direction": "A plain baked-brown base fills the square with soft mottling and darker baked patches, flat and undecorated."
+    },
+    "minecraft:block/cake_inner": {
+      "part": "cut interior",
+      "direction": "A pale creamy slice face with a few red flecks marks the bitten opening, bordered by cake crumb and a thin frosting edge above."
+    },
+    "minecraft:block/cake_side": {
+      "part": "cake wall",
+      "direction": "A brown cake side sits below a cream frosting band, with one corner missing for the bite and a little exposed inner fill under the frosting."
+    },
+    "minecraft:block/cake_top": {
+      "part": "iced top",
+      "direction": "A white frosted top covers most of the square, ringed by light cream edges and dotted with small red fruit-like squares and a central cluster."
+    },
+    "minecraft:item/cake": {
+      "part": "inventory cake",
+      "direction": "A front-facing compact cake icon with pale frosting on top, brown sides below, and the bitten corner opening visible at the front edge, accented by red decorations on the icing."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The red top accents may read as fruit, sprinkles, or candied bits; keep them small and scattered. The exact frosting thickness is ambiguous, so retain a simple creamy cap rather than tall piping."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d9f9ba5c992e0cf3e34e005bad1c1111b2085e829bfeabfba46b853e255fad78",
+    "suggested_materials": [
+      "cream_frosting"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "26977ef7385c747340db766a6cc836248e84df24e0ae1bd63f067ee17c8434e6",
+      "identity": "3605449fc782452bc078ba98b0c95fc2dd5dfeca219c6a5147b53c7fd3396d22",
+      "art_direction": "5030d8162879fe2fcdea4cc963498fb7d697d174538854316636fb8f487ee549",
+      "preserve": "1c804f0f7a9036a390f55033a4359d4663d8e7cd36e76f86c82a965bcffd7705",
+      "avoid": "63cafd69929dae1b149d575ee73d15de7b8ba5945919548933679846cd6f4120",
+      "faces": "627abd79f40f3774d69e0c00fea82ab1eeacbe903c0bac489890192ff2056a2b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ffecacb6e88c104fb70319e59f6d26254d9f3476f451c593c17c8c7f4e514479"
+    }
+  }
+}

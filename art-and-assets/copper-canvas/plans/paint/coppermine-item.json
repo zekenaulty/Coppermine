@@ -1,0 +1,2493 @@
+{
+ "about": "Paint plan for coppermine-item (#504 full pack), written by scripts/art/catalog.py --paint from coppermine-item.json and the descriptions: 1 individual, 308 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "undescribed": [],
+ "jobs": [
+  {
+   "target": "coppermine:item/flintlock/atlas",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/atlas"
+  },
+  {
+   "target": "coppermine:item/service_lining",
+   "kind": "silhouette",
+   "object": "coppermine:item/service_lining",
+   "sheet": "coppermine-item-architecture.cloth-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/barrel_drawer",
+   "kind": "silhouette",
+   "object": "coppermine:item/barrel_drawer",
+   "sheet": "coppermine-item-architecture.furnishing-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/packed_barrel_drawer",
+   "kind": "silhouette",
+   "object": "coppermine:item/packed_barrel_drawer",
+   "sheet": "coppermine-item-architecture.furnishing-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/rotor_harness",
+   "kind": "silhouette",
+   "object": "coppermine:item/rotor_harness",
+   "sheet": "coppermine-item-architecture.furnishing-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/iron_mesh",
+   "kind": "silhouette",
+   "object": "coppermine:item/iron_mesh",
+   "sheet": "coppermine-item-architecture.metal-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/broken_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/broken_fixed",
+   "sheet": "coppermine-item-effects.overlay-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/impact_1_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/impact_1_fixed",
+   "sheet": "coppermine-item-effects.overlay-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/impact_1_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/impact_1_metal",
+   "sheet": "coppermine-item-effects.overlay-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/impact_2_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/impact_2_fixed",
+   "sheet": "coppermine-item-effects.overlay-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/impact_2_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/impact_2_metal",
+   "sheet": "coppermine-item-effects.overlay-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni_tool_cracks",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni_tool_cracks",
+   "sheet": "coppermine-item-effects.overlay-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/porters_supper",
+   "kind": "silhouette",
+   "object": "coppermine:item/porters_supper",
+   "sheet": "coppermine-item-items.food-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/seed_patty",
+   "kind": "silhouette",
+   "object": "coppermine:item/seed_patty",
+   "sheet": "coppermine-item-items.food-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/toasted_seedcake",
+   "kind": "silhouette",
+   "object": "coppermine:item/toasted_seedcake",
+   "sheet": "coppermine-item-items.food-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor_laminate",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor_laminate",
+   "sheet": "coppermine-item-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/belt_magnet",
+   "kind": "silhouette",
+   "object": "coppermine:item/belt_magnet",
+   "sheet": "coppermine-item-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/blast_cartridge",
+   "kind": "silhouette",
+   "object": "coppermine:item/blast_cartridge",
+   "sheet": "coppermine-item-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/brass_mesh",
+   "kind": "silhouette",
+   "object": "coppermine:item/brass_mesh",
+   "sheet": "coppermine-item-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/companion_cargo_rack",
+   "kind": "silhouette",
+   "object": "coppermine:item/companion_cargo_rack",
+   "sheet": "coppermine-item-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/companion_golem",
+   "kind": "silhouette",
+   "object": "coppermine:item/companion_golem",
+   "sheet": "coppermine-item-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/companion_rotor",
+   "kind": "silhouette",
+   "object": "coppermine:item/companion_rotor",
+   "sheet": "coppermine-item-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/diamond_cartridge",
+   "kind": "silhouette",
+   "object": "coppermine:item/diamond_cartridge",
+   "sheet": "coppermine-item-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/diamond_mesh",
+   "kind": "silhouette",
+   "object": "coppermine:item/diamond_mesh",
+   "sheet": "coppermine-item-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/drive_cog_core",
+   "kind": "silhouette",
+   "object": "coppermine:item/drive_cog_core",
+   "sheet": "coppermine-item-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/field_bag",
+   "kind": "silhouette",
+   "object": "coppermine:item/field_bag",
+   "sheet": "coppermine-item-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flax_seeds",
+   "kind": "silhouette",
+   "object": "coppermine:item/flax_seeds",
+   "sheet": "coppermine-item-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flight_governor",
+   "kind": "silhouette",
+   "object": "coppermine:item/flight_governor",
+   "sheet": "coppermine-item-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock/broken",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/broken",
+   "sheet": "coppermine-item-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock/cock_up",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/cock_up",
+   "sheet": "coppermine-item-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock/mastery_3",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/mastery_3",
+   "sheet": "coppermine-item-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock/mastery_7",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/mastery_7",
+   "sheet": "coppermine-item-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock/repair",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/repair",
+   "sheet": "coppermine-item-items.goods-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock_cartridge",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock_cartridge",
+   "sheet": "coppermine-item-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock_repair_kit",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock_repair_kit",
+   "sheet": "coppermine-item-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/gold_mesh",
+   "kind": "silhouette",
+   "object": "coppermine:item/gold_mesh",
+   "sheet": "coppermine-item-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/golem_radio",
+   "kind": "silhouette",
+   "object": "coppermine:item/golem_radio",
+   "sheet": "coppermine-item-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/incendiary_cartridge",
+   "kind": "silhouette",
+   "object": "coppermine:item/incendiary_cartridge",
+   "sheet": "coppermine-item-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/industrial_storage_matrix",
+   "kind": "silhouette",
+   "object": "coppermine:item/industrial_storage_matrix",
+   "sheet": "coppermine-item-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/mess_tin",
+   "kind": "silhouette",
+   "object": "coppermine:item/mess_tin",
+   "sheet": "coppermine-item-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/netherite_cartridge",
+   "kind": "silhouette",
+   "object": "coppermine:item/netherite_cartridge",
+   "sheet": "coppermine-item-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/broken_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/broken_metal",
+   "sheet": "coppermine-item-items.goods-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/mode_link_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/mode_link_metal",
+   "sheet": "coppermine-item-items.goods-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/mode_path_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/mode_path_fixed",
+   "sheet": "coppermine-item-items.goods-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/mode_path_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/mode_path_metal",
+   "sheet": "coppermine-item-items.goods-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/mode_strip_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/mode_strip_fixed",
+   "sheet": "coppermine-item-items.goods-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/mode_survey_compass_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/mode_survey_compass_fixed",
+   "sheet": "coppermine-item-items.goods-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/mode_survey_cord_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/mode_survey_cord_fixed",
+   "sheet": "coppermine-item-items.goods-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/mode_survey_cord_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/mode_survey_cord_metal",
+   "sheet": "coppermine-item-items.goods-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/mode_till_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/mode_till_fixed",
+   "sheet": "coppermine-item-items.goods-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/mode_till_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/mode_till_metal",
+   "sheet": "coppermine-item-items.goods-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/order_ledger",
+   "kind": "silhouette",
+   "object": "coppermine:item/order_ledger",
+   "sheet": "coppermine-item-items.goods-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/piercing_cartridge",
+   "kind": "silhouette",
+   "object": "coppermine:item/piercing_cartridge",
+   "sheet": "coppermine-item-items.goods-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/resonant_storage_matrix",
+   "kind": "silhouette",
+   "object": "coppermine:item/resonant_storage_matrix",
+   "sheet": "coppermine-item-items.goods-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/shock_cartridge",
+   "kind": "silhouette",
+   "object": "coppermine:item/shock_cartridge",
+   "sheet": "coppermine-item-items.goods-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/shotgun/mastery_3",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/mastery_3",
+   "sheet": "coppermine-item-items.goods-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/shotgun/mastery_7",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/mastery_7",
+   "sheet": "coppermine-item-items.goods-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/spent_verdant_cartridge",
+   "kind": "silhouette",
+   "object": "coppermine:item/spent_verdant_cartridge",
+   "sheet": "coppermine-item-items.goods-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/spring_cell",
+   "kind": "silhouette",
+   "object": "coppermine:item/spring_cell",
+   "sheet": "coppermine-item-items.goods-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/storage_upgrade",
+   "kind": "silhouette",
+   "object": "coppermine:item/storage_upgrade",
+   "sheet": "coppermine-item-items.goods-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/uncured_leather",
+   "kind": "silhouette",
+   "object": "coppermine:item/uncured_leather",
+   "sheet": "coppermine-item-items.goods-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/venom_cartridge",
+   "kind": "silhouette",
+   "object": "coppermine:item/venom_cartridge",
+   "sheet": "coppermine-item-items.goods-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/verdant_cartridge",
+   "kind": "silhouette",
+   "object": "coppermine:item/verdant_cartridge",
+   "sheet": "coppermine-item-items.goods-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/bronze_cartridge",
+   "kind": "silhouette",
+   "object": "coppermine:item/bronze_cartridge",
+   "sheet": "coppermine-item-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/bronze_ingot",
+   "kind": "silhouette",
+   "object": "coppermine:item/bronze_ingot",
+   "sheet": "coppermine-item-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/bronze_nugget",
+   "kind": "silhouette",
+   "object": "coppermine:item/bronze_nugget",
+   "sheet": "coppermine-item-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/bronze_sheet",
+   "kind": "silhouette",
+   "object": "coppermine:item/bronze_sheet",
+   "sheet": "coppermine-item-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/carbon_pellet",
+   "kind": "silhouette",
+   "object": "coppermine:item/carbon_pellet",
+   "sheet": "coppermine-item-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/clay_dust",
+   "kind": "silhouette",
+   "object": "coppermine:item/clay_dust",
+   "sheet": "coppermine-item-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/coal_dust",
+   "kind": "silhouette",
+   "object": "coppermine:item/coal_dust",
+   "sheet": "coppermine-item-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/compound_cog_core",
+   "kind": "silhouette",
+   "object": "coppermine:item/compound_cog_core",
+   "sheet": "coppermine-item-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/copper_cartridge",
+   "kind": "silhouette",
+   "object": "coppermine:item/copper_cartridge",
+   "sheet": "coppermine-item-items.materials-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/copper_fines",
+   "kind": "silhouette",
+   "object": "coppermine:item/copper_fines",
+   "sheet": "coppermine-item-items.materials-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/copper_fines_pile",
+   "kind": "silhouette",
+   "object": "coppermine:item/copper_fines_pile",
+   "sheet": "coppermine-item-items.materials-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/copper_mesh",
+   "kind": "silhouette",
+   "object": "coppermine:item/copper_mesh",
+   "sheet": "coppermine-item-items.materials-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/fiber_mesh",
+   "kind": "silhouette",
+   "object": "coppermine:item/fiber_mesh",
+   "sheet": "coppermine-item-items.materials-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/fired_carbon_pellet",
+   "kind": "silhouette",
+   "object": "coppermine:item/fired_carbon_pellet",
+   "sheet": "coppermine-item-items.materials-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flax_fibre",
+   "kind": "silhouette",
+   "object": "coppermine:item/flax_fibre",
+   "sheet": "coppermine-item-items.materials-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock/cock_down",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/cock_down",
+   "sheet": "coppermine-item-items.materials-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock/core_bronze",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/core_bronze",
+   "sheet": "coppermine-item-items.materials-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock/core_diamond",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/core_diamond",
+   "sheet": "coppermine-item-items.materials-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock/core_iron",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/core_iron",
+   "sheet": "coppermine-item-items.materials-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock/core_netherite",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/core_netherite",
+   "sheet": "coppermine-item-items.materials-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock/core_steel",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/core_steel",
+   "sheet": "coppermine-item-items.materials-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock/gear",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/gear",
+   "sheet": "coppermine-item-items.materials-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/frost_cartridge",
+   "kind": "silhouette",
+   "object": "coppermine:item/frost_cartridge",
+   "sheet": "coppermine-item-items.materials-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/glowstone_core",
+   "kind": "silhouette",
+   "object": "coppermine:item/glowstone_core",
+   "sheet": "coppermine-item-items.materials-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/gold_fines",
+   "kind": "silhouette",
+   "object": "coppermine:item/gold_fines",
+   "sheet": "coppermine-item-items.materials-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/gold_fines_pile",
+   "kind": "silhouette",
+   "object": "coppermine:item/gold_fines_pile",
+   "sheet": "coppermine-item-items.materials-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/industrial_cog_core",
+   "kind": "silhouette",
+   "object": "coppermine:item/industrial_cog_core",
+   "sheet": "coppermine-item-items.materials-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/iron_fines",
+   "kind": "silhouette",
+   "object": "coppermine:item/iron_fines",
+   "sheet": "coppermine-item-items.materials-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/iron_fines_pile",
+   "kind": "silhouette",
+   "object": "coppermine:item/iron_fines_pile",
+   "sheet": "coppermine-item-items.materials-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/lapis_concentrate",
+   "kind": "silhouette",
+   "object": "coppermine:item/lapis_concentrate",
+   "sheet": "coppermine-item-items.materials-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/luminous_grit",
+   "kind": "silhouette",
+   "object": "coppermine:item/luminous_grit",
+   "sheet": "coppermine-item-items.materials-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/netherite_fleck",
+   "kind": "silhouette",
+   "object": "coppermine:item/netherite_fleck",
+   "sheet": "coppermine-item-items.materials-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/netherite_mesh",
+   "kind": "silhouette",
+   "object": "coppermine:item/netherite_mesh",
+   "sheet": "coppermine-item-items.materials-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/base_0_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/base_0_metal",
+   "sheet": "coppermine-item-items.materials-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/base_1_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/base_1_metal",
+   "sheet": "coppermine-item-items.materials-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/base_2_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/base_2_metal",
+   "sheet": "coppermine-item-items.materials-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/base_3_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/base_3_metal",
+   "sheet": "coppermine-item-items.materials-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/base_4_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/base_4_metal",
+   "sheet": "coppermine-item-items.materials-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/counterweight_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/counterweight_metal",
+   "sheet": "coppermine-item-items.materials-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/drive_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/drive_metal",
+   "sheet": "coppermine-item-items.materials-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/engineering_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/engineering_metal",
+   "sheet": "coppermine-item-items.materials-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/honed_1_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/honed_1_fixed",
+   "sheet": "coppermine-item-items.materials-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/honed_1_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/honed_1_metal",
+   "sheet": "coppermine-item-items.materials-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/honed_2_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/honed_2_fixed",
+   "sheet": "coppermine-item-items.materials-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/honed_2_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/honed_2_metal",
+   "sheet": "coppermine-item-items.materials-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/mode_shear_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/mode_shear_metal",
+   "sheet": "coppermine-item-items.materials-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/mode_strip_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/mode_strip_metal",
+   "sheet": "coppermine-item-items.materials-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/saw_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/saw_metal",
+   "sheet": "coppermine-item-items.materials-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/shearing_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/shearing_metal",
+   "sheet": "coppermine-item-items.materials-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/tilling_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/tilling_metal",
+   "sheet": "coppermine-item-items.materials-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/quartz_chips",
+   "kind": "silhouette",
+   "object": "coppermine:item/quartz_chips",
+   "sheet": "coppermine-item-items.materials-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/redstone_grit",
+   "kind": "silhouette",
+   "object": "coppermine:item/redstone_grit",
+   "sheet": "coppermine-item-items.materials-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/resonant_belt_magnet",
+   "kind": "silhouette",
+   "object": "coppermine:item/resonant_belt_magnet",
+   "sheet": "coppermine-item-items.materials-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/rose_gold_ingot",
+   "kind": "silhouette",
+   "object": "coppermine:item/rose_gold_ingot",
+   "sheet": "coppermine-item-items.materials-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/rose_gold_nugget",
+   "kind": "silhouette",
+   "object": "coppermine:item/rose_gold_nugget",
+   "sheet": "coppermine-item-items.materials-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/rose_gold_storage_matrix",
+   "kind": "silhouette",
+   "object": "coppermine:item/rose_gold_storage_matrix",
+   "sheet": "coppermine-item-items.materials-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/shotgun/core_bronze",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/core_bronze",
+   "sheet": "coppermine-item-items.materials-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/shotgun/core_diamond",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/core_diamond",
+   "sheet": "coppermine-item-items.materials-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/shotgun/core_iron",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/core_iron",
+   "sheet": "coppermine-item-items.materials-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/shotgun/core_netherite",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/core_netherite",
+   "sheet": "coppermine-item-items.materials-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/shotgun/core_steel",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/core_steel",
+   "sheet": "coppermine-item-items.materials-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/shotgun/gear",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/gear",
+   "sheet": "coppermine-item-items.materials-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/shotgun/loader",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/loader",
+   "sheet": "coppermine-item-items.materials-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/solar_charge",
+   "kind": "silhouette",
+   "object": "coppermine:item/solar_charge",
+   "sheet": "coppermine-item-items.materials-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/steel_cartridge",
+   "kind": "silhouette",
+   "object": "coppermine:item/steel_cartridge",
+   "sheet": "coppermine-item-items.materials-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/steel_ingot",
+   "kind": "silhouette",
+   "object": "coppermine:item/steel_ingot",
+   "sheet": "coppermine-item-items.materials-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/steel_nugget",
+   "kind": "silhouette",
+   "object": "coppermine:item/steel_nugget",
+   "sheet": "coppermine-item-items.materials-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/tin_fines",
+   "kind": "silhouette",
+   "object": "coppermine:item/tin_fines",
+   "sheet": "coppermine-item-items.materials-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/tin_fines_pile",
+   "kind": "silhouette",
+   "object": "coppermine:item/tin_fines_pile",
+   "sheet": "coppermine-item-items.materials-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/tin_ingot",
+   "kind": "silhouette",
+   "object": "coppermine:item/tin_ingot",
+   "sheet": "coppermine-item-items.materials-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/tin_nugget",
+   "kind": "silhouette",
+   "object": "coppermine:item/tin_nugget",
+   "sheet": "coppermine-item-items.materials-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/tracer_cartridge",
+   "kind": "silhouette",
+   "object": "coppermine:item/tracer_cartridge",
+   "sheet": "coppermine-item-items.materials-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/uranium_fleck",
+   "kind": "silhouette",
+   "object": "coppermine:item/uranium_fleck",
+   "sheet": "coppermine-item-items.materials-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/washed_copper_grain",
+   "kind": "silhouette",
+   "object": "coppermine:item/washed_copper_grain",
+   "sheet": "coppermine-item-items.materials-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/washed_copper_grain_pile",
+   "kind": "silhouette",
+   "object": "coppermine:item/washed_copper_grain_pile",
+   "sheet": "coppermine-item-items.materials-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/washed_gold_grain",
+   "kind": "silhouette",
+   "object": "coppermine:item/washed_gold_grain",
+   "sheet": "coppermine-item-items.materials-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/washed_gold_grain_pile",
+   "kind": "silhouette",
+   "object": "coppermine:item/washed_gold_grain_pile",
+   "sheet": "coppermine-item-items.materials-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/washed_iron_grain",
+   "kind": "silhouette",
+   "object": "coppermine:item/washed_iron_grain",
+   "sheet": "coppermine-item-items.materials-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/washed_iron_grain_pile",
+   "kind": "silhouette",
+   "object": "coppermine:item/washed_iron_grain_pile",
+   "sheet": "coppermine-item-items.materials-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/washed_tin_grain",
+   "kind": "silhouette",
+   "object": "coppermine:item/washed_tin_grain",
+   "sheet": "coppermine-item-items.materials-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/washed_tin_grain_pile",
+   "kind": "silhouette",
+   "object": "coppermine:item/washed_tin_grain_pile",
+   "sheet": "coppermine-item-items.materials-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/washed_zinc_grain",
+   "kind": "silhouette",
+   "object": "coppermine:item/washed_zinc_grain",
+   "sheet": "coppermine-item-items.materials-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/washed_zinc_grain_pile",
+   "kind": "silhouette",
+   "object": "coppermine:item/washed_zinc_grain_pile",
+   "sheet": "coppermine-item-items.materials-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/zinc_fines",
+   "kind": "silhouette",
+   "object": "coppermine:item/zinc_fines",
+   "sheet": "coppermine-item-items.materials-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/zinc_fines_pile",
+   "kind": "silhouette",
+   "object": "coppermine:item/zinc_fines_pile",
+   "sheet": "coppermine-item-items.materials-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/clockwork_blade",
+   "kind": "silhouette",
+   "object": "coppermine:item/clockwork_blade",
+   "sheet": "coppermine-item-items.tools-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/clockwork_chopper",
+   "kind": "silhouette",
+   "object": "coppermine:item/clockwork_chopper",
+   "sheet": "coppermine-item-items.tools-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/counterweight_grip",
+   "kind": "silhouette",
+   "object": "coppermine:item/counterweight_grip",
+   "sheet": "coppermine-item-items.tools-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/fire_starter",
+   "kind": "silhouette",
+   "object": "coppermine:item/fire_starter",
+   "sheet": "coppermine-item-items.tools-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock/body",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/body",
+   "sheet": "coppermine-item-items.tools-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock/loader",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/loader",
+   "sheet": "coppermine-item-items.tools-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock/sight",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/sight",
+   "sheet": "coppermine-item-items.tools-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock_barrel",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock_barrel",
+   "sheet": "coppermine-item-items.tools-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock_loader",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock_loader",
+   "sheet": "coppermine-item-items.tools-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock_solar_focus",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock_solar_focus",
+   "sheet": "coppermine-item-items.tools-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/focused_belt_magnet",
+   "kind": "silhouette",
+   "object": "coppermine:item/focused_belt_magnet",
+   "sheet": "coppermine-item-items.tools-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/impact_damper",
+   "kind": "silhouette",
+   "object": "coppermine:item/impact_damper",
+   "sheet": "coppermine-item-items.tools-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/impact_head",
+   "kind": "silhouette",
+   "object": "coppermine:item/impact_head",
+   "sheet": "coppermine-item-items.tools-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/base_0_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/base_0_fixed",
+   "sheet": "coppermine-item-items.tools-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/base_2_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/base_2_fixed",
+   "sheet": "coppermine-item-items.tools-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/base_3_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/base_3_fixed",
+   "sheet": "coppermine-item-items.tools-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/hammer",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/hammer",
+   "sheet": "coppermine-item-items.tools-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/mode_survey_compass_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/mode_survey_compass_metal",
+   "sheet": "coppermine-item-items.tools-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/mode_wrench_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/mode_wrench_fixed",
+   "sheet": "coppermine-item-items.tools-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/mode_wrench_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/mode_wrench_metal",
+   "sheet": "coppermine-item-items.tools-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/saw_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/saw_fixed",
+   "sheet": "coppermine-item-items.tools-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/shearing_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/shearing_fixed",
+   "sheet": "coppermine-item-items.tools-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/tilling_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/tilling_fixed",
+   "sheet": "coppermine-item-items.tools-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni_tool_handle",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni_tool_handle",
+   "sheet": "coppermine-item-items.tools-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni_tool_head",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni_tool_head",
+   "sheet": "coppermine-item-items.tools-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/saw_arbor",
+   "kind": "silhouette",
+   "object": "coppermine:item/saw_arbor",
+   "sheet": "coppermine-item-items.tools-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/shotgun/action",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/action",
+   "sheet": "coppermine-item-items.tools-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/shotgun/barrel",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/barrel",
+   "sheet": "coppermine-item-items.tools-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/shotgun/body",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/body",
+   "sheet": "coppermine-item-items.tools-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/shotgun/broken",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/broken",
+   "sheet": "coppermine-item-items.tools-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/shotgun/cock_down",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/cock_down",
+   "sheet": "coppermine-item-items.tools-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/shotgun/cock_up",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/cock_up",
+   "sheet": "coppermine-item-items.tools-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/shotgun/double",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/double",
+   "sheet": "coppermine-item-items.tools-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/shotgun/repair",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/repair",
+   "sheet": "coppermine-item-items.tools-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/shotgun/sight",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/sight",
+   "sheet": "coppermine-item-items.tools-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/shotgun_double_barrel",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun_double_barrel",
+   "sheet": "coppermine-item-items.tools-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/spring_expander",
+   "kind": "silhouette",
+   "object": "coppermine:item/spring_expander",
+   "sheet": "coppermine-item-items.tools-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/stone_hammer",
+   "kind": "silhouette",
+   "object": "coppermine:item/stone_hammer",
+   "sheet": "coppermine-item-items.tools-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/survey_cord",
+   "kind": "silhouette",
+   "object": "coppermine:item/survey_cord",
+   "sheet": "coppermine-item-items.tools-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/survey_lens",
+   "kind": "silhouette",
+   "object": "coppermine:item/survey_lens",
+   "sheet": "coppermine-item-items.tools-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/worldedit_wand",
+   "kind": "silhouette",
+   "object": "coppermine:item/worldedit_wand",
+   "sheet": "coppermine-item-items.tools-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/boots/base_0",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/boots/base_0",
+   "sheet": "coppermine-item-items.wearables-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/boots/base_0_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/boots/base_0",
+   "sheet": "coppermine-item-items.wearables-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/boots/base_1",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/boots/base_1",
+   "sheet": "coppermine-item-items.wearables-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/boots/base_1_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/boots/base_1",
+   "sheet": "coppermine-item-items.wearables-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/boots/base_2",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/boots/base_2",
+   "sheet": "coppermine-item-items.wearables-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/boots/base_2_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/boots/base_2",
+   "sheet": "coppermine-item-items.wearables-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/boots/base_3",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/boots/base_3",
+   "sheet": "coppermine-item-items.wearables-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/boots/base_3_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/boots/base_3",
+   "sheet": "coppermine-item-items.wearables-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/boots/base_4",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/boots/base_4",
+   "sheet": "coppermine-item-items.wearables-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/boots/base_4_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/boots/base_4",
+   "sheet": "coppermine-item-items.wearables-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/boots/damper_1",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/boots/damper_1",
+   "sheet": "coppermine-item-items.wearables-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/boots/damper_2",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/boots/damper_2",
+   "sheet": "coppermine-item-items.wearables-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/boots/damper_3",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/boots/damper_3",
+   "sheet": "coppermine-item-items.wearables-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/boots/laminate_1",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/boots/laminate_1",
+   "sheet": "coppermine-item-items.wearables-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/boots/laminate_2",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/boots/laminate_2",
+   "sheet": "coppermine-item-items.wearables-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/boots/laminate_3",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/boots/laminate_3",
+   "sheet": "coppermine-item-items.wearables-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/boots/lining_1",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/boots/lining_1",
+   "sheet": "coppermine-item-items.wearables-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/boots/lining_2",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/boots/lining_2",
+   "sheet": "coppermine-item-items.wearables-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/boots/lining_3",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/boots/lining_3",
+   "sheet": "coppermine-item-items.wearables-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/boots/worn",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/boots/worn",
+   "sheet": "coppermine-item-items.wearables-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/chestplate/base_0",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/chestplate/base_0",
+   "sheet": "coppermine-item-items.wearables-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/chestplate/base_0_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/chestplate/base_0",
+   "sheet": "coppermine-item-items.wearables-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/chestplate/base_1",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/chestplate/base_1",
+   "sheet": "coppermine-item-items.wearables-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/chestplate/base_1_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/chestplate/base_1",
+   "sheet": "coppermine-item-items.wearables-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/chestplate/base_2",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/chestplate/base_2",
+   "sheet": "coppermine-item-items.wearables-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/chestplate/base_2_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/chestplate/base_2",
+   "sheet": "coppermine-item-items.wearables-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/chestplate/base_3",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/chestplate/base_3",
+   "sheet": "coppermine-item-items.wearables-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/chestplate/base_3_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/chestplate/base_3",
+   "sheet": "coppermine-item-items.wearables-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/chestplate/base_4",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/chestplate/base_4",
+   "sheet": "coppermine-item-items.wearables-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/chestplate/base_4_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/chestplate/base_4",
+   "sheet": "coppermine-item-items.wearables-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/chestplate/damper_1",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/chestplate/damper_1",
+   "sheet": "coppermine-item-items.wearables-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/chestplate/damper_2",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/chestplate/damper_2",
+   "sheet": "coppermine-item-items.wearables-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/chestplate/damper_3",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/chestplate/damper_3",
+   "sheet": "coppermine-item-items.wearables-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/chestplate/laminate_1",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/chestplate/laminate_1",
+   "sheet": "coppermine-item-items.wearables-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/chestplate/laminate_2",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/chestplate/laminate_2",
+   "sheet": "coppermine-item-items.wearables-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/chestplate/laminate_3",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/chestplate/laminate_3",
+   "sheet": "coppermine-item-items.wearables-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/chestplate/lining_1",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/chestplate/lining_1",
+   "sheet": "coppermine-item-items.wearables-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/chestplate/lining_2",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/chestplate/lining_2",
+   "sheet": "coppermine-item-items.wearables-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/chestplate/lining_3",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/chestplate/lining_3",
+   "sheet": "coppermine-item-items.wearables-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/chestplate/worn",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/chestplate/worn",
+   "sheet": "coppermine-item-items.wearables-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/helmet/base_0",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/helmet/base_0",
+   "sheet": "coppermine-item-items.wearables-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/helmet/base_0_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/helmet/base_0",
+   "sheet": "coppermine-item-items.wearables-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/helmet/base_1",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/helmet/base_1",
+   "sheet": "coppermine-item-items.wearables-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/helmet/base_1_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/helmet/base_1",
+   "sheet": "coppermine-item-items.wearables-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/helmet/base_2",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/helmet/base_2",
+   "sheet": "coppermine-item-items.wearables-silhouette-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/helmet/base_2_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/helmet/base_2",
+   "sheet": "coppermine-item-items.wearables-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/helmet/base_3",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/helmet/base_3",
+   "sheet": "coppermine-item-items.wearables-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/helmet/base_3_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/helmet/base_3",
+   "sheet": "coppermine-item-items.wearables-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/helmet/base_4",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/helmet/base_4",
+   "sheet": "coppermine-item-items.wearables-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/helmet/base_4_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/helmet/base_4",
+   "sheet": "coppermine-item-items.wearables-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/helmet/damper_1",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/helmet/damper_1",
+   "sheet": "coppermine-item-items.wearables-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/helmet/damper_2",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/helmet/damper_2",
+   "sheet": "coppermine-item-items.wearables-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/helmet/damper_3",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/helmet/damper_3",
+   "sheet": "coppermine-item-items.wearables-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/helmet/laminate_1",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/helmet/laminate_1",
+   "sheet": "coppermine-item-items.wearables-silhouette-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/helmet/laminate_2",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/helmet/laminate_2",
+   "sheet": "coppermine-item-items.wearables-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/helmet/laminate_3",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/helmet/laminate_3",
+   "sheet": "coppermine-item-items.wearables-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/helmet/lining_1",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/helmet/lining_1",
+   "sheet": "coppermine-item-items.wearables-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/helmet/lining_2",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/helmet/lining_2",
+   "sheet": "coppermine-item-items.wearables-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/helmet/lining_3",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/helmet/lining_3",
+   "sheet": "coppermine-item-items.wearables-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/helmet/worn",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/helmet/worn",
+   "sheet": "coppermine-item-items.wearables-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/leggings/base_0",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/leggings/base_0",
+   "sheet": "coppermine-item-items.wearables-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/leggings/base_0_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/leggings/base_0",
+   "sheet": "coppermine-item-items.wearables-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/leggings/base_1",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/leggings/base_1",
+   "sheet": "coppermine-item-items.wearables-silhouette-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/leggings/base_1_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/leggings/base_1",
+   "sheet": "coppermine-item-items.wearables-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/leggings/base_2",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/leggings/base_2",
+   "sheet": "coppermine-item-items.wearables-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/leggings/base_2_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/leggings/base_2",
+   "sheet": "coppermine-item-items.wearables-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/leggings/base_3",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/leggings/base_3",
+   "sheet": "coppermine-item-items.wearables-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/leggings/base_3_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/leggings/base_3",
+   "sheet": "coppermine-item-items.wearables-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/leggings/base_4",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/leggings/base_4",
+   "sheet": "coppermine-item-items.wearables-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/leggings/base_4_metal",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/leggings/base_4",
+   "sheet": "coppermine-item-items.wearables-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/leggings/damper_1",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/leggings/damper_1",
+   "sheet": "coppermine-item-items.wearables-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/leggings/damper_2",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/leggings/damper_2",
+   "sheet": "coppermine-item-items.wearables-silhouette-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/leggings/damper_3",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/leggings/damper_3",
+   "sheet": "coppermine-item-items.wearables-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/leggings/laminate_1",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/leggings/laminate_1",
+   "sheet": "coppermine-item-items.wearables-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/leggings/laminate_2",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/leggings/laminate_2",
+   "sheet": "coppermine-item-items.wearables-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/leggings/laminate_3",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/leggings/laminate_3",
+   "sheet": "coppermine-item-items.wearables-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/leggings/lining_1",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/leggings/lining_1",
+   "sheet": "coppermine-item-items.wearables-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/leggings/lining_2",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/leggings/lining_2",
+   "sheet": "coppermine-item-items.wearables-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/leggings/lining_3",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/leggings/lining_3",
+   "sheet": "coppermine-item-items.wearables-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/armor/leggings/worn",
+   "kind": "silhouette",
+   "object": "coppermine:item/armor/leggings/worn",
+   "sheet": "coppermine-item-items.wearables-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/spring_anklet",
+   "kind": "silhouette",
+   "object": "coppermine:item/spring_anklet",
+   "sheet": "coppermine-item-items.wearables-silhouette-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/work_belt",
+   "kind": "silhouette",
+   "object": "coppermine:item/work_belt",
+   "sheet": "coppermine-item-items.wearables-silhouette-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/andesite_storage_matrix",
+   "kind": "silhouette",
+   "object": "coppermine:item/andesite_storage_matrix",
+   "sheet": "coppermine-item-machinery.coppermine-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/brass_storage_matrix",
+   "kind": "silhouette",
+   "object": "coppermine:item/brass_storage_matrix",
+   "sheet": "coppermine-item-machinery.coppermine-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/crystalline_storage_matrix",
+   "kind": "silhouette",
+   "object": "coppermine:item/crystalline_storage_matrix",
+   "sheet": "coppermine-item-machinery.coppermine-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/deepslate_crucible_core",
+   "kind": "silhouette",
+   "object": "coppermine:item/deepslate_crucible_core",
+   "sheet": "coppermine-item-machinery.coppermine-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/five_stage_gear_train",
+   "kind": "silhouette",
+   "object": "coppermine:item/five_stage_gear_train",
+   "sheet": "coppermine-item-machinery.coppermine-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock/action",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/action",
+   "sheet": "coppermine-item-machinery.coppermine-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock/laser",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/laser",
+   "sheet": "coppermine-item-machinery.coppermine-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock_action",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock_action",
+   "sheet": "coppermine-item-machinery.coppermine-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock_sight",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock_sight",
+   "sheet": "coppermine-item-machinery.coppermine-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/kiln_liner",
+   "kind": "silhouette",
+   "object": "coppermine:item/kiln_liner",
+   "sheet": "coppermine-item-machinery.coppermine-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/nether_crucible_core",
+   "kind": "silhouette",
+   "object": "coppermine:item/nether_crucible_core",
+   "sheet": "coppermine-item-machinery.coppermine-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/obsidian_crucible_core",
+   "kind": "silhouette",
+   "object": "coppermine:item/obsidian_crucible_core",
+   "sheet": "coppermine-item-machinery.coppermine-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/base_1_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/base_1_fixed",
+   "sheet": "coppermine-item-machinery.coppermine-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/base_4_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/base_4_fixed",
+   "sheet": "coppermine-item-machinery.coppermine-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/counterweight_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/counterweight_fixed",
+   "sheet": "coppermine-item-machinery.coppermine-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/mode_link_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/mode_link_fixed",
+   "sheet": "coppermine-item-machinery.coppermine-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/mode_shear_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/mode_shear_fixed",
+   "sheet": "coppermine-item-machinery.coppermine-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/spring_cell_core",
+   "kind": "silhouette",
+   "object": "coppermine:item/spring_cell_core",
+   "sheet": "coppermine-item-machinery.coppermine-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/survey_receiver",
+   "kind": "silhouette",
+   "object": "coppermine:item/survey_receiver",
+   "sheet": "coppermine-item-machinery.coppermine-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/workshop_coordinator",
+   "kind": "silhouette",
+   "object": "coppermine:item/workshop_coordinator",
+   "sheet": "coppermine-item-machinery.coppermine-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/belt_terminal",
+   "kind": "silhouette",
+   "object": "coppermine:item/belt_terminal",
+   "calibrate": 0.5,
+   "sheet": "coppermine-item-machinery.create-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock/barrel",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/barrel",
+   "calibrate": 0.5,
+   "sheet": "coppermine-item-machinery.create-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock/magazine",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/magazine",
+   "calibrate": 0.5,
+   "sheet": "coppermine-item-machinery.create-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/flintlock_magazine",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock_magazine",
+   "calibrate": 0.5,
+   "sheet": "coppermine-item-machinery.create-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/mechanical_crafting_module",
+   "kind": "silhouette",
+   "object": "coppermine:item/mechanical_crafting_module",
+   "calibrate": 0.5,
+   "sheet": "coppermine-item-machinery.create-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/mill_gear_stage",
+   "kind": "silhouette",
+   "object": "coppermine:item/mill_gear_stage",
+   "calibrate": 0.5,
+   "sheet": "coppermine-item-machinery.create-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/chassis",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/chassis",
+   "calibrate": 0.5,
+   "sheet": "coppermine-item-machinery.create-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/omni/engineering_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/engineering_fixed",
+   "calibrate": 0.5,
+   "sheet": "coppermine-item-machinery.create-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/precision_cog_core",
+   "kind": "silhouette",
+   "object": "coppermine:item/precision_cog_core",
+   "calibrate": 0.5,
+   "sheet": "coppermine-item-machinery.create-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/precision_storage_matrix",
+   "kind": "silhouette",
+   "object": "coppermine:item/precision_storage_matrix",
+   "calibrate": 0.5,
+   "sheet": "coppermine-item-machinery.create-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/six_stage_gear_train",
+   "kind": "silhouette",
+   "object": "coppermine:item/six_stage_gear_train",
+   "calibrate": 0.5,
+   "sheet": "coppermine-item-machinery.create-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/spring_cell_matrix",
+   "kind": "silhouette",
+   "object": "coppermine:item/spring_cell_matrix",
+   "calibrate": 0.5,
+   "sheet": "coppermine-item-machinery.create-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/steel_storage_matrix",
+   "kind": "silhouette",
+   "object": "coppermine:item/steel_storage_matrix",
+   "calibrate": 0.5,
+   "sheet": "coppermine-item-machinery.create-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/storage_matrix",
+   "kind": "silhouette",
+   "object": "coppermine:item/storage_matrix",
+   "calibrate": 0.5,
+   "sheet": "coppermine-item-machinery.create-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/storage_upgrade_overlay",
+   "kind": "silhouette",
+   "object": "coppermine:item/storage_upgrade_overlay",
+   "calibrate": 0.5,
+   "sheet": "coppermine-item-machinery.create-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/tool_drive_bearing",
+   "kind": "silhouette",
+   "object": "coppermine:item/tool_drive_bearing",
+   "calibrate": 0.5,
+   "sheet": "coppermine-item-machinery.create-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/toolmaking_module",
+   "kind": "silhouette",
+   "object": "coppermine:item/toolmaking_module",
+   "calibrate": 0.5,
+   "sheet": "coppermine-item-machinery.create-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/transit_node",
+   "kind": "silhouette",
+   "object": "coppermine:item/transit_node",
+   "calibrate": 0.5,
+   "sheet": "coppermine-item-machinery.create-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  }
+ ]
+}

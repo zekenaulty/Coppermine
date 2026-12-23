@@ -1,0 +1,63 @@
+{
+  "asset": "create:block/diodes/pulse_extender/powered_powering",
+  "name": "Powered Powering",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "gold",
+    "redstone",
+    "brass"
+  ],
+  "identity": "Create pulse extender powered state: a square top-mounted circuit plate with a central bright insert, grey outer framing, and red powered segments on the vertical and bottom edges. The silhouette stays a simple 16x16 tile with the center feature and edge devices exactly where they appear.",
+  "art_direction": {
+    "composition": "Build the tile as a compact mechanical panel: a pale grey frame around a warm central square, with red power bars at the top and bottom and vertical side strips that read as energized channeling. Keep the layout flat and symmetrical, with the central block as the visual anchor.",
+    "palette": "Cool iron greys against warm brass-gold faces, punctuated by saturated red power accents and small off-white highlights. Use restrained shadows and bright contact edges to make the center read as active.",
+    "details": "Paint the outer ring as hammered metal with squared corners and crisp inner borders, then set the side rails as narrow brass strips with red cores. The center should feel like a polished module or cap, slightly inset, with a warmer golden face and a small lighter square at its heart.",
+    "character": "Precise, engineered, and visibly powered, like a clockwork component in a live circuit. It should feel active without adding glow beyond the tile itself.",
+    "surface_treatment": "Use heavier dark contouring where the frame overlaps the corner blocks, then soften into flatter planes across the center to keep the sprite readable at a glance.",
+    "power_state": "Let the red regions read as energized inserts rather than painted decoration, with solid saturated fills and only minimal shading."
+  },
+  "preserve": [
+    "Square 16x16 power tile with a centered inner module.",
+    "Grey metal corner masses and outer frame around the perimeter.",
+    "Red powered segments at the top center, bottom center, and along both vertical sides.",
+    "Central warm square insert with a lighter square core.",
+    "No openings, sockets, hinges, or protruding hardware beyond the shown panel layout."
+  ],
+  "avoid": [
+    "Adding any new symbols, labels, bolts, or vents.",
+    "Turning the side strips into pipes or rails.",
+    "Making the center transparent or hollow."
+  ],
+  "faces": {
+    "create:block/diodes/pulse_extender/powered_powering": {
+      "part": "full circuit plate",
+      "direction": "A flat square module with a pale grey metal border, red powered bands at the top, bottom, and both sides, and a warm centered square insert that steps inward by one smaller square."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale outer frame is iron or andesite-alloy in the source; treat it as pale worked metal with a brass-leaning warmth if needed."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "96feb07923c2fcd64b04ee0660be6f977736241817a1fa51a9df89e59bc67f6b",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "b300edf2e82bf916c4dbd471ce7eb2379d3f5b17de95a1eafe0d8322f1a57f19",
+      "identity": "6fd02ae2861bee9f2b98c34ef524f9de22dcc30d4b175a3eb2a0dfcea1849e16",
+      "art_direction": "9d8da94b7ee3b403ca136415c0f3818d1ee9f567a7acf6e383a8a25a740d8ecb",
+      "preserve": "938e66aaf11e1780e3816b5149ab0b519729380c5f687ffa9fdee4a4eb1e30d0",
+      "avoid": "29bebb43a570f3545e9bccc48ca8b9da4dc334c3e1b4cfc1355a04d16ae405eb",
+      "faces": "1d42591c9615036248fd07dc21322a6c5da6f33f1f5438f6da8ef1a616e6b440",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8a2a8232d2df61f5e08ada500e232af52137fdf4d035edc364a0659f6de240a6"
+    }
+  }
+}

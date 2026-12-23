@@ -1,0 +1,52 @@
+{
+  "asset": "minecraft:item/lead",
+  "name": "Lead",
+  "family": "items.goods",
+  "materials": [
+    "leather",
+    "iron"
+  ],
+  "identity": "A coiled lead rope with a small metal end fitting, shown as a single inventory icon with an open loop and a dangling tail. The loop sits in the upper half and the short straight strap trails down and left, keeping the object instantly readable as a leash.",
+  "art_direction": {
+    "composition": "Paint it as a compact, bent leather thong with chunky angular turns and a small grey iron ferrule on one end. Keep the silhouette airy and asymmetric, with the looped rope dominating the icon and the tail curling back under it.",
+    "palette": "Warm brown leather in two or three shaded steps, with a muted cool-grey metal tip and a few darker seam shadows. Use the usual Copper & Canvas contrast: richer brown on overlaps, lighter worn edges, and a restrained neutral highlight.",
+    "details": "Show the rope as a flat, slightly thickened strap with clean bends and a few darker contact shadows where it crosses itself. The metal end should be a short rectangular cap, pale and worn, while the rest stays matte and fibrous rather than glossy.",
+    "character": "Make it feel practical and hand-worn, like a well-used tether kept on a workshop peg. The form should read as sturdy and familiar, not decorative.",
+    "shadowing": "Group the shading into the loop overlap, the inner bend, and the lower tail, leaving the open negative space clear."
+  },
+  "preserve": [
+    "Single coiled leash icon with one open loop and one short trailing end.",
+    "Metal ferrule stays on the end of the rope and the overall silhouette remains a bent tether, not a strap, chain, or knot."
+  ],
+  "avoid": [
+    "Do not add buckles, clasps, knots, or extra fittings.",
+    "Do not turn it into a chain or a looped whip; keep it clearly a lead."
+  ],
+  "faces": {
+    "minecraft:item/lead": {
+      "part": "main coil icon",
+      "direction": "A bent leather lead drawn as a chunky loop across the upper half, with the rope crossing itself and the lower tail curling left along the bottom. One end is capped by a small pale iron ferrule, and the center remains open as empty space."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c09110595969d89967c80d5f8789d15659d87ac5ae82b8200ca6a922b226620b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "6d24352819fc492a7edddf3ad194f5059e4d290d6bea38bf64a139146d611c65",
+      "identity": "9f8d5ad3f3438d3dee4c5af4aa479e9a91144148bdfe41eace0102281deda0ae",
+      "art_direction": "613bc240d46dc1cbd76418f56ee1f716e1753d6a8f757b6deb814a20cc7e5da1",
+      "preserve": "c6c93fc465f15f81bb94eb1d2f677c5914ba14fbd9cfae49e5218b7bbc4ce292",
+      "avoid": "46f15b879b1dedaddd6c35fc418ff4e29d2b7ce7a2597a666ada4a4ea7ea83c8",
+      "faces": "7565e7cc30e2b7de0e008a87579bab5e6826e154ee1a6a147d510a2ea6449a10",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

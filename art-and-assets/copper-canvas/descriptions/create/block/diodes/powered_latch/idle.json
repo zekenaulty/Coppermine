@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/diodes/powered_latch/idle",
+  "name": "Idle",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "redstone",
+    "gold"
+  ],
+  "identity": "Create powered latch in its idle state, read as a square metal logic plate with a central inset and small red powered elements at the lower and right sides.",
+  "art_direction": {
+    "composition": "A flat square frame surrounds a centered inset panel, with the outer rim broken by darker joints and the circuit detail packed tightly around the lower edge and right edge. Keep the silhouette strictly blocky and symmetrical, with the central field dominant and the surrounding hardware acting as a crisp border.",
+    "palette": "Pale grey alloy and cool iron form the body, with a warm yellow central panel and deep red powered accents. Use restrained highlights and soft shadow masses, keeping the idle state dim and mechanically clean.",
+    "details": "Paint the frame as a neat alloy plate with chamfered corners and small worn edges, then set a darker inner ring around the central inset. The lower strip and right-hand side should carry the redstone-like active parts as compact mechanical accents rather than glowing spill, with only small bright touches on contact edges.",
+    "character": "Precise, compact, and engineered, like a calibrated latch waiting in a dormant state. It should feel rigid and dependable rather than ornate.",
+    "readability": "Make the central inset the clearest large shape, so the object reads instantly as a latch module at inventory scale.",
+    "surface_treatment": "Use gentle contact wear on the rim and slightly darker recesses in the joints, but keep the overall face clean and planar."
+  },
+  "preserve": [
+    "Square 16x16 single-face sprite layout.",
+    "Outer metallic frame enclosing a central inset panel.",
+    "Dark red powered elements positioned along the lower edge and right side.",
+    "Idle, non-glowing state with no added openings, ports, or extra fittings."
+  ],
+  "avoid": [
+    "Any perspective or 3D depth beyond flat UV shading.",
+    "Circular dials, visible screws that were not present, or extra vents.",
+    "A bright energized glow spilling beyond the object silhouette."
+  ],
+  "faces": {
+    "create:block/diodes/powered_latch/idle": {
+      "part": "whole latch face",
+      "direction": "A square alloy-and-iron plate with a pale grey outer frame, a darker inner border, a large warm yellow central inset, and compact dark red circuitry concentrated along the bottom and right edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "100d64be09e065b6d2d787f544066f0d63661122aa96c5b35869230468f283ed",
+    "suggested_materials": [
+      "aged_copper"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "e8482265087548ef2154bb6c56a3bf02a9ee3654ac8fdbf00352ff5ede3e5ab5",
+      "identity": "1a6b2dae04f4ba85141ae556a6cac65655a2aa40a18d94ec97f9694dd79cce39",
+      "art_direction": "0db6816ff73ac96f8c7a552b59b9ac06fb96231748755abbc972b023f921b22d",
+      "preserve": "5da9df6969ce927af76317467a6b7d3f90f6945d9267fc08ac4775bcebf79368",
+      "avoid": "0459c7148c17af0f7458588a62b44e81f7652b5b4dd7ecdfc679e18e95183c82",
+      "faces": "0864079ff84c16eb6c9b3c5ab4fa215cb5fe0f13df2d8451adba64d1eba706ee",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

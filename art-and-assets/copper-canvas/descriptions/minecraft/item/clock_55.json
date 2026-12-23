@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:item/clock_55",
+  "name": "Clock 55",
+  "family": "items.goods",
+  "materials": [
+    "brass",
+    "gold",
+    "iron",
+    "copper"
+  ],
+  "identity": "A round brass pocket clock or clockface shown as a single inventory icon, with a circular bezel and a central dial filling the sprite. It has a bright inner face, a dark round feature at the right side of the dial, and a small brown hanger or stem at the bottom.",
+  "art_direction": {
+    "composition": "Keep the icon as a compact circular timepiece with a thick outer rim, a bright face, and the same right-side dark aperture and bottom stem. Use chunky faceted shading and clean contour lines so the dial reads clearly at inventory scale.",
+    "palette": "Warm gold and brass with creamy yellow highlights, a muted blue dial area, and a near-black right-side detail. Add small copper-brown accents and deep brown edge shading for the casing.",
+    "details": "Paint the bezel as polished brass with broad golden planes and darker recesses, while the face stays luminous and simple. The right-hand dark circle should remain a clear mechanical feature, not a reflection or decoration.",
+    "character": "A sturdy clockwork timepiece, slightly ornate and heavy, like a well-made field instrument rather than a delicate watch.",
+    "lighting": "Keep the light even and flat, with only small contact shadows inside the rim and around the lower stem.",
+    "surface": "Use subtle hand-painted variation across the gold face so it feels mechanical and worn, not glossy plastic."
+  },
+  "preserve": [
+    "Round clock silhouette.",
+    "Thick outer rim around the face.",
+    "Dark circular feature on the right side of the dial.",
+    "Small brown stem or hanger at the bottom.",
+    "Clear readable clock-like identity at icon scale."
+  ],
+  "avoid": [
+    "Adding hands, numerals, or extra markings not present in the sprite.",
+    "Turning the right-side dark feature into a hole with visible depth.",
+    "Changing the object into a wall clock, compass, or lantern."
+  ],
+  "faces": {
+    "minecraft:item/clock_55": {
+      "part": "inventory icon",
+      "direction": "A circular brass clock body with a thick golden rim, a pale yellow face, a muted blue upper-left dial field, and a dark round feature on the right side, plus a small brown lower stem or hanger."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the dark right-side circle is unclear; treat it as a fixed mechanical detail within the dial."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "02d04d5983f41077be5aaf94bf694144026196d8fb6436aaabc317f5b8018397",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "53ead0d2008ea35530db5694c6390d15df9b071a9356e1918b83f3a7f9f5139f",
+      "identity": "fe1f80cbcb196cbc49fff9e50d90e0df4d8748dc55a564b7a613f1369d1ddf01",
+      "art_direction": "9bfa262d5d59fe36c93db57d0844d8ef6fe63c133ead7775d763905f64849699",
+      "preserve": "f992b96dd93086e28b22d04a5c2e0e15e70f91fe59b9958e1d568eecb7324a2d",
+      "avoid": "8c2e78f3cc8603cd7a25f37955e05da4f6aac7bbf30c71f0a3b8038bd12dc6bd",
+      "faces": "859d88bdbea220deff81fefbfbfaad7359c17d9b8bbb841d3538be1fb218396a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "196a42282c219f1b3b85dab5e49176369b7f97b10cf89ff0a3e6c2a057ced00e"
+    }
+  }
+}

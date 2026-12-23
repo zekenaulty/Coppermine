@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/clockwork_bearing",
+  "name": "Clockwork Bearing",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "forged_iron",
+    "stained_timber"
+  ],
+  "identity": "A clockwork bearing block with a square side body and a centered square bearing hub visible on the side sprite; the object reads as a mechanical axle support with a dark central opening on its face and a solid top cap. Keep the hub centered, the surrounding ring/frame, and the clear difference between the dark void and the lit metal border.",
+  "art_direction": {
+    "composition": "Build the side as a compact mechanical assembly: a dark body band, a warm wood-toned core block, and a bright brass frame around the central bearing square. Use crisp overlaps and small chamfers to make the hub feel mounted and precise without adding extra fittings.",
+    "palette": "Deep brown and charcoal base planes with honey-gold brass highlights and a muted warm wood core; keep the metal bright only on edges and contact surfaces, with subdued shadows. A few olive-grey notes from the broader Create machinery style can sit in the darkest recesses.",
+    "details": "The side sprite shows a square wooden housing with a brass-bordered square boss in the center and a black circular/void opening within it; the top strip is a dark metal cap, while the lower and side areas stay blocky and restrained. Paint the frame as hammered but tidy, with the brightest brass on the inner rim and the outer corners kept darker.",
+    "character": "Sturdy, engineered, and slightly worn from repeated rotation, like a compact bearing polished by motion but still heavy and workshop-made.",
+    "wear": "Keep the brightest wear on the brass rim and the edges of the central hub, with only light scuffing elsewhere.",
+    "readability": "Preserve the strong square silhouette and the unmistakable central opening so the bearing is readable at a glance."
+  },
+  "preserve": [
+    "Centered square bearing opening on the visible face",
+    "Square brass frame around the opening",
+    "Compact, symmetrical mechanical silhouette",
+    "Dark top cap and darker surrounding body bands"
+  ],
+  "avoid": [
+    "Extra holes, ports, bolts, or handle-like fittings",
+    "Making the opening fill with material or turning it into a decorative emblem",
+    "Perspective skew or rounded 3D shading beyond the flat UV layout"
+  ],
+  "faces": {
+    "create:block/clockwork_bearing_side": {
+      "part": "Side north, south, east, west",
+      "direction": "The lower 12-pixel body area should read as the bearing housing: dark timber-toned panels around a centered square brass boss with a black circular opening, plus narrow darker border bands at the left and right edges. Keep the top 4-pixel strip as the dark cap and the brass accents as a clean rectangular frame with slight corner wear."
+    }
+  },
+  "shared": [
+    "create:block/bearing_top",
+    "create:block/brass_gearbox"
+  ],
+  "uncertain": [
+    "The shared top texture may coordinate with other Create machinery parts, so only the side-specific layout is described here."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3aa9c2e5e2b9f82ba3e9d05116d4e91c52e20370a6023dea3fc203cc2cb0de2d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "ca986f455d704515f39234a4cee76b3bf04e89d7e6a72ae9e6cc7d4048c848d0",
+      "identity": "1ea832fb151c82d13ca49ba4acee9a4159d7f4edc4a682ce261e113b99348b9c",
+      "art_direction": "a139f141879b9c3dcfd7e9e791bd08b177a9e13aa0f30d05ff993574bf5821ff",
+      "preserve": "627909a5e86aca453dc725cc4d15bbdce771134265eec51d29256f147b312959",
+      "avoid": "310fa6f352af2c1bf99749c24f217cd77fd59dd073060ac32c0f0dc507a60d19",
+      "faces": "e561bc83c6febfeba5219e1cfebec84554acd9d3c89ae276c11e3fa4bd43300d",
+      "shared": "1ac5804165d0433a58904874c4dabdfca9b7f35f835c15968a2426a3a0c30ea6",
+      "uncertain": "50468ba5a2ed33eaeaa347033bf31d9f79c14fb8c8703248c74e1178db476baf"
+    }
+  }
+}

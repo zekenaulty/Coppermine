@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/empty_slot_axe",
+  "name": "Empty Slot Axe",
+  "family": "items.tools",
+  "materials": [
+    "paper",
+    "stone"
+  ],
+  "identity": "An empty inventory slot shaped for an axe, using the axe silhouette as a cut-out placeholder rather than a filled tool. The sprite is a single transparent icon with the magenta debug background visible around the shape; the axe form is centered, angled from lower left to upper right, with a broad head at the upper right and a short handle tapering down to the lower left.",
+  "art_direction": {
+    "composition": "Keep the icon as a crisp transparent silhouette with the same diagonal axe outline and the same open negative space through the center of the head. Paint it like a flat UI cut-out, with a simple two-tone read between the empty void and the surrounding placeholder shape.",
+    "palette": "Use a vivid placeholder magenta for the filled sprite area, with a darker magenta shadow step and a slightly duller grey-magenta for the axe silhouette edges. Keep the look flat, loud and unmistakable, with no natural material finish.",
+    "details": "The head occupies the upper-right mass with a squared, notched profile, while the handle is a slim diagonal bar stepping down toward the lower left. Preserve the transparent cut-outs and the blocky pixel stair-steps that make the axe shape legible at a glance.",
+    "character": "This should feel like a developer placeholder token made into a clean Copper & Canvas inventory glyph: bold, simple, and unmistakably empty rather than usable. It should read instantly as the axe slot marker, not as a real tool.",
+    "finish": "Keep the sprite flat and icon-like, with no lighting effects, bevel illusion, or material wear.",
+    "silhouette": "Preserve the exact axe-profile gesture and the central hollow shape that makes it read as an empty slot marker."
+  },
+  "preserve": [
+    "Diagonal axe-shaped silhouette from lower left to upper right.",
+    "Broad head in the upper-right portion and narrow handle toward the lower left.",
+    "Transparent/empty interior cut-out and the surrounding placeholder icon shape.",
+    "Single 16x16 item icon with no additional parts, fittings, or markings."
+  ],
+  "avoid": [
+    "Do not turn it into a real axe or add a wooden handle, metal blade, or grip.",
+    "Do not add text, borders, gloss, texture noise, or extra symbols.",
+    "Do not change the icon into a full block, frame, or background-filled tile."
+  ],
+  "faces": {
+    "minecraft:item/empty_slot_axe": {
+      "part": "entire inventory icon",
+      "direction": "A flat transparent axe-shaped cut-out with a blocky magenta placeholder fill around the silhouette, a grey-magenta inner step at the head, and no real tool details or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source appears to be a placeholder/empty-slot asset rather than a finished in-world object, so the intended use is inferred from the filename and silhouette."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ca0980be172e36ea3a8e728d46b3e0e3a63934c0a75f380a440094dc410a5535",
+    "suggested_materials": [
+      "placeholder_magenta"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "4803b794b232b8d188faadf0279fb78cd68f5b603efcd7d61ed3ea60418ff53b",
+      "identity": "ba6a4a87e6e6054f56acb1d7c76a0f82ca14712be09d967e360fbf89a909c6d5",
+      "art_direction": "15df56315818a388b1b90abfc762c9ae0a10895d74767f350271cf6598ff1b29",
+      "preserve": "c538d0464b671786a791d779837438db6fa49b50861eae33515156ca4fea4c74",
+      "avoid": "e9ff9e7c333d1cc67c47e8714eec78a6ec4ed8b49fd21324447a3e884e3a5fdd",
+      "faces": "7ddd0988200c209cfe5d5c970f2377c66c62034966c44394c128db83155938de",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "35e4cc09838c46836b07c0ee4fbb01df23c53c177a9bf5b7748400d3baf7cfcc"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/gold_block",
+  "name": "Block of Gold",
+  "family": "architecture.metal",
+  "materials": [
+    "gold"
+  ],
+  "identity": "A solid gold storage block, seen as a single cube with a flat top/bottom face and matching wrapped side faces. The sprite reads as a simple, uninterrupted precious metal block with no openings or extra fittings.",
+  "art_direction": {
+    "composition": "Paint it as a compact, nearly uniform gold cube with subtly faceted planes and soft edge emphasis. Keep the surfaces broad and plain so the block feels heavy, engineered, and recognisable at a glance.",
+    "palette": "Rich buttery yellow gold with slightly deeper amber notes in the shaded planes and brighter lemon highlights on the top-facing areas. Use only mild variation so it stays clearly a solid gold block rather than a patterned metal.",
+    "details": "Show a smooth hammered-metal sheen with a few blocky tonal shifts, tiny corner brightening, and restrained darker seams where the cube edges turn. Let the top/bottom region feel a touch brighter and the side band slightly deeper, while remaining evenly lit and uncluttered.",
+    "character": "Luxurious, hefty, and deliberately plain, like a refined bullion cube in a clockwork vault. It should feel polished but not mirror-bright, with the comic-plate clarity of a crafted resource block.",
+    "surface_treatment": "Use chunky angular highlight shapes and broad midtone planes, with only faint grain-like variation inside the gold.",
+    "edge_handling": "Keep the cube silhouette crisp and readable, with the slightest dark contour at the outer perimeter to separate faces."
+  },
+  "preserve": [
+    "Solid cubic gold block silhouette.",
+    "No openings, panels, seams, or hardware.",
+    "Distinct top/bottom face region and continuous side face band.",
+    "Simple, readable cube texture with no motifs or ornament."
+  ],
+  "avoid": [
+    "Do not add rivets, straps, engravings, or decorative embossing.",
+    "Do not introduce glassy transparency, gems, or mixed metals.",
+    "Do not add perspective, background, text, or cast shadow."
+  ],
+  "faces": {
+    "minecraft:block/gold_block": {
+      "part": "top and bottom faces",
+      "direction": "A near-uniform gold plane with soft faceted shading and a few brighter blocks of highlight, keeping the face flat and solid."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "19826d737efcad5aca5fb103211bbd119194f8d8a83e7f9607bad72525f18413",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "ffa94ea444e5ac43a3b31aa2c17b81a8dc115dda4ca18f7748bfe7533b2079fd",
+      "identity": "5a76266a27c9bf540056b9865245be79115864d12fed35d9911abf385e1ddfd9",
+      "art_direction": "7f3437ca35a09128c1bfdf062f1bcffb155fc34e5bb7b49f0f61e8bb171b5ac8",
+      "preserve": "d48055f26531a54a00f9fe651a2c54d4e5b99d21a074edda8f7d0a9e3c7d31b0",
+      "avoid": "ae09ab1c32643edea9fbbfe8b8ca83d018fa221954afa67d8b1a04d8687eb950",
+      "faces": "668991e8026fe393c46e5513bc02dc1108625de71dcaf75786e09b612804c86d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

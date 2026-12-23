@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/shotgun_double_barrel",
+  "name": "Double Barrel",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "leather"
+  ],
+  "identity": "A compact double-barrel shotgun viewed diagonally, with a long dark twin-barrel body, a pale metal muzzle cluster at one end, and a tan grip/stock band near the middle. The silhouette stays narrow and slightly tapered, with the left/front end reading as the barrel opening end and the opposite end as the stock/receiver end.",
+  "art_direction": {
+    "composition": "Paint it as a small handheld tool-gun with two stacked barrel mouths suggested by the front cap, a dark central tube, and a warmer grip section breaking up the length. Keep the overall form chunky and mechanical, with crisp bevels and a few bright wear edges rather than ornamental detail.",
+    "palette": "Cool graphite grey and pale alloy with muted tan leather wrapping, plus restrained cream highlights on the muzzle and worn edges. Use dark blue-grey shadows in overlaps and keep the finish mostly matte with small metallic glints.",
+    "details": "The front cluster should read as a twin-barrel opening area in pale metal, while the long body stays darker and more uniform. Add only a few fitted bands and edge chips to suggest manufactured parts without introducing extra controls or markings.",
+    "character": "Solid, practical, and slightly heavy, like a frontier workshop firearm built for durability rather than elegance. It should feel engineered and utilitarian, with a hand-worn grip and a stubborn mechanical presence.",
+    "surface_treatment": "Use angular facet shading and short broken strokes to separate the metal sections from the wrapped grip, with darker overlaps where the barrel body meets fittings.",
+    "readability": "Make the muzzle end instantly distinct from the stock end by keeping the front lighter and more open-looking, while the rear stays darker and more solid."
+  },
+  "preserve": [
+    "Diagonally oriented compact shotgun silhouette",
+    "Double-barrel identity",
+    "Pale metal muzzle end and darker main body",
+    "Warm tan grip/stock band placement",
+    "Single-item inventory icon with transparent background"
+  ],
+  "avoid": [
+    "Extra triggers, sights, shells, scope, or other added firearm parts",
+    "Engraved text, insignia, or decorative filigree",
+    "Changing it into a long rifle or a single-barrel weapon"
+  ],
+  "faces": {
+    "coppermine:item/shotgun_double_barrel": {
+      "part": "entire item icon",
+      "direction": "diagonal inventory view showing the muzzle cluster at one end, the dark twin-barrel body through the middle, and the tan grip/stock band near the opposite half"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c6554e4de2309d0b93043c5382e5636106bc0de37314e16e9b508e20ee42735e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "887ebb37de3a0ffba72eff42091dbd0b3291f85ac67f96d9fb3e3cc730355cb2",
+      "identity": "a14732108dcb129afeec2ecb53bbada8ef5938a96a83468c431209eb2a114cbf",
+      "art_direction": "ff905e9b7bf91d764c3dce5c1f590febc818f5fcd7a394cf43e4544e5911eac1",
+      "preserve": "37219a782b2f7c93a4313d30686fb35e5f6ed03d78266b2ad68405c9ee1740af",
+      "avoid": "a10351f75c0acc32dce39b9380d711fd36cfde6a3d4e759e284083af5b5cd4bc",
+      "faces": "96052313f7fbe15b71177f50d956493bc1b7c622e24cd0655dedd76ff19140f2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/palettes/weathered_iron_window_2_connected",
+  "name": "Weathered Iron Window 2 Connected",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A connected two-block iron window panel from Create, with a weathered metal frame and four rows of narrow glazed openings. It reads as a gridded factory window: dark mullions, pale glass panes, and a wood-toned or iron-capped top and bottom edge.",
+  "art_direction": {
+    "composition": "Keep the window as a flat connected atlas tile with the same striping and pane rhythm across all four quadrants. Emphasize the rectangular grid and the thin frame bands, with slightly varied glass tones to suggest age and worn manufacture.",
+    "palette": "Muted cool iron greys, pale cream glass, and dusty violet-magenta reflections in the panes, with small warm brown-grey accents in the frame. The overall feel should be dim, industrial, and lightly weathered, not bright or clean.",
+    "details": "The main feature is the repeating set of tall slim pane segments separated by dark vertical bars, with occasional lighter panes breaking the pattern. Add subtle scratches, seam wear, and soft grime at joins, but keep the geometry crisp and readable.",
+    "character": "Weather-beaten workshop glazing with a slightly mystical industrial tint, as if the panes catch colored light from a clockwork factory. It should feel sturdy, old, and utilitarian rather than decorative.",
+    "glass_treatment": "Paint the clear areas as pale translucent glass with a few soft streaks and slight tint variation, while preserving the strong magenta-violet cast seen in the original.",
+    "frame_wear": "Make the iron bars look rubbed on the edges and darker in sheltered joints, with tiny chips and scuffs that reinforce the age of the piece."
+  },
+  "preserve": [
+    "Two-block connected window silhouette with the same overall proportions.",
+    "Narrow vertical pane divisions and the repeated grid layout across the full sprite.",
+    "Dark frame bands along the top and bottom and the central bars between panes.",
+    "Transparent glass openings remain where the original shows them."
+  ],
+  "avoid": [
+    "Adding extra openings, handles, hinges, or any non-window hardware.",
+    "Turning the panes into opaque metal or stone.",
+    "Changing the connected two-block layout into a single isolated window."
+  ],
+  "faces": {
+    "create:block/palettes/weathered_iron_window_2_connected": {
+      "part": "upper connected window band",
+      "direction": "A horizontal strip of dark weathered iron framing tall narrow glazed bays, with alternating pale cream and magenta-violet panes set between vertical mullions. The top edge reads as a worn structural rail rather than a solid wall."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact division between iron frame and supporting trim is slightly ambiguous in the source, so keep the border treatment restrained and close to the observed layout."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7d85f5be5cbe4f8401d16a5d8be4476bd68ad839eb45143c738536fd8b91b56d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "cf0c342cc3d9ddda3141de82c24d740f2524daa5b2134d062c4e593e5ac9ebd7",
+      "identity": "9f35b5f465e9b556591274345189eb4d499ad0f77163a64472e2d04d0ac8c535",
+      "art_direction": "64cb762b22fa79f6c3def23044171a9445be2e846c9b0397ed51478b08a9c7df",
+      "preserve": "0702352bc8e984bfe64e4ccaaf9668bad2c7b1427db34a5001c4815ab6f5cc2c",
+      "avoid": "86ac34313027fd38668290830b088b345edb42eb22b12683f28ea9ec37b8372a",
+      "faces": "99ccd94fe43604e25722ef9a3b6e51eea9eafcc6b2c4990a999406ffd09f45a9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8b70d2cd808b4626535da90c3a2f9238f18b099c45af4c9dff6a4be33b8defa4"
+    }
+  }
+}

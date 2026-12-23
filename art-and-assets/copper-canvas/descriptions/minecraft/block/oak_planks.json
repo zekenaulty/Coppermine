@@ -27,8 +27,8 @@
   ],
   "faces": {
     "minecraft:block/oak_planks": {
-      "part": "the full tile used for all cube faces",
-      "direction": "up, down, north, south, east, west"
+      "part": "up, down, north, south, east, west",
+      "direction": "the full tile used for all cube faces"
     }
   },
   "shared": [],

@@ -1,0 +1,63 @@
+{
+  "asset": "create:block/froggles",
+  "name": "Froggles",
+  "family": "items.wearables",
+  "materials": [
+    "leather",
+    "glass",
+    "gold"
+  ],
+  "identity": "A pair of goggles or goggles-like lenses on a strap, seen as a small inventory item with two circular lens pieces and connecting bands. The lenses sit left and right, with the strap wrapping around the top and center so the object reads as a wearable goggle frame.",
+  "art_direction": {
+    "composition": "Make the item feel like a compact handcrafted goggle set: a warm leather strap with bright lens rims and pale translucent glass centers. Keep the silhouette squat and symmetrical, with the strap crossing behind and between the two lenses.",
+    "palette": "Dark brown leather, warm gold trim, and pale cyan glass with a couple of light turquoise glints. Use strong contrast between the dark strap and the luminous lenses.",
+    "details": "Preserve the two-lens arrangement and the strap segments exactly where they appear in the sprite, including the central band that separates the lenses. The lenses should remain the dominant readable feature, with small bright highlights and no extra fittings or fasteners added.",
+    "character": "Old-world expedition gear, sturdy and slightly polished from use, with a playful clockwork-adventure feel. It should look practical, compact, and a little refined rather than bulky.",
+    "surface_treatment": "Use crisp ink edges on the strap and soft luminous glazing on the lenses, with small worn highlights at contact points.",
+    "readability": "Keep the two lens circles instantly legible at inventory scale, with the strap clearly framing them instead of blending into the background."
+  },
+  "preserve": [
+    "Two separate lenses, left and right.",
+    "A strap-like band across the top and another darker band segment through the middle.",
+    "The item’s overall compact, symmetrical goggles silhouette.",
+    "Transparent or glassy lens centers with pale highlights."
+  ],
+  "avoid": [
+    "Adding extra straps, hinges, buckles, or side arms not shown.",
+    "Turning it into a full helmet or mask.",
+    "Decorative markings or text.",
+    "Making the lenses opaque or the strap heavily armored."
+  ],
+  "faces": {
+    "create:block/froggles": {
+      "part": "strap and upper band",
+      "direction": "A dark brown leather band runs across the top with a warm gold segment at the far left, and the band continues into the central strap area with clean blocky edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the lens rims is not fully clear; they may read as gold trim or another warm metal.",
+    "The item could be interpreted as goggles or a froggle-like eyewear accessory rather than a standard pair of goggles."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3ce047e143e1278254bccf5487ef65e240cf85c4e0850f3fa4642f8f466930c9",
+    "suggested_materials": [
+      "rubber"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "08ffb0cfcf4b4ea072681b59c3950c3f4db4e0b4d145bcd739f461d90bc2aa38",
+      "identity": "02754098208fb22ff5514c6b52c60ab1eefc20d5baeebda837cf3f11d07936a3",
+      "art_direction": "c369f6738fff8c501037cb0b494f664c25d56b07a5b7851b56def5ed34c1cb58",
+      "preserve": "fa850fbdea4e4a8dd196039a9504b7f46ade699f0d4519790f4d1d2a5087108a",
+      "avoid": "2079f13f0270a57e93a69dfaf1abcc480db5b4ac5144a8d55c4e0284e9a0e2a1",
+      "faces": "bdbad1bbfe29eef45e27e9716b92e2c7e4e7caf70ac7bd9fcaac574d662c14e2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "bcf6d26060e4628f01cea8461634ce7b37bdc99cae124c1f6776aa5fd9f37636"
+    }
+  }
+}

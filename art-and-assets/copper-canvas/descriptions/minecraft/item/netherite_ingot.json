@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/netherite_ingot",
+  "name": "Netherite Ingot",
+  "family": "items.materials",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "A single dark metal ingot, slightly tapered and chunky, with a raised top ridge and broader lower body. It reads as a dense forged bar seen in inventory, with no holes, fittings, or markings.",
+  "art_direction": {
+    "composition": "Keep the compact ingot silhouette with its stepped upper cap and broader lower mass, and preserve the soft diagonal skew of the body. The form should feel like one solid forged billet with faceted edges and a heavy center.",
+    "palette": "Deep charcoal graphite with muted purple-brown undertones, a little cooler grey on the worn planes, and very restrained silvery edge glints.",
+    "details": "Paint it as a compact, heat-darkened metal component with angular facets and a few bright worn edges. Use bold shadow blocks under the top ledge and along the lower right mass, with quiet midtones elsewhere.",
+    "character": "Heavy, industrial, and valuable, like a dense alloy bar that has been blackened by extreme heat and work.",
+    "surface": "Suggest hammered metal planes rather than smooth plastic; keep the texture subtle so the silhouette stays readable at small scale.",
+    "lighting": "Use only small contact highlights on edges and the upper ridge, with no glow or emissive look."
+  },
+  "preserve": [
+    "Single ingot shape with no openings.",
+    "Raised top band/ridge and thicker lower body.",
+    "Overall dark, heavy silhouette and inventory icon readability."
+  ],
+  "avoid": [
+    "Adding seams, inscriptions, holes, or gemstones.",
+    "Making it shiny like polished gold or copper.",
+    "Changing it into a tool, blade, or multi-part object."
+  ],
+  "faces": {
+    "minecraft:item/netherite_ingot": {
+      "part": "whole ingot icon",
+      "direction": "A compact dark bar with a slightly raised upper ridge, a broader lower body, and faceted side planes that step inward toward the ends. The sprite shows one solid metal piece with a few soft worn highlights and no openings or extra attachments."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7b9978496dec17119a1e609889c2a62d0165b5116dc7fde5fed007504defa2ae",
+    "suggested_materials": [
+      "netherite"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "6931ac325a1af9f58a173a460573c94a3d449d6f073666cbfcd00795d5c4d752",
+      "art_direction": "3c45ba3cd3a7e82cca806d2cf5cb8bfd29ed52944c86b2d9ca714562980e046f",
+      "preserve": "5da2675d83f4e3a2469d124114087ad721d86b2755ac3bb0840ba1d175a22aee",
+      "avoid": "4b4b83f6f5c94bd78b8c6aff42d3a0387bddd2b462e7d97e25159cc391eeb4e9",
+      "faces": "b66afea1eac8cbbca27854aa3ff0804a665bb4a5e323528c27d7d28c6f99654c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

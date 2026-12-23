@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/bundle",
+  "name": "Bundle",
+  "family": "items.goods",
+  "materials": [
+    "leather",
+    "organic"
+  ],
+  "identity": "A small tied leather bundle pouch, seen as a single inventory item with an open mouth and a rounded, slightly slumped silhouette. It reads as a soft satchel gathered at the top, with the opening and fold pattern preserved so the player recognises it instantly as a bundle.",
+  "art_direction": {
+    "composition": "Paint it as a compact round pouch of worn hide, with the upper opening cinched and folded over into a shallow lip. Keep the silhouette soft and asymmetrical, with the body swelling below the mouth and the gathered rim defining the item’s state.",
+    "palette": "Warm umber and chestnut leather with muted tan wear, deeper cocoa shadows in the folds, and a few lighter sun-kissed patches on the bulges. Keep the colours earthy and practical, with no bright ornament.",
+    "details": "Use bold dark contouring where the leather overlaps itself, and reserve a lighter worn highlight for the front bulge and upper rim. Show the bundle as stuffed and slightly compressed, with stitched or folded seams implied by the shape rather than added hardware.",
+    "character": "Handmade, sturdy and quietly utilitarian, like a traveler’s pouch that has been used often and tied closed loosely. It should feel supple rather than rigid, with a little sag and asymmetry from soft contents inside.",
+    "surface_treatment": "Add subtle grain and patchy wear across the leather, with cleaner rubbed edges where fingers would grasp it.",
+    "state": "Keep the mouth visibly open and the top folds clearly gathered so the bundle remains readable as a container rather than a sack or purse."
+  },
+  "preserve": [
+    "Single compact pouch shape with a rounded lower body.",
+    "Visible open mouth and gathered top folds.",
+    "Soft, slightly slumped silhouette with no hard frame or metal fittings."
+  ],
+  "avoid": [
+    "Adding buckles, zippers, straps, or metal clasps.",
+    "Making it look like a bag, backpack, or box.",
+    "Turning the opening into a separate lid or rigid rim."
+  ],
+  "faces": {
+    "minecraft:item/bundle": {
+      "part": "front body and opening",
+      "direction": "A rounded leather pouch fills the sprite, with the open mouth near the top and folded hide wrapping inward around a darker interior. The lower body is broader and softer, with lighter worn patches across the front bulge and deeper brown shading tucked into the folds."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "717e6dd0ffc600ea5cbee6cc977cb809341e03440f06fd42e7f11d559182fbd8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "e212733b5d2dc10f3c3d5edb31c457b3d5881fe377c861c13649287d596019f8",
+      "identity": "4feb956e94fe5a266655988a5186eeb954584ea5c5a2d41ad15c0068c94a2d62",
+      "art_direction": "bf3d1c5fd68368336531ce0e498a16c2c851f4fc93fbb49682ffbbb2331df0ab",
+      "preserve": "86f91b39a9540849f6441612c4d3b389998fd54d6d1d7dbab5b4c4e2a2accc08",
+      "avoid": "bd618a1b2d1a54bc2b872a106048a699b14639c1df8e9b5bc488594ebdec03ed",
+      "faces": "1f96827add76a546dd7aff08e21e479594eb3eac3f87fb0b63aaac2281446406",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

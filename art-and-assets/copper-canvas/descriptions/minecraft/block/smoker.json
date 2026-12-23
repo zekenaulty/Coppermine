@@ -1,0 +1,76 @@
+{
+  "asset": "minecraft:block/smoker",
+  "name": "Smoker",
+  "family": "architecture.furnishing",
+  "materials": [
+    "stone",
+    "iron",
+    "honey_oak"
+  ],
+  "identity": "A squat smoking furnace block with a wood-plank body, a dark front chamber, a grey metal cap, and a stone-like base and top. The lit state keeps the same front chamber but shows a bright fire through the opening on the front face.",
+  "art_direction": {
+    "composition": "Build it as a compact square machine with a wooden outer casing, a heavier grey cap on top, and a simple recessed front firebox centered in the face. Keep the blocky silhouette and the framed opening crisp, with the lit texture using stacked flame bands inside the same aperture.",
+    "palette": "Weathered honey-brown wood, cool grey stone, and pale iron, with a warm orange glow only in the active front opening. Use muted neutral shadows and a small amount of soot-darkening around the heated area.",
+    "details": "The top is a rounded grey slab with a soft central depression, while the bottom is a simpler grey base with only a hint of worn edge. The front has a rectangular mouth set into the wood, and the active version replaces the dark chamber with bright orange-yellow fire bars while keeping the same surrounding frame.",
+    "character": "A practical frontier smoke-kiln look, sturdy and slightly sooted, with hand-built charm rather than sleek machinery. The active face should feel hot and alive, while the other faces stay calm and utilitarian.",
+    "shading": "Use bold contact shadows under the cap and around the opening, but keep the body evenly lit and readable.",
+    "surface": "Let the wood show straight grain and a few darker joints, while the metal stays matte with lightly polished edges."
+  },
+  "preserve": [
+    "Square smoker silhouette and centered front opening.",
+    "Top grey cap, wooden body, and grey base in their original positions.",
+    "Front face must read as a recessed firebox, with the lit state showing flame only inside that opening.",
+    "Side faces remain wooden with only the original trim and panel layout.",
+    "Bottom remains a plain grey underside with no added features."
+  ],
+  "avoid": [
+    "Do not add pipes, vents, handles, gauges, or extra doors.",
+    "Do not turn the opening into a glass window or a wider furnace mouth.",
+    "Do not add decorative patterns or repeating motifs."
+  ],
+  "faces": {
+    "minecraft:block/smoker_bottom": {
+      "part": "underside plate",
+      "direction": "A plain grey stone-like underside with a soft central patch and slightly darker corners, plus small worn brown nicks near two opposite edges."
+    },
+    "minecraft:block/smoker_front": {
+      "part": "cold front opening",
+      "direction": "A wooden front face with a centered rectangular black firebox inset in a pale grey metal frame, surrounded by plank texture and a few darker wear marks."
+    },
+    "minecraft:block/smoker_front_on": {
+      "part": "lit front opening",
+      "direction": "Three stacked lit stages of the same front face, each keeping the pale grey frame and black opening while the interior glows with bright orange fire bars and yellow-hot highlights."
+    },
+    "minecraft:block/smoker_side": {
+      "part": "side casing",
+      "direction": "A vertical wood-plank side with darker joints, a grey band across the upper portion, and a lower grey strip near the base, all drawn as flat built surfaces."
+    },
+    "minecraft:block/smoker_top": {
+      "part": "top cap",
+      "direction": "A grey top slab with a shallow rounded center, beveled edges, and subtle darker shading around the rim, sitting over the wooden housing."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2d8104a411d24ff7b82059ed186c137bf2c8338413597a1036133db0a1033bcd",
+    "suggested_materials": [
+      "soot-darkened wood"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "fbfde4ffe75a975531a4e4695d3559b738d28eb2bb4104016af74791f7f73d07",
+      "identity": "772b0f693ae5da33a851596b9a16ae787f3ac4ff74a9e15e787d061ac83c3e3a",
+      "art_direction": "44354cee2f96219de579527aa770006a0ad408f205e292c7f41b15934e8f5fcf",
+      "preserve": "b7515b172560e147d5b1dcf2257cfca51c2a93edbedfd8598e6e0c2e98e719c1",
+      "avoid": "915df2c6dbb6609af5d63207f8b45ac454fbb1e4358b54487581a0812b1350f0",
+      "faces": "eb3ca3a926ecc0040a23b03d38a16bc05df8732ed10bc5c059e0cb244d4f24b6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

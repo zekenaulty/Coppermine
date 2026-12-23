@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/wayfinder_armor_trim_smithing_template",
+  "name": "Smithing Template",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "leather",
+    "crystal"
+  ],
+  "identity": "A smithing template item shown as a small layered paper or parchment token, angled in the inventory with a cut-out silhouette and a central emblem-like inset. Its recognizable shape is a compact stacked form with a darker body, a lighter upper section, and a bright aqua mark through the middle.",
+  "art_direction": {
+    "composition": "Paint it as a tidy emblem token with a broader upper cap, a narrower lower body, and a slashed central accent that reads as a crafted wayfinder sigil. Keep the silhouette compact and asymmetrical, with the darker surround framing the brighter center.",
+    "palette": "Warm brown and umber body tones with tan highlights, a cool cyan-blue accent, and small pale paper-like edge accents; overall low-saturation and earthy except for the luminous central mark.",
+    "details": "Use chunky faceted shading to separate the layered body from the inset symbol, with crisp dark outlines where forms overlap. The surface should feel like a crafted template card or charm, not a flat icon, with slight wear at corners and a hand-made look.",
+    "character": "Practical and exploratory, like a field-made navigation relic from a clockwork frontier.",
+    "contrast": "Keep the center mark noticeably brighter and cooler than the surrounding browns so the item reads quickly at small scale.",
+    "finish": "Let the outer forms stay matte and paper-dry, while the middle accent feels smoother and more gem-like."
+  },
+  "preserve": [
+    "Compact smithing-template silhouette with a darker outer body and lighter top section.",
+    "Bright aqua central mark positioned through the middle of the item.",
+    "Angled inventory-item presentation with the same overall proportions and asymmetry."
+  ],
+  "avoid": [
+    "Adding extra holes, tabs, labels, or tool-like hardware.",
+    "Turning the central mark into text or a full pictogram.",
+    "Making it look metallic or glass-heavy overall."
+  ],
+  "faces": {
+    "minecraft:item/wayfinder_armor_trim_smithing_template": {
+      "part": "whole item silhouette",
+      "direction": "A compact dark-brown template body with a lighter tan upper mass, a diagonal aqua stripe-like emblem through the center, and small pale edge highlights around the uneven outline."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original reads as a crafted template or token; its exact physical material is not strongly indicated."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1f67eb8738ea2b99e81e8d808cc8f0970c00088d946943599dd0eddf721ffc72",
+    "suggested_materials": [
+      "vellum"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "fa05e7ddb7413180dc2c03211b5acc5e35f1e2d123193e6447b666c43545cd58",
+      "identity": "a82cfcc47f61344ac7a5905dcfecbd0aa6986b66822e240f19c9036b15a256f0",
+      "art_direction": "e37ab71941ddca3cd3387387614eefa976c7d4ff4760a083468c7aeaa95ab858",
+      "preserve": "651c4c3ae47c38bf1a5c1325456f57cf813905f7ee66383c5abce8fa01fd3d38",
+      "avoid": "3f11230bda683d7ecf138ce85f5f1db7e252aa5e5ff1bcb724d3881833849402",
+      "faces": "2ee269c7e805c57b7de15fba6fec5f7496cd2336552a51d82220ee7b0db01616",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ed37c9729800410a0f1cd1a0bd685ff4671c77464269a0c59c139e8c370886dd"
+    }
+  }
+}

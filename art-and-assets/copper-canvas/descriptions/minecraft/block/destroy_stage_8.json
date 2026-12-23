@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/destroy_stage_8",
+  "name": "Destroy Stage 8",
+  "family": "effects.overlay",
+  "materials": [
+    "stone",
+    "iron"
+  ],
+  "identity": "A translucent block-damage overlay showing the eighth crack stage: an abstract web of broken dark fissures and scattered bright gaps over empty transparency. It has no solid object form, only the crack pattern that reads as advancing destruction across a block face.",
+  "art_direction": {
+    "composition": "Keep the same dense, irregular fracture network filling most of the square, with thicker broken crack bodies and smaller offshoot shards stepping between them. The pattern should feel like a single overlay layer laid flat on transparency, not a material surface or object silhouette.",
+    "palette": "Use a muted grey crack field against vivid magenta placeholder transparency in the brief, translating to a dark graphite-and-midstone fracture design with a few lighter rubbed edges. Preserve strong contrast and large open transparent gaps so the damage stage reads instantly.",
+    "details": "Paint the cracks as angular, blocky segments with abrupt turns, varied thickness, and uneven islands of broken stone between them. Let the damage marks taper at the ends and cluster more heavily in the center regions while leaving the corners partially open.",
+    "character": "Mechanical and decisive, like a hard impact pattern in a clockwork workshop rather than natural erosion. The look should be crisp, readable, and graphic, with no decorative motif.",
+    "readability": "Make the fracture network unmistakable at a glance from normal play distance, with bold dark shapes and clean transparent holes.",
+    "style": "Use confident comic-like contouring and small hand-painted variation inside the crack shapes, but keep the overlay flat and icon-like."
+  },
+  "preserve": [
+    "This is a destroy-stage overlay, not a block, item, or surface texture.",
+    "The sprite must stay fully transparent outside the crack marks.",
+    "The crack network must remain irregular, broken, and centered as a damage indicator."
+  ],
+  "avoid": [
+    "Do not add any solid object, frame, border, or background.",
+    "Do not introduce new symbols, text, or repeating ornament.",
+    "Do not make it look like cobwebs, lightning, or mineral veins."
+  ],
+  "faces": {
+    "minecraft:block/destroy_stage_8": {
+      "part": "damage marks",
+      "direction": "A flat overlay of dark fractured strokes and scattered broken patches, with empty transparent space between the crack bodies and no underlying block shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "17c7e95f84a1450f1b3b58fc154eae6f96993e9dc0d75563958b6cd7b57da642",
+    "suggested_materials": [
+      "charcoal"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "2ce497713241749c6456013c520084635451945c0aeef0f6971ef46d9cf7ebca",
+      "identity": "c1ac1cdc003868ff599334cb867f47b58b7d7dd5a4862857964a3e0e438fa793",
+      "art_direction": "f8953148dcf85ff90df8dc27549d974acf2f0c2e7357096ac65816b2328ffb58",
+      "preserve": "de88ea842748902df24dc0ffe1b0ae6a2d30de768dd3f79e45d286c1cf727d17",
+      "avoid": "22b3df3c6af49b55a4ae6b1d85456078f34ef037925730bf055e1a476c6f80bc",
+      "faces": "2728424537d947d05d93fcc22bbfcb9c46059d8d4fb493718360a2ca69a7aaea",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

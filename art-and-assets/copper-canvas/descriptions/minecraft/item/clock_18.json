@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:item/clock_18",
+  "name": "Clock 18",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "glass"
+  ],
+  "identity": "A round pocket clock icon with a gold rim and a bright face, showing a dark hand cluster on the left and a blue upper-right section like a simple mechanical dial. It reads as a small hand-held timepiece rather than a wall clock, with no case opening or extra fittings.",
+  "art_direction": {
+    "composition": "Paint the clock as a compact circular medallion filling the sprite, with a thick warm metal rim around a luminous face and the hands/pointer shapes layered clearly on top. Keep the silhouette slightly irregular and hand-made, with the lower edge heavier and the top edge flatter where the rim is seen most strongly.",
+    "palette": "Rich yellow gold with amber shadows, a few brass notes in the trim, pale creamy highlights on the face, and a muted blue accent for the upper-right dial area. Use dark charcoal for the hand cluster and a small cool grey pivot mark.",
+    "details": "The face should stay clean and readable, with simple blocky pointer shapes and a clear contrast between the bright dial and the darker hand mass. Add subtle wear on the rim and a few soft painted gradients so it feels crafted, not glossy.",
+    "character": "A cheerful, slightly old-fashioned navigator's clock, sturdy but decorative, like a treasured tool from a brasswork workshop.",
+    "shape": "Keep the circular icon dominant, with the rim encircling the dial and the top-left dark mass and upper-right blue section matching the original layout.",
+    "surface": "Use smooth enamel-like paint on the face and hammered metal character on the rim, with only tiny edge wear."
+  },
+  "preserve": [
+    "Circular clock silhouette.",
+    "Gold rim around the face.",
+    "Dark hand cluster on the left side.",
+    "Blue section occupying the upper-right portion of the dial.",
+    "Bright yellow face filling most of the center.",
+    "No added text, numbers, window, or hanging hardware."
+  ],
+  "avoid": [
+    "Do not turn it into a wall clock or pocket watch with a chain.",
+    "Do not add Roman numerals, tick marks, or extra decorative spokes.",
+    "Do not introduce gears, hinges, or a visible back case."
+  ],
+  "faces": {
+    "minecraft:item/clock_18": {
+      "part": "inventory icon",
+      "direction": "A compact round clock medallion with a thick gold outer rim, a bright yellow face, a dark hand cluster on the left, and a blue upper-right dial section. The sprite has no open cavity; it is a flat emblem-like object with painted metal and face details."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the blue area is unclear; treat it as part of the dial design rather than a separate component."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6904dcc0b35ba9c099e8464d7c71a03f5a2c9cbf5f1dbe96acf9f50ba669aa97",
+    "suggested_materials": [
+      "enamel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d7eae08785e757f20e421e18758adc015cbcb251269e7467d4e051465766b239",
+      "identity": "c25fa5dff647b7352e68db353a01cb7e0afad686fe95c225cfbbb324c2146b0e",
+      "art_direction": "ae2e5b3ec5d7a5ef75a1faa0afa02fa128f2d81011a8e6ca43cb1ac80fde8550",
+      "preserve": "c89e42ba6bacc29568ea507ae71a5292c752d21fd94f593e49da6ade29ccc8f7",
+      "avoid": "2e26044d078d1d82c1a2c53873492b01c3c444ee43c144a42839a0f042b3f6b9",
+      "faces": "38bafebf0fae65c7655338634d95380927015234bf74f11f0f890ee8c3b8e840",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "eb88734b6071451e8827966e684e77d2321d8e5216b95478892b6fd2613aac48"
+    }
+  }
+}

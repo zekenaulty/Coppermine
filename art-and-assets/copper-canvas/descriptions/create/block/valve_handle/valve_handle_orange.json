@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/valve_handle/valve_handle_orange",
+  "name": "Valve Handle Orange",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A small orange valve handle knob for a machine, with a central grey shaft-collar and a compact square profile. It reads as a single rotatable handle head rather than a full wheel, with a front-facing blocky silhouette and no openings.",
+  "art_direction": {
+    "composition": "Paint it as a chunky turned metal handle with warm orange copper body panels and a narrow pale grey alloy core band through the middle. Keep the form compact and symmetrical, with crisp chamfers and a slightly inset centre.",
+    "palette": "Warm orange copper with amber highlights, muted peach midtones, and a cool pale grey mechanical core. Use darker seams and contact wear in the recesses, with only a few bright edge glints.",
+    "details": "The face should feel like a small industrial grip-cap, with broad flat orange surfaces and a thin grey insert crossing the centre. Use clean blocky facets and subtle wear at corners, avoiding extra bolts or cutouts.",
+    "character": "Sturdy, precise, and slightly worn from repeated hand turns. It should look like a dependable Create mechanism part with a hand-finished, workshop-made quality.",
+    "surface": "Keep the orange panels smooth and solid, with gentle tonal variation rather than heavy texture.",
+    "wear": "Add tiny polished touches on the most handled edges and a little dulling in the protected recesses."
+  },
+  "preserve": [
+    "A compact orange valve handle head with a grey central band/shaft area.",
+    "The simple square, block-like silhouette and symmetrical front-on layout.",
+    "No added holes, ports, levers, labels, or extra fittings."
+  ],
+  "avoid": [
+    "Do not turn it into a wheel, knob cluster, or exposed pipe fitting.",
+    "Do not add text, symbols, glowing parts, or decorative ornamentation."
+  ],
+  "faces": {
+    "create:block/valve_handle/valve_handle_orange": {
+      "part": "main handle cap",
+      "direction": "A solid orange copper body with four broad blocky quadrants and a darker cross of seams around a small central grey core, reading as the front of the handle head."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact depth of the rear connection is not visible from the sprite, so keep it implied rather than detailed."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b2eca40b1eca9d6ffcf1f6c5848549a07bbf4f54f5d11df1a3122a3174ccea6b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "08666c782f01409405e954cd8e4259593fa5ffce83f1e63f6c4fdcd4e517f04e",
+      "identity": "e72ebfab357b15d6fb94ab40ef93a80ee16e9cb78cc24d8d0f9aeb66d036f3e9",
+      "art_direction": "599a45793b3279acf6a625159b97f56d171c2fd1e0f9102a5bd697b54ac3133e",
+      "preserve": "ee9583425d8ad483593bdc038c98478cee08e86d7c9c6e571b289d744035c410",
+      "avoid": "0889d2930af17dfa8651ea48d4430903563042f06b3ad18007218ecc870d766b",
+      "faces": "a6c3fbec1a49bb2d66d2a8e5ecce1bcd7c53e80ed760afe5083e736ecc97213d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "98db29454b8fcd163321e13d15e75f417c592cc41babf5e76655ea85aea1047e"
+    }
+  }
+}

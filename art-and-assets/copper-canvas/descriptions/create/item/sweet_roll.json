@@ -1,0 +1,60 @@
+{
+  "asset": "create:item/sweet_roll",
+  "name": "Sweet Roll",
+  "family": "items.food",
+  "materials": [
+    "wool",
+    "fired_clay",
+    "organic"
+  ],
+  "identity": "A small sweet roll pastry, shown as a single inventory food icon with a rounded top and a flat browned base. It is compact and blocky, with a pale baked body, darker golden underside, and a faintly swirled or layered top surface.",
+  "art_direction": {
+    "composition": "Paint it as a simple baked bun with a soft domed mass above a darker caramelised bottom edge. Keep the silhouette squat and square-ish, with gentle baked contours and no plate, wrapper, or extra garnish.",
+    "palette": "Creamy dough, warm beige highlights, soft tan midtones, and a rich toasted brown base, with subtle amber shading in the baked folds. The overall feel should be light and appetising, with muted contrasts and a slightly hand-frosted softness.",
+    "details": "Use broad bakery shading to suggest a tender crumb and lightly browned crust, with a few soft tonal steps across the top to imply spiralled dough. Keep the icon clean, readable, and plump, with the underside noticeably more toasted than the upper face.",
+    "character": "Fresh, homemade, and pleasantly simple, like a small pastry that has just come out of the oven. It should feel warm and comforting rather than shiny or heavily decorated.",
+    "surface": "Keep the top matte and softly uneven, with gentle baked variation rather than a glossy glaze.",
+    "edges": "Let the lower edge read as a firmer crust band, darker and slightly more saturated than the crumb above."
+  },
+  "preserve": [
+    "Single sweet roll icon with no added props or packaging.",
+    "Rounded, squat pastry silhouette with a pale top and darker browned base.",
+    "Simple baked surface pattern that helps read it as a roll or bun."
+  ],
+  "avoid": [
+    "Frosting, icing drips, sprinkles, fruit, filling, or any decorative topping.",
+    "Plate, paper liner, wrapper, or any extra food accompaniment."
+  ],
+  "faces": {
+    "create:item/sweet_roll": {
+      "part": "full inventory icon",
+      "direction": "A compact square icon of a sweet baked roll, with a pale cream body, a softly patterned top, and a dark toasted underside band."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original top pattern could be read as a spiral, layered folds, or a shallow split; keep it suggestive rather than literal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "150a769bb9aaad742fe87fcdec090aaeeab42f8684686ca588a62bea6c9ec761",
+    "suggested_materials": [
+      "bread crumb",
+      "sugar glaze"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "906d5d014f999f262780129fcad1cd44881ce51048a53db00a4c09e35fc5d34d",
+      "identity": "c46f8affa3ca987e10e8ffc2f46551e0f3aeb4b9c3e26dca29572d913fd6388e",
+      "art_direction": "753a2d33caeeb3f0b4156c8bf10c0f553effb017cc02dba57ca3ca12e6c95ced",
+      "preserve": "06eca1a485dfe54e59adf087d8644182494280e1ef37020cf8862a9629d3d0b5",
+      "avoid": "07090a65b87490a6e5fa5d62d52029425f09a9b0581c4cf76843d73dad78dc97",
+      "faces": "f7337db489529354f3df93b5cf1ca53c1bb7a74913594af1fbd05c5296c4170a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a13e6358375f01e6ac0c35ecd9aadbf99ec742cecef2109480261631bfba4a24"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "asset": "create:item/schematic_and_quill",
+  "name": "Schematic And Quill",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "iron",
+    "slate"
+  ],
+  "identity": "A folded white schematic sheet held together with a small dark quill or pen at the lower edge, angled slightly and read as a Create-style planning item. The object is a compact paper-and-ink icon with the paper dominating the silhouette and the pen protruding beneath it.",
+  "art_direction": {
+    "composition": "Keep the paper sheet as the main body, with the quill tucked behind and below it so the silhouette stays like a folded document with a pointed tail. Preserve the diagonal lean, the layered paper planes, and the small dark pen stem at the bottom.",
+    "palette": "Mostly cool whites and pale blue-grey paper tones with muted slate shadows, plus a dark charcoal pen tip and stem. Use a restrained, technical colour mood with a slightly luminous paper surface.",
+    "details": "Paint the sheet as crisp parchment with angular folded planes and a few hard-edged grey-blue shadow blocks that suggest creases. Let the quill read as a narrow dark shaft with a tiny pointed tip, partially hidden behind the paper rather than a separate large object.",
+    "character": "Neat, technical, and lightly ornate, like a blueprint token or drafting tool with a clean workshop feel. It should feel precise and practical, not magical or decorative.",
+    "surface_treatment": "Use fine paper fibre and subtle brushed shading rather than visible handwriting or symbols.",
+    "shape_language": "Keep the lower dark stem small and vertical enough to anchor the icon without overpowering the sheet."
+  },
+  "preserve": [
+    "Single item icon with no background.",
+    "Folded paper silhouette and diagonal orientation.",
+    "Dark quill/pen element attached at the lower edge.",
+    "High contrast between white paper and darker blue-grey shadows."
+  ],
+  "avoid": [
+    "Any text, symbols, seals, or labels on the paper.",
+    "Extra tools, ribbons, wax seals, or added fittings.",
+    "Turning the sheet into a full scroll or book.",
+    "Bright saturated colours or a glossy plastic look."
+  ],
+  "faces": {
+    "create:item/schematic_and_quill": {
+      "part": "main sheet",
+      "direction": "A folded parchment sheet filling most of the sprite, with layered white planes and cool grey-blue crease shadows across the upper and central areas."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the dark lower element is a quill, pen, or nib-like handle; keep it slender and pointed either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b88bcfa63e410f8facd1b06fd6cbccbdb2d03ce640b8405213433a94b4911880",
+    "suggested_materials": [
+      "ink"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "dd30cf771b8261b8acc61cb9f27504ec42090aa5b1008767b1d8aa855e7d61cc",
+      "identity": "2753068b12f4b31483b6a785acab6ee5865badd2c221f4ef698bc307f871b08d",
+      "art_direction": "057830d6064c04aff444ac47bfe7357eccc784bd310d40d9f2c77e72a0831950",
+      "preserve": "e0300de3ec58605913c45d6b260feb904d7a88d5d80abc822165eb040254ded9",
+      "avoid": "799c7bd551c9b066d5a0e5bc5faf91a410ebfee7e7f17a10f4c4aeee5b5e5618",
+      "faces": "d82b365c66cf40cab71ca71e4530f7fd23ab88a406192260a35283613164e4e7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9646873a7c07ce9b5aef7c819c556fcc3ea19a79538c7f387b84ee6884e339e0"
+    }
+  }
+}

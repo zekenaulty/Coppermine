@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/end_rod",
+  "name": "End Rod",
+  "family": "architecture.lighting",
+  "materials": [
+    "glass",
+    "andesite_alloy"
+  ],
+  "identity": "A slender end rod: a pale vertical shaft with a small capped top and a brighter central band, read as a simple glowing wand-like component rather than a complex machine. Its silhouette is narrow and straight, with the upper tip slightly distinct from the rest of the rod.",
+  "art_direction": {
+    "composition": "Keep the object as a clean, vertical rod with the same narrow proportions and the same small top cap and mid-band placement the sprite shows. Shape it as a refined light element with crisp edges and a restrained metallic core, leaving the form simple and readable.",
+    "palette": "Cool pale greys, soft off-white glow, and a faint warm-grey shadow tone; keep the body luminous but not saturated, with only subtle contrast at the cap and band. Use a quiet, airy palette that feels engineered and lightly magical.",
+    "details": "Paint the shaft as a smooth pale column with a slightly darker central strip and a compact top terminal that reads as the rod's head. Use modest contact shadows at the edges and tiny facet breaks to suggest a precision-made luminous fixture.",
+    "character": "Elegant, minimal, and clockwork-clean, like a small engineered beacon in a narrow form. It should feel delicate but purposeful, with a calm interior glow rather than flame.",
+    "lighting": "Suggest a gentle internal brightness in the body only, without a halo expanding beyond the rod's outline.",
+    "finish": "Keep the surfaces flat and tidy, with only slight wear or material variation so the shape remains crisp at inventory scale."
+  },
+  "preserve": [
+    "Tall, narrow vertical silhouette.",
+    "Small distinct cap at the top.",
+    "A brighter central section/band within the shaft.",
+    "Simple single-piece rod read with no added openings, joints, or attachments."
+  ],
+  "avoid": [
+    "Adding flames, sparks, smoke, or a halo outside the rod.",
+    "Turning it into a lantern, candle, or mechanical shaft with extra fittings.",
+    "Introducing holes, sockets, or side attachments not present in the sprite."
+  ],
+  "faces": {
+    "minecraft:block/end_rod": {
+      "part": "long shaft",
+      "direction": "A narrow vertical body fills most of the sprite, with a pale central column and darker side strips creating a slim faceted rod shape."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the sprite intends a fully glasslike body or a polished pale alloy with luminous coloring; treat it as a light-emitting material with a refined pale finish."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fe06985c3a9def26cb1cde2a8ac2fbf2029e252fb602f28a437e8591cc3d5fd7",
+    "suggested_materials": [
+      "luminescent ceramic"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "cee31c5950934eacdd89a1dc911aff775070cb7d040ac0d957f068399993d7e6",
+      "identity": "f2b1076db9328edda2120d8276abef514eb0686db9f7f28c581c99c0974b5639",
+      "art_direction": "40c9d572c41870b7ed27e32a2b351bea5ca75e3f5c229af9f368b35c3e198264",
+      "preserve": "7fef9c6efa6ba1c9ad80dab98e8681b2cc1bb8d6f1e99e925fec82eb35a1bc98",
+      "avoid": "73ff585f758d5ff25371f745df1386786a2c3027f3717dd4b06d4c5f1b59eff7",
+      "faces": "e7a7e94a487118b20525f7c8b678113b532434f7c84b6362f81be90099647895",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "23b6493e6b41e24c373dda6747ee129c29a4c5b952e7748e0ee7e5a4dacfa917"
+    }
+  }
+}

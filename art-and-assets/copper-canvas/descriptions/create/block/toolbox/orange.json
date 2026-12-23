@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/toolbox/orange",
+  "name": "Orange",
+  "family": "architecture.furnishing",
+  "materials": [
+    "honey_oak",
+    "stained_timber",
+    "brass"
+  ],
+  "identity": "A compact orange toolbox with a rectangular body, a top lid seam, and a front latch/label panel inset into the left side of the face. The silhouette stays boxy and low, with small bright corner fittings and a centered handle-like ridge on the top.",
+  "art_direction": {
+    "composition": "Paint it as a wooden utility box built from warm orange-brown boards, with darker joined seams and a few brighter brass fittings catching the light. Keep the front panel inset and the top hardware simple and squared, so the object reads as a sturdy portable toolbox rather than a chest.",
+    "palette": "Deep umber and burnt orange wood tones, with honeyed highlights on edges and bright brass accents; use only a tiny touch of warm pinkish reflection near the lower front edge if needed for color character.",
+    "details": "The surfaces should read as lacquered wood panels with straight grain, darker joints, and small metal caps at the top corners. The front has a recessed rectangular panel on the left and a narrow vertical latch strip on the right, both kept flat and blocky.",
+    "character": "Practical, hand-built, and slightly worn, like a trusted workshop tool carried through years of use. Give it a tidy mechanical charm, with crisp edges and modest shine instead of heaviness.",
+    "lighting": "Keep the lighting even and flat, with only small contact shadows under the top lip and around the inset panel.",
+    "wear": "Add subtle scuffs on the edges and a little dulling on the brass, but no cracks or damage."
+  },
+  "preserve": [
+    "Rectangular toolbox silhouette with a low, compact body.",
+    "Top seam/lid across the upper edge with small bright fittings at the corners.",
+    "Inset front panel on the left side of the main face.",
+    "Narrow vertical latch or clasp area on the right side of the face.",
+    "Wooden construction with brass hardware and no extra openings."
+  ],
+  "avoid": [
+    "Do not turn it into a chest, crate, or drawer unit.",
+    "Do not add hinges, handles, labels, vents, locks, or sockets that are not already implied by the sprite.",
+    "Do not place any face-specific feature across all sides."
+  ],
+  "faces": {
+    "create:block/toolbox/orange": {
+      "part": "top lid and corner fittings",
+      "direction": "A flat wooden top panel with a darker central seam, small bright brass caps near the corners, and a simple handled-ridge feel running across the lid."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3b4981981ff6e15044d493928cd58aa23a39485ccc6252673db4dc4fac3e621f",
+    "suggested_materials": [
+      "copper"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "c6c8463ea3ba446f93049de2dfaac1aa20b3df201ee7b69cd65b731ec519bd30",
+      "identity": "fb19caeed29bdc54a9272476cca930f2972ecc6abe4efab6e51c49e0c785caf6",
+      "art_direction": "d5e7e33f12f8b8f0d4386b2fd83e14883999dc759e28de108752182c83a0ca85",
+      "preserve": "fa0d5d1cf10d87443f16e3c3444a9d4e5417691027696e30137acb4b28b28b92",
+      "avoid": "cdf9dd5402eae507f7cde0252f53c8e7668787aebd625733db65a00411cf973e",
+      "faces": "f0705c9e74b0e73ce8ee4ee0d91a117d1fe42945b3946c8f091504e7262bd07a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

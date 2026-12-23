@@ -1,0 +1,76 @@
+{
+  "asset": "minecraft:block/sculk_sensor",
+  "name": "Sculk Sensor",
+  "family": "architecture.metal",
+  "materials": [
+    "slate",
+    "copper",
+    "glass"
+  ],
+  "identity": "A sculk sensor, a low square sensor block with a dark core and faint teal motes. The top is a solid slab, the sides carry a narrow glowing band near the upper edge, and the tendril textures are long animated strips for the sensor’s visible pulse.",
+  "art_direction": {
+    "composition": "Keep the block compact and readable: a nearly black body with teal-infused patches, a thin luminous rim near the top of the side faces, and sparse bright specks across the surfaces. The tendrils should feel like delicate sensor filaments or antennae, repeated in a vertical strip with a small pulsating accent at each cycle.",
+    "palette": "Deep ink-blue black, dark teal, and cyan glow with a few cooler grey notes; the active version adds brighter aqua sparks while the inactive version stays dimmer and quieter.",
+    "details": "Paint the bottom as a mostly dark, mottled plane with scattered teal flecks. The top is a denser teal surface with a few soft grey fragments, while the side face keeps the upper glowing band and a dark body beneath it.",
+    "character": "Alien, vigilant, and quiet, like a tuned listening device embedded in ancient stone.",
+    "active_tendrils": "Make the active tendril strip brighter and more energetic, with tiny cyan pulses standing out from the dark shaft. Keep the inactive strip subdued, with the same shape and layout but dulled highlights and less luminous motion."
+  },
+  "preserve": [
+    "Compact cube-like sensor block with a distinct top, bottom, side, and separate tendril textures.",
+    "Side face has a narrow bright band near the top and a darker body below it.",
+    "Tendril textures are vertical strips with repeated small sensor nodes and no extra parts or openings.",
+    "Top and bottom remain solid surfaces with no sockets, hinges, or added hardware."
+  ],
+  "avoid": [
+    "Do not add vents, lenses, brackets, or mechanical ports.",
+    "Do not change the block into a lantern, crystal, or plant-like form.",
+    "Do not place the bright band on the bottom or make the sides uniformly lit."
+  ],
+  "faces": {
+    "minecraft:block/sculk_sensor_bottom": {
+      "part": "bottom cap",
+      "direction": "A mostly black, mottled square with scattered teal-blue flecks and a few darker patches, reading as a solid underside with no opening or fitting."
+    },
+    "minecraft:block/sculk_sensor_side": {
+      "part": "side band and body",
+      "direction": "A dark side wall with a thin teal glowing strip running across the upper portion, and a deeper shadowy mass below it broken by sparse cyan specks; the clear see-through areas in the atlas should stay empty around the drawn band."
+    },
+    "minecraft:block/sculk_sensor_tendril_active": {
+      "part": "active tendril strip",
+      "direction": "A tall vertical strip of repeated tiny sensor nodes on a dark shaft, accented by brighter cyan pulses and small luminous beats that suggest an awake signal."
+    },
+    "minecraft:block/sculk_sensor_tendril_inactive": {
+      "part": "inactive tendril strip",
+      "direction": "The same tall repeated tendril structure, but dimmer and calmer, with the nodes and shaft still visible while the glow is reduced to a low teal whisper."
+    },
+    "minecraft:block/sculk_sensor_top": {
+      "part": "top cap",
+      "direction": "A dense teal top plate with blocky darker patches and a few pale grey mineral-like flecks, kept solid and flat with no opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-world material is fictional; treat it as a dark mineral-metal hybrid with teal luminescence."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a6a51076e6ed642a921fc8d990e9a14bf026a965b1165149264c07e3c3da7898",
+    "suggested_materials": [
+      "sculk"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "a324c7c20ea35586267d65d8d300d9a4f9fe43c55be0d62b8897e4d5a34cb6f4",
+      "identity": "81bfddf2bbe519e938d5ba24b64fe06965d4823e1c167cc267ff4de6a75dbef9",
+      "art_direction": "e12b77be01badb6ad046d55d7e6be20ad5ecfd85cbefea6899648b04ed68323e",
+      "preserve": "2e81c81e9d58deb1493b61c68aec7f239ccef9ad703b0ea5b50b8ff725738283",
+      "avoid": "dc5e357d126f401acdc84aedfab47c364d328e2f0035ac1dafe6ae284f6dce5c",
+      "faces": "822ee146d45c861b46bafb07c0446c262f4a55af225cc236ce7ab2f06a287aae",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b870d814ac7eea2925aa71da11fb3501a6a852f2a7a9e71121f8093ff4066943"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/small_rose_quartz_tiles",
+  "name": "Small Rose Quartz Tiles",
+  "family": "architecture.masonry",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A flat rose-quartz tile palette block made of small square tesserae, reading as a continuous tiled surface with no openings or hardware. The sprite is a simple repeating checker of tiny square stones across the whole face.",
+  "art_direction": {
+    "composition": "Arrange the surface as tightly packed small square tiles in a clean staggered grid, keeping the overall block evenly filled from edge to edge. Let the tile faces alternate in value and warmth so the pattern reads as chiseled quartz rather than a printed pattern.",
+    "palette": "Soft rose, peach-pink, and deeper raspberry shadows with pale quartz highlights and a few cooler mauve notes. Keep the tones luminous and mineral, with gentle contrast instead of hard black separation.",
+    "details": "Paint each tile as a tiny faceted square with slightly different pinks, making the joints thin and regular. Use subtle edge highlights and small shadow corners so the block feels cut and fitted, not painted with a motif.",
+    "character": "Delicate, gemlike masonry with a handcrafted clockwork elegance, more like polished mineral tesserae than rough stone. It should feel precious but structural, quiet and ornamental without becoming decorative in a symbolic way.",
+    "surface_rhythm": "Keep the repetition exact and orderly, with no single tile acting as a focal point.",
+    "material_read": "Make the squares feel like rose quartz pieces with soft translucency and mineral sheen, not fabric or ceramic."
+  },
+  "preserve": [
+    "One continuous square-tiled surface covering the full sprite.",
+    "Small evenly repeated tile modules across the entire texture.",
+    "No frame, border, opening, seam break, or extra attached part."
+  ],
+  "avoid": [
+    "Large ornamental motifs or visible symbols.",
+    "Chunky masonry blocks or irregular rubble shapes.",
+    "Any hardware, slots, or depth-indicating openings."
+  ],
+  "faces": {
+    "create:block/palettes/small_rose_quartz_tiles": {
+      "part": "entire tile face",
+      "direction": "A full 16x16 field of tiny square rose-quartz tiles arranged in a tight regular checker, each tile slightly varied in pink value with pale highlights and darker mauve seams between them."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3276a91315ec3797f6c589da9158a0b88a4f2be02c37db732d451960b3c14f4e",
+    "suggested_materials": [
+      "rose_quartz"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "3ed1678230b8d3315f76c11bc2e8f576f0cae917a74c388fb49f0a3af929977f",
+      "art_direction": "03b7808c7a0ebb14f4503416a5b174da290f57fdcca35d72033f145ede25039b",
+      "preserve": "75563b31fe614cb0ce380e39baa07d588cdb159bce9e08285ae905efed2eb9cb",
+      "avoid": "4f0c87f576398f865ac0a050f894eb4ace17ca98d61148677e075324cadee1d1",
+      "faces": "3bde1522a2b2e3dc9f011f32c2112e508a5edfc1d726e8c164f880eb1bd2f6d5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

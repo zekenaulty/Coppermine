@@ -1,0 +1,56 @@
+{
+  "asset": "create:item/shadow_steel",
+  "name": "Shadow Steel",
+  "family": "items.materials",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A compact, irregular lump of shadow steel, read as a dark forged metal ingot or ore-like chunk with a faceted silhouette and no cutouts or fittings.",
+  "art_direction": {
+    "composition": "Paint it as a dense, angular mass with layered flat facets, a slightly lopsided outline, and a few heavier shadow planes tucked into the lower and left edges. Keep the form simple and singular, like a small heavy component meant to feel forged rather than mined.",
+    "palette": "Deep blue-violet graphite metal with muted grey-lilac highlights and near-black shadow pockets; keep the colour cool, subdued, and mineral-dark.",
+    "details": "Use broad blocky facets with soft transitions and a few sharper edge catches to suggest hardened metal. The surface should feel matte and weighty, with subtle wear only on raised planes and no visible seams, symbols, or openings.",
+    "character": "Stoic, arcane, and machine-ready, like a refined dark alloy with a quiet occult sheen.",
+    "lighting": "Place the brightest value on the upper central planes and let the lower edges fall into near-black shadow.",
+    "shape": "Preserve the uneven, chunky outline and the slightly stepped lower tip so it remains recognisably a compact resource icon."
+  },
+  "preserve": [
+    "Single isolated item icon with transparent background.",
+    "Irregular faceted lump shape and its overall compact silhouette.",
+    "Dark central body with lighter upper faces and heavier shadow along the lower-left mass."
+  ],
+  "avoid": [
+    "Any added handle, blade, socket, or container features.",
+    "Text, symbols, flames, glow halos, or decorative engraving.",
+    "Making it look like a crystal, gem, or perfectly geometric ingot."
+  ],
+  "faces": {
+    "create:item/shadow_steel": {
+      "part": "inventory icon",
+      "direction": "A single compact metal lump with stacked polygonal facets, a brighter top ridge, darker lower-left mass, and a few sharp edge catches around the perimeter; it shows no opening or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "26908e0fe9ea729dd728365bc6d1032f6127022883020a005c9c52b2f1fbd12f",
+    "suggested_materials": [
+      "shadow_steel"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "53c9887b9d91cf6b763d1c3a58bfeb71e134196274d78e91234a460585297d80",
+      "art_direction": "07f98e53a155e52ce697e429ba4bbb017905393396078a6e0647b5183be5b031",
+      "preserve": "377924a7031d14e93d04d5097724fb27292f4e0a73e0743431137f9e6d101949",
+      "avoid": "a4a88b1b1c5552d0a2d92c6dc0d2d2d4023e35cdb81476c6df7b5c118353efd9",
+      "faces": "273288d4fe73cd21502d07b03de2e6bf40de6ddd719ed693a4052a8149c44b12",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

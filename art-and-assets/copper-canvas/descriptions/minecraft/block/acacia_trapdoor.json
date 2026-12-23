@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/acacia_trapdoor",
+  "name": "Acacia Trapdoor",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak",
+    "stone"
+  ],
+  "identity": "An acacia trapdoor: a flat square wooden panel with a simple framed face and three vertical inset slats, shown closed and read as a single hinged leaf. Its silhouette is a clean 16x16 square with the latch edge implied by the darker lower strip and the central slat layout.",
+  "art_direction": {
+    "composition": "Build it as a flat board panel with a warm timber frame around three vertical inset boards, keeping the broad outer border and the narrow lower latch strip exactly where they are. Let the whole piece read as a thin wooden door leaf rather than a thick block.",
+    "palette": "Honey oak oranges and amber-browns dominate, with slightly darker brown joints and a muted grey metal latch strip at the bottom center. Use soft warm highlights on the upper edges and deeper reddish-brown shadows in the seams.",
+    "details": "Keep the three inset vertical boards and the surrounding frame crisp, with the center slat slightly darker and more recessed than the outer ones. The bottom center has a small grey hardware piece, while the rest stays wood with no extra openings or ornament.",
+    "character": "A sturdy frontier-style trapdoor with a bright timber warmth and a plainly engineered, hand-built feel.",
+    "surface_treatment": "Paint the wood with long straight grain and subtle plank variation, not a repeating pattern.",
+    "hardware": "Treat the lower grey fitting as simple iron-like hardware with a dull worn finish, kept compact and centered."
+  },
+  "preserve": [
+    "Square trapdoor silhouette.",
+    "Three vertical inset boards visible on the face.",
+    "Outer wooden frame around the panels.",
+    "Small grey hardware strip centered along the lower edge.",
+    "Single hinged leaf appearance with no window opening."
+  ],
+  "avoid": [
+    "Adding any holes, glass, or extra cutouts.",
+    "Changing the piece into a double door or thick block.",
+    "Moving or multiplying the lower hardware fitting."
+  ],
+  "faces": {
+    "minecraft:block/acacia_trapdoor": {
+      "part": "full face panel",
+      "direction": "A square acacia wood face with a surrounding frame, three tall inset slats, and a small grey latch strip centered along the bottom edge; the wood is warm orange-brown with darker seams and simple plank grain, with no opening or transparency.",
+      "kind": "guided"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bc360e670008994987ec8f63c13e338db60e61e3aca7363c926b7b6db9010129",
+    "suggested_materials": [
+      "copper"
+    ],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "bfbfb57cfc2f57f5ad4f8fd61483b294ada5d72486da20a9a77721aadd7778f2",
+      "identity": "eddc5dbfb91645f3dbded87415e41c73d27cb39facc573cfe047a1347e1c0aad",
+      "art_direction": "36a8e890f4bf241478245a4a0a35c2de438bd541c9d2ac0417ff1b2c7cd63427",
+      "preserve": "b0a901b9bda5ba87b956cb6466b15492caad3c9f82e4177a045e8c0c48203f1a",
+      "avoid": "b01f24d5fd2def57079cd0428f4f7a00749de155ed100dc4e9e83eac0ad10dc1",
+      "faces": "11c5d09e61cffe7e1927d33960721eac273ced5f68825eb7d766a389722658ae",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

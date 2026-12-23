@@ -1,0 +1,63 @@
+{
+  "asset": "create:block/conveyor_port",
+  "name": "Conveyor Port",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "iron",
+    "stained_timber"
+  ],
+  "identity": "A compact conveyor port block: a dark machine housing with a square central mouth on the upper-right and a brown insert below it, framed by pale metal strips.",
+  "art_direction": {
+    "composition": "Flat, blocky machine face with a heavy dark body and a recessed right-side port area. Keep the square opening and its surrounding frame exactly where they are, with the lower brown inset reading as a separate inserted panel.",
+    "palette": "Mostly charcoal and graphite with pale grey structural strips, a warm brown insert, and a narrow brass-brown accent near the top edge. Use muted, oily industrial colours with small worn highlights on edges.",
+    "details": "The left two-thirds is a nearly solid dark vertical mass with subtle panel shifts and a slim light-grey border. On the right, a square black opening sits above a stepped brown section, both enclosed by pale metal edging and faint seams.",
+    "character": "A sturdy, utilitarian Create machine part with a slightly worn, workshop-built look. It should feel precise and engineered, but not ornate.",
+    "surface": "Use broad matte planes with only a few crisp edge highlights and tiny contact shadows around joins.",
+    "wear": "Add slight polish on the pale frame and a soft rubbed look on the brown insert, but keep the silhouette clean and boxy."
+  },
+  "preserve": [
+    "The object is a single square machine block texture.",
+    "The dark main body occupies most of the left side.",
+    "A square opening or port remains in the upper-right area.",
+    "A brown inset panel remains beneath the opening.",
+    "Pale metal framing strips stay along the visible edges and seams."
+  ],
+  "avoid": [
+    "Any new buttons, knobs, pipes, vents, or extra apertures.",
+    "Round forms, decorative trim, or large exposed mechanisms.",
+    "Changing the opening into glass or filling it in."
+  ],
+  "faces": {
+    "create:block/conveyor_port": {
+      "part": "the left housing and surrounding machine body",
+      "direction": "front and general casing surfaces; a dark, nearly solid block with subtle panel seams and a thin pale frame"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the brown inset is unclear; treat it as a fixed inserted machine panel rather than a separate device."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e011bed538a718081d16abac859c1aa7a620f787630d557b9c5962fca5942d89",
+    "suggested_materials": [
+      "blackened_iron"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "c72b1bde9cc2f225e1c597aeb48ac29461bce77f17239cbca9ca5dd51742885a",
+      "identity": "3783386ecfa9a42345a038ac47901755cc2981e7c1095352b9eaa4c028ce63e8",
+      "art_direction": "8edb9587dc1ab64aa6f188aac44fbc265f001436810410002d2f95cb6171323c",
+      "preserve": "8d876686f3d4547f8d26564d2c1ef5cad113ce2abd56a96733f922e058496ddb",
+      "avoid": "e8fcfc7f23addac2333fff389a13496b32edabb4120b61f1f5bb13f30307d703",
+      "faces": "b4f434ddee16d25a8d747cc61d2bd039c6a0e387679fac5074ef97f12bb43106",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "648a376db669850881478689113467b0b1f55f286fb9c9ef0a10e5e450518325"
+    }
+  }
+}

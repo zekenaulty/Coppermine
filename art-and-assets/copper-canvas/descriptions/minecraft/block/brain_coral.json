@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/brain_coral",
+  "name": "Brain Coral",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A brain coral cluster made of branching, knobby lobes that read as a single small organic coral piece. It has no trunk, base, or added attachments; the sprite is just the coral’s tangled mass with empty transparent space around it.",
+  "art_direction": {
+    "composition": "Paint the coral as a compact cut-out silhouette of rounded branches crossing and curling in a loose brain-like knot. Keep the form airy and irregular, with small gaps between lobes and no repeated motif or environmental base.",
+    "palette": "Use saturated tropical pinks and magentas with a few softer mauve and peach notes for the lit planes, and deeper plum shadows in the overlaps. Keep the transparent background fully empty and let the colour shifts do the recognition work.",
+    "details": "Suggest fleshy coral ridges, bulbous tips, and subtle banding along the branching arms, with darker recesses where the forms interlock. The surface should feel soft and living rather than stony, with small glossy highlights kept understated.",
+    "character": "Vivid, reef-like, and slightly whimsical, as if painted from a living underwater specimen in a clockwork bestiary.",
+    "silhouette": "Preserve the compact branching outline and the open transparent spaces around it so the coral still reads as a loose knotted clump.",
+    "shading": "Use only a few bold shadow masses to separate overlapping lobes, with gentle hand-painted transitions on the rest."
+  },
+  "preserve": [
+    "The object is a single brain coral sprite with transparent background.",
+    "The coral is an irregular branching cluster with rounded lobes and no extra base or support.",
+    "The silhouette must stay compact and tangled, with openings between branches as part of the shape."
+  ],
+  "avoid": [
+    "Do not add a pot, rock, seabed, or any planted base.",
+    "Do not turn it into a flower, mushroom, or stone object.",
+    "Do not add repeating decorative patterns or hard mechanical edges."
+  ],
+  "faces": {
+    "minecraft:block/brain_coral": {
+      "part": "full coral sprite",
+      "direction": "A tangled branching coral mass filling the square, with rounded lobes and narrow gaps between them; the whole sprite is organic coral flesh with no separate frame or support, and the transparent areas remain empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d9e3ee4e107a56bae01494289d8d5f55c4d885feae371cffcc2b2884b68d3cf6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "2fadf3dbc830a059f418ef0418264fa0af52d392fd49687698caf34edff40aaf",
+      "art_direction": "d2927d0fa5c74cdab690a96a5e8f1ce34334f8440a97a7ca4b67bbed6a8172b6",
+      "preserve": "44fbf7e11eaca8943a036c35d39bac99f4d25523b8a2ea8377508c8fe389351e",
+      "avoid": "292f6fffbe3237ce1e8f3ad06f898bf7da0b55cd0b8451d17a13b30a57b09604",
+      "faces": "93967d01b7ef1f70ed79e321476e35ee14a0848ee367d1b275e8b6a2d1985368",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

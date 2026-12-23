@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/oak_chest_boat",
+  "name": "Oak Boat with Chest",
+  "family": "items.goods",
+  "materials": [
+    "honey_oak",
+    "leather",
+    "iron"
+  ],
+  "identity": "A small oak boat viewed from above at a slight angle, with a square chest fixed into the middle behind the seating area. The silhouette is the low, rounded boat hull with the chest raised as a compact block on deck, and the sprite keeps the open boat shape and attached cargo box clearly readable.",
+  "art_direction": {
+    "composition": "Paint the boat as a compact inventory icon with a broad tan hull, darker interior recesses, and a chest that breaks the centerline with a boxier shape. Keep the overall form chunky and symmetrical enough to read instantly, with simple bold shadow masses under the rim and around the chest.",
+    "palette": "Warm honey oak browns, tan wood highlights, dark cocoa shadows, and a few muted iron-dark accents for hardware. Use soft amber light on the upper planks and deeper brown in the interior and undercuts.",
+    "details": "Show the boat's curved rim, inner seating cavity, and the chest seated in the middle with its lid seam and front face visible. The chest should read as a strapped wooden container rather than an open storage block, with all edges kept simple and crisp.",
+    "character": "Cozy, practical, and hand-made, like a sturdy river skiff adapted for hauling gear. It should feel slightly worn but well cared for, with warm timber tones and a functional, workboat mood.",
+    "shadowing": "Use two or three compact shadow shapes to separate the rim, the inner cavity, and the chest base without over-modeling.",
+    "edge_treatment": "Let the wood edges taper to finer broken strokes on corners and overlaps, while the chest stays boxier and more rigid."
+  },
+  "preserve": [
+    "Boat seen as a small top-down item with its full hull shape intact.",
+    "Chest attached inside the boat and centered toward the rear half, not floating separately.",
+    "Open boat cavity remains visible around the chest, with no added canopy or extra fittings.",
+    "Overall proportions stay low and wide, with the chest making the center visibly taller."
+  ],
+  "avoid": [
+    "Do not add oars, sails, ropes, or any extra cargo.",
+    "Do not turn the chest into a separate lid-open container or add new openings.",
+    "Do not change the object into a full crate boat or another vessel type."
+  ],
+  "faces": {
+    "minecraft:item/oak_chest_boat": {
+      "part": "whole inventory icon",
+      "direction": "A top-down boat hull in honey oak with a square chest fixed inboard near the center, showing the curved rim, inner cavity, and dark recessed interior around the chest."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact hardware on the chest is only lightly indicated in the sprite, so keep straps and latch details minimal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dcb03881f9030f2dd60cde95e3b3bc9eacd1ea0a39c6fafb71cc1e8dea60b1c9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "393c68b3b85ccd256a6fbcab43230bee74ac4e235960d2f7c48c297a5284007a",
+      "identity": "6644a45d901e094d71111f368bce8aab1b704127c0a8e6890d7ebe78bedd29f6",
+      "art_direction": "5e5c315adadffe025d91f9b13d5f2fc1f7e058f782956f7804f931c96d7aba64",
+      "preserve": "0900c550e1282489be335ad42fac9b20fa33bf9f1b2182a041f836e00b609ca9",
+      "avoid": "820488cf2a549763eb786df837d01811962e1ae8b8c20af0863e39179c814191",
+      "faces": "585c14fb8f31b13c622ffaf78a2dff4c0d9ba95c566f8748c56bf643747e44d9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e88372164c7b165769022124138e75cd434afa34c37c06be315b7441d61daffc"
+    }
+  }
+}

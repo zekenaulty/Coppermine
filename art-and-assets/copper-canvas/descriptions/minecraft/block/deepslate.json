@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/deepslate",
+  "name": "Deepslate",
+  "family": "terrain.rock",
+  "materials": [
+    "slate"
+  ],
+  "identity": "A deepslate block: a dark stone cube with one side texture for the vertical faces and a separate top-and-bottom texture for the horizontal faces.",
+  "art_direction": {
+    "composition": "Build it as a dense, layered rock mass with irregular slab-like chips and angular strata, keeping the two texture sets distinct: the side faces read as vertical cleaved rock, while the top and bottom read as flatter broken bedding. Preserve the blocky silhouette by letting the surface pattern fill the whole square cleanly to the edges.",
+    "palette": "Use a cool blue-black slate base with muted charcoal planes, lighter slate-grey chips, and sparse pale fracture highlights. Keep contrast low to medium, with only a few brighter facets to suggest hard mineral breaks.",
+    "details": "The side texture should show tall, stacked vertical fissures and overlapping rock plates, with darker seams running down between jagged ridges. The top and bottom texture should be flatter and more horizontally layered, with slanted chips and broken sheets spread across the face.",
+    "character": "Heavy, ancient, and compressed, like stone split by pressure rather than cut by tools. It should feel rough, dry, and stubborn, with a quiet mineral weight.",
+    "surface_rhythm": "Favor long angular facets and staggered shard edges over pebbly noise, so the block reads as cleaved rock rather than gravel.",
+    "lighting": "Keep the lighting even and restrained; use small contact shadows only where plates overlap."
+  },
+  "preserve": [
+    "Two separate textures: one for all four side faces and one for the top and bottom faces.",
+    "Dark deepslate silhouette and overall block identity as rough stratified stone.",
+    "No openings, hardware, or added ornament."
+  ],
+  "avoid": [
+    "Do not turn it into masonry bricks, polished stone, or metal.",
+    "Do not add veins, ores, moss, cracks that imply damage, or any extra markings.",
+    "Do not make the top texture match the side texture; they must remain visibly different."
+  ],
+  "faces": {
+    "minecraft:block/deepslate": {
+      "part": "vertical rock face",
+      "direction": "A full 16x16 field of stacked slate plates and jagged vertical seams, with darker clefts dropping between uneven stone slabs and a few lighter chipped edges catching the light."
+    },
+    "minecraft:block/deepslate_top": {
+      "part": "horizontal rock face",
+      "direction": "A full 16x16 field of flatter broken bedding, laid in slanted layered chips and short ledges across the surface, with broad dark joints and scattered pale fracture facets."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f72440436a31536324187eb6e2bbb79c90a56a57677031a354756094f17c70e0",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "d114b25d9519e3f126b03ccf68e83f35eb370af8075ddd40226c571080c49873",
+      "identity": "1acb9817b327e01e56d68985425e6268becb4d26c0c5575d1c384e40770b412c",
+      "art_direction": "a8c02b90d678030e930cac0cc14e2cdf15455393624c1885b8299de055be7cfd",
+      "preserve": "62e78d26997aeaf0c79015cf206c39c5dafb57818d1e8cd17331b8a062caa061",
+      "avoid": "42e2f64a358f8a20ee1ee2416cb494ec5a024d61b72cbad385be9915d78c4ad6",
+      "faces": "8395c57c593b26a7dd0c50f34f92a1fd9e6da7d3897fe481b509bf24789b793c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

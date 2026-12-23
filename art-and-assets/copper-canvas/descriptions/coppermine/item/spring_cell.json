@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/spring_cell",
+  "name": "Spring Cell",
+  "family": "items.goods",
+  "materials": [
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A small square spring cell icon: a compact copper-framed unit with a dark central core and a pale coiled or stacked interior, seen front-on as a single inventory item. The silhouette is a tidy block with warm copper caps at the top and bottom and darker side edging around the center.",
+  "art_direction": {
+    "composition": "Front-on flat icon with a simple boxed structure, copper bands capping the top and bottom, and a centred inset body that reads as a spring chamber or cell. Keep the mass compact and symmetrical, with the brighter metal concentrated on the outer frame and the middle left as a subdued mechanical insert.",
+    "palette": "Warm salmon copper, muted tan and ochre for the inner body, with charcoal and pale grey-green metal accents. Use soft warm highlights on the copper and restrained midtone shading in the centre so the object reads as sturdy and mechanical.",
+    "details": "The sprite shows a narrow copper top lip, a matching copper base, dark vertical side supports, and a pale segmented middle that suggests stacked spring plates or a compressed coil housing. Preserve the flat, blocky icon shape and the strong contrast between the warm rim and the darker interior.",
+    "character": "Compact, engineered, and slightly worn, like a reliable frontier machine part kept in a pocket or toolkit. It should feel tidy and utilitarian rather than ornate.",
+    "surface_treatment": "Paint the copper with hand-polished worn edges and a few darker seams, while the centre stays matte and quieter with simple planar shading.",
+    "readability": "Keep the middle structure clearly tiered or banded so the item still reads as a spring cell at small size."
+  },
+  "preserve": [
+    "Single square inventory icon with transparent corners around the object.",
+    "Copper band at the top and copper band at the bottom.",
+    "Dark side edges framing the centre.",
+    "Central pale mechanical insert with stacked or coiled appearance.",
+    "Front-on orientation and compact, symmetrical silhouette."
+  ],
+  "avoid": [
+    "Adding any extra ports, holes, screws, handles, or glowing elements not shown.",
+    "Making it cylindrical, glassy, or more like a container than a mechanical cell.",
+    "Introducing text, labels, or background scenery."
+  ],
+  "faces": {
+    "coppermine:item/spring_cell": {
+      "part": "Entire inventory icon",
+      "direction": "front-on view of the whole item; the top copper cap, central spring chamber, side framing, and bottom copper cap are all visible together in one flat sprite."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale centre is meant to be a compressed spring stack, layered plates, or a wrapped core; keep it visually banded without overcommitting."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e15cf1cec5fbf5550c193bab71a184d49f00693b587b97b0d7ea6df683d8dc07",
+    "suggested_materials": [
+      "spring steel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "08666c782f01409405e954cd8e4259593fa5ffce83f1e63f6c4fdcd4e517f04e",
+      "identity": "db2e3f5b8aef5820e6bc10eb7d85e528dad00bb50288ca6508cd29c163a854d7",
+      "art_direction": "5a8e3444470a548aae9b6c68da50b153737cdcf3ec45e5336621157782b66c42",
+      "preserve": "a310b2a3428602b3af348d54d117c06e5ee8e548b1ebe6b10b6bb2d6a90d554c",
+      "avoid": "bf6364973779f3d408c611e1a27b6f3e02f9dbebae32836da60d032476439a31",
+      "faces": "b6420540177896797176d4513fe20b35183255aea7507d01d4e2860e73fb746b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e1d00b4942c97d0b8e51d06f49f9d152dea7332e4b50fa2e88bd131f320596d9"
+    }
+  }
+}

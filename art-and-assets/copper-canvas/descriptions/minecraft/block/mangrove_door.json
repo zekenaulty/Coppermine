@@ -1,0 +1,69 @@
+{
+  "asset": "minecraft:block/mangrove_door",
+  "name": "Mangrove Door",
+  "family": "architecture.doors",
+  "materials": [
+    "honey_oak",
+    "stained_timber",
+    "forged_iron"
+  ],
+  "identity": "A mangrove door: a two-block wooden hinged leaf with a central vertical inset panel and a simple round handle area, keeping the same openings, straps, and silhouette on both halves. The lower texture reads the bottom section of the leaf and the upper texture reads the top section; the item icon shows the full door front-on with transparency outside the outline.",
+  "art_direction": {
+    "composition": "Paint it as warm mangrove wood with darker frame rails, slightly lighter inset panels, and thin forged-iron fittings that stay flat against the face. Keep the broad rectangular frame and the centered inner panel shape crisp, with the upper and lower halves matching as one continuous leaf.",
+    "palette": "Deep mangrove reds and plum-browns with restrained reddish highlights, dark wine-toned joints, and a muted iron-grey accent for hardware. Use a little warm orange-brown on worn edges so the door feels crafted and robust rather than glossy.",
+    "details": "Give the boards long vertical grain, darker seams between rails and stiles, and a modest inset panel that sits clearly within the frame. Use compact contact shadows under crosspieces and around fittings, but keep the surface even and readable at a glance.",
+    "character": "Sturdy, refined, and slightly austere, like workshop joinery in a clockwork settlement. The wood should feel dense and hand-finished, with a calm, practical presence rather than ornate carving.",
+    "bottom-half_continuity": "The lower block texture should continue the same frame and panel system, with the lower rail and central panel aligned to the upper half as one uninterrupted door leaf.",
+    "top-half_continuity": "The upper block texture should mirror the same structural layout, preserving the vertical inset and outer frame so the door reads as a single hinged slab.",
+    "item_icon": "For the inventory icon, keep the full door front-on, centered and isolated, with the same rectangular frame, inner panel, and handle area visible through the transparent background."
+  },
+  "preserve": [
+    "Two-block door leaf with separate upper and lower textures that continue into one continuous door.",
+    "Central inset panel and surrounding frame must remain in the same positions.",
+    "Simple handle area and door hardware placement must stay where the original shows them.",
+    "No new windows, ports, cutouts, or extra fittings."
+  ],
+  "avoid": [
+    "Do not add glazing, slats, or decorative carving.",
+    "Do not change the silhouette into a double door or arched shape.",
+    "Do not place hardware across any area that would be a window, since this door has none."
+  ],
+  "faces": {
+    "minecraft:block/mangrove_door_bottom": {
+      "part": "lower door half",
+      "direction": "A reddish mangrove wood panel with the lower frame, the bottom of the central inset, and the continuation of the vertical side stiles. The surface shows dark seams, a modest recessed center, and a small hardware area kept flat to the face.",
+      "linked": "minecraft:block/mangrove_door_top"
+    },
+    "minecraft:block/mangrove_door_top": {
+      "part": "upper door half",
+      "direction": "A matching reddish mangrove wood panel with the upper frame and the top of the central inset, aligned to continue the full door leaf. The sprite keeps the same strong border rails and the upper hardware alignment without adding any opening."
+    },
+    "minecraft:item/mangrove_door": {
+      "part": "inventory icon",
+      "direction": "A front-on full door silhouette in mangrove wood, isolated on transparency, with the rectangular frame, central recessed panel, and handle area clearly readable. The edges stay clean and the hardware remains a small flat accent rather than a separate object."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e423f10f96bf52e17877d2776974ca5ec951208ea3e3c820b3c5ee332f8f8b0c",
+    "suggested_materials": [
+      "dark_timber"
+    ],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "0cd0b6b94680b5d3f26a5ca7073659d7cc3dd96f7df7fb2f50d0e78e45eaa1d2",
+      "identity": "f6729daa0ca943753e0d78a6a828a289fdc42d8a11a02f6667c73bce65c22717",
+      "art_direction": "067a520aa8bf4cae5425d011ed095ed065e04b97b53b7d0e01075f50ed3329bb",
+      "preserve": "f10717cd562131226e3ab04dba3eea3044705d7a12f29571b9bb42ac751692a6",
+      "avoid": "825a972277b4d1dcc9d4b66ca2a5f3605e5a8c6021cf02947c4b23d73d16df7a",
+      "faces": "6951d4a4f3be5b091e7b12d881368599744a31f892d3b17ab1cfacd9062536ec",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

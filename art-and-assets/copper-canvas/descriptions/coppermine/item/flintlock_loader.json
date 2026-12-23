@@ -1,0 +1,62 @@
+{
+  "asset": "coppermine:item/flintlock_loader",
+  "name": "Auto-Loader",
+  "family": "items.tools",
+  "materials": [
+    "brass",
+    "honey_oak",
+    "iron"
+  ],
+  "identity": "A compact flintlock auto-loader device, shown as a small angled handheld mechanism with a rounded brass-and-wood body and a grey metal working end. Its silhouette is a short slanted block with a tiny dark protrusion on top and a bright mechanical tip at the lower right.",
+  "art_direction": {
+    "composition": "Paint it as a small diagonal tool icon with a warm wooden shell wrapped by brass plates and a single silver-grey mechanism at one end. Keep the body chunky and compact, with the darker top cap and the bright working head clearly separated.",
+    "palette": "Honey oak browns, mellow brass golds, and a cool grey iron tip, with darker umber shadows and a few pale highlights for wear. The overall read should be warm and mechanical rather than ornate.",
+    "details": "Use broad wood grain across the main body, with brass faceting and small edge glints where the casing turns. The lower-right mechanism should be the brightest area, a crisp grey assembly with simple hard edges and no extra fittings.",
+    "character": "Practical, sturdy, and frontier-made, like a reliable loading tool with polished contact points. It should feel hand-built and well-used, but not damaged.",
+    "lighting": "Keep the light even and icon-like, with only small contact shadows under overlaps and at the underside of the top cap.",
+    "surface": "Let the wood read as smoothly planed timber rather than rough bark, and keep the brass slightly matte except on worn edges."
+  },
+  "preserve": [
+    "Small diagonal handheld silhouette.",
+    "Rounded main body with a short dark cap near the top edge.",
+    "Bright grey metal working end clustered at the lower-right end.",
+    "No new openings, sockets, or extra attachments.",
+    "Clear separation between wooden body, brass casing, and iron mechanism."
+  ],
+  "avoid": [
+    "Adding a barrel, trigger, or sight.",
+    "Turning it into a gun instead of a loader.",
+    "Introducing text, symbols, straps, or decorative engraving."
+  ],
+  "faces": {
+    "coppermine:item/flintlock_loader": {
+      "part": "the whole item icon",
+      "direction": "front-on inventory view: the main slanted wooden body with brass casing, the small dark top cap, and the lower-right iron mechanism"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact internal function of the grey end is unclear, so keep it as a compact mechanical head without inventing details."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f7196edf06af3ebc27bbda8d7f895e4af37a959b826150413fdbfc2781d543aa",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "823af346d4ae122db3d812d8851cd13c77dbe48f3af30f27bcb734d219f2048b",
+      "identity": "dc833cd4de31b24cd650fc6c268c53bf817cbc44596b21ad01bb8cc8cf3aaf85",
+      "art_direction": "92e5e95c83ce194784091769c51ccca4d15dcaa01141047ed2c8cc59e087868c",
+      "preserve": "4bba806676da27be6afe9b9c60747857904403b1bb3a8d7f7869e2550de41db3",
+      "avoid": "25b42f795840e7ff3194847078b0e59652990158dddc51792590e33e91c1aa81",
+      "faces": "23a7c09d3e0e4fba4df927cb4ea7d8f577af3695762e60e35f4dc2e5316a4a25",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9ca6ff9a30bf2dc6d1123794a0f51a87432fcc8341a526610b23965a6662ddb3"
+    }
+  }
+}

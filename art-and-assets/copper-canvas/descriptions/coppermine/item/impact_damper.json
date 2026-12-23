@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/impact_damper",
+  "name": "Impact Damper",
+  "family": "items.tools",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "iron"
+  ],
+  "identity": "A compact cylindrical impact damper with a dark central body, bright yellow collar bands near the top and bottom, and a pale cap at the very top. It reads as a small mechanical absorber with no openings, handles, or moving parts exposed.",
+  "art_direction": {
+    "composition": "Front-on inventory icon of a squat stacked cylinder, centered and vertically symmetrical, with the heaviest mass in the middle and the brighter ring fittings framing it. Keep the silhouette simple and industrial, with clear separation between cap, body, and banded collars.",
+    "palette": "Cool graphite and grey metal with muted pale alloy highlights, accented by warm brass-gold rings and a narrow teal edge shadow on one side. Use restrained local contrast and a few crisp bright edges rather than broad shine.",
+    "details": "Paint the main chamber as a dark ribbed metal cylinder with a slight waist and layered mechanical bands. The brass collars should feel like compression rings gripping the body, while the top cap is a small pale metal block that crowns the form.",
+    "character": "Sturdy, utilitarian, and heavy-duty, like a precision shock-absorbing component built for a clockwork machine.",
+    "shading": "Use two or three bold shadow shapes to separate the cap, central drum, and lower base, with fine worn highlights along the edges.",
+    "finish": "Let the metal surfaces stay matte and engineered, with only small polished touches on the brass bands and corners."
+  },
+  "preserve": [
+    "Single centered object with a clearly cylindrical stacked silhouette.",
+    "Bright brass ring near the top and another near the lower section.",
+    "Pale top cap and darker central body remain visually distinct.",
+    "No added holes, ports, labels, or attachments."
+  ],
+  "avoid": [
+    "Do not turn it into a canister, lantern, or weapon.",
+    "Do not add gauges, screws, tubes, or extra fittings not present in the sprite.",
+    "Do not make the body transparent or glowing."
+  ],
+  "faces": {
+    "coppermine:item/impact_damper": {
+      "part": "entire item sprite",
+      "direction": "front view of the damper body, showing the pale top cap, dark central cylinder, brass compression bands, and the narrow side shadowing along the right edge"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fd2794760a0b47ee0b530153ec39725a7b72522eb95d262f479922db76610ddb",
+    "suggested_materials": [
+      "rubber"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "af1cb0ba91667073a8bf1d829b7ec4234b4044311ffd43b17af546834f81e9f0",
+      "identity": "f1fb329641bd1a4150c8f62281dc65dc8fddb461b639b0a71f14f6ea1b62d66a",
+      "art_direction": "686554aa04baf7fabcaaf76e5b69f998b45f9cbac24ee2a9e33e424bac6bd148",
+      "preserve": "46e35f5a5378f28b75bf418e41dd05dbca0e493d47011b0d4b50bc5fab97b833",
+      "avoid": "650d7676e65291f4412ee08eca78faea723c4787381e89351b87bcc5e0e07bfd",
+      "faces": "9ca0b7b19a28e232cffa34d4fdb84462aaf3665a28ff02bb959fd6e9b1306cfe",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

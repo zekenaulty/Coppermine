@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/turtle_scute",
+  "name": "Turtle Scute",
+  "family": "items.goods",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small turtle scute, shown as a single flat shell plate with a broad rounded hexagonal silhouette and no separate parts beyond its layered shell surface. It reads as a compact protective scale rather than a whole shell, with the darker outer rim and brighter center preserving the item’s recognisable shape.",
+  "art_direction": {
+    "composition": "Paint it as a simple cut-out inventory icon with a squat, shield-like silhouette and softly stepped pixel edges. Use one main shell form with a darker border mass and a lighter central panel to suggest thickness and overlap.",
+    "palette": "Leafy green in two or three values: a deep moss-green rim, mid green body, and a brighter grass-green highlight near the center. Keep the overall impression natural and matte, with no hard shine.",
+    "details": "Give the surface a slightly segmented, scaly look through blocky tonal bands and subtle faceting, but keep it clean and uncluttered. Small darker notches at the lower edge and side bulges should imply the scute’s layered anatomy without adding extra markings.",
+    "character": "Natural, sturdy, and reptilian, like a durable growth plate from a sea turtle’s back. It should feel organic and protective rather than decorative.",
+    "shading": "Use bold, simple shadow shapes under the top ridge and along the lower rim, with a brighter patch in the upper-middle to keep the form readable at icon scale.",
+    "edge_treatment": "Keep the outline crisp and slightly irregular, as if the plate has natural wear and thickness, but avoid cracks or damage."
+  },
+  "preserve": [
+    "Single turtle scute item icon.",
+    "Broad rounded shell-plate silhouette.",
+    "Dark green outer rim with lighter green center.",
+    "No holes, sockets, straps, or added hardware."
+  ],
+  "avoid": [
+    "Do not turn it into a full turtle shell or armor piece.",
+    "Do not add patterns, seams, or symbols not implied by the item.",
+    "Do not introduce gloss, metal, or glass-like transparency."
+  ],
+  "faces": {
+    "minecraft:item/turtle_scute": {
+      "part": "entire item icon",
+      "direction": "A compact green scute with a darker border wrapping around a lighter central plate, shaped like a rounded shell segment with small side bulges and a flatter lower edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cab39a8e6ed063c8ffb1278419661e19de025d7094e7a769324b9cdfe19f1b1a",
+    "suggested_materials": [
+      "shell"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "4d69f5e93d4b3ef125c54a21ef096757a4770a17f13d2700cf351421bdf7757f",
+      "art_direction": "a31599972aee31b9c0c3c6664cba8d8b04657cc6b11a76998ab35e7a5be65e24",
+      "preserve": "0d0427add912d87e8f193fe485d4d25d7b46d7ee9a8fbf6eb076166f995de467",
+      "avoid": "80a87a11e188fc5abe0edb04efbfc6eba81055ddc435962c4748f440bfcd3ff6",
+      "faces": "45feebb933476c6ecf8883be152671704cbccbd46915596eb2595d3f64d46873",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

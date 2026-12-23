@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/recovery_compass_15",
+  "name": "Recovery Compass 15",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "glass",
+    "crystal"
+  ],
+  "identity": "A handheld recovery compass with a dark circular housing, a bright cyan inner face, and a small central needle-like core. The silhouette is a ringed disc with a short lower stem and a pronounced top highlight, read as a single inventory icon.",
+  "art_direction": {
+    "composition": "Build the icon as a compact mechanical instrument seen front-on, with a heavy outer ring, a recessed dark center, and a luminous inner wedge that suggests the tracking mechanism. Keep the body symmetrical and slightly faceted, with the lower edge reading as a small attached grip or base rather than extra hardware.",
+    "palette": "Cool graphite and silver-grey for the shell, deep teal-black for the recesses, with vivid cyan-blue glow in the inner element and a tiny white specular accent at the top. Use high contrast but restrained saturation so the compass feels precise and technical rather than magical-glassy.",
+    "details": "The outer rim is a segmented metal ring with light catches on the upper and lower arcs, and the center is a dark circular window-like recess. A narrow cyan core sits slightly above center, with a small bright white tick at the top and a broader cyan bar along the bottom edge.",
+    "character": "Precise, utilitarian, and slightly enigmatic, like a calibrated navigation device from a clockwork expedition kit. It should feel cool to the touch and mechanically refined, not ornate.",
+    "surface_treatment": "Use crisp bevels and small worn highlights on the rim, with soft inked shadow shapes under the overlaps and around the central recess.",
+    "glow_handling": "Treat the cyan areas as painted luminous insets within the object, not as a spill of light beyond its outline."
+  },
+  "preserve": [
+    "Circular compass body with a strong outer ring",
+    "Dark central recess with a cyan inner marker",
+    "Small lower protrusion/stem and top highlight placement",
+    "Front-on inventory icon silhouette and proportions"
+  ],
+  "avoid": [
+    "Adding a needle outside the circular body",
+    "Changing the object into a flat map or coin",
+    "Extra buttons, markings, or ports not present in the sprite",
+    "Halo effects or light spilling beyond the item outline"
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_15": {
+      "part": "entire inventory icon",
+      "direction": "A front-on circular compass with a thick dark rim, a recessed black center, a bright cyan vertical core, and a cyan band along the lower inner edge. The sprite also shows a small white highlight at the top and a short dark protrusion beneath the disc."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the lower dark extension is a grip, mount, or part of the compass casing."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0a8e133fc97207fc9b1cb65da8bacfe83c8732df2910735799cf1d352290aced",
+    "suggested_materials": [
+      "glowstone"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "af27a5c27a4e7aff02dd6e88b742adbb7e4eee6ecee69303d3785de1e1ff3028",
+      "identity": "5caa7e6251ce7a0352ce9a8ea4e19ba24e0545b9e3d1fabf36ed16ca7f61fca4",
+      "art_direction": "14a03c509e649b45704ea29ff226d10e8d8a571939cfd9f18fdf04e8f35d5701",
+      "preserve": "66956381f602cad2a1ce4e9137c41b8d618cbeb90a378c04c7bef2e74956b987",
+      "avoid": "c2048ac51646b466edc98f0895652a08b34501899af3f518d88ac14349895add",
+      "faces": "4a83ee059e9c3085a4f7d9d79d5ae4bd9931a0d668c0c1711995c81d05e1b7fd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c76664a6856bdd9b2b8589a6d49cf8eb15e7ce25354560be4215d51e62520dcd"
+    }
+  }
+}

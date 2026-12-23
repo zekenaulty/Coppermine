@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/wooden_axe",
+  "name": "Wooden Axe",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "stone"
+  ],
+  "identity": "A wooden axe inventory icon, shown diagonally with a long handle and a compact axe head at the upper end. The handle runs down toward the lower left and the blade mass sits near the upper right, with the whole silhouette kept simple and readable.",
+  "art_direction": {
+    "composition": "Paint it as a small, clean tool icon with chunky pixel facets and strong inked overlap shadows. Keep the handle slimmer than the head, with the head slightly offset so the silhouette reads instantly as an axe.",
+    "palette": "Warm honey-brown wood against a muted dark stone head, with deeper brown shadow blocks and a few lighter wood planes for volume. Keep the contrast modest and earthy, avoiding bright metal notes.",
+    "details": "The handle should show short, straight grain and a slightly worn taper, while the head should be a plain stone wedge with a blunt cutting edge and darker underside. Use only a few bold shadow shapes to separate handle from head and to suggest the bevel.",
+    "character": "Practical and rough-hewn, like a field tool made from a branch and a chipped stone blade. It should feel sturdy, handmade, and plainly functional rather than polished.",
+    "silhouette": "Preserve the diagonal axe profile, with the head clustered at the top end and the handle extending down-left in one continuous piece.",
+    "material_read": "Make the haft clearly wooden and the head clearly stone, with no added metal banding or decorative carving."
+  },
+  "preserve": [
+    "One-piece axe icon with a single handle and single head.",
+    "Diagonal orientation from lower left handle to upper right head.",
+    "Compact head shape and simple tool silhouette recognizable at a glance."
+  ],
+  "avoid": [
+    "Adding a metal axe head or any bindings the sprite does not show.",
+    "Changing the tool into a polearm, pickaxe, or double-headed axe.",
+    "Adding text, runes, or ornamental inlays."
+  ],
+  "faces": {
+    "minecraft:item/wooden_axe": {
+      "part": "whole inventory icon",
+      "direction": "A diagonal wooden haft with a small stone axe head attached near the upper end; the handle is slim and brown, and the head is a darker blocky wedge with the cutting mass to one side."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5bb9b0d3ef5c882ba05e462f2dd0626983b65081fa97d1a0c77d1d9f24f2fdee",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "bfbfb57cfc2f57f5ad4f8fd61483b294ada5d72486da20a9a77721aadd7778f2",
+      "identity": "b5a32cc80bda8ce4963a855c34eba668d7233ad08f19cb98f979c9805c182519",
+      "art_direction": "a719fe03bcd03b68a870e691a662f15b8294cbb6c8fae702cdf9ae070804fc7b",
+      "preserve": "4f97d4d60c33f0d98cf63d16837ef7a7963e2b27d56ac9e21c5cf4bba33af64b",
+      "avoid": "0055277e77b4a0daccee7de47e94a7cccf740fa5fd2ca0c2592fcedf10f2d93a",
+      "faces": "ea211ca136d4b1c6d2501a6d67d98e51421be16a3c046708d79702b9746a233a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

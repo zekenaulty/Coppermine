@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/flow_armor_trim_smithing_template",
+  "name": "Smithing Template",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "crystal"
+  ],
+  "identity": "A smithing template item shaped like a small shielded plaque or token, with a rounded asymmetrical body, a pointed lower-left bulge, and a darker right-edge backing that reads as a layered inset. It is the flow armor trim smithing template and should remain instantly recognisable as a single inventory item with no added openings or hardware.",
+  "art_direction": {
+    "composition": "Paint it as a compact cut-paper token with a cool crystalline inlay drifting through the center and a darker backing form hugging the right edge. Keep the silhouette soft and uneven, with the inner motif flowing diagonally rather than centered symmetrically.",
+    "palette": "Use lavender and blue-violet paper tones with a bright aqua core accent and deeper indigo shadows. Keep the overall feel cool, slightly luminous, and mineral-like without becoming metallic.",
+    "details": "Show a flat template card with a faceted central swirl or river-like streak crossing the middle, and a darker side mass that suggests thickness or a folded backing. The outline should stay chunky and asymmetrical, with subtle worn corners and gentle edge shading.",
+    "character": "Elegant, fluid, and lightly arcane, like a crafted design sample for moving water or wind. It should feel precious but practical, a small emblem of pattern rather than a gem or tool.",
+    "surface_treatment": "Use broad clean planes with a few sharp facet breaks so the item reads crisply at inventory size.",
+    "focus": "Keep the bright aqua element as the visual anchor, but do not turn it into a literal symbol or add extra marks."
+  },
+  "preserve": [
+    "Single item with the same overall asymmetrical shield-like silhouette.",
+    "Darker right-side backing shape and the lighter main body.",
+    "Central bright aqua flow-like region and surrounding lavender body.",
+    "No text, no ports, no holes, no added fittings."
+  ],
+  "avoid": [
+    "Metal hardware, straps, rivets, or a book-like spine.",
+    "Symmetrical gem cuts or a circular medallion shape.",
+    "Busy ornament, runes, or repeating patterns."
+  ],
+  "faces": {
+    "minecraft:item/flow_armor_trim_smithing_template": {
+      "part": "front face of the template",
+      "direction": "A rounded lavender paper-like plaque with a pale central flow shape and a brighter aqua highlight near the middle, edged by deeper blue-violet shading and a darker attached backing along the right side."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "55c51b975cd20dcc1168550643c242a1d142aae400572412196cf132eec453f1",
+    "suggested_materials": [
+      "mica"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "feea1048678278dcc8862188cda79885b5dfe97d30f7d2c8dc938b2af2df8e13",
+      "identity": "d7e64a09a6878ba504d36aed0c5c419fdc7878048409c5d090240d47d64f104c",
+      "art_direction": "b7138e8410fc9fa55f2709816ac8b4c0616550bb30bbeade3aac6de56090b104",
+      "preserve": "46aa50ac72aaf4e928a1b0f45188c2bcf4d7587edae06d31faa016b58b9503d5",
+      "avoid": "894c60b1401a3fe4e3b11877e2dceaf3946e6535997c3c7fe2be3f5525d8bb8d",
+      "faces": "241e1c3b5ea534a1a5fbc880e1b879047aa4eb2372f6ffab0465ba6a4b7e2251",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

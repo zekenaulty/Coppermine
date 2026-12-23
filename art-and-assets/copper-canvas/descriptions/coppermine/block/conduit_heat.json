@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:block/conduit_heat",
+  "name": "Conduit Heat",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "iron",
+    "stone"
+  ],
+  "identity": "A tall, narrow heated conduit strip: a vertical column of glowing coppermine heat with a darker core and bright edge flares, meant to read as an active conduit heat indicator. It is a single uninterrupted upright bar with no openings or separate fittings.",
+  "art_direction": {
+    "composition": "Paint it as one slim vertical module filling the 16x96 canvas, with repeated heat bands stacked in six 16x16 sections. Keep the silhouette perfectly straight and centered, using a warm metallic spine with alternating brighter and darker segments to suggest rising heat.",
+    "palette": "Salmon copper, ember orange, hot brass highlights, soot-brown shadows, and small cool graphite accents in the recesses.",
+    "details": "The sprite should feel like a heated metal channel or thermal core, with glowing seams, darker cooled edges, and subtle vertical striations that keep the read mechanical rather than magical. The lower and upper repeats should stay consistent while still varying the brightness slightly to imply flowing heat.",
+    "character": "Industrial, furnace-warmed, and precise, like a copperworks component under sustained load.",
+    "lighting": "Let the brightest tones live in the central bands and along a few narrow edges, with the outer margins slightly dimmer so the strip reads as internally heated.",
+    "surface": "Use fine hammered-metal texture and thin soot-darkened grooves instead of smooth gradients, so the object keeps the pack’s hand-painted mechanical feel."
+  },
+  "preserve": [
+    "Single vertical 16x96 strip.",
+    "No openings, ports, holes, or attached hardware.",
+    "Read as a conduit heat element with stacked repeated sections.",
+    "Centered, straight silhouette with clear top-to-bottom continuity."
+  ],
+  "avoid": [
+    "Do not turn it into a pipe, torch, or flame plume.",
+    "Do not add knobs, vents, brackets, or side attachments.",
+    "Do not break the strip into separate floating pieces."
+  ],
+  "faces": {
+    "coppermine:block/conduit_heat": {
+      "part": "south-drawn heat strip repeated through the full height",
+      "direction": "A tall central band with a coppery heated core, darker metal at the sides, and bright ember-like highlights concentrated in the middle of each repeated section."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fe49679cf8cb8b9b8e9bb140365c558ea95cb3db42e9c8144c9d95249523e204",
+    "suggested_materials": [
+      "cinnabar"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "e8a5e2048d631aa5b0badf5b25e12e85b1407b59a1135f8c9cd8971b3216c084",
+      "identity": "bccbc0cdacaaf0e04c71be013650949f67a4ed0e255a7d4f32a7c1f911598472",
+      "art_direction": "56632ba366becca4ee0d8bddb3b0f995970a4fab1d759d034fff20d22764e873",
+      "preserve": "4923b13ecc0aa51b233bb7c58a106dc0a18c652d34aac96b8bc3ecc362e55076",
+      "avoid": "1e8315e558194beebc66f96c5a649239cd426cc5aa7b5fc6efd5032f1ae21333",
+      "faces": "6d31f46f7c14d320657ac46cc57f6733ebda4c1c0c6c05bc4837b9eb494dfc29",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

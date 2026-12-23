@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/poisonous_potato",
+  "name": "Poisonous Potato",
+  "family": "items.food",
+  "materials": [
+    "organic",
+    "soil",
+    "foliage"
+  ],
+  "identity": "A single mottled poisonous potato shown as an inventory icon, angled slightly with a squat irregular body and a small green sprout on one end. It has no stem, slice, or container, just the whole tuber shape floating on transparency.",
+  "art_direction": {
+    "composition": "Paint the potato as one compact lumpy form with a broader left body and a smaller raised tip at the upper right, keeping the silhouette uneven and clearly tuber-like. Build the surface from patchy earthy planes and a few darker bruised zones, with the tiny sprout set at the top edge.",
+    "palette": "Warm ochres, muted tan, olive green, and darker brown bruising, with the sprout in fresher yellow-green. Keep the tones earthy and slightly sickly rather than bright or glossy.",
+    "details": "Use chunky pixel facets and soft hand-painted shading to suggest a rough peel with patchy discoloration and a few darker nicks. The green sprout should read as a small fresh shoot emerging from the upper-right end, not a separate leaf cluster.",
+    "character": "Make it look edible but unpleasant, a little spoiled and toxic, with the surface mottling doing most of the storytelling. It should feel like a humble farm item with a strange green growth rather than a decorative fantasy fruit.",
+    "shading": "Keep the light even and frontal, with just a couple of small shadow masses under the bulge and along the lower edge.",
+    "edge_treatment": "Let the outline stay crisp against transparency, with a few broken dark strokes only where the potato overlaps itself or the sprout emerges."
+  },
+  "preserve": [
+    "Single potato tuber with an irregular, squat silhouette.",
+    "Small green sprout attached at the upper-right end.",
+    "Transparent background with no extra objects or container."
+  ],
+  "avoid": [
+    "Adding a stem, leaves, or a cut-open interior.",
+    "Making it look like a normal clean potato; keep the mottled poisoned look."
+  ],
+  "faces": {
+    "minecraft:item/poisonous_potato": {
+      "part": "whole icon",
+      "direction": "A single lumpy potato body fills the sprite, broader on the left and tapering toward the upper-right tip, with a small green sprout protruding from that end. The surface shows patchy tan and olive bruising with darker brown recesses and no extra elements besides the transparent background."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "43522a17e80c5c065641b11493c9a6e9c16d910a95e5d98de1323808c4a2f5e7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "036ddf3b4c2146692a7c26d25e3e6ec948b8b6e4da025ee047760deea32c113f",
+      "identity": "7f6a5ef67ccad2ad5c5a216c7d3eefdfa3ca41595ccf48c29e1c34899660a0e6",
+      "art_direction": "0f46679f31928264a7ea744afc8ad41e50684f7af444bd303006481f4a9f1ae2",
+      "preserve": "70d6f2d2473d219f050049b9c6e51388c43d9319f45ccf50669d3294c90b7a0c",
+      "avoid": "44c1901369d70ffa9d65f87bcdc86c27ec96ed82ec74ae80c2f0da92822defbf",
+      "faces": "0ceb5fef024a313340480f7077007d854888caa6e797c57b68d05a05584ecd83",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

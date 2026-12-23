@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/hose",
+  "name": "Hose",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "forged_iron"
+  ],
+  "identity": "A flexible industrial hose with a bulbous capped end, a narrow central neck, and a darker trailing tube section. The sprite reads as a short connector with one thick end and one slimmer run, not a rigid pipe.",
+  "art_direction": {
+    "composition": "Paint the hose as a warm copper body with a slightly darker, worn cylindrical section and a tight neck where the forms pinch inward. Keep the silhouette chunky and readable, with crisp overlap shadows where the hose folds past itself.",
+    "palette": "Salmon copper with peach highlights, deep brown-red shadowing, and a small cool grey-metal accent on the fitting. Use subdued turquoise hints only where seams would catch old verdigris.",
+    "details": "The surface should feel hand-assembled and lightly handled, with softened edges, subtle panel breaks, and a compact industrial weight. Preserve the strong contrast between the thicker end and the slender segment so the part reads instantly in inventory and on the machine.",
+    "character": "Utilitarian and sturdy, like a well-used workshop hose that has survived heat, oil, and repeated bending.",
+    "shading": "Group the volume into two or three bold shadow shapes rather than many tiny folds, and let the contact shadows sit tightly under overlaps.",
+    "finish": "Use a matte-metal look with restrained shine on edges and fittings, leaving the broad copper planes mostly quiet."
+  },
+  "preserve": [
+    "One hose item with a thick rounded end and a slimmer trailing section.",
+    "The necking and overlap between the larger body and the narrower tube.",
+    "The small pale metal fitting/accent near the end of the darker section.",
+    "Overall short, curved, connector-like silhouette; no added valves, nozzles, or extra ports."
+  ],
+  "avoid": [
+    "Do not turn it into a rigid pipe, rope, or cable bundle.",
+    "Do not add openings, gauges, clamps, or new mechanical fittings not present in the sprite.",
+    "Do not make it glassy, rubbery, or heavily ribbed."
+  ],
+  "faces": {
+    "create:block/hose": {
+      "part": "outer hose body and collar",
+      "direction": "The atlas strip shows the hose’s rounded copper body wrapping around the cylindrical form, with the broader end on one side and the slimmer neck leading into the darker run. Paint it as a continuous worn tube with clear overlap and a darker underside, plus the small pale metal accent where the fitting catches light."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0fcd0bbcb3997e50074047a98ddc2118e11aa03baffd75e7c2e189c47bca6da5",
+    "suggested_materials": [
+      "rubber"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "2c4deea166cdcf623e3ebe526b373844e3a6571918ef4aa2fbc923c02b0eb6cd",
+      "identity": "d30eb684e60ab0cc4e58dc5b57a5b77d5da833e079c5304a70d7a57e7cb6932b",
+      "art_direction": "703684a29b3deab7400f22b5cb00e85313f27c483a9fd2581b9b9e84d7a21b26",
+      "preserve": "977e4e57f42920d5618da8fb5ec93b5543eced3ac92eab1b52c0c906f1614ab6",
+      "avoid": "151324a811eb3c6684180f73dbd21bfb5cc5eb47318887440704de2a8edd525a",
+      "faces": "f84c073519b3830b7a02a002d89e933ff5634f1f8c425761d4f052b619fddd6d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

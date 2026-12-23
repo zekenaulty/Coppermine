@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave",
+  "name": "Andesite Cut Basketweave",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone",
+    "andesite_alloy"
+  ],
+  "identity": "A cut-and-laid andesite basketweave stone block used as a decorative masonry palette tile. It reads as interlocking rectangular stone strips with no openings, hardware, or separate parts.",
+  "art_direction": {
+    "composition": "A tight woven brick pattern fills the square, with alternating vertical and horizontal stone bars crossing in a regular lattice. The forms stay flat and blocky, with only shallow bevels and joint lines to sell the interlock.",
+    "palette": "Cool mid-grey and blue-grey stone with slightly darker joints and a few pale chipped edges; overall subdued and mineral, with gentle value shifts rather than strong contrast.",
+    "details": "Paint the weave as a repeating masonry surface with crisp mortar seams and lightly chamfered edges on each bar. Keep the pattern evenly lit, with subtle wear at corners and small tonal variation between adjacent stones.",
+    "character": "Solid, architectural, and orderly, like a dressed stone inset chosen for quiet technical elegance rather than ornament.",
+    "surface_rhythm": "Let the alternating bands feel hand-laid and precise, but not perfectly machine-uniform; tiny shifts in tone can suggest individual stones.",
+    "edge_treatment": "Use slightly brighter worn rims on some raised edges so the weave reads clearly at game scale without adding depth."
+  },
+  "preserve": [
+    "A square 16x16 decorative stone pattern tile.",
+    "Interlocking basketweave layout with alternating vertical and horizontal stone bars.",
+    "No openings, fittings, symbols, or separate functional parts."
+  ],
+  "avoid": [
+    "Any wood grain, metal sheen, or organic texture.",
+    "Large cracks, rubble, or a broken surface.",
+    "Perspective, vignette, or background context."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave": {
+      "part": "entire tile face",
+      "direction": "A full-square basketweave of dressed andesite-like stone strips, with alternating horizontal and vertical bars crossing in a tight woven lattice and darker seams between them. The sprite shows only the decorative masonry pattern, with no opening or inset feature."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f5e3cfac699dbb00fd0f7bba8f480e2096023d2d759b0fd19b6b5fc4f7e1905c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "c4ff997944dd8e9fae4f312473ef5373d941aa5cfd765aa6ccfdf3230e48f011",
+      "identity": "3330f027198482e411e205e9bcdbf8832a0e1b6f26eb0beb9183b4fa89213b68",
+      "art_direction": "941c1866c792dc03298c312b32a77b8260d245dc9471f6a74d477ed1895ef0d3",
+      "preserve": "c046cba4eec5d02096239127e5b98909839f1c0e300a556d999e4ad2eb91f515",
+      "avoid": "2b4939035449712ff81a62e766528b44b419f9dc2afc311909511b4ff7593f85",
+      "faces": "b64bd080b2e4b070c0904207c0b7ae5a27a3bd7d463418be7573fb2e451fe907",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

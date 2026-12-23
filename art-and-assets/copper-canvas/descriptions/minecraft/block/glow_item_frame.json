@@ -1,0 +1,65 @@
+{
+  "asset": "minecraft:block/glow_item_frame",
+  "name": "Glow Item Frame",
+  "family": "architecture.furnishing",
+  "materials": [
+    "honey_oak",
+    "gold",
+    "glass"
+  ],
+  "identity": "A glowing item frame: a square wooden frame with a bright inner glow, used to display one item and sit flat against a surface. Its silhouette is a simple square border with a recessed center, and the display opening stays centered and unobstructed.",
+  "art_direction": {
+    "composition": "Keep the frame as a compact square with a thick border around a central recess, preserving the plain flat-back read and the item-holding opening. Push the glow into the inner bed and leaf the frame in warm timber with luminous brass-gold accents at the center.",
+    "palette": "Warm honey oak and amber-brown timber, with a soft gold inner glow and pale creamy highlights. Use darker brown joints and a few subdued amber shadows so the glow feels contained rather than haloed.",
+    "details": "Paint the outer border as a broad wooden ring with slightly darker corners and lighter worn edges, then reserve the center for a bright, softly faceted glow panel. The item-frame icon should read clearly as a bordered square with a luminous middle, not as a full scene.",
+    "character": "A tidy artisan display frame that feels like polished workshop joinery lit from within, more refined than rustic. It should feel warm, inviting, and mechanically precise without adding any extra fittings.",
+    "glow": "Let the central light read as an internal warm radiance, brightest near the middle and fading into amber toward the frame edges.",
+    "wood_grain": "Use a restrained plank-like grain on the border so the frame feels carved from finished timber rather than rough bark."
+  },
+  "preserve": [
+    "Square item frame silhouette with a centered recessed opening",
+    "Thick border surrounding the opening on all sides",
+    "Readable inner display area for the inserted item",
+    "Flat, front-facing icon read with no added hardware or ports"
+  ],
+  "avoid": [
+    "Extra hooks, latches, hinges, or back fittings",
+    "Any asymmetrical openings or missing sides",
+    "A halo that spills beyond the frame outline"
+  ],
+  "faces": {
+    "minecraft:block/glow_item_frame": {
+      "part": "frame body and inner recess",
+      "direction": "A square wooden border surrounds a bright center panel, with the glow concentrated inside the recessed middle and darker timber around the edges. The sprite should read as a framed opening with warm amber illumination rather than as a full object scene."
+    },
+    "minecraft:item/glow_item_frame": {
+      "part": "inventory icon",
+      "direction": "A small front-on item frame icon with a square border, a central bright opening, and the displayed item shape sitting within it. Keep the glow contained inside the frame and preserve the clear empty border around the center."
+    }
+  },
+  "shared": [
+    "minecraft:block/birch_planks"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3914ac05233ad4a2e1eb79e386ea3b789d42456db47b856e77a13033ac0d1b80",
+    "suggested_materials": [
+      "luminous resin"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "e0377d13eb2b7481360d2c440265f610a8f3aecb2be255e2595df73fd1b41afe",
+      "identity": "d75389e287c90caf147b00ff482694686234fb7fa83455add6f100d1340e2079",
+      "art_direction": "b8c30da59783566a964850bfc3597931b5eac6eb91d99d64b1f198ba65190059",
+      "preserve": "65d51608a05f1931d43895ca889aa3d3b02bb31b7c429425bdec91b7daebdfd9",
+      "avoid": "fc083086e2a1a9350c33d31376bebb4afb72df9ebc151d964fbb618654bc3a80",
+      "faces": "a9228898f239268491df83c305e1b65ab5855ad17cf2d80f3d4ab9c5f7493f40",
+      "shared": "5057dd0827b1fdaca0160b8211edebd5780e4019dba555552d1dc1881c1110b4",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "asset": "create:block/spout",
+  "name": "Spout",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A compact Create spout block with a copper body, a pale metal rim, and a dark central opening in the pipe-facing face. The separate nozzle texture is a small end-cap piece with a square opening and a tiny top notch, read as the outlet tip rather than a full block.",
+  "art_direction": {
+    "composition": "Build it as a sturdy, nearly symmetrical machine fitting with a copper shell wrapped by pale alloy bands and a dark inner throat. Keep the silhouette boxy and compact, with the main block carrying the larger side opening and the nozzle as a smaller square-faced outlet piece.",
+    "palette": "Warm salmon copper against cool pale grey alloy and a near-black charcoal interior, with only slight peach highlights and muted dark shadows. Let the copper stay satiny and the metal trim crisp, with no bright glow or heavy grime.",
+    "details": "The main block shows a copper face panel framed by alloy at the top and bottom, with one side marked by a tall rectangular opening that reads as the pipe channel. The small nozzle sprite is mostly a dark square recess bordered by copper, with a tiny darker notch at the top edge and a narrower lower stem.",
+    "character": "Practical and engineered, like a precision nozzle built for a workshop line rather than a decorative fitting. It should feel robust, compact, and slightly worn where flow and contact would polish the metal.",
+    "surface_treatment": "Use clean chamfers and light edge wear on the alloy trim, with softer copper planes and a few subtle seam accents only where parts meet.",
+    "opening_treatment": "Keep the openings clearly dark and inset, but do not add extra grilles, bolts, or ports beyond the ones already present in the sprites."
+  },
+  "preserve": [
+    "Main spout block remains a squat rectangular fitting with a copper body and pale alloy bands at top and bottom.",
+    "The larger texture keeps the tall central side opening and its narrow frame exactly in position.",
+    "The nozzle remains a separate small square outlet piece with a dark center and a small top notch.",
+    "No added openings, knobs, pipes, or side attachments beyond what the sprites already show."
+  ],
+  "avoid": [
+    "Do not turn the nozzle into a full pipe or mouth with extra fittings.",
+    "Do not add flames, liquid, steam, or glowing effects.",
+    "Do not shift the opening off-center or change the blocky silhouette."
+  ],
+  "faces": {
+    "create:block/spout": {
+      "part": "main block with side opening",
+      "direction": "A copper rectangular body wrapped by pale alloy bands at the top and bottom, with one face dominated by a tall vertical rectangular cutout framed in metal and a solid copper panel on the opposite side. The lower portion is darker and heavier, while the square side face shows a centered inset copper panel with a faint border and no extra fittings."
+    },
+    "create:block/spout_nozzle": {
+      "part": "nozzle cap",
+      "direction": "A small square copper cap with a dark recessed center, a tiny darker notch near the top edge, and a short lower stem-like continuation. The face reads as a compact outlet opening surrounded by copper, with no visible grill or handle."
+    }
+  },
+  "shared": [
+    "create:block/copper_underside",
+    "create:block/encased_pipe"
+  ],
+  "uncertain": [
+    "The shared copper underside and encased-pipe textures are context only, so their exact styling should be followed by the other brief.",
+    "The small top notch on the nozzle reads as a structural detail; if the model treats it as a shadow, keep it very subtle."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "95044d24f580b73675042d055a180389fe94baf23a8e2e43a3bb0b45a737f9aa",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "4225f2dd3eb975610a4cd1078e0f91a2a14ff486b9ff54f509ba9eadd331a2e1",
+      "identity": "9741da4517eaec4b421a87466057237610575c6e510ca072097ea8ac84a6f512",
+      "art_direction": "f3bafc57f092f6f6390fb29aa5e482fff5103dcbbb6ed7e80379682c6cd284b1",
+      "preserve": "83697762d1b1f74bb0ab9c694078497264c036b464d9126207b931da69fec14e",
+      "avoid": "dcef6c0de2e6d40a67184748ea4bfbf57e03f40003007d7f8088507b9de0eed7",
+      "faces": "1a6d3674fb76f748c3bfaef138eb16c9cc916076b3ac3d8b1f73b897fcf0a805",
+      "shared": "7c2feab3c91d79af56a7a477e760e37ff63d0e76d0006e80cfc7ad8441bc6a35",
+      "uncertain": "e3b29446074bcdee13d843428263748b652f2370f9e9fd72e83f35fdbf9b1eb5"
+    }
+  }
+}

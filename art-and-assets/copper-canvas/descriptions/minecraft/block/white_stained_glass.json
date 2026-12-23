@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/white_stained_glass",
+  "name": "White Stained Glass",
+  "family": "architecture.glass",
+  "materials": [
+    "glass"
+  ],
+  "identity": "A single stained-glass block: a mostly transparent white pane with a faint bordering lead/cut layout and a few subtle highlight streaks. Its sprite is an atlas for the block’s faces, with narrow side strips and a central seam region rather than a solid opaque surface.",
+  "art_direction": {
+    "composition": "Keep the block as a thin, flat glazing material with a clear interior field and only the light framing lines implied by the atlas regions. Paint it as an even, airy pane with restrained edge emphasis and minimal tint, preserving the sense of transparency.",
+    "palette": "Milky white glass with very pale cool streaks and softly bright edges, almost colorless overall. Use only slight tonal shifts so the pane reads luminous rather than opaque.",
+    "details": "The long side regions should read as thin glass margins with quiet vertical flow, while the narrow center region marks the joining strip or seam between face sections. Keep the sprite sparse and clean, with only a few soft streaks and tiny bright corner touches; the clear areas should dominate.",
+    "character": "Delicate, clean, and lightly frosted in spirit, like workshop glazing washed with pale light. It should feel precise and quiet rather than decorative.",
+    "transparency": "Let the main field remain mostly open and pale, with the white tint concentrated into the faintest veil rather than a solid fill.",
+    "edge_treatment": "Emphasize the block’s boundaries with a slim bright rim and gentle internal seams, not heavy lead lines or ornament."
+  },
+  "preserve": [
+    "It is a glass block, not a pane item or framed window.",
+    "Keep the atlas layout with three vertical regions: two wider outer face regions and one narrow central seam region.",
+    "Maintain the translucent, see-through character and the square block silhouette.",
+    "Do not add openings, hardware, motifs, or opaque panels."
+  ],
+  "avoid": [
+    "Heavy lead cames or thick borders.",
+    "Patterns, symbols, cracks, or colored ornament.",
+    "Any added frame, latch, hinge, or structural fittings.",
+    "Turning the pane into a solid white block or a fully frosted sheet."
+  ],
+  "faces": {
+    "minecraft:block/white_stained_glass": {
+      "part": "outer face strip",
+      "direction": "A tall side region that reads as one broad glass face margin, mostly clear with a faint milky wash and a soft bright edge. It should feel like the flat body of the pane continuing cleanly through the block."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c5f0c382acf08366f940c87e5f62c27903e43e6356c1b3842c8ae73275be4577",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "aa4ba403ec64a6d050346d7da04ebb3a89bad28b6c0260f77fcfb30e0ddf671a",
+      "identity": "a325661b50a3a61a89699f32951d14e6750b96639f056b565c622f2b332fff0e",
+      "art_direction": "b9baad2a6e5175387885d30ce80508831d9931eea2f37a4853c438ac15a50a82",
+      "preserve": "b40a58e1eed7356e46fa763caef4b444828c8ea99620367c8dd82b0783f86ae5",
+      "avoid": "e21c5750bc1f6d90c084d1aaa8adb64cd4d75af720e0844a63484249163eb5de",
+      "faces": "34e6318d9f33100699e52c5eb3a5eef12eed04d4c374c9805c7369f2a9d86032",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

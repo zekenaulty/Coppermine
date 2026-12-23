@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/music_disc_mellohi",
+  "name": "Music Disc",
+  "family": "items.goods",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A small black music disc with a square center hole and a narrow lower tab, shown as a flat inventory icon. It reads as a compact record with an off-center-looking label area suggested by the hole and shading, but no grooves or text are present.",
+  "art_direction": {
+    "composition": "A simple round-edged disc silhouette with a clean central cutout and a tiny protruding notch at the bottom. Keep the icon bold and readable, with a crisp empty hole and no extra parts.",
+    "palette": "Dark charcoal and muted graphite with a few softer grey planes for surface variation. The hole stays bright and empty through the center, with only the magenta transparency background around it in the source sprite.",
+    "details": "Use a restrained metal-like sheen rather than visible grooves, with blocky planar shading and a few darker edge accents. The sprite should stay minimal, iconic, and slightly mechanical, matching a compact record token.",
+    "character": "A utilitarian, clockwork-era record piece: cold, compact, and slightly worn, but still cleanly engineered. The mood is understated and heavy rather than glossy or decorative.",
+    "lighting": "Keep the shading graphic and even, with just enough contrast to separate the top plane, sides, and bottom notch."
+  },
+  "preserve": [
+    "Small disc silhouette with rounded corners and a flat profile.",
+    "Central square opening cut cleanly through the middle.",
+    "Small lower protrusion/notch centered beneath the disc.",
+    "Overall dark, nearly black body with lighter grey facets for readability."
+  ],
+  "avoid": [
+    "Adding grooves, labels, runes, or surface markings.",
+    "Changing the hole shape or moving the lower notch.",
+    "Making it look like a vinyl LP, speaker, or coin with a raised rim."
+  ],
+  "faces": {
+    "minecraft:item/music_disc_mellohi": {
+      "part": "disc body",
+      "direction": "A flat, dark circular-ish record form with softened corners, shaded in charcoal planes and wrapped around a clean square center hole. The surface is plain and metallic-looking, with no etched details, and a small bottom tab interrupts the otherwise compact silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source icon uses a flat magenta transparency background; treat that as transparency rather than a painted color field."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "93d1746f2dff6f4f3f2142bbaba4c2b3b125fd3e4fe079059c5f756cdeb7fae1",
+    "suggested_materials": [
+      "tar"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "a5dbcf888233a67f855709492a6454e0ef2c75975242aa7b1111beb7ea826d8a",
+      "art_direction": "8b60552b03933093a851c1c4ef4dac54dac0c95859e74ac89f999b2bcd107e47",
+      "preserve": "e8f1f4bfe85d8c15542ddd2440b5f14620c526ebf6c1939732fdf663c56f416f",
+      "avoid": "864aba938c99d2e438fb33ff13f88e39e6b0bacbf8e6bf9a71721d2a2fa32560",
+      "faces": "8cf743a230aa53bc125eb7cc3f78e0232175fec3b84269c6d4481ec18810fe2f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "52e1676cb76ac516bca516b03f320c2b836cb4893d515e4d0b762708f7683e18"
+    }
+  }
+}

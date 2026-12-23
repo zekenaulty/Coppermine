@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/omni/impact_2_fixed",
+  "name": "Impact 2 Fixed",
+  "family": "effects.overlay",
+  "materials": [
+    "stone",
+    "forged_iron"
+  ],
+  "identity": "A tiny fixed impact mark or strike sprite: a small clustered chip shape with no container, handle, or mechanical parts, sitting alone in empty space.",
+  "art_direction": {
+    "composition": "Paint a compact, irregular impact cluster near one corner of the sprite, with a darker central hit and a pale chipped facet at the edge. Keep the rest of the canvas fully transparent and uncluttered.",
+    "palette": "Use a restrained palette of charcoal, cool grey, and a pale chalky highlight, with only slight color variation to keep the mark readable at inventory scale.",
+    "details": "The mark should feel like a crisp strike scar or impact spark, built from two to three angular fragments with hard inked edges and a small bright nick. Let the shapes taper cleanly and leave generous empty space around them.",
+    "character": "Sharp, utilitarian, and slightly mechanical, as if a tool or machine has just clipped the surface.",
+    "placement": "Keep the impact cluster offset toward the lower-right area, matching the original's small, corner-weighted layout.",
+    "shape": "Use a broken, stepped silhouette rather than a smooth blob, so it reads as a deliberate impact mark."
+  },
+  "preserve": [
+    "A single small impact cluster only.",
+    "The mark stays isolated with full transparency elsewhere.",
+    "The original offset placement toward the lower-right corner."
+  ],
+  "avoid": [
+    "Do not add a full object outline or a background shape.",
+    "Do not add text, glow spill, or extra debris beyond the small mark.",
+    "Do not turn it into a crack network, bullet hole, or explosion cloud."
+  ],
+  "faces": {
+    "coppermine:item/omni/impact_2_fixed": {
+      "part": "The entire sprite is a single damage/impact mark, with one darker adjacent chip and one pale struck facet forming the cluster.",
+      "direction": "Front-on icon view; paint the mark as a small broken strike shape, not as a 3D object."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the brighter chip is a highlight or a separate fragment; treat it as a pale impact facet."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5b1524fb88203209c655fbcaf496fda3c87e2734023877c14c3cf26df8541bbe",
+    "suggested_materials": [
+      "chalk"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "0e215a5bf1984ad18dcf85af98bc9781c7ff9fdbfc18a302ef2ca8f7b33da807",
+      "identity": "247da015bb5512cd88fc69b10bed37cd17b81c28922cf492d8f8888685916951",
+      "art_direction": "78d8a0dd384ea4ef6628900915eaec5c7ce474f1f4548ddf9e7cb9bbc6ef9f3a",
+      "preserve": "0a963ee8d2906b8db09538862e770d7afbd77b5a5724fe25f4106c7bfc708298",
+      "avoid": "11ab59932149f2adbe55809b6a7275768a665980d520ea2babe5825d77f5a766",
+      "faces": "5de8834456cff7b1c762e304185dcf4bdb3aab335f34fbf7b719a58fe783d007",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5eeb66ba6ce9f8dcb6bf2a3328efacae7321fd1f63eb9a9949ff91aa713e37ca"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/snow",
+  "name": "Snow",
+  "family": "terrain.loose",
+  "materials": [
+    "ice",
+    "wool"
+  ],
+  "identity": "A full snow block: a solid cubic mass of packed snow covering all six faces, with no openings, fittings, or cutaway details. It reads as a clean, softly uneven snowy surface rather than a sculpted object.",
+  "art_direction": {
+    "composition": "Keep the six faces as one unified snowy cube, with very soft tonal breakup and faint crystalline variation across the surface. The texture should stay minimal and evenly lit, relying on subtle patching and small cool shadows to suggest packed snow.",
+    "palette": "Near-white snow with pale blue and icy grey tints, plus tiny cooler recesses and barely-there shadowing.",
+    "details": "Paint the face as a quiet snow crust with irregular soft patches, small granular flecks, and a few gently stepped highlights. Avoid any strong patterning, border, or visible structure beyond the block’s plain, packed-snow surface.",
+    "character": "Fresh, cold, and restrained, like a lightly drifted snow block under diffuse winter light.",
+    "surface_rhythm": "Use broad, low-contrast patches and tiny crystalline marks so repeated blocks do not look flat, but keep the face calm and unobtrusive.",
+    "edge_feeling": "Let the surface taper into faint cooler shadows at subtle irregularities, without introducing a rim, frame, or carved contour."
+  },
+  "preserve": [
+    "A single solid snow block occupying the full cube.",
+    "No openings, seams, hardware, or distinct sub-parts.",
+    "The same snowy material continues across all faces.",
+    "Plain, readable silhouette with no extra ornament."
+  ],
+  "avoid": [
+    "Hollowing it out or showing layers.",
+    "Adding seams, boards, stones, or any non-snow fittings.",
+    "Strong directional shading, borders, labels, or scenery.",
+    "Turning it into a mound, slab, or irregular pile with an altered outline."
+  ],
+  "faces": {
+    "minecraft:block/snow": {
+      "part": "full cube surface",
+      "direction": "A near-white snowy plane with pale blue cooling and faint granular breakup, covering the entire face with no openings or fixtures."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cb1e735b881e22a2824d72c7b253c3af4875bc08b17a42345d889795f71a2468",
+    "suggested_materials": [
+      "packed_snow"
+    ],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "f57e642f113fe33449a3e2f14420f189d472aac8032507e4e78f4c11a6460300",
+      "identity": "79a711820f4730e478ac6bcf35c216de9b7a67127b6e0a9280c2a45de04bea1c",
+      "art_direction": "f07b15ad243c07dfa23ea51d42db94bbe1b7e645b3759ecaa73fa76efe0545d1",
+      "preserve": "0ae77a95f2e24c2823eafad2c9a7e68c44e0ebd95674bcdfb8c44b14a3e54d77",
+      "avoid": "92f5b8d9f7d8935624816e676ee5c068fbbf7b6f7ad1ee8b8d0c7a8361b3697a",
+      "faces": "8503192a57436aa4330c7f881f0bfd40372a27e07e7c48cddcd897ee8233554e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

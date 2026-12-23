@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/tube_coral_block",
+  "name": "Tube Coral Block",
+  "family": "flora.blocks",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A solid block of tube coral, read as a compact coral mass with no openings or fittings, made entirely of irregular branching coral texture rather than separate parts.",
+  "art_direction": {
+    "composition": "Fill the square with a dense, blocky coral surface made from chunky irregular forms that interlock like flattened branches and nodules. Keep the silhouette fully solid and recognisably coral-like rather than leafy or stony.",
+    "palette": "Vivid ocean blues from deep cobalt to electric blue, with a few darker navy pockets and lighter cyan-blue planes for variation.",
+    "details": "Use angular coral lobes and short broken edges to suggest porous living growth, with small dark gaps tucked between larger shapes. Keep the surface lively but uniform, as a repeating coral skin rather than a single featured branch.",
+    "character": "Bright reef-like and aquatic, with a cool luminous energy and a simple, chunky natural look.",
+    "surface_rhythm": "Break the texture into uneven coral-like patches, avoiding any geometric grid or board pattern.",
+    "value_control": "Reserve the darkest blues for small recessed pockets and let most of the block sit in mid-blue tones with a few lighter highlights."
+  },
+  "preserve": [
+    "Solid cube silhouette with no holes, sockets, stems, or separate attached pieces.",
+    "Recognisably tube coral as an organic reef block texture, not stone or wood."
+  ],
+  "avoid": [
+    "Any visible fins, eyes, mouths, or animal features.",
+    "Ports, openings, mechanical parts, or a framed block structure."
+  ],
+  "faces": {
+    "minecraft:block/tube_coral_block": {
+      "part": "entire block face",
+      "direction": "A dense field of interlocking tube-coral forms fills the square edge to edge, with chunky blue coral patches and darker crevices between them."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original coral should read slightly more flattened or slightly more branched at close range."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8d26647113f228c4bccdd32aeb2327d36a15821637c56c382fee00f12be1df43",
+    "suggested_materials": [
+      "coral"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "05dfd362592f78cc1586073a8012441c24474fabcfa834e106e3f13e66c53f8c",
+      "art_direction": "c4a26921fcbe765f3092b9ba8f812beb8efe84ffdd7fa68bc6f6681911727de0",
+      "preserve": "61709f4c6f93174c6b3dc0aeb589d9fc5e849463d66be076e44aeade03b30e6d",
+      "avoid": "d8eaf4b16024d4d7bec125c64791fcbba3104d8480b14d0efd9ef6e2cea7a38b",
+      "faces": "64e6674ecbbe05de1bab6888ddf71c0a1a0c29870eae0f66f428ddc0b808ae43",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "cc6b94d351189d35b60d4b9cf31f0247b3064e72961f80dbe7207714eb4efc55"
+    }
+  }
+}

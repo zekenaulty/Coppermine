@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/moss_block",
+  "name": "Moss Block",
+  "family": "terrain.soil",
+  "materials": [
+    "organic",
+    "soil"
+  ],
+  "identity": "A moss block: a solid cube covered by dense moss with no seams, openings, or hardware visible. The same surface wraps all six faces as a continuous earthy green cover.",
+  "art_direction": {
+    "composition": "Build a quiet, even moss carpet of interlocking organic patches and tiny leaflike flecks, with no single tuft or landmark dominating the cube. Keep the cube read as solid and softly irregular, not grassy or rocky.",
+    "palette": "Muted olive, moss green, and yellow-green with deeper forest shadows and a few warmer earthy notes tucked into recesses.",
+    "details": "Use small clustered shapes and soft blocky patches to suggest thick living moss, with darker pockets between pads and lighter growth on top edges. Let the texture stay calm and repeatable, with subtle variation rather than any visible motif.",
+    "character": "Natural, damp, and quietly overgrown, like a shaded forest floor packed into a clean voxel block.",
+    "surface_rhythm": "Make the breakup organic but restrained, with chunky facets and scattered darker voids that keep the block legible at a glance.",
+    "lighting": "Keep illumination flat and even, with only small local shadows where moss pads overlap."
+  },
+  "preserve": [
+    "A full cube with the same mossy surface on every face.",
+    "No openings, fittings, borders, or structural parts.",
+    "Dense green mottling that still reads as a continuous block."
+  ],
+  "avoid": [
+    "Do not add flowers, grass blades, roots, stones, or dirt clods as separate features.",
+    "Do not introduce a top-only pattern or any face-specific landmark.",
+    "Do not make it look like a grassy turf block or a leafy canopy."
+  ],
+  "faces": {
+    "minecraft:block/moss_block": {
+      "part": "all-over cube surface",
+      "direction": "A continuous field of moss patches fills the full 16×16 sprite for the block's faces, with irregular olive and yellow-green shapes interlocking across the surface and darker recesses between them."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7dd94e2af572b010eb863bf22d08cbdc46a580e67c3632fffebf72e1d1731357",
+    "suggested_materials": [],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "45a52f64de575d169b5616b1cb5fe777a535e578f13822b79833304538b430e6",
+      "identity": "5dadadc98424f7a35f483045d8c70d45ed58261232c07e10873553b32a0a44f3",
+      "art_direction": "c10c8567759c3ba3dfeb0f8e5b76ec7f43edd262b48d64aaac9ad82c218aebe1",
+      "preserve": "452f949750e70ace13a8c18ed06e82a91091c8afb01d6861b81c1ec2acf4b344",
+      "avoid": "a50dfaa1c5fd091d1e4db3d92342621a5524493c3c18df9e891dc6ce0a5b518b",
+      "faces": "53fc7af506e1615206f2b0657b163899e439d4ae2c95862f48511cfbabcc3c49",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

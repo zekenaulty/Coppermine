@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/pumpkin_pie",
+  "name": "Pumpkin Pie",
+  "family": "items.food",
+  "materials": [
+    "organic",
+    "fired_clay",
+    "honey_oak"
+  ],
+  "identity": "A single pumpkin pie slice as an inventory icon, shown front-on with a rounded golden crust and a wedge of orange filling. The slice has a bitten-looking front edge and a little darker baked base, with no plate, wrapper or extra garnish.",
+  "art_direction": {
+    "composition": "Keep the pie as one compact, slightly domed slice with the crust wrapping around the filling and a low underside shadow. Use blocky angular facets to read the crust edge, the baked base and the soft top surface without adding any new ingredients or toppings.",
+    "palette": "Warm baked golds and oranges with deeper toasted brown at the crust and underside, plus a small pale highlight on the filling. Let the colors stay appetising and simple, with gentle variation between crust and interior.",
+    "details": "The sprite shows a curved crust rim around the top and sides, a broad orange filling mass, and a darker central baked mark that helps the slice read as pumpkin pie. The lower left edge dips in a bite-like notch while the bottom remains mostly flat and compact.",
+    "character": "Homely, rustic and freshly baked, with a slightly chunky handmade feel rather than a glossy dessert look.",
+    "paint_handling": "Shape the filling with soft planar transitions and a few warm tonal shifts, while the crust gets firmer edge contrast and toasted accents.",
+    "silhouette": "Preserve the low, rounded slice silhouette and the distinctive notch on the left-front edge so the item remains instantly readable."
+  },
+  "preserve": [
+    "Single pie slice silhouette with rounded top crust and orange filling",
+    "Dark baked underside and central toasted mark",
+    "Left-front bite-like dip and compact inventory-icon scale"
+  ],
+  "avoid": [
+    "Adding a plate, dish, fork or garnish",
+    "Turning it into a whole pie or a different pastry",
+    "Adding text, labels or visible seeds"
+  ],
+  "faces": {
+    "minecraft:item/pumpkin_pie": {
+      "part": "inventory icon",
+      "direction": "A compact pie slice with a golden-brown crust band around the top and sides, orange pumpkin filling in the center, and a darker baked base beneath. The left-front edge is cut away into a bite-like notch, with simple blocky shading and no extra props or container."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "62f3c66b4438816a8f3d97930d10cd034946d10930c5d9cc4f772bd454419300",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "16c2d58e349821552132de5fa6e2b0e13fb34dc1b47fc31dbcefc2f7c12fd08a",
+      "identity": "b9d424ede3f29f3da93dc5127082db5c09c4738350ddc189aa9707fa608098fb",
+      "art_direction": "b59576776362aaa79ab1c4c146f11eedd96f38f0826b5a72703bce97d643f53a",
+      "preserve": "ba8487dfcf7660de338f0aa5ed4059fff2857e80f7a0612743b8e696edf30310",
+      "avoid": "e59a0552434c03039658ae1c0a8ca9e1bc838865b57323efd6a2bcd45b332c02",
+      "faces": "1e6760222b3a5bab923037f6664e4f85db88cc199acc6ac9b0bd1d3679e10914",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

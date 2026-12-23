@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/purple_dye",
+  "name": "Purple Dye",
+  "family": "items.materials",
+  "materials": [
+    "paper"
+  ],
+  "identity": "A small pile of purple dye dust, seen as a single inventory icon with a loose mound and no container or markings.",
+  "art_direction": {
+    "composition": "Keep the simple centered lump silhouette, with the widest mass through the middle and a slightly narrower base resting below it.",
+    "palette": "Use saturated violet and magenta-purple tones with a few lighter lavender highlights and darker plum shadows.",
+    "details": "Paint it as fine powder gathered into a soft-edged mound, with a few chunky facets of packed pigment and small shifts in tone across the surface. Leave the background fully transparent and keep the form compact and plainly readable at inventory scale.",
+    "character": "Make it feel vivid and alchemical, like a bright crushed pigment with a clean, crafted icon look rather than a realistic spill.",
+    "lighting": "Keep the highlight simple and top-lit, with one or two bold shadow shapes under the central mass."
+  },
+  "preserve": [
+    "Single centered dye pile silhouette.",
+    "No bottle, bag, label, handle, or other accessory.",
+    "Transparent background around the object.",
+    "Purple color identity and compact inventory-icon scale."
+  ],
+  "avoid": [
+    "Do not add text, symbols, or a glass container.",
+    "Do not turn it into a liquid splash or a crystalline gem."
+  ],
+  "faces": {
+    "minecraft:item/purple_dye": {
+      "part": "entire dye pile",
+      "direction": "The sprite shows a compact mound of purple powder with a flatter top ridge, a darker underside, and a few lighter lavender patches toward the upper left and center. The edges are soft and irregular, and the empty background remains transparent. "
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "95fae9dff1fd3fc7965ea59c156197fa016765721580b64387ea7bf4788ace75",
+    "suggested_materials": [
+      "crystal"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "fab0ace1197b9531dd90046bc86a76a0e185fd1d93ec849c30825ecd245d8f12",
+      "identity": "ebc26a736385cc9a2a9a0e028e4fc35b53f65e84faa3e217788b7aae604a9a6d",
+      "art_direction": "9fc2312ca0ff50aeb52c03534f32fa52544efe2d4c8af4b56a9c781050e427a2",
+      "preserve": "e08e384d1c8e9964b59363994a3257cd9b52430739484101f52e7d429811c204",
+      "avoid": "c6d902ed3f5521d5af2a7ddb4d3d6d618657505fa705e064ae9324448a28b701",
+      "faces": "0cbcbc1312d989db05b7d6ac1fdd46c4a6f09992f829fad92cc325d748fffb84",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

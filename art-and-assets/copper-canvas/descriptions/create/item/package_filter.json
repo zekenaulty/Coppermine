@@ -1,0 +1,54 @@
+{
+  "asset": "create:item/package_filter",
+  "name": "Package Filter",
+  "family": "items.goods",
+  "materials": [
+    "paper"
+  ],
+  "identity": "A square paper package filter sheet with a pale center panel and a darker border, shown as a flat inventory icon. It reads as a simple sealed insert or filter card rather than a container, with no moving parts or openings.",
+  "art_direction": {
+    "composition": "Keep the object as a centered square card with a broad outer frame and a smaller inset field, all front-facing and symmetrical. Preserve the clean stepped border and the tiny central mark that anchors its identity.",
+    "palette": "Use warm cream paper, muted beige shading, and a slightly darker olive-grey border tone for contrast. Keep the overall look dry, matte, and lightly worn rather than glossy.",
+    "details": "Paint the outer edge as a thick border with softer corners and a slightly recessed inner square. Leave the center mostly plain, with only a small pale block-like mark near the middle and gentle ink-shadow along the inner frame.",
+    "character": "Quiet, utilitarian, and neatly manufactured, like a workshop filter card meant to be handled often. It should feel precise and minimal, with a subtle handmade paper quality.",
+    "surface_feel": "Use faint fiber grain and soft tonal variation across the paper, but avoid any printed pattern or text.",
+    "shading": "Group the shadows into simple blocky shapes at the borders and the inset frame, keeping the middle area open and calm."
+  },
+  "preserve": [
+    "Square flat icon silhouette.",
+    "Broad darker outer border around a lighter inset field.",
+    "Small central pale mark.",
+    "No openings, no ports, no hardware, no text."
+  ],
+  "avoid": [
+    "Do not add seams, tabs, folds, fasteners, or a 3D pouch shape.",
+    "Do not introduce labels, symbols, stains, or repeated motifs."
+  ],
+  "faces": {
+    "create:item/package_filter": {
+      "part": "entire icon",
+      "direction": "A centered square paper card with a thick muted border, a lighter inset square, and a tiny pale block near the middle. The sprite is flat and symmetrical, with no opening or mechanical part visible."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "251b2469ed5882d05ae566277532319b0278d3bd9a6dd9fc175432dc6a6910c2",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "fab0ace1197b9531dd90046bc86a76a0e185fd1d93ec849c30825ecd245d8f12",
+      "identity": "05c89db827b31faa28673cc610caa201633023c55e23572d4ce46925679589b5",
+      "art_direction": "12c8fe641eaf944820b280b930e71b11c10f273d33591ec30143120c5a69423a",
+      "preserve": "296f23790ad7785d3e727f8b4d5ec73eeeed26b65279a0c5f63190376f76b72f",
+      "avoid": "2da01c109b6b3b8a3c97528e65975da160e3a1f2a99b0ca1a2cfdb0097ee1f8b",
+      "faces": "e3e7e026a1c11f161ca32fcf82869c463a1f8bfea0b999efe7358874a518889c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

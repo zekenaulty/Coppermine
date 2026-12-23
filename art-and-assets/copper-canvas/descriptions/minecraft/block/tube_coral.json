@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/tube_coral",
+  "name": "Tube Coral",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A compact tube coral frond, shown as a single irregular branching cluster of blue polyps with cut-out empty spaces between lobes.",
+  "art_direction": {
+    "composition": "Paint the coral as a tight, rounded tuft of overlapping fleshy branches that spreads outward from a small base and breaks into short, blocky tips. Keep the silhouette jagged but compact, with the open gaps and negative spaces exactly where the original sprite leaves them.",
+    "palette": "Use saturated cobalt, ultramarine and lighter blue facets, with a few deeper navy shadows and small cooler highlights on upper edges. The overall read should feel marine and luminous, but still opaque and coral-like rather than glassy.",
+    "details": "Build the form from chunky lobes and little stepped protrusions, with darker shadow wedges tucked under overlaps and at the inner crotches. Let the surface read as living coral polyps with soft, organic volume, not as stone or metal.",
+    "character": "Bright reef-like and slightly playful, with a dense, lively cluster shape and crisp pixel edges.",
+    "surface_treatment": "Use layered blue tones and a few sharp value breaks to suggest natural branching texture without adding any new holes or appendages."
+  },
+  "preserve": [
+    "Single coral cluster occupying the full 16x16 sprite.",
+    "Irregular branching silhouette with the same overall compact spread.",
+    "All cut-out transparent gaps between branches and around the outer edges.",
+    "No added base, stem, pot, or surrounding seafloor."
+  ],
+  "avoid": [
+    "Avoid making it look like a flower, mushroom, or crystal.",
+    "Avoid repeating any ornamental pattern or adding new openings."
+  ],
+  "faces": {
+    "minecraft:block/tube_coral": {
+      "part": "full coral cluster",
+      "direction": "A compact branching coral mass with stacked blue lobes, darker inner shadows, and lighter top planes; the sprite includes transparent gaps between branches and around the outline, with no extra object beside the coral itself."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9f8aa9046a23320abc683b57dfc7963939b0cfb89190249b5902e849c0ac2b2d",
+    "suggested_materials": [
+      "coral"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "36f2f71b4d3203130d39d624c5d4623d2d962cd9643aeb3641861f20fd13d4f8",
+      "art_direction": "9d243d87ccb1b73287ad5c795f3c8e9083222ec18f2b513e25d3c5f2fbf6240c",
+      "preserve": "f967956f3dc6b427b5f0eb090c3619435169de424f0933accaa4c208364490de",
+      "avoid": "3f1aba7e236875ec0d236acc606a70fbee19fb73347ddc518985d2146be04a57",
+      "faces": "84e61466f5249b6f5bfbdd8e4a43222ab033ab408749613a10d9abc257676338",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

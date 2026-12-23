@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/valve_handle/valve_handle_white",
+  "name": "Valve Handle White",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "glass"
+  ],
+  "identity": "A small rotary valve handle: a square white grip with a short grey metal stem and a darker central hub, read as a compact hand wheel/lever cap rather than a full machine. The silhouette is a simple blocky cross with a thicker square center and a handle projecting from one side, with no extra openings or fittings.",
+  "art_direction": {
+    "composition": "Paint it as a clean, front-on mechanical part with flat planes, a squared-off white grip body, and a compact metallic hub that anchors the stem. Keep the forms crisp and symmetrical, with the handle mass stepping down into the center in a simple engineered stack.",
+    "palette": "Cool white and pale grey dominate, with darker graphite-grey in the core and stem and only faint cool shadowing between planes. Use restrained highlights and a few soft worn edges so it feels handled, not glossy.",
+    "details": "The main grip reads as four squat white arms around a darker square center, with a thin grey connector rising through the middle. Keep the shading blocky and diagrammatic, with the central section slightly darker to suggest the rotating joint.",
+    "character": "Tidy, utilitarian, and lightly worn, like a dependable control handle on a clockwork machine.",
+    "surface_treatment": "Use polished wear on the edges that would be touched, but keep the broad white faces matte and even.",
+    "construction": "Let the metal stem and hub feel mechanically layered and chamfered, while the white grip stays simpler and chunkier."
+  },
+  "preserve": [
+    "A compact valve-handle silhouette with a square white grip and a central dark hub.",
+    "The short grey stem/shaft alignment and the handle’s blocky, centered geometry.",
+    "No added ports, labels, screws, or openings beyond the original form."
+  ],
+  "avoid": [
+    "Round knob shapes or ornate wheel spokes.",
+    "Extra fittings, pipes, or decorative filigree.",
+    "Strong perspective or bulky 3D depth that would change the clear icon silhouette."
+  ],
+  "faces": {
+    "create:block/valve_handle/valve_handle_white": {
+      "part": "main handle body",
+      "direction": "A white square grip with a darker grey central block, arranged as a simple cross-like control piece with soft stepped shading on the lower and side planes."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f8557d9a78f37803c21ff2ff1201b32feb15e582a430419f915c08ee2ae03c7c",
+    "suggested_materials": [
+      "paint"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "3d8e68d95d6ced43a38f7a0e05cf2eb55c897b626fca92b6b7a536b1463f9898",
+      "identity": "7b85472768e96b44401130a29afb78bd8efa390cdd8889c99977009f1c4bc90b",
+      "art_direction": "6c4a6802d73fc39ea35d8fbb8d5441ee98a7f6935f84cc67e0981fb8df4774c6",
+      "preserve": "e845166f8da2bddec2a1e17acbda064a56ceb64d5ff5cc3299c3a4df500913b1",
+      "avoid": "a53e75b4dd61efada7d64037f84323c042507f70007b4303517807ed17d92e57",
+      "faces": "5dd15b4b2c7c2d40344bb2091f3c79004399397ee16e445f1a2d089ba9f9a0ef",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

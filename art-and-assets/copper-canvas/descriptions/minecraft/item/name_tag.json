@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/name_tag",
+  "name": "Name Tag",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "iron"
+  ],
+  "identity": "A small paper name tag with a punched top and a loop of grey string, shown as a single inventory icon angled down-left to up-right. The tag is a rounded rectangular label with a short folded top area and a dangling cord attached through the top hole.",
+  "art_direction": {
+    "composition": "Keep the tag slim and slightly irregular, with the string loop anchored at the top and the body tapering gently toward the lower end. Preserve the clear punched opening and the overall diagonal silhouette players read instantly as a hanging label.",
+    "palette": "Cream paper with warm tan aging, muted beige shadows, and a cool grey fastening loop. Use soft contrast and a few darker edge accents to keep the icon readable on a transparent background.",
+    "details": "Paint the paper as lightly worn parchment with subtle fibre grain and a few uneven age stains, not a flat blank sheet. The loop should read as a simple bent metal or stiff cord-like fastening in cool grey, with a small dark notch where it passes through the hole.",
+    "character": "Quiet, practical, and lightly weathered, like a workshop tag used for sorting parts in a brass-and-wood workshop. The look should be plain and legible rather than decorative.",
+    "shape": "Keep the icon compact and slightly skewed, with the lower end broader than the top and the body angled diagonally.",
+    "surface": "Use broken inked contour and a couple of bold shadow masses under the fold and along one edge, but leave most of the paper open and calm."
+  },
+  "preserve": [
+    "Single hanging name tag icon with a visible punched hole at the top.",
+    "Grey loop/fastener attached at the top and curving to the upper right.",
+    "Diagonal inventory-icon orientation and slim rounded tag silhouette."
+  ],
+  "avoid": [
+    "Do not add text, symbols, stamps, or writing.",
+    "Do not turn it into a card, ticket, or metal plaque.",
+    "Do not add extra holes, ribbons, clips, or decorative edging."
+  ],
+  "faces": {
+    "minecraft:item/name_tag": {
+      "part": "entire icon",
+      "direction": "A small cream parchment tag with a short folded top, a punched hanging hole, and a cool grey loop attached at the upper edge; the lower body is plain and slightly uneven, tapering to a rounded point with tan wear marks."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f5e4d4222ba2cfb4f51e4a3bec29c44bf0fd14beb9f6246c59bbb0a43f5028ec",
+    "suggested_materials": [
+      "twine"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "921ec55ad8d14a9d0b2e22399e6ad4a5bd5ce6b70edb738ddf4cb873043ff842",
+      "identity": "6e66e8005e9621afdd0c46bcc70a8f7a050cdd578c065859be49018f8ca9fc58",
+      "art_direction": "773e322464595123a3f194bc209d1fd398ff7c8bc13194f39b4bcfd68cb828f2",
+      "preserve": "9691626e60739e8fc374b5f265d5fb773cf2cd5c4e4c3c9146ee7543717b1800",
+      "avoid": "5cdf3f9959506cf7f6e73fa1970c85276a4cc0962a043a1b157b9583554eceab",
+      "faces": "5001b9b3962782cd5da5194d2718c2e3f2be2b1118c420e1259be150df914b1a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

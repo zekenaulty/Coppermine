@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/copper_tiles",
+  "name": "Copper Tiles",
+  "family": "architecture.metal",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A copper roof tile block made of two flat tile regions stacked in the sprite, both showing the same roof-surface material at different UV areas. It is a decorative roofing block with no openings or fittings, meant to read as repeated copper shingles when placed.",
+  "art_direction": {
+    "composition": "Use broad faceted copper plates with a tiled, overlapping rhythm and subtle bevel changes between the two UV regions. Keep the surface mostly even and planar, with the tile pattern doing the work of depth through shadowed seams and varied facets.",
+    "palette": "Warm salmon copper with peach highlights, muted orange-brown midtones, and tiny verdigris hints tucked into seams and low spots.",
+    "details": "The sprite should feel like hammered or laid copper roofing, with angular tile faces and darker joints that imply separate pieces without adding hardware. Keep the surface clean and architectural, with only small wear accents and no other ornament.",
+    "character": "Sturdy, hand-finished, and slightly aged, like a well-kept roof element on a clockwork workshop.",
+    "surface_rhythm": "Let the tile facets step across the block in a regular but not mechanical pattern, so repeated placement still feels handmade.",
+    "wear": "Add restrained polishing on raised edges and a few darker recesses to suggest weathering without making the block look damaged."
+  },
+  "preserve": [
+    "This is a copper tile roof block.",
+    "The sprite is split into two horizontal UV regions, one on the upper half and one on the lower half.",
+    "No openings, sockets, hinges, or other functional parts are present.",
+    "The silhouette remains a simple full cube texture with no cutouts."
+  ],
+  "avoid": [
+    "Do not introduce seams, rivets, pipes, grilles, or separate metal fittings.",
+    "Do not turn the texture into a flat sheet with no tile articulation or into a glossy panel.",
+    "Do not add text, symbols, or decorative motifs."
+  ],
+  "faces": {
+    "create:block/copper/copper_tiles": {
+      "part": "upper UV region, covering the north/south/east/west tile surface draw for the top half of the sprite",
+      "direction": "This region should paint the upper run of copper roofing tiles, with overlapping angled facets, darker inter-tile seams, and brighter worn ridges that read as the top portion of a repeating roof surface."
+    }
+  },
+  "shared": [
+    "create:block/copper/copper_roof_top"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ea541a24f411d872d5896343a8169e013269e99af7cad9af296493616b6fd7de",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "152709264a2cb0ba8870de8b4f94f1625230a7d7d7d99f2dd321484dee42983f",
+      "art_direction": "a3215b3d7393a6f108c921d4f9429aee46c168ec5aa5e6ed8131c9791a55386a",
+      "preserve": "94eaf97207b9dc5db98cc8c6d724df43b0c5c5dd50e7b6ff478fd2cbee4952ef",
+      "avoid": "05de7bc4c043bbdc2b4cfcd88da243d5dbd04173fa48b13425291b80365375a4",
+      "faces": "e68e22654444afca241e4cac2e4979057d61a34c3e1e1bf57d87ce677c957f39",
+      "shared": "e7c485e46868426bfef777174b5c93f9e8687b55b3f33660d9ae8e6851e5a0a2",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

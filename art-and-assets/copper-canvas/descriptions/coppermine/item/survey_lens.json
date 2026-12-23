@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/survey_lens",
+  "name": "Survey Lens",
+  "family": "items.tools",
+  "materials": [
+    "crystal",
+    "brass",
+    "forged_iron"
+  ],
+  "identity": "A handheld survey lens: a round crystal lens set in a short diagonal metal handle, seen as a single inventory icon. The lens head sits toward the upper-right with the handle trailing down-left, and the sprite keeps the full silhouette of the round head and straight grip.",
+  "art_direction": {
+    "composition": "Paint it as a compact diagonal instrument with a bright circular lens head and a shorter, tapered handle attached below-left. Keep the head dominant and the grip slender, with crisp overlap between metal and crystal and no extra fittings.",
+    "palette": "Warm brass and muted iron against a pale aqua crystal, with a few golden highlights and small dark seams. Use luminous cool blues in the lens face and deeper shadowed golds along the handle.",
+    "details": "The circular head should read as a framed glassy lens with a pale rim and a softly mottled blue interior. The handle is a narrow, faceted metal shaft with a brighter gold top section and a darker grip end, joined cleanly to the lens mount.",
+    "character": "Precise, practical and slightly ornate, like a surveyor's field tool made to feel trusted and durable. Give it a clean mechanical elegance rather than a magical or decorative look.",
+    "lighting": "Keep the lens brighter than the handle, with a subtle glossy catchlight rather than a strong glow.",
+    "wear": "Add light edge wear on the metal grip and a few tiny dark joints around the mount, but keep the crystal clear and intact."
+  },
+  "preserve": [
+    "Round lens head at the upper-right.",
+    "Short diagonal handle extending down-left from the lens.",
+    "One clear circular glass/crystal face; no side openings or extra parts.",
+    "Compact single-object silhouette recognizable as a survey lens."
+  ],
+  "avoid": [
+    "Do not add markings, text, gauges, screws or secondary lenses.",
+    "Do not turn the handle into a wand, telescope, or staff.",
+    "Do not add holes, ports, or moving parts that the sprite does not show."
+  ],
+  "faces": {
+    "coppermine:item/survey_lens": {
+      "part": "The lens head and attached grip together as one inventory icon.",
+      "direction": "front view; the upper-right circle is the lens face and the lower-left diagonal section is the handle, with the mount bridging them."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1bf1ff0401077ce40ce879bdafa0a7315b6ce4106724816231f24e95adb3d779",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "d746e5494b5733ec26ae9c406ada83cdf57015e3ff65d8435162a4bb5635c9b2",
+      "identity": "5d4566d6b01ee617685f73087298755f29be4f41013fa8e2696e0bddf75b0bbf",
+      "art_direction": "9db27139c134605f9924b4ce0631df43e0ac87fe9b6adbd87fb8458f02fa11c7",
+      "preserve": "bb4632da31a9d139d754c0c8fcf587c47dbce6be1c1584090a859474900c5f63",
+      "avoid": "9b764cf21b70ca19f276785aee6a3a30936f8c50871467c95881f182a1b95581",
+      "faces": "343db229b07dae26f1d7b16393edbb83c04ab11a4b34ba0a53a61cbd68bba796",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

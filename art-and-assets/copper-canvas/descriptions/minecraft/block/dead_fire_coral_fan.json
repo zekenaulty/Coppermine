@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/dead_fire_coral_fan",
+  "name": "Dead Fire Coral Fan",
+  "family": "flora.plants",
+  "materials": [
+    "stone",
+    "fired_clay"
+  ],
+  "identity": "A dead fire coral fan, shown as a flat coral sprig with branching lobes and open negative space between them. It reads as a low, irregular fan silhouette with no base, pot, or stem block included.",
+  "art_direction": {
+    "composition": "Build the coral as a compact cluster of angled, finger-like branches that spread outward in a loose fan and leave several cut-out gaps. Keep the silhouette airy and asymmetrical, with the branches stepping in height rather than forming a smooth rim.",
+    "palette": "Use a dry coral palette of muted ash-grey, lilac-grey, and chalky mauve shadows over a pale mineral core. Keep the colours subdued and sun-bleached, with a little warmer grey in the thicker parts.",
+    "details": "Paint the branches as chunky, faceted forms with darker undersides and lighter top planes, using small grouped shadows where pieces overlap. Let the shapes feel brittle and fossil-dry, with crisp edges and no living softness or translucency.",
+    "character": "Make it feel like a weathered reef relic, brittle and lightweight, as if it has been bleached into a decorative mineral lace. It should still read instantly as a coral fan, but with a more crafted, clockwork-world poise than a natural specimen.",
+    "silhouette": "Preserve the scattered, branching fan outline and the open holes between lobes.",
+    "surface": "Use simple flat planes and short broken contour strokes rather than organic fuzz or sponge texture."
+  },
+  "preserve": [
+    "Dead coral fan silhouette with multiple short branches spread in a fan shape.",
+    "Transparent cut-out gaps between the branches.",
+    "Single sprite with the coral itself only; no block frame, soil, or support pieces."
+  ],
+  "avoid": [
+    "Bright saturated reef colours.",
+    "Smooth rounded mushroom-like forms.",
+    "Any added stem, pot, or underwater scene."
+  ],
+  "faces": {
+    "minecraft:block/dead_fire_coral_fan": {
+      "part": "fan sprig",
+      "direction": "A sparse cluster of short coral branches arranged in a loose circular fan, with grey-lilac mineral pieces separated by several empty magenta cut-out gaps; the branches vary in length and angle, and the sprite is fully transparent around them."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is very sparse, so the exact branching order is somewhat ambiguous."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0be5cfb773bc10efe2741191092218c47619f6f7ed6674db1adced4ac4bed73e",
+    "suggested_materials": [
+      "chalk"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "7e4fe3ee8d9335f9603045eab1e8cb646fd8cadbdddcf3227532932bf31d0942",
+      "identity": "a33cdf0d7f9afe599fe7e497b21d99c03cf097839e8bf9b6a9ddb4219ab9af0e",
+      "art_direction": "b6eaa688d78c1a6458641799061786c5ad33d42321346110881fffe018600110",
+      "preserve": "4cd1a5db938039daf0a28405ef04b884197d34584c41a6ffd68cc3acdeb160df",
+      "avoid": "5ba3f27ea4767ce2227c6d1962e51e4655607e2d70242e78b2302ad70e07b3be",
+      "faces": "fafee5bf48143db8a3cba5be00f862c7f87279ef94c24dd7b1395922718f4f24",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b61505082fcf2af721e2fc7d07c2a3cd98454ee6b84061b6edf9fb843763edfb"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/cut_red_sandstone",
+  "name": "Cut Red Sandstone",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A cut red sandstone block with a clean carved body and a recessed or framed band separating the upper and lower halves. Its silhouette stays a simple full cube, with the cut detailing only changing the face layout.",
+  "art_direction": {
+    "composition": "Paint it as a warm red-orange masonry block with crisp carved geometry, using two stacked surface zones that read as a trimmed upper field and a slightly different lower field. Keep the look flat and orderly, with only soft chisel-like tonal shifts and clear mortarless stone logic.",
+    "palette": "Burnt sandstone oranges and rust reds, with slightly darker umber shading in the joints and a few lighter peach highlights on the raised cut edges. Overall it should feel sun-warmed, dry, and compact.",
+    "details": "Each texture face is an even cut-stone surface divided into an upper and lower region by the sprite layout, both filled with subtle pitted sandstone variation. Use sparse chipped flecks and quiet blocky tonal steps rather than strong cracks or ornament.",
+    "character": "Solid, trimmed, and architectural, like a neatly dressed block from an ancient desert structure.",
+    "surface_mood": "Let the stone feel firm and weathered without looking broken, with gentle handmade irregularity inside an otherwise careful carved geometry.",
+    "readability": "Keep the two atlas regions visually distinct in texture rhythm, but not as separate panels or symbols."
+  },
+  "preserve": [
+    "Cube-shaped sandstone block identity.",
+    "Carved/cut stone appearance rather than rough sandstone.",
+    "Two vertically stacked texture regions on the side faces, with the upper and lower halves both present.",
+    "No openings, fittings, or functional parts."
+  ],
+  "avoid": [
+    "Do not add mortar lines that imply brick courses.",
+    "Do not introduce holes, windows, metal bands, or decorative motifs.",
+    "Do not make the block look striped or heavily cracked."
+  ],
+  "faces": {
+    "minecraft:block/cut_red_sandstone": {
+      "part": "upper cut band",
+      "direction": "The top half of the side-face atlas region is a flat red sandstone field with soft pitted variation and a faintly darker edging, reading as a neatly dressed upper stone surface."
+    }
+  },
+  "shared": [
+    "minecraft:block/red_sandstone_top"
+  ],
+  "uncertain": [
+    "The exact real-world function of the cut detail is unclear from the sprite; treat it as a subtle architectural carving cue rather than a structural joint."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7be718e2e0fa1ace42c7e90011a8fe998470e26c2e3f97ddb4617a90f7bd5e60",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "2e546eaa6da35fba74c20ba24fb14bce973c02dd8401f3a53587b278b7f01275",
+      "art_direction": "453d96c8ffd32b616ac676603a70623acff20ca8642942cd4e879c546ff785e2",
+      "preserve": "2cdfbd63d553073e60d8f9bfbe4322c0fed1295139658074cdacec875a67241d",
+      "avoid": "4c1615ab74d7319e26d6a0b2214ed7713b7b48137d2f330514c8d72387430947",
+      "faces": "14b004e8c432af887501e3fceceaeb21070d1c1f64f0d281be40ec7df52d1526",
+      "shared": "85ba375b828f1a37aa9be36d4b12a67a5b6ebaee981154d26e6f4b6a9f5884cc",
+      "uncertain": "3894988dedab64c67ab589bafd161555f053016055b62af2341f1abe3653375f"
+    }
+  }
+}

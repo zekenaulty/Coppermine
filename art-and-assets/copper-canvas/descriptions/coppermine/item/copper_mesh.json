@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/copper_mesh",
+  "name": "Copper Mesh",
+  "family": "items.materials",
+  "materials": [
+    "copper",
+    "iron"
+  ],
+  "identity": "A small square copper mesh sheet or grille for inventory use, with a copper border and an open woven center shown front-on.",
+  "art_direction": {
+    "composition": "Keep the simple square silhouette with a continuous copper rim around a woven grid core. The center reads as a flat mesh of interlaced metal strips with open gaps, not a solid plate.",
+    "palette": "Warm salmon copper frame against pale grey-green metal strands, with darker brownish copper shadows and a few bright worn highlights.",
+    "details": "Paint the border as a compact copper band with slightly darker corners and brighter hand-worn edges. Inside, arrange the mesh as a regular lattice of thin metallic bars with alternating open holes and small shaded crossings.",
+    "character": "Tough frontier hardware, clean and utilitarian, with a handcrafted workshop feel rather than decorative ornament.",
+    "surface_finish": "Use crisp metallic highlights on the copper rim and subdued matte sheen on the mesh strands, with small contact-darkening where the wires overlap.",
+    "readability": "Make the open cells easy to read at inventory size, preserving the square frame and the centered woven pattern."
+  },
+  "preserve": [
+    "Single square item silhouette.",
+    "Copper border surrounding the mesh.",
+    "Open lattice center with visible gaps.",
+    "Front-facing, centered layout without extra fittings."
+  ],
+  "avoid": [
+    "Solid fill where the mesh should be open.",
+    "Adding hooks, handles, hinges, or fasteners not present in the sprite.",
+    "Turning the object into cloth, chain, or a framed window."
+  ],
+  "faces": {
+    "coppermine:item/copper_mesh": {
+      "part": "entire item face",
+      "direction": "front view of the copper mesh sheet, including the rim and central lattice"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "51f1af883c3aaefbe61863a9662065463dd5d85e56309c34f0559511a91c1cb5",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "1564d6052d23209e71b7c5fc6b822b32ecbdfd14f5d8c4c561a7bd104c40ad53",
+      "identity": "00a4b2c9dcf8877263ef7f74ad592bf1f96bef2b40c1e0c1b12435534a744ec7",
+      "art_direction": "e40a8332594fdbb1b3b5de2ad6af6866e43a4166994ef7ccde371af9c55efaba",
+      "preserve": "f3d428a01890c340f709cdaf6e4be3cc3f8b1f17d16741e12812babc486ab0c6",
+      "avoid": "630cb49aad4d5ec90a21a7bb93a720a7fbf0d900c50ff98d169aedd5d8cc47a3",
+      "faces": "7526fb73ea0e5e6035b3be0e91f4c88c137761f5b20b595ef726f5e07e90121f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/honey_bottle",
+  "name": "Honey Bottle",
+  "family": "items.goods",
+  "materials": [
+    "glass",
+    "organic",
+    "paper"
+  ],
+  "identity": "A small capped glass honey bottle, shown front-on as an inventory icon with a narrow neck, rounded shoulder and a squat lower body. The outline is clear and readable, with the honey mass filling most of the bottle and the cap centered on top.",
+  "art_direction": {
+    "composition": "Front-on single-item icon with a simple bottle silhouette, a short cap and a bulbous lower body. The clear container and the honey inside are separated by a crisp edge, with a tiny label-like wrap implied around the neck.",
+    "palette": "Warm amber honey against pale blue-grey glass and a small cool cap, with bright golden highlights and a few soft orange-brown shadows. Keep the overall look appetising, glossy and compact.",
+    "details": "Paint the bottle as a translucent glass vessel with visible honey mass inside, using a bright amber core and darker pooled edges. The cap should read as a small wrapped stopper or seal at the top, while the lower body stays smooth and rounded with only gentle contact shadows.",
+    "character": "Cheerful, sweet and handmade, like a preserved vial from a clockwork apothecary. It should feel tactile and slightly glossy, with enough clarity to recognise the liquid contents instantly.",
+    "highlighting": "Use a few sharp glass highlights and one or two brighter honey facets rather than a full shine everywhere.",
+    "silhouette": "Preserve the narrow neck, rounded shoulders and squat lower bulb so the bottle stays instantly identifiable."
+  },
+  "preserve": [
+    "Small bottle shape with a narrow neck and rounded lower body.",
+    "Top cap/stopper centered on the neck.",
+    "Visible honey filling most of the container.",
+    "Clear glass container silhouette and front-facing inventory presentation."
+  ],
+  "avoid": [
+    "Adding a handle, spout or extra opening.",
+    "Turning it into a jar, flask or mug.",
+    "Decorative labels, text or unrelated fittings."
+  ],
+  "faces": {
+    "minecraft:item/honey_bottle": {
+      "part": "entire icon",
+      "direction": "A front-facing bottle silhouette with a pale glass outline, a small top cap and a rounded body packed with amber honey. The sprite shows clear glass edges, bright honey highlights and a compact wrapped seal near the neck; no separate opening is visible beyond the capped top."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6df3271cfde663d4ca563e22a55cc522a42637faa14ff8a375f37b4cdb5efd27",
+    "suggested_materials": [
+      "wax"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "de26daace42cc02d1070ec3cc695777db983d24b29bf6522ec6c93910d515bb1",
+      "identity": "275f5a4816f2c3fe70774d0a91149429e43316d44090c2eb30aed84cfc7c0d69",
+      "art_direction": "f3410f907c456f950d5acb7a60d2a887b2e14ca75c3da3e898a886e740a61a2f",
+      "preserve": "9d340813cce96d0507bd979a5636c393fb9712f50fb862549c32fe08c678108d",
+      "avoid": "7365a13a933e58124d8f1a9e6b2bc57de992cf2e9ff98298a53f0b782fb1b596",
+      "faces": "753106d618b3d7dd3c99c059454f5ace11e530dc3cba0bdd0d56ecbf5f72b897",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

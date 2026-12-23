@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/shotgun/body",
+  "name": "Body",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "forged_iron",
+    "copper"
+  ],
+  "identity": "A compact shotgun body laid diagonally from lower left to upper right, with a wooden stock at the rear, a dark central receiver, and a long metal barrel ending in a small muzzle cap. The silhouette is slim and weapon-like, with the stock, grip, and forward barrel all clearly separated.",
+  "art_direction": {
+    "composition": "Paint it as a single inventory icon with a broad wooden stock, a darker mechanical core, and a tapered barrel assembly that steps up toward the muzzle. Keep the proportions squat and practical, with crisp angular facets and no extra attachments beyond the visible body.",
+    "palette": "Warm honey-brown wood, cool graphite iron, and pale grey metal highlights with a few muted coppery accents in the fittings. Use darker shading under overlaps and brighter worn edges on exposed metal.",
+    "details": "The stock should read as carved wood with straight grain and a blunt rear end, while the middle section is a compact wrapped receiver with layered metal plates. The barrel is a stepped metal tube with a brighter tip and small copper-toned banding where the parts meet.",
+    "character": "Make it feel rugged and field-used, with simple frontier engineering rather than ornate gunmetal polish. The overall look should be sturdy, utilitarian, and slightly weathered.",
+    "shading": "Group the shadows into a few bold underplanes beneath the barrel and around the receiver, leaving the top edges brighter and cleaner.",
+    "surface_wear": "Add small scuffs and edge wear on the metal parts, but keep the wood more matte and intact."
+  },
+  "preserve": [
+    "Diagonal lower-left to upper-right orientation.",
+    "Rear wooden stock, central receiver body, and forward barrel remain distinct.",
+    "Small muzzle cap at the front end.",
+    "No extra sights, magazines, or side-mounted fittings beyond the original silhouette."
+  ],
+  "avoid": [
+    "Do not turn it into a full gun with added pumps, rails, or external mechanisms.",
+    "Do not add openings, ports, or decorative engravings not present in the sprite.",
+    "Do not change the single-item inventory silhouette into a held first-person view."
+  ],
+  "faces": {
+    "coppermine:item/shotgun/body": {
+      "part": "The whole item sprite",
+      "direction": "Front-on inventory view of the shotgun body, showing the wooden stock at left, the dark receiver in the middle, and the metal barrel extending to the upper right"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7f60e3eaab6c928d497e4153c55df1c4be54ac87e09c7ea9184577ed89f59624",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "82896ad03f6a8e322a1fe40928051d39db91b5f94a3334000f15975782137499",
+      "identity": "df052a435e09c08d7e11f7668274c0d271163e5edfc62165195ae653366cb0ff",
+      "art_direction": "b2d9f62e3478a7fe47516bf999804d425f9b514f5d7a987c09a52fd1009e0d96",
+      "preserve": "c9797314a282a5f9d628cfd150dbda956c48600d9287c8624d56e6879363800f",
+      "avoid": "43994f65376a285819f35ecc44170c685603ccb5c605fe596535bd78df88e5c7",
+      "faces": "3531919c1860455d2cb70808b359bdf031b18b853021f756384eb3d683c6887b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

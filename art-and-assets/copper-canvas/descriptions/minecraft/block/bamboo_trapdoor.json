@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/bamboo_trapdoor",
+  "name": "Bamboo Trapdoor",
+  "family": "architecture.doors",
+  "materials": [
+    "honey_oak",
+    "stained_timber"
+  ],
+  "identity": "A bamboo trapdoor panel: a thin square wooden lattice leaf with a centered cutout-like cross pattern and a simple border frame. It reads as a perforated hinged hatch slab, flat and front-on, with the same layout used for all orientations of the model region.",
+  "art_direction": {
+    "composition": "Paint it as a woven bamboo-and-wood door leaf with a square border, inner rails, and a bright open lattice set in the middle. Keep the surface flat and graphic, with the silhouette staying clean and the central perforation clearly legible.",
+    "palette": "Warm honey yellow and muted straw-gold with slightly darker tan joints and a softer olive-brown cast in the recesses. Use a lively but restrained contrast so the frame and lattice separate cleanly from the open spaces.",
+    "details": "Show a narrow outer frame, an inner square band, and a centered cross-shaped lattice opening that breaks the field into four arms. The wood should feel thin and crafted, with fine grain, softened corners, and small shadow shapes tucked into the joins.",
+    "character": "Light, airy, and handmade, like a carefully woven garden gate or vent panel. It should feel practical and warm rather than ornate, with a clockwork-world neatness in the edges.",
+    "edge_treatment": "Keep the border slightly thicker and more solid than the inner bars so the object still reads as a trapdoor at a glance.",
+    "surface_rhythm": "Use alternating bamboo slats or grain bands sparingly to suggest construction without turning it into a repeating pattern."
+  },
+  "preserve": [
+    "Square trapdoor silhouette with a framed border and centered lattice pattern.",
+    "The model region is a single flat 16x16 atlas square applied to all six directions.",
+    "The central open-looking cross and surrounding perforated layout must remain in the same place and proportion."
+  ],
+  "avoid": [
+    "Do not add hinges, handles, metal straps, or extra openings.",
+    "Do not turn it into a full plank panel or a woven mat with visible depth or perspective."
+  ],
+  "faces": {
+    "minecraft:block/bamboo_trapdoor": {
+      "part": "full trapdoor leaf",
+      "direction": "A square honey-gold bamboo panel with a thick outer frame, an inner border, and a centered magenta placeholder opening shape that should read as the lattice cutout and slats rather than a solid emblem."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "21778823cbca4003c3699680e9918db8c4bf23b53f3ba51a35da1f2f7b10b4b3",
+    "suggested_materials": [
+      "bamboo"
+    ],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "aad8c0fa840b901536a24ab971b6f8f100f8a4872395d97e4293de6c50d0a86e",
+      "identity": "365df2a6b38f004b9c38ca876922895290fca1ecff0bb4a4005e8765983e899f",
+      "art_direction": "017247103d5294aa0ba1506dbda54eb4f6a81c31f9e85c436f962b4ba47b55de",
+      "preserve": "edd22bfe28136668a9c501209cef45bbe43424433dae896fbbb1e4760129d845",
+      "avoid": "33ebb7c49611a8ab2d9e25a21aff65ee1e2ad7ae0540ecb9247bdaef4d1a6628",
+      "faces": "70b2d54d7261ba30b6749e12bb2d2237206f83abe471398fd7ed254e31fd8a3a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

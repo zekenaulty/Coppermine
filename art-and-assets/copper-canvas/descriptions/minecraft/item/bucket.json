@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/bucket",
+  "name": "Bucket",
+  "family": "items.goods",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A simple metal bucket seen front-on as a carried inventory item, with a wide open rim at the top, tapered rounded body, and a small side handle bracket implied by the silhouette. The opening stays centered and visible, and the lower body narrows to a flat rounded base.",
+  "art_direction": {
+    "composition": "Make it a compact hammered iron pail with a bright lip, darkened inner opening, and a single flat side handle shape suggested by the outline. Keep the body as one coherent vessel with no spout, lid, or extra fittings.",
+    "palette": "Cool grey iron with pale silver highlights and deeper graphite shadows inside the mouth and along the lower body. Use a slight warm/cool variation so the metal feels hand-wrought rather than machine-perfect.",
+    "details": "Paint the rim as the clearest ring, the interior as a dark hollow, and the outer wall with gentle faceting and worn edges. Keep the silhouette crisp and recognizable at a glance, with the left side catching a brighter face and the rest in quieter mid-grey planes.",
+    "character": "A sturdy workaday frontier bucket, plain but well-made, with a slightly handmade iron feel.",
+    "surface_treatment": "Use small scratches, softened corners, and a few brighter worn spots where hands would grip and set it down."
+  },
+  "preserve": [
+    "Open top centered at the upper edge with a visible hollow interior.",
+    "Tapered cylindrical body that narrows toward the bottom.",
+    "Simple bucket silhouette with a small side handle impression and no added parts."
+  ],
+  "avoid": [
+    "Do not add water, contents, a lid, a spout, or decorative embossing.",
+    "Do not change it into a barrel, cauldron, or pot."
+  ],
+  "faces": {
+    "minecraft:item/bucket": {
+      "part": "entire bucket sprite",
+      "direction": "front-on inventory view showing the rim, inner opening, and tapered body; the bright left face and darker right face should read as one iron vessel"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c1f486a76c21674b2797e2e5ba7e52b67d4dfb0d5095b2a3ca54a0c3e0cd40ba",
+    "suggested_materials": [
+      "tin"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "58e5fc3af4bcdbe935bfa543a9ddc3a16fe04d30dbdbaef48a2744877f9c3dab",
+      "art_direction": "97b098da834f220aeb8a14cf64cf1cead23b4a1b28eadbdae943b75d5152e3d8",
+      "preserve": "82620a1e933fc5273c30e62e86930659765c89019a4f24ffe23cc2da7eead70b",
+      "avoid": "6a1045b248b1556927bcffac6b4a368988d0869d1b168128a7cc252951111003",
+      "faces": "c1fbc9757030ea04fce2b6a5b00ecdbfd0a0c3089c3bf4f552cf9b9e9334332a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/bamboo_mosaic",
+  "name": "Bamboo Mosaic",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak"
+  ],
+  "identity": "A square bamboo mosaic block made from tightly interlocked woven strips, reading as a flat repeating surface with no openings or fittings. The pattern is made of alternating horizontal and vertical banded strips that lock across the whole face, and that same mosaic surface covers every side.",
+  "art_direction": {
+    "composition": "Paint it as a woven lattice of narrow bamboo slats laid in alternating directions, with the strip seams and overlaps forming a clean geometric rhythm. Keep the block visually flat and uniform, using subtle shifts in each slat rather than any large feature.",
+    "palette": "Warm bamboo golds and honey browns with slightly darker joints and a few muted olive-gold shadows in the overlaps. The overall impression should be bright, dry, and sun-warmed without strong contrast.",
+    "details": "Use crisp angular edges on each strip, with fine grain running along the slats and darker ink lines at the crossings. Let the texture read as handcrafted joinery, with small value changes between adjacent strips but no repeating ornament beyond the weave itself.",
+    "character": "Neat, crafted, and lightly rustic, like a well-made woven panel in a clockwork workshop. It should feel sturdy and decorative at once, with quiet warmth rather than roughness.",
+    "surface_rhythm": "Alternate broad horizontal bands with narrower vertical bands so the weave reads immediately at a glance.",
+    "shading": "Group the overlaps into simple, bold shadow shapes and keep the rest evenly lit, avoiding busy micro-detail."
+  },
+  "preserve": [
+    "A single square mosaic texture that tiles seamlessly on all faces.",
+    "The woven bamboo-strip structure with alternating horizontal and vertical bands.",
+    "No openings, hardware, seams, or separate frame pieces."
+  ],
+  "avoid": [
+    "Any knots, holes, cracks, or planks that would break the woven pattern.",
+    "Dark burnt bamboo, lacquer shine, or metallic fittings.",
+    "Perspective, background, or a scene inside the texture."
+  ],
+  "faces": {
+    "minecraft:block/bamboo_mosaic": {
+      "part": "all-over mosaic surface",
+      "direction": "A full-face woven panel of interlocking bamboo strips, arranged in alternating horizontal and vertical runs with darker seams at the crossings and no border elements."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2a8a06b5b5e40ad68961a924fa6dceb9af123d5432148508b5880ac01b5723e0",
+    "suggested_materials": [
+      "bamboo"
+    ],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "14b7261e92f4b559fa582cbe61e7a67cfb57a92da9d95b0739c12e0e0f3a349e",
+      "identity": "8b6c0d32d3e674b958cba0fee813cd020c0a278adc3a881558c47558d9153690",
+      "art_direction": "23debf24f260ef745544d4b8e1da83ea36b9b9b488d4b7a8eaaacac5266b9f45",
+      "preserve": "ff97f3519fe193f7528bb0a5099489165811051789b833bdf8a29c59a3ba2f0d",
+      "avoid": "042cb5f884c605725f11d218db8faaad11723e08cdef3ea1fb9920f0308173f5",
+      "faces": "bac76ad9a308a18880c418d74c5a3c80cd3bf450d9aa27c981fb64b42d541f59",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

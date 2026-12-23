@@ -121,3 +121,17 @@ Before painting, check any texture many models use (count `Sources.textures_of` 
 
 **Status:** records repaired; `project_table_copper` and `project_table_top` repaint on the next Coppermine run.
 
+## 12. Family and material slips that change how a texture is painted
+
+The family decides a face's kind and whether it paints alone or on a sheet, so a wrong family can repaint a block's whole character. A check of the full batch before painting found:
+
+- **Vanilla blocks in the Create and Coppermine machinery families.** 15 objects, including the blast furnace, brewing stand, grindstone, structure block and sculk sensor, would have carried clockwork-machine wording. They moved to `architecture.furnishing` or `mechanisms.redstone`, and the two minecarts to `items.goods`.
+- **Opaque blocks in `flora.plants`.** 23 blocks, among them coral blocks, wart blocks, mushroom blocks, hay, dried kelp and sponge, would have painted as cut-out sprites. They moved to a new `flora.blocks` family: solid growth, edge to edge.
+- **Cut-outs in solid kinds.** 38 faces with real transparency sat in tile, face or layout families: trapdoors, ladder, scaffolding, pointed dripstone, the grass overlay, the path side, Create's table cloths and brackets. They are now `"kind": "guided"` faces, so the guide shows their empty space. Glow lichen is a silhouette. Leaves stay tiles, because the game cuts their holes.
+- **Wrong materials:**
+  - iron ore had copper (verdigris words), so it now has iron;
+  - chiseled sandstone, bone block, dripstone block and the beacon had end stone;
+  - the zinc ores had crystal.
+
+**Check before a paint run:** list objects whose family namespace differs from their own (vanilla in `machinery.create`), and textures whose transparency doesn't match their kind.
+

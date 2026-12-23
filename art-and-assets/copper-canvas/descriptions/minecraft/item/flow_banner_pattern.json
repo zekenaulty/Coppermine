@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/flow_banner_pattern",
+  "name": "Banner Pattern",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "stone_brick"
+  ],
+  "identity": "A single banner pattern item, shown as a small parchment-like cutout with a flowing motif pressed into it. It reads as the flow banner pattern by its curled, sweeping shape and the clear square item silhouette.",
+  "art_direction": {
+    "composition": "Paint the item as a compact irregular parchment token with a creamy central field and a muted tan-grey border that steps around the shape. Keep the design flat and icon-like, with the flow motif suggested by broad curved blocks and a few angular cut-ins rather than literal line art.",
+    "palette": "Warm cream, pale stone-grey, soft tan, and a few slightly darker umber shadows; keep the contrast gentle and the overall feel aged but clean.",
+    "details": "The sprite should feel like a carved or stamped paper emblem with one large flowing white shape taking most of the center and clipped corners around it. Use dark, quiet edge accents only where the form turns or tucks under, leaving plenty of open pale area.",
+    "character": "Elegant and slightly antique, like a catalogued workshop pattern from a clockwork artisan’s archive. It should feel precise and collectible, not ornate or flashy.",
+    "readability": "Make the flow silhouette instantly legible at inventory scale, with the pale central mass and its tan border clearly separated.",
+    "surface": "Use subtle fibre-like paper texture and a faint stamped feel, but no literal embossing, text, or scene imagery."
+  },
+  "preserve": [
+    "Single 16x16 item sprite with transparent background.",
+    "Irregular banner-pattern silhouette with the flowing central motif and cropped corners exactly where the item shape implies them.",
+    "No extra attachments, handle, frame, or environmental context."
+  ],
+  "avoid": [
+    "Do not add lettering, symbols, or decorative repeats beyond the one flow emblem.",
+    "Do not make it look metallic, glassy, or like a whole banner; it is a small pattern item only."
+  ],
+  "faces": {
+    "minecraft:item/flow_banner_pattern": {
+      "part": "entire item face",
+      "direction": "A compact parchment token with a creamy flowing central shape, tan-grey edging, and clipped corners that trace the item’s irregular banner-pattern outline. The sprite shows a flat paper emblem with one dominant sweep of light tone and darker border accents; no opening, glass, or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "486a89570ab4627dc19db8faff462bc3cf977e19173fd657f64682c9d88b8d4d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "88f5fb93479f674e49c4eb24bd3b95773bd9cf35fdd769c0cebabd25e6d44841",
+      "identity": "6c737cb1b2ad7e5cca376d5fd79c5bfc6f0e27e8de1cac92797e95a4dd4e156c",
+      "art_direction": "745919bcbe232d1692be630c5d994ff6919a00b6f84b6fa366fa89f9d09dd2ae",
+      "preserve": "ece5b7029ed1d8d8db5a5e8b2890fa86d8283988e528085f00463bea9e1bd368",
+      "avoid": "e1775e77230e0a5eb103d0682a2d7cf186dfae0331a1accae92b5a2604f83ceb",
+      "faces": "cabbd87d7de8659ab0fc7d7c049abb4edad80393aa25e5a68ffeabb817424242",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

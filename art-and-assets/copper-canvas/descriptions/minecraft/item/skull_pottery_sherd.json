@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/skull_pottery_sherd",
+  "name": "Skull Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A broken pottery sherd item with a skull motif, shown as a single irregular shard silhouette with no holes or separate parts. The shard tilts slightly and fills the item sprite as a compact fragment, recognizable by its painted skull-like marking.",
+  "art_direction": {
+    "composition": "Paint the shard as a flat, chipped ceramic fragment with faceted broken edges and a compact central face of decoration. Keep the silhouette asymmetrical and blocky, with the design sitting inside the shard rather than wrapping around it.",
+    "palette": "Use warm clay browns and muted reddish umber, with the motif a little darker than the base and small lighter worn flecks on raised areas. Keep contrast restrained and earthy, with the magenta background untouched as transparency.",
+    "details": "The decoration reads as a skull-like shape built from broad blocky strokes and darker cut-in shadows, not a literal 3D skull. Give the shard slight surface wear, uneven pigment, and a few chipped corners to sell it as a fired ceramic piece.",
+    "character": "A weathered archaeological fragment, sturdy and handmade, with an ominous but understated emblem painted onto the clay.",
+    "shape": "Preserve the single shard silhouette and its broken, uneven perimeter.",
+    "iconography": "Keep the skull motif centered on the fragment and clearly readable as a painted emblem."
+  },
+  "preserve": [
+    "One isolated pottery shard only",
+    "Asymmetrical broken shard outline",
+    "Skull-themed painted marking on the shard",
+    "No extra objects, holes, handles, or borders"
+  ],
+  "avoid": [
+    "Symmetrical full tile shape",
+    "Text, runes, or extra ornament",
+    "Glossy ceramic shine",
+    "Adding a second fragment or a complete pot"
+  ],
+  "faces": {
+    "minecraft:item/skull_pottery_sherd": {
+      "part": "entire shard icon",
+      "direction": "A single broken pottery fragment fills the sprite, with a darker skull-like painted emblem spanning the center and lower half. The clay body is flat fired earth with chipped edges, and the motif is built from blocky painted shapes rather than engraved relief."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0baca3155241aed8b0bc9ca936a8cc32a0d865b53f53960362a19bdfb0a9844c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "9ebe6c4b8f8ad126617bc2a4322e454f67d890c7b71967ed5793544ab1cf8af9",
+      "art_direction": "02704cfbee1a91a8074a304aee4e259e09bb0f434f681e6870f03aeb8d6017d3",
+      "preserve": "e3e86c29031ed3b234f7d5c59d5845ec75b5f12233df5c54c613aa6de27ee155",
+      "avoid": "ca740250c0aeac6a45458634e5fc9aa35cf207eb66146854d15111eb85468f87",
+      "faces": "2a2bc3e6825e2059d3994a37658afc9c69259b2b54a8760085d4c321c0715ed1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

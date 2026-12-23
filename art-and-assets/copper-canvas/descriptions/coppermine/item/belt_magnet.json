@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/belt_magnet",
+  "name": "Belt Magnet",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "redstone"
+  ],
+  "identity": "A small U-shaped belt magnet with two upright magnetic pads joined by a curved base, seen as a compact item icon. The magenta background is transparency and is not part of the object.",
+  "art_direction": {
+    "composition": "Two squared uprights rise from a thick curved lower bridge, with a narrow gap opening between the posts at the top center. The form reads as a chunky horseshoe magnet rather than a tool head, with crisp blocky edges and a simple inventory silhouette.",
+    "palette": "Dark iron-grey body with cool mid-grey faces, deep black shadowing in the inner gap and lower curve, and warm red-to-burgundy cap bands on the top pads. Small pale highlights keep the metal readable without making it shiny all over.",
+    "details": "Each upper pad has a bright peach-tinted edge face and a darker red core, while the lower arms are mostly grey with one side falling into shadow. The underside and inner curve are heavier, darker metal, giving the object a weighty mechanical feel.",
+    "character": "Sturdy and industrial, like a compact magnet component from a clockwork workshop. It should feel practical and slightly worn, not magical or decorative.",
+    "surface_treatment": "Use broad flat shading with a few sharp contact shadows where the uprights meet the base, and keep the top pads clearly separated from the grey body.",
+    "readability": "Preserve the strong U-shape and the central opening so the item reads instantly at small size."
+  },
+  "preserve": [
+    "Two upright blocks with a central gap at the top.",
+    "Curved lower bridge joining the uprights.",
+    "Red cap area on both upper ends.",
+    "Compact, symmetrical belt-magnet silhouette."
+  ],
+  "avoid": [
+    "Adding straps, buckles, hooks or fasteners.",
+    "Turning it into a full belt or wearable accessory.",
+    "Making the top open into a socket or hollow chamber."
+  ],
+  "faces": {
+    "coppermine:item/belt_magnet": {
+      "part": "The two upper magnetic pads and their short side faces.",
+      "direction": "front view of the uprights and top caps; show the red-topped ends, pale highlights on the outer edges, and the darker iron body beneath."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "61afcca6cb8bff6065813b5cb41f26fd5592e5dc4ef93748341318b1e6ddbe0e",
+    "suggested_materials": [
+      "magnetite"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "c13af300818715b454cacba2119c059ec4799fc2efee0fd5b08551d2c2b1103d",
+      "identity": "22b100ba8c055001d99d8ace45911af273d84c41ec3186e061eced8c0581d52d",
+      "art_direction": "add424c73603ddb4ace66211ac926b5ec25371e2b99a64a7ac93c45935340016",
+      "preserve": "35f9b755ba3e035dde0f332f99eda0ff9f516e353bf85c0aefb01398d9871ba7",
+      "avoid": "8cffb6209455de7e4936b3f9ec044c543a732d14e17d4b0452fae1a5bace3160",
+      "faces": "f60d3585092f06b5c38aed39d1b1ae6b7f04e02964bf3a07b45c2e34d1819e17",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

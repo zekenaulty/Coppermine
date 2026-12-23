@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/clock_09",
+  "name": "Clock 09",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "paper",
+    "iron"
+  ],
+  "identity": "A small round pocket clock icon with a golden rim, a central blue-and-gold face, and a dark hour hand crossing the upper-left portion of the dial. The silhouette is a slightly flattened circle with a little raised nub at the top and a short rounded protrusion at the bottom.",
+  "art_direction": {
+    "composition": "Paint it as a compact ornamental timepiece seen straight-on, with the metal case enclosing a simple dial and the hand shapes kept bold and readable at tiny scale. Keep the circular body dominant and let the face details sit clearly inside the rim.",
+    "palette": "Warm gold and amber for the case, pale cream-yellow for the dial, deep blue for the time field, and a near-black iron tone for the hand and dark inner accents.",
+    "details": "Use chunky angular facets and soft hand-painted shading to suggest polished metal without adding gears or extra markings. Preserve the small top cap and bottom bump, and keep the dark hand anchored from the center toward the upper-left.",
+    "character": "A sturdy little clock with an antique workshop feel, bright and useful rather than delicate. It should read as a crafted mechanical charm, not a modern watch.",
+    "surface_finish": "Give the rim a polished gold edge with slightly darker recessed corners and tiny worn highlights on the most exposed points.",
+    "face_treatment": "Keep the dial simple and abstract, with broad color fields and only the existing hand forms to communicate the time state."
+  },
+  "preserve": [
+    "Round clock silhouette with a small top nub and lower protrusion.",
+    "Golden outer rim surrounding the face.",
+    "Blue upper-right and upper face fields with bright yellow lower dial area.",
+    "Single dark hand extending from the center toward the upper-left."
+  ],
+  "avoid": [
+    "Adding numerals, ticks, or extra hands.",
+    "Turning it into a full watch band, pocket chain, or seen-through mechanism.",
+    "Changing the object into a wall clock or rectangular device."
+  ],
+  "faces": {
+    "minecraft:item/clock_09": {
+      "part": "inventory icon",
+      "direction": "The full sprite shows a round gold-cased clock face with a pale yellow dial, a blue upper field, a dark inner wedge at left, and one black hand reaching into the upper-left quadrant."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The tiny top and bottom protrusions may read as winding knob and clasp; keep them subtle rather than over-defined."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "89e74c1b67d365e252465bab8c0a13d34d3d074bd25a2f7b395bf9e5328a444b",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "33af6b1a493ade51d198360f10b96c739fe1089278578abe6c98393e7214d349",
+      "identity": "e688b9cc69ba7caf9cd1cd51b27389abf811d65a8b4f5e371eee082a81deff35",
+      "art_direction": "db745ce253724f335cc2fdd171a5ade952ed663a6cd83984c89e15184303c2f1",
+      "preserve": "023c0cc5499be67d8e24a795b54656983d75ed788159e3e1df6e4e286bfe1e02",
+      "avoid": "e2e9910558d3ad1c2633c1ad6c47eceecf77b6701a3ea9ac9d5e83fd5d1de0c6",
+      "faces": "1c5315ab6b161c7345a7b6cec4e6945b477fef3b4a1a553e81cc4377bdc2f76b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "af24e29d7cad1ddae41bc2cc52f4bb24b8fdf4b3cc5ebc36ae2290729a0eb861"
+    }
+  }
+}

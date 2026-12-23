@@ -1,0 +1,67 @@
+{
+  "asset": "minecraft:block/light_gray_candle",
+  "name": "Light Gray Candle",
+  "family": "architecture.lighting",
+  "materials": [
+    "wool",
+    "organic",
+    "redstone"
+  ],
+  "identity": "A single short light gray candle, shown as a slim upright wax stick with a tiny wick at the top and a flat cut base. The lit version keeps the same candle shape and adds a small flame above the wick.",
+  "art_direction": {
+    "composition": "Keep the candle as a compact vertical cylinder with soft faceted sides, a slightly darker wick nub centered on top, and a flat bottom edge. The lit sprite should preserve the same silhouette and simply crown it with a small steady flame.",
+    "palette": "Muted light gray wax with slightly warmer pale highlights and darker grey side shading; the lit version adds a modest yellow-orange flame with a deep blue-violet core at the wick.",
+    "details": "Paint the wax as smooth but hand-worked, with gentle planar shading and a few subtle edge breaks to give it a carved-candle feel. The item icon should read as the same candle from a front-on view, with no extra holder, plate, or decorative marks.",
+    "character": "Quiet, utilitarian, and slightly old-world, like a plain workshop candle prepared for a clockwork room. The lit state feels calm and contained rather than dazzling.",
+    "unlit_surface": "Use cool grey-lilac shading with a modest highlight band on one side and a soft darker seam on the opposite edge.",
+    "lit_flame": "Keep the flame small and vertical, with a bright warm body and a dark blue base tucked just above the wick."
+  },
+  "preserve": [
+    "One slender candle body with a centered wick on top.",
+    "Flat bottom and upright orientation.",
+    "Lit and unlit versions must share the same candle silhouette.",
+    "No holder, no extra openings, and no added fittings."
+  ],
+  "avoid": [
+    "Do not add dripping wax, ornate carving, or a separate candle plate.",
+    "Do not change the candle into a lantern, torch, or pillar block.",
+    "Do not add smoke, halo glow, or a larger flame than the sprite suggests."
+  ],
+  "faces": {
+    "minecraft:block/light_gray_candle": {
+      "part": "candle body",
+      "direction": "A slim vertical wax shaft with a softly shaded grey body, a tiny dark wick nub near the top edge, and a flat cut base at the bottom."
+    },
+    "minecraft:block/light_gray_candle_lit": {
+      "part": "candle body and flame",
+      "direction": "The same narrow grey wax shaft and centered wick, now topped by a small upright flame with warm pale yellow light and a darker blue-violet base."
+    },
+    "minecraft:item/light_gray_candle": {
+      "part": "inventory icon",
+      "direction": "A front-on candle icon showing the same short light gray wax stick, with a darker wick at the top and the body tapering only by shading, not by shape change."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "caae04390be55a615aeb5e56c04ed7039322efc8e7ec3403531c7f2e83ba7172",
+    "suggested_materials": [
+      "wax"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "457e6ce790a314abcdcac9e9879050819ccbdbf10187df4b4a254be3e0aa92b0",
+      "identity": "4d2d81c43f6f40ca446055884b43d932399659ecfea73aa58bf63802089f6b20",
+      "art_direction": "ef3ab1ea0fdd1bde12b092de38da738adecc219fbd006126d328a774300db7ec",
+      "preserve": "f4ec14b8074a0a3e7d8260e5533767b906a5de03e82e321d11c679dfbc6affe8",
+      "avoid": "79328e1bcfb35edf238d27260acb452424eac31253dc5178c7ae070ef2035559",
+      "faces": "cb5b7982fd645a40b8b4e7108ef431976e79386b32f3bf9b0398987ab04ee613",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

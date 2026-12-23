@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/mourner_pottery_sherd",
+  "name": "Mourner Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay",
+    "stone"
+  ],
+  "identity": "A broken pottery sherd for the Mourner pattern, shown as a single inventory item with an irregular shard silhouette and a carved, relief-like face motif centered on the fragment.",
+  "art_direction": {
+    "composition": "Paint the shard as a compact broken piece of terracotta with uneven chipped edges and a slightly thicker upper nub. Keep the central mourning motif as raised, blocky clay shapes that read as a solemn face-like emblem rather than a full figure.",
+    "palette": "Muted clay browns and dusty brick reds with darker umber shadows, a few near-black recesses, and one lighter warm highlight along the upper broken edge.",
+    "details": "The sprite should feel hand-formed and ancient, with the motif emerging through angular relief and worn, softened edges. Keep the silhouette asymmetrical and readable as a pottery fragment, not a complete tile.",
+    "character": "Quiet, mournful, and weathered, like a relic from a burial or memorial site.",
+    "surface_treatment": "Use flat painted clay planes with comic-style contour shadows and a little pigment variation, but no glossy glaze or bright ornament."
+  },
+  "preserve": [
+    "Single broken sherd silhouette with irregular chipped outline.",
+    "Central mourner motif positioned within the shard, not extending beyond the fragment.",
+    "Upper nub and lower angled points as part of the shard’s recognizable shape."
+  ],
+  "avoid": [
+    "Do not turn it into a whole pot, plate, or tablet.",
+    "Do not add new symbols, borders, holes, or fittings."
+  ],
+  "faces": {
+    "minecraft:item/mourner_pottery_sherd": {
+      "part": "inventory icon shard",
+      "direction": "A single broken clay fragment fills the sprite, with a heavier upper block, a leftward bulge, and stepped lower corners. The carved mourner motif sits in the middle as darker, raised clay forms and shallow recesses, with no glass or opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1bab295e126492b4356e437a70402be4f26635fedbb049946b6d722155e4b8c9",
+    "suggested_materials": [
+      "terracotta"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "8de9efaf933475d611458bd485d73d5209ea3b9ab7213ce3a48adcf2e051f0bc",
+      "identity": "b769491454c88e89d8ea80dc5d00084dd5ddd377100f18477267ec822b43d5ac",
+      "art_direction": "096b1939b5a7adad110c1ee91e4a4e1e230a9129f1ce65fdb089b151097d257b",
+      "preserve": "549f20792b462c89b1f90fde50fb6580a5f35b148fd22a850ee7938adab0287b",
+      "avoid": "865beb4452177cdd7cd07e4e82688af68451d2817dd7e76529968503038a06ba",
+      "faces": "2b476432c7515f0673cfe34d2c7d379742bc6185bb6fbd3aca90798ce65cf403",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

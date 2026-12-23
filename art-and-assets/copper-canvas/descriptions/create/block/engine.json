@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/engine",
+  "name": "Engine",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "brass",
+    "andesite_alloy"
+  ],
+  "identity": "A compact clockwork engine block made of coppery metal and pipework, with a short stacked cylinder rising from a broad base and small socket details on its faces. It reads as a single machine unit with a clear top, side, and front/bottom openings or housings exactly where the sprite places them.",
+  "art_direction": {
+    "composition": "Build it as a squat mechanical core with a layered vertical body, a square front housing, and separate pipe sections attached around the upper shaft. Keep the silhouette blocky and engineered, with crisp chamfers and inset panels rather than organic curves.",
+    "palette": "Warm salmon copper dominates, shaded by peach midtones and darker burnt copper in the recesses, with a little pale alloy contrast and subdued brass highlights. Use restrained verdigris only in seams and sheltered joints.",
+    "details": "The surfaces should feel machined and worn at touch points, with rounded-into-square transitions, narrow banding, and small inset frames. Preserve the visible square recess on one face and the darker circular opening on another without adding extra vents or fittings.",
+    "character": "A sturdy frontier engine with handcrafted precision, equal parts boiler body and mechanical core. It should feel heavy, dependable, and lightly heat-polished by use.",
+    "surface_handling": "Use broad copper planes with darker overlap lines and a few polished edges where parts would be handled or coupled.",
+    "readability": "Keep the pipe cluster distinct from the main body so the machine can be recognized instantly in-game."
+  },
+  "preserve": [
+    "Short vertical engine body with a wider base cap.",
+    "Square framed recess on one side face.",
+    "Dark circular opening on the lower right face.",
+    "Top pipe cluster and upper connector shapes exactly where shown.",
+    "No extra ports, gauges, handles, or moving parts beyond the sprite layout."
+  ],
+  "avoid": [
+    "Adding windows, flames, or visible glass.",
+    "Turning the square recess into a drawer, hatch, or decorative emblem.",
+    "Changing the object into a furnace, tank, or steam boiler silhouette."
+  ],
+  "faces": {
+    "create:block/engine": {
+      "part": "base and lower body",
+      "direction": "A broad copper base block with a slightly inset lower band and a short cylindrical shaft above it, shaded with warm metal planes and a darker seam at the transition."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the small upper right inset is meant as a cap, socket, or connector; keep it visually shallow and mechanical."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "10f4517453359b24e5fd64609bb01b170159e1926ffb33c363fc557d7c9e8df6",
+    "suggested_materials": [
+      "patinated_copper"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "a9de1b16404433bbe687d01aa4c29a40773c872bffb6f628ac6c331301690c49",
+      "identity": "0d8eec0b8b0a5177b75fa8ed5735917f37f13d1349dd5a73b649fc5b9570b71a",
+      "art_direction": "b73dc3060d147068474889e639f530a3bd6aaee037027ac930d6f17ae76478ff",
+      "preserve": "b5ef289ad51436ebcf382958b5152fb2c047d67fd719c57acdc7357955e77ddd",
+      "avoid": "37a69e0ac2b561b62f1c9bf113c5326b281f55441baf82b7806f1b49d69d5b33",
+      "faces": "5d3b122de0117b81408753b1c92472ba6cb4a5713410fa5bda60e8a806156e95",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d4f06631413553fc08703df80a40f15614420b9f30651acd96e218800b4e406b"
+    }
+  }
+}

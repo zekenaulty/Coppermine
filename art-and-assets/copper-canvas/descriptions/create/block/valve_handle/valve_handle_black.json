@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/valve_handle/valve_handle_black",
+  "name": "Valve Handle Black",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A small black valve handle for Create machinery, shown as a compact square grip with a central pale axle stem and a dark circular hub. Its silhouette is a chunky cross-like handle body with the pivot centered and the face orientation preserved for a simple front-on icon.",
+  "art_direction": {
+    "composition": "A compact mechanical knob built from dark iron body panels around a pale grey axle cap. Keep the handle blocky and symmetrical, with the central stem and hub clearly separated from the darker grip mass.",
+    "palette": "Near-black graphite body, muted charcoal shading, and a small pale grey-green metal stem with a brighter worn top edge. Use restrained highlights and a few cool mid-grey planes so the handle reads as solid and machined rather than glossy.",
+    "details": "The sprite shows a dark square handle body with a lighter central vertical stem and a darker circular or recessed centre on one face. Preserve the simple, readable mechanical geometry and the strong contrast between the pale axle piece and the black handle mass.",
+    "character": "Sturdy, compact, and utilitarian, like a heavy control knob made for a factory line. It should feel cold, precise, and slightly worn at the touch points.",
+    "surface": "Give the black housing a matte iron finish with subtle facet breaks and tiny edge wear, while keeping the form simple and crisp.",
+    "stem": "Paint the exposed stem as pale alloy with a flat, chamfered look and a slightly brighter worn tip."
+  },
+  "preserve": [
+    "Single small valve handle icon with a central axle stem.",
+    "Dark square handle body with a pale stem near the top/center and a darker round hub or recess on one face.",
+    "No extra openings, labels, or fittings beyond the original control part."
+  ],
+  "avoid": [
+    "Adding pipes, bolts, gauges, or other machine parts not present in the sprite.",
+    "Making it glossy, ornate, or transparent."
+  ],
+  "faces": {
+    "create:block/valve_handle/valve_handle_black": {
+      "part": "main handle body",
+      "direction": "A dark square mechanical grip with charcoal planes, a subtle circular center feature, and a pale axle stem rising from the upper area; the black mass should read as solid iron with clean edges and minimal detailing."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact 3D orientation of the hub detail is ambiguous from the icon, so keep it visually centered and understated."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "16c0660df322fdc502710f548677f562e104b48f7eccbc4de8ac207cca5142ce",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "edb1fa50f3ed3e50486a17bfa94e586563eac24a6faf13b84c893b8081edbbf1",
+      "art_direction": "7d9d2bf0564b8f71df3261ca8fb0204c145623b945184089a6e8d6ed2e6c683c",
+      "preserve": "6f5a50879a1ef700829b99fbaafd4db36857068aaef42262b9bd5e86ba747b89",
+      "avoid": "410348e1c25fd371d0035f3ab5976fcbb2c77b7e5ba434127a2a5d022d88aaa0",
+      "faces": "3eec34a6cbe730bf29ae8d1437ccbeaba0476e8e1df28016ed092074ad96aaeb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ecca614e3aabe487c8190b2778eeb13acb4b07b6128f4bf4c7e77a31c96e4c4d"
+    }
+  }
+}

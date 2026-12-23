@@ -1,0 +1,53 @@
+{
+  "asset": "create:block/signal_glow_3",
+  "name": "Signal Glow 3",
+  "family": "architecture.lighting",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A Create signal glow block: a small luminous purple indicator made of two stacked tube sections with a simple square core. Its atlas shows two larger tube regions, two end-cap regions, and two tiny square regions for the central part.",
+  "art_direction": {
+    "composition": "Keep the block compact and geometric, with the tube surfaces reading as a smooth glowing shell around a brighter center. Use a clear stacked arrangement so the two tube bands and the small core pieces remain instantly legible.",
+    "palette": "Magenta-violet glow with softer lilac highlights and deeper plum shadows, keeping the brightest values in the central squares and the left edge glow. Let the surrounding tube areas stay flatter and quieter so the lit core reads strongly.",
+    "details": "Paint the two tube sections as broad translucent glow panels with blocky tonal shifts, and keep the tiny central squares as the brightest focal marks. The sprite should feel like contained light rather than a halo, with crisp edges and soft internal gradation only.",
+    "character": "A compact, engineered beacon with a clean magical-tech feel, like a signal cell warmed from within. It should feel precise, readable, and slightly otherworldly.",
+    "lighting": "Keep the illumination trapped inside the block's forms; no spill, bloom, or cast shadow beyond the sprite.",
+    "surface": "Use subtle pixel faceting and gently varied magenta tones so the glow feels crystalline rather than painted flat."
+  },
+  "preserve": [
+    "Two stacked tube sections with the same overall shape and placement as the original atlas regions.",
+    "A small bright square core on the upper and lower parts, kept in the exact positions the sprite uses.",
+    "Transparent alpha around the object and no added attachments, sockets, labels, or frame elements."
+  ],
+  "avoid": [
+    "Turning it into a lantern, bulb, or flame source.",
+    "Adding metal housing, cables, or mechanical fittings that are not present in the sprite."
+  ],
+  "faces": {
+    "create:block/signal_glow_3": {
+      "part": "upper tube band",
+      "direction": "A vertical rectangular tube surface with a bright lilac center and darker plum edges, reading as one side of the glowing cylinder. It should show a smooth lit body with no opening, framed by gentle internal tonal blocks."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7305c08f108f7b33f6492777ff057e7405ccca93ecb2a7297bcaea51c80cf0e9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "008c9c823d44e21f79d61b1a0ee4de9884dcb0a14309712492157ee8775ee4ef",
+      "art_direction": "2f9bce26a91255f2ac83643ec943e2735345769a285a38d8cbc9029a5186fa24",
+      "preserve": "201573df020bd5dd082165abf48dd49d3e047aea80e5dc3ff39c0e37b37b3a27",
+      "avoid": "89fe9b970aa42bef4f314fc8c37c479c6587e3d96c790fbffbea2042ff65be9b",
+      "faces": "5548e60269c9bfed2ac7c60d8740fe8a5dfad139325c25d307e7dafec23688fb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

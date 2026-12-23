@@ -1,0 +1,63 @@
+{
+  "asset": "coppermine:item/rose_gold_storage_matrix",
+  "name": "Rose Gold Storage Matrix",
+  "family": "items.materials",
+  "materials": [
+    "copper",
+    "gold",
+    "andesite_alloy",
+    "forged_iron"
+  ],
+  "identity": "A small square storage component with a rose-gold frame surrounding a dark central matrix, reading as a compact machine part or inventory item rather than a block.",
+  "art_direction": {
+    "composition": "Keep the object as a neat front-on square with a thick metallic border and a recessed inner lattice. The center stays dark and mechanical, with a bright pale-gold accent near the upper left and a small light node near the middle.",
+    "palette": "Rose copper, muted peach, warm gold, deep brown-black, and a few pale cream highlights. Use gentle verdigris only in tiny seams and keep the overall tone polished but slightly worn.",
+    "details": "The sprite shows a square outer casing, a darker inset cavity, and a cross-like grid of four inner blocks around a small light center. Preserve the strong frame thickness, the darker lower edge, and the compact symmetrical machine-like layout.",
+    "character": "Precise, valuable, and slightly antiqued, like a premium storage core built from polished rose metal and dark insulated parts.",
+    "surface": "Paint the frame with smooth metallic planes and subtle edge wear, while the center stays flatter, darker, and more technical.",
+    "lighting": "Let the pale highlights sit as hard reflective accents rather than glowing light, so the object still reads as a passive item."
+  },
+  "preserve": [
+    "Square silhouette with even outer proportions.",
+    "Thick rose-metal frame around a dark central square.",
+    "Small pale highlight near the upper-left interior and a lighter central node.",
+    "Dark lower rim and stronger shadowing along the bottom edge.",
+    "No added ports, handles, seams, or openings."
+  ],
+  "avoid": [
+    "Any protruding fittings or extra apertures.",
+    "Round or lens-like shaping.",
+    "A busy panel surface that breaks the simple symmetrical read."
+  ],
+  "faces": {
+    "coppermine:item/rose_gold_storage_matrix": {
+      "part": "The whole inventory icon",
+      "direction": "front-on sprite showing the outer casing and inset core"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the inner dark area is meant as a solid matrix, a socket, or a layered grille."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "81245baddec9a00897e303d8df00cfb79b3b8467684bdb961ba37fd0127430f2",
+    "suggested_materials": [
+      "rose_gold"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "638b0160f607eaecd83dc4994e8c6f17a6906d295b2b6da77dcdfb1a799bb46e",
+      "identity": "db50fb3f73862fecc7d2eb18d1dea586cb0bf67ff3c3b0a841ca730c13d4046c",
+      "art_direction": "f92a6207a9539815784318cb566efdd5d7afe51293591e75329e8ee924118e2e",
+      "preserve": "900149d95135d288ab33ced980df711737e128bfdd765ce7aad4719d158f483b",
+      "avoid": "7fbf5b54256a956c90abefbce6feb14d9a8080d76e4c36dd1aff29188e133043",
+      "faces": "601060db40182458503089515fe33e021c9f77a14a23ae7ddd362a7ba6f3e6fe",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7e3afecbc87b18d17e16f9dc5e5946e8d54f4fe3c03733d355a4e803e1c9e07e"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/green_dye",
+  "name": "Green Dye",
+  "family": "items.materials",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small pile of green dye powder or pigment clumps, seen as a single inventory item with an irregular leaf-like silhouette and no container or handle. Its shape is compact and tilted, with stepped lobes and a few pointed protrusions that read as scattered crumbs rather than a solid tool.",
+  "art_direction": {
+    "composition": "Paint it as a clustered mound of pigment granules with soft, uneven edges and a few denser facets where the mass catches light. Keep the form simple and isolated, with empty transparency around it.",
+    "palette": "Muted olive and moss green with darker forest-green shadow pockets and a slightly brighter yellow-green on the upper surfaces.",
+    "details": "Use chunky pixel facets to suggest dry granules pressed together, with darker seams where clumps overlap. The silhouette should stay irregular and readable at a glance, like loose dye dust gathered into one item icon.",
+    "character": "Earthy, humble, and utilitarian, like a crafting ingredient gathered from plants and ground into pigment.",
+    "lighting": "Keep the lighting even and flat, with only small local shadow shapes inside the clump and no shine or glow."
+  },
+  "preserve": [
+    "Single inventory item with transparent background.",
+    "Irregular clustered silhouette with several small lobes and pointed bumps.",
+    "Overall compact, diagonal arrangement with no added parts or markings."
+  ],
+  "avoid": [
+    "Bottle, pouch, gem, leaf, or other container-like form.",
+    "Symmetry, hard mechanical edges, or any readable symbol."
+  ],
+  "faces": {
+    "minecraft:item/green_dye": {
+      "part": "whole pigment clump",
+      "direction": "A compact cluster of olive-green powdery lumps with stepped facets and uneven protrusions, occupying most of the sprite and fading into transparent space around the edges. It shows no opening, glass, or fire, only layered clumps of organic dye."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f8d266879e4612fec133b782fdd8e7b0673173adc72732d55df3179d5ffe4ed5",
+    "suggested_materials": [
+      "pigment"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "2c20938808a8fa50aeee91c5dfc5fe87e04f9872eaed6c3707ccf29a39946034",
+      "art_direction": "01f80614d18890dcd5149df5ec26de7795ce1833d17777673224b2c5ca9e3b50",
+      "preserve": "f4f15789ffe2c3b0fb55eea33402a3d93a0779d23bcf837cd8a7361e44c0d2be",
+      "avoid": "565b209fe11670fd018072de055da5ceea432422a9470d29cca14fec41f748e1",
+      "faces": "9492fce0f9fc2eba72cbf3d42afbcde2b748521ddcf01aaf4fab31b24488792c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

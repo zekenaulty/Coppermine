@@ -1,0 +1,73 @@
+{
+  "asset": "minecraft:block/end_portal_frame",
+  "name": "End Portal Frame",
+  "family": "architecture.masonry",
+  "materials": [
+    "end_stone",
+    "stone_brick",
+    "crystal"
+  ],
+  "identity": "An End Portal Frame block: a square stone pedestal with a hollow dark socket on top and a centered eye variant that sits in the frame when inserted. The top is a recessed ring around the opening, and the sides are a simple vertical block body with the upper trim continuing around the edges.",
+  "art_direction": {
+    "composition": "Build it as a compact, squared masonry frame with a shallow top recess and a clean central void on the eye texture. Keep the block’s silhouette strict and symmetrical, with the inserted-eye version reading as a small raised gem seated in the frame.",
+    "palette": "Pale end-stone yellow and chalky cream, edged by cool teal-green framing and a few muted olive shadows, with the eye using deep green and glassy highlights around a dark core.",
+    "details": "Use soft porous stone planes for the body, with crisp inset borders and small stepped bands that emphasize the frame without adding new hardware. The eye texture should read as a polished, embedded crystal-like iris, while the side texture stays mostly stone with a narrow decorative band near the top.",
+    "character": "Ancient and arcane, but still engineered: a ruin-like block made to feel calibrated and ritualistic rather than organic.",
+    "surface_treatment": "Keep the stone quiet and lightly mottled, with only a few darker joints and corner accents so the frame feels carved rather than busy.",
+    "eye_treatment": "Make the eye look centered and inset, with a crisp circular glow-like structure around a dark middle, but do not add extra ornament beyond the frame’s existing geometry."
+  },
+  "preserve": [
+    "Square block silhouette with a flat top and vertical sides.",
+    "Top face has a central open socket on the frame texture, and the inserted-eye texture shows a centered circular eye in that socket.",
+    "The side texture places the decorative upper band near the top edge, with the rest mostly plain body stone.",
+    "The eye sits only in the upper central area of its texture and the frame parts remain symmetrical.",
+    "No extra openings, hinges, handles, or functional fittings beyond the portal socket already present."
+  ],
+  "avoid": [
+    "Do not turn it into metal machinery or a lantern-like device.",
+    "Do not add runes, text, straps, bolts, or extra portals on the sides.",
+    "Do not make the eye look like a whole separate object floating outside the frame."
+  ],
+  "faces": {
+    "minecraft:block/end_portal_frame_eye": {
+      "part": "eye socket and upper frame",
+      "direction": "A centered dark circular eye sits inside a pale greenish ring, with the frame edge wrapped around it and the top band showing a shallow recessed cap above the socket."
+    },
+    "minecraft:block/end_portal_frame_side": {
+      "part": "vertical side body",
+      "direction": "A mostly pale end-stone wall with a dark teal upper rim and a narrow lighter band beneath it, the rest reading as quiet stone with subtle mottling and no openings."
+    },
+    "minecraft:block/end_portal_frame_top": {
+      "part": "top cap and frame opening",
+      "direction": "A square stone top with a dark hollow center, surrounded by a pale cream rim and a teal-green outer border, laid out as a clean raised frame around the void."
+    }
+  },
+  "shared": [
+    "minecraft:block/end_stone"
+  ],
+  "uncertain": [
+    "The source sprite is very small, so subtle bevel depth and exact stone patterning may need tuning by eye.",
+    "The eye’s material reads between gem and glass; keep it luminous and mineral rather than clearly metallic."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "740f8fcabf1a719194a4d41be885e47bfbeabe8b9a1a3cf90520b6420f0aec33",
+    "suggested_materials": [
+      "limestone"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "fd8bb3c18f4760a25edc02c7beb765c4c684b3aeb8e4dd224620c2710da3a7fc",
+      "identity": "e3907869a3d21f22827b853ad318d1d437d2d37e0e6c92764cbb589d62ebf7ce",
+      "art_direction": "1ab9cebeacf1eafc14ebfc6b707dd209a8cc34cbf9cfcf8852bc7fd84a935db5",
+      "preserve": "3027600f7c5c712b1e5c4f382641c319731878224112885e4a399ac3acbcb2f4",
+      "avoid": "a814a4f4d15c408e6de0456c4e206883388e50c99285a14a591d30f74499837a",
+      "faces": "b5ea51c3be8a1f3a9cd65a2fa47766f4bfcf16e73a92b580427bb2e3b018666e",
+      "shared": "a138abd1157fd40a40409e2a55a31f27fe2a8553304a503412029e27cdaec68d",
+      "uncertain": "c8bd7217f0669162a0a1d7022347573da84fb307ead8019f899ba249f2f1dc95"
+    }
+  }
+}

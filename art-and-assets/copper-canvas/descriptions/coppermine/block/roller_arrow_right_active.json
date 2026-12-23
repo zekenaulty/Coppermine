@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:block/roller_arrow_right_active",
+  "name": "Roller Arrow Right Active",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "copper",
+    "brass"
+  ],
+  "identity": "A small square active direction marker for a roller mechanism, centered on a dark plate with a bright arrow-like path turning toward the right. It reads as a compact machine indicator rather than a physical tool or sign.",
+  "art_direction": {
+    "composition": "Paint it as a flat, centered mechanical glyph on a dark square field, with a thick pale frame-like stroke enclosing an angular arrow route. Keep the form blocky and utilitarian, with the active state suggested by a brighter lower segment and a crisp rightward terminal stroke.",
+    "palette": "Muted charcoal and dark teal body tones, with warm copper and brass highlights and a small turquoise active accent near the bottom. Use strong contrast against the dark field, but keep the lighting even and the colors slightly weathered.",
+    "details": "The sprite shows a squared looped arrow path with a clear rightward direction, rendered as a thick pale mechanical line around a darker center. The lower segment is accented by a brighter aqua-green band that implies the active state.",
+    "character": "Industrial and readable, like a factory control mark painted onto metal by hand. It should feel precise, practical, and slightly worn at the edges.",
+    "shape": "Preserve the square overall silhouette and the inward-turning arrow path that points to the right.",
+    "state_cue": "Keep the brighter lower highlight as the active signal, without adding glow or moving parts."
+  },
+  "preserve": [
+    "Square 16x16 icon composition.",
+    "Central arrow-like path with the rightward orientation.",
+    "Dark field surrounding the symbol.",
+    "Brighter active accent near the lower portion."
+  ],
+  "avoid": [
+    "Adding text, numerals, or extra symbols.",
+    "Turning it into a 3D object, lever, or button.",
+    "Introducing openings, bolts, or hardware not present in the sprite."
+  ],
+  "faces": {
+    "coppermine:block/roller_arrow_right_active": {
+      "part": "north",
+      "direction": "The full marker face, a compact square glyph used on the roller direction indicator."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "74113f81f69029ee3ed1799ca328ae53bfbd0b33029c6fe2acf0d100805f0d56",
+    "suggested_materials": [
+      "graphite"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "3eb85e487412cbfb5c69d5a570416849ae1f51b85f9bd86704e10ace92b1ddf2",
+      "identity": "5769aaf1ade9e6c43497b875e2780f76cde34d98d11c0b1a15d074d65f18a6a7",
+      "art_direction": "2463ad0cf7145d211d82ff180eea222b81414aad32bd0cb7e033973a6a2c1c26",
+      "preserve": "3a67b89d6e5812eb215dcae30b774b076b65beec8dadb1e51d62d2aed6cbdd6f",
+      "avoid": "638977daa56b8b9fde9f83c1bc79dae9421a930a87284d827d3ba23802a80301",
+      "faces": "e348d8e57494904b7e1522434209aa498d77231c5142a7d255e84b6a2db1a872",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

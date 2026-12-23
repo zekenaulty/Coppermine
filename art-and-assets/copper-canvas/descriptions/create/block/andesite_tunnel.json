@@ -1,0 +1,71 @@
+{
+  "asset": "create:block/andesite_tunnel",
+  "name": "Andesite Tunnel",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "stone"
+  ],
+  "identity": "A Create tunnel segment made of andesite alloy framing a central passage, with a top cap and a separate top-window variant. The main sprite shows two mirrored side sections for the inner and outer north/south faces, while the top sprites are single square caps viewed from above.",
+  "art_direction": {
+    "composition": "Keep the block as a crisp mechanical tunnel piece with a square stone center held in a pale alloy surround. Use strong edge framing, slightly recessed center planes, and clear mirrored layout across the two side halves.",
+    "palette": "Pale grey-green alloy, cool grey stone, and darker graphite seams, with restrained shadowing and faint worn highlights on edges.",
+    "details": "The side texture should read as a framed tunnel face with two repeated mirrored halves, each built from a light alloy border around a central inset opening area. The top texture is a simple square cap with a centered inset stone panel, while the window variant keeps the same cap but replaces the center with an open window framed by dark inner edges.",
+    "character": "Clean, industrial, and sturdy, with the precise handmade feel of a clockwork workshop part rather than a natural stone block.",
+    "surface": "Give the alloy a matte, slightly granular finish with crisp chamfers and tiny wear marks at corners and overlaps.",
+    "shadow": "Use only small local contact shadows around the inset panels and frame joints, keeping the surfaces evenly lit."
+  },
+  "preserve": [
+    "Two distinct side-halves on the main texture, mirrored left and right.",
+    "A square top cap texture and a matching top-window variant.",
+    "The window variant must keep a clear central opening and the same outer frame layout.",
+    "The object should remain immediately readable as an andesite tunnel component."
+  ],
+  "avoid": [
+    "Adding any new ports, pipes, handles, bolts, or moving parts.",
+    "Changing the layout so the main side texture stops reading as two mirrored halves.",
+    "Turning the top sprites into different shapes or adding extra openings."
+  ],
+  "faces": {
+    "create:block/tunnel/andesite_tunnel": {
+      "part": "The two mirrored side sections of the tunnel body, covering the inner and outer north/south faces. Each half should show a pale alloy frame around a stone inset, with the layout kept symmetrical and mechanical, and the opening area left visually darker where the tunnel recess begins.",
+      "direction": "Side face: the left and right atlas halves are the two mirrored body panels, each a framed tunnel section with a central inset and no extra fittings."
+    },
+    "create:block/tunnel/andesite_tunnel_top": {
+      "part": "The solid top cap of the tunnel, seen as a square upper plate with a centered recessed stone panel. Keep it plain and structural, with the frame and inset clearly separated.",
+      "direction": "Top face: a square capped plate with a recessed center panel, not an opening."
+    },
+    "create:block/tunnel/andesite_tunnel_top_window": {
+      "part": "The windowed top cap, with the same outer square frame but a clear central opening instead of a solid panel. The opening should be cleanly bounded by the frame and read as the visible void of the tunnel.",
+      "direction": "Top face: a square cap with a central window opening, using the frame to define the clear aperture."
+    }
+  },
+  "shared": [
+    "create:block/funnel/andesite_funnel_frame",
+    "create:block/funnel/andesite_funnel_neutral",
+    "create:block/funnel/brass_funnel",
+    "minecraft:block/polished_andesite"
+  ],
+  "uncertain": [
+    "The exact 3D model mapping for the side halves is shared across inner and outer north/south faces, so the brief keeps them visually matched rather than separately detailed."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "578deb66c61f5b7c1b21b539a91523781c2a6b77d83756291c485f3e411d9f34",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "2c27b97c4cb8558384294495e4f801a6eb43e34f275f9c05837c1876050b7019",
+      "identity": "dd50596a65eba849a50a1347c4747da449891cb77843fa8f9ed467dcc1ac635d",
+      "art_direction": "964cb2ca09668a59856588ff00eea6ce6996fa229fe146025b54de88f89f3b7d",
+      "preserve": "799f0d3f8b135040c21c0b9ad57861777523da450d976bd04bffdf27162483db",
+      "avoid": "e955ffb96070fb2c9ab1f40a20a20ff6e6652fc49309ab1e25c9b85332ddbc7b",
+      "faces": "b50817110fc3215ace77eb7d1a5c27adda053ecf8ede9113cd2e3c7be7aec88c",
+      "shared": "919034003f7f262afba06dfdb1357124a9e43c344a7a633e8b8c03b9d88602bb",
+      "uncertain": "cec8c8c42c7f50326c137478e867ce38dfb01c1118e4651fdebeb8ddd3db2546"
+    }
+  }
+}

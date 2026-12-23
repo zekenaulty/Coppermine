@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/copper/copper_roof_top",
+  "name": "Copper Roof Top",
+  "family": "architecture.metal",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A single copper roof cap tile for Create, reading as a shallow pitched roof surface with no openings, fittings or trim. The sprite is one full square of roof material with a broad diagonal ridge-like transition across the face.",
+  "art_direction": {
+    "composition": "Keep the whole tile as a flat, orthographic copper roof plane with a simple diagonal division of light and shade that suggests the roof's angle. The form should feel solid and continuous, with the surface variation doing the work rather than added seams or hardware.",
+    "palette": "Warm salmon copper with peachy highlights, muted reddish-brown midtones, and a small amount of deeper burnished shadow in the lower side of the diagonal band.",
+    "details": "Paint it as broad copper sheeting with subtle hammered facets and softly shifted tonal fields, not as individual shingles. Preserve the large uninterrupted roof silhouette and the gentle angled break that gives the tile its pitched character.",
+    "character": "Clean, weighty, and slightly weathered, like a well-made copper roof plate that has begun to mellow but not yet verdigris heavily.",
+    "lighting": "Use even illumination with only small local shadow masses; let the roof angle read through value separation rather than hard outlines."
+  },
+  "preserve": [
+    "Single square roof-top tile with no cutouts, holes, ports, straps, or decorative fittings.",
+    "The broad diagonal change in tone that implies the roof's slope.",
+    "Straight-edged full-block silhouette and flat orthographic layout."
+  ],
+  "avoid": [
+    "Visible seams, rivets, fasteners, or panel borders.",
+    "Any glass, fire, openings, or separate cap pieces.",
+    "Heavy verdigris, corrosion streaks, or ornate ornamentation."
+  ],
+  "faces": {
+    "create:block/copper/copper_roof_top": {
+      "part": "up, down",
+      "direction": "The entire roof cap surface, drawn as one continuous top tile with an angled light-to-dark shift across it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4eae3110c1a93b265d0cb8a99455e0edba9d456d2d581e8b952276aabc87ec16",
+    "suggested_materials": [
+      "None"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "aeaedbfdca6a9f8c6976e9ed4021c8b8f26fe130f9daa106afbed1ce0f2d0082",
+      "art_direction": "3f09a308fe0a8c0d83a81e6e5398a48a875a8620692be7eb0a0fcf1399cbe9a2",
+      "preserve": "ed2d40d189d16884e6d79800dbfff228d8b35e8445cfbc59f0f2c775659cd016",
+      "avoid": "33d57105063391e5a0dc112810d3951a12e431eb3d9539aeac276cb951b5dc10",
+      "faces": "32b48aa808cab6389824ba3a26df7c0e717c643cfd2ac93d177eefc242d0e87b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

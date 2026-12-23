@@ -1,0 +1,68 @@
+{
+  "asset": "minecraft:block/cactus",
+  "name": "Cactus",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A blocky cactus column with a flat square top, a plain cut underside, and four vertical side faces wrapped around the body. It reads as a single upright desert plant with no extra openings or attachments.",
+  "art_direction": {
+    "composition": "Paint it as a simplified succulent cylinder made from stacked chunky planes, with the top reading as a shallow dome of clustered pads and the sides as straight vertical ribs. Keep the silhouette crisp and square within the voxel face, with only a few stepped tone changes to suggest volume.",
+    "palette": "Use dry yellow-green and muted olive greens with darker mossy seams and a few warmer chartreuse notes on the lit planes. Keep the underside paler and flatter, while the sides carry deeper vertical greens.",
+    "details": "The side texture should suggest long vertical cactus ribs with sparse lighter flecks and darker seams running top to bottom, not repeating as a decorative pattern. The top texture should show a compact cluster of soft-edged pads and shallow central depression, while the bottom should be a simple cut end with a pale center and a darker rim.",
+    "character": "Spare, hardy, and sun-bleached, with a quiet botanical sturdiness rather than a lush or leafy look. Give it a hand-painted desert feel with crisp edges and restrained shading.",
+    "surface": "Use subtle facet breaks and inked overlap shadows so the cactus feels carved from living geometry, not smooth plastic.",
+    "wear": "Add tiny dry specks and slight tonal irregularity, but no thorns, flowers, or scars that would imply a different plant state."
+  },
+  "preserve": [
+    "Upright cactus block silhouette",
+    "Flat square top face",
+    "Plain cut bottom face",
+    "Vertical ribbed side faces on all four sides",
+    "No openings, joints, or attachments"
+  ],
+  "avoid": [
+    "Thorns rendered as separate protrusions",
+    "Flowers, fruit, or blooms",
+    "Any added face openings or ports",
+    "A woody or bark-like surface"
+  ],
+  "faces": {
+    "minecraft:block/cactus_bottom": {
+      "part": "cut underside",
+      "direction": "A flat pale green cut end with a simple square border and a slightly darker outer rim around the center. It should read as the bottom of a fleshy plant column, not as wood rings or an opening."
+    },
+    "minecraft:block/cactus_side": {
+      "part": "vertical body sides",
+      "direction": "A set of straight cactus sides with long vertical bands, darker seams, and scattered lighter patches across the green surface. The sprite should emphasize ribbed plant flesh and gentle shadow columns rather than any decorative markings."
+    },
+    "minecraft:block/cactus_top": {
+      "part": "top cap",
+      "direction": "A flat top surface with a clustered green center, soft stepped patches, and a few lighter highlights near the edges. It should feel like the top of a living succulent block, with no visible hole or blossom."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7f8993d9e46b24161bcc86ed1f372e7d621c0fb9895bfeea1e0543d32811e113",
+    "suggested_materials": [
+      "succulent_flesh"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "44440f9831e53907474859eccf2f5c8946abd3a5af035e564e58a5b866b8c88a",
+      "art_direction": "4dc030cc1b452b9283b6ec8ccb8a6878beca7322cf9dff3c90c1e13714efa819",
+      "preserve": "df7db1983aa0d5b2921c75fd1de11b25b9866cfc5da2aec4b27bd47cd39815e2",
+      "avoid": "fa3de176c5150e358e959b6dbcc47a74fd4131e4bee98b1d9e69dd6b9e03523d",
+      "faces": "ed2bf663cfc8518856e2c27a50fc732e5c1c7861d9030404235ec5d41a75a382",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

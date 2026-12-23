@@ -1,0 +1,65 @@
+{
+  "asset": "minecraft:block/bell",
+  "name": "Bell",
+  "family": "architecture.furnishing",
+  "materials": [
+    "brass",
+    "forged_iron"
+  ],
+  "identity": "A hanging bell with a small squared top mount and a flared lower body, recognisable by its central opening/void layout on the bottom piece and the simple front-on inventory silhouette. Keep the bell’s compact vertical shape and the distinct top cap above the wider lower skirt.",
+  "art_direction": {
+    "composition": "Paint it as a refined clockwork bell: a warm brass body with crisp hammered planes, and a darker iron top support or cap that reads as the hanging hardware. Use strong contour lines and two bold shadow masses to define the flare and underside without adding any extra fittings.",
+    "palette": "Rich brass gold with amber midtones, restrained brown-gold shadowing, and a small amount of cool dark iron at the top. Let the highlights be bright and polished, with deeper orange-brown recesses under the rim.",
+    "details": "The bottom texture should read as the underside/end of the bell: a centered square opening or dark recess surrounded by a ring of brass, with the corners stepping out into a compact cross-like silhouette. The inventory icon should show the bell front-on with a dark top bar, a bright central body, and a slightly broader base lip.",
+    "character": "Sturdy, ceremonial, and finely made, like a guild bell from a workshop city rather than a church relic. It should feel weighty, precise, and gently worn at the contact edges.",
+    "surface_treatment": "Use subtle wear on corners and along the lower rim, with polished touch points and quieter matte planes elsewhere.",
+    "shape_language": "Keep the geometry blocky and readable, with clean faceted transitions rather than rounded casting."
+  },
+  "preserve": [
+    "Bell identity and compact hanging form.",
+    "Top mounting piece above the bell body.",
+    "Bottom opening/void and the flared lower rim shape.",
+    "Separate block texture and inventory icon texture."
+  ],
+  "avoid": [
+    "Extra chains, clappers, ropes, or decorative engravings not present in the original.",
+    "Turning the bottom opening into a solid center or adding side holes.",
+    "Soft rounded ceramic shaping or ornate filigree."
+  ],
+  "faces": {
+    "minecraft:block/bell_bottom": {
+      "part": "underside and lower skirt",
+      "direction": "A square-framed brass underside with a dark central opening, surrounded by a compact ring and stepped corners that suggest the bell’s hollow mouth."
+    },
+    "minecraft:item/bell": {
+      "part": "inventory bell icon",
+      "direction": "A front-on bell with a dark top mount, bright brass body, and a wider lower lip, simplified into a clear vertical silhouette with a small shaded base."
+    }
+  },
+  "shared": [
+    "minecraft:block/dark_oak_planks",
+    "minecraft:block/stone"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a61ee9a85f25435b0aa0763caeb55575cebed0b04b2ca62c7040ed23ecbb843a",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "837f10184c74330d7f13c2d164cc98c61c1ff1714f04fce434a7c1ca9ab13c6d",
+      "identity": "dc29ec5e1c1598e59f8709fe416f56ed310fa774c60b5fd5fcf230192c53c23b",
+      "art_direction": "328cbeee420a37794e10323bbc25a29e0e0290aaf002908e330b48a2f901d235",
+      "preserve": "543ea0a9d7a0df705d72440712ab80fe195ec29f28a5b574da3d8c1bb116fb90",
+      "avoid": "062e9214f4b752d9a8608b12d1bb4cf48c14f74082f9b89c847fee48c6b0311a",
+      "faces": "fba694c6b7700a96c70f3566801619b37736422920c3dea4d12d72cd49ceeb86",
+      "shared": "b49ab3822907f276c8af2f3829691a8c0ce00a12b8e16f79180c22aed7937984",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

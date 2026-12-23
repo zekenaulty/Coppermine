@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/clock_37",
+  "name": "Clock 37",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "iron"
+  ],
+  "identity": "A round pocket watch clock icon with a golden face, dark upper dial area, and two contrasting hands crossing the center. It reads as a compact brass timepiece with a warm rim and a clear circular silhouette.",
+  "art_direction": {
+    "composition": "Keep the icon front-on and centered, with the circular watch filling most of the square and the rim visibly thicker at the outer edge. Preserve the dark upper dial field, the lighter lower face, and the two hands meeting at the middle.",
+    "palette": "Rich brass and gold with deep charcoal and a cool blue-violet accent on the hand or inset detail. Use bright highlights on the rim and warmer amber shadows in the lower half.",
+    "details": "Paint the watch as a polished brass object with a chunky golden bezel, a darker interior dial, and a small cool-toned hand detail that breaks up the warmth. Keep the surface graphic and clean, with bold shadow masses rather than tiny tick marks or numerals.",
+    "character": "Elegant, mechanical, and slightly ornate, like a treasured engineer’s clock seen as a game icon. It should feel precise and readable at small size.",
+    "readability": "Make the silhouette immediately legible as a clock, with the hands clearly crossing the center and the face divided into distinct light and dark zones.",
+    "surface_treatment": "Use soft metallic gradients and firm inked edges, but avoid excessive texture that would blur the icon at inventory scale."
+  },
+  "preserve": [
+    "Round clock silhouette with a thick outer rim.",
+    "Dark upper face area and lighter lower face area.",
+    "Two central hands, one longer and one shorter, crossing near the center.",
+    "Front-on inventory-icon presentation with transparent background."
+  ],
+  "avoid": [
+    "Any extra buttons, numerals, winding crown, or frame details not implied by the sprite.",
+    "Perspective, environment, or decorative background.",
+    "Adding gears or visible interior mechanisms."
+  ],
+  "faces": {
+    "minecraft:item/clock_37": {
+      "part": "inventory icon body",
+      "direction": "A circular brass-and-gold watch face with a thick warm rim, a dark upper dial block, a lighter lower face, and two angular hands crossing at center."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b3f3d36593b3654fccfee95f5f37c38239a81e2e753f95be6ca659954de5b765",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "03d2e830871752aca5da90d80ae2320e49acb8c43e0c1a959bc8d356242a8941",
+      "identity": "e572b93ff9c42f6017c48816831f9670e3dc0923d3f234a4d8517f2319e50d33",
+      "art_direction": "7d1373b6d65812587fa2ca6713d03abdbe42923d2605e9fbdda7faa480326960",
+      "preserve": "df5f08df5339b5dc2688824067a8b71adcc80b61ac104fe4537383654ea591bb",
+      "avoid": "cbb92a1fc461f2e5d967617133683f79334f60e5450b22bdc476c267c649e598",
+      "faces": "dda421f6024d0e2526ffdcaaf1fcb5c4566baf60a82ed82138602207a39ed4ac",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/music_disc_chirp",
+  "name": "Music Disc",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "redstone",
+    "stone"
+  ],
+  "identity": "A small round music disc with a dark central hole and a red label-like core offset in the middle, seen as a flat inventory icon. The silhouette is an uneven black-grey record with a simple circular opening and no extra hardware.",
+  "art_direction": {
+    "composition": "Keep the disc as a compact, near-circular record with a clean central opening and a slightly irregular rim. Use a dark metallic body with a brighter red inset at the center to preserve the recognizable disc state.",
+    "palette": "Charcoal grey and black metal with a sharp scarlet-red center, lit with restrained cool highlights and soft graphite shading.",
+    "details": "Paint the outer disc as a dense, worn metal slab with a few angular facets and quiet edge highlights. Let the center read as a bold red insert around the hole, with the opening remaining clearly cut through the middle.",
+    "character": "A utilitarian clockwork record, more like a machined archive disc than a glossy modern platter.",
+    "surface_treatment": "Use broken comic-like shadow shapes and crisp edge wear to keep the disc readable at inventory size."
+  },
+  "preserve": [
+    "Round disc silhouette.",
+    "Central circular hole.",
+    "Red center detail positioned around the hole.",
+    "No added labels, grooves, spokes, or extra fittings."
+  ],
+  "avoid": [
+    "Spiral grooves covering the face.",
+    "A jewel, speaker cone, or mechanical hub.",
+    "Text, symbols, or reflective chrome styling."
+  ],
+  "faces": {
+    "minecraft:item/music_disc_chirp": {
+      "part": "disc face",
+      "direction": "A flat dark record body with an irregular grey-black rim, a clean circular hole in the middle, and a compact bright red core clustered around the opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "702096c2abbfdbac52a9e4397b1b341a96e876a8e550169d2fb9e88c39677431",
+    "suggested_materials": [
+      "dark lacquered metal"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "efad0e97d31da249b277842ce25c17f19687591c9c0024e92fa70a2371c7bc84",
+      "identity": "47eed6aa177ecada84585cea724f523600ffe7f0ea48e0967e9aeb3cf3f6ed01",
+      "art_direction": "d7cff83f5a1707e19cc56fa14c89b6d58a0d202419c98a26039dbfa98e51b409",
+      "preserve": "adc79b35ba60252bf78193b4416c522f25fa358e134d771c2a928f3fe342a0d5",
+      "avoid": "cda9eee6ecd873027618964b3d2dea93d40a17c710541dc20bd014a268d245ec",
+      "faces": "c052d29f3c504e7b5bf287c0449c0ca8aa211ce7ebedbde0594f443ac44167db",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

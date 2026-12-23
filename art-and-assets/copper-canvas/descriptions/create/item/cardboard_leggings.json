@@ -1,0 +1,60 @@
+{
+  "asset": "create:item/cardboard_leggings",
+  "name": "Cardboard Leggings",
+  "family": "items.wearables",
+  "materials": [
+    "paper",
+    "stained_timber"
+  ],
+  "identity": "A pair of cardboard leggings: a simple front-facing wearable with a wide waist band and two straight leg panels split by a central gap. The silhouette is blocky and symmetrical, with the upper section spanning across the hips and the lower sections forming two separate legs.",
+  "art_direction": {
+    "composition": "Paint it as a stiff folded cardboard garment with clean panel edges, subtle crease lines, and flat cutout shapes that read clearly at inventory scale. Keep the broad top band, the two leg tubes, and the open crotch gap exactly where they are, with the cardboard looking layered and hand-cut rather than sewn.",
+    "palette": "Muted tan and honey-brown cardboard tones with slightly darker brown edges and joints, using a warm desaturated range and gentle blocky shading. Keep the center panel lighter than the outer frame so the form reads instantly against a dark background.",
+    "details": "Use visible fold seams and cardboard panel joins to suggest thickness, with the outer edges a little darker and more rigid than the flat faces. Add only faint fibre grain and soft wear at corners; no buckles, straps, pockets, or extra hardware.",
+    "character": "Plain, sturdy, and improvised, like workshop-made protective gear cut from packing board. It should feel light, utilitarian, and a little rough-around-the-edges rather than polished.",
+    "shading": "Use two or three bold shadow shapes to separate the waist from the legs and to define the inner leg cutouts, while leaving broad simple planes of color elsewhere.",
+    "surface": "Give the cardboard a dry matte finish with slight fibre variation and soft scuffs, avoiding any glossy or metallic look."
+  },
+  "preserve": [
+    "Front-on leggings silhouette with a wide upper section and two separate leg openings.",
+    "Open central gap between the legs.",
+    "Symmetrical layout and blocky wearable proportions.",
+    "Single texture only, with alpha cutout around the item shape."
+  ],
+  "avoid": [
+    "Adding straps, seams, rivets, pockets, belts, or any other wearable fittings not present in the sprite.",
+    "Turning the item into cloth, leather, metal, or a fitted garment with curved tailoring.",
+    "Changing the leg separation or the width of the waist band."
+  ],
+  "faces": {
+    "create:item/cardboard_leggings": {
+      "part": "upper waist band",
+      "direction": "A broad rectangular top panel of folded cardboard, with a lighter central face and darker brown side edges that suggest thickness and a simple crease along the lower edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite reads as plain cardboard rather than a more formal laminated material, so keep the surface intentionally simple and papery."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ba306194a0ed06fc93a76d08f4799fe0b853f51e88d99529f6dbeae966c6a02a",
+    "suggested_materials": [
+      "cardboard"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "552fbe6e7d47cc8e1dfbb2fd6544e588bf97f76778bb074c17a4e9610a889a4b",
+      "identity": "8d230738fdce07ce5aea80702e0056ee2181238a61a22a766c718889da1d6db8",
+      "art_direction": "1beca55eef9bc1c8cf2027442341efe7346fbec185bcbefec541af61cd70b1cb",
+      "preserve": "934c1da8fabc8f46c8890cff782e2d6d22bf8f94545ef751b4aaa3c5f6fb4764",
+      "avoid": "4e7ad340ee0f089011c601c1c61d94e3007f41695de59561fe5d81f15d0174ee",
+      "faces": "d2d4543f327c8d67329b53fc95fdfbf3bb6fa74a7704c6f3f15eafed640dfc07",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "71f2d40f51bdfad913d2cd4d6c9d341e29c2ee21cc974933aa3ec83b70d0a5cb"
+    }
+  }
+}

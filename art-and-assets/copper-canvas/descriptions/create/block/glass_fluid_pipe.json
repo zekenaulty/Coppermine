@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/glass_fluid_pipe",
+  "name": "Glass Fluid Pipe",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "copper"
+  ],
+  "identity": "A transparent glass fluid pipe segment: a short copper-framed conduit with a hollow centre, shown as two stacked atlas regions for the pipe's outer shell and the inner/outer ring faces. It reads as a simple straight pipe section with open ends and no extra fittings beyond the frame and glass body.",
+  "art_direction": {
+    "composition": "Keep the pipe as a clean rectangular-cylindrical segment with a copper rim around the visible glass opening, and preserve the clear central void on the lower atlas region. The upper region should read as the pipe's straight wrapped body, while the lower region carries the inner and outer ring faces around the opening.",
+    "palette": "Use pale aqua glass, warm salmon copper, and a few muted shadowed teal notes in the transparent areas; keep the copper brighter on edges and slightly dulled in recesses. The glass should stay airy and luminous, with only subtle streaks and contact shadows.",
+    "details": "Paint crisp copper contours around the opening, with the frame thicker at the corners and slimmer along the spans, and let the transparent middle show only faint cool tint and soft internal shading. The whole object should feel mechanically precise and clean, with a lightly worn hand-finished metal edge rather than heavy corrosion.",
+    "character": "An elegant industrial pipe with a glass core, like a refined pressure conduit in a clockwork workshop. It should feel delicate but engineered, with clear readability at a glance.",
+    "surface_treatment": "Use a restrained contrast between the bright copper perimeter and the pale glass body, with only a few strong shadow shapes to define depth.",
+    "transparency": "Make the opening unmistakably see-through, with the glass reading as a thin wall rather than a solid block."
+  },
+  "preserve": [
+    "Two atlas regions only: the upper 16x8 region for the pipe's outer body and the lower 16x8 region for the inner and outer ring faces.",
+    "A centered hollow passage with visible open ends; no extra sockets, valves, or side ports.",
+    "Copper framing around the pipe with glass occupying the main body area, and the ring geometry staying aligned to the original layout."
+  ],
+  "avoid": [
+    "Adding clamps, screws, brackets, gauges, or any fittings not present in the sprite.",
+    "Turning the opening into a solid cap or opaque core.",
+    "Introducing perspective, background, text, or any extra mechanical attachments."
+  ],
+  "faces": {
+    "create:block/glass_fluid_pipe": {
+      "part": "upper pipe body",
+      "direction": "A straight horizontal conduit segment with copper edges framing a pale glass body, laid out as the main outer shell of the pipe. It should read as a continuous wrapped cylinder-like form rather than a picture of the whole block."
+    }
+  },
+  "shared": [
+    "minecraft:block/copper_block"
+  ],
+  "uncertain": [
+    "The exact thickness relationship between the glass wall and the copper rim is slightly ambiguous from the sprite, so keep the rim clearly present but not oversized."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dcaa142dfd78281b656a4ee6e9bff40eb48f70208bda610576cef7ecef65eac2",
+    "suggested_materials": [
+      "clear glass"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "7f91a3f10a7a169f18f894486bdaeeb8bbda61c3fb0499ed18906f6177659dd2",
+      "identity": "8b46b7e7d3b958a643312a570378603da7bd5071f1fd72c41cb346ab7e9be683",
+      "art_direction": "81f108246e46725000a8885698a15f44d6009813bc30cb8c2a9e4ed7bec67c2d",
+      "preserve": "256e061db3197fe72289b96a4199eaedc8068a6815e0d1b7bbd1077046711f1c",
+      "avoid": "38b7729908367ea207c60c6d8d3e4cb4acebdae94b4a2f3a3f1166e9aebbc5a4",
+      "faces": "af70034f57938fd6f7ab15726a7591f8a74d63a1d73bd904d2ec1ce0612b0b52",
+      "shared": "2bcd61691c0b5638f0759a7910d45e05a28eb7fa59b67ae83cbb7f05967286e1",
+      "uncertain": "2f3c7d3296a8b9e3352a121ec69d5bd759e6ca3ca565a659e7566959cb075d52"
+    }
+  }
+}

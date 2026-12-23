@@ -1,0 +1,78 @@
+{
+  "asset": "minecraft:block/sculk_catalyst",
+  "name": "Sculk Catalyst",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone",
+    "slate",
+    "organic",
+    "crystal"
+  ],
+  "identity": "A sculk catalyst block: a compact square altar-like mass with a dark central bloom and pale corner growths, meant to read as a living catalyst from every face. The top and side states must keep the central opening-like dark core, the pale surrounding crown, and the bloom progression on the animated textures.",
+  "art_direction": {
+    "composition": "Build it as a cool stone pedestal wrapped around a living sculk core, with the top face reading as a dark central well and the side faces as a ringed body with pale growths clinging near the upper rim. Keep the forms symmetrical and flat, but let the bloom versions intensify the cyan energy as a secondary layer over the same layout.",
+    "palette": "Desaturated blue-grey stone, near-black abyssal core, pale sickly grey-green growths, and vivid cyan bioluminescent accents. The bloom animation can pulse from restrained teal specks to bright electric turquoise points.",
+    "details": "The bottom face is mostly a subdued stone underside with a dark center and four lighter corner masses. The non-bloom side face keeps a dark middle band with pale, bone-like growths around the upper edges, while the bloom side and top versions add scattered cyan sparks and ringlets without changing the silhouette.",
+    "character": "Ancient, eerie, and softly alive, like a relic that drinks motion and returns it as faint luminous spores. It should feel mineral and organic at once, with restrained stone structure and unsettling bioluminescent vitality.",
+    "stone_read": "Treat the outer body as weathered grey-blue stone with quiet planes and chipped edges, not as a smooth machine casing.",
+    "sculk_glow": "Reserve the brightest cyan only for the animated bloom accents and small core flickers, so the glow feels contained and internal."
+  },
+  "preserve": [
+    "Square block silhouette with no openings or protruding hardware.",
+    "Dark central core on the top and side faces, surrounded by lighter growth forms near the rim.",
+    "Bottom face remains a simpler underside with the same overall sculk-stone identity.",
+    "Animated bloom textures must keep the same layout as their non-bloom counterparts while adding brighter cyan activity."
+  ],
+  "avoid": [
+    "Do not add metal fittings, hinges, sockets, grilles, or carved symbols.",
+    "Do not turn the core into a literal hole or portal opening.",
+    "Do not introduce flames, lantern light, or dripping goo."
+  ],
+  "faces": {
+    "minecraft:block/sculk_catalyst_bottom": {
+      "part": "underside cap",
+      "direction": "A muted grey-blue underside with a dark central patch and four pale corner masses, reading as the block’s base support rather than a separate mechanism."
+    },
+    "minecraft:block/sculk_catalyst_side": {
+      "part": "main side body",
+      "direction": "A dark central band framed by pale, uneven growths near the upper corners and edges, with the middle kept almost black and the outer body reading as stone."
+    },
+    "minecraft:block/sculk_catalyst_side_bloom": {
+      "part": "blooming side body",
+      "direction": "The same side-body layout as the regular side, but overlaid with brighter cyan specks, small luminous veins, and scattered pulsing clusters across the dark field."
+    },
+    "minecraft:block/sculk_catalyst_top": {
+      "part": "top crown",
+      "direction": "A pale rimmed top with a deep black central well-like mass and soft grey-green growths around the edges, making the center feel recessed without becoming an opening."
+    },
+    "minecraft:block/sculk_catalyst_top_bloom": {
+      "part": "blooming top crown",
+      "direction": "The same top crown layout, intensified with vivid turquoise dots and ringed sparkles around the central dark mass and along the upper edge growths."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material balance between stone and organic sculk is somewhat interpretive; keep it leaning stone-first with organic bloom accents."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "31ec4ae583affc76a7bd49144713997e628c2da6e65ffa9f5cf037858f378607",
+    "suggested_materials": [
+      "sculk"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "7428c066d4da31faecc12d6f8e7e4de1c5642ca61e831067cceb129cb17feb73",
+      "identity": "6a9f37bf5f006ee77cd6185488f300bec53a3c9b7491ad76b9b05e174680cdcb",
+      "art_direction": "7fb3690bbfa4ac7d66f4e97a681e706ab8d708eb3169f2723ef53973a451238b",
+      "preserve": "e89739177ccb9930b6cda25fffd0b6cb175af9093a72997440e6a38635eecad9",
+      "avoid": "9ea481b1be0f70d8933454bb8cac7e6b9a4026f2507473a9e73f504c6dfa725e",
+      "faces": "80064d264d93d30394838e14571a84cdc16f916f8bf6164dea9930c1550f3fe1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2ae022080504ad48fbb0d3d6c79fd0216baa05a4217b9775ede13fd2a850bfb8"
+    }
+  }
+}

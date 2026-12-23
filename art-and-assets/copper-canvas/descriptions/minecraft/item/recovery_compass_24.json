@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/recovery_compass_24",
+  "name": "Recovery Compass 24",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "glass",
+    "redstone"
+  ],
+  "identity": "A compact round compass with a dark face, a silver-grey metal bezel, and a bright cyan needle crossing the centre. It reads as a small inventory icon with the needle and rim clearly visible, on a transparent background.",
+  "art_direction": {
+    "composition": "Paint it as a front-on circular compass dial with a thick metal ring, dark inner field, and a single luminous needle that spans the face. Keep the silhouette neat and slightly beveled, with the lower tip and upper cap reading as part of the same handheld device.",
+    "palette": "Cool graphite and silver with a deep charcoal face, bright cyan-blue indicator, and a few pale white highlights for specular shine. Use restrained contrast so the glow feels embedded rather than haloed.",
+    "details": "The rim should feel like a simple worked-metal casing with small facet breaks around the edge, while the centre stays flat and dark for legibility. The needle should be crisp, angular, and brighter than the rest, with a tiny pale hub at the centre and subtle worn edges on the metal ring.",
+    "character": "Sleek, precise, and slightly mystical, like a navigational instrument built into a clockwork world. It should feel dependable and compact, not ornate.",
+    "finish": "Give the metal a lightly polished, hand-finished look with tiny edge wear and soft inked overlaps.",
+    "glow": "Keep the cyan as an internal accent only, bright but contained within the needle and central markings."
+  },
+  "preserve": [
+    "Circular compass silhouette with a thick surrounding rim.",
+    "Dark central dial with a single cyan directional needle across the face.",
+    "Small pale centre hub and the overall front-facing inventory icon read."
+  ],
+  "avoid": [
+    "Adding extra hands, markings, numerals, or map details.",
+    "Turning it into a full pocket watch, lantern, or gem object.",
+    "Spilling any glow or lighting beyond the compass shape."
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_24": {
+      "part": "full icon",
+      "direction": "A round metal compass seen front-on, with a silver-grey bezel around a dark central dial and a bright cyan needle stretching horizontally across the middle. The sprite shows a small pale centre hub and a compact lower highlight, with transparent empty space outside the object."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f8f6f5e587eca5b112ee17dade469d9ea9dc5a85e075dcaae45413e299bef176",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "936bfba579a9929ef38c2b785b5586ed26a7bde527b39b8e0dde19388f94c6ba",
+      "identity": "67d741afb0a1dee8296f0321c93852d163aff085ceb405ddd6640e6982f56cf3",
+      "art_direction": "fa2317a8e4202d9baa45d7b572a695a21ce78a69fc64e8bd176079914cf9bf38",
+      "preserve": "2c8e938a94f2549f480ff50e06bf593f2ba53e4fdacc0aae14016a919f3683c5",
+      "avoid": "c6c549333f7205d70cc640eec9f65d14bf893ef0a8d56b099e04253c2720c38b",
+      "faces": "caeeedf692442d0d8e85c304c85a42b948c803da9f9c854e9ce71014c4bf52ff",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

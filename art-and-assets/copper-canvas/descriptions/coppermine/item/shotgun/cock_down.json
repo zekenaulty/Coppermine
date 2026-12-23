@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/shotgun/cock_down",
+  "name": "Cock Down",
+  "family": "items.tools",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A small shotgun hammer/cocking piece in its down or lowered state, shown as a single compact metal form floating in empty space. It is an isolated inventory icon with no barrel, stock, trigger or other surrounding parts.",
+  "art_direction": {
+    "composition": "Paint it as a tiny angled iron part with a short stepped stem and a wider head, compact and mechanical rather than weapon-like in full. Keep the silhouette simple and centered, with the lowered posture clearly implied by the hooked bend and tucked profile.",
+    "palette": "Cool pale grey iron with a slightly darker inner shadow and a brighter worn edge on the upper facet. Keep the tones restrained and metallic, with no extra colour beyond subtle steel variation.",
+    "details": "The sprite shows one small offset shape only, with a lower-left stem stepping up to a short upper-right block and a tiny protruding tip. Leave the rest of the canvas transparent and clean, since the object is meant to read as a lone component.",
+    "character": "Neat, utilitarian, and slightly worn, like a precise gun fitting handled often. It should feel mechanically crisp and understated rather than ornate.",
+    "lighting": "Use a tiny contact shadow under the overhang and a modest highlight on the top edge to make the bent iron read clearly."
+  },
+  "preserve": [
+    "Single isolated component only.",
+    "Small angular silhouette with a lower-left to upper-right rise.",
+    "Tiny protruding tip on the right side.",
+    "No added barrel, stock, handle, screws, or openings."
+  ],
+  "avoid": [
+    "Any halo, background, or scene.",
+    "Round or bulky hammer shapes that change the silhouette.",
+    "Extra fittings or decorative engraving."
+  ],
+  "faces": {
+    "coppermine:item/shotgun/cock_down": {
+      "part": "The entire item silhouette, including the short stepped stem, the small raised head, and the tiny right-hand tip.",
+      "direction": "Treat this as the full front-facing inventory view of the lowered cocking piece, painted as a compact iron component with a brighter top edge and a slightly darker underside."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the piece is exactly a hammer spur, cocking lever, or another internal shotgun control; keep it as the visible down-state fitting without over-specifying function."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "12e81f06079663e9871b15b9fd0a9f089d23e3c3a622f16cde91b244fe891c06",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "3ec281c59e91a6ed0a9c48c99c9916fd758e144493a3475a1f7912cf0250abad",
+      "art_direction": "6091b3155e58947967b7e4a3ac097886fc0d05b6864968554ef68cf6f552d69d",
+      "preserve": "b376061b841734fc27ec8136e2c0e5026a84ac685f0d51f9f03c5cb490821122",
+      "avoid": "d360df0b0956c29db91e9f47430bce07c323a640c20fac99346b41ac1f7bfff3",
+      "faces": "b816abf503aba015773aed0ca0f20f3159f795e4d5a58b0b067a2d57634a41df",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f31a00dac63d89aea823aec63229ccc1ced5de72e15c0ae7e64b7366b3d682be"
+    }
+  }
+}

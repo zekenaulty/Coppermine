@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/heartbreak_pottery_sherd",
+  "name": "Heartbreak Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A broken pottery sherd, a small shard of fired clay with an irregular chipped silhouette and a single fragment of a heart-broken motif across its face. It reads as a loose inventory item, not a complete vessel, with a central body and angular broken corners.",
+  "art_direction": {
+    "composition": "Paint the shard as a flat, uneven piece of terracotta with broken edges and one stronger inner shape suggesting the original decorated surface. Keep the silhouette jagged and asymmetrical, with the visual weight clustered toward the center and lower right.",
+    "palette": "Warm reddish-brown clay with darker umber shadows and a few softer salmon highlights, set against the transparent item background.",
+    "details": "Use chunky comic-like contouring and simple shaded planes to make the shard feel chipped, weathered, and handmade. The design should stay sparse and fragmentary, with no full vessel outline or extra ornament beyond the surviving mark-like coloration.",
+    "character": "A sad, timeworn relic fragment, humble and tactile, with the sense of a once-loved object broken apart.",
+    "surface": "Give the clay a matte fired finish with subtle grain and slightly darker wear in recessed breaks.",
+    "motif": "Let the remaining darker shapes feel like a fractured decorative mark rather than a complete symbol."
+  },
+  "preserve": [
+    "Single isolated shard of pottery.",
+    "Irregular broken silhouette with no handle, neck, or rim.",
+    "Central darker decorative fragment on the shard.",
+    "Transparent background around the item."
+  ],
+  "avoid": [
+    "Any suggestion of a whole pot or bowl.",
+    "Symmetrical ornament or complete emblem.",
+    "Added cracks that imply the item is a placed block or overlay."
+  ],
+  "faces": {
+    "minecraft:item/heartbreak_pottery_sherd": {
+      "part": "entire shard",
+      "direction": "A single jagged pottery fragment in fired clay, with a darker broken motif spreading through the center and lower area, painted as layered terracotta planes and chipped edges. Keep the background fully transparent and the object clearly isolated as an inventory icon."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fb4d826b3a66f2e325641dc607c110032011d0e4de01cccfbe30cd72e2420470",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "950a51efe20facd90bb3d408d5dc2b90fababb9efe5672c8bb7dcf016ac74439",
+      "art_direction": "a4cb362464ecdcb2702b46de8cfd369e5f5f99ddf4c67e18004c133ca08470df",
+      "preserve": "a9e1f0d53bc0a36b1e1bb20898700ec40b0de59ce0f58419643e30bd1b2ddbd7",
+      "avoid": "813ba4e4c4871c923832733bcd1e0a5baa8c1e561eb1de9a9c34f00e8d5b7df5",
+      "faces": "7f094024ac0ade5110d8928509a700d5434e66adb0212b082cf7d7bb0081d167",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

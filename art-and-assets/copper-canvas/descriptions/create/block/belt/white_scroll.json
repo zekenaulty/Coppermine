@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/belt/white_scroll",
+  "name": "White Scroll",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "leather"
+  ],
+  "identity": "A narrow rolled white scroll or belt attachment, shown as a tall vertical strip with repeating diagonal pale wraps and dark gaps between them.",
+  "art_direction": {
+    "composition": "Paint it as a slim bundled strip: off-white wrapped segments stepping down the length, with darker bands tucked behind each fold to read as a coiled or strapped roll. Keep the silhouette long, thin, and evenly repeating, with the visual rhythm of tied sections rather than a flat sheet.",
+    "palette": "Muted cream and pale grey-white with charcoal-brown shadow bands, and a few cool grey highlights along the edges.",
+    "details": "The sprite is a single tall texture with alternating light angled wraps and darker recesses, giving the impression of folded paper or cloth bound into a narrow scroll-like strip. Preserve the simple repeating vertical rhythm and the thin irregular white edge marks at the sides.",
+    "character": "Clean, utilitarian, and lightly worn, like a small mechanical supply item kept bright but handled often.",
+    "surface_treatment": "Use crisp inked contours for the wraps, then soften the pale surfaces with hand-painted paper grain and a few worn scuffs.",
+    "shading": "Keep shadows as a few bold diagonal blocks tucked under each wrap, not a full gradient."
+  },
+  "preserve": [
+    "Tall 16x32 vertical strip layout.",
+    "Repeating diagonal light bands down the whole sprite.",
+    "Dark recessed gaps between the bands.",
+    "Thin, narrow silhouette with no added fittings or openings."
+  ],
+  "avoid": [
+    "Do not turn it into a full parchment sheet or a readable document.",
+    "Do not add knots, clasps, seals, text, or decorative emblems."
+  ],
+  "faces": {
+    "create:block/belt/white_scroll": {
+      "part": "entire sprite: the rolled strip body",
+      "direction": "front view of the full narrow bundle, with the pale wrap segments running vertically and the darker recesses tucked behind each fold"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-world material read is ambiguous; it may function as paper wrapped over a belt-like core rather than a pure scroll."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "14892d382e1cab02f8f0c2e8fe0b3d79c958d44157d164b3e4e29e1a2a8cb2cf",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "7327d9c964a4bbbd2cec74c455a75bb8f18be07f485cd35d501262f8b35097bf",
+      "identity": "d0e19447348413b113005faf015aa08adaa2e4fff6561859dabb1996e053042f",
+      "art_direction": "6a7cef95c120297c1f2381287cef0a8b9f7263c598d879e72c80b6c10f081b0d",
+      "preserve": "ba6e1421dfa3e76b5704a84fc0a257097e31164b04f3270f758ddf2181baef2d",
+      "avoid": "9285827700a2d30aa0ced72cc57d26145e4e62f17edf499cfad478a6e355aadb",
+      "faces": "887f907c788c1fd9460d94017d7a3a4fa6cdc657737bf077e26880493e9b5981",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c8a811cec4ee6ee3bbb163d073d216d6d3cae4c2bed3e066698ce8c525cfd4f0"
+    }
+  }
+}

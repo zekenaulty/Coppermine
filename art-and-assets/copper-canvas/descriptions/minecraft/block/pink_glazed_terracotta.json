@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/pink_glazed_terracotta",
+  "name": "Pink Glazed Terracotta",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A glazed terracotta block with a soft pink ceramic face and an abstract, mirrored floral swirl that reads as a tile pattern rather than a picture. The texture is one seamless 16×16 atlas square used on all six block faces.",
+  "art_direction": {
+    "composition": "Keep the design flat and symmetric, with broad pale-pink central fields and darker pink angular patches stepping out toward the edges. Let the pattern feel like painted ceramic glaze with crisp pixel facets and no relief or seams beyond the tile edges.",
+    "palette": "Use layered rose, blush, and dusty pinks with a few deeper magenta accents and tiny warm off-white highlights. The overall value should stay light, with the darker shapes concentrating near the corners and edges.",
+    "details": "Paint the block as a decorative glazed surface with a mirrored, crosslike flow of organic geometric shapes that meet cleanly at the center. Preserve the even orthographic read and the block’s full-surface tiling, with no openings, joints, or separate border frame.",
+    "character": "Delicate and ornamental, but still solid and architectural, like a hand-painted ceramic tile in a clockwork palace floor.",
+    "surface_feel": "Keep the glaze smooth and slightly luminous, with subtle pigment variation inside each pink plane rather than noisy texture.",
+    "pattern_rhythm": "Make the pattern read as symmetrical and repeating in spirit, with bold angular patches balancing the center on each side."
+  },
+  "preserve": [
+    "Single 16×16 square texture applied uniformly to every face of the block.",
+    "Pink glazed terracotta should remain an abstract ceramic pattern, not a carved relief or framed panel.",
+    "The design must stay centered and symmetrical enough to be instantly recognizable as glazed terracotta."
+  ],
+  "avoid": [
+    "Openings, sockets, hinges, seams, or any functional hardware.",
+    "Perspective, background scene, border, text, or visible depth beyond flat ceramic shading."
+  ],
+  "faces": {
+    "minecraft:block/pink_glazed_terracotta": {
+      "part": "full block tile",
+      "direction": "A seamless ceramic square with a pale pink center, darker rose shapes around the perimeter, and mirrored angular patches that radiate inward from the edges. The surface reads as glazed fired clay with no opening or separate components."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "90f63863e8452ebce0209c2ef19cd87023ef6fb321ae582a739fd970f2e637b5",
+    "suggested_materials": [
+      "glazed_ceramic"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "28efe2d600607608fb8e756975902ce24c69bd3c6920d3c3f05f0dd3ffa9e656",
+      "art_direction": "c9b240da7a25374a1cfa0c0b1c3bb86335110fdbe57a67748c779410ede7fff6",
+      "preserve": "239016b1dcb354f5b9c41e88937e53450c8d50be035c67b4623242375c316a08",
+      "avoid": "f8cbee5cde982061d6be4256cb9dcdb649a6eceba550af6d50b4a1daacf3e76c",
+      "faces": "b0741d4059c04ccb208e9d6a9b35a88070a0303c053ae4d02519f053b52571d6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "asset": "minecraft:block/packed_ice",
+  "name": "Packed Ice",
+  "family": "terrain.loose",
+  "materials": [
+    "ice"
+  ],
+  "identity": "A solid block of packed ice, shown as a seamless cube face with no openings, hardware, or separate parts. Its surface reads as compacted frozen mass with irregular crystalline patches and soft-edged lighter floes.",
+  "art_direction": {
+    "composition": "Paint it as a flat, repeating icy field of broken polygonal patches and cloudy translucent planes, keeping the surface evenly filled right to the edges. Use gentle tonal shifts to suggest compressed layers rather than cracks or separate chunks.",
+    "palette": "Pale glacier blue with slightly deeper periwinkle shadows and a few brighter icy highlights, all kept cool and even.",
+    "details": "The texture should feel dense and frozen, with blocky facets and softly drifting internal patterning rather than sharp fracture lines. Keep the overall value fairly uniform so it reads as packed ice from a distance.",
+    "character": "Calm, cold, and mineral-smooth, like compacted winter ice under diffuse daylight.",
+    "surface_rhythm": "Arrange the pale shapes as scattered, irregular crystalline plates with quiet gaps, avoiding any obvious directional streaking.",
+    "finish": "Use a softly opaque look with subtle translucent depth in a few patches, but no glassy shine or wet gloss."
+  },
+  "preserve": [
+    "A seamless, full-face ice texture with no distinct border, frame, or inset features.",
+    "The block should read as packed ice through soft mottled blue patches and irregular frozen shapes."
+  ],
+  "avoid": [
+    "Do not add cracks that read as broken ice slabs.",
+    "Do not introduce bubbles, frosty rims, snow, or visible water-like transparency."
+  ],
+  "faces": {
+    "minecraft:block/packed_ice": {
+      "part": "entire block face",
+      "direction": "A flat packed-ice surface made of irregular pale blue crystalline patches and slightly deeper blue connecting planes, filling the full square evenly with no openings or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b776d37931b5f6f25e1986185b196997dd74fcb2c8574c7d90caba7c451f3fcc",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "1c683977ec650882ce62951576e4a234df35e13644e500c71a5b482b5f945e4c",
+      "identity": "80901c32f7b17b3e595ec750d7abce5db88b034daf79b416f4313d9b089b35a6",
+      "art_direction": "67ac4c4a0900bb3784ecb35a6bbd8de242a2c879f45b2a8683cc182dc98dd460",
+      "preserve": "3822756f737ddcd40423f7dae407e57848a62e4eb2f89c569356a4c850843849",
+      "avoid": "a0e45af7e2bed583a641406de35b6d61d8063fbbc5c0028a34fe263fcfdcdccf",
+      "faces": "7c0ff1cee773c8d33f7b52d9960eaae55ffe07a6b2ef3449e3ab3c2578630ce7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

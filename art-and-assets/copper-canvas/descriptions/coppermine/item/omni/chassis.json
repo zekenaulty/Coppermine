@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/omni/chassis",
+  "name": "Chassis",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "copper",
+    "iron"
+  ],
+  "identity": "A plain rectangular chassis block made of stacked horizontal bands, read as a sturdy machine frame or spacer. Its silhouette is a simple full cube with no openings, fittings, or cutouts.",
+  "art_direction": {
+    "composition": "Paint it as four broad horizontal strata spanning every face, with the same band order wrapping continuously around the cube. Keep the forms flat and structural, so the object reads as a compact mechanical core rather than a decorated block.",
+    "palette": "Cool pale grey at the top and bottom, with warm brass and copper in the middle and a muted brownish structural band between them. Use restrained metallic sheen, soft tonal shifts, and crisp dark separations between the layers.",
+    "details": "The sprite shows four evenly stacked color bands with no symbols, seams, bolts, or ports, only the clean transitions between materials. Each band should stay straight and planar across all sides, emphasizing the blocklike chassis shape.",
+    "character": "Functional and modular, like an unfinished machine component waiting to be slotted into a larger mechanism. It should feel heavy, precise, and utilitarian, with a quiet industrial elegance.",
+    "surface_treatment": "Give each band slightly different metal behavior: matte granular alloy, bright brass, warm copper, and cool iron-like grey, with only small worn highlights at the band edges.",
+    "readability": "Keep the layer order instantly legible from any angle, since the identity depends on the horizontal stack rather than any face-specific marking."
+  },
+  "preserve": [
+    "A full cube-shaped chassis with no openings or protrusions.",
+    "Four horizontal material bands wrapping all faces in the same order.",
+    "Straight band boundaries and a simple, machine-like profile."
+  ],
+  "avoid": [
+    "Any vents, sockets, rivets, handles, or panel lines not present in the sprite.",
+    "Curving forms, diagonal breaks, or face-specific decorations.",
+    "Extra texturing that makes the block look worn, organic, or decorative instead of engineered."
+  ],
+  "faces": {
+    "coppermine:item/omni/chassis": {
+      "part": "up, down, north, south, east, west",
+      "direction": "upper band"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d220d21d5a2046b5c6379fa3242fa8f3a57083c1c53ba0dc67ef4d2641fc1b62",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "9ee7676a550df8c9be01601438b1621da6621e2dce3329bfb099ff8eb96a09b1",
+      "identity": "05447707366c9f66ba3c90b9149e3ed0d29713a06e4d05b581c5ccbe5355756b",
+      "art_direction": "e782e4e662f93d55a159a72a54704fb0b2f68cf115094564975177b9dbe04a9c",
+      "preserve": "09cd8c8028e83c6fcab00c64ccb2548bb4f2fc2961cadd108d74b69c50c76af9",
+      "avoid": "862e98e601527ce3b1373977afad60a8632add0e9390d2fccd38edae0a7cfccf",
+      "faces": "326fde36a116fc2c53e9a20d2b97c85b5a256dd20a576f00dc5d5dc839875605",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

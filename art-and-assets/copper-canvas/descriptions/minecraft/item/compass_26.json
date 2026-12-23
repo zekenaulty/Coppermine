@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/compass_26",
+  "name": "Compass 26",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "stone",
+    "redstone"
+  ],
+  "identity": "A round handheld compass with a dark rim, a pale body, and a small red pointer inside the face. The silhouette is circular with a slightly irregular metal edge and a bright lower-left highlight.",
+  "art_direction": {
+    "composition": "Keep the compact circular medallion shape, with a heavy dark outer ring enclosing a lighter inner disk and a central needle hub. The red indicator sits in the upper-right quadrant and the bright pale highlight sits low-left, preserving the readable compass state.",
+    "palette": "Muted graphite, cool grey, and near-black with a sharp red needle accent and a small white gleam. The overall feel is worn metal and glass under even light.",
+    "details": "Paint the rim as a faceted dark metal bezel with a few bright edge catches, and make the inner field smooth and slightly darker toward the center. The red pointer should be crisp and angular, while the pale lower-left patch reads as a strong reflective highlight rather than a separate part.",
+    "character": "Practical and mechanical, like a compact navigation instrument from a clockwork workshop. It should feel sturdy, readable, and slightly aged, not ornate.",
+    "surface_treatment": "Use chunky pixel facets and limited shading bands so the face reads cleanly at inventory size.",
+    "highlighting": "Keep the lower-left bright area compact and glossy, with the rest of the face subdued."
+  },
+  "preserve": [
+    "Circular compass silhouette.",
+    "Dark outer rim around a lighter inner face.",
+    "Small red directional needle in the upper-right area.",
+    "Bright pale highlight in the lower-left area."
+  ],
+  "avoid": [
+    "Adding numbers, letters, or map markings.",
+    "Turning it into a flat coin or watch face.",
+    "Introducing extra needles, hands, or visible hinges."
+  ],
+  "faces": {
+    "minecraft:item/compass_26": {
+      "part": "entire icon",
+      "direction": "A round dark bezel frames a lighter inner dial, with a red needle shape crossing the upper-right of the face and a bright pale reflection clipped against the lower-left edge. The sprite reads as a compact metallic compass with a glassy center and no text or markings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "15cca36506f278ea655f578b4ba4f585ee1a4680d6b23c24e3494f0df288febb",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "6654f63dceac7a925dadeaf5eab603f7344f5f95aaa42bdc1b24b155b6c4756a",
+      "identity": "0cfca569f4ffb2c2d6d8a145522f4ae0cd4763e4f439d766b8e939eab0eaeb56",
+      "art_direction": "0cb6ec9a958e835b7fc5d5971a7ffee1fbdcaf415a932a230ae4954dadb70be6",
+      "preserve": "7c07c0f0643e2255d2486b399d2ed6432ff7818aed95ccf2f8676ad6aa07e490",
+      "avoid": "b1b7b8adcbca1be5b7ab1c3d3f8cb488d217c8f264af80cbe21927381292fff3",
+      "faces": "a021f93adbd0579d113027c7863f51f2732327360942dc03ff6bd17aec79d309",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/dead_bush",
+  "name": "Dead Bush",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A dry dead bush, a sparse tangle of brittle twiggy branches forming a narrow upright clump with a few side sprays and open gaps through the middle. It reads as a small, rooted desert shrub with no leaves, pot, or flower.",
+  "art_direction": {
+    "composition": "Keep the plant cut-out silhouette thin and irregular, with twig bundles crossing and tapering toward a few blunt tips. Paint it as a single dried shrub, compact in the center and looser at the edges, with clear empty space between branch clusters.",
+    "palette": "Use muted dusty browns, tan, and umber with slightly lighter worn highlights on the driest edges. The overall mood should be sun-bleached and desaturated, with no green except none at all.",
+    "details": "Show brittle branch segments with small angular joints and a few thicker stems at the core. Preserve the open, airy silhouette and the uneven distribution of twigs, with dark gaps visible between the branches.",
+    "character": "Arid, fragile, and abandoned, like a shrub baked by heat and wind until only twig skeleton remains.",
+    "texture_handling": "Use broken ink-like contours and small flat shadow shapes to separate twig layers without filling the sprite with mass.",
+    "surface": "Give the branches a dry fibrous look, with subtle roughness and slight value shifts rather than bark detail."
+  },
+  "preserve": [
+    "Thin dead bush silhouette with a central stem and scattered twig offshoots.",
+    "Open gaps through the plant; it must remain airy rather than leafy or dense.",
+    "No leaves, flowers, berries, or roots visible in the sprite."
+  ],
+  "avoid": [
+    "Lush foliage or any green leaf shapes.",
+    "A woody trunk silhouette that becomes too tree-like or heavy.",
+    "Pot, ground patch, or any added environmental base."
+  ],
+  "faces": {
+    "minecraft:block/dead_bush": {
+      "part": "entire cut-out plant sprite",
+      "direction": "A sparse brown twig cluster arranged as a narrow upright shrub, with a thicker central stem and smaller branching offshoots spreading unevenly to both sides. The sprite leaves open gaps between branch groups and shows no solid block fill, just the brittle dead bush shape against transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "262efdd7f889f7be542408b40b3b03f56a418c1f1d5dc999629d2331a97fefe9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "2463aa7393303a3fe59e74d9c78b52f789eac94baaee3c93070fb297729534ba",
+      "art_direction": "3d2ad5a253466ac0224109a565b32e96254be1256c9bc73fe33b644e24fc3988",
+      "preserve": "6c0a7ede5c3fd6c6450e65e8c272b44f7c771ef68570f5e5c615c60ff1bfe231",
+      "avoid": "91b8a338bd73a2b7d73c3ac43f1cb8fbc15aae0ea72c6014afeb8513121d8413",
+      "faces": "51074407d019cf101722cb8e660933551d23814fa56f856c6d21d83c2d37fec1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

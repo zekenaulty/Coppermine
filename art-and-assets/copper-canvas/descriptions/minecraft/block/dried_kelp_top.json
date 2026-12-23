@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/dried_kelp_top",
+  "name": "Dried Kelp Top",
+  "family": "flora.blocks",
+  "materials": [
+    "organic",
+    "paper"
+  ],
+  "identity": "A flat square top view of a dried kelp bundle or stack, read as a compact mat of dark seaweed strips crossed by a pale binding band. The sprite is a simple square with no openings or hardware, and the central cross-like tie is the main recognisable feature.",
+  "art_direction": {
+    "composition": "Paint it as a tight, vertical cluster of kelp blades filling the square, with a lighter binding strip crossing through the middle and breaking the dark mass into four uneven blocks. Keep the silhouette full and blocky, with slightly irregular edges and a few staggered blade tips at the borders.",
+    "palette": "Deep olive and near-black greens with a muted pale tan-green for the tie, and restrained shadowing in cooler mossy tones.",
+    "details": "Use layered, narrow kelp strands with subtle vertical banding and a few brighter edges where blades catch light. The crossing band should feel fibrous and slightly dried, not woven cloth, and the overall surface should stay matte and earthy.",
+    "character": "Dry, bundled, and utilitarian, like stacked marine plant material pressed into a neat little square.",
+    "readability": "Keep the pale cross-band centered and continuous so the item remains instantly identifiable at inventory scale.",
+    "surface": "Let the darker kelp blades vary slightly in width and value for a hand-painted, natural stack rather than a mechanical grid."
+  },
+  "preserve": [
+    "Square, compact silhouette.",
+    "Dark kelp mass divided by a pale central cross-banding.",
+    "No openings, rims, or added fittings."
+  ],
+  "avoid": [
+    "Glossy wet sheen.",
+    "Flower-like leaves or fronds that change the object into a plant sprig.",
+    "Any new central object or emblem beyond the existing binding band."
+  ],
+  "faces": {
+    "minecraft:block/dried_kelp_top": {
+      "part": "top surface",
+      "direction": "A dense field of vertical kelp strips fills the square, crossed by a pale fibrous band through the middle and a second band at right angles, creating four dark panels. The blades are painted as stacked organic strips with soft irregular edges and no opening or container shape."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bfb2aad9c720321739f8c80046bc7e4085972f95a30683aa0b6d06124091c763",
+    "suggested_materials": [
+      "dried_plant_fibre"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "c37fe68fd06e3a4586cf0697449612e264a9dc28129dfd04efd972354dfb51f0",
+      "identity": "1483af38dda1d0cd70bb6efddbb67c8a662a533b597cf8b6969e48fbe68bf2ed",
+      "art_direction": "d18ba2e00164625152b0a22ce1211ccb8366aaac978647aed20fc80c3c36e300",
+      "preserve": "bded8bf7072aba03d22de541e11412aabcd25c3cc772cdaf15167918bcd0fc23",
+      "avoid": "66ed79270e1ac7a1d414d86d940eee873295526d5c8c3de7e934af84358dd342",
+      "faces": "f77b8052e8a50895bc3e33c6d345b5b54d8cb7e6178c1f96c7d98ad10f664915",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

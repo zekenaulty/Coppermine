@@ -1,0 +1,70 @@
+{
+  "asset": "create:block/controls",
+  "name": "Train Controls",
+  "family": "machinery.create",
+  "materials": [
+    "honey_oak",
+    "brass",
+    "forged_iron",
+    "stone"
+  ],
+  "identity": "A compact train control console with a boxed control body and a separate surrounding frame, plus a levered control element that reads as a locomotive operator’s dashboard. The textures keep the original placement of the front opening, side housings, trim, and hinged-looking support geometry so the block remains immediately recognisable as Create’s train controls.",
+  "art_direction": {
+    "composition": "Use a sturdy rectangular wooden control box with a bright brass edging, dark iron mechanical panels, and a separate frame piece that wraps around the body like a mounted gauge surround. Keep the silhouette crisp and blocky, with strong contrast between warm timber, pale trim, and dark inset control surfaces.",
+    "palette": "Warm honey-brown wood, buttery brass highlights, and deep charcoal iron with muted grey accents; a few pale worn edges and restrained shadows keep it readable at distance.",
+    "details": "The control face should feel like a sealed machine panel rather than a generic crate, with a dark inset center, metal corner wear, and cleanly separated front and side regions. The frame texture should read as a matching mount with a broad metal/wood border and a darker central opening or recess where the controls sit.",
+    "character": "Built for a clockwork railway: practical, rugged, and slightly refined, with polished touch points and worn edges from regular use. It should feel engineered and dependable rather than decorative.",
+    "wear": "Place brighter polishing only where hands would naturally touch, especially the lever area and the most prominent brass edges.",
+    "shadow": "Use just two or three bold shadow masses to define the inset panel and the frame depth, avoiding heavy overall darkening."
+  },
+  "preserve": [
+    "Keep the blocky front-facing control body with its dark central control surface and the pale frame around it.",
+    "Keep the separate frame texture as a surrounding mount rather than merging it into the main body.",
+    "Preserve the clear distinction between the wooden housing, brass edging, and dark iron panel parts.",
+    "Do not add extra ports, labels, gauges, or openings beyond the original control recess and lever-related geometry."
+  ],
+  "avoid": [
+    "No glowing elements or powered indicator lights.",
+    "No ornate filigree, bolts that imply new hardware, or extra switches not present in the layout.",
+    "Do not turn the frame into a full cabinet or the control face into a screen."
+  ],
+  "faces": {
+    "create:block/controls": {
+      "part": "the front-facing control body with its central panel and surrounding trim",
+      "direction": "Show a warm wooden housing with a dark inset control panel, brass edging around the border, and small iron fittings at the sides and corners; the sprite should clearly read as the machine’s main face and include the lever-related control area as a distinct darker element."
+    },
+    "create:block/controls_frame": {
+      "part": "the surrounding frame piece that mounts around the controls",
+      "direction": "Show a matching outer mount with broad brass-and-wood edging and a darker inner recess, so it reads as the frame that surrounds the control body rather than a separate machine; keep the side bands and top/bottom bars as simple structural parts."
+    }
+  },
+  "shared": [
+    "create:block/bogey/particle",
+    "create:block/train_controller_base"
+  ],
+  "uncertain": [
+    "The shared base texture may be used by related Create train parts, so keep the treatment compatible with a family of matching train machinery.",
+    "The exact leverage mechanism is partly separated in the model; treat the lever region conservatively as a functional control component."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "665a1e6515917795cc8681fd6675386fccd33d53a0ba574d4a1b1ca3f91c4a38",
+    "suggested_materials": [
+      "dark_oak"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "6ead5ff21e32789240e47569a4b507c805d4ecfd44cd0ae35a05ede5fa841f54",
+      "identity": "eb731242b335ce5511a059de41230c183877768c3d504a5590661064cbd485dc",
+      "art_direction": "2b53d597a8c80c0788d2bc3a980889499c35691fa56519ec542b72c660a646ce",
+      "preserve": "f9110b2f5aec324d2ececd3632ead025a639b4748f6fdc7ff8a0e4bcab4839e9",
+      "avoid": "23487a8f33adf1c49b75af9839ad7853d1e78636e12680026aefe006822f849a",
+      "faces": "0e6359b473ab9caa0c977358395ec868ed6cd85c90fc2701e1c04998a11e97fe",
+      "shared": "d3e88609909ad0825f034363c947b48ca8c59e7f66cf373dcb18ac53851191d6",
+      "uncertain": "32a61100c96fad83595dc8f80a476e6b6705256a52735bfb01fb83b3891a1b94"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "asset": "coppermine:block/power/glow_core_lit",
+  "name": "Glow Core Lit",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "gold"
+  ],
+  "identity": "A lit power core tile: a flat square block face made of a glowing checker of bright cells separated by warm copper-gold bands.",
+  "art_direction": {
+    "composition": "A strict 4x4 checker layout fills the square, with luminous pale squares alternating against thicker amber-gold connectors. Keep the geometry perfectly regular and centered, with crisp edges and no extra framing.",
+    "palette": "Bright cream-white glow, warm brass-gold, and salmon-copper undertones with slightly darker seams.",
+    "details": "Paint each bright cell as a compact glowing panel with soft inner warmth and a clean rim, while the crossing bands stay solid and metallic. The surface should read as a powered core or lit conduit grid, not as glass or a decorative pattern.",
+    "character": "Mechanical, energetic, and disciplined, like a refined clockwork power element with contained light.",
+    "light_behavior": "Make the pale squares feel emissive inside their own boundaries, while the surrounding gold remains opaque and calm."
+  },
+  "preserve": [
+    "A perfectly square 16x16 tile with a 4x4 alternating checker arrangement.",
+    "The bright cells and darker bands stay in the same positions and proportions.",
+    "No openings, ports, hinges, or extra fittings."
+  ],
+  "avoid": [
+    "Any perspective, bevelled block form, or 3D depth beyond the flat sprite.",
+    "Random mottling, ornament, text, or asymmetrical damage."
+  ],
+  "faces": {
+    "coppermine:block/power/glow_core_lit": {
+      "part": "all faces",
+      "direction": "The whole sprite is a single flat luminous core panel."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3cfb144b4afbbe7c705c9ac32837cacba961c700db2b3508a81fd1a2f4c3bdab",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "ca51d96becb896b15f08ee62170ee32c165a5615b17188c763c7e0fe2af264ad",
+      "identity": "cb22a0daa16977b07ce80c3f310dbe778eb929117def8a8642885e81a71213a9",
+      "art_direction": "bb122bcb5cb7246841223bf51a80a7ca8a5058db845deeca9f903a48f41ce9a1",
+      "preserve": "44165a8250e4ff2ab40da96fc8887a86c7dab28588b66bdb36ad3f0f63853412",
+      "avoid": "9550f6d7df6d5d9b597268be29563bb19dc9751e5a2b9c862a941fcdd38a040a",
+      "faces": "8f5234ed319a9315c0e592f8cc56b3ea8daed00c9ba61f208708d81ca45f8781",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

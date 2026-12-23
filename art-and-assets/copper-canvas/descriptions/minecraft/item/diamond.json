@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/diamond",
+  "name": "Diamond",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A faceted cut diamond gem, front-facing and centered as a single inventory item. It reads as a bright, rounded rhombus with stepped highlights and a darker base shadow.",
+  "art_direction": {
+    "composition": "Keep the compact gem silhouette with a broad upper crown, narrow side shoulders, and a tapered lower point. Preserve the faceted blocky geometry and the transparent sparkle cues, with the brightest highlight band across the upper-left face and deeper teal shadows along the lower edge.",
+    "palette": "Use pale icy cyan and seafoam highlights over richer aqua and turquoise mids, with a deeper teal base shadow and crisp white specular flashes. Let the color feel luminous and glassy rather than metallic.",
+    "details": "Paint a handful of large angular facets rather than many tiny cuts, with clean stepped transitions and one strong central sparkle. Keep the sprite airy and jewel-like, with subtle internal depth and no setting, mount, or outline beyond the gem itself.",
+    "character": "Bright, clean, and precious, like a cool-cut crystal caught under even workshop light.",
+    "surface": "Use smooth translucent planes with a few bold facet breaks, allowing some interior color variation and soft luminous bleed between faces.",
+    "shadow": "Keep shadows compact and graphic, mostly under the lower rim and along the right-lower facet stack."
+  },
+  "preserve": [
+    "Single diamond gem with no extra fittings or frame.",
+    "Front-facing centered silhouette with broad top and tapered lower point.",
+    "Bright upper highlight band and darker lower shadow structure.",
+    "Faceted, blocky jewel geometry recognizable as a diamond item."
+  ],
+  "avoid": [
+    "Metallic or opaque stone appearance.",
+    "Added claws, socket, handle, or jewelry setting.",
+    "Text, background scene, or any object beyond the gem."
+  ],
+  "faces": {
+    "minecraft:item/diamond": {
+      "part": "gem body",
+      "direction": "A single cut diamond in chunky facet planes, with a pale bright crown, turquoise side facets, and a darker teal underside; the sprite shows only the gem itself and no opening or frame."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3c0dfeaa3252873c761cb2adaf23a89a29c2b5b1a953f4dac394abd4618085bf",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "c2ea59419f204a2ecd4df7166f7286371a593e036dcf26ba892987068042300a",
+      "art_direction": "14ccefecd48b049e3f181472933443437c385212a17f9a1982cfa13765628b6c",
+      "preserve": "e9bfc147d060065bbe67612785680a2da3e8fbd699ab079c5d669b5a481fb60c",
+      "avoid": "895594fc4416fa85bc4839b1e341ef18ead87252d18c9aede72a8317739f177d",
+      "faces": "2e475ae5c035c9502b3eb39afee32e146ab78b1351f89c28b4348b7f4ed4f9c1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

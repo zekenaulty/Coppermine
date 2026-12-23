@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/clock_57",
+  "name": "Clock 57",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "iron"
+  ],
+  "identity": "A round gold clock face with a thick circular rim, a blue face, and a dark hands cluster offset to the right of centre. The object is read as a single handheld timepiece icon with the dial filling most of the sprite and no extra fittings or back visible.",
+  "art_direction": {
+    "composition": "Paint it as a compact medallion-like clock with a broad golden bezel, a slightly inset blue dial, and a small dark hand assembly near the centre-right. Keep the silhouette circular and chunky, with the rim heavier at the lower edge and the face cleanly legible at inventory scale.",
+    "palette": "Rich yellow gold and amber with warm brass accents, a clear medium cobalt-blue dial, and a near-black iron hand cluster. Use bright highlights on the rim, deeper amber in recesses, and a few small cool shadows to separate the hands from the face.",
+    "details": "The sprite shows a simple circular dial: gold outer ring, blue inner field, and a dark hour/minute hand shape on the right half, all framed by a thicker golden edge. Preserve the icon-like flatness and keep the hands readable as a single dark mechanical cluster rather than delicate linework.",
+    "character": "Make it feel like a finely made clockwork charm, polished but practical, with a slightly sunlit brass glow and a strong readable graphic shape. The mood should be mechanical and cheerful rather than antique or ornate.",
+    "surface_treatment": "Use bold, clean shadow shapes to model the rim and the inset face, with subtle hand-painted variation across the gold rather than a uniform flat fill.",
+    "mechanical_feel": "Suggest precision with a neat central hub and crisp edges on the hand cluster, but do not add numerals, ticks, or extra indicators."
+  },
+  "preserve": [
+    "Circular clock silhouette with a thick golden rim",
+    "Blue face occupying most of the interior",
+    "Dark hand cluster positioned slightly right of centre",
+    "No numerals, tick marks, extra buttons, or external attachments"
+  ],
+  "avoid": [
+    "Adding a case, chain, or hanging loop",
+    "Turning the face into a landscape or watch with visible strap",
+    "Introducing extra markings or a second dial"
+  ],
+  "faces": {
+    "minecraft:item/clock_57": {
+      "part": "clock face icon",
+      "direction": "A round golden bezel surrounds a blue dial, with a dark hand cluster set to the right of centre and the lower rim reading as the heaviest band."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6acc7b75697f69d04516b12f2c6cc239c89f591df012bb816ed3945d016c32ed",
+    "suggested_materials": [
+      "lapis"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "03d2e830871752aca5da90d80ae2320e49acb8c43e0c1a959bc8d356242a8941",
+      "identity": "765f50bee3381ce34493f0d39959f7a39b86f989c44bf8002e96d2ec4c42a3ff",
+      "art_direction": "4e8d65d32e48d2fcd46f682db8a86d4278350e2b825e393a210716a574a16227",
+      "preserve": "d406c0ec6d5e483aa8dbd0ab6fb57b49b5350896ced6c8421390c18d540b0d19",
+      "avoid": "ddd3996d356d10cdcb69b23a309d5a85b904514aa6786d2834847e683178d011",
+      "faces": "0e1fd0ce40e388d62447b8225ddb853416c6e7b678ad22262b112c291bbc745c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

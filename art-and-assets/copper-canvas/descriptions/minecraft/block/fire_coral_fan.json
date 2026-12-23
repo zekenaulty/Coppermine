@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/fire_coral_fan",
+  "name": "Fire Coral Fan",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A flat fire coral fan laid low to the ground, seen as a single cut-out coral cluster with branching lobes and open gaps between them. It reads as a fragile sea fan with no pot, base block, or extra fittings shown in the sprite.",
+  "art_direction": {
+    "composition": "Paint the coral as an irregular spread of short, angular fronds clustered from a central mass, with the silhouette breaking into many small points and holes. Keep the form low and asymmetrical, with layered overlaps and no background tile filling the empty space.",
+    "palette": "Use saturated coral reds and crimson tones, with darker maroon recesses and a few brighter warm highlights on the upper edges. The empty cutout remains transparent, so the shape should feel vivid against whatever block it sits on.",
+    "details": "Give the fronds a chunky, faceted coral texture with small stepped overlaps and darker seams where branches cross. Keep the surface matte and organic, with only subtle highlight shifts rather than glossy shine.",
+    "character": "Fragile, reef-grown, and slightly fiery in colour, like a small embered sea fan. It should feel alive but brittle, with a compact branching rhythm rather than a smooth plant silhouette.",
+    "alpha_and_cutout": "Preserve the irregular transparent gaps exactly as part of the shape so the coral reads as a sparse fan rather than a filled disk."
+  },
+  "preserve": [
+    "Single low coral fan silhouette with many branching lobes",
+    "Transparent gaps between the branches",
+    "No stem, pot, or block base in the texture",
+    "Overall orientation and spread of the fan-like cluster"
+  ],
+  "avoid": [
+    "Adding leaves, petals, or a flower-like center",
+    "Turning the sprite into a solid red blob",
+    "Any frame, border, or background fill"
+  ],
+  "faces": {
+    "minecraft:block/fire_coral_fan": {
+      "part": "fan cut-out",
+      "direction": "A single flat coral spread fills the square with branching red lobes and transparent gaps between them, reading as the coral’s cut-out body rather than a solid slab. The sprite shows no separate opening, fire, or attached hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite may represent the fan’s top and bottom faces together in one atlas region, but it should still be treated as one flat cut-out coral shape."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "75d4be9978bac739b5acf264f388ca994f2d43ed14ed5b9f0bd08885661e9560",
+    "suggested_materials": [
+      "coral"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "73b456c64aab68e43646f1d8c086bdb97e1594dcf9f3c7f36125951c0af3fd8c",
+      "art_direction": "bfa2d8e028e0795e3accc1fb840e454986a763ba6a8c4a650c077d56524d619f",
+      "preserve": "26f0a07a5632056ee5772c48af1ad5e92cbfe287b142e3bf874b23088c459113",
+      "avoid": "1476dd699a800834b98cb66ae8d8f87767b1299386e024c31f105033acdc6f1e",
+      "faces": "a0efebddc3c8843e0e0e703cd01f82a0379f7509d10c325a972058b237bcae36",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "86cf8bebf953889ba5ad1d82dbc9c0303245a81449567f44e58e72be5a0fbaa4"
+    }
+  }
+}

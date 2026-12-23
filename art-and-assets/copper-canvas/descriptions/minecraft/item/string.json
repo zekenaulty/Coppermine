@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/string",
+  "name": "String",
+  "family": "items.materials",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A loose coiled string skein, shown as a small tangled loop with several crossing strands and a few short dangling ends.",
+  "art_direction": {
+    "composition": "Paint it as a sparse knot of thin fiber strands with the overall silhouette and crossings kept exactly as the sprite reads. Let the form feel light and airy, with the center mostly empty and the loops overlapping in a simple hand-tied spiral.",
+    "palette": "Use a pale off-white to light grey fiber tone with subtle warmer cream variation and faint cool shadows in overlaps. Keep the object understated and neutral, with the magenta background treated as transparency rather than color.",
+    "details": "Show the strands as narrow, rounded threads with tiny soft bends where they cross, and preserve the few visible ends so the item still reads as string at a glance. Use small contact shadows only where strands overlap, with the rest of the sprite staying clean and open.",
+    "character": "Delicate, utilitarian twine with a handmade, slightly unruly feel.",
+    "silhouette": "Keep the compact looping outline and the scattered strand tips so the item remains instantly recognisable as string.",
+    "surface": "Suggest fibrous twist and faint yarn grain instead of smooth rope texture."
+  },
+  "preserve": [
+    "Loose coiled string silhouette with open center",
+    "Several crossing strand loops and short ends",
+    "Single-item inventory icon, front-on and flat"
+  ],
+  "avoid": [
+    "Adding knots, metal fittings, or spool parts",
+    "Turning it into rope, cord, chain, or fabric",
+    "Any background or scene elements"
+  ],
+  "faces": {
+    "minecraft:item/string": {
+      "part": "inventory icon",
+      "direction": "A small tangled loop of pale fiber strands, with one longer curved strand crossing the middle and a few short ends sticking out around the edges. The sprite should read as airy string with slight thickness changes and tiny overlap shadows, not as a bundled rope or cloth strip."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "603eff9a78fea2c12f3ce19288db8f9c98f1d4815f9d1a35c0ff644f670dc58a",
+    "suggested_materials": [
+      "thread"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "f15770be6b8462507cb5790cac94c05e61050277d0cca44320e7d9159b5939aa",
+      "art_direction": "e638d1ed2670e24e7e5e53520e76e972ee6039a6502f814c36122a52ecf61a86",
+      "preserve": "25ae029b85c626a302d8d81fd31f53a2acacdb465e78e4ab90992c95d3390de7",
+      "avoid": "1519b65d4af80b4d65d7330e67b42cdd34b4bed7be647129db8a382ebebe16e2",
+      "faces": "2fcaf483253557d9cddeb85d08497b512b11747a0790807034d93367349c0195",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

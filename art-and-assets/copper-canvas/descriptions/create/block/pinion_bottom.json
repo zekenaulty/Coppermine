@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/pinion_bottom",
+  "name": "Pinion Bottom",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A circular pinion base seen from below, with a dark central disk and a small pale hub at the middle, set inside a square atlas region with four pale connectors at the mid-edges and corners hinted by the model layout. It should read as a compact mechanical underside piece, not a full gear or a wheel.",
+  "art_direction": {
+    "composition": "Paint the sprite as a flat, centered mechanical underside: a broad dark round body with a tiny lighter core and restrained edge hardware around the perimeter. Keep the silhouette simple and symmetrical, with the mechanism feeling dense and precise rather than decorative.",
+    "palette": "Deep charcoal, graphite grey, and pale alloy grey with only slight silver wear on the most exposed edges. Use cool, muted tones and keep the contrast concentrated at the center and the rim fittings.",
+    "details": "The center should be the clearest feature, with a small raised hub and a darker surrounding mass, plus narrow brighter tabs or caps where the atlas regions touch the edges. Let the form feel machined and slightly worn, with crisp chamfers and minimal highlights.",
+    "character": "Small, sturdy, and disciplined, like a functional clockwork bearing hidden inside a larger assembly. It should feel engineered for rotation and load, not for display.",
+    "finish": "Use polished wear only on the contact edges and tiny bright nicks on the outer fittings, leaving the body mostly matte.",
+    "shadow": "Group the underside shading into one or two bold dark shapes so the part stays readable at game scale."
+  },
+  "preserve": [
+    "Single compact mechanical underside piece with a centered circular body.",
+    "Small pale hub at the middle.",
+    "Four edge-placed pale connector regions as laid out by the atlas.",
+    "Overall square sprite with no added openings, ports, or extra appendages."
+  ],
+  "avoid": [
+    "Do not turn it into a toothed gear face, pulley, or full wheel.",
+    "Do not add screws, vents, or holes that the original sprite does not show.",
+    "Do not introduce wood, copper, or decorative ornamentation."
+  ],
+  "faces": {
+    "create:block/pinion_bottom": {
+      "part": "entire bottom face atlas",
+      "direction": "A dark circular mechanical underside fills most of the square, with a small pale central hub and four pale edge tabs or mounts at the mid-sides and corners implied by the layout. The surface should be mostly charcoal with a lighter rim structure and no visible opening or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact physical function of the four pale edge regions is unclear from the sprite alone; treat them as small structural tabs or mounts."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "594cce3e98aff9a67f26a7294a5bae6128fe9cfe5afbee672542c0c3956b24eb",
+    "suggested_materials": [
+      "darkened_steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "1d9bc0451d4b7587f433afebfa6485e9e6f16133b596f501e42035b8914692e2",
+      "art_direction": "df94cf474b8702879c8045b818ebe47a4eb2030f12f12c0a819dd7b8672e100c",
+      "preserve": "ef5b616310a798e5ef7fa7f8fa3230ba2a3dbb11c88b69b6d0f38c608adc1076",
+      "avoid": "465b92e6f370cfc915ece8bbc925bbcf796de49e3478f12f9d777d442bf6593d",
+      "faces": "f0af84f5bf006faea5a14a263ad4954e737f8b6d9ac734d9333584bd99f7065e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "99f9a8873391bbdcd196ce1e9d8a80b8dcede9ebd029107cbcde084d74a40db4"
+    }
+  }
+}

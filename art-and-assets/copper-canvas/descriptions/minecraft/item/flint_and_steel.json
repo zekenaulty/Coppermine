@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/flint_and_steel",
+  "name": "Flint and Steel",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "stone"
+  ],
+  "identity": "A compact flint-and-steel tool: a grey iron striker or frame at upper left and a dark flint piece at lower right, separated with open magenta transparency around them. Its silhouette is a small diagonal handheld icon with no handle, no extra fittings, and the two parts must stay in their original positions.",
+  "art_direction": {
+    "composition": "Paint the iron part as a chunky bent striker with a rectangular loop-like body and a short angled arm, while the flint reads as an irregular faceted lump tucked below-right. Keep the negative space between the two pieces clean and make the whole icon feel compact and readable at inventory scale.",
+    "palette": "Cool grey iron against charcoal-black stone, with bright silver wear on the most exposed edges and a few softer mid-grey planes. Use restrained contrast and a little warmer grey in the iron's inner face so the object reads clearly on any background.",
+    "details": "The iron shows hard angular facets, a darker outer edge, and a lighter central strip where it has been worn smooth. The flint is a blunt, chipped shard with a glossy dark core and small lighter grey faces, with no flame, spark, or extra mark added.",
+    "character": "Sturdy and utilitarian, like a simple struck-together workshop implement. Give it a crisp mechanical clarity rather than a decorative look.",
+    "readability": "Preserve the distinct separation between the upper-left iron form and the lower-right stone form so the tool remains instantly recognisable.",
+    "finish": "Use small controlled highlights on corners and keep the rest matte, with only minimal local shadowing between the two pieces."
+  },
+  "preserve": [
+    "Upper-left iron striker shape with its bent, open form.",
+    "Lower-right flint shard shape and position.",
+    "Transparent empty space around and between the two components.",
+    "Overall diagonal inventory-icon silhouette."
+  ],
+  "avoid": [
+    "Adding a handle, grip, chain, spark, flame, or extra hardware.",
+    "Merging the two pieces into one continuous object.",
+    "Turning it into a full scene or a rendered 3D object."
+  ],
+  "faces": {
+    "minecraft:item/flint_and_steel": {
+      "part": "iron striker",
+      "direction": "A pale grey iron looped piece with a dark outer contour, a vertical body, and a short angled arm, all rendered as flat faceted metal with worn silver edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "53801672eb93af0a69ef07f6c860efecf6c092ad1b7ebc12e1f61567f6078ad0",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "a6040a665e854a8b47804b55a5be3c911f7c82b01fa763d3e8c5a9fd7b0a3d90",
+      "identity": "efe48b9fb9df4376cca0cacc4adaa7eea0c69bececef816d5e2556366219c901",
+      "art_direction": "a5728a9392acf82e7e6d3e38163b94f26ccd581fb5c155e0ee70e5a6951b47d3",
+      "preserve": "a8cb1be92e03cf21dddcfcc3de2ab6b77afbf00a680163941de755c9cea83781",
+      "avoid": "024c044c9abfe7eaa865d764d62921def88988bca43023d33c3ea65c91960d94",
+      "faces": "2455947cd536077e9665fe57784f3f4ce2a50e986d941ce216eb4a2c2b671ee3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

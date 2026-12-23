@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:block/dark_oak_sapling",
+  "name": "Dark Oak Sapling",
+  "family": "flora.plants",
+  "materials": [
+    "bark",
+    "foliage"
+  ],
+  "identity": "A dark oak sapling: a tiny planted young tree with a narrow brown stem and a few clustered dark green leaflets sprouting from the top. It reads as a small upright seedling with open transparent background around it.",
+  "art_direction": {
+    "composition": "Keep the silhouette small and centered, with the stem rising from a slight root flare and the leafy crown branching irregularly above it. Use one clear tufted seedling form rather than a full shrub, with the cut-out empty space doing most of the shape work.",
+    "palette": "Deep forest greens and earthy brown, with the leaves slightly darker and heavier than a typical sapling. Let the stem be a muted bark brown and keep the foliage compact, shadowed, and dense.",
+    "details": "Paint the stem as a simple woody shaft with a slight fork into the leaf cluster, and shape the leaves as chunky overlapping pads with a few darker gaps between them. Keep the sprite crisp and readable at a glance, with no pot, soil patch, or extra decorative growth.",
+    "character": "A hardy, subdued woodland sprout with a dense, shade-loving feel rather than a bright fresh-garden look.",
+    "style": "Use a few bold leaf masses and restrained highlight accents so the sapling feels compact and legible at inventory scale."
+  },
+  "preserve": [
+    "Tiny dark oak sapling silhouette with a short brown stem and clustered green leaves.",
+    "Transparent cut-out around the plant with no container, ground, or added base.",
+    "Single upright seedling read, not a mature tree or bush."
+  ],
+  "avoid": [
+    "Do not add flowers, fruit, roots, potting soil, or any extra branch structure.",
+    "Do not widen it into a shrub-like canopy or change it into a generic leafy plant."
+  ],
+  "faces": {
+    "minecraft:block/dark_oak_sapling": {
+      "part": "entire sapling sprite",
+      "direction": "A compact brown stem rises from the lower center into a small crown of dark green leaf clusters, with irregular leaf blocks spreading left and right and transparent empty space around the plant."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "258f9fc06c8a2f29a64a4fa7749dcf60deeef1c09bff43e80d190b79d628972a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "6199d93969f87bed6b3b833a221711a84a1b893bc389c4cb955baee28a2354d5",
+      "identity": "b1b25b00cc0c8acaddea6e97bed6af0a50943602b3fbee556433f649dae4c30e",
+      "art_direction": "850afced92be523dc1612e87981e6f0e52710858cb363d9ab239eaed718ed5ab",
+      "preserve": "78fde6a45336be6fb974c977f3581761da86bfd9f8d64bda0819bf744a073fe8",
+      "avoid": "89f3285b26e646afa6511b34821eb86946786e87ea293ccdfb6b08e57616b0c0",
+      "faces": "2dc6ffe6cc9606d8adda02e6f787d9deb9c34d9cae24b6cfc5b313736bc1939a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/threshold_switch_front",
+  "name": "Threshold Switch Front",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "redstone",
+    "honey_oak"
+  ],
+  "identity": "A square clockwork threshold switch front: a framed metal face with a central dark red actuation window and a heavy outer border. It reads as a compact industrial control plate mounted flush to a block face.",
+  "art_direction": {
+    "composition": "Keep the centered square layout with a broad pale metal frame around a smaller inner panel and a darker recessed center. Preserve the thick outer border and the low, solid blocky silhouette with no extra levers, sockets or protrusions.",
+    "palette": "Pale grey alloy, muted brass-gold trim, deep red core, and a darker brown support tone at the edges. Use restrained shading with a few warm highlights on the frame and a concentrated shadow in the center recess.",
+    "details": "The inner square should feel like a flush mechanism plate with crisp chamfers and a slightly inset red window or lens at the center. Let the top and bottom edges carry the clearest brass accents, while the side edges stay more alloy-grey and utilitarian.",
+    "character": "Sturdy, precise, and slightly ceremonial, like a factory threshold control meant to be read at a glance. It should feel engineered rather than decorative, with warm brass giving it a crafted Create-machine identity.",
+    "surface_treatment": "Use polished wear on the raised frame edges and darker oiling in the recessed joints, while keeping the center visually distinct as a deep red activation zone.",
+    "graphic_balance": "Keep the face bold and readable at inventory size: large simple shapes, sharp corners, and only a few controlled shadow masses."
+  },
+  "preserve": [
+    "Square 16x16 front-only control face.",
+    "Broad pale metal frame surrounding a centered darker red square.",
+    "Thick outer border and compact industrial silhouette.",
+    "No added openings, hinges, handles, or extra fittings."
+  ],
+  "avoid": [
+    "Round dials, screws, or ornate filigree that are not present.",
+    "Any side-view depth, perspective tilt, or background context.",
+    "Extra symbols, text, or glowing spill beyond the red center."
+  ],
+  "faces": {
+    "create:block/threshold_switch_front": {
+      "part": "full front plate",
+      "direction": "A square alloy control face with a thick warm-brass outer border, a pale grey inner frame, and a centered dark red recessed square set within a slightly darker inner field. The lower edge and upper edge read as heavier trim bands, while the middle stays flat and machine-like with crisp chamfered corners."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the red center is unclear; treat it as a recessed indicator or actuator window rather than a literal opening."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2c45b78e16a0800e783b8166629d5eaa2304225c129d81bb0fcd8a99217a1459",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "e13b8dc64c7011283bc7c2846244c33ec0b3e42806dadd70484755edb0f75069",
+      "identity": "e368c8f5d893d0f0aedb432390039d01dbbb90f72cd953069143d6ec187825b3",
+      "art_direction": "c65b22bff4a420a74c3c87b88827e4e3d79d95b725794e5f74d97f3dfa139a20",
+      "preserve": "53dbd4085494533e1259f5f4832d3c18a6d85bc93cf490c94a781f725f14b540",
+      "avoid": "4b163bb9511d0c06a5b51afb98d2bfcdd9eb650f13b52bb8104bcc3ff6f5c94d",
+      "faces": "424ed48ba93a360c4a5bfdb2347176c09abddae7c8dbf600798f9b6b06b641c7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "bffc7394b33a790c1ca0708ee1d5aaae44ce922d7e2973c668b37fc72cc1eb9a"
+    }
+  }
+}

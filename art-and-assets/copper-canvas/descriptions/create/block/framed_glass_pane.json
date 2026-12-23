@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/framed_glass_pane",
+  "name": "Framed Glass Pane",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "iron"
+  ],
+  "identity": "A thin framed glass pane segment, seen as one narrow vertical strip that runs the full height of the sprite and represents the pane’s continuous edge framing on the connected faces. It is a transparent glass element with a central framed band and no extra openings or hardware.",
+  "art_direction": {
+    "composition": "Paint it as a slim, straight pane with the same narrow framed strip repeating from top to bottom, keeping the strip centered and cleanly aligned. The clear glass should read as a see-through band with a pale metal frame or leading around it.",
+    "palette": "Pale icy glass with cool blue-green tints, a soft minty highlight, and muted grey metal framing. Keep the value range light and airy, with only small darker notes where the frame overlaps.",
+    "details": "Use a crisp vertical spine with subtle segment breaks so the pane feels manufactured rather than organic. The frame should be thin, even, and slightly worn at the edges, while the glass stays mostly clear with faint streaking.",
+    "character": "Delicate and precise, like a light architectural insert in a clockwork conservatory. It should feel clean, engineered, and slightly cool rather than ornate.",
+    "transparency": "Leave the glass portion largely open and luminous, with only soft tint and edge sheen.",
+    "frame": "Keep the bordering strip narrow and rectilinear, with a restrained metal look and no added knobs or hinges."
+  },
+  "preserve": [
+    "A single narrow vertical framed band occupies the centered strip for the full height of the texture.",
+    "The object remains a framed glass pane segment with a transparent interior and thin metal edging.",
+    "No new openings, fittings, or decorative motifs should be added."
+  ],
+  "avoid": [
+    "Do not turn the strip into a solid bar or opaque column.",
+    "Do not add hinges, latches, handles, or extra panel divisions beyond the original framed band."
+  ],
+  "faces": {
+    "create:block/palettes/framed_glass_pane_top": {
+      "part": "center vertical pane strip",
+      "direction": "A slim transparent glass band runs straight from top to bottom through the middle, bordered by a narrow pale frame or leading on both sides. The clear area stays mostly open, with faint cool streaks and a clean manufactured edge."
+    }
+  },
+  "shared": [
+    "create:block/palettes/framed_glass"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5fe8952c631818fc7d2872b76126dd6064cdb83a23bba32e0f7b86a0d76076ed",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "55ac163551986816adfbf754cc65e983b241014c5789429bf40a58de3bf44809",
+      "identity": "4bad314a3a08a7f7b7b19867ac0efc485cb594d0bc6465a578957cee829c26bb",
+      "art_direction": "985530b7b80bfdc5ee205bb670d168dd0e0ec44e9d79261b294d5281e7524144",
+      "preserve": "35463078e1a61aa8536d8f55adfba9fbcc9159c0deff5b5a378dcb4be5ab548f",
+      "avoid": "87d241a7399fbd42f75f47233c75924320cca15491dc7d9c3dd98a8d578b2261",
+      "faces": "ee178509c18161b625dd11573b201cd4ce5581cf5f07b7a2c274960b6ddebf71",
+      "shared": "26d22a123e670c359ac54da8f28a7edd258b073ad0ff810bf31aadec4a6a5363",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/spawner",
+  "name": "Monster Spawner",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "redstone"
+  ],
+  "identity": "Monster spawner: a small cubic cage block with a dark hollow center and a floating, caged core implied by the sprite's empty middle. Its silhouette is an open iron-and-stone grid with bright magenta energy at the corners and around the ring, readable as a hostile spawn device.",
+  "art_direction": {
+    "composition": "Build the texture as a symmetrical metal lattice wrapped around a central void, with four bright corner masses and a darker recessed middle. Keep the open cage shape and the square ring structure clear at a glance.",
+    "palette": "Cool blue-black shadows, graphite and pale alloy midtones, with sharp electric magenta highlights and a few deep violet recesses. The accents should feel unnatural and energized against the restrained metal body.",
+    "details": "Use chunky, blocky bars and inset shadow shapes to suggest a heavy cage without filling the center. The surface should feel worn and mechanical, but the glow reads as trapped power rather than visible flames.",
+    "character": "An ominous clockwork prison for hostile energy, more industrial than arcane. It should feel cold, contained, and a little unstable.",
+    "energy": "Place the brightest magenta only in the repeating square nodes and inner ring segments, as if power is pulsing through the frame.",
+    "depth": "Keep the middle as a dark open cavity with only faint internal structure, so the block still reads as a spawner rather than a solid machine."
+  },
+  "preserve": [
+    "Cubic spawner block with the same open lattice silhouette on all sides.",
+    "Dark central hollow/opening at the middle of the block.",
+    "Bright magenta accents positioned as a repeating ring and corner nodes, not random markings.",
+    "Strong symmetry and a readable cage-like structure from every face."
+  ],
+  "avoid": [
+    "Adding pipes, vents, lenses, or extra ports.",
+    "Turning the center into a solid core or visible mob cage image.",
+    "Replacing the square ring pattern with symbols, runes, or organic shapes."
+  ],
+  "faces": {
+    "minecraft:block/spawner": {
+      "part": "full block shell",
+      "direction": "A square cage face of dark blue-black metal with a bright magenta ring pattern around a recessed central void; the corners and edge nodes carry the strongest glow, while the middle stays open and shadowed."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "82efc3638c76b70c1509fa959acaadea4cfbecd462a9de0e895d6eb5100088f4",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "edb85dfb6d1dd9f66970dfaf0475aefaf6613fd24317b4d7eb8a7d05f52dd49a",
+      "identity": "5a7746479f51d411d90bb9424bcd9304be58fc076edbf19439bccf2c285e3b99",
+      "art_direction": "e6e0c7e46cf541408caf271ece57162df1662eb3cb6086df275cba45c2c17769",
+      "preserve": "fc9ddb26f77a125c8df8640b59741246b95e6d9e5f467b11ced47f6017ce90ca",
+      "avoid": "4319df69a6b2e6583b66947284136dcd9a15330c24e1e4e2306e537bda729cd0",
+      "faces": "77a72f8c63ce34a00ac55acc3387f07d6881c6082ef64f854cf59281f334bd53",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

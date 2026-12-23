@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/clock_10",
+  "name": "Clock 10",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "stone",
+    "glass"
+  ],
+  "identity": "A small round hanging clock face, shown front-on as a single inventory icon with a gold rim, blue upper dial field, dark left-hand shadow block and a yellow right-hand time field around a central dark pivot. It reads as a classic clock because the dial is circular, centered, and divided into distinct coloured regions under the rim.",
+  "art_direction": {
+    "composition": "Paint it as a compact circular medallion with a thick warm gold bezel encasing a flat dial, keeping the strong left-dark/right-bright division and the tiny central hub. Use clean chunky shapes and soft painted shading so the face stays readable at icon scale.",
+    "palette": "Bright yellow gold, amber-brown edge shadows, a clear cobalt-blue upper field, deep charcoal on the left, and a warm pale yellow time field on the right.",
+    "details": "Keep the bezel as the dominant outer ring, with the interior broken into four simple painted zones and a small dark center point. Leave the edges crisp and slightly faceted, with no extra hands, numerals, or surface clutter.",
+    "character": "A bright, mechanical, slightly whimsical timepiece with jewel-like colour blocking and a sturdy brass-clockwork feel.",
+    "lighting": "Use even frontal light with only tiny contact shadows under the rim and around the center hub.",
+    "style": "Let the gold read as polished metal while the coloured dial areas stay flat and enamel-like."
+  },
+  "preserve": [
+    "Circular front-on silhouette.",
+    "Thick outer gold rim.",
+    "Central dark pivot point.",
+    "Blue upper dial area, dark left area, yellow right area, and golden lower banding as the visible state cues."
+  ],
+  "avoid": [
+    "Hands or numerals.",
+    "Extra rings, knobs, or side hardware.",
+    "Perspective tilt or a 3D scene."
+  ],
+  "faces": {
+    "minecraft:item/clock_10": {
+      "part": "inventory icon face",
+      "direction": "A round gold-rimmed clock dial with a blue upper field, a dark charcoal block on the left, a bright yellow field on the right, and a warm gold lower arc around a small dark center pivot."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "58f3ea183056e4a5fa6a8cce45e2f2898fd4497dc51e9e8cac6e15b76e709cde",
+    "suggested_materials": [
+      "enamel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "df81304f6c8ede1eef5b69087c345bc47e09b10dcf00858f45863d8b7d9ecce7",
+      "identity": "bb3cc067b09301688fba8aa6dc2914b9bc05e7a148b2eeecc648e5a31655bb07",
+      "art_direction": "4f781ce45bf46b690012f1b40f038eb10097baec25977628c259e91a84cf6ac0",
+      "preserve": "02f32d46acf3da467f12187d2c58cf2a2b3f7ef9ae11ec0b2b5209aa665b9be7",
+      "avoid": "df4265f33b26b61f72d38d1d1839ce61a299c6c9f228b0db794c06efafe73697",
+      "faces": "ccfb825bb084f76b3e8e591a10109b6af291ab6d88ca072819ec4ebf47b7845d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

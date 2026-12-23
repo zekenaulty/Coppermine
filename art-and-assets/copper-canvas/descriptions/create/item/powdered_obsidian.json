@@ -1,0 +1,57 @@
+{
+  "asset": "create:item/powdered_obsidian",
+  "name": "Powdered Obsidian",
+  "family": "items.materials",
+  "materials": [
+    "crystal",
+    "netherrack",
+    "stone"
+  ],
+  "identity": "A small pile of powdered obsidian, shown as an irregular mound of dark violet-black dust with angular clumps and stepped facets. It reads as a loose material item with no container, handle, or separate parts.",
+  "art_direction": {
+    "composition": "Build the sprite as a compact heap with chunky triangular clods rising to a slightly taller center and falling to a broad base. Keep the silhouette asymmetrical and porous, with a few sharp-edged highlights and deeper voids between clumps.",
+    "palette": "Near-black obsidian violet with muted plum midtones, deep indigo shadows, and tiny cold lavender highlights. Use a restrained, low-lustre finish so the pile feels dusty rather than glossy.",
+    "details": "Suggest fractured granules, soot-dark seams, and a few faceted mineral glints embedded in the mass. Keep the edges broken and grainy, with no liquid shine and no hard outline around the whole pile.",
+    "character": "Dense, volatile, and slightly magical, like shattered volcanic glass ground down to a heavy powder.",
+    "lighting": "Keep the lighting even and flat, with only small contact shadows tucked beneath overhangs in the pile."
+  },
+  "preserve": [
+    "Single loose pile centered in the square sprite.",
+    "Irregular mound silhouette with a taller top cluster and wider lower base.",
+    "Dark purple-black body with a few bright violet facets and shadow pockets.",
+    "Transparent background around the object; no added container or emblem."
+  ],
+  "avoid": [
+    "Do not turn it into a bottle, dust cloud, crystal, ingot, or block.",
+    "Do not add fire, smoke, runes, labels, or a surrounding frame."
+  ],
+  "faces": {
+    "create:item/powdered_obsidian": {
+      "part": "inventory icon",
+      "direction": "A compact heap of dark powdered obsidian clods, stacked into a jagged mound with angular highlights and deep shadow gaps. The sprite shows only the loose material itself, with transparent empty space around it and no opening, fire, or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "de09d4ff846399c6acf90a3cd766c98919597ac6945e6bdeb370ae33e3d79faa",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "3409f0f3d4f90449eb49f424db7198c0568c1de27c00873267eea9ae29565732",
+      "identity": "35f1ddb16e1bc9ef01385e04a23af4a2639a842d0ce778e5b163b4dbed1fa92b",
+      "art_direction": "29cb263b8d62d02123f2e70826b3a1948018833f3a987095ff98ab32123c33b6",
+      "preserve": "02263d24af5f08085dd5080f66aa2692a83f4ac01ed2b62b11d50b137dc5dc12",
+      "avoid": "fe652f2979f54fe24709fb071d725b676646ce7f97184135faabd7df103731e8",
+      "faces": "68423c1c618d5afbb815ae9daef06939d19789cebd7e2ae5dd09299ed608fa66",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

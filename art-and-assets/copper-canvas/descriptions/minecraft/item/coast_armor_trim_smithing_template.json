@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/coast_armor_trim_smithing_template",
+  "name": "Smithing Template",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "crystal"
+  ],
+  "identity": "A smithing template item, a small rectangular plate with a clipped upper-right corner and a little stepped protrusion at the lower-left. It reads as a layered metal pattern card with a pale inset emblem and dark edge masses.",
+  "art_direction": {
+    "composition": "Front-on inventory icon with a chunky diagonal silhouette, dark outer body, and a pale central inset that breaks into a bright aqua vertical accent. Keep the clipped corner, the lower-left notch, and the stacked blocky facets that make it instantly read as a template item.",
+    "palette": "Cool graphite and slate-grey with pale alloy highlights, a small band of icy cyan, and tiny light-grey glints. Shadows stay deep but compact, with the brightest note reserved for the inset stripe and the upper-right cap.",
+    "details": "Paint the object like a crafted metal pattern token: smooth worn planes, crisp chamfered edges, and a few hard-edged highlight patches around the inset. The center should feel like a decorative template mark rather than a window or hole, with no added symbols or text.",
+    "character": "Precise, utilitarian, and slightly ceremonial, like a machinist’s pattern plate kept in a tool chest. Let it feel engineered but special, with clean massing and a cool workshop sheen.",
+    "readability": "Preserve the strong diagonal silhouette and the clipped top-right corner so the item is recognizable at inventory scale.",
+    "surface": "Use broad matte planes for most of the body, then sharpen only the edges and the inset to keep the sprite legible and refined."
+  },
+  "preserve": [
+    "Rectangular template shape with a clipped upper-right corner",
+    "Small stepped protrusion at the lower-left",
+    "Dark body with a pale inset region near the upper half",
+    "Diagonal, chunky silhouette and overall item proportions"
+  ],
+  "avoid": [
+    "Adding any new holes, sockets, straps, or functional openings",
+    "Turning the pale inset into text, a symbol, or a separate loose gem",
+    "Making it look like a flat sheet without thickness cues"
+  ],
+  "faces": {
+    "minecraft:item/coast_armor_trim_smithing_template": {
+      "part": "main template body",
+      "direction": "A dark slanted plate made of cool grey iron-like mass, with faceted edges, a clipped upper-right corner, and a small blocky protrusion at the lower-left. A pale inset shape sits in the upper-left to center area, crossed by a narrow cyan vertical accent and capped by a light grey corner highlight."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original emblem reads as a patterned inset with a cool cyan stripe; its exact material function is ambiguous, so keep it decorative and compact."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b80af554ef7213ff3ad04f050e934b47fc0d54da33199e96c0a523ef1e262457",
+    "suggested_materials": [
+      "tinted alloy"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "814afaaea1940c34dd9d518e05af8880e6c6093b5f2619d19f5733b543581952",
+      "identity": "8a1c1edb7181d1d5ed14802d612675d86fb3bff074d94e54ac30f8afaa22d5bf",
+      "art_direction": "fb3ee856c240d5f2c7086a7ab716367063e63fd3e750d25b0aa7c698eaec1ade",
+      "preserve": "dc300abb1904a9e0f75fae70b198f179dcc46b82ba941fd8622b61924f28c539",
+      "avoid": "24d4b83499d4a47530d853cf769f0935a5290c4237bd85cc50e0088e55b9ab08",
+      "faces": "af9facd02c17f0f6cff3c55290656d01adbea12c880125dcef495d0ea1290271",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f1976be951a1111689082fe552927596a4111e77f802f115f6ffe23fa81be9d4"
+    }
+  }
+}

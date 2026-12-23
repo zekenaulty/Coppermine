@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/destroy_stage_6",
+  "name": "Destroy Stage 6",
+  "family": "effects.overlay",
+  "materials": [
+    "stone",
+    "andesite_alloy"
+  ],
+  "identity": "A translucent block-breaking crack overlay at destroy stage 6, with jagged dark fracture lines scattered across the square and no solid object of its own. The cracks leave large empty gaps so the underlying block remains visible through the magenta-tinted sprite.",
+  "art_direction": {
+    "composition": "A sparse network of broken angular fissures crosses the canvas, with one heavier broken path near the upper left, a central vertical break, and several smaller hooked fragments around them. The marks should read as floating damage only, not as a framed object or surface.",
+    "palette": "Use dark graphite-grey crack lines with a few lighter grey breaks and hard edges, leaving the rest fully transparent; the pack’s preview magenta should remain only as the transparency key, not as painted color. Keep the marks compact, sharp, and strongly contrasted so the damage reads instantly at small size.",
+    "details": "Paint the fracture segments as chunky stepped shards with occasional one-pixel protrusions and small dead ends, keeping the spacing uneven and the gaps large. The overlay should feel like a partial shatter web with no border, no texture fill, and no repeated motif beyond the damage marks themselves.",
+    "character": "Severe but readable breakage, like a worked stone or alloy surface starting to split under stress. Crisp, mechanical cracks with a few broken offshoots give it a clockwork-world feel without implying a specific block material.",
+    "transparency": "All non-crack pixels should be transparent; only the damage marks are visible.",
+    "stroke_quality": "Use confident dark contours with small jagged breaks and a few lighter inner highlights to keep the cracks legible."
+  },
+  "preserve": [
+    "Keep the sprite as a pure damage overlay with no solid base shape.",
+    "Keep the crack marks in the same general places and at roughly the same scale as the original.",
+    "Keep the large transparent areas and the irregular, non-symmetrical fracture layout.",
+    "Keep the image readable as destroy stage 6 specifically, not as a full block or item."
+  ],
+  "avoid": [
+    "Do not add borders, frames, glow, text, or background fill.",
+    "Do not turn the cracks into a web, starburst, or spider pattern.",
+    "Do not introduce ports, seams, handles, or any object silhouette."
+  ],
+  "faces": {
+    "minecraft:block/destroy_stage_6": {
+      "part": "damage overlay",
+      "direction": "A sparse cracked pattern of dark fracture lines with a few lighter grey chip accents, floating on full transparency across the square."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6efe634acff908fbe89a0389328e78ed385863b15ddac9014060305effb36d1a",
+    "suggested_materials": [
+      "glass"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "c4ff997944dd8e9fae4f312473ef5373d941aa5cfd765aa6ccfdf3230e48f011",
+      "identity": "334ff169668fbbf0bec4623a6c83c7244b910f2d7f743b6297e5b341c3ebd68e",
+      "art_direction": "7a132b39399d6c84fac2d6c498ed710cbd14f1cf0c861cbd16f4bd4cd6d5896d",
+      "preserve": "4dd717952c08416d54454a46a9b4b8db73007a042af35b1ddcd7b7911775198d",
+      "avoid": "e2caa778de571b43ba2f85e5f8514547d02ea704fffd56f02367b5c1a8663e6a",
+      "faces": "05937f7fa53fb3d1a6bdeb283b8fb64b9e69ad67f99199b604f6fcb92a052a49",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

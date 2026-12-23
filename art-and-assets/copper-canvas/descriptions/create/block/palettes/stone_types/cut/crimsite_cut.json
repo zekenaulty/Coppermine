@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/palettes/stone_types/cut/crimsite_cut",
+  "name": "Crimsite Cut",
+  "family": "terrain.rock",
+  "materials": [
+    "netherrack",
+    "stone"
+  ],
+  "identity": "A cut crimsite stone block: a full cube of dressed crimson rock with no openings, fittings, or distinct top/bottom features. Its single texture covers all six faces identically as an even repeatable stone surface.",
+  "art_direction": {
+    "composition": "Build a compact mineral surface of broad faceted planes and soft chipped patches, keeping the block visually heavy and uniform across every face. Let the pattern read as carved stone rather than fabric or ore, with no directional motif.",
+    "palette": "Deep wine red and dusty crimson with darker plum shadows and a few muted rose mids; keep the overall value low and saturated, with only subtle variation between tiles.",
+    "details": "Use chunky angular stone patches, small irregular pits, and quiet seam-like transitions between tonal masses. The surface should feel cut and polished enough for a building block, but still rough and natural, with no visible cracks large enough to become a landmark.",
+    "character": "A stoic, dense crimson stone with a warm subterranean feel, more refined than raw netherrack and less glossy than metal. It should read as a clean cut building material for the Create palette.",
+    "surface_rhythm": "Repeat the stoney patchwork evenly so the block tiles cleanly, avoiding any obvious central motif or border.",
+    "lighting": "Keep illumination flat and neutral, with only small local shadow shapes inside the material forms."
+  },
+  "preserve": [
+    "Single cube block with one texture applied uniformly to all six faces.",
+    "No openings, hardware, seams, or face-specific features.",
+    "Original crimson block silhouette and dense mineral character."
+  ],
+  "avoid": [
+    "Wood grain, brick courses, metal sheen, or visible mortar.",
+    "Large cracks, veins, crystals, or ore flecks that imply a different block type.",
+    "A framed, beveled, or ornamental look."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/cut/crimsite_cut": {
+      "part": "entire block surface",
+      "direction": "A seamless cut-stone face of mottled crimson mineral blocks, with darker plum patches and softer rose highlights arranged as an even rocky pattern. No openings or distinct subparts are shown; it is a flat, continuous cube surface repeated on every side."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "68f5c09fa12dc23e49bd8d4c5a1af40ab861e07d8b276a208c49da941370fcc6",
+    "suggested_materials": [
+      "crimsite"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "f0e243c4125b1320a86483b8964b0bce86733d2fa7cd30c4d6c631124dbb97b1",
+      "identity": "c132d2e1dd82241a8353a29fe36bffb2318ec7119ea080b232776790adb988fe",
+      "art_direction": "eec0771a6d1e87767dc20948c36f43a5dbcb37fb94a04f460299ee22a8ba7ba5",
+      "preserve": "566efdd5e9901e2600ca50ed181dcfa1c215b63e68bfcc85d3afb40bdbabf789",
+      "avoid": "209a327d9d84a597c58653671969bdad9d5ab94feae62b6d167d7706b395cacf",
+      "faces": "16728f1b9e7fc7c9ce772cc5376f8e93252e44820ff1c5f50c0a6ab05964ee4f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

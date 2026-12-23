@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/golden_helmet",
+  "name": "Golden Helmet",
+  "family": "items.wearables",
+  "materials": [
+    "gold"
+  ],
+  "identity": "A golden helmet item icon: a rounded open-faced helm with a broad crown, side flanges, and a dark empty interior opening at the bottom center. Its silhouette is squat and symmetrical, with the lower rim dipping in the middle and the sides extending downward around the face opening.",
+  "art_direction": {
+    "composition": "Paint it as a compact front-on wearable icon with a thick gold shell, a bright central forehead plate, and darker side bands that wrap down beside the opening. Keep the lower face opening clearly hollow and unfilled, with the helmet reading as a single solid object rather than a detailed character prop.",
+    "palette": "Rich yellow gold with buttery highlights, deeper amber shadows, and a small pale gleam across the crown.",
+    "details": "Use chunky faceted planes and clean inked edges to show the helm's curvature, with the brightest area centered high on the front and the darkest tones tucked inside the opening and under the rim. Preserve the simple blocky profile and the distinct side drops that frame the open bottom.",
+    "character": "Noble and sturdy, like a ceremonial guard helm rendered in polished gold rather than a thin sheet of metal.",
+    "lighting": "Keep the highlight controlled and metallic, with no glow or magical aura; the shine should come from polished surface planes only."
+  },
+  "preserve": [
+    "Golden helmet item icon",
+    "Open-faced helmet shape",
+    "Rounded crown with broad sides",
+    "Dark hollow opening at the bottom center",
+    "Symmetrical front-on silhouette"
+  ],
+  "avoid": [
+    "Adding a visor, crest, plume, gems, or engravings",
+    "Closing the face opening or turning it into a solid cap",
+    "Changing the helmet into a full body armor piece"
+  ],
+  "faces": {
+    "minecraft:item/golden_helmet": {
+      "part": "entire item icon",
+      "direction": "Front-on helm silhouette with a bright gold crown plate, darker gold side flanges, and a central dark opening beneath the rim; the top reads as a simple rounded cap, while the lower middle stays hollow and shadowed."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d30bcfa2d60a84e335ca721e7729be23e7082a0fc3dfe49af142abd90cb1d932",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "ffa94ea444e5ac43a3b31aa2c17b81a8dc115dda4ca18f7748bfe7533b2079fd",
+      "identity": "bf770f613a78b73ff60794f74956bb4db0d8255eb6157d32a1e3ae675e5a2c7c",
+      "art_direction": "4b9509372d68789cb7d9fa86f394214baaf0427dec767ef9da0e994bc469b53f",
+      "preserve": "7cf1c6adfdceea8e4807d412860d394139beadc5f682c94dbca866eb8102cd84",
+      "avoid": "8f61310f2414cad9f80b21e542fbeedd1f6ca8260150d712ef6e5865ff6f829c",
+      "faces": "b51ec96e917d57edd1d678fa9caa22465c23bb7304421a209d5dff4d944e8b11",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

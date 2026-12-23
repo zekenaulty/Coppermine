@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/recovery_compass_11",
+  "name": "Recovery Compass 11",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "copper",
+    "crystal"
+  ],
+  "identity": "A small handheld recovery compass seen as an inventory icon, with a dark circular compass body, a bright cyan needle crossing the centre, and a pale silver top marker. The silhouette stays round and compact with the needle and rim details fixed in place.",
+  "art_direction": {
+    "composition": "Paint it as a single clear object with a heavy metal ring, a dark inner face, and a luminous needle bar running through the centre. Keep the form flat and emblem-like, with crisp edge contrast and a few bright accents for readability at icon scale.",
+    "palette": "Cool iron greys and near-black core tones, sharpened by cyan-blue glow and a few pale silver highlights. Let the colour contrast do most of the legibility, with only small warm hints if needed.",
+    "details": "The outer ring should read as a worn compass casing with segmented metallic facets and a slightly brighter lower arc. The centre is a dark glassy or enameled disk cut by a bright cyan crosspiece and a small white highlight at the top and bottom.",
+    "character": "Precise, mechanical, and a little mysterious, like a navigation instrument charged with rescued-memory energy. It should feel engineered rather than magical misty.",
+    "readability": "Keep the cyan needle and pale top marker unmistakable at a glance, because those are what make the item identifiable.",
+    "finish": "Use sharp ink contours and compact shadow blocks, but avoid heavy glow spilling beyond the compass body."
+  },
+  "preserve": [
+    "Small round compass silhouette.",
+    "Dark circular face with a bright cyan needle element across the middle.",
+    "Pale silver highlight/marker at the top and a matching bright accent lower in the icon.",
+    "No extra handles, straps, or openings; the item remains a sealed compact device."
+  ],
+  "avoid": [
+    "Do not turn it into a full pocket watch, map, or lantern.",
+    "Do not add text, runes, or new mechanical appendages.",
+    "Do not widen the glow outside the object’s own shape."
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_11": {
+      "part": "inventory icon",
+      "direction": "A compact circular compass body with a dark central disk, a bright cyan horizontal needle-like bar through the middle, and pale silver highlights at the top and lower edge of the ring."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the rim reads as dark metal with pale highlights; iron is the safest choice, with a slight crystal-like gleam for the bright centre accents."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ae9368d1e740194943b6d2c59e0d8dfbea160fdebefd6b6a3d62f621601bdb7f",
+    "suggested_materials": [
+      "tinted glass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d9e563a4a5086288a55efaa56621a79a796852cf4bf1f4b2064e95446762c685",
+      "identity": "19da91b64d5e23b89e4e491d8726e7ee9299f734db889508ad42d26bf5d89584",
+      "art_direction": "323c62579fd6f61520599a8046e625cbd6a241bf1601077f651fb00bda875c14",
+      "preserve": "e525f9837ff66502965da915f0c8a2b3ae58c441a9072f538af529a9bf876477",
+      "avoid": "e37d17bf353468aa8633f96a81586148e769b88bfcda045996738f53fda3162a",
+      "faces": "00b712e0a174528254559e573a0a38290084a0b3a9196cd71a4665a9b59959dd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8a8930080ea61ba7f3fb7c7622c6d39e38b70fca23b6e0e37633ea9a8f3fe77a"
+    }
+  }
+}

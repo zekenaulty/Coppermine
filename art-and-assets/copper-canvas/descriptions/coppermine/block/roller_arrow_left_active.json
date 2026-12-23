@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:block/roller_arrow_left_active",
+  "name": "Roller Arrow Left Active",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "crystal"
+  ],
+  "identity": "A square roller direction marker with a left-pointing arrow, framed by a dark mechanical border and a centered arrow body. It reads as an active state because the arrow is lit in pale teal against the darker field.",
+  "art_direction": {
+    "composition": "Keep the flat 16x16 square as a compact sign-like plate: a darker outer frame, an inner inset field, and a single leftward arrow symbol centered slightly low. The arrow should stay bold and immediately readable, with the active highlight concentrated in its shaft and head.",
+    "palette": "Deep teal-green ground, dusky copper-brown framing, and a bright aqua-teal active arrow with small pale highlights. Use subdued shadows and a warm metallic accent so the marker feels like clockwork hardware rather than a luminous icon.",
+    "details": "The sprite shows a dark, nearly square plate with a lighter inset border forming a rounded rectangular track around the arrow. The left-pointing arrow is simple and blocky, with a bright cyan-teal lower segment and a darker upper body, while the surrounding corners stay heavy and muted.",
+    "character": "Functional, industrial, and crisply directional, like a copperworks machine indicator. It should feel sturdy and readable at a glance, with a subtle energized state rather than a magical glow.",
+    "shape": "Preserve the single left-pointing arrow silhouette and its centered placement within the square frame.",
+    "state": "Keep the active version visibly brighter in the arrow area than the surrounding plate, but avoid adding any halo beyond the block shape."
+  },
+  "preserve": [
+    "Square 16x16 icon format.",
+    "Single left-pointing arrow as the only functional symbol.",
+    "Dark outer border with an inset inner frame.",
+    "Active teal highlight on the arrow area.",
+    "No extra ports, text, or secondary symbols."
+  ],
+  "avoid": [
+    "Do not turn it into a full panel with buttons or vents.",
+    "Do not add perspective, bevel depth, or a glowing spill outside the square.",
+    "Do not replace the arrow with a different direction or curved motif."
+  ],
+  "faces": {
+    "coppermine:block/roller_arrow_left_active": {
+      "part": "roll direction marker north",
+      "direction": "A single flat square marker plate: a dark mechanical field with a copper-brown border, a pale inset rectangular track, and a left-pointing arrow set low in the center. The arrow body is the active element and should be painted in brighter aqua-teal with a slightly darker upper arm and a lighter lower highlight."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "36674c284038b6b12e0796321155d14f51197ebb7bd50f72a8805060c3d2d207",
+    "suggested_materials": [
+      "painted_steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "a303ce8f33bd96eff51cbcddc9b6e94aebed375e639e82fc253d707dff36500f",
+      "identity": "61b1d20d2685fe5e93f23265aedcf307c7ed10ca5a012432db72c7ef9a52edb6",
+      "art_direction": "c894627923d3a162f74cb08e62483dfab09397b360b3d5a98f5fe84a920bf2f8",
+      "preserve": "34bae779f8188466aa637dd4c7e5d16e6d97cdbb0c010e5b14522169db2539ee",
+      "avoid": "0dfe7e7b136dd21a368cdaee45a39c2301d6c64a81b912449ce629194bdb9f44",
+      "faces": "2fd554b00e601a7b57aa46f1ccb10af0e137cebac7044bd559f6d64900c4286a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

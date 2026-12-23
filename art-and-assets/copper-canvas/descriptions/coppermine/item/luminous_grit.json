@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/luminous_grit",
+  "name": "Luminous Grit",
+  "family": "items.materials",
+  "materials": [
+    "gold",
+    "stone",
+    "crystal"
+  ],
+  "identity": "A small loose pile of luminous grit: scattered chunky mineral pieces arranged as a compact, uneven mound with a few separated specks around it.",
+  "art_direction": {
+    "composition": "Keep the sprite as a clustered nugget pile with irregular stepped silhouettes and a few tiny satellites, not a single fused lump. Make the pieces read as faceted mineral fragments with bright exposed tops and darker undersides.",
+    "palette": "Use warm amber-gold, pale yellow highlights, and deep brown shadow planes, with one or two cooler dark core notes for contrast. Let the glow feel mineral and contained rather than magical mist.",
+    "details": "Each fragment should have blocky, pixel-stepped edges, sharp highlight corners, and small shadow pockets where pieces overlap. The overall read is a sparkling ore-like scatter, with clear separation between nuggets and empty space.",
+    "character": "Compact, precious, and slightly rough, like mined fragments that still catch light even in shadow.",
+    "shape_language": "Preserve the low, asymmetrical heap and the handful of detached flecks around it.",
+    "lighting": "Emphasise bright upper facets and deeper brown occlusion in the gaps so the pile feels dimensional at icon size."
+  },
+  "preserve": [
+    "Loose pile silhouette rather than a single gem or ingot.",
+    "Multiple separate fragments with visible gaps between them.",
+    "Tiny outlying specks around the main cluster.",
+    "Transparent background around the pile."
+  ],
+  "avoid": [
+    "Smooth round beads.",
+    "A cloth sack, container, or any support beneath the grit.",
+    "Sparkles, aura, or flame effects outside the fragments themselves."
+  ],
+  "faces": {
+    "coppermine:item/luminous_grit": {
+      "part": "The whole inventory icon: the main cluster of grit pieces and the few detached specks around it.",
+      "direction": "Front-on sprite view; paint each nugget as a separate faceted mineral chip with bright top planes, darker side planes, and small contact shadows where pieces touch."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "83623f2b75af288565102522fadadedfb2995dbd57c2a95a4d14947f46da44e7",
+    "suggested_materials": [
+      "luminous mineral"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "1ebb63dcd96971912eb7d361d05eabdcad5e64be14afcc72622e30c4bc81bcb5",
+      "identity": "b36b7baf2dfd12e35e4018b91155f277578b9dab91ce769d62972b345569b81a",
+      "art_direction": "e8cc544384812df36cbada886eca1fe49389d9cfda466b416c0b0b46dd9e6aec",
+      "preserve": "da23a57400dc684259e6cf93ac0074d2a29afdd49144f7b68d4ce78f6414fe46",
+      "avoid": "d710d0c9adc09463a9d29041eef14abcad8968c76a2b939232c52899ccee3048",
+      "faces": "6f67a11e9d98bc43fee16c489aa7471f47b5117a2b415bed2438826026ac8ede",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

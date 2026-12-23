@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/blaze_inert",
+  "name": "Blaze Inert",
+  "family": "machinery.create",
+  "materials": [
+    "netherrack",
+    "gold"
+  ],
+  "identity": "An inert blaze core: a compact floating ember-like cube with a dark body, a brighter heated face on one side, and a pale glowing patch on the top. It has no visible limbs or openings, just a simple elemental silhouette with each face carrying its own heat pattern.",
+  "art_direction": {
+    "composition": "Paint it as a small clockwork ember block with layered molten surfaces and hard-edged shadow shapes, keeping the cube-like mass centered and readable on all faces. Use a darker core with a brighter heated cap and side glow, so the object feels dormant but still warm.",
+    "palette": "Deep maroon, burnt umber and smoky wine-red with accents of amber, peach-orange and a small pale yellow heat flare. Let the brightest notes sit in the top and the left-facing glow, while the rest stays dark and earthy.",
+    "details": "Keep the sprite as a simple opaque glow-core with no new hardware, joints or apertures. Preserve the separate face treatments: a bright top patch, a warmer north face, and darker side and bottom faces with softened molten transitions.",
+    "character": "Dormant, smoldering, and a little mechanical rather than living, like a furnace ember waiting to be reawakened.",
+    "surface": "Blend faceted heat bands into the dark body with crisp comic-style contouring and a few soft luminous steps, avoiding smooth gradients.",
+    "lighting": "Concentrate the hottest colour in compact patches only; the object should read warm without casting any halo beyond its own silhouette."
+  },
+  "preserve": [
+    "Cube-like blaze silhouette with one clearly brighter top face.",
+    "Distinct face layout: top, north, and side areas each carry different heat intensity.",
+    "No limbs, rods, eyes, ports, or openings; the object remains a sealed inert core."
+  ],
+  "avoid": [
+    "Any flames extending outside the block outline.",
+    "Mechanical fittings, vents, or grates not present in the sprite.",
+    "Complex surface motifs or repeating decoration across all faces."
+  ],
+  "faces": {
+    "create:block/blaze_inert": {
+      "part": "south, east, west face regions of the inert core",
+      "direction": "These visible side regions should be painted as dark smoked-red body mass with uneven ember patches, with the warmer highlight concentrated toward the upper edge and a deeper maroon base below."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the bright top patch represents exposed heat or a crusted ember surface."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1ea1001fdc6bac9c8b8393b22718b59fb8860ae68c0bc900e6e957b3c487bfb1",
+    "suggested_materials": [
+      "emberstone"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "b8299e6f9f8960c6ee30d811e6ec914cd506bc51bb605eab89b5eab3b51db151",
+      "identity": "c92eca8b2c2f365099e5380c553388c32a32830a76a0875f78cc1d1e8eea21f2",
+      "art_direction": "1ebb37f4973f812ec7543ef00643514f07d8ca1e1321040092d4288e6232ef4f",
+      "preserve": "ad4e1441793eddfbb74137dffe3b6126ed0eebaa83f8a810a42c9d6d697088ae",
+      "avoid": "fd039f4845040896266fe7902ba0743a2417f047c335acd87b195f5dbdbfaad7",
+      "faces": "b7598da0eb116b388287591b9063af32de3b5cb2d2be4848fbbda82cb72e6a2a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "3a245f68b00f20362b85af6601089e51e6f6016e6fae6851e4b857bb53d0f50a"
+    }
+  }
+}

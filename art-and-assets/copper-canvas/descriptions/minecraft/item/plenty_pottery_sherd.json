@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/plenty_pottery_sherd",
+  "name": "Plenty Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A single broken pottery sherd, shown as an irregular shard with chipped, asymmetrical edges and a slightly tapered upper-right corner. It reads as a flat inventory icon for a pottery fragment, with no holes, fittings, or separate parts.",
+  "art_direction": {
+    "composition": "Paint it as one solid shard filling the sprite, with chunky broken contours and a few stepped planar breaks to suggest a fractured ceramic piece. Keep the silhouette compact and angular, with the largest mass sitting low-left and a smaller rise toward the upper-right.",
+    "palette": "Use muted terracotta browns and clay reds with deeper umber shadows in the recesses and along the broken edges. Keep the colour low-saturation and earthy, with only slight value shifts for the worn planes.",
+    "details": "The surface should feel like fired clay with soft matte grain, subtle flecks, and a few darker scuffs where the shard has aged. Let the interior read as uneven broken ceramic rather than decorated pottery, with hand-painted shadows grouped into simple blocks.",
+    "character": "A humble, excavated relic: dry, heavy, and a little rough around the edges. It should feel archaeological and practical rather than ornate.",
+    "shape_language": "Preserve the jagged outline and the small step-like notches, especially the broader left body and the narrower upper-right protrusion.",
+    "surface_treatment": "Use quiet, flat shading and broken contour lines to imply thickness, not glaze or pattern."
+  },
+  "preserve": [
+    "Single isolated shard silhouette.",
+    "Irregular chipped perimeter with no openings or added hardware.",
+    "Overall orientation and compact, broken pottery shape."
+  ],
+  "avoid": [
+    "Any visible inscription, motif, or painted design.",
+    "Glossy glaze, ceramic shine, or metal-like edges.",
+    "Turning it into a complete pot or a decorative plaque."
+  ],
+  "faces": {
+    "minecraft:item/plenty_pottery_sherd": {
+      "part": "entire shard icon",
+      "direction": "A lone broken pottery fragment in fired clay, shaped like a chunky asymmetrical shard with a broad lower-left mass, a stepped middle, and a smaller upper-right rise. The sprite shows only the shard itself, with uneven chipped edges and no opening or separate inset piece."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9c666949d9897808fff1e1500d6922c8ba3ce61a027c82d3c5d50b3936a50b1c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "892bddd04c04fe9f376880b3d7fb2397fe8de59cd4376262eb90e39471badd56",
+      "art_direction": "5bd7569eb5a5824302a4094d14fc49b80927cadf44b1d24d6ed978fe7dd0261e",
+      "preserve": "30ae136310f92c4cfe9cab5dcc8e550b6d1e5b8b48b2521219bce883febb40e1",
+      "avoid": "8a47ed4587c2658c1e508cb4715a585dcfef2134ce519f362ab4b16c09801fa5",
+      "faces": "3be3f28182747eeec9ae9316bd2cadb05f3b2fdc403d37d2849828a4312c8406",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

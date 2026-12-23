@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/jack_o_lantern",
+  "name": "Jack o'Lantern",
+  "family": "architecture.lighting",
+  "materials": [
+    "organic",
+    "fired_clay"
+  ],
+  "identity": "A carved pumpkin lamp with a bright jack-o'-lantern face cut into one side and a plain pumpkin body elsewhere. The object reads as a squat cube with vertical ribbing and a top stem cap, with the lit face centered and the other shared pumpkin textures remaining uncarved.",
+  "art_direction": {
+    "composition": "Keep the pumpkin’s blocky, ribbed silhouette and the face opening exactly where it is, with the carved features centered on one side and the top cap separate. Paint the body as a warm autumn shell, while the face glows from within in a clean, readable cutout.",
+    "palette": "Amber orange, pumpkin gold, and deep caramel shadows with a hot yellow inner glow; small accents of brown at the stem and lower recesses.",
+    "details": "Use bold angular facets and dark contour strokes to define the ridges and the carved mouth, nose and eyes without softening their blocky shape. Let the lit interior read as a warm luminous cavity rather than a halo, with the surrounding shell staying matte and slightly varied in tone.",
+    "character": "Cheerful and a little uncanny, like a festival lantern carved from ripe harvest flesh. It should feel hand-painted and sturdy, with a clear glowing grin.",
+    "light": "Keep the glow confined to the carved openings, brightest at the cut edges and fading inward, with no spill beyond the pumpkin’s outline.",
+    "surface": "On uncarved areas, preserve the vertical pumpkin ribs and mottled natural skin texture; on the face, sharpen the cut edges and simplify the interior as a bright lit cavity."
+  },
+  "preserve": [
+    "One block-like pumpkin lantern with a carved face on a single side.",
+    "The face openings stay centered in the same arrangement and size relationship.",
+    "The top stem cap and the pumpkin’s vertical ribbed body remain where they are.",
+    "The object remains a single lit block with no extra ports, hinges, handles, or markings."
+  ],
+  "avoid": [
+    "Do not add extra facial features, straps, metal parts, or decorative carving outside the original face.",
+    "Do not make the light bleed outside the pumpkin shape or turn the whole block into a glowing orb."
+  ],
+  "faces": {
+    "minecraft:block/jack_o_lantern": {
+      "part": "carved face side",
+      "direction": "A warm orange pumpkin panel with three cut openings forming the classic jack-o'-lantern face, the interior glowing bright yellow-gold and the cut edges outlined by darker caramel shadows."
+    }
+  },
+  "shared": [
+    "minecraft:block/pumpkin_side",
+    "minecraft:block/pumpkin_top"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e60ddb16899c2e29cad9914971210e0cd3852d42d7be568a352ac602b37bb55c",
+    "suggested_materials": [
+      "pumpkin flesh"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "531910e8f27b2a56169d23db87cef9667a0e15dbb216e446152853c03e2e6205",
+      "identity": "a26b30e3ba177fe33cf30536531be2ac599b9479e838962dc8fc50d2b8923da8",
+      "art_direction": "3d9756a81f0e3270a3d8ce7a0234500da7b0370927368b04af4c16c1919f5ac4",
+      "preserve": "749fb35fef8a92ca054d36765757779cea1c6fd5416a81528ef841afc3b25d14",
+      "avoid": "9e328d76924fdac071763c1cffed0ec2dbef30396e5b2a54d3994a1da4daeaea",
+      "faces": "dc2490ebe723a7fa81b7e7e86426c266a7037d2e456b84a0e6ef4d5d6c9dd8af",
+      "shared": "10b5ee658e75e96169c80525891df5b8c1db6c74cb06078b531d1848c560f66b",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

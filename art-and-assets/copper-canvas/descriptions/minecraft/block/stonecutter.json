@@ -1,0 +1,76 @@
+{
+  "asset": "minecraft:block/stonecutter",
+  "name": "Stonecutter",
+  "family": "architecture.metal",
+  "materials": [
+    "stone",
+    "iron",
+    "brass",
+    "copper"
+  ],
+  "identity": "A compact stonecutter block: a square stone base, a side face with a central horizontal saw slot, and a top face that reads as a stone work surface with a narrow metal insert. The saw is a separate vertical animated sprite that belongs to the upper cutting assembly and must stay centered in its opening.",
+  "art_direction": {
+    "composition": "Give the block a hand-built workshop feel, with a heavy stone body and crisp metal fittings that frame the cutter opening. Keep the forms flat and readable, using bold contact shadows only where the saw, insert, and frame meet the stone.",
+    "palette": "Cool mid-grey stone balanced by muted iron, with a small warm brass or copper accent to lift the machine-like character. Use restrained highlights, dark joints, and a slightly worn edge treatment rather than bright shine.",
+    "details": "The stone faces should feel dressed and squared, with subtle chips and layered planes rather than rough natural rock. The side opening stays a clear horizontal slot, while the saw sprite remains a pale toothed disc or arc form in bright metal, separated cleanly by the transparent gaps.",
+    "character": "Practical and precise, like a compact cutter from a clockwork workshop: sturdy, economical, and slightly ceremonial in its metal trim.",
+    "top_face": "Keep the top as a mostly stone slab with a centered, narrow metal plate or rail where the blade works, and preserve the square silhouette with no extra fittings.",
+    "side_face": "Preserve the dark horizontal opening through the middle, with the upper and lower stone portions reading as one machine body rather than separate boxes.",
+    "saw_sprite": "Paint the animated saw as bright, pale metal teeth in a tight curved cluster, with three stacked frames suggesting motion while still reading as a single cutting wheel."
+  },
+  "preserve": [
+    "Square block silhouette and compact machine proportions.",
+    "Centered saw opening on the side face, with the cutter visible through the slot.",
+    "Separate animated saw sprite, vertically arranged and aligned to the cutting mechanism.",
+    "Top surface remains a flat stone work top with a narrow metal insert.",
+    "Bottom remains a simple stone base with no extra openings."
+  ],
+  "avoid": [
+    "Do not add handles, drawers, vents, gauges, or extra sockets.",
+    "Do not turn the side slot into a window or a full-through hole.",
+    "Do not make the saw look like a blade guard or a tool lying flat on the surface."
+  ],
+  "faces": {
+    "minecraft:block/stonecutter_bottom": {
+      "part": "bottom base",
+      "direction": "A plain square field of cool grey stone with slight mottling and soft blocky variation, reading as the underside of a solid machine base."
+    },
+    "minecraft:block/stonecutter_saw": {
+      "part": "cutting wheel sprite",
+      "direction": "Three stacked pale metal saw forms with crisp teeth and bright highlights, separated by transparent space so the blade reads as a moving cutter rather than a solid disc."
+    },
+    "minecraft:block/stonecutter_side": {
+      "part": "side body and slot",
+      "direction": "A heavy stone side wall split by a dark horizontal cutter slot, with a warm brown structural band above and below and a pale metal strip bridging the opening."
+    },
+    "minecraft:block/stonecutter_top": {
+      "part": "top cap and rail",
+      "direction": "A flat grey stone top with a centered horizontal metal rail or inset bar, plus small warm corner accents that frame the working surface without adding new openings."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original palette is very neutral; a small brass or copper accent may be safer than a stronger color shift."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ee2a0e6b7fbec91112e38d2616970a9e584b8891004348aaceb6ef2b302aae6b",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "81ed4e7c97a5323a3e90b0b1f5aa6353d0ba672822acd352d362e7e878d2aec9",
+      "identity": "661e17926d68fd798a24028dd3e6a22e45aa57e2132c72e57cb2a61948269496",
+      "art_direction": "d0de1f83776ab22335bc18ed63609c392fb0c95907021eb4ab67a1d1c1449b07",
+      "preserve": "a61119067dbff735cea37ee46828b025b349e6c0f266f72b1664eb2a47f06530",
+      "avoid": "dd4ff89cf05a8a1d2e83ea50acec468713c3e413405460182c8694605e1b2365",
+      "faces": "de3b743a3c85b82ce23d3c78ce06eb90e0ff102c9c80602106e9deaa86e3791f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c71be9db971b86f23013c3d64f5943e566c7eea8fcfe6af0e7bdb5917de5ae80"
+    }
+  }
+}

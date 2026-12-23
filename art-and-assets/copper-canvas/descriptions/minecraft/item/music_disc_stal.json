@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/music_disc_stal",
+  "name": "Music Disc",
+  "family": "items.goods",
+  "materials": [
+    "stone",
+    "iron"
+  ],
+  "identity": "A round vinyl music disc with a central hole, seen as a flat inventory icon. It is a dark charcoal record with a slightly squared-off silhouette from the pixel art, and the hole sits near the center as the key recognisable feature.",
+  "art_direction": {
+    "composition": "Keep the disc as a single compact circular object with a clear center opening and a subtly stepped edge. Use a simple top-lit read with broad dark body planes and a few lighter patches to suggest worn grooves without adding labels or extra ornament.",
+    "palette": "Muted graphite and charcoal with a few smoky grey highlights, keeping the image mostly dark and understated. Let the opening read as a clean black void against the body.",
+    "details": "Paint a few blocky bands and soft ring-like tonal shifts to imply the record surface, with the darkest values concentrated around the center opening and lower left. The sprite should stay minimal and readable, with no text, sleeve, or turntable details.",
+    "character": "Sturdy, old, and slightly industrial, like a well-used archival record from a clockwork era. It should feel plain and utilitarian rather than glossy or flashy.",
+    "surface_read": "Use restrained tonal variation to suggest a pressed disc surface, not a reflective metal plate.",
+    "silhouette": "Preserve the flattened circular outline and the off-center visual weight created by the pixel-step edges."
+  },
+  "preserve": [
+    "A single round music disc icon.",
+    "The central hole/opening.",
+    "The dark overall silhouette and compact size.",
+    "The plain, unlabeled inventory presentation."
+  ],
+  "avoid": [
+    "Any sleeve, label art, or text.",
+    "A metallic rim or obvious spokes.",
+    "Extra holes, seams, or mechanical fittings."
+  ],
+  "faces": {
+    "minecraft:item/music_disc_stal": {
+      "part": "disc face",
+      "direction": "A flat dark record surface with a central black hole, broken into a few blocky grey planes and soft circular wear bands. The paint should read as pressed material with no label, no text, and no visible hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite reads as a dark record with only very subtle surface patterning; keep decorative detail extremely limited."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "829d2f3096d847edcbd759184220519ac306decbab6405b6ea99f5d719b0646e",
+    "suggested_materials": [
+      "vinyl"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2ce497713241749c6456013c520084635451945c0aeef0f6971ef46d9cf7ebca",
+      "identity": "acaf50cd87314ba43301c65ea7fc41289e4864dd1e30268c61de1eb8c161ddad",
+      "art_direction": "f6cf4caf54405bdc155bb150cea8f4de8f06f57c6709a5247643c02c8e7d83f1",
+      "preserve": "c6ab3ac2ccb6e1a98cdf03516c600d78611b4db926cd03f9ce25bdee926ef86c",
+      "avoid": "30ee2cfe561286c85e55af0bb622d4a592caef5715d155f54aa03961eec223d3",
+      "faces": "7c8204687b9afe8a354011d56ab81ad461bc3116beadad4fb77a440b285ee261",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6da6989b1c31b4e60e42e50a95cffe9db08f28b5eb1a4afd707176b0a73c92c1"
+    }
+  }
+}

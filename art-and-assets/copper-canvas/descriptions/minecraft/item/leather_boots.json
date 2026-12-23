@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/leather_boots",
+  "name": "Leather Boots",
+  "family": "items.wearables",
+  "materials": [
+    "leather"
+  ],
+  "identity": "A paired item icon for leather boots, shown as two small boot shapes side by side with the left and right boot separated and each angled slightly inward. Each boot keeps a simple rounded shaft above a short foot, with the overlay adding the darker trim pieces that sit on top of the base boot shape.",
+  "art_direction": {
+    "composition": "Front-facing inventory icon with two compact boots spaced evenly across the square, each built from a blocky shaft, a short toe, and a thicker heel/sole mass. The base sprite uses muted grey placeholder forms for the leather silhouette, while the overlay sprite adds the visible brown leather body and darker shaded sections.",
+    "palette": "Natural brown leather with warm mid-browns, deep umber shadows, and a few subdued lighter tan highlights. Keep the silhouette clear and modestly worn, with no shine beyond small worn edges.",
+    "details": "Treat the base sprite as the boot form and inner shading layer, and the overlay as the visible leather cover that sits on top. Preserve the simple mirrored pair, the small gap between boots, and the little lighter square accents that read as worn highlights.",
+    "character": "Sturdy and practical, with a slightly rugged handmade feel rather than polished armor. The boots should feel soft but durable, like well-used workwear.",
+    "shading": "Use only a few bold shadow shapes to define the ankle and toe, keeping the rest flatter and calmer.",
+    "wear": "Suggest mild scuffing and creases at the bends and edges, but no stitching details or buckles."
+  },
+  "preserve": [
+    "Two separate boots in the icon, not a single merged pair.",
+    "Each boot’s compact upright silhouette with a short foot and thicker lower section.",
+    "The overlay must align with the base boot shape and remain within it.",
+    "No added straps, laces, soles with treads, or metal fittings."
+  ],
+  "avoid": [
+    "Do not turn the icon into tall boots, shoes, or sandals.",
+    "Do not add extra decorations, logos, or visible seams beyond the simple form.",
+    "Do not change the boot pair into a full character view or a perspective object."
+  ],
+  "faces": {
+    "minecraft:item/leather_boots": {
+      "part": "base boot shapes",
+      "direction": "Two plain grey boot silhouettes, one left and one right, each with a squared shaft above a small foot and a slightly darker lower edge. The sprite reads as the underlying boot form with simple internal highlight blocks and transparent background around it."
+    },
+    "minecraft:item/leather_boots_overlay": {
+      "part": "leather cover overlay",
+      "direction": "Two brown boot covers matching the same left-right layout, with warm leather panels and darker shaded corners wrapping the same compact boot silhouettes. The sprite shows only the visible leather layer, leaving the background transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "396dbcde5189a71e421f365e25fedf2a7c26da66442ec9cfaa68cff69698c80c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "6add565f970b1e427a1f695d606e27580e7e718079ff1fde4cb1253de511486e",
+      "identity": "a1afd82678884b4ec856f4a6434baebe6494a22fa06bd0fb28fb31831cf8246a",
+      "art_direction": "6ad944019548f27b43c39d1f3a2142618b9ad84da54d12a421e1072c17de7bfe",
+      "preserve": "293d13e07106d6675a09b06af236f1476ef61fe37331656ba871fe8038e8a7d5",
+      "avoid": "b6f06121c1fe1defb999c7422decac488bca0f551df6c79ed06a981977ad6c3f",
+      "faces": "152535e63e1825ea5ed71a7ba6f1bd37ae902c728394424e7bb7846d7a0a93d4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

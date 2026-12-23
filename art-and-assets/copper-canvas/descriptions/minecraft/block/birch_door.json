@@ -1,0 +1,66 @@
+{
+  "asset": "minecraft:block/birch_door",
+  "name": "Birch Door",
+  "family": "architecture.doors",
+  "materials": [
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "A birch wooden door: a two-block hinged leaf with a plain frame, central paneling, left-side hinges, and a right-side handle/lock area. The lower half is mostly plank surface, the upper half carries the taller inset opening detail of the door’s design, and the inventory icon shows the whole leaf front-on.",
+  "art_direction": {
+    "composition": "Keep the door as a flat, straight-on two-part wooden leaf with the same panel break, hinge side, and handle side the game reads at a glance. Paint it as a pale birch-like timber with a simple, clean construction and lightly emphasized joints rather than heavy ornament.",
+    "palette": "Pale birch cream and soft straw-gold wood with restrained warm tan shadows; small cool-grey iron accents at the hardware and hinge line.",
+    "details": "Use fine vertical grain and soft blocky tone variation across the wood, with darker edge seams and a slightly brighter central field. The top half should feel a little more framed and inset, while the lower half reads broader and plainer.",
+    "character": "Fresh-cut, light, and tidy, with a modest hand-made elegance rather than rugged weight. The iron fittings should stay understated and functional.",
+    "surface": "Let the timber read as smooth pale birch with only delicate grain streaks and a few subtle knots or tonal patches.",
+    "hardware": "Keep the metal small and sparse, just enough to mark the hinge side and latch area without overpowering the wood.",
+    "icon": "For the inventory icon, preserve the same leaf shape and the darker hinge strip on the left, with the pale paneling centered and clearly framed."
+  },
+  "preserve": [
+    "Two-block door leaf split into upper and lower textures.",
+    "Hinges/hinge strip on the left side and latch/handle area on the right side.",
+    "Plain wooden silhouette with the same panel placement and inset look used by the original.",
+    "The upper half must remain visually distinct from the lower half, matching the door’s orientation and state readability."
+  ],
+  "avoid": [
+    "Adding windows, extra carvings, or ornamental cutouts.",
+    "Changing the hinge side, handle side, or the two-part vertical arrangement.",
+    "Turning the door into a metal or glass object."
+  ],
+  "faces": {
+    "minecraft:block/birch_door_bottom": {
+      "part": "lower door half",
+      "direction": "A pale birch plank field with subtle vertical grain, a darker left edge for the hinge strip, and the lower portion of the right-side hardware area kept minimal and flat. The surface is mostly solid wood with quiet panel shading and no opening.",
+      "linked": "minecraft:block/birch_door_top"
+    },
+    "minecraft:block/birch_door_top": {
+      "part": "upper door half",
+      "direction": "A framed upper panel in light birch tones, with the central inset area reading brighter and smoother than the surrounding border. The left edge still carries the hinge strip, and the right side keeps the small latch-side detail without any new opening."
+    },
+    "minecraft:item/birch_door": {
+      "part": "inventory icon",
+      "direction": "A front-on birch door leaf with a left-side dark hinge line, pale central paneling, and a small right-side handle accent. The icon should read as the full door silhouette rather than a scene, with the same light wood and restrained metal fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "93ba92e918f8db603c5c9b39a72773ba1adf61af67fc08a1785183485b889249",
+    "suggested_materials": [],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "367af44cb9404f41c0a1940bc98372f3b5b7425f1174b9fa03313553f4ffc07b",
+      "identity": "0f10148b40eb71944d9ac9b47d30b946372a3de542e34fa9812638298d7bdfd6",
+      "art_direction": "d3134a1e944ef8e353e85df5cdc50902fb84b22517fbce3ff2cea1d569da78ce",
+      "preserve": "1400c8ff33e13df49cb15675d898fc25ebcefa5c8ba9fdfe1946e080932d5528",
+      "avoid": "498f7ed45f9bc1b89d03782b6e5d466652bbd09eb82b873cd31d1658e0d976f1",
+      "faces": "1394374404069ebd48436f0ea04f150977dd3f76002f3e9813d428c062644836",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

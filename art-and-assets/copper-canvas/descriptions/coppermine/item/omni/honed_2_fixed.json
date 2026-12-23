@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/omni/honed_2_fixed",
+  "name": "Honed 2 Fixed",
+  "family": "items.materials",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A tiny honed metal fitting or shard: a small stepped L-shaped piece with a pale upper-left block and a lower-right extension, floating on transparency. Its silhouette is compact and angular, with no holes, markings, or attachments.",
+  "art_direction": {
+    "composition": "Paint it as a small, cleanly machined metal part with two offset rectangular masses and a crisp step between them. Keep the form minimal and isolated, with the whole sprite occupied only by the object and empty alpha around it.",
+    "palette": "Pale alloy grey with a slightly cooler, darker metal shadow under the step; a restrained, workshop-clean finish with soft silvery highlights.",
+    "details": "Use hard straight edges, a flat honed surface, and one small contact shadow where the lower piece tucks under the upper block. The larger area should read as smooth metal plane rather than a complex mechanism.",
+    "character": "Precise, utilitarian, and lightly worn, like a finished component awaiting assembly.",
+    "lighting": "Keep the lighting even and inventory-flat, with only a subtle contrast between the top plane and the lower step."
+  },
+  "preserve": [
+    "Small stepped L-shaped silhouette.",
+    "Pale block in the upper-left with a smaller extension at the lower-right.",
+    "Transparent background with no extra parts or openings."
+  ],
+  "avoid": [
+    "Any screws, rivets, seams, holes, or inscriptions.",
+    "Any rounded gem-like shaping or organic wear.",
+    "Any background, frame, or secondary object."
+  ],
+  "faces": {
+    "coppermine:item/omni/honed_2_fixed": {
+      "part": "the whole item sprite",
+      "direction": "front view of the compact honed metal piece, with the upper-left mass as the main body and the lower-right step as the smaller offset section"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether this is meant to read as a single fitting, shard, or compact tool head."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1d9a99da4f67137f412ba32401a59ace4cbbdffde9f39ca284b8b3b811c6a350",
+    "suggested_materials": [
+      "coppermine alloy"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "a2ec479e7fcae20afe5aee0f973e793b4445dbd113fe9ed7410d7ea830d725eb",
+      "art_direction": "97ff98116b399234e3fdddb1fe4eadfcb0ea484a24b988960f59f093c4965657",
+      "preserve": "805b1ff574cd5f13200453eb0c8d08dbd7e50bf8c2c158a22d793e7b8ba2481f",
+      "avoid": "4122e3b3598af24bf617efae880f68c93ddbd7432b3939e8477a284dff73b44e",
+      "faces": "6867e4a777dc393a788431005f7b8c0ae33a4ca6d05e176918e5ccba36021ef2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "1ae62473687c8ca23c6f40c026bfa574e59f5dbaae833d2439f9e1a91ec4e0f2"
+    }
+  }
+}

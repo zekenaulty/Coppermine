@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:block/storage/copper_tin_barrel_bottom",
+  "name": "Copper Tin Barrel Bottom",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "iron"
+  ],
+  "identity": "The bottom face of a copper-tin barrel, shown as a square metal end cap with a thin rim and a centered plain fill. It is a closed underside panel with no opening, handle, latch, or extra fittings.",
+  "art_direction": {
+    "composition": "A simple framed plate: a narrow pale metal border on the left and bottom, with a darker inner field filling most of the square. Keep the silhouette flat and uninterrupted, emphasizing the barrel’s sealed base rather than any side staves.",
+    "palette": "Warm copper should read as a saturated magenta-pink metal with cooler grey edging, balanced by a subdued dark inner tone and a small pale highlight strip.",
+    "details": "Paint the border as a slim metal lip with crisp corners and a heavier dark shadow where it tucks under the edge. The center stays mostly flat and open, with only soft tonal shifts to suggest a worn metal bottom.",
+    "character": "Sturdy, utilitarian, and slightly stylised, like a painted plate from a workbench machine rather than a decorative container.",
+    "edge_treatment": "Keep the border visibly thinner and brighter than the center, so the face reads as a capped underside.",
+    "surface": "Use broad quiet planes with minimal texture noise, letting the shape and contrast do the recognition work."
+  },
+  "preserve": [
+    "Square barrel bottom silhouette.",
+    "Thin light border on the left and bottom edges.",
+    "Large uninterrupted central panel.",
+    "No openings, hardware, or emblem markings."
+  ],
+  "avoid": [
+    "Rings, staves, or top-lid details.",
+    "Any spout, latch, handle, or hole.",
+    "Perspective shading or rounded 3D curvature beyond the flat sprite layout."
+  ],
+  "faces": {
+    "coppermine:block/storage/copper_tin_barrel_bottom": {
+      "part": "bottom face",
+      "direction": "the sealed barrel underside plate"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "143aa87363972238e87bea50b0e2c7f3dcf57c3da7b1e6f048eb38ff2dbfb0ad",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "1564d6052d23209e71b7c5fc6b822b32ecbdfd14f5d8c4c561a7bd104c40ad53",
+      "identity": "3f3bd0a207ef1ad40dd817bdb4300d0ba8a80fd55a9b9fdbf0acd50b52e6b852",
+      "art_direction": "df08e26166f4ae75eacd023623dbc19233af6a277fa44348201d1de24f6a61a6",
+      "preserve": "0b14705af0ccd60510af60274c4203fcde8b3dc4ab4aa4e3a9a5dda0aadc4f53",
+      "avoid": "ea95631fbcdecefd904b0b85c3d0af55be6545c80c15169d2989d5b30b4faf65",
+      "faces": "e5a7f5ba4204fe7644bf1260755329b749055c81d22947dcccd5101ed2046bca",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

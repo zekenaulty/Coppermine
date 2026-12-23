@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/shotgun/broken",
+  "name": "Broken",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron",
+    "leather"
+  ],
+  "identity": "A broken shotgun item icon, reduced to two separated dark fragments on an empty transparent field. It reads as a damaged weapon state rather than a usable gun, with no barrel, stock, or grip still intact.",
+  "art_direction": {
+    "composition": "Keep the sprite almost entirely empty, with only the two small broken fragments placed far apart in the same positions as the source. Paint them as disconnected gun debris with crisp angular edges and no surrounding form.",
+    "palette": "Nearly all transparent, with two tiny dark accents in muted graphite and brown-black. Use a stark, broken contrast so the object is legible at a glance in inventory.",
+    "details": "Make the fragments look like snapped weapon parts: one shorter blocky chip low-left and one slimmer vertical chip upper-right. Keep them isolated, with no glow, muzzle flash, smoke, or extra debris.",
+    "character": "Damaged, abandoned, and mechanically inert, as if the weapon has snapped into a few surviving pieces.",
+    "shape_language": "Use hard, compact silhouettes with chipped ends and slightly irregular cuts rather than smooth or decorative forms.",
+    "readability": "Preserve the wide separation between the two pieces so the broken state is obvious even at small scale."
+  },
+  "preserve": [
+    "Two separate dark fragments only.",
+    "Upper-right fragment is a short vertical piece.",
+    "Lower-left fragment is a smaller blocky piece.",
+    "Large transparent gap between them.",
+    "Overall reads as a broken shotgun item icon."
+  ],
+  "avoid": [
+    "Adding a full gun silhouette.",
+    "Adding text, sparks, smoke, blood, or impact effects.",
+    "Filling the canvas with extra shards or background tone."
+  ],
+  "faces": {
+    "coppermine:item/shotgun/broken": {
+      "part": "the lower-left fragment",
+      "direction": "front view of a snapped gun piece"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source sprite is extremely minimal, so the exact material breakup of the fragments is unclear."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "316f1a30283b1f920cbc4adacdc296361b450523d8faf34c24980a6d3caa38d2",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "76f63582dc1036bdd80638b2c6a4d4c84c8c162334ee7615e3a624b550656b1d",
+      "identity": "726b1db74f0fd2dd6999806c03316aee43b53e2cbf1921e3ceab8c628aa8a56b",
+      "art_direction": "425c7585103d9e4e17c97c10f795a7a4c3ea8810f1ac4467a33337ccf5948a17",
+      "preserve": "38c0f04b9cd26340b72680445f7a249dfcfa914e6c42c3e010614fa6b7982b8d",
+      "avoid": "c8d9b6624d425f7702e78dca5033269354f9058197a789c5071df63f607b573a",
+      "faces": "15ddaabff98ebd13c3b6ef618bd5c496ff4044da41bec78639cdf9710f315885",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "737d8b92d7c7ae942bfe755d5920b06adca720735500b3d48ddae5be6b58451d"
+    }
+  }
+}

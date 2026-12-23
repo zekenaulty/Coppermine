@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/jungle_log",
+  "name": "Jungle Log",
+  "family": "flora.wood",
+  "materials": [
+    "bark"
+  ],
+  "identity": "A jungle tree log block, upright when placed, with a bark-wrapped side texture and a cut end-grain top texture. It should read as a simple timber trunk segment with no extra fittings or openings.",
+  "art_direction": {
+    "composition": "Keep the side face as long, horizontal bands of bark tone that wrap around the trunk, with irregular vertical breaks suggesting furrowed bark. Keep the top face as concentric growth rings and a pale sapwood square framing a darker center.",
+    "palette": "Deep olive-brown bark with muted mossy and umber shifts on the sides, and a warm tan-to-brown cut end with soft ring contrast on top.",
+    "details": "Use chunky blocky bark plates and quiet low-contrast seams on the side, with subtle darker joints between bands. On the top, paint a clear squared ring pattern with a slightly lighter outer border and a small darker core.",
+    "character": "Natural, sturdy, and slightly tropical, with a dense bark surface and a clean sawn end that feels freshly cut but weathered enough for the world.",
+    "surface_rhythm": "Let the bark side feel layered and fibrous rather than smooth, but keep the pattern restrained so it still tiles cleanly.",
+    "cut_end": "Make the top read as growth rings seen from a straight cut, not as a decorative target or symbol."
+  },
+  "preserve": [
+    "A log block with two distinct textures: bark on the long sides and cut wood on the ends.",
+    "The side texture must remain a continuous bark wrap, and the top texture must remain a centered growth-ring end grain.",
+    "No openings, fittings, straps, or added hardware."
+  ],
+  "avoid": [
+    "Do not introduce knots that dominate the face or any carved marks.",
+    "Do not make the bark look like planks or loose strips.",
+    "Do not add leaves, vines, or extra vegetation attached to the log."
+  ],
+  "faces": {
+    "minecraft:block/jungle_log": {
+      "part": "side bark wrap",
+      "direction": "A banded bark surface with horizontal olive-brown strips and darker seams, wrapping as a continuous trunk skin with no break or opening."
+    },
+    "minecraft:block/jungle_log_top": {
+      "part": "cut end grain",
+      "direction": "A squared wood end with concentric rings, a lighter sapwood border, and a darker central core, all painted as a flat sawn cross-section."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3138e50b6d92caa1372ed5e575429d3e9d569ae3697afd92a32cbb42b46e3f6a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ea3afdc24acc2ee25cfee65326aef519bae973def88e73a648e26d689b60ea40",
+      "materials": "0106980df8faab33322068539b8921c0d851aa0d309e60026247943662866261",
+      "identity": "c9a8d08ed74f85b5f5d58ebb9792642af9722e630515a8458666031c9a125b3a",
+      "art_direction": "00938e080664201b04ebf586991828f6a50340c4b17fa30865f02586a253c010",
+      "preserve": "ff8a803ca25c39ff806f93d56996d0c9e9c7ea66554e93a4ae15bf7824230e9d",
+      "avoid": "68f0e9f19a9b5458325f0fa7a97d8675c2f3ad195af290b0b01ff1293afb6386",
+      "faces": "84a2c9a9c1462e0d46f4adf2e5519cbf479aacff8cee6fe909dc413ebd199e46",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/command_block_minecart",
+  "name": "Minecart with Command Block",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "honey_oak",
+    "stone_brick",
+    "redstone"
+  ],
+  "identity": "A minecart carrying a command block, shown as a small iron cart with a wooden top-mounted command block centered inside it. The cart reads as a squat open vehicle with low curved sides and a dark base, while the block sits proud above the rim and remains the main state cue.",
+  "art_direction": {
+    "composition": "Keep the cart compact and symmetrical, with the command block nested in the center and the wheel/base mass suggested by the dark lower silhouette. Make the block slightly larger than the cart’s interior so the combined icon stays instantly legible at inventory scale.",
+    "palette": "Cool iron greys and charcoal below, warm brown wood around the block, with the command block’s cream face and muted red-green accents as the brightest notes. Use restrained contrast and a few crisp highlight planes rather than saturated glow.",
+    "details": "The cart body should be a shallow metal trough with thick, angled sides and a dark undercarriage, while the command block remains a distinct cube with its characteristic central face pattern. Keep edges sharp, with small worn highlights on the cart rim and a clean separation between the metal shell and the block above it.",
+    "character": "Sturdy, functional, and a little ceremonial, like a clockwork transport built to carry a precise instruction core. The mood should be mechanical and compact rather than playful.",
+    "lighting": "Use even flat icon lighting with tiny contact shadows under the block and along the cart’s inner lip.",
+    "shape_language": "Preserve the low oval cart silhouette, the centered raised block, and the visible open top so the object reads as a minecart rather than a crate or machine."
+  },
+  "preserve": [
+    "Open-topped minecart form with low sides.",
+    "Command block centered inside the cart and protruding above the rim.",
+    "Dark lower base suggesting the wheel/rail assembly.",
+    "Overall compact, squat silhouette readable at item-icon scale."
+  ],
+  "avoid": [
+    "Adding any new ports, handles, or side fittings.",
+    "Turning the command block into a full machine casing or sealing the cart.",
+    "Changing the object into a chest, furnace, or other minecart variant."
+  ],
+  "faces": {
+    "minecraft:item/command_block_minecart": {
+      "part": "front-facing body",
+      "direction": "A dark iron cart shell with a shallow curved lip, pale worn side panels, and the command block rising from the center; the upper block face shows a cream core with muted red and green accents, while the lower mass stays charcoal and compact."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f4ff04feb5fa10044447f184405d685f3f333f3900228d4c8cd9c72d963d900b",
+    "suggested_materials": [
+      "ceramic"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "fbd56c8670cdeeba6efbd3f95a987bd220922bee1d49789747f3dfa531f50787",
+      "identity": "601bfb67d57bc4361fdb8cbf20f2845b8ccf0e3e8479289f5c3cd99a822f341c",
+      "art_direction": "5a21c3b2429524cf1c82f01a4dd6dd067a15d2e53b458c25b19bb8fa8b79f6b7",
+      "preserve": "244c22d9d6df61087b6aa156c2145da8fd6308f075644425665544cf1948ff31",
+      "avoid": "065b5cf0e8948966359b201bf5ec917d973da0d7eb6dfefcbcb467ae01787235",
+      "faces": "856ee0aaeb2c2fe6e3b99d73c97828613596762dd0555086b6596500e0f5a295",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

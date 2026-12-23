@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/brass_gearbox",
+  "name": "Brass Gearbox",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "forged_iron",
+    "stained_timber"
+  ],
+  "identity": "A compact square brass gearbox block with a central circular opening and a broad outer frame, read as a mechanical hub. The silhouette is a simple cube face with a recessed center and a visible dark shaft hole.",
+  "art_direction": {
+    "composition": "Front-on, centered, with a thick square brass rim around a darker inner housing and a black circular void at the middle. Keep the face symmetrical and blocky, with the opening clearly set into the center and the surrounding parts stepping inward in clean rings.",
+    "palette": "Warm brass golds against deep brown casing and a cool grey iron collar, with a nearly black core. Use bright worn highlights on the outer rim, muted shadowed browns in the recesses, and restrained contrast in the middle opening.",
+    "details": "Paint the brass as a polished but workworn frame with chamfered corners and small contact wear on the edges. The inner collar should read as dark iron around the socket, while the surrounding housing stays a quieter brown with subtle paneling and shadow blocks.",
+    "character": "Sturdy, precise, and slightly luxurious, like a compact transmission part made for a clockwork workshop. It should feel engineered rather than decorative, with clean mass and a strong mechanical center.",
+    "surface_handling": "Keep the brass lively with hand-painted tonal shifts and a few thin edge highlights, while the darker body remains flatter and more muted.",
+    "wear": "Add light scuffing only on the most exposed brass edges and the inner iron lip, leaving the opening crisp and readable."
+  },
+  "preserve": [
+    "Square gearbox silhouette with a centered circular opening.",
+    "Thick outer brass border around a darker inset housing.",
+    "Dark round socket at the center with no added fittings or ports.",
+    "Symmetrical block-face layout and clear stepped inset toward the middle."
+  ],
+  "avoid": [
+    "Extra holes, pipes, bolts, gauges, or control markings.",
+    "Turning the center into a glowing light source or glass lens.",
+    "Asymmetric ornament that breaks the simple gearbox read."
+  ],
+  "faces": {
+    "create:block/brass_gearbox": {
+      "part": "Entire visible texture atlas for the gearbox block",
+      "direction": "The sprite is a single cube-face layout that supplies the block's top, bottom, and side faces together, so the painted rings and recesses must continue cleanly across the model regions. The outer band should read as the brass frame, the darker inner square as the housing, and the central black circle as the shaft opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e6c346843ce36df63f58c47d18bb3ab939cf910bf21dbcaa891a25dd30b66bf6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "ca986f455d704515f39234a4cee76b3bf04e89d7e6a72ae9e6cc7d4048c848d0",
+      "identity": "70ed9189f020f92a691b9c625d9e1cfd88b700f7f645152240c77c4014802516",
+      "art_direction": "2ca6395b01c459422534b40be8460c7df24680b2fd9b7c1fcbfa48463f9fcdd1",
+      "preserve": "ee6859142c07a4a0df26c6432dd987d6cf0f6e76e1b5c214e8d25c4a5aaa8e6d",
+      "avoid": "2f23db3415338ba1b00b593b0764fe9953c72475b9eafa529db3521f63a6689d",
+      "faces": "1f781f13f5b0eff3593ac58ea53a899c8dae11ce7264bb4e8e0ca71f191f9f34",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

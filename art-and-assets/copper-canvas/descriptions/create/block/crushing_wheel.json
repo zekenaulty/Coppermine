@@ -1,0 +1,69 @@
+{
+  "asset": "create:block/crushing_wheel",
+  "name": "Crushing Wheel",
+  "family": "machinery.create",
+  "materials": [
+    "stone",
+    "copper",
+    "andesite_alloy",
+    "honey_oak"
+  ],
+  "identity": "Create crushing wheel, a rotating millstone assembly with a central square insert and a separate slim plate texture for the wheel's side/edge pieces. The visible state is a dark, square hub-like opening at center, ringed by four coppery clamp-like arms, with the wheel body implied around it.",
+  "art_direction": {
+    "composition": "Keep the wheel read as a compact industrial block with a stark black central recess and a cross-like arrangement of four support arms around it. Paint the surrounding stone body as a restrained, heavy mass so the insert remains the focal point.",
+    "palette": "Pale grey stone, muted copper-brown arms, and a deep charcoal central void, with only subtle warm highlights on the metal and quiet mineral variation in the stone.",
+    "details": "The insert sprite should read as a square mechanical aperture: dark center, four short coppery brackets placed at the cardinal directions, and a light stone surround. The plate sprite is a narrow vertical strip meant for the wheel's side edge, kept simple and flat with a small central accent and no extra fittings.",
+    "character": "Heavy, precise, and utilitarian, like a workshop wheel built to grind rather than decorate.",
+    "surface_treatment": "Use chunky carved forms and crisp overlap shadows, with worn metal edges and low-contrast stone grain rather than busy patterning.",
+    "metal_finish": "Let the copper clamps feel slightly polished on the exposed edges, but keep them subdued and work-worn."
+  },
+  "preserve": [
+    "Central square opening/insert remains centered and visually dominant.",
+    "Four coppery support arms stay at the same positions around the center.",
+    "The wheel stays read as a crushing wheel, not a decorative cog or pulley.",
+    "The slim plate texture remains a narrow side/edge strip with one small centered feature only."
+  ],
+  "avoid": [
+    "Do not add extra holes, bolts, teeth, spokes, or machinery fittings not present in the original layout.",
+    "Do not turn the center into a full window or through-hole beyond the dark square recess already shown.",
+    "Do not introduce text, symbols, or a broader background scene."
+  ],
+  "faces": {
+    "create:block/crushing_wheel_insert": {
+      "part": "central insert and surrounding clamp arms",
+      "direction": "A square dark recess sits in the middle, framed by four short copper-brown arms at top, bottom, left, and right, with pale stone filling the rest of the square sprite."
+    },
+    "create:block/crushing_wheel_plates": {
+      "part": "wheel edge plate",
+      "direction": "A narrow vertical stone-grey strip with a small centered notch or hub mark, meant to read as the side plate of the wheel rather than a full face."
+    }
+  },
+  "shared": [
+    "create:block/axis",
+    "create:block/axis_top",
+    "create:block/palettes/stone_types/cut/andesite_cut",
+    "minecraft:block/spruce_log_top"
+  ],
+  "uncertain": [
+    "The exact material of the main wheel body is only implied by the shared stone texture, so keep it as stone-like and conservative."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "98982714afad540f7a7d26293fd768cfb623a56d0eb0f7ab49bed9c6329ccf33",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "d4acd549b5a183b52273b936492dab833627e12b249eea57d27f892e5cf3484b",
+      "identity": "b770be930e9964a63e84ff1122fdf3ca47089715eb1ed6e30c441202b783aee8",
+      "art_direction": "c6751d11fcc56889b747408a25790a4dec655e24e460a259015811e365dd06e5",
+      "preserve": "017d408574ad9dcc8af7097f82cb8240701b01088c829e8a689cec0b13f0af96",
+      "avoid": "9d9c76280bdfe7eeb0953ddf3b23d2f6edf4051e778e283ba2829417a94798a4",
+      "faces": "38742eda1a3b08530010db4af55d5228ea27130f3ef3383621702cce2a726cfc",
+      "shared": "ebabbc1152d8591e40e8270f3e6d7a1ccae1424d9a271fbf537e77fecb0f39ea",
+      "uncertain": "58e2255d15e02cdedc308b3322a0003f83d59b0481a13c960c5aeb02ddf736e3"
+    }
+  }
+}

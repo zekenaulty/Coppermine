@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/stone_shovel",
+  "name": "Stone Shovel",
+  "family": "items.tools",
+  "materials": [
+    "stone",
+    "honey_oak"
+  ],
+  "identity": "A simple stone shovel seen as an inventory icon: a brown wooden handle angled up-left to down-right, ending in a grey stone blade with a darker grip cap at the top. The silhouette is slim and diagonal, with the head occupying the upper-right end and the handle tapering to a small butt at the lower-left.",
+  "art_direction": {
+    "composition": "Paint it as a compact hand tool with a long straight shaft and a small squared spade head, keeping the diagonal read crisp and instantly legible. Use chunky facets and small contact shadows where the handle meets the blade and at the lower grip end.",
+    "palette": "Muted earth-brown wood against cool mid-grey stone, with slightly darker shading on the underside and at the blade's right edge. Keep the palette plain and utilitarian, with only a little tonal variation in the wood grain and stone planes.",
+    "details": "The blade is a flat, broad stone head with a stepped, angular outline and a darker edge on its lower/right side. The handle is a single narrow wooden shaft with a slightly darker cap at the top where it enters the head, and a small darker end at the butt.",
+    "character": "Plain, sturdy, and practical, like a field tool made for digging in rough ground. It should feel hand-carved and serviceable rather than decorative.",
+    "shading": "Group the shovel into two or three bold shadow shapes, leaving most surfaces clean and readable.",
+    "material_read": "Let the stone read as chipped grey masonry-like material, while the handle shows simple wood grain along the shaft."
+  },
+  "preserve": [
+    "Diagonal shovel silhouette from lower-left handle to upper-right blade.",
+    "One small stone head only; no extra attachments, fasteners, or secondary parts.",
+    "Handle remains a single continuous shaft with a darker top collar and small butt end.",
+    "Transparent background around the tool."
+  ],
+  "avoid": [
+    "Do not add metal bands, rope wraps, or decorative engravings.",
+    "Do not widen the handle into a staff or make the blade look like a pickaxe head.",
+    "Do not add a scene, shadow on the background, or any text."
+  ],
+  "faces": {
+    "minecraft:item/stone_shovel": {
+      "part": "whole inventory icon",
+      "direction": "A compact diagonal shovel with a brown wooden shaft running from the lower-left to the upper-right, ending in a grey stone spade head with a darker upper collar and a small dark butt at the lower end."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d6a2f5c2b8e2437b7d9ad40c62657c9ece94e553e8007daf0dfe8d1e995d3139",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "cd7de2173cded837e55d31f55df2273a56b88915a816bde2d83b9da12e043097",
+      "identity": "b56130df321987bbaa991831c14e5612c44235937b3a30c0237164fb1c1bca32",
+      "art_direction": "663c86d931f97d27a067500184ac567907e1e4375ff6b08337616341eba8f987",
+      "preserve": "dc1edf3320d31797f922f1d1842aa314e5f22af85a95ec84d389d083dfaa206e",
+      "avoid": "f7b89fe839d8b3b835fd5f0e6496d441e55896808588e86d69e5313a0173ee6b",
+      "faces": "c07cce471f422bf28fb98c6d9b7cceae04d261bd9be1a8b96566ab48878e0f82",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

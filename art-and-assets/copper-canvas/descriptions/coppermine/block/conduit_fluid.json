@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:block/conduit_fluid",
+  "name": "Conduit Fluid",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "crystal"
+  ],
+  "identity": "A vertical conduit-fluid column made of repeated stacked segments, read as a narrow animated shaft rather than a container or block face. The sprite is one long 16x96 strip with the same fluid texture continuing through the full height.",
+  "art_direction": {
+    "composition": "Paint it as a slender transparent core with layered aqua-blue flow and brighter inner streaks, keeping the form straight and uninterrupted from top to bottom. Use repeating segment rhythm in the vertical stack so the column feels continuous but alive.",
+    "palette": "Cold teal, blue-green and pale cyan with white glints, deeper blue in the seams and lower bands, and faint translucent gradients between layers.",
+    "details": "The visible surface should suggest a clear conduit fluid with soft internal striations and a few brighter flowing bands, not a solid pipe or vessel. Keep the edges clean and upright, with the sprite reading as a single tall fluid element and no extra hardware, caps, or openings.",
+    "character": "Sleek, magical and technical at once, like a purified energy liquid held in a precise glassy shaft.",
+    "motion": "Let the repeated bands subtly imply circulation or upward drift through the column without adding bubbles or splash shapes."
+  },
+  "preserve": [
+    "One uninterrupted vertical 16x96 column.",
+    "The full-height stacked repetition of the fluid texture.",
+    "Straight, narrow silhouette with no side fittings, openings, or container frame."
+  ],
+  "avoid": [
+    "Any bottle, tube, tank, or pipe hardware.",
+    "Foam, spray, droplets, or obvious surface ripples.",
+    "Perspective, scene elements, or border framing."
+  ],
+  "faces": {
+    "coppermine:block/conduit_fluid": {
+      "part": "down",
+      "direction": "The full vertical fluid shaft drawn on this atlas strip."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original intends the fluid to read as fully transparent or only semi-translucent in gameplay."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7b7fee3378d0f83dd73dd3caaf784c1ecb4f6d3e253b79f4f321d97cecbb3240",
+    "suggested_materials": [
+      "aqua glass"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "dc6db5bb320d8200fb521bbadfd47e9fa93afac032056a7a3c20b656774705b6",
+      "identity": "eb2fc4b329c8b93f11071f0dee545eaf688361c0a8d3ae03d5e2a65cbd53e4aa",
+      "art_direction": "c9d9204a4ffa322dee7b3c2400e4d25096816c93188ab406c4c83dca46c5015a",
+      "preserve": "53c1cab899233c4c6fbaa8198218545f354ed82f47637907ba42951942817282",
+      "avoid": "78fe507ed45f9cea1d717485c60fe8d0e04785db94cd70d252762a43283ebb1e",
+      "faces": "da1f2f0cdb0cde1755847dd040443f5b4eb8cfe8b73489380297294e660b4b7f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "944ce35870210715ff9b46aa00575c1a564e63c41866a61cc1fd7963af81e75a"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/clock_20",
+  "name": "Clock 20",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "paper",
+    "crystal"
+  ],
+  "identity": "An inventory clock: a round gold-framed timepiece with a dark face and a central pair of contrasting moving wedges, read as a classic clock dial rather than a handheld tool. It is front-on, fully contained within its circular silhouette, with transparent background around it.",
+  "art_direction": {
+    "composition": "Keep the compact circular medallion shape, with a thick metal rim, a dark central dial, and two simple hand-like wedges offset around the center. Make it feel like a small mechanical instrument viewed straight on, not a literal pocket watch with strap or case details.",
+    "palette": "Warm gold and amber around the rim, deep charcoal in the dial, with one cool blue wedge and one muted pale violet-grey wedge for the moving face markers. Use bright highlights sparingly on the upper rim and softer shadow mass at the lower arc.",
+    "details": "Preserve the clean round outline, the open transparent exterior, and the simple high-contrast read of a clock face at small size. Emphasize the layered look of the dial and hands with graphic, blocky facets and a few crisp edge lights.",
+    "character": "Elegant, slightly arcane, and technical, like a precise clockwork instrument set into a polished guild device. The mood should be readable at a glance, with enough charm to feel hand-painted and mechanical.",
+    "surface_treatment": "Paint the gold as hand-finished metal with subtle wear on the outer ring and darker protected corners.",
+    "dial_treatment": "Keep the center face nearly flat and shadowy so the hands stand out clearly without adding numerals or extra markings."
+  },
+  "preserve": [
+    "Circular clock silhouette with gold rim",
+    "Dark central dial",
+    "Two contrasting hand-like wedges inside the face",
+    "Transparent background outside the clock shape"
+  ],
+  "avoid": [
+    "Numerals, tick marks, or extra labels",
+    "A protruding case, chain, or handle",
+    "Added openings, windows, or mechanical ports"
+  ],
+  "faces": {
+    "minecraft:item/clock_20": {
+      "part": "clock face",
+      "direction": "A round golden bezel encircles a dark dial, with a blue wedge on the right and a pale violet-grey wedge on the left over a bright yellow lower arc; the sprite reads as a simple clock front with no numbers or text."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9c5c85417b6a50bd6a5e9fc48462abe8cd56b5361d3975dd3358219c16ab8189",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d9073301de942faf65f1fca3cf621c1260aca4989cefa7c14c4fc0b9cd5f7017",
+      "identity": "9df6fe8d4eb7840880f37739a6b04e33b5cdc74436b7b82693d2481fc6de48f2",
+      "art_direction": "dd1074c2d09a164519ed4660dbcf1c4b88d19b8bac882310294d042afd12b153",
+      "preserve": "d7bf767567deca70e91d3b610d0f4df51b4ab0591af6b23fbe3f63f6be4eeba7",
+      "avoid": "39134dbc2eb4ed67416be254c76c86bb8065dc5f353d2942dd0354dff4d5f5ba",
+      "faces": "64d93a5a53380361bd069090896a9b27fb7a340677333e324a2650b5d4363889",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

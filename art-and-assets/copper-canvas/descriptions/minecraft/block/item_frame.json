@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:block/item_frame",
+  "name": "Item Frame",
+  "family": "architecture.furnishing",
+  "materials": [
+    "honey_oak",
+    "leather"
+  ],
+  "identity": "A thin square item frame with a shallow wooden backing and a centered hanging loop, meant to hold a displayed item on a wall. The block sprite shows the full front-facing frame ring, while the inventory icon shows the frame as a little square plaque with its hanging shape and the diagonal item-slot opening implied by the object inside.",
+  "art_direction": {
+    "composition": "Keep the frame as a flat square ring with a slightly recessed center and a tiny hanger at the top edge. Give the wood a hand-worked, carved look and let the inner opening read clearly as a shallow socket rather than a solid panel.",
+    "palette": "Warm honey oak with deeper brown recesses, a little muted tan on worn edges, and a darker brown inner cavity. The silhouette should stay compact and readable, with soft contrast and a handcrafted Victorian-plate feel.",
+    "details": "Paint the ring with narrow board-like sides and subtly darker joints at the corners, suggesting a strapped wooden mount. The center should stay open and darker, with the hook and inner bevels emphasized by small ink shadows rather than heavy outlines.",
+    "character": "A tidy, practical display frame with a crafted workshop feel, sturdy but small and unobtrusive. It should look like a carefully finished wooden object rather than a decorative picture frame.",
+    "wear": "Add slight polish on the outer edges and corners where hands would touch, with darker wear tucked into the inner recess.",
+    "structure": "Keep the hanging loop tiny and centered at the top, and preserve the frame’s thin, even border around the square opening."
+  },
+  "preserve": [
+    "Square frame ring with a hollow center and a small top hanger.",
+    "Front-facing, flat orientation with no added hardware or extra openings.",
+    "Readable inner socket/open space used to hold an item.",
+    "Compact silhouette with the frame centered and evenly bordered."
+  ],
+  "avoid": [
+    "Do not add extra straps, clasps, screws, or side fittings not present in the original.",
+    "Do not turn the center into a solid picture or glass pane.",
+    "Do not make the frame thick, ornate, or asymmetrical."
+  ],
+  "faces": {
+    "minecraft:block/item_frame": {
+      "part": "square frame body",
+      "direction": "A flat wooden ring fills the atlas tile as a centered square border with a darker recessed middle, the top edge carrying a tiny hanging loop. The wood reads as warm brown planks with softened corners and a shallow inner opening, not as a full picture surface."
+    },
+    "minecraft:item/item_frame": {
+      "part": "inventory icon frame",
+      "direction": "A small front-on frame plaque with a golden-wood border around a darker center and the diagonal item-slot shape suggested inside. The sprite should stay crisp and readable, with the open center and top hanger remaining the key features."
+    }
+  },
+  "shared": [
+    "minecraft:block/birch_planks"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "32ab3382211ad6cc5242eadec9702035959639003ebb3f765d84d8583ca05d31",
+    "suggested_materials": [
+      "maple_wood"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "21590bcd67add8f575a317678061e99bafb6b4c9d6623acbb057a6a4fbd6f250",
+      "identity": "90a49bbffc41013ba7e02c219171ea27aca58e7789d9e1e1fb850d07e6a8f8c3",
+      "art_direction": "408f061d9294a2d021ac1a744a6e0285b8ddf2df4f8c70986c055e13a9f31149",
+      "preserve": "dec535e3e6c9ddd33e29a5d658a2a97183d443f898476a13e6b19bc5a903c26f",
+      "avoid": "c3be2ee365ea1cfbae361052222c3728b5401d55400ea6ddc178d38906030653",
+      "faces": "797c95ac09c0bf7c50068cf25a5c881601bcc3b32719194f56f2761c478c0080",
+      "shared": "5057dd0827b1fdaca0160b8211edebd5780e4019dba555552d1dc1881c1110b4",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

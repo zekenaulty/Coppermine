@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/netherite_hoe",
+  "name": "Netherite Hoe",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron",
+    "netherrack"
+  ],
+  "identity": "A netherite hoe shown as a diagonal handheld tool with a long dark handle and a compact head at the upper right. The silhouette is a simple bent hoe shape with no extra fittings or openings.",
+  "art_direction": {
+    "composition": "Paint it as a compact, weighty tool with a dark, angular shaft and a short hooked working head. Keep the form clean and readable, with the head slightly heavier than the handle and the whole object tilted from lower left to upper right.",
+    "palette": "Use near-black graphite and smoky charcoal for the shaft, with muted violet-brown and ember-dulled highlights on the head to suggest netherite's dense warmth. Keep the accents restrained and metallic, with only small worn glints along edges.",
+    "details": "The handle is a tapered dark bar with stepped pixel facets and a few brighter edge strokes. The head is a squat, blocky socket-and-blade mass in darker metal tones, with the working edge implied by a sharper highlight rather than a bright shine.",
+    "character": "Sturdy, forged, and heavy, like a tool made for harsh subterranean work. The mood is disciplined and utilitarian rather than ornate.",
+    "material_response": "Give the metal a dense, heat-hardened feel with subtle sheen only on corners and worn edges.",
+    "shape_language": "Emphasize crisp angular transitions and slightly irregular hand-forged facets, not smooth curves."
+  },
+  "preserve": [
+    "Diagonal hoe silhouette from lower left handle to upper right head.",
+    "Single compact head at the upper right with the handle extending down-left.",
+    "No added straps, runes, holes, or extra attachments.",
+    "Readable handheld tool profile at inventory scale."
+  ],
+  "avoid": [
+    "Bright gold or copper coloration.",
+    "Decorative engraving or glowing effects.",
+    "A broad farming blade that changes the hoe's recognizable shape."
+  ],
+  "faces": {
+    "minecraft:item/netherite_hoe": {
+      "part": "full inventory icon",
+      "direction": "The sprite shows a diagonal hoe with a long dark shaft from the lower left and a compact, heavier head at the upper right. The handle is matte and nearly black with small worn edge highlights, while the head has darker metal facets and a muted reddish-brown cast in the upper mass and neck."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2bccbd3659807c2f78ab07abae13ab30317b374f466df1aa57cef8276c272ac7",
+    "suggested_materials": [
+      "netherite"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "f8f11dd65866270e0126860402d81742607249c110e1008b8dcdf5b24acee965",
+      "identity": "3848107bbc4f15bd1ac7b387392b4fa204b21dbaf406911483ecc759e26af838",
+      "art_direction": "ab0690281cb7ff03ded80451e29cd6b55d45420e407f8b745b9374ff0302b218",
+      "preserve": "8d075bac7662eb9408e3fc6cc943e9f30391536799fda615792e873bd765dfee",
+      "avoid": "de72baec1113153dad1815bf8feb5a78557a9543c9a9288abfe3a21814be1a6a",
+      "faces": "f024705cf8b1119600f3181cace7b127059a06eba29f0bab0c354e87b7ffed39",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

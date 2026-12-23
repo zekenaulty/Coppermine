@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/water_overlay",
+  "name": "Water Overlay",
+  "family": "effects.overlay",
+  "materials": [
+    "glass"
+  ],
+  "identity": "A full-square water tint overlay sprite used on top of blocks and items to indicate submerged surfaces. It has no frame, markings, openings or distinct parts beyond a uniform translucent fill that covers the entire 16×16 texture.",
+  "art_direction": {
+    "composition": "Paint it as a single flat wash filling the whole square edge to edge, with no internal structure or silhouette changes. Keep the tone evenly translucent so the underlying material can read through, while the overlay itself stays calm and uniform.",
+    "palette": "Soft lilac-magenta water tint with a gentle translucent glow, slightly cooler in the shaded body and a touch brighter at the edges.",
+    "details": "The sprite is a solid alpha overlay, so the only visible feature should be its even tint and transparency. If any variation is used, keep it extremely subtle and abstract, like a faint watery haze rather than a pattern.",
+    "character": "Quiet, clean, and purely atmospheric, like a thin layer of enchanted water sheen laid over the base texture.",
+    "opacity": "Use a moderate translucent alpha so the overlay visibly tints what is beneath without obscuring it.",
+    "edge_treatment": "Let the color run cleanly to all four edges with no border, vignette, or contained shape."
+  },
+  "preserve": [
+    "Single uniform 16×16 overlay sprite.",
+    "Full-square coverage with transparent alpha.",
+    "No openings, objects, borders, text, or internal layout."
+  ],
+  "avoid": [
+    "Any visible pattern, ripples, bubbles, foam, or wave marks.",
+    "Framing, gradients that read as borders, or a contained puddle shape."
+  ],
+  "faces": {
+    "minecraft:block/water_overlay": {
+      "part": "entire overlay sprite",
+      "direction": "A single uniform translucent wash that fills the whole square with no separate regions, showing only the water tint itself and no openings or physical structure."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0924094b55b609fec6139b318da27251142624d246289e9fe8ff1faddd5c4727",
+    "suggested_materials": [
+      "translucent water tint"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "aa4ba403ec64a6d050346d7da04ebb3a89bad28b6c0260f77fcfb30e0ddf671a",
+      "identity": "00c0060067500d5c09bf081eeefa27b5e7c8626a9e5c0c82220c58c24ae9122e",
+      "art_direction": "2731095ee9f45e8af0e40a66bfaa8680fca787741a6e04a93a716066082eff43",
+      "preserve": "d0bf227f81e88a175e4563cef922c7200a860e903a9e11caef0e982eed05bf29",
+      "avoid": "84fdfb00e28147f331f24867cd7cd04a0eab69026b3d779a7b587d277de5f872",
+      "faces": "e2bb8ea6ce89f5380afc0a29a8434204e749382b1893b8129dbc8115a791b03c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

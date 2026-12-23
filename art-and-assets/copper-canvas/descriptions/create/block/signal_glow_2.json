@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/signal_glow_2",
+  "name": "Signal Glow 2",
+  "family": "machinery.create",
+  "materials": [
+    "crystal",
+    "glass",
+    "brass"
+  ],
+  "identity": "A small glowing signal tube component for Create, drawn as a simple cross-shaped sprite with a central vertical tube and tiny capped parts at the left side of the atlas regions. It reads as a luminous mechanical indicator rather than a lamp, with the glow confined to the object’s own body.",
+  "art_direction": {
+    "composition": "Keep the sprite as a compact, orthographic mechanical insert with a bright translucent core and darker edged casing. Use the atlas regions as separate painted parts: the long tube faces, the top and bottom ends, and the two tiny square connector details.",
+    "palette": "Magenta and violet glow over a darker purple shell, with hot pink highlights and small cool shadows. Let the brightness feel internal and saturated, while the outer material stays subdued and slightly metallic.",
+    "details": "Paint the tube faces as smooth luminous panels with subtle vertical banding and soft transitions, not a full-screen gradient. The small square regions should feel like tiny connector caps or terminals, crisply edged and darker than the glowing core.",
+    "character": "A compact, techno-magical indicator with a vivid radioactive-neon mood, precise and clean rather than ornate. It should feel engineered, readable at a glance, and warmly powered from within.",
+    "glow_behavior": "Keep the strongest light in the central tube regions only, with the end pieces quieter and more opaque.",
+    "surface_treatment": "Use crisp contours and restrained shadow shapes so the sprite stays legible against any block face."
+  },
+  "preserve": [
+    "Single centered signal-tube silhouette with separate top/bottom and side regions.",
+    "The texture’s cross-like atlas layout and the presence of two tiny square detail regions.",
+    "Bright internal glow as the main read of the object."
+  ],
+  "avoid": [
+    "Adding extra sockets, bolts, rings, or external fittings not implied by the sprite layout.",
+    "Turning it into a lantern, bulb, or other hanging light source."
+  ],
+  "faces": {
+    "create:block/signal_glow_2": {
+      "part": "tube side body",
+      "direction": "A tall vertical tube panel with a bright magenta core and darker violet edges, reading as the long cylindrical body wrapped in luminous material. The lower portion is slightly darker and more saturated, with no separate opening drawn."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-game attachment meaning of the tiny square atlas regions is not visible from the sprite alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6590ac43e66fe8db74f44f41d251f29d27295e27d942632bcd5c54f037c70963",
+    "suggested_materials": [
+      "glowing mana glass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "e8e7b6b8ebae932620c31e54ba846cb55084f6efa3d2cddcea4c1e9e5a78ef1e",
+      "identity": "12441f9e00a7e7506261b6282bc1ff8b890d74e4c47d0063ab2acdced01cd41f",
+      "art_direction": "5c55be251de00f07e118e4e5c5a8bcb7a2cc200296bef3979d97eacf7b79d052",
+      "preserve": "71765e40dc0a14c3717b607314e63f69f73515694db37c4d09ca50161222973b",
+      "avoid": "a4da846148252f9604202aefa0f61da571a4fe6cdf6de09e385657723f197ed8",
+      "faces": "7474382740c67283436b69ea8ca239b956d47d8855b976b33c6cb70422006270",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "564c4236cb121ae4e22c7977718b31606100739458dc29d12b8be13165255600"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/quartz_block_bottom",
+  "name": "Quartz Block Bottom",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A solid quartz block texture for the cube’s bottom, used on every face of the block in this sprite set. It reads as a clean pale stone mass with no seams, openings, fittings, or directional features.",
+  "art_direction": {
+    "composition": "Keep the surface nearly uniform and softly faceted, with only faint mottled quartz-like clouding and very subtle edge-to-edge tonal drift. The block should feel massive, smooth, and cut cleanly, with no visible joints or ornament.",
+    "palette": "Very pale ivory and warm off-white with a whisper of cream and a few barely-there beige-grey notes.",
+    "details": "Paint a quiet mineral surface with soft, broad patches and tiny speckled variations rather than a strong pattern. Use only gentle internal shading and restrained contrast so the block stays bright and legible at a glance.",
+    "character": "Calm, purified, and architectural, like dressed quartz worn smooth by precision rather than weather.",
+    "surface": "Let the texture stay low-contrast and evenly lit, with the slightest blocky clouding to stop it from feeling flat.",
+    "readability": "Preserve the sense of a single clean cube face that tiles seamlessly when repeated."
+  },
+  "preserve": [
+    "Solid cube face with no openings or attached parts.",
+    "Same quiet quartz surface across the entire 16x16 texture.",
+    "Bright pale overall tone with only minimal mottling."
+  ],
+  "avoid": [
+    "Cracks, veins, bricks, or panel lines.",
+    "Strong shadows, heavy stains, or warm wood-like grain.",
+    "Any decorative border, frame, or inset feature."
+  ],
+  "faces": {
+    "minecraft:block/quartz_block_bottom": {
+      "part": "single block face",
+      "direction": "A nearly uniform pale quartz plane with soft cloudy patches and barely visible tonal variation across the full square; no openings, hardware, or separate elements."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source image is extremely plain; the intended material reads as quartz, but the sprite contains very little visible structure."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6025d454ea4fa645e83dde0b0c6ef6d766dbe6efd092fee8e0b0066bd742a258",
+    "suggested_materials": [
+      "quartz"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "f803a095bd8ca7201eee1b7011e23cfc222aa5f080fd805355f8dc6a3be076b3",
+      "art_direction": "527f781b6237186c75f882f35bd1e47b3f4b6182d010300def8f454379de8edb",
+      "preserve": "cfd75e14c8400ee2878651033a3ab589e0a3ba00d64dfd2c8ca155cd69516228",
+      "avoid": "ad88c160869045f21885f81f4c57d86e7086ec96e700bbdfd058638c1408feb0",
+      "faces": "5e209a5817f961255e6734d7d1ee94b47aa3b1bdf1a0d5b59e635fdb0d5e25be",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "21971edceedb495a8ad29328a879246f483ad6d2d3d4d4058a21369669373eb9"
+    }
+  }
+}

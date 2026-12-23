@@ -1,0 +1,69 @@
+{
+  "asset": "coppermine:block/flax",
+  "name": "Flax",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A thin flax crop tuft with several narrow stems rising from the bottom edge and splitting into sparse side branches, kept upright and airy with lots of empty space around it. The four textures are growth stages of the same plant, from very short shoots to taller stems with more branching and bud color.",
+  "art_direction": {
+    "composition": "Paint the plant as a cut-out sprite with a few angular stems and tiny leaf-like nodes clustered low and mid-height, leaving the rest transparent. Each stage should read as the same flax tuft becoming taller, denser, and more colored without changing its basic silhouette.",
+    "palette": "Fresh spring greens for the young stems, shifting to greener-yellow and then warm golden-brown in the mature stages, with soft muted shadows and bright tips. Keep the palette natural and lightly varied, never saturated or decorative.",
+    "details": "Use crisp pixel clusters for the stems and nodes, with simple branching and slight offset between left and right growth so the plant does not look symmetrical. The later stages can show small pale-blue or straw-toned highlights in the upper nodes to suggest flowering or ripening, but keep the plant delicate and open.",
+    "character": "Lean, field-grown, and lightly wind-touched, with a practical crop feel rather than a lush ornamental one.",
+    "transparency": "Everything outside the plant must remain empty transparency; do not add soil, pot, or background.",
+    "stage_progression": "Make each successive texture a clearly more developed version of the same flax plant, increasing height, branching, and warm ripening colour."
+  },
+  "preserve": [
+    "The object is a single flax plant sprite with transparent background.",
+    "The silhouette is narrow and vertical, with several thin stems and small offshoots.",
+    "No extra organs, tools, flowers, or ground elements should be introduced."
+  ],
+  "avoid": [
+    "Do not turn it into a bush, crop row, or bundled sheaf.",
+    "Do not add visible roots, seeds, or a container.",
+    "Do not make the stems broad or leafy like a shrub."
+  ],
+  "faces": {
+    "coppermine:block/flax_0": {
+      "part": "The youngest flax stems and lower nodes, drawn as a sparse green tuft close to the bottom edge.",
+      "direction": "A few short green stalks rise from the base with tiny angular leaf nodes and wide empty space above; paint it as the simplest early growth stage."
+    },
+    "coppermine:block/flax_1": {
+      "part": "The next growth stage of the same tuft, with slightly taller stems and more branching on the left and right.",
+      "direction": "The sprite shows more green segments reaching upward and outward, still thin and open, with small node clusters near the lower middle."
+    },
+    "coppermine:block/flax_2": {
+      "part": "A more mature flax stem cluster with taller stalks and pale blue-tinted upper growth.",
+      "direction": "Several narrow stems extend higher, with more visible mid and upper nodes and a few cool bluish tips that read as developing flowers or ripening tops."
+    },
+    "coppermine:block/flax_3": {
+      "part": "The most mature flax tuft, with the same stem structure but warm golden-brown upper growth.",
+      "direction": "Tall thin stems and offshoots carry amber and straw-colored tips, keeping the plant airy while showing the final ripening stage."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale upper pixels in the later stages represent flowers, seed heads, or ripening tips."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a2f15ff9760d80cb73f482b0d353e5ed3aae9ccd39847139418ec2ad350f33b6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "4ecec5a7156da08a77a542c65edc01098c0fbe46c43bf0836f27351599c30ce4",
+      "art_direction": "b6a704f8d9ba77396bb910f33b12305325adc1001ad960e104c7861a86ffccb0",
+      "preserve": "7c425016ad5de5c919eef249a1e88203b2a7959dc16de51d07b1dcf74d405073",
+      "avoid": "ecd0e8a992d1c5b447cdc7ecab726225d19572ea02cba51be37f51e2f75ae797",
+      "faces": "a7e0d341e0917818c5f56af913b81b43981e89a69558aef13e25c9a646f56c0b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2f0938d05d6b633e94d1661f7bdf3bc4029a877bce9f8f5078ce610ce8e5e0c8"
+    }
+  }
+}

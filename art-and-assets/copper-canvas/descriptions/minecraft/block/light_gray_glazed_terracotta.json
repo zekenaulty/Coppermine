@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/light_gray_glazed_terracotta",
+  "name": "Light Gray Glazed Terracotta",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay",
+    "stone"
+  ],
+  "identity": "A light gray glazed terracotta block with a repeating abstract geometric tile pattern that reads as a continuous decorative ceramic surface. The single texture is used on all six faces and should keep its crisp tiling, centered symmetry, and blocky motif flow so the block still reads instantly as glazed terracotta.",
+  "art_direction": {
+    "composition": "Flat ceramic tiling with bold angular motifs and interlocking bands, arranged as a seamless repeating ornament across the whole square. Keep the design graphic and rhythmic, with clear dark separators and pale filled planes rather than any carved depth.",
+    "palette": "Mostly light gray, cool gray-blue, and soft white, with small accents of muted teal and deeper slate-gray shadows. The colors should feel matte and mineral, with just enough contrast to make the pattern legible from a distance.",
+    "details": "Preserve the repeating tile-like symmetry, the central cross-and-diamond feel, and the way the motif continues to the edges without a frame. Let the shading be clean and even, with only small contact shadows between shapes and no cracks, bevels, or weathering.",
+    "character": "Quiet, cool, and orderly, like a hand-painted ceramic floor pattern from an old workshop archive. It should feel decorative but utilitarian, with disciplined geometry rather than ornate flourish.",
+    "surface_treatment": "Paint the pattern as flat glazed ceramic planes with crisp edges and subtle pigment variation, not as raised relief.",
+    "motif_rhythm": "Keep the teal accents as scattered geometric notes that anchor the symmetry without overpowering the pale gray field."
+  },
+  "preserve": [
+    "Single 16x16 tile texture applied to every face.",
+    "Abstract geometric glazed terracotta pattern with repeating symmetry.",
+    "Light gray dominant field with teal and slate accents.",
+    "No openings, seams, hardware, or directional features beyond the tile motif."
+  ],
+  "avoid": [
+    "Do not turn it into stone, metal, or fabric.",
+    "Do not add cracks, chips, moss, grout, or carved depth.",
+    "Do not introduce a border, emblem, text, or a new central object."
+  ],
+  "faces": {
+    "minecraft:block/light_gray_glazed_terracotta": {
+      "part": "entire block face tile",
+      "direction": "A seamless ceramic pattern fills the square: pale gray interlocking bands and blocks arranged around a small centered geometric knot, with teal accents tucked into the corners and side interruptions. The sprite reads as a flat glazed ornament with sharp motif edges and no openings or separate parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2f204a26cf36490651e8c59be82309ef39e5405b20865b390c2f721dfa0ccde0",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "8de9efaf933475d611458bd485d73d5209ea3b9ab7213ce3a48adcf2e051f0bc",
+      "identity": "2f16c4282113f0967b969b7e4831ac9021087f30531ce771da2d5fd53a939a70",
+      "art_direction": "2ad0bc9347be71d61cc0b5aa0becccab6faea73df6a80f86d2001e888eab2402",
+      "preserve": "a01cd767b23d06a579b232548e55ee8b49d996ac23cedc6e990abd7b03e02179",
+      "avoid": "a26ddef4e8faea3234dc14ec8370b75886e4f6031fde981afe89ded6659f1185",
+      "faces": "1355fab4a45113f84ce2d6b0d7f95eeb819a468f0d253ff3c68425c67eb721fb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

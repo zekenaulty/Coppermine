@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/birch_trapdoor",
+  "name": "Birch Trapdoor",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak"
+  ],
+  "identity": "A birch trapdoor: a square wooden panel with a pale inset center and a darker small latch notch at the bottom edge. It reads as a thin hinged cover rather than a full door, with no window or extra openings.",
+  "art_direction": {
+    "composition": "Flat square board with a shallow framed border around a lighter central field, keeping the same simple layout across the whole sprite. The lower edge carries the only small dark hardware mark, centered and minimal.",
+    "palette": "Soft birch cream and warm straw-beige, with a muted brown accent at the latch and slightly deeper tan in the frame shadows. Keep the contrast gentle and sunlit rather than strongly grained.",
+    "details": "Paint the wood as finely planed birch-like timber with subtle vertical grain and quiet tonal shifts, not heavy knots. Let the frame read as a slightly thicker outer rim and the center as a smoother inset panel.",
+    "character": "Light, tidy and carpentered, with a calm rural feel and clean joinery. It should look practical and airy, not ornate.",
+    "surface_treatment": "Use soft inked edges and small contact shadows where the frame overlaps the inset panel, but keep the face mostly open and pale.",
+    "hardware": "Reserve the tiny darker mark at the bottom center as a simple latch or grip detail, understated and flat."
+  },
+  "preserve": [
+    "Square trapdoor silhouette and thin panel thickness.",
+    "Pale framed border around a lighter central square.",
+    "Small dark notch or latch centered along the bottom edge.",
+    "No window cutouts, holes, straps, or extra fittings."
+  ],
+  "avoid": [
+    "Heavy planks with deep knots or dramatic grain.",
+    "Metal straps, hinges, or decorative ironwork.",
+    "Busy patterning, text, or carved ornament.",
+    "Making the center darker than the frame."
+  ],
+  "faces": {
+    "minecraft:block/birch_trapdoor": {
+      "part": "single trapdoor panel",
+      "direction": "A pale square wooden face with a slightly darker outer frame, a lighter inset center, and a tiny dark latch notch at the bottom edge; the whole sprite is a flat plank surface with no openings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c8070f82ee747d1dbc074c7c482711f5d851982fb9ff38c86359728aed591090",
+    "suggested_materials": [],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "14b7261e92f4b559fa582cbe61e7a67cfb57a92da9d95b0739c12e0e0f3a349e",
+      "identity": "d5ebd8b137251ca2d789ef84a105705cb6df8990c693877641b57e318cfd6506",
+      "art_direction": "a958b660e9be4cefacc3dd6a7197c3a28e186fbea18c8a877b16cdf39358a71e",
+      "preserve": "754934c7602d1655270ad381f228beedb43aa852f956373576aff8e031bd143f",
+      "avoid": "02f7d063cdbd413a5aa4a161ef72e8aa99f453412e4fc02db332debb5c09ebc1",
+      "faces": "6873629fa503350d7a62fa0682e4000b120cb027b652e8fe628f87885c1cc23a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "coppermine:block/power/glow_window",
+  "name": "Glow Window",
+  "family": "architecture.metal",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A square copper power window set into a block face, with a narrow horizontal dark opening centered in the sprite and a small brighter inner strip beneath it. The silhouette is a plain square plate with the window slot as the only cutout-like feature.",
+  "art_direction": {
+    "composition": "Keep it as a flat square metal inset with the opening centered and slightly recessed, framed by broad uninterrupted copper around it. Use simple layered bands to suggest the lip, the dark slot, and the inner ledge without adding any extra hardware.",
+    "palette": "Warm salmon copper with amber-brown shading, deeper brown in the slot, and a muted golden highlight on the lower inner edge.",
+    "details": "Paint the copper as a smooth worked plate with soft faceting and faint wear at the center, while the opening reads as a dark mechanical viewing slit. Let the lower inner bar catch a little light so the window feels like a powered component rather than a hollow hole.",
+    "character": "Sturdy, utilitarian, and slightly antiqued, like a compact copper inspection port from a clockwork machine.",
+    "lighting": "Treat the slot as dark interior space with only a subtle warm glow implied by the inner strip, not a spill of light beyond the block."
+  },
+  "preserve": [
+    "Square single-block face with no visible frame protruding outside the outline.",
+    "One horizontal centered slot/opening, darker than the copper body.",
+    "Small lighter band beneath the slot and darker band above it, matching the sprite layout."
+  ],
+  "avoid": [
+    "Extra handles, rivets, hinges, screws, or decorative filigree.",
+    "Any second opening, grille pattern, or circular lens.",
+    "Glowing halo extending past the object silhouette."
+  ],
+  "faces": {
+    "coppermine:block/power/glow_window": {
+      "part": "The whole front plate of the glow window, including the centered slot and the copper field around it.",
+      "direction": "Paint the square copper face with the dark horizontal opening across the middle, a thin lighter inner strip below it, and slightly darker copper above and around the slot."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "da413ef6f303d6664a64425cc063eaa7e5180342702736cc17ebedaf9317a5a3",
+    "suggested_materials": [
+      "burnished_copper"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "fe711d30205910a8777dede55ae100ebae4b7781f8c32c27567aaf33f73e4291",
+      "art_direction": "51017143b7f7ed392ba0a3f679163e27296ebd5a601729f75e1614b934118670",
+      "preserve": "306c6556b5e29e29177c0510a55a45a727138f4c84df99c35554630d82c472b7",
+      "avoid": "652f2748f0f1c0ca5de665ff8ebf7899d429d93ecd39ed019f029cf2e259800f",
+      "faces": "ddc6b3f4c6939b04c42a4c0ea9bd431b58baed5b8852b658a2ffe02adae0a3a2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

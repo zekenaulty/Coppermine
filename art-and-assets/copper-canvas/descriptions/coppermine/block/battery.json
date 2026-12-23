@@ -1,0 +1,86 @@
+{
+  "asset": "coppermine:block/battery",
+  "name": "Battery",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact copper-and-iron battery block with separate wrap band, central coil face, front charge gauge variants, and a plain shell panel. It reads as a sturdy machine module with the banding and indicator textures preserving its recognisable powered state.",
+  "art_direction": {
+    "composition": "Use a boxy industrial silhouette with strong horizontal wrap bands, a narrow central inset for the coil face, and a small vertical gauge window on the front. Keep all parts flat and mechanical, with the band texture reading as an encircling strap and the shell as the main body panel.",
+    "palette": "Warm salmon copper, dark rust-red separations, pale grey metal, and a few muted status colours for the gauge windows.",
+    "details": "Emphasise worn contact edges, clean panel divisions, and a slightly heat-touched copper finish without adding seams or ports beyond the original layouts. The gauge sprites should stay small, centered inserts with one, two, or three lit segments depending on charge state.",
+    "character": "Compact, reliable, and workshop-made, like a power cell built for rough industrial use.",
+    "surface": "Paint broad copper planes with chunky faceting and darker overlap shadows, then reserve tiny bright highlights for the most touched edges.",
+    "state": "Treat the four gauge textures as charge levels only, with the lit segment count increasing clearly from empty to full."
+  },
+  "preserve": [
+    "Block-like battery form with separate band, coil, gauge, and shell textures.",
+    "Vertical front gauge window centered on the face, with charge indicators stacked inside it.",
+    "Encircling horizontal banding and metallic panel breaks that help the block read as a battery."
+  ],
+  "avoid": [
+    "Adding vents, screws, handles, terminals, or extra openings not shown in the sprites.",
+    "Turning the gauge into a dial, meter needle, or anything that changes its basic rectangular window shape."
+  ],
+  "faces": {
+    "coppermine:block/power/battery_band": {
+      "part": "The wrapping band around the battery body, shown as broad horizontal coppery strips with darker seams between them.",
+      "direction": "Paint it as an encircling strap section with alternating warm copper bands and shadowed breaks, keeping the striping continuous as a structural wrap."
+    },
+    "coppermine:block/power/battery_coil": {
+      "part": "The central coil or energized core face, shown as a dark interior field with bright red-orange horizontal energy bars.",
+      "direction": "Paint it as the exposed coil window with layered glowing bands inside a dark housing, making the bright strips feel embedded rather than floating."
+    },
+    "coppermine:block/power/battery_gauge_0": {
+      "part": "The front gauge window at empty charge, showing the small dark inset with no lit segment visible.",
+      "direction": "Paint a narrow rectangular indicator recess with grey metal framing and an unlit dark interior, leaving the center blank."
+    },
+    "coppermine:block/power/battery_gauge_1": {
+      "part": "The front gauge window at low charge, with one small red-lit segment near the lower part of the inset.",
+      "direction": "Keep the same framed recess, but add a single compact red status bar inside the lower portion while the rest stays dark."
+    },
+    "coppermine:block/power/battery_gauge_2": {
+      "part": "The front gauge window at medium charge, with two lit segments stacked in the inset, one red and one yellow.",
+      "direction": "Paint the same narrow metal frame with a dark upper field and two clear indicator bars, the lower one red and the middle one amber-yellow."
+    },
+    "coppermine:block/power/battery_gauge_3": {
+      "part": "The front gauge window at full charge, with three lit segments in the inset, including a green top segment above yellow and red below.",
+      "direction": "Keep the gauge frame identical and fill it with three distinct stacked bars, from red low to yellow mid to green high."
+    },
+    "coppermine:block/power/battery_shell": {
+      "part": "The main battery shell panel, shown as a plain dark body surface with a small lighter corner highlight and smooth tonal shading.",
+      "direction": "Paint it as the solid outer casing: broad flat metal colour, restrained edge sheen, and minimal detail beyond the block's clean body plane."
+    }
+  },
+  "shared": [
+    "coppermine:block/power/power_trim",
+    "coppermine:block/quarry_band"
+  ],
+  "uncertain": [
+    "The exact in-world orientation of the band and shell textures across all model faces is not fully inferable from the sprite set alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e749286005ed7fb951ee3e389c050a1255dbeb889d63190c189f3a35ae6c5604",
+    "suggested_materials": [
+      "oxidised_copper"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "86c6e6b6a7c1e6e0087da722b6d8e4f10a6577cc1c223703a9d1126887443b5f",
+      "identity": "ee948c217ed1901ab6b5b5a7d3ae7332428efc16a4ca0c3ca2dbb158e22b4d07",
+      "art_direction": "899477c20d9d7b6cdd437e156d7aa083e5a4c0a57ff222069a1660a41cfc14a4",
+      "preserve": "02870ce7c235584d75a86bff991058a9f554f5fcb69858f6bb0668b4dc5bebc2",
+      "avoid": "a45f9a12c62a02cec317b89a227a67ecdf99f8eb5b0710c028fec6b6ca1b3c91",
+      "faces": "1cdb80ae93c1decf27c946ad4a9b45b15ae8588b527e990831a0009763b83296",
+      "shared": "c419dc847b308e2a10d393ce5c75a3ffd8c0f40e5be44e7e31eed37f10f2d012",
+      "uncertain": "e14a07c6b56dc6a802870c140641a00499dafca66d83d2fd59e9245e99ce1a0b"
+    }
+  }
+}

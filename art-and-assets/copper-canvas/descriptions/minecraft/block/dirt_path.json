@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:block/dirt_path",
+  "name": "Dirt Path",
+  "family": "terrain.soil",
+  "materials": [
+    "soil",
+    "sand",
+    "stone"
+  ],
+  "identity": "A dirt path block: a flat walked top surface with a sloped soil side skirt, reading as a worn trail rather than a full soil cube. The top is plain compacted earth, and the side shows the transition down from the path into exposed dirt.",
+  "art_direction": {
+    "composition": "Keep the top as a low, compacted earthen plane with only faint tread-like smoothing and scattered tiny pebbles. On the side, show a short vertical band of rougher soil beneath the path edge, with the upper lip slightly trimmed and the lower area darker and looser.",
+    "palette": "Muted ochres, dusty brown umbers, and warm tan highlights with a few small grey pebble accents. The top should stay calmer and more uniform than the side, which can carry deeper brown and shadowed recesses.",
+    "details": "Use broad, quiet color fields with only a few fractured seams and small embedded stones. Preserve the blocky, pixel-stepped feel of the surface while giving the path a subtly compacted, walked-on character.",
+    "character": "Dry, utilitarian, and sun-worn, like a well-used trail through hard-packed earth.",
+    "surface_rhythm": "Let the top read as smoother and more compressed than ordinary dirt, with gentle irregular patches rather than a mottled soil field.",
+    "side_transition": "Make the side a clear cut-down edge from the path to the dirt below, without adding roots, grass, or any new border hardware."
+  },
+  "preserve": [
+    "One top texture for the upper face and one side texture for the vertical faces.",
+    "The top face must stay mostly uniform packed earth with subtle variation only.",
+    "The side face must show exposed dirt beneath the path edge and remain recognisably the path's vertical skirt.",
+    "No added openings, fittings, or distinct objects."
+  ],
+  "avoid": [
+    "Grass blades or green edging.",
+    "Rocks, roots, or decorative stones that would make the block read as a different terrain type.",
+    "Strong repeating patterning or large cracks that dominate the surface."
+  ],
+  "faces": {
+    "minecraft:block/dirt_path_side": {
+      "part": "side soil skirt",
+      "direction": "A rough brown dirt face with a slightly darker upper band under the path lip, scattered pale-grey pebble flecks, and uneven compacted earth blocks fading downward.",
+      "kind": "guided"
+    },
+    "minecraft:block/dirt_path_top": {
+      "part": "top tread",
+      "direction": "A plain compacted ochre-brown surface with soft mottling and very restrained variation, reading as a worn path top rather than loose dirt."
+    }
+  },
+  "shared": [
+    "minecraft:block/dirt"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4089c88f64f5dcc0f32bbb34938f91745734be7924a6f7beba9681b2439d04a4",
+    "suggested_materials": [],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "342535c533bb258db7d8c76be8d9b4fd87de2b4a04468f6c2555ebeb9c6c0503",
+      "identity": "3e9a0499bdc9eb85867a84ab47cc50a324c0f204c11fe14b11a89b8b82b82718",
+      "art_direction": "de4ab755dcb52c98f34bc5848950cb4855454e612958c47d25074829c7807f74",
+      "preserve": "1b04c9712034f86a4ed295dc2f43e77458537802bfeb2e4869c6d3e0a1bd310e",
+      "avoid": "b2b4989822f9247b53d7d131bcb0eac9e242bc1f1a7121077e19974e07cc4010",
+      "faces": "e715c4a3ad8ee8337021af601d6a364c571e334e6cd384d7aaa89ad6abd03ef3",
+      "shared": "10bd518145c05875d837382d75fa42ae5fee233bda92ffea9d01e97e4b603d69",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

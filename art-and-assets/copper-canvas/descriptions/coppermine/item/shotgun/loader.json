@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/shotgun/loader",
+  "name": "Loader",
+  "family": "items.materials",
+  "materials": [
+    "brass",
+    "copper"
+  ],
+  "identity": "A tiny shotgun loader cartridge insert, shown as a small compact metallic piece with a short stepped body and a pale projecting tip. It reads as a single inventory item with one main mass and no separate moving parts or openings.",
+  "art_direction": {
+    "composition": "Keep the object as a small offset horizontal form placed low in the sprite, with a broader rear block and a narrower forward nub. Use crisp pixel facets and a simple silhouette so the loader stays readable at inventory scale.",
+    "palette": "Warm brass and copper in a tight range, with a pale highlight on the forward tip and a slightly darker body behind it. Shadows should stay compact and graphic, with only a few softened warm-brown transitions.",
+    "details": "Paint the left/rear portion as the bulk of the loader and the right/front portion as the shorter pale projection, joined by a tiny stepped transition. Keep the form clean and mechanical, with only a few edge highlights and no extra markings, holes, or text.",
+    "character": "Small, utilitarian, and well-machined, like a precise frontier workshop component. It should feel sturdy and hand-finished rather than glossy or ornamental.",
+    "readability": "Preserve the very small scale and the offset two-part silhouette so it remains identifiable when viewed at inventory size.",
+    "rendering": "Use one or two bold shadow shapes and a narrow highlight band rather than a full gradient."
+  },
+  "preserve": [
+    "Single compact loader shape.",
+    "Lower-left placement within the square sprite.",
+    "Short stepped body with a lighter forward tip.",
+    "No openings, sockets, or separate attachments."
+  ],
+  "avoid": [
+    "Turning it into a larger tool, shell, or firearm part.",
+    "Adding screws, markings, or mechanical vents.",
+    "Making it symmetrical or centered if that changes the observed silhouette."
+  ],
+  "faces": {
+    "coppermine:item/shotgun/loader": {
+      "part": "The whole inventory icon.",
+      "direction": "front view"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact real-world function of the loader is unclear from the sprite alone, so the brief keeps the shape generic and mechanical."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2093fb37ed11a9960b4fe32be6a9d354321af8604126e34f938f634c347d13f4",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "e07cd588e6e8888e58177e83b7ded613d7c3d7c4e60b85334ec22430a131a2cb",
+      "identity": "97c7bf3d2017668ff0896a73a73fd5798dfada419bf4d4d1ab8b80bf223fd364",
+      "art_direction": "831f97cfcbe0cdb5a6078f6396493cb492c58f8217e1e7389938161ca9d701c4",
+      "preserve": "05963afdd26c721bb37f5381836b2b4438e908783f50180960787c0ad282fa50",
+      "avoid": "8860004b3b2e952d28702fb13455092094992bad9c4c3125ef00773aaade4243",
+      "faces": "3c0ba0ed7e875bc1e35dc1e074ad0a324911eae6cf0f547de2144dd9eb5004d0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b0d222b3291f3fa2f937e18dd968658a90c32956134b76572f1947564bbefd83"
+    }
+  }
+}

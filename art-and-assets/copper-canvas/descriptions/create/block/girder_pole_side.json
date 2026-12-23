@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/girder_pole_side",
+  "name": "Girder Pole Side",
+  "family": "machinery.create",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "A vertical Create-style girder pole side panel: a narrow central metal strip running the full height, with repeated pale fixture tabs near the upper and lower thirds. It is a flat atlas piece with transparent margins and no extra openings or attachments.",
+  "art_direction": {
+    "composition": "Paint the centered girder as one continuous hammered iron band, slightly wider in the middle and tightening at the ends. Keep the surrounding canvas transparent, with the pole reading as a slim structural side element rather than a full block face.",
+    "palette": "Muted graphite iron with soft grey highlights and very dark seams, set against transparency. Use restrained contrast and a few brighter worn edges to keep the pole legible.",
+    "details": "The strip should feel machined and sturdy, with subtle beveled edges and small rivet-like accents where the pale tabs interrupt the darker body. Let the shading stay simple and upright so the piece reads cleanly beside matching girder parts.",
+    "character": "Utility-first industrial hardware, cool and disciplined, with just enough wear to suggest constant use.",
+    "surface": "Use fine scratches and tiny edge gleams on the pole body, but keep the center plane mostly quiet and matte.",
+    "tabs": "Render the small pale tabs as slightly raised metal pads that break the silhouette rhythm without becoming separate fittings."
+  },
+  "preserve": [
+    "A single narrow vertical girder strip centered in the sprite.",
+    "Transparent empty space on both sides of the strip.",
+    "Small pale metal tabs positioned near the upper and lower portions of the strip.",
+    "No additional holes, bolts, straps, or openings beyond what is shown."
+  ],
+  "avoid": [
+    "Do not turn the piece into a full post, beam cross-section, or framed block.",
+    "Do not add wood, copper, glass, or decorative ornament.",
+    "Do not introduce perspective, background, or extra hardware."
+  ],
+  "faces": {
+    "create:block/girder_pole_side": {
+      "part": "central girder strip",
+      "direction": "A tall, narrow hammered iron band fills the middle of the sprite from top to bottom, with a darker core, soft beveled edges, and a few worn grey highlights along the length."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e9aa4a219c4ca4fdae13b425acc8292ac79116d06156c0050fcc3525fddad094",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "9890cbc95c47876e96d238431b01d195b7cd976a213883b92f7dea4f2c7a4d19",
+      "art_direction": "6b4c97a96d61b8cce7624b93424431a370d2e0fb87a732399423ec040c58a3ed",
+      "preserve": "b630dd22dc9096b6426323b388a6d81c98c0bdc3fe5cb222ce9c18b07033e4ce",
+      "avoid": "54e01ff066c0d4b30e69c9a7ca8b102505c5bde23fe582117d269187fcd72a45",
+      "faces": "d60b356bd64b22ecb9c08c04237ed29bd267045b4d0375bf1753eb544c3c077f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/diorite",
+  "name": "Diorite",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A solid diorite block: a plain cubic stone with no openings, fittings, or directional features, read as a seamless mineral mass on every face.",
+  "art_direction": {
+    "composition": "Keep the block as an even, repeating stone surface that wraps cleanly across all sides with no edge-specific ornament. Use irregular angular mineral patches and scattered specks to preserve the recognisable diorite breakup while staying flat and orthographic.",
+    "palette": "Cool light grey with soft white patches, medium grey fragments, and a few darker graphite flecks; overall bright and stony with low contrast.",
+    "details": "Paint the surface as chipped crystalline stone with blocky, mosaic-like fragments and subtle facet seams, not as bricks or veins. The pattern should feel naturally mottled and granular, with quiet midtones and small darker inclusions.",
+    "character": "Clean, pale, and slightly polished by erosion, like a calm quarried stone with a crisp mineral scatter.",
+    "surface_rhythm": "Let the light and dark patches interlock in large irregular shapes so the block reads as diorite at a glance from any angle.",
+    "edge_treatment": "Keep transitions soft but angular, with no border motif or face-specific landmark."
+  },
+  "preserve": [
+    "A fully solid cube with the same texture on all six faces.",
+    "The mottled diorite pattern of pale grey, medium grey, and white mineral patches.",
+    "No openings, hardware, seams, or directional markings."
+  ],
+  "avoid": [
+    "Bricks, slabs, tiles, or any constructed pattern.",
+    "Wood grain, metal sheen, glass clarity, or visible cracks as major features.",
+    "Any face-specific symbol or asymmetrical landmark."
+  ],
+  "faces": {
+    "minecraft:block/diorite": {
+      "part": "entire block face",
+      "direction": "A full 16x16 stone surface covered in irregular pale grey and white mineral patches with darker grey chunks and scattered specks; no opening or transparent area."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "72262cb05f107f55e5f4fa6306be97bc10d6c3d49f421c85ea492a2718ee97f3",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "4baf654d1c49d94eb34bbed7631328d1e4504e2d8b937a1b100bf11e8dc0c74b",
+      "art_direction": "6e2917fc5a862539fd905f4fbb96c970a5930ea6f7987dc9cf451a1251de69c5",
+      "preserve": "ab41821f7740f3c5057f395ebdeab1857b26e6adfa0055ce911488695c02e655",
+      "avoid": "b411f0f1b7015e75d87a9c7968d9595b0ee275a34bcf23a936cb8bd3f579e03f",
+      "faces": "be61057f8a78846b1f409cf5230ee7cfaab76ad1b6d450f91a05784f94b26147",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:block/anvil",
+  "name": "Anvil",
+  "family": "architecture.metal",
+  "materials": [
+    "forged_iron",
+    "iron"
+  ],
+  "identity": "A heavy anvil with a broad top block, narrowed waist, and flared base, read as a single forged iron workpiece. The top texture is a separate inset slab with the same silhouette and a central mass that stays clear of the edges.",
+  "art_direction": {
+    "composition": "Keep the anvil’s stacked silhouette legible: a thick upper mass, narrower neck, and stout lower feet with crisp stepped transitions. Paint it as a compact forged block with dark overlap shadows and slightly brighter worn ridges on projecting edges.",
+    "palette": "Deep graphite iron with cool grey highlights, muted steel wear on the edges, and very small soot-dark recesses; keep the overall value dark and heavy. Any top-surface variation should stay subtle, with only a few lighter planes to suggest polish and use.",
+    "details": "The body should feel hammered and slightly asymmetrical, with faceted planes and softened corners rather than smooth cast metal. Preserve the anvil’s strong upright presence and the difference between the main body texture and the separate top slab texture.",
+    "character": "Sturdy, utilitarian, and well-used, like a tool that has absorbed years of strikes. It should feel dense, practical, and a little weathered without becoming rusty or ornate.",
+    "surface_treatment": "Use broken inked contours and small planar highlights to imply forged metal, with darker contact shadows where sections overlap.",
+    "top_slab": "On the top texture, keep the central working surface broad and readable, with only minor tonal shifts and no added cutouts or markings."
+  },
+  "preserve": [
+    "The anvil’s overall silhouette: wide top, narrower middle, and wider base.",
+    "The separate top texture that maps only to the upper face.",
+    "No openings, sockets, handles, or extra fittings.",
+    "The block should read as a solid metal tool, not a machine or container."
+  ],
+  "avoid": [
+    "Rust blooms, ornate engraving, or decorative trim.",
+    "Making the top look hollow, inset with a socket, or pierced through.",
+    "Adding wood, brass, or copper parts."
+  ],
+  "faces": {
+    "minecraft:block/anvil": {
+      "part": "main body",
+      "direction": "A dark hammered iron body with the anvil’s full side profile, showing the broad upper mass, narrowed waist, and sturdy lower supports as one continuous solid form."
+    },
+    "minecraft:block/anvil_top": {
+      "part": "top working surface",
+      "direction": "A flat dark iron top slab with subtle worn planes and edge wear, laid out as the anvil’s upper face only, with no opening or separate fitting."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "21a62bf3e869c5d8533d4597b9e3f5f258fd7c2af7963caa8c2b4a72505655d4",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "7e429ad5a7955fc03f190569e28492834236c5228377f6d257e57a3ab4a2bb58",
+      "identity": "90d8f6e7cbb042745e2ed4468a2f12bdbf3740c6b45bf2f6ad5d37bc35b22f88",
+      "art_direction": "c12895cd9531556a514c6f2a58b980649df4c952e220a9c7b6676256cab85079",
+      "preserve": "5d88ff1799302061b0b9e1b9482e5d9d5e0708ca41298aa998d58dfd2733f746",
+      "avoid": "9c8dbf298ec482dff62d6e813e494454e76eb3fe702e8e1caf2e02b9baff0c21",
+      "faces": "030edab8cbc32f600da617ff987d8dcfde608ba099a1f52ab115320094b3beac",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

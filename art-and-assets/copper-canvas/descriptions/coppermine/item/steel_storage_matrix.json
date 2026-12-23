@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/steel_storage_matrix",
+  "name": "Steel Storage Matrix",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact square steel storage matrix: a pale metal plate-like object with a darker inset center and four bright square nodes around a black cross-shaped core. It reads as a self-contained mechanical component with a thick border and a recessed central assembly.",
+  "art_direction": {
+    "composition": "Front-on, centered square sprite with a broad pale metal frame, a darker inner plate, and a small four-node cluster around the middle. Keep the silhouette blocky and symmetrical, with the corner notch and the inset center clearly separated from the outer border.",
+    "palette": "Cool grey steel and alloy with near-black recesses, small white highlights, and a faint yellowish wear tint at one corner. Use restrained contrast: bright faces on the raised frame, deeper graphite in the cavity, and soft mid-grey planes between.",
+    "details": "The sprite shows a thick square housing with a narrow stepped border, a darker inner square, and a central black cross interrupted by four pale square blocks. The upper-left corner carries a small warm highlight, while the outer edge stays clean and mechanical with no extra ports or markings.",
+    "character": "Precise and industrial, like a calibrated storage module with a disciplined, engineered look. It should feel sturdy, compact, and slightly worn at the edges rather than ornate.",
+    "shading": "Use bold grouped shadows under the upper lip and around the inner cavity, with lighter planes on the exposed frame faces.",
+    "surface": "Give the metal a matte steel finish with subtle rolled texture and tiny chipped corners, not glossy chrome."
+  },
+  "preserve": [
+    "Square, compact silhouette.",
+    "Thick pale outer frame with a darker recessed center.",
+    "Central black cross-like core with four bright square nodes arranged around it.",
+    "Small warm highlight in the upper-left corner area.",
+    "No additional holes, latches, text, or attachments."
+  ],
+  "avoid": [
+    "Roundness or cylindrical forms.",
+    "Extra controls, sockets, hinges, or rivets not shown.",
+    "Heavy rust, copper tones, or decorative trim.",
+    "Perspective, background, or separated parts outside the object silhouette."
+  ],
+  "faces": {
+    "coppermine:item/steel_storage_matrix": {
+      "part": "entire item sprite",
+      "direction": "front view of the storage matrix casing and its inset center"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0cca34ccd09efd47e5e4f51d1c3977fd87c0500608a46c772bfcefe19abe98e3",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "15b1b2cb0d37c2e40ee2b4a40c69f0544fc37d7ca5636d2133ec98d272e4bcfc",
+      "art_direction": "a17db1b94a15a3e8070e266d175574d5695ee0d2fb13d0d3bf66136123f3dd84",
+      "preserve": "2baa64b1da9e8cad5c6daab8fc9794e563cf054d505aff5e8b207355e06d2a35",
+      "avoid": "1e9e87a22933b644b1d3686da43a05385618185056355ccd9792a62ec81e1953",
+      "faces": "f73b031afc4de0ff08904fc5e3f045b15d510826657bb2bb4ed6cf4b9f307abc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

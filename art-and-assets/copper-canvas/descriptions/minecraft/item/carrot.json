@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/carrot",
+  "name": "Carrot",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single curved carrot, shown as an inventory item with a tapered orange root and a tuft of green leaves at the top. It reads as a whole vegetable angled up toward the right, with no container or extra parts.",
+  "art_direction": {
+    "composition": "A compact, slightly bent root fills most of the sprite, widening at the leafy crown and narrowing to a blunt tip. The greens cluster as a simple fan above the root, keeping the silhouette crisp against transparency.",
+    "palette": "Bright orange root, deep green leaves, and warm brown-orange shading with a few lighter highlights for volume. Keep the colours appetising and saturated, with clear contrast between root and top.",
+    "details": "Paint the root with smooth, chunky facets and soft shadow on one side, using a couple of broader highlight planes rather than tiny speckling. The leafy top should be a simple blocky tuft with layered leaf shapes, darker at the base and lighter on the edges.",
+    "character": "Fresh, sturdy, and slightly rustic, like a just-harvested vegetable from a clockwork kitchen garden. It should feel simple and readable at a glance, with hand-painted warmth.",
+    "silhouette": "Preserve the diagonal upward-right lean, the bulbous upper root, and the narrow tapered end.",
+    "top_greens": "Keep the leaf tuft compact and irregular, with several pointed leaf tips rather than a smooth cap."
+  },
+  "preserve": [
+    "One carrot root with a leafy green crown.",
+    "Transparent background around the item.",
+    "Overall diagonal orientation and tapered vegetable silhouette."
+  ],
+  "avoid": [
+    "Adding dirt, roots, stalks, seeds, or a cut end.",
+    "Turning the item into a bundle or multiple carrots.",
+    "Any hard surface, packaging, or scene behind the vegetable."
+  ],
+  "faces": {
+    "minecraft:item/carrot": {
+      "part": "whole carrot item",
+      "direction": "A single orange carrot root angled diagonally up-right, with the leafy green top attached at the wider end and the tip narrowing to a blunt point."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f1cb43e8211ed77fb6f589dc2717a1a784aa0fa0d7f4675d8b51c1187edc2dee",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "945fa1dbad6f349a8753f48974d57564caa1100cf06d6fda3f7c7faf75adfe6e",
+      "art_direction": "34ccc0a55c918c82d0901d990835a7f724e6b24fedf463ac30594178f08dd596",
+      "preserve": "e3f48446261ba997ea6dfb8ec67e661007d21d57092f58cd941a0069e5346306",
+      "avoid": "dce0804c4454b13c1ed40f08f26ab5c831f147fdc33c85c155398ec3970d11fe",
+      "faces": "f61a48375ca48ac4683a6f820184329f70b4fecbcd6f1749d32d67f51e9ebf23",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

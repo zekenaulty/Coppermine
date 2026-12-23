@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/palettes/stone_types/alternatives/andesite_cut_herring",
+  "name": "Andesite Cut Herring",
+  "family": "architecture.masonry",
+  "materials": [
+    "andesite_alloy",
+    "stone"
+  ],
+  "identity": "A cut andesite herringbone paving tile: compact rectangular stone bricks arranged in interlocking diagonal chevrons, with the pattern repeating seamlessly at the edges.",
+  "art_direction": {
+    "composition": "Flat stonework built from small rectangular pieces laid in a herringbone rhythm, with alternating diagonal runs and tight mortar gaps. The overall read is orderly and engineered rather than natural, with the pattern filling the square evenly.",
+    "palette": "Muted cool greys and blue-grey stone with soft beige-grey highlights in the lighter blocks, kept low-contrast and mineral.",
+    "details": "Use crisp joint lines and slightly chamfered brick edges, with a few chipped corners and subtle tonal shifts from tile to tile. Keep the surface calm and evenly lit, letting the geometry do the work instead of heavy texture noise.",
+    "character": "A practical, civic paving stone with a precise workshop-cut feel and restrained elegance.",
+    "repeat": "Ensure the pattern tiles cleanly on all sides, with no single brick becoming a focal landmark.",
+    "surface": "Give the stone a gently dressed, cut finish rather than rough natural rock."
+  },
+  "preserve": [
+    "Square 16x16 tile filled entirely by the herringbone cut-stone pattern.",
+    "Alternating diagonal stone bars that interlock across the whole sprite.",
+    "Muted grey and blue-grey stone value range with small light and dark block shifts."
+  ],
+  "avoid": [
+    "Do not add cracks, moss, dirt buildup, borders, or decorative insets.",
+    "Do not turn the pattern into loose cobbles, bricks of another material, or a three-dimensional block top."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/alternatives/andesite_cut_herring": {
+      "part": "full paving surface",
+      "direction": "A seamless herringbone field of short andesite-like stone rectangles, each brick angled to interlock with the next in alternating diagonal rows. The sprite shows only the flat cut-stone layout and its tonal variation, with no openings, glass, or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f4f19bb43fbb2613a77a8a69db00ee7574110c3bcf9092e2d268f4d07e0fd8d5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "2c27b97c4cb8558384294495e4f801a6eb43e34f275f9c05837c1876050b7019",
+      "identity": "c75495c002bacfcde77f99864f3ef7f9b70fe92bc49b003608033da98669bb46",
+      "art_direction": "b51c454d92062811c42f3c2475e9779c05847ea0d3bd1dc83b380295ad1938ef",
+      "preserve": "c9186262925f76b6fecf72d8faf9fcce20460a658b357064d826a36dd04ff927",
+      "avoid": "4f7ae48332265a80b4869463a264c93645a31f26392ee3494801c3f1a79bebfb",
+      "faces": "9f09b026d7efe4f491817cbbfe93294fd77e24be3c9d4bc3427e6732f7375228",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

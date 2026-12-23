@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/omni/impact_1_metal",
+  "name": "Impact 1 Metal",
+  "family": "effects.overlay",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "A small metal impact mark sprite: an irregular, single-hit dent or strike overlay with transparent empty space around it. It reads as one compact damage mark rather than a full object, with no openings, fittings, or separate parts.",
+  "art_direction": {
+    "composition": "A compact, off-round impact splat with sharp fractured edges and a denser centre, arranged as a single isolated mark in the sprite. Keep the shape asymmetrical and compact so it reads quickly at inventory scale.",
+    "palette": "Cool graphite iron with near-black bruised centres, silvery worn rims, and a few muted slate-grey chips. The mark should feel dark and metallic without becoming glossy or brightly lit.",
+    "details": "Paint a jagged central dent with radiating chipped fragments and one or two heavier impact lobes, using bold shadow shapes and thin broken contour strokes. Leave the surrounding canvas fully transparent; the mark itself should carry all the visible mass and damage.",
+    "character": "Hard, blunt, and mechanically struck, like a fresh hammer blow on iron plating. It should feel functional and readable, not decorative.",
+    "edge_treatment": "Use crisp fractured boundaries with tiny stepped breaks, not smooth blots.",
+    "surface_feel": "Add subtle hammered-metal grain and a slight bruise-like darkening toward the centre."
+  },
+  "preserve": [
+    "Single isolated impact mark on transparent background",
+    "Compact irregular silhouette",
+    "Metal damage read with a dense centre and chipped edges"
+  ],
+  "avoid": [
+    "Any literal tool, weapon, or full mechanical part",
+    "Glow, sparks, debris field, or smoke",
+    "Symmetrical starburst shape",
+    "Text, labels, frame, or background fill"
+  ],
+  "faces": {
+    "coppermine:item/omni/impact_1_metal": {
+      "part": "front",
+      "direction": "the whole sprite as one damage decal"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source image is fully transparent in the provided view, so the exact original damage silhouette is not visible."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5e2602496259704fe65af91c16ed6ff6eac189e6cf78214bfad5d51e5cd40479",
+    "suggested_materials": [
+      "graphite steel"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "0681d9cd28b0ac08bf24ba0cf7b541f6b54bc6a29ff89ab793d538ac3e7c9c0d",
+      "art_direction": "7935baa2f5405b8b3d82aeed82752954471bf9eb8f60e7a8794304a6b6779b46",
+      "preserve": "315a64cc610bf19439d53416b0eb1c45048ff4cc029c60084340b02e8b48f196",
+      "avoid": "9cfaa9bcb51ed9ba75e1b26f56b8e8e33a50d39bb742e8fb1e1a9d42f652226c",
+      "faces": "e31832d05f3dde408d8021b3b83afaa216c53062c304379cf0f746f6a08563d6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "77e03d9b706ce8610037e30eff620558fcc903fa0a76337edcac9f41c8cd7df8"
+    }
+  }
+}

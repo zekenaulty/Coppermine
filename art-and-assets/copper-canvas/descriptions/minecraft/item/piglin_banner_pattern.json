@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/piglin_banner_pattern",
+  "name": "Banner Pattern",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "stone_brick"
+  ],
+  "identity": "A small folded banner-pattern sheet shown as an item icon, with a tan patterned document shape and a pale central motif. It reads as the piglin banner pattern item and should stay a single flat inventory object with its irregular silhouette and cutout transparency.",
+  "art_direction": {
+    "composition": "A compact parchment-like token with a curled, layered outline and a pale emblem set into the center, framed by tan backing shapes around the edges. Keep the sprite’s cropped, asymmetrical item silhouette and the open magenta-transparent corners around it.",
+    "palette": "Cream paper, warm beige-tan backing, and a muted grey-white motif with slightly darker taupe edges. Use soft parchment warmth and a few cooler stone-like notes so the icon feels crafted rather than flatly printed.",
+    "details": "Paint the central symbol as an abstract carved or stamped pattern on paper, with blocky stepped edges and gentle worn shading. Keep the outer tan forms as layered backing or folded corners, not extra parts or text.",
+    "character": "Ancient workshop paper with a ceremonial, piglin-made feel: humble, slightly rough, and distinctly mechanical-craft in the Copper & Canvas world.",
+    "edge_treatment": "Let the outline feel hand-cut and a little uneven, with small angular notches and darker contour accents at overlaps.",
+    "surface": "Use quiet paper grain and subtle pigment variation, but keep the icon readable at a glance in inventory scale."
+  },
+  "preserve": [
+    "Single item icon with transparency around the object.",
+    "Irregular folded-paper silhouette with tan outer forms and a pale central emblem.",
+    "No added text, seal, string, handle, or extra hardware."
+  ],
+  "avoid": [
+    "Turning it into a banner block, cloth flag, or framed plaque.",
+    "Adding decorative runes or lettering not present in the sprite.",
+    "Making the motif a full scene instead of a simple emblem."
+  ],
+  "faces": {
+    "minecraft:item/piglin_banner_pattern": {
+      "part": "front icon",
+      "direction": "A small parchment-like token with a tan outer shape, a pale central banner-emblem, and darker stepped edges where the layers overlap. The sprite shows a single clear item with transparent corners around the silhouette, no glass and no opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material should read as paper with a possibly pressed or printed coating; the sprite suggests layered parchment-like pieces rather than a rigid object."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a79a1eeaf69ce7f5f21d90212efa8341cf3c5b311669ceabe37a48ddf2a4c8ef",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "88f5fb93479f674e49c4eb24bd3b95773bd9cf35fdd769c0cebabd25e6d44841",
+      "identity": "f20208c5dff3bc5ac408f9182a08136d5918af2fdcd01e354728ee79ac8d936a",
+      "art_direction": "43f10759e2e50875edb26f2e8040fb9cc8e51f78c85b93001f1aad6707ac7e94",
+      "preserve": "8454d189705ab92ffdb5219625aceae760b578f6b5bcb7bfcf6dca1d66600dd6",
+      "avoid": "c9533b13658137c02b6f60eef142d2be8fc333b27adbf4c8ef96ff4e412c5c8f",
+      "faces": "40935f425e07cd4d7541dec5c1c253962298cedeef062d45c82a1b13663a1700",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "3a020cb9f39d46c9f74f73d149d47bce5e07b50be2cf3c931f0e489acecd6753"
+    }
+  }
+}

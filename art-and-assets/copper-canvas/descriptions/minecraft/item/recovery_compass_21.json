@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/recovery_compass_21",
+  "name": "Recovery Compass 21",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "copper",
+    "crystal"
+  ],
+  "identity": "A small round recovery compass viewed as a flat inventory icon, with a dark circular face, a silver-grey ring, and a bright cyan directional cross/needle across the center. The silhouette stays compact and symmetrical, with a tiny white glint at the top and a darker base weight at the bottom.",
+  "art_direction": {
+    "composition": "Paint it as a centered mechanical compass medallion with a thick metal rim enclosing a dark glassy face and luminous cyan inlays. Keep the form crisp and icon-like, with bold ring shapes and a few sharp highlights rather than many tiny parts.",
+    "palette": "Cool iron grey, near-black greenish shadow, bright cyan glow accents, and a small white highlight; the overall read should feel technical and slightly mysterious.",
+    "details": "Use broken ink contours on the rim and a few polished edge catches to suggest worn metal. The center should feel like a calibrated instrument face, not a literal map or dial with text.",
+    "character": "Precise, useful, and faintly arcane, like a navigational tool charged with restorative energy.",
+    "lighting": "Make the cyan elements feel like they are lit from within, while the outer ring stays matte and grounded.",
+    "surface": "Give the dark center a smooth, glassy or enamel-like finish with subtle tonal shifts instead of flat black."
+  },
+  "preserve": [
+    "Circular compass silhouette with a clearly defined outer ring",
+    "Dark central face",
+    "Bright cyan cross/needle shape spanning the center",
+    "Small white highlight near the top edge",
+    "Darker block at the bottom edge",
+    "Overall front-facing inventory icon presentation"
+  ],
+  "avoid": [
+    "Adding numbers, markings, labels or a readable dial",
+    "Turning it into a map or a handheld compass with a handle",
+    "Introducing extra openings or mechanical ports"
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_21": {
+      "part": "full icon face",
+      "direction": "A round metal compass with a pale grey outer rim, a dark central disk, cyan luminous bars crossing the middle, a tiny white glint at the upper arc, and a heavier dark cap at the bottom."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ea5769a138bcef811a57528017689daa88ffa9fdca8a524fa8f7509bc0f8dabb",
+    "suggested_materials": [
+      "enamel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d9e563a4a5086288a55efaa56621a79a796852cf4bf1f4b2064e95446762c685",
+      "identity": "50a90bf509b4d93f8d6851796d89c7a6351ba0f4425acc2b8e047b6f635621dd",
+      "art_direction": "f9ae34c8452b9fac811ca1b0d941308d5f577e2b85541a802e2ad4c9a63dfb00",
+      "preserve": "c95e312bd4a367871b34acb055cb4d4c91ed95aa9d32e2e8ff30e7c78da094b0",
+      "avoid": "7cb9480fccaa6065c8c7dfb02b800d9ea4f720ab605b1c3b1489cd36f097334a",
+      "faces": "7f96fd08003e441e740c6b7696255d7afe74e023674ae551d7e511ea52462432",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/yellow_dye",
+  "name": "Yellow Dye",
+  "family": "items.materials",
+  "materials": [
+    "sand",
+    "gold"
+  ],
+  "identity": "A small loose pile of yellow dye powder, shown as an inventory icon with an irregular clumped silhouette and no container or separate parts. It is a compact mass of granular pigment with a few angled protrusions and empty transparent space around it.",
+  "art_direction": {
+    "composition": "Paint it as a faceted little heap of pigment crystals, with chunky angular patches and a few softer powdery edges. Keep the form simple and self-contained, like a resource item meant to read instantly at small size.",
+    "palette": "Bright saffron and yellow-gold with deeper ochre shadows and a few warm brown notes in the recesses. Let the colour feel vivid and slightly dusty, not metallic or glossy.",
+    "details": "The sprite shows one uneven yellow lump with stepped top and lower edges, broken into several rounded-square facets. Transparent background surrounds the object completely, and there are no markings, tools, or text.",
+    "character": "Cheerful, earthy, and slightly granular, like a hand-ground dye made from bright mineral dust. It should feel light and usable, with crisp pixel edges and a soft powder impression.",
+    "shading": "Use two or three bold shadow shapes to separate the main clumps, with small highlight patches on the upper planes.",
+    "surface": "Suggest fine grain through subtle speckling and tiny tonal shifts, but keep the silhouette clean and readable."
+  },
+  "preserve": [
+    "Single inventory item with one compact irregular yellow dye silhouette.",
+    "Transparent background with no added props, labels, or container.",
+    "Overall clumped powder shape and approximate pixel layout of the original sprite."
+  ],
+  "avoid": [
+    "Metallic sheen or jewel-like sparkle.",
+    "Any bottle, sack, flower, or other source object.",
+    "Repeating pattern, border, or background fill."
+  ],
+  "faces": {
+    "minecraft:item/yellow_dye": {
+      "part": "entire dye pile",
+      "direction": "A small irregular heap of yellow powder made of angular clumps, with brighter upper facets and darker ochre pockets between them; no opening, glass, or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "da6d517c2223ca56243269042879c0c5b8c9f1a3e280b393e3e85cad1be82d1a",
+    "suggested_materials": [
+      "pigment"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "3f4ed8556d30ea61dd7acbd1096b2db51b7e11062161abfa2758a79fa384b15b",
+      "identity": "0f5c86f2da78f31adec2e459ed30e4232246737ada8dbd0885eb125356a70c16",
+      "art_direction": "c1836d9a593e62ae9dc758172afce2f0976adcc10145b559f6c440def7fc779c",
+      "preserve": "ac6780e4f3659e94220ef35869cf34198951f97a69dc1c60c0df15d3164e7ee6",
+      "avoid": "e0394d781f1b4c62a4922f476a8706a42efbd9dd75bfa157fa414726cce4a89c",
+      "faces": "996b61ed8ad119241fe6a8ff1d5e1259fcddb753d3b50c0333b1fdf56a536feb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

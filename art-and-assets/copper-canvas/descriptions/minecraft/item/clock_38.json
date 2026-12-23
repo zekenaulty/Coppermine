@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/clock_38",
+  "name": "Clock 38",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron",
+    "glass"
+  ],
+  "identity": "A round pocket clock with a gold rim and a dark square face inset at the top center, shown front-on as a compact inventory icon. A bright blue hour hand and a dark grey minute hand pivot from the centre, with the lower half glowing in warm yellow-gold tones.",
+  "art_direction": {
+    "composition": "Keep the circular medallion silhouette, the inset square face, and the two hands crossing from the central pivot. The face should read as a small mechanical clock emblem with a bright lower dial and a darker upper window-like dial area.",
+    "palette": "Rich buttery gold with amber shadows, a deep charcoal face, a cool blue hand, and a small amount of pale grey metal for the hands and inner fittings.",
+    "details": "Paint the rim as a thick polished gold ring with darker side shadowing and a few bright edge catches. The inner face is mostly dark, with the lower half opening into a luminous golden dial and the hands kept crisp and angular.",
+    "character": "Precise and ornamental, like a small clockwork trinket with a warm, heirloom glow.",
+    "lighting": "Use a modest inner glow only on the dial area; keep the rest flat and readable with no bloom beyond the clock’s outline."
+  },
+  "preserve": [
+    "Circular clock silhouette",
+    "Square darker face area at the top center",
+    "Central pivot with two hands",
+    "Blue hour hand and dark minute hand",
+    "Warm yellow-gold dial occupying the lower half"
+  ],
+  "avoid": [
+    "Adding numbers, tick marks, or extra buttons",
+    "Turning it into a full watch case or pocket watch chain",
+    "Adding a visible glass dome or background scene"
+  ],
+  "faces": {
+    "minecraft:item/clock_38": {
+      "part": "entire icon",
+      "direction": "A round gold-rimmed clock with a dark upper face, bright lower dial, and two angular hands meeting at the centre, all packed tightly into a single front-facing sprite."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "00725764f929678327217e23a2e4ce5ba40947f500785eea257010ea4262cb57",
+    "suggested_materials": [
+      "clockwork brass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "e445eb3c5b51b5c717dd45bb991f80e523e367208807e14d0bdf7a78f67a610c",
+      "identity": "d0d76b87f6d6b1127c4fb3f9402021ce1ab25eddfba92415db434fd129a3e463",
+      "art_direction": "d2aa0d30ababbdebe26033127fc443701f87b6007d932088ccec281c930bfcb1",
+      "preserve": "7ec01d10b2112939ba5876d134585fd7fdfa5b1c9fc93f2afdf52535551e2fd7",
+      "avoid": "61a66423bfbbc531e1782240da591698d46e1f298b2b3e9a508ff0fd36eb06f0",
+      "faces": "ab0584e1e7e1593fdd95317ed854bbb65a6c30198a25c6a7eaaed2c42bf53ae1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

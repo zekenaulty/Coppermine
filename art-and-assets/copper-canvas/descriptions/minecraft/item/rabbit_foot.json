@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/rabbit_foot",
+  "name": "Rabbit's Foot",
+  "family": "items.goods",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single rabbit hind foot shown as an inventory item, angled diagonally with the ankle at the upper right and the toes at the lower left. It is a compact, irregular silhouette with no extra parts, openings, or fittings.",
+  "art_direction": {
+    "composition": "Paint it as one small natural creature part with rounded forms and a tapering heel-to-toe silhouette. Keep the overall read simple and iconic, with the limb mass slightly thicker at the ankle and slimmer toward the toes.",
+    "palette": "Use warm tan and sandy beige with a slightly darker brown underside and a few lighter cream highlights along the upper swell. Keep the colours muted, earthy, and softly varied rather than glossy.",
+    "details": "Show a fleshy, furred foot with the rear leg stump at the upper right and three compact toe masses toward the lower left. Use smooth, hand-painted shading and tiny edge accents to separate the forms without adding claws or bone-like detail.",
+    "character": "Plain, natural, and lightly rustic, as if dried and kept as a charm or trade good. It should feel small, delicate, and organic rather than threatening.",
+    "silhouette": "Preserve the simple bent-foot silhouette and the diagonal pose, with a bulb at the upper right and a stubby split toward the lower left.",
+    "surface": "Keep the texture mostly matte and soft, with subtle fur-like transitions and gentle tonal shifts instead of hard patterning."
+  },
+  "preserve": [
+    "Single rabbit foot silhouette only.",
+    "Diagonal orientation from upper right to lower left.",
+    "Upper-right ankle/stump mass and lower-left toe cluster.",
+    "No added straps, nails, tools, or openings."
+  ],
+  "avoid": [
+    "Do not turn it into a full rabbit, paw, or bone trophy.",
+    "Do not add fur tufts that change the outline too much or introduce metallic or magical effects."
+  ],
+  "faces": {
+    "minecraft:item/rabbit_foot": {
+      "part": "entire foot",
+      "direction": "The sprite shows one small rabbit foot in profile, with a thicker upper-right ankle section and a lower-left cluster of rounded toes, painted as a simple natural item on transparent background."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ae4c5898e4bf590304fc54ca5d9c465647c01ff869de0e0ee9f68a8b7b2035ac",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "7b96645b667742c7247c498b43fda11f052dce5522281ab1babb55bbfad85481",
+      "art_direction": "3e05d75d5fce916ef014181f1fa620b425cfe006f4de1b648fed68176cf68dcd",
+      "preserve": "96121d0dcf7747af241b6aa8d3ae5c04566ab9b547d01b48efd644d8a1527dfd",
+      "avoid": "d3d8a35da1bfcd8b39e2eb9e4deb5914c01ea5c783c9698c5d6576b5ef626d33",
+      "faces": "10231f882fc99fb50a6e88a38b039e7d061beac64d986eb806cfd6e1da70f771",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

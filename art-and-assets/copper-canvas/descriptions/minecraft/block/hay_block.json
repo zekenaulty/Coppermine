@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/hay_block",
+  "name": "Hay Bale",
+  "family": "flora.blocks",
+  "materials": [
+    "organic",
+    "stained_timber"
+  ],
+  "identity": "A compact rectangular hay bale made of bundled straw, with one long side face and one top face. It reads as a stacked, tied block of dried plant material with no openings or hardware.",
+  "art_direction": {
+    "composition": "Keep the bale as a simple blocky mass with broad banded straw layers on the side and a looser chopped-straw field on top. Use chunky vertical bundling on the side and a more mottled, tufted weave on the top so the two textures remain clearly distinct.",
+    "palette": "Golden ochre, mustard, and warm straw yellow with muted brown bands and a few slightly darker dry-fibre accents. The look should stay bright and sunbaked, but not saturated or glossy.",
+    "details": "The side sprite shows stacked horizontal straw courses broken by three darker wrap bands running across the face, with slight vertical variation in the bundles. The top sprite is a packed straw surface with irregular patchy clumps and subtle directional grain, staying flat and evenly lit.",
+    "character": "Dry, rustic, and sun-bleached, like a neatly compressed farm bundle kept simple and workmanlike. It should feel fibrous rather than polished, with just enough structure to suggest tied hay.",
+    "shadow": "Use only small contact shadows between the straw bands and the bundle edges; keep the surfaces otherwise evenly lit.",
+    "grain": "Let the side bands feel like compressed stalk layers, while the top reads as chopped ends and flattened fibres."
+  },
+  "preserve": [
+    "Rectangular bale silhouette with clean block edges.",
+    "Side texture must keep three horizontal darker wrap bands across the face.",
+    "Top texture must remain a straw-covered cap with no openings or added fittings."
+  ],
+  "avoid": [
+    "Do not add ropes, knots, logos, or stitched seams that are not already implied by the banding.",
+    "Do not introduce any hollow center, loose pile, or perspective effect."
+  ],
+  "faces": {
+    "minecraft:block/hay_block_side": {
+      "part": "long side wrap face",
+      "direction": "A layered straw side with broad horizontal bands and three darker binding stripes crossing the face, all rendered as compressed fibres rather than planks or cloth."
+    },
+    "minecraft:block/hay_block_top": {
+      "part": "top cap",
+      "direction": "A flat top of tightly packed straw ends and broken fibres, mottled in small blocky patches with a slightly rough, dry grain."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2ba35bc207b9d037715c72780f46004baa2122ac6ad48dc0f48d7e9c4289ca6c",
+    "suggested_materials": [
+      "straw"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "cf97e63a20b49de795a67022f950af8db4fd26463257d5c457270baa9642d19e",
+      "identity": "a5a8979a67059469bbb0de05e178d9c84e28480b1e960ecfa7ebe6c854659cca",
+      "art_direction": "85e51a8437747a093f0a9bef2d87f347f58b8f44e80eeceb1e0198c848b6f718",
+      "preserve": "090e20a040bd43d3956493d0eb3e1111e97401c95b33b43606a5bff572b9a829",
+      "avoid": "2ba198fa9f0c9b1e1a1760910b310270ed5ccf6d27958fb7b634eab3a45ae929",
+      "faces": "5ab1ea14d649ad9885120b26a2dd997c431be8de19b0ce1b1a9cd22c2090f7ca",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

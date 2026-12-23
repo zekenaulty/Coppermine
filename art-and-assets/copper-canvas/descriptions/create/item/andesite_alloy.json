@@ -1,0 +1,53 @@
+{
+  "asset": "create:item/andesite_alloy",
+  "name": "Andesite Alloy",
+  "family": "items.materials",
+  "materials": [
+    "andesite_alloy"
+  ],
+  "identity": "A small inventory ingot of andesite alloy, shown as a chunky irregular metal lump with a lighter top ridge and darker lower mass. It reads as a compact crafted material item rather than a flat sheet or bar.",
+  "art_direction": {
+    "composition": "Paint it as a compact faceted nugget with a slightly broader top plane and a heavier shadowed base, keeping the silhouette uneven and hand-shaped. Use a few crisp bevels and overlapping planes to suggest a dense cast-metal piece.",
+    "palette": "Pale grey-green alloy with muted chalky highlights, darker graphite-green shadows, and tiny cool edge gleams. Keep the color restrained and matte, with only a little bright wear on the sharpest facets.",
+    "details": "The sprite shows an angular, lumpy metal piece with one pale upper mass, a central light facet, and darker side and bottom planes. Preserve the small asymmetry and the stepped silhouette so it still reads clearly as the alloy item.",
+    "character": "Sturdy, utilitarian, and lightly weathered, like a workshop casting handled many times. It should feel practical and engineered, not decorative.",
+    "lighting": "Use even overhead light with compact shadow blocks tucked under overhangs and along the lower edge.",
+    "surface": "Keep the finish matte-granular rather than glossy, with subtle pigment variation across each facet."
+  },
+  "preserve": [
+    "Single item icon with no holes, moving parts, or secondary pieces.",
+    "Irregular compact silhouette with a lighter top section and darker lower section.",
+    "Readable faceted metal form as an inventory material."
+  ],
+  "avoid": [
+    "Do not turn it into a tool, block, or ingot bar with straight sides.",
+    "Do not add seams, rivets, text, or ornament that would imply a different crafted object."
+  ],
+  "faces": {
+    "create:item/andesite_alloy": {
+      "part": "entire inventory icon",
+      "direction": "The sprite shows one compact faceted alloy lump with a pale top ridge, a lighter central plane, and darker lower and side faces. Paint the visible planes as stepped metal facets with soft worn edges and no internal opening or separate component."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a07ea73dbbb046b8eff57b41a36b3dc3f76a7fe3215a1165f206067ecc2ed90d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "106a78296b07d54bd9aa2e0eeeaa00a7e567d866ef9d1494d87a13a858320d32",
+      "identity": "e41e0003c5d6a64b6653baaabc07f3b57861dd7eeeee28a1c6888fabbf1d307e",
+      "art_direction": "cf9cd38604de4ad6a42452bdb8f96e2a6f8936d1fe38e57c64478668717df6d5",
+      "preserve": "24ded6a99dd34890c8b1aeaee1b5ca286913140bfae72e580effcdcf278b4daa",
+      "avoid": "fdde9acb52840a5e84473a9d9c61c4b1cd0580d08daf8879e754bf0ff371dbcd",
+      "faces": "a402f35985c443b598998354269829e873764982e6bbba35a530a7f507bffd67",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

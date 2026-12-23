@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:block/ochre_froglight",
+  "name": "Ochre Froglight",
+  "family": "architecture.lighting",
+  "materials": [
+    "crystal",
+    "glass"
+  ],
+  "identity": "A glowing ochre froglight block, a solid luminous cube with no openings or fittings and the same bright body on both visible textures.",
+  "art_direction": {
+    "composition": "Paint it as a softly faceted light block with a bright near-white center and thicker ochre-gold edging, keeping the cube reading clean and compact. The side and top should share the same glowing substance but differ subtly in how the light blooms and pools across the surface.",
+    "palette": "Creamy ivory core, pale lemon light, and warm ochre-gold borders with very gentle amber shading at the corners.",
+    "details": "Use chunky pixel facets to suggest a mineral-glass glow, with quiet mottling and only a few broad shadow shapes near the edges. Keep the center almost featureless and luminous, while the border darkens slightly into honeyed gold.",
+    "character": "Soft, warm, and precious like a lantern-stone rather than a mechanical lamp; calm light with a smooth, organic glow.",
+    "illumination": "Let the brightness feel internal and even, not rim-lit or haloed beyond the block outline.",
+    "surface": "Use subtle crystalline stepping and soft irregular patches so it reads as mineral light, not plain glass."
+  },
+  "preserve": [
+    "Solid full cube silhouette.",
+    "No holes, sockets, seams, straps, or hardware.",
+    "Bright center with warmer ochre edging.",
+    "Side and top are both luminous faces of the same block, not separate parts.",
+    "Readable block edges and flat orthographic layout."
+  ],
+  "avoid": [
+    "Do not add flames, metal frames, candles, or lantern parts.",
+    "Do not introduce windows, grates, or any transparent opening.",
+    "Do not make it look like a torch, gem, or machine component."
+  ],
+  "faces": {
+    "minecraft:block/ochre_froglight_side": {
+      "part": "side face",
+      "direction": "A glowing square face with a pale creamy center, irregular soft blocks of light, and a warm ochre-gold border that thickens toward the edges."
+    },
+    "minecraft:block/ochre_froglight_top": {
+      "part": "top face",
+      "direction": "A brighter near-white square with faint creamy mottling and a thin halo of golden ochre around the perimeter, slightly smoother and more even than the side."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "48528468c3ca72e55d4fe6244e77f16e953604ff733ec314066fc09f3e7ecef9",
+    "suggested_materials": [
+      "luminite"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "603424e4c333178154837758f62909c09b703ca3789593e73fa30d7c05330057",
+      "identity": "9733201837cc2ba312fa3aae244e2ff62103b9c81e921fd599b1f9f68c2b0690",
+      "art_direction": "ce27b1c000ae873ddd4cf157a876f21dbcb9afb32057c6e6454acf316834059f",
+      "preserve": "afe04217aa18f28f3ccc7cc25432bfd2743a253cd873019fc1caefda6e259d88",
+      "avoid": "5a1b82f350daab62c368740da6d91951b944ea4c0e44c10a935788888110ea40",
+      "faces": "ab39c3e23fd0b0bb69eb402b0ae8fce30af51777e6db2ab15330427008eabd58",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/glow_ink_sac",
+  "name": "Glow Ink Sac",
+  "family": "items.goods",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small glow ink sac, shown as a curved, tapered ink sac with a darker base and a brighter cyan-green inner glow along one side. It reads as a single organic drop-like item with no separate parts, openings, or hardware.",
+  "art_direction": {
+    "composition": "Paint it as a compact floating sac with a blunt top and a bent, drooping lower half, using a simple silhouette and strong color separation to suggest a soft shell around luminous fluid. Keep the form asymmetrical and slightly hooked, with the bright area concentrated toward the front-left and the darkest mass tucked behind and below.",
+    "palette": "Use deep teal and blue-green shadows against a vivid aqua glow, with a muted brownish-violet cap and very small highlight accents. The overall feel should be damp, marine, and luminous, while still grounded and opaque at the edges.",
+    "details": "Let the brighter body form read as a translucent glow held inside a denser outer sac, with soft internal shifts rather than hard stripes. Keep the outline crisp and compact so the item stays instantly recognizable in inventory scale.",
+    "character": "Mysterious, wet, and faintly bioluminescent, like a marine ink sac distilled into a clean icon. It should feel precious and strange rather than cute or decorative.",
+    "rendering": "Use chunky angular facets and small hand-painted transitions, with the glow suggested by color rather than bloom."
+  },
+  "preserve": [
+    "Single small glow ink sac item silhouette.",
+    "Curved, tapered body with a darker upper/right mass and a brighter cyan-green lower/left glow.",
+    "No extra attachments, labels, or openings."
+  ],
+  "avoid": [
+    "Do not turn it into a bottle, pouch, shell, or container.",
+    "Do not add fins, legs, tentacles, or any separate accessory parts.",
+    "Do not use a halo or spill of light beyond the item shape."
+  ],
+  "faces": {
+    "minecraft:item/glow_ink_sac": {
+      "part": "entire item icon",
+      "direction": "A compact curved sac with a dark teal outer mass, a brown-violet top cap, and a luminous aqua lower section that angles diagonally across the sprite. The shape is solid and organic, with no visible opening; the glow reads as internal coloration along one side rather than a separate source."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3ee35f7707be77ecf7125b3057080da5bb8a2a713f6660b99d7e9f99fb39a925",
+    "suggested_materials": [
+      "bioluminescent ink"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "a638874266aa15920ca3529c3c1ddc1138d3d5c48e2bb6d47ee042b4bfa72288",
+      "art_direction": "c06d3ab666ddad6bba37916dfcc2158f4368cf32ba4795e437b4d777f14882c2",
+      "preserve": "397c72238ea3628a45dcd2b2b5607aa384a9c32d560be24cf80a4c4c578d170e",
+      "avoid": "71965cc5409ee461220fadb499de244f1f16dd8edf7bc99273898310025cdfd3",
+      "faces": "be0903c875373f147d9ab4d378381ee404eb552b2739e7c4c48696225dc41420",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

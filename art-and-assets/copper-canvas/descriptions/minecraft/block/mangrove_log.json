@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/mangrove_log",
+  "name": "Mangrove Log",
+  "family": "flora.wood",
+  "materials": [
+    "bark"
+  ],
+  "identity": "A mangrove log block, with a barked side texture and a square cut-end texture showing the trunk’s rings. It reads as a solid upright tree trunk piece with no openings or fittings.",
+  "art_direction": {
+    "composition": "Keep the log as a simple, chunky trunk segment: the side texture is all bark with long horizontal banding, while the end texture is a centered square cross-section with concentric growth-ring blocks. Preserve the clear distinction between barked sides and the cut wood end.",
+    "palette": "Use deep swampy browns with muted olive-brown and cocoa shadows, plus a slightly warmer red-brown core on the cut face. The whole block should feel earthy, damp, and dense rather than bright or polished.",
+    "details": "On the side sprite, paint broad irregular bark plates and soft horizontal breaks, with darker seams and a few lighter worn ridges. On the top sprite, keep a square target-like ring pattern with a darker center and a reddish outer band, rendered as cut wood rather than a decorative emblem.",
+    "character": "Weathered mangrove wood from a wet biome: heavy, aged, and rootlike, with subdued color and stout natural geometry. It should feel organic and sturdy, not carved or worked.",
+    "surface_feel": "Let the bark side have chunky layered plates and shallow furrows, with inkier overlaps where the bark ridges stack.",
+    "cut_end": "Make the end grain graphic and blocky, with concentric rings simplified into square steps and soft tonal shifts."
+  },
+  "preserve": [
+    "A full bark-covered trunk side with no holes, straps, joints, or manmade features.",
+    "A separate cut-end texture with a centered square growth-ring pattern and a darker core.",
+    "The overall identity as a log block with clear side-vs-end distinction."
+  ],
+  "avoid": [
+    "Any leaves, branches, roots, or sap dripping from the sprites.",
+    "Any seams, planks, or carved panels that would make it look processed or built."
+  ],
+  "faces": {
+    "minecraft:block/mangrove_log": {
+      "part": "bark side",
+      "direction": "A continuous bark surface made of broad brown furrows and flat plate-like patches, with darker seam lines and irregular horizontal banding. It shows no opening, fire, glass, or hardware."
+    },
+    "minecraft:block/mangrove_log_top": {
+      "part": "cut end",
+      "direction": "A square log cross-section with a dark central core, stepped concentric growth rings, and a reddish-brown outer band. It shows a solid wood end with no opening, glass, or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c58cee037b8ba23fab7608442578accebf7dcc4cce3aec3d6a3ce60a3ae2f810",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ea3afdc24acc2ee25cfee65326aef519bae973def88e73a648e26d689b60ea40",
+      "materials": "0106980df8faab33322068539b8921c0d851aa0d309e60026247943662866261",
+      "identity": "ed7a17dbbdcfa4d91bfb5c0111bb5d89ce592f89c35af3c7f83adbb5c3fafc46",
+      "art_direction": "d58918229746a11635c74ed11da742b6fc665587aacfb4d4bc59917e577dd51d",
+      "preserve": "8c3b6366c2635d4786a983501f48d508d1caf2aa5b788cb6ac1f92b4e33efd5f",
+      "avoid": "6ec3c952bef53781f0f4c2f26a0526696a27e1ad061884dfe07b8070493ab89a",
+      "faces": "50d4bebf67ad9b86db8acb3c30c22016f28013c51d2b6abab459bb3e7f37eb26",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/magenta_dye",
+  "name": "Magenta Dye",
+  "family": "items.materials",
+  "materials": [
+    "paper",
+    "organic"
+  ],
+  "identity": "A small conical pile of magenta dye powder, shown as a single inventory item with a rounded, slightly flattened mound and no container or label.",
+  "art_direction": {
+    "composition": "Paint it as a compact, faceted heap with a broad upper mass and a narrower base, keeping the silhouette simple and centered with soft stepped edges. The top should read as loose pigment rather than a solid gem or liquid.",
+    "palette": "Bright magenta and pink-lavender tones, with deeper plum shadows and a few pale lilac highlights; keep the colour rich, opaque, and powdery.",
+    "details": "Use small broken facet-shapes and soft shadow blocks to suggest granular dye packed into a tidy mound. Let the lower edge darken slightly to separate it from the background, while the upper planes stay vivid and clean.",
+    "character": "Lively, vivid, and slightly chalky, like a finely milled craft pigment with a playful saturated punch.",
+    "finish": "Keep the surface matte and dusty, with only subtle highlight flecks and no glossy sheen.",
+    "silhouette": "Preserve the rounded heap shape and the low central notch seen in the sprite, so it remains instantly readable as dye powder."
+  },
+  "preserve": [
+    "Single loose dye pile as the whole item.",
+    "Rounded, slightly flattened mound silhouette.",
+    "No bottle, bag, clump, or other container.",
+    "Center-weighted form with darker lower underside and lighter upper mass."
+  ],
+  "avoid": [
+    "Any glass vial, pouch, or seed-like shape.",
+    "Metallic shine or liquid transparency.",
+    "Printed markings, labels, or decorative motifs."
+  ],
+  "faces": {
+    "minecraft:item/magenta_dye": {
+      "part": "inventory icon",
+      "direction": "A compact magenta powder mound with a broad upper mass, a flatter lower band, and a small darker base shadow; the sprite reads as loose pigment rather than a solid object, with soft lilac highlights and plum-toned recesses."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "837efaecef4339261939724f58c566879838d3f1c1549f6c9ac5c4c1e79e49cc",
+    "suggested_materials": [
+      "magenta pigment"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "4ce7c4846bc5077f3d45672f1e8b20e935ee607b71decd8583333ea01b99a31a",
+      "identity": "8f9d7a5fa82dfb5bed023d3d679e974961803d0ca26c06017d8080a71e37c215",
+      "art_direction": "8edd1fe83356e41d34e9b1e840c5ac4b73146715bdae77a8972a7f638f2e7cf5",
+      "preserve": "da0a604b23fc0cee713fdd1152c203228c5dfe25a1a0ff08cd76c767c697d1fa",
+      "avoid": "b136c8957b6b67d9a07039228cddc0b9f50514b5ef33f5289a04a381631b3dfa",
+      "faces": "a4b42710ebcd63f3ea538a8e2da3b191fbba92d1e2d43b8b796f9ee7637e21de",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

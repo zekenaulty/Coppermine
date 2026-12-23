@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/recovery_compass_03",
+  "name": "Recovery Compass 03",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "redstone"
+  ],
+  "identity": "A round recovery compass as an inventory icon, seen front-on with a dark central face and a bright cyan needle crossing it diagonally. The compass is ringed by a segmented metal bezel, with small bright highlights at the top and bottom and a small dark base tab below.",
+  "art_direction": {
+    "composition": "Keep the object as a compact circular compass with a thick outer ring, dark inner face, diagonal needle, and the small lower mounting tab. The silhouette should stay close to the original’s round form with crisp metal facets and a clear, readable needle.",
+    "palette": "Cool graphite and pale grey metal with a luminous cyan-blue needle, set against deep near-black inner shading and tiny white highlights. Use restrained contrast so the cyan reads as the only vivid accent.",
+    "details": "Paint the bezel as stepped metal segments with slightly brighter worn edges and darker seams between them. The inner disk stays mostly dark and matte, with the needle cut sharply across it and a small bright marker at the lower center.",
+    "character": "Precise, durable, and slightly futuristic, like a finely machined navigational tool kept in a rugged clockwork workshop. The finish should feel functional rather than ornate, with clean industrial clarity.",
+    "lighting": "Use one flat, even light so the bright needle and rim highlights stay readable without glow or halo.",
+    "surface": "Let the metal feel slightly worn and chipped at the edges, but keep the overall shape crisp and symmetrical."
+  },
+  "preserve": [
+    "Round compass silhouette with a thick outer ring",
+    "Dark central face",
+    "Diagonal cyan needle crossing the center",
+    "Small lower dark tab/base",
+    "Bright highlight at the top and bottom of the bezel",
+    "No extra buttons, ports, or markings"
+  ],
+  "avoid": [
+    "Any text or labels",
+    "Extra hands or needles",
+    "A glowing aura outside the compass shape",
+    "Changing the compass into a pocket watch or lens"
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_03": {
+      "part": "compass face and bezel",
+      "direction": "A front-on circular compass with a dark inner disk, a segmented grey metal ring around it, and a bright cyan diagonal needle crossing the center. The sprite also shows small white highlight blocks at the top and bottom of the ring and a short dark base tab below; no opening or glass is present."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dad728cab0d9ae330bdf70977fce5ad45451040ffc2f6355198638cc0f79143f",
+    "suggested_materials": [
+      "darkened steel"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "edb85dfb6d1dd9f66970dfaf0475aefaf6613fd24317b4d7eb8a7d05f52dd49a",
+      "identity": "42bc8c5bf9e57bf780931e96ce704d0a740a937a836c3d26febed3591a09add9",
+      "art_direction": "8e8fbdc64aa4065501861dccfe32b2ba1be75357b1046838899b445772863093",
+      "preserve": "f7171d26558ac07e1bc018700eda7990da2217c930d416d9b604c5f7246fb3a2",
+      "avoid": "e33c8e7d440ad9b734f927efe1cdc0f13ef3aba518ac4e926fd2f8acb5deb351",
+      "faces": "28481d04267332d71a00f79406a57e4b6c9c6cf15adc2196b98c5bc749242859",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "create:item/zinc_nugget",
+  "name": "Zinc Nugget",
+  "family": "items.materials",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A small irregular zinc nugget, a single chunky ingot-like lump with no holes, fittings or separate parts. It reads as a compact metallic drop in the inventory, slightly faceted and asymmetric.",
+  "art_direction": {
+    "composition": "Paint it as a compact pebble of metal with one bright face catching light, one pale central plane, and darker wraparound edges that make the form feel rounded yet angular. Keep the silhouette tight and uneven, with no added markings or accessory pieces.",
+    "palette": "Cool zinc-grey with pale minty highlights, darker slate-grey shadowing, and a soft chalky sheen rather than strong shine. The overall tone should stay light and clean, with small contrast steps between facets.",
+    "details": "Use a simple faceted layout: a brighter upper-left cluster, a broad lighter central patch, and darker lower-right and outer edge planes. Let the forms feel hand-painted and slightly worn, but keep the nugget clearly a small metal material icon.",
+    "character": "Neat, weighty, and utilitarian, like a freshly smelted scrap of metal with a soft industrial glint. It should feel modest and practical rather than precious.",
+    "lighting": "Keep the highlight gentle and localized, with no rim glow or sparkle effects outside the nugget shape."
+  },
+  "preserve": [
+    "Single small nugget silhouette with irregular rounded corners.",
+    "No openings, handles, seams, or attached parts.",
+    "Bright top-left highlight, pale midtone center, darker edge wrap, and compact overall form."
+  ],
+  "avoid": [
+    "Gem-like facets that imply a crystal rather than metal.",
+    "Large specular shine, embossing, or decorative engraving.",
+    "Any background marks or extra objects beyond the nugget."
+  ],
+  "faces": {
+    "create:item/zinc_nugget": {
+      "part": "entire nugget icon",
+      "direction": "A small irregular metal lump with a bright pale upper-left face, a lighter central plane, and darker grey-green edging around the lower and outer sides; no openings or fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9a041f1e866db612b4f0f169940b28a871d1d550bff661b4d4bbb7edd7b01b34",
+    "suggested_materials": [
+      "zinc"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "caaade474192f4b7ac9601a43d7df016a57941f4a03951ff01f33fcf9bb7e8f8",
+      "art_direction": "2fe9d0345a8554346eb5f2a5a14954ef6fb27e21a324927c866f45538cb2fcc9",
+      "preserve": "20e448a31bb270a5b2d1bfc2c60189a1dda1483ad9146daa9b7df44d17b53e41",
+      "avoid": "7039d8ea949cb78427cf60c9b160ebdf30e09248cf2fd06c0d35168f3755438b",
+      "faces": "71c56cb952c93e6e7548d17f9d4ee1f7743b32556571f66c946d82ef1efa27b7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

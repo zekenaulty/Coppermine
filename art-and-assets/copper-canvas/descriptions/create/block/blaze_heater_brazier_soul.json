@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/blaze_heater_brazier_soul",
+  "name": "Blaze Heater Brazier Soul",
+  "family": "machinery.create",
+  "materials": [
+    "stone",
+    "iron",
+    "netherrack"
+  ],
+  "identity": "A compact soul blaze heater brazier: a square dark stone or iron firebox with a flat top opening and small side protrusions, plus a separate mottled fuel/ember tile above it. The silhouette is a simple blocky brazier body with a centered front panel and no extra openings.",
+  "art_direction": {
+    "composition": "Keep the object as a squat industrial brazier with a heavy square base and a soot-darkened upper rim. The separate top sprite should read as a dark, heat-scarred fuel bed or ember cavity, while the lower sprite keeps the clear front face and side tabs.",
+    "palette": "Charcoal grey, smoky blue-grey, and muted brown-black, with a faint dull glow implied only in the soul-heated core. Use restrained cool highlights on edges and deeper ash tones in recesses.",
+    "details": "Paint crisp chamfered edges, a recessed central front panel, and small squared lugs or brackets on the sides and top edge. The upper tile should look like rough packed fuel or scorched stone with irregular dark patches, while the body stays more engineered and regular.",
+    "character": "Sturdy, austere, and furnace-like, with a cold soulfire feel rather than a bright flame. It should look built for heat and pressure, not decorative.",
+    "surface_treatment": "Use heavy inked overlap lines and a few worn metallic highlights on contact edges, but keep the center planes broad and calm.",
+    "heat_character": "Suggest soul heat with subdued blue-grey warmth and soot staining, not visible flames spilling beyond the block."
+  },
+  "preserve": [
+    "Two separate textures: one small square top tile and one lower body tile.",
+    "The lower body must keep a centered front panel and the small side tabs/protrusions exactly as part of the silhouette.",
+    "No extra openings, handles, pipes, or decorative fittings beyond what the sprite shows.",
+    "Maintain the block's compact brazier shape and its readable industrial build."
+  ],
+  "avoid": [
+    "Do not add visible fire outside the block outline.",
+    "Do not turn the lower body into a furnace, chest, or lantern.",
+    "Do not add windows, grates, chains, or extra vents not present in the sprite."
+  ],
+  "faces": {
+    "create:block/blaze_heater_brazier_soul": {
+      "part": "upper square tile",
+      "direction": "top and/or fuel insert sprite"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the body is ambiguous between stone and iron-darkened metal; treat it as a soot-dark industrial surface.",
+    "The upper tile may represent fuel, ash, or a heated insert rather than a literal separate object."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "aa5d7c501d147a82bd88c7e9a67c03698277e936eebdf6e1d3eaa881ce9a5dba",
+    "suggested_materials": [
+      "soot_blackened_iron"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "b737d079b2243619819b2264b735102bdcee2b1258cf5376234012ef53258fd3",
+      "identity": "6d19c6a26d6cba8c9d43f976d14085eb3a08742e8c22e628e4b181f41606ee61",
+      "art_direction": "c72befa7ea38d511904005d5012da08b48feabb006d76ba2514568418c2cad79",
+      "preserve": "0e88dc9e563f679630783b66f227014f2c981dbd3c3e33c53af36f8f50d32ea5",
+      "avoid": "109ce0651697c3bce86de430d49ec67cbd6278b8d09233bbb24cb8e7436ecb52",
+      "faces": "713d0b060bc7a92a32e7932ad52dacb4d3ab65301f12d358a31b6548f4b7a57a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8775197fcd0a3988eaf653d82bec66248fc6a5025a0299583a37b172c9f1706d"
+    }
+  }
+}

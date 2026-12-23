@@ -1,0 +1,79 @@
+{
+  "asset": "create:block/train_door",
+  "name": "Train Door",
+  "family": "architecture.doors",
+  "materials": [
+    "honey_oak",
+    "stained_timber",
+    "forged_iron",
+    "glass"
+  ],
+  "identity": "A two-block-tall train door leaf for a carriage, with a framed upper half and lower half that read as one hinged panel. The door’s opening state is shown by the distinct top and bottom pieces, and the side texture carries the continuous horizontal slats that belong to the middle face; keep the slim outer frame, central inset paneling, and the window opening exactly where they are.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy carriage door with warm timber rails, a dark inset body, and brass-like trim accents kept crisp and mechanical. Use bold panel blocks and clean joints, with the upper window framed as a lighter glazed insert and the lower field kept solid and weighty.",
+    "palette": "Honey oak and stained brown timber against charcoal iron-grey panels, with warm golden trim and a small pale glass opening. Keep the contrast strong but evenly lit, with soft amber highlights and restrained cool shadows.",
+    "details": "The bottom texture should read as the lower door half: a dark central panel bordered by warm trim, with a small recessed detail near the bottom edge. The side texture should read as horizontal wood slats separated by darker bands, while the top texture should read as the upper door half with its framed window opening and dark surround.",
+    "character": "Solid, practical, and slightly elegant, like a refined railcar door built for frequent use. It should feel engineered rather than ornate, with a clean Victorian-mechanical dignity.",
+    "wear": "Show light contact wear on the trim and edges, but keep the main panels broad and tidy.",
+    "glass": "Treat the window as pale transparent glazing with a bright rim and soft interior streaks, not as an opaque panel.",
+    "metal": "Let the fittings feel like polished worked metal, with crisp edges and a few dark seams, but do not add new hardware."
+  },
+  "preserve": [
+    "Two-block-tall door leaf split into upper and lower pieces.",
+    "Central window opening in the upper half only, with no extra openings elsewhere.",
+    "Horizontal banded side texture and solid framed faces exactly where the original places them.",
+    "Outer silhouette, panel proportions, and the slim frame around the door."
+  ],
+  "avoid": [
+    "Extra handles, locks, hinges, vents, or new cutouts.",
+    "Heavy ornament, carved motifs, or fantasy flourishes.",
+    "Perspective, scene elements, labels, or background."
+  ],
+  "faces": {
+    "create:block/train_door_bottom": {
+      "part": "lower door half",
+      "direction": "A framed dark timber panel fills the square, with warm golden trim around the edges and a small darker inset near the bottom edge. The face is solid, with no glass or opening.",
+      "linked": "create:block/train_door_top"
+    },
+    "create:block/train_door_side": {
+      "part": "middle side band",
+      "direction": "Three broad horizontal wooden slats span the sprite, alternating warm brown boards and darker divider bands. It reads as solid planking with no openings or fittings."
+    },
+    "create:block/train_door_top": {
+      "part": "upper door half",
+      "direction": "A tall framed upper panel surrounds a centered window opening with pale glass, set in a dark body and trimmed by warm gold edges. The opening is clearly see-through and should stay the dominant feature."
+    },
+    "create:item/train_door": {
+      "part": "inventory icon",
+      "direction": "A front-on narrow door icon shows the same dark framed body with a small central window opening near the top and a solid lower panel beneath. Keep the icon crisp and simplified, with the frame and glazing clearly readable."
+    }
+  },
+  "shared": [
+    "create:block/train_trapdoor"
+  ],
+  "uncertain": [
+    "The item sprite is a simplified icon version; its exact in-world hardware may be shared with the trapdoor set.",
+    "The visible lower-edge detail on the bottom face may represent a recess or trim strip rather than a functional opening."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dada3af787c602c8a418868bc5648588e81ebc6f7ddc582cda31739c2079b540",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "1e7d856d3e2ff24812cee93265f529547bd64ffd381211d8296cfa4695c4e885",
+      "identity": "86bffce960b7da538c32410759819c320322ccc0588ff3afa5e2c10e78817dc1",
+      "art_direction": "d81748ca8b5f376a70d8f2c15f4e7b6ae27c07800587ffedf325ad2fb6dc10ad",
+      "preserve": "33ce1a4af8738d595a53adda5429c93237ddbf4b037cca96cc3e3671b41d3fd6",
+      "avoid": "64c730c465fc26300eb319dc8d0102003cb73ae77c42bf0fae941be974fc6272",
+      "faces": "c2d4322a4f0d125b62d46af7f1bfdc336b06dc50a26e0932d8b47e55669b7c10",
+      "shared": "e40dca01ad0144c402fd256d6f7d819b8f423eb2c61bb21c3e0b20abf0884659",
+      "uncertain": "cebcd143aa0842fd2b7fcb6eb275e72e073dff9ad38aba1a4a9313ada11e80b3"
+    }
+  }
+}

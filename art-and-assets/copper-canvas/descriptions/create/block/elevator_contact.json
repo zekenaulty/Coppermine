@@ -1,0 +1,74 @@
+{
+  "asset": "create:block/elevator_contact",
+  "name": "Elevator Contact",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "redstone"
+  ],
+  "identity": "A Create elevator contact: a square metal faceplate with a centered round contact lens and four corner clamp shapes, shown in idle, dim, and powered states. The side textures are the same compact front-facing assembly repeated for each side region, with no extra openings or moving parts.",
+  "art_direction": {
+    "composition": "Keep the block as a tight, symmetrical mechanical node: dark frame, pale alloy edging, and a central circular contact set into the middle. The three states should read as one object changing energy level only through the center glow and accents, not by changing structure.",
+    "palette": "Use a charcoal and slate base with pale alloy highlights, muted brass-green edging, and a redstone core that shifts from deep maroon to bright rose and hot pink. The powered version should feel lit from within, while the dim version stays subdued and slightly dulled.",
+    "details": "The sprite shows a square frame with a thin bright top bar, a darker body, and a central round lens-like disc. Four surrounding corner forms and small lower prongs create a clamp-like, technical silhouette that stays identical across all three states.",
+    "character": "Precise, utilitarian, and a little jewel-like, as if the contact is a polished machine relay rather than a decorative gem.",
+    "state_change": "Make the idle version read as dark and dormant, the dim version as faintly energized, and the powered version as strongly glowing in the center and along the corner accents.",
+    "surface_handling": "Use crisp ink edges and compact shadow blocks, with the brightest values reserved for the powered state's inner contact and the upper corner highlights."
+  },
+  "preserve": [
+    "Square, centered elevator contact silhouette.",
+    "Central circular contact/lens in the middle of the face.",
+    "Four corner clamp-like elements and lower side prongs in the same positions.",
+    "Identical structure across idle, dim, and powered versions, with only energy level and brightness changing."
+  ],
+  "avoid": [
+    "Adding vents, sockets, switches, or extra openings.",
+    "Changing the object into a lantern, button, or full panel with new hardware.",
+    "Asymmetric or ornate additions that break the compact mechanical read."
+  ],
+  "faces": {
+    "create:block/elevator_contact_side": {
+      "part": "idle side contact",
+      "direction": "A dark square faceplate with a muted magenta circular center, pale alloy corner brackets, and a thin light top bar; the lower edge keeps a small central brace and the whole piece reads cold and unpowered."
+    },
+    "create:block/elevator_contact_side_dim": {
+      "part": "dim side contact",
+      "direction": "The same faceplate layout, but the center disc and corner accents are a softer rose tone, with the frame still dark and the highlights reduced to a low, dormant sheen."
+    },
+    "create:block/elevator_contact_side_powered": {
+      "part": "powered side contact",
+      "direction": "The same square contact assembly with a bright hot-pink core, stronger glowing corner accents, and sharper pale highlights on the top bar and lower brace; no opening is shown."
+    }
+  },
+  "shared": [
+    "create:block/contact_front",
+    "create:block/rose_quartz_lamp",
+    "create:block/rose_quartz_lamp_dim",
+    "create:block/rose_quartz_lamp_powered"
+  ],
+  "uncertain": [
+    "The exact function of the side-mounted contact region is unclear from the sprite alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ed10b3418cd24c2cf01cec6aa007459acbe2d8a605a69f54120517b67a681dde",
+    "suggested_materials": [
+      "ruby glass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "5a5afd2d7a3b4d452161392e261d7e444fe8913302ccf7fd21e4dd5b9b40ba0d",
+      "identity": "e632864db4e5c86c6974b7a61eb308de64c270808f15d81b1d9e43f3a37d0110",
+      "art_direction": "4833e2335fb66b31d7c8235a305764e1c5b277aeab0d93275ef60cfcb88e583d",
+      "preserve": "69a01348f7db87a1c5d7e403af6b3d16c58656d03ed0f5cf45a5d107785077ea",
+      "avoid": "4cb16d38980b05b11eba4f69780eb26a35ceea7355b98bae6449266dc5eca147",
+      "faces": "95bfaae9e9e8e153003f6d31bc7185d04a2497445d3ba35ba49d0189ebe0f1ca",
+      "shared": "0bbf0b59896a72b2a5245d372b8fcbfbdf0dddd98d3e3cc68c07d4d20920565e",
+      "uncertain": "57156dcb0a582f8449c5ffd329be8c19f6593e7932735379468eeb22bd548942"
+    }
+  }
+}

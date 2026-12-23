@@ -1,0 +1,57 @@
+{
+  "asset": "create:item/propeller",
+  "name": "Propeller",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact four-blade propeller icon seen front-on, with a central hub and four short swept blades crossing in a pinwheel shape. The blades alternate light and dark face planes so the silhouette reads clearly against transparency.",
+  "art_direction": {
+    "composition": "Keep the propeller centered and symmetrical, with the hub tight in the middle and the blades radiating diagonally in a chunky, mechanical pinwheel. Use crisp hard edges, small bevel-like highlights, and a few darker overlap shadows where blades pass behind one another.",
+    "palette": "Cool grey metal with pale alloy highlights and darker graphite-grey shadow faces, restrained and utilitarian with no warm tint. Let the lighter planes carry the form while the darker planes define the twist and overlap.",
+    "details": "Paint the hub as a small square core with a vertical light strip through it, and give each blade a blocky, stepped outline with subtle tapering toward the ends. Keep the sprite sparse and readable, using only a few bold shadow shapes and tiny edge highlights to suggest stamped metal.",
+    "character": "Functional and compact, like a durable workshop propeller with clean industrial geometry rather than a polished decorative fan.",
+    "readability": "Preserve the strong pinwheel silhouette and the alternating light/dark blade arrangement so the rotation direction and blade count remain instantly legible."
+  },
+  "preserve": [
+    "Four-blade propeller silhouette with a central hub.",
+    "Front-on inventory icon with diagonal blade layout.",
+    "Alternating light and dark blade planes and the small vertical highlight through the hub.",
+    "Transparent background and compact centered placement."
+  ],
+  "avoid": [
+    "Adding shafts, guards, screws, or other fittings not present in the sprite.",
+    "Turning it into a full machine part with perspective or extra depth.",
+    "Decorative ornament, wood, or fabric materials."
+  ],
+  "faces": {
+    "create:item/propeller": {
+      "part": "entire icon",
+      "direction": "A centered four-blade propeller in flat top-down-like inventory view, with a square hub and four chunky swept blades crossing in a pinwheel; the sprite shows stepped light and dark metal planes and transparent empty corners around the shape."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fc22513eff2558d968b01e383f0bc7c361afb57b844f3a28bd1040251b8dd2fb",
+    "suggested_materials": [
+      "graphite steel"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "4d7b83c440e79b64eefdcec597dd4223f41f51b1e4f971ea996915ae7138b753",
+      "art_direction": "059cd254cd57ff7a6771974ec55beb421c40248b7239126edfe49366e1bf8530",
+      "preserve": "3a1cba2138f1aa2dbe6c0e8c7f7366dcbb64b9a7b84805f94f63ad721a977ee7",
+      "avoid": "2199c050bfd8003c44bc7de60ff6edf09ceaae94838d78d5b286cb92b7414d4e",
+      "faces": "2a25596b6e70714512608e6759d123504b3f2651ce9bad5230b56a1e43316d9e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

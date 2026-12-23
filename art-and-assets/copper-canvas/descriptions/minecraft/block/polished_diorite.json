@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/polished_diorite",
+  "name": "Polished Diorite",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A polished diorite block: a clean, mineral stone cube with the same mottled face used on every side, read as a refined building block rather than a carved piece. It has no openings, fittings, or directional features beyond the repeating stone pattern.",
+  "art_direction": {
+    "composition": "Use a flat, evenly lit stone surface built from irregular pale grey and off-white mineral patches, with soft blocky facets and a restrained, polished finish. Keep the pattern non-directional and seamless so it reads as a repeating cube texture from any angle.",
+    "palette": "Cool pale greys, chalky white, and a few muted mid-grey flecks, with gentle contrast and no strong hue shift.",
+    "details": "Let the surface feel smooth and compact, with slightly softened crystalline patches rather than rough rubble. Preserve the quiet, refined look of polished stone, with only subtle variation across the tile.",
+    "character": "A tidy, engineered-looking stone that feels trimmed and dressed, but still natural at heart. It should read as calm, durable, and modestly luminous rather than dramatic."
+  },
+  "preserve": [
+    "A single seamless stone pattern applied to all six faces.",
+    "No openings, seams, hardware, or carved ornament.",
+    "The block should read as polished diorite, not plain grey stone or marble."
+  ],
+  "avoid": [
+    "Strong veins, dramatic marbling, or large crystalline crystals.",
+    "Directional grain, borders, framing, or a tiled mosaic look.",
+    "High-contrast cracks, deep pits, or weathering marks."
+  ],
+  "faces": {
+    "minecraft:block/polished_diorite": {
+      "part": "full cube face",
+      "direction": "A light grey polished stone surface with irregular white and mid-grey mineral blocks, softly interlocked like a dense crystalline mosaic. The tile is evenly filled to the edges and shows no opening, inset, or separate feature."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bbaefd0284d56a52fd77b502cdb5d07f05d1740ad00bd71b3a569f20a5967e84",
+    "suggested_materials": [
+      "polished_diorite"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "7aca02d9fed0cf88fed2be94ead33aa96a61fd585afa6f1a1d2002dfb9ab7c3d",
+      "art_direction": "de2a3bb391054c682197df817791a129dfe031394e8c6fe70e8a0922db331a88",
+      "preserve": "4c425251fd6c88142a90be048006f312bfc0527110b4603bdeb928f76742d011",
+      "avoid": "591fe466f85cf2f8aaa0c9e30f14e48385d6c55adbec68ed46ffb2b87e2162e2",
+      "faces": "1e346b16a23f1e6a9b9f2c83c1819c80bcfc716fa04df78c0e5554229d227ce0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/farmland",
+  "name": "Farmland",
+  "family": "terrain.soil",
+  "materials": [
+    "soil"
+  ],
+  "identity": "A tilled farmland top surface: a flat soil block with a slightly raised, furrowed top and no openings or hardware, meant to read as cultivated earth from above.",
+  "art_direction": {
+    "composition": "A compact patchwork of irregular soil clumps and shallow furrows, with the tilled texture arranged as a quiet repeating surface that stays readable at block scale. The moist variant shifts the same structure into a darker, denser earth tone while keeping the same overall patterning and silhouette.",
+    "palette": "Warm umber and muted sienna for dry soil, with cooler brown recesses and a deeper chocolate-brown moist version. Small greyish pebbles and clay flecks break up the surface sparingly.",
+    "details": "Paint the top as churned earth with soft-edged clods, subtle depression lines, and a few tiny stone flecks; keep the side texture separate in the shared dirt material. The moist version should feel heavier and darker, with less contrast but the same cultivated structure.",
+    "character": "Practical, weathered, and agricultural, with a hand-worked look rather than a clean manufactured one.",
+    "surface_rhythm": "Use irregular clump shapes and shallow channels to imply repeated hoe marks without making visible rows too mechanical.",
+    "moist_version": "Darken the earth overall and tuck the shadow shapes closer together so the wet state reads as richer and more compact."
+  },
+  "preserve": [
+    "Flat top face only, with no added openings, tools, borders, or planted growth.",
+    "The cultivated soil pattern must stay centered on the upper surface and remain clearly distinct from the plain dirt side texture.",
+    "Dry and moist variants must keep the same layout and recognizable farmland silhouette."
+  ],
+  "avoid": [
+    "Do not add crops, sprouts, stones, fences, or irrigation channels.",
+    "Do not turn the top into a cracked mud pan or a planked surface.",
+    "Do not make the moist texture glossy or reflective."
+  ],
+  "faces": {
+    "minecraft:block/farmland": {
+      "part": "tilled top surface",
+      "direction": "A compact upper face of uneven soil clods and shallow furrows, with a few small grey stone flecks embedded in the earth and no openings or hardware."
+    },
+    "minecraft:block/farmland_moist": {
+      "part": "moist tilled top surface",
+      "direction": "The same tilled upper face rendered darker and denser, with compressed earthy clumps and muted highlights that suggest retained water without any visible shine."
+    }
+  },
+  "shared": [
+    "minecraft:block/dirt"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8dc238b65deef30792da2dd3e717f9f8c7ff91c48f0a62a93f7b35ac7e601043",
+    "suggested_materials": [],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "7a3c3998935fca0f1a275c62d91677413fc4b4b145a454676240955f19f79478",
+      "identity": "5abd549ee5eb351b6ae38d64584491c35940cdf44f85850881135127053bce47",
+      "art_direction": "82af282a7ee0873bb6ab115f07464ae4a343481aa0a3b57f1650cdf1d4a4d167",
+      "preserve": "220c7e251e53f63011cfeb417abd9d388ec798bdaf6fd00f24edbacfff44f06e",
+      "avoid": "faa892f89217db95fc013f93698e033890ef70620bd281d0f6c8e3a023233eb7",
+      "faces": "8ccffb7a86c9bd4d522bab7acd9f43c9bab948d0dd0b1adf39b588170dd5ae36",
+      "shared": "10bd518145c05875d837382d75fa42ae5fee233bda92ffea9d01e97e4b603d69",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/omni/mode_till_metal",
+  "name": "Mode Till Metal",
+  "family": "items.goods",
+  "materials": [
+    "andesite_alloy"
+  ],
+  "identity": "An item icon for the Coppermine mode switch labeled by the game as a till-metal mode, shown as a single transparent sprite with no visible drawn body in the source image. Its silhouette is effectively empty, so the brief must preserve only the invisible/blank icon treatment and the fact that it is a lone item texture.",
+  "art_direction": {
+    "composition": "A minimal emblem-like icon field with no depicted object mass, relying on transparency and whatever tiny central mark the atlas may imply rather than a full shape. Keep it compact, centered, and readable as a mode item rather than a tool or block.",
+    "palette": "Mostly transparent with any accent kept extremely restrained, using pale grey alloy tones if a mark is added. Avoid strong colour mass so the icon reads as a sparse utility symbol.",
+    "details": "The sprite area is blank/transparent in the provided image, so there are no visible parts, openings, or surfaces to describe. If a mark must be implied, keep it tiny and centered, with clean mechanical edges and no extra ornament.",
+    "character": "Clinical, utilitarian, and nearly invisible, like a placeholder mode token in a clockwork interface. It should feel precise and understated rather than decorative.",
+    "readability": "Preserve the empty transparent silhouette; any drawn accent must not become a full tool or machinery shape.",
+    "style": "Treat it like a tiny interface glyph in the Copper & Canvas style, with crisp control and lots of negative space."
+  },
+  "preserve": [
+    "Single 16x16 item texture with transparent background.",
+    "No visible large object body in the source sprite.",
+    "Icon should remain a compact mode indicator rather than an object with functional parts."
+  ],
+  "avoid": [
+    "Adding a visible hammer, hoe head, or other recognizable tool silhouette.",
+    "Filling the canvas with a block, panel, or frame shape.",
+    "Introducing ports, hinges, handles, text, labels, or repeated ornament."
+  ],
+  "faces": {
+    "coppermine:item/omni/mode_till_metal": {
+      "part": "the entire item sprite field",
+      "direction": "front-facing icon plane"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source image appears fully blank/magenta in this preview, so any actual drawn emblem is not visible here.",
+    "If the atlas expects a tiny central glyph, its exact form cannot be confirmed from the provided image."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9f99ad63c9d91851e42ae0149cb855f97e3e796fdf5371e928b3051e04a5ec00",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "106a78296b07d54bd9aa2e0eeeaa00a7e567d866ef9d1494d87a13a858320d32",
+      "identity": "79e36a41b781fb56f42cf2106810c307516c8cecaa4baf2597195d0cb0cb6483",
+      "art_direction": "b19f56cb0ce35d88ed0b231305a5e8142fb9180040271f94769acdc808b1bea0",
+      "preserve": "8bcda74ebe487b4cd69b68586a685b041a0372d24abf4911854c35e0e9637b72",
+      "avoid": "16742af016e3436d08c8092e352716d81902cb27851dec08c501905d906a958f",
+      "faces": "935ce320a98f8611b877a210662d5b406b50345857f43c3da1f817421deee9f9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "bbfaaff9aeb85274845f501b72fb8cd0886e3e06f8491e589a1a15b438223f2c"
+    }
+  }
+}

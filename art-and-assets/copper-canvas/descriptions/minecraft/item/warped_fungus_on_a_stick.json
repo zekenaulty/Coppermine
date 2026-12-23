@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/warped_fungus_on_a_stick",
+  "name": "Warped Fungus on a Stick",
+  "family": "items.tools",
+  "materials": [
+    "bark",
+    "organic",
+    "crystal"
+  ],
+  "identity": "A slim handheld stick with a warped fungus bundle tied near the lower end, shown as a single angled inventory icon. The shaft runs diagonally from lower left to upper right, with the fungus clustered on the lower-right side and the rest of the stick kept bare.",
+  "art_direction": {
+    "composition": "Keep the long diagonal shaft clean and narrow, with a small bound cluster attached off the lower half so the silhouette stays instantly readable. Give the stick a hand-carved, slightly irregular profile and make the fungus compact and asymmetrical rather than decorative.",
+    "palette": "Deep brown wood against teal-blue warped fungus tones, with a few cool cyan and pale grey highlights for the wrapped binding and tiny edge catches. The overall contrast should stay strong and legible on a transparent background.",
+    "details": "Paint the stick with a dark woody grain and one or two crisp lighter wear streaks, then cluster the fungus as a small tuft of blue-green lobes with a bright cyan underside and a tiny pale tie at the attachment point. Keep the object compact, with no extra fittings or background, and let the fungus read as a distinct organic bundle rather than a second shaft.",
+    "character": "Practical, slightly improvised, and a little uncanny, as if built for handling a strange mount in a clockwork frontier. It should feel hand-held and utilitarian, not magical or ornate.",
+    "shape_language": "Emphasize a simple tool-like silhouette with the fungus mass offset below the midpoint so the eye immediately catches the baited end.",
+    "surface_treatment": "Use clean comic-style contours on the shaft and softer painted shapes for the fungus lobes, with subtle broken strokes at the edges."
+  },
+  "preserve": [
+    "Single thin stick angled from lower left to upper right.",
+    "Small warped fungus cluster attached near the lower portion of the stick.",
+    "Clear empty transparency around the object, with no added background or extra parts."
+  ],
+  "avoid": [
+    "Do not add hooks, ropes, metal fittings, or any opening-like detail.",
+    "Do not turn the fungus into a flower or mushroom cap on a stem; keep it as a tied bait-like cluster."
+  ],
+  "faces": {
+    "minecraft:item/warped_fungus_on_a_stick": {
+      "part": "whole icon",
+      "direction": "A single diagonal wooden shaft with a small attached warped fungus cluster near the lower end, plus a tiny binding where they meet. The shaft is mostly plain brown, while the fungus reads as layered teal-blue organic forms with one brighter underside accent and a small pale-grey tie."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact binding material is not clearly separated in the sprite, so keep the tie minimal and unobtrusive."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3e34170ead4a49a1c75861a053b98fbe45629494846c42b32b3786f8451da950",
+    "suggested_materials": [
+      "warped_fungus"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "9546c92a8c02cd2b947b9d1a786277c74a7663caf68f6cf6495ac55846dfc9c5",
+      "identity": "605a1068dc9a836448e4e881f9b7a77d7539b5b97e062f39c263f43439025da2",
+      "art_direction": "84ebfa26bd24438db1bbb38a0c9057ee5626f716addcb6c71874675464203c8f",
+      "preserve": "7768e6376a98c940a8d75d29e1842e5afb3aacaccb1cc52e1e185bc1b9812e51",
+      "avoid": "d020574dc115fb76b5b1c173987cbd31ff5402d84e11cda41de246033f00fc03",
+      "faces": "0c3e9ad4b0623c1c2fe48c015f87d735b3d7738395e76fbb04292bd3b56472aa",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7e2bb171a0c0986232e0f41984a707a36111302af41ce37b2edf367fd353a2ad"
+    }
+  }
+}

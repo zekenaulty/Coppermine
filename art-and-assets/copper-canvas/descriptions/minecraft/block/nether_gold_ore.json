@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/nether_gold_ore",
+  "name": "Nether Gold Ore",
+  "family": "terrain.ore",
+  "materials": [
+    "netherrack",
+    "gold"
+  ],
+  "identity": "A single block of nether host rock studded with bright gold ore flecks, read as a mined terrain block rather than a crafted object. Its silhouette is a plain cube with the ore scattered irregularly through the face, and the vein pattern must stay sparse and embedded.",
+  "art_direction": {
+    "composition": "Keep the block as a mostly even expanse of porous crimson-brown host stone with a few isolated gold inclusions set flush into the surface. The ore should feel embedded rather than layered, with the host rock still dominant and the gold catching the eye as small clustered glints.",
+    "palette": "Deep warm crimson and brown for the rock, with saturated bright yellow-gold ore sparks and slightly darker seam shadows. Use modest contrast so the gold reads vividly against the muted nether stone.",
+    "details": "Paint the host as rough, porous nether rock with soft pits, dark seams and warm recesses, then place several irregular gold clusters as angular flecks with hard bright highlights. Keep the distribution sparse and asymmetrical, with no added border, cracks, tools or other ornament.",
+    "character": "Hot, mineral-rich and dangerous, like treasure trapped inside volcanic stone. The mood should be heavy and earthy, with the gold looking freshly exposed by mining.",
+    "surface": "Let the rock surface stay broad and quiet between ore patches so the cluster pattern reads clearly on repeated terrain.",
+    "ore": "Make the gold patches look like embedded nuggets and veins, not painted dots, with crisp faceted edges and luminous centers."
+  },
+  "preserve": [
+    "Cube-shaped terrain block identity.",
+    "Sparse bright gold ore flecks embedded throughout the nether stone.",
+    "Overall nether rock dominance with the ore scattered irregularly, not in a frame or pattern."
+  ],
+  "avoid": [
+    "Adding any crafted metal casing or tool-like hardware.",
+    "Changing the object into a separate item icon or a chunk with a visible cut face.",
+    "Dense ore coverage or symmetrical placement."
+  ],
+  "faces": {
+    "minecraft:block/nether_gold_ore": {
+      "part": "ore-studded rock face",
+      "direction": "A rough crimson-brown nether stone surface with a few bright gold mineral flecks embedded flush in the rock, spaced irregularly and varying in size. The face shows no opening or separate layer, only the host stone interrupted by glinting ore patches."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1010c5167281d46af83551b3d85185743cd3fc2d70555382a42b208ce2e02901",
+    "suggested_materials": [],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "b8299e6f9f8960c6ee30d811e6ec914cd506bc51bb605eab89b5eab3b51db151",
+      "identity": "87257d9e8db5e87362ad9da9b06d470c5b457b43354a3eb3117d6c8419aed04b",
+      "art_direction": "2f745039773fee450191c67c85f8cab17c3f73f02b9e303cf7b82f541a3141de",
+      "preserve": "2fbc7b513d7b57117d3b805a154e3178229e3f42c82a9b8757b459a0e9a277ad",
+      "avoid": "28bd4ae58d6e4cf89d5b66adb165de9d24a1be2cfa75b49894f6b744f92b9978",
+      "faces": "4cdc5b96509a8d9e7e0271446892c62a053ceee296120d04ba53fed6e0cf3346",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

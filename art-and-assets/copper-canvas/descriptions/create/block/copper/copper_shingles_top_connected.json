@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/copper/copper_shingles_top_connected",
+  "name": "Copper Shingles Top Connected",
+  "family": "architecture.metal",
+  "materials": [
+    "copper"
+  ],
+  "identity": "Create copper shingles top-connected: a flat copper roof tile surface made of connected shingle clusters, with diagonal seam ridges forming a repeating linked pattern and a small separate corner piece visible at the upper right of the sprite. It reads as a top-face roofing texture with no openings or mechanical fittings.",
+  "art_direction": {
+    "composition": "Use a tight tiled arrangement of square-ish shingle panels linked by diagonal ridges, with each cluster centered on a slightly raised plate and the adjoining shingles stepping outward in four directions. Keep the surface flat and orthographic, letting the seam geometry do the work of the silhouette through shading and linework.",
+    "palette": "Salmon copper with peachy highlights, warm midtones, and sparse turquoise verdigris tucked into seams and overlap lines. Shadows should be restrained and grouped into a few bold shapes, with bright wear along the most exposed edges.",
+    "details": "Paint the central shingle plates as slightly smoother and brighter than the surrounding linked pieces, with crisp dark contour lines at overlaps and fine broken strokes to suggest hammered metal. Let the diagonal joint bars and tile borders repeat cleanly, while the tiny separate square in the upper-right stays a simple copper chip with matching finish.",
+    "character": "Neat, engineered, and weathered by exposure, like a carefully laid copper roof that has begun to soften into age and patina. The design should feel orderly and mechanical rather than decorative.",
+    "surface_wear": "Add subtle edge polishing on ridges and corners, with darker grime in recessed joints and only a few green oxidation flecks.",
+    "readability": "Make the linked shingle structure legible at a glance by keeping the diagonal braces and tile boundaries darker than the plate faces."
+  },
+  "preserve": [
+    "Top-connected copper shingle layout with repeating linked clusters.",
+    "Diagonally crossed seam structure and square tile rhythm.",
+    "Small isolated copper piece at the upper-right of the sprite.",
+    "Flat, straight-on sprite with no openings, hinges, or additional fittings."
+  ],
+  "avoid": [
+    "Do not introduce glass, rivets, bolts, or other hardware not present in the sprite.",
+    "Do not change the object into a curved dome, loose tiles, or a different roofing material."
+  ],
+  "faces": {
+    "create:block/copper/copper_shingles_top_connected": {
+      "part": "The full top-face roofing surface: interlocking copper shingle clusters with diagonal seam bars, the central plate faces, and the small separate corner chip at the upper right.",
+      "direction": "Paint the connected roof plane as a repeating top surface, with each shingle cluster slightly raised from its neighbors and the seams rendered as darker, sharper copper folds; the small detached square should be a matching copper fragment with the same finish."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c0dbccd291040c2b5903bb10436b27df6775f1d1fa89966106c684bde42e6498",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "0718094849004638d37961a35cd6d55b7c281b5ae0f799d7b72a24918c75b26b",
+      "art_direction": "a1531c7b461ae8df28e43c7fb5134487c10389bb5b6a48aa7f5d84223ddd1424",
+      "preserve": "d5f4d448289e4072d35b0c762cd016a16dcbeb7512b470427c62a18b88250dd4",
+      "avoid": "09bc4866352cb8b4b793ffd2b37396456e3016f34a55d57312479c3cef256d85",
+      "faces": "b1b2568ca4bd1b87526f6928ffe902f4a67e54b80b2975b84879c0c02023bba5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

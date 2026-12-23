@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/stock_link_powered",
+  "name": "Stock Link Powered",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "redstone"
+  ],
+  "identity": "A powered Create stock link: a small mounted metal socket with a vertical glowing power core inset in a grey frame. It reads as a compact machine connector rather than a standalone block face, with the lit column centered in a dark housing.",
+  "art_direction": {
+    "composition": "Keep the compact rectangular housing and the inset vertical core exactly where they are, with the frame wrapping the left and top edges and the dark base/foot holding the shape. Preserve the single tall inner strip as the active powered element, and the surrounding silhouette as a narrow bracketed module.",
+    "palette": "Muted grey iron with a deep red powered core, using cool shadowed edges and a small bright inner glow. The metal should stay restrained and mechanical, while the powered channel carries the only strong colour.",
+    "details": "Paint the outer casing as worn machined iron with a few crisp bevels and softened corners, and give the interior strip a layered redstone glow that brightens toward the center. Keep the background transparent and the lit state confined to the core only, with no halo beyond the object’s shape.",
+    "character": "Compact, utilitarian, and visibly energized, like a charged component in a clockwork system. The finish should feel precise and engineered, with the power strip as the clear focal point.",
+    "lighting": "Let the red core feel actively powered, with darker red at the edges and a brighter vertical band inside, but no spill outside the sprite.",
+    "metal_finish": "Use a matte, slightly granular iron housing with subtle worn highlights along the edges and a few darker recesses for depth."
+  },
+  "preserve": [
+    "The object is a narrow vertical connector with a rectangular outer frame and a centered red powered strip.",
+    "The left-side casing and top cap remain attached as part of the same housing.",
+    "The bottom end stays squared off and enclosed, with no added ports, handles, or openings."
+  ],
+  "avoid": [
+    "No extra machinery parts, bolts, pipes, or slots.",
+    "No perspective view, background scene, text, or separate glow halo."
+  ],
+  "faces": {
+    "create:block/stock_link_powered": {
+      "part": "outer housing and powered core",
+      "direction": "A narrow grey iron frame forms the left and top border, with a darker vertical inner channel inset near the center-left and a small dark base at the bottom. The inner channel is a stacked red powered strip, brightest in the middle and darker at the ends, with the rest of the sprite left transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c445fb0fc04d420922c9d48cf8667803c2af5c62f116147c81fd53168ca6af10",
+    "suggested_materials": [
+      "powered redstone core"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "c13af300818715b454cacba2119c059ec4799fc2efee0fd5b08551d2c2b1103d",
+      "identity": "4854924eb4a03339df4e895b12e3563ced046144823df3e3d5a40dd6e545ad97",
+      "art_direction": "a63a671844378ebd1bcb281a7c9ede06592ec69a242a02b69c8d32f5cab45442",
+      "preserve": "b94eba92415ecf7207d09dd06ef01ae8e97a3c45ccef03f8a44a2f789f5d53e1",
+      "avoid": "85d73cf9e26606a8b5293a8f43d8f06a2b9900cf28319a99ef40221b0bb12189",
+      "faces": "9ff3f6931ec3cfec4090b919198dd98009172c3901bb48405e0a396a05d418c8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

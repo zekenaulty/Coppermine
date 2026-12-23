@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/melon_stem",
+  "name": "Melon Stem",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A thin melon stem sprouting upward from a small central node, with one short branch reaching to the right and a darker base and shadowed side giving it a slight bend. The sprite is cut out on transparency and reads as a single plant element rather than a whole crop.",
+  "art_direction": {
+    "composition": "Keep the stem as a narrow, angular vertical stalk with a tiny offshoot and a compact base, preserving the simple cross-like silhouette and the way the sprite tapers toward the top. Paint it as a delicate clockwork-world sprout with crisp ink edges, small grouped shadow shapes, and soft hand-painted variation along the stem.",
+    "palette": "Use muted melon-green and yellow-green tones with a deeper olive shadow, letting the colors brighten slightly on the upper and outer faces. Keep the overall look fresh and vegetal, with no strong saturation and only a small darker base accent.",
+    "details": "Model the stalk with a few faceted bends and a darker shaded side, while keeping the upper section lighter and the little side branch clearly visible. The texture should remain sparse and readable, with empty space around the stem and no added fruit, leaves, flowers, or soil.",
+    "character": "A fragile, slightly mechanical sprout, like a young plant in a brass-and-paper botanical plate rendered for a voxel world. It should feel alive but understated, with a neat, observational quality rather than lush foliage.",
+    "lighting": "Use even front lighting with only minimal contact shadowing along the lower and inner edges.",
+    "surface": "Give the stem fine fibrous or herbaceous grain, but keep it smooth enough to read cleanly at gameplay distance."
+  },
+  "preserve": [
+    "Single thin melon stem with a small rightward offshoot",
+    "Taller upright silhouette with a slight bend and darker lower portion",
+    "Transparent cutout sprite with no background",
+    "Plant remains recognizable as a melon stem at a glance"
+  ],
+  "avoid": [
+    "Adding a melon fruit, blossom, or extra leaves",
+    "Turning it into a thicker vine or a full sapling",
+    "Introducing a pot, ground patch, or decorative border"
+  ],
+  "faces": {
+    "minecraft:block/melon_stem": {
+      "part": "stem sprite",
+      "direction": "A narrow upright stalk with a short side branch, darker at the lower-left and lighter toward the top, arranged as a simple cut-out plant silhouette on transparent space."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the in-game tint is intended to shift more yellow-green or blue-green in different biomes"
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "58ee9a270d01f2cc882a12775e8041c37298007049d63b520de916d1785fb391",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "aa5911a9ec36b2c70dc1957e0bd3d65c543b7a86c142a8c6b6f8da550a6d848b",
+      "art_direction": "6d80dfba9fb4bfdd2fe405d2d94c86d0eb287c7e6504c3bee737886cbe069b9a",
+      "preserve": "5e76aeb3d1cda608d40e401e50382e69f8c573a9429ebd69066aedf4b78a35fe",
+      "avoid": "abe9bffae6c3473a61e7b738b85e493607ae460b5aa224c0b5cf5ead9b9d5d8c",
+      "faces": "eb313b84985cefb0c3a12f1279b7d04fd42fb3e75177b28852c98c6647981277",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "257102e4d23f254d535b5e67b8f6ce7d90a88afd7dbe61aa0873314af7e43051"
+    }
+  }
+}

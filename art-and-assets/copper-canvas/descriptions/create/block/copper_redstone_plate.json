@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/copper_redstone_plate",
+  "name": "Copper Redstone Plate",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "redstone"
+  ],
+  "identity": "A low copper redstone plate: a flat copper slab with a narrow recessed redstone channel running through the center, plus a small dark terminal notch at the near end. It reads as a mounted contact plate rather than a full machine block, with the plate edge and underside band kept simple and rectangular.",
+  "art_direction": {
+    "composition": "Paint the main atlas region as the top face of a copper plate, broad and nearly fill-width, with the center treated as a shallow inset strip that runs lengthwise. The smaller lower strip is the plate’s side/underside band, kept thin and continuous around the block to preserve its squat thickness.",
+    "palette": "Warm salmon copper with peach midtones, small dull-bright hand-worn highlights, and a deep wine-red central insert for the redstone element. Use a few darker copper seams and contact shadows, with the red channel reading as the strongest accent.",
+    "details": "The top face should show a mostly solid copper surface broken by a darker linear inset that suggests the redstone contact path, plus a small dark rectangular notch at one end. Keep the edges crisp and mechanical, with slight worn shine only on the copper contact areas and no extra ports or fittings.",
+    "character": "Compact, precise, and engineered, like a copper circuit plate from a clockwork workshop. It should feel functional and slightly energized without looking lit from within.",
+    "surface_treatment": "Use restrained hammering and soft wear on the copper planes, with the darkest ink at overlaps and the deepest tone reserved for the center channel and end notch.",
+    "shape_language": "Keep the silhouette simple and blocklike, with the inset redstone element reading as a clean engineered strip rather than a decorative motif."
+  },
+  "preserve": [
+    "Flat rectangular plate silhouette with a very thin lower band.",
+    "One long central inset/channel on the main face.",
+    "Small dark terminal notch near the lower end of the visible face.",
+    "No added openings, handles, hinges, or extra fittings."
+  ],
+  "avoid": [
+    "Glowing halo beyond the object outline.",
+    "Raised buttons or vents not present in the source.",
+    "Complex filigree, inscriptions, or extra circuitry.",
+    "Perspective or bevels that make it look like a separate standalone device."
+  ],
+  "faces": {
+    "create:block/copper_redstone_plate": {
+      "part": "Base up, north region",
+      "direction": "top face and main visible plate surface; a broad copper slab with a centered redstone inset running along it and a small end notch, all kept flat and mechanical"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a76377a8e4d53ba9dc120b2ea413044785b16be57e96a928c266629bde4b0880",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "8b8e9bd97694480aa89e6e1dafdd25396a2a3c515912bccc19806945a646e247",
+      "identity": "68b63dc14916f6bc8b2c03780a07733cf75b47995e7408338361661886c780fd",
+      "art_direction": "91f398e9ee166a6e41781e0d7437538a2f24b7c662d56b7b0837a99614b0e22c",
+      "preserve": "f04a0e5d8f9874da488a26ba347fc35ffcb56f4625229dce20dd5b6570db066a",
+      "avoid": "4c0641b7da92583380b7de6659149311283ff0613c002d9c5a6221c09c867373",
+      "faces": "9ccfa389f5d6582900ec6165514ff8929ac3749b22e15dc29d5d4ae5d7f7dff9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

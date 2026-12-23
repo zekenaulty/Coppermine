@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/crossbow_pulling_0",
+  "name": "Crossbow Pulling 0",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "forged_iron",
+    "leather"
+  ],
+  "identity": "A pulled crossbow shown as a single inventory icon, angled diagonally with the stock at lower left, the bow arms spread across the top, and the string drawn back with the central bolt-rest visible. The silhouette is slim and mechanical, with the grip, trigger block, and front limb assembly staying in their original positions so the loading state reads immediately.",
+  "art_direction": {
+    "composition": "Paint it as a compact hand-held weapon with a warm wooden stock, dark metal limb hardware, and a taut pulled string implied by the form rather than drawn as a separate rope. Keep the profile crisp and diagonal, with strong overlapping shadows where the limbs, stock, and mechanism meet.",
+    "palette": "Use honey-brown wood, cool graphite iron, and a small amount of darker leather binding, all under even neutral light. Let the wood carry the warmth, while the metal stays subdued and slightly worn at the edges.",
+    "details": "Show the long stock, the central body, the front bow assembly, and the loaded draw position clearly, with the mechanism clustered near the middle and the front limbs extending to the upper right. Keep the contours sharp and clean, with modest facet-like shading and no extra fittings beyond the crossbow’s own parts.",
+    "character": "Sturdy, practical, and slightly rugged, like a reliable frontier tool made with precise clockwork care. The finish should feel hand-used rather than ceremonial, with restrained highlights and a few polished wear points.",
+    "shading": "Group shadows into two or three bold shapes under the stock, around the grip, and beneath the drawn bow limbs.",
+    "linework": "Use heavier ink contours at overlaps and taper them into finer strokes within the wood grain and metal edges."
+  },
+  "preserve": [
+    "Diagonal inventory-icon orientation with the stock low-left and bow limbs high-right.",
+    "Pulled crossbow state with the string drawn back and the mechanism visibly centered.",
+    "Slim asymmetrical silhouette with a long stock, central grip/body, and extended front limbs.",
+    "No extra attachments, ports, or decorative markings not present on the original sprite."
+  ],
+  "avoid": [
+    "Turning it into a firearm shape or adding a barrel.",
+    "Adding bolts, ammunition, or a visible projectile that is not part of the icon."
+  ],
+  "faces": {
+    "minecraft:item/crossbow_pulling_0": {
+      "part": "front limb assembly and upper bow",
+      "direction": "The sprite shows the crossbow’s upper limb and front bow hardware spanning the top edge, with dark metal framing around the wooden arm and a compact loaded shape beneath it. Paint the limb as a layered mechanical arc with a worn metal cap and warm wood surfaces tucked inside the frame."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6051315afd60f851241eb9424626f984f1f5c09b4f8b68638807c28cd90d03bf",
+    "suggested_materials": [
+      "dark_oiled_wood"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "70b3ff692471ba92396fe2a5d7c47f3971c9d36b25a63d7d124752182544da2c",
+      "identity": "abc25bc479b712b68229c88b06fcb300afc4f68138c0fcd1e9824f73e4812bf5",
+      "art_direction": "c2f7168084140b54072b0bcfe51d1dd0c96c603f20fad3f4b56018b53f74da2a",
+      "preserve": "6be31649182f551f0ad72735269ca8a32499ec0cfe5ddd539096601a4679e73f",
+      "avoid": "ca9e21c48ac35be56d9c3b3f61f0a90e6b55fd508b5a0829d8788c6f7ac4898a",
+      "faces": "64509c8876e273b2a2b4bf70c80037d8ca70ac1f27ee46444a6694856e328705",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "create:item/crushed_raw_zinc",
+  "name": "Crushed Raw Zinc",
+  "family": "items.materials",
+  "materials": [
+    "stone",
+    "andesite_alloy"
+  ],
+  "identity": "A small loose pile of crushed raw zinc ore fragments for an inventory icon, with an irregular mound silhouette and a few brighter shard faces catching the top light. The mass stays compact and centered, with no container, handle, or separate parts.",
+  "art_direction": {
+    "composition": "Paint it as a chunky broken aggregate of mineral chips, using angular facets and staggered clumps to imply a crushed, uneven heap rather than a single nugget. Keep the overall form low and lopsided, with one or two brighter broken planes near the upper edge and denser shadow mass underneath.",
+    "palette": "Pale zinc-grey and muted greenish grey, with cool blue-grey shadows and a few chalky white highlights. The color read should feel metallic but subdued, like freshly broken ore dust and shards under even light.",
+    "details": "Use crisp broken edges, small flat planes, and a few scattered specks to suggest fractured ore without adding any tools or container. Let the surface alternate between matte powdery areas and slightly brighter chip faces, with compact dark seams between clumps.",
+    "character": "Tough, raw, and slightly chalky, like a freshly crushed mineral sample with a cold industrial feel.",
+    "lighting": "Keep the lighting even and icon-like, with only small contact shadows tucked into the pile and no environmental background.",
+    "shape": "Preserve the low heap silhouette and the asymmetrical top bump, so the item reads clearly as crushed material at a glance."
+  },
+  "preserve": [
+    "Single compact pile of crushed fragments",
+    "Irregular mound silhouette with a low, centered mass",
+    "Brighter shard faces near the top and upper edges",
+    "Darker compact underside and creases",
+    "No container, handle, or distinct functional parts"
+  ],
+  "avoid": [
+    "Do not turn it into a smooth ingot or a polished gem",
+    "Do not add veins, labels, or any separate object silhouette",
+    "Do not make it look like a block, tool, or placed world item"
+  ],
+  "faces": {
+    "create:item/crushed_raw_zinc": {
+      "part": "inventory icon",
+      "direction": "A compact crushed heap of angular zinc fragments, with pale green-grey broken faces, darker tucked shadows, and a few brighter chips along the upper ridges. The sprite should read as loose mineral chunks, not a single solid piece, and it shows no opening, fire, or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d9984ccc770fd9939c2c28f0dfbddf842130f804168fbe2414581e4786252a5a",
+    "suggested_materials": [
+      "zinc"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "c4ff997944dd8e9fae4f312473ef5373d941aa5cfd765aa6ccfdf3230e48f011",
+      "identity": "83513bd3143ae751e66bfac03a272bf205ec7f24e078c4f0280b479a8d11ea45",
+      "art_direction": "7393d68a7a2441a1f856db4fe40c06ad1534b14234c2646d8643883835969440",
+      "preserve": "13bca0b7ac2f29a6e8366a326415abc3f9fe1f1cac7f459d10f33413ae89704e",
+      "avoid": "bd228e510934d366a597124d986cf835809cd1a029738ad90190b93d5c425ed4",
+      "faces": "be08682ba445c380c3cb9ab471cd2f01c0b874bc84fc868631211652892da015",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

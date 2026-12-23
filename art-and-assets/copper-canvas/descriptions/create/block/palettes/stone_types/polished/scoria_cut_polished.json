@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/palettes/stone_types/polished/scoria_cut_polished",
+  "name": "Scoria Cut Polished",
+  "family": "terrain.rock",
+  "materials": [
+    "netherrack",
+    "stone"
+  ],
+  "identity": "A polished scoria stone cube block with one seamless texture used on all six faces. It reads as a dark volcanic stone with softened cut edges and no openings, fittings, or separate parts.",
+  "art_direction": {
+    "composition": "Keep the surface as a quiet, repeating stone mass with blocky mottling and softly rounded facets. The texture should feel cut and polished rather than raw, with no directional grain or distinct border.",
+    "palette": "Deep umber and smoky brown with muted burgundy shadows, a few slightly warmer clay-brown notes, and very restrained low-contrast highlights.",
+    "details": "Paint irregular volcanic patches and softened mineral mottling across the whole tile, with subtle cube-like faceting implied by value changes rather than outlines. Keep the surface dense and matte, with only small dark seams and gentle tonal variation.",
+    "character": "Heavy, ancient, and heat-baked, but refined enough to belong in a constructed clockwork world rather than a wild cave wall.",
+    "surface": "Use broad, chunky blotches and quiet transitions so the stone feels compact and polished, not porous or noisy.",
+    "lighting": "Let the lighting be even and subdued, with only small contact shadows between the darker patches."
+  },
+  "preserve": [
+    "Single 16x16 seamless block texture used identically on up, down, north, south, east, and west faces.",
+    "Overall dark scoria stone identity with no openings, hardware, joints, or ornaments."
+  ],
+  "avoid": [
+    "Do not add cracks large enough to read as damage.",
+    "Do not introduce metallic flecks, lava glow, or visible pores."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/polished/scoria_cut_polished": {
+      "part": "full block surface",
+      "direction": "A seamless dark scoria stone tile with irregular brown and mauve-black mottling, softly faceted patches, and no separate face-specific features."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is very low-contrast, so the exact balance between brown and burgundy is approximate."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b023f58efe8997cde9a4a6dfde60d8a12faadf7ed6a94e0bcdb8aaf43bb845e5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "f0e243c4125b1320a86483b8964b0bce86733d2fa7cd30c4d6c631124dbb97b1",
+      "identity": "1ee857c20d9a2f33e807d35004e9a905497d4e414f538dc85c3b5bf08a6ff5cc",
+      "art_direction": "61b17d0d3a2231f14bad7cbc3876036811a50542af486995f3533132191a2810",
+      "preserve": "4eb888c619bc32193ade2e12830e697443a67408c353fc6aed46748f032fda27",
+      "avoid": "5f781dce2be219247a00d519ff78a5581d49c38876b54c26824db2e410957a88",
+      "faces": "ac0a596a097fedb219206e50727a3b71ae6fbb184f65ce141580ec1d8da57a1d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "690f6c794b77e992bbca2aff82d2ba9bcee7025c7540179ebad162fb70b8af17"
+    }
+  }
+}

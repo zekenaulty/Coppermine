@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/redstone_antenna_powered",
+  "name": "Redstone Antenna Powered",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "copper",
+    "redstone"
+  ],
+  "identity": "A powered redstone antenna from Create: a compact dish-topped signal receiver with a central mast and cross-like support shape. It reads as an industrial communications part with the dish above and the antenna assembly extending below.",
+  "art_direction": {
+    "composition": "Keep the small top dish centered over the antenna body, with the dish as a shallow square-ish plate and the mast below forming the recognizable powered antenna silhouette. Preserve the atlas layout of a narrow upper antenna section and a broader dish region.",
+    "palette": "Use pale alloy greys for the structure, a warm copper accent for the powered core or dish trim, and a redstone glow confined to the active center. Keep the overall look muted and mechanical, with only a sharp red signal note.",
+    "details": "Paint the upper antenna as a clean, angular alloy assembly with crisp edges and a few polished wear marks. The dish region should feel like a shallow mounted receiver plate, with subtle metal shading and a powered redstone center rather than a glowing halo.",
+    "character": "Practical, compact, and high-tech, like a neatly engineered workshop component that is active and transmitting. It should feel precise and lightly worn rather than ornate.",
+    "readability": "Make the powered state obvious at a glance through the redstone-lit core while keeping the silhouette simple and legible.",
+    "surface": "Use hard-edged mechanical shading, small chamfers, and restrained highlights; avoid organic textures or heavy grime."
+  },
+  "preserve": [
+    "The object is a single powered redstone antenna.",
+    "The dish remains above the main antenna structure.",
+    "The antenna assembly stays compact and vertically oriented.",
+    "The atlas regions must remain separate: a narrow antenna section and a larger dish section.",
+    "Do not add any new ports, arms, or attachments."
+  ],
+  "avoid": [
+    "Do not turn it into a lamp, beacon, or tower.",
+    "Do not add cables, extra vanes, or unrelated machinery parts.",
+    "Do not place glowing effects outside the object’s own shape."
+  ],
+  "faces": {
+    "create:block/redstone_antenna_powered": {
+      "part": "antenna shaft and cross support",
+      "direction": "A narrow vertical antenna form with a small top cap and a cross-like support mass below, drawn as a compact mechanical post with alloy faces and a powered core accent."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d9d048b13708d6c84f798f9f14ead48af48861332da12dd38f2489a7638a830c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "a53acd763427cc25af2b215768e61e4d396624aa93682874021fd36f14b7fbc0",
+      "identity": "516141f327e7590d7ab028fe9c2f643adb277ef221c19c9b883905a267f45ab4",
+      "art_direction": "1a4e1a9834c5d11371d3bf22c1022fe07ab77bbf6c5bc222da77a9535e1cd263",
+      "preserve": "e7086882528860c758da53d855ed479a6dcc6025657d4de473e817758ed70049",
+      "avoid": "d667bc0fe6143e273effdb318de6a8c9d1b103bd67a9edd919bee9ef2253a451",
+      "faces": "97df0258d6fb71b694a377e3fee07b6cb7a4a1865c2752f43341672aa01ba0c6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "asset": "minecraft:item/copper_ingot",
+  "name": "Copper Ingot",
+  "family": "items.materials",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A single copper ingot, a small stacked bar with a slightly irregular, faceted silhouette and no holes or fittings. It reads as a compact metal slug with a brighter upper ridge and a darker lower mass.",
+  "art_direction": {
+    "composition": "Paint it as a chunky cast ingot with angular planes and a few soft bevels, keeping the shape compact and slightly tapered at the ends. Use bold contour shadows under the upper lip and in the lower recesses, with a warm highlight running across the top face.",
+    "palette": "Salmon copper with peach highlights, amber midtones, and deeper brown-copper shadows; a tiny hint of turquoise verdigris only if needed in a seam.",
+    "details": "Keep the sprite simple and legible: one solid object with a bright top shoulder, a central raised span, and darker undersides. The finish should feel hand-polished on the exposed planes, with subtle unevenness rather than a perfectly machined bar.",
+    "character": "Sturdy, warm, and slightly artisanal, like a freshly cast ingot handled in a frontier workshop.",
+    "lighting": "Use even neutral lighting with small contact shadows only; keep the highlight shapes crisp and flat rather than glossy."
+  },
+  "preserve": [
+    "Single copper ingot silhouette.",
+    "Compact bar-like form with a slightly irregular top ridge.",
+    "No openings, attachments, labels, or extra parts."
+  ],
+  "avoid": [
+    "Do not make it look like a coin, nugget, plate, or tool.",
+    "Do not add rivets, seams that imply assembly, or visible text."
+  ],
+  "faces": {
+    "minecraft:item/copper_ingot": {
+      "part": "inventory icon body",
+      "direction": "A small copper bar with an uneven faceted top ridge, brighter upper planes, and darker lower planes; the sprite shows a single solid metal object with no opening or cutout."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ec94910b516f32e81028fda45ebe91909f8be97f2659aee3334f1736bea710db",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "202d72c88873d1f871828d52b6d8c44b1e4b4fd97f3d1e4589342e09ff9334a6",
+      "art_direction": "dacd73ca683c629cf9e7802fd10cf26d634d18b24754156932464ab33598f8a1",
+      "preserve": "7fa9f03d32c7f491c5e05725bd5c48b71577e56c034004a19a3bddb6f95cb6e7",
+      "avoid": "bfcb81039bc6a3a8b724febf5c7be4d16a19bddb4d8af942ab71b4419c4f9bfe",
+      "faces": "759c14ce5072e900bab9cc8ac69ad7438dc4173f10a0a18b822fea29962a4e18",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

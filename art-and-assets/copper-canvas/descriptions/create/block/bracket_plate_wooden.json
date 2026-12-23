@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/bracket_plate_wooden",
+  "name": "Bracket Plate Wooden",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "A small wooden bracket plate for Create, made as a flat timber panel with a metal bracket mass on one side. It reads as a structural mounting piece with a broad wooden body and a compact grey hardware edge.",
+  "art_direction": {
+    "composition": "Paint the wood as a square, plank-like field with subtle board variation and a darker horizontal seam through the lower third. Add a compact iron bracket along the right edge and lower-right corner, with the metal concentrated in the cropped hardware regions rather than wrapping the whole piece.",
+    "palette": "Warm honey-brown timber with muted tan highlights, deeper brown grain patches, and a cool dark iron grey accent for the bracket. Keep the contrast modest and the illumination even, with only small contact shadows where the metal meets wood.",
+    "details": "The wooden face should feel like sawn boards rather than a carved object, with soft grain, a few knotty or darker patches, and a slightly uneven hand-finished look. The bracket should be angular, graphite-grey, and mechanically precise, with crisp edges and a few worn highlights on corners.",
+    "character": "Functional and understated, like a simple workshop fitting that has been handled often but not decorated. It should feel sturdy, practical, and neatly made.",
+    "wood_treatment": "Use broad plank planes and restrained grain streaks so the timber reads clearly at a glance without becoming busy.",
+    "metal_treatment": "Render the iron as a compact fastening plate with sharp faceted edges and darker recessed joints, not as a decorative ornament."
+  },
+  "preserve": [
+    "A mostly wooden square plate as the main silhouette.",
+    "A metal bracket element occupying the right edge and lower-right area.",
+    "The cropped layout where the hardware does not cover the entire texture.",
+    "Flat orthographic readability with no added openings, sockets, or extra fittings."
+  ],
+  "avoid": [
+    "Round hardware forms that would make it feel like a different machine part.",
+    "Extra nails, straps, holes, or decorative markings not present in the sprite.",
+    "Heavy perspective or cast shadows beyond the object’s own contact shading."
+  ],
+  "faces": {
+    "create:block/bracket_plate_wooden": {
+      "part": "The large wood body drawn across the main square regions on the up, down, east, and west mappings; it is the broad timber face of the bracket plate with subtle grain, darker corner patches, and a darker seam band near the lower third.",
+      "direction": "Show a flat honey-oak board surface with small tonal shifts and a few slightly darker, squared-off grain marks.",
+      "kind": "guided"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-game 3D orientation of the bracketed edge is a little ambiguous from the atlas region layout, so keep the hardware concentrated to the right-side and lower-right faces as shown."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e621e4d82b847fd88c70f83dbe462e1f4da8713197b4b4e1db221ecedcbf42e8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "367af44cb9404f41c0a1940bc98372f3b5b7425f1174b9fa03313553f4ffc07b",
+      "identity": "fe313efcfde08b6eda44a6b7ee217346f6534ff539c9ab412c2bb687a0a58df0",
+      "art_direction": "6f48301921bca57bf7c6fb5a738fae5b4e849f14b8d858a3112738205b0eeed9",
+      "preserve": "694417627ab512f91a2b73d441325bb93fa4ada4a2ee1bac682ce87afa931ebc",
+      "avoid": "9fb8635f8013d6160d96730e44c16660bb35ea2e55ba705e57b6563850768eb3",
+      "faces": "83083cb91be3f6c86ada27ae5f5af3b9d32229be66e6f3fc9b6d40fe4b4a0e1f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c1d140aa9c4fe4bad3a8f082743d1ebe679c8b386b87e1e1481d29244361ada3"
+    }
+  }
+}

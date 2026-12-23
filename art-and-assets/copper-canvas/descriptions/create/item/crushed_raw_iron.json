@@ -1,0 +1,57 @@
+{
+  "asset": "create:item/crushed_raw_iron",
+  "name": "Crushed Raw Iron",
+  "family": "items.materials",
+  "materials": [
+    "forged_iron",
+    "stone"
+  ],
+  "identity": "A small loose pile of crushed raw iron chunks and flakes, seen as a single inventory icon with an irregular mound silhouette and no container or tool parts.",
+  "art_direction": {
+    "composition": "Build the icon as an uneven heap of angular fragments, with layered chips overlapping into a compact mound and a few lighter broken faces catching the eye.",
+    "palette": "Use muted iron-grey, warm brown-grey and pale tan highlights, with deeper shadow in the recesses and only small bright nicks on exposed edges.",
+    "details": "Keep the sprite sparse and readable, with blocky shard shapes, softened mineral dust between pieces, and a few brighter planes that suggest fresh fracture surfaces rather than polished metal. The outline should stay irregular and grounded, with dark contact shadows tucked under the lower edges.",
+    "character": "It should feel raw, heavy and slightly gritty, like freshly broken ore concentrated into a hand-held sample.",
+    "surface": "Paint the main chunks with matte, slightly granular metal tones rather than a smooth ingot sheen, and let the lighter faces read as rough exposed interiors.",
+    "silhouette": "Preserve the compact pile shape and the stepped, asymmetric top line so the item reads instantly as crushed material."
+  },
+  "preserve": [
+    "Single loose pile icon made of crushed raw iron pieces.",
+    "Irregular mound silhouette with stacked fragments and no extra parts.",
+    "Light fracture faces and darker undercuts that separate the chunks."
+  ],
+  "avoid": [
+    "Any container, pouch, tray, or frame.",
+    "Smooth ingot geometry, rods, gears, or machine fittings.",
+    "Glossy polished metal surfaces or strong directional lighting."
+  ],
+  "faces": {
+    "create:item/crushed_raw_iron": {
+      "part": "entire item icon",
+      "direction": "A compact heap of broken iron ore fragments with layered tan-grey chunks, darker shadowed gaps, and a few pale exposed faces on top and along the left edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2a3d3f5dc26a22b301ecaf402eb59e124bf52821bd8c944aab9e625c213cfb70",
+    "suggested_materials": [
+      "raw_iron"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "1d981ac1b98ad8e24af8b0358efb91d4e2bf3f164504e631749344df89b76bef",
+      "identity": "ba2dbfadfc93ee20fc7696472a02388008450e85617e9eab2dacd669bd75520d",
+      "art_direction": "bc106260305bcb5e47480665138a692554941d30ef3a79cfef3cbb239dda2dbb",
+      "preserve": "1304eab52a861ab346357c9e9739fa067336db881d9dd73c4198296d3366f367",
+      "avoid": "b41e874785950e1c823a404d4127cc3b3063ede4977f4b342a4f697c37a7050c",
+      "faces": "460a90ae86e5ca67855bf4fb576cabd3cd82e6c76a04d5e23d7c6da981cda7ff",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

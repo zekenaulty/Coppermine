@@ -1,0 +1,75 @@
+{
+  "asset": "minecraft:block/comparator",
+  "name": "Redstone Comparator",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "stone",
+    "forged_iron",
+    "redstone",
+    "brass"
+  ],
+  "identity": "A redstone comparator: a low square stone device with a central pale triangular module, two rear torch posts, and a front notch/arrow-like readout bar showing its on/off state. The item icon shows the same three-pronged comparator shape floating on transparent space.",
+  "art_direction": {
+    "composition": "Keep the compact comparator silhouette: a flat stone base, the pale central comparator plate, the two rear torch stems, and the short front bar aligned exactly as in the original. Make the object feel like a precise clockwork signal device, with clean planar pieces and small mechanical accents rather than loose ornament.",
+    "palette": "Cool grey stone and pale alloy with restrained brass-brown torch stems, plus a strong red signal accent when powered. Use muted midtones and crisp dark joints, with the lit version shifting the front bar and center glow to vivid red.",
+    "details": "The unpowered block reads as a quiet stone instrument with a pale central wedge and a dark red front strip. The powered version keeps the same layout but brightens the front signal bar and center with saturated red light, while the item icon preserves the three-part comparator shape against transparency.",
+    "character": "Precise, calibrated, and slightly archaic, like a survey instrument built into a redstone circuit. It should feel engineered rather than magical, with a clear off-to-on state change.",
+    "state_contrast": "In the lit texture, intensify only the comparator's internal signal areas and front bar; keep the stone shell and torch stems otherwise consistent.",
+    "material_finish": "Render the stone as smooth, chiseled grey with soft blocky mottling, and give the torch posts a warmer, worn mechanical finish."
+  },
+  "preserve": [
+    "Square comparator footprint and flat top view.",
+    "Three-pronged layout with two rear torch posts and one front central bar.",
+    "The central pale triangular comparator plate.",
+    "The difference between unpowered and powered states.",
+    "Item icon keeps the same recognizable comparator shape and orientation."
+  ],
+  "avoid": [
+    "Adding extra ports, dials, lenses, screws, or new openings.",
+    "Turning the whole body into a glowing block; the light belongs only to the signal parts.",
+    "Changing the silhouette into a repeater or any other redstone device."
+  ],
+  "faces": {
+    "minecraft:block/comparator": {
+      "part": "main comparator top",
+      "direction": "A square stone platform with a pale central triangular insert, two rear torch posts, and a short dark red front bar arranged in the familiar comparator layout."
+    },
+    "minecraft:block/comparator_on": {
+      "part": "main comparator top lit state",
+      "direction": "The same stone platform and torch posts, but the front bar and center glow brighten to vivid red, showing the powered comparator state without changing the shape."
+    },
+    "minecraft:item/comparator": {
+      "part": "inventory icon",
+      "direction": "A small transparent-background comparator icon showing the three-pronged device: one front arm, two rear torch posts, and the central pale body in a compact isometric-like item pose."
+    }
+  },
+  "shared": [
+    "minecraft:block/redstone_torch",
+    "minecraft:block/redstone_torch_off",
+    "minecraft:block/smooth_stone"
+  ],
+  "uncertain": [
+    "The exact material of the small torch heads is partly obscured by the pixel scale; treat them as warm redstone-lit caps over brown stems."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4870ce6844fe0f7c8650a17c08b9d1fa8702fcfd868ca0790ca15cdd8264142d",
+    "suggested_materials": [
+      "smooth_stone"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "fc948fd8abefd685c548a6f149e5df6bf45d1711e5983020a8f8618231a86972",
+      "identity": "6458a07ec62faff2cd60aa73563ce0d9c14807e0b6fa1f7d2704878da0df9210",
+      "art_direction": "5fa85e5b8d604f301ed0c8573c20ac2a45d6aff0c547b8af7e75e267c2359b17",
+      "preserve": "96709f5891683128e2155d940d951b8348946817b4bce6be66484e2c9f614a48",
+      "avoid": "619f66a9c5be19a214491d8c6fd67dd87b25199ddad271ebdb5d874f7ce69b33",
+      "faces": "755ed42cdf853a58f618a59482e5e6da51773102a279edafdf253a8809bb2f9b",
+      "shared": "598ed0038315d6fd8183bd8db2c4dd2f0fbad1ebca6cd63de1d002370f9b8755",
+      "uncertain": "21b830c465f2361b4bfca046bbd8316cd2eb400b5f60bc9cca03084637bc04c7"
+    }
+  }
+}

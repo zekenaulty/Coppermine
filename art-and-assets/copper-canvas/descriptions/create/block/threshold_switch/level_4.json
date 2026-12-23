@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/threshold_switch/level_4",
+  "name": "Level 4",
+  "family": "machinery.create",
+  "materials": [
+    "gold",
+    "forged_iron",
+    "redstone"
+  ],
+  "identity": "A Create threshold switch indicator tile at level 4, read as a compact square panel with a bright upper window-like inset and a dark lower base, split by a vivid red vertical signal band in the center.",
+  "art_direction": {
+    "composition": "A flat front-facing mechanical plate with a pale brass-gold upper section, a dark iron lower section, and a narrow central red signal channel dropping through the middle. The silhouette stays square and compact, with the colour blocks doing the recognition work.",
+    "palette": "Warm brass gold, dark brown-black iron, and a saturated red core, with restrained highlights and a few deeper shadow cuts around the edges.",
+    "details": "Keep the top as a broad pale band with a darker maroon recess near the center, and let the red vertical strip read like a powered indicator embedded between upper and lower halves. Use crisp bevels, a few worn edge accents, and modest tonal variation rather than extra parts or markings.",
+    "character": "Sturdy, readable, and slightly industrial, like a precision threshold gauge with a live red center and a heavy workshop casing.",
+    "surface_treatment": "Paint the upper pale metal with soft polished wear and the lower dark metal with matte, oil-shadowed planes.",
+    "signal_emphasis": "Make the red center the clearest visual anchor, dense and luminous in the middle without bleeding beyond the object's shape."
+  },
+  "preserve": [
+    "Square 16x16 tile with no cutouts or added hardware.",
+    "A bright pale upper section, a darker lower section, and a central vertical red band.",
+    "The simple stacked layout that makes the level state readable at a glance."
+  ],
+  "avoid": [
+    "Adding buttons, hinges, slots, screws, or any new functional fittings.",
+    "Turning the center red area into a flame, gem, or separate item.",
+    "Perspective, depth, or a framed background."
+  ],
+  "faces": {
+    "create:block/threshold_switch/level_4": {
+      "part": "full indicator tile",
+      "direction": "A square front panel with a pale yellow-gold upper cap, a dark brown-black lower block, and a centered vertical red strip running from the top recess into the lower section."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d2b111f9f613ac017a0a5583867cea414dfc13966e4daecc2e0bb8865d8effe7",
+    "suggested_materials": [
+      "If needed for future variants, a dedicated 'brass' material would better describe the warm upper plate than gold."
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "1ebc104a7539f83fbb57d2b6187594148217d274871b4b11d462ff18629977ab",
+      "identity": "60a52091aed044f1a925d6e9711d10216011647aa54c14c9890c603739f755aa",
+      "art_direction": "9d4651001d71abd00cbec40ccb5a1de8d4a7b189d5ba92fc71438566fb1d18ca",
+      "preserve": "d78e85f0d41f25e417cbadb64e8b5a6f1caee88dabbe1fdb0fa033e5be50046d",
+      "avoid": "2fada4cc9b09c46e781c71e4257c55d8f88f38ada5c995bf2d1e91faefc839c8",
+      "faces": "b38c553c6a838a4d63931b28cf1a73ed62ce3e079b7e830c3e713f486e1b1d8f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

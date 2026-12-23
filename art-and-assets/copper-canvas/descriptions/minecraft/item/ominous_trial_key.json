@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/ominous_trial_key",
+  "name": "Ominous Trial Key",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "redstone",
+    "copper"
+  ],
+  "identity": "An ominous trial key, shown as a single front-facing inventory icon with a broad toothed bow at the top and a long shaft dropping down into a stepped bit. The silhouette is compact and symmetrical above, then bends into a small hooked lower end on the right.",
+  "art_direction": {
+    "composition": "Paint it as a heavy forged key with a dark metal bow, a narrow vertical stem, and a simple lower tooth that turns right near the bottom. Keep the object isolated on transparent space, with the strong key silhouette doing the recognition work.",
+    "palette": "Cold graphite iron and smoky charcoal dominate the head, with a narrow red accent band near the top and a muted teal-green shaft and bit below. Use small bright edge hits and restrained midtone shifts rather than glossy shine.",
+    "details": "The top is a rounded, almost shield-like key head with two side notches and a shallow central dip, while the stem runs straight down from its center. The lower end becomes a small hooked tooth shape that juts to the right, with the whole form reading as sturdy and ceremonial rather than ornate.",
+    "character": "Ancient, suspicious, and mechanically exact, like a ritual tool made in a clockwork foundry. It should feel weighty, sanctioned, and slightly forbidden.",
+    "surface_treatment": "Use flat comic contours and a few broad shadow planes, with the darker metal massing around the outer head and the lighter teal reserved for the shaft and bit.",
+    "edge_wear": "Add tiny worn highlights only on the most exposed edges, especially the bow and the bend of the lower tooth, to suggest handled metal without making it shiny."
+  },
+  "preserve": [
+    "Single item icon with transparent background.",
+    "Broad dark key head at the top.",
+    "Long straight stem descending from the center of the head.",
+    "Small rightward lower tooth/hook near the bottom.",
+    "Overall vertical orientation and compact silhouette."
+  ],
+  "avoid": [
+    "Extra holes, sockets, or functional parts not visible in the sprite.",
+    "Rings, chains, or hanging hardware.",
+    "Any background, glow halo, or scene elements."
+  ],
+  "faces": {
+    "minecraft:item/ominous_trial_key": {
+      "part": "inventory icon",
+      "direction": "A single vertical key with a dark rounded bow, a narrow centered stem, and a pale teal lower bit that hooks to the right. The sprite also shows a thin red accent across the upper head and small lighter edges on the metal."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6568b2af4d7727e3d78787ac03d33180a1e0e9954cf751197bd077ff02c2c011",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d151a36059cddc66931ef806aec74c53594659ca0c0a33102981accf3b85b9ef",
+      "identity": "2bf62489f41d4a119a8a3058a09a7c5d5c438976ca1b27a685b3a0b251040b4b",
+      "art_direction": "307ea67f98a88794811c90a9b059ac4b359664fbf9486063b9f35a854e62af95",
+      "preserve": "0637a3b640bc4ae1ee617a733daa8ad55f876a567c09475a9dc08fc2ffa66ab3",
+      "avoid": "9f3ad3389ebe7e9eaae89f36b477a0b1e39cc4637adb61c00fcba7737df31cd6",
+      "faces": "e37b0d6c6ca2506e663144d1173b885e8266fe5d6e2c34bd58f9c712d6198ce9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/clock_33",
+  "name": "Clock 33",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron",
+    "stone"
+  ],
+  "identity": "A pocket clock with a round gold bezel, a dark clock face, and a small central spindle, shown as a single inventory icon. The face is front-on and compact, with no hands outside the circular dial and no added casing details beyond the rim and lower gold body.",
+  "art_direction": {
+    "composition": "A bright circular instrument with a thick golden ring, a dark recessed dial, and a small central shaft set in the middle. The lower portion reads as a solid gold body beneath the dial, keeping the classic clock silhouette.",
+    "palette": "Rich buttery gold against deep charcoal and muted steel grey, with a few warm amber transitions and a tiny blue accent in the lower dial area. Keep the highlights glossy but restrained, with strong contrast around the rim and face.",
+    "details": "Paint the bezel as polished gold with chunky faceted edges and slightly darker protected corners, while the dial stays matte and nearly black. Use a small cool grey spindle and a simple blue-gold lower indication so the icon feels mechanical rather than magical.",
+    "character": "Precise, elegant, and old-world, like a finely made navigational instrument from a clockwork workshop. It should feel functional and precious rather than decorative.",
+    "shape_clarity": "Keep the circular silhouette crisp and immediately readable at small size, with the lower gold mass clearly anchoring the icon.",
+    "surface_treatment": "Use hand-painted metal planes and short contour strokes to suggest a crafted brass-and-iron device without crowding the tiny dial."
+  },
+  "preserve": [
+    "Circular clock silhouette with a thick outer rim",
+    "Dark central face inside the ring",
+    "Small central spindle or pivot",
+    "Gold mass along the lower half of the icon",
+    "Front-facing inventory icon layout"
+  ],
+  "avoid": [
+    "Extra knobs, numerals, or hour/minute hands",
+    "A full enclosure or box-like housing",
+    "Thin realistic watch details that break the bold icon read",
+    "Background scene, frame, or text"
+  ],
+  "faces": {
+    "minecraft:item/clock_33": {
+      "part": "entire inventory icon",
+      "direction": "A round golden clock face with a dark recessed center, a small pale spindle in the middle, and a thicker gold lower section forming the base of the icon; the rim reads as polished metal and the face as a shaded mechanical dial."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a1adc2bcdca19c8b4635f3d4dc1faa615a85b74ce2011f9ee24a6e1aec3ad0d5",
+    "suggested_materials": [
+      "brass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "b3c420bc55fa9e3326937a4b224b76980f435198921f774c298713224193981e",
+      "identity": "7b06c58c49b9c50401d112394f74689087cc031182f4bd6a61690c1919731915",
+      "art_direction": "6bc43ebeeffcbb05bf2c4dda052a3c6faf0b84d2c422545502a3dde098bb56d8",
+      "preserve": "9ce0aee6f3ccf1184c2d4ef1c185a49b88f13938bee5e4500637462bb54016ca",
+      "avoid": "5358c2da5c65068ba0a6ea4c3b25197265a93d5ab2bb6ba024118a58db2d8722",
+      "faces": "54edce8e96a7e8db387e2768242e52f0cb4700ef4d7349f28f25df24436b59e6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "asset": "minecraft:block/light_blue_candle",
+  "name": "Light Blue Candle",
+  "family": "architecture.lighting",
+  "materials": [
+    "wool",
+    "glass"
+  ],
+  "identity": "A single light blue candle, with a short wax body and a tiny wick at the top. The lit version keeps the same stubby candle form, with the flame implied only on the upper opening and not as a halo or separate part.",
+  "art_direction": {
+    "composition": "Keep the candle compact and upright, with a rounded wax column that reads as one small blocky piece. Preserve the wick at the top and the tiny state change between unlit and lit, while giving the wax a more crafted, clockwork-world finish.",
+    "palette": "Use pale cyan and light azure wax tones with a slightly deeper blue side and softer minty highlight in the lit state. The wick stays a dark indigo-brown accent, and the lit version may warm the top subtly without turning orange.",
+    "details": "Paint the wax with smooth, gently faceted planes and a few soft vertical shifts so it feels hand-finished rather than flat plastic. The top should feel slightly melted and uneven around the wick, with restrained shadowing and no extra ornament.",
+    "character": "Small, tidy, and delicate, like a carefully cast candle for a mechanical chapel or workbench. It should feel calm and precise, with just enough warmth to suggest a flame when lit.",
+    "surface_finish": "Use quiet matte wax with a faint translucent softness at the upper edges, keeping the silhouette crisp.",
+    "lit_state": "For the lit texture, brighten the upper wax and wick area modestly, but keep the glow contained within the candle's shape."
+  },
+  "preserve": [
+    "One short candle standing upright as a single block-space object.",
+    "The tiny dark wick at the top center.",
+    "The same overall silhouette for both unlit and lit textures.",
+    "The lit state must read as the same candle now burning, not a different object."
+  ],
+  "avoid": [
+    "Adding a separate base, holder, dish, or plate.",
+    "Adding dripping wax strands, embossed patterns, or multiple decorative candles.",
+    "Making the flame spill outside the candle's silhouette as a halo."
+  ],
+  "faces": {
+    "minecraft:block/light_blue_candle": {
+      "part": "wax body and wick",
+      "direction": "A short upright wax column fills the narrow footprint, with the top cap slightly rounded and a tiny dark wick set near the upper edge. The side strip is mostly pale blue wax with one darker vertical band and a small shadowy notch near the top, while the bottom stays plain and open of fittings."
+    },
+    "minecraft:block/light_blue_candle_lit": {
+      "part": "wax body and wick",
+      "direction": "The same short candle body is shown again, with the upper wax brightened and the wick more clearly marked near the top center. The side remains a slim pale blue column with a lighter minty face and a deeper blue edge, still with no holder or added parts."
+    },
+    "minecraft:item/light_blue_candle": {
+      "part": "inventory candle icon",
+      "direction": "A single small candle is shown front-on as a compact blue wax column with a darker wick at the top. The icon keeps the blocky taper and subtle side shading, with no separate base, flame halo, or background object."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The block sprite appears as a very simple upright candle body with minimal side detail; treat the exact melt shape as subtle rather than pronounced."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "949247e7e79a12191cc2de386bb54f1a05b3908db893ab667a234566aa7fa0c8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "6e49793b9d4a78b85633e037dbe95c45cb9a5bb79f16b4f674aa9297fa4c2120",
+      "identity": "570abef7647c79cc0960b0f86cc5a4e0c3cc8788f3816ad76e12fb0cd3ec1d7c",
+      "art_direction": "e95e75bad4064d5606585b61c4a46cfcde2e940c0979308ff7bd75297dcb4cf0",
+      "preserve": "70bf2a24f277205344fc46190ceb9e7dc73de31b986c905d9d374eaafccb690f",
+      "avoid": "162c47a43a026d7401252e806c4b65c2ff773cd3e76a41099b70e50f14542bcb",
+      "faces": "8f62ab5e647a9d8166bef2c89dffa9d9c9d92689d63d945b5e897ce5520d9ae1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "3656c3d71bc34c5481802f1ee52825d710df4148c2cedbaa12fdd3e5461f2c10"
+    }
+  }
+}

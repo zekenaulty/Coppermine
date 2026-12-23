@@ -1,0 +1,73 @@
+{
+  "asset": "minecraft:block/jigsaw",
+  "name": "Jigsaw Block",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "crystal"
+  ],
+  "identity": "A compact jigsaw coupler block with a dark square body, a centered lock motif on one face, and a pale plug-like connector shown on the other three textures. Its silhouette is a plain cube with no openings, just the mechanical key-and-lock graphics that identify its state and attachment direction.",
+  "art_direction": {
+    "composition": "Paint it as a restrained clockwork interface: a near-black iron body with subdued chamfered edging, and a pale lilac crystal/metal insert for the lock and plug forms. Keep the main volume quiet and flat, letting the connector shapes read as precise inset machinery rather than decoration.",
+    "palette": "Deep charcoal, muted graphite, and soft mauve-lilac with a faint cool sheen. Use dark local contrast at the borders and keep the central connector brighter and cleaner than the body.",
+    "details": "The top and side textures show a pale vertical connector stem entering from the top edge, with the side face adding a larger cross-like lock shape and staggered dark framing around it. The bottom texture is nearly featureless and dark, reading as the underside of the block with no visible fitting.",
+    "character": "Severe, technical, and slightly arcane, like a calibration block for a machine that assembles worlds. The contrast between the quiet body and the pale lock makes it feel precise and registry-like.",
+    "surface_treatment": "Keep the dark field matte with a few soft planar shifts, while the lock pieces get crisper edges and a gentle polished highlight.",
+    "readability": "Preserve the exact centered placement of the connector forms so the block's orientation and coupling state remain instantly legible."
+  },
+  "preserve": [
+    "Cube-shaped block with four distinct textures.",
+    "A centered pale connector/lock graphic on the top and side faces.",
+    "The bottom face stays essentially blank and dark.",
+    "No extra holes, sockets, handles, or protrusions beyond the shown lock shapes."
+  ],
+  "avoid": [
+    "Do not add bolts, gears, vents, or other machine hardware not present in the sprite.",
+    "Do not turn the lock graphic into a real slot, opening, or recess.",
+    "Do not add text, symbols, or surface wear that changes the clean read of the block."
+  ],
+  "faces": {
+    "minecraft:block/jigsaw_bottom": {
+      "part": "underside panel",
+      "direction": "A plain dark square with only subtle edge shading and no visible connector, opening, or emblem."
+    },
+    "minecraft:block/jigsaw_lock": {
+      "part": "lock face insert",
+      "direction": "A dark face with a narrow pale vertical stem descending from the top edge into the center, ending above the middle in a clean mechanical tab."
+    },
+    "minecraft:block/jigsaw_side": {
+      "part": "side lock assembly",
+      "direction": "A dark square framed by stepped border shapes, with a pale central cross and vertical stem forming the visible coupling lock, plus small dark cut-ins around it."
+    },
+    "minecraft:block/jigsaw_top": {
+      "part": "top lock assembly",
+      "direction": "A dark square with a pale, offset cross-shaped connector and vertical stem, surrounded by angular dark framing that keeps the lock read centered and mechanical."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale connector should read more as metal or crystal is ambiguous in the tiny sprite, so keep it hybrid and polished."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fc0ddae6510837a0fec5ec6083ff74a2907b34c218db173604faa502915c799f",
+    "suggested_materials": [
+      "lilac_glass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "814afaaea1940c34dd9d518e05af8880e6c6093b5f2619d19f5733b543581952",
+      "identity": "5082f4741d8e3e643d77839b806960d57c245dd2657294a19c8d39fa1872397b",
+      "art_direction": "4398a97df9cbd73b090234d10637d3074a6a764ed055cc4767cc170ab5c3581c",
+      "preserve": "c99dad3d310923f0e365898354f93a05a66bf4fe6b3a69a697994fa8b0982652",
+      "avoid": "51cc65149017b56793126bde0deb9e70d397ed8a6bc5fdcc425b6747f1890c85",
+      "faces": "779215fecdec1b34808f7f00a5528bd6d12be64cacd4b04e6632695f96a8c3bf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "0b6d2a52d6f6a46bfcf6e688c2da635dabce17e9c9e5cc8d12333f19739459ed"
+    }
+  }
+}

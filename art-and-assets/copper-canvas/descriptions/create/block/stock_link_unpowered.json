@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/stock_link_unpowered",
+  "name": "Stock Link Unpowered",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact unpowered stock link for a Create machine: a square grey metal housing with a dark vertical slot inset near the left side. It reads as a mechanical connector or carriage face, with no moving light or active glow.",
+  "art_direction": {
+    "composition": "Front-on flat sprite with a simple blocky silhouette: a broad grey frame, a recessed central-left opening, and a darker lower band that grounds the form. Keep the layout minimal and engineering-like, with the opening clearly cut into the body rather than painted on.",
+    "palette": "Muted pale steel and grey-green alloy with a deep maroon-brown recess and a small dark base shadow. Use cool industrial tones overall, with only slight warm undertones in the slot to separate it from the frame.",
+    "details": "The sprite shows a tall rectangular opening or recess set inside a squared frame, with the housing wrapping around it on three sides. The lower edge is darker and heavier, while the rest stays plain and utilitarian with no extra fittings or markings.",
+    "character": "Sturdy, restrained, and cold when idle, like a precision coupling waiting to be engaged. Keep it tidy and mechanical rather than decorative.",
+    "surface_treatment": "Paint the metal as flat rolled plates with crisp edges and a little worn polish on the corners, not as rough stone or wood.",
+    "recess": "Make the slot read as a deep unpowered cavity, dark but not lit, with clean straight walls."
+  },
+  "preserve": [
+    "Square compact machine face with a simple block silhouette.",
+    "Tall dark recess positioned left of center.",
+    "Grey frame surrounding the recess, with a darker strip along the bottom.",
+    "No added handles, pipes, windows, or lights."
+  ],
+  "avoid": [
+    "Any glowing or powered look.",
+    "Extra ports, bolts, or moving parts not present in the sprite.",
+    "Rounded organic shaping or ornate trim."
+  ],
+  "faces": {
+    "create:block/stock_link_unpowered": {
+      "part": "front face",
+      "direction": "A square grey machine plate with a tall narrow dark recess set just left of center, framed by thicker grey borders and a darker lower strip."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9fe4f160054340a3e60defee8472ba0de048ea5711af10e7ba6f900287980235",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "d5758cb7732bcf87f6f533df1883ac5e04bc87e8e8972042401ad1e3a0fbcc7e",
+      "art_direction": "5fe7ea73565ee8b370717083c6365be5b1fee4da9fe82105340547a9e5877f0c",
+      "preserve": "ffb025f9269518b37eae7984ad5f39a9335b67b1630e8e390a946f150cfa8fbe",
+      "avoid": "f3c2a0dc07047efd7fc834ab3845a41900560a13bee2a14e34ebb914983af5d6",
+      "faces": "9d8932009475a5ad8324a61f46be00b88a2ac5bf71e75076ff01461ec391fdc2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

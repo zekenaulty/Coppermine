@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:block/warped_nylium",
+  "name": "Warped Nylium",
+  "family": "terrain.rock",
+  "materials": [
+    "netherrack",
+    "foliage"
+  ],
+  "identity": "A warped nylium block: a teal, fungus-coated top surface over a dark red netherrack body, with the side texture showing the transition band where the growth thins out.",
+  "art_direction": {
+    "composition": "Keep the top as a dense mosaic of teal and blue-green organic patches with dark gaps, and the side as a low strip of teal growth above a rough crimson-brown rock field. The silhouette is a plain cube block with no extra hardware or openings.",
+    "palette": "Deep crimson-brown, charcoal maroon, turquoise teal, sea-green and muted cyan, with darker seams and a few brighter fungus accents.",
+    "details": "Use broad pixel clusters for the growth on top, varied in size and hue, with the netherrack reading as a rough, porous underlayer only on the side texture. The side should feel like a vertical slice of infected rock: teal crust near the upper band, then broken maroon stone descending below.",
+    "character": "Alien and damp, like warped fungus colonising a hot subterranean rock.",
+    "surface_rhythm": "Make the top irregular and patchy rather than evenly speckled, with chunky organic plates separated by darker recesses.",
+    "transition": "On the side face, keep the upper growth band thin and uneven so the red rock clearly dominates below it."
+  },
+  "preserve": [
+    "Two distinct textures: a fully warped top and a warped side with teal growth only near the top edge.",
+    "Blocky square silhouette with no openings, fittings, or cutouts.",
+    "The side face must retain the visible transition from warped growth into netherrack."
+  ],
+  "avoid": [
+    "Any glowing effect or fire.",
+    "Any added veins, crystals, or mechanical detail.",
+    "A uniform flat teal surface with no underlying rock read."
+  ],
+  "faces": {
+    "minecraft:block/warped_nylium": {
+      "part": "top growth layer",
+      "direction": "A dense, evenly filling patchwork of teal and blue-green organic crusts with dark seams between irregular blocks; no openings or distinct objects, just a living carpet of fungus-like texture."
+    },
+    "minecraft:block/warped_nylium_side": {
+      "part": "upper growth band and rock body",
+      "direction": "A thin cap of teal warped growth along the upper edge, fading into mottled dark crimson netherrack below with rough porous patches and no added openings or fittings."
+    }
+  },
+  "shared": [
+    "minecraft:block/netherrack"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "daf447a003ca351adb739295957eb5ded9b10c9c688ef17f1341e3eed6a88683",
+    "suggested_materials": [
+      "moss"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "6bf1ed38dc63e4400650a0f7d2d9add29f93ec430b18f6ef5970433b65b6547a",
+      "identity": "dcef5025f5e7f6b73d8326bc6a88fa9a126dc99eac619f55bd3a1e4cf597e638",
+      "art_direction": "f46bf38f083e64dfd08478d09e6490e13d6350f0eb233a9b7565a0fcb2d35697",
+      "preserve": "881f6232d34e6ffde756fe7ee0a6f8f56d58d9bb73a003dabd91e02f3f96df79",
+      "avoid": "4b59a02062c525b0b62fbb6b2f27f96791d562ecd560d9a5dafc694ce6dfabef",
+      "faces": "67090eba542dd86530f99ff8149f20c33b611e545f449626e472fa4e64c3c1be",
+      "shared": "3ee9893a7cc4f22e51d9834e66bcecbc23c895bc0014e40189947f47bf5cd417",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/flintlock_barrel",
+  "name": "Reinforced Barrel",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "brass",
+    "forged_iron"
+  ],
+  "identity": "A reinforced flintlock barrel, seen as a single diagonal gun barrel with a heavier rear breech and a pointed muzzle. It reads as a compact metal tube with banded reinforcement and no stock or trigger assembly.",
+  "art_direction": {
+    "composition": "A slim diagonal cylinder with bright metal at the muzzle and breech, darker iron through the middle, and a few banded transitions that suggest reinforced sections. Keep the silhouette crisp and mechanical, with strong angular highlights rather than rounded softness.",
+    "palette": "Cool graphite and pale steel dominate, lifted by warm brass-gold bands and a small pale highlight at the rear. Use subdued midtones and a few bright edge catches for a hand-polished frontier machine look.",
+    "details": "Show the barrel as a layered metal tube with a dark central body, brighter silver-grey ends, and warm brass collars or wraps where the reinforcement changes. Preserve the angled, compact silhouette and the sense of a single inventory icon, not a whole weapon.",
+    "character": "Sturdy, practical, and slightly worn, like a precision-made part from a frontier workshop. The finish should feel seasoned and functional, with restrained shine and crisp contouring.",
+    "surface_treatment": "Use hammered metal planes and thin worn edges, with darker sheltered seams and small bright nicks on exposed corners.",
+    "rendering": "Keep the object centered on a transparent background and paint it as a flat icon with no cast shadow or surrounding context."
+  },
+  "preserve": [
+    "Single diagonal flintlock barrel icon.",
+    "Heavier rear breech at the lower-left end and a narrower muzzle at the upper-right end.",
+    "Dark midsection with lighter metal segments and banded reinforcement.",
+    "No extra attachments, ports, sights, stock, or trigger parts."
+  ],
+  "avoid": [
+    "Adding wood, leather wrapping, or a full gun body.",
+    "Changing the barrel into a hollow tube with visible openings beyond the original muzzle shape.",
+    "Using ornate engravings or overly decorative trim."
+  ],
+  "faces": {
+    "coppermine:item/flintlock_barrel": {
+      "part": "lower-left end",
+      "direction": "The rear breech and lower-left end of the barrel, painted as a dark metal cap with a bright worn rim and a small squared protrusion beneath."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b9b343b4b6d680562002fb8ee81c3385e0870fec07317b8d4b60088b6c3b2f47",
+    "suggested_materials": [
+      "gunmetal"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "96e822d00bc56d23c0623d9c808df0cd065f6e851a1a761bb0c75296eb034f4b",
+      "identity": "fd3762a8da96cc6c7408afa854f3cb04961aec115ec3827f6561bedcf8454912",
+      "art_direction": "5ed635d8600ddb7bd8109832fc917c2f10e5888eeed4f0fcad77b32afefebd51",
+      "preserve": "cf1657d668921b13e5fd91cd14047c126740cfa427ea9bfaed4c9f878a53e5f5",
+      "avoid": "cc7645c7c6fd2bec6b678756049189e64e04f7711f4cd3a7be6c752d5fa37393",
+      "faces": "316635ceb071573827d099f0ec95d22f861e98b556f192260b96bd6ff5423516",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

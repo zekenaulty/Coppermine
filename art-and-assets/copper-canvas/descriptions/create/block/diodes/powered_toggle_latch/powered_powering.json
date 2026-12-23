@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/diodes/powered_toggle_latch/powered_powering",
+  "name": "Powered Powering",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "iron",
+    "redstone"
+  ],
+  "identity": "A powered Create toggle-latch indicator sprite: a square grey metal frame around a glowing central power panel, with a small red power segment centered along the bottom edge. It is a flat atlas tile for the powered state, read as a compact mechanical circuit element rather than a standalone block.",
+  "art_direction": {
+    "composition": "Keep the design as a simple square module with a heavy outer frame, recessed inner plate, and a bright energized center. Preserve the strong contrast between the neutral metal border and the warm powered core, with crisp angular corners and no extra parts.",
+    "palette": "Cool grey iron for the frame, pale amber-gold for the energized middle, and saturated red for the powered strip and inner edge accents. Use a restrained industrial palette with one strong luminous note and only slight tonal variation.",
+    "details": "The border is a segmented square metal ring with darker corner joints and lighter worn edges, while the center reads as a flat lit plate. The lower center has a distinct red power block that must stay clearly separated from the rest of the frame.",
+    "character": "Compact, precise, and functional, like a charged instrument panel inset in steel. It should feel engineered, not decorative, with a clean powered signal and a sturdy machine-made silhouette.",
+    "shading": "Group the shadows into a few bold inset shapes under the top lip and around the inner recess, keeping the face evenly lit overall.",
+    "surface": "Use subtle brushed wear and tiny scratches on the iron frame, but keep the powered center smooth and luminous."
+  },
+  "preserve": [
+    "Square 16x16 tile with a full grey frame around the edge.",
+    "Bright central rectangular panel occupying most of the interior.",
+    "Red powered strip centered on the bottom inner edge.",
+    "Flat orthographic atlas look with no perspective or background."
+  ],
+  "avoid": [
+    "Do not add any new sockets, arrows, labels, bolts, or moving parts.",
+    "Do not turn the center into a lens, glass window, or open cavity.",
+    "Do not introduce flames or a halo spilling outside the square."
+  ],
+  "faces": {
+    "create:block/diodes/powered_toggle_latch/powered_powering": {
+      "part": "whole powered circuit tile",
+      "direction": "A square iron frame encloses a warm yellow powered panel, with a red activation band along the lower inner edge and small darker joints at the corners. The sprite is fully filled and opaque, showing a compact lit mechanism rather than an opening or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "534ded38dd4ee970504e20eea2a355a4938624f478f1d8958cab4b900afd8ad3",
+    "suggested_materials": [],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "c13af300818715b454cacba2119c059ec4799fc2efee0fd5b08551d2c2b1103d",
+      "identity": "1fc525aacd5f05dccd419382bcdcb0e2b8b6fe942a3d78c41e692eb0cfad8958",
+      "art_direction": "56eea728aaeef90133f63cb20ccf893431cb489f4b388f3561eb674753a32a4a",
+      "preserve": "760bf26944a687b2cbc439d68ffdc0d342162a3d524894a453d6c63662e65bfc",
+      "avoid": "a4d4e9772ee8fd64f7cdf61b7a04662f2cbd223ab91ddf46b76b0fcd4b5d6655",
+      "faces": "19e3b289770ab6ab65e95265945178d69ee9b4fe32506d0c3c3314a843eb3173",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

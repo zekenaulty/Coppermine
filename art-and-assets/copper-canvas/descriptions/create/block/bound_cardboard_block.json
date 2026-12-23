@@ -1,0 +1,66 @@
+{
+  "asset": "create:block/bound_cardboard_block",
+  "name": "Bound Block of Cardboard",
+  "family": "architecture.furnishing",
+  "materials": [
+    "paper",
+    "leather"
+  ],
+  "identity": "A strapped, bound cardboard block: a compact rectangular bale wrapped in horizontal bands, with the same simple cardboard body on every vertical face and a tied or taped crossing visible on the top.",
+  "art_direction": {
+    "composition": "Flat cardboard planes are built from broad, boxy blocks of tan and beige, with the vertical textures repeating as stacked horizontal layers and the top broken by a pale crossing seam. Keep the silhouette plain and cuboid, with no extra hardware beyond the binding impression.",
+    "palette": "Warm cardboard tan, beige, and pale cream with soft brown shading in the seams and a few muted grey-white highlights on the top crossing.",
+    "details": "The side and front textures are nearly identical, each reading as layered cardboard corrugation or folded board bands across the whole face. The top texture should show a central crossed binding mark and slightly lighter worn patches, but no openings or visible contents.",
+    "character": "Plain, utilitarian, and lightly worn, like a bundled package or wrapped block used in a workshop.",
+    "surface_treatment": "Paint the faces with quiet, even cardboard grain and blocky tonal bands rather than visible print or labels.",
+    "top_emphasis": "Make the top feel slightly more compressed and scuffed than the sides, with the crossing seam the only strong detail."
+  },
+  "preserve": [
+    "A simple full cube silhouette.",
+    "Horizontal banding on the vertical faces.",
+    "A distinct crossed binding mark only on the top face.",
+    "No openings, handles, or inset cavities."
+  ],
+  "avoid": [
+    "Printed text or symbols.",
+    "A visible box flap or open lid.",
+    "Metal straps, rivets, or industrial fittings."
+  ],
+  "faces": {
+    "create:block/bound_cardboard_block_front": {
+      "part": "front/back face",
+      "direction": "The north and south vertical faces of the bound block, painted as stacked cardboard layers or bands running horizontally across the square."
+    },
+    "create:block/bound_cardboard_block_side": {
+      "part": "left/right face",
+      "direction": "The east and west vertical faces, matching the same banded cardboard structure with the seams aligned to read as one wrapped mass."
+    },
+    "create:block/bound_cardboard_block_top": {
+      "part": "top face",
+      "direction": "The upper face of the block, showing the lighter cardboard top with the central crossed binding seam and slightly worn patches."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "98a8893eff06a7a56299f2a2f1158b2d6d80a13b659c8f0db8873f38b6860cb6",
+    "suggested_materials": [
+      "cardboard"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "7327d9c964a4bbbd2cec74c455a75bb8f18be07f485cd35d501262f8b35097bf",
+      "identity": "050dbb4eac804a4217b6743b84ffa1a0b987b802a480af9617c2a4995f1affff",
+      "art_direction": "38c5c67f29cab1b8c3f231eef04ce26d7c6ca2d4526467e317fe163ff51479a6",
+      "preserve": "8977cff19004f3b811ec48e6a0fdbebb56c06df4ba7c5687ed8f04b594e59c8f",
+      "avoid": "057b809dd5edda72baeaaa1e14f0446e1cc84632efc8f6337a71266eebd1db1a",
+      "faces": "7adc5c8b5dbd7e99df181d08d45e7a8fe911519894bb5a62be9795dec0ce0a65",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

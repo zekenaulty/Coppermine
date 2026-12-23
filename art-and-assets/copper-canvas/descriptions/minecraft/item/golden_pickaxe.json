@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/golden_pickaxe",
+  "name": "Golden Pickaxe",
+  "family": "items.tools",
+  "materials": [
+    "gold",
+    "honey_oak"
+  ],
+  "identity": "A golden pickaxe inventory icon: a short brown handle runs from the lower left into a bright gold pick head at the upper right, with the head angled diagonally and the shaft tapering into the tool head. The silhouette must stay crisp and readable as a pickaxe, with the head, neck, and grip staying in their original positions.",
+  "art_direction": {
+    "composition": "Paint it as a compact, slightly chunky tool with a long wooden haft and a broad metal head, using angular facets and clean contour breaks. Keep the handle slimmer toward the top and let the gold head read as a single forged form with a clear inner cutout around the shaft.",
+    "palette": "Warm honey-brown wood against rich yellow gold, with darker amber shadows in recesses and brighter polished planes on the head. Keep the colours saturated but controlled, with only small cool or greenish hints if needed for depth.",
+    "details": "Show the handle as a simple wooden shaft with a darker lower end and a few subtle grain strokes, then build the head from blocky gold planes with a thicker top bar and a hooked lower arm. The gold should feel heavy and worn at the edges, with crisp highlights where the tool would be struck and handled.",
+    "character": "A refined but practical mining implement, ceremonial in material yet still clearly a working pickaxe. It should feel valuable, sturdy, and a little overbuilt, like a cherished tool from a clockwork workshop.",
+    "lighting": "Use even, flat inventory lighting with gentle contrast only; make the gold read through shape and polish, not glow."
+  },
+  "preserve": [
+    "It is a pickaxe icon, not a full scene or standalone object.",
+    "The wooden handle stays lower-left to upper-right, and the gold head stays in the upper-right area.",
+    "The head’s open negative space around the shaft must remain readable.",
+    "The overall diagonal silhouette and tool proportions must remain recognizable at a glance."
+  ],
+  "avoid": [
+    "No extra gems, runes, sockets, bindings, or decorative inlays.",
+    "No perspective tilt that changes the sprite’s flat inventory orientation.",
+    "No background, frame, or text.",
+    "No material changes that replace the gold head or wooden handle."
+  ],
+  "faces": {
+    "minecraft:item/golden_pickaxe": {
+      "part": "inventory icon",
+      "direction": "A diagonal pickaxe with a brown wooden handle rising from the lower left and a gold head in the upper right, the head wrapped around the shaft with a small open notch between the haft and the striking end."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d92b395bdfe95f1d2e26caedf6ae3beec256880c91b01a6651575cf09940ae08",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "400db11f97453129fb0c4257db28581431f56fdcea1635d38d17ae6419f64a25",
+      "identity": "ad2a940b9e2837cf9bbda58aaa0e2e4263e8b6a691be9d328f8aef321b24e2e7",
+      "art_direction": "767556a9275834ed50fd91df48b05684ceef6aa48e561f7abdd03fc6a83b93a8",
+      "preserve": "15052bd26df06b33a69f919c8d83f3eee9951d7a8b9b76d531b0845209c34f67",
+      "avoid": "a98a157c73877f0738ea00bc95b87adae0a697631f73e948b785dea27be978ff",
+      "faces": "2239c6aa1831bfe8b0e3b8d2d71a601b2baac50ed740bfc7f5f0ed5d7cb0ae55",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

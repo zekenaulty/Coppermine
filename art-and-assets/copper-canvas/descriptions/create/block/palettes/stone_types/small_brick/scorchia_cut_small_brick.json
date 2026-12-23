@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/palettes/stone_types/small_brick/scorchia_cut_small_brick",
+  "name": "Scorchia Cut Small Brick",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A compact cut-brick block of Scorchia, a dark industrial stone with a cleanly dressed modular face. Its silhouette is a simple full cube, and the texture reads as a uniform small-brick pattern rather than a single carved feature.",
+  "art_direction": {
+    "composition": "Keep the block as a tight repeating masonry surface with small, squared units and crisp joint lines. Give it a heavy, soot-dark mineral character with only slight variation between bricks.",
+    "palette": "Deep charcoal, blue-black slate greys, and muted green-grey highlights with very restrained contrast. Let the joints sit a shade darker than the brick faces, with a few cooled edge catches for definition.",
+    "details": "Paint the surface as neatly cut small bricks with shallow bevels and dark mortar seams, arranged in a regular grid that repeats cleanly across the cube. Keep the look dense and volcanic, with subtle chipped edges and almost no ornament.",
+    "character": "Sturdy, furnace-weathered, and engineered rather than rustic. It should feel like a precision-cut masonry block from a heat-darkened foundry wall.",
+    "surface_mood": "Use broad quiet planes broken by crisp seams, with only a few tiny edge chips and mineral specks to keep it from looking flat.",
+    "lighting": "Reserve the brightest touches for upper edges and the tops of a few brick faces; keep shadows compact and local."
+  },
+  "preserve": [
+    "One full block cube with no openings, fittings, or directional features beyond the continuous brick surface.",
+    "The texture is a small-brick masonry pattern that covers the entire block and repeats cleanly on all faces.",
+    "The dark, industrial stone character and the regular cut-brick layout must remain immediately readable."
+  ],
+  "avoid": [
+    "Do not add arches, vents, seams, bolts, carvings, or cracks that would read as special features.",
+    "Do not turn it into a smoother polished stone or a loose rubble surface."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/small_brick/scorchia_cut_small_brick": {
+      "part": "full block surface",
+      "direction": "A repeating field of small cut bricks in dark scorchia stone, with rectangular units, thin mortar joints, and slightly lighter worn faces. The sprite should read as a continuous masonry tile with no openings or hardware, just dense industrial brickwork across the whole face."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fadc62fa95516bea5ea28db91a2cc09ecf9f33108dac09ba8753f5525f236572",
+    "suggested_materials": [
+      "scorchia"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "cd5e5503c8c2a25ffc30c29e8f16115c7628b0cebae341b83c41203349042acb",
+      "art_direction": "7d1e50b0b9c7d1fe536e6b3951f9eccb4fbd0a7fbcae0ec408c27262db9351a8",
+      "preserve": "08153e773f6a02ff456799df8cce7db62c4fcd371d98c78918f1199367c0bb8f",
+      "avoid": "eb660a51e5f78d0fa09057beaf8482c7e2ee71ef719cf322007a13c115ef379d",
+      "faces": "76ae3875c6bf5285c03cb1cfb081c9598b6d1a9c387108f5ba3094e080c4043a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/recovery_compass_27",
+  "name": "Recovery Compass 27",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "glass",
+    "copper"
+  ],
+  "identity": "A single recovery compass icon: a circular metal compass with a dark central face, a bright cyan needle crossing the dial, and a small dark hanging loop at the bottom. The sprite is transparent outside the round body, and the needle and loop must stay in their exact positions.",
+  "art_direction": {
+    "composition": "Front-on inventory icon, centered and compact, with a ringed compass body enclosing the dial and needle. Keep the silhouette round, the bottom loop separate, and the bright needle as the clearest state cue.",
+    "palette": "Cool graphite iron and pale grey highlights, with a restrained cyan-blue glow on the needle and lower accent. Use a dark, muted face so the pointer reads sharply against it.",
+    "details": "Paint the outer rim as a segmented metal housing with crisp bevels and a few worn bright edges. The center should feel like a glassy dark dial, smooth and slightly reflective, with the compass hand as a sharp angular cyan shape.",
+    "character": "Precise, mechanical, and slightly luminous, like a navigational instrument built for a clockwork expedition. It should feel sturdy and readable at small size rather than ornate.",
+    "lighting": "Let the cyan pointer and lower accent read as the only vivid color accents, with no glow outside the object.",
+    "finish": "Use ink-dark separations and small highlight planes to make the circular layers and tiny bottom loop clear at icon scale."
+  },
+  "preserve": [
+    "Circular compass silhouette with a metal outer rim",
+    "Dark central dial area",
+    "Bright cyan directional needle across the face",
+    "Small dark loop/tab attached beneath the body",
+    "Transparent empty background around the object"
+  ],
+  "avoid": [
+    "Adding text, markings, or extra indicators not present in the sprite",
+    "Changing the compass into a flat disk without the raised rim",
+    "Moving or multiplying the needle",
+    "Adding a halo, shadow, or background scene outside the object"
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_27": {
+      "part": "whole inventory icon",
+      "direction": "A round iron compass body with a dark inner dial, a pale segmented rim, a bright cyan needle angled across the face, and a small dark loop hanging below. The sprite is cut out on transparency, with no background and no extra fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5b9eaff9576800b0761dcbc8b6a85b262c1cfaaa73c413824c1fc5b63e199a7c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f20c3abd15617ff9fdb6b7811b5af97af2e84a37ba730771b7430191c35a327d",
+      "identity": "846e3d1fa8ccd7db3d138b3896d6e21ba9dccf3271deb1b19e203b6e96ffb29e",
+      "art_direction": "2b63ce6be6b7a51ee6b631863684e0818c02788bf836748fde247ece3c596a6d",
+      "preserve": "f6b5f781e37b34568e65479cbdda99161330c91f3429696e3349bd2994f57d81",
+      "avoid": "1188d01049ddeb9fce0876d527fffe54b49cab997d8b579c56acffd7da75b964",
+      "faces": "bcdf5dc9c4de93109d70efede4ab19751de472f4b51b6d29e38cadcea5f818e8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

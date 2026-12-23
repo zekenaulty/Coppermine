@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/washed_tin_grain_pile",
+  "name": "Pile of Washed Tin Grains",
+  "family": "items.materials",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "crystal"
+  ],
+  "identity": "A small loose heap of washed tin grains, gathered into a rounded conical mound with no container, tools, or markings. The silhouette is a compact piled cluster with a few bright flecks around the rim and no openings or mechanical parts.",
+  "art_direction": {
+    "composition": "A low, uneven mound built from chunky grain clusters, with the brightest washed pieces catching the top and upper left and darker packed material settling underneath. Keep the pile compact and asymmetrical, with scattered edge grains but no separate lumps detached far from the heap.",
+    "palette": "Pale grey tin, cool charcoal shadows, and a few crisp white highlights with faint warm cream tint in the washed specks. Use mostly neutral metal tones with small bright glints to suggest cleanliness and wetness without making it shiny overall.",
+    "details": "Paint the grains as faceted, pebbly fragments with hard-edged highlights and dense dark seams between clusters. Let the upper surfaces read as lighter and cleaner, while the lower edges sink into heavier shadow blocks to keep the heap legible at item scale.",
+    "character": "Clean, mineral, and weighty, like a freshly washed metal aggregate that still looks rough and granular. It should feel utilitarian and mined rather than decorative.",
+    "shape": "Preserve the compact triangular mound and the ragged, stepped outer edge.",
+    "lighting": "Use a bright top-left lift and darker lower-right massing, with no ambient glow."
+  },
+  "preserve": [
+    "Single isolated pile only.",
+    "Rounded conical heap shape.",
+    "Bright scattered highlights near the top and rim.",
+    "Dark compact base with clustered grains.",
+    "Alpha cutout around the object."
+  ],
+  "avoid": [
+    "Any bowl, sack, tray, or other container.",
+    "Smooth liquid sheen or mirrored metal finish.",
+    "Symmetrical gem-like facets or clean spheres.",
+    "Labels, text, or decorative patterning."
+  ],
+  "faces": {
+    "coppermine:item/washed_tin_grain_pile": {
+      "part": "The entire sprite is the heap itself, with the topmost grains, mid-slope clusters, and dark base packed into one compact pile.",
+      "direction": "Paint the mound as layered washed tin grains: bright pale chips on the upper left crown, mid-grey clustered fragments through the middle, and deeper charcoal packing at the bottom and outer edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "79554ba90b374ade6b4b94b995470f87807b83554fd3033581722808aa8c2893",
+    "suggested_materials": [
+      "tin"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "8ffe5b9a5e601fe85443bb6e4d172cc8d608e9edf30282b8c50a5b88e320cada",
+      "identity": "38b9fa57c73debd8d2f4e34eb9533dde169c00dce30b9c2abbade5828cce6f62",
+      "art_direction": "b5089cf5ed09e16ebb4c5139bbde5c9b2207abc2708491135dbf5baa21f2435b",
+      "preserve": "de5ac5c7c8fb16d5ae951ed552e6c015132f476d44a09f294b62428256827bc2",
+      "avoid": "3c1eec2d4dda5e8af624dcf06de79740933e268ba4bb176ac62c02c39e48fef2",
+      "faces": "3b7243c1bd9019b3121968b9df971aa359f5b304bb65e8437892aecd6ecbc11c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

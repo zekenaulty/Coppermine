@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/porters_supper",
+  "name": "Porter’s Supper",
+  "family": "items.food",
+  "materials": [
+    "organic",
+    "fired_clay"
+  ],
+  "identity": "A squat bowl or dish of a porter’s meal, seen as a single inventory icon with the contents piled above a rounded container. The silhouette is broad and low with a little pale topping rising from the center, and the whole sprite sits on transparency with no handle, label, or separate lid.",
+  "art_direction": {
+    "composition": "Paint it as a compact, hearty serving with a warm earthen bowl shape cradling a thick stew or roast, topped by a small pale garnish or dumpling-like mound. Keep the mass chunky and appetising, with the upper rim and central topping clearly separated from the darker body below.",
+    "palette": "Use rich browned oranges, clay reds, toasted umber, and a small amount of pale cream-yellow at the top. Let the brightest notes sit on the garnish and upper rim, with deeper shadow pooling under the bowl and along the lower right edge.",
+    "details": "The sprite reads as a single food portion: a rounded bowl-like base, a brighter upper rim, and a lighter central cap with a few blocky highlights. Leave the background fully transparent and keep the form soft-edged but still pixel-crisp, with no extra utensils or side garnish.",
+    "character": "Hearty, rustic, and travel-worn, like a hot meal carried through a cold shift in the mines.",
+    "rendering": "Use bold, clean shadow grouping under the bowl and at the right side, with a few small highlight facets on the topmost food and rim.",
+    "material_feel": "Make the lower mass look dense and cooked, while the pale top should feel softer and slightly buttery or steamed."
+  },
+  "preserve": [
+    "Single food icon composed of a low bowl-like body with a lighter topping centered above it.",
+    "Broad, rounded silhouette with darker base, warmer middle, and pale upper accent.",
+    "Transparent background and no added objects, text, or container hardware."
+  ],
+  "avoid": [
+    "A spoon, fork, handle, lid, or plate edge.",
+    "Any hollow opening, spout, or mechanical fitting.",
+    "A flat sandwich or loaf silhouette."
+  ],
+  "faces": {
+    "coppermine:item/porters_supper": {
+      "part": "The whole inventory icon: the lower mass is the bowl or serving base, the middle is the filled food body, and the small pale shape at the top is the garnish or topping.",
+      "direction": "Front-on icon view, with the bowl-like mass centered low and the lighter topping sitting slightly above the midpoint; paint the rim and upper food with brighter warm highlights, and keep the base darker and heavier."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale top represents a dumpling, cream, or a separate garnish; keep it abstract but distinct."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dab7e0770b064d96e14a6792e9270a6e3eac414c099a41b341a54947c66a9da9",
+    "suggested_materials": [
+      "ceramic"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "531910e8f27b2a56169d23db87cef9667a0e15dbb216e446152853c03e2e6205",
+      "identity": "27242a4aa27e76226f37a5bbe874c22be9afce548392d6b483150cf3186976d2",
+      "art_direction": "31d38211c0d9cfd1cc057e82dfe923ec7a8d0a37c67e634f98a4a0d19f898caa",
+      "preserve": "f56830959398b2e8e9f5f05a91a19e88d5998539fc2e97b2f15057dccc3793ec",
+      "avoid": "c3380fb2b8a79338f1cc8aa2a9ffdf1aea1d7df7bceaf19c8a5ee4182c306286",
+      "faces": "a5183f14766038fff385f2afe967477c3d96c18403a1f060a7f01f149a248da2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4932ad74e3ae5b5144287f2e5a44d07b0ec6a732df4e23b33563ee9527285ee0"
+    }
+  }
+}

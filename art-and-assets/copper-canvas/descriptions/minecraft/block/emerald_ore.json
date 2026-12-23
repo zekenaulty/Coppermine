@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/emerald_ore",
+  "name": "Emerald Ore",
+  "family": "terrain.ore",
+  "materials": [
+    "stone",
+    "crystal"
+  ],
+  "identity": "A solid ore block of grey host rock flecked with bright emerald crystal clusters, with the gem patches scattered across the face in irregular chunks. The surface reads as a mined stone block rather than a loose mineral vein, with no openings or hardware.",
+  "art_direction": {
+    "composition": "Build a quiet repeating stone field with a few bold emerald deposits breaking the grey plane. Keep the mineral clusters irregular and angular, as if embedded through the block rather than sitting on top.",
+    "palette": "Cool mid-grey stone with vivid saturated green crystal flashes, using darker forest-green cores and a few lighter mint highlights.",
+    "details": "Let the host rock stay broad and restrained, with only sparse specks and soft fractures so the emeralds carry the read. Paint the ore in chunky faceted patches of varying size, separated by stone islands and small shadow gaps.",
+    "character": "A clean, valuable, subterranean mineral with a crisp arcade read and a slightly jewel-like glow in the green clusters.",
+    "surface_rhythm": "Arrange the emerald patches asymmetrically so the face feels natural and mined, not tiled or ornamental.",
+    "lighting": "Use small local contrast inside the ore clusters, with the brightest green reserved for the exposed crystal centers."
+  },
+  "preserve": [
+    "A full stone block silhouette with no added holes, frames, tools or labels.",
+    "Grey host rock remains the dominant background material across the face.",
+    "Bright emerald mineral clusters appear embedded within the stone and stay in the same scattered positions as the original layout."
+  ],
+  "avoid": [
+    "Do not turn the ore into a framed panel, gem tray, or decorative inlay.",
+    "Do not add extra minerals, seams, signage, or cavern openings."
+  ],
+  "faces": {
+    "minecraft:block/emerald_ore": {
+      "part": "ore block face",
+      "direction": "A grey stone surface with several embedded emerald crystal clusters: one near the upper left edge, one larger cluster around the upper middle, one small patch on the right side, and two lower clusters spaced apart across the bottom half. The stone stays continuous between the gems, and the clusters read as faceted mineral inclusions rather than surface paint."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ca4ad662aa55737dfc6833cb97b7f160a9482da35f9e2c9668825570b578d6c9",
+    "suggested_materials": [
+      "emerald"
+    ],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "2cdf6966311a96785316a50fa54630954e2bbcb4cd43ff6b5d94d8f8c9e420da",
+      "identity": "716b906367974b2a8de5ec5dfc226202f091f95f6cde334d4b67e431f989c608",
+      "art_direction": "4d0493c2ea2addf5e596224b7a8e375bd9d1d4a4dd5c6ae7033317a914dfe68d",
+      "preserve": "b832da665e15fdcbf6b1f07409615f5bf886d6a044b00a5f445d532bc0abcd9a",
+      "avoid": "885c2d3cdaf2b487c351006aa17ae159f5d7ac2c9e756f65dcbf7854f5198fb7",
+      "faces": "bae2c8346321999b02b92cd9635acb0d71755a00f0d30177c20107f7478af3f9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

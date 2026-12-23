@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/compass_12",
+  "name": "Compass 12",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "redstone",
+    "andesite_alloy"
+  ],
+  "identity": "A round compass icon with a dark outer rim, pale metal highlights, and a red needle angled leftward across the face. It has a small bright white specular patch low on the left and a grey inner ring that keeps the dial readable at a glance.",
+  "art_direction": {
+    "composition": "Paint it as a compact front-facing inventory icon with a thick circular housing, a recessed dial, and a single sharp needle crossing the center. Keep the silhouette blocky and pixel-clear, with the brightest accents reserved for the lower-left glint and the needle tip.",
+    "palette": "Cool graphite and pale alloy greys with a restrained red accent, plus a small white highlight for reflected light. Overall it should feel metallic, worn, and slightly hand-polished rather than glossy.",
+    "details": "Use chunky angular facets in the outer rim and a stepped inner ring, with darker overlaps defining the circular body. The red indicator should read as a simple directional pointer, not a decorative bar, and the face should stay mostly subdued so the needle stands out.",
+    "character": "A sturdy expedition compass with a practical, clockwork-world feel, more engineered than magical. It should look dependable, compact, and slightly weathered.",
+    "lighting": "Keep the lighting even and front-lit, with only small contact shadows inside the recesses and under the rim.",
+    "finish": "Use crisp dark outlines at overlaps, but soften the greys with a little hand-painted variation so the metal feels worked rather than flat."
+  },
+  "preserve": [
+    "Round compass silhouette with a dark circular rim",
+    "Red needle crossing the dial diagonally leftward",
+    "Bright white highlight patch low on the left",
+    "Grey inner ring and darker outer housing",
+    "No added labels, numerals, or extra fittings"
+  ],
+  "avoid": [
+    "Do not turn the face into a map, clock, or decorative emblem",
+    "Do not add a handle, strap, hinge, or casing parts that are not present",
+    "Do not introduce extra markings or ports"
+  ],
+  "faces": {
+    "minecraft:item/compass_12": {
+      "part": "compass face",
+      "direction": "A compact round dial with a dark outer casing, pale grey inner ring, a red needle angled across the center, and a small bright white glint near the lower-left edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f2a6c50b2eed61da0dcf398ceaa0542b2cead86827d7c3d4c39a958bf6f8f6bd",
+    "suggested_materials": [
+      "nickel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "53ba9c40eb60a5f316257973d7d177950085a466990af0420e1c9ad3b0dc4776",
+      "identity": "5c6c12d82c1de89a8928736b88e2eb3d3851d5208b5054beb82b5e8ea8e814f2",
+      "art_direction": "2f667cb4ec4f960c20fa4b61395d174a1c8f3a809d51c3103f25315bf3b21ca6",
+      "preserve": "c41272fec39d81fdc8bdb5ba147d4a4944b214804c0d4a023eb9a47e1e16fbdf",
+      "avoid": "689a0d810129113c2b6f62a5d7dbb8ca3638eb507e715dd602e30f2b91ca005d",
+      "faces": "bb4a9d0767faa012bd89d4c49a8c799c505729891ce052300b9bdfe4b58f4d78",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

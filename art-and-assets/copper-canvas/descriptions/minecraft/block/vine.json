@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/vine",
+  "name": "Vines",
+  "family": "flora.plants",
+  "materials": [
+    "foliage"
+  ],
+  "identity": "A sparse hanging vine sheet made of scattered vertical strands and broken leaf tufts, with transparent gaps between clusters so the block reads as an open drape rather than a solid mass. The single atlas texture is used on the north and south faces only, and the silhouette must stay irregular and airy.",
+  "art_direction": {
+    "composition": "Paint it as a repeating scatter of slim vine strips and small leaf pads, alternating dense little clusters with empty cutout space. Keep the overall coverage light and uneven, with no central emblem or continuous border.",
+    "palette": "Use muted jungle greens and yellow-green highlights over darker mossy shadows, with slight biome-tint readiness so the same sprite can shift greener or browner in world use.",
+    "details": "Let the forms break into blocky, angular leaf fragments and dangling strand segments, with a few thicker knots where strands overlap. Keep the clear transparent holes large enough that the vine still reads as a lace-like overlay.",
+    "character": "Wild, slightly untamed growth with a hand-painted, comic-book crispness—thin, lively, and irregular rather than lush or full.",
+    "alpha_and_spacing": "Preserve the open cutout gaps between clusters; the sprite should feel perforated and lightweight, not like a full wall of leaves.",
+    "texture_rhythm": "Vary the leaf cluster sizes so the pattern feels natural, with no obvious repeating motif or border band."
+  },
+  "preserve": [
+    "A single vine texture mapped to both north and south faces.",
+    "Sparse, broken coverage with transparent holes throughout.",
+    "Irregular hanging strands and leaf clusters rather than a solid panel."
+  ],
+  "avoid": [
+    "Solid foliage coverage that hides the transparency.",
+    "Flowers, fruit, roots, or any added supports.",
+    "A framed, bordered, or symmetrical pattern."
+  ],
+  "faces": {
+    "minecraft:block/vine": {
+      "part": "vine sheet",
+      "direction": "A scattered mesh of thin hanging strands and small leaf tufts, with many transparent gaps and no hard frame; the sprite is mostly open space broken by clustered green patches."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "05930032871ec065c16aa372bf2698dec8df67c9c3d02b383aa874c80db8dd23",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "3076deba36708a4efa1601fe6b49466921b336d40ebcf2218c8b864a354719a3",
+      "identity": "19efb830cd637a819935b0f2df24003f4bca99a6d3c55e053ce759ef2a1af364",
+      "art_direction": "99858adb8899e76836ea9ec368c0e9a3d2873a57da0e102a7396c1fb1ba69656",
+      "preserve": "f5939dae8e0cfb560aada363b8f584ad939589554a7f924b594657bd4a676f7e",
+      "avoid": "86e5814f4147331a7c65086fa93358346d1ce863c6aef5386a20a1b1e181549d",
+      "faces": "5216fc2a30fc3a8c2555de2ccdc684e43f7a24894348ab79a0fc400e63452e21",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

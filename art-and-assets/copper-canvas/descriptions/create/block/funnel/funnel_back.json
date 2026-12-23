@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/funnel/funnel_back",
+  "name": "Funnel Back",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "forged_iron",
+    "iron"
+  ],
+  "identity": "The back view texture for a Create-style funnel, showing the rear body and the central neck/extension that continues into the funnel assembly. It is a compact, symmetrical machine sprite with a broad lower housing, a stepped upper collar, and a narrow vertical seam through the middle.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy clockwork metal part with a dark central cavity-like panel below and layered metal bands above, all read straight-on and flat. Keep the silhouette blocky and mechanical, with the upper section stepped and the lower section heavier and simpler.",
+    "palette": "Cool graphite iron, pale alloy grey, and muted worn steel with slightly lighter edge catches. Use restrained contrast, with dark recesses in the center and small silvery highlights on corners and overlaps.",
+    "details": "The lower body should read as a dark, nearly featureless rectangular housing, while the upper portion shows stacked horizontal bands and a slim central vertical slot/seam. Preserve the asymmetry of the top regions and the narrow side strips, and keep the overall look utilitarian rather than decorative.",
+    "character": "Functional and industrial, like a heavy chute or throat cover on a workshop machine. It should feel worn at the edges but still precise, compact, and well-engineered.",
+    "shading": "Use two or three bold shadow masses only, with the darkest tones tucked into the center recess and under the stepped collar.",
+    "linework": "Let the ink contours be strongest where panels overlap, then taper into fine broken strokes across the flatter metal surfaces."
+  },
+  "preserve": [
+    "Back-facing funnel back texture with a broad lower block and stepped upper collar",
+    "Central narrow vertical seam/opening-like strip running through the middle",
+    "Symmetrical left-right body with side strips and a heavier lower housing",
+    "Distinct upper extension regions versus the dark main body",
+    "No new ports, fittings, labels, or protruding attachments"
+  ],
+  "avoid": [
+    "Making the lower section look like a glass window or actual opening",
+    "Adding handles, bolts, pipes, or extra fixtures not present in the sprite",
+    "Turning the stepped top into a rounded dome or cone",
+    "Using a wood or stone appearance"
+  ],
+  "faces": {
+    "create:block/funnel/funnel_back": {
+      "part": "main lower body",
+      "direction": "A dark rectangular rear housing with a flat face, muted iron planes, and a narrow lighter edge band around the sides; it reads as solid metal rather than an opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact mechanical meaning of the thin central strip is unclear; treat it as a seam or recessed channel rather than a new opening."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9e8aeee44bd08adee737ec65ae3a4eb7f3ede5689de9bacf8a13dbaa0dd9d9c0",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "ddf69382319738ac2c75ec747290398eb30fcad28ae33b0435997f79be6a8034",
+      "identity": "758b877989e75145ad346bc89be9882e4121ebacefd85c37e3c29b1e8432e74f",
+      "art_direction": "c4bf5a872daa28d58f3f123df6fd44fa55e92954490216c678be4582b793a424",
+      "preserve": "81b3a470188d84d9ef5665ca5a9958caa1dc9edf54577270c2f577884e376bea",
+      "avoid": "bd1c84c5d358f5c140c8a119f2e82220197bfdcf3cb8a0667b0b6d660727cb05",
+      "faces": "c5f0852784531a46c2c4d31d041e5a46b5f62658cef2edd472f78be46c988e92",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f348b00310f08a1f8c4cf2ad1debc4d40f13de855700e67ebe6f5843fab7439c"
+    }
+  }
+}

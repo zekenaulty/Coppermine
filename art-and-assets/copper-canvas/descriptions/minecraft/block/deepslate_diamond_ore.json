@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/deepslate_diamond_ore",
+  "name": "Deepslate Diamond Ore",
+  "family": "terrain.ore",
+  "materials": [
+    "slate",
+    "crystal"
+  ],
+  "identity": "A deepslate ore block with a dark slate host and scattered bright cyan diamond clusters embedded across the face. The ore reads as a mined stone block that must keep the mineral flecks dispersed irregularly through the surface.",
+  "art_direction": {
+    "composition": "A quiet, repeating stone field broken by a few larger ore clusters and small scattered specks. Keep the host dominant and let the diamonds sit flush in the rock rather than protruding.",
+    "palette": "Deep blue-black slate, charcoal grey, and muted teal-cyan diamond glow with a few pale ice-blue highlights. The overall contrast should be modest, with the ore providing the sharpest bright accents.",
+    "details": "Paint the slate as chipped layered rock with shallow wedge-like planes and sparse fracture edges. Render the diamond ore as angular crystalline patches and dots, each cluster distinct but embedded naturally in the stone.",
+    "character": "Heavy, cool, and subterranean, with a clean mineral sparkle against a subdued deep-rock body. The mood should feel durable and geological rather than polished or magical.",
+    "surface_rhythm": "Keep the ore distribution asymmetrical and natural, with several small clusters and a few larger streak-like groupings rather than a repeated pattern.",
+    "lighting": "Use tiny bright facets on the diamond clusters and keep the surrounding slate matte and low-sheen, so the gems read immediately at a glance."
+  },
+  "preserve": [
+    "Dark deepslate host filling the full block texture.",
+    "Bright cyan diamond ore clusters embedded within the stone.",
+    "Irregular scattered ore placement with no border, frame, or extra markings."
+  ],
+  "avoid": [
+    "Any visible machine parts, seams, or crafted ornament.",
+    "Large smooth crystal lumps or gem settings that make the ore look mounted on top of the rock.",
+    "Uniform repeating dots or a symmetrical pattern."
+  ],
+  "faces": {
+    "minecraft:block/deepslate_diamond_ore": {
+      "part": "full block face",
+      "direction": "A dark deepslate surface broken by several angular diamond clusters and smaller specks, with the ore sitting flush in the rock and no openings or separate parts visible."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "200b015a7731cfcad0d1c738538742bfd066fdb4f7391b13a49d1cad623badc6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "643a486009ea8e30ffc9f5a3fc8d44c82b2fe44bc9f623b1ac0e9804fec9137d",
+      "identity": "71f36340c04b6a59ae47801f2538eacac14ba2051fd4ba1f146e754a329d8809",
+      "art_direction": "97478d9bedfe614d875056b065e1e1519f4cbb3af069fc38df417b9eed58e186",
+      "preserve": "865e8713287e6040be027ca124568ab060bde73cdffe756fd8704e3fdb484295",
+      "avoid": "180d3255d7d875371e9ba5830379f4158c1076826c4a2ec8f032be88b3116aaf",
+      "faces": "5f0018c081dfc6415cb033f85a7af402632ccd33f4c5a2833e015122cf0709a3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}
