@@ -260,6 +260,12 @@ public class WorldEditTerrainGameTests {
         h.setBlock(new BlockPos(3, 4, 3), Blocks.DIRT);
         h.setBlock(new BlockPos(3, 5, 3), Blocks.GRASS_BLOCK);
 
+        // Raised mound containing a buried log outside (3, *, 3)'s 3x3 neighborhood
+        h.setBlock(new BlockPos(5, 2, 5), Blocks.DIRT);
+        h.setBlock(new BlockPos(5, 3, 5), Blocks.OAK_LOG);
+        h.setBlock(new BlockPos(5, 4, 5), Blocks.DIRT);
+        h.setBlock(new BlockPos(5, 5, 5), Blocks.GRASS_BLOCK);
+
         var chestLocal = new BlockPos(1, 3, 1);
         h.setBlock(chestLocal, Blocks.CHEST);
         ((ChestBlockEntity) h.getBlockEntity(chestLocal)).setItem(0, new ItemStack(Items.EMERALD, 3));
@@ -271,10 +277,13 @@ public class WorldEditTerrainGameTests {
         h.assertTrue(run(p, "we smooth --mask stone 2") == 0, "flag-first masked smooth should change 0 blocks");
         h.assertTrue(h.getBlockState(new BlockPos(3, 5, 3)).is(Blocks.GRASS_BLOCK), "masked smooth modified spike");
 
-        // Unmasked smooth lowers the spike while preserving the chest
+        // Unmasked smooth lowers the spike while preserving the buried log and chest
         h.assertTrue(run(p, "we smooth 2") == 1, "we smooth 2 failed");
         h.assertTrue(h.getBlockState(new BlockPos(3, 5, 3)).isAir(), "smooth did not lower spike top");
         h.assertTrue(h.getBlockState(new BlockPos(3, 2, 3)).is(Blocks.GRASS_BLOCK), "smoothed center surface not grass");
+        h.assertTrue(h.getBlockState(new BlockPos(5, 3, 5)).is(Blocks.OAK_LOG)
+            && h.getBlockState(new BlockPos(5, 5, 5)).is(Blocks.GRASS_BLOCK),
+            "smooth modified column containing a buried log");
         var dropped = h.getLevel().getEntitiesOfClass(ItemEntity.class,
             AABB.encapsulatingFullBlocks(h.absolutePos(new BlockPos(0, 0, 0)), h.absolutePos(new BlockPos(7, 6, 7))));
         h.assertTrue(dropped.isEmpty(), "smooth spilled chest items: " + dropped.size());

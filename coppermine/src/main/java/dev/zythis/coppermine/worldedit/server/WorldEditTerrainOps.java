@@ -402,12 +402,9 @@ public final class WorldEditTerrainOps {
                 if (mask != null && !mask.test(surfaceState)) {
                     continue;
                 }
-                if (from + 1 < level.getMaxBuildHeight()) {
-                    BlockPos abovePos = new BlockPos(x, from + 1, z);
-                    BlockState aboveState = level.getBlockState(abovePos);
-                    if (aboveState.is(BlockTags.LOGS) || level.getBlockEntity(abovePos) != null) {
-                        continue;
-                    }
+                if (from + 1 < level.getMaxBuildHeight()
+                        && isProtectedSmoothBlock(level, new BlockPos(x, from + 1, z))) {
+                    continue;
                 }
                 BlockState fill = surfaceState;
                 if (from - 1 >= level.getMinBuildHeight()) {
@@ -422,7 +419,7 @@ public final class WorldEditTerrainOps {
                     boolean blocked = false;
                     for (int y = to; y <= from; y++) {
                         pos.set(x, y, z);
-                        if (!selection.contains(pos) || level.getBlockEntity(pos) != null) {
+                        if (!selection.contains(pos) || isProtectedSmoothBlock(level, pos)) {
                             blocked = true;
                             break;
                         }
@@ -436,7 +433,7 @@ public final class WorldEditTerrainOps {
                     if (from + 1 <= maxY) {
                         BlockPos abovePos = new BlockPos(x, from + 1, z);
                         if (selection.contains(abovePos)
-                                && level.getBlockEntity(abovePos) == null
+                                && !isProtectedSmoothBlock(level, abovePos)
                                 && level.getBlockState(abovePos).canBeReplaced()) {
                             session.set(abovePos, Blocks.AIR.defaultBlockState());
                         }
@@ -446,7 +443,7 @@ public final class WorldEditTerrainOps {
                     boolean blocked = false;
                     for (int y = from + 1; y <= to; y++) {
                         pos.set(x, y, z);
-                        if (!selection.contains(pos) || level.getBlockEntity(pos) != null) {
+                        if (!selection.contains(pos) || isProtectedSmoothBlock(level, pos)) {
                             blocked = true;
                             break;
                         }
@@ -463,6 +460,10 @@ public final class WorldEditTerrainOps {
         }
 
         return session.commit();
+    }
+
+    private static boolean isProtectedSmoothBlock(ServerLevel level, BlockPos pos) {
+        return level.getBlockEntity(pos) != null || level.getBlockState(pos).is(BlockTags.LOGS);
     }
 
     private static boolean isSmoothGround(ServerLevel level, BlockPos pos, BlockState state) {
