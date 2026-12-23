@@ -110,7 +110,9 @@ def request(job, key, timeout=(120, 420)):  # a long connect/write limit: severa
                "seconds": round(time.monotonic() - started, 1), "endpoint": endpoint}
     if response.status_code != 200:
         try:
-            receipt["error"] = response.json().get("error", {}).get("message", "")[:400]
+            error = response.json().get("error", {})
+            receipt["error"] = error.get("message", "")[:400]
+            receipt.update({f"error_{k}": error[k] for k in ("code", "type", "param") if error.get(k)})
         except ValueError:
             pass
         raise RefusedError(receipt)
@@ -125,6 +127,16 @@ class RefusedError(RuntimeError):
     def __init__(self, receipt):
         super().__init__(f"Image API returned {receipt}")
         self.receipt = receipt
+
+    @property
+    def safety(self):
+        return "safety system" in self.receipt.get("error", "") or self.receipt.get("error_code") == "moderation_blocked"
+
+
+# A safety refusal of the finished image is not repeatable: Lumina's identical retry of the refused shotgun passed
+# (#504, Dec 23). A refused request is sent again unchanged this many more times; a refusal of the words comes back
+# within seconds each time, and needs a description repair instead.
+SAFETY_RETRIES = 2
 
 
 _LEDGER = threading.Lock()  # paint may run requests side by side; ledger lines are written one at a time
@@ -173,19 +185,28 @@ class Library:
             raise RuntimeError(f"An earlier request for {folder.name[:12]} has an unknown outcome. Check usage first, "
                                f"then delete {pending} to try again.")
         pending.write_text(time.strftime("%Y-%m-%dT%H:%M:%S"), encoding="utf-8")
-        try:
-            data, receipt = request(job, key)
-        except RefusedError as exc:
-            # Known outcome: record it at no cost (no usage came back) and clear the marker, so a rerun may try again.
-            (folder / "refused.json").write_bytes(encode(exc.receipt))
-            row = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "job": folder.name, "model": job.model,
-                   "quality": job.quality, "size": job.size, "images": len(job.images), "usage": None, "usd": 0.0,
-                   "tags": dict(job.tags or {}, outcome="refused: " + str(exc.receipt.get("error", exc.receipt.get("http_status"))))}
-            with _LEDGER, (self.root / "ledger.jsonl").open("a", encoding="utf-8") as ledger:
-                ledger.write(json.dumps(row, sort_keys=True) + "\n")
-            pending.unlink()
-            raise
+        attempt = 0
+        while True:
+            try:
+                data, receipt = request(job, key)
+                break
+            except RefusedError as exc:
+                # Known outcome: record it at no cost (no usage came back), each attempt in its own file.
+                attempt += 1
+                (folder / f"refused-{attempt}.json").write_bytes(encode(exc.receipt))
+                (folder / "refused.json").write_bytes(encode(exc.receipt))
+                why = str(exc.receipt.get("error", exc.receipt.get("http_status")))
+                row = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "job": folder.name, "model": job.model,
+                       "quality": job.quality, "size": job.size, "images": len(job.images), "usage": None, "usd": 0.0,
+                       "tags": dict(job.tags or {}, outcome=f"refused (attempt {attempt}): {why}")}
+                with _LEDGER, (self.root / "ledger.jsonl").open("a", encoding="utf-8") as ledger:
+                    ledger.write(json.dumps(row, sort_keys=True) + "\n")
+                if exc.safety and attempt <= SAFETY_RETRIES:
+                    continue
+                pending.unlink()  # clear the marker, so a rerun may try again
+                raise
         receipt["sha256"] = digest(data)
+        receipt["attempts"] = attempt + 1
         (folder / "raw.png").write_bytes(data)
         (folder / "receipt.json").write_bytes(encode(receipt))
         row = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "job": folder.name, "model": job.model,

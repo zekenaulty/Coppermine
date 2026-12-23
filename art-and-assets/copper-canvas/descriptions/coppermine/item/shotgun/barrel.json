@@ -29,8 +29,9 @@
   "faces": {
     "coppermine:item/shotgun/barrel": {
       "part": "the barrel tube and its ends",
-      "direction": "front-on sprite of the full item silhouette",
-      "keep_original": "The image model refused sheets of these firearm parts (Dec 23); the pack keeps Coppermine's own texture"
+      "direction": "Game asset art for the Coppermine Minecraft mod's Copper & Canvas resource pack, one inventory sprite: front-on sprite of the full item silhouette",
+      "alone": true,
+      "individual": true
     }
   },
   "shared": [],

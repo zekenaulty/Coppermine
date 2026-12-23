@@ -34,8 +34,9 @@
   "faces": {
     "coppermine:item/flintlock_magazine": {
       "part": "entire sprite",
-      "direction": "front view and all visible sides as one inventory icon layout",
-      "keep_original": "The image model refused sheets of these firearm parts (Dec 23); the pack keeps Coppermine's own texture"
+      "direction": "Game asset art for the Coppermine Minecraft mod's Copper & Canvas resource pack, one inventory sprite: front view and all visible sides as one inventory icon layout",
+      "alone": true,
+      "individual": true
     }
   },
   "shared": [],

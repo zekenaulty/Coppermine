@@ -1,11 +1,86 @@
 {
- "about": "Paint plan for coppermine-item (#504 full pack), written by scripts/art/catalog.py --paint from coppermine-item.json and the descriptions: 1 individual, 296 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "about": "Paint plan for coppermine-item (#504 full pack), written by scripts/art/catalog.py --paint from coppermine-item.json and the descriptions: 13 individual, 296 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
  "undescribed": [],
  "jobs": [
   {
    "target": "coppermine:item/flintlock/atlas",
    "kind": "guided",
    "object": "coppermine:item/flintlock/atlas"
+  },
+  {
+   "target": "coppermine:item/flintlock/barrel",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/barrel",
+   "calibrate": 0.5,
+   "individual": true
+  },
+  {
+   "target": "coppermine:item/flintlock/magazine",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock/magazine",
+   "calibrate": 0.5,
+   "individual": true
+  },
+  {
+   "target": "coppermine:item/flintlock_magazine",
+   "kind": "silhouette",
+   "object": "coppermine:item/flintlock_magazine",
+   "calibrate": 0.5,
+   "individual": true
+  },
+  {
+   "target": "coppermine:item/shotgun/barrel",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/barrel",
+   "individual": true
+  },
+  {
+   "target": "coppermine:item/shotgun/body",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/body",
+   "individual": true
+  },
+  {
+   "target": "coppermine:item/shotgun/broken",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/broken",
+   "individual": true
+  },
+  {
+   "target": "coppermine:item/shotgun/cock_down",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/cock_down",
+   "individual": true
+  },
+  {
+   "target": "coppermine:item/shotgun/cock_up",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/cock_up",
+   "individual": true
+  },
+  {
+   "target": "coppermine:item/shotgun/double",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/double",
+   "individual": true
+  },
+  {
+   "target": "coppermine:item/shotgun/repair",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/repair",
+   "individual": true
+  },
+  {
+   "target": "coppermine:item/shotgun/sight",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun/sight",
+   "individual": true
+  },
+  {
+   "target": "coppermine:item/shotgun_double_barrel",
+   "kind": "silhouette",
+   "object": "coppermine:item/shotgun_double_barrel",
+   "individual": true
   },
   {
    "target": "coppermine:item/service_lining",

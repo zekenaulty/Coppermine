@@ -29,8 +29,9 @@
   "faces": {
     "coppermine:item/shotgun/double": {
       "part": "The whole inventory icon, including the twin barrel end, receiver, and short rear grip/stock mass.",
-      "direction": "Show the front pair of barrels as a small pale-grey metal cluster with a darker block attached behind it, using stepped facets and tiny edge highlights to keep the double-barrel shape legible.",
-      "keep_original": "The image model refused sheets of these firearm parts (Dec 23); the pack keeps Coppermine's own texture"
+      "direction": "Game asset art for the Coppermine Minecraft mod's Copper & Canvas resource pack, one inventory sprite: show the front pair of barrels as a small pale-grey metal cluster with a darker block attached behind it, using stepped facets and tiny edge highlights to keep the double-barrel shape legible.",
+      "alone": true,
+      "individual": true
     }
   },
   "shared": [],

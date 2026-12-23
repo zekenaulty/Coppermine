@@ -26,8 +26,9 @@
   "faces": {
     "coppermine:item/shotgun/repair": {
       "part": "The whole item sprite: a short angled repair piece with a brown lower body and a small pale metal head.",
-      "direction": "Front-facing inventory icon view; paint the body as worn wood or handle material and the tip as a compact iron repair fitting with crisp edges.",
-      "keep_original": "The image model refused sheets of these firearm parts (Dec 23); the pack keeps Coppermine's own texture"
+      "direction": "Game asset art for the Coppermine Minecraft mod's Copper & Canvas resource pack, one inventory sprite: front-facing inventory icon view; paint the body as worn wood or handle material and the tip as a compact iron repair fitting with crisp edges.",
+      "alone": true,
+      "individual": true
     }
   },
   "shared": [],

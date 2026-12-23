@@ -224,7 +224,7 @@ def production(plans, out, art, sources):
                 if entry["kind"] == "silhouette" and entry["target"] in drawn:
                     entry = dict(entry, kind="guided")  # a 3D model's texture sheet, not an inventory icon
                 source = sources.image(entry["target"])
-                if (record["family"] in INDIVIDUAL_FAMILIES or entry["kind"] in INDIVIDUAL_KINDS
+                if (record["family"] in INDIVIDUAL_FAMILIES or entry["kind"] in INDIVIDUAL_KINDS or entry.get("individual")
                         or entry.get("regions") or entry.get("boxes") or entry.get("anchors")
                         or source.width != source.height):
                     alone.append(entry)

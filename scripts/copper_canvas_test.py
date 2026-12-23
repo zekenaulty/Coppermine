@@ -197,6 +197,34 @@ class LibraryTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "no request allowed"):
             self.library.paint(canvas.Job(prompt="dirt"), allow=False)
 
+    def test_a_safety_refusal_is_retried_unchanged_and_each_attempt_recorded(self):
+        refused = canvas.RefusedError({"http_status": 400, "error": "Your request was rejected by the safety system. "
+                                                                    "safety_violations=[illicit]."})
+        ok = (b"raw-png", {"http_status": 200, "usage": {"output_tokens": 100}})
+        with mock.patch.object(canvas, "request", side_effect=[refused, ok]) as request:
+            data, paid = self.library.paint(self.job, key="k")
+        self.assertEqual((data, paid, request.call_count), (b"raw-png", True, 2))
+        folder = self.library.folder(self.job)
+        self.assertTrue((folder / "refused-1.json").is_file())
+        self.assertFalse((folder / "pending").exists())
+        rows = [json.loads(l) for l in (self.root / "ledger.jsonl").read_text(encoding="utf-8").splitlines()]
+        self.assertEqual([r["usd"] for r in rows[:1]], [0.0])
+        self.assertIn("attempt 1", rows[0]["tags"]["outcome"])
+        self.assertEqual(json.loads((folder / "receipt.json").read_text())["attempts"], 2)
+
+    def test_refusals_stop_after_the_retries_and_other_errors_are_not_retried(self):
+        refused = canvas.RefusedError({"http_status": 400, "error": "Your request was rejected by the safety system."})
+        with mock.patch.object(canvas, "request", side_effect=[refused] * 5) as request:
+            with self.assertRaises(canvas.RefusedError):
+                self.library.paint(self.job, key="k")
+        self.assertEqual(request.call_count, 1 + canvas.SAFETY_RETRIES)
+        self.assertFalse((self.library.folder(self.job) / "pending").exists())
+        bad = canvas.RefusedError({"http_status": 400, "error": "Invalid size"})
+        with mock.patch.object(canvas, "request", side_effect=[bad, bad]) as request:
+            with self.assertRaises(canvas.RefusedError):
+                self.library.paint(canvas.Job(prompt="dirt"), key="k")
+        self.assertEqual(request.call_count, 1)
+
     def test_saving_a_master_keeps_the_earlier_one(self):
         first = self.library.save_master("minecraft:block/stone", Image.new("RGB", (8, 8), "red"), {"kind": "tile"})
         self.library.save_master("minecraft:block/stone", Image.new("RGB", (8, 8), "blue"), {"kind": "tile"})
@@ -509,7 +537,8 @@ class PlanTest(unittest.TestCase):
             def record(self, asset):
                 return {"family": "items.tools"}
             def entries(self, asset):
-                return [{"target": asset, "kind": "silhouette", "object": asset}]
+                entry = {"target": asset, "kind": "silhouette", "object": asset}
+                return [dict(entry, individual=True) if asset == "a:item/apple" else entry]
         sources = FakeSources({"a:item/wrench": texture(), "a:item/apple": texture()}, drawn={"a:item/wrench"})
         plans = self.root / "plans"
         plans.mkdir()
@@ -518,6 +547,8 @@ class PlanTest(unittest.TestCase):
         catalog.production([plans / "a-item.json"], self.root / "paint", FakeArt(), sources)
         kinds = {j["target"]: j["kind"] for j in json.loads((self.root / "paint/a-item.json").read_text(encoding="utf-8"))["jobs"]}
         self.assertEqual(kinds, {"a:item/wrench": "guided", "a:item/apple": "silhouette"})
+        jobs = json.loads((self.root / "paint/a-item.json").read_text(encoding="utf-8"))["jobs"]
+        self.assertNotIn("sheet", next(j for j in jobs if j["target"] == "a:item/apple"))  # marked individual
 
     def test_sheet_layouts_fit_square_cells_to_the_canvas(self):
         nine = copper_canvas.sheet_layout({"grid": "3x3", "canvas": "1024x1024"})

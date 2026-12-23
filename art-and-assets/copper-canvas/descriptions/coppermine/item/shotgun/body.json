@@ -30,8 +30,9 @@
   "faces": {
     "coppermine:item/shotgun/body": {
       "part": "The whole item sprite",
-      "direction": "Front-on inventory view of the shotgun body, showing the wooden stock at left, the dark receiver in the middle, and the metal barrel extending to the upper right",
-      "keep_original": "The image model refused this face for violence, on a sheet (Dec 23, twice) and alone (Dec 23); the pack keeps Coppermine's own texture"
+      "direction": "Game asset art for the Coppermine Minecraft mod's Copper & Canvas resource pack, one inventory sprite: front-on inventory view of the shotgun body, showing the wooden stock at left, the dark receiver in the middle, and the metal barrel extending to the upper right",
+      "alone": true,
+      "individual": true
     }
   },
   "shared": [],

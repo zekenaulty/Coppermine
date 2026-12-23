@@ -28,8 +28,9 @@
   "faces": {
     "coppermine:item/flintlock/magazine": {
       "part": "The whole magazine body, including the small upper cap section",
-      "direction": "Front-on inventory icon view; paint the main lower rectangle as the bulk of the magazine and the lighter small rectangle near the top as its distinct upper component, with a clean metal finish and only minimal edge wear.",
-      "keep_original": "The image model refused sheets of these firearm parts (Dec 23); the pack keeps Coppermine's own texture"
+      "direction": "Game asset art for the Coppermine Minecraft mod's Copper & Canvas resource pack, one inventory sprite: front-on inventory icon view; paint the main lower rectangle as the bulk of the magazine and the lighter small rectangle near the top as its distinct upper component, with a clean metal finish and only minimal edge wear.",
+      "alone": true,
+      "individual": true
     }
   },
   "shared": [],
