@@ -44,6 +44,8 @@ public final class WorldEditCommands {
         WorldEditSelectionCommands.register(root);
 
         var rootNode = dispatcher.register(root);
-        dispatcher.register(Commands.literal(WorldEditConstants.COMMAND_ALIAS).redirect(rootNode));
+        dispatcher.register(Commands.literal(WorldEditConstants.COMMAND_ALIAS)
+                .requires(WorldEditAccess::canUse)
+                .redirect(rootNode));
     }
 }
