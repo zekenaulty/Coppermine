@@ -22,6 +22,8 @@ The server config `serverconfig/coppermine-server.toml` has a `[worldEdit]` sect
 | `exportRoot` | empty | Absolute path to a resources folder for exports. When empty, the first `coppermine/src/main/resources` found above the game directory is used. |
 
 Commands run from the server console or a function need operator level 2. `/we wand` gives a wand holder a spare wand.
+Use `/we help [topic]` (`selection`, `region`, `shapes`, `terrain`, `clipboard`, `brushes`, `templates`) for a quick
+in-game command list.
 
 To edit the shipped village buildings, use [the Proving Ground](proving-ground.md). It is a flat Creative dimension that shows every building on its own plot, and its `/coppermine qa` commands select, export and publish templates.
 
@@ -91,20 +93,24 @@ midway.
 
 Shapes are centered on your position or on the build origin set with `/we ctx origin set`. Add `--at <x y z>` to use a
 different position for a single command, and `--hollow [thickness]` to make a shell (default thickness `1`; stays solid
-when `thickness` reaches or exceeds the shape's radius or height).
+when `thickness` reaches or exceeds the shape's radius or height). Every shape command can also be run directly without
+`shape` (for example `/we cyl`, `/we cone`, `/we pyramid`, `/we sphere`, `/we ellipsoid`, `/we curve`).
 
 | Command | Shape |
 | --- | --- |
-| `/we shape sphere <pattern> <radius>` | Sphere |
-| `/we shape ellipsoid <pattern> <rx> <ry> <rz>` | Ellipsoid |
-| `/we shape cyl <pattern> <rx> <rz> <height>` | Cylinder, also `cylinder`, rising from the base |
-| `/we shape cone <pattern> <rx> <rz> <height>` | Cone rising from the base to a one-block tip |
-| `/we shape pyramid <pattern> <radius>` | Square 45° pyramid rising from the base (`height = radius + 1`) |
-| `/we shape pyramid <pattern> <rx> <rz> <height>` | Rectangular pyramid rising from the base to a one-block tip |
-| `/we shape line <pattern> <length> [direction]` | Line in the facing or given direction |
+| `/we shape sphere <pattern> <radius>` | Sphere (also `/we sphere`) |
+| `/we shape ellipsoid <pattern> <rx> <ry> <rz>` | Ellipsoid (also `/we ellipsoid`) |
+| `/we shape cyl <pattern> <rx> <rz> <height>` | Cylinder, also `cylinder` (`/we cyl`, `/we cylinder`), rising from the base |
+| `/we shape cone <pattern> <rx> <rz> <height>` | Cone rising from the base to a one-block tip (also `/we cone`) |
+| `/we shape pyramid <pattern> <radius>` | Square 45° pyramid rising from the base (`height = radius + 1`; also `/we pyramid`) |
+| `/we shape pyramid <pattern> <rx> <rz> <height>` | Rectangular pyramid rising from the base to a one-block tip (also `/we pyramid`) |
+| `/we shape line <pattern> <length> [direction] [--thickness <t>]` | Directional line in the facing or given direction with perpendicular disc thickness `t` (default `1`) |
+| `/we line <pattern> [--thickness <t>]` | Selection line: exact `pos1 → pos2` diagonal for cuboids, or polyline through poly/convex points (open unless closed) |
+| `/we curve <pattern> [--thickness <t>] [--closed]` | Smooth centripetal Catmull-Rom 3D spline through 3+ distinct poly/convex points (also `/we shape curve`) |
 
 Solid is the default. `--hollow [thickness]` and `--at` can follow the size in either order, as in
-`/we shape cone spruce_planks 5 5 5 --hollow 2 --at 10 70 -4`.
+`/we shape cone spruce_planks 5 5 5 --hollow 2 --at 10 70 -4`. `--thickness <t>` and `--at <x y z>` work in either order
+on `/we shape line`; `--thickness <t>` and `--closed` work in either order on `/we curve`.
 
 | Shape | Origin and axis | Solid | `--hollow [thickness]` |
 | --- | --- | --- | --- |
@@ -112,7 +118,7 @@ Solid is the default. `--hollow [thickness]` and `--at` can follow the size in e
 | Cylinder | The origin is the center of the bottom layer; it rises `height` layers. `rx` runs east–west, `rz` north–south. | Every layer is the full ellipse, measured to the radii plus half a block as upstream does (radius 2 is 21 blocks a layer, 3 is 37). | A wall `thickness` blocks thick (default `1`), **open at both ends**. Stays solid when `thickness` reaches or exceeds `rx` or `rz`. |
 | Cone | The origin is the center of the base layer; it rises `height` layers. It is a stack of cylinder layers: the base matches a cylinder of the same radii, and the whole radii shrink evenly to a one-block tip on the top layer (a height of `radius + 1` steps in one block a layer). | Every block of every layer. | The roof surface `thickness` blocks thick (default `1`): every cell within `thickness` horizontal or upward steps of outside air. Closed from above and around, shallow cones step down without gaps, and the **base is open**. |
 | Pyramid | The origin is the center of the base layer; `rx` runs east–west, `rz` north–south, rising `height` layers. The one-argument `<radius>` shorthand sets `rx = rz = radius` and `height = radius + 1` for a 45° slope; the top layer is a one-block tip for `height > 1`. | Every block of every layer. | The roof surface `thickness` blocks thick (default `1`): every cell within `thickness` horizontal or upward steps of outside air. Closed from above and around across steep, 45° and shallow slopes, and the **base is open** (a one-high pyramid stays solid). |
-| Line | Starts at the origin and runs `length` blocks. | — | — |
+| Line, curve | Directional line starts at the origin and runs exact `length` blocks (no end-cap protrusion). Selection `/we line` and `/we curve` follow the placed points and do not require closing poly selections first. | Uses a perpendicular disc (`line`) or 3D ball brush (`selection line`, `curve`) of exact diameter `thickness` (default `1`). | — |
 
 ### Round tower with a pitched roof
 

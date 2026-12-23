@@ -6,6 +6,7 @@ import dev.zythis.coppermine.worldedit.common.WorldEditConstants;
 import dev.zythis.coppermine.worldedit.server.command.WorldEditClipboardCommands;
 import dev.zythis.coppermine.worldedit.server.command.WorldEditRegionCommands;
 import dev.zythis.coppermine.worldedit.server.command.WorldEditSliceCommands;
+import dev.zythis.coppermine.worldedit.server.command.WorldEditHelpCommands;
 import dev.zythis.coppermine.worldedit.server.command.WorldEditSelectionCommands;
 import dev.zythis.coppermine.worldedit.server.command.WorldEditTerrainCommands;
 import dev.zythis.coppermine.worldedit.server.command.WorldEditTransformCommands;
@@ -44,6 +45,7 @@ public final class WorldEditCommands {
         WorldEditUndoCommands.register(root);
         WorldEditSelectionCommands.register(root);
         WorldEditTerrainCommands.register(root);
+        WorldEditHelpCommands.register(root);
 
         var rootNode = dispatcher.register(root);
         dispatcher.register(Commands.literal(WorldEditConstants.COMMAND_ALIAS)
