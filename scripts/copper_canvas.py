@@ -374,6 +374,10 @@ def build_sheet(name, entries, library, sources, words, art=None):
         raise ValueError(f"sheet {name} has {len(entries)} cells; it holds 1 to {capacity}")
     guide = Image.new("RGB", (layout["width"], layout["height"]), guides.MAGENTA)
     shared, cells, info = [], [], []
+    reference = reference_image(words, library) if entries[0].get("reference", True) else None
+    # The reference's own bytes, kept beside each cell's hash (not in it, so cells painted before this was recorded
+    # keep their hash): replacing the image at the same path repaints the cells that used it.
+    reference_sha = sha(reference) if reference is not None else None
     for n, entry in enumerate(entries):
         target, kind = entry["target"], entry["kind"]
         if kind not in words["sheet"]["cells"]:
@@ -404,11 +408,10 @@ def build_sheet(name, entries, library, sources, words, art=None):
         info.append((source, tint, sha({"body": body, "shared": shared_here, "guide": sha(canvas.png(piece)),
                                         "common": words["common"], "sheet": words["sheet"]["text"],
                                         "reference": words.get("reference_image"),
-                                        "quality": entry.get("quality", "high")})))
+                                        "quality": entry.get("quality", "high")}), reference_sha))
     parts = [words["common"], words["sheet"]["text"].format(count=len(entries), columns=layout["columns"],
                                                              rows=layout["rows"])]
     images = [(f"sheet guide {name}", canvas.png(guide))]
-    reference = reference_image(words, library) if entries[0].get("reference", True) else None
     if reference is not None:
         images.append((f"style reference {words['reference_image']}", reference))
         parts.append(words["reference"].format(n=len(images)))
@@ -432,10 +435,11 @@ def finish_sheet(name, entries, raw, info, library, sources):
     if painted.size != (layout["width"], layout["height"]):
         painted = painted.resize((layout["width"], layout["height"]), Image.LANCZOS)
     done = []
-    for n, (entry, (source, tint, digest)) in enumerate(zip(entries, info)):
+    for n, (entry, (source, tint, digest, reference_sha)) in enumerate(zip(entries, info)):
         box = cell_box(n, layout)
         master, record = finish_one(entry, painted.crop(box), source, tint, library, size=None)
         record.update(kind=entry["kind"], anchors=[], sheet=name, cell=n + 1, cell_sha256=digest,
+                      reference_sha256=reference_sha,
                       grid=f"{layout['columns']}x{layout['rows']}", canvas=layout["size"], returned=returned,
                       crop=list(box),
                       layout=layout_source(entry, entry["target"], sources))
@@ -458,13 +462,15 @@ def units(entries):
     return found
 
 
-def current_cell(library, target, name, digest):
-    """Whether a texture's master was painted from exactly these words and guide, on this sheet or any other:
-    the hash leaves out the sheet and position, so regrouping sheets never repaints an unchanged cell."""
+def current_cell(library, target, name, digest, reference_sha=None):
+    """Whether a texture's master was painted from exactly these words and guide, with this style reference, on
+    this sheet or any other: the hash leaves out the sheet and position, so regrouping sheets never repaints an
+    unchanged cell."""
     path = library.master_path(target).with_suffix(".json")
     if not path.is_file():
         return False
-    return json.loads(path.read_text(encoding="utf-8")).get("cell_sha256") == digest
+    record = json.loads(path.read_text(encoding="utf-8"))
+    return record.get("cell_sha256") == digest and record.get("reference_sha256") == reference_sha
 
 
 def prepare(name, entries, library, sources, words, art, repaint=False):
@@ -477,17 +483,76 @@ def prepare(name, entries, library, sources, words, art, repaint=False):
         return job, lambda raw: [d + (entry,) for d in finish(entry, raw, source, tint, library, sources)]
     job, info = build_sheet(name, entries, library, sources, words, art)
     if repaint and library.raw(job) is None:
-        changed = [(e, i) for e, i in zip(entries, info) if not current_cell(library, e["target"], name, i[2])]
+        changed = [(e, i) for e, i in zip(entries, info)
+                   if not current_cell(library, e["target"], name, i[2], i[3])]
         if not changed:
             return None, None
         if len(changed) == 1:
-            entry, (_, _, digest) = changed[0]
-            single, finisher = prepare(None, [entry], library, sources, words, art)
-            return single, lambda raw: [(m, dict(r, sheet=name, cell_sha256=digest), res, e)
-                                        for m, r, res, e in finisher(raw)]
+            entry, (_, _, digest, reference_sha) = changed[0]
+            return alone(name, entry, digest, reference_sha, library, sources, words, art)
         if len(changed) < len(entries):
             return prepare(name, [e for e, _ in changed], library, sources, words, art, repaint)
     return job, lambda raw: finish_sheet(name, entries, raw, info, library, sources)
+
+
+def alone(name, entry, digest, reference_sha, library, sources, words, art):
+    """One cell of sheet NAME painted as an ordinary request: its records still name the sheet and keep the cell's
+    hashes, so the sheet sees it as current."""
+    single, finisher = prepare(None, [entry], library, sources, words, art)
+    return single, lambda raw: [(m, dict(r, sheet=name, cell_sha256=digest, reference_sha256=reference_sha), res, e)
+                                for m, r, res, e in finisher(raw)]
+
+
+class Painted:
+    """A request already painted, read back from its job folder: its name and prompt, all keep() records."""
+
+    def __init__(self, library, name):
+        self._name = name
+        request = json.loads((library.root / "jobs" / name / "request.json").read_text(encoding="utf-8"))
+        self.prompt = request["params"]["prompt"]
+
+    def name(self):
+        return self._name
+
+
+def painted_units(name, entries, library, sources, words, art):
+    """Refinish sheet NAME from the requests that actually painted its cells, read from their masters' records:
+    the whole sheet, a smaller sheet of changed cells, or one cell alone. Each cell is cut from its own request's
+    saved response at its recorded crop, so nothing is rebuilt from today's words. Returns
+    ([(job, finisher)], notes); a cell with no master is noted."""
+    by_job, notes = {}, []
+    for entry in entries:
+        path = library.master_path(entry["target"]).with_suffix(".json")
+        record = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+        if not record.get("job"):
+            notes.append(f"not painted: {entry['target']}")
+            continue
+        by_job.setdefault(record["job"], []).append((entry, record))
+    found = []
+    for painted, cells in by_job.items():
+        def finisher(raw, cells=cells):
+            done = []
+            image = Image.open(io.BytesIO(raw)).convert("RGB")
+            for entry, old in cells:
+                source = sources.image(entry["target"])
+                keep_cell = {k: old[k] for k in ("sheet", "cell", "cell_sha256", "reference_sha256", "grid", "canvas",
+                                                 "returned", "crop") if k in old}
+                if old.get("crop"):  # cut from a sheet, as finish_sheet did when it was painted
+                    size = tuple(int(v) for v in old["canvas"].split("x")) if old.get("canvas") else image.size
+                    sheet = image if image.size == size else image.resize(size, Image.LANCZOS)
+                    master, record = finish_one(entry, sheet.crop(tuple(old["crop"])), source, old.get("tint", False),
+                                                library, size=None)
+                    record.update(kind=entry["kind"], anchors=[],
+                                  layout=layout_source(entry, entry["target"], sources), **keep_cell)
+                    done.append((master, record, entry["target"], entry))
+                else:  # painted alone
+                    for master, record, resource, e in [d + (entry,) for d in finish(
+                            entry, raw, source, old.get("tint", False), library, sources)]:
+                        record.update(keep_cell)
+                        done.append((master, record, resource, e))
+            return done
+        found.append((Painted(library, painted), finisher))
+    return found, notes
 
 
 def finish(entry, raw, source, tint, library, sources):
@@ -723,14 +788,20 @@ def refinish(args):
     retire_rejected(plan, library, art, plan_name=Path(args.plan).name)
     for name, group in units(selected(plan, args.only, art)):
         try:
-            job, finisher = prepare(name, group, library, sources, words, art)
+            if name is None:
+                found, notes = [prepare(name, group, library, sources, words, art)], []
+            else:  # a sheet's cells may have been painted by several requests: finish each from its own
+                found, notes = painted_units(name, group, library, sources, words, art)
         except FileNotFoundError:
             continue
-        saved = library.raw(job)
-        if saved is None:
-            print(f"not painted{' as one sheet' if name else ''}: {name or group[0]['target']}")
-            continue
-        keep(finisher(saved), job, Path(args.plan).name, library, sources, words, art, "finished")
+        for note in notes:
+            print(note)
+        for job, finisher in found:
+            saved = library.raw(job)
+            if saved is None:
+                print(f"not painted: {name or group[0]['target']}")
+                continue
+            keep(finisher(saved), job, Path(args.plan).name, library, sources, words, art, "finished")
     return 0
 
 

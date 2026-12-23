@@ -316,7 +316,7 @@ class PlanTest(unittest.TestCase):
         self.assertIn("Cell 1 (row 1, column 1): an object painted to fill exactly its grey shape", job.prompt)
         self.assertIn("Cell 3 (row 1, column 3):", job.prompt)
         self.assertIn(self.words["sheet"]["empty"], job.prompt)
-        self.assertEqual([tint for _, tint, _ in info], [False, True, False])  # the grey grass is painted neutral
+        self.assertEqual([tint for _, tint, _, _ in info], [False, True, False])  # the grey grass is painted neutral
         guide = Image.open(io.BytesIO(job.images[0][1])).convert("RGB")
         box = copper_canvas.cell_box(1)
         self.assertEqual(guide.getpixel((box[0] + 5, box[1] + 5)), (160, 160, 160))  # the tile's grey square
@@ -400,15 +400,54 @@ class PlanTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             copper_canvas.build_sheet("s1", entries * 2, self.library, self.sources, self.words)
 
+    def test_a_replaced_style_reference_repaints_its_cells_and_refinish_finds_each_cells_job(self):
+        entries = self.sheet_entries()
+        job, info = copper_canvas.build_sheet("s1", entries, self.library, self.sources, self.words)
+        for entry, (_, _, digest, reference) in zip(entries, info):
+            self.library.save_master(entry["target"], Image.new("RGB", (8, 8)),
+                                     {"sheet": "s1", "cell_sha256": digest, "reference_sha256": reference,
+                                      "job": job.name(), "cell": entries.index(entry) + 1,
+                                      "crop": list(copper_canvas.cell_box(entries.index(entry),
+                                                                          copper_canvas.sheet_layout(entries[0]))),
+                                      "canvas": job.size})
+        self.assertEqual(copper_canvas.prepare("s1", entries, self.library, self.sources, self.words, None,
+                                               repaint=True), (None, None))
+        (self.library.root / "jobs" / job.name()).mkdir(parents=True, exist_ok=True)
+        (self.library.root / "jobs" / job.name() / "request.json").write_text(json.dumps(job.record()), encoding="utf-8")
+        found, notes = copper_canvas.painted_units("s1", entries, self.library, self.sources, self.words, None)
+        self.assertEqual(([j.name() for j, _ in found], notes), ([job.name()], []))
+        self.assertEqual(found[0][0].prompt, job.prompt)
+        # One cell repainted alone: refinish finds that request for it and the sheet for the others.
+        alone, _ = copper_canvas.alone("s1", entries[2], info[2][2], info[2][3], self.library, self.sources,
+                                       self.words, None)
+        self.library.save_master("a:item/gear", Image.new("RGB", (8, 8)),
+                                 {"sheet": "s1", "cell_sha256": info[2][2], "reference_sha256": info[2][3],
+                                  "job": alone.name()})
+        (self.library.root / "jobs" / alone.name()).mkdir(parents=True, exist_ok=True)
+        (self.library.root / "jobs" / alone.name() / "request.json").write_text(json.dumps(alone.record()),
+                                                                                encoding="utf-8")
+        found, notes = copper_canvas.painted_units("s1", entries, self.library, self.sources, self.words, None)
+        self.assertEqual(sorted(j.name() for j, _ in found), sorted([job.name(), alone.name()]))
+        sheet_png = canvas.png(Image.new("RGB", tuple(int(v) for v in job.size.split("x")), (90, 60, 30)))
+        finished = next(f for j, f in found if j.name() == job.name())(sheet_png)
+        self.assertEqual([r for _, r, _, _ in finished][0]["cell_sha256"], info[0][2])  # cut at its recorded crop
+        reference = self.library.root / self.words["reference_image"]
+        if reference.is_file():  # the same path, new pixels: every cell is out of date
+            Image.new("RGB", (4, 4), (9, 9, 9)).save(reference)
+            redo, _ = copper_canvas.prepare("s1", entries, self.library, self.sources, self.words, None, repaint=True)
+            self.assertEqual(redo.size, job.size)
+
     def test_only_changed_cells_of_a_sheet_are_repainted(self):
         entries = self.sheet_entries()
         job, info = copper_canvas.build_sheet("s1", entries, self.library, self.sources, self.words)
-        for entry, (_, _, digest) in zip(entries[:2], info[:2]):
-            self.library.save_master(entry["target"], Image.new("RGB", (8, 8)), {"sheet": "s1", "cell_sha256": digest})
+        for entry, (_, _, digest, reference) in zip(entries[:2], info[:2]):
+            self.library.save_master(entry["target"], Image.new("RGB", (8, 8)),
+                                     {"sheet": "s1", "cell_sha256": digest, "reference_sha256": reference})
         single, _ = copper_canvas.prepare("s1", entries, self.library, self.sources, self.words, None, repaint=True)
         self.assertEqual(single.size, "1024x1024")  # the one changed cell, alone
         self.assertEqual(single.tags["target"], "a:item/gear")
-        self.library.save_master("a:item/gear", Image.new("RGB", (8, 8)), {"sheet": "s1", "cell_sha256": info[2][2]})
+        self.library.save_master("a:item/gear", Image.new("RGB", (8, 8)),
+                                 {"sheet": "s1", "cell_sha256": info[2][2], "reference_sha256": info[2][3]})
         self.assertEqual(copper_canvas.prepare("s1", entries, self.library, self.sources, self.words, None,
                                                repaint=True), (None, None))
         entries[0]["brief"] = "a brass cog"  # new words: that cell and the other changed one repaint as a sheet
