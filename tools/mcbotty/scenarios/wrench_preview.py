@@ -154,7 +154,8 @@ def click(session, report, block, face, row, col, prefix=""):
         "hit_face": crosshair.get("face"), "hit": hit,
         "hit_region": region_of(face, hit) if crosshair.get("id") == placed.split("[")[0] else f"missed: {crosshair.get('id')}",
         "preview": colour, "preview_pixels": counts, "before": placed, "after": after, "turned": turned,
-        "agrees": (colour == "green") == turned and after != "none of the candidates",
+        # A click only agrees when a preview was seen: a missing preview must not pass as "unchanged".
+        "agrees": colour in COLOURS and (colour == "green") == turned and after != "none of the candidates",
         "ctrl": bool(prefix),
     })
     print(json.dumps(report[-1]))
