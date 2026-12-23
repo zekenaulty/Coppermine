@@ -28,7 +28,7 @@ Two Easy surpluses are intentional (#432): the second-kiln parts include a chest
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | The dry clerk’s receipt | `assay.dry_receipt` | `assay.first_sample` | The wash stand’s spare propeller<br>A bucket for the washing water | 1 × `create:propeller`<br>1 × `minecraft:bucket` | 1 × `create:propeller`<br>1 × `minecraft:bucket` | 1 × `create:propeller`<br>1 × `minecraft:bucket` | 1 × `create:propeller`<br>1 × `minecraft:bucket` | team |
 | A sample for the far scale | `assay.dispatch` | `assay.wash_receipt`, `assay.wheel_trial` | A hopper for the receiving bay | 1 × `minecraft:hopper` | 1 × `minecraft:hopper` | 1 × `minecraft:hopper` | 1 × `minecraft:hopper` | team |
-| The shed with two wheels | `assay.wheel_commission` | `assay.first_sample` | The shed’s matched pair | 2 × `create:crushing_wheel` | 2 × `create:crushing_wheel` | 2 × `create:crushing_wheel` | 2 × `create:crushing_wheel` | team |
+| The shed with two wheels | `assay.wheel_commission` | `assay.first_sample` | The shed’s matched pair | 2 × `create:crushing_wheel` | 2 × `create:crushing_wheel` | nothing | nothing | team |
 | Postage from the quarry | `assay.quarry_postage` | `resonance.tuned` | The receiving office’s comparator | 1 × `minecraft:comparator` | 1 × `minecraft:comparator` | 1 × `minecraft:comparator` | 1 × `minecraft:comparator` | team |
 
 ## The Millwright’s Ledger

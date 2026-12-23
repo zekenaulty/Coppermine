@@ -394,17 +394,17 @@
   "reward.4397028C68867935.title": "A hopper for the receiving bay",
   "task.15267735E12429DB.title": "Dispatch at least two washed zinc grains together",
   "quest.06FD7FC8832ACC72.title": "The shed with two wheels",
-  "quest.06FD7FC8832ACC72.quest_subtitle": "A measured batch earns a working pair",
+  "quest.06FD7FC8832ACC72.quest_subtitle": "A measured batch, then a pair of your own",
   "quest.06FD7FC8832ACC72.quest_desc": [
     "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Earn Create’s mill credit and weigh nine iron fines.\"}]}",
-    "{\"text\": \"\", \"extra\": [{\"text\": \"Claim here, once per team: \", \"color\": \"gold\", \"bold\": true}, {\"text\": \"2 × Crushing Wheel.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Claim: \", \"color\": \"gray\", \"bold\": true}, {\"text\": \"nothing. This card pays no items.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Crushing Wheels crush gravel into copper and zinc, and a pair goes into the Paired Roll Crusher.\"}]}",
     "",
-    "“The old crushing shed still has both wheels,” Ada wrote. “Bring me a mill sample big enough to weigh. I’ll put your name on the pair.”",
+    "“The old crushing shed’s two wheels are spoken for,” Ada wrote. “Bring me a mill sample big enough to weigh all the same. The ledger needs it, and you’ll want a pair of your own.”",
     "Place and run your own Millstone to earn Create’s milling advancement. Collect nine iron fines in one stack or one dry iron pile. Nine dug gravel need just one pass each. A steadily driven mill can work through them while you build the wash stand.",
-    "Claim two Crushing Wheels on this card, once per team. For another pair, Create’s recipe uses 21 powered Mechanical Crafters in the shape shown in JEI, with 16 andesite alloy, four planks and one stone (on Expert and Extreme, check JEI for the Mechanical Crafter’s industrial parts). One craft makes both wheels."
+    "On this difficulty the card pays no wheels. Create’s recipe makes both wheels in one craft on 21 powered Mechanical Crafters, in the shape shown in JEI, with 16 andesite alloy, four planks and one stone. Each craft of three Mechanical Crafters takes one Electron Tube and this mode’s industrial parts. Check JEI for the layout.",
+    "Seven tubes need seven Rose Quartz, which is 56 redstone before you have a pair. A Millstone takes cobbled deepslate: each block gives one gravel and a 25% chance of one Redstone Grit. Put four grit in a crafting grid for one Quarry Redstone, which Rose Quartz takes like any redstone. Plan on about 900 cobbled deepslate. A Millstone runs twice as fast at 32 RPM as at 16, so gearing up a stronger water mill shortens the wait."
   ],
-  "reward.1EB5B3F20484169E.title": "The shed’s matched pair",
   "task.06CC7CB014D14C7B.title": "Earn Create’s mill credit and weigh nine iron fines",
   "quest.62AC850A1CD7B382.title": "Three labels for one sack",
   "quest.62AC850A1CD7B382.quest_subtitle": "Make the crushing shed earn its floor space",
@@ -419,7 +419,7 @@
   "quest.1A6EA6767191F1F3.quest_subtitle": "Make the Field station pay its own fare",
   "quest.1A6EA6767191F1F3.quest_desc": [
     "Ada found a charge for redstone on the quarry’s freight bill. “We send stone Home by the sack,” she wrote in the margin. “I wonder if the stone could pay the postman too.”",
-    "If your quarry has no deepslate, put two ordinary stone and one gravel in a basin under a running mechanical press. This makes one cobbled deepslate without heat or redstone. Smelt cobble for stone, and keep one gravel to reuse. Feed four cobbled deepslate through powered Crushing Wheels. Each block gives one redstone grit and one gravel. Use an existing pair or see The Shed with Two Wheels to earn your first pair. Put one grit in each of four crafting slots, in any shape, to make one Quarry Redstone.",
+    "If your quarry has no deepslate, put two ordinary stone and one gravel in a basin under a running mechanical press. This makes one cobbled deepslate without heat or redstone. Smelt cobble for stone, and keep one gravel to reuse. Feed four cobbled deepslate through powered Crushing Wheels. Each block gives one redstone grit and one gravel. Before your first pair, a Millstone takes cobbled deepslate too: each block gives one gravel and a 25% chance of one grit. The Shed with Two Wheels explains building a pair. Put one grit in each of four crafting slots, in any shape, to make one Quarry Redstone.",
     "Put cargo in your signed, tuned Field station. A piece of quarry gravel makes a fitting postcard. Hold the crafted Quarry Redstone in your main hand, crouch and use it on Field. Plain redstone pays regular freight. Only the quarry-made dust signs this receipt. Keep Home loaded with room for up to eight items from Field’s first occupied slot.",
     "The first paid load that arrives Home signs this receipt, even on a line with older trips. Claim the receiving office’s comparator on this card. Place it facing away from the Home barrel to read how full the barrel is."
   ],
@@ -686,7 +686,7 @@
     "Four sticks and four wheat or string make a Fiber Mesh. Keep seeds to replant. Collect at least four cobblestone, hold the mesh in your main hand and the stone in your offhand. Use the mesh while aiming at flowing water.",
     "Your first successful rinse pays 4 XP. Hand-sifting four cobble in flowing water also advances your mining skill (+2 marks per rinse), can trigger mineral pockets, and from Rank 2 onward pans bonus copper nuggets, zinc nuggets, flint or coal dust alongside your guaranteed andesite and iron nugget. Type /coppermine skills to check your mining, harvest and builder ledgers, or /coppermine shop to spend spare XP without losing rank.",
     "Stand at the channel and use the mesh while aiming directly at moving water. Each handful leaves at least one andesite and one iron nugget; Quarry Mastery can add materials. The mesh can be reused after two seconds. Eight handfuls supply the minerals for four andesite alloy. Logs and planks supply the casing, cog and crank.",
-    "Keep spare stone and a sapling. The same screen later fits the quarry rolls. When the Millstone is running, The Assay Office shows how to earn the first pair of Crushing Wheels.",
+    "Keep spare stone and a sapling. The same screen later fits the quarry rolls. When the Millstone is running, The Assay Office shows how to build the first pair of Crushing Wheels.",
     "Every later mesh still works in your hand. Four matching sand or gravel can also be rinsed: sand starts with two Quartz Chips and one Clay Dust; gravel starts with one Quartz Chips and a flint chance. Each tier adds its cumulative products. Keep the selected feed in your offhand; an equipped Work Belt tops up that same material. With no offhand feed, the belt tries cobblestone, then sand, then gravel. All meshes share the two-second cooldown."
   ],
   "task.5AC69DEFEBDD67E5.title": "Rinse four cobblestone through a Fiber Mesh in flowing water",

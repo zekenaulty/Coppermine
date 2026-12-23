@@ -85,7 +85,18 @@ public final class IndustrialRecipeGameTests {
             for (var entry : files.entrySet()) {
                 var path = entry.getKey().getPath();
                 var id = ResourceLocation.parse(path.substring(folder.length() + 1, path.length() - 5).replaceFirst("/", ":"));
-                var base = level.getRecipeManager().byKey(id).orElseThrow().value();
+                var known = level.getRecipeManager().byKey(id);
+                if (known.isEmpty()) {
+                    // A profile-only addition (#432): no base recipe, a type a profile may add, and a recipe Create can read.
+                    try (var reader = entry.getValue().openAsReader()) {
+                        var json = JsonParser.parseReader(reader);
+                        h.assertTrue(IndustrialRecipePack.ADDITIONS.contains(json.getAsJsonObject().get("type").getAsString()),
+                                mode + " adds " + id + " with no base recipe to replace");
+                        Recipe.CODEC.parse(ops, json).getOrThrow();
+                    }
+                    continue;
+                }
+                var base = known.get().value();
                 try (var reader = entry.getValue().openAsReader()) {
                     var parsed = Recipe.CODEC.parse(ops, JsonParser.parseReader(reader)).getOrThrow();
                     h.assertTrue(parsed instanceof CraftingRecipe && parsed.getSerializer() == base.getSerializer()
