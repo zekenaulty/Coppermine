@@ -52,10 +52,13 @@
   ],
   "past_end_empty": true,
   "used": 5,
-  "reserve_back": 0,
   "marks_gained": 5,
   "work_gained": 5,
   "wear": 1,
+  "reserve_payouts": 0,
+  "reserve_back_ledger": 0.0,
+  "reserve_back": 0,
+  "accounted": true,
   "pass": true
  },
  "line-floor-north": {
@@ -80,10 +83,13 @@
   ],
   "past_end_empty": true,
   "used": 5,
-  "reserve_back": 0,
   "marks_gained": 5,
   "work_gained": 5,
   "wear": 1,
+  "reserve_payouts": 0,
+  "reserve_back_ledger": 0.0,
+  "reserve_back": 0,
+  "accounted": true,
   "pass": true
  },
  "line-unsupported": {
@@ -108,10 +114,13 @@
   ],
   "past_end_empty": true,
   "used": 5,
-  "reserve_back": 0,
   "marks_gained": 5,
   "work_gained": 5,
   "wear": 1,
+  "reserve_payouts": 0,
+  "reserve_back_ledger": 0.0,
+  "reserve_back": 0,
+  "accounted": true,
   "pass": true
  },
  "column-top": {
@@ -136,10 +145,13 @@
   ],
   "past_end_empty": true,
   "used": 5,
-  "reserve_back": 0,
   "marks_gained": 5,
   "work_gained": 5,
   "wear": 1,
+  "reserve_payouts": 0,
+  "reserve_back_ledger": 0.0,
+  "reserve_back": 0,
+  "accounted": true,
   "pass": true
  },
  "column-bottom": {
@@ -163,11 +175,14 @@
    true
   ],
   "past_end_empty": true,
-  "used": 2,
-  "reserve_back": 3,
+  "used": 5,
   "marks_gained": 5,
   "work_gained": 5,
   "wear": 1,
+  "reserve_payouts": 0,
+  "reserve_back_ledger": 0.0,
+  "reserve_back": 0,
+  "accounted": true,
   "pass": true
  },
  "column-side-level": {
@@ -192,10 +207,13 @@
   ],
   "past_end_empty": true,
   "used": 5,
-  "reserve_back": 0,
   "marks_gained": 5,
   "work_gained": 5,
   "wear": 1,
+  "reserve_payouts": 0,
+  "reserve_back_ledger": 0.0,
+  "reserve_back": 0,
+  "accounted": true,
   "pass": true
  },
  "column-side-down": {
@@ -218,10 +236,13 @@
   ],
   "past_end_empty": true,
   "used": 3,
-  "reserve_back": 0,
   "marks_gained": 3,
   "work_gained": 3,
   "wear": 1,
+  "reserve_payouts": 0,
+  "reserve_back_ledger": 0.0,
+  "reserve_back": 0,
+  "accounted": true,
   "pass": true
  },
  "subtitles_was": "already on",
@@ -247,10 +268,13 @@
   ],
   "past_end_empty": true,
   "used": 5,
-  "reserve_back": 0,
   "marks_gained": 5,
   "work_gained": 5,
   "wear": 1,
+  "reserve_payouts": 0,
+  "reserve_back_ledger": null,
+  "reserve_back": 0,
+  "accounted": true,
   "pass": true
  },
  "grade_chat": [
@@ -281,11 +305,14 @@
    true
   ],
   "past_end_empty": true,
-  "used": 9,
-  "reserve_back": 0,
+  "used": 6,
   "marks_gained": 9,
   "work_gained": 9,
   "wear": 1,
+  "reserve_payouts": 1,
+  "reserve_back_ledger": null,
+  "reserve_back": 3,
+  "accounted": true,
   "pass": true
  },
  "creative": {
@@ -314,10 +341,13 @@
   ],
   "past_end_empty": true,
   "used": 0,
-  "reserve_back": 0,
   "marks_gained": 0,
   "work_gained": 0,
   "wear": 0,
+  "reserve_payouts": 0,
+  "reserve_back_ledger": null,
+  "reserve_back": 0,
+  "accounted": true,
   "pass": true
  },
  "anvil": {
@@ -365,10 +395,13 @@
   ],
   "past_end_empty": true,
   "used": 5,
-  "reserve_back": 0,
   "marks_gained": 5,
   "work_gained": 5,
   "wear": 1,
+  "reserve_payouts": 0,
+  "reserve_back_ledger": 0.0,
+  "reserve_back": 0,
+  "accounted": true,
   "pass": true
  },
  "two_wands": {

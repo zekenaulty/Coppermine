@@ -16,16 +16,24 @@ Before each click the scenario checks that the crosshair is on the intended bloc
 | Line from the floor, facing north | top face | 5 running north | 5 | +5 | +5 |
 | Line from a floating block's west face, over air | west face | 5 running west, unsupported | 5 | +5 | +5 |
 | Column from a top face | top face | 5 up | 5 | +5 | +5 |
-| Column from a bottom face | bottom face, looking up | 5 down | 2 (3 came back as Building's reserve) | +5 | +5 |
+| Column from a bottom face | bottom face, looking up | 5 down | 5 | +5 | +5 |
 | Column from a side face, looking level | south face, pitch 3° | 5 up | 5 | +5 | +5 |
 | Column from a side face, looking steeply down off a ledge | south face, pitch 70° | 3 down: the floor stopped it | 3 | +3 | +3 |
+| Line of 9 at Grade II | top face | 9 running east | 6 (3 came back as Building's reserve) | +9 | +9 |
 
-All pass. Each survival click wore the wand by one point. In the frames, each preview outline covers the same span as the blocks that followed; I compared them by eye. **Building's reserve** sometimes hands back 3 of the block, with "Builder's reserve · 3 Stone Bricks +1 XP" on the action bar. So the cost check is: bricks used plus bricks returned equals blocks placed, and marks equal blocks placed. In an earlier run of the same scenario the reserve paid on a different case, with the same result.
+All pass, and the verdict includes each click's accounting.
+- **Survival:** every placed block is paid for, earns one Building mark and one block of wand work, and each click wears the wand once.
+- **Creative:** none of that happens.
+- **The reserve:** Building's reserve sometimes hands back some of the block mid-click, with "Builder's reserve · 3 Stone Bricks +1 XP" on the action bar. The scenario establishes a payout apart from the brick count. Each payout gives exactly 1 XP, the only XP a placement gives, and takes 100 per block from the reserve ledger (`Building.Reserves`).
+  - Where no payout happened, bricks used equal blocks placed, and the ledger grew by 35 per block.
+  - On the Line of 9, XP rose by 1 and 3 bricks came back.
+
+In the frames, each preview outline covers the same span as the blocks that followed; I compared them by eye. A Codex review of #500 asked for this stricter verdict; an earlier run of the scenario, judged on placement alone, had the reserve pay out on the bottom-face Column instead.
 
 ## Grades, creative, anvil and relog
 - **Grade II:** a wand at 495 blocks of work placed a Line of 5. Chat read "Builder's Wand reached Grade II: Lines and Columns of 9, Surfaces of 25", and the next Line placed 9.
-- **The chime:** with subtitles on, the click that reached Grade II shows "Amethyst chimes" beside "Block placed". The Line of 9 after it shows only "Block placed" ([chime-subtitles.webp](chime-subtitles.webp)).
-- **Creative:** a Line of 9 placed all 9, with no bricks used, no marks, no wand work and no wear.
+- **The chime:** with subtitles on, the click that reached Grade II shows "Amethyst chimes" beside "Block placed". It had no reserve payout, which plays the same chime. An ordinary click shows only "Block placed" ([chime-subtitles.webp](chime-subtitles.webp): ordinary, grade-up, reserve payout).
+- **Creative:** a Line of 9 placed all 9, with no bricks used, no marks, no wand work, no wear and no reserve.
 - **Anvil:** the wand with 9 damage and one copper ingot came out with 0 damage, keeping its block, mode and 509 blocks of work ([anvil-repair.webp](anvil-repair.webp)).
 - **Two wands:** a second wand (Oak Planks, Column) placed a Column of 5 beside the first. After Save and Quit and rejoining:
   - The first wand kept Stone Bricks, Line, 509 work and 0 damage.

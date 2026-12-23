@@ -94,6 +94,19 @@ def marks(session):
     return int(found.group(1)) if found else 0
 
 
+def xp_points(session):
+    found = re.search(r"has (\d+) experience points", reply(session, "xp query @s points", "experience points"))
+    return int(found.group(1)) if found else 0
+
+
+def reserve_ledger(session, item):
+    """Building's reserve for item, in hundredths of a block, across every profile's ledger. Each placement adds the
+    profile's reserve percent, and a payout takes 100 per block it hands back (BuilderRewards.Reserve)."""
+    line = reply(session, "data get entity @s NeoForgeData.PlayerPersisted.CoppermineCopperline.Building.Reserves")
+    name = item.split(":", 1)[1]
+    return sum(int(v) for v in re.findall(r'%s"?: (\d+)' % re.escape(name), line))
+
+
 def is_block(session, pos, block):
     return "Test passed" in " ".join(say(session, "test", "execute if block %d %d %d %s" % (*pos, block)))
 
@@ -147,26 +160,52 @@ def set_mode(session, wanted, slot=0):
     return seen
 
 
-def place(session, report, name, stand, block, face, expected, past, mode="line", slot=0, item=BRICKS):
-    """One placement case: preview frame, click, result frame, and the readings around it."""
+RESERVE_PERCENT = 35  # Normal's default reservePercent (ProgressionConfig); this world stays on Normal
+MAX_RESERVE = 1200  # BuilderRewards.MAX_RESERVE
+
+
+def readings(session, item, slot):
+    return {"stock": count(session, item), "marks": marks(session), "wand": slot_components(session, slot),
+            "xp": xp_points(session), "reserve": reserve_ledger(session, item)}
+
+
+def place(session, report, name, stand, block, face, expected, past, mode="line", slot=0, item=BRICKS,
+          creative=False):
+    """One placement case: preview frame, click, result frame, and the readings around it. The verdict covers the
+    placement and its accounting: in survival every placed block is paid for, earns one Building mark and one block of
+    wand work, and the click wears the wand once; in creative none of that happens."""
     set_mode(session, mode, slot)
     case = {"mode": mode, "aim": aim(session, stand, block, face)}
-    before = {"stock": count(session, item), "marks": marks(session), "wand": slot_components(session, slot)}
+    before = readings(session, item, slot)
     session.frame(f"{name}-preview", 1)
     use(session)
     time.sleep(0.6)
     session.frame(f"{name}-placed", 1)
-    after = {"stock": count(session, item), "marks": marks(session), "wand": slot_components(session, slot)}
+    after = readings(session, item, slot)
     case["placed"] = [is_block(session, p, item) for p in expected]
     case["past_end_empty"] = not is_block(session, past, item)
+    n = sum(case["placed"])
     case["used"] = before["stock"] - after["stock"]
-    # Building's reserve sometimes hands back 3 of the block ("Builder's reserve" on the action bar), so a survival
-    # click can use fewer than it placed. The marks still count every block.
-    case["reserve_back"] = sum(case["placed"]) - case["used"] if before["wand"]["work"] != after["wand"]["work"] else 0
     case["marks_gained"] = after["marks"] - before["marks"]
     case["work_gained"] = after["wand"]["work"] - before["wand"]["work"]
     case["wear"] = after["wand"]["damage"] - before["wand"]["damage"]
-    case["pass"] = case["aim"]["on_target"] and all(case["placed"]) and case["past_end_empty"]
+    # Building's reserve can hand some of the block back mid-click ("Builder's reserve" on the action bar). It is
+    # established apart from the stock count: each payout gives exactly 1 XP, the only XP a placement gives, and takes
+    # 100 per block from the reserve ledger. The ledger figure is exact when no clamp at MAX_RESERVE can have applied.
+    case["reserve_payouts"] = after["xp"] - before["xp"]
+    exact = before["reserve"] + n * RESERVE_PERCENT <= MAX_RESERVE
+    case["reserve_back_ledger"] = (before["reserve"] + n * RESERVE_PERCENT - after["reserve"]) / 100 if exact else None
+    back = n - case["used"]
+    if creative:
+        accounted = case["used"] == 0 and case["marks_gained"] == 0 and case["work_gained"] == 0 \
+            and case["wear"] == 0 and case["reserve_payouts"] == 0
+    else:
+        refund_ok = back == 0 if case["reserve_payouts"] == 0 else \
+            0 < back <= 3 * case["reserve_payouts"] and case["reserve_back_ledger"] in (None, back)
+        accounted = refund_ok and case["marks_gained"] == n and case["work_gained"] == n and case["wear"] == 1
+    case["reserve_back"] = back if not creative else 0
+    case["accounted"] = accounted
+    case["pass"] = case["aim"]["on_target"] and all(case["placed"]) and case["past_end_empty"] and accounted
     report[name] = case
     return case
 
@@ -271,7 +310,7 @@ def run(session, report, scroll=False):
     # creative: blocks placed, nothing paid, no marks, no work.
     command(session, "gamemode creative")
     place(session, report, "creative", (200.5, -60, 226.5), (203, FLOOR, 226), "up",
-          line((203, -60, 226), (1, 0, 0), 9), (212, -60, 226))
+          line((203, -60, 226), (1, 0, 0), 9), (212, -60, 226), creative=True)
     command(session, "gamemode survival")
 
     # anvil: the worn wand and a copper ingot.
