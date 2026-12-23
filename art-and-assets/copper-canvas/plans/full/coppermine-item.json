@@ -1,0 +1,872 @@
+{
+ "about": "Every coppermine item texture (#504 full pack), written by scripts/art/catalog.py. Object entries are painted from their descriptions; recolor and derive entries are rebuilt at pack time.",
+ "jobs": [
+  {
+   "object": "coppermine:item/andesite_storage_matrix"
+  },
+  {
+   "object": "coppermine:item/armor/boots/base_0"
+  },
+  {
+   "object": "coppermine:item/armor/boots/base_1"
+  },
+  {
+   "object": "coppermine:item/armor/boots/base_2"
+  },
+  {
+   "object": "coppermine:item/armor/boots/base_3"
+  },
+  {
+   "object": "coppermine:item/armor/boots/base_4"
+  },
+  {
+   "object": "coppermine:item/armor/boots/damper_1"
+  },
+  {
+   "object": "coppermine:item/armor/boots/damper_2"
+  },
+  {
+   "object": "coppermine:item/armor/boots/damper_3"
+  },
+  {
+   "object": "coppermine:item/armor/boots/laminate_1"
+  },
+  {
+   "object": "coppermine:item/armor/boots/laminate_2"
+  },
+  {
+   "object": "coppermine:item/armor/boots/laminate_3"
+  },
+  {
+   "object": "coppermine:item/armor/boots/lining_1"
+  },
+  {
+   "object": "coppermine:item/armor/boots/lining_2"
+  },
+  {
+   "object": "coppermine:item/armor/boots/lining_3"
+  },
+  {
+   "object": "coppermine:item/armor/boots/worn"
+  },
+  {
+   "object": "coppermine:item/armor/chestplate/base_0"
+  },
+  {
+   "object": "coppermine:item/armor/chestplate/base_1"
+  },
+  {
+   "object": "coppermine:item/armor/chestplate/base_2"
+  },
+  {
+   "object": "coppermine:item/armor/chestplate/base_3"
+  },
+  {
+   "object": "coppermine:item/armor/chestplate/base_4"
+  },
+  {
+   "object": "coppermine:item/armor/chestplate/damper_1"
+  },
+  {
+   "object": "coppermine:item/armor/chestplate/damper_2"
+  },
+  {
+   "object": "coppermine:item/armor/chestplate/damper_3"
+  },
+  {
+   "object": "coppermine:item/armor/chestplate/laminate_1"
+  },
+  {
+   "object": "coppermine:item/armor/chestplate/laminate_2"
+  },
+  {
+   "object": "coppermine:item/armor/chestplate/laminate_3"
+  },
+  {
+   "object": "coppermine:item/armor/chestplate/lining_1"
+  },
+  {
+   "object": "coppermine:item/armor/chestplate/lining_2"
+  },
+  {
+   "object": "coppermine:item/armor/chestplate/lining_3"
+  },
+  {
+   "object": "coppermine:item/armor/chestplate/worn"
+  },
+  {
+   "object": "coppermine:item/armor/helmet/base_0"
+  },
+  {
+   "object": "coppermine:item/armor/helmet/base_1"
+  },
+  {
+   "object": "coppermine:item/armor/helmet/base_2"
+  },
+  {
+   "object": "coppermine:item/armor/helmet/base_3"
+  },
+  {
+   "object": "coppermine:item/armor/helmet/base_4"
+  },
+  {
+   "object": "coppermine:item/armor/helmet/damper_1"
+  },
+  {
+   "object": "coppermine:item/armor/helmet/damper_2"
+  },
+  {
+   "object": "coppermine:item/armor/helmet/damper_3"
+  },
+  {
+   "object": "coppermine:item/armor/helmet/laminate_1"
+  },
+  {
+   "object": "coppermine:item/armor/helmet/laminate_2"
+  },
+  {
+   "object": "coppermine:item/armor/helmet/laminate_3"
+  },
+  {
+   "object": "coppermine:item/armor/helmet/lining_1"
+  },
+  {
+   "object": "coppermine:item/armor/helmet/lining_2"
+  },
+  {
+   "object": "coppermine:item/armor/helmet/lining_3"
+  },
+  {
+   "object": "coppermine:item/armor/helmet/worn"
+  },
+  {
+   "object": "coppermine:item/armor/leggings/base_0"
+  },
+  {
+   "object": "coppermine:item/armor/leggings/base_1"
+  },
+  {
+   "object": "coppermine:item/armor/leggings/base_2"
+  },
+  {
+   "object": "coppermine:item/armor/leggings/base_3"
+  },
+  {
+   "object": "coppermine:item/armor/leggings/base_4"
+  },
+  {
+   "object": "coppermine:item/armor/leggings/damper_1"
+  },
+  {
+   "object": "coppermine:item/armor/leggings/damper_2"
+  },
+  {
+   "object": "coppermine:item/armor/leggings/damper_3"
+  },
+  {
+   "object": "coppermine:item/armor/leggings/laminate_1"
+  },
+  {
+   "object": "coppermine:item/armor/leggings/laminate_2"
+  },
+  {
+   "object": "coppermine:item/armor/leggings/laminate_3"
+  },
+  {
+   "object": "coppermine:item/armor/leggings/lining_1"
+  },
+  {
+   "object": "coppermine:item/armor/leggings/lining_2"
+  },
+  {
+   "object": "coppermine:item/armor/leggings/lining_3"
+  },
+  {
+   "object": "coppermine:item/armor/leggings/worn"
+  },
+  {
+   "object": "coppermine:item/armor_laminate"
+  },
+  {
+   "object": "coppermine:item/barrel_drawer"
+  },
+  {
+   "object": "coppermine:item/belt_magnet"
+  },
+  {
+   "object": "coppermine:item/belt_terminal"
+  },
+  {
+   "object": "coppermine:item/blast_cartridge"
+  },
+  {
+   "object": "coppermine:item/brass_mesh"
+  },
+  {
+   "object": "coppermine:item/brass_storage_matrix"
+  },
+  {
+   "object": "coppermine:item/bronze_cartridge"
+  },
+  {
+   "object": "coppermine:item/bronze_ingot"
+  },
+  {
+   "object": "coppermine:item/bronze_nugget"
+  },
+  {
+   "object": "coppermine:item/bronze_sheet"
+  },
+  {
+   "object": "coppermine:item/carbon_pellet"
+  },
+  {
+   "object": "coppermine:item/clay_dust"
+  },
+  {
+   "object": "coppermine:item/clockwork_blade"
+  },
+  {
+   "object": "coppermine:item/clockwork_chopper"
+  },
+  {
+   "object": "coppermine:item/coal_dust"
+  },
+  {
+   "object": "coppermine:item/companion_cargo_rack"
+  },
+  {
+   "object": "coppermine:item/companion_golem"
+  },
+  {
+   "object": "coppermine:item/companion_rotor"
+  },
+  {
+   "object": "coppermine:item/compound_cog_core"
+  },
+  {
+   "object": "coppermine:item/copper_cartridge"
+  },
+  {
+   "object": "coppermine:item/copper_fines"
+  },
+  {
+   "object": "coppermine:item/copper_fines_pile"
+  },
+  {
+   "object": "coppermine:item/copper_mesh"
+  },
+  {
+   "object": "coppermine:item/counterweight_grip"
+  },
+  {
+   "object": "coppermine:item/crystalline_storage_matrix"
+  },
+  {
+   "object": "coppermine:item/deepslate_crucible_core"
+  },
+  {
+   "object": "coppermine:item/diamond_cartridge"
+  },
+  {
+   "object": "coppermine:item/diamond_mesh"
+  },
+  {
+   "object": "coppermine:item/drive_cog_core"
+  },
+  {
+   "object": "coppermine:item/fiber_mesh"
+  },
+  {
+   "object": "coppermine:item/field_bag"
+  },
+  {
+   "object": "coppermine:item/fire_starter"
+  },
+  {
+   "object": "coppermine:item/fired_carbon_pellet"
+  },
+  {
+   "object": "coppermine:item/five_stage_gear_train"
+  },
+  {
+   "object": "coppermine:item/flax_fibre"
+  },
+  {
+   "object": "coppermine:item/flax_seeds"
+  },
+  {
+   "object": "coppermine:item/flight_governor"
+  },
+  {
+   "object": "coppermine:item/flintlock/action"
+  },
+  {
+   "object": "coppermine:item/flintlock/atlas"
+  },
+  {
+   "object": "coppermine:item/flintlock/barrel"
+  },
+  {
+   "object": "coppermine:item/flintlock/body"
+  },
+  {
+   "object": "coppermine:item/flintlock/broken"
+  },
+  {
+   "object": "coppermine:item/flintlock/cock_down"
+  },
+  {
+   "object": "coppermine:item/flintlock/cock_up"
+  },
+  {
+   "object": "coppermine:item/flintlock/core_bronze"
+  },
+  {
+   "object": "coppermine:item/flintlock/core_diamond"
+  },
+  {
+   "object": "coppermine:item/flintlock/core_iron"
+  },
+  {
+   "object": "coppermine:item/flintlock/core_netherite"
+  },
+  {
+   "object": "coppermine:item/flintlock/core_steel"
+  },
+  {
+   "object": "coppermine:item/flintlock/gear"
+  },
+  {
+   "object": "coppermine:item/flintlock/laser"
+  },
+  {
+   "object": "coppermine:item/flintlock/loader"
+  },
+  {
+   "object": "coppermine:item/flintlock/magazine"
+  },
+  {
+   "object": "coppermine:item/flintlock/mastery_3"
+  },
+  {
+   "object": "coppermine:item/flintlock/mastery_7"
+  },
+  {
+   "object": "coppermine:item/flintlock/repair"
+  },
+  {
+   "object": "coppermine:item/flintlock/sight"
+  },
+  {
+   "object": "coppermine:item/flintlock_action"
+  },
+  {
+   "object": "coppermine:item/flintlock_barrel"
+  },
+  {
+   "object": "coppermine:item/flintlock_cartridge"
+  },
+  {
+   "object": "coppermine:item/flintlock_loader"
+  },
+  {
+   "object": "coppermine:item/flintlock_magazine"
+  },
+  {
+   "object": "coppermine:item/flintlock_repair_kit"
+  },
+  {
+   "object": "coppermine:item/flintlock_sight"
+  },
+  {
+   "object": "coppermine:item/flintlock_solar_focus"
+  },
+  {
+   "object": "coppermine:item/focused_belt_magnet"
+  },
+  {
+   "object": "coppermine:item/frost_cartridge"
+  },
+  {
+   "object": "coppermine:item/glowstone_core"
+  },
+  {
+   "object": "coppermine:item/gold_fines"
+  },
+  {
+   "object": "coppermine:item/gold_fines_pile"
+  },
+  {
+   "object": "coppermine:item/gold_mesh"
+  },
+  {
+   "object": "coppermine:item/golem_radio"
+  },
+  {
+   "object": "coppermine:item/impact_damper"
+  },
+  {
+   "object": "coppermine:item/impact_head"
+  },
+  {
+   "object": "coppermine:item/incendiary_cartridge"
+  },
+  {
+   "object": "coppermine:item/industrial_cog_core"
+  },
+  {
+   "object": "coppermine:item/industrial_storage_matrix"
+  },
+  {
+   "object": "coppermine:item/iron_fines"
+  },
+  {
+   "object": "coppermine:item/iron_fines_pile"
+  },
+  {
+   "object": "coppermine:item/iron_mesh"
+  },
+  {
+   "object": "coppermine:item/kiln_liner"
+  },
+  {
+   "object": "coppermine:item/lapis_concentrate"
+  },
+  {
+   "object": "coppermine:item/luminous_grit"
+  },
+  {
+   "object": "coppermine:item/mechanical_crafting_module"
+  },
+  {
+   "object": "coppermine:item/mess_tin"
+  },
+  {
+   "object": "coppermine:item/mill_gear_stage"
+  },
+  {
+   "object": "coppermine:item/nether_crucible_core"
+  },
+  {
+   "object": "coppermine:item/netherite_cartridge"
+  },
+  {
+   "object": "coppermine:item/netherite_fleck"
+  },
+  {
+   "object": "coppermine:item/netherite_mesh"
+  },
+  {
+   "object": "coppermine:item/obsidian_crucible_core"
+  },
+  {
+   "object": "coppermine:item/omni/base_0_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/base_0_metal"
+  },
+  {
+   "object": "coppermine:item/omni/base_1_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/base_1_metal"
+  },
+  {
+   "object": "coppermine:item/omni/base_2_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/base_2_metal"
+  },
+  {
+   "object": "coppermine:item/omni/base_3_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/base_3_metal"
+  },
+  {
+   "object": "coppermine:item/omni/base_4_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/base_4_metal"
+  },
+  {
+   "object": "coppermine:item/omni/broken_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/broken_metal"
+  },
+  {
+   "object": "coppermine:item/omni/chassis"
+  },
+  {
+   "object": "coppermine:item/omni/counterweight_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/counterweight_metal"
+  },
+  {
+   "object": "coppermine:item/omni/drive_metal"
+  },
+  {
+   "object": "coppermine:item/omni/engineering_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/engineering_metal"
+  },
+  {
+   "object": "coppermine:item/omni/hammer"
+  },
+  {
+   "object": "coppermine:item/omni/honed_1_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/honed_1_metal"
+  },
+  {
+   "object": "coppermine:item/omni/honed_2_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/honed_2_metal"
+  },
+  {
+   "object": "coppermine:item/omni/impact_1_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/impact_1_metal"
+  },
+  {
+   "object": "coppermine:item/omni/impact_2_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/impact_2_metal"
+  },
+  {
+   "object": "coppermine:item/omni/mode_link_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/mode_link_metal"
+  },
+  {
+   "object": "coppermine:item/omni/mode_path_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/mode_path_metal"
+  },
+  {
+   "object": "coppermine:item/omni/mode_shear_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/mode_shear_metal"
+  },
+  {
+   "object": "coppermine:item/omni/mode_strip_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/mode_strip_metal"
+  },
+  {
+   "object": "coppermine:item/omni/mode_survey_compass_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/mode_survey_compass_metal"
+  },
+  {
+   "object": "coppermine:item/omni/mode_survey_cord_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/mode_survey_cord_metal"
+  },
+  {
+   "object": "coppermine:item/omni/mode_till_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/mode_till_metal"
+  },
+  {
+   "object": "coppermine:item/omni/mode_wrench_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/mode_wrench_metal"
+  },
+  {
+   "object": "coppermine:item/omni/saw_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/saw_metal"
+  },
+  {
+   "object": "coppermine:item/omni/shearing_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/shearing_metal"
+  },
+  {
+   "object": "coppermine:item/omni/tilling_fixed"
+  },
+  {
+   "object": "coppermine:item/omni/tilling_metal"
+  },
+  {
+   "object": "coppermine:item/omni_tool_cracks"
+  },
+  {
+   "object": "coppermine:item/omni_tool_handle"
+  },
+  {
+   "object": "coppermine:item/omni_tool_head"
+  },
+  {
+   "object": "coppermine:item/order_ledger"
+  },
+  {
+   "object": "coppermine:item/packed_barrel_drawer"
+  },
+  {
+   "object": "coppermine:item/piercing_cartridge"
+  },
+  {
+   "object": "coppermine:item/porters_supper"
+  },
+  {
+   "object": "coppermine:item/precision_cog_core"
+  },
+  {
+   "object": "coppermine:item/precision_storage_matrix"
+  },
+  {
+   "object": "coppermine:item/quartz_chips"
+  },
+  {
+   "object": "coppermine:item/redstone_grit"
+  },
+  {
+   "object": "coppermine:item/resonant_belt_magnet"
+  },
+  {
+   "object": "coppermine:item/resonant_storage_matrix"
+  },
+  {
+   "object": "coppermine:item/rose_gold_ingot"
+  },
+  {
+   "object": "coppermine:item/rose_gold_nugget"
+  },
+  {
+   "object": "coppermine:item/rose_gold_storage_matrix"
+  },
+  {
+   "object": "coppermine:item/rotor_harness"
+  },
+  {
+   "object": "coppermine:item/saw_arbor"
+  },
+  {
+   "object": "coppermine:item/seed_patty"
+  },
+  {
+   "object": "coppermine:item/service_lining"
+  },
+  {
+   "object": "coppermine:item/shock_cartridge"
+  },
+  {
+   "object": "coppermine:item/shotgun/action"
+  },
+  {
+   "object": "coppermine:item/shotgun/barrel"
+  },
+  {
+   "object": "coppermine:item/shotgun/body"
+  },
+  {
+   "object": "coppermine:item/shotgun/broken"
+  },
+  {
+   "object": "coppermine:item/shotgun/cock_down"
+  },
+  {
+   "object": "coppermine:item/shotgun/cock_up"
+  },
+  {
+   "object": "coppermine:item/shotgun/core_bronze"
+  },
+  {
+   "object": "coppermine:item/shotgun/core_diamond"
+  },
+  {
+   "object": "coppermine:item/shotgun/core_iron"
+  },
+  {
+   "object": "coppermine:item/shotgun/core_netherite"
+  },
+  {
+   "object": "coppermine:item/shotgun/core_steel"
+  },
+  {
+   "object": "coppermine:item/shotgun/double"
+  },
+  {
+   "object": "coppermine:item/shotgun/gear"
+  },
+  {
+   "object": "coppermine:item/shotgun/loader"
+  },
+  {
+   "object": "coppermine:item/shotgun/mastery_3"
+  },
+  {
+   "object": "coppermine:item/shotgun/mastery_7"
+  },
+  {
+   "object": "coppermine:item/shotgun/repair"
+  },
+  {
+   "object": "coppermine:item/shotgun/sight"
+  },
+  {
+   "object": "coppermine:item/shotgun_double_barrel"
+  },
+  {
+   "object": "coppermine:item/six_stage_gear_train"
+  },
+  {
+   "object": "coppermine:item/solar_charge"
+  },
+  {
+   "object": "coppermine:item/spent_verdant_cartridge"
+  },
+  {
+   "object": "coppermine:item/spring_anklet"
+  },
+  {
+   "object": "coppermine:item/spring_cell"
+  },
+  {
+   "object": "coppermine:item/spring_cell_core"
+  },
+  {
+   "object": "coppermine:item/spring_cell_matrix"
+  },
+  {
+   "object": "coppermine:item/spring_expander"
+  },
+  {
+   "object": "coppermine:item/steel_cartridge"
+  },
+  {
+   "object": "coppermine:item/steel_ingot"
+  },
+  {
+   "object": "coppermine:item/steel_nugget"
+  },
+  {
+   "object": "coppermine:item/steel_storage_matrix"
+  },
+  {
+   "object": "coppermine:item/stone_hammer"
+  },
+  {
+   "object": "coppermine:item/storage_matrix"
+  },
+  {
+   "object": "coppermine:item/storage_upgrade"
+  },
+  {
+   "object": "coppermine:item/storage_upgrade_overlay"
+  },
+  {
+   "object": "coppermine:item/survey_cord"
+  },
+  {
+   "object": "coppermine:item/survey_lens"
+  },
+  {
+   "object": "coppermine:item/survey_receiver"
+  },
+  {
+   "object": "coppermine:item/tin_fines"
+  },
+  {
+   "object": "coppermine:item/tin_fines_pile"
+  },
+  {
+   "object": "coppermine:item/tin_ingot"
+  },
+  {
+   "object": "coppermine:item/tin_nugget"
+  },
+  {
+   "object": "coppermine:item/toasted_seedcake"
+  },
+  {
+   "object": "coppermine:item/tool_drive_bearing"
+  },
+  {
+   "object": "coppermine:item/toolmaking_module"
+  },
+  {
+   "object": "coppermine:item/tracer_cartridge"
+  },
+  {
+   "object": "coppermine:item/transit_node"
+  },
+  {
+   "object": "coppermine:item/uncured_leather"
+  },
+  {
+   "object": "coppermine:item/uranium_fleck"
+  },
+  {
+   "object": "coppermine:item/venom_cartridge"
+  },
+  {
+   "object": "coppermine:item/verdant_cartridge"
+  },
+  {
+   "object": "coppermine:item/washed_copper_grain"
+  },
+  {
+   "object": "coppermine:item/washed_copper_grain_pile"
+  },
+  {
+   "object": "coppermine:item/washed_gold_grain"
+  },
+  {
+   "object": "coppermine:item/washed_gold_grain_pile"
+  },
+  {
+   "object": "coppermine:item/washed_iron_grain"
+  },
+  {
+   "object": "coppermine:item/washed_iron_grain_pile"
+  },
+  {
+   "object": "coppermine:item/washed_tin_grain"
+  },
+  {
+   "object": "coppermine:item/washed_tin_grain_pile"
+  },
+  {
+   "object": "coppermine:item/washed_zinc_grain"
+  },
+  {
+   "object": "coppermine:item/washed_zinc_grain_pile"
+  },
+  {
+   "object": "coppermine:item/work_belt"
+  },
+  {
+   "object": "coppermine:item/workshop_coordinator"
+  },
+  {
+   "object": "coppermine:item/worldedit_wand"
+  },
+  {
+   "object": "coppermine:item/zinc_fines"
+  },
+  {
+   "object": "coppermine:item/zinc_fines_pile"
+  }
+ ]
+}

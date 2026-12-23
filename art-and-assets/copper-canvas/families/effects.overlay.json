@@ -1,0 +1,5 @@
+{
+  "id": "effects.overlay",
+  "kind": "guided",
+  "text": "Marks drawn over other blocks or items: cracks, damage stages, frost and similar overlays. Only the marks themselves, in the original's places; everything else stays empty."
+}

@@ -128,7 +128,9 @@ def packs(variants, base, out, size, sources):
         for resource, (path, record) in found.items():
             source = sources.image(resource)
             image = copper_canvas.edition(Image.open(path), record, source.width * size // 16, source)
-            image.save(target / copper_canvas.Sources.entry(resource))
+            entry = target / copper_canvas.Sources.entry(resource)
+            entry.parent.mkdir(parents=True, exist_ok=True)
+            image.save(entry)
         meta = json.loads((target / "pack.mcmeta").read_text(encoding="utf-8"))
         meta["pack"]["description"] = f"Copper & Canvas layout trial: {name}"
         (target / "pack.mcmeta").write_text(json.dumps(meta, indent=2), encoding="utf-8")

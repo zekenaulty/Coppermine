@@ -1,0 +1,344 @@
+{
+ "about": "Every coppermine block texture (#504 full pack), written by scripts/art/catalog.py. Object entries are painted from their descriptions; recolor and derive entries are rebuilt at pack time.",
+ "jobs": [
+  {
+   "object": "coppermine:block/advanced_compact_water_mill"
+  },
+  {
+   "object": "coppermine:block/advanced_heavy_water_mill"
+  },
+  {
+   "object": "coppermine:block/battery"
+  },
+  {
+   "object": "coppermine:block/bronze_block"
+  },
+  {
+   "object": "coppermine:block/clockwork_bearing"
+  },
+  {
+   "object": "coppermine:block/cobbleforge"
+  },
+  {
+   "object": "coppermine:block/column_order_plate"
+  },
+  {
+   "object": "coppermine:block/column_outlet_plate"
+  },
+  {
+   "object": "coppermine:block/compact_reactor"
+  },
+  {
+   "object": "coppermine:block/compact_water_mill"
+  },
+  {
+   "object": "coppermine:block/concentrated_glowstone_core_generator"
+  },
+  {
+   "object": "coppermine:block/concentrated_solar_generator"
+  },
+  {
+   "object": "coppermine:block/conduit_copper"
+  },
+  {
+   "object": "coppermine:block/conduit_copper_span"
+  },
+  {
+   "object": "coppermine:block/conduit_energy"
+  },
+  {
+   "object": "coppermine:block/conduit_fluid"
+  },
+  {
+   "object": "coppermine:block/conduit_forged"
+  },
+  {
+   "object": "coppermine:block/conduit_hallmark"
+  },
+  {
+   "object": "coppermine:block/conduit_heat"
+  },
+  {
+   "object": "coppermine:block/conduit_inner"
+  },
+  {
+   "object": "coppermine:block/conduit_inner_span"
+  },
+  {
+   "object": "coppermine:block/conduit_shaft"
+  },
+  {
+   "object": "coppermine:block/conduit_signal"
+  },
+  {
+   "object": "coppermine:block/conduit_window"
+  },
+  {
+   "object": "coppermine:block/conduit_window_span"
+  },
+  {
+   "object": "coppermine:block/copper_barrel"
+  },
+  {
+   "object": "coppermine:block/crucible_face_0"
+  },
+  {
+   "object": "coppermine:block/crucible_face_1"
+  },
+  {
+   "object": "coppermine:block/crucible_face_2"
+  },
+  {
+   "object": "coppermine:block/crucible_stone"
+  },
+  {
+   "object": "coppermine:block/crusher_drive_plate"
+  },
+  {
+   "object": "coppermine:block/crusher_drive_plate_active"
+  },
+  {
+   "object": "coppermine:block/crusher_drive_socket"
+  },
+  {
+   "object": "coppermine:block/crusher_drum_end"
+  },
+  {
+   "object": "coppermine:block/crusher_flutes_east"
+  },
+  {
+   "object": "coppermine:block/crusher_flutes_west"
+  },
+  {
+   "object": "coppermine:block/diamond_barrel"
+  },
+  {
+   "object": "coppermine:block/electric_lamp"
+  },
+  {
+   "object": "coppermine:block/electric_lantern"
+  },
+  {
+   "object": "coppermine:block/electric_torch"
+  },
+  {
+   "object": "coppermine:block/flax"
+  },
+  {
+   "object": "coppermine:block/freight_station"
+  },
+  {
+   "object": "coppermine:block/glowstone_core_generator"
+  },
+  {
+   "object": "coppermine:block/gold_barrel"
+  },
+  {
+   "object": "coppermine:block/heavy_water_mill"
+  },
+  {
+   "object": "coppermine:block/hydraulic_washing_chamber"
+  },
+  {
+   "object": "coppermine:block/index_forward"
+  },
+  {
+   "object": "coppermine:block/index_inverse"
+  },
+  {
+   "object": "coppermine:block/industrial_battery"
+  },
+  {
+   "object": "coppermine:block/industrial_compact_water_mill"
+  },
+  {
+   "object": "coppermine:block/industrial_heavy_water_mill"
+  },
+  {
+   "object": "coppermine:block/integrated_kiln"
+  },
+  {
+   "object": "coppermine:block/iron_barrel"
+  },
+  {
+   "object": "coppermine:block/master_battery"
+  },
+  {
+   "object": "coppermine:block/master_glowstone_core_generator"
+  },
+  {
+   "object": "coppermine:block/master_solar_generator"
+  },
+  {
+   "object": "coppermine:block/netherite_barrel"
+  },
+  {
+   "object": "coppermine:block/power/dynamo_lid"
+  },
+  {
+   "object": "coppermine:block/power/glow_core"
+  },
+  {
+   "object": "coppermine:block/power/glow_core_lit"
+  },
+  {
+   "object": "coppermine:block/power/glow_window"
+  },
+  {
+   "object": "coppermine:block/power/glow_window_lit"
+  },
+  {
+   "object": "coppermine:block/power/power_base"
+  },
+  {
+   "object": "coppermine:block/power/power_trim"
+  },
+  {
+   "object": "coppermine:block/processing_band"
+  },
+  {
+   "object": "coppermine:block/project_table"
+  },
+  {
+   "object": "coppermine:block/quarry_band"
+  },
+  {
+   "object": "coppermine:block/quarry_grate"
+  },
+  {
+   "object": "coppermine:block/quarry_iron"
+  },
+  {
+   "object": "coppermine:block/quarry_millstone"
+  },
+  {
+   "object": "coppermine:block/quarry_roll"
+  },
+  {
+   "object": "coppermine:block/radiant_glowstone_core_generator"
+  },
+  {
+   "object": "coppermine:block/radiant_solar_generator"
+  },
+  {
+   "object": "coppermine:block/red_alloy_wire"
+  },
+  {
+   "object": "coppermine:block/refinery_badge"
+  },
+  {
+   "object": "coppermine:block/refinery_badge_active"
+  },
+  {
+   "object": "coppermine:block/refinery_brass_weave"
+  },
+  {
+   "object": "coppermine:block/refinery_copper_weave"
+  },
+  {
+   "object": "coppermine:block/refinery_diamond_weave"
+  },
+  {
+   "object": "coppermine:block/refinery_fiber_weave"
+  },
+  {
+   "object": "coppermine:block/refinery_gold_weave"
+  },
+  {
+   "object": "coppermine:block/refinery_iron_weave"
+  },
+  {
+   "object": "coppermine:block/refinery_netherite_weave"
+  },
+  {
+   "object": "coppermine:block/reinforced_battery"
+  },
+  {
+   "object": "coppermine:block/roller_arrow_left"
+  },
+  {
+   "object": "coppermine:block/roller_arrow_left_active"
+  },
+  {
+   "object": "coppermine:block/roller_arrow_right"
+  },
+  {
+   "object": "coppermine:block/roller_arrow_right_active"
+  },
+  {
+   "object": "coppermine:block/rose_gold_block"
+  },
+  {
+   "object": "coppermine:block/simple_lamp"
+  },
+  {
+   "object": "coppermine:block/solar_generator"
+  },
+  {
+   "object": "coppermine:block/steel_block"
+  },
+  {
+   "object": "coppermine:block/storage/copper_tin_barrel_bottom"
+  },
+  {
+   "object": "coppermine:block/storage/copper_tin_barrel_side"
+  },
+  {
+   "object": "coppermine:block/storage/copper_tin_barrel_top"
+  },
+  {
+   "object": "coppermine:block/storage/copper_zinc_barrel_bottom"
+  },
+  {
+   "object": "coppermine:block/storage/copper_zinc_barrel_side"
+  },
+  {
+   "object": "coppermine:block/storage/copper_zinc_barrel_top"
+  },
+  {
+   "object": "coppermine:block/storage/gold_rose_gold_barrel_bottom"
+  },
+  {
+   "object": "coppermine:block/storage/gold_rose_gold_barrel_side"
+  },
+  {
+   "object": "coppermine:block/storage/gold_rose_gold_barrel_top"
+  },
+  {
+   "object": "coppermine:block/storage/gold_steel_barrel_bottom"
+  },
+  {
+   "object": "coppermine:block/storage/gold_steel_barrel_side"
+  },
+  {
+   "object": "coppermine:block/storage/gold_steel_barrel_top"
+  },
+  {
+   "object": "coppermine:block/storage/iron_brass_barrel_bottom"
+  },
+  {
+   "object": "coppermine:block/storage/iron_brass_barrel_side"
+  },
+  {
+   "object": "coppermine:block/storage/iron_brass_barrel_top"
+  },
+  {
+   "object": "coppermine:block/storage/iron_bronze_barrel_bottom"
+  },
+  {
+   "object": "coppermine:block/storage/iron_bronze_barrel_side"
+  },
+  {
+   "object": "coppermine:block/storage/iron_bronze_barrel_top"
+  },
+  {
+   "object": "coppermine:block/thermal_exchanger"
+  },
+  {
+   "object": "coppermine:block/tin_block"
+  },
+  {
+   "object": "coppermine:block/village_noticeboard"
+  }
+ ]
+}

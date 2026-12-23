@@ -1,0 +1,1682 @@
+{
+ "about": "Every minecraft item texture (#504 full pack), written by scripts/art/catalog.py. Object entries are painted from their descriptions; recolor and derive entries are rebuilt at pack time.",
+ "jobs": [
+  {
+   "object": "minecraft:item/amethyst_shard"
+  },
+  {
+   "object": "minecraft:item/angler_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/apple"
+  },
+  {
+   "object": "minecraft:item/archer_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/armadillo_scute"
+  },
+  {
+   "object": "minecraft:item/armor_stand"
+  },
+  {
+   "object": "minecraft:item/arms_up_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/arrow"
+  },
+  {
+   "object": "minecraft:item/axolotl_bucket"
+  },
+  {
+   "object": "minecraft:item/baked_potato"
+  },
+  {
+   "object": "minecraft:item/bamboo_chest_raft"
+  },
+  {
+   "object": "minecraft:item/bamboo_raft"
+  },
+  {
+   "object": "minecraft:item/beef"
+  },
+  {
+   "object": "minecraft:item/beetroot"
+  },
+  {
+   "object": "minecraft:item/beetroot_seeds"
+  },
+  {
+   "object": "minecraft:item/beetroot_soup"
+  },
+  {
+   "object": "minecraft:item/black_dye"
+  },
+  {
+   "object": "minecraft:item/blade_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/blaze_powder"
+  },
+  {
+   "object": "minecraft:item/blaze_rod"
+  },
+  {
+   "object": "minecraft:item/blue_dye"
+  },
+  {
+   "object": "minecraft:item/bolt_armor_trim_smithing_template"
+  },
+  {
+   "object": "minecraft:item/bone"
+  },
+  {
+   "object": "minecraft:item/bone_meal"
+  },
+  {
+   "object": "minecraft:item/book"
+  },
+  {
+   "object": "minecraft:item/bow"
+  },
+  {
+   "object": "minecraft:item/bow_pulling_0"
+  },
+  {
+   "object": "minecraft:item/bow_pulling_1"
+  },
+  {
+   "object": "minecraft:item/bow_pulling_2"
+  },
+  {
+   "object": "minecraft:item/bowl"
+  },
+  {
+   "object": "minecraft:item/bread"
+  },
+  {
+   "object": "minecraft:item/breeze_rod"
+  },
+  {
+   "object": "minecraft:item/brewer_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/brick"
+  },
+  {
+   "object": "minecraft:item/broken_elytra"
+  },
+  {
+   "object": "minecraft:item/brown_dye"
+  },
+  {
+   "object": "minecraft:item/brush"
+  },
+  {
+   "object": "minecraft:item/bucket"
+  },
+  {
+   "object": "minecraft:item/bundle"
+  },
+  {
+   "object": "minecraft:item/bundle_filled"
+  },
+  {
+   "object": "minecraft:item/burn_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/carrot"
+  },
+  {
+   "object": "minecraft:item/carrot_on_a_stick"
+  },
+  {
+   "object": "minecraft:item/chainmail_boots"
+  },
+  {
+   "object": "minecraft:item/chainmail_chestplate"
+  },
+  {
+   "object": "minecraft:item/chainmail_helmet"
+  },
+  {
+   "object": "minecraft:item/chainmail_leggings"
+  },
+  {
+   "object": "minecraft:item/charcoal"
+  },
+  {
+   "object": "minecraft:item/chest_minecart"
+  },
+  {
+   "object": "minecraft:item/chicken"
+  },
+  {
+   "object": "minecraft:item/chorus_fruit"
+  },
+  {
+   "object": "minecraft:item/clay_ball"
+  },
+  {
+   "object": "minecraft:item/clock"
+  },
+  {
+   "object": "minecraft:item/clock_01"
+  },
+  {
+   "object": "minecraft:item/clock_02"
+  },
+  {
+   "object": "minecraft:item/clock_03"
+  },
+  {
+   "object": "minecraft:item/clock_04"
+  },
+  {
+   "object": "minecraft:item/clock_05"
+  },
+  {
+   "object": "minecraft:item/clock_06"
+  },
+  {
+   "object": "minecraft:item/clock_07"
+  },
+  {
+   "object": "minecraft:item/clock_08"
+  },
+  {
+   "object": "minecraft:item/clock_09"
+  },
+  {
+   "object": "minecraft:item/clock_10"
+  },
+  {
+   "object": "minecraft:item/clock_11"
+  },
+  {
+   "object": "minecraft:item/clock_12"
+  },
+  {
+   "object": "minecraft:item/clock_13"
+  },
+  {
+   "object": "minecraft:item/clock_14"
+  },
+  {
+   "object": "minecraft:item/clock_15"
+  },
+  {
+   "object": "minecraft:item/clock_16"
+  },
+  {
+   "object": "minecraft:item/clock_17"
+  },
+  {
+   "object": "minecraft:item/clock_18"
+  },
+  {
+   "object": "minecraft:item/clock_19"
+  },
+  {
+   "object": "minecraft:item/clock_20"
+  },
+  {
+   "object": "minecraft:item/clock_21"
+  },
+  {
+   "object": "minecraft:item/clock_22"
+  },
+  {
+   "object": "minecraft:item/clock_23"
+  },
+  {
+   "object": "minecraft:item/clock_24"
+  },
+  {
+   "object": "minecraft:item/clock_25"
+  },
+  {
+   "object": "minecraft:item/clock_26"
+  },
+  {
+   "object": "minecraft:item/clock_27"
+  },
+  {
+   "object": "minecraft:item/clock_28"
+  },
+  {
+   "object": "minecraft:item/clock_29"
+  },
+  {
+   "object": "minecraft:item/clock_30"
+  },
+  {
+   "object": "minecraft:item/clock_31"
+  },
+  {
+   "object": "minecraft:item/clock_32"
+  },
+  {
+   "object": "minecraft:item/clock_33"
+  },
+  {
+   "object": "minecraft:item/clock_34"
+  },
+  {
+   "object": "minecraft:item/clock_35"
+  },
+  {
+   "object": "minecraft:item/clock_36"
+  },
+  {
+   "object": "minecraft:item/clock_37"
+  },
+  {
+   "object": "minecraft:item/clock_38"
+  },
+  {
+   "object": "minecraft:item/clock_39"
+  },
+  {
+   "object": "minecraft:item/clock_40"
+  },
+  {
+   "object": "minecraft:item/clock_41"
+  },
+  {
+   "object": "minecraft:item/clock_42"
+  },
+  {
+   "object": "minecraft:item/clock_43"
+  },
+  {
+   "object": "minecraft:item/clock_44"
+  },
+  {
+   "object": "minecraft:item/clock_45"
+  },
+  {
+   "object": "minecraft:item/clock_46"
+  },
+  {
+   "object": "minecraft:item/clock_47"
+  },
+  {
+   "object": "minecraft:item/clock_48"
+  },
+  {
+   "object": "minecraft:item/clock_49"
+  },
+  {
+   "object": "minecraft:item/clock_50"
+  },
+  {
+   "object": "minecraft:item/clock_51"
+  },
+  {
+   "object": "minecraft:item/clock_52"
+  },
+  {
+   "object": "minecraft:item/clock_53"
+  },
+  {
+   "object": "minecraft:item/clock_54"
+  },
+  {
+   "object": "minecraft:item/clock_55"
+  },
+  {
+   "object": "minecraft:item/clock_56"
+  },
+  {
+   "object": "minecraft:item/clock_57"
+  },
+  {
+   "object": "minecraft:item/clock_58"
+  },
+  {
+   "object": "minecraft:item/clock_59"
+  },
+  {
+   "object": "minecraft:item/clock_60"
+  },
+  {
+   "object": "minecraft:item/clock_61"
+  },
+  {
+   "object": "minecraft:item/clock_62"
+  },
+  {
+   "object": "minecraft:item/clock_63"
+  },
+  {
+   "object": "minecraft:item/coal"
+  },
+  {
+   "object": "minecraft:item/coast_armor_trim_smithing_template"
+  },
+  {
+   "object": "minecraft:item/cocoa_beans"
+  },
+  {
+   "object": "minecraft:item/cod"
+  },
+  {
+   "object": "minecraft:item/cod_bucket"
+  },
+  {
+   "object": "minecraft:item/command_block_minecart"
+  },
+  {
+   "object": "minecraft:item/compass"
+  },
+  {
+   "object": "minecraft:item/compass_00"
+  },
+  {
+   "object": "minecraft:item/compass_01"
+  },
+  {
+   "object": "minecraft:item/compass_02"
+  },
+  {
+   "object": "minecraft:item/compass_03"
+  },
+  {
+   "object": "minecraft:item/compass_04"
+  },
+  {
+   "object": "minecraft:item/compass_05"
+  },
+  {
+   "object": "minecraft:item/compass_06"
+  },
+  {
+   "object": "minecraft:item/compass_07"
+  },
+  {
+   "object": "minecraft:item/compass_08"
+  },
+  {
+   "object": "minecraft:item/compass_09"
+  },
+  {
+   "object": "minecraft:item/compass_10"
+  },
+  {
+   "object": "minecraft:item/compass_11"
+  },
+  {
+   "object": "minecraft:item/compass_12"
+  },
+  {
+   "object": "minecraft:item/compass_13"
+  },
+  {
+   "object": "minecraft:item/compass_14"
+  },
+  {
+   "object": "minecraft:item/compass_15"
+  },
+  {
+   "object": "minecraft:item/compass_17"
+  },
+  {
+   "object": "minecraft:item/compass_18"
+  },
+  {
+   "object": "minecraft:item/compass_19"
+  },
+  {
+   "object": "minecraft:item/compass_20"
+  },
+  {
+   "object": "minecraft:item/compass_21"
+  },
+  {
+   "object": "minecraft:item/compass_22"
+  },
+  {
+   "object": "minecraft:item/compass_23"
+  },
+  {
+   "object": "minecraft:item/compass_24"
+  },
+  {
+   "object": "minecraft:item/compass_25"
+  },
+  {
+   "object": "minecraft:item/compass_26"
+  },
+  {
+   "object": "minecraft:item/compass_27"
+  },
+  {
+   "object": "minecraft:item/compass_28"
+  },
+  {
+   "object": "minecraft:item/compass_29"
+  },
+  {
+   "object": "minecraft:item/compass_30"
+  },
+  {
+   "object": "minecraft:item/compass_31"
+  },
+  {
+   "object": "minecraft:item/cooked_beef"
+  },
+  {
+   "object": "minecraft:item/cooked_chicken"
+  },
+  {
+   "object": "minecraft:item/cooked_cod"
+  },
+  {
+   "object": "minecraft:item/cooked_mutton"
+  },
+  {
+   "object": "minecraft:item/cooked_porkchop"
+  },
+  {
+   "object": "minecraft:item/cooked_rabbit"
+  },
+  {
+   "object": "minecraft:item/cooked_salmon"
+  },
+  {
+   "object": "minecraft:item/cookie"
+  },
+  {
+   "object": "minecraft:item/copper_ingot"
+  },
+  {
+   "object": "minecraft:item/creeper_banner_pattern"
+  },
+  {
+   "object": "minecraft:item/crossbow"
+  },
+  {
+   "object": "minecraft:item/crossbow_arrow"
+  },
+  {
+   "object": "minecraft:item/crossbow_firework"
+  },
+  {
+   "object": "minecraft:item/crossbow_pulling_0"
+  },
+  {
+   "object": "minecraft:item/crossbow_pulling_1"
+  },
+  {
+   "object": "minecraft:item/crossbow_pulling_2"
+  },
+  {
+   "object": "minecraft:item/cyan_dye"
+  },
+  {
+   "object": "minecraft:item/danger_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/diamond"
+  },
+  {
+   "object": "minecraft:item/diamond_axe"
+  },
+  {
+   "object": "minecraft:item/diamond_boots"
+  },
+  {
+   "object": "minecraft:item/diamond_chestplate"
+  },
+  {
+   "object": "minecraft:item/diamond_helmet"
+  },
+  {
+   "object": "minecraft:item/diamond_hoe"
+  },
+  {
+   "object": "minecraft:item/diamond_horse_armor"
+  },
+  {
+   "object": "minecraft:item/diamond_leggings"
+  },
+  {
+   "object": "minecraft:item/diamond_pickaxe"
+  },
+  {
+   "object": "minecraft:item/diamond_shovel"
+  },
+  {
+   "object": "minecraft:item/diamond_sword"
+  },
+  {
+   "object": "minecraft:item/disc_fragment_5"
+  },
+  {
+   "object": "minecraft:item/dragon_breath"
+  },
+  {
+   "object": "minecraft:item/dried_kelp"
+  },
+  {
+   "object": "minecraft:item/dune_armor_trim_smithing_template"
+  },
+  {
+   "object": "minecraft:item/echo_shard"
+  },
+  {
+   "object": "minecraft:item/egg"
+  },
+  {
+   "object": "minecraft:item/elytra"
+  },
+  {
+   "object": "minecraft:item/emerald"
+  },
+  {
+   "object": "minecraft:item/empty_armor_slot_boots"
+  },
+  {
+   "object": "minecraft:item/empty_armor_slot_chestplate"
+  },
+  {
+   "object": "minecraft:item/empty_armor_slot_helmet"
+  },
+  {
+   "object": "minecraft:item/empty_armor_slot_leggings"
+  },
+  {
+   "object": "minecraft:item/empty_armor_slot_shield"
+  },
+  {
+   "object": "minecraft:item/empty_slot_amethyst_shard"
+  },
+  {
+   "object": "minecraft:item/empty_slot_axe"
+  },
+  {
+   "object": "minecraft:item/empty_slot_diamond"
+  },
+  {
+   "object": "minecraft:item/empty_slot_emerald"
+  },
+  {
+   "object": "minecraft:item/empty_slot_hoe"
+  },
+  {
+   "object": "minecraft:item/empty_slot_ingot"
+  },
+  {
+   "object": "minecraft:item/empty_slot_lapis_lazuli"
+  },
+  {
+   "object": "minecraft:item/empty_slot_pickaxe"
+  },
+  {
+   "object": "minecraft:item/empty_slot_quartz"
+  },
+  {
+   "object": "minecraft:item/empty_slot_redstone_dust"
+  },
+  {
+   "object": "minecraft:item/empty_slot_shovel"
+  },
+  {
+   "object": "minecraft:item/empty_slot_smithing_template_armor_trim"
+  },
+  {
+   "object": "minecraft:item/empty_slot_smithing_template_netherite_upgrade"
+  },
+  {
+   "object": "minecraft:item/empty_slot_sword"
+  },
+  {
+   "object": "minecraft:item/enchanted_book"
+  },
+  {
+   "object": "minecraft:item/end_crystal"
+  },
+  {
+   "object": "minecraft:item/ender_eye"
+  },
+  {
+   "object": "minecraft:item/ender_pearl"
+  },
+  {
+   "object": "minecraft:item/experience_bottle"
+  },
+  {
+   "object": "minecraft:item/explorer_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/eye_armor_trim_smithing_template"
+  },
+  {
+   "object": "minecraft:item/feather"
+  },
+  {
+   "object": "minecraft:item/fermented_spider_eye"
+  },
+  {
+   "object": "minecraft:item/filled_map"
+  },
+  {
+   "object": "minecraft:item/fire_charge"
+  },
+  {
+   "object": "minecraft:item/firework_rocket"
+  },
+  {
+   "object": "minecraft:item/firework_star"
+  },
+  {
+   "object": "minecraft:item/fishing_rod"
+  },
+  {
+   "object": "minecraft:item/fishing_rod_cast"
+  },
+  {
+   "object": "minecraft:item/flint"
+  },
+  {
+   "object": "minecraft:item/flint_and_steel"
+  },
+  {
+   "object": "minecraft:item/flow_armor_trim_smithing_template"
+  },
+  {
+   "object": "minecraft:item/flow_banner_pattern"
+  },
+  {
+   "object": "minecraft:item/flow_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/flower_banner_pattern"
+  },
+  {
+   "object": "minecraft:item/friend_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/furnace_minecart"
+  },
+  {
+   "object": "minecraft:item/ghast_tear"
+  },
+  {
+   "object": "minecraft:item/glass_bottle"
+  },
+  {
+   "object": "minecraft:item/glistering_melon_slice"
+  },
+  {
+   "object": "minecraft:item/globe_banner_pattern"
+  },
+  {
+   "object": "minecraft:item/glow_berries"
+  },
+  {
+   "object": "minecraft:item/glow_ink_sac"
+  },
+  {
+   "object": "minecraft:item/glowstone_dust"
+  },
+  {
+   "object": "minecraft:item/goat_horn"
+  },
+  {
+   "object": "minecraft:item/gold_ingot"
+  },
+  {
+   "object": "minecraft:item/gold_nugget"
+  },
+  {
+   "object": "minecraft:item/golden_apple"
+  },
+  {
+   "object": "minecraft:item/golden_axe"
+  },
+  {
+   "object": "minecraft:item/golden_boots"
+  },
+  {
+   "object": "minecraft:item/golden_carrot"
+  },
+  {
+   "object": "minecraft:item/golden_chestplate"
+  },
+  {
+   "object": "minecraft:item/golden_helmet"
+  },
+  {
+   "object": "minecraft:item/golden_hoe"
+  },
+  {
+   "object": "minecraft:item/golden_horse_armor"
+  },
+  {
+   "object": "minecraft:item/golden_leggings"
+  },
+  {
+   "object": "minecraft:item/golden_pickaxe"
+  },
+  {
+   "object": "minecraft:item/golden_shovel"
+  },
+  {
+   "object": "minecraft:item/golden_sword"
+  },
+  {
+   "object": "minecraft:item/gray_dye"
+  },
+  {
+   "object": "minecraft:item/green_dye"
+  },
+  {
+   "object": "minecraft:item/gunpowder"
+  },
+  {
+   "object": "minecraft:item/guster_banner_pattern"
+  },
+  {
+   "object": "minecraft:item/guster_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/heart_of_the_sea"
+  },
+  {
+   "object": "minecraft:item/heart_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/heartbreak_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/honey_bottle"
+  },
+  {
+   "object": "minecraft:item/honeycomb"
+  },
+  {
+   "object": "minecraft:item/hopper_minecart"
+  },
+  {
+   "object": "minecraft:item/host_armor_trim_smithing_template"
+  },
+  {
+   "object": "minecraft:item/howl_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/ink_sac"
+  },
+  {
+   "object": "minecraft:item/iron_axe"
+  },
+  {
+   "object": "minecraft:item/iron_boots"
+  },
+  {
+   "object": "minecraft:item/iron_chestplate"
+  },
+  {
+   "object": "minecraft:item/iron_helmet"
+  },
+  {
+   "object": "minecraft:item/iron_hoe"
+  },
+  {
+   "object": "minecraft:item/iron_horse_armor"
+  },
+  {
+   "object": "minecraft:item/iron_ingot"
+  },
+  {
+   "object": "minecraft:item/iron_leggings"
+  },
+  {
+   "object": "minecraft:item/iron_nugget"
+  },
+  {
+   "object": "minecraft:item/iron_pickaxe"
+  },
+  {
+   "object": "minecraft:item/iron_shovel"
+  },
+  {
+   "object": "minecraft:item/iron_sword"
+  },
+  {
+   "object": "minecraft:item/knowledge_book"
+  },
+  {
+   "object": "minecraft:item/lapis_lazuli"
+  },
+  {
+   "object": "minecraft:item/lava_bucket"
+  },
+  {
+   "object": "minecraft:item/lead"
+  },
+  {
+   "object": "minecraft:item/leather"
+  },
+  {
+   "object": "minecraft:item/leather_boots"
+  },
+  {
+   "object": "minecraft:item/leather_chestplate"
+  },
+  {
+   "object": "minecraft:item/leather_helmet"
+  },
+  {
+   "object": "minecraft:item/leather_horse_armor"
+  },
+  {
+   "object": "minecraft:item/leather_leggings"
+  },
+  {
+   "object": "minecraft:item/light_blue_dye"
+  },
+  {
+   "object": "minecraft:item/light_gray_dye"
+  },
+  {
+   "object": "minecraft:item/lime_dye"
+  },
+  {
+   "object": "minecraft:item/lingering_potion"
+  },
+  {
+   "object": "minecraft:item/mace"
+  },
+  {
+   "object": "minecraft:item/magenta_dye"
+  },
+  {
+   "object": "minecraft:item/magma_cream"
+  },
+  {
+   "object": "minecraft:item/map"
+  },
+  {
+   "object": "minecraft:item/melon_seeds"
+  },
+  {
+   "object": "minecraft:item/melon_slice"
+  },
+  {
+   "object": "minecraft:item/milk_bucket"
+  },
+  {
+   "object": "minecraft:item/minecart"
+  },
+  {
+   "object": "minecraft:item/miner_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/mojang_banner_pattern"
+  },
+  {
+   "object": "minecraft:item/mourner_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/mushroom_stew"
+  },
+  {
+   "object": "minecraft:item/music_disc_11"
+  },
+  {
+   "object": "minecraft:item/music_disc_13"
+  },
+  {
+   "object": "minecraft:item/music_disc_5"
+  },
+  {
+   "object": "minecraft:item/music_disc_blocks"
+  },
+  {
+   "object": "minecraft:item/music_disc_cat"
+  },
+  {
+   "object": "minecraft:item/music_disc_chirp"
+  },
+  {
+   "object": "minecraft:item/music_disc_creator"
+  },
+  {
+   "object": "minecraft:item/music_disc_creator_music_box"
+  },
+  {
+   "object": "minecraft:item/music_disc_far"
+  },
+  {
+   "object": "minecraft:item/music_disc_mall"
+  },
+  {
+   "object": "minecraft:item/music_disc_mellohi"
+  },
+  {
+   "object": "minecraft:item/music_disc_otherside"
+  },
+  {
+   "object": "minecraft:item/music_disc_pigstep"
+  },
+  {
+   "object": "minecraft:item/music_disc_precipice"
+  },
+  {
+   "object": "minecraft:item/music_disc_relic"
+  },
+  {
+   "object": "minecraft:item/music_disc_stal"
+  },
+  {
+   "object": "minecraft:item/music_disc_strad"
+  },
+  {
+   "object": "minecraft:item/music_disc_wait"
+  },
+  {
+   "object": "minecraft:item/music_disc_ward"
+  },
+  {
+   "object": "minecraft:item/mutton"
+  },
+  {
+   "object": "minecraft:item/name_tag"
+  },
+  {
+   "object": "minecraft:item/nautilus_shell"
+  },
+  {
+   "object": "minecraft:item/nether_brick"
+  },
+  {
+   "object": "minecraft:item/nether_star"
+  },
+  {
+   "object": "minecraft:item/netherite_axe"
+  },
+  {
+   "object": "minecraft:item/netherite_boots"
+  },
+  {
+   "object": "minecraft:item/netherite_chestplate"
+  },
+  {
+   "object": "minecraft:item/netherite_helmet"
+  },
+  {
+   "object": "minecraft:item/netherite_hoe"
+  },
+  {
+   "object": "minecraft:item/netherite_ingot"
+  },
+  {
+   "object": "minecraft:item/netherite_leggings"
+  },
+  {
+   "object": "minecraft:item/netherite_pickaxe"
+  },
+  {
+   "object": "minecraft:item/netherite_scrap"
+  },
+  {
+   "object": "minecraft:item/netherite_shovel"
+  },
+  {
+   "object": "minecraft:item/netherite_sword"
+  },
+  {
+   "object": "minecraft:item/netherite_upgrade_smithing_template"
+  },
+  {
+   "object": "minecraft:item/oak_boat"
+  },
+  {
+   "object": "minecraft:item/oak_chest_boat"
+  },
+  {
+   "object": "minecraft:item/ominous_bottle"
+  },
+  {
+   "object": "minecraft:item/ominous_trial_key"
+  },
+  {
+   "object": "minecraft:item/orange_dye"
+  },
+  {
+   "object": "minecraft:item/painting"
+  },
+  {
+   "object": "minecraft:item/paper"
+  },
+  {
+   "object": "minecraft:item/phantom_membrane"
+  },
+  {
+   "object": "minecraft:item/piglin_banner_pattern"
+  },
+  {
+   "object": "minecraft:item/pink_dye"
+  },
+  {
+   "object": "minecraft:item/pitcher_pod"
+  },
+  {
+   "object": "minecraft:item/plenty_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/poisonous_potato"
+  },
+  {
+   "object": "minecraft:item/popped_chorus_fruit"
+  },
+  {
+   "object": "minecraft:item/porkchop"
+  },
+  {
+   "object": "minecraft:item/potato"
+  },
+  {
+   "object": "minecraft:item/potion"
+  },
+  {
+   "object": "minecraft:item/powder_snow_bucket"
+  },
+  {
+   "object": "minecraft:item/prismarine_crystals"
+  },
+  {
+   "object": "minecraft:item/prismarine_shard"
+  },
+  {
+   "object": "minecraft:item/prize_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/pufferfish"
+  },
+  {
+   "object": "minecraft:item/pufferfish_bucket"
+  },
+  {
+   "object": "minecraft:item/pumpkin_pie"
+  },
+  {
+   "object": "minecraft:item/pumpkin_seeds"
+  },
+  {
+   "object": "minecraft:item/purple_dye"
+  },
+  {
+   "object": "minecraft:item/quartz"
+  },
+  {
+   "object": "minecraft:item/rabbit"
+  },
+  {
+   "object": "minecraft:item/rabbit_foot"
+  },
+  {
+   "object": "minecraft:item/rabbit_hide"
+  },
+  {
+   "object": "minecraft:item/rabbit_stew"
+  },
+  {
+   "object": "minecraft:item/raiser_armor_trim_smithing_template"
+  },
+  {
+   "object": "minecraft:item/raw_copper"
+  },
+  {
+   "object": "minecraft:item/raw_gold"
+  },
+  {
+   "object": "minecraft:item/raw_iron"
+  },
+  {
+   "object": "minecraft:item/recovery_compass"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_00"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_01"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_02"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_03"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_04"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_05"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_06"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_07"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_08"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_09"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_10"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_11"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_12"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_13"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_14"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_15"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_17"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_18"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_19"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_20"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_21"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_22"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_23"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_24"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_25"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_26"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_27"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_28"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_29"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_30"
+  },
+  {
+   "object": "minecraft:item/recovery_compass_31"
+  },
+  {
+   "object": "minecraft:item/red_dye"
+  },
+  {
+   "object": "minecraft:item/redstone"
+  },
+  {
+   "object": "minecraft:item/rib_armor_trim_smithing_template"
+  },
+  {
+   "object": "minecraft:item/rotten_flesh"
+  },
+  {
+   "object": "minecraft:item/saddle"
+  },
+  {
+   "object": "minecraft:item/salmon"
+  },
+  {
+   "object": "minecraft:item/salmon_bucket"
+  },
+  {
+   "object": "minecraft:item/scrape_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/sentry_armor_trim_smithing_template"
+  },
+  {
+   "object": "minecraft:item/shaper_armor_trim_smithing_template"
+  },
+  {
+   "object": "minecraft:item/sheaf_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/shears"
+  },
+  {
+   "object": "minecraft:item/shelter_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/shulker_shell"
+  },
+  {
+   "object": "minecraft:item/silence_armor_trim_smithing_template"
+  },
+  {
+   "object": "minecraft:item/skull_banner_pattern"
+  },
+  {
+   "object": "minecraft:item/skull_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/slime_ball"
+  },
+  {
+   "object": "minecraft:item/snort_pottery_sherd"
+  },
+  {
+   "object": "minecraft:item/snout_armor_trim_smithing_template"
+  },
+  {
+   "object": "minecraft:item/snowball"
+  },
+  {
+   "object": "minecraft:item/spawn_egg"
+  },
+  {
+   "object": "minecraft:item/spawn_egg_overlay"
+  },
+  {
+   "object": "minecraft:item/spectral_arrow"
+  },
+  {
+   "object": "minecraft:item/spider_eye"
+  },
+  {
+   "object": "minecraft:item/spire_armor_trim_smithing_template"
+  },
+  {
+   "object": "minecraft:item/splash_potion"
+  },
+  {
+   "object": "minecraft:item/spyglass"
+  },
+  {
+   "object": "minecraft:item/spyglass_model"
+  },
+  {
+   "object": "minecraft:item/stick"
+  },
+  {
+   "object": "minecraft:item/stone_axe"
+  },
+  {
+   "object": "minecraft:item/stone_hoe"
+  },
+  {
+   "object": "minecraft:item/stone_pickaxe"
+  },
+  {
+   "object": "minecraft:item/stone_shovel"
+  },
+  {
+   "object": "minecraft:item/stone_sword"
+  },
+  {
+   "object": "minecraft:item/string"
+  },
+  {
+   "object": "minecraft:item/sugar"
+  },
+  {
+   "object": "minecraft:item/suspicious_stew"
+  },
+  {
+   "object": "minecraft:item/sweet_berries"
+  },
+  {
+   "object": "minecraft:item/tadpole_bucket"
+  },
+  {
+   "object": "minecraft:item/tide_armor_trim_smithing_template"
+  },
+  {
+   "object": "minecraft:item/tipped_arrow"
+  },
+  {
+   "object": "minecraft:item/tnt_minecart"
+  },
+  {
+   "object": "minecraft:item/torchflower_seeds"
+  },
+  {
+   "object": "minecraft:item/totem_of_undying"
+  },
+  {
+   "object": "minecraft:item/trial_key"
+  },
+  {
+   "object": "minecraft:item/trident"
+  },
+  {
+   "object": "minecraft:item/tropical_fish"
+  },
+  {
+   "object": "minecraft:item/tropical_fish_bucket"
+  },
+  {
+   "object": "minecraft:item/turtle_helmet"
+  },
+  {
+   "object": "minecraft:item/turtle_scute"
+  },
+  {
+   "object": "minecraft:item/vex_armor_trim_smithing_template"
+  },
+  {
+   "object": "minecraft:item/ward_armor_trim_smithing_template"
+  },
+  {
+   "object": "minecraft:item/warped_fungus_on_a_stick"
+  },
+  {
+   "object": "minecraft:item/water_bucket"
+  },
+  {
+   "object": "minecraft:item/wayfinder_armor_trim_smithing_template"
+  },
+  {
+   "object": "minecraft:item/wheat_seeds"
+  },
+  {
+   "object": "minecraft:item/white_dye"
+  },
+  {
+   "object": "minecraft:item/wild_armor_trim_smithing_template"
+  },
+  {
+   "object": "minecraft:item/wind_charge"
+  },
+  {
+   "object": "minecraft:item/wolf_armor"
+  },
+  {
+   "object": "minecraft:item/wooden_axe"
+  },
+  {
+   "object": "minecraft:item/wooden_hoe"
+  },
+  {
+   "object": "minecraft:item/wooden_pickaxe"
+  },
+  {
+   "object": "minecraft:item/wooden_shovel"
+  },
+  {
+   "object": "minecraft:item/wooden_sword"
+  },
+  {
+   "object": "minecraft:item/writable_book"
+  },
+  {
+   "object": "minecraft:item/written_book"
+  },
+  {
+   "object": "minecraft:item/yellow_dye"
+  },
+  {
+   "target": "minecraft:item/acacia_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_boat"
+  },
+  {
+   "target": "minecraft:item/acacia_chest_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_chest_boat"
+  },
+  {
+   "target": "minecraft:item/acacia_hanging_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_hanging_sign"
+  },
+  {
+   "target": "minecraft:item/acacia_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_sign"
+  },
+  {
+   "target": "minecraft:item/bamboo_hanging_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_hanging_sign"
+  },
+  {
+   "target": "minecraft:item/birch_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_boat"
+  },
+  {
+   "target": "minecraft:item/birch_chest_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_chest_boat"
+  },
+  {
+   "target": "minecraft:item/birch_hanging_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_hanging_sign"
+  },
+  {
+   "target": "minecraft:item/black_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/blue_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/brown_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/cherry_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_boat"
+  },
+  {
+   "target": "minecraft:item/cherry_chest_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_chest_boat"
+  },
+  {
+   "target": "minecraft:item/cherry_hanging_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_hanging_sign"
+  },
+  {
+   "target": "minecraft:item/cherry_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_sign"
+  },
+  {
+   "target": "minecraft:item/crimson_hanging_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_hanging_sign"
+  },
+  {
+   "target": "minecraft:item/crimson_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_sign"
+  },
+  {
+   "target": "minecraft:item/cyan_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/dark_oak_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_boat"
+  },
+  {
+   "target": "minecraft:item/dark_oak_chest_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_chest_boat"
+  },
+  {
+   "target": "minecraft:item/exposed_copper_door",
+   "kind": "recolor",
+   "from": "minecraft:item/copper_door"
+  },
+  {
+   "target": "minecraft:item/gray_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/green_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/jungle_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_boat"
+  },
+  {
+   "target": "minecraft:item/jungle_chest_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_chest_boat"
+  },
+  {
+   "target": "minecraft:item/jungle_hanging_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_hanging_sign"
+  },
+  {
+   "target": "minecraft:item/jungle_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_sign"
+  },
+  {
+   "target": "minecraft:item/light_blue_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/light_gray_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/lime_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/magenta_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/mangrove_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_boat"
+  },
+  {
+   "target": "minecraft:item/mangrove_chest_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_chest_boat"
+  },
+  {
+   "target": "minecraft:item/mangrove_hanging_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_hanging_sign"
+  },
+  {
+   "target": "minecraft:item/mangrove_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_sign"
+  },
+  {
+   "target": "minecraft:item/orange_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/oxidized_copper_door",
+   "kind": "recolor",
+   "from": "minecraft:item/copper_door"
+  },
+  {
+   "target": "minecraft:item/pink_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/purple_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/red_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  },
+  {
+   "target": "minecraft:item/spruce_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_boat"
+  },
+  {
+   "target": "minecraft:item/spruce_chest_boat",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_chest_boat"
+  },
+  {
+   "target": "minecraft:item/spruce_hanging_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_hanging_sign"
+  },
+  {
+   "target": "minecraft:item/spruce_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_sign"
+  },
+  {
+   "target": "minecraft:item/warped_hanging_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_hanging_sign"
+  },
+  {
+   "target": "minecraft:item/warped_sign",
+   "kind": "recolor",
+   "from": "minecraft:item/oak_sign"
+  },
+  {
+   "target": "minecraft:item/weathered_copper_door",
+   "kind": "recolor",
+   "from": "minecraft:item/copper_door"
+  },
+  {
+   "target": "minecraft:item/yellow_candle",
+   "kind": "recolor",
+   "from": "minecraft:item/white_candle"
+  }
+ ]
+}
