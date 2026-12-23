@@ -173,6 +173,47 @@ public final class BlockRepairChangeGameTests {
         h.succeed();
     }
 
+    /**
+     * #379: a repair quoted with room, whose inventory fills before the take, asks for room again. Neither a click nor a
+     * batch take spends the tool or the block, and no change lands at the player's feet.
+     */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void aQuoteThatLosesItsRoomHoldsTheRepairInsteadOfDroppingChange(GameTestHelper h) {
+        var bench = new ProjectTableGameTests.Bench(h);
+        var menu = new ToolmakingMenu(7, bench.p.getInventory(), bench.table);
+        bench.p.containerMenu = menu;
+        menu.broadcastChanges();
+        var tool = OmniToolGameTests.fresh();
+        tool.setDamageValue(1);
+        var block = new ItemStack(Items.COPPER_BLOCK, 2);
+        menu.getSlot(ToolmakingMenu.TOOL).set(tool.copy());
+        menu.getSlot(ToolmakingMenu.MATERIAL).set(block.copy());
+        h.assertTrue(menu.status() == ToolmakingMenu.REPAIR, "fixture: an empty inventory should quote the repair, status " + menu.status());
+
+        var inventory = bench.p.getInventory();
+        for (int i = 0; i < inventory.items.size(); i++) inventory.items.set(i, new ItemStack(Items.DIRT, 64));
+        h.assertTrue(menu.quickMoveStack(bench.p, ToolmakingMenu.RESULT).isEmpty()
+            && ItemStack.matches(menu.getSlot(ToolmakingMenu.MATERIAL).getItem(), block)
+            && ItemStack.matches(menu.getSlot(ToolmakingMenu.TOOL).getItem(), tool), "a batch take after the inventory filled spent the tool or the block");
+        h.assertTrue(menu.status() == ToolmakingMenu.CHANGE_NEEDS_ROOM, "the bench should ask for room again, status " + menu.status());
+
+        // Room again, a fresh quote, then the inventory fills before a plain click.
+        inventory.items.set(0, ItemStack.EMPTY);
+        inventory.items.set(1, ItemStack.EMPTY);
+        bench.p.tickCount = 0;
+        menu.broadcastChanges();
+        h.assertTrue(menu.status() == ToolmakingMenu.REPAIR, "with room the bench should quote again, status " + menu.status());
+        inventory.items.set(0, new ItemStack(Items.DIRT, 64));
+        inventory.items.set(1, new ItemStack(Items.DIRT, 64));
+        menu.clicked(ToolmakingMenu.RESULT, 0, ClickType.PICKUP, bench.p);
+        h.assertTrue(menu.getCarried().isEmpty() && ItemStack.matches(menu.getSlot(ToolmakingMenu.MATERIAL).getItem(), block)
+            && ItemStack.matches(menu.getSlot(ToolmakingMenu.TOOL).getItem(), tool), "a click after the inventory filled spent the tool or the block");
+        h.assertTrue(menu.status() == ToolmakingMenu.CHANGE_NEEDS_ROOM, "the click should leave the bench asking for room, status " + menu.status());
+        var dropped = h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, bench.p.getBoundingBox().inflate(8));
+        h.assertTrue(dropped.isEmpty(), "change was dropped: " + dropped);
+        h.succeed();
+    }
+
     /** No room for the change: the bench asks for it and touches nothing; once there's room it pays exactly once. */
     @GameTest(template = "test_room", timeoutTicks = 40)
     public static void aFullInventoryHoldsTheRepairUntilTheChangeFits(GameTestHelper h) {
