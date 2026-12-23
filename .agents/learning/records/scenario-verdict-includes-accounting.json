@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "scenario-verdict-includes-accounting",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "title": "A scripted check's pass verdict must include every accounting check it records",
+  "trigger": "mcbotty scenario verdict pass report cost payment xp reserve wear placement review finding",
+  "guidance": "When a scenario records cost, credit, XP or wear alongside the visible result, make the pass verdict require those figures too. Otherwise a run that places the right blocks but charges the wrong amount reports a pass. Derive expected figures from the rule in the source, such as a refund or reserve, rather than copying observed values.",
+  "evidence": [
+    {
+      "kind": "report",
+      "reference": "https://github.com/zekenaulty/Coppermine/pull/500#discussion_r5029880878",
+      "note": "Codex review finding P2 on wand_modes.py."
+    },
+    {
+      "kind": "source_review",
+      "reference": "https://github.com/zekenaulty/Coppermine/pull/500",
+      "revision": "1d023f66",
+      "note": "Merged with a verdict that requires marks, work, wear and reserve accounting."
+    }
+  ],
+  "recheck": "Re-derive the expected figures if the skill or reserve rules change.",
+  "tags": [
+    "mcbotty",
+    "scenario",
+    "verdict",
+    "accounting",
+    "review"
+  ],
+  "recorded_on": "2026-12-23"
+}

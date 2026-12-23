@@ -4,11 +4,14 @@ Canonical skills live in .agents/skills/<name>/SKILL.md, where Codex and Antigra
 discover them. Claude Code discovers project skills in .claude/skills/, so `sync` writes a
 thin generated entry point there for each canonical skill. `check` (the default) validates
 frontmatter, relative links and repository paths, and reports stale or missing entry points.
-Python 3.11+, no packages or network needed.
+It also validates the lessons in .agents/learning/records/ against version 1 of the lesson
+record (see .agents/learning/MEMORY.md). Python 3.11+, no packages or network needed.
 """
 
 import argparse
+import json
 import re
+from datetime import date
 import sys
 from pathlib import Path
 
@@ -21,7 +24,21 @@ FENCE = re.compile(r"^```.*?^```", re.S | re.M)
 # Repository-relative paths an instruction may name. Machine-local folders (.local, runs, build)
 # and other drives are deliberately not checked.
 ROOTS = ("docs/", "scripts/", "coppermine/", "gradle/", ".github/", ".agents/", ".claude/")
-ENTRY_DOCS = ("CLAUDE.md", "docs/agents")
+ENTRY_DOCS = ("CLAUDE.md", "AGENTS.md", "docs/agents", ".agents/learning/MEMORY.md")
+
+# Version 1 of the lesson record, shared with Codex's work-learning store.
+LESSON_FIELDS = {"schema_version", "id", "scope", "kind", "status", "title", "trigger", "guidance",
+                 "evidence", "recheck", "tags", "recorded_on", "supersedes"}
+LESSON_REQUIRED = LESSON_FIELDS - {"supersedes"}
+KINDS = ("preference", "practice", "technical")
+STATUSES = ("candidate", "accepted", "retracted")
+EVIDENCE = ("user_instruction", "source_review", "offline_test", "live_test", "report", "hypothesis")
+STRONG = {"user_instruction", "source_review", "offline_test", "live_test"}
+LESSON_ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,119}$")
+TEXT_LIMITS = (("title", 160), ("trigger", 800), ("guidance", 3000), ("recheck", 1200))
+# A lesson is public: no home folders, user profiles or common credential shapes.
+PRIVATE = re.compile(r"(?i)\b[a-z]:[\\/]+users[\\/]|/users/[^/\s]+/|/home/[^/\s]+/|"
+                     r"sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----")
 
 
 def frontmatter(text):
@@ -126,6 +143,116 @@ def check(root=ROOT):
         path = root / entry
         for doc in ([path] if path.is_file() else sorted(path.rglob("*.md")) if path.is_dir() else []):
             problems += references(doc, doc.read_text(encoding="utf-8"), root)
+    return problems + lesson_problems(root)
+
+
+def lessons(root):
+    base = root / ".agents" / "learning" / "records"
+    return sorted(base.glob("*.json")) if base.is_dir() else []
+
+
+def lesson_problems(root):
+    """Problems with the learning lane: its scope marker and every lesson record."""
+    base = root / ".agents" / "learning"
+    paths = lessons(root)
+    if not base.is_dir():
+        return []
+    problems, scope = [], None
+    try:
+        marker = json.loads((base / "scope.json").read_text(encoding="utf-8"))
+        if marker.get("schema_version") != 1 or not LESSON_ID.match(str(marker.get("scope", ""))):
+            problems.append(".agents/learning/scope.json: needs schema_version 1 and a lowercase scope")
+        else:
+            scope = marker["scope"]
+    except (OSError, ValueError) as error:
+        problems.append(f".agents/learning/scope.json: unreadable ({error})")
+    records = {}
+    for path in paths:
+        where = path.relative_to(root).as_posix()
+        text = path.read_text(encoding="utf-8")
+        try:
+            record = json.loads(text)
+        except ValueError as error:
+            problems.append(f"{where}: not valid JSON ({error})")
+            continue
+        if not isinstance(record, dict):
+            problems.append(f"{where}: a lesson must be a JSON object")
+            continue
+        records[path.stem] = record
+        problems += [f"{where}: {p}" for p in lesson_record_problems(record, path.stem, scope, root)]
+        if PRIVATE.search(text):
+            problems.append(f"{where}: holds a local user path or a credential-like string")
+    for stem, record in records.items():
+        for old in record.get("supersedes", []) if isinstance(record.get("supersedes"), list) else []:
+            if old not in records:
+                problems.append(f".agents/learning/records/{stem}.json: supersedes unknown lesson {old!r}")
+    return problems
+
+
+def lesson_record_problems(record, stem, scope, root):
+    problems = []
+    unknown = set(record) - LESSON_FIELDS
+    if unknown:
+        problems.append("unknown fields " + ", ".join(sorted(unknown)))
+    missing = LESSON_REQUIRED - set(record)
+    if missing:
+        return problems + ["missing fields " + ", ".join(sorted(missing))]
+    if record["schema_version"] != 1:
+        problems.append("schema_version must be 1")
+    if not isinstance(record["id"], str) or not LESSON_ID.match(record["id"]):
+        problems.append("id must be lowercase letters, digits, - or _")
+    elif record["id"] != stem:
+        problems.append(f"id {record['id']!r} differs from the file name")
+    if scope and record["scope"] != scope:
+        problems.append(f"scope {record['scope']!r} differs from scope.json ({scope!r})")
+    for key, choices in (("kind", KINDS), ("status", STATUSES)):
+        if record[key] not in choices:
+            problems.append(f"{key} must be one of " + ", ".join(choices))
+    for key, limit in TEXT_LIMITS:
+        value = record[key]
+        if not isinstance(value, str) or not value.strip() or len(value) > limit:
+            problems.append(f"{key} must be text of 1-{limit} characters")
+    tags = record["tags"]
+    if not isinstance(tags, list) or not 1 <= len(tags) <= 12 or any(
+            not isinstance(t, str) or not t.strip() or len(t) > 80 for t in tags):
+        problems.append("tags must be one to twelve short words")
+    evidence = record["evidence"]
+    kinds = set()
+    if not isinstance(evidence, list) or not 1 <= len(evidence) <= 6:
+        problems.append("evidence must list one to six items")
+        evidence = []
+    for item in evidence:
+        if not isinstance(item, dict) or set(item) - {"kind", "reference", "revision", "note"}:
+            problems.append("each evidence item has only kind, reference, revision and note")
+            continue
+        if item.get("kind") not in EVIDENCE:
+            problems.append("evidence kind must be one of " + ", ".join(EVIDENCE))
+        kinds.add(item.get("kind"))
+        reference = item.get("reference")
+        if not isinstance(reference, str) or not reference.strip():
+            problems.append("each evidence item needs a reference")
+        elif reference.startswith(ROOTS) and not (root / reference.split("#", 1)[0]).exists():
+            problems.append(f"evidence path {reference} is missing")
+        for key in ("revision", "note"):
+            if key in item and (not isinstance(item[key], str) or not item[key].strip()):
+                problems.append(f"evidence {key} must be text")
+    if record["status"] in ("accepted", "retracted"):
+        if record["kind"] == "preference" and "user_instruction" not in kinds:
+            problems.append("an accepted preference needs a user_instruction")
+        if not kinds & STRONG:
+            problems.append("a report or hypothesis alone keeps a lesson a candidate")
+    supersedes = record.get("supersedes", [])
+    if not isinstance(supersedes, list) or len(supersedes) > 12 or any(
+            not isinstance(i, str) or not LESSON_ID.match(i) for i in supersedes):
+        problems.append("supersedes must list up to twelve lesson ids")
+    elif record["id"] in supersedes:
+        problems.append("a lesson can't supersede itself")
+    elif record["status"] == "retracted" and not supersedes:
+        problems.append("a retraction must name the lessons it retracts")
+    try:
+        date.fromisoformat(record["recorded_on"])
+    except (TypeError, ValueError):
+        problems.append("recorded_on must be a YYYY-MM-DD date")
     return problems
 
 
@@ -173,7 +300,7 @@ def main(argv=None):
     for problem in problems:
         print(problem)
     count = len(skills(ROOT))
-    print(f"{count} shared skills, {len(problems)} problems.")
+    print(f"{count} shared skills, {len(lessons(ROOT))} lessons, {len(problems)} problems.")
     return 1 if problems else 0
 
 

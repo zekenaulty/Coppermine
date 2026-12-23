@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "close-on-full-acceptance",
+  "scope": "coppermine",
+  "kind": "preference",
+  "status": "accepted",
+  "title": "Close a source issue only when its full acceptance passes, and name the gap otherwise",
+  "trigger": "close issue acceptance criteria QA evidence owner check second player blocked partial",
+  "guidance": "Close each source issue as soon as all of its acceptance criteria pass, and record the build, scenario, result and captures on that issue. If a line fails, needs a second player, needs an owner judgment or has scope left, leave the issue open with the exact gap and move on to the next check instead of stalling.",
+  "evidence": [
+    {
+      "kind": "user_instruction",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/414#issuecomment-7976330568",
+      "note": "Owner's QA priority, relayed by Lumina."
+    }
+  ],
+  "recheck": "A later owner comment on the issue, or a different acceptance rule for a specific issue, takes precedence.",
+  "tags": [
+    "close",
+    "acceptance",
+    "evidence",
+    "qa",
+    "issues"
+  ],
+  "recorded_on": "2026-12-23"
+}

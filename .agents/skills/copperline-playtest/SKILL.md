@@ -1,15 +1,18 @@
 ---
 name: copperline-playtest
-description: Plans and records Copperline client and in-world checks. Covers which instance and save to use, how to rehearse without touching played worlds, the Proving Ground, the QA server, what only a real client can show, and how to write up evidence or a bug report. Use when a change needs a look-and-feel check, when reproducing a player's report, or when a headless test can't settle the question.
+description: Plans and records Copperline client and in-world checks. Covers which instance and save to use, who may launch McBotty's disposable clients and QA servers, how to rehearse without touching played worlds, the Proving Ground, McBotty's scripting pitfalls, what only a real client can show, and how to write up evidence or a bug report. Use when a change needs a look-and-feel check, when reproducing a player's report, or when a headless test can't settle the question.
 ---
 
 # Playtest Copperline
 
-Headless GameTests ([copperline-verify](../copperline-verify/SKILL.md)) can't see screens, models, held poses, particles, sounds, controls, JEI pages or feel. Those need a real client. On this project the owner usually performs that check, so ask for it in specific terms.
+Headless GameTests ([copperline-verify](../copperline-verify/SKILL.md)) can't see screens, models, held poses, particles, sounds, controls, JEI pages or feel. Those need a real client. Since #447, agents own the objective client checks: script them with McBotty first. Then ask the owner only for the judgment a script can't make, in specific terms.
 
 ## Safety first
 
-- **Ask before launching a client.** Never open a Minecraft window on the owner's desktop without asking. Check whether a client is already running first.
+- **Client launches.** Never start the owner's played client, the shared instance or a server built from it without asking. McBotty's disposable clients and QA servers are different:
+  - **Claude** has the owner's standing authorization to launch them in `runs/qa-client-<name>` and `runs/qa-server-<name>`. The owner granted it on December 23, 2026 ("use your McBotty you have full permission"), as [recorded on #262](https://github.com/zekenaulty/Coppermine/issues/262#issuecomment-7992319820). It doesn't cover played saves, the shared instance or downloads.
+  - **Other agents** ask the owner first, until the owner extends this to them.
+  - Check whether a client is already running first, and stop only the processes you started.
 - **Played worlds are never test fixtures.** Copy a closed world to a new folder before any diagnosis, migration or command.
 - **The source snapshot holds no played worlds.** `git clean` or a reset can't recover a player's table inventory.
 - **Ask before paying.** Paid image or model requests (OpenAI Images, Responses) cost money. Ask first; [copperline-retexture](../copperline-retexture/SKILL.md) covers art, including Claude's limited standing art authorization.
@@ -34,12 +37,16 @@ When the owner reports something, find out which instance it came from. Read the
 
 ## Look for yourself with McBotty
 
-Once the owner has OK'd launching a client, [McBotty](../../../tools/mcbotty/README.md) can run one for you. It has three safeguards:
+Within the launch rules above, [McBotty](../../../tools/mcbotty/README.md) runs a client for you, or two clients on a loopback QA server for multiplayer checks. It has three safeguards:
 - Each client runs in a disposable `runs/qa-client-<name>` folder.
 - Virtual input stays inside the game, so the owner keeps their keyboard and mouse.
 - Every frame is tied to the action and game tick that produced it.
 
 Script the check under `tools/mcbotty/scenarios/`. For before/after claims, judge blind, and put cited frames in `docs/evidence/`. McBotty shows what is on screen; the owner still judges feel.
+
+- Read [references/mcbotty-pitfalls.md](references/mcbotty-pitfalls.md) before writing a scenario. It lists the input, JEI, world-setup and clean-up quirks that have already cost a run.
+- Choose views that can show the defect, as [the art review methods](../copperline-retexture/references/art-review.md#pick-views-that-can-show-the-defect) describe. A frame from the wrong side proves nothing about the reported problem.
+- Post the results on the source issue as [copperline-issue-flow](../copperline-issue-flow/SKILL.md) describes: build, scenario, result and captures.
 
 ## Asking for a client check
 

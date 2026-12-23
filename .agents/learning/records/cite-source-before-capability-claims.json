@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "cite-source-before-capability-claims",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "title": "Cite source or a frame before claiming a feature exists or a tool can't do something",
+  "trigger": "claim feature exists implemented supported tool cannot limitation checklist owner check correction",
+  "guidance": "Before telling the owner a feature exists, or that a tool can't do something, point at the source line, merged PR or captured frame that shows it. Two claims went wrong on the same night: Builder's Wand crouch-scroll was reported before it existed, and McBotty was said to be unable to drive JEI when only its sort key was in the way. Both reached the owner's checklist. When a claim proves wrong, correct it in a new signed post that names the earlier claim.",
+  "evidence": [
+    {
+      "kind": "source_review",
+      "reference": "https://github.com/zekenaulty/Coppermine/pull/499",
+      "note": "Crouch-scroll mode changes were first implemented here, after the earlier #222 note had described them."
+    },
+    {
+      "kind": "report",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/222#issuecomment-7986764321",
+      "note": "Public correction on #222."
+    },
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/project-find-390",
+      "note": "JEI's R key works over JEI's own list; over a menu slot it is Coppermine's sort key."
+    }
+  ],
+  "recheck": "None for the method. The examples are fixed in #499 and the #390 evidence.",
+  "tags": [
+    "claims",
+    "evidence",
+    "corrections",
+    "jei",
+    "wand"
+  ],
+  "recorded_on": "2026-12-23"
+}

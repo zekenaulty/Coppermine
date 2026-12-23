@@ -7,6 +7,7 @@ Coppermine is maintained by several coding agents: Claude Code, Codex (Astra) an
 | Path | Scope | Read by |
 | --- | --- | --- |
 | `.agents/skills/<name>/SKILL.md` and its `references/` | **Shared, canonical.** Project procedures any agent can follow. | Codex and Antigravity discover these natively. Claude Code reaches them through its entry points. |
+| `.agents/learning/` | **Shared lessons.** Dated, evidence-backed lessons in [its own format](../../.agents/learning/MEMORY.md), each with a condition that would make it stale. | Every agent, by searching the records |
 | `.claude/skills/<name>/SKILL.md` | **Generated entry point for Claude Code.** It carries the same frontmatter and a link to the shared file. | Claude Code |
 | [`CLAUDE.md`](../../CLAUDE.md) | **Claude Code entry point.** Orientation, the skill index and the shared instructions import. | Claude Code |
 | `AGENTS.md` | [Shared policy](../../AGENTS.md) and [recovery procedure](continuity.md) | See the discovery audit below |
@@ -22,7 +23,8 @@ A skill holds the procedure: what to run, in what order, what to check and what 
 3. Run `py -3 scripts/agent_skills.py check`. It validates:
    - the frontmatter: `name` matches the folder, and `description` is valid YAML of at most 1,024 characters;
    - every relative link, and every repository path written in backticks or code blocks;
-   - that every entry point is current.
+   - that every entry point is current;
+   - every lesson in `.agents/learning/records/` against the record rules in [its README](../../.agents/learning/MEMORY.md).
 4. Run `py -3 -m unittest discover -s scripts -p 'agent_skills_test.py'`, which also runs `check` on the real repository. CI doesn't run the Python tests yet, so this is a local run with a stated reason under the policy in [copperline-verify](../../.agents/skills/copperline-verify/SKILL.md).
 
 A new skill needs:

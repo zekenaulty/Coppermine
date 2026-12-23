@@ -7,6 +7,7 @@ Build a Create-centered industrial game where players can keep physical machines
 - Check the working directory, branch, status, nested guidance and current main. Inspect the actual source, tests and build configuration. Use an isolated branch or worktree. Preserve unrelated changes and leave other agents' checkouts alone.
 - Use one primary GitHub issue per substantive workstream. Trivial authorized changes can stand alone. Read the issue, comments, owner decisions, reservations, active branches and PRs before claiming work. Coordinate overlapping files. Dependencies are advisory unless a technical prerequisite or owner decision requires waiting.
 - On resumption compare the issue, PR head, diff and test revisions with current main. Recover useful commits and check for superseding work before starting over. Respect the owner's scope, including research and review gates.
+- Before starting, ask what earlier decision, correction or lesson might change what you do here. Look in the issue thread, the [learning lane](.agents/learning/MEMORY.md) and the skills for the most relevant one, check that it still applies, and use it if it makes a difference.
 
 ## Identify every post
 
@@ -27,7 +28,7 @@ The issue holds decisions and acceptance criteria. Git holds implementation. The
 ## Verify and deliver
 
 - Follow [copperline-verify](.agents/skills/copperline-verify/SKILL.md). Compile locally. Run GameTests in GitHub Actions on the PR. Record the reason for any exceptional local suite. Check quests, Python tools and release packaging where relevant.
-- Use [copperline-playtest](.agents/skills/copperline-playtest/SKILL.md) and [copperline-retexture](.agents/skills/copperline-retexture/SKILL.md). Obtain authorization for paid requests (Claude's limited standing art authorization is in copperline-retexture), launching a client on the owner's desktop, touching played saves or updating the shared installation.
+- Use [copperline-playtest](.agents/skills/copperline-playtest/SKILL.md) and [copperline-retexture](.agents/skills/copperline-retexture/SKILL.md). Obtain authorization for paid requests (Claude's limited standing art authorization is in copperline-retexture), launching a client on the owner's desktop (Claude's McBotty authorization is in copperline-playtest), touching played saves or updating the shared installation.
 - Review the diff against acceptance criteria. Check multiplayer, migration, persistence and conservation where applicable. Record the exact revision, commands, results, baseline failures and unverified behavior. Keep implementation, verification, merge, deployment and release distinct.
 - When changing mod dependencies, locked versions, mixins, external integration points, or dependency assumptions, review and update the [dependency integrations reference](docs/dependency-integrations.md) (and [installed mods](docs/installed-mods.md) for lock changes) in the same PR.
-- Resolve review findings. Push and merge within authorization and branch protections. Close an issue only when its acceptance conditions are met. Otherwise record what remains, likely failure risks and the next safe action.
+- Resolve review findings. Push and merge within authorization and branch protections, following [copperline-issue-flow](.agents/skills/copperline-issue-flow/SKILL.md). Close an issue only when its acceptance conditions are met. Otherwise record what remains, likely failure risks and the next safe action.
