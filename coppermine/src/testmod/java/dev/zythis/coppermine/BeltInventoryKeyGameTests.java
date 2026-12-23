@@ -20,6 +20,12 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -104,6 +110,37 @@ public final class BeltInventoryKeyGameTests {
         var tableMenu = ((MenuProvider) h.getLevel().getBlockEntity(placed)).createMenu(4, p.getInventory(), p);
         h.assertTrue(tableMenu instanceof ProjectTableMenu table && !table.beltWorkshop() && !HubContent.personal(tableMenu),
                 "the Hub would keep a placed Project Table open");
+        h.succeed();
+    }
+
+    /** #492: crouch-using a placed table to fit a part names the part, even though survival uses it up first. */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void fittingAPartNamesItAfterSurvivalUsesItUp(GameTestHelper h) {
+        var said = new ArrayList<String>();
+        var l = h.getLevel();
+        var profile = new GameProfile(UUID.randomUUID(), "BeltFitter");
+        var p = new ServerPlayer(l.getServer(), l, profile, ClientInformation.createDefault()) {
+            @Override public void sendSystemMessage(Component message) { said.add(message.getString()); }
+        };
+        p.connection = new ServerGamePacketListenerImpl(l.getServer(), new Connection(PacketFlow.SERVERBOUND), p,
+                CommonListenerCookie.createInitial(profile, false));
+        p.getAbilities().instabuild = false;
+        var stand = h.absolutePos(new BlockPos(3, 1, 3));
+        p.setPos(stand.getX() + .5, stand.getY(), stand.getZ() + .5);
+        var at = h.absolutePos(new BlockPos(2, 1, 2));
+        l.setBlockAndUpdate(at, ProjectTableContent.BLOCK.get().defaultBlockState());
+        var part = new ItemStack(ProjectTableContent.ITEM.get());
+        String name = part.getHoverName().getString();
+        p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(BeltContent.BELT.get()));
+        p.setItemInHand(InteractionHand.MAIN_HAND, part);
+        p.setShiftKeyDown(true);
+        var event = new PlayerInteractEvent.RightClickBlock(p, InteractionHand.MAIN_HAND, at,
+                new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
+        NeoForge.EVENT_BUS.post(event);
+        p.setShiftKeyDown(false);
+        h.assertTrue(event.isCanceled() && p.getMainHandItem().isEmpty(), "the Project Table was not fitted and used up: " + said);
+        h.assertTrue(said.stream().anyMatch(s -> s.endsWith("Fitted " + name + " to your Work Belt.")),
+                "fitting did not name the part: " + said);
         h.succeed();
     }
 }
