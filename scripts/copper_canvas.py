@@ -444,12 +444,12 @@ def units(entries):
 
 
 def current_cell(library, target, name, digest):
-    """Whether a texture's master was painted for this sheet from exactly these words and guide."""
+    """Whether a texture's master was painted from exactly these words and guide, on this sheet or any other:
+    the hash leaves out the sheet and position, so regrouping sheets never repaints an unchanged cell."""
     path = library.master_path(target).with_suffix(".json")
     if not path.is_file():
         return False
-    record = json.loads(path.read_text(encoding="utf-8"))
-    return record.get("sheet") == name and record.get("cell_sha256") == digest
+    return json.loads(path.read_text(encoding="utf-8")).get("cell_sha256") == digest
 
 
 def prepare(name, entries, library, sources, words, art, repaint=False):

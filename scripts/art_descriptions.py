@@ -28,7 +28,9 @@ import io
 import json
 import os
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from PIL import Image
@@ -248,20 +250,17 @@ def generate(args, art=None, sources=None, library=None, caller=call):
         raise SystemExit("Set OPENAI_API_KEY in the environment for description requests.")
     made, failed = 0, []
     library.root.mkdir(parents=True, exist_ok=True)  # before any paid call, so its ledger can always be written
-    for target in todo:
-        if made >= args.max_calls:
-            print(f"stop: --max-calls {args.max_calls} reached before {target}")
-            break
-        try:
-            request = gather(target, sources, art, library, args.style)
-            out, usage = caller(args.model, request["prompt"], request["images"], request["schema"], key)
-            made += 1
-            usd = cost(args.model, usage)
-            row = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "kind": "text", "model": args.model,
-                   "usage": usage, "usd": round(usd, 5), "tags": {"describe": target}}
+    lock = threading.Lock()
+
+    def describe(target):
+        request = gather(target, sources, art, library, args.style)
+        out, usage = caller(args.model, request["prompt"], request["images"], request["schema"], key)
+        row = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "kind": "text", "model": args.model,
+               "usage": usage, "usd": round(cost(args.model, usage), 5), "tags": {"describe": target}}
+        record = to_record(target, out, request, art, args.model, args.style, request["inputs"]["name"])
+        with lock:
             with (library.root / "ledger.jsonl").open("a", encoding="utf-8") as ledger:
                 ledger.write(json.dumps(row, sort_keys=True) + "\n")
-            record = to_record(target, out, request, art, args.model, args.style, request["inputs"]["name"])
             path = art.record_path(target)
             path.parent.mkdir(parents=True, exist_ok=True)
             if path.is_file():
@@ -272,10 +271,22 @@ def generate(args, art=None, sources=None, library=None, caller=call):
                                                            dump(record).splitlines(True), path.name, proposal.name))
             else:
                 path.write_text(dump(record), encoding="utf-8")
-                print(f"described {target} -> {path.relative_to(art.root).as_posix()}")
-        except Exception as exc:  # one failure never stops the others; a rerun resumes with what is missing
-            failed.append(target)
-            print(f"failed {target}: {type(exc).__name__}: {exc}")
+                print(f"described {target} -> {path.relative_to(art.root).as_posix()}", flush=True)
+
+    batch = todo[:args.max_calls]
+    for target in todo[args.max_calls:args.max_calls + 1]:
+        print(f"stop: --max-calls {args.max_calls} reached before {target}")
+    # Text requests wait on the network, so several run side by side; records and ledger lines are written one at a time.
+    with ThreadPoolExecutor(max_workers=max(1, getattr(args, "workers", 1))) as pool:
+        futures = {pool.submit(describe, target): target for target in batch}
+        for future in as_completed(futures):
+            target = futures[future]
+            try:
+                future.result()
+                made += 1
+            except Exception as exc:  # one failure never stops the others; a rerun resumes with what is missing
+                failed.append(target)
+                print(f"failed {target}: {type(exc).__name__}: {exc}", flush=True)
     print(f"{made} request(s); {len(failed)} failed{': ' + ', '.join(failed) if failed else ''}")
     return 1 if failed else 0
 
@@ -386,6 +397,7 @@ def main(argv=None):
     p.add_argument("--refresh", action="store_true", help="propose a new record beside an existing one")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--max-calls", type=int, default=5)
+    p.add_argument("--workers", type=int, default=1, help="requests to run side by side")
     p.add_argument("--model", default=MODEL)
     p.add_argument("--style", default=DEFAULT_STYLE)
     p = sub.add_parser("accept")

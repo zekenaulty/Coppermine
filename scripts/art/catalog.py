@@ -181,11 +181,70 @@ def write_plans(found, out):
     return sorted(plans)
 
 
+# The layout comparison on #504 (docs/evidence/canvas-layouts): these paint alone, everything else on 3x3 sheets.
+INDIVIDUAL_FAMILIES = {"architecture.planks", "architecture.masonry", "architecture.doors", "terrain.ore", "flora.wood",
+                       "terrain.rock", "terrain.soil", "terrain.loose"}
+INDIVIDUAL_KINDS = {"door", "layout", "overlay", "panorama", "face"}
+SHEET_LAYOUT = {"grid": "3x3", "canvas": "2048x2048"}
+
+
+def production(plans, out, art, sources):
+    """Paint plans from catalogue plans and descriptions: one entry per texture, individual or on a sheet of nine
+    textures that share a family and kind. Undescribed objects are listed and left out. Recolor and derive entries
+    are carried over. Returns {plan name: (individual, on sheets, undescribed)}."""
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    summary = {}
+    for path in sorted(Path(p) for p in plans):
+        jobs = json.loads(path.read_text(encoding="utf-8"))["jobs"]
+        alone, grouped, missing, carried = [], defaultdict(list), [], []
+        for job in jobs:
+            if "object" not in job:
+                carried.append(job)
+                continue
+            record = art.record(job["object"])
+            if record is None:
+                missing.append(job["object"])
+                continue
+            for entry in art.entries(job["object"]):
+                source = sources.image(entry["target"])
+                if (record["family"] in INDIVIDUAL_FAMILIES or entry["kind"] in INDIVIDUAL_KINDS
+                        or entry.get("regions") or entry.get("boxes") or entry.get("anchors")
+                        or source.width != source.height):
+                    alone.append(entry)
+                else:
+                    grouped[(record["family"], entry["kind"])].append(entry)
+        sheets = []
+        for (family, kind), entries in sorted(grouped.items()):
+            entries.sort(key=lambda e: e["target"])
+            for start in range(0, len(entries), 9):
+                name = f"{path.stem}-{family}-{kind}-{start // 9 + 1:03d}"
+                sheets += [dict(e, sheet=name, **SHEET_LAYOUT) for e in entries[start:start + 9]]
+        about = (f"Paint plan for {path.stem} (#504 full pack), written by scripts/art/catalog.py --paint from "
+                 f"{path.name} and the descriptions: {len(alone)} individual, {len(sheets)} on 3x3 sheets of 2048, "
+                 f"{len(missing)} objects not yet described. Rerun it after description changes; sheet cells whose "
+                 f"words and guide are unchanged stay painted whatever sheet they move to.")
+        (out / path.name).write_text(json.dumps({"about": about, "undescribed": missing,
+                                                 "jobs": alone + sheets + carried}, indent=1) + "\n", encoding="utf-8")
+        summary[path.stem] = (len(alone), len(sheets), len(missing))
+    return summary
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", default="art-and-assets/copper-canvas/plans/full")
     parser.add_argument("--report", help="CSV of every texture and what makes it")
+    parser.add_argument("--paint", metavar="DIR", help="instead: write paint plans to DIR from the catalogue plans in "
+                        "--out and the descriptions (individual or on 3x3 sheets, by family)")
     args = parser.parse_args()
+    if args.paint:
+        from art.descriptions import Art
+        art = Art(copper_canvas.ART)
+        summary = production(sorted(Path(args.out).glob("*.json")), args.paint, art, copper_canvas.Sources())
+        for name, (alone, sheet, missing) in summary.items():
+            print(f"{name:18s} individual {alone:4d}  on sheets {sheet:4d} ({-(-sheet // 9)} requests)  "
+                  f"undescribed {missing}")
+        return
     found = catalogue(copper_canvas.Sources())
     names = write_plans(found, args.out)
     counts = Counter()

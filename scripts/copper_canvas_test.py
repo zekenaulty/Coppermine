@@ -357,6 +357,37 @@ class PlanTest(unittest.TestCase):
         self.assertIsNone(catalog.variant("minecraft:block/diorite"))  # the game's own stones are painted each
         self.assertIsNone(catalog.variant("minecraft:block/blackstone"))
 
+    def test_paint_plans_route_families_to_individual_or_sheets_of_nine(self):
+        from art import catalog
+        class FakeArt:
+            records = {"a:block/bricks": "architecture.masonry", "a:block/m": "machinery.create"}
+            def record(self, asset):
+                return {"family": self.records[asset]} if asset in self.records else None
+            def entries(self, asset):
+                if asset == "a:block/bricks":
+                    return [{"target": "a:block/bricks", "kind": "guided", "object": asset}]
+                return [{"target": f"a:block/m_{n}", "kind": "guided", "object": asset} for n in range(11)]
+        images = {f"a:block/m_{n}": texture() for n in range(11)}
+        images["a:block/m_10"] = Image.new("RGBA", (16, 32))  # not square: painted alone
+        images["a:block/bricks"] = texture()
+        sources = FakeSources(images)
+        plans = self.root / "plans"
+        plans.mkdir()
+        (plans / "a-block.json").write_text(json.dumps({"jobs": [
+            {"object": "a:block/bricks"}, {"object": "a:block/m"}, {"object": "a:block/unknown"},
+            {"target": "a:block/red", "kind": "recolor", "from": "a:block/white"}]}), encoding="utf-8")
+        summary = catalog.production([plans / "a-block.json"], self.root / "paint", FakeArt(), sources)
+        self.assertEqual(summary["a-block"], (2, 10, 1))
+        plan = json.loads((self.root / "paint/a-block.json").read_text(encoding="utf-8"))
+        self.assertEqual(plan["undescribed"], ["a:block/unknown"])
+        sheets = [job.get("sheet") for job in plan["jobs"]]
+        self.assertEqual(sheets.count("a-block-machinery.create-guided-001"), 9)
+        self.assertEqual(sheets.count("a-block-machinery.create-guided-002"), 1)
+        self.assertEqual({j["target"] for j in plan["jobs"] if "sheet" not in j and j["kind"] != "recolor"},
+                         {"a:block/bricks", "a:block/m_10"})
+        self.assertEqual(plan["jobs"][-1]["kind"], "recolor")
+        self.assertEqual(next(j for j in plan["jobs"] if j.get("sheet"))["canvas"], "2048x2048")
+
     def test_sheet_layouts_fit_square_cells_to_the_canvas(self):
         nine = copper_canvas.sheet_layout({"grid": "3x3", "canvas": "1024x1024"})
         self.assertEqual((nine["cell"], nine["inset"]), (341, 11))
