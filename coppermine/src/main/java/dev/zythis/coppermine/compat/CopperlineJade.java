@@ -8,15 +8,20 @@ import java.util.ArrayList;
 import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.contents.PlainTextContents;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.AbstractFurnaceBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
+import snownee.jade.api.IServerDataProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.IWailaClientRegistration;
+import snownee.jade.api.IWailaCommonRegistration;
 import snownee.jade.api.IWailaPlugin;
 import snownee.jade.api.WailaPlugin;
 import snownee.jade.api.config.IPluginConfig;
@@ -25,14 +30,40 @@ import snownee.jade.api.config.IPluginConfig;
  * Jade's crosshair panel for Copperline blocks. Garden pots show their plant, how fast it grows and how long it has
  * left; our machines show the same readout Create's goggles give, for a player not wearing goggles (with goggles on,
  * Create's own panel already shows it). Inventories come from Jade itself through the blocks' item handlers.
- * Everything here reads the client's copy of the block entity, so it needs nothing from the server.
+ * These read the client's copy of the block entity. A furnace's compressed fuel reserve lives only on the server, so
+ * that line comes through Jade's server data.
  */
 @WailaPlugin
 public final class CopperlineJade implements IWailaPlugin {
+    @Override public void register(IWailaCommonRegistration r){
+        r.registerBlockDataProvider(FuelReserve.INSTANCE,AbstractFurnaceBlockEntity.class);
+    }
     @Override public void registerClient(IWailaClientRegistration r){
         r.registerBlockComponent(Pot.INSTANCE,GardenPotBlock.class);
         r.registerBlockComponent(Readout.INSTANCE,Block.class);
         r.registerBlockComponent(Gates.INSTANCE,Block.class);
+        r.registerBlockComponent(FuelReserve.INSTANCE,AbstractFurnaceBlock.class);
+    }
+
+    /** How much compressed fuel a furnace, smoker or blast furnace still holds, and that breaking it returns it (#379). */
+    enum FuelReserve implements IBlockComponentProvider,IServerDataProvider<BlockAccessor>{
+        INSTANCE;
+        final ResourceLocation id=ResourceLocation.fromNamespaceAndPath("coppermine","fuel_reserve");
+        @Override public ResourceLocation getUid(){return id;}
+        @Override public void appendServerData(CompoundTag data,BlockAccessor at){
+            if(!(at.getBlockEntity() instanceof AbstractFurnaceBlockEntity furnace))return;
+            var reserve=dev.zythis.coppermine.CompressedFuel.reserve(furnace);
+            if(reserve.empty())return;
+            data.putString("CoppermineFuelReserveBase",BuiltInRegistries.ITEM.getKey(reserve.base()).toString());
+            data.putLong("CoppermineFuelReserve",reserve.units());
+        }
+        @Override public void appendTooltip(ITooltip tip,BlockAccessor at,IPluginConfig config){
+            var data=at.getServerData();
+            var base=ResourceLocation.tryParse(data.getString("CoppermineFuelReserveBase"));
+            if(base==null||!data.contains("CoppermineFuelReserve"))return;
+            for(var line:dev.zythis.coppermine.CompressedFuel.reserveLines(BuiltInRegistries.ITEM.get(base),data.getLong("CoppermineFuelReserve")))
+                tip.add(line);
+        }
     }
 
     enum Gates implements IBlockComponentProvider{

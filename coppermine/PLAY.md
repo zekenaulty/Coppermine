@@ -134,6 +134,10 @@ One coal can finish **eight piles** in a continuously fed furnace or kiln. A bla
 
 For a coal-free line, drive a Create Encased Fan, blow its air through contained lava, and put a depot in the hot airflow beyond the lava. Keep the items out of the lava itself. A second fan blowing through water can wash dry piles upstream. In our workshop test, nine loose iron fines on the depot fired together in about 7.7 seconds and yielded nine nuggets. A dry pile took the same time and yielded an ingot. Collect the finished ingots downstream. Putting a finished ingot back into the hot input line can destroy it. For Ada’s signed furnace receipts, take the result from a furnace, blast furnace or Integrated Kiln yourself.
 
+### Burn compressed fuel
+
+Compressed Block of Coal, Compressed Charcoal and Compressed Coal Dust are furnace fuel. So is any compressed block whose base item burns. Put one in a furnace, smoker or blast furnace by hand, by shift-click or with a hopper. The furnace takes the whole block but burns **one base item at a time**, each for that item's normal burn time. The rest goes into the furnace's **fuel reserve**. The furnace uses the reserve before anything new in its fuel slot. A furnace with nothing to cook goes out and keeps its reserve. Look at a furnace with Jade to see how much is left. Breaking the furnace returns the unused fuel, compressed where the amount allows; only the current flame is lost. A 729× Compressed Charcoal keeps a furnace going for 729 charcoal burns. Blaze Burners and generators don't take compressed fuel, and compressed blocks whose base doesn't burn are never fuel.
+
 ## Retrofit the wash house and kiln
 
 Open **The Fanworks** in the quest book. The two drawings are independent. A depot remembers its successful trial after the stock has gone. You can read both marks from the same depot if it has done both jobs.
