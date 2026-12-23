@@ -579,6 +579,31 @@ public final class BuildersWandGameTests {
     }
 
     /** #222: a wand keeps its grade, block and mode through saving, syncing and a copper repair on an anvil, and alone. */
+    /** Crouch-scrolling (the client sends SelectMode) turns the held wand's mode both ways, and wraps around (#222). */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void crouchScrollingTurnsTheHeldWandsModeBothWays(GameTestHelper h) {
+        var p = builder(h);
+        var wand = p.getMainHandItem();
+        for (var expected : new BuildersWand.Mode[] {BuildersWand.Mode.LINE, BuildersWand.Mode.COLUMN, BuildersWand.Mode.SURFACE, BuildersWand.Mode.SINGLE}) {
+            BuildersWand.cycleMode(p, 1);
+            h.assertTrue(BuildersWand.mode(wand) == expected, "a scroll down went to " + BuildersWand.mode(wand) + ", not " + expected);
+        }
+        for (var expected : new BuildersWand.Mode[] {BuildersWand.Mode.SURFACE, BuildersWand.Mode.COLUMN}) {
+            BuildersWand.cycleMode(p, -1);
+            h.assertTrue(BuildersWand.mode(wand) == expected, "a scroll up went to " + BuildersWand.mode(wand) + ", not " + expected);
+        }
+        // A wand in the other hand turns when the main hand holds something else; with no wand nothing changes.
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Blocks.STONE));
+        p.setItemInHand(InteractionHand.OFF_HAND, wand);
+        BuildersWand.cycleMode(p, 1);
+        h.assertTrue(BuildersWand.mode(wand) == BuildersWand.Mode.SURFACE, "the other hand's wand did not turn: " + BuildersWand.mode(wand));
+        p.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+        BuildersWand.cycleMode(p, 1);
+        h.assertTrue(BuildersWand.mode(wand) == BuildersWand.Mode.SURFACE && p.getMainHandItem().is(Blocks.STONE.asItem()),
+            "scrolling without a wand changed something");
+        h.succeed();
+    }
+
     @GameTest(template = "test_room", timeoutTicks = 20)
     public static void aWandKeepsItsGradeThroughSavesSyncsAndRepairs(GameTestHelper h) {
         var worn = new ItemStack(BuildersWandContent.WAND.get());

@@ -65,6 +65,7 @@ public final class BuildersWand extends Item {
         public static final Codec<Mode> CODEC = StringRepresentable.fromEnum(Mode::values);
         public static final StreamCodec<io.netty.buffer.ByteBuf, Mode> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
         public Mode next() { return values()[(ordinal() + 1) % values().length]; }
+        public Mode previous() { return values()[(ordinal() + values().length - 1) % values().length]; }
         @Override public String getSerializedName() { return name().toLowerCase(Locale.ROOT); }
     }
 
@@ -190,16 +191,24 @@ public final class BuildersWand extends Item {
         var wand = player.getItemInHand(hand);
         if (!player.isShiftKeyDown()) return InteractionResultHolder.pass(wand);
         var other = player.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
-        if (!level.isClientSide) {
-            if (!choose(player, wand, other)) {
-                var next = mode(wand).next();
-                wand.set(BuildersWandContent.MODE.get(), next);
-                player.displayClientMessage(Component.translatable("item.coppermine.builders_wand.mode_changed",
-                    modeName(wand, next),
-                    Component.translatable("item.coppermine.builders_wand.mode_help." + next.getSerializedName())), true);
-            }
-        }
+        if (!level.isClientSide && !choose(player, wand, other)) setMode(player, wand, mode(wand).next());
         return InteractionResultHolder.sidedSuccess(wand, level.isClientSide);
+    }
+
+    /**
+     * Crouch and scroll over a held wand: the next mode for a scroll down, the previous for a scroll up (#222). The main
+     * hand's wand goes first, as for a click.
+     */
+    public static void cycleMode(Player player, int direction) {
+        var wand = player.getMainHandItem();
+        if (!is(wand)) wand = player.getOffhandItem();
+        if (!is(wand) || direction == 0 || player.isSpectator()) return;
+        setMode(player, wand, direction > 0 ? mode(wand).next() : mode(wand).previous());
+    }
+    private static void setMode(Player player, ItemStack wand, Mode mode) {
+        wand.set(BuildersWandContent.MODE.get(), mode);
+        player.displayClientMessage(Component.translatable("item.coppermine.builders_wand.mode_changed",
+            modeName(wand, mode), Component.translatable("item.coppermine.builders_wand.mode_help." + mode.getSerializedName())), true);
     }
 
     /** How far below the horizon a builder must look for a Column on a side face to run down (#222). */

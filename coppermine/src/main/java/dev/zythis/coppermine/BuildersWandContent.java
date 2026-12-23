@@ -2,12 +2,17 @@ package dev.zythis.coppermine;
 
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -35,6 +40,19 @@ public final class BuildersWandContent {
         ITEMS.register(bus);
         COMPONENTS.register(bus);
         bus.addListener(BuildersWandContent::creativeTab);
+        bus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1")
+            .playToServer(SelectMode.TYPE, SelectMode.CODEC, SelectMode::handle));
+    }
+
+    /** Crouch and the mouse wheel over a held wand: the next or previous mode. */
+    public record SelectMode(int direction) implements CustomPacketPayload {
+        public static final Type<SelectMode> TYPE = new Type<>(Copperline.id("builders_wand_select_mode"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, SelectMode> CODEC =
+            ByteBufCodecs.VAR_INT.map(SelectMode::new, SelectMode::direction).cast();
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+        static void handle(SelectMode payload, IPayloadContext context) {
+            context.enqueueWork(() -> BuildersWand.cycleMode(context.player(), Integer.signum(payload.direction())));
+        }
     }
 
     private static void creativeTab(BuildCreativeModeTabContentsEvent event) {

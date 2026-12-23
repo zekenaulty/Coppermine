@@ -17,7 +17,10 @@ import net.minecraft.world.phys.HitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraft.client.gui.screens.Screen;
+import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
@@ -25,6 +28,18 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 @EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT)
 public final class BuildersWandClient {
     private BuildersWandClient() {}
+
+    /** Crouch and scroll over a held wand to change its mode: down for the next, up for the previous (#222). */
+    @SubscribeEvent static void scroll(InputEvent.MouseScrollingEvent event) {
+        var mc = Minecraft.getInstance();
+        if (mc.player == null || mc.screen != null || mc.player.isSpectator()) return;
+        if (!(mc.options.keyShift.isDown() || Screen.hasShiftDown())) return;
+        if (!BuildersWand.is(mc.player.getMainHandItem()) && !BuildersWand.is(mc.player.getOffhandItem())) return;
+        double delta = event.getScrollDeltaY();
+        if (delta == 0) return;
+        PacketDistributor.sendToServer(new BuildersWandContent.SelectMode(delta > 0 ? -1 : 1));
+        event.setCanceled(true);
+    }
 
     /** Reading a belt's storage costs more than a frame should, so the ready count is refreshed a few times a second. */
     private static long countedAt = Long.MIN_VALUE;
