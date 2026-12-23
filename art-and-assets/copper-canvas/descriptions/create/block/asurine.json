@@ -3,9 +3,10 @@
   "name": "Asurine",
   "family": "terrain.rock",
   "materials": [
-    "stone"
+    "stone",
+    "crystal"
   ],
-  "identity": "A natural asurine stone block, a plain dense mineral surface with no seams, frame, opening, or ornament. It is a full cube texture set whose four variants are only subtle shifts of the same rocky pattern.",
+  "identity": "Create's natural asurine: a cool blue-grey stone shot through with clusters of bright pale-cyan crystal, in four variants that rearrange the same pattern.",
   "art_direction": {
     "composition": "Build a repeating rocky mosaic of blocky facets and irregular patches, with the texture feeling cut from one mineral mass rather than layered or assembled. Keep the surface evenly distributed and cube-friendly, with no directional feature that would read as an edge, panel, or fixture.",
     "palette": "Cool blue-grey stone with muted slate shadows and scattered lighter cyan-blue facets. The overall read should stay dark and mineral, with only small bright chips to break up the surface.",
@@ -22,24 +23,24 @@
   "avoid": [
     "Any wood, metal, brick, or crafted construction cues.",
     "Stripes, veins, cracks, or large directional markings that would imply a special face.",
-    "A glossy gem-like look or transparent crystal body."
+    "Grey rock without the bright cyan crystal clusters"
   ],
   "faces": {
     "create:block/palettes/stone_types/natural/asurine_0": {
-      "part": "One full cube face of the asurine stone, showing the same natural mineral surface with scattered lighter blue chips and darker recesses. Paint it as a continuous rocky plane with no special opening or inset.",
-      "direction": "all visible surface area of this variant tile"
+      "part": "variant tile",
+      "direction": "One full cube face of the asurine stone, showing the same natural mineral surface with clusters of bright pale-cyan crystal and darker recesses. Paint it as a continuous rocky plane with no special opening or inset."
     },
     "create:block/palettes/stone_types/natural/asurine_1": {
-      "part": "One full cube face of the asurine stone, with the rocky patches rearranged into a slightly different balance of dark mass and pale facets. Keep the same hard mineral texture and no added features.",
-      "direction": "all visible surface area of this variant tile"
+      "part": "variant tile",
+      "direction": "One full cube face of the asurine stone, with the rocky patches rearranged into a slightly different balance of dark mass and pale facets. Keep the same hard mineral texture and no added features."
     },
     "create:block/palettes/stone_types/natural/asurine_2": {
-      "part": "One full cube face of the asurine stone, reading as a dense blue-grey mineral slab with irregular bright flecks and subdued shadow planes. The surface should remain flat, seamless, and natural.",
-      "direction": "all visible surface area of this variant tile"
+      "part": "variant tile",
+      "direction": "One full cube face of the asurine stone, reading as a dense blue-grey mineral slab with irregular bright flecks and subdued shadow planes. The surface should remain flat, seamless, and natural."
     },
     "create:block/palettes/stone_types/natural/asurine_3": {
-      "part": "One full cube face of the asurine stone, again a plain rocky pattern with small cool highlights and dark interlocking patches. Treat it as another variation of the same stone rather than a distinct part.",
-      "direction": "all visible surface area of this variant tile"
+      "part": "variant tile",
+      "direction": "One full cube face of the asurine stone, again a plain rocky pattern with small cool highlights and dark interlocking patches. Treat it as another variation of the same stone rather than a distinct part."
     }
   },
   "shared": [],

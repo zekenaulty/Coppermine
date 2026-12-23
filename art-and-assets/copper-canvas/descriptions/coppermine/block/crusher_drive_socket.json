@@ -29,8 +29,8 @@
   ],
   "faces": {
     "coppermine:block/crusher_drive_socket": {
-      "part": "The full drive socket face: a square copper collar around the centered drive opening, with the collar reading as the physical socket rim and the dark center as the intake void.",
-      "direction": "east drive collar east; west drive collar west"
+      "part": "east drive collar east; west drive collar west",
+      "direction": "The full drive socket face: a square copper collar around the centered drive opening, with the collar reading as the physical socket rim and the dark center as the intake void."
     }
   },
   "shared": [],

@@ -607,7 +607,10 @@ def finish_one(entry, painted, source, tint, library=None, size=1024):
         master = guides.overlay(base, painted)
     else:
         master = painted
-    strength = entry.get("calibrate", 0.6 if entry["target"].startswith("minecraft:") else 0.0)
+    # Players know the game's and Create's colours (asurine is blue, crimsite red), so paintings of them are pulled
+    # toward their own texture's colour; a tile's guide is a grey square, so nothing else carries it. Coppermine's
+    # own art keeps the painted colour.
+    strength = entry.get("calibrate", 0.6 if entry["target"].startswith(("minecraft:", "create:")) else 0.0)
     alpha = source is not None and source.getchannel("A").getextrema()[0] < 255
     if alpha:
         master = guides.apply_alpha(master, source, size)
