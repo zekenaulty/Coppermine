@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "paint-atlases-region-by-region",
+  "scope": "coppermine",
+  "kind": "technical",
+  "status": "accepted",
+  "title": "Paint a block-model atlas region by region from the model's own UVs, and check it in game",
+  "trigger": "retexture atlas uv cogwheel create machine model texture image model guided legend black disc magenta",
+  "guidance": "Many Create textures (cogwheels, press poles, entity skins) are atlases of the flat surfaces a 3D model samples, not pictures of the object. An image model given only the enlarged sprite drew cog icons inside the cogwheel atlases. They looked plausible as flat masters, but in game they rendered as black discs with a magenta bar. Read the rectangles from the model's element face UVs (copper_canvas.py Sources.regions), send them as a numbered legend with each region's element and faces, and write the description region by region as physical surfaces with their grain direction. Both cogwheels then came back as correct atlases on the first try. Generated descriptions still described a picture of the object until a person named each region. Always look at a pack in game (McBotty pack_scene.py) before trusting a master that passed on paper.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/504",
+      "note": "McBotty pack scenes P2-pilot-506 (black disc, magenta bar) and P3-cogs (wooden gear) in the private art library."
+    },
+    {
+      "kind": "offline_test",
+      "reference": "scripts/copper_canvas_test.py",
+      "note": "test_regions_come_from_the_models_element_uvs"
+    },
+    {
+      "kind": "source_review",
+      "reference": "art-and-assets/copper-canvas/notes/description-cases.md",
+      "note": "Case 4, with the regions found in Create's cogwheel models."
+    }
+  ],
+  "recheck": "Recheck if Create changes its cogwheel models or textures, or if guided requests start sending regions by default.",
+  "tags": [
+    "retexture",
+    "atlas",
+    "uv",
+    "create",
+    "cogwheel",
+    "copper-canvas",
+    "mcbotty"
+  ],
+  "recorded_on": "2026-12-23"
+}
