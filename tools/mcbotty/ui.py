@@ -2,16 +2,49 @@
 
 Session(game_dir, evidence) wraps one disposable client. Every helper goes through mcbotty's CLI entry point, so each
 step lands in actions.jsonl with its action ID and step label. Nothing here knows about any particular mod.
+
+Two players: make one Session per client, each with its own evidence folder, and drive them from one script. Steps
+run one after the other unless wrapped in together(), which runs them at once and waits for all of them:
+
+    alpha = Session("runs/qa-client-alpha", evidence / "alpha", "Alpha")
+    bravo = Session("runs/qa-client-bravo", evidence / "bravo", "Bravo")
+    together(lambda: alpha.join_server("127.0.0.1:25601"), lambda: bravo.join_server("127.0.0.1:25601"))
 """
+import threading
 import time
+from pathlib import Path
 
 import mcbotty
 
 
+def together(*steps):
+    """Run each step in its own thread and return their results in order. The first failure is raised after all
+    steps have finished, so no client is left mid-step."""
+    results, errors = [None] * len(steps), [None] * len(steps)
+
+    def run(index, step):
+        try:
+            results[index] = step()
+        except BaseException as error:  # noqa: B902 - SystemExit from a helper must reach the caller too
+            errors[index] = error
+
+    threads = [threading.Thread(target=run, args=(i, step), daemon=True) for i, step in enumerate(steps)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    for error in errors:
+        if error is not None:
+            raise error
+    return results
+
+
 class Session:
-    def __init__(self, game_dir, evidence):
+    def __init__(self, game_dir, evidence, name=None):
         self.game_dir = str(game_dir)
         self.bridge = mcbotty.Bridge(game_dir, evidence)
+        self.name = name or Path(game_dir).name
+        self.disconnects = 0
 
     def act(self, step, cmd, *args):
         code = mcbotty.main(["--game-dir", self.game_dir, "--evidence", str(self.bridge.evidence), "--step", step,
@@ -43,7 +76,7 @@ class Session:
                          "--y", widget["y"] + widget["height"] / 2)
                 time.sleep(0.4)
                 return mcbotty.label_of(widget)
-        raise SystemExit(f"{step}: no widget starting {prefix!r} on {self.screen_class()}")
+        raise SystemExit(f"{self.name} {step}: no widget starting {prefix!r} on {self.screen_class()}")
 
     def click_tab(self, step, index, count):
         """Tab bars report one widget, so click the centre of the index-th of count equal tabs."""
@@ -74,7 +107,7 @@ class Session:
             if test(status):
                 return status
             time.sleep(1)
-        raise SystemExit(f"{step}: timed out after {timeout}s")
+        raise SystemExit(f"{self.name} {step}: timed out after {timeout}s")
 
     def frame(self, name, settle=0):
         """Save NAME.png in the evidence folder and return its path."""
@@ -106,3 +139,58 @@ class Session:
         if self.screen_class().endswith("ConfirmScreen"):
             self.click("world", "Yes")
         self.wait_for("world", lambda s: s["in_world"] and not s["screen"].get("present"), timeout=600)
+
+    def chat_mark(self):
+        """A place in the client's log; chat_since(mark) returns the chat lines written after it."""
+        return len(self._log())
+
+    def chat_since(self, mark):
+        return [line.split("[CHAT] ", 1)[1] for line in self._log()[mark:].splitlines() if "[CHAT] " in line]
+
+    def _log(self):
+        log = Path(self.game_dir) / "logs" / "latest.log"
+        return log.read_text(encoding="utf-8", errors="replace") if log.is_file() else ""
+
+    def join_server(self, address, timeout=600):
+        """Join a multiplayer server by Direct Connection from the title screen, the server list or a disconnect
+        screen, and wait until the player is in the world. A client already in a world stays there."""
+        deadline = time.monotonic() + timeout
+        typed = False
+        while time.monotonic() < deadline:
+            status = self.status()
+            # While connecting, the bridge can answer without a screen.
+            screen = status.get("screen") or {}
+            if status.get("in_world") and not screen.get("present"):
+                return
+            name = (screen.get("class") or "").rsplit(".", 1)[-1]
+            if name == "TitleScreen":
+                self.click("join", "Multiplayer")
+            elif name == "JoinMultiplayerScreen":
+                self.click("join", "Direct Connection")
+            elif name == "DirectJoinServerScreen" and not typed:
+                # The address box has focus and may hold the last address; clear it before typing.
+                self.act("join", "raw-key", "key.keyboard.left.control", "down")
+                self.act("join", "raw-key", "key.keyboard.a", "click")
+                self.act("join", "raw-key", "key.keyboard.left.control", "up")
+                self.act("join", "raw-key", "key.keyboard.backspace", "click")
+                self.act("join", "text", address)
+                self.click("join", "Join Server")
+                typed = True
+            elif name == "DisconnectedScreen":
+                # Numbered after any frames already in the folder, so a resumed scenario keeps the earlier ones.
+                self.disconnects += 1
+                while (self.bridge.evidence / f"{self.name.lower()}-disconnected-{self.disconnects}.png").exists():
+                    self.disconnects += 1
+                self.frame(f"{self.name.lower()}-disconnected-{self.disconnects}")
+                self.click("join", "Back")
+                typed = False
+            time.sleep(1.5)
+        raise SystemExit(f"{self.name} join: not in the world after {timeout}s")
+
+    def disconnect(self, timeout=120):
+        """Leave a multiplayer server through the pause menu and wait for the menu screens."""
+        if self.status().get("in_world"):
+            self.act("disconnect", "raw-key", "key.keyboard.escape", "click")
+            time.sleep(1)
+            self.click("disconnect", "Disconnect")
+        self.wait_for("disconnect", lambda s: not s.get("in_world"), timeout=timeout)

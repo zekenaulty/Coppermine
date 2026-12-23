@@ -1,0 +1,66 @@
+Run 2, restart attempt 1 (server launch 2). Excerpts only; the full dumps stayed in the local QA folder.
+
+== Server log, 04:47:44-04:48:00 (no later lines until the process was ended at 05:03)
+[04:47:44] [Server thread/INFO] [minecraft/PlayerList]: QA_Alpha[/127.0.0.1:50692] logged in with entity id 30 at (7957.5, 67.9375, 1323.5)
+[04:47:44] [Server thread/INFO] [minecraft/MinecraftServer]: QA_Alpha joined the game
+[04:47:44] [Server thread/INFO] [minecraft/PlayerList]: QA_Bravo[/127.0.0.1:50689] logged in with entity id 31 at (32847.5, 63.0, -1325.5)
+[04:47:44] [Server thread/INFO] [minecraft/MinecraftServer]: QA_Bravo joined the game
+[04:47:45] [Server thread/INFO] [journeymap/]: JourneyMap client version for QA_Alpha: 6.0.11 (server version: 6.0.11)
+[04:47:45] [Server thread/INFO] [journeymap/]: JourneyMap client version for QA_Bravo: 6.0.11 (server version: 6.0.11)
+[04:48:00] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[04:48:00] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[04:48:00] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: QA_Bravo lost connection: Server closed
+[04:48:00] [Server thread/INFO] [minecraft/MinecraftServer]: QA_Bravo left the game
+[04:48:00] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+
+== Bravo's client chat (client log)
+[23Dec2026 04:47:52.531] [System] [CHAT] Home in the Wilds.
+[23Dec2026 04:47:59.568] [System] [CHAT] Searching for a safe destination. Use /coppermine rtp cancel to stop.
+[23Dec2026 04:48:00.088] [System] [CHAT] Teleported to 34099, 66, -2223.
+[23Dec2026 04:48:01.057] Client disconnected with reason: Disconnected
+
+== Alpha's client (client log)
+[23Dec2026 04:47:52.492] [System] [CHAT] Home in the Wilds.
+[23Dec2026 04:48:00.951] Client disconnected with reason: Server closed
+
+== jstack at 04:55:37, Server thread (8 samples over a minute all showed the same frames; no Coppermine, FTB or JourneyMap frame)
+"Server thread" #95 [5932] prio=8 os_prio=1 cpu=462218.75ms elapsed=482.49s
+   java.lang.Thread.State: RUNNABLE
+	at java.util.concurrent.CompletableFuture.uniRunStage(java.base@21.0.8/CompletableFuture.java:803)
+	at java.util.concurrent.CompletableFuture.thenRunAsync(java.base@21.0.8/CompletableFuture.java:2236)
+	at net.minecraft.server.level.ChunkMap.scheduleUnload(minecraft@1.21.1/ChunkMap.java:506)
+	at net.minecraft.server.level.ChunkMap.lambda$scheduleUnload$12(minecraft@1.21.1/ChunkMap.java:508)
+	at net.minecraft.server.level.ChunkMap$$Lambda/0x0000024156ae48b0.run(minecraft@1.21.1/Unknown Source)
+	at java.util.concurrent.CompletableFuture$UniRun.tryFire(java.base@21.0.8/CompletableFuture.java:787)
+	at java.util.concurrent.CompletableFuture$Completion.run(java.base@21.0.8/CompletableFuture.java:482)
+	at net.minecraft.server.level.ChunkMap.processUnloads(minecraft@1.21.1/ChunkMap.java:492)
+	at net.minecraft.server.level.ChunkMap.tick(minecraft@1.21.1/ChunkMap.java:448)
+	at net.minecraft.server.level.ServerChunkCache.tick(minecraft@1.21.1/ServerChunkCache.java:326)
+	at net.minecraft.server.MinecraftServer.stopServer(minecraft@1.21.1/MinecraftServer.java:616)
+	at net.minecraft.server.dedicated.DedicatedServer.stopServer(minecraft@1.21.1/DedicatedServer.java:567)
+	at net.minecraft.server.MinecraftServer.runServer(minecraft@1.21.1/MinecraftServer.java:742)
+	at net.minecraft.server.MinecraftServer.lambda$spin$2(minecraft@1.21.1/MinecraftServer.java:267)
+
+== RCON at 05:01, still answering: list
+There are 1 of a max of 4 players online: QA_Alpha
+== RCON: kick QA_Alpha -> the server log then shows
+[05:01:38] [RCON Client /127.0.0.1 #95/INFO] [minecraft/ServerGamePacketListenerImpl]: QA_Alpha lost connection: Server closed
+[05:01:38] [RCON Client /127.0.0.1 #95/INFO] [minecraft/MinecraftServer]: QA_Alpha left the game
+
+== jstack at 05:03, after the kick: the Server thread is still in the same loop
+"Server thread" #95 [5932] prio=8 os_prio=1 cpu=935453.12ms elapsed=959.16s
+   java.lang.Thread.State: RUNNABLE
+	at java.util.concurrent.CompletableFuture.uniWhenComplete(java.base@21.0.8/CompletableFuture.java:863)
+	at java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(java.base@21.0.8/CompletableFuture.java:841)
+	at java.util.concurrent.CompletableFuture.postComplete(java.base@21.0.8/CompletableFuture.java:510)
+	at java.util.concurrent.CompletableFuture.postFire(java.base@21.0.8/CompletableFuture.java:614)
+	at java.util.concurrent.CompletableFuture$UniRun.tryFire(java.base@21.0.8/CompletableFuture.java:795)
+	at java.util.concurrent.CompletableFuture$Completion.run(java.base@21.0.8/CompletableFuture.java:482)
+	at net.minecraft.server.level.ChunkMap.processUnloads(minecraft@1.21.1/ChunkMap.java:492)
+	at net.minecraft.server.level.ChunkMap.tick(minecraft@1.21.1/ChunkMap.java:448)
+	at net.minecraft.server.level.ServerChunkCache.tick(minecraft@1.21.1/ServerChunkCache.java:326)
+	at net.minecraft.server.MinecraftServer.stopServer(minecraft@1.21.1/MinecraftServer.java:616)
+	at net.minecraft.server.dedicated.DedicatedServer.stopServer(minecraft@1.21.1/DedicatedServer.java:567)
+	at net.minecraft.server.MinecraftServer.runServer(minecraft@1.21.1/MinecraftServer.java:742)
+
+The process was then ended. Players had been saved before the hang; chunks since the last autosave were lost.

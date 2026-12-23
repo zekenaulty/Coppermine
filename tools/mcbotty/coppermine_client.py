@@ -1,23 +1,33 @@
-"""Coppermine glue for McBotty: build revisions as play jars and run them in disposable QA client folders.
+"""Coppermine glue for McBotty: build revisions as play jars and run them in disposable QA client and server folders.
 
 python coppermine_client.py build REV [REV ...] [--blind RUN_DIR] [--offline]
     Build each revision in a separate worktree (.local/mcbotty/build-tree) and stage its jar for -PcopperPlay.
     With --blind and two or more revisions, the builds get random labels sealed in RUN_DIR (see blind.py).
-python coppermine_client.py prepare NAME --bridge-jar JAR
-    Rebuild runs/qa-client-NAME from tools/mcbotty/template and the MineClient Bridge jar.
-python coppermine_client.py launch NAME DIGEST [--log FILE] [--offline] [--window WIDTHxHEIGHT]
+python coppermine_client.py prepare NAME --bridge-jar JAR [--user PLAYER] [--port PORT]
+    Rebuild runs/qa-client-NAME from tools/mcbotty/template and the MineClient Bridge jar. --user gives the client its
+    own offline player name (default Dev) and --port its own bridge port (default 38121), so two clients can run at once.
+python coppermine_client.py launch NAME DIGEST [--log FILE] [--offline] [--window WIDTHxHEIGHT] [--heap SIZE]
     Run that staged jar in runs/qa-client-NAME through runClient -PqaClient=NAME. Blocks until the client exits.
     --window sizes the game window (default 854x480). GUI scale N needs a window at least 320N x 240N, so scale 3
-    needs 960x720 or larger.
+    needs 960x720 or larger. --heap caps the client's Java heap, such as 3G, when several games share the machine.
+python coppermine_client.py prepare-server NAME --eula-file FILE [--port PORT] [--rcon-port PORT] [--level-type ID]
+                                           [--seed SEED]
+    Rebuild runs/qa-server-NAME: a loopback-only, offline-mode dedicated server with RCON on loopback for scenarios.
+    --eula-file is the operator's already accepted Minecraft EULA file, copied as it is; this tool never accepts it.
+python coppermine_client.py launch-server NAME DIGEST [--log FILE] [--offline] [--heap SIZE]
+    Run that staged jar in runs/qa-server-NAME through runServer -PqaServer=NAME. Blocks until the server stops.
 
-prepare deletes only folders it made itself, which carry a marker file. Played worlds in runs/coppermine-client are
-never used. launch always turns on the bridge's process-local input, so nothing reaches the real keyboard or mouse.
+prepare and prepare-server delete only folders they made themselves, which carry a marker file. Played worlds in
+runs/coppermine-client and runs/coppermine-server are never used. launch always turns on the bridge's process-local
+input, so nothing reaches the real keyboard or mouse. The RCON password is random, stays in the server folder's
+server.properties, and is never printed.
 """
 import argparse
 import hashlib
 import json
 import os
 import re
+import secrets
 import shutil
 import subprocess
 import sys
@@ -28,6 +38,9 @@ ROOT = HERE.parents[1]
 TEMPLATE = HERE / "template"
 MARKER = ".mcbotty-disposable"
 NAME = re.compile(r"[a-z0-9][a-z0-9-]{0,39}")
+PLAYER = re.compile(r"[A-Za-z0-9_]{3,16}")
+CLIENT_SETTINGS = "mcbotty-client.json"
+BRIDGE_PORT = 38121
 # The client takes its base game and its other mods from these files in the launching checkout.
 LOCKS = ("pack.lock.json", "coppermine/mods.lock.json")
 
@@ -36,24 +49,112 @@ import blind  # noqa: E402
 
 
 def client_dir(name, root=ROOT):
-    if not NAME.fullmatch(name):
+    if not NAME.fullmatch(name or ""):
         raise SystemExit(f"client name must be a short lowercase name such as 'pilot', not {name!r}")
     return Path(root) / "runs" / f"qa-client-{name}"
 
 
-def prepare(name, bridge_jar, root=ROOT, template=TEMPLATE):
-    target = client_dir(name, root)
-    bridge_jar = Path(bridge_jar)
-    if not bridge_jar.is_file():
-        raise SystemExit(f"no bridge jar at {bridge_jar}")
+def server_dir(name, root=ROOT):
+    if not NAME.fullmatch(name or ""):
+        raise SystemExit(f"server name must be a short lowercase name such as 'pair', not {name!r}")
+    return Path(root) / "runs" / f"qa-server-{name}"
+
+
+def fresh(target):
+    """Empty a folder McBotty made, or refuse one it did not."""
     if target.exists():
         if not (target / MARKER).is_file():
             raise SystemExit(f"refusing to replace {target}: McBotty did not create it")
         shutil.rmtree(target)
+
+
+def port(value, what):
+    if not isinstance(value, int) or not 1024 < value < 65536:
+        raise SystemExit(f"{what} must be a port number between 1025 and 65535, not {value!r}")
+    return value
+
+
+def prepare(name, bridge_jar, root=ROOT, template=TEMPLATE, user=None, bridge_port=BRIDGE_PORT):
+    target = client_dir(name, root)
+    bridge_jar = Path(bridge_jar)
+    if not bridge_jar.is_file():
+        raise SystemExit(f"no bridge jar at {bridge_jar}")
+    if user is not None and not PLAYER.fullmatch(user):
+        raise SystemExit(f"--user takes a player name of 3-16 letters, digits or _, not {user!r}")
+    port(bridge_port, "--port")
+    fresh(target)
     shutil.copytree(template, target)
     (target / MARKER).write_text("Made by tools/mcbotty. Deleted and rebuilt by every prepare.\n", encoding="utf-8")
     (target / "mods").mkdir(exist_ok=True)
     shutil.copyfile(bridge_jar, target / "mods" / bridge_jar.name)
+    bridge = target / "config/mineclient-bridge.json"
+    settings = json.loads(bridge.read_text(encoding="utf-8")) if bridge.is_file() else {"enabled": True, "host": "127.0.0.1"}
+    if settings.get("port", BRIDGE_PORT) != bridge_port:
+        settings["port"] = bridge_port
+        bridge.parent.mkdir(parents=True, exist_ok=True)
+        bridge.write_text(json.dumps(settings, separators=(",", ":")), encoding="utf-8")
+    if user is not None:
+        (target / CLIENT_SETTINGS).write_text(json.dumps({"user": user}) + "\n", encoding="utf-8")
+    return target
+
+
+def client_user(target):
+    """The offline player name prepare gave this client, or None for the development default."""
+    settings = Path(target) / CLIENT_SETTINGS
+    user = json.loads(settings.read_text(encoding="utf-8")).get("user") if settings.is_file() else None
+    if user is not None and not PLAYER.fullmatch(user):
+        raise SystemExit(f"{settings} names an invalid player {user!r}; prepare the client again")
+    return user
+
+
+SERVER_PROPERTIES = """# Made by tools/mcbotty for a disposable two-player check. Offline mode, so loopback only.
+server-ip=127.0.0.1
+server-port={port}
+online-mode=false
+enforce-secure-profile=false
+motd=Coppermine McBotty QA server
+level-name=world
+level-type={level_type}
+level-seed={seed}
+gamemode=survival
+spawn-protection=0
+view-distance=8
+simulation-distance=6
+max-players=4
+function-permission-level=4
+enable-command-block=false
+sync-chunk-writes=false
+enable-rcon=true
+rcon.port={rcon_port}
+rcon.password={password}
+broadcast-rcon-to-ops=false
+"""
+
+
+def prepare_server(name, eula_file, root=ROOT, server_port=25601, rcon_port=25611, level_type="coppermine:hub", seed=""):
+    target = server_dir(name, root)
+    eula_file = Path(eula_file)
+    if not eula_file.is_file() or not re.search(r"(?m)^eula=true\s*$", eula_file.read_text(encoding="utf-8")):
+        raise SystemExit("--eula-file must be the operator's already accepted EULA file; McBotty never accepts it")
+    port(server_port, "--port")
+    port(rcon_port, "--rcon-port")
+    if server_port == rcon_port:
+        raise SystemExit("the game and RCON ports must differ")
+    if not re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_/.-]+", level_type):
+        raise SystemExit(f"--level-type takes a world preset id such as coppermine:hub, not {level_type!r}")
+    if not re.fullmatch(r"-?[0-9A-Za-z]{0,32}", str(seed)):
+        raise SystemExit(f"--seed takes a short seed, not {seed!r}")
+    fresh(target)
+    target.mkdir(parents=True)
+    (target / MARKER).write_text("Made by tools/mcbotty. Deleted and rebuilt by every prepare-server.\n", encoding="utf-8")
+    shutil.copyfile(eula_file, target / "eula.txt")
+    (target / "server.properties").write_text(SERVER_PROPERTIES.format(
+        port=server_port, rcon_port=rcon_port, level_type=level_type, seed=seed, password=secrets.token_urlsafe(24)),
+        encoding="utf-8")
+    # Load mods one at a time, as the GameTest server does: FTB's parallel mod constructors write Architectury's
+    # packet codec maps without a lock, and a lost entry breaks party sync for the players who join.
+    (target / "config").mkdir()
+    (target / "config/fml.toml").write_text("maxThreads = 1\n", encoding="utf-8")
     return target
 
 
@@ -130,21 +231,49 @@ def size_window(target, width, height):
     options.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def launch(name, digest, log=None, offline=False, root=ROOT, window=(854, 480)):
-    if not re.fullmatch(r"[a-f0-9]{64}", digest):
+def heap_size(text):
+    if text is not None and not re.fullmatch(r"[1-9][0-9]?G", text):
+        raise SystemExit("--heap takes a size in gigabytes, such as 3G")
+    return text
+
+
+def digest_of(digest):
+    if not re.fullmatch(r"[a-f0-9]{64}", digest or ""):
         raise SystemExit("digest must be a 64-character sha256")
+    return digest
+
+
+def run_gradle(command, root, log, env=None):
+    if log:
+        Path(log).parent.mkdir(parents=True, exist_ok=True)
+        with open(log, "w", encoding="utf-8") as out:
+            return subprocess.run(command, cwd=root, env=env, stdin=subprocess.DEVNULL, stdout=out,
+                                  stderr=subprocess.STDOUT).returncode
+    return subprocess.run(command, cwd=root, env=env).returncode
+
+
+def launch(name, digest, log=None, offline=False, root=ROOT, window=(854, 480), heap=None):
+    digest_of(digest)
     target = client_dir(name, root)
     if not (target / MARKER).is_file():
         raise SystemExit(f"prepare {name} first")
     size_window(target, *window)
     env = dict(os.environ, MINECLIENT_BRIDGE_ISOLATED_INPUT="true")
-    command = gradle(root, offline) + ["-Pcoppermine", f"-PcopperPlay={digest}", f"-PqaClient={name}", "runClient",
-                                       "--console=plain"]
-    if log:
-        Path(log).parent.mkdir(parents=True, exist_ok=True)
-        with open(log, "w", encoding="utf-8") as out:
-            return subprocess.run(command, cwd=root, env=env, stdout=out, stderr=subprocess.STDOUT).returncode
-    return subprocess.run(command, cwd=root, env=env).returncode
+    user = client_user(target)
+    command = gradle(root, offline) + ["-Pcoppermine", f"-PcopperPlay={digest}", f"-PqaClient={name}"] \
+        + ([f"-PqaUser={user}"] if user else []) + ([f"-PqaHeap={heap_size(heap)}"] if heap else []) \
+        + ["runClient", "--console=plain"]
+    return run_gradle(command, root, log, env)
+
+
+def launch_server(name, digest, log=None, offline=False, root=ROOT, heap=None):
+    digest_of(digest)
+    target = server_dir(name, root)
+    if not (target / MARKER).is_file():
+        raise SystemExit(f"prepare-server {name} first")
+    command = gradle(root, offline) + ["-Pcoppermine", f"-PcopperPlay={digest}", f"-PqaServer={name}"] \
+        + ([f"-PqaHeap={heap_size(heap)}"] if heap else []) + ["runServer", "--console=plain"]
+    return run_gradle(command, root, log)
 
 
 def main(argv):
@@ -157,12 +286,28 @@ def main(argv):
     p = sub.add_parser("prepare")
     p.add_argument("name")
     p.add_argument("--bridge-jar", required=True)
+    p.add_argument("--user", help="offline player name, 3-16 letters, digits or _ (default: the development name Dev)")
+    p.add_argument("--port", type=int, default=BRIDGE_PORT, help="bridge port; give each client its own")
     p = sub.add_parser("launch")
     p.add_argument("name")
     p.add_argument("digest")
     p.add_argument("--log")
     p.add_argument("--offline", action="store_true")
     p.add_argument("--window", default="854x480", help="WIDTHxHEIGHT, such as 1280x720 for GUI scale 3")
+    p.add_argument("--heap", help="Java heap cap, such as 3G")
+    p = sub.add_parser("prepare-server")
+    p.add_argument("name")
+    p.add_argument("--eula-file", required=True, help="the operator's already accepted eula.txt")
+    p.add_argument("--port", type=int, default=25601)
+    p.add_argument("--rcon-port", type=int, default=25611)
+    p.add_argument("--level-type", default="coppermine:hub", help="world preset id")
+    p.add_argument("--seed", default="")
+    p = sub.add_parser("launch-server")
+    p.add_argument("name")
+    p.add_argument("digest")
+    p.add_argument("--log")
+    p.add_argument("--offline", action="store_true")
+    p.add_argument("--heap", help="Java heap cap, such as 3G")
     args = parser.parse_args(argv)
 
     if args.cmd == "build":
@@ -175,9 +320,15 @@ def main(argv):
                 print(revision, record["commit"][:12], record["digest"])
         return 0
     if args.cmd == "prepare":
-        print("prepared", prepare(args.name, args.bridge_jar))
+        print("prepared", prepare(args.name, args.bridge_jar, user=args.user, bridge_port=args.port))
         return 0
-    return launch(args.name, args.digest, args.log, args.offline, window=window_size(args.window))
+    if args.cmd == "prepare-server":
+        print("prepared", prepare_server(args.name, args.eula_file, server_port=args.port, rcon_port=args.rcon_port,
+                                         level_type=args.level_type, seed=args.seed))
+        return 0
+    if args.cmd == "launch-server":
+        return launch_server(args.name, args.digest, args.log, args.offline, heap=args.heap)
+    return launch(args.name, args.digest, args.log, args.offline, window=window_size(args.window), heap=args.heap)
 
 
 if __name__ == "__main__":

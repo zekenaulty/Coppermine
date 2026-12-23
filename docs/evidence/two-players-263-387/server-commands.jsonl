@@ -1,0 +1,395 @@
+{"step": "setup", "command": "op QA_Alpha", "reply": "Made QA_Alpha a server operator\n", "wall": "2026-12-23T04:37:56"}
+{"step": "setup", "command": "gamerule doDaylightCycle false", "reply": "Gamerule doDaylightCycle is now set to: false\n", "wall": "2026-12-23T04:37:56"}
+{"step": "setup", "command": "gamerule doWeatherCycle false", "reply": "Gamerule doWeatherCycle is now set to: false\n", "wall": "2026-12-23T04:37:56"}
+{"step": "setup", "command": "gamerule doMobSpawning false", "reply": "Gamerule doMobSpawning is now set to: false\n", "wall": "2026-12-23T04:37:56"}
+{"step": "setup", "command": "time set 6000", "reply": "Set the time to 6000\n", "wall": "2026-12-23T04:37:56"}
+{"step": "setup", "command": "weather clear", "reply": "Set the weather to clear\n", "wall": "2026-12-23T04:37:56"}
+{"step": "setup", "command": "gamerule sendCommandFeedback true", "reply": "Gamerule sendCommandFeedback is now set to: true\n", "wall": "2026-12-23T04:37:56"}
+{"step": "setup", "command": "effect give @a minecraft:saturation infinite 0 true", "reply": "Applied effect Saturation to 2 targets\n", "wall": "2026-12-23T04:37:56"}
+{"step": "setup", "command": "effect give @a minecraft:resistance infinite 4 true", "reply": "Applied effect Resistance to 2 targets\n", "wall": "2026-12-23T04:37:56"}
+{"step": "setup", "command": "coppermine difficulty set expert", "reply": "Queued expert for this world. Recipes and shop stay on normal until the server restarts or you reopen the world. /reload keeps the current profile.\n", "wall": "2026-12-23T04:37:56"}
+{"step": "setup-restart", "command": "stop", "wall": "2026-12-23T04:37:57"}
+{"step": "setup", "command": "coppermine difficulty", "reply": "Industry \u2022 expert \u2014 Specialized production lines and restricted replacements\nUse JEI and the Project Table for current recipes. Quest examples use Normal. Check /coppermine shop parts for live prices and production counts.\nBefore Refinery Works, run cobbled deepslate through the rolls and cobble through an unmeshed Quarry on Full line. Crouch-use paper to observe an automated run.\neasy \u2014 Direct assemblies and replacement parts\nnormal \u2014 Working machines and an XP shop for proven parts\nextreme \u2014 Factory-scale assemblies and volume-based shop access\n/coppermine difficulty set <mode> \u2022 restart to apply, or cancel before restart.\n", "wall": "2026-12-23T04:38:49"}
+{"step": "setup", "command": "list", "reply": "There are 2 of a max of 4 players online: QA_Alpha, QA_Bravo\n", "wall": "2026-12-23T04:38:49"}
+{"step": "homes", "command": "gamemode survival QA_Alpha", "reply": "", "wall": "2026-12-23T04:38:55"}
+{"step": "homes", "command": "item replace entity QA_Alpha weapon.mainhand with minecraft:air", "reply": "Replaced a slot on QA_Alpha with [Air]\n", "wall": "2026-12-23T04:38:55"}
+{"step": "aim", "command": "execute in minecraft:overworld run tp QA_Alpha -6.5 64 17.5 -180.0 46.7", "reply": "Teleported QA_Alpha to -6.500000, 64.000000, 17.500000\n", "wall": "2026-12-23T04:38:55"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:39:01"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:39:06"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:39:11"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:39:16"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:39:21"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:39:26"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:39:31"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:39:36"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:39:41"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:39:46"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:39:51"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:39:56"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:40:01"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:40:06"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:40:11"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:40:17"}
+{"step": "pos", "command": "data get entity QA_Alpha Pos", "reply": "QA_Alpha has the following entity data: [7957.5d, 67.9375d, 1323.5d]\n", "wall": "2026-12-23T04:40:17"}
+{"step": "homes", "command": "gamemode survival QA_Bravo", "reply": "", "wall": "2026-12-23T04:40:17"}
+{"step": "homes", "command": "item replace entity QA_Bravo weapon.mainhand with minecraft:air", "reply": "Replaced a slot on QA_Bravo with [Air]\n", "wall": "2026-12-23T04:40:17"}
+{"step": "aim", "command": "execute in minecraft:overworld run tp QA_Bravo -6.5 64 17.5 -180.0 46.7", "reply": "Teleported QA_Bravo to -6.500000, 64.000000, 17.500000\n", "wall": "2026-12-23T04:40:17"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:40:23"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:40:28"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:40:33"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:40:38"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:40:43"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:40:48"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:40:53"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:40:58"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:41:03"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:41:08"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:41:13"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:41:18"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:41:24"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:41:29"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:41:34"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:41:39"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:41:44"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:41:49"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:41:54"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:41:59"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:42:04"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:42:09"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:42:14"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:42:19"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:42:24"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:42:29"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:42:34"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:42:39"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:42:44"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:42:49"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:42:54"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:42:59"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:43:04"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:43:09"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:43:14"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:43:19"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:43:24"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:43:29"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:43:34"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:43:39"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:43:44"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:43:49"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:43:54"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:43:59"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:44:04"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:44:09"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.9375d, -1114.5d]\n", "wall": "2026-12-23T04:44:09"}
+{"step": "functions", "command": "reload", "reply": "Reloading!\n", "wall": "2026-12-23T04:44:17"}
+{"step": "functions", "command": "datapack list enabled", "reply": "There are 4 data pack(s) enabled: [create:dynamic_data (built-in)], [vanilla (built-in)], [mod_data], [file/mcbotty (world)]\n", "wall": "2026-12-23T04:44:20"}
+{"step": "gather", "command": "execute as QA_Alpha run coppermine home wilds", "reply": "", "wall": "2026-12-23T04:44:20"}
+{"step": "gather", "command": "gamemode survival QA_Alpha", "reply": "", "wall": "2026-12-23T04:44:20"}
+{"step": "gather", "command": "execute as QA_Bravo run coppermine home wilds", "reply": "", "wall": "2026-12-23T04:44:20"}
+{"step": "gather", "command": "gamemode survival QA_Bravo", "reply": "", "wall": "2026-12-23T04:44:20"}
+{"step": "pos", "command": "data get entity QA_Alpha Pos", "reply": "QA_Alpha has the following entity data: [7957.5d, 67.9375d, 1323.5d]\n", "wall": "2026-12-23T04:44:27"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.9375d, -1114.5d]\n", "wall": "2026-12-23T04:44:27"}
+{"step": "pair_together", "command": "function mcbotty:pair_rtp", "reply": "Running function mcbotty:pair_rtp\n", "wall": "2026-12-23T04:44:27"}
+{"step": "pos", "command": "data get entity QA_Alpha Pos", "reply": "QA_Alpha has the following entity data: [9205.5d, 72.0d, 2379.5d]\n", "wall": "2026-12-23T04:44:34"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:44:34"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:44:34"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 9205 71 2379 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:44:34"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 9205 71 2379 minecraft:water", "reply": "Test passed\n", "wall": "2026-12-23T04:44:34"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 9205 72 2379 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:44:34"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 9205 73 2379 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:44:34"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32188.5d, 68.0d, -2056.5d]\n", "wall": "2026-12-23T04:44:34"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:44:34"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:44:34"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 32188 67 -2057 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:44:34"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 32188 67 -2057 minecraft:water", "reply": "Test passed\n", "wall": "2026-12-23T04:44:34"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 32188 68 -2057 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:44:34"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 32188 69 -2057 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:44:34"}
+{"step": "gather", "command": "execute as QA_Alpha run coppermine home wilds", "reply": "", "wall": "2026-12-23T04:44:34"}
+{"step": "gather", "command": "gamemode survival QA_Alpha", "reply": "", "wall": "2026-12-23T04:44:34"}
+{"step": "gather", "command": "execute as QA_Bravo run coppermine home wilds", "reply": "", "wall": "2026-12-23T04:44:35"}
+{"step": "gather", "command": "gamemode survival QA_Bravo", "reply": "", "wall": "2026-12-23T04:44:35"}
+{"step": "pos", "command": "data get entity QA_Alpha Pos", "reply": "QA_Alpha has the following entity data: [7957.5d, 67.9375d, 1323.5d]\n", "wall": "2026-12-23T04:44:42"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.9375d, -1114.5d]\n", "wall": "2026-12-23T04:44:42"}
+{"step": "pair_cancel_0", "command": "function mcbotty:pair_cancel_first", "reply": "Running function mcbotty:pair_cancel_first\n", "wall": "2026-12-23T04:44:42"}
+{"step": "pos", "command": "data get entity QA_Alpha Pos", "reply": "QA_Alpha has the following entity data: [6319.5d, 81.0d, 1023.5d]\n", "wall": "2026-12-23T04:44:47"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:44:47"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:44:47"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 6319 80 1023 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:44:47"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 6319 80 1023 minecraft:water", "reply": "Test passed\n", "wall": "2026-12-23T04:44:47"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 6319 81 1023 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:44:47"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 6319 82 1023 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:44:47"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [33597.5d, 63.0d, -1505.5d]\n", "wall": "2026-12-23T04:44:47"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:44:47"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:44:47"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 33597 62 -1506 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:44:47"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 33597 62 -1506 minecraft:water", "reply": "Test passed\n", "wall": "2026-12-23T04:44:47"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 33597 63 -1506 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:44:47"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 33597 64 -1506 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:44:47"}
+{"step": "gather", "command": "execute as QA_Alpha run coppermine home wilds", "reply": "", "wall": "2026-12-23T04:44:47"}
+{"step": "gather", "command": "gamemode survival QA_Alpha", "reply": "", "wall": "2026-12-23T04:44:47"}
+{"step": "gather", "command": "execute as QA_Bravo run coppermine home wilds", "reply": "", "wall": "2026-12-23T04:44:47"}
+{"step": "gather", "command": "gamemode survival QA_Bravo", "reply": "", "wall": "2026-12-23T04:44:47"}
+{"step": "pos", "command": "data get entity QA_Alpha Pos", "reply": "QA_Alpha has the following entity data: [7957.5d, 67.9375d, 1323.5d]\n", "wall": "2026-12-23T04:44:54"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.9375d, -1114.5d]\n", "wall": "2026-12-23T04:44:54"}
+{"step": "pair_cancel_1", "command": "function mcbotty:pair_cancel_first", "reply": "Running function mcbotty:pair_cancel_first\n", "wall": "2026-12-23T04:44:54"}
+{"step": "pos", "command": "data get entity QA_Alpha Pos", "reply": "QA_Alpha has the following entity data: [7957.5d, 67.9375d, 1323.5d]\n", "wall": "2026-12-23T04:45:00"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:45:00"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [33574.5d, 71.0d, -1362.5d]\n", "wall": "2026-12-23T04:45:00"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:45:00"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:45:00"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 33574 70 -1363 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:45:00"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 33574 70 -1363 minecraft:water", "reply": "Test passed\n", "wall": "2026-12-23T04:45:00"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 33574 71 -1363 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:45:00"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 33574 72 -1363 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:45:00"}
+{"step": "gather", "command": "execute as QA_Alpha run coppermine home wilds", "reply": "", "wall": "2026-12-23T04:45:00"}
+{"step": "gather", "command": "gamemode survival QA_Alpha", "reply": "", "wall": "2026-12-23T04:45:00"}
+{"step": "gather", "command": "execute as QA_Bravo run coppermine home wilds", "reply": "", "wall": "2026-12-23T04:45:00"}
+{"step": "gather", "command": "gamemode survival QA_Bravo", "reply": "", "wall": "2026-12-23T04:45:00"}
+{"step": "pos", "command": "data get entity QA_Alpha Pos", "reply": "QA_Alpha has the following entity data: [7957.5d, 67.9375d, 1323.5d]\n", "wall": "2026-12-23T04:45:07"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.9375d, -1114.5d]\n", "wall": "2026-12-23T04:45:07"}
+{"step": "pair_kick_0", "command": "function mcbotty:pair_kick_first", "reply": "Running function mcbotty:pair_kick_first\n", "wall": "2026-12-23T04:45:07"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32099.5d, 51.0d, -1344.5d]\n", "wall": "2026-12-23T04:45:13"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:45:13"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:45:13"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 32099 50 -1345 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:45:13"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 32099 50 -1345 minecraft:water", "reply": "Test passed\n", "wall": "2026-12-23T04:45:14"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 32099 51 -1345 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:45:14"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 32099 52 -1345 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:45:14"}
+{"step": "pos", "command": "data get entity QA_Alpha Pos", "reply": "QA_Alpha has the following entity data: [7722.5d, 69.0d, 2046.5d]\n", "wall": "2026-12-23T04:45:26"}
+{"step": "gather", "command": "execute as QA_Alpha run coppermine home wilds", "reply": "", "wall": "2026-12-23T04:45:27"}
+{"step": "gather", "command": "gamemode survival QA_Alpha", "reply": "", "wall": "2026-12-23T04:45:27"}
+{"step": "gather", "command": "execute as QA_Bravo run coppermine home wilds", "reply": "", "wall": "2026-12-23T04:45:27"}
+{"step": "gather", "command": "gamemode survival QA_Bravo", "reply": "", "wall": "2026-12-23T04:45:27"}
+{"step": "pos", "command": "data get entity QA_Alpha Pos", "reply": "QA_Alpha has the following entity data: [7957.5d, 67.9375d, 1323.5d]\n", "wall": "2026-12-23T04:45:34"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.9375d, -1114.5d]\n", "wall": "2026-12-23T04:45:34"}
+{"step": "pair_kick_1", "command": "function mcbotty:pair_kick_first", "reply": "Running function mcbotty:pair_kick_first\n", "wall": "2026-12-23T04:45:34"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [34361.5d, 75.0d, -697.5d]\n", "wall": "2026-12-23T04:46:17"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:46:17"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:46:17"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 34361 74 -698 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:46:17"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 34361 74 -698 minecraft:water", "reply": "Test passed\n", "wall": "2026-12-23T04:46:17"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 34361 75 -698 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:46:17"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 34361 76 -698 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:46:17"}
+{"step": "pos", "command": "data get entity QA_Alpha Pos", "reply": "QA_Alpha has the following entity data: [7957.5d, 67.9375d, 1323.5d]\n", "wall": "2026-12-23T04:46:30"}
+{"step": "gather", "command": "execute as QA_Alpha run coppermine home wilds", "reply": "", "wall": "2026-12-23T04:46:30"}
+{"step": "gather", "command": "gamemode survival QA_Alpha", "reply": "", "wall": "2026-12-23T04:46:30"}
+{"step": "gather", "command": "execute as QA_Bravo run coppermine home wilds", "reply": "", "wall": "2026-12-23T04:46:30"}
+{"step": "gather", "command": "gamemode survival QA_Bravo", "reply": "", "wall": "2026-12-23T04:46:30"}
+{"step": "pos", "command": "data get entity QA_Alpha Pos", "reply": "QA_Alpha has the following entity data: [7957.5d, 67.9375d, 1323.5d]\n", "wall": "2026-12-23T04:46:37"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.9375d, -1114.5d]\n", "wall": "2026-12-23T04:46:37"}
+{"step": "pair_hub_0", "command": "function mcbotty:pair_hub_first", "reply": "Running function mcbotty:pair_hub_first\n", "wall": "2026-12-23T04:46:37"}
+{"step": "pos", "command": "data get entity QA_Alpha Pos", "reply": "QA_Alpha has the following entity data: [0.5d, 64.0d, 31.5d]\n", "wall": "2026-12-23T04:46:43"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"minecraft:overworld\"\n", "wall": "2026-12-23T04:46:43"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [30904.5d, 63.0d, -1672.5d]\n", "wall": "2026-12-23T04:46:43"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:46:43"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:46:43"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 30904 62 -1673 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:46:43"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 30904 62 -1673 minecraft:water", "reply": "Test passed\n", "wall": "2026-12-23T04:46:43"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 30904 63 -1673 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:46:43"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 30904 64 -1673 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T04:46:43"}
+{"step": "gather", "command": "execute as QA_Alpha run coppermine home wilds", "reply": "", "wall": "2026-12-23T04:46:49"}
+{"step": "gather", "command": "gamemode survival QA_Alpha", "reply": "", "wall": "2026-12-23T04:46:49"}
+{"step": "gather", "command": "execute as QA_Bravo run coppermine home wilds", "reply": "", "wall": "2026-12-23T04:46:50"}
+{"step": "gather", "command": "gamemode survival QA_Bravo", "reply": "", "wall": "2026-12-23T04:46:50"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.9375d, -1114.5d]\n", "wall": "2026-12-23T04:46:57"}
+{"step": "restart-pending", "command": "function mcbotty:bravo_rtp_then_stop", "reply": "Running function mcbotty:bravo_rtp_then_stop\n", "wall": "2026-12-23T04:46:57"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32847.5d, 63.0d, -1325.5d]\n", "wall": "2026-12-23T04:47:52"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T04:47:52"}
+{"step": "gather", "command": "execute as QA_Alpha run coppermine home wilds", "reply": "", "wall": "2026-12-23T04:47:52"}
+{"step": "gather", "command": "gamemode survival QA_Alpha", "reply": "", "wall": "2026-12-23T04:47:52"}
+{"step": "gather", "command": "execute as QA_Bravo run coppermine home wilds", "reply": "", "wall": "2026-12-23T04:47:52"}
+{"step": "gather", "command": "gamemode survival QA_Bravo", "reply": "", "wall": "2026-12-23T04:47:52"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.9375d, -1114.5d]\n", "wall": "2026-12-23T04:47:59"}
+{"step": "restart-pending", "command": "function mcbotty:bravo_rtp_then_stop", "reply": "Running function mcbotty:bravo_rtp_then_stop\n", "wall": "2026-12-23T04:47:59"}
+{"step": "gather", "command": "execute as QA_Alpha run coppermine home wilds", "reply": "", "wall": "2026-12-23T05:06:34"}
+{"step": "gather", "command": "gamemode survival QA_Alpha", "reply": "", "wall": "2026-12-23T05:06:34"}
+{"step": "gather", "command": "execute as QA_Bravo run coppermine home wilds", "reply": "", "wall": "2026-12-23T05:06:34"}
+{"step": "gather", "command": "gamemode survival QA_Bravo", "reply": "", "wall": "2026-12-23T05:06:34"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.9375d, -1114.5d]\n", "wall": "2026-12-23T05:06:41"}
+{"step": "restart-pending", "command": "function mcbotty:bravo_rtp_then_stop", "reply": "Running function mcbotty:bravo_rtp_then_stop\n", "wall": "2026-12-23T05:06:41"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.9375d, -1114.5d]\n", "wall": "2026-12-23T05:07:39"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T05:07:39"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32145.5d, 70.0d, -347.5d]\n", "wall": "2026-12-23T05:07:49"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T05:07:49"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 32145 69 -348 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T05:07:49"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 32145 69 -348 minecraft:water", "reply": "Test passed\n", "wall": "2026-12-23T05:07:49"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 32145 70 -348 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T05:07:49"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 32145 71 -348 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T05:07:49"}
+{"step": "hub-solo", "command": "execute as QA_Alpha run coppermine home wilds", "reply": "", "wall": "2026-12-23T05:07:55"}
+{"step": "hub-solo", "command": "gamemode survival QA_Alpha", "reply": "", "wall": "2026-12-23T05:07:55"}
+{"step": "hub-solo", "command": "gamemode survival QA_Bravo", "reply": "", "wall": "2026-12-23T05:07:55"}
+{"step": "hub-solo", "command": "time set 6000", "reply": "Set the time to 6000\n", "wall": "2026-12-23T05:07:55"}
+{"step": "hub-solo", "command": "weather clear", "reply": "Set the weather to clear\n", "wall": "2026-12-23T05:07:55"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:quarry/solar_kindled=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:07:55"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/first_turn=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:07:55"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/gear_train=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:07:55"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/field_work=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:07:55"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:quarry/solar_kindled=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:07:55"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/first_turn=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:07:55"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/gear_train=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:07:55"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/field_work=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:07:55"}
+{"step": "copy", "command": "execute if block 119 64 18 coppermine:solar_heat_receiver", "reply": "That position is not loaded\n", "wall": "2026-12-23T05:07:55"}
+{"step": "copy", "command": "forceload add 110 10 125 25", "reply": "Marked 4 chunks in Overworld from [6, 0] to [7, 1] to be force loaded\n", "wall": "2026-12-23T05:07:55"}
+{"step": "copy", "command": "clone 13 63 16 21 69 21 113 63 16", "reply": "Successfully cloned 378 block(s)\n", "wall": "2026-12-23T05:07:57"}
+{"step": "copy", "command": "data remove block 119 64 18 Owner", "reply": "Nothing changed. The specified properties already have these values\n", "wall": "2026-12-23T05:07:57"}
+{"step": "aim", "command": "execute in minecraft:overworld run tp QA_Bravo 20.5 64 20.5 153.4 26.6", "reply": "Teleported QA_Bravo to 20.500000, 64.000000, 20.500000\n", "wall": "2026-12-23T05:07:57"}
+{"step": "uuid", "command": "data get entity QA_Alpha UUID", "reply": "QA_Alpha has the following entity data: [I; 1679442464, -333366409, -2034852553, -2136616947]\n", "wall": "2026-12-23T05:07:58"}
+{"step": "owner", "command": "data merge block 19 64 18 {Owner:[I;1679442464,-333366409,-2034852553,-2136616947]}", "reply": "Modified block data of 19, 64, 18\n", "wall": "2026-12-23T05:07:58"}
+{"step": "heat", "command": "execute if block 19 64 18 coppermine:solar_heat_receiver[blaze=kindled]", "reply": "Test passed\n", "wall": "2026-12-23T05:08:28"}
+{"step": "hub_bystander", "command": "data get block 19 64 18 Owner", "reply": "19, 64, 18 has the following block data: [I; 1679442464, -333366409, -2034852553, -2136616947]\n", "wall": "2026-12-23T05:08:28"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T05:08:28"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:quarry/solar_kindled=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:08:28"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/first_turn=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:08:28"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/gear_train=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:08:28"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/field_work=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:08:28"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:quarry/solar_kindled=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:08:28"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/first_turn=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:08:28"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/gear_train=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:08:28"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/field_work=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:08:28"}
+{"step": "aim", "command": "execute in minecraft:overworld run tp QA_Bravo 120.5 64 20.5 153.4 26.6", "reply": "Teleported QA_Bravo to 120.500000, 64.000000, 20.500000\n", "wall": "2026-12-23T05:08:28"}
+{"step": "uuid", "command": "data get entity QA_Alpha UUID", "reply": "QA_Alpha has the following entity data: [I; 1679442464, -333366409, -2034852553, -2136616947]\n", "wall": "2026-12-23T05:08:29"}
+{"step": "owner", "command": "data merge block 119 64 18 {Owner:[I;1679442464,-333366409,-2034852553,-2136616947]}", "reply": "Modified block data of 119, 64, 18\n", "wall": "2026-12-23T05:08:29"}
+{"step": "heat", "command": "execute if block 119 64 18 coppermine:solar_heat_receiver[blaze=kindled]", "reply": "Test passed\n", "wall": "2026-12-23T05:08:59"}
+{"step": "copy_bystander", "command": "data get block 119 64 18 Owner", "reply": "119, 64, 18 has the following block data: [I; 1679442464, -333366409, -2034852553, -2136616947]\n", "wall": "2026-12-23T05:08:59"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T05:08:59"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:quarry/solar_kindled=true}]", "reply": "Test passed, count: 1\n", "wall": "2026-12-23T05:08:59"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/first_turn=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:08:59"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/gear_train=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:08:59"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/field_work=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:08:59"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:quarry/solar_kindled=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:08:59"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/first_turn=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:08:59"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/gear_train=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:08:59"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/field_work=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:08:59"}
+{"step": "gather", "command": "execute as QA_Alpha run coppermine home wilds", "reply": "", "wall": "2026-12-23T05:09:05"}
+{"step": "gather", "command": "gamemode survival QA_Alpha", "reply": "", "wall": "2026-12-23T05:09:05"}
+{"step": "gather", "command": "execute as QA_Bravo run coppermine home wilds", "reply": "", "wall": "2026-12-23T05:09:05"}
+{"step": "gather", "command": "gamemode survival QA_Bravo", "reply": "", "wall": "2026-12-23T05:09:06"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.9375d, -1114.5d]\n", "wall": "2026-12-23T05:09:13"}
+{"step": "claims-restart", "command": "stop", "wall": "2026-12-23T05:09:13"}
+{"step": "claims_none", "command": "execute in coppermine:wilds run tp QA_Bravo 32399.5 66 -1114.5", "reply": "Teleported QA_Bravo to 32399.500000, 66.000000, -1114.500000\n", "wall": "2026-12-23T05:10:06"}
+{"step": "claims_none", "command": "gamemode survival QA_Bravo", "reply": "", "wall": "2026-12-23T05:10:06"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.0d, -1114.5d]\n", "wall": "2026-12-23T05:10:13"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.0d, -1114.5d]\n", "wall": "2026-12-23T05:10:41"}
+{"step": "claims", "command": "execute as QA_Alpha in coppermine:wilds positioned 32399 100 -1115 run ftbchunks claim 32", "reply": "Claimed chunks: 25\n", "wall": "2026-12-23T05:10:47"}
+{"step": "claims", "command": "execute as QA_Alpha in coppermine:wilds positioned 33549 100 -1115 run ftbchunks claim 512", "reply": "Claimed chunks: 4225\n", "wall": "2026-12-23T05:10:48"}
+{"step": "claims", "command": "execute as QA_Alpha in coppermine:wilds positioned 31249 100 -1115 run ftbchunks claim 512", "reply": "Claimed chunks: 4225\n", "wall": "2026-12-23T05:10:49"}
+{"step": "claims", "command": "execute as QA_Alpha in coppermine:wilds positioned 32399 66 -1115 run ftbchunks info", "reply": "Location: coppermine:wilds [2024, -70]\nOwner: QA_Alpha / 641a4220ec213b7786b69d3780a5d00d\nForce Loaded: false\n", "wall": "2026-12-23T05:10:49"}
+{"step": "claims_no_access", "command": "execute in coppermine:wilds run tp QA_Bravo 32399.5 66 -1114.5", "reply": "Teleported QA_Bravo to 32399.500000, 66.000000, -1114.500000\n", "wall": "2026-12-23T05:10:49"}
+{"step": "claims_no_access", "command": "gamemode survival QA_Bravo", "reply": "", "wall": "2026-12-23T05:10:49"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.0d, -1114.5d]\n", "wall": "2026-12-23T05:10:56"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.0d, -1114.5d]\n", "wall": "2026-12-23T05:11:28"}
+{"step": "claims_owner", "command": "execute in coppermine:wilds run tp QA_Alpha 32399.5 66 -1114.5", "reply": "Teleported QA_Alpha to 32399.500000, 66.000000, -1114.500000\n", "wall": "2026-12-23T05:11:34"}
+{"step": "claims_owner", "command": "gamemode survival QA_Alpha", "reply": "", "wall": "2026-12-23T05:11:34"}
+{"step": "pos", "command": "data get entity QA_Alpha Pos", "reply": "QA_Alpha has the following entity data: [32399.5d, 66.0d, -1114.5d]\n", "wall": "2026-12-23T05:11:41"}
+{"step": "pos", "command": "data get entity QA_Alpha Pos", "reply": "QA_Alpha has the following entity data: [30847.5d, 85.0d, -1562.5d]\n", "wall": "2026-12-23T05:11:55"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T05:11:55"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 30847 84 -1563 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T05:11:55"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 30847 84 -1563 minecraft:water", "reply": "Test passed\n", "wall": "2026-12-23T05:11:55"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 30847 85 -1563 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T05:11:55"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 30847 86 -1563 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T05:11:55"}
+{"step": "claims_owner", "command": "execute as QA_Alpha in coppermine:wilds positioned 30847.5 85.0 -1562.5 run ftbchunks info", "reply": "Location: coppermine:wilds [1927, -98]\nOwner: QA_Alpha / 641a4220ec213b7786b69d3780a5d00d\nForce Loaded: false\n", "wall": "2026-12-23T05:11:55"}
+{"step": "party", "command": "execute as QA_Alpha run ftbteams info", "reply": "== McBotty_Pair [party] ==\nLong Team ID: dfe04b03-e6a8-40d0-a9ff-3343af09cb92\nShort Team ID: McBotty_Pair#dfe04b03\nOwner: QA_Alpha\nMembers:\n- QA_Alpha\n", "wall": "2026-12-23T05:11:59"}
+{"step": "party", "command": "execute as QA_Bravo run ftbteams info", "reply": "== McBotty_Pair [party] ==\nLong Team ID: dfe04b03-e6a8-40d0-a9ff-3343af09cb92\nShort Team ID: McBotty_Pair#dfe04b03\nOwner: QA_Alpha\nMembers:\n- QA_Alpha\n- QA_Bravo\n", "wall": "2026-12-23T05:12:00"}
+{"step": "claims_teammate", "command": "execute in coppermine:wilds run tp QA_Bravo 32399.5 66 -1114.5", "reply": "Teleported QA_Bravo to 32399.500000, 66.000000, -1114.500000\n", "wall": "2026-12-23T05:12:06"}
+{"step": "claims_teammate", "command": "gamemode survival QA_Bravo", "reply": "", "wall": "2026-12-23T05:12:06"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.0d, -1114.5d]\n", "wall": "2026-12-23T05:12:13"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [31343.5d, 63.0d, -895.5d]\n", "wall": "2026-12-23T05:12:22"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T05:12:22"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 31343 62 -896 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T05:12:22"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 31343 62 -896 minecraft:water", "reply": "Test passed\n", "wall": "2026-12-23T05:12:22"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 31343 63 -896 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T05:12:22"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 31343 64 -896 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T05:12:22"}
+{"step": "claims_teammate", "command": "execute as QA_Alpha in coppermine:wilds positioned 31343.5 63.0 -895.5 run ftbchunks info", "reply": "Location: coppermine:wilds [1958, -56]\nOwner: McBotty_Pair / dfe04b03e6a840d0a9ff3343af09cb92\nForce Loaded: false\n", "wall": "2026-12-23T05:12:22"}
+{"step": "hub-team", "command": "execute as QA_Bravo run ftbteams info", "reply": "== McBotty_Pair [party] ==\nLong Team ID: dfe04b03-e6a8-40d0-a9ff-3343af09cb92\nShort Team ID: McBotty_Pair#dfe04b03\nOwner: QA_Alpha\nMembers:\n- QA_Alpha\n- QA_Bravo\n", "wall": "2026-12-23T05:12:28"}
+{"step": "hub-team", "command": "execute as QA_Alpha run coppermine home wilds", "reply": "", "wall": "2026-12-23T05:12:28"}
+{"step": "hub-team", "command": "gamemode survival QA_Bravo", "reply": "", "wall": "2026-12-23T05:12:28"}
+{"step": "hub-team", "command": "time set 6000", "reply": "Set the time to 6000\n", "wall": "2026-12-23T05:12:28"}
+{"step": "hub-team", "command": "weather clear", "reply": "Set the weather to clear\n", "wall": "2026-12-23T05:12:28"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:quarry/solar_kindled=true}]", "reply": "Test passed, count: 1\n", "wall": "2026-12-23T05:12:28"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/first_turn=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:12:28"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/gear_train=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:12:28"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/field_work=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:12:28"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:quarry/solar_kindled=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:12:28"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/first_turn=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:12:28"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/gear_train=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:12:28"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/field_work=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:12:28"}
+{"step": "aim", "command": "execute in minecraft:overworld run tp QA_Bravo 20.5 64 20.5 153.4 26.6", "reply": "Teleported QA_Bravo to 20.500000, 64.000000, 20.500000\n", "wall": "2026-12-23T05:12:28"}
+{"step": "uuid", "command": "data get entity QA_Alpha UUID", "reply": "QA_Alpha has the following entity data: [I; 1679442464, -333366409, -2034852553, -2136616947]\n", "wall": "2026-12-23T05:12:29"}
+{"step": "owner", "command": "data merge block 19 64 18 {Owner:[I;1679442464,-333366409,-2034852553,-2136616947]}", "reply": "Nothing changed. The specified properties already have these values\n", "wall": "2026-12-23T05:12:29"}
+{"step": "heat", "command": "execute if block 19 64 18 coppermine:solar_heat_receiver[blaze=kindled]", "reply": "Test passed\n", "wall": "2026-12-23T05:12:59"}
+{"step": "hub_teammate", "command": "data get block 19 64 18 Owner", "reply": "19, 64, 18 has the following block data: [I; 1679442464, -333366409, -2034852553, -2136616947]\n", "wall": "2026-12-23T05:12:59"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T05:12:59"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:quarry/solar_kindled=true}]", "reply": "Test passed, count: 1\n", "wall": "2026-12-23T05:12:59"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/first_turn=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:12:59"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/gear_train=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:12:59"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/field_work=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:12:59"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:quarry/solar_kindled=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:12:59"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/first_turn=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:12:59"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/gear_train=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:12:59"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/field_work=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:12:59"}
+{"step": "copy", "command": "execute if block 119 64 18 coppermine:solar_heat_receiver", "reply": "Test passed\n", "wall": "2026-12-23T05:13:00"}
+{"step": "aim", "command": "execute in minecraft:overworld run tp QA_Bravo 120.5 64 20.5 153.4 26.6", "reply": "Teleported QA_Bravo to 120.500000, 64.000000, 20.500000\n", "wall": "2026-12-23T05:13:00"}
+{"step": "uuid", "command": "data get entity QA_Alpha UUID", "reply": "QA_Alpha has the following entity data: [I; 1679442464, -333366409, -2034852553, -2136616947]\n", "wall": "2026-12-23T05:13:01"}
+{"step": "owner", "command": "data merge block 119 64 18 {Owner:[I;1679442464,-333366409,-2034852553,-2136616947]}", "reply": "Nothing changed. The specified properties already have these values\n", "wall": "2026-12-23T05:13:01"}
+{"step": "heat", "command": "execute if block 119 64 18 coppermine:solar_heat_receiver[blaze=kindled]", "reply": "Test passed\n", "wall": "2026-12-23T05:13:31"}
+{"step": "copy_teammate", "command": "data get block 119 64 18 Owner", "reply": "119, 64, 18 has the following block data: [I; 1679442464, -333366409, -2034852553, -2136616947]\n", "wall": "2026-12-23T05:13:31"}
+{"step": "dimension", "command": "data get entity QA_Alpha Dimension", "reply": "QA_Alpha has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T05:13:31"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:quarry/solar_kindled=true}]", "reply": "Test passed, count: 1\n", "wall": "2026-12-23T05:13:31"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/first_turn=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:13:31"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/gear_train=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:13:31"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/field_work=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:13:31"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:quarry/solar_kindled=true}]", "reply": "Test passed, count: 1\n", "wall": "2026-12-23T05:13:31"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/first_turn=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:13:31"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/gear_train=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:13:31"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/field_work=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:13:31"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:quarry/solar_kindled=true}]", "reply": "Test passed, count: 1\n", "wall": "2026-12-23T05:13:47"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/first_turn=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:13:47"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/gear_train=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:13:47"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Alpha,advancements={coppermine:hydraulics/field_work=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:13:47"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:quarry/solar_kindled=true}]", "reply": "Test passed, count: 1\n", "wall": "2026-12-23T05:13:47"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/first_turn=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:13:47"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/gear_train=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:13:47"}
+{"step": "facts", "command": "execute if entity @a[name=QA_Bravo,advancements={coppermine:hydraulics/field_work=true}]", "reply": "Test failed\n", "wall": "2026-12-23T05:13:47"}
+{"step": "hub-team", "command": "forceload remove all", "reply": "Unmarked all force loaded chunks in Overworld\n", "wall": "2026-12-23T05:13:47"}
+{"step": "gather", "command": "execute as QA_Alpha run coppermine home wilds", "reply": "", "wall": "2026-12-23T05:15:03"}
+{"step": "gather", "command": "gamemode survival QA_Alpha", "reply": "", "wall": "2026-12-23T05:15:03"}
+{"step": "gather", "command": "execute as QA_Bravo run coppermine home wilds", "reply": "", "wall": "2026-12-23T05:15:03"}
+{"step": "gather", "command": "gamemode survival QA_Bravo", "reply": "", "wall": "2026-12-23T05:15:03"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.9375d, -1114.5d]\n", "wall": "2026-12-23T05:15:10"}
+{"step": "restart-pending", "command": "function mcbotty:bravo_rtp_then_stop", "reply": "Running function mcbotty:bravo_rtp_then_stop\n", "wall": "2026-12-23T05:15:10"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.9375d, -1114.5d]\n", "wall": "2026-12-23T05:16:05"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T05:16:05"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [31358.5d, 112.0d, -1560.5d]\n", "wall": "2026-12-23T05:16:19"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T05:16:19"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 31358 111 -1561 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T05:16:19"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 31358 111 -1561 minecraft:water", "reply": "Test passed\n", "wall": "2026-12-23T05:16:19"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 31358 112 -1561 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T05:16:19"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 31358 113 -1561 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T05:16:19"}
+{"step": "gather", "command": "execute as QA_Alpha run coppermine home wilds", "reply": "", "wall": "2026-12-23T05:16:25"}
+{"step": "gather", "command": "gamemode survival QA_Alpha", "reply": "", "wall": "2026-12-23T05:16:25"}
+{"step": "gather", "command": "execute as QA_Bravo run coppermine home wilds", "reply": "", "wall": "2026-12-23T05:16:25"}
+{"step": "gather", "command": "gamemode survival QA_Bravo", "reply": "", "wall": "2026-12-23T05:16:25"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.9375d, -1114.5d]\n", "wall": "2026-12-23T05:16:32"}
+{"step": "restart-pending", "command": "function mcbotty:bravo_rtp_then_stop", "reply": "Running function mcbotty:bravo_rtp_then_stop\n", "wall": "2026-12-23T05:16:32"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.9375d, -1114.5d]\n", "wall": "2026-12-23T05:17:26"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T05:17:26"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [31721.5d, 64.0d, -1489.5d]\n", "wall": "2026-12-23T05:17:45"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T05:17:45"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 31721 63 -1490 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T05:17:45"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 31721 63 -1490 minecraft:water", "reply": "Test passed\n", "wall": "2026-12-23T05:17:45"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 31721 64 -1490 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T05:17:45"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 31721 65 -1490 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T05:17:45"}
+{"step": "gather", "command": "execute as QA_Alpha run coppermine home wilds", "reply": "", "wall": "2026-12-23T05:17:50"}
+{"step": "gather", "command": "gamemode survival QA_Alpha", "reply": "", "wall": "2026-12-23T05:17:50"}
+{"step": "gather", "command": "execute as QA_Bravo run coppermine home wilds", "reply": "", "wall": "2026-12-23T05:17:50"}
+{"step": "gather", "command": "gamemode survival QA_Bravo", "reply": "", "wall": "2026-12-23T05:17:50"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.9375d, -1114.5d]\n", "wall": "2026-12-23T05:17:57"}
+{"step": "restart-pending", "command": "function mcbotty:bravo_rtp_then_stop", "reply": "Running function mcbotty:bravo_rtp_then_stop\n", "wall": "2026-12-23T05:17:57"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [32399.5d, 66.9375d, -1114.5d]\n", "wall": "2026-12-23T05:18:50"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T05:18:50"}
+{"step": "pos", "command": "data get entity QA_Bravo Pos", "reply": "QA_Bravo has the following entity data: [33885.5d, 71.0d, -1407.5d]\n", "wall": "2026-12-23T05:19:02"}
+{"step": "dimension", "command": "data get entity QA_Bravo Dimension", "reply": "QA_Bravo has the following entity data: \"coppermine:wilds\"\n", "wall": "2026-12-23T05:19:02"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 33885 70 -1408 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T05:19:02"}
+{"step": "landing", "command": "execute in coppermine:wilds unless block 33885 70 -1408 minecraft:water", "reply": "Test passed\n", "wall": "2026-12-23T05:19:02"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 33885 71 -1408 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T05:19:02"}
+{"step": "landing", "command": "execute in coppermine:wilds if block 33885 72 -1408 #minecraft:air", "reply": "Test passed\n", "wall": "2026-12-23T05:19:02"}
