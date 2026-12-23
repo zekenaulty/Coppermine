@@ -407,3 +407,50 @@ def despill(image, rounds=128):
         good = good | fill
     rgba[..., :3] = np.where(spill[..., None], colour, rgba[..., :3])
     return Image.fromarray(np.clip(rgba + .5, 0, 255).astype(np.uint8), "RGBA")
+
+
+def frame(base, frames, index, size):
+    """Frame INDEX of a set the game switches between by a property (a clock's dial, a compass needle), at SIZE.
+    base is the painted first frame at SIZE (RGBA). Painting every frame on its own gave each a different dial and
+    needle, so the item flickered as it turned; here every frame keeps the painted case and only the pixels the game
+    moves change, enlarged from the game's own frames."""
+    stack = np.stack([np.asarray(f.convert("RGBA"), dtype=np.int16) for f in frames])
+    moving = (stack != stack[0]).any(axis=(0, 3))
+    flat = stack.reshape(len(frames), -1, 4)
+    mode = np.empty(flat.shape[1:], dtype=np.int16)
+    for p in range(flat.shape[1]):
+        values, counts = np.unique(flat[:, p], axis=0, return_counts=True)
+        mode[p] = values[counts.argmax()]
+    off = (stack != mode.reshape(stack.shape[1:])).any(axis=3)
+    # A needle crosses a small share of its sweep in any one frame; a dial disc changes most of its window.
+    needle = bool(moving.any()) and off[:, moving].mean() < 0.35
+    up = lambda mask: np.asarray(Image.fromarray(mask.astype(np.uint8) * 255).resize((size, size), Image.NEAREST)) > 0
+    out = np.asarray(base.convert("RGBA"), dtype=np.float64).copy()
+    # The painted first frame drew its own hand or needle, often bigger than the game's: fill the moving area and a
+    # game pixel around it (inside the sprite) from the painted dial nearby, a blur of the outside divided by the
+    # blur of the mask.
+    grow = moving.copy()
+    grow[1:] |= moving[:-1]
+    grow[:-1] |= moving[1:]
+    grow[:, 1:] |= moving[:, :-1]
+    grow[:, :-1] |= moving[:, 1:]
+    sweep = up(grow & (stack[0][..., 3] >= 128))
+    blur = lambda a: np.asarray(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).filter(
+        ImageFilter.GaussianBlur(max(2, size // 10))), dtype=np.float64)
+    if needle:
+        # A needle sweeps the whole dial, so the pixels nearest its sweep are the rim: fill with the painted dial's
+        # own colour (its median; the painted needle is a small part of it), shaded as the painting shades it.
+        median = np.median(out[sweep][:, :3], axis=0)
+        shade = blur(out[..., :3].mean(axis=-1))
+        shade = (shade - shade[sweep].mean()) * 0.5
+        for c in range(3):
+            out[..., c] = np.where(sweep, median[c] + shade, out[..., c])
+    else:
+        keep = (~sweep).astype(np.float64)
+        weight = blur(keep * 255) / 255
+        for c in range(3):
+            out[..., c] = np.where(sweep, blur(out[..., c] * keep) / np.maximum(weight, 1e-3), out[..., c])
+    change = up(off[index] & moving) if needle else up(moving)
+    game = np.asarray(frames[index].convert("RGBA").resize((size, size), Image.NEAREST), dtype=np.float64)
+    out[change] = game[change]
+    return Image.fromarray(np.clip(out + .5, 0, 255).astype(np.uint8), "RGBA")

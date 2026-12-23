@@ -79,6 +79,30 @@ class WrapTest(unittest.TestCase):
         self.assertEqual(small.size, (64, 64))
 
 
+class FrameTest(unittest.TestCase):
+    def test_item_frames_keep_the_painted_case_and_move_only_the_games_needle(self):
+        import numpy as np
+        frames = []
+        for n in range(8):  # a grey case, a dark dial and a red needle pixel walking round it
+            f = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+            f.paste((150, 150, 150, 255), (2, 2, 14, 14))
+            f.paste((30, 30, 30, 255), (4, 4, 12, 12))
+            f.putpixel((5 + n % 6, 6 + n // 6), (220, 20, 20, 255))
+            frames.append(f)
+        base = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+        base.paste((200, 170, 90, 255), (8, 8, 56, 56))  # painted brass case
+        base.paste((20, 40, 60, 255), (16, 16, 48, 48))  # painted dial
+        base.paste((250, 250, 250, 255), (20, 24, 28, 28))  # the painting's own needle, where the game's first is
+        for n in (0, 3):
+            a = np.asarray(copper_canvas.guides.frame(base, frames, n, 64), dtype=int)
+            x, y = 4 * (5 + n % 6) + 2, 4 * (6 + n // 6) + 2
+            self.assertEqual(tuple(a[y, x, :3]), (220, 20, 20))  # the game's needle for this frame
+            self.assertEqual(tuple(a[10, 10, :3]), (200, 170, 90))  # case untouched
+            other = 4 * (5 + (n + 2) % 6) + 2
+            self.assertLess(a[y, other, 0], 150)  # no needle where another frame has it
+            self.assertFalse((a[16:48, 16:48, :3] == 250).all(axis=-1).any())  # the painted needle is filled over
+
+
 class LibraryTest(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())

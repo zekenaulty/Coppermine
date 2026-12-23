@@ -41,6 +41,8 @@ CLIENT_JAR = Path.home() / ".gradle/caches/neoformruntime/artifacts/minecraft_1.
 MOD_CACHE = ROOT / ".local/mod-cache/coppermine"
 COPPERMINE = ROOT / "coppermine/src/main/resources"
 WRAP = {"tile", "layout", "overlay"}
+# Items the game draws as one of numbered frames by a property: composed at pack time from the painted first frame.
+FRAME_SETS = {"minecraft:item/clock": 64, "minecraft:item/compass": 32, "minecraft:item/recovery_compass": 32}
 PACK_FORMAT = 34
 
 
@@ -937,10 +939,24 @@ def pack(args):
         target.parent.mkdir(parents=True, exist_ok=True)
         image.save(target)
         written += 1
+    composed = 0
+    for name, count in FRAME_SETS.items():
+        first = f"{name}_00"
+        if (args.only and not any(t.startswith(name + "_") for t in args.only)) or not library.master_path(first).is_file():
+            continue
+        frames = [sources.image(f"{name}_{n:02d}") for n in range(count)]
+        found = painting(first, library, sources, recolored)
+        width = frames[0].width * args.size // 16
+        base = edition(found[0], found[1], width, frames[0]).convert("RGBA")
+        for n in range(count):
+            target = out / Sources.entry(f"{name}_{n:02d}")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            guides.frame(base, frames, n, width).save(target)
+            composed += 1
     description = f"Copper & Canvas {args.name} ({args.size}x)"
     (out / "pack.mcmeta").write_text(json.dumps({"pack": {"pack_format": PACK_FORMAT, "description": description}},
                                                 indent=2), encoding="utf-8")
-    print(f"{written} textures at {args.size} px in {out}"
+    print(f"{written} textures at {args.size} px in {out}" + (f" ({composed} item frames composed)" if composed else "")
           + (f"; left to the game: {', '.join(skipped)}" if skipped else ""))
     return 0
 
