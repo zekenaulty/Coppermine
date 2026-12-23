@@ -77,6 +77,9 @@ public final class NuggetRepairGameTests {
         menu.clickMenuButton(bench.p, ToolmakingMenu.CHOOSE_INVEST);
         h.assertTrue(menu.status() != ToolmakingMenu.INVEST && menu.status() != ToolmakingMenu.REFORGE && menu.preview().isEmpty(),
                 "Invest offered an investment paid in nuggets: status " + menu.status());
+        // The tool's own nuggets are not an incompatible material: the bench says there is nothing to mend (#379).
+        h.assertTrue(menu.status() == ToolmakingMenu.NOTHING_TO_MEND,
+                "a full-durability tool with its own nuggets should read nothing to mend, not status " + menu.status());
         menu.clicked(ToolmakingMenu.RESULT, 0, ClickType.PICKUP, bench.p);
         h.assertTrue(menu.getCarried().isEmpty() && menu.getSlot(ToolmakingMenu.MATERIAL).getItem().getCount() == 9,
                 "the bench took nuggets from a full-durability tool");
