@@ -1,0 +1,86 @@
+{
+ "a_before": [
+  [
+   0,
+   "minecraft:cobblestone",
+   7
+  ],
+  [
+   44,
+   "minecraft:diamond",
+   7
+  ]
+ ],
+ "b_before": [
+  [
+   0,
+   "minecraft:cobblestone",
+   7
+  ],
+  [
+   44,
+   "minecraft:diamond",
+   7
+  ]
+ ],
+ "c_before": [
+  [
+   0,
+   "minecraft:cobblestone",
+   7
+  ],
+  [
+   53,
+   "minecraft:diamond",
+   7
+  ]
+ ],
+ "a_after": [
+  [
+   0,
+   "minecraft:cobblestone",
+   7
+  ],
+  [
+   44,
+   "minecraft:diamond",
+   7
+  ]
+ ],
+ "a_screen": {
+  "title": "Iron Barrel",
+  "rows": 6
+ },
+ "b_after": [
+  [
+   0,
+   "minecraft:cobblestone",
+   7
+  ],
+  [
+   44,
+   "minecraft:diamond",
+   7
+  ]
+ ],
+ "b_screen": {
+  "title": "Iron Chest",
+  "rows": 6
+ },
+ "c_after": [
+  [
+   0,
+   "minecraft:cobblestone",
+   7
+  ],
+  [
+   53,
+   "minecraft:diamond",
+   7
+  ]
+ ],
+ "c_screen": {
+  "title": "Gold Barrel",
+  "rows": 6
+ }
+}

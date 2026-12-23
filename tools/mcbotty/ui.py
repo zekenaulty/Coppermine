@@ -25,6 +25,10 @@ class Session:
     def screen(self):
         return self.bridge.call("GET", "/control/screen")[1]
 
+    def state(self):
+        """The player, the crosshair target (block id, face and hit point) and the world tick."""
+        return self.bridge.call("GET", "/control/state")[1]
+
     def screen_class(self):
         return self.screen().get("class") or ""
 
@@ -73,7 +77,9 @@ class Session:
         raise SystemExit(f"{step}: timed out after {timeout}s")
 
     def frame(self, name, settle=0):
+        """Save NAME.png in the evidence folder and return its path."""
         self.act(name, "frame", name, "--settle", settle)
+        return self.bridge.evidence / f"{name}.png"
 
     def create_world(self, seed, world_type="Superflat"):
         """Make a Creative world with commands from the title screen, through Minecraft 1.21.1's ordinary screens.
