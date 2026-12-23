@@ -1,0 +1,5 @@
+{
+ "inventory_screen": "CreativeModeInventoryScreen",
+ "jei_screen": "RecipesGui",
+ "card_screen": "ScreenWrapper"
+}
