@@ -1,0 +1,70 @@
+{
+ "build": "c39ec252 (main)",
+ "unfocused": {
+  "screen": "ProjectTableScreen",
+  "find_open": true,
+  "focused": "",
+  "shown": [
+   "dark_oak_planks",
+   "oak_log",
+   "oak_planks"
+  ]
+ },
+ "jei_screen": "RecipesGui",
+ "jei": {
+  "screen": "ProjectTableScreen",
+  "find_open": true,
+  "focused": "",
+  "shown": [
+   "dark_oak_planks",
+   "oak_log",
+   "oak_planks"
+  ]
+ },
+ "sides": {
+  "screen": "ProjectTableScreen",
+  "find_open": true,
+  "focused": "StationUi$StationButton",
+  "shown": [
+   "dark_oak_planks",
+   "oak_log",
+   "oak_planks"
+  ]
+ },
+ "worn_fitting": [
+  "Coppermine  Fitted Project Table to your Work Belt.",
+  "Coppermine  Fitted Barrel Drawer to your Work Belt."
+ ],
+ "worn_stocked": {
+  "screen": "ProjectTableScreen",
+  "find_open": false,
+  "focused": "",
+  "shown": [
+   "birch_log",
+   "oak_log",
+   "oak_planks",
+   "stone",
+   "work_belt"
+  ]
+ },
+ "worn_typed": {
+  "screen": "ProjectTableScreen",
+  "find_open": true,
+  "focused": "EditBox",
+  "shown": [
+   "oak_log",
+   "oak_planks",
+   "work_belt"
+  ]
+ },
+ "worn_reopened": {
+  "screen": "ProjectTableScreen",
+  "find_open": true,
+  "focused": "",
+  "shown": [
+   "oak_log",
+   "oak_planks",
+   "work_belt"
+  ]
+ }
+}

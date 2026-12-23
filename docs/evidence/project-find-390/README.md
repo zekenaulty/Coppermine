@@ -14,6 +14,11 @@ Also in [report.json](report.json):
 - **Item sides and back.** More… > Item sides hides Find. ‹ Tasks > Workbench brings it back with the same three oak items.
 - **JEI's search stays independent.** JEI's item list stays at page 1 of 25 while Find holds "oak".
 
-**Not covered: the JEI recipe view.** McBotty couldn't open it here. R over a drawer slot, and R or a click on JEI's own item list, left the table screen in place. JEI apparently doesn't see the bridge's cursor. Returning from JEI rebuilds the screen through the same `restoreFind` that reopening exercises, but that path is still unverified in a client.
+**The JEI recipe view round trip** ([jei-round-trip.webp](jei-round-trip.webp), [report-jei.json](report-jei.json)), rerun on main at `c39ec252`. With Find holding "oak" and unfocused, R over JEI's ingredient list opened JEI's recipe view. Escape returned to the table with Find still open, still "oak" and still the three oak items. An earlier version of this README said McBotty couldn't do this and blamed JEI's handling of the bridge's cursor. That was wrong: JEI answers the bridge's pointer.
+- Over a slot of the table's own menu, R is Coppermine's sort key (`SortShortcut`), so the earlier R over a drawer slot only sorted the drawer.
+- JEI keeps R over its own list, which is where a player reaches it from this screen. The earlier attempts there probably missed the list. [report.json](report.json)'s `jei_not_driven` keeps that record.
+- The rerun points inside the list's grid, near its right edge.
+
+**Stocking the belt's workbench uses Ctrl+Shift-click.** A plain Shift-click there moves between the hotbar and the backpack, by design since #132. The rerun stocks the drawer with Ctrl+Shift-click and gets the same result as above: Find "oak" leaves the two oak stacks, and the search is back on reopening.
 
 **Found along the way.** Fitting a part to a belt in survival prints "Fitted Air to your Work Belt.", because the part is consumed before its name is read. It's reported separately.

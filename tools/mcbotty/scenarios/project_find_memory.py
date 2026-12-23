@@ -7,7 +7,7 @@ planks, stone, birch log, dark oak planks and cobblestone. Find "oak" should lea
 
 Placed table, in order (each step records whether Find is open and which items the drawer shows):
   typed        Find, then type "oak"
-  jei          R over the oak log opens JEI's recipe view; Escape returns
+  jei          R over JEI's ingredient list opens its recipe view; Escape returns (R over a drawer slot sorts it)
   sides        More… > Item sides, then ‹ Tasks > Workbench
   reopened     close the table, put oak saplings in the drawer, open it again: the search applies to them
   right_click  right-click the Find field: the search clears, Find stays open
@@ -15,7 +15,7 @@ Placed table, in order (each step records whether Find is open and which items t
   rejoined     Find "oak" again, Save and Quit, rejoin, open: the whole drawer, Find closed
 Belt workbench, in survival: crouch-use the placed table holding a Project Table, then a Barrel Drawer, with a Work
 Belt in the off hand; swap the belt to the main hand (F) and use it, which opens the belt's workbench, the same
-table E opens when the belt is worn. Shift-click oak log, oak planks, stone and birch log into its drawer, Find
+table E opens when the belt is worn. Ctrl+Shift-click oak log, oak planks, stone and birch log into its drawer, Find
 "oak", close, use the belt again:
   worn_typed, worn_reopened
 Frames: P*-*.png. report.json holds every step.
@@ -99,11 +99,15 @@ def slot_point(session, item):
     return left + slot["x"] + 8, top + slot["y"] + 8
 
 
-def shift_click(session, item):
+def store(session, item):
+    """Ctrl+Shift-click: in the belt's workbench this stores into the drawer. A plain Shift-click there moves between
+    the hotbar and the backpack instead (#132)."""
     x, y = slot_point(session, item)
+    session.act("stock", "raw-key", "key.keyboard.left.control", "down")
     session.act("stock", "raw-key", "key.keyboard.left.shift", "down")
     session.act("stock", "mouse", "click", "--x", x, "--y", y)
     session.act("stock", "raw-key", "key.keyboard.left.shift", "up")
+    session.act("stock", "raw-key", "key.keyboard.left.control", "up")
     time.sleep(0.4)
 
 
@@ -117,15 +121,20 @@ def placed(session, report):
     session.act("jei", "raw-key", "key.keyboard.escape", "click")  # unfocus Find: JEI ignores keys while it has focus
     time.sleep(0.5)
     report["unfocused"] = view(session)
-    x, y = slot_point(session, "minecraft:oak_log")
-    session.act("jei", "mouse", "move", "--x", x, "--y", y)
-    time.sleep(0.4)
+    # R over a menu slot is Coppermine's sort key (SortShortcut), so JEI's R works only over JEI's own ingredient list,
+    # on the right of the screen. Its cells touch, so any point inside the grid is over an item; near the right edge
+    # and below the page arrows is inside it on every layout seen so far.
+    width = session.screen().get("gui_width", 640)
+    session.act("jei", "mouse", "move", "--x", width - 60, "--y", 100)
+    time.sleep(0.6)
+    session.frame("P2-jei-hover", 3)
     session.act("jei", "raw-key", "key.keyboard.r", "click")
     time.sleep(1.2)
     report["jei_screen"] = session.screen_class().split(".")[-1]
+    session.act("jei", "mouse", "move", "--x", 4, "--y", 4)
     session.frame("P2-jei", 3)
     if report["jei_screen"].endswith(TABLE):
-        # JEI did not open (it ignores the bridge's cursor), and Find is unfocused, so Escape would close the table.
+        # JEI did not open, and Find is unfocused, so Escape would close the table.
         report["jei"] = "not opened"
     else:
         session.act("jei", "raw-key", "key.keyboard.escape", "click")
@@ -216,7 +225,7 @@ def worn(session, report):
         close(session)
         return
     for item in ("oak_log", "oak_planks", "stone", "birch_log"):
-        shift_click(session, f"minecraft:{item}")
+        store(session, f"minecraft:{item}")
     report["worn_stocked"] = view(session)
     find(session, "oak")
     report["worn_typed"] = view(session)
