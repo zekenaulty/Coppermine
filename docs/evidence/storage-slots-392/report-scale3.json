@@ -458,13 +458,31 @@
    ]
   }
  },
- "find_ctrl_f_focused": false,
+ "find_ctrl_f_focus": "net.minecraft.client.gui.components.EditBox",
+ "find_ctrl_f_focused": true,
  "find_typed": {
   "open": true,
-  "focused": "net.minecraft.client.gui.components.EditBox"
+  "shown": {
+   "0": "minecraft:paper",
+   "7": "minecraft:cobblestone",
+   "40": "minecraft:diamond"
+  }
  },
  "find_enter": {
-  "open": true
+  "open": true,
+  "shown": {
+   "16": "minecraft:diamond_block",
+   "52": "minecraft:diamond",
+   "53": "minecraft:paper"
+  }
+ },
+ "find_wrapped": {
+  "open": true,
+  "shown": {
+   "0": "minecraft:paper",
+   "7": "minecraft:cobblestone",
+   "40": "minecraft:diamond"
+  }
  },
  "find_hotkeys": {
   "open": true,
@@ -473,7 +491,7 @@
  "find_before": [
   [
    0,
-   "minecraft:emerald",
+   "minecraft:paper",
    1
   ],
   [
@@ -497,17 +515,49 @@
    1
   ],
   [
-   125,
+   124,
    "minecraft:diamond",
    3
+  ],
+  [
+   125,
+   "minecraft:paper",
+   1
   ]
  ],
  "find_after": [
   [
-   0,
-   "minecraft:emerald",
+   7,
+   "minecraft:cobblestone",
+   12
+  ],
+  [
+   40,
+   "minecraft:diamond",
+   2
+  ],
+  [
+   63,
+   "minecraft:oak_log",
+   5
+  ],
+  [
+   88,
+   "minecraft:diamond_block",
    1
   ],
+  [
+   124,
+   "minecraft:diamond",
+   3
+  ],
+  [
+   125,
+   "minecraft:paper",
+   1
+  ]
+ ],
+ "find_after_hopper": [
   [
    7,
    "minecraft:cobblestone",
@@ -529,13 +579,26 @@
    1
   ],
   [
-   125,
+   124,
    "minecraft:diamond",
    3
+  ],
+  [
+   125,
+   "minecraft:paper",
+   1
   ]
  ],
+ "hopper_took": [
+  [
+   0,
+   "minecraft:paper",
+   1
+  ]
+ ],
+ "hopper_took_only_the_first_note": true,
  "find_moved_nothing": true,
- "sorted": [
+ "sort_key": [
   [
    0,
    "minecraft:cobblestone",
@@ -553,15 +616,44 @@
   ],
   [
    3,
-   "minecraft:emerald",
-   1
+   "minecraft:oak_log",
+   5
   ],
   [
    4,
-   "minecraft:oak_log",
-   5
+   "minecraft:paper",
+   1
   ]
  ],
+ "sort_button": [
+  [
+   0,
+   "minecraft:cobblestone",
+   12
+  ],
+  [
+   1,
+   "minecraft:diamond",
+   5
+  ],
+  [
+   2,
+   "minecraft:diamond_block",
+   1
+  ],
+  [
+   3,
+   "minecraft:oak_log",
+   5
+  ],
+  [
+   4,
+   "minecraft:paper",
+   2
+  ]
+ ],
+ "jei_chest": "RecipesGui",
+ "jei_kit": "RecipesGui",
  "above_chest_opened": false,
  "above_barrel_opened": true,
  "above_barrel_title": "Iron Barrel"

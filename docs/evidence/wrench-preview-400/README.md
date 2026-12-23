@@ -36,4 +36,5 @@ Each sheet is one block and face: nine cells, laid out as the regions appear on 
 
 ## For the owner's judgement
 - **Corners on a top or bottom face.** A corner tips the block, then swings it, both about the player's original axes. On a top face the second axis runs away from the player. So for an upright log, a corner gives the same result as the near or far edge (lying north–south), and the arrows show that. See `log-top.webp`.
+- **A furnace's corners on a top or bottom face.** Neither edge of a corner can turn a furnace: the far and near edges would tip it to face up or down (red), and the side edges leave it facing north (amber). The corner composes the two quarter turns into one, which lands on a legal sideways facing (green). So the far-left corner turns it east and the near-left corner turns it west. See `furnace-top.webp` and `furnace-bottom.webp`.
 - **A stair's top face from its tall side.** The far row lies on the lower step, and the back half hides most of it. Only a thin strip at the far edge can be aimed at from the usual stance. See `stairs-top.webp`.
