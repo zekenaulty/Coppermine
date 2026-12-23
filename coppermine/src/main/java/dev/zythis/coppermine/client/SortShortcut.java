@@ -25,8 +25,9 @@ import org.lwjgl.glfw.GLFW;
 public final class SortShortcut {
     private SortShortcut() {}
 
+    /** Unbound by default: R over a slot is JEI's Show Recipe, and Inventory Tweaks already sorts on middle click (#389). */
     static final KeyMapping SORT = new KeyMapping("key.coppermine.sort_hovered",
-            KeyConflictContext.GUI, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, "key.categories.invtweaks");
+            KeyConflictContext.GUI, InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), "key.categories.invtweaks");
 
     @EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
     public static final class Bindings {
@@ -85,7 +86,7 @@ public final class SortShortcut {
         boolean player = Utils.isPlayerSlot(slot);
         if (!InvTweaksConfig.isSortEnabled(player) || (!player && !RefoxedSortAccess.copperline$externalScreens().contains(screen))) return;
         RefoxedSortAccess.copperline$sort(player, screen.getClass().getName());
-        e.setCanceled(true); // One action per press. JEI keeps R when the pointer is on its own list.
+        e.setCanceled(true); // One action per press.
     }
 
     private static boolean matches(KeyMapping mapping, InputConstants.Key key, boolean modified) {

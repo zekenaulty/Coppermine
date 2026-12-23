@@ -34,7 +34,7 @@ A bonded companion needs its owner and a current recovery ticket. A worker with 
 
 ## Sort the belt
 
-**Sort** in the belt header packs every group from the first page in the order the Project Table uses. Shift-click it to switch between item ID, name, and quantity (largest first). With the pointer over the supplies, **R** or an Inventory Tweaks sort key does the same.
+**Sort** in the belt header packs every group from the first page in the order the Project Table uses. Shift-click it to switch between item ID, name, and quantity (largest first). With the pointer over the supplies, middle-click (Inventory Tweaks' sort key) does the same. **R** over a slot belongs to JEI and shows that item's recipes.
 
 ## Transfer supplies in bulk
 

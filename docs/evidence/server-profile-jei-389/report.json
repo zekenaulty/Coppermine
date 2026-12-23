@@ -1,0 +1,806 @@
+{
+ "build": "a41dec02",
+ "digest": "f402eda8d3cf58282c3d3a9e511c24554bd01265d99baea7d88a04d7bd673df3",
+ "server_heap_2G": {
+  "normal": {
+   "mode": "normal",
+   "crafts": {
+    "mill_gear_stage/normal": {
+     "inputs": "normal",
+     "result_slot": "coppermine:mill_gear_stage x1",
+     "taken": 1,
+     "pass": true
+    },
+    "mill_gear_stage/expert": {
+     "inputs": "expert",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    },
+    "mechanical_pump/normal": {
+     "inputs": "normal",
+     "result_slot": "create:mechanical_pump x1",
+     "taken": 1,
+     "pass": true
+    },
+    "mechanical_pump/expert": {
+     "inputs": "expert",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    },
+    "solar_heat_receiver/normal": {
+     "inputs": "normal",
+     "result_slot": "coppermine:solar_heat_receiver x1",
+     "taken": 1,
+     "pass": true
+    },
+    "solar_heat_receiver/expert": {
+     "inputs": "expert",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    }
+   },
+   "server_difficulty": [
+    "Industry • normal — Working machines and an XP shop for proven parts",
+    "Use JEI and the Project Table for current recipes. Quest examples use Normal. Check /coppermine shop parts for live prices and production counts."
+   ],
+   "player_difficulty": [
+    "Industry • normal — Working machines and an XP shop for proven parts"
+   ],
+   "jei": {
+    "mill_bushing": {
+     "key": "U",
+     "screen": "InventoryScreen",
+     "opened": false
+    },
+    "mill_gear_stage": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "ceramic_seal": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "mechanical_pump": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "pressure_frame": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "thermal_regulator": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "solar_heat_receiver": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    }
+   },
+   "pass": true,
+   "join": {
+    "sort_hovered": "key.keyboard.unknown",
+    "welcome": [
+     "Industry • normal • Working machines and an XP shop for proven parts [Recipe and shop guide]"
+    ]
+   }
+  },
+  "expert": {
+   "mode": "expert",
+   "crafts": {
+    "mill_gear_stage/normal": {
+     "inputs": "normal",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    },
+    "mill_gear_stage/expert": {
+     "inputs": "expert",
+     "result_slot": "coppermine:mill_gear_stage x1",
+     "taken": 1,
+     "pass": true
+    },
+    "mechanical_pump/normal": {
+     "inputs": "normal",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    },
+    "mechanical_pump/expert": {
+     "inputs": "expert",
+     "result_slot": "create:mechanical_pump x1",
+     "taken": 1,
+     "pass": true
+    },
+    "solar_heat_receiver/normal": {
+     "inputs": "normal",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    },
+    "solar_heat_receiver/expert": {
+     "inputs": "expert",
+     "result_slot": "coppermine:solar_heat_receiver x1",
+     "taken": 1,
+     "pass": true
+    }
+   },
+   "server_difficulty": [
+    "Industry • expert — Specialized production lines and restricted replacements",
+    "Use JEI and the Project Table for current recipes. Quest examples use Normal. Check /coppermine shop parts for live prices and production counts."
+   ],
+   "player_difficulty": [
+    "Industry • expert — Specialized production lines and restricted replacements"
+   ],
+   "jei": {
+    "mill_bushing": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "mill_gear_stage": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "ceramic_seal": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "mechanical_pump": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "pressure_frame": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "thermal_regulator": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "solar_heat_receiver": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    }
+   },
+   "pass": true,
+   "join": {
+    "sort_hovered": "key.keyboard.unknown",
+    "queued": "Queued expert for this world. Recipes and shop stay on normal until the server restarts or you reopen the world. /reload keeps the current profile.\n",
+    "hang": null,
+    "welcome": [
+     "Industry • expert • Specialized production lines and restricted replacements [Recipe and shop guide]"
+    ]
+   }
+  },
+  "fresh": {
+   "mode": "expert",
+   "crafts": {
+    "mill_gear_stage/normal": {
+     "inputs": "normal",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    },
+    "mill_gear_stage/expert": {
+     "inputs": "expert",
+     "result_slot": "coppermine:mill_gear_stage x1",
+     "taken": 1,
+     "pass": true
+    },
+    "mechanical_pump/normal": {
+     "inputs": "normal",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    },
+    "mechanical_pump/expert": {
+     "inputs": "expert",
+     "result_slot": "create:mechanical_pump x1",
+     "taken": 1,
+     "pass": true
+    },
+    "solar_heat_receiver/normal": {
+     "inputs": "normal",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    },
+    "solar_heat_receiver/expert": {
+     "inputs": "expert",
+     "result_slot": "coppermine:solar_heat_receiver x1",
+     "taken": 1,
+     "pass": true
+    }
+   },
+   "server_difficulty": [
+    "Industry • expert — Specialized production lines and restricted replacements",
+    "Use JEI and the Project Table for current recipes. Quest examples use Normal. Check /coppermine shop parts for live prices and production counts."
+   ],
+   "player_difficulty": [
+    "Industry • expert — Specialized production lines and restricted replacements"
+   ],
+   "jei": {
+    "mill_bushing": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "mill_gear_stage": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "ceramic_seal": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "mechanical_pump": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "pressure_frame": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "thermal_regulator": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "solar_heat_receiver": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    }
+   },
+   "pass": true,
+   "join": {
+    "sort_hovered": "key.keyboard.unknown",
+    "welcome": []
+   }
+  },
+  "back": {
+   "mode": "normal",
+   "crafts": {
+    "mill_gear_stage/normal": {
+     "inputs": "normal",
+     "result_slot": "coppermine:mill_gear_stage x1",
+     "taken": 1,
+     "pass": true
+    },
+    "mill_gear_stage/expert": {
+     "inputs": "expert",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    },
+    "mechanical_pump/normal": {
+     "inputs": "normal",
+     "result_slot": "create:mechanical_pump x1",
+     "taken": 1,
+     "pass": true
+    },
+    "mechanical_pump/expert": {
+     "inputs": "expert",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    },
+    "solar_heat_receiver/normal": {
+     "inputs": "normal",
+     "result_slot": "coppermine:solar_heat_receiver x1",
+     "taken": 1,
+     "pass": true
+    },
+    "solar_heat_receiver/expert": {
+     "inputs": "expert",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    }
+   },
+   "server_difficulty": [
+    "Industry • normal — Working machines and an XP shop for proven parts",
+    "Use JEI and the Project Table for current recipes. Quest examples use Normal. Check /coppermine shop parts for live prices and production counts."
+   ],
+   "player_difficulty": [
+    "Industry • normal — Working machines and an XP shop for proven parts"
+   ],
+   "jei": {
+    "mill_bushing": {
+     "key": "U",
+     "screen": "InventoryScreen",
+     "opened": false
+    },
+    "mill_gear_stage": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "ceramic_seal": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "mechanical_pump": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "pressure_frame": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "thermal_regulator": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "solar_heat_receiver": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    }
+   },
+   "pass": true,
+   "join": {
+    "sort_hovered": "key.keyboard.unknown",
+    "queued": "Queued normal for this world. Recipes and shop stay on expert until the server restarts or you reopen the world. /reload keeps the current profile.\n",
+    "hang": null,
+    "welcome": [
+     "Industry • normal • Working machines and an XP shop for proven parts [Recipe and shop guide]"
+    ]
+   }
+  }
+ },
+ "server_heap_3G": {
+  "normal": {
+   "mode": "normal",
+   "crafts": {
+    "mill_gear_stage/normal": {
+     "inputs": "normal",
+     "result_slot": "coppermine:mill_gear_stage x1",
+     "taken": 1,
+     "pass": true
+    },
+    "mill_gear_stage/expert": {
+     "inputs": "expert",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    },
+    "mechanical_pump/normal": {
+     "inputs": "normal",
+     "result_slot": "create:mechanical_pump x1",
+     "taken": 1,
+     "pass": true
+    },
+    "mechanical_pump/expert": {
+     "inputs": "expert",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    },
+    "solar_heat_receiver/normal": {
+     "inputs": "normal",
+     "result_slot": "coppermine:solar_heat_receiver x1",
+     "taken": 1,
+     "pass": true
+    },
+    "solar_heat_receiver/expert": {
+     "inputs": "expert",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    }
+   },
+   "server_difficulty": [
+    "Industry • normal — Working machines and an XP shop for proven parts",
+    "Use JEI and the Project Table for current recipes. Quest examples use Normal. Check /coppermine shop parts for live prices and production counts."
+   ],
+   "player_difficulty": [
+    "Industry • normal — Working machines and an XP shop for proven parts"
+   ],
+   "jei": {
+    "mill_bushing": {
+     "key": "U",
+     "screen": "InventoryScreen",
+     "opened": false
+    },
+    "mill_gear_stage": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "ceramic_seal": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "mechanical_pump": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "pressure_frame": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "thermal_regulator": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "solar_heat_receiver": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    }
+   },
+   "pass": true,
+   "join": {
+    "sort_hovered": "key.keyboard.unknown",
+    "welcome": []
+   }
+  },
+  "expert": {
+   "mode": "expert",
+   "crafts": {
+    "mill_gear_stage/normal": {
+     "inputs": "normal",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    },
+    "mill_gear_stage/expert": {
+     "inputs": "expert",
+     "result_slot": "coppermine:mill_gear_stage x1",
+     "taken": 1,
+     "pass": true
+    },
+    "mechanical_pump/normal": {
+     "inputs": "normal",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    },
+    "mechanical_pump/expert": {
+     "inputs": "expert",
+     "result_slot": "create:mechanical_pump x1",
+     "taken": 1,
+     "pass": true
+    },
+    "solar_heat_receiver/normal": {
+     "inputs": "normal",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    },
+    "solar_heat_receiver/expert": {
+     "inputs": "expert",
+     "result_slot": "coppermine:solar_heat_receiver x1",
+     "taken": 1,
+     "pass": true
+    }
+   },
+   "server_difficulty": [
+    "Industry • expert — Specialized production lines and restricted replacements",
+    "Use JEI and the Project Table for current recipes. Quest examples use Normal. Check /coppermine shop parts for live prices and production counts."
+   ],
+   "player_difficulty": [
+    "Industry • expert — Specialized production lines and restricted replacements"
+   ],
+   "jei": {
+    "mill_bushing": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "mill_gear_stage": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "ceramic_seal": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "mechanical_pump": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "pressure_frame": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "thermal_regulator": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "solar_heat_receiver": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    }
+   },
+   "pass": true,
+   "join": {
+    "sort_hovered": "key.keyboard.unknown",
+    "queued": "Queued expert for this world. Recipes and shop stay on normal until the server restarts or you reopen the world. /reload keeps the current profile.\n",
+    "hang": null,
+    "welcome": [
+     "Industry • expert • Specialized production lines and restricted replacements [Recipe and shop guide]"
+    ]
+   }
+  },
+  "fresh": {
+   "mode": "expert",
+   "crafts": {
+    "mill_gear_stage/normal": {
+     "inputs": "normal",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    },
+    "mill_gear_stage/expert": {
+     "inputs": "expert",
+     "result_slot": "coppermine:mill_gear_stage x1",
+     "taken": 1,
+     "pass": true
+    },
+    "mechanical_pump/normal": {
+     "inputs": "normal",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    },
+    "mechanical_pump/expert": {
+     "inputs": "expert",
+     "result_slot": "create:mechanical_pump x1",
+     "taken": 1,
+     "pass": true
+    },
+    "solar_heat_receiver/normal": {
+     "inputs": "normal",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    },
+    "solar_heat_receiver/expert": {
+     "inputs": "expert",
+     "result_slot": "coppermine:solar_heat_receiver x1",
+     "taken": 1,
+     "pass": true
+    }
+   },
+   "server_difficulty": [
+    "Industry • expert — Specialized production lines and restricted replacements",
+    "Use JEI and the Project Table for current recipes. Quest examples use Normal. Check /coppermine shop parts for live prices and production counts."
+   ],
+   "player_difficulty": [
+    "Industry • expert — Specialized production lines and restricted replacements"
+   ],
+   "jei": {
+    "mill_bushing": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "mill_gear_stage": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "ceramic_seal": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "mechanical_pump": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "pressure_frame": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "thermal_regulator": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "solar_heat_receiver": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    }
+   },
+   "pass": true,
+   "join": {
+    "sort_hovered": "key.keyboard.unknown",
+    "welcome": []
+   }
+  },
+  "back": {
+   "mode": "normal",
+   "crafts": {
+    "mill_gear_stage/normal": {
+     "inputs": "normal",
+     "result_slot": "coppermine:mill_gear_stage x1",
+     "taken": 1,
+     "pass": true
+    },
+    "mill_gear_stage/expert": {
+     "inputs": "expert",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    },
+    "mechanical_pump/normal": {
+     "inputs": "normal",
+     "result_slot": "create:mechanical_pump x1",
+     "taken": 1,
+     "pass": true
+    },
+    "mechanical_pump/expert": {
+     "inputs": "expert",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    },
+    "solar_heat_receiver/normal": {
+     "inputs": "normal",
+     "result_slot": "coppermine:solar_heat_receiver x1",
+     "taken": 1,
+     "pass": true
+    },
+    "solar_heat_receiver/expert": {
+     "inputs": "expert",
+     "result_slot": null,
+     "taken": 0,
+     "pass": true
+    }
+   },
+   "server_difficulty": [
+    "Industry • normal — Working machines and an XP shop for proven parts",
+    "Use JEI and the Project Table for current recipes. Quest examples use Normal. Check /coppermine shop parts for live prices and production counts."
+   ],
+   "player_difficulty": [
+    "Industry • normal — Working machines and an XP shop for proven parts"
+   ],
+   "jei": {
+    "mill_bushing": {
+     "key": "U",
+     "screen": "InventoryScreen",
+     "opened": false
+    },
+    "mill_gear_stage": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "ceramic_seal": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "mechanical_pump": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "pressure_frame": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "thermal_regulator": {
+     "key": "U",
+     "screen": "RecipesGui",
+     "opened": true
+    },
+    "solar_heat_receiver": {
+     "key": "R",
+     "screen": "RecipesGui",
+     "opened": true
+    }
+   },
+   "pass": true,
+   "join": {
+    "sort_hovered": "key.keyboard.unknown",
+    "queued": "Queued normal for this world. Recipes and shop stay on expert until the server restarts or you reopen the world. /reload keeps the current profile.\n",
+    "hang": null,
+    "welcome": [
+     "Industry • normal • Working machines and an XP shop for proven parts [Recipe and shop guide]"
+    ]
+   }
+  }
+ },
+ "first_normal_with_sort_hovered_on_R": {
+  "mill_bushing": {
+   "key": "U",
+   "screen": "InventoryScreen",
+   "opened": false
+  },
+  "mill_gear_stage": {
+   "key": "R",
+   "screen": "InventoryScreen",
+   "opened": false
+  },
+  "ceramic_seal": {
+   "key": "U",
+   "screen": "RecipesGui",
+   "opened": true
+  },
+  "mechanical_pump": {
+   "key": "R",
+   "screen": "InventoryScreen",
+   "opened": false
+  },
+  "pressure_frame": {
+   "key": "U",
+   "screen": "RecipesGui",
+   "opened": true
+  },
+  "thermal_regulator": {
+   "key": "U",
+   "screen": "RecipesGui",
+   "opened": true
+  },
+  "solar_heat_receiver": {
+   "key": "R",
+   "screen": "InventoryScreen",
+   "opened": false
+  }
+ },
+ "server_memory": {
+  "3G": {
+   "working_set_gb": 1.67,
+   "peak_gb": 1.69,
+   "tps": 20.0,
+   "when": "after the back phase"
+  },
+  "2G": [
+   {
+    "working_set_gb": 1.94,
+    "peak_gb": 1.97,
+    "tps": 20.0,
+    "when": "after the expert phase"
+   },
+   {
+    "working_set_gb": 1.59,
+    "peak_gb": 1.6,
+    "tps": 20.0,
+    "when": "after the back phase"
+   }
+  ],
+  "warnings": "no OutOfMemoryError or \"Can't keep up\" in any server log"
+ }
+}

@@ -105,7 +105,7 @@ final class StationPlayerInventoryUi {
             shownBeltTab = showing;
             sort.setTooltip(Tooltip.create(showing
                 ? Component.empty().append(ProjectTableScreen.sortModeTooltip()).append("\n")
-                    .append(label("sort_help", "Shift-click to change the order. R over the belt slots also sorts."))
+                    .append(label("sort_help", "Shift-click to change the order. Middle-click over the belt slots also sorts."))
                 : label("sort_inventory_help", "Sort your carried inventory. Worn equipment stays in place.")));
         }
     }

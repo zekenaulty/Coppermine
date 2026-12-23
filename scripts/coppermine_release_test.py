@@ -162,6 +162,11 @@ class CoppermineReleaseTests(unittest.TestCase):
             "key.journeymap.zoom_out": "key.keyboard.minus",
             "key.journeymap.toggle_entity_names": "key.keyboard.unknown",
             "key.journeymap.hold_entity_names": "key.keyboard.unknown",
+            # R over a slot shows JEI's recipes; sorting stays on middle click (#389).
+            "key.jei.showRecipe": "key.keyboard.r",
+            "key.jei.showUses": "key.keyboard.u",
+            "key.invtweaks_sort_either.desc": "key.mouse.middle",
+            "key.coppermine.sort_hovered": "key.keyboard.unknown",
         }
         for name, binding in expected.items():
             self.assertEqual(keys.get(name), binding, name)

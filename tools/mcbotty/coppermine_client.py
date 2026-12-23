@@ -12,7 +12,7 @@ python coppermine_client.py packs NAME [PACK ...]
 python coppermine_client.py launch NAME DIGEST [--log FILE] [--offline] [--window WIDTHxHEIGHT] [--heap SIZE]
     Run that staged jar in runs/qa-client-NAME through runClient -PqaClient=NAME. Blocks until the client exits.
     --window sizes the game window (default 854x480). GUI scale N needs a window at least 320N x 240N, so scale 3
-    needs 960x720 or larger. --heap caps the client's Java heap, such as 3G, when several games share the machine.
+    needs 960x720 or larger. --heap caps the client's Java heap, 4G unless given.
 python coppermine_client.py prepare-server NAME --eula-file FILE [--port PORT] [--rcon-port PORT] [--level-type ID]
                                            [--seed SEED]
     Rebuild runs/qa-server-NAME: a loopback-only, offline-mode dedicated server with RCON on loopback for scenarios.
@@ -269,6 +269,9 @@ def set_packs(name, packs, root=ROOT):
     return ids
 
 
+CLIENT_HEAP = "4G"  # the owner's default for every QA client
+
+
 def heap_size(text):
     if text is not None and not re.fullmatch(r"[1-9][0-9]?G", text):
         raise SystemExit("--heap takes a size in gigabytes, such as 3G")
@@ -335,7 +338,7 @@ def main(argv):
     p.add_argument("--log")
     p.add_argument("--offline", action="store_true")
     p.add_argument("--window", default="854x480", help="WIDTHxHEIGHT, such as 1280x720 for GUI scale 3")
-    p.add_argument("--heap", help="Java heap cap, such as 3G")
+    p.add_argument("--heap", default=CLIENT_HEAP, help=f"Java heap cap, such as 3G (default {CLIENT_HEAP})")
     p = sub.add_parser("prepare-server")
     p.add_argument("name")
     p.add_argument("--eula-file", required=True, help="the operator's already accepted eula.txt")

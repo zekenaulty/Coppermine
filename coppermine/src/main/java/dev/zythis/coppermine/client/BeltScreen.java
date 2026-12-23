@@ -145,7 +145,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         filterButton.active = emptyCursor && menu.pages() > 0;
         sort.active = emptyCursor && menu.pages() > 0;
         sort.setTooltip(Tooltip.create(Component.empty().append(ProjectTableScreen.sortModeTooltip())
-            .append("\n").append(label("sort_help", "Shift-click to change the order. R over the supplies also sorts."))));
+            .append("\n").append(label("sort_help", "Shift-click to change the order. Middle-click over the supplies also sorts."))));
         previous.active = emptyCursor && menu.pageIndex() > 0;
         next.active = emptyCursor && menu.pageIndex() + 1 < menu.pages();
         pickup.visible=(menu.showingSupplies()||menu.radius()>0)&&!covered;
