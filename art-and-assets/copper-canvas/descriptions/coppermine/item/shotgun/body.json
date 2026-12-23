@@ -30,7 +30,8 @@
   "faces": {
     "coppermine:item/shotgun/body": {
       "part": "The whole item sprite",
-      "direction": "Front-on inventory view of the shotgun body, showing the wooden stock at left, the dark receiver in the middle, and the metal barrel extending to the upper right"
+      "direction": "Front-on inventory view of the shotgun body, showing the wooden stock at left, the dark receiver in the middle, and the metal barrel extending to the upper right",
+      "keep_original": "The image model refused sheets of these firearm parts (Dec 23); the pack keeps Coppermine's own texture"
     }
   },
   "shared": [],

@@ -31,7 +31,8 @@
   "faces": {
     "coppermine:item/flintlock/barrel": {
       "part": "The rear stepped section and forward barrel tube as one small metal component, with the lighter block marking the breech end and the darker block forming the main body.",
-      "direction": "Show the breech cap as a pale squared metal end and the tube as a darker rounded-rectangle shaft, with a clean seam between them and no visible opening."
+      "direction": "Show the breech cap as a pale squared metal end and the tube as a darker rounded-rectangle shaft, with a clean seam between them and no visible opening.",
+      "keep_original": "The image model refused sheets of these firearm parts (Dec 23); the pack keeps Coppermine's own texture"
     }
   },
   "shared": [],

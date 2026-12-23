@@ -25,7 +25,8 @@
   "faces": {
     "coppermine:item/shotgun/sight": {
       "part": "The whole sprite is the sight body, shown as a small stepped metal profile with a short top arm and a lower mounting stem.",
-      "direction": "Paint it as a single forged-iron piece with crisp outer edges, a slightly thicker top run, and a tiny notch where the stem meets the arm."
+      "direction": "Paint it as a single forged-iron piece with crisp outer edges, a slightly thicker top run, and a tiny notch where the stem meets the arm.",
+      "keep_original": "The image model refused sheets of these firearm parts (Dec 23); the pack keeps Coppermine's own texture"
     }
   },
   "shared": [],

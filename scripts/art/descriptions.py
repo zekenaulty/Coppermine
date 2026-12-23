@@ -97,6 +97,8 @@ class Art:
         for texture, face in record["faces"].items():
             if face.get("linked"):
                 continue
+            if face.get("keep_original"):
+                continue  # the pack leaves the game's or mod's own texture (the reason is the value)
             kind = face.get("kind") or ("silhouette" if ":item/" in texture else family.get("kind", "guided"))
             entry = {"target": texture, "kind": kind, "object": asset}
             for key in ("layout", "anchors", "base", "boxes", "regions", "guide", "calibrate", "quality", "wrap"):

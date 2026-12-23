@@ -27,7 +27,8 @@
   "faces": {
     "coppermine:item/shotgun/cock_down": {
       "part": "The entire item silhouette, including the short stepped stem, the small raised head, and the tiny right-hand tip.",
-      "direction": "Treat this as the full front-facing inventory view of the lowered cocking piece, painted as a compact iron component with a brighter top edge and a slightly darker underside."
+      "direction": "Treat this as the full front-facing inventory view of the lowered cocking piece, painted as a compact iron component with a brighter top edge and a slightly darker underside.",
+      "keep_original": "The image model refused sheets of these firearm parts (Dec 23); the pack keeps Coppermine's own texture"
     }
   },
   "shared": [],

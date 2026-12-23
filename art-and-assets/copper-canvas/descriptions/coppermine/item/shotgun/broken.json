@@ -30,7 +30,8 @@
   "faces": {
     "coppermine:item/shotgun/broken": {
       "part": "the lower-left fragment",
-      "direction": "front view of a snapped gun piece"
+      "direction": "front view of a snapped gun piece",
+      "keep_original": "The image model refused sheets of these firearm parts (Dec 23); the pack keeps Coppermine's own texture"
     }
   },
   "shared": [],

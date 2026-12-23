@@ -113,10 +113,18 @@ def request(job, key, timeout=(120, 420)):  # a long connect/write limit: severa
             receipt["error"] = response.json().get("error", {}).get("message", "")[:400]
         except ValueError:
             pass
-        raise RuntimeError(f"Image API returned {receipt}")
+        raise RefusedError(receipt)
     body = response.json()
     receipt["usage"] = body.get("usage")
     return base64.b64decode(body["data"][0]["b64_json"], validate=True), receipt
+
+
+class RefusedError(RuntimeError):
+    """The API answered and refused (a 4xx or 5xx): the outcome is known, no image came back and no usage was
+    reported, unlike a dropped connection."""
+    def __init__(self, receipt):
+        super().__init__(f"Image API returned {receipt}")
+        self.receipt = receipt
 
 
 _LEDGER = threading.Lock()  # paint may run requests side by side; ledger lines are written one at a time
@@ -165,7 +173,18 @@ class Library:
             raise RuntimeError(f"An earlier request for {folder.name[:12]} has an unknown outcome. Check usage first, "
                                f"then delete {pending} to try again.")
         pending.write_text(time.strftime("%Y-%m-%dT%H:%M:%S"), encoding="utf-8")
-        data, receipt = request(job, key)
+        try:
+            data, receipt = request(job, key)
+        except RefusedError as exc:
+            # Known outcome: record it at no cost (no usage came back) and clear the marker, so a rerun may try again.
+            (folder / "refused.json").write_bytes(encode(exc.receipt))
+            row = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "job": folder.name, "model": job.model,
+                   "quality": job.quality, "size": job.size, "images": len(job.images), "usage": None, "usd": 0.0,
+                   "tags": dict(job.tags or {}, outcome="refused: " + str(exc.receipt.get("error", exc.receipt.get("http_status"))))}
+            with _LEDGER, (self.root / "ledger.jsonl").open("a", encoding="utf-8") as ledger:
+                ledger.write(json.dumps(row, sort_keys=True) + "\n")
+            pending.unlink()
+            raise
         receipt["sha256"] = digest(data)
         (folder / "raw.png").write_bytes(data)
         (folder / "receipt.json").write_bytes(encode(receipt))

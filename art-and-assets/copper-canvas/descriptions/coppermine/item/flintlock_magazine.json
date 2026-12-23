@@ -34,7 +34,8 @@
   "faces": {
     "coppermine:item/flintlock_magazine": {
       "part": "entire sprite",
-      "direction": "front view and all visible sides as one inventory icon layout"
+      "direction": "front view and all visible sides as one inventory icon layout",
+      "keep_original": "The image model refused sheets of these firearm parts (Dec 23); the pack keeps Coppermine's own texture"
     }
   },
   "shared": [],

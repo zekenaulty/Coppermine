@@ -1,5 +1,5 @@
 {
- "about": "Paint plan for coppermine-item (#504 full pack), written by scripts/art/catalog.py --paint from coppermine-item.json and the descriptions: 1 individual, 308 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "about": "Paint plan for coppermine-item (#504 full pack), written by scripts/art/catalog.py --paint from coppermine-item.json and the descriptions: 1 individual, 296 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
  "undescribed": [],
  "jobs": [
   {
@@ -1400,82 +1400,10 @@
    "canvas": "2048x2048"
   },
   {
-   "target": "coppermine:item/shotgun/barrel",
-   "kind": "silhouette",
-   "object": "coppermine:item/shotgun/barrel",
-   "sheet": "coppermine-item-items.tools-silhouette-004",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "coppermine:item/shotgun/body",
-   "kind": "silhouette",
-   "object": "coppermine:item/shotgun/body",
-   "sheet": "coppermine-item-items.tools-silhouette-004",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "coppermine:item/shotgun/broken",
-   "kind": "silhouette",
-   "object": "coppermine:item/shotgun/broken",
-   "sheet": "coppermine-item-items.tools-silhouette-004",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "coppermine:item/shotgun/cock_down",
-   "kind": "silhouette",
-   "object": "coppermine:item/shotgun/cock_down",
-   "sheet": "coppermine-item-items.tools-silhouette-004",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "coppermine:item/shotgun/cock_up",
-   "kind": "silhouette",
-   "object": "coppermine:item/shotgun/cock_up",
-   "sheet": "coppermine-item-items.tools-silhouette-004",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "coppermine:item/shotgun/double",
-   "kind": "silhouette",
-   "object": "coppermine:item/shotgun/double",
-   "sheet": "coppermine-item-items.tools-silhouette-004",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "coppermine:item/shotgun/repair",
-   "kind": "silhouette",
-   "object": "coppermine:item/shotgun/repair",
-   "sheet": "coppermine-item-items.tools-silhouette-004",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "coppermine:item/shotgun/sight",
-   "kind": "silhouette",
-   "object": "coppermine:item/shotgun/sight",
-   "sheet": "coppermine-item-items.tools-silhouette-004",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "coppermine:item/shotgun_double_barrel",
-   "kind": "silhouette",
-   "object": "coppermine:item/shotgun_double_barrel",
-   "sheet": "coppermine-item-items.tools-silhouette-004",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
    "target": "coppermine:item/spring_expander",
    "kind": "silhouette",
    "object": "coppermine:item/spring_expander",
-   "sheet": "coppermine-item-items.tools-silhouette-005",
+   "sheet": "coppermine-item-items.tools-silhouette-004",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -1483,7 +1411,7 @@
    "target": "coppermine:item/stone_hammer",
    "kind": "silhouette",
    "object": "coppermine:item/stone_hammer",
-   "sheet": "coppermine-item-items.tools-silhouette-005",
+   "sheet": "coppermine-item-items.tools-silhouette-004",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -1491,7 +1419,7 @@
    "target": "coppermine:item/survey_cord",
    "kind": "silhouette",
    "object": "coppermine:item/survey_cord",
-   "sheet": "coppermine-item-items.tools-silhouette-005",
+   "sheet": "coppermine-item-items.tools-silhouette-004",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -1499,7 +1427,7 @@
    "target": "coppermine:item/survey_lens",
    "kind": "silhouette",
    "object": "coppermine:item/survey_lens",
-   "sheet": "coppermine-item-items.tools-silhouette-005",
+   "sheet": "coppermine-item-items.tools-silhouette-004",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -1507,7 +1435,7 @@
    "target": "coppermine:item/worldedit_wand",
    "kind": "silhouette",
    "object": "coppermine:item/worldedit_wand",
-   "sheet": "coppermine-item-items.tools-silhouette-005",
+   "sheet": "coppermine-item-items.tools-silhouette-004",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2337,33 +2265,6 @@
    "canvas": "2048x2048"
   },
   {
-   "target": "coppermine:item/flintlock/barrel",
-   "kind": "silhouette",
-   "object": "coppermine:item/flintlock/barrel",
-   "calibrate": 0.5,
-   "sheet": "coppermine-item-machinery.create-silhouette-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "coppermine:item/flintlock/magazine",
-   "kind": "silhouette",
-   "object": "coppermine:item/flintlock/magazine",
-   "calibrate": 0.5,
-   "sheet": "coppermine-item-machinery.create-silhouette-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "coppermine:item/flintlock_magazine",
-   "kind": "silhouette",
-   "object": "coppermine:item/flintlock_magazine",
-   "calibrate": 0.5,
-   "sheet": "coppermine-item-machinery.create-silhouette-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
    "target": "coppermine:item/mechanical_crafting_module",
    "kind": "silhouette",
    "object": "coppermine:item/mechanical_crafting_module",
@@ -2413,7 +2314,7 @@
    "kind": "silhouette",
    "object": "coppermine:item/precision_storage_matrix",
    "calibrate": 0.5,
-   "sheet": "coppermine-item-machinery.create-silhouette-002",
+   "sheet": "coppermine-item-machinery.create-silhouette-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2422,7 +2323,7 @@
    "kind": "silhouette",
    "object": "coppermine:item/six_stage_gear_train",
    "calibrate": 0.5,
-   "sheet": "coppermine-item-machinery.create-silhouette-002",
+   "sheet": "coppermine-item-machinery.create-silhouette-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2431,7 +2332,7 @@
    "kind": "silhouette",
    "object": "coppermine:item/spring_cell_matrix",
    "calibrate": 0.5,
-   "sheet": "coppermine-item-machinery.create-silhouette-002",
+   "sheet": "coppermine-item-machinery.create-silhouette-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },

@@ -29,7 +29,8 @@
   "faces": {
     "coppermine:item/shotgun/barrel": {
       "part": "the barrel tube and its ends",
-      "direction": "front-on sprite of the full item silhouette"
+      "direction": "front-on sprite of the full item silhouette",
+      "keep_original": "The image model refused sheets of these firearm parts (Dec 23); the pack keeps Coppermine's own texture"
     }
   },
   "shared": [],

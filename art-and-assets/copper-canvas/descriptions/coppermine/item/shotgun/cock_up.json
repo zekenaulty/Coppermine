@@ -27,7 +27,8 @@
   "faces": {
     "coppermine:item/shotgun/cock_up": {
       "part": "The whole icon, including the main body and protruding right-hand spur.",
-      "direction": "Front-on inventory view of the metal cocking part, with the larger body occupying the left-center and the small notch projecting to the right."
+      "direction": "Front-on inventory view of the metal cocking part, with the larger body occupying the left-center and the small notch projecting to the right.",
+      "keep_original": "The image model refused sheets of these firearm parts (Dec 23); the pack keeps Coppermine's own texture"
     }
   },
   "shared": [],
