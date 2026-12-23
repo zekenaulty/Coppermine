@@ -1,0 +1,276 @@
+{
+ "nugget-repair": {
+  "bench": {
+   "0": "1 coppermine:omni_tool",
+   "1": "9 create:copper_nugget",
+   "2": "1 coppermine:omni_tool"
+  },
+  "labels": [
+   "Inventory",
+   "Belt",
+   "Sort",
+   "+ Belt",
+   "Station",
+   "Reserves",
+   "Fluids",
+   "Engines",
+   "Production",
+   "Equipment",
+   "Item sides",
+   "Components",
+   "Channels",
+   "\u2039 Tasks",
+   "Placed item",
+   "Equipped item"
+  ],
+  "after": {
+   "0": "",
+   "1": "8 create:copper_nugget",
+   "2": ""
+  },
+  "counts": {
+   "copper_ingot": 0,
+   "copper_nugget": 8,
+   "copper_block": 0,
+   "compressed_copper_block_1": 0,
+   "compressed_copper_block_2": 0,
+   "omni_tool": 1
+  },
+  "tool": "{\"coppermine:omni_id\": [I; 692219755, 689325941, -1476554057, -2128849004]}"
+ },
+ "nugget-intact": {
+  "bench": {
+   "0": "1 coppermine:omni_tool",
+   "1": "9 create:copper_nugget",
+   "2": ""
+  },
+  "labels": [
+   "Inventory",
+   "Belt",
+   "Sort",
+   "+ Belt",
+   "Station",
+   "Reserves",
+   "Fluids",
+   "Engines",
+   "Production",
+   "Equipment",
+   "Item sides",
+   "Components",
+   "Channels",
+   "\u2039 Tasks",
+   "Placed item",
+   "Equipped item"
+  ],
+  "counts": {
+   "copper_ingot": 0,
+   "copper_nugget": 9,
+   "copper_block": 0,
+   "compressed_copper_block_1": 0,
+   "compressed_copper_block_2": 0,
+   "omni_tool": 1
+  },
+  "tool": "{\"coppermine:omni_id\": [I; 314720052, -814922096, -1988320169, -1299596703]}"
+ },
+ "nugget-invest": {
+  "bench": {
+   "0": "1 coppermine:omni_tool",
+   "1": "9 create:copper_nugget",
+   "2": "1 coppermine:omni_tool"
+  },
+  "labels": [
+   "Inventory",
+   "Belt",
+   "Sort",
+   "+ Belt",
+   "Station",
+   "Reserves",
+   "Fluids",
+   "Engines",
+   "Production",
+   "Equipment",
+   "Item sides",
+   "Components",
+   "Channels",
+   "\u2039 Tasks",
+   "Placed item",
+   "Equipped item"
+  ],
+  "counts": {
+   "copper_ingot": 0,
+   "copper_nugget": 8,
+   "copper_block": 0,
+   "compressed_copper_block_1": 0,
+   "compressed_copper_block_2": 0,
+   "omni_tool": 1
+  },
+  "tool": "{\"coppermine:omni_id\": [I; -546131099, -729071130, -1203846124, -907313584]}"
+ },
+ "same-metal": {
+  "ingots": {
+   "bench": {
+    "0": "1 coppermine:omni_tool",
+    "1": "3 minecraft:copper_ingot",
+    "2": "1 coppermine:omni_tool"
+   },
+   "labels": [
+    "Inventory",
+    "Belt",
+    "Sort",
+    "+ Belt",
+    "Station",
+    "Reserves",
+    "Fluids",
+    "Engines",
+    "Production",
+    "Equipment",
+    "Item sides",
+    "Components",
+    "Channels",
+    "\u2039 Tasks",
+    "Placed item",
+    "Equipped item",
+    "Invest instead"
+   ],
+   "counts": {
+    "copper_ingot": 1,
+    "copper_nugget": 8,
+    "copper_block": 0,
+    "compressed_copper_block_1": 0,
+    "compressed_copper_block_2": 0,
+    "omni_tool": 1
+   },
+   "tool": "{\"coppermine:omni_id\": [I; -272384381, -2079044454, -1717013311, 2014317977]}",
+   "ninths_spent": 10
+  },
+  "compressed": {
+   "bench": {
+    "0": "1 coppermine:omni_tool",
+    "1": "1 coppermine:compressed_copper_block_1",
+    "2": "1 coppermine:omni_tool"
+   },
+   "labels": [
+    "Inventory",
+    "Belt",
+    "Sort",
+    "+ Belt",
+    "Station",
+    "Reserves",
+    "Fluids",
+    "Engines",
+    "Production",
+    "Equipment",
+    "Item sides",
+    "Components",
+    "Channels",
+    "\u2039 Tasks",
+    "Placed item",
+    "Equipped item",
+    "Invest instead"
+   ],
+   "counts": {
+    "copper_ingot": 7,
+    "copper_nugget": 8,
+    "copper_block": 8,
+    "compressed_copper_block_1": 0,
+    "compressed_copper_block_2": 0,
+    "omni_tool": 1
+   },
+   "tool": "{\"coppermine:omni_id\": [I; 663172633, -1608822921, -1770821452, -1751210768]}",
+   "ninths_spent": 10
+  }
+ },
+ "high-tier": {
+  "bench": {
+   "0": "1 coppermine:omni_tool",
+   "1": "1 coppermine:compressed_copper_block_2",
+   "2": "1 coppermine:omni_tool"
+  },
+  "labels": [
+   "Inventory",
+   "Belt",
+   "Sort",
+   "+ Belt",
+   "Station",
+   "Reserves",
+   "Fluids",
+   "Engines",
+   "Production",
+   "Equipment",
+   "Item sides",
+   "Components",
+   "Channels",
+   "\u2039 Tasks",
+   "Placed item",
+   "Equipped item",
+   "Invest instead"
+  ],
+  "before": {
+   "copper_ingot": 0,
+   "copper_nugget": 0,
+   "copper_block": 0,
+   "compressed_copper_block_1": 0,
+   "compressed_copper_block_2": 0,
+   "omni_tool": 0
+  },
+  "after": {
+   "0": "",
+   "1": "",
+   "2": ""
+  },
+  "counts": {
+   "copper_ingot": 7,
+   "copper_nugget": 3,
+   "copper_block": 8,
+   "compressed_copper_block_1": 8,
+   "compressed_copper_block_2": 0,
+   "omni_tool": 1
+  },
+  "tool": "{\"coppermine:omni_id\": [I; -785300800, -124957355, -1428883455, 1678591816]}",
+  "ninths_back": 6546,
+  "ninths_spent": 15
+ },
+ "queued-fuel": {
+  "lit": {
+   "BurnTime": 1142,
+   "CookTime": 59,
+   "CookTimeTotal": 200,
+   "reserve": {
+    "base": "minecraft:charcoal",
+    "units": 8
+   },
+   "slots": {
+    "0": "62 minecraft:cobblestone",
+    "2": "2 minecraft:stone"
+   }
+  },
+  "queued": {
+   "BurnTime": 878,
+   "CookTime": 123,
+   "CookTimeTotal": 200,
+   "reserve": {
+    "base": "minecraft:charcoal",
+    "units": 8
+   },
+   "slots": {
+    "0": "61 minecraft:cobblestone",
+    "1": "1 minecraft:coal",
+    "2": "3 minecraft:stone"
+   }
+  },
+  "after_two_boundaries": {
+   "BurnTime": 344,
+   "CookTime": 57,
+   "CookTimeTotal": 200,
+   "reserve": {
+    "base": "minecraft:charcoal",
+    "units": 6
+   },
+   "slots": {
+    "0": "42 minecraft:cobblestone",
+    "1": "1 minecraft:coal",
+    "2": "22 minecraft:stone"
+   }
+  }
+ }
+}

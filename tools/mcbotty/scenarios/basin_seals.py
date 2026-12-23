@@ -14,6 +14,10 @@ Cases follow #414's workshop checks:
   running-chips-first        4 chips into a turning press, then 2 dust: the chips go to quartz first
   running-dust-first         2 dust, then 4 chips, into a turning press: 2 seals
   diamond                    a kindled Blaze Burner, a Diamond filter, 16 fired carbon pellets and 2 quartz: 2 diamonds
+  diamond-unfiltered         the same with no filter: 2 diamonds
+  diamond-unfiltered-9       no filter, 72 pellets and 9 quartz: the press compacts the nine diamonds into a Diamond Block
+  diamond-spare-quartz       no filter, 16 pellets and 6 quartz: 2 diamonds, and the 4 spare quartz become a Quartz Block
+  diamond-filtered-9, -spare the same two with a Diamond filter: 9 diamonds; 2 diamonds and 4 quartz
 Frames: <case>-loaded before cranking (not for the running cases) and <case>-done after, looking into the basin from a
 glass post with the HUD hidden.
 """
@@ -49,6 +53,16 @@ CASES = [
     ("running-chips-first", [(CHIPS, 4), (DUST, 2)], None, True, False, {QUARTZ: 1, DUST: 2}),
     ("running-dust-first", [(DUST, 2), (CHIPS, 4)], None, True, False, {SEAL: 2}),
     ("diamond", [(PELLET, 16), (QUARTZ, 2)], "minecraft:diamond", False, True, {"minecraft:diamond": 2}),
+    # #414: without a filter, look for re-pressed outputs, quartz blocks and diamond blocks. The press compacts nine
+    # diamonds, or four spare quartz, into a block (recorded on #399, awaiting the owner); a Diamond filter prevents it.
+    ("diamond-unfiltered", [(PELLET, 16), (QUARTZ, 2)], None, False, True, {"minecraft:diamond": 2}),
+    ("diamond-unfiltered-9", [(PELLET, 64), (PELLET, 8), (QUARTZ, 9)], None, False, True, {"minecraft:diamond_block": 1}),
+    ("diamond-spare-quartz", [(PELLET, 16), (QUARTZ, 6)], None, False, True,
+     {"minecraft:diamond": 2, "minecraft:quartz_block": 1}),
+    ("diamond-filtered-9", [(PELLET, 64), (PELLET, 8), (QUARTZ, 9)], "minecraft:diamond", False, True,
+     {"minecraft:diamond": 9}),
+    ("diamond-filtered-spare", [(PELLET, 16), (QUARTZ, 6)], "minecraft:diamond", False, True,
+     {"minecraft:diamond": 2, QUARTZ: 4}),
 ]
 
 

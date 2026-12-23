@@ -5,13 +5,13 @@
  ],
  "profile": [
   "Gamerule sendCommandFeedback is now set to: true",
-  "Industry • expert — Specialized production lines and restricted replacements",
+  "Industry \u2022 expert \u2014 Specialized production lines and restricted replacements",
   "Use JEI and the Project Table for current recipes. Quest examples use Normal. Check /coppermine shop parts for live prices and production counts.",
   "Before Refinery Works, run cobbled deepslate through the rolls and cobble through an unmeshed Quarry on Full line. Crouch-use paper to observe an automated run.",
-  "easy — Direct assemblies and replacement parts",
-  "normal — Working machines and an XP shop for proven parts",
-  "extreme — Factory-scale assemblies and volume-based shop access",
-  "/coppermine difficulty set <mode> • restart to apply, or cancel before restart."
+  "easy \u2014 Direct assemblies and replacement parts",
+  "normal \u2014 Working machines and an XP shop for proven parts",
+  "extreme \u2014 Factory-scale assemblies and volume-based shop access",
+  "/coppermine difficulty set <mode> \u2022 restart to apply, or cancel before restart."
  ],
  "hub_before": {
   "hydraulics/first_turn": false,
@@ -22,13 +22,22 @@
   "quarry/solar_kindled": false
  },
  "hub_wheel": [
-  "Coppermine  Hub exhibit · water wheel turning at 8 RPM. Hub exhibits are demonstrations and sign no lessons. Build and inspect your own drive outside the Hub."
+  "Coppermine  Hub exhibit \u00b7 water wheel turning at 8 RPM. Hub exhibits are demonstrations and sign no lessons. Build and inspect your own drive outside the Hub."
  ],
  "hub_gauge": [
-  "Coppermine  Hub exhibit · 256 RPM, 1024 SU from 4 working water wheels (0 large). Hub exhibits are demonstrations and sign no lessons. Build and inspect your own drive outside the Hub."
+  "Coppermine  Hub exhibit \u00b7 256 RPM, 1024 SU from 4 working water wheels (0 large). Hub exhibits are demonstrations and sign no lessons. Build and inspect your own drive outside the Hub."
  ],
  "hub_millstone": [
-  "Coppermine  Hub exhibit · this millstone runs on its water mill and has milled a batch. Hub exhibits are demonstrations and sign no lessons. Build and inspect your own drive outside the Hub."
+  "Coppermine  Hub exhibit \u00b7 this millstone runs on its water mill and has milled a batch. Hub exhibits are demonstrations and sign no lessons. Build and inspect your own drive outside the Hub."
+ ],
+ "hub_wheel_omni": [
+  "Coppermine  Hub exhibit \u00b7 water wheel turning at 8 RPM. Hub exhibits are demonstrations and sign no lessons. Build and inspect your own drive outside the Hub."
+ ],
+ "hub_gauge_omni": [
+  "Coppermine  Hub exhibit \u00b7 256 RPM, 1024 SU from 4 working water wheels (0 large). Hub exhibits are demonstrations and sign no lessons. Build and inspect your own drive outside the Hub."
+ ],
+ "hub_millstone_omni": [
+  "Coppermine  Hub exhibit \u00b7 this millstone runs on its water mill and has milled a batch. Hub exhibits are demonstrations and sign no lessons. Build and inspect your own drive outside the Hub."
  ],
  "hub_skyfire_chat": [],
  "hub_receiver": [
@@ -68,15 +77,15 @@
   "Successfully filled 7 block(s)"
  ],
  "outside_wheel": [
-  "Coppermine  Building rank 2/40 · Joiner. Base dividend chance: 1 in 13; standard dividends pay up to 8 XP. Your lifetime practice also funds skill talents and masteries.",
-  "Coppermine  Water wheel witnessed at 8 RPM. Claim your gauges in The Millwright’s Ledger."
+  "Coppermine  Building rank 2/40 \u00b7 Joiner. Base dividend chance: 1 in 13; standard dividends pay up to 8 XP. Your lifetime practice also funds skill talents and masteries.",
+  "Coppermine  Water wheel witnessed at 8 RPM. Claim your gauges in The Millwright\u2019s Ledger."
  ],
  "outside_gauge": [
   "Coppermine  Two-stage gear train: the first large cog turns at 64 RPM and the last small cog at 256 RPM, four times as fast and the same way round. The Compound Gearbox plans are open at your Project Table.",
   "Coppermine  256 RPM, 1024 SU from 4 working water wheels (0 large). The Compact Water Mill plan is open. Four large wheels earn the heavy plan."
  ],
  "outside_millstone": [
-  "Coppermine  Work for the works. Ada has entered this millstone’s first water-mill batch in your folio."
+  "Coppermine  Work for the works. Ada has entered this millstone\u2019s first water-mill batch in your folio."
  ],
  "outside_receiver_owned": "Nothing changed. The specified properties already have these values",
  "outside_owned_chat": [],
