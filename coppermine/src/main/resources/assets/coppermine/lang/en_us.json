@@ -1209,6 +1209,7 @@
   "jade.coppermine.pot.fed": ", bone meal",
   "jade.coppermine.pot.water": "Water: %s / %s mB",
   "config.jade.plugin_coppermine.garden_pot": "Garden pot growth",
+  "config.jade.plugin_coppermine.fuel_reserve": "Furnace compressed fuel reserve",
   "config.jade.plugin_coppermine.gate_guide": "Coppermine gate guide",
   "config.jade.plugin_coppermine.machine_readout": "Coppermine machine readout (without goggles)",
   "item.coppermine.workshop_manual": "Millwright's Field Manual",

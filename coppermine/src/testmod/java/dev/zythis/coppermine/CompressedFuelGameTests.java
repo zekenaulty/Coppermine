@@ -314,6 +314,8 @@ public final class CompressedFuelGameTests {
             for (var pair : java.util.List.of(java.util.List.of(CompressedFuel.FUEL_KEY, CompressedFuel.FUEL), java.util.List.of(CompressedFuel.RESERVE_KEY, CompressedFuel.RESERVE_TEXT),
                     java.util.List.of(CompressedFuel.RESERVE_BREAK_KEY, CompressedFuel.RESERVE_BREAK)))
                 h.assertTrue(lang.has(pair.get(0)) && lang.get(pair.get(0)).getAsString().equals(pair.get(1)), pair.get(0) + " differs from its fallback");
+            // Jade asserts every provider has a config name; without one a development client fails to open screens.
+            h.assertTrue(lang.has("config.jade.plugin_coppermine.fuel_reserve"), "the Jade fuel reserve provider has no config name");
         }
         h.succeed();
     }
