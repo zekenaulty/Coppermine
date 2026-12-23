@@ -166,7 +166,7 @@
   },
   {
    "target": "minecraft:block/birch_trapdoor",
-   "kind": "layout",
+   "kind": "guided",
    "object": "minecraft:block/birch_trapdoor",
    "layout": {
     "name": "planks"
@@ -307,7 +307,7 @@
   },
   {
    "target": "minecraft:block/chiseled_bookshelf_empty",
-   "kind": "layout",
+   "kind": "guided",
    "object": "minecraft:block/chiseled_bookshelf",
    "layout": {
     "name": "planks"
@@ -323,7 +323,7 @@
   },
   {
    "target": "minecraft:block/chiseled_bookshelf_side",
-   "kind": "layout",
+   "kind": "guided",
    "object": "minecraft:block/chiseled_bookshelf",
    "layout": {
     "name": "planks"
@@ -331,7 +331,7 @@
   },
   {
    "target": "minecraft:block/chiseled_bookshelf_top",
-   "kind": "layout",
+   "kind": "guided",
    "object": "minecraft:block/chiseled_bookshelf",
    "layout": {
     "name": "planks"
@@ -526,8 +526,9 @@
   },
   {
    "target": "minecraft:block/crimson_nylium_side",
-   "kind": "tile",
-   "object": "minecraft:block/crimson_nylium"
+   "kind": "guided",
+   "object": "minecraft:block/crimson_nylium",
+   "wrap": "x"
   },
   {
    "target": "minecraft:block/crimson_stem",
@@ -795,8 +796,9 @@
   },
   {
    "target": "minecraft:block/grass_block_side",
-   "kind": "tile",
-   "object": "minecraft:block/grass_block"
+   "kind": "guided",
+   "object": "minecraft:block/grass_block",
+   "wrap": "x"
   },
   {
    "target": "minecraft:block/grass_block_side_overlay",
@@ -805,8 +807,9 @@
   },
   {
    "target": "minecraft:block/grass_block_snow",
-   "kind": "tile",
-   "object": "minecraft:block/grass_block"
+   "kind": "guided",
+   "object": "minecraft:block/grass_block",
+   "wrap": "x"
   },
   {
    "target": "minecraft:block/grass_block_top",
@@ -1068,7 +1071,7 @@
   },
   {
    "target": "minecraft:block/note_block",
-   "kind": "layout",
+   "kind": "guided",
    "object": "minecraft:block/note_block",
    "layout": {
     "name": "planks"
@@ -1277,12 +1280,12 @@
   },
   {
    "target": "minecraft:block/pumpkin_side",
-   "kind": "tile",
+   "kind": "guided",
    "object": "minecraft:block/pumpkin"
   },
   {
    "target": "minecraft:block/pumpkin_top",
-   "kind": "tile",
+   "kind": "guided",
    "object": "minecraft:block/pumpkin"
   },
   {
@@ -1791,8 +1794,9 @@
   },
   {
    "target": "minecraft:block/warped_nylium_side",
-   "kind": "tile",
-   "object": "minecraft:block/warped_nylium"
+   "kind": "guided",
+   "object": "minecraft:block/warped_nylium",
+   "wrap": "x"
   },
   {
    "target": "minecraft:block/warped_stem",

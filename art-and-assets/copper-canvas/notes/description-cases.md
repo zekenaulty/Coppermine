@@ -135,3 +135,48 @@ The family decides a face's kind and whether it paints alone or on a sheet, so a
 
 **Check before a paint run:** list objects whose family namespace differs from their own (vanilla in `machinery.create`), and textures whose transparency doesn't match their kind.
 
+
+## 13. The shared identity leaks into each face (full-pack review)
+A record's identity line goes into every face's prompt. When it names another face, the model paints that face's feature here as well:
+
+- **Log sides with end rings.** The birch, cherry, dark oak, jungle and mangrove logs said "…bark on the sides and growth rings on the ends", so their sides grew sawn ends at the top and bottom. Two tops did the reverse and painted a log lying on its side.
+- **Furnace sides and tops with fire openings.** The furnace identity described its front's openings and flame.
+- **Snow on the plain grass side.** The grass block's identity mentioned its snowy variant.
+- **Campfire logs on fire.** The identity named the central flame.
+
+**Repair:** a face-level `avoid` that names the feature and says what the face is instead ("this face is the trunk's length, edge to edge, and stacks seamlessly"). Face-level words reach only that face's prompt, so the record's other faces stay current and are not repainted.
+
+## 14. A texture painted as the object it belongs to
+Some textures are a surface that the model wraps or fills, not a picture of the object. Painted from the object's identity, they came back as the object itself:
+
+- the composter's compost fill came back as a whole crate;
+- the dragon egg's shell came back as an egg on a background;
+- the pumpkin side came back as a row of pumpkins;
+- Create's connected window sheets came back as bookshelves.
+
+**Repair:** say what fills the square: "only the compost surface inside, filling the shape edge to edge", or "every cell is the same iron-framed window".
+
+## 15. A tile with a direction needs its own layout
+A `tile` kind sends only a grey square. That's right for stone and soil, which repeat evenly. It's wrong for a side that has a band along its top, such as grass, snow or nylium over dirt; that face came back as stripes and checks.
+
+**Repair:** such faces now paint `guided` from their own sprite, with `"wrap": "x"`. Their painting is quilted left to right only, so neighbouring blocks still join while the top band stays on top.
+
+Grain also needs words. Basalt and bone block sides run vertically, and polished basalt's top is nested squares. The tile kind can't show either, so the description must say it.
+
+## 16. Inherited layouts
+The planks family is a `layout` kind, and its boards guide went to every face filed under it that had no kind of its own. The birch trapdoor and note block came back as plain boards, and the chiseled bookshelf's side and top came back as shelves. These are now `guided` from their own sprite. When filing an object under a layout family, check that each face really is that layout.
+
+## 17. Colour the game adds
+- **Tint.** The game colours leaves, grass, ferns and stems, so their sprites are grey; the painting must be grey too. The vanilla leaves carry two to four levels of colour noise, so the exact-grey test missed them. They were painted orange, and the foliage colour was multiplied over it. A nearly grey vanilla texture that a model face draws with a `tintindex` is now treated as tinted.
+- **Overlays.** The potion bottle's liquid comes from a tinted overlay, so the base bottle must be empty clear glass. Painted with liquid, it would tint every potion.
+
+## 18. Magenta read as a colour
+The guide shows empty space as magenta. Two kinds of texture came back magenta:
+
+- **See-through pixels.** The weathered iron windows' glass, Create's signal glows and the breaking-crack stages are partly transparent. The guide showed those pixels as magenta, so they were painted magenta. They are now shown over neutral grey; fully clear pixels stay magenta.
+- **Glass in an item.** A few items with clear glass (Create's glass door, the splash potion, wheat flour's underside) painted the backdrop as if seen through the object. A face-level `avoid` says magenta is never a colour of the object.
+
+A scan of every master finds these: count magenta-hued pixels that the original sprite does not have.
+
+## 19. Frames the game switches between
+The clock (64 frames) and the compasses (32 each) are one item drawn as one of many numbered textures. Painted separately, each frame got its own dial and needle, and the item flickered as it turned. The pack now composes them from the painted first frame: the case stays painted, the painted hand is filled over, and only the pixels the game moves change, taken from the game's own frames. Any future frame set needs the same treatment. A description can't make 64 paintings agree.
