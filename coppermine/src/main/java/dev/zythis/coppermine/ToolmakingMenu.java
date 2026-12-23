@@ -47,6 +47,8 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
     public static final int TANK_FIT=39,TANK_NEEDS_REFINERY=40,TANK_NOT_EMPTY=41,PISTOL_WRONG_GUN=42;
     /** The change from a storage-form payment does not fit the player's inventory (#379); detail is its stack count. */
     public static final int CHANGE_NEEDS_ROOM=43;
+    /** A material that only mends this equipment, such as its nuggets, with nothing to mend (#379, #425). */
+    public static final int NOTHING_TO_MEND=44;
     /**
      * The most loose units a quote looks at in one go. A compressed block can be worth billions of ingots; a bulk
      * upgrade never spends more than a few thousand, and whatever it does not spend comes back as change.
@@ -492,7 +494,7 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
     }
     private static Plan investment(ItemStack tool,ItemStack material){
         var m=OmniMaterial.of(material);
-        if(m==null)return Plan.says(NOT_MATERIAL,0);
+        if(m==null)return Plan.says(OmniTool.repairValue(tool,material)>0?NOTHING_TO_MEND:NOT_MATERIAL,0);
         if(OmniTool.prepaidCore(tool,material.getItem()))
             return new Plan(OmniTool.reforgePrepaid(tool,material.getItem()),0,PREPAID_CORE,0);
         int cost=OmniTool.investCost(tool,material.getItem());
