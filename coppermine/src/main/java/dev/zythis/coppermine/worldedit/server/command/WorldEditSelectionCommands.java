@@ -75,6 +75,13 @@ public final class WorldEditSelectionCommands {
         expand.then(amountArg);
         sel.then(expand);
 
+        sel.then(buildContract());
+        sel.then(buildShift());
+        sel.then(buildOffsetResize("inset", true));
+        sel.then(buildOffsetResize("outset", false));
+        sel.then(Commands.literal("size")
+                .executes(context -> WorldEditRegionCommands.measureSelection(context.getSource())));
+
         sel.then(Commands.literal("pos1")
                 .executes(context -> setCuboidPos(context.getSource(), true, null))
                 .then(Commands.argument("pos", BlockPosArgument.blockPos())
@@ -344,5 +351,193 @@ public final class WorldEditSelectionCommands {
 
     private static String formatPos(BlockPos pos) {
         return pos.getX() + " " + pos.getY() + " " + pos.getZ();
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> buildContract() {
+        LiteralArgumentBuilder<CommandSourceStack> contract = Commands.literal("contract");
+        RequiredArgumentBuilder<CommandSourceStack, Integer> amountArg =
+                Commands.argument("amount", IntegerArgumentType.integer(1));
+        amountArg.executes(context -> contractSelection(context.getSource(),
+                IntegerArgumentType.getInteger(context, "amount"), null));
+        RequiredArgumentBuilder<CommandSourceStack, String> dirArg =
+                Commands.argument("dir", StringArgumentType.word())
+                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(DIRECTIONS, builder));
+        dirArg.executes(context -> contractSelection(context.getSource(),
+                IntegerArgumentType.getInteger(context, "amount"),
+                StringArgumentType.getString(context, "dir")));
+        amountArg.then(dirArg);
+        contract.then(amountArg);
+        return contract;
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> buildShift() {
+        LiteralArgumentBuilder<CommandSourceStack> shift = Commands.literal("shift");
+        RequiredArgumentBuilder<CommandSourceStack, Integer> amountArg =
+                Commands.argument("amount", IntegerArgumentType.integer(1));
+        amountArg.executes(context -> shiftSelection(context.getSource(),
+                IntegerArgumentType.getInteger(context, "amount"), null));
+        RequiredArgumentBuilder<CommandSourceStack, String> dirArg =
+                Commands.argument("dir", StringArgumentType.word())
+                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(DIRECTIONS, builder));
+        dirArg.executes(context -> shiftSelection(context.getSource(),
+                IntegerArgumentType.getInteger(context, "amount"),
+                StringArgumentType.getString(context, "dir")));
+        amountArg.then(dirArg);
+        shift.then(amountArg);
+        return shift;
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> buildOffsetResize(String name, boolean shrink) {
+        LiteralArgumentBuilder<CommandSourceStack> cmd = Commands.literal(name);
+        RequiredArgumentBuilder<CommandSourceStack, Integer> amountArg =
+                Commands.argument("amount", IntegerArgumentType.integer(1));
+        amountArg.executes(context -> offsetResizeCuboid(context.getSource(),
+                IntegerArgumentType.getInteger(context, "amount"), true, true, shrink));
+        amountArg.then(Commands.literal("--h")
+                .executes(context -> offsetResizeCuboid(context.getSource(),
+                        IntegerArgumentType.getInteger(context, "amount"), true, false, shrink)));
+        amountArg.then(Commands.literal("--v")
+                .executes(context -> offsetResizeCuboid(context.getSource(),
+                        IntegerArgumentType.getInteger(context, "amount"), false, true, shrink)));
+        cmd.then(amountArg);
+        cmd.then(Commands.literal("--h")
+                .then(Commands.argument("amount", IntegerArgumentType.integer(1))
+                        .executes(context -> offsetResizeCuboid(context.getSource(),
+                                IntegerArgumentType.getInteger(context, "amount"), true, false, shrink))));
+        cmd.then(Commands.literal("--v")
+                .then(Commands.argument("amount", IntegerArgumentType.integer(1))
+                        .executes(context -> offsetResizeCuboid(context.getSource(),
+                                IntegerArgumentType.getInteger(context, "amount"), false, true, shrink))));
+        return cmd;
+    }
+
+    private static int contractSelection(CommandSourceStack source, int amount, String dirText)
+            throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        SelectionState selection = WorldEditServerState.getSelections().getOrCreate(player.getUUID());
+        if (selection.getMode() != SelectionMode.CUBOID) {
+            source.sendFailure(Component.literal("Selection mode is not cuboid."));
+            return 0;
+        }
+        if (!selection.getCuboid().isComplete()) {
+            source.sendFailure(Component.literal("Selection incomplete. Set pos1 and pos2 first."));
+            return 0;
+        }
+
+        long minX = selection.getCuboid().getMin().getX();
+        long minY = selection.getCuboid().getMin().getY();
+        long minZ = selection.getCuboid().getMin().getZ();
+        long maxX = selection.getCuboid().getMax().getX();
+        long maxY = selection.getCuboid().getMax().getY();
+        long maxZ = selection.getCuboid().getMax().getZ();
+
+        if (dirText == null) {
+            minX += amount;
+            minY += amount;
+            minZ += amount;
+            maxX -= amount;
+            maxY -= amount;
+            maxZ -= amount;
+        } else {
+            Direction direction = WorldEditCommandUtil.parseDirectionOrWarn(source, dirText, null);
+            if (direction == null) {
+                return 0;
+            }
+            switch (direction) {
+                case NORTH -> minZ += amount;
+                case SOUTH -> maxZ -= amount;
+                case WEST -> minX += amount;
+                case EAST -> maxX -= amount;
+                case DOWN -> minY += amount;
+                case UP -> maxY -= amount;
+            }
+        }
+
+        if (!fitsInInt(minX, minY, minZ, maxX, maxY, maxZ) || minX > maxX || minY > maxY || minZ > maxZ) {
+            source.sendFailure(Component.literal("Cannot contract selection by " + amount + ": selection would become empty."));
+            return 0;
+        }
+        selection.getCuboid().setPos1(new BlockPos((int) minX, (int) minY, (int) minZ));
+        selection.getCuboid().setPos2(new BlockPos((int) maxX, (int) maxY, (int) maxZ));
+        WorldEditNetwork.sendSelection(player, selection);
+        source.sendSuccess(() -> Component.literal("Selection contracted."), false);
+        return 1;
+    }
+
+    private static int shiftSelection(CommandSourceStack source, int amount, String dirText)
+            throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        SelectionState selection = WorldEditServerState.getSelections().getOrCreate(player.getUUID());
+        if (!selection.isComplete()) {
+            source.sendFailure(Component.literal("Selection incomplete. Set selection points first."));
+            return 0;
+        }
+        Direction direction = WorldEditCommandUtil.parseDirectionOrWarn(source, dirText, player.getDirection());
+        if (direction == null) {
+            return 0;
+        }
+        long dx = (long) direction.getStepX() * amount;
+        long dy = (long) direction.getStepY() * amount;
+        long dz = (long) direction.getStepZ() * amount;
+        BlockPos min = selection.getMin();
+        BlockPos max = selection.getMax();
+        if (!fitsInInt(min.getX() + dx, min.getY() + dy, min.getZ() + dz,
+                max.getX() + dx, max.getY() + dy, max.getZ() + dz)) {
+            source.sendFailure(Component.literal("Cannot shift selection by " + amount + ": coordinates out of range."));
+            return 0;
+        }
+        selection.offsetActive(new BlockPos((int) dx, (int) dy, (int) dz));
+        WorldEditNetwork.sendSelection(player, selection);
+        source.sendSuccess(() -> Component.literal(
+                "Selection shifted " + amount + " blocks " + direction.getName() + "."), false);
+        return 1;
+    }
+
+    private static int offsetResizeCuboid(
+            CommandSourceStack source, int amount, boolean horizontal, boolean vertical, boolean shrink)
+            throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        SelectionState selection = WorldEditServerState.getSelections().getOrCreate(player.getUUID());
+        if (selection.getMode() != SelectionMode.CUBOID) {
+            source.sendFailure(Component.literal("Selection mode is not cuboid."));
+            return 0;
+        }
+        if (!selection.getCuboid().isComplete()) {
+            source.sendFailure(Component.literal("Selection incomplete. Set pos1 and pos2 first."));
+            return 0;
+        }
+
+        long dh = horizontal ? amount : 0;
+        long dv = vertical ? amount : 0;
+        long sign = shrink ? 1L : -1L;
+        long minX = selection.getCuboid().getMin().getX() + sign * dh;
+        long minY = selection.getCuboid().getMin().getY() + sign * dv;
+        long minZ = selection.getCuboid().getMin().getZ() + sign * dh;
+        long maxX = selection.getCuboid().getMax().getX() - sign * dh;
+        long maxY = selection.getCuboid().getMax().getY() - sign * dv;
+        long maxZ = selection.getCuboid().getMax().getZ() - sign * dh;
+
+        if (!fitsInInt(minX, minY, minZ, maxX, maxY, maxZ)) {
+            source.sendFailure(Component.literal("Cannot resize selection by " + amount + ": coordinates out of range."));
+            return 0;
+        }
+        if (minX > maxX || minY > maxY || minZ > maxZ) {
+            source.sendFailure(Component.literal("Cannot inset selection by " + amount + ": selection would become empty."));
+            return 0;
+        }
+        selection.getCuboid().setPos1(new BlockPos((int) minX, (int) minY, (int) minZ));
+        selection.getCuboid().setPos2(new BlockPos((int) maxX, (int) maxY, (int) maxZ));
+        WorldEditNetwork.sendSelection(player, selection);
+        source.sendSuccess(() -> Component.literal(shrink ? "Selection inset." : "Selection outset."), false);
+        return 1;
+    }
+
+    private static boolean fitsInInt(long... values) {
+        for (long value : values) {
+            if (value < Integer.MIN_VALUE || value > Integer.MAX_VALUE) {
+                return false;
+            }
+        }
+        return true;
     }
 }

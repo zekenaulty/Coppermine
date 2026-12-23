@@ -8,13 +8,18 @@ import dev.zythis.coppermine.worldedit.server.undo.EditOperation;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public final class WorldEditRegionOps {
     private WorldEditRegionOps() {
@@ -276,6 +281,127 @@ public final class WorldEditRegionOps {
             changes.set(target, block.state(), block.data());
         }
 
+        return changes.commit();
+    }
+
+    /** Bounding dimensions and block counts for a selection (#397). */
+    public record RegionStats(int width, int height, int depth, long totalBlocks, long nonAirBlocks) {
+    }
+
+    /** Per-block count entry returned by {@link #distribution} (#397). */
+    public record BlockCount(ResourceLocation blockId, long count) {
+    }
+
+    /** Measures bounding dimensions, total interior blocks, and non-air blocks for any selection mode (#397). */
+    public static RegionStats measure(ServerLevel level, SelectionState selection) {
+        BlockPos min = selection.getMin();
+        BlockPos max = selection.getMax();
+        int width = max.getX() - min.getX() + 1;
+        int height = max.getY() - min.getY() + 1;
+        int depth = max.getZ() - min.getZ() + 1;
+        long total = 0;
+        long nonAir = 0;
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (int y = min.getY(); y <= max.getY(); y++) {
+            for (int z = min.getZ(); z <= max.getZ(); z++) {
+                for (int x = min.getX(); x <= max.getX(); x++) {
+                    pos.set(x, y, z);
+                    if (!selection.contains(pos)) {
+                        continue;
+                    }
+                    total++;
+                    if (!level.getBlockState(pos).isAir()) {
+                        nonAir++;
+                    }
+                }
+            }
+        }
+        return new RegionStats(width, height, depth, total, nonAir);
+    }
+
+    /** Counts blocks inside {@code selection} matching {@code mask} (#397). */
+    public static long count(ServerLevel level, SelectionState selection, BlockMask mask) {
+        BlockPos min = selection.getMin();
+        BlockPos max = selection.getMax();
+        long matched = 0;
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (int y = min.getY(); y <= max.getY(); y++) {
+            for (int z = min.getZ(); z <= max.getZ(); z++) {
+                for (int x = min.getX(); x <= max.getX(); x++) {
+                    pos.set(x, y, z);
+                    if (!selection.contains(pos)) {
+                        continue;
+                    }
+                    if (mask == null || mask.test(level.getBlockState(pos))) {
+                        matched++;
+                    }
+                }
+            }
+        }
+        return matched;
+    }
+
+    /** Returns block counts inside {@code selection}, sorted by descending count then block id (#397). */
+    public static List<BlockCount> distribution(ServerLevel level, SelectionState selection) {
+        BlockPos min = selection.getMin();
+        BlockPos max = selection.getMax();
+        Map<ResourceLocation, Long> counts = new HashMap<>();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (int y = min.getY(); y <= max.getY(); y++) {
+            for (int z = min.getZ(); z <= max.getZ(); z++) {
+                for (int x = min.getX(); x <= max.getX(); x++) {
+                    pos.set(x, y, z);
+                    if (!selection.contains(pos)) {
+                        continue;
+                    }
+                    ResourceLocation id = BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock());
+                    counts.merge(id, 1L, Long::sum);
+                }
+            }
+        }
+        List<BlockCount> result = new ArrayList<>(counts.size());
+        for (Map.Entry<ResourceLocation, Long> entry : counts.entrySet()) {
+            result.add(new BlockCount(entry.getKey(), entry.getValue()));
+        }
+        result.sort(Comparator.comparingLong(BlockCount::count).reversed().thenComparing(BlockCount::blockId));
+        return result;
+    }
+
+    /**
+     * Exact center cell(s) of a bounding box (1–8 blocks depending on odd/even axes), overflow-safe on negative and
+     * extreme coordinates (#397).
+     */
+    public static List<BlockPos> centerCells(BlockPos min, BlockPos max) {
+        long sumX = (long) min.getX() + max.getX();
+        long sumY = (long) min.getY() + max.getY();
+        long sumZ = (long) min.getZ() + max.getZ();
+        int x0 = (int) Math.floorDiv(sumX, 2L);
+        int x1 = (int) Math.floorDiv(sumX + 1L, 2L);
+        int y0 = (int) Math.floorDiv(sumY, 2L);
+        int y1 = (int) Math.floorDiv(sumY + 1L, 2L);
+        int z0 = (int) Math.floorDiv(sumZ, 2L);
+        int z1 = (int) Math.floorDiv(sumZ + 1L, 2L);
+        List<BlockPos> cells = new ArrayList<>(8);
+        for (int y = y0; y <= y1; y++) {
+            for (int z = z0; z <= z1; z++) {
+                for (int x = x0; x <= x1; x++) {
+                    cells.add(new BlockPos(x, y, z));
+                }
+            }
+        }
+        return cells;
+    }
+
+    /** Places {@code pattern} at the exact center cell(s) of {@code selection}'s bounding box (#397). */
+    public static EditOperation center(
+            ServerLevel level,
+            SelectionState selection,
+            BlockPattern pattern,
+            RandomSource random) {
+        EditSession changes = EditSession.fill(level);
+        for (BlockPos cell : centerCells(selection.getMin(), selection.getMax())) {
+            changes.set(cell, pattern.pick(random));
+        }
         return changes.commit();
     }
 
