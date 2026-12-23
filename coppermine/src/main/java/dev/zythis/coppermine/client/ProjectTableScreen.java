@@ -373,12 +373,13 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     private boolean swallowRelease;
     /**
      * Ctrl+Shift-click a player stack on a belt workbench to store it in supplies (#132), and Ctrl+Shift+double-click to
-     * store every matching stack (#482). Handled here rather than through vanilla's quick move: its double-click sweep
+     * store every matching stack (#482). Ctrl is the default storage key, which players rebind in Controls (BeltStoreKey).
+     * Handled here rather than through vanilla's quick move: its double-click sweep
      * matches what it saw in the slot at the second click, which the first click has usually emptied by then, and it
      * only runs with a carried stack, which the store refused. Either way the carried stack stays on the cursor.
      */
     private boolean storeClick(){
-        if(!hasControlDown()||!hasShiftDown()||hasAltDown())return false;
+        if(!BeltStoreKey.held())return false;
         var slot=hoveredSlot;
         if(slot==null||!menu.beltPlayerSlot(slot.index))return false;
         long now=net.minecraft.Util.getMillis();
@@ -467,8 +468,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             if(menu.getCarried().isEmpty())sendAction(ProjectTableMenu.GRID_TO_OTHER+index-GRID_START);
             return;
         }
-        if(type==net.minecraft.world.inventory.ClickType.QUICK_MOVE && menu.beltPlayerSlot(index)
-                && net.minecraft.client.gui.screens.Screen.hasControlDown()){
+        if(type==net.minecraft.world.inventory.ClickType.QUICK_MOVE && menu.beltPlayerSlot(index) && BeltStoreKey.held()){
             if(menu.getCarried().isEmpty())sendAction(ProjectTableMenu.STORE_PLAYER_SLOT+index);
             return;
         }
@@ -494,8 +494,14 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             if(details){
                 if(menu.beltPlayerSlot(hoveredSlot.index)){
                     hints.add(hint("hotbar","Shift-click: hotbar ↔ inventory"));
-                    hints.add(hint("store","Ctrl+Shift-click: store in supplies"));
-                    hints.add(hint("store_all","Ctrl+Shift+double-click: store all matching"));
+                    if(BeltStoreKey.usable()){
+                        var key=BeltStoreKey.label(); // the key bound in Controls (#482)
+                        hints.add(Component.translatableWithFallback(dev.zythis.coppermine.BeltStoreKeys.STORE_KEY,
+                            dev.zythis.coppermine.BeltStoreKeys.STORE,key));
+                        hints.add(Component.translatableWithFallback(dev.zythis.coppermine.BeltStoreKeys.STORE_ALL_KEY,
+                            dev.zythis.coppermine.BeltStoreKeys.STORE_ALL,key));
+                    }else hints.add(Component.translatableWithFallback(dev.zythis.coppermine.BeltStoreKeys.UNUSABLE_KEY,
+                        dev.zythis.coppermine.BeltStoreKeys.UNUSABLE));
                 }
                 hints.add(hint("to_grid","Alt-click: into the crafting grid (Alt+right-click: one)"));
             }else hints.add(hint("more","Hold Shift for shortcuts").withStyle(ChatFormatting.DARK_GRAY));
