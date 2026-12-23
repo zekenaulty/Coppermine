@@ -27,7 +27,10 @@
   "faces": {
     "minecraft:block/jungle_log": {
       "part": "side bark wrap",
-      "direction": "A banded bark surface with horizontal olive-brown strips and darker seams, wrapping as a continuous trunk skin with no break or opening."
+      "direction": "A banded bark surface with horizontal olive-brown strips and darker seams, wrapping as a continuous trunk skin with no break or opening.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below"
+      ]
     },
     "minecraft:block/jungle_log_top": {
       "part": "cut end grain",

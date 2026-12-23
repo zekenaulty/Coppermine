@@ -38,11 +38,17 @@
     },
     "minecraft:block/blast_furnace_side": {
       "part": "side casing",
-      "direction": "A dark upper stone casing meets a broad lighter lower panel, divided by a straight horizontal seam with no openings or fittings."
+      "direction": "A dark upper stone casing meets a broad lighter lower panel, divided by a straight horizontal seam with no openings or fittings.",
+      "avoid": [
+        "Any opening, slot, firebox, grate or flame: this is a closed face of the body; only the front has openings"
+      ]
     },
     "minecraft:block/blast_furnace_top": {
       "part": "top cap",
-      "direction": "A flat dark stone cap made of quiet blocky planes and subtle tonal shifts, with no holes or hardware."
+      "direction": "A flat dark stone cap made of quiet blocky planes and subtle tonal shifts, with no holes or hardware.",
+      "avoid": [
+        "Any opening, slot, firebox, grate or flame: this is a closed face of the body; only the front has openings"
+      ]
     }
   },
   "shared": [],

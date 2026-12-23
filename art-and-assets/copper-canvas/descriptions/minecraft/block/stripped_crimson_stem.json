@@ -28,7 +28,10 @@
   "faces": {
     "minecraft:block/stripped_crimson_stem": {
       "part": "side wrap",
-      "direction": "A smooth magenta trunk surface with soft vertical grain, nearly uniform color, and subtle darker seams at the edges where faces meet."
+      "direction": "A smooth magenta trunk surface with soft vertical grain, nearly uniform color, and subtle darker seams at the edges where faces meet.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below"
+      ]
     },
     "minecraft:block/stripped_crimson_stem_top": {
       "part": "end cap",

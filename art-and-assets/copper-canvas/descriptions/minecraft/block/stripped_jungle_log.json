@@ -30,7 +30,10 @@
   "faces": {
     "minecraft:block/stripped_jungle_log": {
       "part": "long side face",
-      "direction": "A smooth peeled timber side with horizontal-flowing honey wood grain, soft blocky tonal patches, and no bark or openings."
+      "direction": "A smooth peeled timber side with horizontal-flowing honey wood grain, soft blocky tonal patches, and no bark or openings.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below"
+      ]
     },
     "minecraft:block/stripped_jungle_log_top": {
       "part": "cut end grain",

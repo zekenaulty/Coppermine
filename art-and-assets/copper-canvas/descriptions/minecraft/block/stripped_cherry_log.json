@@ -28,7 +28,10 @@
   "faces": {
     "minecraft:block/stripped_cherry_log": {
       "part": "long side strip",
-      "direction": "A smooth pale cherry-wood side with soft horizontal grain, faint tonal bands, and no bark; paint it as a continuous stripped trunk surface with gentle rounded shading."
+      "direction": "A smooth pale cherry-wood side with soft horizontal grain, faint tonal bands, and no bark; paint it as a continuous stripped trunk surface with gentle rounded shading.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below"
+      ]
     },
     "minecraft:block/stripped_cherry_log_top": {
       "part": "cut end grain",

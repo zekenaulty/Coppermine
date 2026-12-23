@@ -32,7 +32,10 @@
     },
     "minecraft:block/mycelium_top": {
       "part": "top cap",
-      "direction": "A flat fungal surface of muted pink-grey and plum-grey mottling, broken into broad uneven patches with a damp earthy read and no visible openings."
+      "direction": "A flat fungal surface of muted pink-grey and plum-grey mottling, broken into broad uneven patches with a damp earthy read and no visible openings.",
+      "avoid": [
+        "A dirt band, an earth wall or a side view: this is the top seen from above, mycelium edge to edge"
+      ]
     }
   },
   "shared": [

@@ -29,7 +29,10 @@
   "faces": {
     "minecraft:block/dragon_egg": {
       "part": "main shell body",
-      "direction": "A dark, nearly black faceted mass fills most of the square, with irregular purple patches embedded across it and a few small lighter pinprick accents that imply depth and shimmer."
+      "direction": "A dark, nearly black faceted mass fills most of the square, with irregular purple patches embedded across it and a few small lighter pinprick accents that imply depth and shimmer.",
+      "avoid": [
+        "An egg outline, an egg shape or any object on a background: the texture is the shell surface filling the square edge to edge, wrapped around the egg by the model"
+      ]
     }
   },
   "shared": [],

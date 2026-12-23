@@ -35,12 +35,18 @@
     "minecraft:block/composter_compost": {
       "part": "lower compost fill",
       "direction": "A packed organic fill for the cavity, with dark earthy clumps, uneven patches, and small leafy fragments filling the open center.",
-      "kind": "guided"
+      "kind": "guided",
+      "avoid": [
+        "The composter's wooden walls, slats, rim or a crate: this texture is only the compost surface inside, filling the shape edge to edge"
+      ]
     },
     "minecraft:block/composter_ready": {
       "part": "ready compost fill",
       "direction": "A fuller, lighter compost mass in the cavity, mottled with pale straw-like flecks and richer earthy chunks to signal the ready state.",
-      "kind": "guided"
+      "kind": "guided",
+      "avoid": [
+        "The composter's wooden walls, slats, rim or a crate: this texture is only the compost surface inside, filling the shape edge to edge"
+      ]
     },
     "minecraft:block/composter_side": {
       "part": "outer side wall",

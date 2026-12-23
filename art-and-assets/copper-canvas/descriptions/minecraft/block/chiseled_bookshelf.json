@@ -27,7 +27,11 @@
   "faces": {
     "minecraft:block/chiseled_bookshelf_empty": {
       "part": "front shelf face",
-      "direction": "A warm wooden front with two horizontal rows of three dark rectangular slot openings, each opening recessed into the frame and left empty."
+      "direction": "A warm wooden front with two horizontal rows of three dark rectangular slot openings, each opening recessed into the frame and left empty.",
+      "kind": "guided",
+      "avoid": [
+        "Books: every shelf slot is empty and dark"
+      ]
     },
     "minecraft:block/chiseled_bookshelf_occupied": {
       "part": "front shelf face",
@@ -35,11 +39,19 @@
     },
     "minecraft:block/chiseled_bookshelf_side": {
       "part": "side panels",
-      "direction": "A solid carved wood side surface with broad plank-like sections and shallow chiseled relief, no openings or inserted books."
+      "direction": "A solid carved wood side surface with broad plank-like sections and shallow chiseled relief, no openings or inserted books.",
+      "kind": "guided",
+      "avoid": [
+        "Books or shelves: this is a plain planked face inside a wooden frame"
+      ]
     },
     "minecraft:block/chiseled_bookshelf_top": {
       "part": "top and underside panels",
-      "direction": "A plain wooden cap and base surface with the same warm board texture and subtle carved divisions, kept solid and uninterrupted."
+      "direction": "A plain wooden cap and base surface with the same warm board texture and subtle carved divisions, kept solid and uninterrupted.",
+      "kind": "guided",
+      "avoid": [
+        "Books or shelves: this is a plain planked face inside a wooden frame"
+      ]
     }
   },
   "shared": [],

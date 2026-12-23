@@ -27,7 +27,7 @@
   "faces": {
     "minecraft:block/coarse_dirt": {
       "part": "entire block face",
-      "direction": "An even mosaic of compacted soil clumps in varied brown tones, broken by scattered small grey stone flecks and darker dirt seams with no dominant shape."
+      "direction": "An even mosaic of compacted soil clumps in varied brown tones, broken by scattered small grey stone flecks and darker dirt seams with no dominant shape. Small grey pebbles and gravel bits are mixed all through the dirt"
     }
   },
   "shared": [],

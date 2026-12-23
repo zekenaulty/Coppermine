@@ -29,11 +29,17 @@
   "faces": {
     "minecraft:block/oak_log": {
       "part": "The trunk’s side surface on the four vertical faces.",
-      "direction": "Show rough bark in long vertical furrows and broken plates, with darker seams and a few irregular knot marks; this face has no opening or glass."
+      "direction": "Show rough bark in long vertical furrows and broken plates, with darker seams and a few irregular knot marks; this face has no opening or glass.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below"
+      ]
     },
     "minecraft:block/oak_log_top": {
       "part": "The cut end grain on the top and bottom faces.",
-      "direction": "Show a flat sawn timber disk with concentric growth rings, a small centered core, and a pale outer sapwood band; this face is solid wood with no opening."
+      "direction": "Show a flat sawn timber disk with concentric growth rings, a small centered core, and a pale outer sapwood band; this face is solid wood with no opening.",
+      "avoid": [
+        "Bark along a trunk, boards, or a log lying on its side: this face is the sawn end seen straight on, rings centred"
+      ]
     }
   },
   "shared": [],

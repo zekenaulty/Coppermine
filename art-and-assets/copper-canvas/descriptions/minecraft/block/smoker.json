@@ -31,7 +31,10 @@
   "faces": {
     "minecraft:block/smoker_bottom": {
       "part": "underside plate",
-      "direction": "A plain grey stone-like underside with a soft central patch and slightly darker corners, plus small worn brown nicks near two opposite edges."
+      "direction": "A plain grey stone-like underside with a soft central patch and slightly darker corners, plus small worn brown nicks near two opposite edges.",
+      "avoid": [
+        "Any opening, slot, firebox, grate or flame: this is a closed face of the body; only the front has openings"
+      ]
     },
     "minecraft:block/smoker_front": {
       "part": "cold front opening",
@@ -43,11 +46,17 @@
     },
     "minecraft:block/smoker_side": {
       "part": "side casing",
-      "direction": "A vertical wood-plank side with darker joints, a grey band across the upper portion, and a lower grey strip near the base, all drawn as flat built surfaces."
+      "direction": "A vertical wood-plank side with darker joints, a grey band across the upper portion, and a lower grey strip near the base, all drawn as flat built surfaces.",
+      "avoid": [
+        "Any opening, slot, firebox, grate or flame: this is a closed face of the body; only the front has openings"
+      ]
     },
     "minecraft:block/smoker_top": {
       "part": "top cap",
-      "direction": "A grey top slab with a shallow rounded center, beveled edges, and subtle darker shading around the rim, sitting over the wooden housing."
+      "direction": "A grey top slab with a shallow rounded center, beveled edges, and subtle darker shading around the rim, sitting over the wooden housing.",
+      "avoid": [
+        "Any opening, slot, firebox, grate or flame: this is a closed face of the body; only the front has openings"
+      ]
     }
   },
   "shared": [],

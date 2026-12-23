@@ -30,11 +30,17 @@
   "faces": {
     "minecraft:block/stripped_oak_log": {
       "part": "long side face",
-      "direction": "A smooth timber side with vertical honey-oak grain running the full height, softly varied tan and amber bands, and no bark or fittings."
+      "direction": "A smooth timber side with vertical honey-oak grain running the full height, softly varied tan and amber bands, and no bark or fittings.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below"
+      ]
     },
     "minecraft:block/stripped_oak_log_top": {
       "part": "end grain cap",
-      "direction": "A flat cut end with concentric growth rings in warm honey oak, a slightly darker centre knot or crack, and a clean squared edge around it."
+      "direction": "A flat cut end with concentric growth rings in warm honey oak, a slightly darker centre knot or crack, and a clean squared edge around it.",
+      "avoid": [
+        "Bark along a trunk, boards, or a log lying on its side: this face is the sawn end seen straight on, rings centred"
+      ]
     }
   },
   "shared": [],

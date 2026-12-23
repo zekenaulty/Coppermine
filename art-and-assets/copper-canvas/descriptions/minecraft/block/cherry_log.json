@@ -26,7 +26,10 @@
   "faces": {
     "minecraft:block/cherry_log": {
       "part": "side bark wrap",
-      "direction": "A continuous bark surface with dark plum-brown plate-like patches and softer mauve banding, laid in blocky horizontal sections that imply vertical furrowed bark rather than visible rings."
+      "direction": "A continuous bark surface with dark plum-brown plate-like patches and softer mauve banding, laid in blocky horizontal sections that imply vertical furrowed bark rather than visible rings.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below"
+      ]
     },
     "minecraft:block/cherry_log_top": {
       "part": "cut log end",

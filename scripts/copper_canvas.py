@@ -28,6 +28,7 @@ import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 from art import canvas, canvas_guides as guides, tiling
@@ -66,6 +67,7 @@ class Sources:
         self._archives = {}
         self._json = {}
         self._uses = {}
+        self._tinted = None
         self._lock = threading.Lock()
 
     @staticmethod
@@ -125,6 +127,26 @@ class Sources:
                                 found.setdefault(texture, []).append((part, side, face["uv"]))
                 self._uses[namespace] = found
             return self._uses[namespace]
+
+    def tinted(self):
+        """Vanilla textures a model face draws with a tintindex: the game colours them (leaves, grass, stems).
+        Only Minecraft's own models count; Create sets tintindex on faces it never colours."""
+        with self._lock:
+            if self._tinted is None:
+                found, prefix = set(), "assets/minecraft/models/"
+                for name in self.index:
+                    if not (name.startswith(prefix) and name.endswith(".json")):
+                        continue
+                    slots, elements = self.model_textures(f"minecraft:{name[len(prefix):-5]}")
+                    for element in elements:
+                        for face in element.get("faces", {}).values():
+                            value, depth = face.get("texture"), 0
+                            while isinstance(value, str) and value.startswith("#") and depth < 8:
+                                value, depth = slots.get(value[1:]), depth + 1
+                            if "tintindex" in face and isinstance(value, str):
+                                found.add(value if ":" in value else "minecraft:" + value)
+                self._tinted = found
+            return self._tinted
 
     def model_textures(self, model, seen=None):
         """Textures a model draws, following parents across namespaces."""
@@ -272,12 +294,30 @@ def grey(source):
     return channels[0].tobytes() == channels[1].tobytes() == channels[2].tobytes()
 
 
+def tints(entry, source, sources):
+    """Whether the game colours this texture, so it is painted and kept grey. An exactly grey texture is; so is a
+    nearly grey vanilla one a model draws with a tintindex (the game's leaves and grass carry a few levels of colour
+    noise, and painting them in colour left the foliage colour multiplied over orange)."""
+    if "tint" in entry:
+        return entry["tint"]
+    if source is None or entry["kind"] == "guided":
+        return False
+    if grey(source):
+        return True
+    if entry["target"] not in sources.tinted():
+        return False
+    rgba = np.asarray(source.convert("RGBA"), dtype=np.int16)
+    shown = rgba[..., 3] > 0
+    rgb = rgba[..., :3][shown] if shown.any() else rgba[..., :3].reshape(-1, 3)
+    return int((rgb.max(axis=1) - rgb.min(axis=1)).max()) <= 4
+
+
 def build(entry, library, sources, words, art=None):
     """The request for one plan entry: prompt and labelled images in order. An entry made from a description
     (it names its object) takes its subject from the description layers instead of a brief."""
     kind, target = entry["kind"], entry["target"]
     source = sources.image(target) if sources.has(target) else None
-    tint = entry.get("tint", bool(source is not None and grey(source) and kind != "guided"))
+    tint = tints(entry, source, sources)
     parts = [words["scene"] if kind == "panorama" else words["common"], words["kinds"][kind]]
     images = []
     if kind == "layout":
@@ -383,7 +423,7 @@ def build_sheet(name, entries, library, sources, words, art=None):
         if kind not in words["sheet"]["cells"]:
             raise ValueError(f"{target}: a {kind} texture can't be painted on a sheet")
         source = sources.image(target) if sources.has(target) else None
-        tint = entry.get("tint", bool(source is not None and grey(source) and kind != "guided"))
+        tint = tints(entry, source, sources)
         box = cell_box(n, layout)
         # Flat guides keep hard edges; a layout guide's greys are smooth, so it is resampled smoothly.
         resample = Image.LANCZOS if kind == "layout" else Image.NEAREST
@@ -605,6 +645,8 @@ def finish_one(entry, painted, source, tint, library=None, size=1024):
     elif kind == "overlay":
         base = Image.open(library.master_path(entry["base"])).convert("RGB")
         master = guides.overlay(base, painted)
+    elif entry.get("wrap") == "x":  # a guided side face that repeats left to right: grass, snow or nylium over dirt
+        master = canvas.seamless_x(painted)
     else:
         master = painted
     # Players know the game's and Create's colours (asurine is blue, crimsite red), so paintings of them are pulled
@@ -623,6 +665,8 @@ def finish_one(entry, painted, source, tint, library=None, size=1024):
         rgb = guides.neutral(rgb, source) if tint else guides.calibrate(rgb, source, strength)
         master = guides.apply_alpha(rgb, source, size) if alpha else rgb
     record = {"kind": kind, "wrap": kind in WRAP, "tint": tint, "alpha": alpha, "calibrate": strength, "checks": found}
+    if kind not in WRAP and entry.get("wrap") == "x":
+        record["wrap"] = "x"
     if found["dark_intrusion"] > 0.02 or found["magenta"] > 0.02:
         # A refill hides a part painted in the wrong place, so large ones are reported for review, never trusted.
         print(f"check {entry['target']}: {found['dark_intrusion']:.1%} near-black where the game's texture is light, "
@@ -718,7 +762,7 @@ def keep(done, job, plan_name, library, sources, words, art, verb, out=None):
             master.save(path)
             path.with_suffix(".json").write_text(json.dumps(record, indent=2, sort_keys=True), encoding="utf-8")
         note = ""
-        if record["wrap"]:
+        if record["wrap"] is True:
             note = " " + tiling.describe(tiling.seam_report(canvas.shrink(master, 64, wrap=True)))
         print(f"{verb} {resource} -> {path.name}{note}")
 

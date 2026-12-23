@@ -23,12 +23,12 @@
   "avoid": [
     "Any visible cavities, teeth, joints, or skull-like features.",
     "Panel lines, boards, metal fittings, or crafted block construction.",
-    "Strong veins, cracks, or high-contrast stains that would make it read as rock or marble instead of bone."
+    "High-contrast stains or marble veining"
   ],
   "faces": {
     "minecraft:block/bone_block_side": {
       "part": "side face",
-      "direction": "A nearly uniform chalky bone surface with faint cloudy mottling and very soft tonal variation, no openings or seams."
+      "direction": "Long bones bundled side by side, running the full height: parallel chalky cream staves with thin grey grooves between them"
     },
     "minecraft:block/bone_block_top": {
       "part": "top face",

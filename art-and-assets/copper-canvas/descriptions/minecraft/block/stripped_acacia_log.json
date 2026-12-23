@@ -28,7 +28,10 @@
   "faces": {
     "minecraft:block/stripped_acacia_log": {
       "part": "long side wrap",
-      "direction": "A flat, warm orange stripped-wood surface with subtle vertical grain movement, slightly varied panels of tone, and no bark or seam details."
+      "direction": "A flat, warm orange stripped-wood surface with subtle vertical grain movement, slightly varied panels of tone, and no bark or seam details.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below"
+      ]
     },
     "minecraft:block/stripped_acacia_log_top": {
       "part": "cut end",

@@ -40,11 +40,17 @@
     },
     "minecraft:block/furnace_side": {
       "part": "Side wall of the furnace body.",
-      "direction": "A solid grey stone side with mottled block texture and chipped planes, no openings or fittings."
+      "direction": "A solid grey stone side with mottled block texture and chipped planes, no openings or fittings.",
+      "avoid": [
+        "Any opening, slot, firebox, grate or flame: this is a closed face of the body; only the front has openings"
+      ]
     },
     "minecraft:block/furnace_top": {
       "part": "Top surface of the furnace body.",
-      "direction": "A closed stone top panel with quiet mottling and subtle block seams, flat and uninterrupted."
+      "direction": "A closed stone top panel with quiet mottling and subtle block seams, flat and uninterrupted.",
+      "avoid": [
+        "Any opening, slot, firebox, grate or flame: this is a closed face of the body; only the front has openings"
+      ]
     }
   },
   "shared": [],

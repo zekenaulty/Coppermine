@@ -31,7 +31,10 @@
     },
     "minecraft:block/podzol_top": {
       "part": "top humus layer",
-      "direction": "A dark mottled forest-floor surface of brown earth and decomposed organic matter, broken into irregular patches of olive-brown, umber, and muted gold-brown with no single repeated motif."
+      "direction": "A dark mottled forest-floor surface of brown earth and decomposed organic matter, broken into irregular patches of olive-brown, umber, and muted gold-brown with no single repeated motif.",
+      "avoid": [
+        "A dirt band, an earth wall or a side view: this is the top seen from above, podzol edge to edge"
+      ]
     }
   },
   "shared": [

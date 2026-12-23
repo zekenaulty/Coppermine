@@ -27,7 +27,10 @@
   "faces": {
     "minecraft:block/basalt_side": {
       "part": "vertical stone body",
-      "direction": "A dark, vertically weighted rock face made of irregular stacked basalt planes, with long broken facets and a few cool slate-grey chips interrupting the charcoal base."
+      "direction": "Vertical columnar basalt: long parallel fluted columns running top to bottom, darker grooves between them, charcoal grey with cool grey chips",
+      "avoid": [
+        "Diagonal or horizontal strata, plates or flakes"
+      ]
     },
     "minecraft:block/basalt_top": {
       "part": "cross-cut top cap",

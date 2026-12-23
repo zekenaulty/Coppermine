@@ -33,7 +33,12 @@
   "faces": {
     "minecraft:block/grass_block_side": {
       "part": "north, south, east, west",
-      "direction": "Each side face shows the lower dirt body and, across the upper strip, the grass-covered rim that wraps around the block. Paint the dirt as mottled earth with a clear horizontal transition into the green turf band at the top."
+      "direction": "Each side face shows the lower dirt body and, across the upper strip, the grass-covered rim that wraps around the block. Paint the dirt as mottled earth with a clear horizontal transition into the green turf band at the top.",
+      "kind": "guided",
+      "wrap": "x",
+      "avoid": [
+        "Snow, frost or a pale top: this is the plain grass side, green fringe over dirt"
+      ]
     },
     "minecraft:block/grass_block_side_overlay": {
       "part": "north, south, east, west",
@@ -42,11 +47,19 @@
     },
     "minecraft:block/grass_block_snow": {
       "part": "north, south, east, west",
-      "direction": "The side face keeps the same dirt body and upper edge layout, but the top is visually capped by pale snow and a frosty lip. Show a cold white-blue top edge that reads as a snow layer resting on the block."
+      "direction": "The side face keeps the same dirt body and upper edge layout, but the top is visually capped by pale snow and a frosty lip. Show a cold white-blue top edge that reads as a snow layer resting on the block.",
+      "kind": "guided",
+      "wrap": "x",
+      "avoid": [
+        "Green grass anywhere: this side has a white snow fringe over dirt"
+      ]
     },
     "minecraft:block/grass_block_top": {
       "part": "up",
-      "direction": "The top face is a full square of grass viewed from above, filled with short blades and subtle tonal clumps. Keep the surface even and closed, with only organic variation in the turf texture."
+      "direction": "The top face is a full square of grass viewed from above, filled with short blades and subtle tonal clumps. Keep the surface even and closed, with only organic variation in the turf texture.",
+      "avoid": [
+        "Square paving, tiles, a grid of patches, stones or snow: the top is a fine even carpet of short grass blades"
+      ]
     }
   },
   "shared": [

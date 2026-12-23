@@ -31,7 +31,12 @@
     },
     "minecraft:block/crimson_nylium_side": {
       "part": "vertical side wall",
-      "direction": "A darker crimson-brown netherrack-like face with blotchy porous planes and subdued patching, keeping the rough underlayer separate from the brighter top."
+      "direction": "Dark red netherrack fills the face; across the top edge a ragged fringe of crimson nylium hangs down about a quarter of the height, like grass on dirt",
+      "kind": "guided",
+      "wrap": "x",
+      "avoid": [
+        "Nylium over the whole face or in bands lower down: below the fringe it is plain netherrack"
+      ]
     }
   },
   "shared": [

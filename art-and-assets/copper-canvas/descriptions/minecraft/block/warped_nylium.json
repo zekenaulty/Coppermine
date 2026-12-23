@@ -32,7 +32,12 @@
     },
     "minecraft:block/warped_nylium_side": {
       "part": "upper growth band and rock body",
-      "direction": "A thin cap of teal warped growth along the upper edge, fading into mottled dark crimson netherrack below with rough porous patches and no added openings or fittings."
+      "direction": "Dark red netherrack fills the face; across the top edge a ragged fringe of teal-blue nylium hangs down about a quarter of the height, like grass on dirt",
+      "kind": "guided",
+      "wrap": "x",
+      "avoid": [
+        "Nylium over the whole face or in bands lower down: below the fringe it is plain netherrack"
+      ]
     }
   },
   "shared": [

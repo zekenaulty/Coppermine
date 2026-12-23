@@ -29,7 +29,8 @@
   "faces": {
     "minecraft:block/birch_trapdoor": {
       "part": "single trapdoor panel",
-      "direction": "A pale square wooden face with a slightly darker outer frame, a lighter inset center, and a tiny dark latch notch at the bottom edge; the whole sprite is a flat plank surface with no openings."
+      "direction": "A pale square wooden face with a slightly darker outer frame, a lighter inset center, and a tiny dark latch notch at the bottom edge; the whole sprite is a flat plank surface with no openings.",
+      "kind": "guided"
     }
   },
   "shared": [],

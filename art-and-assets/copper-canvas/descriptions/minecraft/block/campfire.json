@@ -39,7 +39,10 @@
     "minecraft:block/campfire_log": {
       "part": "unlit log bundle",
       "direction": "A crossed pair of brown logs with a lighter top face, darker side band, and small end-cap patches on the lower corners; the sprite keeps the wood as a solid, cold bundle with no fire showing.",
-      "kind": "guided"
+      "kind": "guided",
+      "avoid": [
+        "Fire, flames, glow or embers: these are the cold logs only"
+      ]
     },
     "minecraft:block/campfire_log_lit": {
       "part": "lit log bundle",

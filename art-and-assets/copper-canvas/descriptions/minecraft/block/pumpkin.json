@@ -6,7 +6,7 @@
     "organic",
     "fired_clay"
   ],
-  "identity": "A carved pumpkin block with a ribbed orange body and a separate top face showing the stem-centered crown. The side texture is a vertical, faceted rind pattern; the top texture is a mottled orange lid with a small central stem area.",
+  "identity": "A pumpkin block: the whole block is one pumpkin, its ribbed orange rind on the four sides and the crown with the stem stub on top. Not carved.",
   "art_direction": {
     "composition": "Paint the block as a chunky organic gourd with broad vertical ribs on the sides and a flatter, softly mottled crown on top. Keep the silhouette simple and cubic, with the texture doing the work of the form.",
     "palette": "Warm pumpkin orange with darker amber-brown grooves, a few golden highlights, and a muted yellow-green stem note on the top face. Use strong but limited value steps so the ribs read clearly at game distance.",
@@ -31,11 +31,19 @@
   "faces": {
     "minecraft:block/pumpkin_side": {
       "part": "rinded body",
-      "direction": "A vertical rind surface with broad orange rib bands, darker brown-orange grooves between them, and slightly deeper shading near the bottom edge."
+      "direction": "A vertical rind surface with broad orange rib bands, darker brown-orange grooves between them, and slightly deeper shading near the bottom edge.",
+      "kind": "guided",
+      "avoid": [
+        "Several pumpkins, stems or leaves on the side: the face is one pumpkin's ribbed rind, ribs running top to bottom"
+      ]
     },
     "minecraft:block/pumpkin_top": {
       "part": "top crown",
-      "direction": "A flat top face with a small central stem patch in muted yellow-green and uneven orange lobes radiating outward around it, all softly mottled like a cut-free gourd crown."
+      "direction": "A flat top face with a small central stem patch in muted yellow-green and uneven orange lobes radiating outward around it, all softly mottled like a cut-free gourd crown.",
+      "kind": "guided",
+      "avoid": [
+        "A row or pile of pumpkins: the face is one pumpkin's crown seen from above, one stem stub in the centre"
+      ]
     }
   },
   "shared": [],

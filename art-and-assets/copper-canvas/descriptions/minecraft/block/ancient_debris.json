@@ -30,7 +30,10 @@
   "faces": {
     "minecraft:block/ancient_debris_side": {
       "part": "side rubble face",
-      "direction": "A rough, mottled field of dark maroon mineral with scattered pale grey-beige shards and a few deeper brown seams, broken into chunky irregular planes with no opening or hardware."
+      "direction": "A rough, mottled field of dark maroon mineral with scattered pale grey-beige shards and a few deeper brown seams, broken into chunky irregular planes with no opening or hardware.",
+      "avoid": [
+        "Wood grain, knots or planks: this is a heavy scorched mineral with swirled whorl lines"
+      ]
     },
     "minecraft:block/ancient_debris_top": {
       "part": "top cross-section",

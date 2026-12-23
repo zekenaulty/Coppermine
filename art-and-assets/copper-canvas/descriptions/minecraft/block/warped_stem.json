@@ -28,7 +28,10 @@
   "faces": {
     "minecraft:block/warped_stem": {
       "part": "stem side wrap",
-      "direction": "A full-height vertical bark-like skin of irregular teal and blue-green bands, with dark purple-black seams and blocky fibrous patches running straight along the trunk."
+      "direction": "A full-height vertical bark-like skin of irregular teal and blue-green bands, with dark purple-black seams and blocky fibrous patches running straight along the trunk.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below"
+      ]
     },
     "minecraft:block/warped_stem_top": {
       "part": "cut stem end",

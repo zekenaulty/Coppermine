@@ -26,11 +26,17 @@
   "faces": {
     "minecraft:block/polished_basalt_side": {
       "part": "main side face",
-      "direction": "A vertical field of dark basalt-grey stone with broad, blocky lighter columns and darker border strips at the edges, arranged as stacked faceted patches."
+      "direction": "Polished vertical columns: smooth parallel grey stripes running the full height with fine dark grooves between them",
+      "avoid": [
+        "A cap, lip or band at the top or bottom, or a single slab: the stripes run edge to edge"
+      ]
     },
     "minecraft:block/polished_basalt_top": {
       "part": "top cap",
-      "direction": "A flat overhead stone pattern with a square-centered, spiral-like arrangement of pale and mid-grey basalt facets, ringed by darker outer blocks and clean edge framing."
+      "direction": "A polished cross-cut: nested concentric square rings of grey stone around a darker centre",
+      "avoid": [
+        "A round pebble or a boulder"
+      ]
     }
   },
   "shared": [],

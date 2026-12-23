@@ -27,11 +27,11 @@
   "faces": {
     "minecraft:block/farmland": {
       "part": "tilled top surface",
-      "direction": "A compact upper face of uneven soil clods and shallow furrows, with a few small grey stone flecks embedded in the earth and no openings or hardware."
+      "direction": "A compact upper face of uneven soil clods and shallow furrows, with a few small grey stone flecks embedded in the earth and no openings or hardware. Shallow tilled furrows run straight across the face in parallel rows"
     },
     "minecraft:block/farmland_moist": {
       "part": "moist tilled top surface",
-      "direction": "The same tilled upper face rendered darker and denser, with compressed earthy clumps and muted highlights that suggest retained water without any visible shine."
+      "direction": "The same tilled upper face rendered darker and denser, with compressed earthy clumps and muted highlights that suggest retained water without any visible shine. Shallow tilled furrows run straight across the face in parallel rows"
     }
   },
   "shared": [

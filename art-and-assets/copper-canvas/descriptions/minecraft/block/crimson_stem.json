@@ -28,7 +28,10 @@
   "faces": {
     "minecraft:block/crimson_stem": {
       "part": "long bark side",
-      "direction": "A tall vertical bark surface of mottled crimson and maroon plates, with dark furrows and streaks running straight down the length."
+      "direction": "A tall vertical bark surface of mottled crimson and maroon plates, with dark furrows and streaks running straight down the length.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below"
+      ]
     },
     "minecraft:block/crimson_stem_top": {
       "part": "cut end grain",

@@ -27,7 +27,10 @@
   "faces": {
     "minecraft:block/birch_log": {
       "part": "side bark",
-      "direction": "The sprite shows a white birch trunk side wrapped in pale bark plates and scattered dark grey-brown flecks, with a few longer peeling scars and darker seams running through the bark."
+      "direction": "The sprite shows a white birch trunk side wrapped in pale bark plates and scattered dark grey-brown flecks, with a few longer peeling scars and darker seams running through the bark.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below"
+      ]
     },
     "minecraft:block/birch_log_top": {
       "part": "cut end",

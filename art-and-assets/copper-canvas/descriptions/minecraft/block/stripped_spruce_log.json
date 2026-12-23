@@ -29,7 +29,10 @@
   "faces": {
     "minecraft:block/stripped_spruce_log": {
       "part": "side grain",
-      "direction": "A barkless vertical wood face with long brown grain bands, faint darker seams, and a smooth stripped finish; no opening or hardware."
+      "direction": "A barkless vertical wood face with long brown grain bands, faint darker seams, and a smooth stripped finish; no opening or hardware.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below"
+      ]
     },
     "minecraft:block/stripped_spruce_log_top": {
       "part": "cut end",

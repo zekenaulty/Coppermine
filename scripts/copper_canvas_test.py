@@ -27,8 +27,11 @@ def texture(size=16, alpha=False, seed=4):
 
 
 class FakeSources:
-    def __init__(self, images):
-        self.images = images
+    def __init__(self, images, tinted=()):
+        self.images, self._tinted = images, set(tinted)
+
+    def tinted(self):
+        return self._tinted
 
     def has(self, resource):
         return resource in self.images
@@ -38,6 +41,42 @@ class FakeSources:
 
     def origin(self, resource):
         return "test"
+
+
+class TintTest(unittest.TestCase):
+    def test_nearly_grey_vanilla_foliage_with_a_tintindex_is_painted_grey(self):
+        noisy = Image.new("RGBA", (16, 16), (120, 122, 119, 255))  # the game's leaves carry a few levels of colour
+        brown = Image.new("RGBA", (16, 16), (120, 90, 60, 255))
+        grey = Image.new("RGBA", (16, 16), (128, 128, 128, 255))
+        sources = FakeSources({}, tinted={"minecraft:block/oak_leaves", "minecraft:block/cherry_leaves"})
+        tile = lambda target: {"target": target, "kind": "tile"}
+        self.assertTrue(copper_canvas.tints(tile("minecraft:block/oak_leaves"), noisy, sources))
+        self.assertFalse(copper_canvas.tints(tile("minecraft:block/cherry_leaves"), brown, sources))  # coloured art
+        self.assertFalse(copper_canvas.tints(tile("create:block/chute_large"), noisy, sources))  # no vanilla tint
+        self.assertTrue(copper_canvas.tints(tile("create:block/anything"), grey, sources))  # exactly grey: as before
+        self.assertFalse(copper_canvas.tints({"target": "x:y", "kind": "guided"}, grey, sources))
+        self.assertFalse(copper_canvas.tints(dict(tile("minecraft:block/oak_leaves"), tint=False), noisy, sources))
+
+
+class WrapTest(unittest.TestCase):
+    def test_a_guided_side_with_wrap_x_repeats_left_to_right_and_keeps_its_top_band(self):
+        import numpy as np
+        rng = np.random.default_rng(4)
+        rows = np.zeros((256, 256, 3))
+        rows[:64] = (60, 150, 50)  # a grass band along the top over dirt
+        rows[64:] = (120, 80, 50)
+        rows += np.linspace(0, 60, 256)[None, :, None] + rng.normal(0, 6, rows.shape)  # left and right edges differ
+        painted = Image.fromarray(np.clip(rows, 0, 255).astype(np.uint8))
+        entry = {"target": "minecraft:block/grass_block_side", "kind": "guided", "wrap": "x", "calibrate": 0.0}
+        master, record = copper_canvas.finish_one(entry, painted, None, False)
+        a = np.asarray(master, dtype=float)
+        self.assertEqual(master.size, painted.size)
+        self.assertEqual(record["wrap"], "x")
+        before = np.abs(rows[:, 0] - rows[:, -1]).mean()
+        self.assertLess(np.abs(a[:, 0] - a[:, -1]).mean(), before / 3)  # joined across the side edges
+        self.assertGreater(a[:32, :, 1].mean() - a[-32:, :, 1].mean(), 40)  # still green on top, dirt below
+        small = canvas.shrink(master, 64, wrap=record["wrap"])
+        self.assertEqual(small.size, (64, 64))
 
 
 class LibraryTest(unittest.TestCase):

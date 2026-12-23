@@ -26,7 +26,10 @@
   "faces": {
     "minecraft:block/mangrove_log": {
       "part": "bark side",
-      "direction": "A continuous bark surface made of broad brown furrows and flat plate-like patches, with darker seam lines and irregular horizontal banding. It shows no opening, fire, glass, or hardware."
+      "direction": "A continuous bark surface made of broad brown furrows and flat plate-like patches, with darker seam lines and irregular horizontal banding. It shows no opening, fire, glass, or hardware.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below"
+      ]
     },
     "minecraft:block/mangrove_log_top": {
       "part": "cut end",

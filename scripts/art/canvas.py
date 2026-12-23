@@ -242,10 +242,29 @@ def seamless(image, band=0.125):
     return tiling.make_periodic(result)
 
 
+def seamless_x(image, band=0.125):
+    """Make a painting repeat left to right only, for a side face whose top and bottom differ (grass over dirt):
+    quilted against itself across its vertical edges like seamless(), then stretched back to its own width."""
+    rgb = np.asarray(image.convert("RGB"), dtype=np.float64)
+    width = max(16, int(round(rgb.shape[1] * band)))
+    joined, _ = tiling._quilt_axis(rgb, rgb.shape[1] - width, 0, width)
+    return resize_wrap_x(Image.fromarray(np.clip(joined + .5, 0, 255).astype(np.uint8)), image.width, image.height)
+
+
+def resize_wrap_x(image, width, height):
+    """Resample an image that repeats left to right with its own neighbours on both sides; top and bottom clamp."""
+    rgb = np.asarray(image.convert("RGB"))
+    wide = Image.fromarray(np.concatenate([rgb, rgb, rgb], axis=1))
+    return wide.resize((width * 3, height), Image.LANCZOS).crop((width, 0, width * 2, height))
+
+
 def shrink(image, size, *, wrap):
-    """Resize a master to an edition. Repeating faces resample across their wrap; others clamp at the edge."""
+    """Resize a master to an edition. Repeating faces resample across their wrap; others clamp at the edge. wrap "x"
+    repeats left to right only."""
     if image.size == (size, size):
         return image.copy()
+    if wrap == "x":
+        return resize_wrap_x(image, size, size)
     if wrap:
         return tiling.wrap_resize(image.convert("RGB"), size)
     return image.resize((size, size), Image.LANCZOS, reducing_gap=3.0)

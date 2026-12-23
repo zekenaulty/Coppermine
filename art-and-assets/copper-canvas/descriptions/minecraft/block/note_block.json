@@ -28,7 +28,11 @@
   "faces": {
     "minecraft:block/note_block": {
       "part": "wooden block face",
-      "direction": "A tight checker of warm timber boards with alternating medium and dark brown planks, each square slightly different in grain and tone, separated by thin dark joints."
+      "direction": "A tight checker of warm timber boards with alternating medium and dark brown planks, each square slightly different in grain and tone, separated by thin dark joints.",
+      "kind": "guided",
+      "avoid": [
+        "Plain boards or a brick pattern: the face is a wooden box with a dark speaker grille of small square holes in the middle"
+      ]
     }
   },
   "shared": [],

@@ -38,6 +38,9 @@ class FakeSources:
     def image(self, resource):
         return self.images[resource].copy()
 
+    def tinted(self):
+        return set()
+
     def read(self, resource, suffix=""):
         return None
 

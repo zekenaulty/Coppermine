@@ -29,7 +29,10 @@
   "faces": {
     "minecraft:block/stripped_warped_stem": {
       "part": "stem side body",
-      "direction": "A smooth turquoise trunk surface with soft vertical grain bands and a few darker teal patches, filling the full side tile evenly."
+      "direction": "A smooth turquoise trunk surface with soft vertical grain bands and a few darker teal patches, filling the full side tile evenly.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below"
+      ]
     },
     "minecraft:block/stripped_warped_stem_top": {
       "part": "cut end grain",
