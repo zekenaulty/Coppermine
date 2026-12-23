@@ -575,61 +575,80 @@
    "object": "minecraft:item/emerald"
   },
   {
-   "object": "minecraft:item/empty_armor_slot_boots"
+   "object": "minecraft:item/empty_armor_slot_boots",
+   "standalone": true
   },
   {
-   "object": "minecraft:item/empty_armor_slot_chestplate"
+   "object": "minecraft:item/empty_armor_slot_chestplate",
+   "standalone": true
   },
   {
-   "object": "minecraft:item/empty_armor_slot_helmet"
+   "object": "minecraft:item/empty_armor_slot_helmet",
+   "standalone": true
   },
   {
-   "object": "minecraft:item/empty_armor_slot_leggings"
+   "object": "minecraft:item/empty_armor_slot_leggings",
+   "standalone": true
   },
   {
-   "object": "minecraft:item/empty_armor_slot_shield"
+   "object": "minecraft:item/empty_armor_slot_shield",
+   "standalone": true
   },
   {
-   "object": "minecraft:item/empty_slot_amethyst_shard"
+   "object": "minecraft:item/empty_slot_amethyst_shard",
+   "standalone": true
   },
   {
-   "object": "minecraft:item/empty_slot_axe"
+   "object": "minecraft:item/empty_slot_axe",
+   "standalone": true
   },
   {
-   "object": "minecraft:item/empty_slot_diamond"
+   "object": "minecraft:item/empty_slot_diamond",
+   "standalone": true
   },
   {
-   "object": "minecraft:item/empty_slot_emerald"
+   "object": "minecraft:item/empty_slot_emerald",
+   "standalone": true
   },
   {
-   "object": "minecraft:item/empty_slot_hoe"
+   "object": "minecraft:item/empty_slot_hoe",
+   "standalone": true
   },
   {
-   "object": "minecraft:item/empty_slot_ingot"
+   "object": "minecraft:item/empty_slot_ingot",
+   "standalone": true
   },
   {
-   "object": "minecraft:item/empty_slot_lapis_lazuli"
+   "object": "minecraft:item/empty_slot_lapis_lazuli",
+   "standalone": true
   },
   {
-   "object": "minecraft:item/empty_slot_pickaxe"
+   "object": "minecraft:item/empty_slot_pickaxe",
+   "standalone": true
   },
   {
-   "object": "minecraft:item/empty_slot_quartz"
+   "object": "minecraft:item/empty_slot_quartz",
+   "standalone": true
   },
   {
-   "object": "minecraft:item/empty_slot_redstone_dust"
+   "object": "minecraft:item/empty_slot_redstone_dust",
+   "standalone": true
   },
   {
-   "object": "minecraft:item/empty_slot_shovel"
+   "object": "minecraft:item/empty_slot_shovel",
+   "standalone": true
   },
   {
-   "object": "minecraft:item/empty_slot_smithing_template_armor_trim"
+   "object": "minecraft:item/empty_slot_smithing_template_armor_trim",
+   "standalone": true
   },
   {
-   "object": "minecraft:item/empty_slot_smithing_template_netherite_upgrade"
+   "object": "minecraft:item/empty_slot_smithing_template_netherite_upgrade",
+   "standalone": true
   },
   {
-   "object": "minecraft:item/empty_slot_sword"
+   "object": "minecraft:item/empty_slot_sword",
+   "standalone": true
   },
   {
    "object": "minecraft:item/enchanted_book"
@@ -1295,10 +1314,12 @@
    "object": "minecraft:item/snowball"
   },
   {
-   "object": "minecraft:item/spawn_egg"
+   "object": "minecraft:item/spawn_egg",
+   "standalone": true
   },
   {
-   "object": "minecraft:item/spawn_egg_overlay"
+   "object": "minecraft:item/spawn_egg_overlay",
+   "standalone": true
   },
   {
    "object": "minecraft:item/spectral_arrow"
@@ -1316,7 +1337,8 @@
    "object": "minecraft:item/spyglass"
   },
   {
-   "object": "minecraft:item/spyglass_model"
+   "object": "minecraft:item/spyglass_model",
+   "standalone": true
   },
   {
    "object": "minecraft:item/stick"

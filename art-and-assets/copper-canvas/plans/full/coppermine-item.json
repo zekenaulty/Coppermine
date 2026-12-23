@@ -299,64 +299,84 @@
    "object": "coppermine:item/flight_governor"
   },
   {
-   "object": "coppermine:item/flintlock/action"
+   "object": "coppermine:item/flintlock/action",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/flintlock/atlas"
+   "object": "coppermine:item/flintlock/atlas",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/flintlock/barrel"
+   "object": "coppermine:item/flintlock/barrel",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/flintlock/body"
+   "object": "coppermine:item/flintlock/body",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/flintlock/broken"
+   "object": "coppermine:item/flintlock/broken",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/flintlock/cock_down"
+   "object": "coppermine:item/flintlock/cock_down",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/flintlock/cock_up"
+   "object": "coppermine:item/flintlock/cock_up",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/flintlock/core_bronze"
+   "object": "coppermine:item/flintlock/core_bronze",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/flintlock/core_diamond"
+   "object": "coppermine:item/flintlock/core_diamond",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/flintlock/core_iron"
+   "object": "coppermine:item/flintlock/core_iron",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/flintlock/core_netherite"
+   "object": "coppermine:item/flintlock/core_netherite",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/flintlock/core_steel"
+   "object": "coppermine:item/flintlock/core_steel",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/flintlock/gear"
+   "object": "coppermine:item/flintlock/gear",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/flintlock/laser"
+   "object": "coppermine:item/flintlock/laser",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/flintlock/loader"
+   "object": "coppermine:item/flintlock/loader",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/flintlock/magazine"
+   "object": "coppermine:item/flintlock/magazine",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/flintlock/mastery_3"
+   "object": "coppermine:item/flintlock/mastery_3",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/flintlock/mastery_7"
+   "object": "coppermine:item/flintlock/mastery_7",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/flintlock/repair"
+   "object": "coppermine:item/flintlock/repair",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/flintlock/sight"
+   "object": "coppermine:item/flintlock/sight",
+   "standalone": true
   },
   {
    "object": "coppermine:item/flintlock_action"
@@ -461,160 +481,212 @@
    "object": "coppermine:item/obsidian_crucible_core"
   },
   {
-   "object": "coppermine:item/omni/base_0_fixed"
+   "object": "coppermine:item/omni/base_0_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/base_0_metal"
+   "object": "coppermine:item/omni/base_0_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/base_1_fixed"
+   "object": "coppermine:item/omni/base_1_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/base_1_metal"
+   "object": "coppermine:item/omni/base_1_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/base_2_fixed"
+   "object": "coppermine:item/omni/base_2_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/base_2_metal"
+   "object": "coppermine:item/omni/base_2_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/base_3_fixed"
+   "object": "coppermine:item/omni/base_3_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/base_3_metal"
+   "object": "coppermine:item/omni/base_3_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/base_4_fixed"
+   "object": "coppermine:item/omni/base_4_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/base_4_metal"
+   "object": "coppermine:item/omni/base_4_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/broken_fixed"
+   "object": "coppermine:item/omni/broken_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/broken_metal"
+   "object": "coppermine:item/omni/broken_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/chassis"
+   "object": "coppermine:item/omni/chassis",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/counterweight_fixed"
+   "object": "coppermine:item/omni/counterweight_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/counterweight_metal"
+   "object": "coppermine:item/omni/counterweight_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/drive_metal"
+   "object": "coppermine:item/omni/drive_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/engineering_fixed"
+   "object": "coppermine:item/omni/engineering_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/engineering_metal"
+   "object": "coppermine:item/omni/engineering_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/hammer"
+   "object": "coppermine:item/omni/hammer",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/honed_1_fixed"
+   "object": "coppermine:item/omni/honed_1_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/honed_1_metal"
+   "object": "coppermine:item/omni/honed_1_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/honed_2_fixed"
+   "object": "coppermine:item/omni/honed_2_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/honed_2_metal"
+   "object": "coppermine:item/omni/honed_2_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/impact_1_fixed"
+   "object": "coppermine:item/omni/impact_1_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/impact_1_metal"
+   "object": "coppermine:item/omni/impact_1_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/impact_2_fixed"
+   "object": "coppermine:item/omni/impact_2_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/impact_2_metal"
+   "object": "coppermine:item/omni/impact_2_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/mode_link_fixed"
+   "object": "coppermine:item/omni/mode_link_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/mode_link_metal"
+   "object": "coppermine:item/omni/mode_link_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/mode_path_fixed"
+   "object": "coppermine:item/omni/mode_path_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/mode_path_metal"
+   "object": "coppermine:item/omni/mode_path_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/mode_shear_fixed"
+   "object": "coppermine:item/omni/mode_shear_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/mode_shear_metal"
+   "object": "coppermine:item/omni/mode_shear_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/mode_strip_fixed"
+   "object": "coppermine:item/omni/mode_strip_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/mode_strip_metal"
+   "object": "coppermine:item/omni/mode_strip_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/mode_survey_compass_fixed"
+   "object": "coppermine:item/omni/mode_survey_compass_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/mode_survey_compass_metal"
+   "object": "coppermine:item/omni/mode_survey_compass_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/mode_survey_cord_fixed"
+   "object": "coppermine:item/omni/mode_survey_cord_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/mode_survey_cord_metal"
+   "object": "coppermine:item/omni/mode_survey_cord_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/mode_till_fixed"
+   "object": "coppermine:item/omni/mode_till_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/mode_till_metal"
+   "object": "coppermine:item/omni/mode_till_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/mode_wrench_fixed"
+   "object": "coppermine:item/omni/mode_wrench_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/mode_wrench_metal"
+   "object": "coppermine:item/omni/mode_wrench_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/saw_fixed"
+   "object": "coppermine:item/omni/saw_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/saw_metal"
+   "object": "coppermine:item/omni/saw_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/shearing_fixed"
+   "object": "coppermine:item/omni/shearing_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/shearing_metal"
+   "object": "coppermine:item/omni/shearing_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/tilling_fixed"
+   "object": "coppermine:item/omni/tilling_fixed",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni/tilling_metal"
+   "object": "coppermine:item/omni/tilling_metal",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni_tool_cracks"
+   "object": "coppermine:item/omni_tool_cracks",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni_tool_handle"
+   "object": "coppermine:item/omni_tool_handle",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/omni_tool_head"
+   "object": "coppermine:item/omni_tool_head",
+   "standalone": true
   },
   {
    "object": "coppermine:item/order_ledger"
@@ -671,58 +743,76 @@
    "object": "coppermine:item/shock_cartridge"
   },
   {
-   "object": "coppermine:item/shotgun/action"
+   "object": "coppermine:item/shotgun/action",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/shotgun/barrel"
+   "object": "coppermine:item/shotgun/barrel",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/shotgun/body"
+   "object": "coppermine:item/shotgun/body",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/shotgun/broken"
+   "object": "coppermine:item/shotgun/broken",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/shotgun/cock_down"
+   "object": "coppermine:item/shotgun/cock_down",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/shotgun/cock_up"
+   "object": "coppermine:item/shotgun/cock_up",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/shotgun/core_bronze"
+   "object": "coppermine:item/shotgun/core_bronze",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/shotgun/core_diamond"
+   "object": "coppermine:item/shotgun/core_diamond",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/shotgun/core_iron"
+   "object": "coppermine:item/shotgun/core_iron",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/shotgun/core_netherite"
+   "object": "coppermine:item/shotgun/core_netherite",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/shotgun/core_steel"
+   "object": "coppermine:item/shotgun/core_steel",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/shotgun/double"
+   "object": "coppermine:item/shotgun/double",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/shotgun/gear"
+   "object": "coppermine:item/shotgun/gear",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/shotgun/loader"
+   "object": "coppermine:item/shotgun/loader",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/shotgun/mastery_3"
+   "object": "coppermine:item/shotgun/mastery_3",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/shotgun/mastery_7"
+   "object": "coppermine:item/shotgun/mastery_7",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/shotgun/repair"
+   "object": "coppermine:item/shotgun/repair",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/shotgun/sight"
+   "object": "coppermine:item/shotgun/sight",
+   "standalone": true
   },
   {
    "object": "coppermine:item/shotgun_double_barrel"
@@ -770,10 +860,12 @@
    "object": "coppermine:item/storage_matrix"
   },
   {
-   "object": "coppermine:item/storage_upgrade"
+   "object": "coppermine:item/storage_upgrade",
+   "standalone": true
   },
   {
-   "object": "coppermine:item/storage_upgrade_overlay"
+   "object": "coppermine:item/storage_upgrade_overlay",
+   "standalone": true
   },
   {
    "object": "coppermine:item/survey_cord"

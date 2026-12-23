@@ -153,12 +153,14 @@ def catalogue(sources):
                 owner[texture] = asset
             if mine:
                 objects[asset] = mine
+    standalone = set()
     for texture in textures:  # nothing is named after these: each is its own object
         if texture not in taken and texture not in owner:
             owner[texture] = texture
             objects[texture] = [texture]
+            standalone.add(texture)
     return {"textures": textures, "animated": animated, "recolor": recolored, "derive": composed,
-            "owner": owner, "objects": objects}
+            "owner": owner, "objects": objects, "standalone": standalone}
 
 
 def write_plans(found, out):
@@ -167,7 +169,9 @@ def write_plans(found, out):
     plans = defaultdict(list)
     for asset in sorted(found["objects"]):
         namespace, path = asset.split(":", 1)
-        plans[f"{namespace}-{path.split('/')[0]}"].append({"object": asset})
+        # A standalone object is a texture no block or item is named after: no block of its name can be placed.
+        plans[f"{namespace}-{path.split('/')[0]}"].append(
+            {"object": asset, "standalone": True} if asset in found.get("standalone", ()) else {"object": asset})
     for kind in ("recolor", "derive"):
         for target, base in sorted(found[kind].items()):
             namespace, path = target.split(":", 1)

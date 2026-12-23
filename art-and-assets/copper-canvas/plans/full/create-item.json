@@ -5,7 +5,8 @@
    "object": "create:item/andesite_alloy"
   },
   {
-   "object": "create:item/antioxidant"
+   "object": "create:item/antioxidant",
+   "standalone": true
   },
   {
    "object": "create:item/attribute_filter"
@@ -56,7 +57,8 @@
    "object": "create:item/cardboard_sword"
   },
   {
-   "object": "create:item/cardboard_sword_in_hand"
+   "object": "create:item/cardboard_sword_in_hand",
+   "standalone": true
   },
   {
    "object": "create:item/chest_minecart_contraption"
@@ -74,7 +76,8 @@
    "object": "create:item/cinder_flour"
   },
   {
-   "object": "create:item/clipboard_and_quill"
+   "object": "create:item/clipboard_and_quill",
+   "standalone": true
   },
   {
    "object": "create:item/copper_diving_boots"
@@ -83,7 +86,8 @@
    "object": "create:item/copper_diving_helmet"
   },
   {
-   "object": "create:item/copper_ingot"
+   "object": "create:item/copper_ingot",
+   "standalone": true
   },
   {
    "object": "create:item/copper_nugget"
@@ -146,7 +150,8 @@
    "object": "create:item/electron_tube"
   },
   {
-   "object": "create:item/empty_clipboard"
+   "object": "create:item/empty_clipboard",
+   "standalone": true
   },
   {
    "object": "create:item/empty_schematic"
@@ -158,7 +163,8 @@
    "object": "create:item/extendo_grip"
   },
   {
-   "object": "create:item/factory_panel_connector"
+   "object": "create:item/factory_panel_connector",
+   "standalone": true
   },
   {
    "object": "create:item/filter"
@@ -167,13 +173,15 @@
    "object": "create:item/furnace_minecart_contraption"
   },
   {
-   "object": "create:item/glass_door"
+   "object": "create:item/glass_door",
+   "standalone": true
   },
   {
    "object": "create:item/goggles"
   },
   {
-   "object": "create:item/goggles_model"
+   "object": "create:item/goggles_model",
+   "standalone": true
   },
   {
    "object": "create:item/golden_sheet"
@@ -191,25 +199,30 @@
    "object": "create:item/incomplete_track"
   },
   {
-   "object": "create:item/integrated_circuit"
+   "object": "create:item/integrated_circuit",
+   "standalone": true
   },
   {
    "object": "create:item/iron_sheet"
   },
   {
-   "object": "create:item/lapis_sheet"
+   "object": "create:item/lapis_sheet",
+   "standalone": true
   },
   {
    "object": "create:item/linked_controller"
   },
   {
-   "object": "create:item/linked_controller_powered"
+   "object": "create:item/linked_controller_powered",
+   "standalone": true
   },
   {
-   "object": "create:item/logistical_dial"
+   "object": "create:item/logistical_dial",
+   "standalone": true
   },
   {
-   "object": "create:item/logistical_dial_overlay"
+   "object": "create:item/logistical_dial_overlay",
+   "standalone": true
   },
   {
    "object": "create:item/minecart_contraption"
@@ -224,40 +237,52 @@
    "object": "create:item/netherite_diving_helmet"
   },
   {
-   "object": "create:item/package/cardboard"
+   "object": "create:item/package/cardboard",
+   "standalone": true
   },
   {
-   "object": "create:item/package/cardboard_particle"
+   "object": "create:item/package/cardboard_particle",
+   "standalone": true
   },
   {
-   "object": "create:item/package/rare_creeper"
+   "object": "create:item/package/rare_creeper",
+   "standalone": true
   },
   {
-   "object": "create:item/package/rare_darcy"
+   "object": "create:item/package/rare_darcy",
+   "standalone": true
   },
   {
-   "object": "create:item/package/rare_evan"
+   "object": "create:item/package/rare_evan",
+   "standalone": true
   },
   {
-   "object": "create:item/package/rare_jinx"
+   "object": "create:item/package/rare_jinx",
+   "standalone": true
   },
   {
-   "object": "create:item/package/rare_kryppers"
+   "object": "create:item/package/rare_kryppers",
+   "standalone": true
   },
   {
-   "object": "create:item/package/rare_simi"
+   "object": "create:item/package/rare_simi",
+   "standalone": true
   },
   {
-   "object": "create:item/package/rare_starlotte"
+   "object": "create:item/package/rare_starlotte",
+   "standalone": true
   },
   {
-   "object": "create:item/package/rare_thunder"
+   "object": "create:item/package/rare_thunder",
+   "standalone": true
   },
   {
-   "object": "create:item/package/rare_up"
+   "object": "create:item/package/rare_up",
+   "standalone": true
   },
   {
-   "object": "create:item/package/rare_vector"
+   "object": "create:item/package/rare_vector",
+   "standalone": true
   },
   {
    "object": "create:item/package_filter"

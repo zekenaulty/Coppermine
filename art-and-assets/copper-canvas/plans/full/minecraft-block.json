@@ -71,10 +71,12 @@
    "object": "minecraft:block/bamboo_sign"
   },
   {
-   "object": "minecraft:block/bamboo_singleleaf"
+   "object": "minecraft:block/bamboo_singleleaf",
+   "standalone": true
   },
   {
-   "object": "minecraft:block/bamboo_stage0"
+   "object": "minecraft:block/bamboo_stage0",
+   "standalone": true
   },
   {
    "object": "minecraft:block/bamboo_trapdoor"
@@ -107,10 +109,12 @@
    "object": "minecraft:block/bell"
   },
   {
-   "object": "minecraft:block/bell_side"
+   "object": "minecraft:block/bell_side",
+   "standalone": true
   },
   {
-   "object": "minecraft:block/bell_top"
+   "object": "minecraft:block/bell_top",
+   "standalone": true
   },
   {
    "object": "minecraft:block/big_dripleaf"
@@ -392,7 +396,8 @@
    "object": "minecraft:block/crimson_roots"
   },
   {
-   "object": "minecraft:block/crimson_roots_pot"
+   "object": "minecraft:block/crimson_roots_pot",
+   "standalone": true
   },
   {
    "object": "minecraft:block/crimson_stem"
@@ -503,10 +508,12 @@
    "object": "minecraft:block/dead_tube_coral_fan"
   },
   {
-   "object": "minecraft:block/debug"
+   "object": "minecraft:block/debug",
+   "standalone": true
   },
   {
-   "object": "minecraft:block/debug2"
+   "object": "minecraft:block/debug2",
+   "standalone": true
   },
   {
    "object": "minecraft:block/deepslate"
@@ -542,34 +549,44 @@
    "object": "minecraft:block/deepslate_tiles"
   },
   {
-   "object": "minecraft:block/destroy_stage_0"
+   "object": "minecraft:block/destroy_stage_0",
+   "standalone": true
   },
   {
-   "object": "minecraft:block/destroy_stage_1"
+   "object": "minecraft:block/destroy_stage_1",
+   "standalone": true
   },
   {
-   "object": "minecraft:block/destroy_stage_2"
+   "object": "minecraft:block/destroy_stage_2",
+   "standalone": true
   },
   {
-   "object": "minecraft:block/destroy_stage_3"
+   "object": "minecraft:block/destroy_stage_3",
+   "standalone": true
   },
   {
-   "object": "minecraft:block/destroy_stage_4"
+   "object": "minecraft:block/destroy_stage_4",
+   "standalone": true
   },
   {
-   "object": "minecraft:block/destroy_stage_5"
+   "object": "minecraft:block/destroy_stage_5",
+   "standalone": true
   },
   {
-   "object": "minecraft:block/destroy_stage_6"
+   "object": "minecraft:block/destroy_stage_6",
+   "standalone": true
   },
   {
-   "object": "minecraft:block/destroy_stage_7"
+   "object": "minecraft:block/destroy_stage_7",
+   "standalone": true
   },
   {
-   "object": "minecraft:block/destroy_stage_8"
+   "object": "minecraft:block/destroy_stage_8",
+   "standalone": true
   },
   {
-   "object": "minecraft:block/destroy_stage_9"
+   "object": "minecraft:block/destroy_stage_9",
+   "standalone": true
   },
   {
    "object": "minecraft:block/detector_rail"
@@ -596,13 +613,16 @@
    "object": "minecraft:block/dragon_egg"
   },
   {
-   "object": "minecraft:block/dried_kelp_bottom"
+   "object": "minecraft:block/dried_kelp_bottom",
+   "standalone": true
   },
   {
-   "object": "minecraft:block/dried_kelp_side"
+   "object": "minecraft:block/dried_kelp_side",
+   "standalone": true
   },
   {
-   "object": "minecraft:block/dried_kelp_top"
+   "object": "minecraft:block/dried_kelp_top",
+   "standalone": true
   },
   {
    "object": "minecraft:block/dripstone_block"
@@ -920,7 +940,8 @@
    "object": "minecraft:block/muddy_mangrove_roots"
   },
   {
-   "object": "minecraft:block/mushroom_block_inside"
+   "object": "minecraft:block/mushroom_block_inside",
+   "standalone": true
   },
   {
    "object": "minecraft:block/mushroom_stem"
@@ -1028,7 +1049,8 @@
    "object": "minecraft:block/piston"
   },
   {
-   "object": "minecraft:block/piston_top_sticky"
+   "object": "minecraft:block/piston_top_sticky",
+   "standalone": true
   },
   {
    "object": "minecraft:block/pitcher_crop"
@@ -1109,7 +1131,8 @@
    "object": "minecraft:block/quartz_block"
   },
   {
-   "object": "minecraft:block/quartz_block_bottom"
+   "object": "minecraft:block/quartz_block_bottom",
+   "standalone": true
   },
   {
    "object": "minecraft:block/quartz_bricks"
@@ -1160,16 +1183,20 @@
    "object": "minecraft:block/redstone_block"
   },
   {
-   "object": "minecraft:block/redstone_dust_dot"
+   "object": "minecraft:block/redstone_dust_dot",
+   "standalone": true
   },
   {
-   "object": "minecraft:block/redstone_dust_line0"
+   "object": "minecraft:block/redstone_dust_line0",
+   "standalone": true
   },
   {
-   "object": "minecraft:block/redstone_dust_line1"
+   "object": "minecraft:block/redstone_dust_line1",
+   "standalone": true
   },
   {
-   "object": "minecraft:block/redstone_dust_overlay"
+   "object": "minecraft:block/redstone_dust_overlay",
+   "standalone": true
   },
   {
    "object": "minecraft:block/redstone_lamp"
@@ -1427,7 +1454,8 @@
    "object": "minecraft:block/warped_roots"
   },
   {
-   "object": "minecraft:block/warped_roots_pot"
+   "object": "minecraft:block/warped_roots_pot",
+   "standalone": true
   },
   {
    "object": "minecraft:block/warped_stem"
@@ -1439,7 +1467,8 @@
    "object": "minecraft:block/warped_wart_block"
   },
   {
-   "object": "minecraft:block/water_overlay"
+   "object": "minecraft:block/water_overlay",
+   "standalone": true
   },
   {
    "object": "minecraft:block/weeping_vines"

@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "scenarios"))
 import coppermine_client  # noqa: E402
+import pack_gallery  # noqa: E402
 import pack_scene  # noqa: E402
 
 COORDS = re.compile(r"^(?:setblock|fill|summon) ")
@@ -92,3 +93,26 @@ class PacksTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GalleryTest(unittest.TestCase):
+    def test_plans_give_blocks_and_items_once_and_pages_stay_clear_of_the_scene(self):
+        folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, folder)
+        plan = folder / "a.json"
+        plan.write_text(json.dumps({"jobs": [
+            {"object": "a:block/mill"}, {"object": "a:block/mill"}, {"object": "a:item/gear"},
+            {"target": "a:block/red_wool", "kind": "recolor"}, {"object": "a:block/storage/barrel_side"},
+            {"object": "a:block/glow", "standalone": True}]}))
+        blocks, items = pack_gallery.ids([plan])
+        self.assertEqual((blocks, items), (["a:mill", "a:red_wool"], ["a:gear"]))
+        laid = pack_gallery.pages([f"a:b{n}" for n in range(33)], ["a:i"])
+        self.assertEqual([(name, len(cells)) for name, _, cells in laid], [("block-001", 32), ("block-002", 1),
+                                                                         ("item-001", 1)])
+        for index, (_, kind, cells) in enumerate(laid):
+            for command in pack_gallery.build(index, kind, cells):
+                words = command.split()
+                if words[0] in ("setblock", "fill", "summon"):
+                    start = 2 if words[0] == "summon" else 1
+                    self.assertGreaterEqual(float(words[start]), 64, command)  # east of the pack scene
+
