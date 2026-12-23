@@ -5,17 +5,20 @@ Start at the title screen or in any world. Phases, in order:
   make     a "Coppermine Hub (multiplayer)" world (seed 387), switched to Expert with /coppermine difficulty set expert
            and reopened so the profile applies
   hub      as a survival visitor holding a copper ingot: crouch-use the gallery's water wheel, its stressometer and
-           the compact mill's millstone, then stand by the nine-panel Skyfire exhibit in daylight. Save and Quit,
-           rejoin, and read the facts again
+           the compact mill's millstone, then stand by the nine-panel Skyfire exhibit in daylight and use its Kindled
+           receiver by hand (claim protection stops a visitor's use). The exhibit has no owner, so waiting nearby
+           never reaches its award path: make the visitor its owner with /data and wait again, so only the Hub guard
+           stands between them and the fact. Save and Quit, rejoin, and read the facts again
   outside  /clone the same three exhibits 100 blocks east, outside the Hub's claimed columns, pour the copied flume's
-           water again (a cloned flume has no current), inspect each copy the same way (the receiver by hand, as a
-           player checks their own), and read the facts again
+           water again (a cloned flume has no current), inspect each copy the same way, make the visitor the copied
+           receiver's owner and wait by it as in the Hub, then use it by hand, and read the facts again
 Each step records its chat replies. The facts are the advancements every Hub-sensitive award goes through, read
 with `execute if entity @s[advancements={...}]`.
 """
 import argparse
 import json
 import math
+import re
 import sys
 import time
 from pathlib import Path
@@ -87,6 +90,12 @@ def kindled(session, at):
     return any("Test passed" in line for line in lines)
 
 
+def own(session, at):
+    """Make the player the owner of the receiver at `at`, as if they had placed it."""
+    uuid = re.search(r"\[I; (-?\d+), (-?\d+), (-?\d+), (-?\d+)\]", say(session, "owner", "data get entity @s UUID")[-1]).groups()
+    return say(session, "owner", "data merge block %d %d %d {Owner:[I;%s,%s,%s,%s]}" % (*at, *uuid))[-1]
+
+
 def hold_copper(session):
     session.act("hold", "command", "item replace entity @s weapon.mainhand with minecraft:copper_ingot 4")
     time.sleep(0.3)
@@ -119,6 +128,16 @@ def hub(session, report):
     report["hub_receiver"] = say(session, "hub", "data get block %d %d %d" % RECEIVER)
     report["hub_receiver_kindled"] = kindled(session, RECEIVER)
     session.frame("hub-skyfire", 5)
+    # The Hub's receiver has no owner, so waiting nearby never reaches its award path, and a visitor's hand use is
+    # stopped by the Hub's claim protection. Make the visitor its owner, as a player's own receiver would be, and
+    # wait again: the passive award path then passes the owner check and meets only the Hub guard.
+    session.act("hub", "command", "item replace entity @s weapon.mainhand with minecraft:air")
+    report["hub_receiver_by_hand"] = inspect(session, "hub-receiver", RECEIVER, RECEIVER_STAND, crouch=False)
+    report["hub_receiver_owned"] = own(session, RECEIVER)
+    aim(session, SKYFIRE_WATCH, RECEIVER)
+    mark = log_mark(session)
+    time.sleep(30)
+    report["hub_owned_chat"] = chat(session, mark)[0]
     report["hub_after"] = facts(session)
     quit_to_title(session)
     join_latest(session)
@@ -145,8 +164,13 @@ def outside(session, report):
     report["outside_gauge"] = inspect(session, "outside-gauge", east(GAUGE), east(GAUGE_STAND))
     report["outside_millstone"] = inspect(session, "outside-millstone", east(MILLSTONE), east(MILL_STAND))
     session.act("outside", "command", "item replace entity @s weapon.mainhand with minecraft:air")
+    # The same owner and wait as in the Hub: here the passive path should sign the fact.
+    report["outside_receiver_owned"] = own(session, east(RECEIVER))
     aim(session, east(RECEIVER_STAND), east(RECEIVER))
+    mark = log_mark(session)
     time.sleep(20)
+    report["outside_owned_chat"] = chat(session, mark)[0]
+    report["outside_after_wait"] = facts(session)
     report["outside_receiver_block"] = say(session, "outside", "data get block %d %d %d" % east(RECEIVER))
     report["outside_receiver_kindled"] = kindled(session, east(RECEIVER))
     report["outside_receiver"] = inspect(session, "outside-receiver", east(RECEIVER), east(RECEIVER_STAND), crouch=False)
