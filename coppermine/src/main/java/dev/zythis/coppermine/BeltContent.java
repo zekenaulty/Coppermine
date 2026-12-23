@@ -281,8 +281,9 @@ public final class BeltContent {
                 int used=BeltWorkshop.fitting(fitting)||BeltWorkshop.hasTable(read(belt))
                         &&(ProjectTableEntity.drawerUnits(fitting)>0||fitting.getItem() instanceof StorageMatrixItem)
                         ?BeltWorkshop.fit(belt,fitting,server):install(belt,fitting)!=null?1:0;
+                var name=fitting.getHoverName().getString(); // before consume: an emptied stack reads "Air" (#492)
                 if(used>0)fitting.consume(used,player);
-                Copperline.say(server,used>0?"Fitted "+fitting.getHoverName().getString()+" to your Work Belt."
+                Copperline.say(server,used>0?"Fitted "+name+" to your Work Belt."
                         :"Fit a drawer or Project Table first. Check upgrade order, available sockets and existing workshop contents.");
             }
         }
