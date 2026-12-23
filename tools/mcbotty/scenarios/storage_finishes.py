@@ -3,9 +3,11 @@
 python scenarios/storage_finishes.py --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR [--world]
 Start it in a Creative world with commands (or from the title screen with --world, which makes a Superflat one).
 It builds a row of chests facing the camera and a row of upright barrels, one of each look (the five tiers, then
-each finish), and saves:
+each finish), with a vanilla chest and barrel at the west end for reference, and saves:
   chest-<look>, barrel-<look>    one look each, HUD hidden, camera 2 blocks off at 35 degrees
   overview                       both rows from above
+  compare-level, compare-high    vanilla's chest beside the first three looks, at eye level and from above: the sizes
+                                 must match, and the lid seam must not flicker
   items-barrels, items-chests    the hotbar holding the nine Copper, Iron and Gold barrels, then chests, as items
   grid                           the single-look frames cropped and labelled on one sheet (needs Pillow)
 """
@@ -52,7 +54,13 @@ def run(session, world):
         session.act("setup", "command", f"setblock {x} -60 0 coppermine:{tier}_chest[facing=north]{nbt(finish)}")
         session.act("setup", "command", f"setblock {x} -60 4 coppermine:{tier}_barrel[facing=up]{nbt(finish)}")
         time.sleep(0.2)
+    session.act("setup", "command", f"setblock {x_of(-1)} -60 0 minecraft:chest[facing=north]")
+    session.act("setup", "command", f"setblock {x_of(-1)} -60 4 minecraft:barrel[facing=up]")
     session.act("setup", "raw-key", "key.keyboard.f1", "click")
+    session.act("compare", "command", f"tp @s {x_of(1) + 0.5} -60 -3.5 0 0")
+    session.frame("compare-level", 40)
+    session.act("compare", "command", f"tp @s {x_of(1) + 0.5} -59 -3.5 0 25")
+    session.frame("compare-high", 12)
     session.act("overview", "command", "tp @s 0.5 -50 -4 0 60")
     session.frame("overview", 40)
     for index, (tier, finish) in enumerate(LOOKS):
