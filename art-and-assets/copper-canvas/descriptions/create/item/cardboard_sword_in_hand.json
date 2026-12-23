@@ -3,8 +3,7 @@
   "name": "Cardboard Sword In Hand",
   "family": "items.tools",
   "materials": [
-    "paper",
-    "stained_timber"
+    "paper"
   ],
   "identity": "A handmade cardboard sword held in hand, shown as a slim flat blade with a small squared hilt and a simple short grip section. The sprite is an inventory icon with transparent background, and the recognisable state is the full sword silhouette rather than a world model.",
   "art_direction": {

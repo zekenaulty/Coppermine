@@ -1,7 +1,7 @@
 {
   "asset": "create:block/cardboard_block",
   "name": "Block of Cardboard",
-  "family": "architecture.planks",
+  "family": "architecture.paper",
   "materials": [
     "paper"
   ],
@@ -22,12 +22,13 @@
   "avoid": [
     "Visible corrugation channels or exposed inner fluting.",
     "Warping, crushed corners, tears, stains, or creases.",
-    "Any printed text, logos, postage marks, or shipping graphics."
+    "Any printed text, logos, postage marks, or shipping graphics.",
+    "Wood grain, planks or boards"
   ],
   "faces": {
     "create:block/cardboard_block_front": {
       "part": "north and south faces",
-      "direction": "A flat cardboard face painted as a quiet tan sheet with broad horizontal banding and a few soft rectangular value breaks, with no opening or hardware."
+      "direction": "The cut edge of stacked corrugated card: horizontal tan layers with rows of small dark flute holes between them, as in the original."
     },
     "create:block/cardboard_block_side": {
       "part": "east and west faces",

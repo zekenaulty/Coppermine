@@ -3,8 +3,7 @@
   "name": "Cardboard",
   "family": "items.goods",
   "materials": [
-    "paper",
-    "stained_timber"
+    "paper"
   ],
   "identity": "A folded cardboard package or parcel, wrapped into a small box with strapped seams and tied cord details. It reads as a Create-style item icon with a simple rectangular silhouette, visible box panels, and a tiny hanging loop/hook detail on one edge.",
   "art_direction": {

@@ -29,7 +29,7 @@
   "faces": {
     "coppermine:block/quarry_band": {
       "part": "bare bronze material",
-      "direction": "A plain sheet of dusty, weathered bronze-brown metal, lighter toward the upper left. Many machine models use it as bare material, so it shows no band edge, frame, bolt or object of any kind.",
+      "direction": "A plain sheet of dusty, weathered bronze-brown metal in one even tone, with faint wear spread evenly across it. Many machine models use it as bare material, so it shows no band edge, frame, bolt or object of any kind, and no light or shade that runs from one side to the other.",
       "kind": "tile"
     }
   },

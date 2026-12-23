@@ -1,13 +1,11 @@
 {
   "asset": "create:block/belt_diagonal_scroll",
   "name": "Belt Diagonal Scroll",
-  "family": "mechanisms.redstone",
+  "family": "machinery.create",
   "materials": [
-    "iron",
-    "andesite_alloy",
-    "stained_timber"
+    "leather"
   ],
-  "identity": "A narrow vertical conveyor belt segment with a diagonal central seam or tread line, framed by darker side rails and repeated cross cleats. It reads as a mechanical belt strip rather than a loose strap, with no openings or moving parts shown.",
+  "identity": "A Create mechanical belt: a dark rubberised conveyor band that scrolls along its length.",
   "art_direction": {
     "composition": "Keep the sprite as a tall, straight belt panel divided into repeating horizontal sections, with a darker central run and slightly lighter edge rails. Preserve the simple rectangular silhouette and the evenly spaced cleat pattern that makes it readable as a belt piece.",
     "palette": "Muted charcoal and grey-brown with restrained pale highlights on worn edges, plus a touch of warm brown in the body to suggest belted material. Use low-contrast shading and thin bright catches on the metal edges.",
@@ -16,21 +14,18 @@
     "lighting": "Use even flat lighting with only modest internal shadowing between the belt sections; no glow or dramatic cast shadow."
   },
   "preserve": [
-    "Tall 16x32 vertical silhouette",
-    "Repeated horizontal cleat/segment pattern along the length",
-    "Dark central belt run with side rails framing it",
-    "No openings, sockets, or protruding fittings"
+    "The original's light and dark stripes stay where they are along the belt's length"
   ],
   "avoid": [
-    "Loose cloth appearance",
-    "Wood-plank decking",
-    "Curved or bulging profile",
-    "Added labels, bolts, or ports not present in the sprite"
+    "Wood, planks or boards",
+    "Metal plates or frames",
+    "A glowing, bright or shaded centre stripe",
+    "Fading or darkened long edges"
   ],
   "faces": {
     "create:block/belt_diagonal_scroll": {
-      "part": "entire belt strip in the atlas sprite",
-      "direction": "flat vertical belt face with the repeated segment pattern running top to bottom"
+      "part": "belt surface",
+      "direction": "A long mechanical conveyor belt seen flat, its length running top to bottom: a dark olive-grey rubberised band with a faint stitched seam inside each long edge and short darker slanted ribs at even steps. The belt scrolls lengthwise in the game, so every rib is alike and the top and bottom edges join seamlessly."
     }
   },
   "shared": [],

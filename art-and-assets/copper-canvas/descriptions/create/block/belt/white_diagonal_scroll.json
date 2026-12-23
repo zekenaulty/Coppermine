@@ -1,12 +1,11 @@
 {
   "asset": "create:block/belt/white_diagonal_scroll",
   "name": "White Diagonal Scroll",
-  "family": "mechanisms.redstone",
+  "family": "machinery.create",
   "materials": [
-    "iron",
-    "paper"
+    "leather"
   ],
-  "identity": "A narrow belt segment with a pale diagonal scroll/strip running down the center, framed by dark mechanical sides and small light fittings at the ends. It reads as a vertical, continuous conveyor-belt panel rather than a loose ribbon.",
+  "identity": "A Create mechanical belt: a dark rubberised conveyor band that scrolls along its length.",
   "art_direction": {
     "composition": "Paint the sprite as a tall central scroll band crossing the face diagonally, with darker structural borders on both sides and compact end hardware anchoring the strip top and bottom. Keep the layout flat and symmetrical enough to read instantly in-game, while letting the diagonal band carry most of the motion.",
     "palette": "Muted parchment white against charcoal and iron greys, with a few pale silver highlights and very restrained warm brown undertones in the worn strip. Shadows should stay grouped into bold dark shapes so the diagonal reads clearly from a distance.",
@@ -16,21 +15,18 @@
     "readability": "Preserve the strong diagonal contrast and the dark side rails so the piece remains identifiable at block scale."
   },
   "preserve": [
-    "A single vertical 16x32 belt-texture sprite.",
-    "The pale diagonal strip crossing the center.",
-    "Dark bordering structure on both sides.",
-    "Small anchored end details at the top and bottom.",
-    "No added ports, openings, or labels."
+    "The original's light and dark stripes stay where they are along the belt's length"
   ],
   "avoid": [
-    "Turning it into a loose scroll, banner, or paper sheet.",
-    "Adding extra symbols, writing, or ornamental motifs.",
-    "Changing the object into a fully open frame or a plain cloth strip."
+    "Wood, planks or boards",
+    "Metal plates or frames",
+    "A glowing, bright or shaded centre stripe",
+    "Fading or darkened long edges"
   ],
   "faces": {
     "create:block/belt/white_diagonal_scroll": {
-      "part": "The full belt sprite, including the central diagonal strip and the dark structural sides.",
-      "direction": "front, as a flat vertical atlas texture; paint the pale diagonal band as the main readable element and keep the side rails as dark mechanical borders."
+      "part": "belt surface",
+      "direction": "A long mechanical conveyor belt seen flat, its length running top to bottom: a dark olive-grey rubberised band with a faint stitched seam inside each long edge and short darker slanted ribs at even steps. The belt scrolls lengthwise in the game, so every rib is alike and the top and bottom edges join seamlessly. Down each long edge runs a braided white cord trim in a zigzag, as in the original."
     }
   },
   "shared": [],

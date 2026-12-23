@@ -1,12 +1,11 @@
 {
   "asset": "create:block/belt_scroll",
   "name": "Belt Scroll",
-  "family": "architecture.metal",
+  "family": "machinery.create",
   "materials": [
-    "leather",
-    "iron"
+    "leather"
   ],
-  "identity": "A narrow hanging belt-scroll panel: a dark vertical leather strap with small pale clasp segments near the lower middle and a simple looped top, read as Create’s belt_scroll block texture. The silhouette stays long and rectangular with no openings or extra fittings.",
+  "identity": "A Create mechanical belt: a dark rubberised conveyor band that scrolls along its length.",
   "art_direction": {
     "composition": "Paint it as a centered vertical strap with subdued side borders and a few lighter attachment marks breaking the darkness near the lower third. Keep the form flat and utilitarian, with the leather mass doing most of the visual work and the metal only in the tiny fastener accents.",
     "palette": "Deep umber and charcoal leather, with muted grey-iron highlights and a few dusty tan wear notes. Keep the contrast low and the surface dark, with only small light beats to separate the hardware.",
@@ -16,18 +15,18 @@
     "hardware": "Keep the pale fastener marks small and regular, like restrained iron fittings or belt holes, without turning them into ornate buckles."
   },
   "preserve": [
-    "Tall narrow belt-scroll silhouette.",
-    "Simple strap-like vertical layout with darker sides and a few pale fastening marks low in the sprite.",
-    "No openings, no text, no extra attachments beyond the observed belt hardware cues."
+    "The original's light and dark stripes stay where they are along the belt's length"
   ],
   "avoid": [
-    "Do not add a buckle mechanism, pouch, or hanging tool.",
-    "Do not introduce stitching patterns that repeat loudly or any emblem, label, or scroll writing."
+    "Wood, planks or boards",
+    "Metal plates or frames",
+    "A glowing, bright or shaded centre stripe",
+    "Fading or darkened long edges"
   ],
   "faces": {
     "create:block/belt_scroll": {
-      "part": "entire belt-scroll panel",
-      "direction": "front and back UV area; single continuous strap surface with the same vertical reading on the sprite"
+      "part": "belt surface",
+      "direction": "A long mechanical conveyor belt seen flat, its length running top to bottom: a dark olive-grey rubberised band with a faint stitched seam inside each long edge and short darker cross-ribs at even steps. The belt scrolls lengthwise in the game, so every rib is alike and the top and bottom edges join seamlessly."
     }
   },
   "shared": [],

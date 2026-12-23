@@ -1,12 +1,11 @@
 {
   "asset": "create:block/belt/black_scroll",
   "name": "Black Scroll",
-  "family": "items.goods",
+  "family": "machinery.create",
   "materials": [
-    "paper",
-    "iron"
+    "leather"
   ],
-  "identity": "A narrow hanging black scroll or belt-strip, shown as a tall rectangular sheet with a dark field and scattered pale diagonal flecks. It reads as a single flat object with no openings, hardware or separate parts.",
+  "identity": "A Create mechanical belt: a dark rubberised conveyor band that scrolls along its length.",
   "art_direction": {
     "composition": "Keep the sprite as a vertical, cloth-like strip with irregular diagonal banding and small worn highlights, slightly denser at the upper and lower ends. Let the texture feel folded and weathered rather than printed or patterned.",
     "palette": "Near-black charcoal with muted brown-grey undertones, broken by sparse warm beige and grey-tan scuffs.",
@@ -16,19 +15,18 @@
     "material_feel": "Keep the body mostly flat and dark, with only slight sheen on the palest scuffs to imply rubbed edges."
   },
   "preserve": [
-    "Tall 16x32 vertical strip silhouette.",
-    "Dark overall body with scattered pale diagonal marks.",
-    "No text, emblem, buckle, opening or framed border."
+    "The original's light and dark stripes stay where they are along the belt's length"
   ],
   "avoid": [
-    "Bright highlights or glossy leather shine.",
-    "Repeating motif, lettering or stitched decoration.",
-    "Adding hardware, tabs, or a visible loop."
+    "Wood, planks or boards",
+    "Metal plates or frames",
+    "A glowing, bright or shaded centre stripe",
+    "Fading or darkened long edges"
   ],
   "faces": {
     "create:block/belt/black_scroll": {
-      "part": "entire scroll strip",
-      "direction": "Front-facing sprite of the full hanging strip, showing the main body of the object as one continuous vertical surface with scattered worn flecks and no separate fittings."
+      "part": "belt surface",
+      "direction": "A long mechanical conveyor belt seen flat, its length running top to bottom: a dark olive-grey rubberised band with a faint stitched seam inside each long edge and short darker cross-ribs at even steps. The belt scrolls lengthwise in the game, so every rib is alike and the top and bottom edges join seamlessly. Down each long edge runs a braided black cord trim in a zigzag, as in the original."
     }
   },
   "shared": [],

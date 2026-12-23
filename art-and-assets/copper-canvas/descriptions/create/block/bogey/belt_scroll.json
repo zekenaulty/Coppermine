@@ -3,10 +3,9 @@
   "name": "Belt Scroll",
   "family": "machinery.create",
   "materials": [
-    "leather",
-    "iron"
+    "leather"
   ],
-  "identity": "A narrow vertical belt scroll for a bogey, shown as a hanging leather-like strip with a central darker run and small light fastening tabs near the lower middle. It is a single flat sprite with no cutout openings, built to read as a mechanical belt component rather than a loose banner.",
+  "identity": "A Create mechanical belt: a dark rubberised conveyor band that scrolls along its length.",
   "art_direction": {
     "composition": "Keep the sprite tall and centered, with the belt’s long body filling most of the height and the lower fastening details clustered in a short band below midline. Use strong vertical flow, a darker central lane, and slightly lighter edge strips to suggest worn tension along the belt.",
     "palette": "Muted brown leather tones with near-black shadow channels and pale grey iron accents, all kept low-saturation and workshop-dim.",
@@ -16,20 +15,18 @@
     "material_contrast": "Keep the pale lower accents crisp and metal-like so they stand out from the dark leather body without becoming decorative."
   },
   "preserve": [
-    "Tall narrow vertical silhouette.",
-    "Dark central belt body with lighter side margins.",
-    "Small pale fastening details positioned low on the sprite.",
-    "No added holes, buckles, or side fittings beyond what is visible."
+    "The original's light and dark stripes stay where they are along the belt's length"
   ],
   "avoid": [
-    "Turning it into a looped band or ring.",
-    "Adding a background, scene, or perspective.",
-    "Introducing extra mechanical ports, rivets, or ornaments not present in the sprite."
+    "Wood, planks or boards",
+    "Metal plates or frames",
+    "A glowing, bright or shaded centre stripe",
+    "Fading or darkened long edges"
   ],
   "faces": {
     "create:block/bogey/belt_scroll": {
-      "part": "the full belt scroll sprite",
-      "direction": "front view of the hanging belt body, with the central worn strip, side edges, and lower fastening tabs laid out vertically"
+      "part": "belt surface",
+      "direction": "A long mechanical conveyor belt seen flat, its length running top to bottom: a dark olive-grey rubberised band with a faint stitched seam inside each long edge and short darker cross-ribs at even steps. The belt scrolls lengthwise in the game, so every rib is alike and the top and bottom edges join seamlessly."
     }
   },
   "shared": [],

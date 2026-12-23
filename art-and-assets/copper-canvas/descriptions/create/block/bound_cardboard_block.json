@@ -1,10 +1,9 @@
 {
   "asset": "create:block/bound_cardboard_block",
   "name": "Bound Block of Cardboard",
-  "family": "architecture.furnishing",
+  "family": "architecture.paper",
   "materials": [
-    "paper",
-    "leather"
+    "paper"
   ],
   "identity": "A strapped, bound cardboard block: a compact rectangular bale wrapped in horizontal bands, with the same simple cardboard body on every vertical face and a tied or taped crossing visible on the top.",
   "art_direction": {
@@ -24,7 +23,8 @@
   "avoid": [
     "Printed text or symbols.",
     "A visible box flap or open lid.",
-    "Metal straps, rivets, or industrial fittings."
+    "Metal straps, rivets, or industrial fittings.",
+    "Wood grain, planks or boards"
   ],
   "faces": {
     "create:block/bound_cardboard_block_front": {

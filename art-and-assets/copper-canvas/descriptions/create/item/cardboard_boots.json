@@ -3,8 +3,7 @@
   "name": "Cardboard Boots",
   "family": "items.wearables",
   "materials": [
-    "paper",
-    "bark"
+    "paper"
   ],
   "identity": "A pair of simple cardboard boots shown as an inventory icon, with two separate boot shapes side by side and no laces, buckles, soles or extra hardware. Each boot is a blocky, front-facing cutout with a square cuff and a short foot below it.",
   "art_direction": {

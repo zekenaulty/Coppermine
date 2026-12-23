@@ -31,7 +31,7 @@
     "coppermine:block/project_table_copper": {
       "kind": "tile",
       "part": "bare copper material",
-      "direction": "A plain sheet of warm hammered copper, lighter toward the upper left and deeper toward the lower right. Many machine models use it as bare copper, so it shows no frame, edge, drawer, mesh, rivet or object of any kind."
+      "direction": "A plain sheet of warm hammered copper in one even tone, with soft hammer marks and faint wear spread evenly across it. Many machine models use it as bare copper, so it shows no frame, edge, drawer, mesh, rivet or object of any kind, and no light or shade that runs from one side to the other."
     },
     "coppermine:block/project_table_front": {
       "part": "The front face shows the main wooden body and its stacked drawer arrangement, with the table reading as a sturdy bench front. Keep the wood boards broad and horizontal, with the drawer separations and hardware placement clearly readable.",

@@ -3,8 +3,7 @@
   "name": "Cardboard Helmet",
   "family": "items.goods",
   "materials": [
-    "paper",
-    "stained_timber"
+    "paper"
   ],
   "identity": "A simple cardboard helmet as an inventory icon, shown front-on with a boxy crown, a slightly flared lower rim, and a single dark rectangular face opening centered near the bottom. The silhouette is broad and squat, with no extra fittings or decoration beyond the folded cardboard form.",
   "art_direction": {

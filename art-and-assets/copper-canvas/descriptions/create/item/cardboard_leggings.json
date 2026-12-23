@@ -3,8 +3,7 @@
   "name": "Cardboard Leggings",
   "family": "items.wearables",
   "materials": [
-    "paper",
-    "stained_timber"
+    "paper"
   ],
   "identity": "A pair of cardboard leggings: a simple front-facing wearable with a wide waist band and two straight leg panels split by a central gap. The silhouette is blocky and symmetrical, with the upper section spanning across the hips and the lower sections forming two separate legs.",
   "art_direction": {

@@ -1,5 +1,5 @@
 {
- "about": "Paint plan for create-block (#504 full pack), written by scripts/art/catalog.py --paint from create-block.json and the descriptions: 98 individual, 512 on 3x3 sheets of 2048, 2 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "about": "Paint plan for create-block (#504 full pack), written by scripts/art/catalog.py --paint from create-block.json and the descriptions: 95 individual, 515 on 3x3 sheets of 2048, 2 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
  "undescribed": [
   "create:block/content_observer",
   "create:block/stock_link"
@@ -62,28 +62,33 @@
   },
   {
    "target": "create:block/belt/black_scroll",
-   "kind": "silhouette",
-   "object": "create:block/belt/black_scroll"
+   "kind": "guided",
+   "object": "create:block/belt/black_scroll",
+   "calibrate": 0.5
   },
   {
    "target": "create:block/belt/white_diagonal_scroll",
    "kind": "guided",
-   "object": "create:block/belt/white_diagonal_scroll"
+   "object": "create:block/belt/white_diagonal_scroll",
+   "calibrate": 0.5
   },
   {
    "target": "create:block/belt/white_scroll",
-   "kind": "silhouette",
-   "object": "create:block/belt/white_scroll"
+   "kind": "guided",
+   "object": "create:block/belt/white_scroll",
+   "calibrate": 0.5
   },
   {
    "target": "create:block/belt_diagonal_scroll",
    "kind": "guided",
-   "object": "create:block/belt_diagonal_scroll"
+   "object": "create:block/belt_diagonal_scroll",
+   "calibrate": 0.5
   },
   {
    "target": "create:block/belt_scroll",
    "kind": "guided",
-   "object": "create:block/belt_scroll"
+   "object": "create:block/belt_scroll",
+   "calibrate": 0.5
   },
   {
    "target": "create:block/bogey/belt_scroll",
@@ -122,30 +127,6 @@
    "target": "create:item/brass_door",
    "kind": "silhouette",
    "object": "create:block/brass_door"
-  },
-  {
-   "target": "create:block/cardboard_block_front",
-   "kind": "layout",
-   "object": "create:block/cardboard_block",
-   "layout": {
-    "name": "planks"
-   }
-  },
-  {
-   "target": "create:block/cardboard_block_side",
-   "kind": "layout",
-   "object": "create:block/cardboard_block",
-   "layout": {
-    "name": "planks"
-   }
-  },
-  {
-   "target": "create:block/cardboard_block_top",
-   "kind": "layout",
-   "object": "create:block/cardboard_block",
-   "layout": {
-    "name": "planks"
-   }
   },
   {
    "target": "create:block/chute_smart_top",
@@ -678,30 +659,6 @@
    "canvas": "2048x2048"
   },
   {
-   "target": "create:block/bound_cardboard_block_front",
-   "kind": "guided",
-   "object": "create:block/bound_cardboard_block",
-   "sheet": "create-block-architecture.furnishing-guided-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "create:block/bound_cardboard_block_side",
-   "kind": "guided",
-   "object": "create:block/bound_cardboard_block",
-   "sheet": "create-block-architecture.furnishing-guided-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "create:block/bound_cardboard_block_top",
-   "kind": "guided",
-   "object": "create:block/bound_cardboard_block",
-   "sheet": "create-block-architecture.furnishing-guided-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
    "target": "create:block/clipboard_model_blank",
    "kind": "guided",
    "object": "create:block/clipboard",
@@ -753,7 +710,7 @@
    "target": "create:block/placard",
    "kind": "guided",
    "object": "create:block/placard",
-   "sheet": "create-block-architecture.furnishing-guided-002",
+   "sheet": "create-block-architecture.furnishing-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -761,7 +718,7 @@
    "target": "create:block/post_box/post_box_white_closed",
    "kind": "guided",
    "object": "create:block/post_box/post_box_white_closed",
-   "sheet": "create-block-architecture.furnishing-guided-002",
+   "sheet": "create-block-architecture.furnishing-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -769,7 +726,7 @@
    "target": "create:block/post_box/post_box_white_open",
    "kind": "guided",
    "object": "create:block/post_box/post_box_white_open",
-   "sheet": "create-block-architecture.furnishing-guided-002",
+   "sheet": "create-block-architecture.furnishing-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -825,7 +782,7 @@
    "target": "create:block/seat/side_cyan",
    "kind": "guided",
    "object": "create:block/seat/side_cyan",
-   "sheet": "create-block-architecture.furnishing-guided-003",
+   "sheet": "create-block-architecture.furnishing-guided-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -833,7 +790,7 @@
    "target": "create:block/seat/side_gray",
    "kind": "guided",
    "object": "create:block/seat/side_gray",
-   "sheet": "create-block-architecture.furnishing-guided-003",
+   "sheet": "create-block-architecture.furnishing-guided-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -841,7 +798,7 @@
    "target": "create:block/seat/side_green",
    "kind": "guided",
    "object": "create:block/seat/side_green",
-   "sheet": "create-block-architecture.furnishing-guided-003",
+   "sheet": "create-block-architecture.furnishing-guided-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -897,7 +854,7 @@
    "target": "create:block/seat/top_green",
    "kind": "guided",
    "object": "create:block/seat/top_green",
-   "sheet": "create-block-architecture.furnishing-guided-004",
+   "sheet": "create-block-architecture.furnishing-guided-003",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -905,7 +862,7 @@
    "target": "create:block/toolbox/black",
    "kind": "guided",
    "object": "create:block/toolbox/black",
-   "sheet": "create-block-architecture.furnishing-guided-004",
+   "sheet": "create-block-architecture.furnishing-guided-003",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -913,7 +870,7 @@
    "target": "create:block/toolbox/brown",
    "kind": "guided",
    "object": "create:block/toolbox/brown",
-   "sheet": "create-block-architecture.furnishing-guided-004",
+   "sheet": "create-block-architecture.furnishing-guided-003",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -969,7 +926,7 @@
    "target": "create:block/toolbox/yellow",
    "kind": "guided",
    "object": "create:block/toolbox/yellow",
-   "sheet": "create-block-architecture.furnishing-guided-005",
+   "sheet": "create-block-architecture.furnishing-guided-004",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -1714,6 +1671,54 @@
    "kind": "silhouette",
    "object": "create:block/track",
    "sheet": "create-block-architecture.metal-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:block/bound_cardboard_block_front",
+   "kind": "guided",
+   "object": "create:block/bound_cardboard_block",
+   "sheet": "create-block-architecture.paper-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:block/bound_cardboard_block_side",
+   "kind": "guided",
+   "object": "create:block/bound_cardboard_block",
+   "sheet": "create-block-architecture.paper-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:block/bound_cardboard_block_top",
+   "kind": "guided",
+   "object": "create:block/bound_cardboard_block",
+   "sheet": "create-block-architecture.paper-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:block/cardboard_block_front",
+   "kind": "guided",
+   "object": "create:block/cardboard_block",
+   "sheet": "create-block-architecture.paper-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:block/cardboard_block_side",
+   "kind": "guided",
+   "object": "create:block/cardboard_block",
+   "sheet": "create-block-architecture.paper-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:block/cardboard_block_top",
+   "kind": "guided",
+   "object": "create:block/cardboard_block",
+   "sheet": "create-block-architecture.paper-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },

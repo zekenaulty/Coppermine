@@ -3,11 +3,9 @@
   "name": "Black Diagonal Scroll",
   "family": "machinery.create",
   "materials": [
-    "leather",
-    "stained_timber",
-    "andesite_alloy"
+    "leather"
   ],
-  "identity": "A narrow belt scroll or wrapped strap panel shown as a tall rectangular sprite, with a dark diagonal banding pattern and lighter tan edge tabs at the top. It reads as a Create belt part with no openings, hardware, or separate moving components.",
+  "identity": "A Create mechanical belt: a dark rubberised conveyor band that scrolls along its length.",
   "art_direction": {
     "composition": "Keep the sprite as a flat, vertically oriented strip with the diagonal dark band running across the length and the small lighter attachments concentrated near the top. Paint it as layered strap material with crisp overlap shadows and a few compressed folds, not as a loose cloth banner.",
     "palette": "Near-black charcoal, muted brown-black, smoky taupe, and a few pale beige highlights for the upper fasteners and worn edges.",
@@ -17,18 +15,18 @@
     "wear": "Add subtle abrasion on the raised edges and at the upper tabs, but keep the silhouette clean."
   },
   "preserve": [
-    "Tall 16x32 sprite with a mostly black diagonal banded body.",
-    "Small lighter attachment tabs or capped ends near the top edge.",
-    "No windows, ports, holes, text, or extra fittings beyond the original layout."
+    "The original's light and dark stripes stay where they are along the belt's length"
   ],
   "avoid": [
-    "Bright colours or decorative ornament.",
-    "Loose fabric fringes, buckles, or mechanical parts not present in the original."
+    "Wood, planks or boards",
+    "Metal plates or frames",
+    "A glowing, bright or shaded centre stripe",
+    "Fading or darkened long edges"
   ],
   "faces": {
     "create:block/belt/black_diagonal_scroll": {
-      "part": "The full vertical body of the belt-scroll sprite, including the dark diagonal wrap pattern and the lighter top tabs.",
-      "direction": "Paint the body as layered blackened strap material with diagonal bands crossing the surface, and render the upper tabs as slightly lighter worn tips or clamps; keep the ends closed and opaque with no opening."
+      "part": "belt surface",
+      "direction": "A long mechanical conveyor belt seen flat, its length running top to bottom: a dark olive-grey rubberised band with a faint stitched seam inside each long edge and short darker slanted ribs at even steps. The belt scrolls lengthwise in the game, so every rib is alike and the top and bottom edges join seamlessly. Down each long edge runs a braided black cord trim in a zigzag, as in the original."
     }
   },
   "shared": [],

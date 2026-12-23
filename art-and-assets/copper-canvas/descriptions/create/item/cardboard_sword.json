@@ -3,8 +3,7 @@
   "name": "Cardboard Sword",
   "family": "items.tools",
   "materials": [
-    "paper",
-    "stained_timber"
+    "paper"
   ],
   "identity": "A simple cardboard sword item, shown as a short diagonal blade with a blocky guard/handle base at the lower-left and a pointed tip toward the upper-right. The silhouette is narrow and toy-like, with one clear grip end and no extra openings or fittings.",
   "art_direction": {
