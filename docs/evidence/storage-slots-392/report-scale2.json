@@ -557,6 +557,38 @@
    1
   ]
  ],
+ "find_after_hopper": [
+  [
+   7,
+   "minecraft:cobblestone",
+   12
+  ],
+  [
+   40,
+   "minecraft:diamond",
+   2
+  ],
+  [
+   63,
+   "minecraft:oak_log",
+   5
+  ],
+  [
+   88,
+   "minecraft:diamond_block",
+   1
+  ],
+  [
+   124,
+   "minecraft:diamond",
+   3
+  ],
+  [
+   125,
+   "minecraft:paper",
+   1
+  ]
+ ],
  "hopper_took": [
   [
    0,
@@ -564,6 +596,7 @@
    1
   ]
  ],
+ "hopper_took_only_the_first_note": true,
  "find_moved_nothing": true,
  "sort_key": [
   [

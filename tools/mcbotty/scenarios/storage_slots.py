@@ -205,6 +205,7 @@ def run(session, world):
     session.act("find", "command", f"setblock {x} {y - 1} {z} minecraft:smooth_stone")
     time.sleep(0.8)
     session.frame(f"find-s{scale}-hopper", 3)
+    after_hopper = stored(session)  # the hotkeys below are judged against this, so the hopper can't hide a loss
     session.act("find", "text", "e1q")
     time.sleep(0.6)
     screen = session.screen()
@@ -212,8 +213,11 @@ def run(session, world):
     session.frame(f"find-s{scale}-hotkeys", 3)
     after = stored(session)
     report["find_before"], report["find_after"] = before, after
-    report["hopper_took"] = [entry for entry in before if entry not in after]
-    report["find_moved_nothing"] = [entry for entry in before if entry not in report["hopper_took"]] == after
+    report["find_after_hopper"] = after_hopper
+    report["hopper_took"] = [entry for entry in before if entry not in after_hopper]
+    report["hopper_took_only_the_first_note"] = report["hopper_took"] == [(0, "minecraft:paper", 1)] \
+        and [entry for entry in before if entry != (0, "minecraft:paper", 1)] == after_hopper
+    report["find_moved_nothing"] = after_hopper == after
     session.act("sort", "mouse", "click", "--x", str(ax), "--y", str(ay))  # click out of Find to give keys back
     time.sleep(0.3)
     gx, gy = grid_point(screen)
