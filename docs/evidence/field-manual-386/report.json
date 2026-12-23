@@ -1,0 +1,112 @@
+{
+ "build": "a751dd72",
+ "world": "Coppermine Hub (multiplayer), seed 386, survival",
+ "starter_count": [
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Found 1 matching item(s) on player Dev"
+ ],
+ "starter": {
+  "screen": "net.minecraft.client.gui.screens.inventory.BookViewScreen",
+  "first": "starter-first.png",
+  "last": "starter-last.png",
+  "held": "coppermine:workshop_manual"
+ },
+ "starter_at_floor": {
+  "screen": "net.minecraft.client.gui.screens.inventory.BookViewScreen",
+  "frame": "starter-floor.png"
+ },
+ "lectern_target": {
+  "distance": 1.6800298940994054,
+  "location": {
+   "x": 0.5000000000000001,
+   "y": 64.86811499474402,
+   "z": 27.9375
+  },
+  "type": "block",
+  "id": "minecraft:lectern",
+  "x": 0,
+  "y": 64,
+  "z": 27,
+  "face": "south"
+ },
+ "lectern": {
+  "screen": "net.minecraft.client.gui.screens.inventory.LecternScreen",
+  "first": "lectern-first.png",
+  "last": "lectern-last.png"
+ },
+ "guide_reply": [
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Removed 1 item(s) from player Dev",
+  "Gamerule sendCommandFeedback is now set to: true"
+ ],
+ "guide": {
+  "screen": "net.minecraft.client.gui.screens.inventory.BookViewScreen",
+  "first": "guide-first.png",
+  "last": "guide-last.png",
+  "held": "coppermine:workshop_manual"
+ },
+ "craft_screen": "net.minecraft.client.gui.screens.inventory.CraftingScreen",
+ "after_craft": [
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Found 1 matching item(s) on player Dev"
+ ],
+ "crafted": {
+  "screen": "net.minecraft.client.gui.screens.inventory.BookViewScreen",
+  "first": "crafted-first.png",
+  "last": "crafted-last.png",
+  "held": "coppermine:workshop_manual"
+ },
+ "rejoined": {
+  "screen": "net.minecraft.client.gui.screens.inventory.BookViewScreen",
+  "first": "rejoined-first.png",
+  "last": "rejoined-last.png",
+  "held": "coppermine:workshop_manual"
+ },
+ "gallery_lecterns": {
+  "gallery--20--15": {
+   "target": [
+    "minecraft:lectern",
+    -20,
+    64,
+    -15
+   ],
+   "screen": "net.minecraft.client.gui.screens.inventory.LecternScreen"
+  },
+  "gallery-23--15": {
+   "target": [
+    "minecraft:lectern",
+    23,
+    64,
+    -15
+   ],
+   "screen": "net.minecraft.client.gui.screens.inventory.LecternScreen"
+  },
+  "gallery--23-23": {
+   "target": [
+    "minecraft:lectern",
+    -23,
+    64,
+    23
+   ],
+   "screen": "net.minecraft.client.gui.screens.inventory.LecternScreen"
+  },
+  "gallery-23-23": {
+   "target": [
+    "minecraft:lectern",
+    23,
+    64,
+    23
+   ],
+   "screen": "net.minecraft.client.gui.screens.inventory.LecternScreen"
+  },
+  "gallery-14-12": {
+   "target": [
+    "minecraft:lectern",
+    14,
+    64,
+    12
+   ],
+   "screen": "net.minecraft.client.gui.screens.inventory.LecternScreen"
+  }
+ }
+}

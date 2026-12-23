@@ -1,0 +1,25 @@
+{
+ "world": "Superflat seed 459, made on f57e6b89 (the commit before #460) and opened on a751dd72",
+ "before": {
+  "build": "f57e6b89",
+  "frame": "existing-save-before.webp"
+ },
+ "existing_save": {
+  "build": "a751dd72",
+  "frame": "existing-save-after.webp",
+  "manager": "dev.ftb.mods.ftblibrary.ui.ScreenWrapper"
+ },
+ "player_waypoint": {
+  "build": "a751dd72",
+  "command": "ftbchunks waypoint add \"Origin survey\" 0 65 0 minecraft:overworld red",
+  "reply": "Added waypoint 'Origin survey'",
+  "sheet": "player-waypoint.webp",
+  "panels": [
+   "B2-player",
+   "B3-manager",
+   "B4-after-nether",
+   "B5-rejoined",
+   "B6-manager"
+  ]
+ }
+}
