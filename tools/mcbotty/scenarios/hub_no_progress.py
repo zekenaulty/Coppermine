@@ -4,8 +4,8 @@ python scenarios/hub_no_progress.py --game-dir runs/qa-client-NAME --evidence EV
 Start at the title screen or in any world. Phases, in order:
   make     a "Coppermine Hub (multiplayer)" world (seed 387), switched to Expert with /coppermine difficulty set expert
            and reopened so the profile applies
-  hub      as a survival visitor holding a copper ingot: crouch-use the gallery's water wheel, its stressometer and
-           the compact mill's millstone, then stand by the nine-panel Skyfire exhibit in daylight and use its Kindled
+  hub      as a survival visitor holding a copper ingot, then an Omni-Tool: crouch-use the gallery's water wheel, its
+           stressometer and the compact mill's millstone with each, then stand by the nine-panel Skyfire exhibit in daylight and use its Kindled
            receiver by hand (claim protection stops a visitor's use). The exhibit has no owner, so waiting nearby
            never reaches its award path: make the visitor its owner with /data and wait again, so only the Hub guard
            stands between them and the fact. Save and Quit, rejoin, and read the facts again
@@ -121,6 +121,12 @@ def hub(session, report):
     report["hub_wheel"] = inspect(session, "hub-wheel", WHEEL, WHEEL_STAND)
     report["hub_gauge"] = inspect(session, "hub-gauge", GAUGE, GAUGE_STAND)
     report["hub_millstone"] = inspect(session, "hub-millstone", MILLSTONE, MILL_STAND)
+    # #414 asks for both inspecting tools: the same three exhibits with an Omni-Tool.
+    session.act("hold", "command", "item replace entity @s weapon.mainhand with coppermine:omni_tool")
+    time.sleep(0.3)
+    report["hub_wheel_omni"] = inspect(session, "hub-wheel-omni", WHEEL, WHEEL_STAND)
+    report["hub_gauge_omni"] = inspect(session, "hub-gauge-omni", GAUGE, GAUGE_STAND)
+    report["hub_millstone_omni"] = inspect(session, "hub-millstone-omni", MILLSTONE, MILL_STAND)
     aim(session, SKYFIRE_WATCH, RECEIVER)
     mark = log_mark(session)
     time.sleep(60)

@@ -1,6 +1,6 @@
 # Paying for Omni-Tool work with blocks, and its change, in a running client (#379)
 
-`tools/mcbotty/scenarios/equipment_change.py`, run on `8a90ec25` (main's payment code, #415 onward). The world is Superflat, seed 3790, played in survival at a Project Table with a Toolmaking Module, in its Equipment view. Repairs are priced in ninths of an ingot: a copper block is 81, a Compressed Copper Block 729, and mending one point costs one. Counts come from `clear @s <item> 0`, which counts without removing. Items on the ground were read with `/data get` before being cleared. [report.json](report.json) has every reading, and [bench-cases.webp](bench-cases.webp) shows the screens.
+`tools/mcbotty/scenarios/equipment_change.py`, run on `8a90ec25` (main's payment code, #415 onward). The world is Superflat, seed 3790, played in survival at a Project Table with a Toolmaking Module, in its Equipment view. Repairs are priced in ninths of an ingot: a copper block is 81 and a Compressed Copper Block 729. The bench charges the fewest ninths that cover the damage, and a ninth mends about ten points of a copper tool, so these one-point repairs cost one. Counts come from `clear @s <item> 0`, which counts without removing. Items on the ground were read with `/data get` before being cleared. [report.json](report.json) has every reading, and [bench-cases.webp](bench-cases.webp) shows the screens.
 
 | Case | What went in | What came back | Result |
 |---|---|---|---|
@@ -16,5 +16,5 @@ A take now re-checks the room for change, as the quote does. On #496's build (`3
 
 ## Not covered here
 - **Companion-compressed stock.** The Compressed Copper Blocks came from `/give`; they're the same item a companion makes.
-- **Batch (shift) takes** in a client. #496's GameTest covers a batch take after the inventory fills.
+- **Batch (shift) takes** in a client are in [compressed-extras-379](../compressed-extras-379/README.md), with nuggets and a tier-2 block. #496's GameTest covers a batch take after the inventory fills.
 - The fuel half of #379 is in [compressed-fuel-379](../compressed-fuel-379/README.md).
