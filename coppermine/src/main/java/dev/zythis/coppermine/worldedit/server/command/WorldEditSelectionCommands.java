@@ -26,6 +26,10 @@ import net.minecraft.world.phys.HitResult;
 
 public final class WorldEditSelectionCommands {
     private static final String[] DIRECTIONS = new String[] { "north", "south", "east", "west", "up", "down" };
+    private static final int MIN_HORIZONTAL = -30_000_000;
+    private static final int MAX_HORIZONTAL = 29_999_999;
+    private static final int MIN_Y = -2048;
+    private static final int MAX_Y = 2047;
 
     private WorldEditSelectionCommands() {
     }
@@ -253,6 +257,10 @@ public final class WorldEditSelectionCommands {
             source.sendFailure(Component.literal("Selection mode is not poly or convex."));
             return 0;
         }
+        if (minY < MIN_Y || minY > MAX_Y || maxY < MIN_Y || maxY > MAX_Y) {
+            source.sendFailure(Component.literal("Y bounds out of range (" + MIN_Y + " .. " + MAX_Y + ")."));
+            return 0;
+        }
 
         if (selection.getMode() == SelectionMode.POLY) {
             selection.getPoly().setYBounds(minY, maxY);
@@ -305,12 +313,12 @@ public final class WorldEditSelectionCommands {
             return 0;
         }
 
-        int minX = selection.getCuboid().getMin().getX();
-        int minY = selection.getCuboid().getMin().getY();
-        int minZ = selection.getCuboid().getMin().getZ();
-        int maxX = selection.getCuboid().getMax().getX();
-        int maxY = selection.getCuboid().getMax().getY();
-        int maxZ = selection.getCuboid().getMax().getZ();
+        long minX = selection.getCuboid().getMin().getX();
+        long minY = selection.getCuboid().getMin().getY();
+        long minZ = selection.getCuboid().getMin().getZ();
+        long maxX = selection.getCuboid().getMax().getX();
+        long maxY = selection.getCuboid().getMax().getY();
+        long maxZ = selection.getCuboid().getMax().getZ();
 
         if (dirText == null) {
             minX -= amount;
@@ -334,8 +342,13 @@ public final class WorldEditSelectionCommands {
             }
         }
 
-        selection.getCuboid().setPos1(new BlockPos(minX, minY, minZ));
-        selection.getCuboid().setPos2(new BlockPos(maxX, maxY, maxZ));
+        if (!isBoxInSelectionBounds(minX, minY, minZ, maxX, maxY, maxZ)) {
+            source.sendFailure(Component.literal("Cannot expand selection by " + amount + ": coordinates out of range."));
+            return 0;
+        }
+
+        selection.getCuboid().setPos1(new BlockPos((int) minX, (int) minY, (int) minZ));
+        selection.getCuboid().setPos2(new BlockPos((int) maxX, (int) maxY, (int) maxZ));
         WorldEditNetwork.sendSelection(player, selection);
         source.sendSuccess(() -> Component.literal("Selection expanded."), false);
         return 1;
@@ -453,7 +466,11 @@ public final class WorldEditSelectionCommands {
             }
         }
 
-        if (!fitsInInt(minX, minY, minZ, maxX, maxY, maxZ) || minX > maxX || minY > maxY || minZ > maxZ) {
+        if (!isBoxInSelectionBounds(minX, minY, minZ, maxX, maxY, maxZ)) {
+            source.sendFailure(Component.literal("Cannot contract selection by " + amount + ": coordinates out of range."));
+            return 0;
+        }
+        if (minX > maxX || minY > maxY || minZ > maxZ) {
             source.sendFailure(Component.literal("Cannot contract selection by " + amount + ": selection would become empty."));
             return 0;
         }
@@ -481,8 +498,9 @@ public final class WorldEditSelectionCommands {
         long dz = (long) direction.getStepZ() * amount;
         BlockPos min = selection.getMin();
         BlockPos max = selection.getMax();
-        if (!fitsInInt(min.getX() + dx, min.getY() + dy, min.getZ() + dz,
-                max.getX() + dx, max.getY() + dy, max.getZ() + dz)) {
+        if (!isBoxInSelectionBounds(min.getX() + dx, min.getY() + dy, min.getZ() + dz,
+                max.getX() + dx, max.getY() + dy, max.getZ() + dz)
+                || !areActiveVerticesInBounds(selection, dx, dy, dz)) {
             source.sendFailure(Component.literal("Cannot shift selection by " + amount + ": coordinates out of range."));
             return 0;
         }
@@ -517,7 +535,7 @@ public final class WorldEditSelectionCommands {
         long maxY = selection.getCuboid().getMax().getY() - sign * dv;
         long maxZ = selection.getCuboid().getMax().getZ() - sign * dh;
 
-        if (!fitsInInt(minX, minY, minZ, maxX, maxY, maxZ)) {
+        if (!isBoxInSelectionBounds(minX, minY, minZ, maxX, maxY, maxZ)) {
             source.sendFailure(Component.literal("Cannot resize selection by " + amount + ": coordinates out of range."));
             return 0;
         }
@@ -532,12 +550,31 @@ public final class WorldEditSelectionCommands {
         return 1;
     }
 
-    private static boolean fitsInInt(long... values) {
-        for (long value : values) {
-            if (value < Integer.MIN_VALUE || value > Integer.MAX_VALUE) {
-                return false;
+    private static boolean areActiveVerticesInBounds(SelectionState selection, long dx, long dy, long dz) {
+        if (selection.getMode() == SelectionMode.POLY) {
+            for (BlockPos pt : selection.getPoly().getPoints()) {
+                if (!isInSelectionBounds(pt.getX() + dx, pt.getY() + dy, pt.getZ() + dz)) {
+                    return false;
+                }
+            }
+        } else if (selection.getMode() == SelectionMode.CONVEX) {
+            for (BlockPos pt : selection.getConvex().getPoints()) {
+                if (!isInSelectionBounds(pt.getX() + dx, pt.getY() + dy, pt.getZ() + dz)) {
+                    return false;
+                }
             }
         }
         return true;
+    }
+
+    private static boolean isInSelectionBounds(long x, long y, long z) {
+        return x >= MIN_HORIZONTAL && x <= MAX_HORIZONTAL
+                && y >= MIN_Y && y <= MAX_Y
+                && z >= MIN_HORIZONTAL && z <= MAX_HORIZONTAL;
+    }
+
+    private static boolean isBoxInSelectionBounds(
+            long minX, long minY, long minZ, long maxX, long maxY, long maxZ) {
+        return isInSelectionBounds(minX, minY, minZ) && isInSelectionBounds(maxX, maxY, maxZ);
     }
 }

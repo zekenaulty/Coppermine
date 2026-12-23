@@ -4,8 +4,11 @@ import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.zythis.coppermine.worldedit.common.WorldEditItems;
 import dev.zythis.coppermine.worldedit.common.selection.SelectionMode;
+import dev.zythis.coppermine.worldedit.common.selection.SelectionState;
+import dev.zythis.coppermine.worldedit.server.WorldEditLimits;
 import dev.zythis.coppermine.worldedit.server.WorldEditRegionOps;
 import dev.zythis.coppermine.worldedit.server.WorldEditServerState;
+import dev.zythis.coppermine.worldedit.server.pattern.BlockMask;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -133,6 +136,15 @@ public class WorldEditSelectionAndRegionGameTests {
         h.assertTrue(run(p, "we sel inset 10 --h") == 0, "over-inset should return 0");
         h.assertTrue(sel.getMin().equals(baseMin) && sel.getMax().equals(baseMax), "failed inset mutated selection");
 
+        // Out-of-bounds resize/shift rejected without mutation
+        sel.setMode(SelectionMode.CUBOID);
+        h.assertTrue(run(p, "we sel shift 2147483647 up") == 0
+            && run(p, "we sel outset 2147483647") == 0
+            && run(p, "we sel expand 2147483647 up") == 0,
+            "extreme shift/outset/expand should return 0");
+        h.assertTrue(sel.getMin().equals(baseMin) && sel.getMax().equals(baseMax),
+            "failed extreme shift/outset/expand mutated selection");
+
         // Non-cuboid mode rejected
         sel.setMode(SelectionMode.POLY);
         h.assertTrue(run(p, "we sel contract 1") == 0 && run(p, "we sel inset 1") == 0 && run(p, "we sel outset 1") == 0,
@@ -254,12 +266,34 @@ public class WorldEditSelectionAndRegionGameTests {
         var polyStats = WorldEditRegionOps.measure(h.getLevel(), sel);
         h.assertTrue(polyStats.totalBlocks() > 0 && polyStats.totalBlocks() < 16,
             "poly selection measure should count only interior cells (< 16), got " + polyStats);
+
+        // Extreme coordinate guard: y == Integer.MAX_VALUE stays outside build height (no chunk load) and must not loop
+        var extreme = new SelectionState();
+        extreme.setMode(SelectionMode.CUBOID);
+        var maxCorner = new BlockPos(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE);
+        extreme.getCuboid().setPos1(maxCorner);
+        extreme.getCuboid().setPos2(maxCorner);
+        var extremeStats = WorldEditRegionOps.measure(h.getLevel(), extreme);
+        h.assertTrue(extremeStats.width() == 1 && extremeStats.height() == 1 && extremeStats.depth() == 1
+            && extremeStats.totalBlocks() == 1 && extremeStats.nonAirBlocks() == 0,
+            "extreme measure mismatch: " + extremeStats);
+        h.assertTrue(WorldEditRegionOps.count(h.getLevel(), extreme, BlockMask.ANY) == 1,
+            "extreme count mismatch");
+        var extremeDist = WorldEditRegionOps.distribution(h.getLevel(), extreme);
+        h.assertTrue(extremeDist.size() == 1 && extremeDist.get(0).count() == 1,
+            "extreme distribution mismatch: " + extremeDist);
         h.succeed();
     }
 
     /** #397: center placement handles odd, even, mixed and negative coordinates and undo restores chests safely. */
     @GameTest(template = "test_room", timeoutTicks = 20)
     public static void centerPlacesExactBlocksForOddEvenNegativeCoordsAndUndoesChests(GameTestHelper h) throws Exception {
+        var maxCorner = new BlockPos(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE);
+        var minCorner = new BlockPos(Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
+        h.assertTrue(WorldEditRegionOps.centerCells(maxCorner, maxCorner).equals(List.of(maxCorner)),
+            "Integer.MAX_VALUE centerCells mismatch");
+        h.assertTrue(WorldEditRegionOps.centerCells(minCorner, minCorner).equals(List.of(minCorner)),
+            "Integer.MIN_VALUE centerCells mismatch");
         h.assertTrue(new HashSet<>(WorldEditRegionOps.centerCells(new BlockPos(0, 0, 0), new BlockPos(4, 4, 4)))
             .equals(Set.of(new BlockPos(2, 2, 2))), "odd center mismatch");
         var evenExpected = new HashSet<BlockPos>();
@@ -323,6 +357,10 @@ public class WorldEditSelectionAndRegionGameTests {
         for (var cmd : List.of("we sel size", "we size", "we count stone", "we distr", "we center stone")) {
             h.assertTrue(run(p, cmd) == 0, "oversized selection command was allowed: " + cmd);
         }
+        h.assertTrue(WorldEditLimits.volume(
+                new BlockPos(-30_000_000, -2048, -30_000_000),
+                new BlockPos(29_999_999, 2047, 29_999_999)) == Long.MAX_VALUE,
+            "WorldEditLimits.volume overflowed instead of saturating");
 
         var noWand = CopperlineGameTests.actor(h.getLevel(), new GameProfile(UUID.randomUUID(), "NoWandSel"));
         var stand = h.absolutePos(new BlockPos(0, 1, 0));

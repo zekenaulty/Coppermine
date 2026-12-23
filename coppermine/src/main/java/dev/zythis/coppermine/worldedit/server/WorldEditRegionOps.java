@@ -285,7 +285,7 @@ public final class WorldEditRegionOps {
     }
 
     /** Bounding dimensions and block counts for a selection (#397). */
-    public record RegionStats(int width, int height, int depth, long totalBlocks, long nonAirBlocks) {
+    public record RegionStats(long width, long height, long depth, long totalBlocks, long nonAirBlocks) {
     }
 
     /** Per-block count entry returned by {@link #distribution} (#397). */
@@ -296,16 +296,16 @@ public final class WorldEditRegionOps {
     public static RegionStats measure(ServerLevel level, SelectionState selection) {
         BlockPos min = selection.getMin();
         BlockPos max = selection.getMax();
-        int width = max.getX() - min.getX() + 1;
-        int height = max.getY() - min.getY() + 1;
-        int depth = max.getZ() - min.getZ() + 1;
+        long width = (long) max.getX() - min.getX() + 1L;
+        long height = (long) max.getY() - min.getY() + 1L;
+        long depth = (long) max.getZ() - min.getZ() + 1L;
         long total = 0;
         long nonAir = 0;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int y = min.getY(); y <= max.getY(); y++) {
-            for (int z = min.getZ(); z <= max.getZ(); z++) {
-                for (int x = min.getX(); x <= max.getX(); x++) {
-                    pos.set(x, y, z);
+        for (long y = min.getY(); y <= max.getY(); y++) {
+            for (long z = min.getZ(); z <= max.getZ(); z++) {
+                for (long x = min.getX(); x <= max.getX(); x++) {
+                    pos.set((int) x, (int) y, (int) z);
                     if (!selection.contains(pos)) {
                         continue;
                     }
@@ -325,10 +325,10 @@ public final class WorldEditRegionOps {
         BlockPos max = selection.getMax();
         long matched = 0;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int y = min.getY(); y <= max.getY(); y++) {
-            for (int z = min.getZ(); z <= max.getZ(); z++) {
-                for (int x = min.getX(); x <= max.getX(); x++) {
-                    pos.set(x, y, z);
+        for (long y = min.getY(); y <= max.getY(); y++) {
+            for (long z = min.getZ(); z <= max.getZ(); z++) {
+                for (long x = min.getX(); x <= max.getX(); x++) {
+                    pos.set((int) x, (int) y, (int) z);
                     if (!selection.contains(pos)) {
                         continue;
                     }
@@ -347,10 +347,10 @@ public final class WorldEditRegionOps {
         BlockPos max = selection.getMax();
         Map<ResourceLocation, Long> counts = new HashMap<>();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int y = min.getY(); y <= max.getY(); y++) {
-            for (int z = min.getZ(); z <= max.getZ(); z++) {
-                for (int x = min.getX(); x <= max.getX(); x++) {
-                    pos.set(x, y, z);
+        for (long y = min.getY(); y <= max.getY(); y++) {
+            for (long z = min.getZ(); z <= max.getZ(); z++) {
+                for (long x = min.getX(); x <= max.getX(); x++) {
+                    pos.set((int) x, (int) y, (int) z);
                     if (!selection.contains(pos)) {
                         continue;
                     }
@@ -375,17 +375,17 @@ public final class WorldEditRegionOps {
         long sumX = (long) min.getX() + max.getX();
         long sumY = (long) min.getY() + max.getY();
         long sumZ = (long) min.getZ() + max.getZ();
-        int x0 = (int) Math.floorDiv(sumX, 2L);
-        int x1 = (int) Math.floorDiv(sumX + 1L, 2L);
-        int y0 = (int) Math.floorDiv(sumY, 2L);
-        int y1 = (int) Math.floorDiv(sumY + 1L, 2L);
-        int z0 = (int) Math.floorDiv(sumZ, 2L);
-        int z1 = (int) Math.floorDiv(sumZ + 1L, 2L);
+        long x0 = Math.floorDiv(sumX, 2L);
+        long x1 = Math.floorDiv(sumX + 1L, 2L);
+        long y0 = Math.floorDiv(sumY, 2L);
+        long y1 = Math.floorDiv(sumY + 1L, 2L);
+        long z0 = Math.floorDiv(sumZ, 2L);
+        long z1 = Math.floorDiv(sumZ + 1L, 2L);
         List<BlockPos> cells = new ArrayList<>(8);
-        for (int y = y0; y <= y1; y++) {
-            for (int z = z0; z <= z1; z++) {
-                for (int x = x0; x <= x1; x++) {
-                    cells.add(new BlockPos(x, y, z));
+        for (long y = y0; y <= y1; y++) {
+            for (long z = z0; z <= z1; z++) {
+                for (long x = x0; x <= x1; x++) {
+                    cells.add(new BlockPos((int) x, (int) y, (int) z));
                 }
             }
         }
