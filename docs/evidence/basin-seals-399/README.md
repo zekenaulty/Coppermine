@@ -37,6 +37,18 @@ All eleven match #414's expectations. Loading order makes no difference while th
 
 #428's hint covers all of this: load 2 chips per dust before cranking, and filter for seals when quantities are uneven or the press is already running.
 
+## Diamonds without a filter
+Run later on `37a37a5f` in the same scene (Superflat, seed 399), with the Blaze Burner kindled. #414 asks that missing items be checked for re-pressed outputs, including quartz and diamond blocks. [report-diamonds.json](report-diamonds.json) has the readings, and [diamond-cases.webp](diamond-cases.webp) shows the basins.
+
+| Case | Loaded | Expected without re-pressing | Got |
+|---|---|---|---|
+| diamond-unfiltered | 16 pellets, then 2 quartz, no filter | 2 diamonds | 2 diamonds |
+| diamond-unfiltered-9 | 72 pellets, then 9 quartz, no filter | 9 diamonds | **1 Diamond Block**: the press compacted the nine diamonds it had made |
+| diamond-spare-quartz | 16 pellets, then 6 quartz, no filter | 2 diamonds and 4 quartz | **2 diamonds and 1 Quartz Block**: the four spare quartz were compacted |
+| diamond-filtered-9 | 72 pellets, then 9 quartz, Diamond filter | 9 diamonds | 9 diamonds |
+| diamond-filtered-spare | 16 pellets, then 6 quartz, Diamond filter | 2 diamonds and 4 quartz | 2 diamonds and 4 quartz |
+
+**Nothing is destroyed:** a Diamond Block is nine diamonds and a Quartz Block four quartz. But an unfiltered press turns finished diamonds into a block. A player who expects diamonds sees them disappear, which fits the original report. A Diamond filter stops it. Whether to accept this, as with the uneven seal loads, or to change it is the owner's call on #399.
+
 ## Not covered here
-- **Diamonds without a filter.** The case without a filter, and the check for re-pressed quartz and diamond blocks, weren't run.
 - **The seal's tooltip and JEI page.** Checking them in each profile is #414's separate "Seal hint" check.
