@@ -126,8 +126,10 @@ public final class WorldEditTransformCommands {
             return;
         }
 
-        PreviewPaste updated = new PreviewPaste(clipboard, preview.targetPos(), preview.templateId());
+        // The preview shows the transformed clipboard through the paste's own --skipAir and --mask.
+        ClipboardData shown = preview.filter().apply(clipboard);
+        PreviewPaste updated = new PreviewPaste(shown, preview.targetPos(), preview.templateId(), preview.filter());
         WorldEditServerState.setPreview(player.getUUID(), updated);
-        WorldEditNetwork.sendPastePreview(player, WorldEditPreviewManager.buildPreviewPayload(preview.targetPos(), clipboard));
+        WorldEditNetwork.sendPastePreview(player, WorldEditPreviewManager.buildPreviewPayload(preview.targetPos(), shown));
     }
 }

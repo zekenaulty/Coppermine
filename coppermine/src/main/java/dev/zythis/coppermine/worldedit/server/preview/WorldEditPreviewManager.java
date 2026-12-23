@@ -36,6 +36,16 @@ public final class WorldEditPreviewManager {
             ClipboardData clipboard,
             BlockPos targetPos,
             ResourceLocation templateId) {
+        return startPreview(player, clipboard, targetPos, templateId, java.util.function.UnaryOperator.identity());
+    }
+
+    /** {@code clipboard} is already filtered; {@code filter} is kept to apply again after a rotate or mirror. */
+    public static boolean startPreview(
+            ServerPlayer player,
+            ClipboardData clipboard,
+            BlockPos targetPos,
+            ResourceLocation templateId,
+            java.util.function.UnaryOperator<ClipboardData> filter) {
         if (clipboard == null || targetPos == null) {
             return false;
         }
@@ -45,7 +55,7 @@ public final class WorldEditPreviewManager {
                 clipboard.getMaxOffset(),
                 clipboard.getBlocks(),
                 clipboard.getPivotOffset());
-        PreviewPaste preview = new PreviewPaste(snapshot, targetPos, templateId);
+        PreviewPaste preview = new PreviewPaste(snapshot, targetPos, templateId, filter);
         WorldEditServerState.setPreview(player.getUUID(), preview);
         WorldEditNetwork.sendPastePreview(player, buildPreviewPayload(targetPos, snapshot));
         return true;
@@ -95,7 +105,7 @@ public final class WorldEditPreviewManager {
 
         BlockPos delta = axisDelta(axis, amount);
         BlockPos newTarget = preview.targetPos().offset(delta);
-        PreviewPaste updated = new PreviewPaste(preview.clipboard(), newTarget, preview.templateId());
+        PreviewPaste updated = new PreviewPaste(preview.clipboard(), newTarget, preview.templateId(), preview.filter());
         WorldEditServerState.setPreview(playerId, updated);
         WorldEditNetwork.sendPastePreview(player, buildPreviewPayload(newTarget, preview.clipboard()));
         return updated;
@@ -114,7 +124,7 @@ public final class WorldEditPreviewManager {
         }
 
         ClipboardData rotated = rotateClipboard(preview.clipboard(), axis, direction);
-        PreviewPaste updated = new PreviewPaste(rotated, preview.targetPos(), preview.templateId());
+        PreviewPaste updated = new PreviewPaste(rotated, preview.targetPos(), preview.templateId(), preview.filter());
         WorldEditServerState.setPreview(playerId, updated);
         WorldEditNetwork.sendPastePreview(player, buildPreviewPayload(preview.targetPos(), rotated));
         return updated;

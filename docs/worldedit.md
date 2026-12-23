@@ -151,15 +151,22 @@ feature id also works, such as a boulder or an ice spike. One undo removes the w
 
 | Command | Effect |
 | --- | --- |
-| `/we copy` | Copies the selection, including block entities. |
+| `/we copy [--mask <mask>]` | Copies the selection, including block entities. With a mask, blocks that don't match are copied as air. |
+| `/we cut [--mask <mask>] [pattern]` | Copies the selection like `copy`, then fills it with the pattern, air by default. With a mask, only matching blocks are copied and replaced. A chest goes into the clipboard with its contents instead of spilling them. One undo puts back the blocks and their contents. |
 | `/we pivot set <selection_min\|selection_center\|player\|look\|target_block>` | Chooses where the clipboard's handle is. |
 | `/we paste` | Pastes at your position or at `ctx origin`. |
 | `/we paste --at here\|look\|pos <x y z>` | Pastes at your position, the block you look at, or exact coordinates. `here` and `look` shift the paste one block on X and Z away from the pivot, so it lands beside the anchor rather than on it; `pos` and `--at <x y z>` are exact. |
-| `/we paste --preview [--at ...]` | Shows a translucent preview and opens the preview panel. |
+| `/we paste --skipAir` | Keeps the existing block wherever the clipboard holds air. After a masked copy or cut, this places only the matched blocks. |
+| `/we paste --mask <mask>` | Places only clipboard blocks that match the mask. |
+| `/we paste --preview [--at ...]` | Shows a translucent preview and opens the preview panel. The preview shows only what the paste will place, also after a `rotate` or `mirror`. |
 | `/we paste confirm`, `/we paste cancel` | Commits or discards the preview. |
 | `/we rotate <yaw90> [pitch90] [roll90]` | Rotates the clipboard about its pivot in quarter turns. A positive yaw turns clockwise when viewed from above. |
 | `/we mirror <xy\|xz\|yz>` | Mirrors the clipboard across a plane through its pivot. |
 | `/we undo [n]`, `/we redo [n]` | Steps through your last 20 operations. |
+
+Paste flags combine and can come in any order, as in `/we paste --at look --skipAir --preview`. The masks match
+upstream WorldEdit's: `copy --mask` and `cut --mask` work like `//copy -m` and `//cut -m`, `--skipAir` like `-a`, and
+`paste --mask` like the `-m` source mask.
 
 Yaw turns and the `xy` and `yz` mirrors also turn facing blocks: stairs, doors, logs and jigsaws. Pitch, roll and the
 `xz` mirror move positions only, because blocks have no states for those turns.
