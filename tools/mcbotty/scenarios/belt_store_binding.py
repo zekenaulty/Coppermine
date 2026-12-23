@@ -7,8 +7,10 @@ python scenarios/belt_store_binding.py run --game-dir runs/qa-client-NAME --evid
     belt_store_all.py does, with the storage key bound to --key (Left Alt unless given), then:
   hint      hover an oak log stack holding Shift: the tooltip names the bound key ("Alt+Shift-click: store in supplies")
   ctrl      Ctrl+Shift-click an oak log stack: nothing is stored, since Ctrl is no longer the storage key
-  key       hold the bound key and Shift, click an oak log stack: only that stack is stored
-  key_all   hold the bound key and Shift, double-click another oak log stack: every oak log stack is stored
+  bound     hold the bound key and Shift, click an oak log stack: only that stack is stored
+  bound_all hold the bound key and Shift, double-click another oak log stack: every oak log stack is stored
+With --key bound to Shift, the hint says the shortcut is off, and Shift-click moves the stack between hotbar and
+inventory as usual: nothing is stored.
 Frames: R*-*.png. report.json holds the player's slot contents after every step.
 """
 import argparse
@@ -70,12 +72,12 @@ def run(session, report, key):
     session.frame("R2-ctrl", 3)
 
     chord(session, first(session, "oak_log"), (key, "key.keyboard.left.shift"), 1)
-    record(session, report, "key")
-    session.frame("R3-key", 3)
+    record(session, report, "bound")
+    session.frame("R3-bound", 3)
 
     chord(session, first(session, "oak_log"), (key, "key.keyboard.left.shift"), 2)
-    record(session, report, "key_all")
-    session.frame("R4-key-all", 3)
+    record(session, report, "bound_all")
+    session.frame("R4-bound-all", 3)
     close(session)
 
 
@@ -92,7 +94,7 @@ def main():
     if not args.evidence:
         parser.error("run needs --evidence")
     session = ui.Session(args.game_dir, args.evidence)
-    report = {"key": args.key}
+    report = {"binding": args.key}
     if session.status().get("in_world"):
         quit_to_title(session)
     session.create_world("482")
