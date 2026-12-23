@@ -196,14 +196,19 @@ Flags and optional numbers can follow the required arguments in either order (fo
 | `/we paste confirm`, `/we paste cancel` | Commits or discards the preview. |
 | `/we rotate <yaw90> [pitch90] [roll90]` | Rotates the clipboard about its pivot in quarter turns. A positive yaw turns clockwise when viewed from above. |
 | `/we mirror <xy\|xz\|yz>` | Mirrors the clipboard across a plane through its pivot. |
+| `/we revolve <count> [x\|y\|z] [--angle <degrees>] [--skipAir]` | Revolves the clipboard into `count` copies around `x`, `y` (default), or `z` through its pivot (default `360°`). Updates an active preview live. |
 | `/we undo [n]`, `/we redo [n]` | Steps through your last 20 operations. |
 
 Paste flags combine and can come in any order, as in `/we paste --at look --skipAir --preview`. The masks match
 upstream WorldEdit's: `copy --mask` and `cut --mask` work like `//copy -m` and `//cut -m`, `--skipAir` like `-a`, and
 `paste --mask` like the `-m` source mask.
 
-Yaw turns and the `xy` and `yz` mirrors also turn facing blocks: stairs, doors, logs and jigsaws. Pitch, roll and the
-`xz` mirror move positions only, because blocks have no states for those turns.
+On `/we revolve`, full-circle (`±360°`) divides evenly by `count` without duplicating the seam; partial arcs divide by
+`count - 1` so both endpoints are placed. Flags work in either order (for example `/we revolve 3 y --skipAir --angle 180`).
+Air never overwrites non-air blocks when copies overlap, and block-entity NBT is cloned for each copy.
+
+Yaw turns, `y`-axis quarter-turn revolves, and the `xy` and `yz` mirrors also turn facing blocks: stairs, doors, logs and
+jigsaws. Pitch, roll, `x`/`z` revolves, and the `xz` mirror move positions only, because blocks have no states for those turns.
 
 The preview panel nudges the paste along one axis by 1, 5 or 10 blocks and turns it a quarter turn about that axis.
 Hold **A** or **D**, and **W** or **S**, to rotate the view around the preview.

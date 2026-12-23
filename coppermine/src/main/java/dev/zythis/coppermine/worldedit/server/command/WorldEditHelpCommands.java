@@ -43,6 +43,7 @@ public final class WorldEditHelpCommands {
                 "/we copy [--mask <mask>], /we cut [--mask <mask>] [pattern]",
                 "/we paste [--at here|look|pos <x y z>] [--skipAir] [--mask <mask>] [--preview]",
                 "/we rotate <yaw90> [pitch90] [roll90], /we mirror <xy|xz|yz>",
+                "/we revolve <count> [x|y|z] [--angle <deg>] [--skipAir]",
                 "/we pivot set <mode>, /we undo [n], /we redo [n]"));
         TOPICS.put("brushes", List.of(
                 "/we brush sphere <pat> <r> [--hollow], /we brush cyl <pat> <r> <h> [--hollow]",
