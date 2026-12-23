@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/dirt",
+  "name": "Dirt",
+  "family": "terrain.soil",
+  "materials": [
+    "soil"
+  ],
+  "identity": "A generic dirt block surface: packed earth with scattered small stones and a few pale root fibers, filling the whole square as an even repeating terrain texture. It has no borders, hardware, or directional features to preserve beyond the natural soil breakup.",
+  "art_direction": {
+    "composition": "A dense mosaic of irregular soil clumps and pebble-sized fragments, with larger rounded mounds breaking across the tile and smaller granular clusters filling the gaps. Keep the surface flat and repetitive, with no single focal feature or scene-like reading.",
+    "palette": "Warm umber, burnt sienna, and muted clay browns, with darker brown recesses and a few lighter dusty highlights. Use tiny muted stone flecks and pale root strands sparingly for contrast.",
+    "details": "Group the shadows into a few broad pockets between clumps, then soften the rest into quiet midtone planes. The texture should feel hand-painted and earthy, with visible but restrained variation from clod to clod.",
+    "character": "Rugged, dry, and natural, like packed farmland soil viewed straight on. More graphic than realistic, but still organic and uneven.",
+    "surface_rhythm": "Keep the clumps varied in size so the pattern repeats without obvious tiling seams.",
+    "accenting": "Use only a few small pale stones and root fibers as accents, never enough to form a pattern."
+  },
+  "preserve": [
+    "Full-square dirt coverage with no empty background.",
+    "Irregular packed-earth clumps and granular fill throughout.",
+    "Small embedded stones and occasional thin root fibers.",
+    "Even, top-down flat read with no perspective or block-edge framing."
+  ],
+  "avoid": [
+    "Do not introduce grass, mud sheen, flowers, or crop rows.",
+    "Do not add cracks, cave-like holes, or large rocks that change the terrain identity.",
+    "Do not make the texture too smooth, sandy, or brick-like."
+  ],
+  "faces": {
+    "minecraft:block/dirt": {
+      "part": "entire surface",
+      "direction": "all sides"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b27a667bc69fcbafaaae688f4b082045a65f1172b37649a04601a5473c91e077",
+    "suggested_materials": [],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "7a3c3998935fca0f1a275c62d91677413fc4b4b145a454676240955f19f79478",
+      "identity": "83a9abdc34f9f50f80d06c39804f6416292d339f88a161878e45dbea812cdf3d",
+      "art_direction": "35c2e9b19c6b9c9b317ba0831d28733e61bf6018e0495c09ef394e238247ca0e",
+      "preserve": "8f6c76feed12d88b9b2b89bceab680d3d152f7dc05f2b1e3c35695aba005abc3",
+      "avoid": "6195d92dbff203a202eb428beaa7510bf113b14f9193c4e5b2dcb22f1f7fbf2c",
+      "faces": "028c29c8df6b17c52a5d053236cb7bd7b42f3bf74326c130c33b2da386eeaf6e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

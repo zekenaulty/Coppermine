@@ -1,0 +1,75 @@
+{
+  "asset": "minecraft:block/oak_door",
+  "name": "Oak Door",
+  "family": "architecture.doors",
+  "materials": [
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "A two-block oak door with a shallow timber frame, a left-side hinge strip, a right-side handle edge, and a four-pane upper window pattern. The lower leaf stays solid with panel divisions, while the upper leaf keeps the window openings and the door item shows the whole closed leaf upright.",
+  "art_direction": {
+    "composition": "A straight-on flat wooden door made of two stacked textures that read as one object when placed together, the upper half with its four panes and the lower half solid boards, with the same framing and side hardware positions.",
+    "palette": "Warm honey oak with deeper brown joints and framing, and cool dark iron for the fittings. Even light; contrast comes from joints and ink, not shadow.",
+    "details": "Two substantial forged iron strap hinges with tapered spear-shaped ends cross the boards from the hinge side, fixed with faceted rivets, and a heavy iron ring pull sits at the handle edge; broad plank faces with hand-planed facets and darker seams between boards.",
+    "character": "A sturdy frontier door with a crafted, clockwork-world feel: practical, familiar, and a little refined by careful joinery. It should feel built rather than ornate, with the wood doing most of the visual work.",
+    "upper_leaf_openings": "The four panes are holes: flat magenta exactly where Image 1 has them, divided by a cross of flat oak bars exactly as wide as the grey bars between the squares, inside a plain oak frame.",
+    "lower_leaf_solidity": "The lower texture is solid boards and frame panels, with crisp darker joints.",
+    "item_icon": "The inventory icon should present the whole closed door as a single upright silhouette, preserving the side hinge strip and the window placement while simplifying tiny wear marks."
+  },
+  "preserve": [
+    "Two stacked textures that together form one oak door.",
+    "Upper half has the window openings; lower half does not.",
+    "Left-side hinge strip and right-side handle/latch placement stay where the original reads them.",
+    "Overall upright rectangular silhouette and centered panel layout.",
+    "The door remains recognizable as a vanilla-style closed door, not an arched or paneled gate."
+  ],
+  "avoid": [
+    "Adding extra windows, knobs, braces, or cutouts not present in the original layout.",
+    "Changing the number or placement of the window panes.",
+    "Making the door look metal, stone, or heavily ornate.",
+    "Glass, a recessed window box, a sill, shadow or blur inside the panes",
+    "Blurred, vignetted or darkened edges",
+    "Introducing perspective, background, text or scene elements"
+  ],
+  "faces": {
+    "minecraft:block/oak_door_bottom": {
+      "part": "Lower door leaf, showing the solid lower panels and frame with no openings.",
+      "direction": "Straight-on front view with the same left hinge and right hardware alignment as the original.",
+      "linked": "minecraft:block/oak_door_top"
+    },
+    "minecraft:block/oak_door_top": {
+      "part": "Upper door leaf, showing the four-pane window openings and surrounding frame.",
+      "direction": "Straight-on front view: the four panes stay flat magenta holes exactly on the magenta squares of Image 1, divided by the cross of bars the original draws; the top rail and frame around them flat oak, and the upper strap hinge crosses the solid rail above the panes, never a pane.",
+      "guide": "guided"
+    },
+    "minecraft:item/oak_door": {
+      "part": "Inventory representation of the full closed door, combining the upper windowed half and lower solid half in one icon.",
+      "direction": "Front-facing upright door icon with the same silhouette and hardware positions; its four panes stay flat magenta holes exactly where the shape has them."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The tiny handle/latch silhouette is very subtle in the source, so keep it minimal but readable rather than highly detailed."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "69a9fd5c677cb4a0b8cb03eb63230543b09e6b8bc39b52b35834413812e024bf",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "9606000b4c3a3fc43787c011b2fd794cd8ca28554d6dc222eb09d365dbd0c5dd",
+      "identity": "f8254285980fa368d0d41017447bec6c59b2d7c350bacd13283024304e278323",
+      "art_direction": "0df4a3029e21d974e75b57ff70820a81e33e7bf2f7465c8f01983be4a4698d75",
+      "preserve": "415ccb546185ab354ce0aadb3ab6c08f92684a59abdaaf8a6390d8a4d2660ae6",
+      "avoid": "523ded8e452b8c1d9771273fd7188c436e437c2aa7e95d511d5da843d5e25610",
+      "faces": "7ac994194a1ba48bf845f109b00fcfa5c30fa5d40b147a07e63ae8eafe4b5194",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "87782b37bb2e1d113b697c5641e1bed6c61463564dbd152e4288d9c4a3bbae2d"
+    }
+  }
+}

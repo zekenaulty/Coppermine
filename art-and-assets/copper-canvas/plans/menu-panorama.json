@@ -1,0 +1,15 @@
+{
+  "about": "Menu art: the title-screen panorama, painted once as a 360-degree view and projected to the six cube faces.",
+  "style": "copper-canvas-v1",
+  "jobs": [
+    {
+      "target": "minecraft:gui/title/background/panorama_0",
+      "kind": "panorama",
+      "brief": "standing on a grassy hill above a small Coppermine settlement at the edge of a river valley. Ahead, a stone-brick and timber workshop with a weathered green copper roof, a turning waterwheel and a tall brick chimney trailing a little smoke; wooden cogwheels and shafts visible in its open side. To the right, a stepped cliff of grey stone over dark slate with copper ore seams and a mine entrance braced with timber. Behind, rolling blocky hills, oak and birch woods and distant mountains. To the left, a winding river with a timber bridge and a few cottages with gardens. Overhead, a soft blue sky with a few painted clouds; underfoot, grass, dirt and a gravel path.",
+      "anchors": [
+        "minecraft:block/stone",
+        "minecraft:block/oak_planks"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "machinery.create",
+  "kind": "guided",
+  "text": "Create machinery: clockwork machines built by hand. Polished wear on contact faces, dark oil in sheltered joints, crisp rivets and chamfers; every part keeps its outline and position from the original, and nothing gains openings, ports or fittings it doesn't have.",
+  "calibrate": 0.5,
+  "about": "calibrate pulls each painting halfway toward Create's own colours, so painted machines sit with unpainted ones."
+}

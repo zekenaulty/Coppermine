@@ -1,0 +1,12 @@
+{
+  "style": "copper-canvas",
+  "about": "#506 test: atlas textures described region by region from the game's model (owner suggestion).",
+  "jobs": [
+    {
+      "object": "create:block/cogwheel"
+    },
+    {
+      "object": "create:block/large_cogwheel"
+    }
+  ]
+}

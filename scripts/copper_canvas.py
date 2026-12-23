@@ -1,0 +1,705 @@
+"""Copper & Canvas (#504): paint textures from a plan into a private master library and build pack editions.
+
+python scripts/copper_canvas.py paint PLAN [--only RESOURCE ...] [--max-requests N] [--budget USD] [--dry-run]
+    Make or reuse one request per job in PLAN (JSON), finish each response offline and save the master.
+python scripts/copper_canvas.py finish PLAN [--only RESOURCE ...]
+    Finish saved responses again (free): after a change to a finish or a guide that is not sent.
+python scripts/copper_canvas.py pack OUT --size N [--only RESOURCE ...] [--name NAME]
+    Write a resource pack folder at N pixels per block from the masters.
+python scripts/copper_canvas.py review OUT [--only RESOURCE ...]
+    A contact sheet of masters: each at 64 px, alone and repeated 2 x 2.
+python scripts/copper_canvas.py textures BLOCK [BLOCK ...]
+    Every texture the blocks' states, partial models and items draw, with size, animation, alpha and tint.
+python scripts/copper_canvas.py log OUT.csv
+    The source log: every texture's kind, where its layout came from (flagging layouts traced from game or mod
+    art), its anchors and its job.
+python scripts/copper_canvas.py ledger
+    Paid requests and their estimated cost in the library's ledger.
+
+The library defaults to D:\\Copperline Assets\\Copper-and-Canvas (COPPER_CANVAS overrides it). Plans and the style
+text live in art-and-assets/copper-canvas. OPENAI_API_KEY is read from the environment only.
+"""
+import argparse
+import io
+import json
+import sys
+import zipfile
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFilter
+
+from art import canvas, canvas_guides as guides, tiling
+from art.descriptions import Art, sha
+
+ROOT = Path(__file__).resolve().parents[1]
+ART = ROOT / "art-and-assets/copper-canvas"
+DEFAULT_STYLE = "copper-canvas"
+CLIENT_JAR = Path.home() / ".gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar"
+MOD_CACHE = ROOT / ".local/mod-cache/coppermine"
+COPPERMINE = ROOT / "coppermine/src/main/resources"
+WRAP = {"tile", "layout", "overlay"}
+PACK_FORMAT = 34
+
+
+class Sources:
+    """Game, mod and Coppermine assets by resource name such as minecraft:block/stone.
+
+    Textures, block models, item models and blockstates are indexed from the client JAR, the pinned mod JARs and
+    Coppermine's own resources; Coppermine's files win over a JAR's.
+    """
+
+    def __init__(self, client_jar=CLIENT_JAR, mod_cache=MOD_CACHE, coppermine=COPPERMINE):
+        self.index = {}
+        jars = [Path(client_jar)] + sorted(Path(mod_cache).glob("*.jar"))
+        for jar in jars:
+            if not jar.is_file():
+                continue
+            with zipfile.ZipFile(jar) as archive:
+                for name in archive.namelist():
+                    if name.startswith("assets/") and name.endswith((".png", ".json", ".mcmeta")):
+                        self.index.setdefault(name, ("jar", jar))
+        for path in Path(coppermine).glob("assets/**/*"):
+            if path.suffix in (".png", ".json", ".mcmeta"):
+                self.index[path.relative_to(coppermine).as_posix()] = ("file", path)
+        self._archives = {}
+
+    @staticmethod
+    def entry(resource, folder="textures", suffix=".png"):
+        namespace, path = resource.split(":", 1)
+        return f"assets/{namespace}/{folder}/{path}{suffix}"
+
+    def raw(self, name):
+        kind, where = self.index[name]
+        if kind == "file":
+            return where.read_bytes()
+        archive = self._archives.get(where)
+        if archive is None:
+            archive = self._archives[where] = zipfile.ZipFile(where)
+        return archive.read(name)
+
+    def read(self, resource, suffix=""):
+        name = self.entry(resource) + suffix
+        return self.raw(name) if name in self.index else None
+
+    def image(self, resource):
+        return Image.open(io.BytesIO(self.read(resource))).convert("RGBA")
+
+    def origin(self, resource):
+        kind, where = self.index[self.entry(resource)]
+        return where.name if kind == "jar" else "coppermine"
+
+    def has(self, resource):
+        return self.entry(resource) in self.index
+
+    def json(self, resource, folder):
+        name = self.entry(resource, folder, ".json")
+        return json.loads(self.raw(name)) if name in self.index else None
+
+    def model_textures(self, model, seen=None):
+        """Textures a model draws, following parents across namespaces."""
+        seen = set() if seen is None else seen
+        if model in seen:
+            return {}, []
+        seen.add(model)
+        data = self.json(model, "models")
+        if data is None:
+            return {}, []
+        slots, elements = {}, []
+        parent = data.get("parent")
+        if parent:
+            slots, elements = self.model_textures(parent if ":" in parent else "minecraft:" + parent, seen)
+        slots = {**slots, **data.get("textures", {})}
+        return slots, data.get("elements", elements)
+
+    def textures_of_model(self, model):
+        slots, elements = self.model_textures(model)
+
+        def settle(value, depth=0):
+            while isinstance(value, str) and value.startswith("#") and depth < 8:
+                value, depth = slots.get(value[1:]), depth + 1
+            return value
+        values = [settle(v) for v in slots.values()]
+        values += [settle(face.get("texture")) for element in elements for face in element.get("faces", {}).values()]
+        found = set()
+        for value in values:
+            if isinstance(value, str) and not value.startswith("#"):
+                found.add(value if ":" in value else "minecraft:" + value)
+        return {t for t in found if self.has(t)}
+
+    def regions(self, texture):
+        """The rectangles of a texture that its namespace's models sample, from their elements' face UVs, as
+        [((x0, y0, x1, y1), "Element faces; ...")] in the texture's pixels, largest first. Faces sharing a
+        rectangle are merged. Faces with no explicit uv (sampled by position) are left out."""
+        namespace = texture.split(":", 1)[0]
+        width = self.image(texture).width
+        found = {}
+        prefix = f"assets/{namespace}/models/"
+        for name in self.index:
+            if not (name.startswith(prefix) and name.endswith(".json")):
+                continue
+            model = f"{namespace}:{name[len(prefix):-5]}"
+            slots, elements = self.model_textures(model)
+            for element in elements:
+                for side, face in element.get("faces", {}).items():
+                    value, depth = face.get("texture"), 0
+                    while isinstance(value, str) and value.startswith("#") and depth < 8:
+                        value, depth = slots.get(value[1:]), depth + 1
+                    if not isinstance(value, str) or (value if ":" in value else "minecraft:" + value) != texture:
+                        continue
+                    if "uv" not in face:
+                        continue
+                    u0, v0, u1, v1 = (round(c * width / 16) for c in face["uv"])
+                    rect = (min(u0, u1), min(v0, v1), max(u0, u1), max(v0, v1))
+                    if rect[2] > rect[0] and rect[3] > rect[1]:
+                        part = (element.get("name") or "part").rstrip("0123456789") or "part"
+                        found.setdefault(rect, {}).setdefault(part, set()).add(side)
+        # Models that share a texture often sample the same surface a pixel apart: merge mostly-overlapping rectangles.
+        area = lambda r: (r[2] - r[0]) * (r[3] - r[1])
+        merged = True
+        while merged:
+            merged = False
+            for one in list(found):
+                for two in list(found):
+                    if one >= two:
+                        continue
+                    overlap = (max(0, min(one[2], two[2]) - max(one[0], two[0]))
+                               * max(0, min(one[3], two[3]) - max(one[1], two[1])))
+                    if overlap >= 0.75 * min(area(one), area(two)):
+                        union = (min(one[0], two[0]), min(one[1], two[1]), max(one[2], two[2]), max(one[3], two[3]))
+                        parts = found.pop(one)
+                        for part, sides in found.pop(two).items():
+                            parts.setdefault(part, set()).update(sides)
+                        for part, sides in found.pop(union, {}).items():
+                            parts.setdefault(part, set()).update(sides)
+                        found[union] = parts
+                        merged = True
+                        break
+                if merged:
+                    break
+        order = ["up", "down", "north", "south", "east", "west"]
+        return [(rect, "; ".join(f"{part} {', '.join(sorted(sides, key=order.index))}"
+                                 for part, sides in sorted(parts.items())))
+                for rect, parts in sorted(found.items(), key=lambda kv: (-area(kv[0]), kv[0]))]
+
+    def textures_of(self, block):
+        """Every texture a block's states, its partial models and its item draw."""
+        namespace, name = block.split(":", 1)
+        models = set()
+        state = self.json(block, "blockstates")
+        if state is not None:
+            stack = [state]
+            while stack:
+                node = stack.pop()
+                if isinstance(node, dict):
+                    for key, value in node.items():
+                        if key == "model" and isinstance(value, str):
+                            models.add(value if ":" in value else "minecraft:" + value)
+                        else:
+                            stack.append(value)
+                elif isinstance(node, list):
+                    stack.extend(node)
+        # Partial models drawn by a block entity renderer sit beside the block's own models.
+        prefix = f"assets/{namespace}/models/block/{name}/"
+        models |= {f"{namespace}:block/{n[len(f'assets/{namespace}/models/'):-5].split('/', 1)[1]}"
+                   for n in self.index if n.startswith(prefix) and n.endswith(".json")}
+        models.add(f"{namespace}:item/{name}")
+        found = set()
+        for model in models:
+            found |= self.textures_of_model(model)
+        return found
+
+
+def style(name=DEFAULT_STYLE, art=None):
+    """The words for one style: its global text plus the shared technical profiles."""
+    art = art or Art(ART)
+    data, source = art.style(name)
+    words = json.loads((art.root / "profiles.json").read_text(encoding="utf-8"))
+    words.update(common=data["text"], scene=data.get("scene", data["text"]), style_id=name, style_source=source,
+                 reference=data.get("reference"), reference_image=data.get("reference_image"))
+    return words
+
+
+def reference_image(words, library):
+    """The style's reference illustration from the private library, at most 1024 wide; None when it has none."""
+    if not words.get("reference_image"):
+        return None
+    path = library.root / words["reference_image"]
+    if not path.is_file():
+        # Never paint a different prompt silently: the style names a reference, so it must be there.
+        raise FileNotFoundError(f"style {words['style_id']} needs its reference image at {path}")
+    image = Image.open(path).convert("RGB")
+    if image.width > 1024:
+        image = image.resize((1024, round(image.height * 1024 / image.width)), Image.LANCZOS)
+    return canvas.png(image)
+
+
+def profile_key(entry):
+    """The technical profile a plan entry is painted with: its kind, or for a door the guide it uses."""
+    if entry["kind"] == "door":
+        return "door_" + entry.get("guide", "silhouette" if entry["target"].startswith("minecraft:") else "guided")
+    return entry["kind"]
+
+
+def recorded_rules(entry, words, art):
+    """The rules a master is painted from, as [layer, source, hash], for stale checks."""
+    key = profile_key(entry)
+    rules = [["style", *words["style_source"]], ["profile", f"profiles.json#{key}", sha(words["kinds"][key])]]
+    if entry.get("object"):
+        rules += [[layer, source, digest] for layer, source, digest, _ in art.rules(entry["object"], entry["target"])]
+    return rules
+
+
+def grey(source):
+    rgb = source.convert("RGB")
+    channels = rgb.split()
+    return channels[0].tobytes() == channels[1].tobytes() == channels[2].tobytes()
+
+
+def build(entry, library, sources, words, art=None):
+    """The request for one plan entry: prompt and labelled images in order. An entry made from a description
+    (it names its object) takes its subject from the description layers instead of a brief."""
+    kind, target = entry["kind"], entry["target"]
+    source = sources.image(target) if sources.has(target) else None
+    tint = entry.get("tint", bool(source is not None and grey(source) and kind != "guided"))
+    parts = [words["scene"] if kind == "panorama" else words["common"], words["kinds"][kind]]
+    images = []
+    if kind == "layout":
+        options = dict(entry.get("layout", {}))
+        images.append(("layout guide", canvas.png(guides.layout(options.pop("name"), **options))))
+    elif kind == "overlay":
+        base = Image.open(library.master_path(entry["base"])).convert("RGB")
+        images.append((f"approved base {entry['base']}", canvas.png(base.resize((1024, 1024), Image.LANCZOS))))
+    elif kind == "guided":
+        images.append((f"layout of {target}", canvas.png(guides.enlarged(source))))
+        if entry.get("boxes"):
+            images.append((f"face legend of {target}", canvas.png(guides.uv_legend(source, entry["boxes"]))))
+            parts.append(words["legend"])
+        elif entry.get("regions"):
+            # Which rectangle is which surface comes from the game's model, never from a guess.
+            found = sources.regions(target)
+            images.append((f"region legend of {target}", canvas.png(guides.region_legend(source, [r for r, _ in found]))))
+            listing = "; ".join(f"{n} = {label} (pixels {r[0]},{r[1]} to {r[2]},{r[3]})"
+                                for n, (r, label) in enumerate(found, 1))
+            parts.append(words["regions"].format(n=len(images), regions=listing))
+    elif kind == "silhouette":
+        images.append((f"silhouette of {target}", canvas.png(guides.silhouette(source))))
+    elif kind == "door":
+        bottom = sources.image(entry["bottom"])
+        key = profile_key(entry)
+        images.append((f"door layout of {target} and {entry['bottom']}", canvas.png(guides.door(source, bottom, key[5:]))))
+        parts[1] = words["kinds"][key]
+    reference = reference_image(words, library) if entry.get("reference", True) else None
+    if reference is not None:
+        images.append((f"style reference {words['reference_image']}", reference))
+        parts.append(words["reference"].format(n=len(images)))
+    for anchor in entry.get("anchors", []):
+        image = Image.open(library.master_path(anchor)).convert("RGB").resize((512, 512), Image.LANCZOS)
+        images.append((f"style anchor {anchor}", canvas.png(image)))
+        parts.append(words["anchor"].format(n=len(images), name=anchor.split("/")[-1].replace("_", " ")))
+    if tint:
+        parts.append(words["tint"])
+    if entry.get("object"):
+        parts += [text for _, _, _, text in (art or Art(ART)).rules(entry["object"], entry["target"])]
+    else:
+        parts.append("Subject: " + entry["brief"])
+    size = {"door": "1024x1536", "panorama": "1536x1024"}.get(kind, "1024x1024")
+    job = canvas.Job(prompt=" ".join(parts), quality=entry.get("quality", "high"), images=images, size=size,
+                     tags={"target": target, "kind": kind})
+    return job, source, tint
+
+
+def finish(entry, raw, source, tint, library, sources):
+    """Turn a response into masters. Returns (resource, master, record) for each texture the job paints."""
+    kind = entry["kind"]
+    painted = Image.open(io.BytesIO(raw)).convert("RGB")
+    if kind == "panorama":
+        wrapped = guides.wrap_horizontally(painted)
+        record = {"kind": kind, "wrap": False, "tint": False, "alpha": False, "calibrate": 0.0, "anchors":
+                  entry.get("anchors", []), "layout": "none"}
+        library.save_master(entry["target"] + "_equirectangular", wrapped, dict(record, kind="panorama-source"))
+        prefix = entry["target"].rsplit("_", 1)[0]
+        return [(face, dict(record), f"{prefix}_{index}")
+                for index, face in enumerate(guides.cube_faces(wrapped, 1024))]
+    if kind == "door":
+        top, bottom = guides.split_door(painted)
+        done = [finish_one(dict(entry, kind="face"), top, source, tint) + (entry["target"],),
+                finish_one(dict(entry, kind="face", target=entry["bottom"]), bottom, sources.image(entry["bottom"]),
+                           tint) + (entry["bottom"],)]
+    else:
+        done = [finish_one(entry, painted, source, tint, library) + (entry["target"],)]
+    for master, record, resource in done:
+        record.update(kind=kind, anchors=entry.get("anchors", []), layout=layout_source(entry, resource, sources))
+    return done
+
+
+def layout_source(entry, resource, sources):
+    """Where a master's layout came from, for the source log."""
+    kind = entry["kind"]
+    if kind == "door":
+        kind = entry.get("guide", "silhouette" if entry["target"].startswith("minecraft:") else "guided")
+    if kind == "guided":
+        return f"traced: enlarged {resource} from {sources.origin(resource)}"
+    if kind == "silhouette":
+        return f"shape only: alpha of {resource} from {sources.origin(resource)}"
+    if kind == "overlay":
+        return f"own base {entry['base']}"
+    if kind == "layout":
+        return f"own guide {entry.get('layout', {}).get('name')}"
+    return "none" 
+
+
+def finish_one(entry, painted, source, tint, library=None):
+    kind = entry["kind"]
+    if kind == "tile":
+        master = canvas.seamless(painted)
+    elif kind == "layout":
+        master = guides.periodic(painted)
+    elif kind == "overlay":
+        base = Image.open(library.master_path(entry["base"])).convert("RGB")
+        master = guides.overlay(base, painted)
+    else:
+        master = painted
+    strength = entry.get("calibrate", 0.6 if entry["target"].startswith("minecraft:") else 0.0)
+    alpha = source is not None and source.getchannel("A").getextrema()[0] < 255
+    if alpha:
+        master = guides.apply_alpha(master, source, 1024)
+    found = guides.checks(master, source)
+    if alpha and kind in ("guided", "silhouette", "face"):  # kinds whose guide is drawn on magenta; door halves are faces
+        # Before any colour change: calibration would shift leftover magenta out of reach and skew its statistics.
+        master = guides.despill(master)
+    if tint or strength:
+        rgb = master.convert("RGB")
+        rgb = guides.neutral(rgb, source) if tint else guides.calibrate(rgb, source, strength)
+        master = guides.apply_alpha(rgb, source, 1024) if alpha else rgb
+    record = {"kind": kind, "wrap": kind in WRAP, "tint": tint, "alpha": alpha, "calibrate": strength, "checks": found}
+    if found["dark_intrusion"] > 0.02 or found["magenta"] > 0.02:
+        # A refill hides a part painted in the wrong place, so large ones are reported for review, never trusted.
+        print(f"check {entry['target']}: {found['dark_intrusion']:.1%} near-black where the game's texture is light, "
+              f"{found['magenta']:.1%} guide magenta refilled; look at it before using it")
+    return master, record
+
+
+def selected(plan, only, art=None):
+    """Plan entries to paint. {"object": ASSET} expands to one entry per face of that object's description; an
+    object with no description is reported and skipped, never described automatically."""
+    entries = []
+    for entry in plan["jobs"]:
+        if entry.get("rejected"):
+            print(f"rejected {entry.get('target') or entry['object']}: {entry['rejected']}")
+        elif "object" in entry and "target" not in entry:
+            try:
+                entries += [dict(e, **{k: v for k, v in entry.items() if k != "object"})
+                            for e in (art or Art(ART)).entries(entry["object"])]
+            except KeyError as exc:
+                print(f"missing description: {exc.args[0]}")
+        elif entry["kind"] not in ("derive", "recolor"):
+            entries.append(entry)
+    return [e for e in entries if not only or e["target"] in only or e.get("object") in only]
+
+
+def retire_rejected(plan, library, art=None, dry_run=False, plan_name=None):
+    """Move the masters a plan painted from its rejected entries into history, so pack can never ship them. An
+    object entry marked rejected retires every face of that object. A master painted by another plan (a repaint
+    of the same texture) is the rejection's replacement and stays."""
+    for entry in plan["jobs"]:
+        if not entry.get("rejected"):
+            continue
+        targets = [entry["target"]] if "target" in entry else \
+            [e["target"] for e in (art or Art(ART)).entries(entry["object"])]
+        for target in targets:
+            record_path = library.master_path(target).with_suffix(".json")
+            if not record_path.is_file():
+                continue
+            if json.loads(record_path.read_text(encoding="utf-8")).get("plan") != plan_name:
+                continue
+            if dry_run:
+                if library.master_path(target).exists():
+                    print(f"would retire rejected master {target} to history")
+            elif library.reject(target, entry["rejected"]):
+                print(f"retired rejected master {target} to history")
+
+
+def register_derived(plan, library):
+    """Record textures built at pack time from another texture's master: ones a mod composes from pieces of
+    another (derive, in derived.json) and colour variants (recolor, in recolored.json)."""
+    found = {}
+    for kind, name in (("derive", "derived.json"), ("recolor", "recolored.json")):
+        path = library.root / name
+        known = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+        for entry in plan["jobs"]:
+            if entry.get("kind") == kind and not entry.get("rejected"):
+                known[entry["target"]] = entry["from"]
+        if known:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(known, indent=2, sort_keys=True), encoding="utf-8")
+        found[kind] = known
+    return found["derive"]
+
+
+def paint(args):
+    library, sources, art = canvas.Library(), Sources(), Art(ART)
+    plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
+    words = style(plan.get("style", DEFAULT_STYLE), art)
+    if not args.dry_run:  # a dry run writes nothing
+        register_derived(plan, library)
+    retire_rejected(plan, library, art, dry_run=args.dry_run, plan_name=Path(args.plan).name)
+    paid, failed = 0, []
+    spent, count = library.spent()
+    print(f"Library {library.root}: {count} paid requests so far, about ${spent:.2f}")
+    for entry in selected(plan, args.only, art):
+        if entry["kind"] == "overlay" and not library.master_path(entry["base"]).is_file():
+            print(f"skip {entry['target']}: paint its base {entry['base']} first")
+            continue
+        if any(not library.master_path(a).is_file() for a in entry.get("anchors", [])):
+            print(f"skip {entry['target']}: an anchor has no master yet")
+            continue
+        if animated(entry["target"], sources) or (entry.get("bottom") and animated(entry["bottom"], sources)):
+            # One square master would freeze the game's frames; animated textures wait for an animation profile.
+            print(f"skip {entry['target']}: animated (frames and .mcmeta need their own profile)")
+            continue
+        job, source, tint = build(entry, library, sources, words, art)
+        saved, new = library.raw(job), False
+        if args.dry_run and saved is not None:
+            print(f"saved {entry['target']} (job {job.name()[:12]})")
+            continue
+        if saved is None:
+            if args.dry_run:
+                print(f"would paint {entry['target']} ({entry['kind']}, {len(job.images)} images, job {job.name()[:12]})")
+                continue
+            if paid >= args.max_requests:
+                print(f"stop: --max-requests {args.max_requests} reached before {entry['target']}")
+                break
+            if spent + 0.06 > args.budget:
+                print(f"stop: --budget ${args.budget:.2f} would be passed before {entry['target']}")
+                break
+            try:
+                saved, new = library.paint(job)
+            except RuntimeError as exc:  # one failed request never stops the run; its job keeps a pending marker
+                failed.append(entry["target"])
+                print(f"failed {entry['target']}: {exc}")
+                continue
+            paid += 1
+            spent, count = library.spent()
+        for master, record, resource in finish(entry, saved, source, tint, library, sources):
+            record.update(job=job.name(), origin=sources.origin(resource) if sources.has(resource) else None,
+                          plan=Path(args.plan).name, style=words["style_id"], object=entry.get("object"),
+                          target=entry["target"], prompt_sha256=sha(job.prompt.encode("utf-8")),
+                          rules=recorded_rules(entry, words, art))
+            path = library.save_master(resource, master, record)
+            note = ""
+            if record["wrap"]:
+                note = " " + tiling.describe(tiling.seam_report(canvas.shrink(master, 64, wrap=True)))
+            print(f"{'painted' if new else 'master'} {resource} -> {path.name}{note}")
+    spent, count = library.spent()
+    print(f"{paid} new paid request(s); library total {count}, about ${spent:.2f}"
+          + (f"; failed: {', '.join(failed)}" if failed else ""))
+    return 1 if failed else 0
+
+
+def refinish(args):
+    library, sources, art = canvas.Library(), Sources(), Art(ART)
+    plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
+    words = style(plan.get("style", DEFAULT_STYLE), art)
+    retire_rejected(plan, library, art, plan_name=Path(args.plan).name)
+    for entry in selected(plan, args.only, art):
+        try:
+            job, source, tint = build(entry, library, sources, words, art)
+        except FileNotFoundError:
+            continue
+        saved = library.raw(job)
+        if saved is None:
+            print(f"not painted: {entry['target']}")
+            continue
+        for master, record, resource in finish(entry, saved, source, tint, library, sources):
+            record.update(job=job.name(), origin=sources.origin(resource) if sources.has(resource) else None,
+                          plan=Path(args.plan).name, style=words["style_id"], object=entry.get("object"),
+                          target=entry["target"], prompt_sha256=sha(job.prompt.encode("utf-8")),
+                          rules=recorded_rules(entry, words, art))
+            library.save_master(resource, master, record)
+            print(f"finished {resource}")
+    return 0
+
+
+def animated(resource, sources):
+    """Whether the game animates this texture: it has an .mcmeta beside it."""
+    return Sources.entry(resource, suffix=".png.mcmeta") in sources.index
+
+
+def masters(library, only=None):
+    for record_path in sorted((library.root / "masters").glob("*/**/*.json")):
+        record = json.loads(record_path.read_text(encoding="utf-8"))
+        if only and record["resource"] not in only:
+            continue
+        yield record, record_path.with_suffix(".png")
+
+
+def edition(image, record, size, source):
+    """One master at one size. Sizes up to 128 get a light sharpening so forms read at game distance."""
+    rgb = canvas.shrink(image.convert("RGB"), size, wrap=record["wrap"])
+    if size <= 128:
+        rgb = rgb.filter(ImageFilter.UnsharpMask(radius=0.8 if size <= 32 else 1.0, percent=70, threshold=1))
+    if record.get("alpha") and source is not None:
+        return guides.apply_alpha(rgb, source, size)
+    return rgb
+
+
+def pack(args):
+    library, sources = canvas.Library(), Sources()
+    out = Path(args.out)
+    written = 0
+    skipped = []
+    for record, path in masters(library, args.only):
+        resource = record["resource"]
+        if not sources.has(resource) or animated(resource, sources):
+            # Only textures the game draws, and only still ones: an animated texture keeps the game's own frames.
+            skipped.append(resource)
+            continue
+        source = sources.image(resource)
+        # A texture keeps its proportion to the game's own: a 32-pixel atlas is twice an ordinary face.
+        width = source.width * args.size // 16
+        if "gui/title/background/" in resource:
+            width = 512 if args.size <= 32 else 1024  # the title panorama is a screen backdrop, not a block face
+        image = edition(Image.open(path), record, width, source)
+        target = out / Sources.entry(resource)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        image.save(target)
+        written += 1
+    derived = library.root / "derived.json"
+    for target_name, base_name in (json.loads(derived.read_text(encoding="utf-8")).items() if derived.is_file() else []):
+        master = library.master_path(base_name)
+        if (args.only and target_name not in args.only and base_name not in args.only) or not master.is_file():
+            continue
+        image = guides.derive(Image.open(master), sources.image(base_name), sources.image(target_name),
+                              sources.image(base_name).width * args.size // 16)
+        target = out / Sources.entry(target_name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        image.save(target)
+        written += 1
+    recolored = library.root / "recolored.json"
+    for target_name, base_name in (json.loads(recolored.read_text(encoding="utf-8")).items() if recolored.is_file() else []):
+        master = library.master_path(base_name)
+        if (args.only and target_name not in args.only and base_name not in args.only) or not master.is_file() \
+                or library.master_path(target_name).is_file() or animated(target_name, sources):
+            continue  # a variant painted in its own right wins over its recolour
+        record = json.loads(master.with_suffix(".json").read_text(encoding="utf-8"))
+        variant = guides.recolor(Image.open(master), sources.image(base_name), sources.image(target_name))
+        target_source = sources.image(target_name)
+        image = edition(variant, dict(record, alpha=target_source.getchannel("A").getextrema()[0] < 255),
+                        target_source.width * args.size // 16, target_source)
+        target = out / Sources.entry(target_name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        image.save(target)
+        written += 1
+    description = f"Copper & Canvas {args.name} ({args.size}x)"
+    (out / "pack.mcmeta").write_text(json.dumps({"pack": {"pack_format": PACK_FORMAT, "description": description}},
+                                                indent=2), encoding="utf-8")
+    print(f"{written} textures at {args.size} px in {out}"
+          + (f"; left to the game: {', '.join(skipped)}" if skipped else ""))
+    return 0
+
+
+def review(args):
+    library = canvas.Library()
+    cells = []
+    for record, path in masters(library, args.only):
+        small = edition(Image.open(path), record, 64, None).convert("RGB")
+        cell = Image.new("RGB", (64 * 3 + 8, 128 + 18), (24, 24, 26))
+        cell.paste(small, (0, 32))
+        cell.paste(tiling.tile(small, 2), (72, 0))
+        ImageDraw.Draw(cell).text((2, 130), record["resource"].split("/")[-1][:30], fill=(230, 230, 230))
+        cells.append(cell)
+    if not cells:
+        print("no masters")
+        return 1
+    columns = 6
+    w, h = cells[0].size
+    sheet = Image.new("RGB", (columns * (w + 6), ((len(cells) + columns - 1) // columns) * (h + 6)), (16, 16, 18))
+    for index, cell in enumerate(cells):
+        sheet.paste(cell, ((index % columns) * (w + 6), (index // columns) * (h + 6)))
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(args.out)
+    print(f"{len(cells)} masters on {args.out}")
+    return 0
+
+
+def textures(args):
+    sources = Sources()
+    found = {}
+    for block in args.blocks:
+        for texture in sorted(sources.textures_of(block)):
+            found.setdefault(texture, []).append(block)
+    for texture, blocks in sorted(found.items()):
+        image = sources.image(texture)
+        meta = sources.read(texture, ".mcmeta")
+        alpha = image.getchannel("A").getextrema()[0] < 255
+        print(f"{texture}  {image.width}x{image.height}{' animated' if meta else ''}{' alpha' if alpha else ''}"
+              f"{' grey' if grey(image) else ''}  <- {', '.join(blocks)}")
+    return 0
+
+
+def source_log(args):
+    """One row per texture in the library: how its layout was found, its anchors and its job."""
+    import csv
+    library, sources = canvas.Library(), Sources()
+    rows = []
+    for record, path in masters(library):
+        layout = record.get("layout", "")
+        rows.append({"texture": record["resource"], "kind": record["kind"], "layout": layout,
+                     "third_party_layout": "yes" if layout.startswith("traced") and not layout.endswith("coppermine")
+                     else "shape" if layout.startswith("shape") else "no",
+                     "anchors": " ".join(record.get("anchors", [])), "job": record.get("job", ""),
+                     "plan": record.get("plan", ""), "sha256": record.get("sha256", "")})
+    derived = library.root / "derived.json"
+    for target, base in (json.loads(derived.read_text(encoding="utf-8")).items() if derived.is_file() else []):
+        if library.master_path(base).is_file():
+            rows.append({"texture": target, "kind": "derive", "layout": f"traced: texel map of {target} from "
+                         f"{sources.origin(target)}", "third_party_layout": "yes", "anchors": base, "job": "",
+                         "plan": "", "sha256": ""})
+    rows.sort(key=lambda r: r["texture"])
+    with open(args.out, "w", newline="", encoding="utf-8") as out:
+        writer = csv.DictWriter(out, fieldnames=list(rows[0]) if rows else ["texture"])
+        writer.writeheader()
+        writer.writerows(rows)
+    traced = sum(r["third_party_layout"] == "yes" for r in rows)
+    print(f"{len(rows)} textures, {traced} with a layout traced from game or mod art -> {args.out}")
+    return 0
+
+
+def ledger(_args):
+    spent, count = canvas.Library().spent()
+    print(f"{count} paid requests, about ${spent:.2f} (estimate from receipts)")
+    return 0
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="copper_canvas")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("paint")
+    p.add_argument("plan")
+    p.add_argument("--only", nargs="+")
+    p.add_argument("--max-requests", type=int, default=1)
+    p.add_argument("--budget", type=float, default=5.0, help="stop before the library's estimated total passes this")
+    p.add_argument("--dry-run", action="store_true")
+    p = sub.add_parser("finish")
+    p.add_argument("plan")
+    p.add_argument("--only", nargs="+")
+    p = sub.add_parser("pack")
+    p.add_argument("out")
+    p.add_argument("--size", type=int, required=True)
+    p.add_argument("--only", nargs="+")
+    p.add_argument("--name", default="pilot")
+    p = sub.add_parser("review")
+    p.add_argument("out")
+    p.add_argument("--only", nargs="+")
+    p = sub.add_parser("log")
+    p.add_argument("out", help="CSV file to write")
+    p = sub.add_parser("textures")
+    p.add_argument("blocks", nargs="+", help="block or item ids such as create:mechanical_press")
+    sub.add_parser("ledger")
+    args = parser.parse_args(argv)
+    return {"paint": paint, "finish": refinish, "pack": pack, "review": review, "ledger": ledger,
+            "textures": textures, "log": source_log}[args.cmd](args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

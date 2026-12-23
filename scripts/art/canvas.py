@@ -1,0 +1,247 @@
+"""Copper & Canvas (#504): durable image jobs, a spend ledger and finishes for a private art library.
+
+A job is one image request: a prompt, its parameters and zero or more labelled input images. Its folder is named by
+the hash of all of that, so the same job is never paid for twice. A saved response is finished offline as often as
+needed: a finish (quilting a seamless face, cutting a sheet) can change without a new request.
+
+The library is private and lives outside Git:
+    blobs/<sha256>.png          every input image, stored once
+    jobs/<hash>/request.json    prompt, parameters and the labelled images
+    jobs/<hash>/raw.png         the response
+    jobs/<hash>/receipt.json    HTTP status, request ID, token usage and the response's SHA-256
+    ledger.jsonl                one line per paid request, with its estimated cost
+    masters/<ns>/<path>.png     the largest finished master of each texture, with a .json record
+
+Costs are estimates from the token counts in each receipt and the published per-token rates below. Check the
+provider's own usage page for the real figure. Keys are read from OPENAI_API_KEY only and never written anywhere.
+"""
+import base64
+import hashlib
+import io
+import json
+import os
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+from art import tiling
+
+# US dollars per token, from the provider's published image-model prices (December 2026).
+RATES = {"image_input": 8e-6, "text_input": 5e-6, "output": 30e-6}
+MODEL = "gpt-image-2.6-sunburst"
+LIBRARY = Path(os.environ.get("COPPER_CANVAS", r"D:\Copperline Assets\Copper-and-Canvas"))
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def encode(value):
+    return json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False).encode("utf-8")
+
+
+def png(image):
+    out = io.BytesIO()
+    image.save(out, "PNG", optimize=True)
+    return out.getvalue()
+
+
+def cost(usage):
+    """Estimated US dollars for one response's usage block."""
+    if not usage:
+        return 0.0
+    details = usage.get("input_tokens_details") or {}
+    image_in = details.get("image_tokens", 0)
+    text_in = details.get("text_tokens", usage.get("input_tokens", 0) - image_in)
+    return image_in * RATES["image_input"] + text_in * RATES["text_input"] + usage.get("output_tokens", 0) * RATES["output"]
+
+
+@dataclass
+class Job:
+    """One request. images: (label, png bytes) pairs, sent in order as Image 1, Image 2 and so on."""
+    prompt: str
+    quality: str = "high"
+    size: str = "1024x1024"
+    images: list = field(default_factory=list)
+    model: str = MODEL
+    tags: dict = field(default_factory=dict)
+
+    def params(self):
+        return {"model": self.model, "prompt": self.prompt, "quality": self.quality, "size": self.size, "n": 1}
+
+    def record(self):
+        return {"params": self.params(), "images": [{"label": label, "sha256": digest(data)}
+                                                     for label, data in self.images], "tags": self.tags}
+
+    def name(self):
+        # Tags describe the job for people; they do not change what is asked for, so they are not hashed.
+        record = self.record()
+        record.pop("tags")
+        return digest(encode(record))
+
+
+def request(job, key, timeout=(15, 420)):
+    """One request with no retries, redirects or alternate hosts. Returns the PNG bytes and a receipt."""
+    import requests
+
+    headers = {"Authorization": "Bearer " + key}
+    if job.images:
+        files = [("image[]", (f"image-{index + 1}.png", data, "image/png"))
+                 for index, (_, data) in enumerate(job.images)]
+        call = dict(data=job.params(), files=files)
+        endpoint = "edits"
+    else:
+        call = dict(json=job.params())
+        endpoint = "generations"
+    started = time.monotonic()
+    try:
+        response = requests.post("https://api.openai.com/v1/images/" + endpoint, headers=headers, timeout=timeout,
+                                 allow_redirects=False, **call)
+    except requests.RequestException as exc:
+        # The reason and timing help tell a dropped upload from a dropped generation; neither carries the key.
+        reason = str(exc).replace("\n", " ")[:200]
+        raise RuntimeError(f"Image request interrupted ({type(exc).__name__} after "
+                           f"{time.monotonic() - started:.0f}s: {reason}), outcome unknown") from None
+    receipt = {"http_status": response.status_code, "request_id": response.headers.get("x-request-id"),
+               "seconds": round(time.monotonic() - started, 1), "endpoint": endpoint}
+    if response.status_code != 200:
+        try:
+            receipt["error"] = response.json().get("error", {}).get("message", "")[:400]
+        except ValueError:
+            pass
+        raise RuntimeError(f"Image API returned {receipt}")
+    body = response.json()
+    receipt["usage"] = body.get("usage")
+    return base64.b64decode(body["data"][0]["b64_json"], validate=True), receipt
+
+
+class Library:
+    def __init__(self, root=LIBRARY):
+        self.root = Path(root)
+
+    def folder(self, job):
+        return self.root / "jobs" / job.name()
+
+    def raw(self, job):
+        path = self.folder(job) / "raw.png"
+        return path.read_bytes() if path.is_file() else None
+
+    def spent(self):
+        """Estimated dollars and the number of paid requests in this library's ledger."""
+        path = self.root / "ledger.jsonl"
+        if not path.is_file():
+            return 0.0, 0
+        rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        return sum(row["usd"] for row in rows), len(rows)
+
+    def paint(self, job, key=None, *, allow=True):
+        """The saved response, or one new paid request when allow is true. Returns (png bytes, paid)."""
+        folder = self.folder(job)
+        saved = self.raw(job)
+        if saved is not None:
+            return saved, False
+        if not allow:
+            raise RuntimeError(f"Not painted yet and no request allowed: {folder.name[:12]}")
+        key = key or os.environ.get("OPENAI_API_KEY", "").strip()
+        if not key:
+            raise RuntimeError("Set OPENAI_API_KEY in the environment for a paid request.")
+        folder.mkdir(parents=True, exist_ok=True)
+        blobs = self.root / "blobs"
+        blobs.mkdir(parents=True, exist_ok=True)
+        for _, data in job.images:
+            blob = blobs / f"{digest(data)}.png"
+            if not blob.exists():
+                blob.write_bytes(data)
+        (folder / "request.json").write_bytes(encode(job.record()))
+        pending = folder / "pending"
+        if pending.exists():
+            raise RuntimeError(f"An earlier request for {folder.name[:12]} has an unknown outcome. Check usage first, "
+                               f"then delete {pending} to try again.")
+        pending.write_text(time.strftime("%Y-%m-%dT%H:%M:%S"), encoding="utf-8")
+        data, receipt = request(job, key)
+        receipt["sha256"] = digest(data)
+        (folder / "raw.png").write_bytes(data)
+        (folder / "receipt.json").write_bytes(encode(receipt))
+        row = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "job": folder.name, "model": job.model,
+               "quality": job.quality, "size": job.size, "images": len(job.images), "usage": receipt.get("usage"),
+               "usd": round(cost(receipt.get("usage")), 5), "tags": job.tags}
+        with (self.root / "ledger.jsonl").open("a", encoding="utf-8") as ledger:
+            ledger.write(json.dumps(row, sort_keys=True) + "\n")
+        pending.unlink()
+        return data, True
+
+    def master_path(self, resource):
+        namespace, path = resource.split(":", 1)
+        return self.root / "masters" / namespace / f"{path}.png"
+
+    @staticmethod
+    def history_name(history, stem, suffix=""):
+        """A history name no earlier entry has: saves within one second get -2, -3 and so on."""
+        base = f"{stem}-{time.strftime('%Y%m%d-%H%M%S')}"
+        name, n = base + suffix, 1
+        while any((history / f"{name}{ext}").exists() for ext in (".png", ".json", ".txt")):
+            n += 1
+            name = f"{base}-{n}{suffix}"
+        return name
+
+    def reject(self, resource, reason):
+        """Move a rejected master out of masters/ into history/ with a -rejected note, so no edition ships it.
+        Returns whether there was a master to move."""
+        target = self.master_path(resource)
+        if not target.exists():
+            return False
+        history = self.root / "history" / target.relative_to(self.root / "masters").parent
+        history.mkdir(parents=True, exist_ok=True)
+        name = self.history_name(history, target.stem, "-rejected")
+        target.replace(history / f"{name}.png")
+        if target.with_suffix(".json").exists():
+            target.with_suffix(".json").replace(history / f"{name}.json")
+        (history / f"{name}.txt").write_text(f"Rejected: {reason}\n", encoding="utf-8")
+        return True
+
+    def save_master(self, resource, image, record):
+        target = self.master_path(resource)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        data = png(image)
+        record = dict(record, resource=resource, size=list(image.size), sha256=digest(data),
+                      saved=time.strftime("%Y-%m-%dT%H:%M:%S"))
+        previous = target.with_suffix(".json")
+        if target.exists():
+            # Keep every earlier master beside the new one; nothing approved is ever overwritten silently.
+            history = self.root / "history" / target.relative_to(self.root / "masters").parent
+            history.mkdir(parents=True, exist_ok=True)
+            name = self.history_name(history, target.stem)
+            target.replace(history / f"{name}.png")
+            if previous.exists():
+                previous.replace(history / f"{name}.json")
+        target.write_bytes(data)
+        previous.write_bytes(encode(record))
+        return target
+
+
+def seamless(image, band=0.125):
+    """Make one non-repeating painting tile in both directions by quilting it against itself.
+
+    The right band is laid over the left and the two are joined along the cyclic path where they agree best, then
+    the same down the image. The result is smaller by one band on each axis and wraps exactly; a broad periodic
+    smoothing removes any remaining difference in tone across the wrap.
+    """
+    rgb = np.asarray(image.convert("RGB"), dtype=np.float64)
+    size = rgb.shape[0]
+    width = max(16, int(round(size * band)))
+    x, _ = tiling._quilt_axis(rgb, rgb.shape[1] - width, 0, width)
+    y, _ = tiling._quilt_axis(np.transpose(x, (1, 0, 2)), x.shape[0] - width, 0, width)
+    result = Image.fromarray(np.clip(np.transpose(y, (1, 0, 2)) + .5, 0, 255).astype(np.uint8))
+    return tiling.make_periodic(result)
+
+
+def shrink(image, size, *, wrap):
+    """Resize a master to an edition. Repeating faces resample across their wrap; others clamp at the edge."""
+    if image.size == (size, size):
+        return image.copy()
+    if wrap:
+        return tiling.wrap_resize(image.convert("RGB"), size)
+    return image.resize((size, size), Image.LANCZOS, reducing_gap=3.0)

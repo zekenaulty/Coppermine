@@ -1,0 +1,18 @@
+{
+  "about": "#506 pilot: four objects painted from their saved descriptions in the approved style.",
+  "style": "copper-canvas",
+  "jobs": [
+    {
+      "object": "minecraft:block/dirt"
+    },
+    {
+      "object": "minecraft:block/oak_door"
+    },
+    {
+      "object": "create:block/mechanical_press"
+    },
+    {
+      "object": "coppermine:block/integrated_kiln"
+    }
+  ]
+}

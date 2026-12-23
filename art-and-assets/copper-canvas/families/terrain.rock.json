@@ -1,0 +1,5 @@
+{
+  "id": "terrain.rock",
+  "kind": "tile",
+  "text": "Natural rock that covers large areas: an even repeating surface with no landmark, border, hardware or built ornament."
+}
