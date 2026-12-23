@@ -16,8 +16,8 @@ import zipfile
 
 from PIL import Image
 from art.mod_sources import load_sources, mod_jars, resource
-from art import door_sheets
-from art.texture_sheets import Tile, digest, palette, prepare, request_image, split
+from art import door_sheets, tiling
+from art.texture_sheets import Tile, digest, palette, png, prepare, request_image, split
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -82,10 +82,49 @@ def validate(tile, data):
             raise ValueError(f"Changed cutout mask for {tile.name}")
 
 
+def tileable(tile):
+    """One static, opaque, square face. Cutouts and animations keep the sheet workflow."""
+    return tile.frames == 1 and tile.metadata is None and tile.alpha().getextrema() == (255, 255)
+
+
+def tiling_reference(args, namespace, tile):
+    """Earlier art to restyle, never a vanilla sprite. Returns PNG bytes and where they came from."""
+    if args.tiling_reference:
+        entry = f"assets/{namespace}/textures/block/{tile.name}.png"
+        if args.tiling_reference.is_dir():
+            path = args.tiling_reference / entry
+            if path.is_file():
+                return path.read_bytes(), "reference"
+        else:
+            with zipfile.ZipFile(args.tiling_reference) as pack:
+                if entry in pack.namelist():
+                    return pack.read(entry), "reference"
+    if namespace != "minecraft" and tile.source is not None:
+        return png(tile.source), "source"
+    return None, None
+
+
+def finish_tiling(folder, spec, tile):
+    """Cut the seamless face from a saved response and record its 2x2 seam check."""
+    final, master, info = tiling.finish((folder / "raw.png").read_bytes(), spec["tiling"]["mode"])
+    final.putalpha(tile.alpha())
+    data = png(final)
+    save(folder / "seam.json", encode(info))
+    save(folder / "master.png", png(master))
+    save(folder / "preview.png", png(tiling.preview(final)))
+    print(f"Seam check {tile.name}: {tiling.describe(info['seam'])}", flush=True)
+    return data, info["seam"]["result"]
+
+
 def publish(work, job, tiles):
     folder = work / "jobs" / job
-    raw = (folder / "raw.png").read_bytes()
-    outputs = list(split(raw, tiles))
+    spec = read(folder / "request.json")
+    seams = {}
+    if "tiling" in spec:
+        data, seams[tiles[0].name] = finish_tiling(folder, spec, tiles[0])
+        outputs = [(tiles[0], data)]
+    else:
+        outputs = list(split((folder / "raw.png").read_bytes(), tiles))
     for tile, data in outputs:
         validate(tile, data)
     for tile, data in outputs:
@@ -93,8 +132,10 @@ def publish(work, job, tiles):
         if target.exists() and target.read_bytes() != data:
             raise ValueError(f"Keeping existing {target}. Resolve this conflict before continuing.")
         save(target, data)
-        save(target.with_suffix(".json"), encode(dict(source=tile.fingerprint, job=job,
-                                                     output=digest(data))))
+        record = dict(source=tile.fingerprint, job=job, output=digest(data))
+        if tile.name in seams:
+            record["seam"] = seams[tile.name]
+        save(target.with_suffix(".json"), encode(record))
 
 
 def recover(work, root):
@@ -115,10 +156,21 @@ def recover(work, root):
 
 
 def execute(work, tiles, args, colors, namespace):
-    params, guide = prepare(tiles, colors, args.brief, args.model, args.quality,
-                            use_guide=namespace != "minecraft")
+    if args.tiling:
+        tile = tiles[0]
+        data, origin = tiling_reference(args, namespace, tile)
+        reference = Image.open(io.BytesIO(data)) if data else None
+        params, guide = tiling.request(tile.name.replace("_", " ").replace("/", " "), args.brief,
+                                       args.model, args.quality, mode=args.tiling,
+                                       reference=reference, seed=f"{namespace}:{tile.name}")
+        extra = dict(tiling=dict(mode=args.tiling, version=tiling.VERSION, origin=origin,
+                                 reference=digest(data) if data else None))
+    else:
+        params, guide = prepare(tiles, colors, args.brief, args.model, args.quality,
+                                use_guide=namespace != "minecraft")
+        extra = {}
     spec = dict(params=params, guide=digest(guide) if guide else None,
-                tiles=[dict(name=t.name, source=t.fingerprint) for t in tiles])
+                tiles=[dict(name=t.name, source=t.fingerprint) for t in tiles], **extra)
     job = digest(encode(spec))
     folder = work / "jobs" / job
     raw = folder / "raw.png"
@@ -429,7 +481,17 @@ def plan(args, libraries):
                 print(f"Source changed, preserving existing artwork: {ns}:{name}")
             elif status == "Review":
                 print(f"Review {ns}:{name} - {lib.review[name]}")
-        sheets = list(batches(missing, lib.blocks, args.block))
+        if args.tiling:
+            for tile in [t for t in missing if not tileable(t)]:
+                print(f"Not a static opaque face, left for sheets: {ns}:{tile.name}")
+            missing = [t for t in missing if tileable(t)]
+            if args.tiling == "periodic":
+                for tile in [t for t in missing if not tiling_reference(args, ns, t)[0]]:
+                    print(f"No reference to restyle, use --tiling-reference or cells: {ns}:{tile.name}")
+                missing = [t for t in missing if tiling_reference(args, ns, t)[0]]
+            sheets = [[tile] for tile in missing]
+        else:
+            sheets = list(batches(missing, lib.blocks, args.block))
         print(f"{ns}: {len(lib.models)} models, {len(selected)} selected, "
               f"{len(selected & lib.covered.keys())} patched, {len(missing)} missing "
               f"({sum(t.source is None for t in missing)} without art), {len(sheets)} sheet(s).")
@@ -439,6 +501,9 @@ def plan(args, libraries):
             jobs.append((lib, tiles))
             if args.action == "plan":
                 mode = "edit" if ns != "minecraft" and tiles[0].source else "generate"
+                if args.tiling:
+                    origin = tiling_reference(args, ns, tiles[0])[1]
+                    mode = f"tile {args.tiling}" + (f" from {origin}" if origin else "")
                 print(f"  {mode}  " + ", ".join(t.name for t in tiles))
     return jobs
 
@@ -489,7 +554,16 @@ def main(argv=None):
     parser.add_argument("--assets", type=Path, default=ASSETS, help="Root of the coppermine namespace")
     parser.add_argument("--out", type=Path, default=WORK, help="Local results, receipts and zip")
     parser.add_argument("--style-pack", type=Path, help="Local PureBDcraft 64x archive")
+    parser.add_argument("--tiling", choices=["periodic", "cells"],
+                        help="One seamless face per request: restyle a repeated reference, or "
+                             "paint self-contained cells with mortar on every edge")
+    parser.add_argument("--tiling-reference", type=Path,
+                        help="Earlier pack ZIP or folder whose same-named faces periodic mode restyles")
     args = parser.parse_args(argv)
+    if args.tiling and (args.action not in ("plan", "build") or args.sheet_plan or args.workshop):
+        parser.error("Use --tiling with plan or build")
+    if args.tiling_reference and args.tiling != "periodic":
+        parser.error("--tiling-reference requires --tiling periodic")
     if args.workshop and (args.mode != "original" or args.action != "pack" or args.sheet_plan):
         parser.error("Use --workshop separately with pack --mode original")
     if args.sheet_plan or args.sheet_art:

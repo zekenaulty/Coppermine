@@ -1,0 +1,314 @@
+{
+  "minecraft:cobblestone": {
+    "after": {
+      "axes": {
+        "x": {
+          "drift": {
+            "baseline": 20.022,
+            "jump": 3.704,
+            "ratio": 0.185
+          },
+          "seam": {
+            "grid": 1,
+            "ratio": 0.6,
+            "seam": 9.634,
+            "strongest": 31.76,
+            "typical": 16.062
+          }
+        },
+        "y": {
+          "drift": {
+            "baseline": 27.549,
+            "jump": 17.53,
+            "ratio": 0.636
+          },
+          "seam": {
+            "grid": 1,
+            "ratio": 0.568,
+            "seam": 11.712,
+            "strongest": 36.294,
+            "typical": 20.619
+          }
+        }
+      },
+      "drift": 0.636,
+      "drift_limit": 1.8,
+      "limit": 1.6,
+      "result": "pass",
+      "size": 64,
+      "worst": 0.6
+    },
+    "before": {
+      "axes": {
+        "x": {
+          "drift": {
+            "baseline": 11.051,
+            "jump": 10.526,
+            "ratio": 0.952
+          },
+          "seam": {
+            "grid": 1,
+            "ratio": 3.076,
+            "seam": 24.147,
+            "strongest": 18.866,
+            "typical": 7.851
+          }
+        },
+        "y": {
+          "drift": {
+            "baseline": 15.476,
+            "jump": 5.694,
+            "ratio": 0.368
+          },
+          "seam": {
+            "grid": 1,
+            "ratio": 1.832,
+            "seam": 18.331,
+            "strongest": 16.258,
+            "typical": 10.004
+          }
+        }
+      },
+      "drift": 0.952,
+      "drift_limit": 1.8,
+      "limit": 1.6,
+      "result": "fail",
+      "size": 64,
+      "worst": 3.076
+    }
+  },
+  "minecraft:deepslate": {
+    "after": {
+      "axes": {
+        "x": {
+          "drift": {
+            "baseline": 3.171,
+            "jump": 0.875,
+            "ratio": 0.276
+          },
+          "seam": {
+            "grid": 1,
+            "ratio": 0.458,
+            "seam": 3.644,
+            "strongest": 11.626,
+            "typical": 7.951
+          }
+        },
+        "y": {
+          "drift": {
+            "baseline": 10.327,
+            "jump": 4.484,
+            "ratio": 0.434
+          },
+          "seam": {
+            "grid": 1,
+            "ratio": 0.621,
+            "seam": 16.599,
+            "strongest": 41.252,
+            "typical": 26.722
+          }
+        }
+      },
+      "drift": 0.434,
+      "drift_limit": 1.8,
+      "limit": 1.6,
+      "result": "pass",
+      "size": 64,
+      "worst": 0.621
+    },
+    "before": {
+      "axes": {
+        "x": {
+          "drift": {
+            "baseline": 2.425,
+            "jump": 3.615,
+            "ratio": 1.491
+          },
+          "seam": {
+            "grid": 1,
+            "ratio": 3.09,
+            "seam": 13.287,
+            "strongest": 5.921,
+            "typical": 4.3
+          }
+        },
+        "y": {
+          "drift": {
+            "baseline": 8.007,
+            "jump": 6.997,
+            "ratio": 0.874
+          },
+          "seam": {
+            "grid": 1,
+            "ratio": 1.47,
+            "seam": 20.878,
+            "strongest": 20.914,
+            "typical": 14.2
+          }
+        }
+      },
+      "drift": 1.491,
+      "drift_limit": 1.8,
+      "limit": 1.6,
+      "result": "fail",
+      "size": 64,
+      "worst": 3.09
+    }
+  },
+  "minecraft:dirt": {
+    "after": {
+      "axes": {
+        "x": {
+          "drift": {
+            "baseline": 6.883,
+            "jump": 6.266,
+            "ratio": 0.91
+          },
+          "seam": {
+            "grid": 1,
+            "ratio": 0.468,
+            "seam": 4.6,
+            "strongest": 16.8,
+            "typical": 9.836
+          }
+        },
+        "y": {
+          "drift": {
+            "baseline": 15.059,
+            "jump": 1.074,
+            "ratio": 0.071
+          },
+          "seam": {
+            "grid": 1,
+            "ratio": 0.534,
+            "seam": 7.533,
+            "strongest": 19.037,
+            "typical": 14.116
+          }
+        }
+      },
+      "drift": 0.91,
+      "drift_limit": 1.8,
+      "limit": 1.6,
+      "result": "pass",
+      "size": 64,
+      "worst": 0.534
+    },
+    "before": {
+      "axes": {
+        "x": {
+          "drift": {
+            "baseline": 3.982,
+            "jump": 3.577,
+            "ratio": 0.898
+          },
+          "seam": {
+            "grid": 1,
+            "ratio": 1.8,
+            "seam": 9.345,
+            "strongest": 9.052,
+            "typical": 5.192
+          }
+        },
+        "y": {
+          "drift": {
+            "baseline": 9.605,
+            "jump": 2.829,
+            "ratio": 0.295
+          },
+          "seam": {
+            "grid": 1,
+            "ratio": 1.723,
+            "seam": 10.215,
+            "strongest": 9.296,
+            "typical": 5.93
+          }
+        }
+      },
+      "drift": 0.898,
+      "drift_limit": 1.8,
+      "limit": 1.6,
+      "result": "fail",
+      "size": 64,
+      "worst": 1.8
+    }
+  },
+  "minecraft:oak_planks": {
+    "after": {
+      "axes": {
+        "x": {
+          "drift": {
+            "baseline": 9.686,
+            "jump": 8.964,
+            "ratio": 0.925
+          },
+          "seam": {
+            "grid": 1,
+            "ratio": 0.672,
+            "seam": 4.299,
+            "strongest": 32.49,
+            "typical": 6.4
+          }
+        },
+        "y": {
+          "drift": {
+            "baseline": 47.671,
+            "jump": 14.396,
+            "ratio": 0.302
+          },
+          "seam": {
+            "grid": 1,
+            "ratio": 0.452,
+            "seam": 8.619,
+            "strongest": 109.357,
+            "typical": 19.066
+          }
+        }
+      },
+      "drift": 0.925,
+      "drift_limit": 1.8,
+      "limit": 1.6,
+      "result": "pass",
+      "size": 64,
+      "worst": 0.672
+    },
+    "before": {
+      "axes": {
+        "x": {
+          "drift": {
+            "baseline": 5.926,
+            "jump": 2.124,
+            "ratio": 0.358
+          },
+          "seam": {
+            "grid": 1,
+            "ratio": 3.22,
+            "seam": 14.76,
+            "strongest": 26.879,
+            "typical": 4.584
+          }
+        },
+        "y": {
+          "drift": {
+            "baseline": 33.264,
+            "jump": 43.096,
+            "ratio": 1.296
+          },
+          "seam": {
+            "grid": 1,
+            "ratio": 3.492,
+            "seam": 42.967,
+            "strongest": 103.892,
+            "typical": 12.306
+          }
+        }
+      },
+      "drift": 1.296,
+      "drift_limit": 1.8,
+      "limit": 1.6,
+      "result": "fail",
+      "size": 64,
+      "worst": 3.492
+    }
+  }
+}
