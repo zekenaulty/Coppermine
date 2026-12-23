@@ -1,0 +1,258 @@
+"""#390: a Project Table remembers its Find search until it is cleared or the player logs out.
+
+python scenarios/project_find_memory.py --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR
+Start it at the title screen, or in any world (it saves and quits first). It makes a Creative Superflat world
+(seed 390) with a placed Project Table at (0, -60, 3), fitted with a Barrel Drawer and stocked with oak log, oak
+planks, stone, birch log, dark oak planks and cobblestone. Find "oak" should leave the three oak items.
+
+Placed table, in order (each step records whether Find is open and which items the drawer shows):
+  typed        Find, then type "oak"
+  jei          R over the oak log opens JEI's recipe view; Escape returns
+  sides        More… > Item sides, then ‹ Tasks > Workbench
+  reopened     close the table, put oak saplings in the drawer, open it again: the search applies to them
+  right_click  right-click the Find field: the search clears, Find stays open
+  after_clear  close and reopen: the whole drawer, Find closed
+  rejoined     Find "oak" again, Save and Quit, rejoin, open: the whole drawer, Find closed
+Belt workbench, in survival: crouch-use the placed table holding a Project Table, then a Barrel Drawer, with a Work
+Belt in the off hand; swap the belt to the main hand (F) and use it, which opens the belt's workbench, the same
+table E opens when the belt is worn. Shift-click oak log, oak planks, stone and birch log into its drawer, Find
+"oak", close, use the belt again:
+  worn_typed, worn_reopened
+Frames: P*-*.png. report.json holds every step.
+"""
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import mcbotty  # noqa: E402
+import ui  # noqa: E402
+from field_manual import say  # noqa: E402
+from origin_waypoint import quit_to_title  # noqa: E402
+from storage_kit_repaint import rejoin  # noqa: E402
+
+T = "0 -60 3"
+STOCK = (("oak_log", 5), ("oak_planks", 12), ("stone", 20), ("birch_log", 3), ("dark_oak_planks", 4), ("cobblestone", 30))
+AIM = "tp @s 0.5 -60 1.5 0 29.2"
+TABLE = "ProjectTableScreen"
+
+
+def widgets(session):
+    return list(mcbotty.walk(session.screen()))
+
+
+def find_box(session):
+    return next((w for _, w in widgets(session) if mcbotty.label_of(w).startswith("Find drawer")), None)
+
+
+def view(session):
+    """Whether Find is open, the focused widget, and the items the drawer shows (short ids)."""
+    screen = session.screen()
+    box = next((w for _, w in mcbotty.walk(screen) if mcbotty.label_of(w).startswith("Find drawer")), None)
+    return {"screen": (screen.get("class") or "").split(".")[-1],
+            "find_open": bool(box and box.get("visible")),
+            "focused": (screen.get("focused_class") or "").split(".")[-1],
+            "shown": sorted({s["item"]["id"].split(":")[1] for s in screen.get("slots", [])
+                             if s.get("active") and not s["item"]["empty"]})}
+
+
+def close(session):
+    for _ in range(3):
+        if not session.screen_class():
+            return
+        session.act("close", "raw-key", "key.keyboard.escape", "click")
+        time.sleep(0.6)
+
+
+def open_table(session):
+    session.act("open", "command", AIM)
+    time.sleep(0.8)
+    session.act("open", "key", "key.use", "click")
+    time.sleep(1.5)
+    if not session.screen_class().endswith(TABLE):
+        raise SystemExit(f"the Project Table did not open: {session.screen_class()}")
+
+
+def find(session, text):
+    """Type text into Find: open it with its button, or, if a remembered search already shows it, select its text."""
+    box = find_box(session)
+    if box and box.get("visible"):
+        session.act("find", "mouse", "click", "--x", box["x"] + 20, "--y", box["y"] + 6)
+        time.sleep(0.3)
+        session.act("find", "raw-key", "key.keyboard.left.control", "down")
+        session.act("find", "raw-key", "key.keyboard.a", "click")
+        session.act("find", "raw-key", "key.keyboard.left.control", "up")
+    else:
+        session.click("find", "Find")
+    time.sleep(0.5)
+    session.act("find", "text", text)
+    time.sleep(0.8)
+
+
+def slot_point(session, item):
+    """GUI point over the first visible slot holding item. The Find field sits at the panel's (7, 2)."""
+    box = find_box(session)
+    left, top = box["x"] - 7, box["y"] - 2
+    slot = next(s for s in session.screen().get("slots", []) if s.get("active") and s["item"]["id"] == item)
+    return left + slot["x"] + 8, top + slot["y"] + 8
+
+
+def shift_click(session, item):
+    x, y = slot_point(session, item)
+    session.act("stock", "raw-key", "key.keyboard.left.shift", "down")
+    session.act("stock", "mouse", "click", "--x", x, "--y", y)
+    session.act("stock", "raw-key", "key.keyboard.left.shift", "up")
+    time.sleep(0.4)
+
+
+def placed(session, report):
+    open_table(session)
+    report["before"] = view(session)
+    find(session, "oak")
+    report["typed"] = view(session)
+    session.frame("P1-typed", 3)
+
+    session.act("jei", "raw-key", "key.keyboard.escape", "click")  # unfocus Find: JEI ignores keys while it has focus
+    time.sleep(0.5)
+    report["unfocused"] = view(session)
+    x, y = slot_point(session, "minecraft:oak_log")
+    session.act("jei", "mouse", "move", "--x", x, "--y", y)
+    time.sleep(0.4)
+    session.act("jei", "raw-key", "key.keyboard.r", "click")
+    time.sleep(1.2)
+    report["jei_screen"] = session.screen_class().split(".")[-1]
+    session.frame("P2-jei", 3)
+    if report["jei_screen"].endswith(TABLE):
+        # JEI did not open (it ignores the bridge's cursor), and Find is unfocused, so Escape would close the table.
+        report["jei"] = "not opened"
+    else:
+        session.act("jei", "raw-key", "key.keyboard.escape", "click")
+        time.sleep(1.2)
+        report["jei"] = view(session)
+        session.frame("P3-after-jei", 3)
+
+    session.click("sides", "More…")
+    time.sleep(0.5)
+    session.click("sides", "Item sides")
+    time.sleep(0.8)
+    report["sides_open"] = view(session)
+    session.click("sides", "‹ Tasks")
+    time.sleep(0.5)
+    session.click("sides", "Workbench")
+    time.sleep(0.8)
+    report["sides"] = view(session)
+
+    close(session)
+    session.act("away", "command", f"item replace block {T} container.15 with minecraft:oak_sapling 2")
+    time.sleep(0.5)
+    open_table(session)
+    report["reopened"] = view(session)
+    session.frame("P4-reopened", 3)
+
+    box = find_box(session)
+    session.act("clear", "mouse", "click", "--x", box["x"] + 20, "--y", box["y"] + 6, "--button", 1)
+    time.sleep(0.8)
+    report["right_click"] = view(session)
+    session.frame("P5-right-clicked", 3)
+    close(session)
+    open_table(session)
+    report["after_clear"] = view(session)
+
+    find(session, "oak")
+    report["before_rejoin"] = view(session)
+    close(session)
+    rejoin(session)
+    open_table(session)
+    report["rejoined"] = view(session)
+    session.frame("P6-rejoined", 3)
+    close(session)
+
+
+def use_belt(session):
+    """Use the belt held in the main hand, looking up: it opens the belt's workbench, the same table E opens when worn."""
+    session.act("worn", "command", "tp @s 0.5 -60 -2.5 180 -60")
+    time.sleep(0.6)
+    session.act("worn", "key", "key.use", "click")
+    time.sleep(1.5)
+
+
+def worn(session, report):
+    """Fit a Project Table and a Barrel Drawer to an off-hand belt at the placed table, swap it to the main hand with F,
+    and open its workbench. Survival, as fitting consumes the parts."""
+    for command in ("gamemode survival", "clear @s", "item replace entity @s weapon.offhand with coppermine:work_belt",
+                    "item replace entity @s hotbar.0 with coppermine:project_table",
+                    "item replace entity @s hotbar.1 with coppermine:barrel_drawer", AIM):
+        session.act("worn", "command", command)
+        time.sleep(0.3)
+    replies = []
+    for slot in (1, 2):
+        session.act("worn", "key", f"key.hotbar.{slot}", "click")
+        time.sleep(0.3)
+        session.act("worn", "key", "key.sneak", "down")
+        time.sleep(0.3)
+        log = Path(session.game_dir) / "logs" / "latest.log"
+        mark = len(log.read_text(encoding="utf-8", errors="replace"))
+        session.act("worn", "key", "key.use", "click")
+        time.sleep(1)
+        session.act("worn", "key", "key.sneak", "up")
+        text = log.read_text(encoding="utf-8", errors="replace")[mark:]
+        replies += [line.split("[CHAT] ", 1)[1] for line in text.splitlines() if "[CHAT] " in line]
+    report["worn_fitting"] = replies
+    for command in ("item replace entity @s hotbar.2 with minecraft:oak_log 6",
+                    "item replace entity @s hotbar.3 with minecraft:oak_planks 9",
+                    "item replace entity @s hotbar.4 with minecraft:stone 7",
+                    "item replace entity @s hotbar.5 with minecraft:birch_log 2"):
+        session.act("worn", "command", command)
+        time.sleep(0.3)
+    session.act("worn", "key", "key.hotbar.9", "click")
+    time.sleep(0.3)
+    session.act("worn", "key", "key.swapOffhand", "click")
+    time.sleep(0.8)
+    use_belt(session)
+    report["worn_screen"] = session.screen_class().split(".")[-1]
+    if not report["worn_screen"].endswith(TABLE):
+        close(session)
+        return
+    for item in ("oak_log", "oak_planks", "stone", "birch_log"):
+        shift_click(session, f"minecraft:{item}")
+    report["worn_stocked"] = view(session)
+    find(session, "oak")
+    report["worn_typed"] = view(session)
+    session.frame("P7-worn-typed", 3)
+    close(session)
+    use_belt(session)
+    report["worn_reopened"] = view(session)
+    session.frame("P8-worn-reopened", 3)
+    close(session)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--game-dir", required=True)
+    parser.add_argument("--evidence", required=True)
+    args = parser.parse_args()
+    session = ui.Session(args.game_dir, args.evidence)
+    report = {}
+    if session.status().get("in_world"):
+        quit_to_title(session)
+    session.create_world("390")
+    for command in ("gamerule sendCommandFeedback false", "gamerule doDaylightCycle false", "time set 6000",
+                    "weather clear", "clear @s",
+                    f'setblock {T} coppermine:project_table{{BarrelDrawerFittings:[{{id:"coppermine:barrel_drawer",count:1}}]}}'):
+        session.act("setup", "command", command)
+        time.sleep(0.3)
+    for index, (item, count) in enumerate(STOCK):
+        session.act("setup", "command", f"item replace block {T} container.{9 + index} with minecraft:{item} {count}")
+    try:
+        placed(session, report)
+        worn(session, report)
+    finally:
+        out = Path(args.evidence) / "report.json"
+        out.write_text(json.dumps(report, indent=1), encoding="utf-8")
+    print("RESULT", json.dumps(report))
+
+
+if __name__ == "__main__":
+    main()

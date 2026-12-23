@@ -1,0 +1,165 @@
+{
+ "build": "8a90ec25 (main a751dd72 plus #491's Hub-only change)",
+ "world": "Superflat seed 390",
+ "placed_table": {
+  "before": {
+   "screen": "ProjectTableScreen",
+   "find_open": false,
+   "focused": "",
+   "shown": [
+    "birch_log",
+    "cobblestone",
+    "dark_oak_planks",
+    "oak_log",
+    "oak_planks",
+    "stone"
+   ]
+  },
+  "typed": {
+   "screen": "ProjectTableScreen",
+   "find_open": true,
+   "focused": "EditBox",
+   "shown": [
+    "dark_oak_planks",
+    "oak_log",
+    "oak_planks"
+   ]
+  },
+  "sides_open": {
+   "screen": "ProjectTableScreen",
+   "find_open": false,
+   "focused": "StationUi$StationButton",
+   "shown": []
+  },
+  "sides": {
+   "screen": "ProjectTableScreen",
+   "find_open": true,
+   "focused": "StationUi$StationButton",
+   "shown": [
+    "dark_oak_planks",
+    "oak_log",
+    "oak_planks"
+   ]
+  },
+  "reopened": {
+   "screen": "ProjectTableScreen",
+   "find_open": true,
+   "focused": "",
+   "shown": [
+    "dark_oak_planks",
+    "oak_log",
+    "oak_planks",
+    "oak_sapling"
+   ]
+  },
+  "right_click": {
+   "screen": "ProjectTableScreen",
+   "find_open": true,
+   "focused": "EditBox",
+   "shown": [
+    "birch_log",
+    "cobblestone",
+    "dark_oak_planks",
+    "oak_log",
+    "oak_planks",
+    "oak_sapling",
+    "stone"
+   ]
+  },
+  "after_clear": {
+   "screen": "ProjectTableScreen",
+   "find_open": false,
+   "focused": "",
+   "shown": [
+    "birch_log",
+    "cobblestone",
+    "dark_oak_planks",
+    "oak_log",
+    "oak_planks",
+    "oak_sapling",
+    "stone"
+   ]
+  },
+  "before_rejoin": {
+   "screen": "ProjectTableScreen",
+   "find_open": true,
+   "focused": "EditBox",
+   "shown": [
+    "dark_oak_planks",
+    "oak_log",
+    "oak_planks",
+    "oak_sapling"
+   ]
+  },
+  "rejoined": {
+   "screen": "ProjectTableScreen",
+   "find_open": false,
+   "focused": "",
+   "shown": [
+    "birch_log",
+    "cobblestone",
+    "dark_oak_planks",
+    "oak_log",
+    "oak_planks",
+    "oak_sapling",
+    "stone"
+   ]
+  }
+ },
+ "belt_workbench": {
+  "fitting_replies": [
+   "Coppermine  Fitted Air to your Work Belt.",
+   "Coppermine  Fitted Air to your Work Belt."
+  ],
+  "stocked": {
+   "screen": "ProjectTableScreen",
+   "find_open": false,
+   "focused": "",
+   "shown": [
+    "birch_log",
+    "oak_log",
+    "oak_planks",
+    "stone",
+    "work_belt"
+   ]
+  },
+  "typed": {
+   "screen": "ProjectTableScreen",
+   "find_open": true,
+   "focused": "EditBox",
+   "shown": [
+    "oak_log",
+    "oak_planks",
+    "work_belt"
+   ]
+  },
+  "reopened": {
+   "screen": "ProjectTableScreen",
+   "find_open": true,
+   "focused": "",
+   "shown": [
+    "oak_log",
+    "oak_planks",
+    "work_belt"
+   ]
+  }
+ },
+ "jei_not_driven": {
+  "r_over_drawer_slot": "stayed on ProjectTableScreen",
+  "restored": {
+   "screen": "ProjectTableScreen",
+   "find_open": true,
+   "focused": "",
+   "shown": [
+    "dark_oak_planks",
+    "oak_log",
+    "oak_planks",
+    "oak_sapling",
+    "work_belt"
+   ]
+  },
+  "r_on_jei_list": "ProjectTableScreen",
+  "click_on_jei_list": "ProjectTableScreen",
+  "note": "R over a drawer slot, and R or a click on JEI's item list, left ProjectTableScreen in place; no recipe screen opened, so no return was checked."
+ }
+}
