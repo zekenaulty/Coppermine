@@ -433,10 +433,24 @@ public final class IndustrialRecipeGameTests {
         probe(h, "heated 8 fired pellets + 5 quartz", loaded(h, true, null, part("fired_carbon_pellet"), 8, Items.QUARTZ, 5));
     }
 
-    /** Diamonds left in the basin count as ingredients too: a second load can take the output to nine. */
+    /**
+     * Diamonds left in the basin count as ingredients too, so a second load takes them to nine and an unfiltered press
+     * compacts them. The owner kept Create's behaviour (#399) and the pellet tells players to filter instead.
+     */
     @GameTest(template = "test_room", timeoutTicks = 400)
-    public static void diamondsLeftInTheBasinThroughASecondLoadAreRecordedAndConserved(GameTestHelper h) {
+    public static void withoutAFilterNineDiamondsCompactIntoABlock(GameTestHelper h) {
+        secondDiamondLoad(h, null, Map.of(Items.DIAMOND_BLOCK, 1));
+    }
+
+    /** The same two loads with the basin filtered for Diamond: all nine stay loose (#399). */
+    @GameTest(template = "test_room", timeoutTicks = 400)
+    public static void aDiamondFilterKeepsNineDiamondsLoose(GameTestHelper h) {
+        secondDiamondLoad(h, Items.DIAMOND, Map.of(Items.DIAMOND, 9));
+    }
+
+    private static void secondDiamondLoad(GameTestHelper h, Item filter, Map<Item, Integer> made) {
         var r = rig(h, "second load", 3, 3, true);
+        if (filter != null) r.basin.getFilter().setFilter(new ItemStack(filter));
         var pellets = part("fired_carbon_pellet");
         r.load(pellets, 64);
         r.load(Items.QUARTZ, 8);
@@ -449,7 +463,8 @@ public final class IndustrialRecipeGameTests {
                 .thenExecute(() -> {
                     h.assertTrue(r.idle(), "second load never settled; " + r.state());
                     balance(h, "diamonds through a second load", loaded, r);
-                    LOG.info("#399 probe diamonds through a second load: loaded {}, made {}, left {}", loaded, count(r.out()), count(r.in()));
+                    h.assertTrue(count(r.out()).equals(made) && count(r.in()).isEmpty(),
+                            "expected " + made + " from two diamond loads" + (filter == null ? "" : " with a Diamond filter") + "; " + r.state());
                 })
                 .thenSucceed();
     }
