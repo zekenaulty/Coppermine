@@ -1,0 +1,9 @@
+{
+  "type": "create:milling",
+  "ingredients": [{"item": "minecraft:cobbled_deepslate"}],
+  "processing_time": 250,
+  "results": [
+    {"id": "minecraft:gravel"},
+    {"id": "coppermine:redstone_grit", "chance": 0.25}
+  ]
+}

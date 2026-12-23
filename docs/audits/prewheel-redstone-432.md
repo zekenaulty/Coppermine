@@ -1,6 +1,14 @@
 # Redstone before the first Crushing Wheels
 
-Measurements and a dependency trace for [#432](https://github.com/zekenaulty/Coppermine/issues/432), section 2. **Measurement only.** Nothing here changes balance. The Millstone recipe under test exists only in test data, and its 25% grit chance is the owner's test value, not a decision.
+Measurements and a dependency trace for [#432](https://github.com/zekenaulty/Coppermine/issues/432), section 2. The sections below were measured before the decision, with a test copy of the Millstone recipe.
+
+**Decision, 23 December.** The owner adopted the measured route for Expert and Extreme:
+- **The recipe.** Their profile packs ship `coppermine:milling/cobbled_deepslate`: one Cobbled Deepslate gives one gravel and a 25% chance of one Redstone Grit, in 250 ticks. This is the recipe measured here.
+- **No free pair.** The Shed with Two Wheels pays no Crushing Wheels on those profiles. Its text explains building the first pair, and Postage from the Quarry points to the Millstone route.
+- **Easy and Normal.** They keep the pair, once per team, and get no Millstone recipe.
+- **Unchanged.** The gauge reward and the other rewards stay as they were.
+
+`WheelCommissionProfileGameTests` checks each profile's bundle and recipe, and keeps the test copy equal to what Expert and Extreme ship.
 
 ## What is measured
 

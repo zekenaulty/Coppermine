@@ -135,18 +135,6 @@
       ],
       "hide_until_deps_complete": true,
       "hide_details_until_startable": true,
-      "rewards": [
-        {
-          "id": "1EB5B3F20484169E",
-          "type": "item",
-          "item": {
-            "id": "create:crushing_wheel",
-            "count": 1
-          },
-          "count": 2,
-          "team_reward": true
-        }
-      ],
       "tasks": [
         {
           "id": "06CC7CB014D14C7B",

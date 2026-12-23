@@ -79,6 +79,10 @@ public final class IndustrialProfileGameTests {
                 boolean create = files.containsKey(ResourceLocation.parse("create:recipe/crafting/kinetics/mechanical_crafter.json"));
                 h.assertTrue(create == (expected == IndustrialProfile.EXPERT || expected == IndustrialProfile.EXTREME),
                         "incorrect Create overrides on " + expected);
+                // The pre-wheel grit route (#432) is Expert and Extreme's own Millstone recipe.
+                boolean grit = files.containsKey(Copperline.id("recipe/milling/cobbled_deepslate.json"));
+                h.assertTrue(grit == (expected == IndustrialProfile.EXPERT || expected == IndustrialProfile.EXTREME),
+                        "the cobbled deepslate Millstone recipe is wrongly " + (grit ? "present" : "missing") + " on " + expected);
                 h.assertTrue(files.keySet().stream().noneMatch(id -> id.getNamespace().equals("minecraft")),
                         "survival recipes unexpectedly changed");
             }
@@ -101,6 +105,21 @@ public final class IndustrialProfileGameTests {
         }
         h.assertTrue(before == server.getWorldData().getDifficulty() && IndustrialProfile.active(server) == profile,
                 "a status query changed this save");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void profileAddsOnlyMillstoneRecipesWithoutABase(GameTestHelper h) {
+        ResourceLocation id = Copperline.id("milling/cobbled_deepslate");
+        IndustrialRecipePack.checkAddition(id, JsonParser.parseString("{\"type\":\"create:milling\"}").getAsJsonObject());
+        for (var type : List.of("minecraft:crafting_shaped", "coppermine:integration", "create:pressing")) {
+            try {
+                IndustrialRecipePack.checkAddition(id, JsonParser.parseString("{\"type\":\"" + type + "\"}").getAsJsonObject());
+                h.fail("a profile added a " + type + " recipe with no base to replace");
+            } catch (IllegalStateException expected) {
+                h.assertTrue(expected.getMessage().contains(id.toString()), "rejection did not identify recipe");
+            }
+        }
         h.succeed();
     }
 

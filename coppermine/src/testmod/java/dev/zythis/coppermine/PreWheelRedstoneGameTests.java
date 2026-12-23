@@ -53,10 +53,11 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
- * #432 measurements, not balance: how quickly first-water-wheel machines turn Cobbled Deepslate into Redstone Grit
- * before the first Crushing Wheels. The Millstone recipe is test-only
+ * #432 measurements: how quickly first-water-wheel machines turn Cobbled Deepslate into Redstone Grit before the first
+ * Crushing Wheels. The test server runs Normal, which has no such recipe, so the runs use a test copy
  * ({@code data/coppermine/recipe/test/millstone_deepslate_redstone_experiment.json}: one gravel and a 25% chance of
- * one grit, 250 ticks). 25% is the owner's test value, not a decision.
+ * one grit, 250 ticks). The owner adopted 25% for Expert and Extreme, which ship the same recipe as
+ * {@code milling/cobbled_deepslate}; WheelCommissionProfileGameTests keeps the two equal.
  *
  * <p>Every machine is real: Create's small water wheel, stressometer, gearboxes, Millstones, press and basin, and
  * Coppermine's Cobble Crucible with a Deepslate Core. The network forms over ordinary ticks. The long runs then tick

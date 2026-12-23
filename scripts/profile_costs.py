@@ -139,11 +139,19 @@ def authored(data: Path):
         yield f"{namespace}:{name}", json.loads(path.read_text(encoding="utf-8"))
 
 
+# A profile may add a recipe of these types under a new ID instead of replacing one (IndustrialRecipePack.ADDITIONS):
+# Expert and Extreme's pre-wheel Millstone grit (#432). An addition opens a route rather than repricing a part.
+ADDITIONS = {"create:milling"}
+
+
 def overrides(data: Path, mode: str):
     folder = data / "coppermine/industrial_profiles" / mode
     for path in sorted(folder.rglob("*.json")):
         namespace, name = path.relative_to(folder).with_suffix("").as_posix().split("/", 1)
-        yield f"{namespace}:{name}", json.loads(path.read_text(encoding="utf-8"))
+        recipe = json.loads(path.read_text(encoding="utf-8"))
+        if recipe["type"] in ADDITIONS:
+            continue
+        yield f"{namespace}:{name}", recipe
 
 
 def recipes(root: Path, mode: str) -> dict[str, Step]:

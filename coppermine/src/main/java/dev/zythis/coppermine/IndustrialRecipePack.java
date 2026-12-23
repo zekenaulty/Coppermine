@@ -35,6 +35,8 @@ import net.neoforged.fml.ModList;
 public final class IndustrialRecipePack extends AbstractPackResources {
     private static final String ID = "coppermine:industrial_profile";
     private static final Set<String> TYPES = Set.of("minecraft:crafting_shaped", "minecraft:crafting_shapeless", "coppermine:integration");
+    /** Types a profile may add under a new ID instead of replacing a base recipe: Expert and Extreme's pre-wheel grit (#432). */
+    static final Set<String> ADDITIONS = Set.of("create:milling");
     private final IndustrialProfile profile;
     private final Map<ResourceLocation, byte[]> recipes;
     private final Set<String> namespaces;
@@ -105,13 +107,21 @@ public final class IndustrialRecipePack extends AbstractPackResources {
                 .map(pack -> ((IndustrialRecipePack) pack).profile).findFirst().orElse(IndustrialProfile.NORMAL);
     }
 
-    /** Do not activate a mixture of settings when a pack shadows or removes an industrial recipe. */
+    /**
+     * Do not activate a mixture of settings when a pack shadows or removes an industrial recipe. Each profile file either
+     * replaces a base recipe with the same type and product, or adds a recipe of an {@link #ADDITIONS} type under an ID
+     * no other pack uses.
+     */
     static void verify(ResourceManager resources, RecipeManager manager) {
         resources.listPacks().filter(IndustrialRecipePack.class::isInstance).forEach(source -> {
             var pack = (IndustrialRecipePack) source;
             for (var path : pack.recipes.keySet()) {
                 var stack = resources.getResourceStack(path);
                 var id = path.withPath(p -> p.substring("recipe/".length(), p.length() - ".json".length()));
+                if (stack.size() == 1 && stack.getLast().source() == pack && manager.byKey(id).isPresent()) {
+                    checkAddition(id, read(stack.getLast()));
+                    continue;
+                }
                 if (stack.size() < 2 || stack.getLast().source() != pack || manager.byKey(id).isEmpty())
                     throw new IllegalStateException("Missing or conflicting " + pack.profile.id() + " recipe " + id
                             + " from " + stack.stream().map(Resource::sourcePackId).toList());
@@ -126,6 +136,13 @@ public final class IndustrialRecipePack extends AbstractPackResources {
         } catch (IOException ex) {
             throw new UncheckedIOException(ex);
         }
+    }
+
+    /** A profile-only recipe must be of a type a profile may add; anything else should have replaced a base recipe. */
+    static void checkAddition(ResourceLocation id, JsonObject recipe) {
+        var type = recipe.get("type");
+        if (type == null || !ADDITIONS.contains(type.getAsString()))
+            throw new IllegalStateException("Industrial recipe " + id + " has no base recipe to replace");
     }
 
     static void checkReplacement(ResourceLocation id, JsonObject base, JsonObject override) {
