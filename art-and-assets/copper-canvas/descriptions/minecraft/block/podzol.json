@@ -27,7 +27,12 @@
   "faces": {
     "minecraft:block/podzol_side": {
       "part": "side soil wall",
-      "direction": "A compact dirt face with a darker earthy band along the top edge, mottled medium-brown ground below, and a few tiny grey pebble flecks; no openings or separate parts."
+      "direction": "A compact dirt face with a darker earthy band along the top edge, mottled medium-brown ground below, and a few tiny grey pebble flecks; no openings or separate parts.",
+      "kind": "guided",
+      "wrap": "x",
+      "avoid": [
+        "A repeated band or stripes down the face: one crust band only, along the top edge as in the guide, with soil below it"
+      ]
     },
     "minecraft:block/podzol_top": {
       "part": "top humus layer",

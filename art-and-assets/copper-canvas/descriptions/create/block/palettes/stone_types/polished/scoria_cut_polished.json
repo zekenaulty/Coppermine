@@ -26,7 +26,11 @@
   "faces": {
     "create:block/palettes/stone_types/polished/scoria_cut_polished": {
       "part": "full block surface",
-      "direction": "A seamless dark scoria stone tile with irregular brown and mauve-black mottling, softly faceted patches, and no separate face-specific features."
+      "direction": "A seamless dark scoria stone tile with irregular brown and mauve-black mottling, softly faceted patches, and no separate face-specific features.",
+      "kind": "guided",
+      "preserve": [
+        "The polished layout the guide shows: its bevelled frame or cut slabs, one block per square"
+      ]
     }
   },
   "shared": [],

@@ -27,7 +27,10 @@
   "faces": {
     "create:block/valve_handle/valve_handle_orange": {
       "part": "main handle cap",
-      "direction": "A solid orange copper body with four broad blocky quadrants and a darker cross of seams around a small central grey core, reading as the front of the handle head."
+      "direction": "A solid orange copper body with four broad blocky quadrants and a darker cross of seams around a small central grey core, reading as the front of the handle head.",
+      "avoid": [
+        "Bevelled, raised or embossed edges and drop shadows on each rectangle: each rectangle in the guide is a flat strip of the handle's surface, painted flat to its edges like an unfolded box"
+      ]
     }
   },
   "shared": [],

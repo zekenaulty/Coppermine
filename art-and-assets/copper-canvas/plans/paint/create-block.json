@@ -381,7 +381,7 @@
   },
   {
    "target": "create:block/palettes/stone_types/polished/asurine_cut_polished",
-   "kind": "tile",
+   "kind": "guided",
    "object": "create:block/palettes/stone_types/polished/asurine_cut_polished"
   },
   {
@@ -396,7 +396,7 @@
   },
   {
    "target": "create:block/palettes/stone_types/polished/scoria_cut_polished",
-   "kind": "tile",
+   "kind": "guided",
    "object": "create:block/palettes/stone_types/polished/scoria_cut_polished"
   },
   {

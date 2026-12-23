@@ -29,12 +29,25 @@
       "part": "side bark",
       "direction": "The sprite shows a white birch trunk side wrapped in pale bark plates and scattered dark grey-brown flecks, with a few longer peeling scars and darker seams running through the bark.",
       "avoid": [
-        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below"
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below",
+        "Any magenta or pink: this texture is solid bark with no empty space"
+      ],
+      "alone": true,
+      "preserve": [
+        "Papery white birch bark painted from scratch: the dark patches of the guide become soft horizontal bark scars and lenticels with painted, irregular edges, never square blocks"
       ]
     },
     "minecraft:block/birch_log_top": {
       "part": "cut end",
-      "direction": "The sprite shows a circular sawn end of pale birch wood, with concentric growth rings and a slightly darker central core surrounded by light sapwood."
+      "direction": "The sprite shows a circular sawn end of pale birch wood, with concentric growth rings and a slightly darker central core surrounded by light sapwood.",
+      "avoid": [
+        "Bark, a birch trunk's side or a log lying on its side: this face is the sawn end seen straight on, concentric growth rings filling the square inside a thin bark rim",
+        "Any magenta or pink: this texture is solid with no empty space"
+      ],
+      "alone": true,
+      "preserve": [
+        "Concentric growth rings painted from scratch, centred as in the guide, inside a thin bark rim: the flat sawn end seen straight on"
+      ]
     }
   },
   "shared": [],

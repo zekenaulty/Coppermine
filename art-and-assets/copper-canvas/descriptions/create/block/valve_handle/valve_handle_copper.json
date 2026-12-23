@@ -26,7 +26,10 @@
   "faces": {
     "create:block/valve_handle/valve_handle_copper": {
       "part": "main handle body",
-      "direction": "A compact copper block with a darker square recess-like center impression and soft faceted shading around the edges, reading as the knob’s mass rather than a hollow opening."
+      "direction": "A compact copper block with a darker square recess-like center impression and soft faceted shading around the edges, reading as the knob’s mass rather than a hollow opening.",
+      "avoid": [
+        "Bevelled, raised or embossed edges and drop shadows on each rectangle: each rectangle in the guide is a flat strip of the handle's surface, painted flat to its edges like an unfolded box"
+      ]
     }
   },
   "shared": [],

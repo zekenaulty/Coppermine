@@ -28,7 +28,12 @@
   "faces": {
     "minecraft:block/mycelium_side": {
       "part": "side wall",
-      "direction": "A dark mauve-grey crust caps a warm brown dirt wall, with irregular blocky patches and a soft organic transition between the two materials."
+      "direction": "A dark mauve-grey crust caps a warm brown dirt wall, with irregular blocky patches and a soft organic transition between the two materials.",
+      "kind": "guided",
+      "wrap": "x",
+      "avoid": [
+        "A repeated band or stripes down the face: one crust band only, along the top edge as in the guide, with soil below it"
+      ]
     },
     "minecraft:block/mycelium_top": {
       "part": "top cap",

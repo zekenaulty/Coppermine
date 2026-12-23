@@ -429,7 +429,7 @@
   },
   {
    "target": "minecraft:block/composter_bottom",
-   "kind": "layout",
+   "kind": "guided",
    "object": "minecraft:block/composter",
    "layout": {
     "name": "planks"
@@ -1041,8 +1041,9 @@
   },
   {
    "target": "minecraft:block/mycelium_side",
-   "kind": "tile",
-   "object": "minecraft:block/mycelium"
+   "kind": "guided",
+   "object": "minecraft:block/mycelium",
+   "wrap": "x"
   },
   {
    "target": "minecraft:block/mycelium_top",
@@ -1160,8 +1161,9 @@
   },
   {
    "target": "minecraft:block/podzol_side",
-   "kind": "tile",
-   "object": "minecraft:block/podzol"
+   "kind": "guided",
+   "object": "minecraft:block/podzol",
+   "wrap": "x"
   },
   {
    "target": "minecraft:block/podzol_top",
@@ -1240,7 +1242,7 @@
   },
   {
    "target": "minecraft:block/polished_blackstone",
-   "kind": "tile",
+   "kind": "guided",
    "object": "minecraft:block/polished_blackstone"
   },
   {
@@ -1250,22 +1252,22 @@
   },
   {
    "target": "minecraft:block/polished_deepslate",
-   "kind": "tile",
+   "kind": "guided",
    "object": "minecraft:block/polished_deepslate"
   },
   {
    "target": "minecraft:block/polished_diorite",
-   "kind": "tile",
+   "kind": "guided",
    "object": "minecraft:block/polished_diorite"
   },
   {
    "target": "minecraft:block/polished_granite",
-   "kind": "tile",
+   "kind": "guided",
    "object": "minecraft:block/polished_granite"
   },
   {
    "target": "minecraft:block/polished_tuff",
-   "kind": "tile",
+   "kind": "guided",
    "object": "minecraft:block/polished_tuff"
   },
   {
@@ -1534,7 +1536,7 @@
   },
   {
    "target": "minecraft:block/smooth_stone",
-   "kind": "tile",
+   "kind": "guided",
    "object": "minecraft:block/smooth_stone"
   },
   {

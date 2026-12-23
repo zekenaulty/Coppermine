@@ -28,7 +28,12 @@
       "part": "side bark wrap",
       "direction": "A continuous bark surface with dark plum-brown plate-like patches and softer mauve banding, laid in blocky horizontal sections that imply vertical furrowed bark rather than visible rings.",
       "avoid": [
-        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below"
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below",
+        "Any magenta or pink that is not the wood's own colour: this texture is solid with no empty space"
+      ],
+      "alone": true,
+      "preserve": [
+        "Bark furrows and plates painted from scratch along the guide's light and dark stripes, with painted, irregular edges, never square blocks"
       ]
     },
     "minecraft:block/cherry_log_top": {

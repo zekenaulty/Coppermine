@@ -30,7 +30,11 @@
   "faces": {
     "minecraft:block/composter_bottom": {
       "part": "bottom cap",
-      "direction": "A flat square wooden base with simple plank grain and darker edge seams, shown as a solid end face with no opening."
+      "direction": "A flat square wooden base with simple plank grain and darker edge seams, shown as a solid end face with no opening.",
+      "kind": "guided",
+      "avoid": [
+        "Compost, an opening or the composter's walls seen in perspective: this face is the flat underside seen straight on"
+      ]
     },
     "minecraft:block/composter_compost": {
       "part": "lower compost fill",

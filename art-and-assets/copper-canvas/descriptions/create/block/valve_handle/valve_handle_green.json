@@ -30,7 +30,10 @@
   "faces": {
     "create:block/valve_handle/valve_handle_green": {
       "part": "outer handle ring",
-      "direction": "A compact green circular grip with darker inset shading and a squared inner opening around the center, rendered as a solid mechanical loop."
+      "direction": "A compact green circular grip with darker inset shading and a squared inner opening around the center, rendered as a solid mechanical loop.",
+      "avoid": [
+        "Bevelled, raised or embossed edges and drop shadows on each rectangle: each rectangle in the guide is a flat strip of the handle's surface, painted flat to its edges like an unfolded box"
+      ]
     }
   },
   "shared": [],

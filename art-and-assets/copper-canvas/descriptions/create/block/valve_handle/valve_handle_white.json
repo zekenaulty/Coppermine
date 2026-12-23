@@ -29,7 +29,10 @@
   "faces": {
     "create:block/valve_handle/valve_handle_white": {
       "part": "main handle body",
-      "direction": "A white square grip with a darker grey central block, arranged as a simple cross-like control piece with soft stepped shading on the lower and side planes."
+      "direction": "A white square grip with a darker grey central block, arranged as a simple cross-like control piece with soft stepped shading on the lower and side planes.",
+      "avoid": [
+        "Bevelled, raised or embossed edges and drop shadows on each rectangle: each rectangle in the guide is a flat strip of the handle's surface, painted flat to its edges like an unfolded box"
+      ]
     }
   },
   "shared": [],

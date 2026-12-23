@@ -27,7 +27,10 @@
   "faces": {
     "create:block/valve_handle/valve_handle_black": {
       "part": "main handle body",
-      "direction": "A dark square mechanical grip with charcoal planes, a subtle circular center feature, and a pale axle stem rising from the upper area; the black mass should read as solid iron with clean edges and minimal detailing."
+      "direction": "A dark square mechanical grip with charcoal planes, a subtle circular center feature, and a pale axle stem rising from the upper area; the black mass should read as solid iron with clean edges and minimal detailing.",
+      "avoid": [
+        "Bevelled, raised or embossed edges and drop shadows on each rectangle: each rectangle in the guide is a flat strip of the handle's surface, painted flat to its edges like an unfolded box"
+      ]
     }
   },
   "shared": [],

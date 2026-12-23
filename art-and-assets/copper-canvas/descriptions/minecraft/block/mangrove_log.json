@@ -28,7 +28,12 @@
       "part": "bark side",
       "direction": "A continuous bark surface made of broad brown furrows and flat plate-like patches, with darker seam lines and irregular horizontal banding. It shows no opening, fire, glass, or hardware.",
       "avoid": [
-        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below"
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below",
+        "Any magenta or pink: this texture is solid with no empty space"
+      ],
+      "alone": true,
+      "preserve": [
+        "Bark furrows and plates painted from scratch along the guide's light and dark stripes, with painted, irregular edges, never square blocks"
       ]
     },
     "minecraft:block/mangrove_log_top": {

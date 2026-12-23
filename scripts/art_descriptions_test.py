@@ -169,6 +169,23 @@ class DescriptionsTest(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             copper_canvas.build(entry, self.library, self.sources, words, self.art)
 
+    def test_a_face_marked_alone_leaves_the_subject_out(self):
+        self.generate(Caller(), target=["t:block/gate"])
+        words = copper_canvas.style("copper-canvas", self.art)
+        entry = self.art.entries("t:block/gate")[0]
+        before, _, _ = copper_canvas.build(entry, self.library, self.sources, words, self.art)
+        path = self.art.record_path("t:block/gate")
+        record = json.loads(path.read_text(encoding="utf-8"))
+        record["faces"][entry["target"]]["alone"] = True
+        path.write_text(json.dumps(record), encoding="utf-8")
+        after, _, _ = copper_canvas.build(entry, self.library, self.sources, words, self.art)
+        self.assertIn("Subject: A gate.", before.prompt)
+        self.assertNotIn("Subject:", after.prompt)
+        self.assertNotIn("Window opening", after.prompt)
+        self.assertIn("Avoid: Hardware.", after.prompt)
+        self.assertIn("This texture (upper half): Glazed upper panel.", after.prompt)
+        self.assertNotEqual(before.name(), after.name())
+
     def test_hand_edits_change_the_prompt_and_survive_a_refresh(self):
         self.generate(Caller(), target=["t:block/loam"])
         path = self.art.record_path("t:block/loam")

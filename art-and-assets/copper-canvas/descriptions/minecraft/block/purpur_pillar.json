@@ -31,7 +31,10 @@
     },
     "minecraft:block/purpur_pillar_top": {
       "part": "top and bottom cap",
-      "direction": "A symmetrical square stone end with a lighter central panel, darker purple border bands, and four small corner blocks framing the middle like a carved seal."
+      "direction": "A symmetrical square stone end with a lighter central panel, darker purple border bands, and four small corner blocks framing the middle like a carved seal.",
+      "avoid": [
+        "Pillar flutes, columns or any side view below the cap: this face is only the pillar's flat end seen straight on, the framed square filling the whole texture"
+      ]
     }
   },
   "shared": [],

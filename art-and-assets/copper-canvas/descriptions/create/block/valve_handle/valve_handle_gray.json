@@ -29,7 +29,10 @@
   "faces": {
     "create:block/valve_handle/valve_handle_gray": {
       "part": "top cap",
-      "direction": "A square grey metal cap with a darker inset center, framed by lighter outer edges and a subtle bevel around the perimeter."
+      "direction": "A square grey metal cap with a darker inset center, framed by lighter outer edges and a subtle bevel around the perimeter.",
+      "avoid": [
+        "Bevelled, raised or embossed edges and drop shadows on each rectangle: each rectangle in the guide is a flat strip of the handle's surface, painted flat to its edges like an unfolded box"
+      ]
     }
   },
   "shared": [],

@@ -6,7 +6,7 @@
     "andesite_alloy",
     "iron"
   ],
-  "identity": "A circular pinion base seen from below, with a dark central disk and a small pale hub at the middle, set inside a square atlas region with four pale connectors at the mid-edges and corners hinted by the model layout. It should read as a compact mechanical underside piece, not a full gear or a wheel.",
+  "identity": "The underside strip of Create's pinion, a flat texture map of narrow vertical bands that wrap around the gear's teeth.",
   "art_direction": {
     "composition": "Paint the sprite as a flat, centered mechanical underside: a broad dark round body with a tiny lighter core and restrained edge hardware around the perimeter. Keep the silhouette simple and symmetrical, with the mechanism feeling dense and precise rather than decorative.",
     "palette": "Deep charcoal, graphite grey, and pale alloy grey with only slight silver wear on the most exposed edges. Use cool, muted tones and keep the contrast concentrated at the center and the rim fittings.",
@@ -29,7 +29,10 @@
   "faces": {
     "create:block/pinion_bottom": {
       "part": "entire bottom face atlas",
-      "direction": "A dark circular mechanical underside fills most of the square, with a small pale central hub and four pale edge tabs or mounts at the mid-sides and corners implied by the layout. The surface should be mostly charcoal with a lighter rim structure and no visible opening or fire."
+      "direction": "Vertical bands as in the guide: pale steel teeth strips between dark gaps, flat and lit evenly from edge to edge.",
+      "avoid": [
+        "A disc, circle, hub, studs or any round object: only the flat vertical bands"
+      ]
     }
   },
   "shared": [],

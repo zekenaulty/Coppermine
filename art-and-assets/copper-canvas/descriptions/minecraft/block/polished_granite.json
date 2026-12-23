@@ -27,7 +27,11 @@
   "faces": {
     "minecraft:block/polished_granite": {
       "part": "shared block face",
-      "direction": "A warm granite plane with softly mottled rose-brown stone, scattered beige-grey flecks, and slightly darker patches that break up the surface without forming a pattern. No opening, glass, or fire is shown; it is a solid mineral face meant to tile evenly on every side."
+      "direction": "A warm granite plane with softly mottled rose-brown stone, scattered beige-grey flecks, and slightly darker patches that break up the surface without forming a pattern. No opening, glass, or fire is shown; it is a solid mineral face meant to tile evenly on every side.",
+      "kind": "guided",
+      "preserve": [
+        "The polished layout the guide shows: its bevelled frame or cut slabs, one block per square"
+      ]
     }
   },
   "shared": [],

@@ -180,3 +180,26 @@ A scan of every master finds these: count magenta-hued pixels that the original 
 
 ## 19. Frames the game switches between
 The clock (64 frames) and the compasses (32 each) are one item drawn as one of many numbered textures. Painted separately, each frame got its own dial and needle, and the item flickered as it turned. The pack now composes them from the painted first frame: the case stays painted, the painted hand is filled over, and only the pixels the game moves change, taken from the game's own frames. Any future frame set needs the same treatment. A description can't make 64 paintings agree.
+
+## 20. "Keep exactly" outweighs "Avoid"
+The repair in case 13 (a face-level avoid against sawn ends) didn't hold for the birch log. Its side prompt still mentioned cut ends seven times: in the bark material, the wood family, the subject, its art direction, and the record's "Keep exactly: … cut wood on the top and bottom; pale circular growth rings on both end faces". The keep list describes the whole object, yet it reaches every face, and the model treats "keep exactly" as stronger than a closing avoid.
+
+The same leak painted the copper project table's bare-copper face, whose own words say "one even tone, no drawer", as a cabinet with drawers.
+
+**Repair:** a face marked `"alone": true` paints from its own words. The record's subject and its whole-object keep list are left out; materials, family, the face's words and its own keep and avoid lists remain, and so do the record's avoids. Other faces of the record keep their prompts, so nothing else repaints.
+
+**Give an alone face positive words too.** Without the subject's painting directions, the first birch trial copied the guide's pixels as square blocks and invented magenta squares. Each alone face now has a keep line in its own words ("bark furrows painted from scratch along the guide's stripes, never square blocks") and an avoid against magenta on solid textures. With those, birch and oak came out as clean, seamless bark.
+
+## 21. Objects and views where a flat face was asked for
+A ranking of every guided face by how far its painting departs from the game's layout, plus a ranking of tile faces by large shapes, found these (Dec 23):
+
+- **Solid objects in perspective:**
+  - pointed dripstone painted as a lit cone on a backdrop;
+  - Create's valve handles painted as bevelled blocks;
+  - the pinion's striped underside painted as a studded disc (the describer misread the stripes as a disc);
+  - the composter's underside painted as a crate full of compost.
+- **Another face's view:** the purpur pillar's top got flutes below it, the dirt path's top got a side band, and the mycelium and podzol sides repeated their crust band down the face.
+- **Light:** Create's limestone came out lit in the centre with dark corners, so it would show a grid in a wall.
+- **Layout lost:** the polished stones, painted as tiles from a grey square, lost their bevelled frames and read as plain stone. They are now guided.
+
+Repairs are face-level words, plus `guided` (and `"wrap": "x"` for the crust sides). The polished and pinion repairs also edit their records. The scans are quick to rerun after a paint wave; see the commit that added this case.

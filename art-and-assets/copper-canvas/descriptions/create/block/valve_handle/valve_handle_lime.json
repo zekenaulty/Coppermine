@@ -29,7 +29,10 @@
   "faces": {
     "create:block/valve_handle/valve_handle_lime": {
       "part": "main handle body",
-      "direction": "A square lime-green control head with four blocky lobes around the center, each lobe slightly different in tone, plus a dark grey vertical metal stem running through the middle. The sprite includes a darker green quadrant and a darker metal corner accent, but no openings or glass."
+      "direction": "A square lime-green control head with four blocky lobes around the center, each lobe slightly different in tone, plus a dark grey vertical metal stem running through the middle. The sprite includes a darker green quadrant and a darker metal corner accent, but no openings or glass.",
+      "avoid": [
+        "Bevelled, raised or embossed edges and drop shadows on each rectangle: each rectangle in the guide is a flat strip of the handle's surface, painted flat to its edges like an unfolded box"
+      ]
     }
   },
   "shared": [],

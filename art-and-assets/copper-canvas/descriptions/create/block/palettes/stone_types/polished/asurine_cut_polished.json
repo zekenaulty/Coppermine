@@ -26,7 +26,11 @@
   "faces": {
     "create:block/palettes/stone_types/polished/asurine_cut_polished": {
       "part": "full block surface",
-      "direction": "A seamless cut-stone face in cool blue-grey asurine, built from broad chipped planes and soft mineral patches with a few darker recesses and pale worn flecks."
+      "direction": "A seamless cut-stone face in cool blue-grey asurine, built from broad chipped planes and soft mineral patches with a few darker recesses and pale worn flecks.",
+      "kind": "guided",
+      "preserve": [
+        "The polished layout the guide shows: its bevelled frame or cut slabs, one block per square"
+      ]
     }
   },
   "shared": [],

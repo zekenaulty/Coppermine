@@ -27,7 +27,11 @@
   "faces": {
     "minecraft:block/polished_blackstone": {
       "part": "universal block face",
-      "direction": "a full-face field of dark polished blackstone with irregular faceted patches, shadowed seams, and small chipped planes"
+      "direction": "a full-face field of dark polished blackstone with irregular faceted patches, shadowed seams, and small chipped planes",
+      "kind": "guided",
+      "preserve": [
+        "The polished layout the guide shows: its bevelled frame or cut slabs, one block per square"
+      ]
     }
   },
   "shared": [],

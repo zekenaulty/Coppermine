@@ -26,7 +26,10 @@
   "faces": {
     "create:block/palettes/stone_types/limestone": {
       "part": "full block face",
-      "direction": "A pale limestone surface of broad cream-grey stone planes with soft cloudy mottling, tiny pits and faint horizontal bedding bands. The whole sprite is a continuous mineral skin with no special inset parts or openings."
+      "direction": "A pale limestone surface of broad cream-grey stone planes with soft cloudy mottling, tiny pits and faint horizontal bedding bands. The whole sprite is a continuous mineral skin with no special inset parts or openings.",
+      "avoid": [
+        "Light gathered in the centre with darker edges or corners: the same even light from edge to edge, so neighbouring blocks join without showing a grid"
+      ]
     }
   },
   "shared": [],

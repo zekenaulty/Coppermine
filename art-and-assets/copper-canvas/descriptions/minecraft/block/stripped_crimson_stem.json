@@ -30,7 +30,12 @@
       "part": "side wrap",
       "direction": "A smooth magenta trunk surface with soft vertical grain, nearly uniform color, and subtle darker seams at the edges where faces meet.",
       "avoid": [
-        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below"
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below",
+        "Any magenta or pink that is not the wood's own colour: this texture is solid with no empty space"
+      ],
+      "alone": true,
+      "preserve": [
+        "Smooth stripped grain painted from scratch along the guide's light and dark stripes, with painted, irregular edges, never square blocks"
       ]
     },
     "minecraft:block/stripped_crimson_stem_top": {

@@ -25,7 +25,11 @@
   "faces": {
     "minecraft:block/polished_diorite": {
       "part": "full cube face",
-      "direction": "A light grey polished stone surface with irregular white and mid-grey mineral blocks, softly interlocked like a dense crystalline mosaic. The tile is evenly filled to the edges and shows no opening, inset, or separate feature."
+      "direction": "A light grey polished stone surface with irregular white and mid-grey mineral blocks, softly interlocked like a dense crystalline mosaic. The tile is evenly filled to the edges and shows no opening, inset, or separate feature.",
+      "kind": "guided",
+      "preserve": [
+        "The polished layout the guide shows: its bevelled frame or cut slabs, one block per square"
+      ]
     }
   },
   "shared": [],

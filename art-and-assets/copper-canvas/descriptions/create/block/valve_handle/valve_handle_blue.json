@@ -29,7 +29,10 @@
   "faces": {
     "create:block/valve_handle/valve_handle_blue": {
       "part": "cap and stem",
-      "direction": "The sprite shows a blue square cap with a darker square inset near the upper right of the main face, plus a short vertical stem below in grey-green and blue-grey bands. Paint it as a flat machined control with crisp edges, a shallow inset, and small worn highlights on the corners, with no opening or transparent part."
+      "direction": "The sprite shows a blue square cap with a darker square inset near the upper right of the main face, plus a short vertical stem below in grey-green and blue-grey bands. Paint it as a flat machined control with crisp edges, a shallow inset, and small worn highlights on the corners, with no opening or transparent part.",
+      "avoid": [
+        "Bevelled, raised or embossed edges and drop shadows on each rectangle: each rectangle in the guide is a flat strip of the handle's surface, painted flat to its edges like an unfolded box"
+      ]
     }
   },
   "shared": [],

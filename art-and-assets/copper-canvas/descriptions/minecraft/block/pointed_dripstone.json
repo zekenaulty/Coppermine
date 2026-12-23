@@ -28,52 +28,82 @@
     "minecraft:block/pointed_dripstone_down_base": {
       "part": "downward base section",
       "direction": "A broad upper chunk of mineral mass tapering downward into the start of the spike, with a fuller left side and darker right side. The sprite shows a solid rock body with no opening, just layered stone planes and an uneven pointed lower end.",
-      "kind": "guided"
+      "kind": "guided",
+      "avoid": [
+        "A cone, spike or rock drawn as a solid 3D object with light and shadow on a backdrop: the sprite is flat, so fill only the guide's shape with flat layered dripstone, lit evenly"
+      ]
     },
     "minecraft:block/pointed_dripstone_down_frustum": {
       "part": "downward frustum section",
       "direction": "A tapered intermediate segment that narrows more aggressively than the base, with one broad side and one slimmer side. It shows layered stone shading along the length and a clean downward taper with no opening.",
-      "kind": "guided"
+      "kind": "guided",
+      "avoid": [
+        "A cone, spike or rock drawn as a solid 3D object with light and shadow on a backdrop: the sprite is flat, so fill only the guide's shape with flat layered dripstone, lit evenly"
+      ]
     },
     "minecraft:block/pointed_dripstone_down_middle": {
       "part": "downward middle section",
       "direction": "A slimmer central shaft of the hanging spike, still faceted but more uniform than the base or frustum. The sprite reads as stacked mineral planes with a narrow downward taper and no opening.",
-      "kind": "guided"
+      "kind": "guided",
+      "avoid": [
+        "A cone, spike or rock drawn as a solid 3D object with light and shadow on a backdrop: the sprite is flat, so fill only the guide's shape with flat layered dripstone, lit evenly"
+      ]
     },
     "minecraft:block/pointed_dripstone_down_tip": {
       "part": "downward tip",
       "direction": "A single sharp hanging point that narrows to a fine end. The sprite shows a compact rock wedge with a crisp pointed bottom and no opening.",
-      "kind": "guided"
+      "kind": "guided",
+      "avoid": [
+        "A cone, spike or rock drawn as a solid 3D object with light and shadow on a backdrop: the sprite is flat, so fill only the guide's shape with flat layered dripstone, lit evenly"
+      ]
     },
     "minecraft:block/pointed_dripstone_down_tip_merge": {
       "part": "downward merged tip",
       "direction": "A bluntly joined hanging tip with the same narrow spike shape but a slightly merged end. The sprite shows a short stone point with a softened terminal edge and no opening.",
-      "kind": "guided"
+      "kind": "guided",
+      "avoid": [
+        "A cone, spike or rock drawn as a solid 3D object with light and shadow on a backdrop: the sprite is flat, so fill only the guide's shape with flat layered dripstone, lit evenly"
+      ]
     },
     "minecraft:block/pointed_dripstone_up_base": {
       "part": "upward base section",
       "direction": "A broad lower chunk of mineral mass tapering upward into the spike, with the fuller body below and the point above. The sprite shows layered rock planes and a solid upward end with no opening.",
-      "kind": "guided"
+      "kind": "guided",
+      "avoid": [
+        "A cone, spike or rock drawn as a solid 3D object with light and shadow on a backdrop: the sprite is flat, so fill only the guide's shape with flat layered dripstone, lit evenly"
+      ]
     },
     "minecraft:block/pointed_dripstone_up_frustum": {
       "part": "upward frustum section",
       "direction": "A tapered intermediate segment that narrows toward the top more than the base piece, with angular mineral shading on both sides. It is a solid rock shaft with an upward taper and no opening.",
-      "kind": "guided"
+      "kind": "guided",
+      "avoid": [
+        "A cone, spike or rock drawn as a solid 3D object with light and shadow on a backdrop: the sprite is flat, so fill only the guide's shape with flat layered dripstone, lit evenly"
+      ]
     },
     "minecraft:block/pointed_dripstone_up_middle": {
       "part": "upward middle section",
       "direction": "A slimmer central shaft of the rising spike, more even and elongated than the base or frustum. The sprite shows a narrow stone taper with no opening and a pointed upper end.",
-      "kind": "guided"
+      "kind": "guided",
+      "avoid": [
+        "A cone, spike or rock drawn as a solid 3D object with light and shadow on a backdrop: the sprite is flat, so fill only the guide's shape with flat layered dripstone, lit evenly"
+      ]
     },
     "minecraft:block/pointed_dripstone_up_tip": {
       "part": "upward tip",
       "direction": "A single sharp rising point that narrows to a fine end. The sprite shows a compact rock wedge with a crisp pointed top and no opening.",
-      "kind": "guided"
+      "kind": "guided",
+      "avoid": [
+        "A cone, spike or rock drawn as a solid 3D object with light and shadow on a backdrop: the sprite is flat, so fill only the guide's shape with flat layered dripstone, lit evenly"
+      ]
     },
     "minecraft:block/pointed_dripstone_up_tip_merge": {
       "part": "upward merged tip",
       "direction": "A bluntly joined rising tip with the same narrow spike silhouette but a slightly merged terminal point. The sprite shows a short stone point with a softened upper end and no opening.",
-      "kind": "guided"
+      "kind": "guided",
+      "avoid": [
+        "A cone, spike or rock drawn as a solid 3D object with light and shadow on a backdrop: the sprite is flat, so fill only the guide's shape with flat layered dripstone, lit evenly"
+      ]
     },
     "minecraft:item/pointed_dripstone": {
       "part": "inventory icon",

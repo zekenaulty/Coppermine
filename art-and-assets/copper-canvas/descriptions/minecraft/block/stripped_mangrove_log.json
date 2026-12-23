@@ -31,7 +31,12 @@
       "part": "log side",
       "direction": "A smooth stripped-wood side panel in reddish mangrove brown, laid with soft horizontal-wide UV grain and subtle darker mottling, with no bark texture or openings.",
       "avoid": [
-        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below"
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below",
+        "Any magenta or pink: this texture is solid with no empty space"
+      ],
+      "alone": true,
+      "preserve": [
+        "Smooth stripped grain painted from scratch along the guide's light and dark stripes, with painted, irregular edges, never square blocks"
       ]
     },
     "minecraft:block/stripped_mangrove_log_top": {

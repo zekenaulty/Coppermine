@@ -131,8 +131,13 @@ class Art:
         direction = " ".join(f"{key.replace('_', ' ').capitalize()}: {value.rstrip('.')}."
                              for key, value in record["art_direction"].items() if value)
         subject = f"Subject: {record['identity'].rstrip('.')}. {direction}".strip()
-        found.append(("object", source, sha({k: record.get(k) for k in ("identity", "art_direction", "materials",
-                                                                           "family")}), subject))
+        alone = record["faces"][texture].get("alone")
+        if not alone:
+            # A face marked "alone" paints from its own words: the object's subject and its whole-object "keep
+            # exactly" list would make it paint the whole object or its other faces, such as a table's drawers on a
+            # plain copper sheet or sawn ends on a log's side. Record-level avoids still apply.
+            found.append(("object", source, sha({k: record.get(k) for k in ("identity", "art_direction", "materials",
+                                                                               "family")}), subject))
         faces = [texture] + [t for t, f in record["faces"].items() if f.get("linked") == texture]
         for name in faces:
             face = record["faces"][name]
@@ -140,7 +145,7 @@ class Art:
             label = "This texture" if name == texture else "Its lower half"
             words = {key: face.get(key) for key in ("part", "direction", "linked")}  # not finish settings like calibrate
             found.append(("face", source, sha(words), f"{label}{part}: {face['direction'].rstrip('.')}."))
-        keep = list(record.get("preserve", [])) + [p for n in faces for p in record["faces"][n].get("preserve", [])]
+        keep = ([] if alone else list(record.get("preserve", []))) + [p for n in faces for p in record["faces"][n].get("preserve", [])]
         if keep:
             found.append(("preserve", source, sha(keep), "Keep exactly: " + "; ".join(k.rstrip(".") for k in keep) + "."))
         avoid = list(record.get("avoid", [])) + [a for n in faces for a in record["faces"][n].get("avoid", [])]

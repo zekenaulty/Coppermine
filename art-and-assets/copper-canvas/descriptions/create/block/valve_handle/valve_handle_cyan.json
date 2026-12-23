@@ -30,7 +30,10 @@
   "faces": {
     "create:block/valve_handle/valve_handle_cyan": {
       "part": "main grip and stem",
-      "direction": "A cyan cross-like handle body with darker teal shading, a grey central hub, and a short lower shaft ending in a small square mount; the sprite includes transparent background around the object."
+      "direction": "A cyan cross-like handle body with darker teal shading, a grey central hub, and a short lower shaft ending in a small square mount; the sprite includes transparent background around the object.",
+      "avoid": [
+        "Bevelled, raised or embossed edges and drop shadows on each rectangle: each rectangle in the guide is a flat strip of the handle's surface, painted flat to its edges like an unfolded box"
+      ]
     }
   },
   "shared": [],

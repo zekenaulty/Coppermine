@@ -27,7 +27,11 @@
   "faces": {
     "minecraft:block/smooth_stone": {
       "part": "entire block surface",
-      "direction": "A uniform smooth-stone face made of soft grey mineral planes, with faint cloudy patches and tiny specks spread evenly across the tile."
+      "direction": "A uniform smooth-stone face made of soft grey mineral planes, with faint cloudy patches and tiny specks spread evenly across the tile.",
+      "kind": "guided",
+      "preserve": [
+        "The polished layout the guide shows: its bevelled frame or cut slabs, one block per square"
+      ]
     }
   },
   "shared": [],

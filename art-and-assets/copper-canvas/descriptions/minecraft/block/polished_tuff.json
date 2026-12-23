@@ -26,7 +26,11 @@
   "faces": {
     "minecraft:block/polished_tuff": {
       "part": "full block face",
-      "direction": "A single flat stone tile made of muted rectangular facets and soft mineral patches, with no distinct border or inset; the whole sprite is the block surface and should read as polished tuff across every side."
+      "direction": "A single flat stone tile made of muted rectangular facets and soft mineral patches, with no distinct border or inset; the whole sprite is the block surface and should read as polished tuff across every side.",
+      "kind": "guided",
+      "preserve": [
+        "The polished layout the guide shows: its bevelled frame or cut slabs, one block per square"
+      ]
     }
   },
   "shared": [],

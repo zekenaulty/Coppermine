@@ -7,7 +7,7 @@
     "copper",
     "brass"
   ],
-  "identity": "A plain quarry band block: a single solid banded surface used as a repeating structural element, with no openings, fittings, or moving parts. Its silhouette is just the full cube face texture, meant to read as a sturdy wrapped band around quarry stonework.",
+  "identity": "Bare quarry bronze: a plain sheet of dusty, weathered bronze-brown metal that Coppermine's quarry machines use as their bare material.",
   "art_direction": {
     "composition": "Paint it as one continuous mineral band with a simple two-tone sweep and soft blocky shading, keeping the surface flat and uninterrupted. Use bold but restrained contour changes to suggest a machined wrap rather than separate panels.",
     "palette": "Dusty brown stone with muted copper-brown warmth, slightly darker lower planes, and a faint warm highlight near the upper edge. The tone should feel earthy and industrial, with only subtle tonal separation.",
@@ -30,7 +30,10 @@
     "coppermine:block/quarry_band": {
       "part": "bare bronze material",
       "direction": "A plain sheet of dusty, weathered bronze-brown metal in one even tone, with faint wear spread evenly across it. Many machine models use it as bare material, so it shows no band edge, frame, bolt or object of any kind, and no light or shade that runs from one side to the other.",
-      "kind": "tile"
+      "kind": "tile",
+      "avoid": [
+        "Bands, stripes, a horizon, a notch or an edge: one even sheet from edge to edge"
+      ]
     }
   },
   "shared": [],

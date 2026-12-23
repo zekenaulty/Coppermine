@@ -27,7 +27,11 @@
   "faces": {
     "minecraft:block/polished_deepslate": {
       "part": "full cube surface",
-      "direction": "An even spread of dark slate planes and narrow seams, with broad layered stone shapes and a few lighter worn edges; no openings or fittings. The same polished stone treatment should read cleanly across the entire atlas region."
+      "direction": "An even spread of dark slate planes and narrow seams, with broad layered stone shapes and a few lighter worn edges; no openings or fittings. The same polished stone treatment should read cleanly across the entire atlas region.",
+      "kind": "guided",
+      "preserve": [
+        "The polished layout the guide shows: its bevelled frame or cut slabs, one block per square"
+      ]
     }
   },
   "shared": [],

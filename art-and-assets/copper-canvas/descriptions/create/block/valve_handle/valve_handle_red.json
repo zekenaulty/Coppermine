@@ -26,7 +26,10 @@
   "faces": {
     "create:block/valve_handle/valve_handle_red": {
       "part": "top cap",
-      "direction": "A square red top plate with a darker centered recess and a slightly raised border, finished in smooth painted metal with hard pixel-clean edges."
+      "direction": "A square red top plate with a darker centered recess and a slightly raised border, finished in smooth painted metal with hard pixel-clean edges.",
+      "avoid": [
+        "Bevelled, raised or embossed edges and drop shadows on each rectangle: each rectangle in the guide is a flat strip of the handle's surface, painted flat to its edges like an unfolded box"
+      ]
     }
   },
   "shared": [],

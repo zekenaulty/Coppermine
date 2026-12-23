@@ -30,7 +30,10 @@
   "faces": {
     "create:block/valve_handle/valve_handle_brown": {
       "part": "handle and central mount",
-      "direction": "A horizontal brown wooden grip with a darker central band, a narrow grey metal stem attached near the middle, and a square dark mount offset behind it. The sprite also includes a small lower-left metal-and-wood segment that reads as the underside of the same handle assembly."
+      "direction": "A horizontal brown wooden grip with a darker central band, a narrow grey metal stem attached near the middle, and a square dark mount offset behind it. The sprite also includes a small lower-left metal-and-wood segment that reads as the underside of the same handle assembly.",
+      "avoid": [
+        "Bevelled, raised or embossed edges and drop shadows on each rectangle: each rectangle in the guide is a flat strip of the handle's surface, painted flat to its edges like an unfolded box"
+      ]
     }
   },
   "shared": [],

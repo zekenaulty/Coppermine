@@ -35,7 +35,10 @@
     },
     "minecraft:block/dirt_path_top": {
       "part": "top tread",
-      "direction": "A plain compacted ochre-brown surface with soft mottling and very restrained variation, reading as a worn path top rather than loose dirt."
+      "direction": "A plain compacted ochre-brown surface with soft mottling and very restrained variation, reading as a worn path top rather than loose dirt.",
+      "avoid": [
+        "A side view, a band, a lip, grass or an edge: this face is the path's flat top seen from above, packed dirt filling the whole square evenly"
+      ]
     }
   },
   "shared": [

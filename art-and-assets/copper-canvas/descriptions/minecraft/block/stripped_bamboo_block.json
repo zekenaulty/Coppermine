@@ -30,7 +30,14 @@
   "faces": {
     "minecraft:block/stripped_bamboo_block": {
       "part": "side face",
-      "direction": "A smooth vertical bamboo surface with long pale yellow strips and slightly darker olive-gold bands running top to bottom, broken by gentle segment changes and faint fibrous grain."
+      "direction": "A smooth vertical bamboo surface with long pale yellow strips and slightly darker olive-gold bands running top to bottom, broken by gentle segment changes and faint fibrous grain.",
+      "alone": true,
+      "preserve": [
+        "Smooth stripped grain painted from scratch along the guide's light and dark stripes, with painted, irregular edges, never square blocks"
+      ],
+      "avoid": [
+        "Any magenta or pink: this texture is solid with no empty space"
+      ]
     },
     "minecraft:block/stripped_bamboo_block_top": {
       "part": "top face",
