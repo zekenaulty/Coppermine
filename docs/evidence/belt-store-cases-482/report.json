@@ -1,0 +1,75 @@
+{
+ "fitting": [
+  "Coppermine  Fitted Project Table to your Work Belt.",
+  "Coppermine  Fitted Barrel Drawer to your Work Belt."
+ ],
+ "wear_command_length": 212,
+ "worn_screen": "ProjectTableScreen",
+ "worn_before": {
+  "screen": "ProjectTableScreen",
+  "player": {
+   "oak_log": 26,
+   "birch_log": 16,
+   "oak_log (Keepsake)": 4,
+   "stone": 20
+  }
+ },
+ "worn": {
+  "screen": "ProjectTableScreen",
+  "player": {
+   "birch_log": 16,
+   "oak_log (Keepsake)": 4,
+   "stone": 20
+  }
+ },
+ "variant": {
+  "screen": "ProjectTableScreen",
+  "player": {
+   "birch_log": 16,
+   "stone": 20
+  }
+ },
+ "chest_screen": "ContainerScreen",
+ "chest_before": {
+  "screen": "ContainerScreen",
+  "chest": {
+   "oak_log": 20,
+   "oak_log (Keepsake)": 4,
+   "stone": 20,
+   "birch_log": 14
+  },
+  "player": {
+   "stone": 12
+  }
+ },
+ "chest": {
+  "screen": "ContainerScreen",
+  "chest": {
+   "oak_log": 10,
+   "oak_log (Keepsake)": 4,
+   "stone": 20,
+   "birch_log": 14
+  },
+  "player": {
+   "stone": 12,
+   "oak_log": 10
+  }
+ },
+ "carried": {
+  "screen": "ContainerScreen",
+  "chest": {
+   "oak_log": 10,
+   "oak_log (Keepsake)": 4,
+   "stone": 20
+  },
+  "player": {
+   "birch_log": 14,
+   "oak_log": 10
+  }
+ },
+ "closed_inventory": {
+  "stone": 12,
+  "birch_log": 14,
+  "oak_log": 10
+ }
+}
