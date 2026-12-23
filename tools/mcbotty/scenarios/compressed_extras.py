@@ -144,7 +144,7 @@ def run(session, report):
         for _ in range(3):
             if not session.screen().get("present"):
                 break
-            session.act("close", "key", "key.keyboard.escape", "click")
+            session.act("close", "raw-key", "key.keyboard.escape", "click")
             time.sleep(0.5)
         quit_to_title(session)
     session.create_world("3792")
