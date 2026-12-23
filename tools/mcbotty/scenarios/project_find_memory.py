@@ -124,10 +124,14 @@ def placed(session, report):
     time.sleep(1.2)
     report["jei_screen"] = session.screen_class().split(".")[-1]
     session.frame("P2-jei", 3)
-    session.act("jei", "raw-key", "key.keyboard.escape", "click")
-    time.sleep(1.2)
-    report["jei"] = view(session)
-    session.frame("P3-after-jei", 3)
+    if report["jei_screen"].endswith(TABLE):
+        # JEI did not open (it ignores the bridge's cursor), and Find is unfocused, so Escape would close the table.
+        report["jei"] = "not opened"
+    else:
+        session.act("jei", "raw-key", "key.keyboard.escape", "click")
+        time.sleep(1.2)
+        report["jei"] = view(session)
+        session.frame("P3-after-jei", 3)
 
     session.click("sides", "More…")
     time.sleep(0.5)

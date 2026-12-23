@@ -160,11 +160,6 @@
   },
   "r_on_jei_list": "ProjectTableScreen",
   "click_on_jei_list": "ProjectTableScreen",
-  "after_jei": {
-   "screen": "",
-   "find_open": false,
-   "focused": "",
-   "shown": []
-  }
+  "note": "R over a drawer slot, and R or a click on JEI's item list, left ProjectTableScreen in place; no recipe screen opened, so no return was checked."
  }
 }
