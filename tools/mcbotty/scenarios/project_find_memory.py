@@ -237,6 +237,85 @@ def worn(session, report):
     close(session)
 
 
+def slot_count(session, item):
+    """Count of item in the first visible menu slot holding it, or 0."""
+    for slot in session.screen().get("slots", []):
+        if slot.get("active") and slot["item"]["id"] == item:
+            return slot["item"].get("count", 1)
+    return 0
+
+
+def worn_extras(session, report):
+    """#390's right-click and tooltip lines, in the combined belt view, with "oak" remembered from worn():
+      field_tip      the Find field's tooltip
+      carried        holding a picked-up stack, right-click the field: the search clears, and the stack is neither
+                     dropped nor split into a slot
+      right_click    right-click the field: cleared, Find open and focused, the whole drawer back
+      reopened       close and reopen: still cleared
+      button_tip     the Find button's tooltip
+      outside        right-click a backpack stack: it still picks up half, as usual"""
+    from field_manual import say
+    session.act("extras", "command", "item replace entity @s inventory.0 with minecraft:cobblestone 8")
+    time.sleep(0.4)
+    use_belt(session)
+    report["extras_start"] = view(session)
+    box = find_box(session)
+    if not (box and box.get("visible")):
+        report["extras"] = "Find was not open with the remembered search"
+        close(session)
+        return
+    fx, fy = box["x"] + 20, box["y"] + 6
+    session.act("tip", "mouse", "move", "--x", fx, "--y", fy)
+    time.sleep(0.8)
+    session.frame("P9-worn-field-tip", 3)
+
+    # Pick the cobblestone up, right-click the field while carrying it, then put it back where it was.
+    cx, cy = slot_point(session, "minecraft:cobblestone")
+    session.act("carried", "mouse", "click", "--x", cx, "--y", cy)
+    time.sleep(0.4)
+    picked = slot_count(session, "minecraft:cobblestone") == 0
+    session.act("carried", "mouse", "click", "--x", fx, "--y", fy, "--button", 1)
+    time.sleep(0.6)
+    report["carried_view"] = view(session)
+    session.frame("P10-worn-carried-right-click", 3)
+    session.act("carried", "mouse", "click", "--x", cx, "--y", cy)
+    time.sleep(0.4)
+    back = slot_count(session, "minecraft:cobblestone")
+    dropped = "Test passed" in " ".join(say(session, "carried", "execute if entity @e[type=item,distance=..8]"))
+    report["carried"] = {"picked_up": picked, "back_in_slot": back, "dropped_item": dropped,
+                         "pass": picked and back == 8 and not dropped}
+
+    # The search is already clear; type it again so this right-click is judged on its own.
+    find(session, "oak")
+    report["extras_typed"] = view(session)
+    session.act("clear", "raw-key", "key.keyboard.escape", "click")  # unfocus, as a player clicking elsewhere would
+    time.sleep(0.4)
+    session.act("clear", "mouse", "click", "--x", fx, "--y", fy, "--button", 1)
+    time.sleep(0.6)
+    report["extras_right_click"] = view(session)
+    session.frame("P11-worn-right-clicked", 3)
+    close(session)
+    use_belt(session)
+    report["extras_reopened"] = view(session)
+
+    button = next((w for _, w in widgets(session) if mcbotty.label_of(w) == "Find"), None)
+    if button:
+        session.act("tip", "mouse", "move", "--x", button["x"] + button["width"] // 2, "--y", button["y"] + 6)
+        time.sleep(0.8)
+        session.frame("P12-worn-find-button-tip", 3)
+    report["find_button_seen"] = bool(button)
+
+    cx, cy = slot_point(session, "minecraft:cobblestone")
+    session.act("outside", "mouse", "click", "--x", cx, "--y", cy, "--button", 1)
+    time.sleep(0.4)
+    half_left = slot_count(session, "minecraft:cobblestone")
+    session.act("outside", "mouse", "click", "--x", cx, "--y", cy)
+    time.sleep(0.4)
+    report["outside"] = {"left_after_right_click": half_left, "after_putting_back": slot_count(session, "minecraft:cobblestone"),
+                         "pass": half_left == 4 and slot_count(session, "minecraft:cobblestone") == 8}
+    close(session)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--game-dir", required=True)
@@ -257,6 +336,7 @@ def main():
     try:
         placed(session, report)
         worn(session, report)
+        worn_extras(session, report)
     finally:
         out = Path(args.evidence) / "report.json"
         out.write_text(json.dumps(report, indent=1), encoding="utf-8")

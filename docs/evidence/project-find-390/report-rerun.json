@@ -66,5 +66,77 @@
    "oak_planks",
    "work_belt"
   ]
+ },
+ "extras_start": {
+  "screen": "ProjectTableScreen",
+  "find_open": true,
+  "focused": "",
+  "shown": [
+   "cobblestone",
+   "oak_log",
+   "oak_planks",
+   "work_belt"
+  ]
+ },
+ "carried_view": {
+  "screen": "ProjectTableScreen",
+  "find_open": true,
+  "focused": "EditBox",
+  "shown": [
+   "birch_log",
+   "oak_log",
+   "oak_planks",
+   "stone",
+   "work_belt"
+  ]
+ },
+ "carried": {
+  "picked_up": true,
+  "back_in_slot": 8,
+  "dropped_item": false,
+  "pass": true
+ },
+ "extras_typed": {
+  "screen": "ProjectTableScreen",
+  "find_open": true,
+  "focused": "EditBox",
+  "shown": [
+   "cobblestone",
+   "oak_log",
+   "oak_planks",
+   "work_belt"
+  ]
+ },
+ "extras_right_click": {
+  "screen": "ProjectTableScreen",
+  "find_open": true,
+  "focused": "EditBox",
+  "shown": [
+   "birch_log",
+   "cobblestone",
+   "oak_log",
+   "oak_planks",
+   "stone",
+   "work_belt"
+  ]
+ },
+ "extras_reopened": {
+  "screen": "ProjectTableScreen",
+  "find_open": false,
+  "focused": "",
+  "shown": [
+   "birch_log",
+   "cobblestone",
+   "oak_log",
+   "oak_planks",
+   "stone",
+   "work_belt"
+  ]
+ },
+ "find_button_seen": true,
+ "outside": {
+  "left_after_right_click": 4,
+  "after_putting_back": 8,
+  "pass": true
  }
 }
