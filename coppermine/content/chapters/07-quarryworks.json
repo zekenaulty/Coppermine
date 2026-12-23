@@ -416,7 +416,8 @@
       "journal": "Ada split a fired pellet in two and inspected the center. The next charge would take eight sound pellets and a quartz seed.",
       "text": [
         "Run the bare refinery on Full line for coal dust, or take dust from an ordinary gravel mill or roll pair. In an unheated Create Basin press eight coal dust with one flint for a Carbon Pellet. Fire it in the kiln or furnace.",
-        "Collect a fired pellet for the assay. For one diamond, use eight fired pellets and one quartz under a Mechanical Press, in a Basin heated by a fueled Blaze Burner or a Kindled Solar Heat Receiver. The press consumes the charge. A complete run spends 64 Coal Dust, 8 flint, furnace heat and one quartz. No diamond is needed to start the process."
+        "Collect a fired pellet for the assay. For one diamond, use eight fired pellets and one quartz under a Mechanical Press, in a Basin heated by a fueled Blaze Burner or a Kindled Solar Heat Receiver. The press consumes the charge. A complete run spends 64 Coal Dust, 8 flint, furnace heat and one quartz. No diamond is needed to start the process.",
+        "Set the basin's output filter to Diamond. Otherwise, a running press can compact nine diamonds into a Diamond Block."
       ],
       "requires": [
         "quarryworks.made_refinery"

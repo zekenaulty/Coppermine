@@ -111,6 +111,9 @@ public final class CopperlineJEI implements IModPlugin {
         // #399: an unfiltered press picks the largest recipe the basin can finish, so tell players how to load for seals.
         r.addItemStackInfo(new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("coppermine:ceramic_seal"))),
                 Component.translatable("item.coppermine.ceramic_seal.loading"));
+        // #399: Create still compacts nine diamonds in an unfiltered basin, so the pellet's page says to filter for Diamond.
+        r.addItemStackInfo(new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("coppermine:fired_carbon_pellet"))),
+                Component.translatable("item.coppermine.assay.fired_carbon_pellet"),Component.translatable("item.coppermine.assay.diamond_filter"));
         // #392: what each tier holds, how the metals line up, and what a kit refuses.
         var storage=new java.util.ArrayList<ItemStack>();var kits=new java.util.ArrayList<ItemStack>();
         for(var tier:dev.zythis.coppermine.StorageTier.UPGRADES){
