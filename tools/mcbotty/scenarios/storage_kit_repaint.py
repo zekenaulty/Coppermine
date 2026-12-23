@@ -1,7 +1,8 @@
 """#426: a finished kit repaints the container it upgrades at once, and the look survives a reload.
 
 python scenarios/storage_kit_repaint.py --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR
-Start it in a Creative world with commands. Four containers in a row at z 6, from x 0 to 6. The camera faces south, so A is on the right of the frame and D on the left:
+Start it in a Creative world with commands. Four containers stand in a row at z 6, from x 0 to 6. The camera faces
+south, so A is on the right of the frame and D on the left:
   A  Copper barrel, upgraded with a bronze Iron kit        expect bronze hoops, 54 slots, contents kept
   B  Copper chest, upgraded with a bronze Iron kit         expect bronze trim, 54 slots, contents kept
   C  Iron barrel, upgraded with a plain Gold kit           expect Gold's own look, 81 slots

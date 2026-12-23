@@ -18,7 +18,7 @@ Four containers stand in a row. The camera faces south, so A is on the right:
 - `report.json`: each container's saved items before and after, and the screen titles.
 
 ## Results
-- **The look changes at once.** A and B show bronze in the first frame after the kit, with no reload and no block update needed. That's the client model data refresh from #477.
+- **The look changes at once.** A and B show bronze in the first frame after the kit, with no reload and no block update needed. The barrel's hoops come from its model data, which #477 refreshes when the finish changes.
 - **Kit and direct craft match.** A, upgraded with a bronze kit, matches D, a bronze Iron barrel placed from its item.
 - **A plain kit gives the tier's own look.** C took Gold's look, with nothing kept from Iron's.
 - **Contents are kept.** A and B became Iron containers and C a Gold one. Their saved items were identical before and after.

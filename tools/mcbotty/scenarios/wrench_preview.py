@@ -2,9 +2,9 @@
 
 python scenarios/wrench_preview.py --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR
 Start it in a Creative world with commands. A furnace, an upright oak log and oak stairs are each clicked in all nine
-regions of a side face (from the north), the top face (from the south edge of a glass post) and the bottom face (from the floor, the block
-raised above it), with an Omni-Tool in explicit Wrench mode. The furnace and the log are then clicked on the side again
-with Ctrl held in Smart mode, which should arm the same turns.
+regions of a side face (from the north), the top face (from the south edge of a glass post) and the bottom face (from
+the floor, the block raised above it), with an Omni-Tool in explicit Wrench mode. The furnace and the log are then
+clicked on the side again with Ctrl held in Smart mode, which should show the same previews and make the same turns.
 
 Each click is aimed at the middle of its region with an exact yaw and pitch from the eye. Before the click a frame shows
 the preview; after it, the same view with the HUD hidden (which hides the preview too) shows the block. The state after is
@@ -180,12 +180,12 @@ def run(session):
     session.act("ctrl", "raw-key", "key.keyboard.left.control", "up")
     session.act("done", "command", "clear @s")
     session.act("done", "release-all")
-    wrench = {(r["block"], r["aimed"]): r["after"] for r in report if r["face"] == "side" and not r["ctrl"]}
+    wrench = {(r["block"], r["aimed"]): (r["preview"], r["after"]) for r in report if r["face"] == "side" and not r["ctrl"]}
     summary = {
         "clicks": len(report),
         "on_target": sum(1 for r in report if r["hit_region"] == r["aimed"]),
         "colour_agrees_with_outcome": sum(1 for r in report if r["agrees"]),
-        "ctrl_matches_wrench": all(r["after"] == wrench[(r["block"], r["aimed"])] for r in report if r["ctrl"]),
+        "ctrl_matches_wrench": all((r["preview"], r["after"]) == wrench[(r["block"], r["aimed"])] for r in report if r["ctrl"]),
         "kept_a_known_state": all(r["after"] != "none of the candidates" for r in report),
     }
     return {"summary": summary, "clicks": report}
