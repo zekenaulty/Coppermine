@@ -27,7 +27,10 @@
   "faces": {
     "create:block/net": {
       "part": "mesh panel",
-      "direction": "A repeating diamond lattice of thick strands crossing in a checker rhythm, with transparent square openings between the cords and no edge frame."
+      "direction": "A repeating diamond lattice of thick strands crossing in a checker rhythm, with transparent square openings between the cords and no edge frame.",
+      "avoid": [
+        "Pink, red or magenta twine: the net is pale cream twine; magenta in the guide is the empty space between the cords"
+      ]
     }
   },
   "shared": [],
