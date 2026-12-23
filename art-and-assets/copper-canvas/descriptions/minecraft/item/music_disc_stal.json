@@ -29,7 +29,10 @@
   "faces": {
     "minecraft:item/music_disc_stal": {
       "part": "disc face",
-      "direction": "A flat dark record surface with a central black hole, broken into a few blocky grey planes and soft circular wear bands. The paint should read as pressed material with no label, no text, and no visible hardware."
+      "direction": "A flat dark record surface with a central black hole, broken into a few blocky grey planes and soft circular wear bands. The paint should read as pressed material with no label, no text, and no visible hardware.",
+      "avoid": [
+        "A gear, cog, teeth or a notched or octagonal rim: this is a round vinyl record with a smooth circular edge, fine grooves and a coloured centre label"
+      ]
     }
   },
   "shared": [],

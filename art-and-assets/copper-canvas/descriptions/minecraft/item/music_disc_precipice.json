@@ -27,7 +27,10 @@
   "faces": {
     "minecraft:item/music_disc_precipice": {
       "part": "full disc icon",
-      "direction": "A compact round record fills the sprite, with a dark circular centre opening and a blocky grey rim around it. Across the middle sits a small offset band of muted coral, teal, and pinkish-grey blocks, as if a worn inset or emblem is embedded in the surface."
+      "direction": "A compact round record fills the sprite, with a dark circular centre opening and a blocky grey rim around it. Across the middle sits a small offset band of muted coral, teal, and pinkish-grey blocks, as if a worn inset or emblem is embedded in the surface.",
+      "avoid": [
+        "A gear, cog, teeth or a notched or octagonal rim: this is a round vinyl record with a smooth circular edge, fine grooves and a coloured centre label"
+      ]
     }
   },
   "shared": [],

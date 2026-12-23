@@ -27,7 +27,10 @@
   "faces": {
     "coppermine:block/conduit_inner_span": {
       "part": "all faces",
-      "direction": "The entire inner span surface, shown as one uninterrupted translucent panel with only very subtle edge emphasis."
+      "direction": "The entire inner span surface, shown as one uninterrupted translucent panel with only very subtle edge emphasis.",
+      "avoid": [
+        "Pink, purple or magenta anywhere: magenta in the guide is empty space around the object, never a colour of it, and glass is clear pale grey"
+      ]
     }
   },
   "shared": [],

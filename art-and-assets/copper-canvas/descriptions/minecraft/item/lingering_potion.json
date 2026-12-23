@@ -28,7 +28,10 @@
   "faces": {
     "minecraft:item/lingering_potion": {
       "part": "bottle silhouette",
-      "direction": "A compact round flask body with a short neck and corked top, drawn as pale glass contouring around the transparent interior and the shared potion fill. The sprite shows the bottle outline, shoulder curve, and base mass, with no extra opening beyond the neck."
+      "direction": "A compact round flask body with a short neck and corked top, drawn as pale glass contouring around the transparent interior and the shared potion fill. The sprite shows the bottle outline, shoulder curve, and base mass, with no extra opening beyond the neck.",
+      "avoid": [
+        "Any liquid or coloured glass: the bottle is empty clear glass; the game draws the potion's colour from a separate overlay"
+      ]
     }
   },
   "shared": [

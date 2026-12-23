@@ -26,7 +26,10 @@
   "faces": {
     "create:block/signal_glow_3": {
       "part": "upper tube band",
-      "direction": "A vertical rectangular tube surface with a bright lilac center and darker plum edges, reading as one side of the glowing cylinder. It should show a smooth lit body with no opening, framed by gentle internal tonal blocks."
+      "direction": "A vertical rectangular tube surface with a bright lilac center and darker plum edges, reading as one side of the glowing cylinder. It should show a smooth lit body with no opening, framed by gentle internal tonal blocks.",
+      "avoid": [
+        "Pink, purple or magenta anywhere: magenta in the guide is empty space around the object, never a colour of it, and glass is clear pale grey"
+      ]
     }
   },
   "shared": [],

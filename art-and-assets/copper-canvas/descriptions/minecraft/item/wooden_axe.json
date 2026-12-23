@@ -28,7 +28,10 @@
   "faces": {
     "minecraft:item/wooden_axe": {
       "part": "whole inventory icon",
-      "direction": "A diagonal wooden haft with a small stone axe head attached near the upper end; the handle is slim and brown, and the head is a darker blocky wedge with the cutting mass to one side."
+      "direction": "A diagonal wooden haft with a small stone axe head attached near the upper end; the handle is slim and brown, and the head is a darker blocky wedge with the cutting mass to one side.",
+      "avoid": [
+        "A stone or metal head: the head is carved wood like the handle"
+      ]
     }
   },
   "shared": [],

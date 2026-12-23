@@ -29,7 +29,11 @@
   "faces": {
     "create:block/palettes/weathered_iron_window_3_connected": {
       "part": "full window sprite",
-      "direction": "A connected three-bay window made of dark weathered iron rails and mullions with pale glass panes between them, the frame running continuously across the width and the openings staying aligned in three vertical sections."
+      "direction": "A connected three-bay window made of dark weathered iron rails and mullions with pale glass panes between them, the frame running continuously across the width and the openings staying aligned in three vertical sections.",
+      "avoid": [
+        "Pink, purple or magenta glass: the glass is pale clear grey-green, see-through",
+        "Books, shelves or coloured spines: every cell of this sheet is the same iron-framed window of pale glass"
+      ]
     }
   },
   "shared": [],

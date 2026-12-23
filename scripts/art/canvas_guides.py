@@ -79,11 +79,14 @@ def silhouette(source):
 
 
 def enlarged(source):
-    """A mod texture enlarged with nearest neighbour; transparent areas shown flat magenta."""
+    """A mod texture enlarged with nearest neighbour; transparent areas shown flat magenta. See-through pixels (glass,
+    a glow, breaking cracks) are shown over neutral grey instead: shown as magenta, they came back painted magenta
+    (the weathered iron windows' pink glass)."""
     frame = source.crop((0, 0, source.width, source.width)) if source.height > source.width else source
     big = frame.resize((SIZE, SIZE), Image.NEAREST).convert("RGBA")
     image = Image.new("RGB", (SIZE, SIZE), MAGENTA)
-    image.paste(big.convert("RGB"), mask=big.getchannel("A").point(lambda a: 255 if a >= 128 else 0))
+    image.paste(Image.alpha_composite(Image.new("RGBA", big.size, (128, 128, 128, 255)), big).convert("RGB"),
+                mask=big.getchannel("A").point(lambda a: 255 if a > 0 else 0))
     return image
 
 

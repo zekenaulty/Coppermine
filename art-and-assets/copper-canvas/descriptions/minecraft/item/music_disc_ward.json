@@ -27,7 +27,10 @@
   "faces": {
     "minecraft:item/music_disc_ward": {
       "part": "inventory icon body",
-      "direction": "A dark, nearly black disc with blocky grey reflections around the edge and a small centered square-like core that shifts into teal and yellow-green tones."
+      "direction": "A dark, nearly black disc with blocky grey reflections around the edge and a small centered square-like core that shifts into teal and yellow-green tones.",
+      "avoid": [
+        "A gear, cog, teeth or a notched or octagonal rim: this is a round vinyl record with a smooth circular edge, fine grooves and a coloured centre label"
+      ]
     }
   },
   "shared": [],

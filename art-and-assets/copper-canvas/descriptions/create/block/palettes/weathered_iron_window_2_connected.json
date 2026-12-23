@@ -30,7 +30,11 @@
   "faces": {
     "create:block/palettes/weathered_iron_window_2_connected": {
       "part": "upper connected window band",
-      "direction": "A horizontal strip of dark weathered iron framing tall narrow glazed bays, with alternating pale cream and magenta-violet panes set between vertical mullions. The top edge reads as a worn structural rail rather than a solid wall."
+      "direction": "A horizontal strip of dark weathered iron framing tall narrow glazed bays, with alternating pale cream and magenta-violet panes set between vertical mullions. The top edge reads as a worn structural rail rather than a solid wall.",
+      "avoid": [
+        "Pink, purple or magenta glass: the glass is pale clear grey-green, see-through",
+        "Books, shelves or coloured spines: every cell of this sheet is the same iron-framed window of pale glass"
+      ]
     }
   },
   "shared": [],

@@ -29,7 +29,10 @@
   "faces": {
     "create:block/palettes/weathered_iron_window_pane_top": {
       "part": "central vertical strip",
-      "direction": "A narrow iron bar running straight down the middle of the sprite, slightly weathered and uniformly tall from top to bottom. It is a solid metal element with no opening, glass, or separate inset."
+      "direction": "A narrow iron bar running straight down the middle of the sprite, slightly weathered and uniformly tall from top to bottom. It is a solid metal element with no opening, glass, or separate inset.",
+      "avoid": [
+        "Pink, purple or magenta glass: the glass is pale clear grey-green, see-through"
+      ]
     }
   },
   "shared": [

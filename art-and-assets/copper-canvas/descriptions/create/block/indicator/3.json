@@ -26,7 +26,10 @@
   "faces": {
     "create:block/indicator/3": {
       "part": "indicator mark",
-      "direction": "A compact stepped cluster of red-to-orange squares concentrated in the lower-left, with the rest of the sprite transparent."
+      "direction": "A compact stepped cluster of red-to-orange squares concentrated in the lower-left, with the rest of the sprite transparent.",
+      "avoid": [
+        "Pink, purple or magenta anywhere: magenta in the guide is empty space around the object, never a colour of it, and glass is clear pale grey"
+      ]
     }
   },
   "shared": [],

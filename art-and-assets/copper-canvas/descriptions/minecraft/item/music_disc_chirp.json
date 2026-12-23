@@ -29,7 +29,10 @@
   "faces": {
     "minecraft:item/music_disc_chirp": {
       "part": "disc face",
-      "direction": "A flat dark record body with an irregular grey-black rim, a clean circular hole in the middle, and a compact bright red core clustered around the opening."
+      "direction": "A flat dark record body with an irregular grey-black rim, a clean circular hole in the middle, and a compact bright red core clustered around the opening.",
+      "avoid": [
+        "A gear, cog, teeth or a notched or octagonal rim: this is a round vinyl record with a smooth circular edge, fine grooves and a coloured centre label"
+      ]
     }
   },
   "shared": [],

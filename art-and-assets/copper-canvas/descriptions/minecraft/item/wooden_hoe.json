@@ -29,7 +29,10 @@
   "faces": {
     "minecraft:item/wooden_hoe": {
       "part": "tool body",
-      "direction": "A diagonal wooden shaft runs from lower left toward upper right, with the hoe head attached near the top and the transparent background left empty around it."
+      "direction": "A diagonal wooden shaft runs from lower left toward upper right, with the hoe head attached near the top and the transparent background left empty around it.",
+      "avoid": [
+        "A stone or metal head: the head is carved wood like the handle"
+      ]
     }
   },
   "shared": [],

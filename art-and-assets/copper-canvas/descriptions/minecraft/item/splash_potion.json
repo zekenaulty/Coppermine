@@ -30,7 +30,10 @@
   "faces": {
     "minecraft:item/splash_potion": {
       "part": "full bottle icon",
-      "direction": "A compact rounded flask with a short neck and cork at the upper right, a broad glass belly, and a dense colored potion fill inside; the outline is clean and the lower edge is slightly flattened for the base."
+      "direction": "A compact rounded flask with a short neck and cork at the upper right, a broad glass belly, and a dense colored potion fill inside; the outline is clean and the lower edge is slightly flattened for the base.",
+      "avoid": [
+        "Any liquid or coloured glass: the bottle is empty clear glass; the game draws the potion's colour from a separate overlay"
+      ]
     }
   },
   "shared": [

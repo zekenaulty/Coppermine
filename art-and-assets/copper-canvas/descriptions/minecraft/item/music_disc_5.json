@@ -29,7 +29,10 @@
   "faces": {
     "minecraft:item/music_disc_5": {
       "part": "entire disc icon",
-      "direction": "A dark circular metal record fills the sprite, with a broad grey rim, a deeper charcoal inner band, and a small cyan-teal glow-like accent in the centre opening area. The bottom edge carries a slightly heavier dark mass, and the whole object is rendered as a flat, single inventory icon with clear empty cutout space around it."
+      "direction": "A dark circular metal record fills the sprite, with a broad grey rim, a deeper charcoal inner band, and a small cyan-teal glow-like accent in the centre opening area. The bottom edge carries a slightly heavier dark mass, and the whole object is rendered as a flat, single inventory icon with clear empty cutout space around it.",
+      "avoid": [
+        "A gear, cog, teeth or a notched or octagonal rim: this is a round vinyl record with a smooth circular edge, fine grooves and a coloured centre label"
+      ]
     }
   },
   "shared": [],

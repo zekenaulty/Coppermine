@@ -31,7 +31,10 @@
   "faces": {
     "minecraft:item/music_disc_11": {
       "part": "whole disc icon",
-      "direction": "A dark circular record with an empty square center hole, built from blocky stepped rim segments and a few protruding lobes around the edge."
+      "direction": "A dark circular record with an empty square center hole, built from blocky stepped rim segments and a few protruding lobes around the edge.",
+      "avoid": [
+        "A gear, cog, teeth or a notched or octagonal rim: this is a round vinyl record with a smooth circular edge, fine grooves and a coloured centre label"
+      ]
     }
   },
   "shared": [],

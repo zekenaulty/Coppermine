@@ -29,7 +29,10 @@
   "faces": {
     "minecraft:item/potion": {
       "part": "bottle body and neck",
-      "direction": "A compact glass flask with a narrow neck, rounded shoulders, and a bulbous lower body, finished with a small top closure and simple translucent highlights along the glass edge."
+      "direction": "A compact glass flask with a narrow neck, rounded shoulders, and a bulbous lower body, finished with a small top closure and simple translucent highlights along the glass edge.",
+      "avoid": [
+        "Any liquid or coloured glass: the bottle is empty clear glass; the game draws the potion's colour from a separate overlay"
+      ]
     },
     "minecraft:item/potion_overlay": {
       "part": "liquid fill",

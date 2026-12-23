@@ -28,7 +28,10 @@
   "faces": {
     "create:block/signal_glow_2": {
       "part": "tube side body",
-      "direction": "A tall vertical tube panel with a bright magenta core and darker violet edges, reading as the long cylindrical body wrapped in luminous material. The lower portion is slightly darker and more saturated, with no separate opening drawn."
+      "direction": "A tall vertical tube panel with a bright magenta core and darker violet edges, reading as the long cylindrical body wrapped in luminous material. The lower portion is slightly darker and more saturated, with no separate opening drawn.",
+      "avoid": [
+        "Pink, purple or magenta anywhere: magenta in the guide is empty space around the object, never a colour of it, and glass is clear pale grey"
+      ]
     }
   },
   "shared": [],

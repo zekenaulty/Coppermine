@@ -28,7 +28,11 @@
   "faces": {
     "create:block/palettes/weathered_iron_window_4_connected": {
       "part": "outer frame and upper trim",
-      "direction": "A worn iron border runs across the top edge with small weathered accents and a narrow darker band, framing the glazing below."
+      "direction": "A worn iron border runs across the top edge with small weathered accents and a narrow darker band, framing the glazing below.",
+      "avoid": [
+        "Pink, purple or magenta glass: the glass is pale clear grey-green, see-through",
+        "Books, shelves or coloured spines: every cell of this sheet is the same iron-framed window of pale glass"
+      ]
     }
   },
   "shared": [],

@@ -31,7 +31,10 @@
   "faces": {
     "minecraft:item/music_disc_mall": {
       "part": "entire disc face",
-      "direction": "A flat charcoal circular disc with a chunky dark rim, scattered lighter grey wear patches, and a short violet band running across the centre around the opening."
+      "direction": "A flat charcoal circular disc with a chunky dark rim, scattered lighter grey wear patches, and a short violet band running across the centre around the opening.",
+      "avoid": [
+        "A gear, cog, teeth or a notched or octagonal rim: this is a round vinyl record with a smooth circular edge, fine grooves and a coloured centre label"
+      ]
     }
   },
   "shared": [],

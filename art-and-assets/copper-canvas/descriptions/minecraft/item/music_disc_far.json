@@ -29,7 +29,10 @@
   "faces": {
     "minecraft:item/music_disc_far": {
       "part": "disc face",
-      "direction": "A flat dark record body with a subtle faceted rim, a small bright yellow-green center patch, and a crisp round opening at the middle."
+      "direction": "A flat dark record body with a subtle faceted rim, a small bright yellow-green center patch, and a crisp round opening at the middle.",
+      "avoid": [
+        "A gear, cog, teeth or a notched or octagonal rim: this is a round vinyl record with a smooth circular edge, fine grooves and a coloured centre label"
+      ]
     }
   },
   "shared": [],

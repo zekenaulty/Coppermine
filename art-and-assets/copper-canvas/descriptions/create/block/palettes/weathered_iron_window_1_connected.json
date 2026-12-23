@@ -29,7 +29,11 @@
   "faces": {
     "create:block/palettes/weathered_iron_window_1_connected": {
       "part": "connected window body",
-      "direction": "A flat lattice of weathered iron bars framing vertical glass panes, with the top and bottom rails running straight across the full width and the central mullions repeating in even intervals."
+      "direction": "A flat lattice of weathered iron bars framing vertical glass panes, with the top and bottom rails running straight across the full width and the central mullions repeating in even intervals.",
+      "avoid": [
+        "Pink, purple or magenta glass: the glass is pale clear grey-green, see-through",
+        "Books, shelves or coloured spines: every cell of this sheet is the same iron-framed window of pale glass"
+      ]
     }
   },
   "shared": [],

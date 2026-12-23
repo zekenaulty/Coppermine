@@ -30,23 +30,38 @@
   "faces": {
     "create:block/palettes/weathered_iron_window": {
       "part": "main framed window",
-      "direction": "A dark iron border surrounds a wide central pane area, with two vertical bars splitting the middle into three glass sections and brown worn corners anchoring the frame."
+      "direction": "A dark iron border surrounds a wide central pane area, with two vertical bars splitting the middle into three glass sections and brown worn corners anchoring the frame.",
+      "avoid": [
+        "Pink, purple or magenta glass: the glass is pale clear grey-green, see-through"
+      ]
     },
     "create:block/palettes/weathered_iron_window_1_end": {
       "part": "window end face",
-      "direction": "A square glazed end with a full surrounding iron border and four small lighter corner pads, rendered in a bright pink-violet tint."
+      "direction": "A square glazed end with a full surrounding iron border and four small lighter corner pads, rendered in a bright pink-violet tint.",
+      "avoid": [
+        "Pink, purple or magenta glass: the glass is pale clear grey-green, see-through"
+      ]
     },
     "create:block/palettes/weathered_iron_window_2_end": {
       "part": "window end face",
-      "direction": "A square glazed end with the same iron border and corner pads, but painted in a softer pink-magenta tint with slightly lighter central glazing."
+      "direction": "A square glazed end with the same iron border and corner pads, but painted in a softer pink-magenta tint with slightly lighter central glazing.",
+      "avoid": [
+        "Pink, purple or magenta glass: the glass is pale clear grey-green, see-through"
+      ]
     },
     "create:block/palettes/weathered_iron_window_3_end": {
       "part": "window end face",
-      "direction": "A square glazed end with the same border structure, shown in a deeper muted rose-violet tone and clear corner fasteners."
+      "direction": "A square glazed end with the same border structure, shown in a deeper muted rose-violet tone and clear corner fasteners.",
+      "avoid": [
+        "Pink, purple or magenta glass: the glass is pale clear grey-green, see-through"
+      ]
     },
     "create:block/palettes/weathered_iron_window_4_end": {
       "part": "window end face",
-      "direction": "A square glazed end with the same iron frame and corner pads, using a cooler purple-violet tint and a smooth, even pane."
+      "direction": "A square glazed end with the same iron frame and corner pads, using a cooler purple-violet tint and a smooth, even pane.",
+      "avoid": [
+        "Pink, purple or magenta glass: the glass is pale clear grey-green, see-through"
+      ]
     }
   },
   "shared": [],

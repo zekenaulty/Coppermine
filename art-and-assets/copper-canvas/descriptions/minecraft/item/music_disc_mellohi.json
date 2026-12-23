@@ -27,7 +27,10 @@
   "faces": {
     "minecraft:item/music_disc_mellohi": {
       "part": "disc body",
-      "direction": "A flat, dark circular-ish record form with softened corners, shaded in charcoal planes and wrapped around a clean square center hole. The surface is plain and metallic-looking, with no etched details, and a small bottom tab interrupts the otherwise compact silhouette."
+      "direction": "A flat, dark circular-ish record form with softened corners, shaded in charcoal planes and wrapped around a clean square center hole. The surface is plain and metallic-looking, with no etched details, and a small bottom tab interrupts the otherwise compact silhouette.",
+      "avoid": [
+        "A gear, cog, teeth or a notched or octagonal rim: this is a round vinyl record with a smooth circular edge, fine grooves and a coloured centre label"
+      ]
     }
   },
   "shared": [],
