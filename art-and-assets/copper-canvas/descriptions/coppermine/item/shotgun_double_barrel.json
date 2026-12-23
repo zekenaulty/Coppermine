@@ -33,7 +33,8 @@
       "part": "entire item icon",
       "direction": "Game asset art for the Coppermine Minecraft mod's Copper & Canvas resource pack, one inventory sprite: diagonal inventory view showing the muzzle cluster at one end, the dark twin-barrel body through the middle, and the tan grip/stock band near the opposite half",
       "alone": true,
-      "individual": true
+      "individual": true,
+      "keep_original": "Refused at the output stage seven times on Dec 23 (alone, with game framing, sent unchanged across three calls); kept as Coppermine's texture. The other gun parts passed within four tries."
     }
   },
   "shared": [],

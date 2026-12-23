@@ -34,9 +34,12 @@
   "faces": {
     "coppermine:item/flintlock_magazine": {
       "part": "entire sprite",
-      "direction": "Game asset art for the Coppermine Minecraft mod's Copper & Canvas resource pack, one inventory sprite: front view and all visible sides as one inventory icon layout",
+      "direction": "Game asset art for the Coppermine Minecraft mod's Copper & Canvas resource pack, one inventory sprite: a compact box magazine for the mod's flintlock, as the sprite shows it, a squared dark-steel canister with a brass band, a lighter capped top and a short darker peg below, front-on and flat",
       "alone": true,
-      "individual": true
+      "individual": true,
+      "avoid": [
+        "A gear, cog, disc or round mechanism: it is a squared box magazine"
+      ]
     }
   },
   "shared": [],
