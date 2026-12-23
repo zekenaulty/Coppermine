@@ -357,6 +357,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         boolean top=x>=leftPos+4&&x<leftPos+171&&y>=topPos+2&&y<topPos+15;
         boolean was=finding;
         if(was&&!top&&getFocused()==findText){findText.setFocused(false);setFocused(null);}
+        if(button==0&&storeClick())return true;
         boolean eaten=super.mouseClicked(x,y,button);
         // ContainerEventHandler focuses the button after its onPress callback returns.
         if(finding&&!was)focusFind();
@@ -365,6 +366,32 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
 
     private void sendAction(int id) {
         stationButton(id);
+    }
+
+    private long storeClickAt;
+    private int storeClickSlot=-1;
+    private boolean swallowRelease;
+    /**
+     * Ctrl+Shift-click a player stack on a belt workbench to store it in supplies (#132), and Ctrl+Shift+double-click to
+     * store every matching stack (#482). Handled here rather than through vanilla's quick move: its double-click sweep
+     * matches what it saw in the slot at the second click, which the first click has usually emptied by then, and it
+     * only runs with a carried stack, which the store refused. Either way the carried stack stays on the cursor.
+     */
+    private boolean storeClick(){
+        if(!hasControlDown()||!hasShiftDown()||hasAltDown())return false;
+        var slot=hoveredSlot;
+        if(slot==null||!menu.beltPlayerSlot(slot.index))return false;
+        long now=net.minecraft.Util.getMillis();
+        boolean twice=storeClickSlot==slot.index&&now-storeClickAt<250L; // vanilla's double-click window
+        if(!twice&&!slot.hasItem())return false;
+        sendAction((twice?ProjectTableMenu.STORE_MATCHING:ProjectTableMenu.STORE_PLAYER_SLOT)+slot.index);
+        storeClickAt=twice?0L:now;storeClickSlot=twice?-1:slot.index;
+        swallowRelease=true;return true;
+    }
+    @Override public boolean mouseReleased(double x,double y,int button){
+        // The press was a store click: vanilla's release would quick-move or place the carried stack.
+        if(button==0&&swallowRelease){swallowRelease=false;return true;}
+        return super.mouseReleased(x,y,button);
     }
 
     static boolean isDrawer(Slot slot) {
@@ -468,6 +495,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
                 if(menu.beltPlayerSlot(hoveredSlot.index)){
                     hints.add(hint("hotbar","Shift-click: hotbar ↔ inventory"));
                     hints.add(hint("store","Ctrl+Shift-click: store in supplies"));
+                    hints.add(hint("store_all","Ctrl+Shift+double-click: store all matching"));
                 }
                 hints.add(hint("to_grid","Alt-click: into the crafting grid (Alt+right-click: one)"));
             }else hints.add(hint("more","Hold Shift for shortcuts").withStyle(ChatFormatting.DARK_GRAY));

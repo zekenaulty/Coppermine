@@ -32,6 +32,11 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
     /** Stable read-only network mirror address, independent of later appended controls. */
     public static final int BUFFER_MIRROR=EXTRA_DRAWER+MAX_DRAWER-PAGE;
     public static final int STORE_PLAYER_SLOT=128;
+    /** Ctrl+Shift+double-click (#482): store every stack in the player area that matches the clicked one. Add the clicked
+     *  menu slot's index. When the first click emptied that slot, the stack it stored is the one matched. */
+    public static final int STORE_MATCHING=512;
+    /** Ticks a single store stays the template for a double-click on its slot (#482). */
+    private static final int STORE_MATCHING_WINDOW=20;
     /** Alt-click (#243) puts the clicked ingredient into the crafting grid: add the clicked menu slot's index. */
     public static final int TO_GRID=1<<16, TO_GRID_ONE=1<<17;
     /** Ctrl+Shift-click (#243) sends a grid square to the inventory Shift does not: add the square, 0 to 8. */
@@ -57,6 +62,10 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
     private final SimpleContainer result = new SimpleContainer(1), ghosts = new SimpleContainer(9);
     private final SimpleContainer bufferView = new SimpleContainer(1);
     private final DataSlot plant = DataSlot.standalone();
+    /** The stack the last single store took, from which slot and when (#482): a double-click's first click may empty it. */
+    private ItemStack lastStored=ItemStack.EMPTY;
+    private int lastStoredSlot=-1;
+    private long lastStoredAt;
     public boolean hasPlant(){return plant.get()!=0;}
     /** Fitted station modules, one bit per {@link StationModule}. */
     private final DataSlot fitted = DataSlot.standalone();
@@ -506,18 +515,8 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
         }
         if(TransferDock.handles(button))return !crafting&&transferDock.click(p,button);
         if (!(p instanceof ServerPlayer sp) || table == null || !stillValid(p) || crafting) return false;
-        int sourceIndex=button-STORE_PLAYER_SLOT;
-        if(beltPlayerSlot(sourceIndex)){
-            if(sp.containerMenu!=this||!getCarried().isEmpty()||showingSides())return false;
-            var source=getSlot(sourceIndex);
-            if(!source.isActive()||!source.mayPickup(p)||!source.hasItem())return false;
-            clearGroupDrag();resetQuickCraft();
-            var stack=source.getItem();
-            if(!storeInDrawer(stack))return false;
-            if(stack.isEmpty())source.setByPlayer(ItemStack.EMPTY);else source.setChanged();
-            source.onTake(p,stack);
-            broadcastChanges();return true;
-        }
+        if(beltPlayerSlot(button-STORE_PLAYER_SLOT))return sp.containerMenu==this&&storePlayerStacks(sp,button-STORE_PLAYER_SLOT,false);
+        if(beltPlayerSlot(button-STORE_MATCHING))return sp.containerMenu==this&&storePlayerStacks(sp,button-STORE_MATCHING,true);
         if(button>=TO_GRID&&button<TO_GRID+slots.size()||button>=TO_GRID_ONE&&button<TO_GRID_ONE+slots.size()){
             boolean one=button>=TO_GRID_ONE;
             return sp.containerMenu==this&&fillGrid(p,button-(one?TO_GRID_ONE:TO_GRID),one);
@@ -787,6 +786,34 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
     }
     private boolean moveToPlayerArea(ItemStack stack){
         return playerInventory.showingBelt()?playerInventory.moveToBelt(stack):moveItemStackTo(stack,PLAYER,END_PLAYER,true);
+    }
+
+    /**
+     * Ctrl+Shift-click (#132) stores the clicked player stack in supplies; with {@code matching}, Ctrl+Shift+double-click
+     * (#482) stores every stack in the player area with the same item and components, as vanilla's Shift+double-click
+     * matches. The cursor is left alone, as Shift-click leaves it. Whatever supplies can't take stays where it was.
+     */
+    private boolean storePlayerStacks(ServerPlayer p,int index,boolean matching){
+        if(showingSides())return false;
+        var clicked=getSlot(index);
+        if(!clicked.isActive())return false;
+        long now=p.level().getGameTime();
+        ItemStack like=clicked.hasItem()?clicked.getItem().copyWithCount(1)
+                :matching&&index==lastStoredSlot&&now-lastStoredAt<=STORE_MATCHING_WINDOW?lastStored:ItemStack.EMPTY;
+        if(like.isEmpty())return false;
+        clearGroupDrag();resetQuickCraft();
+        boolean moved=false;
+        for(int i=matching?PLAYER:index;i<(matching?END_PLAYER:index+1);i++){
+            var source=getSlot(i);
+            if(!source.isActive()||!source.mayPickup(p)||!source.hasItem()||!ItemStack.isSameItemSameComponents(source.getItem(),like))continue;
+            var stack=source.getItem();
+            if(!storeInDrawer(stack))continue;
+            if(stack.isEmpty())source.setByPlayer(ItemStack.EMPTY);else source.setChanged();
+            source.onTake(p,stack);moved=true;
+        }
+        lastStored=matching||!moved?ItemStack.EMPTY:like;lastStoredSlot=matching||!moved?-1:index;lastStoredAt=now;
+        if(moved)broadcastChanges();
+        return moved;
     }
 
     /** Prefer existing stacks throughout the drawer, then use empty space starting on this viewer's page. */
