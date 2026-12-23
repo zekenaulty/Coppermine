@@ -48,6 +48,10 @@ python tools/mcbotty/mcbotty.py --game-dir runs/qa-client-pilot --evidence .loca
 3. Repeat `prepare`, `launch` and the scenario for each label.
 4. Compare frames with `framediff.py` and look at them.
 5. Write the verdict, then run `blind.py unseal`.
+
+Other scenarios:
+
+- `scenarios/storage_finishes.py --world` (#426) makes a Superflat world, places every chest and barrel look in a row, and saves a frame per look, the hotbar items and a labelled `grid.png`.
 6. Copy the frames you cite into `docs/evidence/<topic>/`. Lossless WebP keeps them small.
 
 Useful CLI commands while writing a scenario:

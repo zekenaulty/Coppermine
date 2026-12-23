@@ -78,12 +78,17 @@ class Session:
     def create_world(self, seed, world_type="Superflat"):
         """Make a Creative world with commands from the title screen, through Minecraft 1.21.1's ordinary screens.
 
-        Alt shows the extended world types (Superflat, Debug) on the World Type button. A pack with custom world
+        A client with saves shows the world list first; Create New World goes on from there. Alt shows the extended
+        world types (Superflat, Debug) on the World Type button. A pack with custom world
         generation shows an experimental-settings notice before the world opens; accept it.
         """
         self.wait_for("title", lambda s: (s["screen"].get("class") or "").endswith("TitleScreen"))
         self.click("world", "Singleplayer")
-        self.wait_for("world", lambda s: (s["screen"].get("class") or "").endswith("CreateWorldScreen"))
+        # With saves present, Singleplayer opens the world list first.
+        self.wait_for("world", lambda s: (s["screen"].get("class") or "").endswith(("CreateWorldScreen", "SelectWorldScreen")))
+        if self.screen_class().endswith("SelectWorldScreen"):
+            self.click("world", "Create New World")
+            self.wait_for("world", lambda s: (s["screen"].get("class") or "").endswith("CreateWorldScreen"))
         self.cycle_until("world", "Game Mode:", "Game Mode: Creative")
         self.cycle_until("world", "Allow Commands:", "Allow Commands: ON")
         self.click_tab("world", 1, 3)

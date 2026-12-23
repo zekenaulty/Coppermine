@@ -4,6 +4,7 @@ import dev.zythis.coppermine.StorageFinish;
 import dev.zythis.coppermine.StorageTier;
 import dev.zythis.coppermine.TieredStorageContent;
 import dev.zythis.coppermine.TieredStorageEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
@@ -24,6 +25,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
@@ -103,8 +105,13 @@ final class FinishedBarrelModel extends BakedModelWrapper<BakedModel> {
             return quads;
         }
 
-        // The wrapper would hand back the original model as the item's render pass, skipping the swapped quads.
+        // The wrapper hands back the original model from both of these, which would draw the item without the swap.
         @Override public List<BakedModel> getRenderPasses(ItemStack stack, boolean fabulous) { return List.of(this); }
+
+        @Override public BakedModel applyTransform(ItemDisplayContext context, PoseStack pose, boolean leftHand) {
+            originalModel.applyTransform(context, pose, leftHand);
+            return this;
+        }
 
         private List<BakedQuad> retexture(List<BakedQuad> quads) {
             var out = new ArrayList<BakedQuad>(quads.size());
