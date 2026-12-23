@@ -424,13 +424,15 @@ public class WorldEditShapeGameTests {
         var noWand = CopperlineGameTests.actor(h.getLevel(), new GameProfile(UUID.randomUUID(), "NoWandPlayer"));
         var stand = h.absolutePos(new BlockPos(0, 1, 0));
         noWand.moveTo(stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5);
-        boolean rejected = false;
-        try {
-            run(noWand, "we shape pyramid stone 2 --at " + at);
-        } catch (CommandSyntaxException expected) {
-            rejected = true;
+        for (var cmd : List.of("worldedit shape pyramid stone 2 --at " + at, "we shape pyramid stone 2 --at " + at)) {
+            boolean rejected = false;
+            try {
+                run(noWand, cmd);
+            } catch (CommandSyntaxException expected) {
+                rejected = true;
+            }
+            h.assertTrue(rejected, "player without a WorldEdit Wand was allowed to run /" + cmd);
         }
-        h.assertTrue(rejected, "player without a WorldEdit Wand was allowed to run /we shape pyramid");
         h.assertTrue(solid(h, base, from, to).isEmpty(), "unauthorized pyramid command placed blocks");
         h.succeed();
     }
