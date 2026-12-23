@@ -12,9 +12,13 @@ public final class WorldEditLimits {
     }
 
     public static long volume(BlockPos min, BlockPos max) {
-        long dx = (long) max.getX() - min.getX() + 1L;
-        long dy = (long) max.getY() - min.getY() + 1L;
-        long dz = (long) max.getZ() - min.getZ() + 1L;
+        return boundingVolume(
+                (long) max.getX() - min.getX() + 1L,
+                (long) max.getY() - min.getY() + 1L,
+                (long) max.getZ() - min.getZ() + 1L);
+    }
+
+    public static long boundingVolume(long dx, long dy, long dz) {
         if (dx <= 0 || dy <= 0 || dz <= 0) {
             return 0;
         }

@@ -80,6 +80,7 @@ These commands use the current cuboid, poly or convex selection. Each one can be
 | `/we distr [--top <n>]` | Shows block distribution sorted by count (default top 10). |
 | `/we stack <count> [direction]` | Repeats the selection, its full size each time, in the facing or given direction. |
 | `/we move <distance> <direction> [--leaveAir]` | Moves the blocks. `--leaveAir` leaves the original blocks in place. |
+| `/we smooth [iterations] [--mask <mask>]` | Softens terrain heights across the selection using 3×3 height-blur passes (default `1`, max `10`), preserving trunks and block entities. |
 
 Block entities are preserved. Replacing a chest clears it rather than spilling its items. Undo restores both the chest
 and its contents. Stacks and moves copy chest contents, sign text and jigsaw settings. Pattern fills connect fences and
@@ -159,6 +160,20 @@ Trees grow through Minecraft's own tree generators, so they match the trees foun
 `super_birch_bees`, `spruce`, `pine`, `mega_spruce`, `mega_pine`, `jungle_tree`, `mega_jungle_tree`, `dark_oak`,
 `acacia`, `cherry`, `mangrove`, `azalea_tree`, `huge_red_mushroom` and `crimson_fungus_planted`. Any other configured
 feature id also works, such as a boulder or an ice spike. One undo removes the whole tree or forest.
+
+## Terrain and fluids
+
+Radial basin edits start at your position, at `ctx origin` if set, or at `--at <x y z>`. Each command respects
+`worldEdit.maxBlocks`, aborts without changes if traversal reaches an unloaded chunk, and records a single undo step.
+
+| Command | Effect |
+| --- | --- |
+| `/we fill <pattern> <radius> [depth] [--at <x y z>]` | Flood-fills air and replaceable blocks (including fluids) horizontally at the origin Y, filling each column straight down up to `depth` blocks (default `1`). Does not enter cavities under overhangs or overwrite block entities. |
+| `/we fillr <pattern> <radius> [depth] [--at <x y z>]` | Recursive 3D flood-fill downward and sideways up to `depth` blocks below the origin (default `radius`), reaching cavities under overhangs while staying at or below the origin Y. |
+| `/we drain <radius> [--waterlogged] [--at <x y z>]` | Removes connected water, lava, and bubble columns within `radius`. Starts at the origin or an adjacent fluid block (3×3×3). Add `--waterlogged` to also clear waterlogged block flags (preserving block entities and container contents) and remove kelp/seagrass. |
+
+Flags and optional numbers can follow the required arguments in either order (for example,
+`/we drain 5 --at 10 64 10 --waterlogged` or `/we fillr stone 4 --at 10 64 10 3`).
 
 ## Copy, paste and preview
 
