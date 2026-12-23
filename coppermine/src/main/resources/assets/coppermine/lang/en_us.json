@@ -1464,6 +1464,7 @@
   "pistol.coppermine.fitting.shotgun_only": "Clockwork Shotgun only.",
   "gui.coppermine.toolmaking.status.42": "Doesn't fit this weapon",
   "gui.coppermine.toolmaking.status.43": "Make room for %s stacks of change",
+  "gui.coppermine.toolmaking.status.44": "Nothing to mend \u00b7 this only repairs",
   "item.coppermine.flintlock_cartridge": "Flintlock Cartridge",
   "item.coppermine.flintlock_barrel": "Reinforced Barrel",
   "item.coppermine.flintlock_action": "Clockwork Action",
