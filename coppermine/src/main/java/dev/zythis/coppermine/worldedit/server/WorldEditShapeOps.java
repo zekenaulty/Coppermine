@@ -5,7 +5,9 @@ import dev.zythis.coppermine.worldedit.server.undo.EditOperation;
 import dev.zythis.coppermine.worldedit.server.undo.EditSession;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -469,6 +471,406 @@ public final class WorldEditShapeOps {
         return cells;
     }
 
+    private static final long MIN_HORIZONTAL = -30_000_000L;
+    private static final long MAX_HORIZONTAL = 29_999_999L;
+
+    /**
+     * Returns true when every chunk intersecting the box at a valid build height is already loaded and within
+     * Minecraft horizontal world bounds, avoiding synchronous chunk loads (#397).
+     */
+    public static boolean areBoxChunksLoaded(
+            ServerLevel level, long minX, long minY, long minZ, long maxX, long maxY, long maxZ) {
+        if (minX < MIN_HORIZONTAL || maxX > MAX_HORIZONTAL || minZ < MIN_HORIZONTAL || maxZ > MAX_HORIZONTAL) {
+            return false;
+        }
+        if (maxY < level.getMinBuildHeight() || minY >= level.getMaxBuildHeight()) {
+            return true;
+        }
+        return level.hasChunksAt((int) minX, (int) minZ, (int) maxX, (int) maxZ);
+    }
+
+    /** Returns true when every in-build-height absolute cell sits in an already-loaded chunk (#397). */
+    public static boolean areAbsoluteCellsLoaded(ServerLevel level, List<BlockPos> cells) {
+        int minBuild = level.getMinBuildHeight();
+        int maxBuild = level.getMaxBuildHeight();
+        boolean hasLast = false;
+        int lastCx = 0;
+        int lastCz = 0;
+        for (BlockPos pos : cells) {
+            int x = pos.getX();
+            int y = pos.getY();
+            int z = pos.getZ();
+            if (x < MIN_HORIZONTAL || x > MAX_HORIZONTAL || z < MIN_HORIZONTAL || z > MAX_HORIZONTAL) {
+                return false;
+            }
+            if (y < minBuild || y >= maxBuild) {
+                continue;
+            }
+            int cx = x >> 4;
+            int cz = z >> 4;
+            if (!hasLast || cx != lastCx || cz != lastCz) {
+                if (!level.hasChunk(cx, cz)) {
+                    return false;
+                }
+                lastCx = cx;
+                lastCz = cz;
+                hasLast = true;
+            }
+        }
+        return true;
+    }
+
+    /** Pure relative disc offsets perpendicular to {@code axis} with exact diameter {@code thickness} (#397). */
+    private static List<BlockPos> discOffsets(Direction.Axis axis, int thickness) {
+        if (thickness <= 0) {
+            return List.of();
+        }
+        if (thickness == 1) {
+            return List.of(BlockPos.ZERO);
+        }
+        int minOff = -((thickness - 1) / 2);
+        int maxOff = thickness / 2;
+        double center = (minOff + maxOff) / 2.0;
+        double rSq = (thickness / 2.0) * (thickness / 2.0);
+        List<BlockPos> offsets = new ArrayList<>();
+        for (int u = minOff; u <= maxOff; u++) {
+            double du = u - center;
+            for (int v = minOff; v <= maxOff; v++) {
+                double dv = v - center;
+                if (du * du + dv * dv <= rSq) {
+                    offsets.add(switch (axis) {
+                        case X -> new BlockPos(0, u, v);
+                        case Y -> new BlockPos(u, 0, v);
+                        case Z -> new BlockPos(u, v, 0);
+                    });
+                }
+            }
+        }
+        return offsets;
+    }
+
+    /** Pure 3D ball brush offsets with exact diameter {@code thickness} (#397). */
+    private static List<BlockPos> ballOffsets(int thickness) {
+        if (thickness <= 0) {
+            return List.of();
+        }
+        if (thickness == 1) {
+            return List.of(BlockPos.ZERO);
+        }
+        int minOff = -((thickness - 1) / 2);
+        int maxOff = thickness / 2;
+        double center = (minOff + maxOff) / 2.0;
+        double rSq = (thickness / 2.0) * (thickness / 2.0);
+        List<BlockPos> offsets = new ArrayList<>();
+        for (int dy = minOff; dy <= maxOff; dy++) {
+            double oy = dy - center;
+            for (int dz = minOff; dz <= maxOff; dz++) {
+                double oz = dz - center;
+                for (int dx = minOff; dx <= maxOff; dx++) {
+                    double ox = dx - center;
+                    if (ox * ox + oy * oy + oz * oz <= rSq) {
+                        offsets.add(new BlockPos(dx, dy, dz));
+                    }
+                }
+            }
+        }
+        return offsets;
+    }
+
+    /**
+     * Pure relative cells for a directional line of exact {@code length} and perpendicular disc {@code thickness}
+     * (#397). No end-cap protrusion extends before the start or past the end.
+     */
+    public static List<BlockPos> lineCells(Direction direction, int length, int thickness) {
+        if (direction == null || length <= 0 || thickness <= 0) {
+            return List.of();
+        }
+        List<BlockPos> disc = discOffsets(direction.getAxis(), thickness);
+        Set<BlockPos> cells = new LinkedHashSet<>();
+        int sx = direction.getStepX();
+        int sy = direction.getStepY();
+        int sz = direction.getStepZ();
+        for (int i = 0; i < length; i++) {
+            long x = (long) sx * i;
+            long y = (long) sy * i;
+            long z = (long) sz * i;
+            for (BlockPos off : disc) {
+                long bx = x + off.getX();
+                long by = y + off.getY();
+                long bz = z + off.getZ();
+                if (bx < MIN_HORIZONTAL || bx > MAX_HORIZONTAL
+                        || bz < MIN_HORIZONTAL || bz > MAX_HORIZONTAL
+                        || by < Integer.MIN_VALUE || by > Integer.MAX_VALUE) {
+                    continue;
+                }
+                cells.add(new BlockPos((int) bx, (int) by, (int) bz));
+            }
+        }
+        return new ArrayList<>(cells);
+    }
+
+    /** Pure absolute cells along a single 3D segment from {@code from} to {@code to} (#397). */
+    public static List<BlockPos> segmentCells(BlockPos from, BlockPos to, int thickness) {
+        return polylineCells(List.of(from, to), false, thickness, Integer.MAX_VALUE);
+    }
+
+    /** Pure absolute cells along a 3D polyline connecting {@code points} (#397). */
+    public static List<BlockPos> polylineCells(List<BlockPos> points, boolean closed, int thickness) {
+        return polylineCells(points, closed, thickness, Integer.MAX_VALUE);
+    }
+
+    /** Pure absolute cells along a 3D polyline connecting {@code points}, capped at {@code maxCells} (#397). */
+    public static List<BlockPos> polylineCells(List<BlockPos> points, boolean closed, int thickness, int maxCells) {
+        if (points == null || points.isEmpty() || thickness <= 0 || maxCells <= 0) {
+            return List.of();
+        }
+        List<BlockPos> brush = ballOffsets(thickness);
+        Set<BlockPos> cells = new LinkedHashSet<>();
+        if (points.size() == 1) {
+            BlockPos only = points.get(0);
+            stamp(cells, brush, only.getX(), only.getY(), only.getZ(), maxCells);
+            return new ArrayList<>(cells);
+        }
+        int count = points.size();
+        for (int i = 0; i < count - 1 && cells.size() < maxCells; i++) {
+            BlockPos a = points.get(i);
+            BlockPos b = points.get(i + 1);
+            appendBresenham3D(a.getX(), a.getY(), a.getZ(), b.getX(), b.getY(), b.getZ(), brush, cells, maxCells);
+        }
+        if (closed && count >= 2 && cells.size() < maxCells) {
+            BlockPos last = points.get(count - 1);
+            BlockPos first = points.get(0);
+            appendBresenham3D(
+                    last.getX(), last.getY(), last.getZ(),
+                    first.getX(), first.getY(), first.getZ(),
+                    brush, cells, maxCells);
+        }
+        return new ArrayList<>(cells);
+    }
+
+    /** Pure absolute cells along a centripetal Catmull-Rom 3D interpolating spline (#397). */
+    public static List<BlockPos> splineCells(List<BlockPos> controlPoints, boolean closed, int thickness) {
+        return splineCells(controlPoints, closed, thickness, Integer.MAX_VALUE);
+    }
+
+    /**
+     * Pure absolute cells along a centripetal Catmull-Rom ($\alpha = 0.5$) 3D interpolating spline through
+     * {@code controlPoints}, capped at {@code maxCells} (#397). Consecutive duplicate points are removed so knots
+     * never collapse.
+     */
+    public static List<BlockPos> splineCells(
+            List<BlockPos> controlPoints, boolean closed, int thickness, int maxCells) {
+        if (controlPoints == null || controlPoints.isEmpty() || thickness <= 0 || maxCells <= 0) {
+            return List.of();
+        }
+        List<BlockPos> dedup = deduplicatePoints(controlPoints, closed);
+        if (dedup.isEmpty()) {
+            return List.of();
+        }
+        if (dedup.size() <= 2) {
+            return polylineCells(dedup, false, thickness, maxCells);
+        }
+
+        List<BlockPos> brush = ballOffsets(thickness);
+        Set<BlockPos> cells = new LinkedHashSet<>();
+        int m = dedup.size();
+        int segments = closed ? m : m - 1;
+
+        for (int i = 0; i < segments && cells.size() < maxCells; i++) {
+            BlockPos b1 = dedup.get(i);
+            BlockPos b2 = dedup.get((i + 1) % m);
+            double[] p1 = toDouble(b1);
+            double[] p2 = toDouble(b2);
+            double[] p0;
+            double[] p3;
+            if (closed) {
+                p0 = toDouble(dedup.get((i - 1 + m) % m));
+                p3 = toDouble(dedup.get((i + 2) % m));
+            } else {
+                p0 = i == 0
+                        ? new double[] { 2.0 * p1[0] - p2[0], 2.0 * p1[1] - p2[1], 2.0 * p1[2] - p2[2] }
+                        : toDouble(dedup.get(i - 1));
+                p3 = i + 2 >= m
+                        ? new double[] { 2.0 * p2[0] - p1[0], 2.0 * p2[1] - p1[1], 2.0 * p2[2] - p1[2] }
+                        : toDouble(dedup.get(i + 2));
+            }
+
+            double t0 = 0.0;
+            double t1 = t0 + Math.sqrt(distance(p0, p1));
+            double t2 = t1 + Math.sqrt(distance(p1, p2));
+            double t3 = t2 + Math.sqrt(distance(p2, p3));
+            double chord = distance(p1, p2);
+            int steps = Math.max(1, (int) Math.min(Math.max(1, maxCells), Math.ceil(chord * 2.0)));
+
+            int prevX = b1.getX();
+            int prevY = b1.getY();
+            int prevZ = b1.getZ();
+            for (int s = 1; s <= steps && cells.size() < maxCells; s++) {
+                int curX;
+                int curY;
+                int curZ;
+                if (s == steps) {
+                    curX = b2.getX();
+                    curY = b2.getY();
+                    curZ = b2.getZ();
+                } else {
+                    double t = t1 + (t2 - t1) * ((double) s / steps);
+                    double[] pt = evalCatmullRom(p0, p1, p2, p3, t0, t1, t2, t3, t);
+                    if (!Double.isFinite(pt[0]) || !Double.isFinite(pt[1]) || !Double.isFinite(pt[2])) {
+                        continue;
+                    }
+                    curX = (int) Math.round(pt[0]);
+                    curY = (int) Math.round(pt[1]);
+                    curZ = (int) Math.round(pt[2]);
+                }
+                appendBresenham3D(prevX, prevY, prevZ, curX, curY, curZ, brush, cells, maxCells);
+                prevX = curX;
+                prevY = curY;
+                prevZ = curZ;
+            }
+        }
+        return new ArrayList<>(cells);
+    }
+
+    /** Removes consecutive identical control points (and trailing duplicate on closed curves) (#397). */
+    public static List<BlockPos> deduplicatePoints(List<BlockPos> points, boolean closed) {
+        List<BlockPos> result = new ArrayList<>();
+        if (points == null) {
+            return result;
+        }
+        for (BlockPos pt : points) {
+            if (pt == null) {
+                continue;
+            }
+            if (result.isEmpty() || !result.get(result.size() - 1).equals(pt)) {
+                result.add(pt.immutable());
+            }
+        }
+        if (closed && result.size() >= 2 && result.get(result.size() - 1).equals(result.get(0))) {
+            result.remove(result.size() - 1);
+        }
+        return result;
+    }
+
+    private static double[] toDouble(BlockPos p) {
+        return new double[] { p.getX(), p.getY(), p.getZ() };
+    }
+
+    private static double distance(double[] a, double[] b) {
+        double dx = b[0] - a[0];
+        double dy = b[1] - a[1];
+        double dz = b[2] - a[2];
+        return Math.sqrt(dx * dx + dy * dy + dz * dz);
+    }
+
+    private static double[] lerpPoint(double[] a, double[] b, double ta, double tb, double t) {
+        double denom = tb - ta;
+        double w = Math.abs(denom) < 1e-9 ? 0.0 : (t - ta) / denom;
+        return new double[] {
+            a[0] + (b[0] - a[0]) * w,
+            a[1] + (b[1] - a[1]) * w,
+            a[2] + (b[2] - a[2]) * w
+        };
+    }
+
+    private static double[] evalCatmullRom(
+            double[] p0, double[] p1, double[] p2, double[] p3,
+            double t0, double t1, double t2, double t3, double t) {
+        double[] a1 = lerpPoint(p0, p1, t0, t1, t);
+        double[] a2 = lerpPoint(p1, p2, t1, t2, t);
+        double[] a3 = lerpPoint(p2, p3, t2, t3, t);
+        double[] b1 = lerpPoint(a1, a2, t0, t2, t);
+        double[] b2 = lerpPoint(a2, a3, t1, t3, t);
+        return lerpPoint(b1, b2, t1, t2, t);
+    }
+
+    private static void appendBresenham3D(
+            int x0, int y0, int z0,
+            int x1, int y1, int z1,
+            List<BlockPos> brush,
+            Set<BlockPos> out,
+            int maxCells) {
+        long dx = Math.abs((long) x1 - x0);
+        long dy = Math.abs((long) y1 - y0);
+        long dz = Math.abs((long) z1 - z0);
+        int sx = Integer.compare(x1, x0);
+        int sy = Integer.compare(y1, y0);
+        int sz = Integer.compare(z1, z0);
+        long x = x0;
+        long y = y0;
+        long z = z0;
+        stamp(out, brush, x, y, z, maxCells);
+        if (dx >= dy && dx >= dz) {
+            long p1 = 2L * dy - dx;
+            long p2 = 2L * dz - dx;
+            for (long step = 0; step < dx && out.size() < maxCells; step++) {
+                x += sx;
+                if (p1 >= 0) {
+                    y += sy;
+                    p1 -= 2L * dx;
+                }
+                if (p2 >= 0) {
+                    z += sz;
+                    p2 -= 2L * dx;
+                }
+                p1 += 2L * dy;
+                p2 += 2L * dz;
+                stamp(out, brush, x, y, z, maxCells);
+            }
+        } else if (dy >= dx && dy >= dz) {
+            long p1 = 2L * dx - dy;
+            long p2 = 2L * dz - dy;
+            for (long step = 0; step < dy && out.size() < maxCells; step++) {
+                y += sy;
+                if (p1 >= 0) {
+                    x += sx;
+                    p1 -= 2L * dy;
+                }
+                if (p2 >= 0) {
+                    z += sz;
+                    p2 -= 2L * dy;
+                }
+                p1 += 2L * dx;
+                p2 += 2L * dz;
+                stamp(out, brush, x, y, z, maxCells);
+            }
+        } else {
+            long p1 = 2L * dy - dz;
+            long p2 = 2L * dx - dz;
+            for (long step = 0; step < dz && out.size() < maxCells; step++) {
+                z += sz;
+                if (p1 >= 0) {
+                    y += sy;
+                    p1 -= 2L * dz;
+                }
+                if (p2 >= 0) {
+                    x += sx;
+                    p2 -= 2L * dz;
+                }
+                p1 += 2L * dy;
+                p2 += 2L * dx;
+                stamp(out, brush, x, y, z, maxCells);
+            }
+        }
+    }
+
+    private static void stamp(Set<BlockPos> out, List<BlockPos> brush, long x, long y, long z, int maxCells) {
+        for (BlockPos off : brush) {
+            if (out.size() >= maxCells) {
+                return;
+            }
+            long bx = x + off.getX();
+            long by = y + off.getY();
+            long bz = z + off.getZ();
+            if (bx < MIN_HORIZONTAL || bx > MAX_HORIZONTAL
+                    || bz < MIN_HORIZONTAL || bz > MAX_HORIZONTAL
+                    || by < Integer.MIN_VALUE || by > Integer.MAX_VALUE) {
+                continue;
+            }
+            out.add(new BlockPos((int) bx, (int) by, (int) bz));
+        }
+    }
+
     public static EditOperation line(
             ServerLevel level,
             BlockPos start,
@@ -476,20 +878,42 @@ public final class WorldEditShapeOps {
             int length,
             BlockPattern pattern,
             RandomSource random) {
-        if (length <= 0 || direction == null) {
+        return line(level, start, direction, length, 1, pattern, random);
+    }
+
+    /** Places a directional line of exact {@code length} and perpendicular disc {@code thickness} (#397). */
+    public static EditOperation line(
+            ServerLevel level,
+            BlockPos start,
+            Direction direction,
+            int length,
+            int thickness,
+            BlockPattern pattern,
+            RandomSource random) {
+        return applyCells(level, start, lineCells(direction, length, thickness), pattern, random);
+    }
+
+    /** Applies {@code pattern} to absolute cell coordinates after verifying every in-height chunk is loaded (#397). */
+    public static EditOperation applyAbsoluteCells(
+            ServerLevel level,
+            List<BlockPos> cells,
+            BlockPattern pattern,
+            RandomSource random) {
+        if (cells.isEmpty()) {
             return new EditOperation(level.dimension(), List.of());
         }
-
+        if (!areAbsoluteCellsLoaded(level, cells)) {
+            throw new IllegalStateException("Target spans unloaded chunks.");
+        }
         EditSession changes = EditSession.fill(level);
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int i = 0; i < length; i++) {
-            pos.set(
-                    start.getX() + direction.getStepX() * i,
-                    start.getY() + direction.getStepY() * i,
-                    start.getZ() + direction.getStepZ() * i);
+        for (BlockPos cell : cells) {
+            pos.set(cell);
+            if (level.isOutsideBuildHeight(pos) || !level.getWorldBorder().isWithinBounds(pos)) {
+                continue;
+            }
             applyPattern(level, pos, pattern, random, changes);
         }
-
         return changes.commit();
     }
 
@@ -502,13 +926,19 @@ public final class WorldEditShapeOps {
         if (cells.isEmpty()) {
             return new EditOperation(level.dimension(), List.of());
         }
-        EditSession changes = EditSession.fill(level);
-        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        List<BlockPos> absolute = new ArrayList<>(cells.size());
         for (BlockPos cell : cells) {
-            pos.setWithOffset(origin, cell);
-            applyPattern(level, pos, pattern, random, changes);
+            long ax = (long) origin.getX() + cell.getX();
+            long ay = (long) origin.getY() + cell.getY();
+            long az = (long) origin.getZ() + cell.getZ();
+            if (ax < MIN_HORIZONTAL || ax > MAX_HORIZONTAL
+                    || az < MIN_HORIZONTAL || az > MAX_HORIZONTAL
+                    || ay < Integer.MIN_VALUE || ay > Integer.MAX_VALUE) {
+                continue;
+            }
+            absolute.add(new BlockPos((int) ax, (int) ay, (int) az));
         }
-        return changes.commit();
+        return applyAbsoluteCells(level, absolute, pattern, random);
     }
 
     private static void applyPattern(

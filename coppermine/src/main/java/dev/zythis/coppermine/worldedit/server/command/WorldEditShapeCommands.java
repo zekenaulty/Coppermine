@@ -7,10 +7,18 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import dev.zythis.coppermine.CopperlineConfig;
+import dev.zythis.coppermine.worldedit.common.selection.ConvexSelection;
+import dev.zythis.coppermine.worldedit.common.selection.PolySelection;
+import dev.zythis.coppermine.worldedit.common.selection.SelectionMode;
+import dev.zythis.coppermine.worldedit.common.selection.SelectionState;
 import dev.zythis.coppermine.worldedit.server.WorldEditLimits;
+import dev.zythis.coppermine.worldedit.server.WorldEditServerState;
 import dev.zythis.coppermine.worldedit.server.WorldEditShapeOps;
 import dev.zythis.coppermine.worldedit.server.pattern.BlockPattern;
 import dev.zythis.coppermine.worldedit.server.undo.EditOperation;
+
+import java.util.List;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -27,6 +35,12 @@ public final class WorldEditShapeCommands {
     @FunctionalInterface
     private interface ShapeRunner {
         int run(CommandContext<CommandSourceStack> context, int shellThickness, BlockPos override)
+                throws CommandSyntaxException;
+    }
+
+    @FunctionalInterface
+    private interface LineRunner {
+        int run(CommandContext<CommandSourceStack> context, int thickness, BlockPos override)
                 throws CommandSyntaxException;
     }
 
@@ -49,7 +63,18 @@ public final class WorldEditShapeCommands {
         shape.then(buildColumnShape("cone", WorldEditShapeCommands::cone));
         shape.then(buildPyramid());
         shape.then(buildLine());
+        shape.then(buildCurve());
         root.then(shape);
+
+        // Top-level short forms for easier discovery (#397)
+        root.then(buildSphere());
+        root.then(buildEllipsoid());
+        root.then(buildColumnShape("cyl", WorldEditShapeCommands::cylinder));
+        root.then(buildColumnShape("cylinder", WorldEditShapeCommands::cylinder));
+        root.then(buildColumnShape("cone", WorldEditShapeCommands::cone));
+        root.then(buildPyramid());
+        root.then(buildSelectionLine());
+        root.then(buildCurve());
         return root;
     }
 
@@ -192,43 +217,105 @@ public final class WorldEditShapeCommands {
         return cmd;
     }
 
+    private static <T extends ArgumentBuilder<CommandSourceStack, T>> void attachThicknessAndAt(
+            T node, LineRunner runner) {
+        node.executes(c -> runner.run(c, 1, null));
+        node.then(Commands.literal("--thickness")
+                .then(Commands.argument("thickness", IntegerArgumentType.integer(1))
+                        .executes(c -> runner.run(c, IntegerArgumentType.getInteger(c, "thickness"), null))
+                        .then(Commands.literal("--at")
+                                .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                        .executes(c -> runner.run(
+                                                c,
+                                                IntegerArgumentType.getInteger(c, "thickness"),
+                                                BlockPosArgument.getLoadedBlockPos(c, "pos")))))));
+        node.then(Commands.literal("--at")
+                .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                        .executes(c -> runner.run(c, 1, BlockPosArgument.getLoadedBlockPos(c, "pos")))
+                        .then(Commands.literal("--thickness")
+                                .then(Commands.argument("thickness", IntegerArgumentType.integer(1))
+                                        .executes(c -> runner.run(
+                                                c,
+                                                IntegerArgumentType.getInteger(c, "thickness"),
+                                                BlockPosArgument.getLoadedBlockPos(c, "pos")))))));
+    }
+
     private static LiteralArgumentBuilder<CommandSourceStack> buildLine() {
         LiteralArgumentBuilder<CommandSourceStack> cmd = Commands.literal("line");
         RequiredArgumentBuilder<CommandSourceStack, String> pattern =
                 Commands.argument("pattern", TokenStringArgumentType.token());
         RequiredArgumentBuilder<CommandSourceStack, Integer> length =
                 Commands.argument("length", IntegerArgumentType.integer(1));
-        length.executes(context -> line(context.getSource(),
+        attachThicknessAndAt(length, (context, thickness, override) -> line(
+                context.getSource(),
                 TokenStringArgumentType.getString(context, "pattern"),
                 IntegerArgumentType.getInteger(context, "length"),
                 null,
-                null));
-        length.then(Commands.literal("--at")
-                .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                        .executes(context -> line(context.getSource(),
-                                TokenStringArgumentType.getString(context, "pattern"),
-                                IntegerArgumentType.getInteger(context, "length"),
-                                null,
-                                BlockPosArgument.getLoadedBlockPos(context, "pos")))));
+                thickness,
+                override));
         RequiredArgumentBuilder<CommandSourceStack, String> dir =
                 Commands.argument("dir", StringArgumentType.word())
                         .suggests((context, builder) -> SharedSuggestionProvider.suggest(DIRECTIONS, builder));
-        dir.executes(context -> line(context.getSource(),
+        attachThicknessAndAt(dir, (context, thickness, override) -> line(
+                context.getSource(),
                 TokenStringArgumentType.getString(context, "pattern"),
                 IntegerArgumentType.getInteger(context, "length"),
                 StringArgumentType.getString(context, "dir"),
-                null));
-        dir.then(Commands.literal("--at")
-                .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                        .executes(context -> line(context.getSource(),
-                                TokenStringArgumentType.getString(context, "pattern"),
-                                IntegerArgumentType.getInteger(context, "length"),
-                                StringArgumentType.getString(context, "dir"),
-                                BlockPosArgument.getLoadedBlockPos(context, "pos")))));
+                thickness,
+                override));
         length.then(dir);
         pattern.then(length);
         cmd.then(pattern);
         return cmd;
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> buildSelectionLine() {
+        return Commands.literal("line")
+                .then(Commands.argument("pattern", TokenStringArgumentType.token())
+                        .executes(c -> selectionLine(c.getSource(), TokenStringArgumentType.getString(c, "pattern"), 1))
+                        .then(Commands.literal("--thickness")
+                                .then(Commands.argument("thickness", IntegerArgumentType.integer(1))
+                                        .executes(c -> selectionLine(
+                                                c.getSource(),
+                                                TokenStringArgumentType.getString(c, "pattern"),
+                                                IntegerArgumentType.getInteger(c, "thickness"))))));
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> buildCurve() {
+        var pattern = Commands.argument("pattern", TokenStringArgumentType.token())
+                .executes(c -> curve(c.getSource(), TokenStringArgumentType.getString(c, "pattern"), 1, false));
+        pattern.then(Commands.literal("--thickness")
+                .then(Commands.argument("thickness", IntegerArgumentType.integer(1))
+                        .executes(c -> curve(
+                                c.getSource(),
+                                TokenStringArgumentType.getString(c, "pattern"),
+                                IntegerArgumentType.getInteger(c, "thickness"),
+                                false))
+                        .then(Commands.literal("--closed")
+                                .executes(c -> curve(
+                                        c.getSource(),
+                                        TokenStringArgumentType.getString(c, "pattern"),
+                                        IntegerArgumentType.getInteger(c, "thickness"),
+                                        true)))));
+        pattern.then(Commands.literal("--closed")
+                .executes(c -> curve(c.getSource(), TokenStringArgumentType.getString(c, "pattern"), 1, true))
+                .then(Commands.literal("--thickness")
+                        .then(Commands.argument("thickness", IntegerArgumentType.integer(1))
+                                .executes(c -> curve(
+                                        c.getSource(),
+                                        TokenStringArgumentType.getString(c, "pattern"),
+                                        IntegerArgumentType.getInteger(c, "thickness"),
+                                        true)))));
+        return Commands.literal("curve").then(pattern);
+    }
+
+    private static boolean requireLoadedBox(
+            CommandSourceStack source, long minX, long minY, long minZ, long maxX, long maxY, long maxZ) {
+        if (WorldEditShapeOps.areBoxChunksLoaded(source.getLevel(), minX, minY, minZ, maxX, maxY, maxZ)) {
+            return true;
+        }
+        source.sendFailure(Component.literal("Target area spans unloaded chunks. Move closer or reduce the size."));
+        return false;
     }
 
     private static int sphere(
@@ -247,6 +334,11 @@ public final class WorldEditShapeCommands {
         BlockPos center = WorldEditCommandUtil.resolveTargetPos(player, override);
         long side = 2L * radius + 1;
         if (!WorldEditLimits.allow(source, boundingVolume(side, side, side), "The sphere")) {
+            return 0;
+        }
+        if (!requireLoadedBox(source,
+                (long) center.getX() - radius, (long) center.getY() - radius, (long) center.getZ() - radius,
+                (long) center.getX() + radius, (long) center.getY() + radius, (long) center.getZ() + radius)) {
             return 0;
         }
         EditOperation operation = WorldEditShapeOps.sphere(
@@ -278,6 +370,11 @@ public final class WorldEditShapeCommands {
 
         BlockPos center = WorldEditCommandUtil.resolveTargetPos(player, override);
         if (!WorldEditLimits.allow(source, boundingVolume(2L * rx + 1, 2L * ry + 1, 2L * rz + 1), "The ellipsoid")) {
+            return 0;
+        }
+        if (!requireLoadedBox(source,
+                (long) center.getX() - rx, (long) center.getY() - ry, (long) center.getZ() - rz,
+                (long) center.getX() + rx, (long) center.getY() + ry, (long) center.getZ() + rz)) {
             return 0;
         }
         EditOperation operation = WorldEditShapeOps.ellipsoid(
@@ -313,6 +410,11 @@ public final class WorldEditShapeCommands {
         if (!WorldEditLimits.allow(source, boundingVolume(2L * rx + 1, height, 2L * rz + 1), "The cylinder")) {
             return 0;
         }
+        if (!requireLoadedBox(source,
+                (long) base.getX() - rx, base.getY(), (long) base.getZ() - rz,
+                (long) base.getX() + rx, (long) base.getY() + height - 1L, (long) base.getZ() + rz)) {
+            return 0;
+        }
         EditOperation operation = WorldEditShapeOps.cylinder(
                 source.getLevel(),
                 base,
@@ -343,6 +445,11 @@ public final class WorldEditShapeCommands {
         }
         BlockPos base = WorldEditCommandUtil.resolveTargetPos(player, override);
         if (!WorldEditLimits.allow(source, boundingVolume(2L * rx + 1, height, 2L * rz + 1), "The cone")) {
+            return 0;
+        }
+        if (!requireLoadedBox(source,
+                (long) base.getX() - rx, base.getY(), (long) base.getZ() - rz,
+                (long) base.getX() + rx, (long) base.getY() + height - 1L, (long) base.getZ() + rz)) {
             return 0;
         }
         EditOperation operation = WorldEditShapeOps.cone(
@@ -394,6 +501,11 @@ public final class WorldEditShapeCommands {
         if (!WorldEditLimits.allow(source, boundingVolume(2L * rx + 1, height, 2L * rz + 1), "The pyramid")) {
             return 0;
         }
+        if (!requireLoadedBox(source,
+                (long) base.getX() - rx, base.getY(), (long) base.getZ() - rz,
+                (long) base.getX() + rx, (long) base.getY() + height - 1L, (long) base.getZ() + rz)) {
+            return 0;
+        }
         EditOperation operation = WorldEditShapeOps.pyramid(
                 source.getLevel(),
                 base,
@@ -410,11 +522,7 @@ public final class WorldEditShapeCommands {
     }
 
     private static long boundingVolume(long dx, long dy, long dz) {
-        try {
-            return Math.multiplyExact(Math.multiplyExact(dx, dy), dz);
-        } catch (ArithmeticException overflow) {
-            return Long.MAX_VALUE;
-        }
+        return WorldEditLimits.boundingVolume(dx, dy, dz);
     }
 
     private static int line(
@@ -422,6 +530,7 @@ public final class WorldEditShapeCommands {
             String patternText,
             int length,
             String dirText,
+            int thickness,
             BlockPos override) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
         BlockPattern pattern = WorldEditCommandUtil.parsePatternOrWarn(source, patternText);
@@ -436,7 +545,21 @@ public final class WorldEditShapeCommands {
         }
 
         BlockPos start = WorldEditCommandUtil.resolveTargetPos(player, override);
-        if (!WorldEditLimits.allow(source, (long) length, "The line")) {
+        if (!WorldEditLimits.allow(source, boundingVolume(length, thickness, thickness), "The line")) {
+            return 0;
+        }
+        int halfNeg = (thickness - 1) / 2;
+        int halfPos = thickness / 2;
+        long ex = (long) start.getX() + (long) direction.getStepX() * (length - 1L);
+        long ey = (long) start.getY() + (long) direction.getStepY() * (length - 1L);
+        long ez = (long) start.getZ() + (long) direction.getStepZ() * (length - 1L);
+        long minX = Math.min(start.getX(), ex) - (direction.getAxis() == Direction.Axis.X ? 0 : halfNeg);
+        long maxX = Math.max(start.getX(), ex) + (direction.getAxis() == Direction.Axis.X ? 0 : halfPos);
+        long minY = Math.min(start.getY(), ey) - (direction.getAxis() == Direction.Axis.Y ? 0 : halfNeg);
+        long maxY = Math.max(start.getY(), ey) + (direction.getAxis() == Direction.Axis.Y ? 0 : halfPos);
+        long minZ = Math.min(start.getZ(), ez) - (direction.getAxis() == Direction.Axis.Z ? 0 : halfNeg);
+        long maxZ = Math.max(start.getZ(), ez) + (direction.getAxis() == Direction.Axis.Z ? 0 : halfPos);
+        if (!requireLoadedBox(source, minX, minY, minZ, maxX, maxY, maxZ)) {
             return 0;
         }
         EditOperation operation = WorldEditShapeOps.line(
@@ -444,11 +567,167 @@ public final class WorldEditShapeCommands {
                 start,
                 direction,
                 length,
+                thickness,
                 pattern,
                 source.getLevel().getRandom());
         long changed = operation.size();
         WorldEditCommandUtil.recordEdit(player, operation);
         source.sendSuccess(() -> Component.literal("Line set " + changed + " blocks."), false);
         return changed > 0 ? 1 : 0;
+    }
+
+    private static int selectionLine(CommandSourceStack source, String patternText, int thickness)
+            throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        BlockPattern pattern = WorldEditCommandUtil.parsePatternOrWarn(source, patternText);
+        if (pattern == null) {
+            return 0;
+        }
+        SelectionState selection = WorldEditServerState.getSelections().get(player.getUUID());
+        if (selection == null) {
+            source.sendFailure(Component.literal("No selection found. Set selection points first."));
+            return 0;
+        }
+
+        List<BlockPos> points;
+        boolean closed = false;
+        if (selection.getMode() == SelectionMode.CUBOID) {
+            BlockPos pos1 = selection.getCuboid().getPos1();
+            BlockPos pos2 = selection.getCuboid().getPos2();
+            if (pos1 == null || pos2 == null) {
+                source.sendFailure(Component.literal("Selection incomplete. Set pos1 and pos2 first."));
+                return 0;
+            }
+            points = List.of(pos1, pos2);
+        } else if (selection.getMode() == SelectionMode.POLY) {
+            PolySelection poly = selection.getPoly();
+            if (poly.getPointCount() < 2) {
+                source.sendFailure(Component.literal("Poly line needs at least 2 points."));
+                return 0;
+            }
+            points = poly.getPoints();
+            closed = poly.isClosed();
+        } else {
+            ConvexSelection convex = selection.getConvex();
+            if (convex.getPointCount() < 2) {
+                source.sendFailure(Component.literal("Convex line needs at least 2 points."));
+                return 0;
+            }
+            points = convex.getPoints();
+            closed = convex.isClosed();
+        }
+
+        long estimatedReach = estimatePathReach(points, closed, thickness, false);
+        if (!WorldEditLimits.allow(source, estimatedReach, "The line")) {
+            return 0;
+        }
+        if (!requireControlPointsLoaded(source, points, thickness)) {
+            return 0;
+        }
+        int maxBlocks = Math.max(1, CopperlineConfig.worldEditMaxBlocks());
+        int cap = maxBlocks == Integer.MAX_VALUE ? Integer.MAX_VALUE : maxBlocks + 1;
+        List<BlockPos> cells = WorldEditShapeOps.polylineCells(points, closed, thickness, cap);
+        if (!WorldEditLimits.allow(source, cells.size(), "The line")) {
+            return 0;
+        }
+        if (!WorldEditShapeOps.areAbsoluteCellsLoaded(source.getLevel(), cells)) {
+            source.sendFailure(Component.literal("Target area spans unloaded chunks. Move closer or reduce the size."));
+            return 0;
+        }
+        EditOperation operation = WorldEditShapeOps.applyAbsoluteCells(
+                source.getLevel(), cells, pattern, source.getLevel().getRandom());
+        long changed = operation.size();
+        WorldEditCommandUtil.recordEdit(player, operation);
+        source.sendSuccess(() -> Component.literal("Line set " + changed + " blocks."), false);
+        return changed > 0 ? 1 : 0;
+    }
+
+    private static int curve(CommandSourceStack source, String patternText, int thickness, boolean forceClosed)
+            throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        BlockPattern pattern = WorldEditCommandUtil.parsePatternOrWarn(source, patternText);
+        if (pattern == null) {
+            return 0;
+        }
+        SelectionState selection = WorldEditServerState.getSelections().get(player.getUUID());
+        if (selection == null || selection.getMode() == SelectionMode.CUBOID) {
+            source.sendFailure(Component.literal(
+                    "Curve needs a poly or convex selection with at least 3 points (use /we sel mode poly)."));
+            return 0;
+        }
+
+        List<BlockPos> rawPoints;
+        boolean closed;
+        if (selection.getMode() == SelectionMode.POLY) {
+            rawPoints = selection.getPoly().getPoints();
+            closed = forceClosed || selection.getPoly().isClosed();
+        } else {
+            rawPoints = selection.getConvex().getPoints();
+            closed = forceClosed || selection.getConvex().isClosed();
+        }
+        List<BlockPos> dedup = WorldEditShapeOps.deduplicatePoints(rawPoints, closed);
+        if (dedup.size() < 3) {
+            source.sendFailure(Component.literal("Curve needs at least 3 distinct points."));
+            return 0;
+        }
+
+        long estimatedReach = estimatePathReach(dedup, closed, thickness, true);
+        if (!WorldEditLimits.allow(source, estimatedReach, "The curve")) {
+            return 0;
+        }
+        if (!requireControlPointsLoaded(source, dedup, thickness)) {
+            return 0;
+        }
+        int maxBlocks = Math.max(1, CopperlineConfig.worldEditMaxBlocks());
+        int cap = maxBlocks == Integer.MAX_VALUE ? Integer.MAX_VALUE : maxBlocks + 1;
+        List<BlockPos> cells = WorldEditShapeOps.splineCells(dedup, closed, thickness, cap);
+        if (!WorldEditLimits.allow(source, cells.size(), "The curve")) {
+            return 0;
+        }
+        if (!WorldEditShapeOps.areAbsoluteCellsLoaded(source.getLevel(), cells)) {
+            source.sendFailure(Component.literal("Target area spans unloaded chunks. Move closer or reduce the size."));
+            return 0;
+        }
+        EditOperation operation = WorldEditShapeOps.applyAbsoluteCells(
+                source.getLevel(), cells, pattern, source.getLevel().getRandom());
+        long changed = operation.size();
+        WorldEditCommandUtil.recordEdit(player, operation);
+        source.sendSuccess(() -> Component.literal("Curve set " + changed + " blocks."), false);
+        return changed > 0 ? 1 : 0;
+    }
+
+    private static boolean requireControlPointsLoaded(
+            CommandSourceStack source, List<BlockPos> points, int thickness) {
+        int halfNeg = (thickness - 1) / 2;
+        int halfPos = thickness / 2;
+        for (BlockPos pt : points) {
+            if (!requireLoadedBox(source,
+                    (long) pt.getX() - halfNeg, (long) pt.getY() - halfNeg, (long) pt.getZ() - halfNeg,
+                    (long) pt.getX() + halfPos, (long) pt.getY() + halfPos, (long) pt.getZ() + halfPos)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static long estimatePathReach(List<BlockPos> points, boolean closed, int thickness, boolean chordLength) {
+        long segments = closed ? points.size() : points.size() - 1;
+        long totalSteps = 1L;
+        for (int i = 0; i < segments; i++) {
+            BlockPos a = points.get(i);
+            BlockPos b = points.get((i + 1) % points.size());
+            long dx = Math.abs((long) b.getX() - a.getX());
+            long dy = Math.abs((long) b.getY() - a.getY());
+            long dz = Math.abs((long) b.getZ() - a.getZ());
+            long span = chordLength
+                    ? (long) Math.ceil(Math.sqrt((double) dx * dx + (double) dy * dy + (double) dz * dz))
+                    : Math.max(dx, Math.max(dy, dz));
+            try {
+                totalSteps = Math.addExact(totalSteps, Math.max(1L, span));
+            } catch (ArithmeticException overflow) {
+                return Long.MAX_VALUE;
+            }
+        }
+        return boundingVolume(totalSteps, thickness, thickness);
     }
 }
