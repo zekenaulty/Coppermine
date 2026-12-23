@@ -1,7 +1,13 @@
 {
- "about": "Paint plan for create-item (#504 full pack), written by scripts/art/catalog.py --paint from create-item.json and the descriptions: 0 individual, 116 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "about": "Paint plan for create-item (#504 full pack), written by scripts/art/catalog.py --paint from create-item.json and the descriptions: 1 individual, 115 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
  "undescribed": [],
  "jobs": [
+  {
+   "target": "create:item/wrench",
+   "kind": "guided",
+   "object": "create:item/wrench",
+   "individual": true
+  },
   {
    "target": "create:item/glass_door",
    "kind": "silhouette",
@@ -734,14 +740,6 @@
    "target": "create:item/potato_cannon",
    "kind": "guided",
    "object": "create:item/potato_cannon",
-   "sheet": "create-item-items.tools-guided-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "create:item/wrench",
-   "kind": "guided",
-   "object": "create:item/wrench",
    "sheet": "create-item-items.tools-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"

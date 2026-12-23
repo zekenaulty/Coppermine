@@ -40,7 +40,12 @@
       "direction": "A flat fungal surface of muted pink-grey and plum-grey mottling, broken into broad uneven patches with a damp earthy read and no visible openings.",
       "avoid": [
         "A dirt band, an earth wall or a side view: this is the top seen from above, mycelium edge to edge"
-      ]
+      ],
+      "alone": true,
+      "preserve": [
+        "Mycelium seen from directly above, the same mottled pink-grey and plum-grey edge to edge, with no band, edge or soil"
+      ],
+      "individual": true
     }
   },
   "shared": [

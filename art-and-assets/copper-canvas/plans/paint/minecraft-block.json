@@ -441,7 +441,8 @@
    "object": "minecraft:block/composter",
    "layout": {
     "name": "planks"
-   }
+   },
+   "individual": true
   },
   {
    "target": "minecraft:block/composter_ready",
@@ -449,7 +450,8 @@
    "object": "minecraft:block/composter",
    "layout": {
     "name": "planks"
-   }
+   },
+   "individual": true
   },
   {
    "target": "minecraft:block/composter_side",
@@ -1048,7 +1050,8 @@
   {
    "target": "minecraft:block/mycelium_top",
    "kind": "tile",
-   "object": "minecraft:block/mycelium"
+   "object": "minecraft:block/mycelium",
+   "individual": true
   },
   {
    "target": "minecraft:block/nether_bricks",

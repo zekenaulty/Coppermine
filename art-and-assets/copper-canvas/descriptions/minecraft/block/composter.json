@@ -42,7 +42,12 @@
       "kind": "guided",
       "avoid": [
         "The composter's wooden walls, slats, rim or a crate: this texture is only the compost surface inside, filling the shape edge to edge"
-      ]
+      ],
+      "alone": true,
+      "preserve": [
+        "Only the compost surface, flat and seen from above, filling the guide's square edge to edge: dark earthy clumps and leafy fragments, no walls or wood"
+      ],
+      "individual": true
     },
     "minecraft:block/composter_ready": {
       "part": "ready compost fill",
@@ -50,7 +55,12 @@
       "kind": "guided",
       "avoid": [
         "The composter's wooden walls, slats, rim or a crate: this texture is only the compost surface inside, filling the shape edge to edge"
-      ]
+      ],
+      "alone": true,
+      "preserve": [
+        "Only the compost surface, flat and seen from above, filling the guide's square edge to edge: earthy compost with pale bone-meal flecks, no walls or wood"
+      ],
+      "individual": true
     },
     "minecraft:block/composter_side": {
       "part": "outer side wall",

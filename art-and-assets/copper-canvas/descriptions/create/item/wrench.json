@@ -32,7 +32,12 @@
       "direction": "Show rolled forged iron planes with a darker central strip and brighter worn edges, giving the handle a solid, slightly faceted metal read.",
       "avoid": [
         "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
-      ]
+      ],
+      "alone": true,
+      "preserve": [
+        "Each colour area of the guide painted flat as its own material, in place and at its size: grey steel, red grip, warm brass and dark iron, with no tool, gear or object drawn across them"
+      ],
+      "individual": true
     }
   },
   "shared": [],

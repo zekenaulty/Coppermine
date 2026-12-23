@@ -247,7 +247,8 @@
   {
    "target": "create:block/palettes/rose_quartz_side",
    "kind": "guided",
-   "object": "create:block/palettes/rose_quartz_side"
+   "object": "create:block/palettes/rose_quartz_side",
+   "individual": true
   },
   {
    "target": "create:block/palettes/rose_quartz_top",
