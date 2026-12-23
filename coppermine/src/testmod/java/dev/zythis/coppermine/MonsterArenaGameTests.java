@@ -209,6 +209,7 @@ public final class MonsterArenaGameTests {
     @GameTest(template = "test_room", batch = "monster_arena", timeoutTicks = 180)
     public static void laterWavesBroadenTheRosterScaleRealMobsAndRejectCreepers(GameTestHelper h) {
         var scope = new Scope(h); var player = scope.actor(); h.assertTrue(MonsterArena.enter(player), "entry failed");
+        scope.hold(player.serverLevel(), player.blockPosition());
         var attempt = MonsterArena.session(player); attempt.wave = 20; attempt.countdown = 0;
         h.assertTrue(MonsterArena.waveSize(1) < MonsterArena.waveSize(20) && MonsterArena.waveSize(Integer.MAX_VALUE) <= MonsterArena.MAX_MOBS
                 && MonsterArena.waveTypes(1).size() < MonsterArena.waveTypes(20).size()
@@ -234,6 +235,8 @@ public final class MonsterArenaGameTests {
     @GameTest(template = "test_room", batch = "monster_arena", timeoutTicks = 180)
     public static void onlyConfirmedUncanceledDeathsClearAnArenaWave(GameTestHelper h) {
         var scope = new Scope(h); var player = scope.actor(); h.assertTrue(MonsterArena.enter(player), "entry failed");
+        // #275: a roster mob once failed to resolve here. Without held chunks, the headless server can unload a wave.
+        scope.hold(player.serverLevel(), player.blockPosition());
         var attempt = MonsterArena.session(player); attempt.countdown = 1;
         h.startSequence().thenWaitUntil(() -> h.assertTrue(attempt.spawned == MonsterArena.waveSize(1), "waiting for full first wave"))
             .thenExecute(() -> {
@@ -276,6 +279,7 @@ public final class MonsterArenaGameTests {
     public static void unexpectedDiscardAbortsInsteadOfGrantingAWave(GameTestHelper h) {
         var scope = new Scope(h); var player = scope.actor(); var origin = player.position();
         h.assertTrue(MonsterArena.enter(player), "entry failed"); var attempt = MonsterArena.session(player); attempt.countdown = 1;
+        scope.hold(player.serverLevel(), player.blockPosition());
         h.startSequence().thenWaitUntil(() -> h.assertTrue(attempt.spawned == MonsterArena.waveSize(1), "waiting for first wave"))
             .thenExecute(() -> {
                 rosterMob(h, player.serverLevel(), attempt.monsters.iterator().next()).discard();
@@ -366,7 +370,7 @@ public final class MonsterArenaGameTests {
     private static Mob rosterMob(GameTestHelper h, ServerLevel level, UUID id) {
         var entity = level.getEntity(id);
         h.assertTrue(entity instanceof Mob, "arena roster UUID does not resolve to a loaded mob: " + id
-            + " in " + level.dimension().location());
+            + " in " + level.dimension().location() + " at tick " + level.getServer().getTickCount());
         return (Mob) entity;
     }
 
