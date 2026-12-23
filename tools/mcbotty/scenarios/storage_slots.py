@@ -12,10 +12,12 @@ Then, on a Netherite chest with items spread through it:
   find-s<scale>-typed      Ctrl+F, then "note": both renamed notes marked, first and last rows, screen still open
   find-s<scale>-enter      Enter jumps to the note in the last row
   find-s<scale>-wrapped    Enter again wraps to the first
-  find-s<scale>-removed    the server takes the last note away: its scrollbar mark goes
+  find-s<scale>-hopper     a hopper under the chest takes the first note: its scrollbar mark goes
   find-s<scale>-hotkeys    "e", "1" and "q" typed into Find: still text, no item moved or dropped, screen open
   sort-key-s<scale>        R over a storage slot after clicking out of Find: the whole storage sorted
   sort-s<scale>            the Sort button on a fresh copy
+  jei-chest-<n>-s<scale>   R over a Netherite chest in the creative hotbar, then Shift+Page Down through JEI's categories
+  jei-kit-<n>-s<scale>     the same for a Netherite Storage Upgrade, ending on its information page
 And the block-above rule, with stone on top:
   above-chest-s<scale>     a tiered chest refuses to open, like vanilla's
   above-barrel-s<scale>    an upright tiered barrel still opens from its side
@@ -198,9 +200,11 @@ def run(session, world):
         report[f"find_{step}"] = {"open": bool(session.screen().get("open")), "shown": shown()}
         session.frame(f"find-s{scale}-{step}", 3)
     x, y, z = POS
-    session.act("find", "command", f"data remove block {x} {y} {z} Items[{{Slot:125b}}]")  # the server takes a match away
+    session.act("find", "command", f"setblock {x} {y - 1} {z} minecraft:hopper")  # it pulls the first slot: a note
+    time.sleep(0.25)
+    session.act("find", "command", f"setblock {x} {y - 1} {z} minecraft:smooth_stone")
     time.sleep(0.8)
-    session.frame(f"find-s{scale}-removed", 3)
+    session.frame(f"find-s{scale}-hopper", 3)
     session.act("find", "text", "e1q")
     time.sleep(0.6)
     screen = session.screen()
@@ -208,7 +212,8 @@ def run(session, world):
     session.frame(f"find-s{scale}-hotkeys", 3)
     after = stored(session)
     report["find_before"], report["find_after"] = before, after
-    report["find_moved_nothing"] = [entry for entry in before if entry[0] != 125] == after
+    report["hopper_took"] = [entry for entry in before if entry not in after]
+    report["find_moved_nothing"] = [entry for entry in before if entry not in report["hopper_took"]] == after
     session.act("sort", "mouse", "click", "--x", str(ax), "--y", str(ay))  # click out of Find to give keys back
     time.sleep(0.3)
     gx, gy = grid_point(screen)
@@ -230,6 +235,31 @@ def run(session, world):
     report["sort_button"] = stored(session)
     session.frame(f"sort-s{scale}", 3)
     close(session)
+
+    # JEI pages for the chest and its kit. R over a storage slot is the sort key, so look them up from the creative
+    # hotbar, which the sort key leaves alone. JEI switches category on Shift+Page Down.
+    session.act("jei", "command", "item replace entity @s hotbar.0 with coppermine:netherite_chest")
+    session.act("jei", "command", "item replace entity @s hotbar.1 with coppermine:netherite_storage_upgrade")
+    for index, name in enumerate(("chest", "kit")):
+        session.act("jei", "key", "key.inventory", "click")
+        time.sleep(1)
+        screen = session.screen()
+        left, top = (screen.get("gui_width", 640) - 195) // 2, (screen.get("gui_height", 360) - 136) // 2
+        session.act("jei", "mouse", "move", "--x", str(left + 17 + 18 * index), "--y", str(top + 120))
+        time.sleep(0.4)
+        session.act("jei", "raw-key", "key.keyboard.r", "click")
+        time.sleep(1.2)
+        report[f"jei_{name}"] = (session.screen_class() or "").split(".")[-1]
+        session.act("jei", "mouse", "move", "--x", "4", "--y", "4")
+        for page in range(3):
+            if page:
+                session.act("jei", "raw-key", "key.keyboard.left.shift", "down")
+                session.act("jei", "raw-key", "key.keyboard.page.down", "click")
+                session.act("jei", "raw-key", "key.keyboard.left.shift", "up")
+                time.sleep(0.8)
+            session.frame(f"jei-{name}-{page + 1}-s{scale}", 3)
+        close(session)
+    session.act("jei", "command", "clear @s")
 
     # Stone on top: the chest stays shut, the upright barrel opens from its side.
     place(session, "iron", "chest", [])

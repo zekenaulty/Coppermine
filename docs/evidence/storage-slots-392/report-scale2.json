@@ -1,0 +1,627 @@
+{
+ "gui_scale": 2,
+ "containers": {
+  "wood-chest": {
+   "title": "Chest",
+   "screen": "ContainerScreen",
+   "visible_rows": 3,
+   "top": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     26,
+     "minecraft:diamond",
+     1
+    ]
+   ],
+   "stored": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     26,
+     "minecraft:diamond",
+     1
+    ]
+   ],
+   "last_slot_kept": true,
+   "past_end_dropped": true,
+   "end": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     26,
+     "minecraft:diamond",
+     1
+    ]
+   ]
+  },
+  "wood-barrel": {
+   "title": "Barrel",
+   "screen": "ContainerScreen",
+   "visible_rows": 3,
+   "top": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     26,
+     "minecraft:diamond",
+     1
+    ]
+   ],
+   "stored": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     26,
+     "minecraft:diamond",
+     1
+    ]
+   ],
+   "last_slot_kept": true,
+   "past_end_dropped": true,
+   "end": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     26,
+     "minecraft:diamond",
+     1
+    ]
+   ]
+  },
+  "copper-chest": {
+   "title": "Copper Chest",
+   "screen": "TieredStorageScreen",
+   "visible_rows": 5,
+   "top": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     44,
+     "minecraft:diamond",
+     1
+    ]
+   ],
+   "stored": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     44,
+     "minecraft:diamond",
+     1
+    ]
+   ],
+   "last_slot_kept": true,
+   "past_end_dropped": true,
+   "end": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     44,
+     "minecraft:diamond",
+     1
+    ]
+   ]
+  },
+  "copper-barrel": {
+   "title": "Copper Barrel",
+   "screen": "TieredStorageScreen",
+   "visible_rows": 5,
+   "top": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     44,
+     "minecraft:diamond",
+     1
+    ]
+   ],
+   "stored": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     44,
+     "minecraft:diamond",
+     1
+    ]
+   ],
+   "last_slot_kept": true,
+   "past_end_dropped": true,
+   "end": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     44,
+     "minecraft:diamond",
+     1
+    ]
+   ]
+  },
+  "iron-chest": {
+   "title": "Iron Chest",
+   "screen": "TieredStorageScreen",
+   "visible_rows": 6,
+   "top": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     53,
+     "minecraft:diamond",
+     1
+    ]
+   ],
+   "stored": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     53,
+     "minecraft:diamond",
+     1
+    ]
+   ],
+   "last_slot_kept": true,
+   "past_end_dropped": true,
+   "end": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     53,
+     "minecraft:diamond",
+     1
+    ]
+   ]
+  },
+  "iron-barrel": {
+   "title": "Iron Barrel",
+   "screen": "TieredStorageScreen",
+   "visible_rows": 6,
+   "top": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     53,
+     "minecraft:diamond",
+     1
+    ]
+   ],
+   "stored": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     53,
+     "minecraft:diamond",
+     1
+    ]
+   ],
+   "last_slot_kept": true,
+   "past_end_dropped": true,
+   "end": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     53,
+     "minecraft:diamond",
+     1
+    ]
+   ]
+  },
+  "gold-chest": {
+   "title": "Gold Chest",
+   "screen": "TieredStorageScreen",
+   "visible_rows": 6,
+   "top": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ]
+   ],
+   "stored": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     80,
+     "minecraft:diamond",
+     1
+    ]
+   ],
+   "last_slot_kept": true,
+   "past_end_dropped": true,
+   "end": [
+    [
+     53,
+     "minecraft:diamond",
+     1
+    ]
+   ]
+  },
+  "gold-barrel": {
+   "title": "Gold Barrel",
+   "screen": "TieredStorageScreen",
+   "visible_rows": 6,
+   "top": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ]
+   ],
+   "stored": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     80,
+     "minecraft:diamond",
+     1
+    ]
+   ],
+   "last_slot_kept": true,
+   "past_end_dropped": true,
+   "end": [
+    [
+     53,
+     "minecraft:diamond",
+     1
+    ]
+   ]
+  },
+  "diamond-chest": {
+   "title": "Diamond Chest",
+   "screen": "TieredStorageScreen",
+   "visible_rows": 6,
+   "top": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ]
+   ],
+   "stored": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     107,
+     "minecraft:diamond",
+     1
+    ]
+   ],
+   "last_slot_kept": true,
+   "past_end_dropped": true,
+   "end": [
+    [
+     53,
+     "minecraft:diamond",
+     1
+    ]
+   ]
+  },
+  "diamond-barrel": {
+   "title": "Diamond Barrel",
+   "screen": "TieredStorageScreen",
+   "visible_rows": 6,
+   "top": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ]
+   ],
+   "stored": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     107,
+     "minecraft:diamond",
+     1
+    ]
+   ],
+   "last_slot_kept": true,
+   "past_end_dropped": true,
+   "end": [
+    [
+     53,
+     "minecraft:diamond",
+     1
+    ]
+   ]
+  },
+  "netherite-chest": {
+   "title": "Netherite Chest",
+   "screen": "TieredStorageScreen",
+   "visible_rows": 6,
+   "top": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ]
+   ],
+   "stored": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     125,
+     "minecraft:diamond",
+     1
+    ]
+   ],
+   "last_slot_kept": true,
+   "past_end_dropped": true,
+   "end": [
+    [
+     53,
+     "minecraft:diamond",
+     1
+    ]
+   ]
+  },
+  "netherite-barrel": {
+   "title": "Netherite Barrel",
+   "screen": "TieredStorageScreen",
+   "visible_rows": 6,
+   "top": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ]
+   ],
+   "stored": [
+    [
+     0,
+     "minecraft:emerald",
+     1
+    ],
+    [
+     125,
+     "minecraft:diamond",
+     1
+    ]
+   ],
+   "last_slot_kept": true,
+   "past_end_dropped": true,
+   "end": [
+    [
+     53,
+     "minecraft:diamond",
+     1
+    ]
+   ]
+  }
+ },
+ "find_ctrl_f_focus": "net.minecraft.client.gui.components.EditBox",
+ "find_ctrl_f_focused": true,
+ "find_typed": {
+  "open": true,
+  "shown": {
+   "0": "minecraft:paper",
+   "7": "minecraft:cobblestone",
+   "40": "minecraft:diamond"
+  }
+ },
+ "find_enter": {
+  "open": true,
+  "shown": {
+   "16": "minecraft:diamond_block",
+   "52": "minecraft:diamond",
+   "53": "minecraft:paper"
+  }
+ },
+ "find_wrapped": {
+  "open": true,
+  "shown": {
+   "0": "minecraft:paper",
+   "7": "minecraft:cobblestone",
+   "40": "minecraft:diamond"
+  }
+ },
+ "find_hotkeys": {
+  "open": true,
+  "focused": "net.minecraft.client.gui.components.EditBox"
+ },
+ "find_before": [
+  [
+   0,
+   "minecraft:paper",
+   1
+  ],
+  [
+   7,
+   "minecraft:cobblestone",
+   12
+  ],
+  [
+   40,
+   "minecraft:diamond",
+   2
+  ],
+  [
+   63,
+   "minecraft:oak_log",
+   5
+  ],
+  [
+   88,
+   "minecraft:diamond_block",
+   1
+  ],
+  [
+   124,
+   "minecraft:diamond",
+   3
+  ],
+  [
+   125,
+   "minecraft:paper",
+   1
+  ]
+ ],
+ "find_after": [
+  [
+   7,
+   "minecraft:cobblestone",
+   12
+  ],
+  [
+   40,
+   "minecraft:diamond",
+   2
+  ],
+  [
+   63,
+   "minecraft:oak_log",
+   5
+  ],
+  [
+   88,
+   "minecraft:diamond_block",
+   1
+  ],
+  [
+   124,
+   "minecraft:diamond",
+   3
+  ],
+  [
+   125,
+   "minecraft:paper",
+   1
+  ]
+ ],
+ "hopper_took": [
+  [
+   0,
+   "minecraft:paper",
+   1
+  ]
+ ],
+ "find_moved_nothing": true,
+ "sort_key": [
+  [
+   0,
+   "minecraft:cobblestone",
+   12
+  ],
+  [
+   1,
+   "minecraft:diamond",
+   5
+  ],
+  [
+   2,
+   "minecraft:diamond_block",
+   1
+  ],
+  [
+   3,
+   "minecraft:oak_log",
+   5
+  ],
+  [
+   4,
+   "minecraft:paper",
+   1
+  ]
+ ],
+ "sort_button": [
+  [
+   0,
+   "minecraft:cobblestone",
+   12
+  ],
+  [
+   1,
+   "minecraft:diamond",
+   5
+  ],
+  [
+   2,
+   "minecraft:diamond_block",
+   1
+  ],
+  [
+   3,
+   "minecraft:oak_log",
+   5
+  ],
+  [
+   4,
+   "minecraft:paper",
+   2
+  ]
+ ],
+ "jei_chest": "RecipesGui",
+ "jei_kit": "RecipesGui",
+ "above_chest_opened": false,
+ "above_barrel_opened": true,
+ "above_barrel_title": "Iron Barrel"
+}

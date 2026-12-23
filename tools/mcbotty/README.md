@@ -48,13 +48,14 @@ python tools/mcbotty/mcbotty.py --game-dir runs/qa-client-pilot --evidence .loca
 3. Repeat `prepare`, `launch` and the scenario for each label.
 4. Compare frames with `framediff.py` and look at them.
 5. Write the verdict, then run `blind.py unseal`.
+6. Copy the frames you cite into `docs/evidence/<topic>/`. Lossless WebP keeps them small.
 
 Other scenarios:
 
 - `scenarios/storage_finishes.py --world` (#426) makes a Superflat world, places every chest and barrel look in a row, and saves a frame per look, the hotbar items and a labelled `grid.png`.
 - `scenarios/worldedit_round_shapes.py` (#397) builds discs, a sphere, an ellipsoid, two cones and the round tower from `docs/worldedit.md` at y 100, then saves top-down, eye-level and tower frames. It clears its own space first, so it can run again in the same world.
 - `scenarios/quest_glance_cards.py` (#434) opens the six prototype glance cards in the quest book, open and completed, through `/ftbquests open_book <id>`, and tries Tab, the arrows and Escape. Frame names carry the GUI scale. To capture another scale, change `guiScale` in the client's `options.txt` between launches.
-6. Copy the frames you cite into `docs/evidence/<topic>/`. Lossless WebP keeps them small.
+- `scenarios/storage_slots.py` (#392) opens every chest and barrel tier and checks its capacity against the block's own saved items, read back with `/data get`. It also checks Find (Ctrl+F, Enter, a hopper taking a match, inventory hotkeys), the sort key and the Sort button, the chest's and kit's JEI pages, and a block on top. It prints a JSON report as well as saving frames.
 
 Useful CLI commands while writing a scenario:
 - `widgets` lists the open screen's buttons with their positions.
@@ -68,6 +69,9 @@ Each action is appended to `actions.jsonl` in the evidence folder.
 - **One client at a time.** Every client takes the bridge port from `template/config/mineclient-bridge.json`.
 - **No world snapshots yet.** A run starts from a fresh world. Restoring saved test worlds belongs to #446.
 - **Possible gaps in screen coverage.** Screens without widget labels may need positions from `widgets`. Text the bridge does not expose has to be read from frames.
+- **Held keys and modifiers.** The bridge reads keys from its own virtual key table, so `raw-key KEY down` and `up` hold a key the way `Screen.hasControlDown()` and JEI's key modifiers see it. Keys posted to the window by the operating system are ignored while input isolation is on.
+- **JEI's own widgets.** JEI acts on mouse release and reads the cursor from the mouse handler, so a `mouse click` does not switch its tabs: use its keys, such as Shift+Page Down for the next category. `text` does not reach JEI's search box, and `mouse scroll` does not scroll its information text. Read long text from the lang file.
+- **R over a slot is the sort key.** In container screens it sorts. Look up JEI recipes from the creative hotbar, which the sort key leaves alone.
 
 ## Where it could go
 For now, McBotty is a tool inside Coppermine. Later it could become a complete project of its own:
