@@ -813,26 +813,43 @@ def pack(args):
 
 
 def review(args):
-    library = canvas.Library()
+    """Contact sheets of masters at 64x: the original sprite, the painting and a 2x2 repeat, labelled. --plan picks a
+    paint plan's targets; --per-page splits the sheet into numbered pages (OUT-001.png ...)."""
+    library, sources = canvas.Library(), Sources()
+    only = set(args.only or [])
+    if args.plan:
+        jobs = json.loads(Path(args.plan).read_text(encoding="utf-8"))["jobs"]
+        only |= {job["target"] for job in jobs if "target" in job and job.get("kind") not in ("recolor", "derive")}
     cells = []
-    for record, path in masters(library, args.only):
-        small = edition(Image.open(path), record, 64, None).convert("RGB")
-        cell = Image.new("RGB", (64 * 3 + 8, 128 + 18), (24, 24, 26))
-        cell.paste(small, (0, 32))
-        cell.paste(tiling.tile(small, 2), (72, 0))
-        ImageDraw.Draw(cell).text((2, 130), record["resource"].split("/")[-1][:30], fill=(230, 230, 230))
+    for record, path in masters(library, only or None):
+        try:
+            source = sources.image(record["resource"])
+        except KeyError:
+            source = None
+        small = edition(Image.open(path), record, 64, source).convert("RGBA")
+        cell = Image.new("RGB", (64 * 4 + 16, 128 + 18), (24, 24, 26))
+        backdrop = lambda img: Image.alpha_composite(Image.new("RGBA", img.size, (60, 60, 64, 255)), img)
+        if source is not None:
+            cell.paste(backdrop(source.convert("RGBA").resize((64, 64 * source.height // source.width),
+                                                              Image.NEAREST)).convert("RGB"), (0, 32))
+        cell.paste(backdrop(small).convert("RGB"), (72, 32))
+        cell.paste(backdrop(tiling.tile(small, 2)).convert("RGB"), (144, 0))
+        ImageDraw.Draw(cell).text((2, 130), record["resource"].split(":", 1)[-1][-44:], fill=(230, 230, 230))
         cells.append(cell)
     if not cells:
         print("no masters")
         return 1
-    columns = 6
+    columns, per_page = 5, args.per_page or len(cells)
     w, h = cells[0].size
-    sheet = Image.new("RGB", (columns * (w + 6), ((len(cells) + columns - 1) // columns) * (h + 6)), (16, 16, 18))
-    for index, cell in enumerate(cells):
-        sheet.paste(cell, ((index % columns) * (w + 6), (index // columns) * (h + 6)))
-    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    sheet.save(args.out)
-    print(f"{len(cells)} masters on {args.out}")
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    pages = [cells[i:i + per_page] for i in range(0, len(cells), per_page)]
+    for number, page in enumerate(pages, 1):
+        sheet = Image.new("RGB", (columns * (w + 6), ((len(page) + columns - 1) // columns) * (h + 6)), (16, 16, 18))
+        for index, cell in enumerate(page):
+            sheet.paste(cell, ((index % columns) * (w + 6), (index // columns) * (h + 6)))
+        sheet.save(out if len(pages) == 1 else out.with_name(f"{out.stem}-{number:03d}{out.suffix}"))
+    print(f"{len(cells)} masters on {len(pages)} page(s) at {out}")
     return 0
 
 
@@ -907,6 +924,8 @@ def main(argv=None):
     p = sub.add_parser("review")
     p.add_argument("out")
     p.add_argument("--only", nargs="+")
+    p.add_argument("--plan", help="review this paint plan's targets")
+    p.add_argument("--per-page", type=int, default=0, help="masters per page; 0 puts all on one sheet")
     p = sub.add_parser("log")
     p.add_argument("out", help="CSV file to write")
     p = sub.add_parser("textures")

@@ -103,6 +103,9 @@ class Art:
                 value = face.get(key, family.get(key) if key in ("layout", "anchors", "calibrate") else None)
                 if value is not None:
                     entry[key] = value
+            if kind == "door" and not face.get("kind") and not any(
+                    f.get("linked") == texture for f in record["faces"].values()):
+                kind = entry["kind"] = "guided"  # a door's edge or trim texture, not one of its halves
             if kind == "door":
                 bottom = [t for t, f in record["faces"].items() if f.get("linked") == texture]
                 if len(bottom) != 1:

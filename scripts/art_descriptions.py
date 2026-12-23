@@ -62,7 +62,9 @@ the sprites show, and never put a detail that belongs to one face (an opening, a
 describe only what is particular to this object. Suggest a missing material in new_material_suggestions.
 - faces: one entry for each texture the object owns. Say concretely what its sprite shows: its parts, materials and \
 layout as they appear (for example "a riveted alloy frame around dark timber boards"), and whether it shows fire, glass \
-or an opening. Never write only "the side face" or "top face".
+or an opening. Never write only "the side face" or "top face". part names the piece in a few words ("top cap", \
+"lower door half", "inventory icon"); direction is the description of what the sprite shows. Neither lists the sides \
+(north, up) it is drawn on.
 - When a texture lists model_regions, it is an atlas: each rectangle is one flat surface of a 3D model, named by \
 its element and the faces it is drawn on. Say in its face direction what each region is as a physical part (for \
 example "the hub's end grain", "the side of a tooth bar") and how it should be painted. Never describe it as a \

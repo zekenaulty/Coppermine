@@ -18,7 +18,7 @@ Running notes for [#506](https://github.com/zekenaulty/Coppermine/issues/506), k
 
 **Description fix:** a detail of one face belongs in that face's `direction`, or in that face's own `preserve` and `avoid` lists, which `rules()` already supports. Object-wide text should hold only what is true of every face.
 
-**Status:** the throat is fixed. The pole sockets remain: moving the socket line to the top and bottom faces' own `preserve` is the next press edit. The describer is told not to put one face's detail in object-wide text.
+**Status:** the throat is fixed. The socket line is now in the top and underside's own `preserve`, and the pole's `preserve` says both ends stay plain. The press faces repaint on the next Create run. The describer is told not to put one face's detail in object-wide text.
 
 ## 3. Face lines too vague to steer
 
@@ -90,3 +90,17 @@ Running notes for [#506](https://github.com/zekenaulty/Coppermine/issues/506), k
 **Description fix:** one object owns a texture (its name, or name plus a suffix); the rest list it as `shared`. A shared texture is described and painted once, by its owner. `validate` reports a texture owned twice.
 
 **Status:** working. The cogwheel owns `cogwheel_axis`, and the large cogwheel lists it as shared.
+
+## 9. Face fields swapped (full-pack batch)
+
+**Seen:** in the first full-pack batch, 137 of about 650 faces held the description in `part` and only the sides in `direction`, for example `"direction": "north, south"`. The painter still got the words, but in brackets, followed by a list of sides.
+
+**Description fix:** the describer is now told that `part` names the piece in a few words and `direction` describes what the sprite shows, never listing sides. The swapped records were repaired by moving the text back, at no cost; the short label stays on as the `part`.
+
+**Status:** fixed for new records. Masters painted from the old wording are reported stale and repaint as small sheets on their plan's next run.
+
+## 10. A door's own edge texture
+
+**Seen:** Create's andesite door has `andesite_door_side`, an edge strip, as well as its two halves. The door family made every face a door half, so the record failed (`needs exactly one linked lower half`).
+
+**Fix:** a face in the door family with no linked lower half and no kind of its own is painted as an ordinary guided face.

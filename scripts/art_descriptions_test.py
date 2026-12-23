@@ -138,6 +138,16 @@ class DescriptionsTest(unittest.TestCase):
         layers = [layer for layer, _, _, _ in self.art.rules("t:block/gate", "t:block/gate_top")]
         self.assertEqual(layers, ["material", "material", "family", "object", "face", "face", "preserve", "avoid"])
 
+    def test_a_door_edge_texture_is_painted_as_a_guided_face(self):
+        self.generate(Caller(), target=["t:block/gate"])
+        path = self.art.record_path("t:block/gate")
+        record = json.loads(path.read_text(encoding="utf-8"))
+        record["faces"]["t:block/gate_side"] = {"part": "edge strip", "direction": "A narrow banded edge."}
+        path.write_text(json.dumps(record), encoding="utf-8")
+        entries = {e["target"]: e for e in self.art.entries("t:block/gate")}
+        self.assertEqual(entries["t:block/gate_side"]["kind"], "guided")
+        self.assertEqual(entries["t:block/gate_top"]["kind"], "door")
+
     def test_prompt_is_built_broad_to_specific_in_the_image_path(self):
         self.generate(Caller(), target=["t:block/gate"])
         words = copper_canvas.style("copper-canvas", self.art)
