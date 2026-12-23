@@ -1,0 +1,5 @@
+{
+  "id": "terrain.soil",
+  "kind": "tile",
+  "text": "Terrain that covers large areas: an even, quiet repeating surface with no landmark that draws the eye when repeated, no border and no hardware."
+}

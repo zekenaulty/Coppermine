@@ -1,0 +1,339 @@
+{
+  "about": "Style pilot, round 2: the scene's natural materials, ores and built surfaces, anchored on the approved heroes.",
+  "style": "copper-canvas-v1",
+  "jobs": [
+    {
+      "target": "minecraft:block/cobblestone",
+      "kind": "tile",
+      "brief": "cobblestone: rough rounded field stones of many sizes packed tightly together with narrow dark gaps between them; varied greys with faint warm and cool differences; each stone has its own soft top-left highlight and a darker lower edge, so the surface reads as bumpy and hand-laid.",
+      "anchors": [
+        "minecraft:block/stone",
+        "minecraft:block/dirt"
+      ]
+    },
+    {
+      "target": "minecraft:block/deepslate",
+      "kind": "tile",
+      "brief": "deepslate, the dark slate of the deep underground: dense blue-black grey rock split into thin, flaky layers that run vertically, with sharp chipped edges, slight sheen on the cleaner faces and fine dark cracks; colder and darker than stone. Every layer, furrow and grain line runs straight up and down, exactly parallel to the left and right edges of the canvas; nothing runs diagonally.",
+      "anchors": [
+        "minecraft:block/stone",
+        "minecraft:block/dirt"
+      ]
+    },
+    {
+      "target": "minecraft:block/deepslate_top",
+      "kind": "tile",
+      "brief": "the top of a deepslate block: dense blue-black grey rock seen across its layers, in irregular angular plates and chips packed tightly together, with dark cracks between them; colder and darker than stone.",
+      "anchors": [
+        "minecraft:block/deepslate",
+        "minecraft:block/stone"
+      ]
+    },
+    {
+      "target": "minecraft:block/sand",
+      "kind": "tile",
+      "brief": "sand: fine pale golden sand with soft drifts and shallow ripples, scattered darker and lighter grains and the odd tiny shell fragment; light, warm and calm.",
+      "anchors": [
+        "minecraft:block/stone",
+        "minecraft:block/dirt"
+      ]
+    },
+    {
+      "target": "minecraft:block/gravel",
+      "kind": "tile",
+      "brief": "gravel: loose small rounded pebbles of grey, brown-grey and blue-grey, packed with dark gaps; each pebble with a small highlight; busy but even, with no larger stones standing out.",
+      "anchors": [
+        "minecraft:block/stone",
+        "minecraft:block/dirt"
+      ]
+    },
+    {
+      "target": "minecraft:block/grass_block_top",
+      "kind": "tile",
+      "brief": "the top of a grass block: short dense lawn grass seen from above, many small blades and soft clumps in irregular tufts, evenly spread across the canvas.",
+      "anchors": [
+        "minecraft:block/dirt"
+      ]
+    },
+    {
+      "target": "minecraft:block/dirt_path_top",
+      "kind": "tile",
+      "brief": "a trodden dirt path seen from above: packed, smoothed earth with fine cracks, a few pressed-in pebbles and faint wheel-worn streaks; drier and flatter than loose dirt.",
+      "anchors": [
+        "minecraft:block/dirt"
+      ]
+    },
+    {
+      "target": "minecraft:block/oak_log",
+      "kind": "tile",
+      "brief": "the bark of an oak log, seen on its side with the trunk running from top to bottom: rugged grey-brown bark in deep vertical furrows and ridges, with darker crevices and the occasional lighter, worn ridge. Every layer, furrow and grain line runs straight up and down, exactly parallel to the left and right edges of the canvas; nothing runs diagonally.",
+      "anchors": [
+        "minecraft:block/oak_planks",
+        "minecraft:block/dirt"
+      ]
+    },
+    {
+      "target": "minecraft:block/oak_log_top",
+      "kind": "face",
+      "brief": "the sawn end of an oak log: concentric growth rings in warm honey-brown wood, a darker heart at the centre, a few fine radial cracks, and a band of rugged grey-brown bark all around the outer edge of the canvas.",
+      "anchors": [
+        "minecraft:block/oak_planks",
+        "minecraft:block/oak_log"
+      ]
+    },
+    {
+      "target": "minecraft:block/birch_log",
+      "kind": "tile",
+      "brief": "the bark of a birch log, seen on its side with the trunk running from top to bottom: chalky white bark with short horizontal papery streaks and scattered black lenticel marks and dark patches. The trunk runs straight up and down, parallel to the left and right edges; the papery streaks lie level, never diagonal.",
+      "anchors": [
+        "minecraft:block/oak_planks"
+      ]
+    },
+    {
+      "target": "minecraft:block/birch_log_top",
+      "kind": "face",
+      "brief": "the sawn end of a birch log: pale cream wood with fine concentric growth rings, a slightly darker heart, and a thin band of white bark with dark marks all around the outer edge of the canvas.",
+      "anchors": [
+        "minecraft:block/oak_planks",
+        "minecraft:block/birch_log"
+      ]
+    },
+    {
+      "target": "minecraft:block/stripped_oak_log",
+      "kind": "tile",
+      "brief": "a stripped oak log seen on its side, trunk running from top to bottom: smooth honey-brown oak wood without bark, long vertical grain lines and a few small knots. Every layer, furrow and grain line runs straight up and down, exactly parallel to the left and right edges of the canvas; nothing runs diagonally.",
+      "anchors": [
+        "minecraft:block/oak_planks"
+      ]
+    },
+    {
+      "target": "minecraft:block/stripped_oak_log_top",
+      "kind": "face",
+      "brief": "the sawn end of a stripped oak log: concentric growth rings in warm honey-brown wood with a darker heart and a smooth outer edge without bark.",
+      "anchors": [
+        "minecraft:block/oak_planks",
+        "minecraft:block/stripped_oak_log"
+      ]
+    },
+    {
+      "target": "minecraft:block/stripped_spruce_log",
+      "kind": "tile",
+      "brief": "a stripped spruce log seen on its side, trunk running from top to bottom: smooth mid-brown spruce wood without bark, straight close vertical grain and a few small dark knots. Every layer, furrow and grain line runs straight up and down, exactly parallel to the left and right edges of the canvas; nothing runs diagonally.",
+      "anchors": [
+        "minecraft:block/oak_planks"
+      ]
+    },
+    {
+      "target": "minecraft:block/stripped_spruce_log_top",
+      "kind": "face",
+      "brief": "the sawn end of a stripped spruce log: tight concentric growth rings in mid-brown spruce with a darker heart and a smooth outer edge without bark.",
+      "anchors": [
+        "minecraft:block/oak_planks",
+        "minecraft:block/stripped_spruce_log"
+      ]
+    },
+    {
+      "target": "minecraft:block/oak_leaves",
+      "kind": "tile",
+      "brief": "oak leaves: a dense mass of small lobed leaves overlapping in clusters, with darker gaps of shadow between the clusters.",
+      "anchors": [
+        "minecraft:block/dirt"
+      ]
+    },
+    {
+      "target": "minecraft:block/birch_leaves",
+      "kind": "tile",
+      "brief": "birch leaves: a dense mass of small, pointed oval leaves overlapping in airy clusters, with darker gaps between them.",
+      "anchors": [
+        "minecraft:block/dirt"
+      ]
+    },
+    {
+      "target": "minecraft:block/iron_ore",
+      "kind": "overlay",
+      "brief": "several clustered veins of chunky nuggets of rust-tan and peach-coloured iron ore with darker rims, set naturally into the rock as part of it, spread across the middle of the canvas.",
+      "base": "minecraft:block/stone"
+    },
+    {
+      "target": "minecraft:block/copper_ore",
+      "kind": "overlay",
+      "brief": "several clustered veins of bright copper ore: orange-copper nuggets with green-blue verdigris speckles, set naturally into the rock as part of it, spread across the middle of the canvas.",
+      "base": "minecraft:block/stone"
+    },
+    {
+      "target": "minecraft:block/coal_ore",
+      "kind": "overlay",
+      "brief": "several clustered veins of black, faceted lumps of coal with a dull sheen, set naturally into the rock as part of it, spread across the middle of the canvas.",
+      "base": "minecraft:block/stone"
+    },
+    {
+      "target": "minecraft:block/gold_ore",
+      "kind": "overlay",
+      "brief": "several clustered veins of rich yellow-gold nuggets with bright highlights, set naturally into the rock as part of it, spread across the middle of the canvas.",
+      "base": "minecraft:block/stone"
+    },
+    {
+      "target": "minecraft:block/redstone_ore",
+      "kind": "overlay",
+      "brief": "several clustered veins of deep red crystalline redstone ore grains with brighter red glints, set naturally into the rock as part of it, spread across the middle of the canvas.",
+      "base": "minecraft:block/stone"
+    },
+    {
+      "target": "minecraft:block/lapis_ore",
+      "kind": "overlay",
+      "brief": "several clustered veins of deep ultramarine-blue lapis lazuli flecks with tiny gold specks, set naturally into the rock as part of it, spread across the middle of the canvas.",
+      "base": "minecraft:block/stone"
+    },
+    {
+      "target": "minecraft:block/diamond_ore",
+      "kind": "overlay",
+      "brief": "several clustered veins of pale cyan diamond crystals with crisp white facet highlights, set naturally into the rock as part of it, spread across the middle of the canvas.",
+      "base": "minecraft:block/stone"
+    },
+    {
+      "target": "minecraft:block/emerald_ore",
+      "kind": "overlay",
+      "brief": "several clustered veins of small faceted emerald-green crystals with bright highlights, set naturally into the rock as part of it, spread across the middle of the canvas.",
+      "base": "minecraft:block/stone"
+    },
+    {
+      "target": "create:block/zinc_ore",
+      "kind": "overlay",
+      "brief": "several clustered veins of pale blue-grey zinc ore, chalky crystalline nuggets with cool highlights, set naturally into the rock across the middle of the canvas.",
+      "base": "minecraft:block/stone"
+    },
+    {
+      "target": "minecraft:block/deepslate_iron_ore",
+      "kind": "overlay",
+      "brief": "several clustered veins of chunky nuggets of rust-tan and peach-coloured iron ore with darker rims, set naturally into the dark slate as part of it, spread across the middle of the canvas.",
+      "base": "minecraft:block/deepslate"
+    },
+    {
+      "target": "minecraft:block/deepslate_copper_ore",
+      "kind": "overlay",
+      "brief": "several clustered veins of bright copper ore: orange-copper nuggets with green-blue verdigris speckles, set naturally into the dark slate as part of it, spread across the middle of the canvas.",
+      "base": "minecraft:block/deepslate"
+    },
+    {
+      "target": "minecraft:block/deepslate_coal_ore",
+      "kind": "overlay",
+      "brief": "several clustered veins of black, faceted lumps of coal with a dull sheen, set naturally into the dark slate as part of it, spread across the middle of the canvas.",
+      "base": "minecraft:block/deepslate"
+    },
+    {
+      "target": "minecraft:block/deepslate_gold_ore",
+      "kind": "overlay",
+      "brief": "several clustered veins of rich yellow-gold nuggets with bright highlights, set naturally into the dark slate as part of it, spread across the middle of the canvas.",
+      "base": "minecraft:block/deepslate"
+    },
+    {
+      "target": "minecraft:block/deepslate_redstone_ore",
+      "kind": "overlay",
+      "brief": "several clustered veins of deep red crystalline redstone ore grains with brighter red glints, set naturally into the dark slate as part of it, spread across the middle of the canvas.",
+      "base": "minecraft:block/deepslate"
+    },
+    {
+      "target": "minecraft:block/deepslate_lapis_ore",
+      "kind": "overlay",
+      "brief": "several clustered veins of deep ultramarine-blue lapis lazuli flecks with tiny gold specks, set naturally into the dark slate as part of it, spread across the middle of the canvas.",
+      "base": "minecraft:block/deepslate"
+    },
+    {
+      "target": "minecraft:block/deepslate_diamond_ore",
+      "kind": "overlay",
+      "brief": "several clustered veins of pale cyan diamond crystals with crisp white facet highlights, set naturally into the dark slate as part of it, spread across the middle of the canvas.",
+      "base": "minecraft:block/deepslate"
+    },
+    {
+      "target": "minecraft:block/deepslate_emerald_ore",
+      "kind": "overlay",
+      "brief": "several clustered veins of small faceted emerald-green crystals with bright highlights, set naturally into the dark slate as part of it, spread across the middle of the canvas.",
+      "base": "minecraft:block/deepslate"
+    },
+    {
+      "target": "minecraft:block/spruce_planks",
+      "kind": "layout",
+      "brief": "spruce planks: four rows of sawn spruce boards in a cool mid-brown, straight close grain along each board, darker joints and gently worn edges.",
+      "layout": {
+        "name": "planks"
+      },
+      "anchors": [
+        "minecraft:block/oak_planks"
+      ]
+    },
+    {
+      "target": "minecraft:block/stone_bricks",
+      "kind": "layout",
+      "brief": "stone bricks: large dressed blocks of cool grey stone with slightly rounded, chipped edges and dark mortar joints; each block a little different in tone, with faint tool marks.",
+      "layout": {
+        "name": "bricks",
+        "rows": 2,
+        "columns": 2
+      },
+      "anchors": [
+        "minecraft:block/oak_planks",
+        "minecraft:block/stone"
+      ]
+    },
+    {
+      "target": "minecraft:block/bricks",
+      "kind": "layout",
+      "brief": "fired clay bricks: warm brick-red bricks with darker scorched ends and lighter dusty faces, set in pale grey mortar.",
+      "layout": {
+        "name": "bricks",
+        "rows": 4,
+        "columns": 2
+      },
+      "anchors": [
+        "minecraft:block/oak_planks",
+        "minecraft:block/stone"
+      ]
+    },
+    {
+      "target": "minecraft:block/tuff_bricks",
+      "kind": "layout",
+      "brief": "tuff bricks: dressed blocks of soft grey-green volcanic tuff with fine pitted texture and slightly rounded edges, in dark joints.",
+      "layout": {
+        "name": "bricks",
+        "rows": 2,
+        "columns": 2
+      },
+      "anchors": [
+        "minecraft:block/oak_planks",
+        "minecraft:block/stone"
+      ]
+    },
+    {
+      "target": "minecraft:block/cut_copper",
+      "kind": "layout",
+      "brief": "cut copper: four square plates of polished copper, warm orange-pink with brighter highlights, each with a subtle diagonal brushed sheen and a narrow bevelled border between the plates.",
+      "layout": {
+        "name": "grid",
+        "count": 2
+      },
+      "anchors": [
+        "minecraft:block/oak_planks"
+      ]
+    },
+    {
+      "target": "minecraft:block/weathered_cut_copper",
+      "kind": "layout",
+      "brief": "weathered cut copper: four square copper plates well along the way to green, mottled copper-orange and blue-green verdigris patina in roughly equal measure, with darker edges between the plates.",
+      "layout": {
+        "name": "grid",
+        "count": 2
+      },
+      "anchors": [
+        "minecraft:block/cut_copper"
+      ]
+    },
+    {
+      "target": "minecraft:block/glass",
+      "kind": "silhouette",
+      "brief": "a clear glass block: a slim, pale silvery-grey frame along the edges and two short diagonal glints of light reflection, all within the grey shape.",
+      "anchors": [
+        "minecraft:block/stone"
+      ]
+    }
+  ]
+}

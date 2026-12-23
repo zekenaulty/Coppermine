@@ -6,6 +6,9 @@ python coppermine_client.py build REV [REV ...] [--blind RUN_DIR] [--offline]
 python coppermine_client.py prepare NAME --bridge-jar JAR [--user PLAYER] [--port PORT]
     Rebuild runs/qa-client-NAME from tools/mcbotty/template and the MineClient Bridge jar. --user gives the client its
     own offline player name (default Dev) and --port its own bridge port (default 38121), so two clients can run at once.
+python coppermine_client.py packs NAME [PACK ...]
+    Give runs/qa-client-NAME exactly these resource packs (ZIPs or folders, lowest priority first) from its next
+    launch. "mod_resources" may appear among them; no packs means the game's own resources only.
 python coppermine_client.py launch NAME DIGEST [--log FILE] [--offline] [--window WIDTHxHEIGHT] [--heap SIZE]
     Run that staged jar in runs/qa-client-NAME through runClient -PqaClient=NAME. Blocks until the client exits.
     --window sizes the game window (default 854x480). GUI scale N needs a window at least 320N x 240N, so scale 3
@@ -231,6 +234,41 @@ def size_window(target, width, height):
     options.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def set_packs(name, packs, root=ROOT):
+    """Give a prepared client exactly these resource packs, lowest priority first, from the next launch on.
+
+    Each pack is a ZIP or a folder, copied into the client's own resourcepacks folder. "mod_resources" may appear in
+    the list to place the mods' own resources among the packs; otherwise it goes first, just above vanilla.
+    """
+    target = client_dir(name, root)
+    if not (target / MARKER).is_file():
+        raise SystemExit(f"prepare {name} first")
+    folder = target / "resourcepacks"
+    if folder.exists():
+        shutil.rmtree(folder)
+    folder.mkdir()
+    ids = ["vanilla"] + ([] if "mod_resources" in packs else ["mod_resources"])
+    for pack in packs:
+        if pack == "mod_resources":
+            ids.append(pack)
+            continue
+        pack = Path(pack)
+        if pack.is_dir():
+            shutil.copytree(pack, folder / pack.name)
+        elif pack.is_file():
+            shutil.copyfile(pack, folder / pack.name)
+        else:
+            raise SystemExit(f"no resource pack at {pack}")
+        ids.append(f"file/{pack.name}")
+    options = target / "options.txt"
+    lines = options.read_text(encoding="utf-8").splitlines() if options.is_file() else []
+    wanted = {"resourcePacks": json.dumps(ids, ensure_ascii=False, separators=(",", ":")), "incompatibleResourcePacks": "[]"}
+    lines = [line for line in lines if line.split(":", 1)[0] not in wanted]
+    lines += [f"{key}:{value}" for key, value in wanted.items()]
+    options.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return ids
+
+
 def heap_size(text):
     if text is not None and not re.fullmatch(r"[1-9][0-9]?G", text):
         raise SystemExit("--heap takes a size in gigabytes, such as 3G")
@@ -288,6 +326,9 @@ def main(argv):
     p.add_argument("--bridge-jar", required=True)
     p.add_argument("--user", help="offline player name, 3-16 letters, digits or _ (default: the development name Dev)")
     p.add_argument("--port", type=int, default=BRIDGE_PORT, help="bridge port; give each client its own")
+    p = sub.add_parser("packs")
+    p.add_argument("name")
+    p.add_argument("packs", nargs="*", help="ZIPs or folders, lowest priority first; may include mod_resources")
     p = sub.add_parser("launch")
     p.add_argument("name")
     p.add_argument("digest")
@@ -321,6 +362,9 @@ def main(argv):
         return 0
     if args.cmd == "prepare":
         print("prepared", prepare(args.name, args.bridge_jar, user=args.user, bridge_port=args.port))
+        return 0
+    if args.cmd == "packs":
+        print("resource packs", ", ".join(set_packs(args.name, args.packs)))
         return 0
     if args.cmd == "prepare-server":
         print("prepared", prepare_server(args.name, args.eula_file, server_port=args.port, rcon_port=args.rcon_port,

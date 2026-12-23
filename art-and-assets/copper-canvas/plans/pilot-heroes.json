@@ -1,0 +1,44 @@
+{
+  "about": "Style pilot, round 1: one hero per family, painted without anchors. Approved heroes become the anchors for the rest of the scene.",
+  "style": "copper-canvas-v1",
+  "jobs": [
+    {
+      "target": "minecraft:block/stone",
+      "kind": "tile",
+      "brief": "stone, the common grey rock of the overworld. A cool mid-grey rock face, neither pale nor dark, with a gentle granular texture of fine darker and lighter mineral specks, broad soft patches of slightly different grey, and a few thin dark fractures; calmer than cobblestone, with no separate stones, but clearly rock and never smooth like plaster."
+    },
+    {
+      "target": "minecraft:block/dirt",
+      "kind": "tile",
+      "brief": "dirt, loose brown topsoil. Rich warm brown earth in soft clumps of darker and lighter soil, small rounded crumbs, a few tiny pebbles and the odd pale root thread."
+    },
+    {
+      "target": "minecraft:block/oak_planks",
+      "kind": "layout",
+      "layout": {
+        "name": "planks"
+      },
+      "brief": "oak planks: four rows of sawn oak boards. Warm honey-brown oak with long flowing grain lines along each board, gentle colour differences between boards, darker joints, softly worn edges and the occasional small knot."
+    },
+    {
+      "target": "create:block/andesite_casing",
+      "kind": "guided",
+      "brief": "an andesite casing, the casing of a clockwork machine: a frame of pale grey andesite alloy bars with neat rivets around the edge, set over a centre of dark-stained timber boards. Sturdy, practical, lightly worn where hands touch it."
+    },
+    {
+      "target": "create:block/andesite_casing_connected",
+      "kind": "derive",
+      "from": "create:block/andesite_casing"
+    },
+    {
+      "target": "create:block/andesite_casing_short",
+      "kind": "derive",
+      "from": "create:block/andesite_casing"
+    },
+    {
+      "target": "create:block/andesite_casing_very_short",
+      "kind": "derive",
+      "from": "create:block/andesite_casing"
+    }
+  ]
+}
