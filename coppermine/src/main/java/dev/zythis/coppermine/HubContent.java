@@ -435,7 +435,15 @@ public final class HubContent {
     }
     @SubscribeEvent static void protectExhibits(net.neoforged.neoforge.event.entity.player.PlayerContainerEvent.Open e){
         var p=e.getEntity();
-        if(guarded(p,p.level())&&!(e.getContainer() instanceof net.minecraft.world.inventory.LecternMenu)&&p instanceof ServerPlayer sp)sp.closeContainer();
+        if(guarded(p,p.level())&&!(e.getContainer() instanceof net.minecraft.world.inventory.LecternMenu)&&!personal(e.getContainer())
+            &&p instanceof ServerPlayer sp)sp.closeContainer();
+    }
+    /**
+     * A player's own Work Belt and the workshop it carries are their inventory, not Hub exhibits (#490). With a belt worn,
+     * the inventory key opens the belt instead of the plain inventory, so closing it left Hub visitors with no inventory.
+     */
+    static boolean personal(net.minecraft.world.inventory.AbstractContainerMenu menu){
+        return menu instanceof BeltMenu||menu instanceof ProjectTableMenu table&&table.beltWorkshop();
     }
     @SubscribeEvent static void noScooping(PlayerInteractEvent.RightClickItem e){
         // Buckets and boats aim at fluids, not blocks: the fountain stays full and nothing floats off.
