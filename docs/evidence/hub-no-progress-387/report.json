@@ -1,0 +1,105 @@
+{
+ "profile_request": [
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Queued expert for this world. Recipes and shop stay on normal until the server restarts or you reopen the world. /reload keeps the current profile."
+ ],
+ "profile": [
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Industry • expert — Specialized production lines and restricted replacements",
+  "Use JEI and the Project Table for current recipes. Quest examples use Normal. Check /coppermine shop parts for live prices and production counts.",
+  "Before Refinery Works, run cobbled deepslate through the rolls and cobble through an unmeshed Quarry on Full line. Crouch-use paper to observe an automated run.",
+  "easy — Direct assemblies and replacement parts",
+  "normal — Working machines and an XP shop for proven parts",
+  "extreme — Factory-scale assemblies and volume-based shop access",
+  "/coppermine difficulty set <mode> • restart to apply, or cancel before restart."
+ ],
+ "hub_before": {
+  "hydraulics/first_turn": false,
+  "hydraulics/geared_line": false,
+  "hydraulics/heavy_line": false,
+  "hydraulics/field_work": false,
+  "hydraulics/gear_train": false,
+  "quarry/solar_kindled": false
+ },
+ "hub_wheel": [
+  "Coppermine  Hub exhibit · water wheel turning at 8 RPM. Hub exhibits are demonstrations and sign no lessons. Build and inspect your own drive outside the Hub."
+ ],
+ "hub_gauge": [
+  "Coppermine  Hub exhibit · 256 RPM, 1024 SU from 4 working water wheels (0 large). Hub exhibits are demonstrations and sign no lessons. Build and inspect your own drive outside the Hub."
+ ],
+ "hub_millstone": [
+  "Coppermine  Hub exhibit · this millstone runs on its water mill and has milled a batch. Hub exhibits are demonstrations and sign no lessons. Build and inspect your own drive outside the Hub."
+ ],
+ "hub_skyfire_chat": [],
+ "hub_receiver": [
+  "Gamerule sendCommandFeedback is now set to: true",
+  "19, 64, 18 has the following block data: {ClearPanels: 9, CellPct: 0, TotalPanels: 9, x: 19, y: 64, z: 18, id: \"coppermine:solar_heat_receiver\", SolarWatts: 9000}"
+ ],
+ "hub_receiver_kindled": true,
+ "hub_receiver_by_hand": [],
+ "hub_receiver_owned": "Modified block data of 19, 64, 18",
+ "hub_owned_chat": [],
+ "hub_after": {
+  "hydraulics/first_turn": false,
+  "hydraulics/geared_line": false,
+  "hydraulics/heavy_line": false,
+  "hydraulics/field_work": false,
+  "hydraulics/gear_train": false,
+  "quarry/solar_kindled": false
+ },
+ "hub_rejoined": {
+  "hydraulics/first_turn": false,
+  "hydraulics/geared_line": false,
+  "hydraulics/heavy_line": false,
+  "hydraulics/field_work": false,
+  "hydraulics/gear_train": false,
+  "quarry/solar_kindled": false
+ },
+ "clones": [
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Successfully cloned 2541 block(s)",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Successfully cloned 672 block(s)",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Successfully cloned 378 block(s)",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Successfully filled 16 block(s)",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Successfully filled 7 block(s)"
+ ],
+ "outside_wheel": [
+  "Coppermine  Building rank 2/40 · Joiner. Base dividend chance: 1 in 13; standard dividends pay up to 8 XP. Your lifetime practice also funds skill talents and masteries.",
+  "Coppermine  Water wheel witnessed at 8 RPM. Claim your gauges in The Millwright’s Ledger."
+ ],
+ "outside_gauge": [
+  "Coppermine  Two-stage gear train: the first large cog turns at 64 RPM and the last small cog at 256 RPM, four times as fast and the same way round. The Compound Gearbox plans are open at your Project Table.",
+  "Coppermine  256 RPM, 1024 SU from 4 working water wheels (0 large). The Compact Water Mill plan is open. Four large wheels earn the heavy plan."
+ ],
+ "outside_millstone": [
+  "Coppermine  Work for the works. Ada has entered this millstone’s first water-mill batch in your folio."
+ ],
+ "outside_receiver_owned": "Nothing changed. The specified properties already have these values",
+ "outside_owned_chat": [],
+ "outside_after_wait": {
+  "hydraulics/first_turn": true,
+  "hydraulics/geared_line": true,
+  "hydraulics/heavy_line": false,
+  "hydraulics/field_work": true,
+  "hydraulics/gear_train": true,
+  "quarry/solar_kindled": true
+ },
+ "outside_receiver_block": [
+  "Gamerule sendCommandFeedback is now set to: true",
+  "119, 64, 18 has the following block data: {ClearPanels: 9, CellPct: 0, Owner: [I; 940439953, -167562164, -1601161573, -1389718966], TotalPanels: 9, x: 119, y: 64, z: 18, id: \"coppermine:solar_heat_receiver\", SolarWatts: 9000}"
+ ],
+ "outside_receiver_kindled": true,
+ "outside_receiver": [],
+ "outside_after": {
+  "hydraulics/first_turn": true,
+  "hydraulics/geared_line": true,
+  "hydraulics/heavy_line": false,
+  "hydraulics/field_work": true,
+  "hydraulics/gear_train": true,
+  "quarry/solar_kindled": true
+ }
+}

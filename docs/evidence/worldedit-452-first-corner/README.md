@@ -39,9 +39,22 @@ after-454's F0 and F4 were pixel-identical to before-454's, so only before-454's
 
 The blind verdict named after-454 as the build with the fix, and that was correct.
 
-## Not covered here
-- pos2 first, `/worldedit sel pos1|pos2`, and `show off`.
-- Moving the lone corner, the second corner's full box, and polygon and convex modes.
+## Corner cases
+Run with `tools/mcbotty/scenarios/worldedit_corner_cases.py` on `8a90ec25`, which has main's #454. The world is Superflat, seed 452, with oak targets at (0, 200, 0) and (2, 200, 0). [corner-cases.json](corner-cases.json) holds each case's chat.
+
+The frames are taken looking level from (0.5, 200, -3.5), so the crosshair is off both targets. Facing south, the block at x = 2 is on the left. [corner-cases.webp](corner-cases.webp) shows:
+- **A, pos2 first with the wand's right click:** the small red cube inside (0, 200, 0).
+- **B and C, `worldedit sel pos1 0 200 0` and `sel pos2 0 200 0`:** the green and red cubes in the same place.
+- **D, pos1 moved to (2, 200, 0):** the green cube moves there, and nothing stays at (0, 200, 0).
+- **E, a lone corner can't be used for a region edit:** `worldedit set minecraft:glass` answers "Selection incomplete. Set selection points first.", and both oak blocks remain.
+- **F and G:** `sel show off` hides the cube, and `sel show on` brings it back.
+- **H, pos2 added at (2, 201, 2):** the normal inclusive box. `sel size` reports "3x2x3, 18 blocks … from 0 200 0 to 2 201 2", and both corner cubes show.
+- **I, both corners on (0, 200, 0):** a one-block box, "1x1x1".
+- **J, after `sel clear`:** nothing left.
+
+In [polygon-convex.webp](polygon-convex.webp) the points are clicked with the wand on the stone pad and framed from above:
+- **Poly**, at (-3, 199, 1), (3, 199, 1), (3, 199, 4) and (-3, 199, 4). Each point gets a small yellow cube, and cyan lines join them in click order. The first point, on solid stone, shows from the first click. `sel point close` adds the closing edge and the prism: "7x1x4, 28 blocks".
+- **Convex**, the same four points plus a fifth on top of the oak at (0, 200, 0). Orange cubes and lines appear in click order. After closing, the hull is a pentagon taking in the fifth point: "7x2x5, 58 blocks … from -3 199 0 to 3 200 4".
 
 ## Artefact in every frame
-The gray column behind the target is FTB Chunks' "Transient Dev-Mode Waypoint" at (0, 65, 0) (#459). Both builds show it.
+In the before/after frames above, the gray column behind the target is FTB Chunks' "Transient Dev-Mode Waypoint" at (0, 65, 0) (#459). Both of those builds show it. The corner-case frames come from a build with #460, so they don't.

@@ -1,0 +1,63 @@
+{
+ "A-click": [],
+ "A-pos2-wand": [],
+ "B-pos1-command": [
+  "Selection cleared.",
+  "Pos1 set to 0 200 0."
+ ],
+ "C-pos2-command": [
+  "Selection cleared.",
+  "Pos2 set to 0 200 0."
+ ],
+ "D-moved": [
+  "Selection cleared.",
+  "Pos1 set to 0 200 0.",
+  "Pos1 set to 2 200 0."
+ ],
+ "E-incomplete": [
+  "Selection incomplete. Set selection points first."
+ ],
+ "E-blocks-kept": [
+  "Test passed",
+  "Test passed"
+ ],
+ "F-show-off": [
+  "WorldEdit selection rendering disabled."
+ ],
+ "G-show-on": [
+  "WorldEdit selection rendering enabled."
+ ],
+ "H-complete": [
+  "Pos1 set to 0 200 0.",
+  "Pos2 set to 2 201 2."
+ ],
+ "H-size": [
+  "Selection (cuboid): 3x2x3, 18 blocks (2 non-air), from 0 200 0 to 2 201 2."
+ ],
+ "I-same-block": [
+  "Pos1 set to 0 200 0.",
+  "Pos2 set to 0 200 0."
+ ],
+ "I-size": [
+  "Selection (cuboid): 1x1x1, 1 blocks (1 non-air), from 0 200 0 to 0 200 0."
+ ],
+ "J-cleared": [
+  "Selection cleared."
+ ],
+ "P": [
+  "Selection cleared.",
+  "Selection mode set to poly.",
+  "Selection closed."
+ ],
+ "P-size": [
+  "Selection (poly): 7x1x4, 28 blocks (28 non-air), from -3 199 1 to 3 199 4."
+ ],
+ "V": [
+  "Selection cleared.",
+  "Selection mode set to convex.",
+  "Selection closed."
+ ],
+ "V-size": [
+  "Selection (convex): 7x2x5, 58 blocks (30 non-air), from -3 199 0 to 3 200 4."
+ ]
+}

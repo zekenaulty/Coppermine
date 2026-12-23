@@ -1,0 +1,147 @@
+{
+ "gate": "Test passed",
+ "gate_chat": [
+  "Coppermine  Preparing a Wilds home. Stay near this gate until your home is ready.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Dev has the following entity data: \"minecraft:overworld\"",
+  "Coppermine  Wilds 10s \u00b7 4 active \u00b7 village start for 5s, 0/1 chunks ready \u00b7 4 rejected, last reason No valid native village start. Stay near the gate.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Dev has the following entity data: \"minecraft:overworld\"",
+  "Coppermine  Wilds 20s \u00b7 4 active \u00b7 residents and beds for 5s, 40/99 chunks ready \u00b7 7 rejected, last reason No valid native village start. Stay near the gate.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Dev has the following entity data: \"minecraft:overworld\"",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Dev has the following entity data: \"minecraft:overworld\"",
+  "Coppermine  Wilds 29s \u00b7 4 active \u00b7 fresh clearing for 2s, 103/108 chunks ready \u00b7 10 rejected, last reason No valid native village start. Stay near the gate.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Dev has the following entity data: \"minecraft:overworld\"",
+  "Coppermine  Wilds 40s \u00b7 4 active \u00b7 fresh clearing for 8s, 100/105 chunks ready \u00b7 14 rejected, last reason No valid native village start. Stay near the gate.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Dev has the following entity data: \"minecraft:overworld\"",
+  "Coppermine  Wilds 50s \u00b7 4 active \u00b7 fresh clearing for 5s, 101/105 chunks ready \u00b7 17 rejected, last reason No valid native village start. Stay near the gate.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Dev has the following entity data: \"minecraft:overworld\"",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Dev has the following entity data: \"minecraft:overworld\"",
+  "Coppermine  Wilds 60s \u00b7 4 active \u00b7 fresh clearing for 9s, 100/103 chunks ready \u00b7 19 rejected, last reason No valid native village start. Stay near the gate.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Dev has the following entity data: \"minecraft:overworld\"",
+  "Coppermine  Wilds 69s \u00b7 4 active \u00b7 fresh clearing for 0s, 99/105 chunks ready \u00b7 34 rejected, last reason The clearing overlaps another native structure. Stay near the gate.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Dev has the following entity data: \"minecraft:overworld\"",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Dev has the following entity data: \"minecraft:overworld\"",
+  "Coppermine  Wilds 80s \u00b7 4 active \u00b7 fresh clearing for 0s, 121/129 chunks ready \u00b7 53 rejected, last reason The clearing is too steep, wooded or wet. Stay near the gate.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Dev has the following entity data: \"minecraft:overworld\"",
+  "Coppermine  Wilds 90s \u00b7 4 active \u00b7 fresh clearing for 4s, 75/76 chunks ready \u00b7 61 rejected, last reason Clearing overlaps village or world border. Stay near the gate.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Dev has the following entity data: \"minecraft:overworld\"",
+  "Coppermine  Wilds 100s \u00b7 3 active \u00b7 fresh clearing for 2s, 72/76 chunks ready \u00b7 78 rejected, last reason The clearing is occupied. Stay near the gate.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Dev has the following entity data: \"minecraft:overworld\"",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Dev has the following entity data: \"minecraft:overworld\"",
+  "Coppermine  Wilds 109s \u00b7 3 active \u00b7 fresh clearing for 0s, 120/126 chunks ready \u00b7 94 rejected, last reason The clearing is too steep, wooded or wet. Stay near the gate.",
+  "Coppermine  Your Wilds home is ready, with a native village 160 blocks away at 8933, 65, -839.",
+  "Home in the Wilds.",
+  "Coppermine  Nearby village: 8933, 65, -839 \u00b7 160 blocks from your team's first arrival. Village compass bearings include this settlement.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "Dev has the following entity data: \"coppermine:wilds\""
+ ],
+ "arrival": [
+  9046,
+  71,
+  -952
+ ],
+ "origin": [
+  9046,
+  71,
+  -952
+ ],
+ "clone": "Successfully cloned 2541 block(s)",
+ "pour": "Successfully filled 7 block(s)",
+ "original_wheel": {
+  "speed": "-8.0",
+  "id": "2488469687697480",
+  "capacity": "1024.0",
+  "stress": "0.0",
+  "source": [
+   9053,
+   72,
+   -944
+  ]
+ },
+ "original_gauge": {
+  "speed": "256.0",
+  "id": "2488469687697480",
+  "capacity": "1024.0",
+  "stress": "0.0",
+  "source": [
+   9060,
+   77,
+   -943
+  ]
+ },
+ "paste": {
+  "worldedit pivot set selection_min": "Pivot mode set to selection_min for next copy.",
+  "worldedit sel mode cuboid": "Selection mode set to cuboid.",
+  "worldedit sel pos1 9048 70 -948": "Pos1 set to 9048 70 -948.",
+  "worldedit sel pos2 9068 80 -938": "Pos2 set to 9068 80 -938.",
+  "worldedit copy": "Copied 2541 blocks. Pivot offset: 0 0 0.",
+  "worldedit paste --at 9048 70 -928": "Pasted 694 blocks."
+ },
+ "items_after_paste": [],
+ "copy_wheel": {
+  "speed": "-8.0",
+  "id": "2488469687779400",
+  "capacity": "1024.0",
+  "stress": "0.0",
+  "source": [
+   9053,
+   72,
+   -924
+  ]
+ },
+ "copy_gauge": {
+  "speed": "256.0",
+  "id": "2488469687779400",
+  "capacity": "1024.0",
+  "stress": "0.0",
+  "source": [
+   9060,
+   77,
+   -923
+  ]
+ },
+ "stop_original": "Successfully filled 33 block(s)",
+ "stopped_original_wheel": {
+  "speed": "0.0"
+ },
+ "stopped_original_gauge": {
+  "speed": "0.0"
+ },
+ "running_copy_wheel": {
+  "speed": "-8.0",
+  "id": "2488469687779400",
+  "capacity": "1024.0",
+  "stress": "0.0",
+  "source": [
+   9053,
+   72,
+   -924
+  ]
+ },
+ "running_copy_gauge": {
+  "speed": "256.0",
+  "id": "2488469687779400",
+  "capacity": "1024.0",
+  "stress": "0.0",
+  "source": [
+   9060,
+   77,
+   -923
+  ]
+ },
+ "items_after_stop": []
+}

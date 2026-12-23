@@ -1,0 +1,142 @@
+{
+ "block-repair": {
+  "loaded": {
+   "0": "1 coppermine:omni_tool",
+   "1": "1 minecraft:copper_block",
+   "2": "1 coppermine:omni_tool"
+  },
+  "after_bench": {
+   "0": "",
+   "1": "",
+   "2": ""
+  },
+  "drops": [],
+  "counts": {
+   "copper_block": 0,
+   "copper_ingot": 8,
+   "copper_nugget": 8,
+   "compressed_copper_block_1": 0,
+   "omni_tool": 1,
+   "stone": 0
+  },
+  "tool": "{\"coppermine:omni_id\": [I; 2028855591, -2066854603, -1737608445, 782026562]}"
+ },
+ "ingot-repair": {
+  "loaded": {
+   "0": "1 coppermine:omni_tool",
+   "1": "1 minecraft:copper_ingot",
+   "2": "1 coppermine:omni_tool"
+  },
+  "after_bench": {
+   "0": "",
+   "1": "",
+   "2": ""
+  },
+  "drops": [],
+  "counts": {
+   "copper_block": 0,
+   "copper_ingot": 0,
+   "copper_nugget": 8,
+   "compressed_copper_block_1": 0,
+   "omni_tool": 1,
+   "stone": 0
+  },
+  "tool": "{\"coppermine:omni_id\": [I; 1553494733, 1586315962, -1928128818, -1399094777]}"
+ },
+ "full-inventory": {
+  "loaded": {
+   "0": "1 coppermine:omni_tool",
+   "1": "1 coppermine:compressed_copper_block_1",
+   "2": ""
+  },
+  "full_click_bench": {
+   "0": "1 coppermine:omni_tool",
+   "1": "1 coppermine:compressed_copper_block_1",
+   "2": ""
+  },
+  "full_click_drops": [],
+  "freed_bench": {
+   "0": "1 coppermine:omni_tool",
+   "1": "1 coppermine:compressed_copper_block_1",
+   "2": "1 coppermine:omni_tool"
+  },
+  "after_bench": {
+   "0": "",
+   "1": "",
+   "2": ""
+  },
+  "drops": [],
+  "counts": {
+   "copper_block": 8,
+   "copper_ingot": 8,
+   "copper_nugget": 8,
+   "compressed_copper_block_1": 0,
+   "omni_tool": 1,
+   "stone": 2048
+  },
+  "tool": "{\"coppermine:omni_id\": [I; -1079220828, 2078556880, -1144796078, -1200363188]}"
+ },
+ "filled-after-quote": {
+  "loaded": {
+   "0": "1 coppermine:omni_tool",
+   "1": "1 minecraft:copper_block",
+   "2": "1 coppermine:omni_tool"
+  },
+  "full_click_bench": {
+   "0": "",
+   "1": "",
+   "2": ""
+  },
+  "full_click_drops": [
+   "8 minecraft:copper_ingot",
+   "8 create:copper_nugget"
+  ],
+  "counts": {
+   "copper_block": 0,
+   "copper_ingot": 0,
+   "copper_nugget": 0,
+   "compressed_copper_block_1": 0,
+   "omni_tool": 0,
+   "stone": 2304
+  },
+  "tool": "no components"
+ },
+ "invest": {
+  "loaded": {
+   "0": "1 coppermine:omni_tool",
+   "1": "1 coppermine:compressed_copper_block_1",
+   "2": "1 coppermine:omni_tool"
+  },
+  "after_bench": {
+   "0": "",
+   "1": "",
+   "2": ""
+  },
+  "drops": [],
+  "counts": {
+   "copper_block": 8,
+   "copper_ingot": 8,
+   "copper_nugget": 0,
+   "compressed_copper_block_1": 0,
+   "omni_tool": 1,
+   "stone": 0
+  },
+  "tool": "{\"coppermine:omni_id\": [I; -178106690, -80392694, -1169871960, -1146811375], \"minecraft:tool\": {rules: [{blocks: \"#minecraft:incorrect_for_stone_tool\", correct_for_drops: 0b}, {blocks: \"#minecraft:mineable/pickaxe\", correct_for_drops: 1b, speed: 4.55f}, {blocks: \"#minecraft:mineable/axe\", correct_for_drops: 1b, speed: 4.55f}, {blocks: \"#minecraft:mineable/shovel\", correct_for_drops: 1b, speed: 4.55f}]}, \"coppermine:omni_upgrades\": {invested: {\"minecraft:copper_ingot\": 1}}, \"minecraft:max_damage\": 192}"
+ },
+ "crafting-grid": {
+  "result": "coppermine:omni_tool",
+  "grid_after": {
+   "1": "8 create:copper_nugget",
+   "2": "8 minecraft:copper_ingot"
+  },
+  "counts": {
+   "copper_block": 0,
+   "copper_ingot": 8,
+   "copper_nugget": 8,
+   "compressed_copper_block_1": 0,
+   "omni_tool": 1,
+   "stone": 0
+  },
+  "tool": "{\"coppermine:omni_id\": [I; 1601080076, -95139307, -1743511276, 1826413867]}"
+ }
+}

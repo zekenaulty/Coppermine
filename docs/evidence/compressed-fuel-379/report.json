@@ -1,0 +1,214 @@
+{
+ "furnace_screen": "FurnaceScreen",
+ "after_shift_click": {
+  "0": "64 minecraft:cobblestone",
+  "1": "",
+  "2": ""
+ },
+ "lit": {
+  "BurnTime": 1333,
+  "CookTime": 68,
+  "CookTimeTotal": 200,
+  "reserve": {
+   "base": "minecraft:charcoal",
+   "units": 8
+  },
+  "slots": {
+   "0": "63 minecraft:cobblestone",
+   "2": "1 minecraft:stone"
+  },
+  "raw": "{\"neoforge:attachments\": {\"coppermine:fuel_reserve\": {units: 8L, base: \"minecraft:charcoal\"}}, CookTime: 68, BurnTime: 1333, x: 0, y: -60, Items: [{count: 63, Slot: 0b, id: \"minecraft:cobblestone\"}, {count: 1, Slot: 2b, id: \"minecraft:stone\"}], z: 3, id: \"minecraft:furnace\", CookTimeTotal: 200, RecipesUsed: {\"minecraft:stone\": 1}}"
+ },
+ "after_2000_ticks": {
+  "BurnTime": 400,
+  "CookTime": 1,
+  "CookTimeTotal": 200,
+  "reserve": {
+   "base": "minecraft:charcoal",
+   "units": 7
+  },
+  "slots": {
+   "0": "50 minecraft:cobblestone",
+   "2": "14 minecraft:stone"
+  },
+  "raw": "{\"neoforge:attachments\": {\"coppermine:fuel_reserve\": {units: 7L, base: \"minecraft:charcoal\"}}, CookTime: 1, BurnTime: 400, x: 0, y: -60, Items: [{count: 50, Slot: 0b, id: \"minecraft:cobblestone\"}, {count: 14, Slot: 2b, id: \"minecraft:stone\"}], z: 3, id: \"minecraft:furnace\", CookTimeTotal: 200, RecipesUsed: {\"minecraft:stone\": 14}}"
+ },
+ "after_3200_ticks": {
+  "BurnTime": 265,
+  "CookTime": 136,
+  "CookTimeTotal": 200,
+  "reserve": {
+   "base": "minecraft:charcoal",
+   "units": 6
+  },
+  "slots": {
+   "0": "42 minecraft:cobblestone",
+   "2": "22 minecraft:stone"
+  },
+  "raw": "{\"neoforge:attachments\": {\"coppermine:fuel_reserve\": {units: 6L, base: \"minecraft:charcoal\"}}, CookTime: 136, BurnTime: 265, x: 0, y: -60, Items: [{count: 42, Slot: 0b, id: \"minecraft:cobblestone\"}, {count: 22, Slot: 2b, id: \"minecraft:stone\"}], z: 3, id: \"minecraft:furnace\", CookTimeTotal: 200, RecipesUsed: {\"minecraft:stone\": 22}}"
+ },
+ "emptied": {
+  "0": "",
+  "1": "",
+  "2": ""
+ },
+ "idle": {
+  "BurnTime": 0,
+  "CookTime": 0,
+  "CookTimeTotal": 200,
+  "reserve": {
+   "base": "minecraft:charcoal",
+   "units": 5
+  },
+  "slots": {},
+  "raw": "{\"neoforge:attachments\": {\"coppermine:fuel_reserve\": {units: 5L, base: \"minecraft:charcoal\"}}, CookTime: 0, BurnTime: 0, x: 0, y: -60, Items: [], z: 3, id: \"minecraft:furnace\", CookTimeTotal: 200, RecipesUsed: {}}"
+ },
+ "reopened": {
+  "BurnTime": 0,
+  "CookTime": 0,
+  "CookTimeTotal": 200,
+  "reserve": {
+   "base": "minecraft:charcoal",
+   "units": 5
+  },
+  "slots": {},
+  "raw": "{\"neoforge:attachments\": {\"coppermine:fuel_reserve\": {units: 5L, base: \"minecraft:charcoal\"}}, CookTime: 0, BurnTime: 0, x: 0, y: -60, Items: [], z: 3, id: \"minecraft:furnace\", CookTimeTotal: 200, RecipesUsed: {}}"
+ },
+ "relit_menu": {
+  "0": "48 minecraft:cobblestone",
+  "1": "",
+  "2": ""
+ },
+ "relit": {
+  "BurnTime": 1341,
+  "CookTime": 60,
+  "CookTimeTotal": 200,
+  "reserve": {
+   "base": "minecraft:charcoal",
+   "units": 4
+  },
+  "slots": {
+   "0": "47 minecraft:cobblestone",
+   "2": "1 minecraft:stone"
+  },
+  "raw": "{\"neoforge:attachments\": {\"coppermine:fuel_reserve\": {units: 4L, base: \"minecraft:charcoal\"}}, CookTime: 60, BurnTime: 1341, x: 0, y: -60, Items: [{count: 47, Slot: 0b, id: \"minecraft:cobblestone\"}, {count: 1, Slot: 2b, id: \"minecraft:stone\"}], z: 3, id: \"minecraft:furnace\", CookTimeTotal: 200, RecipesUsed: {\"minecraft:stone\": 1}}"
+ },
+ "removal": {
+  "reserve_before": {
+   "base": "minecraft:charcoal",
+   "units": 4
+  },
+  "drops": [
+   "46 minecraft:cobblestone",
+   "2 minecraft:stone",
+   "4 minecraft:charcoal",
+   "1 minecraft:furnace"
+  ]
+ },
+ "smoker": {
+  "BurnTime": 0,
+  "CookTime": 0,
+  "CookTimeTotal": 100,
+  "reserve": {
+   "base": "minecraft:coal_block",
+   "units": 8
+  },
+  "slots": {
+   "2": "16 minecraft:cooked_beef"
+  },
+  "raw": "{\"neoforge:attachments\": {\"coppermine:fuel_reserve\": {units: 8L, base: \"minecraft:coal_block\"}}, CookTime: 0, BurnTime: 0, x: 3, y: -60, Items: [{count: 16, Slot: 2b, id: \"minecraft:cooked_beef\"}], z: 3, id: \"minecraft:smoker\", CookTimeTotal: 100, RecipesUsed: {\"minecraft:cooked_beef_from_smoking\": 16}}"
+ },
+ "smoker_hopper": "Gamerule sendCommandFeedback is now set to: true 4, -60, 3 has the following block data: []",
+ "blast_menu": {
+  "0": "7 minecraft:raw_iron",
+  "1": "",
+  "2": "1 minecraft:iron_ingot"
+ },
+ "blast": {
+  "BurnTime": 7742,
+  "CookTime": 59,
+  "CookTimeTotal": 100,
+  "reserve": {
+   "base": "minecraft:coal_block",
+   "units": 8
+  },
+  "slots": {
+   "0": "6 minecraft:raw_iron",
+   "2": "2 minecraft:iron_ingot"
+  },
+  "raw": "{\"neoforge:attachments\": {\"coppermine:fuel_reserve\": {units: 8L, base: \"minecraft:coal_block\"}}, CookTime: 59, BurnTime: 7742, x: 6, y: -60, Items: [{count: 6, Slot: 0b, id: \"minecraft:raw_iron\"}, {count: 2, Slot: 2b, id: \"minecraft:iron_ingot\"}], z: 3, id: \"minecraft:blast_furnace\", CookTimeTotal: 100, RecipesUsed: {\"minecraft:iron_ingot_from_blasting_raw_iron\": 2}}"
+ },
+ "tier9": {
+  "BurnTime": 3184,
+  "CookTime": 0,
+  "CookTimeTotal": 200,
+  "reserve": {
+   "base": "minecraft:coal_block",
+   "units": 387420488
+  },
+  "slots": {
+   "2": "64 minecraft:stone"
+  },
+  "raw": "{\"neoforge:attachments\": {\"coppermine:fuel_reserve\": {units: 387420488L, base: \"minecraft:coal_block\"}}, CookTime: 0, BurnTime: 3184, x: 9, y: -60, Items: [{count: 64, Slot: 2b, id: \"minecraft:stone\"}], z: 3, id: \"minecraft:furnace\", CookTimeTotal: 200, RecipesUsed: {\"minecraft:stone\": 64}}"
+ },
+ "ordinary": {
+  "BurnTime": 0,
+  "CookTime": 0,
+  "CookTimeTotal": 200,
+  "reserve": null,
+  "slots": {
+   "0": "56 minecraft:cobblestone",
+   "2": "8 minecraft:stone"
+  },
+  "raw": "{CookTime: 0, BurnTime: 0, x: 12, y: -60, Items: [{count: 56, Slot: 0b, id: \"minecraft:cobblestone\"}, {count: 8, Slot: 2b, id: \"minecraft:stone\"}], z: 3, id: \"minecraft:furnace\", CookTimeTotal: 200, RecipesUsed: {\"minecraft:stone\": 8}}"
+ },
+ "non_fuel": {
+  "BurnTime": 0,
+  "CookTime": 0,
+  "CookTimeTotal": 200,
+  "reserve": null,
+  "slots": {
+   "0": "8 minecraft:cobblestone"
+  },
+  "raw": "{CookTime: 0, BurnTime: 0, x: 15, y: -60, Items: [{count: 8, Slot: 0b, id: \"minecraft:cobblestone\"}], z: 3, id: \"minecraft:furnace\", CookTimeTotal: 200, RecipesUsed: {}}"
+ },
+ "non_fuel_hopper": "Gamerule sendCommandFeedback is now set to: true 16, -60, 3 has the following block data: [{count: 1, Slot: 0b, id: \"coppermine:compressed_iron_block_1\"}]",
+ "unload": {
+  "furnace": [
+   200,
+   -60,
+   203
+  ],
+  "before": {
+   "BurnTime": 1518,
+   "CookTime": 83,
+   "CookTimeTotal": 200,
+   "reserve": {
+    "base": "minecraft:charcoal",
+    "units": 8
+   },
+   "slots": {
+    "0": "64 minecraft:cobblestone"
+   },
+   "raw": "{\"neoforge:attachments\": {\"coppermine:fuel_reserve\": {units: 8L, base: \"minecraft:charcoal\"}}, CookTime: 83, BurnTime: 1518, x: 200, y: -60, Items: [{count: 64, Slot: 0b, id: \"minecraft:cobblestone\"}], z: 203, id: \"minecraft:furnace\", CookTimeTotal: 200, RecipesUsed: {}}"
+  },
+  "while_away": [
+   "That position is not loaded"
+  ],
+  "after": {
+   "BurnTime": 1293,
+   "CookTime": 108,
+   "CookTimeTotal": 200,
+   "reserve": {
+    "base": "minecraft:charcoal",
+    "units": 8
+   },
+   "slots": {
+    "0": "63 minecraft:cobblestone",
+    "2": "1 minecraft:stone"
+   },
+   "raw": "{\"neoforge:attachments\": {\"coppermine:fuel_reserve\": {units: 8L, base: \"minecraft:charcoal\"}}, CookTime: 108, BurnTime: 1293, x: 200, y: -60, Items: [{count: 63, Slot: 0b, id: \"minecraft:cobblestone\"}, {count: 1, Slot: 2b, id: \"minecraft:stone\"}], z: 203, id: \"minecraft:furnace\", CookTimeTotal: 200, RecipesUsed: {\"minecraft:stone\": 1}}"
+  },
+  "note": "the earlier unload reading was taken inside the spawn chunks, which singleplayer keeps loaded"
+ }
+}
