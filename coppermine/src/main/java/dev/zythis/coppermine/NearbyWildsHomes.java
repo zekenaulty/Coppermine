@@ -487,7 +487,7 @@ public final class NearbyWildsHomes {
         }
     }
 
-    private record Snapshot(int minY, List<PalettedContainer<BlockState>> sections) {
+    record Snapshot(int minY, List<PalettedContainer<BlockState>> sections) {
         static Snapshot capture(LevelChunk chunk) {
             var sections = new ArrayList<PalettedContainer<BlockState>>();
             for (var section : chunk.getSections()) sections.add(section.getStates().copy());
@@ -516,6 +516,8 @@ public final class NearbyWildsHomes {
         final LinkedHashSet<ChunkPos> deferred = new LinkedHashSet<>();
         final Map<Long, String> candidateOutcomes = new java.util.LinkedHashMap<>();
         List<ChunkPos> candidates = List.of();
+        /** Rules a candidate out before its chunk is generated. Replaced only by tests on made-up candidates. */
+        Predicate<ChunkPos> possible;
         HubContent.Homestead cloneAddress;
         BlockPos cloneOrigin, cloneMin, cloneMax;
         boolean move;
@@ -537,6 +539,7 @@ public final class NearbyWildsHomes {
 
         Job(ServerLevel level) {
             this.level = level;
+            possible = pos -> NearbyVanillaVillages.possible(level, pos);
             owner = RESERVE_OWNER;
             reserve = true;
             playerId = null;
@@ -548,6 +551,7 @@ public final class NearbyWildsHomes {
 
         Job(ServerPlayer player, ServerLevel level, UUID owner) {
             this.level = level;
+            possible = pos -> NearbyVanillaVillages.possible(level, pos);
             this.owner = owner;
             reserve = false;
             playerId = player.getUUID();
@@ -758,6 +762,9 @@ public final class NearbyWildsHomes {
             } else if (level.getChunkSource().getChunkNow(pos.x, pos.z) != null
                     && NearbyVanillaVillages.startAt(level, pos) == null) {
                 reject(pos, "Loaded candidate has no valid native village start");
+            } else if (!possible.test(pos)) {
+                // Most candidates. Without this each one costs seconds of terrain generation to learn the same.
+                reject(pos, "No village can start here");
             } else {
                 candidateOutcomes.put(pos.toLong(), "Requested");
                 var slot = new Candidate(pos);
@@ -772,6 +779,8 @@ public final class NearbyWildsHomes {
             final ChunkPos candidate;
             final LinkedHashSet<ChunkPos> tickets = new LinkedHashSet<>();
             final Map<Long, Snapshot> fresh = new HashMap<>();
+            /** Chunks a clearing still to be tried would cover, or null while the village's bell is unknown. */
+            java.util.Set<Long> useful;
             List<ChunkPos> villageChunks = List.of();
             List<ChunkPos> wanted = List.of();
             List<BlockPos> homes = List.of();
@@ -790,8 +799,30 @@ public final class NearbyWildsHomes {
             Candidate(ChunkPos candidate) { this.candidate = candidate; }
 
             boolean captures(ChunkPos pos) {
+                if (useful != null) return useful.contains(pos.toLong());
                 return phase != Phase.RESERVE && Math.abs((long)pos.x - candidate.x) <= CAPTURE_REACH
                     && Math.abs((long)pos.z - candidate.z) <= CAPTURE_REACH;
+            }
+
+            /** Keep fresh copies only for clearings still to be tried, so the shared allowance isn't spent on the rest. */
+            void keepUsefulCopies(int from) {
+                useful = new java.util.HashSet<>();
+                for (var next : homes.subList(from, homes.size()))
+                    boundsFor(aligned(next)).intersectingChunks().forEach(pos -> useful.add(pos.toLong()));
+                int before = fresh.size();
+                fresh.keySet().retainAll(useful);
+                snapshots -= before - fresh.size();
+            }
+
+            /** A moved base keeps whole chunks under it, so its claims move one for one. */
+            BlockPos aligned(BlockPos at) {
+                return !move ? at : cloneOrigin.offset(Math.floorDiv(at.getX() - cloneOrigin.getX(), 16) * 16, 0,
+                    Math.floorDiv(at.getZ() - cloneOrigin.getZ(), 16) * 16).atY(at.getY());
+            }
+
+            boolean overlapsStructure(LevelChunk chunk) {
+                return chunk.getAllStarts().values().stream().anyMatch(StructureStart::isValid)
+                    || chunk.getAllReferences().values().stream().anyMatch(refs -> !refs.isEmpty());
             }
 
             void reject(String reason) {
@@ -976,10 +1007,8 @@ public final class NearbyWildsHomes {
             boolean nextHome() {
                 var avoid = village.getBoundingBox().inflatedBy(MARGIN);
                 while (homeIndex < homes.size()) {
-                    home = homes.get(homeIndex++);
-                    // A moved base keeps whole chunks under it, so its claims move one for one.
-                    if (move) home = cloneOrigin.offset(Math.floorDiv(home.getX() - cloneOrigin.getX(), 16) * 16, 0,
-                        Math.floorDiv(home.getZ() - cloneOrigin.getZ(), 16) * 16).atY(home.getY());
+                    keepUsefulCopies(homeIndex);
+                    home = aligned(homes.get(homeIndex++));
                     var bounds = boundsFor(home);
                     if (cloneOrigin!=null && !HomeClone.inRange(cloneOrigin,home)) { reject("Clearing outside clone range"); continue; }
                     if (avoid.intersects(bounds.minX(), bounds.minZ(), bounds.maxX(), bounds.maxZ())
@@ -989,6 +1018,11 @@ public final class NearbyWildsHomes {
                     // A previously loaded chunk without our own fresh-generation snapshot cannot be proven unchanged.
                     if (chunks.stream().anyMatch(pos -> level.getChunkSource().getChunkNow(pos.x, pos.z) != null
                             && !fresh.containsKey(pos.toLong()))) { reject("Clearing lacks fresh terrain provenance"); continue; }
+                    // The full check runs once everything is loaded. A part that already fails it saves loading the rest.
+                    if (chunks.stream().map(pos -> level.getChunkSource().getChunkNow(pos.x, pos.z))
+                            .anyMatch(chunk -> chunk != null && overlapsStructure(chunk))) {
+                        reject("Loaded part of the clearing overlaps another native structure"); continue;
+                    }
                     int predicted = level.getChunkSource().getGenerator().getBaseHeight(home.getX(), home.getZ(),
                         Heightmap.Types.OCEAN_FLOOR_WG, level, level.getChunkSource().randomState());
                     if (predicted <= level.getSeaLevel()) { reject("Predicted clearing below sea level"); continue; }
@@ -1013,8 +1047,7 @@ public final class NearbyWildsHomes {
                 for (var pos : chunks) {
                     var chunk = level.getChunkSource().getChunkNow(pos.x, pos.z);
                     if (chunk == null || !fresh.containsKey(pos.toLong())) return "The clearing includes previously generated terrain";
-                    if (chunk.getAllStarts().values().stream().anyMatch(StructureStart::isValid)
-                            || chunk.getAllReferences().values().stream().anyMatch(refs -> !refs.isEmpty()))
+                    if (overlapsStructure(chunk))
                         return "The clearing overlaps another native structure";
                     if (chunk.getBlockEntitiesPos().stream().anyMatch(bounds::isInside)) return "The clearing contains stored blocks";
                 }

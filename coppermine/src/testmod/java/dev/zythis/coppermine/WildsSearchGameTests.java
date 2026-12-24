@@ -120,12 +120,99 @@ public final class WildsSearchGameTests {
             var job = new NearbyWildsHomes.Job(player, h.getLevel(), player.getUUID());
             if (mode != 0) job.cloneOrigin = BlockPos.ZERO;
             job.move = mode == 2;
+            job.possible = pos -> true;
             job.candidates = java.util.stream.IntStream.range(0, 8).mapToObj(i -> new ChunkPos(81000, 82000 + i)).toList();
             h.assertTrue(!job.fill() && !job.fill() && job.active.size() == 4 && job.examined.size() == 4
                     && job.candidateIndex == 4 && job.plots == 0,
                 "did not stop at four concurrent native starts for mode " + mode);
             job.release();
         }
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void aChunkWhereNoVillageCanStartIsRejectedWithoutLoadingIt(GameTestHelper h) {
+        var player = teams(h, 1, "WildsRuledOut").getFirst();
+        var job = new NearbyWildsHomes.Job(player, h.getLevel(), player.getUUID());
+        var open = new ChunkPos(81000, 83001);
+        job.possible = open::equals;
+        job.candidates = List.of(new ChunkPos(81000, 83000), open, new ChunkPos(81000, 83002));
+        h.assertTrue(!job.fill() && job.active.size() == 1 && job.active.getFirst().candidate.equals(open),
+            "a chunk that can't start a village was requested, or one that can was not: " + job.rejections);
+        h.assertTrue(job.rejected == 2 && job.rejections.getOrDefault("No village can start here", 0) == 2
+                && job.examined.size() == 3 && job.active.getFirst().wanted.equals(List.of(open)),
+            "a ruled-out candidate was not counted: " + job.rejections);
+        job.release();
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void theVillageCheckReadsPlacementWithoutLoadingTheChunk(GameTestHelper h) {
+        var level = h.getLevel();
+        var far = new ChunkPos(81000, 84000);
+        var starts = NearbyVanillaVillages.candidates(level, far.getMiddleBlockPosition(64));
+        // Villages are spaced out, so a chunk beside a possible start is never one itself.
+        for (var pos : starts) {
+            NearbyVanillaVillages.possible(level, pos);
+            h.assertTrue(!NearbyVanillaVillages.possible(level, new ChunkPos(pos.x + 1, pos.z)),
+                "a chunk outside the village placement was called possible: " + pos);
+            h.assertTrue(level.getChunkSource().getChunkNow(pos.x, pos.z) == null, "the check loaded " + pos);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void freshCopiesAreKeptOnlyForClearingsStillToBeTried(GameTestHelper h) {
+        var player = teams(h, 1, "WildsCopies").getFirst();
+        for (int mode = 0; mode < 3; mode++) {
+            var job = new NearbyWildsHomes.Job(player, h.getLevel(), player.getUUID());
+            if (mode != 0) {
+                job.cloneOrigin = new BlockPos(8, 70, 8);
+                job.cloneMin = job.cloneOrigin.offset(-24, -24, -24);
+                job.cloneMax = job.cloneOrigin.offset(23, 24, 23);
+            }
+            job.move = mode == 2;
+            var slot = job.new Candidate(new ChunkPos(0, 0));
+            var first = new BlockPos(8, 70, 200);
+            var last = new BlockPos(200, 70, 8);
+            slot.homes = List.of(first, last);
+            h.assertTrue(slot.captures(new ChunkPos(21, 0)), "chunks around a village were refused before its bell was known");
+            var chunk = h.getLevel().getChunkAt(h.absolutePos(BlockPos.ZERO));
+            for (int x = -21; x <= 21; x++) for (int z = -21; z <= 21; z++) {
+                slot.fresh.put(ChunkPos.asLong(x, z), NearbyWildsHomes.Snapshot.capture(chunk));
+                job.snapshots++;
+            }
+            slot.keepUsefulCopies(0);
+            for (var home : List.of(first, last)) slot.boundsFor(slot.aligned(home)).intersectingChunks().forEach(pos ->
+                h.assertTrue(slot.fresh.containsKey(pos.toLong()) && slot.captures(pos), "lost a copy a clearing needs: " + pos));
+            h.assertTrue(job.snapshots == slot.fresh.size() && job.snapshots <= 32 && !slot.captures(new ChunkPos(0, 0)),
+                "copies no clearing can use were kept: " + job.snapshots);
+            slot.keepUsefulCopies(1);
+            h.assertTrue(job.snapshots == slot.fresh.size()
+                    && slot.boundsFor(slot.aligned(last)).intersectingChunks().allMatch(pos -> slot.fresh.containsKey(pos.toLong()))
+                    && slot.boundsFor(slot.aligned(first)).intersectingChunks().noneMatch(pos -> slot.fresh.containsKey(pos.toLong())),
+                "a tried clearing kept its copies, or the next one lost them, in mode " + mode);
+            slot.release();
+            h.assertTrue(job.snapshots == 0, "released copies were still counted: " + job.snapshots);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void eachPhaseCountsItsLoadsOnceAndSeparatesOnesGivenUpOn(GameTestHelper h) {
+        var player = teams(h, 1, "WildsTimed").getFirst();
+        var job = new NearbyWildsHomes.Job(player, h.getLevel(), player.getUUID());
+        var done = job.new Candidate(new ChunkPos(81000, 85000));
+        var dropped = job.new Candidate(new ChunkPos(81000, 85001));
+        done.requestChunks(NearbyWildsHomes.Phase.START, List.of(done.candidate));
+        dropped.requestChunks(NearbyWildsHomes.Phase.START, List.of(dropped.candidate));
+        job.timed(done, slot -> false);
+        job.timed(done, slot -> true);
+        done.release();
+        dropped.release();
+        var start = job.timing(NearbyWildsHomes.Phase.START);
+        h.assertTrue(start.loaded == 1 && start.unfinished == 1, "wrong load counts: " + job.timings);
+        h.assertTrue(job.kind().equals("founding"), "wrong kind: " + job.kind());
         h.succeed();
     }
 
@@ -229,6 +316,7 @@ public final class WildsSearchGameTests {
         var job = NearbyWildsHomes.begin(player, level, player.getUUID());
         h.assertTrue(job != null, "the search was not admitted");
         var here = new ChunkPos(h.absolutePos(BlockPos.ZERO));
+        job.possible = pos -> true;
         job.candidates = List.of(here, here);
         job.candidateIndex = 0;
         job.plots = 1;
