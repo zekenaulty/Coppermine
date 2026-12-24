@@ -12,7 +12,7 @@ import org.lwjgl.glfw.GLFW;
 
 @EventBusSubscriber(modid="coppermine",value=Dist.CLIENT)
 public final class EquipmentClient {
-    private static final KeyMapping ENGAGE=new KeyMapping("key.coppermine.harness_engage",GLFW.GLFW_KEY_G,"key.categories.coppermine.flight");
+    private static final KeyMapping ENGAGE=new KeyMapping("key.coppermine.harness_engage",GLFW.GLFW_KEY_H,"key.categories.coppermine.flight");
     private static final KeyMapping DOWN=new KeyMapping("key.coppermine.harness_down",GLFW.GLFW_KEY_X,"key.categories.coppermine.flight");
     private static final KeyMapping GEAR=new KeyMapping("key.coppermine.harness_gear",GLFW.GLFW_KEY_V,"key.categories.coppermine.flight");
     private static int last=-1;

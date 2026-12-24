@@ -462,14 +462,14 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     }
 
     @Override protected void slotClicked(Slot slot,int index,int button,net.minecraft.world.inventory.ClickType type){
-        // Alt-click (#243): the clicked ingredient goes into the crafting grid; Alt+right moves one.
-        if(slot!=null&&hasAltDown()&&!hasShiftDown()&&!hasControlDown()&&menu.getCarried().isEmpty()&&menu.gridSource(index)){
+        // Alt-click (#243): the clicked ingredient goes into the crafting grid; Alt+right moves one. Alt is the default (#535).
+        if(slot!=null&&BeltStoreKey.gridHeld()&&menu.getCarried().isEmpty()&&menu.gridSource(index)){
             if(type==net.minecraft.world.inventory.ClickType.PICKUP&&(button==0||button==1))
                 sendAction((button==1?ProjectTableMenu.TO_GRID_ONE:ProjectTableMenu.TO_GRID)+index);
             if(type==net.minecraft.world.inventory.ClickType.PICKUP||type==net.minecraft.world.inventory.ClickType.PICKUP_ALL)return;
         }
-        // Ctrl+Shift-click a grid square (#243): to the other inventory than Shift would choose.
-        if(type==net.minecraft.world.inventory.ClickType.QUICK_MOVE&&hasControlDown()&&index>=GRID_START&&index<GRID_START+9){
+        // Ctrl+Shift-click a grid square (#243): to the other inventory than Shift would choose. It follows the storage key (#535).
+        if(type==net.minecraft.world.inventory.ClickType.QUICK_MOVE&&BeltStoreKey.held()&&index>=GRID_START&&index<GRID_START+9){
             if(menu.getCarried().isEmpty())sendAction(ProjectTableMenu.GRID_TO_OTHER+index-GRID_START);
             return;
         }
@@ -478,6 +478,12 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             return;
         }
         super.slotClicked(slot,index,button,type);
+    }
+    private static Component gridHint(){
+        var key=BeltStoreKey.label(BeltStoreKey.GRID);
+        return BeltStoreKey.usable(BeltStoreKey.GRID)
+            ?Component.translatableWithFallback(dev.zythis.coppermine.BeltStoreKeys.TO_GRID_KEY,dev.zythis.coppermine.BeltStoreKeys.TO_GRID,key,key)
+            :Component.translatableWithFallback(dev.zythis.coppermine.BeltStoreKeys.GRID_UNUSABLE_KEY,dev.zythis.coppermine.BeltStoreKeys.GRID_UNUSABLE);
     }
     @Override protected List<Component> getTooltipFromContainerItem(ItemStack stack){
         var vanilla=super.getTooltipFromContainerItem(stack);
@@ -489,7 +495,9 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             var hints=new ArrayList<>(vanilla);
             if(details){
                 hints.add(hint(belt?"grid_shift_belt":"grid_shift",belt?"Shift-click: onto your belt":"Shift-click: to your inventory"));
-                hints.add(hint(belt?"grid_other_belt":"grid_other",belt?"Ctrl+Shift-click: to your inventory":"Ctrl+Shift-click: into the drawer"));
+                hints.add(!BeltStoreKey.usable()?Component.translatableWithFallback(dev.zythis.coppermine.BeltStoreKeys.UNUSABLE_KEY,dev.zythis.coppermine.BeltStoreKeys.UNUSABLE)
+                    :Component.translatableWithFallback(belt?dev.zythis.coppermine.BeltStoreKeys.GRID_OTHER_BELT_KEY:dev.zythis.coppermine.BeltStoreKeys.GRID_OTHER_KEY,
+                        belt?dev.zythis.coppermine.BeltStoreKeys.GRID_OTHER_BELT:dev.zythis.coppermine.BeltStoreKeys.GRID_OTHER,BeltStoreKey.label()));
             }else hints.add(hint("more","Hold Shift for shortcuts").withStyle(ChatFormatting.DARK_GRAY));
             return hints;
         }
@@ -508,7 +516,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
                     }else hints.add(Component.translatableWithFallback(dev.zythis.coppermine.BeltStoreKeys.UNUSABLE_KEY,
                         dev.zythis.coppermine.BeltStoreKeys.UNUSABLE));
                 }
-                hints.add(hint("to_grid","Alt-click: into the crafting grid (Alt+right-click: one)"));
+                hints.add(gridHint());
             }else hints.add(hint("more","Hold Shift for shortcuts").withStyle(ChatFormatting.DARK_GRAY));
             return hints;
         }
@@ -518,7 +526,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         lines.add(Component.literal(details?fmt.format(stored)+" stored · "+fmt.format(cap)+" per slot ("+fmt.format(menu.stacksPerSlot())+" stacks)"
                 :fmt.format(stored)+" stored").withStyle(ChatFormatting.AQUA));
         if(stored>cap)lines.add(Component.literal("Over capacity: take items out, or feed Storage Matrices, before more fit.").withStyle(ChatFormatting.GOLD));
-        if(details)lines.add(hint("to_grid","Alt-click: into the crafting grid (Alt+right-click: one)"));
+        if(details)lines.add(gridHint());
         return lines;
     }
     private static net.minecraft.network.chat.MutableComponent hint(String key,String fallback){

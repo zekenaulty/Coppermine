@@ -186,7 +186,7 @@ Maintenance settings retain the existing protected XP floor, finite allowance an
 
 In the Work Belt’s integrated Project Table or refinery workbench, Shift-click moves items between the hotbar and main inventory. A full destination leaves the remainder in place. Ctrl+Shift-click sends a player stack to supplies, and Ctrl+Shift+double-click sends every stack in your inventory with the same item and components (#482). Ctrl is the default **Belt storage** key, Cmd on macOS. Rebind it under Controls, Coppermine Equipment, and the tooltips name the key you chose. It is a screen key, so it never conflicts with Sprint. Shift is already part of the gesture and can’t be the storage key. Both work while you carry a stack, which stays on the cursor. Whatever supplies can't take stays where it was. From supplies either gesture extracts to the player inventory. Placed stations keep their usual shortcuts.
 
-In both kinds of station, **Alt-click** an ingredient to put it into the crafting grid, and **Ctrl+Shift-click** a grid square to send it to the other inventory than Shift would (#243). The full table is in [PLAY.md](../coppermine/PLAY.md).
+In both kinds of station, **Alt-click** an ingredient to put it into the crafting grid, and **Ctrl+Shift-click** a grid square to send it to the other inventory than Shift would (#243). Alt is the default **Crafting grid** key and has its own entry beside **Belt storage** in Controls. The grid-square gesture uses the Belt storage key, so it moves with it (#535). The full table is in [PLAY.md](../coppermine/PLAY.md).
 
 ### Diagnosing slow inventory clicks
 

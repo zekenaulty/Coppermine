@@ -453,7 +453,10 @@ public final class EmptyWorkshopStorageGameTests {
             var lang=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
             for(var pair:java.util.List.of(java.util.List.of(BeltStoreKeys.BINDING_KEY,BeltStoreKeys.BINDING),
                     java.util.List.of(BeltStoreKeys.STORE_KEY,BeltStoreKeys.STORE),java.util.List.of(BeltStoreKeys.STORE_ALL_KEY,BeltStoreKeys.STORE_ALL),
-                    java.util.List.of(BeltStoreKeys.UNUSABLE_KEY,BeltStoreKeys.UNUSABLE)))
+                    java.util.List.of(BeltStoreKeys.UNUSABLE_KEY,BeltStoreKeys.UNUSABLE),
+                    java.util.List.of(BeltStoreKeys.GRID_BINDING_KEY,BeltStoreKeys.GRID_BINDING),java.util.List.of(BeltStoreKeys.TO_GRID_KEY,BeltStoreKeys.TO_GRID),
+                    java.util.List.of(BeltStoreKeys.GRID_UNUSABLE_KEY,BeltStoreKeys.GRID_UNUSABLE),java.util.List.of(BeltStoreKeys.GRID_OTHER_KEY,BeltStoreKeys.GRID_OTHER),
+                    java.util.List.of(BeltStoreKeys.GRID_OTHER_BELT_KEY,BeltStoreKeys.GRID_OTHER_BELT)))
                 h.assertTrue(lang.has(pair.get(0))&&lang.get(pair.get(0)).getAsString().equals(pair.get(1)),pair.get(0)+" differs from its fallback");
         }catch(java.io.IOException e){
             h.fail("could not read the English lang file: "+e);

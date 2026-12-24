@@ -91,13 +91,13 @@ Use JEI for the integration recipe. String goes above a Clockwork Chopper, brass
 
 | Action | Default control |
 | --- | --- |
-| Engage or disengage | G |
+| Engage or disengage | H |
 | Move and steer | W / A / S / D and mouse look |
 | Climb or descend | Space / X |
 | Hover | Release movement and lift controls |
 | Change gear | V cycles Survey, Cruise and Express |
 
-Find these bindings under **Coppermine Flight**. Default level speeds are 3.2, 5.8 and 8.6 blocks per second before governors. Activation costs 32 drive units. Survey costs 16 per tick, Cruise 26 and Express 36. A full base spring gives about 75, 46 or 33 seconds respectively. Plan short hops and fit expansion before long expeditions. The larger, faster Chopper retains its independently powered vehicle role.
+Find these bindings under **Coppermine Flight**. Engage was G until #535, which clashed with Curios. A game that has already saved its controls keeps G until you change or reset it. Default level speeds are 3.2, 5.8 and 8.6 blocks per second before governors. Activation costs 32 drive units. Survey costs 16 per tick, Cruise 26 and Express 36. A full base spring gives about 75, 46 or 33 seconds respectively. Plan short hops and fit expansion before long expeditions. The larger, faster Chopper retains its independently powered vehicle role.
 
 Activation needs a repaired equipped harness, enough charge and a living player outside water, Elytra flight and vehicles. Depletion, unequipping or a dimension transition releases harness flight. Airborne shutdown supplies ten seconds of Slow Falling. Engage flight again after a transition. This landing aid cannot rescue every void crossing. The controller preserves any flight permission the player already had.
 

@@ -1,7 +1,8 @@
 package dev.zythis.coppermine;
 
 /**
- * Rules for the belt workbench's storage key (#482). Hold the key with Shift and click a player stack to store it in
+ * Rules for the workbench's two held keys (#482, #535). The grid key defaults to Alt: hold it and click an ingredient to
+ * put it in the crafting grid. The storage key also sends a grid square to the other inventory. Hold the key with Shift and click a player stack to store it in
  * supplies, or double-click to store every matching stack. The key defaults to Ctrl (Cmd on macOS) and can be rebound
  * in Controls. This class uses GLFW key numbers but no client classes, so GameTests can check it.
  */
@@ -16,6 +17,17 @@ public final class BeltStoreKeys {
     public static final String STORE_ALL = "%s+Shift+double-click: store all matching";
     public static final String UNUSABLE_KEY = "gui.coppermine.project_table.hint.store_unbound";
     public static final String UNUSABLE = "Set Belt storage in Controls to a key other than Shift to store from here";
+
+    public static final String GRID_BINDING_KEY = "key.coppermine.grid_fill";
+    public static final String GRID_BINDING = "Crafting grid (hold, then click an ingredient)";
+    public static final String TO_GRID_KEY = "gui.coppermine.project_table.hint.to_grid";
+    public static final String TO_GRID = "%s-click: into the crafting grid (%s+right-click: one)";
+    public static final String GRID_UNUSABLE_KEY = "gui.coppermine.project_table.hint.to_grid_unbound";
+    public static final String GRID_UNUSABLE = "Set Crafting grid in Controls to a key other than Shift to fill the grid";
+    public static final String GRID_OTHER_KEY = "gui.coppermine.project_table.hint.grid_other";
+    public static final String GRID_OTHER = "%s+Shift-click: into the drawer";
+    public static final String GRID_OTHER_BELT_KEY = "gui.coppermine.project_table.hint.grid_other_belt";
+    public static final String GRID_OTHER_BELT = "%s+Shift-click: to your inventory";
 
     private static final int LEFT_SHIFT = 340, LEFT_CONTROL = 341, LEFT_ALT = 342, LEFT_SUPER = 343;
     private static final int RIGHT_SHIFT = 344, RIGHT_CONTROL = 345, RIGHT_ALT = 346, RIGHT_SUPER = 347;
