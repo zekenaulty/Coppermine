@@ -1,0 +1,113 @@
+{
+ "player_claims": "Claimed chunks: 0\n",
+ "server_claims": "Claimed chunks: 1\n",
+ "cases": {
+  "open": {
+   "aimed": true,
+   "built": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "spent": 5,
+   "wear": 1,
+   "expected": 5,
+   "pass": true
+  },
+  "claim-edge": {
+   "aimed": true,
+   "built": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    false
+   ],
+   "spent": 3,
+   "wear": 1,
+   "expected": 3,
+   "pass": true
+  },
+  "claim-inside": {
+   "aimed": true,
+   "built": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "spent": 0,
+   "wear": 0,
+   "expected": 0,
+   "pass": true
+  },
+  "own-claim": {
+   "aimed": true,
+   "built": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "spent": 5,
+   "wear": 1,
+   "expected": 5,
+   "pass": true
+  },
+  "spawn-edge": {
+   "aimed": true,
+   "built": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    false
+   ],
+   "spent": 3,
+   "wear": 1,
+   "expected": 3,
+   "pass": true
+  },
+  "spawn-inside": {
+   "aimed": true,
+   "built": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "spent": 0,
+   "wear": 0,
+   "expected": 0,
+   "pass": true
+  },
+  "released": {
+   "aimed": true,
+   "built": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "spent": 5,
+   "wear": 1,
+   "expected": 5,
+   "pass": true
+  }
+ },
+ "server_unclaims": "Unclaimed chunks: 1\n",
+ "pass": true
+}

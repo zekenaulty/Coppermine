@@ -1,0 +1,19 @@
+# #222: the Builder's Wand against claims and spawn protection
+
+McBotty used the wand as a survival player who isn't an operator, on a dedicated server unpacked from the pack exported at `c22734fe`. The wand was in Line mode with Stone Bricks, so an open Line is five blocks. The scenario is `tools/mcbotty/scenarios/wand_protection.py`.
+
+| Case | Built | Bricks spent | Wear |
+| --- | --- | --- | --- |
+| Open ground | 5 | 5 | 1 |
+| Line running into another team's claim | 3, none inside | 3 | 1 |
+| Click inside that claim | 0 | 0 | 0 |
+| Inside the player's own claim | 5 | 5 | 1 |
+| Line running into spawn protection | 3, none inside | 3 | 1 |
+| Click inside spawn protection | 0 | 0 | 0 |
+| The same claimed spot after the claim is released | 5 | 5 | 1 |
+
+[frames.webp](frames.webp) has the four protected cases, before and after each click. [report.json](report.json) has every reading. An earlier run, in which the claim hadn't been made and spawn protection was off, built all five blocks in every case, so the refusals come from the protection.
+
+**The preview doesn't know about protection.** It outlines all five spots even where the server will refuse them. In a claim, FTB says "Interaction prevented here by claim protection!". Under spawn protection the refused click says nothing.
+
+Only Line mode was tried. The other modes go through the same check for each block.
