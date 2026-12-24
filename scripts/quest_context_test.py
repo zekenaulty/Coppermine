@@ -22,7 +22,7 @@ class ContextTests(unittest.TestCase):
         q=c["nodes"]["resonance.passage"]
         self.assertTrue(q["optional"])
         self.assertEqual(q["requires"], ["resonance.return_trip"])
-        self.assertEqual(q["tasks"], [{"type":"advancement", "value":"coppermine:resonance/passage"}])
+        self.assertEqual([(t["type"], t["value"]) for t in q["tasks"]], [("advancement", "coppermine:resonance/passage")])
         self.assertEqual(q["facts"], ["coppermine:resonance/passage"])
         self.assertTrue(q["journal"].strip())
 
@@ -34,7 +34,7 @@ class ContextTests(unittest.TestCase):
                 fact = "coppermine:field/" + action
                 self.assertTrue(q["optional"])
                 self.assertEqual(q["requires"], [])
-                self.assertEqual(q["tasks"], [{"type": "advancement", "value": fact}])
+                self.assertEqual([(t["type"], t["value"]) for t in q["tasks"]], [("advancement", fact)])
                 self.assertEqual(q["facts"], [fact])
                 self.assertTrue(q["journal"].strip())
 
@@ -49,7 +49,7 @@ class ContextTests(unittest.TestCase):
                 fact = "coppermine:integration/" + key.split(".")[1]
                 self.assertTrue(q["optional"])
                 self.assertEqual(q["requires"], [shown_after])
-                self.assertEqual(q["tasks"], [{"type": "advancement", "value": fact}])
+                self.assertEqual([(t["type"], t["value"]) for t in q["tasks"]], [("advancement", fact)])
                 self.assertEqual(q["facts"], [fact])
 
     def test_assay_options_are_independent_and_rewards_stay_on_the_proven_job(self):

@@ -14,6 +14,7 @@
         "Ada wiped a black streak from the lip of the pan. Coal dust sometimes turns up with the flint: each milled gravel has an 18.75% (three-in-sixteen) chance. One pinch in the fuel slot fires one item, even a whole pile of fines. Save eight pinches to make a piece of coal in the crafting grid."
       ],
       "icon": "coppermine:iron_fines", "x": -5, "y": 0,
+      "glance": {"benefit": "Iron fines turn plain gravel into iron without a mine."},
       "tasks": [{"type":"advancement","value":"coppermine:assay/first_sample","title":"Hold a sample of iron fines"}],
       "facts": ["coppermine:assay/first_sample"],
       "journal": "I have handled the iron fines named on both receipts. A millstone gives a sample and a piece of flint from each gravel."
@@ -26,6 +27,7 @@
         "One fine, one nugget. The wash-house clerk has signed out a spare propeller and empty bucket for the comparison. Claim them on this card. To build an Encased Fan, stack a shaft, an andesite casing and the propeller in a vertical line. Fill the bucket with water."
       ],
       "icon": "minecraft:furnace", "x": -2, "y": -1.5, "requires": ["assay.first_sample"],
+      "glance": {"benefit": "The propeller and bucket start the washing stand, which doubles your iron."},
       "tasks": [{"type":"advancement","value":"coppermine:assay/dry_receipt","title":"Take the dry iron assay from a furnace"}],
       "rewards": ["assay_fan_propeller","assay_water_bucket"],
       "facts": ["coppermine:assay/dry_receipt"],
@@ -57,6 +59,7 @@
         "Smelt the grains in a furnace or Integrated Kiln and collect the output yourself. Count it against the dry receipt. One fine yields two whole grains and each fires to one nugget. For a large shipment, pack nine matching grains and fire the pile into an ingot in one furnace cycle. A powered fan blowing through lava can fire workshop stock without coal. Collect from a furnace, blast furnace or kiln by hand when you need a signed receipt. Both clerks kept an honest book."
       ],
       "icon": "coppermine:washed_iron_grain", "x": 1, "y": -1.5, "requires": ["assay.dry_receipt"],
+      "glance": {"benefit": "Washing gives two nuggets from each iron fine instead of one."},
       "tasks": [{"type":"advancement","value":"coppermine:assay/wash_receipt","title":"Handle two washed grains and collect the grain-smelting result"}],
       "facts": ["coppermine:assay/dry_receipt","coppermine:assay/wash_receipt"],
       "journal": "I handled two clean iron grains and collected iron smelted from this grade. Dry and washed, the figures are one nugget and two per fine. Nobody owes the office a penny."
@@ -70,6 +73,7 @@
         "Hold iron, copper and zinc fines together. Each crushed gravel gives one of each and one Clay Dust. Set aside four clay dust and craft them into a clay ball. Each gravel through the wheels also has a 70% chance of a Coal Dust. Sand through the wheels gives a whole clay ball and sometimes gold fines. Gold is unnecessary for this ledger."
       ],
       "icon": "coppermine:zinc_fines", "x": 1, "y": 1.5, "requires": ["assay.wheel_commission"],
+      "glance": {"benefit": "One crushed gravel gives iron, copper and zinc together."},
       "tasks": [{"type":"advancement","value":"coppermine:assay/wheel_trial","title":"Hold the three recoverable gravel fractions together"}],
       "facts": ["coppermine:assay/wheel_trial"],
       "journal": "I held iron, copper and zinc fines together. The shed can send out all three grades from one crushed gravel. Ada has room for three labels on the sack."
@@ -82,6 +86,7 @@
         "If your line is still being built, keep the grains for later. You can finish both clerks’ receipts while the stations are under construction. The grains arrive as ordinary cargo for pickup. Claim a hopper on this card to unload future shipments."
       ],
       "icon": "minecraft:hopper", "x": 4, "y": 0, "optional": true, "requires": ["assay.wash_receipt","assay.wheel_trial"],
+      "glance": {"benefit": "A hopper unloads freight at your station while you are away."},
       "tasks": [{"type":"advancement","value":"coppermine:assay/sample_delivered","title":"Dispatch at least two washed zinc grains together"}],
       "rewards": ["assay_receiving_hopper"],
       "facts": ["coppermine:assay/sample_delivered"],
@@ -96,6 +101,7 @@
         "The first paid load that arrives Home signs this receipt, even on a line with older trips. Claim the receiving office’s comparator on this card. Place it facing away from the Home barrel to read how full the barrel is."
       ],
       "icon": "minecraft:comparator", "x": 1, "y": 4, "optional": true, "requires": ["resonance.tuned"],
+      "glance": {"benefit": "Quarry stone can pay for its own freight, and a comparator shows how full a barrel is."},
       "tasks": [{"type":"advancement","value":"coppermine:assay/quarry_postage","title":"Pay the Field-to-Home fare with Quarry Redstone"}],
       "rewards": ["assay_receiving_comparator"],
       "profiles": {

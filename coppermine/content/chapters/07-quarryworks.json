@@ -13,10 +13,12 @@
       "x": -6,
       "y": 4,
       "optional": true,
+      "glance": {"benefit": "You can make lava at home, and one bucket builds a stone generator."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:field/first_lava"
+          "value": "coppermine:field/first_lava",
+          "title": "Collect a bucket of lava from a Stone Crucible"
         }
       ],
       "facts": [
@@ -37,10 +39,12 @@
       "x": -4,
       "y": 4,
       "optional": true,
+      "glance": {"benefit": "It makes and stores cobblestone for as long as its shaft turns."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_cobble_crucible"
+          "value": "coppermine:quarry/made_cobble_crucible",
+          "title": "Craft a Cobble Crucible"
         }
       ],
       "facts": [
@@ -64,10 +68,12 @@
       "x": -4,
       "y": 6,
       "optional": true,
+      "glance": {"gains": ["Opens Obsidian on the Supply Shelf."], "benefit": "A core changes the stone a crucible drills to deepslate, netherrack or obsidian."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/fitted_crucible_core"
+          "value": "coppermine:quarry/fitted_crucible_core",
+          "title": "Craft or fit a Crucible Core"
         }
       ],
       "facts": [
@@ -92,10 +98,12 @@
       "x": -4,
       "y": -6,
       "optional": true,
+      "glance": {"lesson": "solar_array", "benefit": "Kindled heat mixes brass and presses diamonds without a Blaze Burner."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/solar_kindled"
+          "value": "coppermine:quarry/solar_kindled",
+          "title": "Bring a Solar Heat Receiver to Kindled heat"
         }
       ],
       "facts": [
@@ -118,10 +126,12 @@
       "x": -2,
       "y": -4,
       "optional": true,
+      "glance": {"benefit": "Stored heat keeps your receivers working through rain and night."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_thermal_cell"
+          "value": "coppermine:quarry/made_thermal_cell",
+          "title": "Craft an Insulated Thermal Cell"
         }
       ],
       "facts": [
@@ -144,10 +154,12 @@
       "x": -6,
       "y": 0,
       "optional": true,
+      "glance": {"builds": "milling_column", "lesson": "quarry_mill", "benefit": "A Milling Column sorts sand, gravel and fines in one block."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/mill_trial"
+          "value": "coppermine:quarry/mill_trial",
+          "title": "Use paper on a Millstone that has milled sand into gravel"
         }
       ],
       "facts": [
@@ -172,10 +184,12 @@
       "x": -4,
       "y": -2,
       "optional": true,
+      "glance": {"benefit": "You choose the grade it delivers: sand, gravel or fines."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_column"
+          "value": "coppermine:quarry/made_column",
+          "title": "Take a finished Milling Column from a Project Table"
         }
       ],
       "facts": [
@@ -199,10 +213,12 @@
       "x": -6,
       "y": 2,
       "optional": true,
+      "glance": {"builds": "paired_roll_crusher", "lesson": "quarry_rolls", "benefit": "A Paired Roll Crusher fits both wheels into one block with one drive."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/roll_trial"
+          "value": "coppermine:quarry/roll_trial",
+          "title": "Use paper on a Crushing Wheel that has crushed gravel"
         }
       ],
       "facts": [
@@ -226,10 +242,12 @@
       "x": -4,
       "y": 2,
       "optional": true,
+      "glance": {"benefit": "One shaft turns both rolls, and the kit goes into the Quarry Refinery."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_crusher"
+          "value": "coppermine:quarry/made_crusher",
+          "title": "Take a finished Paired Roll Crusher from a Project Table"
         }
       ],
       "facts": [
@@ -254,10 +272,12 @@
       "x": -2,
       "y": 0,
       "optional": true,
+      "glance": {"benefit": "Cobblestone goes in the top, and sand, gravel or mixed metals come out below."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_refinery"
+          "value": "coppermine:quarry/made_refinery",
+          "title": "Take a finished Quarry Refinery from a Project Table"
         }
       ],
       "facts": [
@@ -285,10 +305,12 @@
       "x": -9,
       "y": -2,
       "optional": true,
+      "glance": {"benefit": "Four Quartz Chips make Nether Quartz without a trip to the Nether."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:assay/first_quartz_chips"
+          "value": "coppermine:assay/first_quartz_chips",
+          "title": "Collect Quartz Chips"
         }
       ],
       "facts": [
@@ -313,10 +335,12 @@
       "x": -10,
       "y": -4,
       "optional": true,
+      "glance": {"benefit": "Four grit make glowstone dust, for lamps close to home."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:assay/first_luminous_grit"
+          "value": "coppermine:assay/first_luminous_grit",
+          "title": "Collect Luminous Grit"
         }
       ],
       "facts": [
@@ -375,10 +399,12 @@
       "x": -8,
       "y": -4,
       "optional": true,
+      "glance": {"benefit": "Four concentrates make lapis for enchanting and dye."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:assay/first_lapis_concentrate"
+          "value": "coppermine:assay/first_lapis_concentrate",
+          "title": "Collect Lapis Concentrate"
         }
       ],
       "facts": [
@@ -404,10 +430,12 @@
       "x": 0,
       "y": 0,
       "optional": true,
+      "glance": {"benefit": "Fired pellets and quartz press into diamonds."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:assay/first_fired_carbon"
+          "value": "coppermine:assay/first_fired_carbon",
+          "title": "Collect a Fired Carbon Pellet"
         }
       ],
       "facts": [
@@ -431,10 +459,12 @@
       "x": 0,
       "y": 3,
       "optional": true,
+      "glance": {"benefit": "Milling, crushing, washing, smelting and your workbench share one block and one drawer."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_advanced_refinery"
+          "value": "coppermine:quarry/made_advanced_refinery",
+          "title": "Take a finished Advanced Refinery from a Project Table"
         }
       ],
       "facts": [
@@ -465,10 +495,12 @@
       "x": -2,
       "y": 6,
       "optional": true,
+      "glance": {"benefit": "It makes lava from shaft power and heat, with no logs or cobblestone to load."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_lava_well"
+          "value": "coppermine:quarry/made_lava_well",
+          "title": "Take a finished Lava Well from a Project Table"
         }
       ],
       "facts": [
@@ -492,10 +524,12 @@
       "x": -2,
       "y": -6,
       "optional": true,
+      "glance": {"benefit": "It holds Seething heat by itself, day and night."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_concentrated_solar_hearth"
+          "value": "coppermine:quarry/made_concentrated_solar_hearth",
+          "title": "Take a finished Concentrated Solar Hearth from a Project Table"
         }
       ],
       "facts": [
@@ -517,10 +551,12 @@
       "x": 0,
       "y": -6,
       "optional": true,
+      "glance": {"benefit": "One hearth keeps itself and five more receivers at Seething."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_radiant_solar_hearth"
+          "value": "coppermine:quarry/made_radiant_solar_hearth",
+          "title": "Take a finished Radiant Solar Hearth from a Project Table"
         }
       ],
       "facts": [
@@ -542,10 +578,12 @@
       "x": 2,
       "y": -6,
       "optional": true,
+      "glance": {"benefit": "One hearth keeps itself and 25 more receivers at Seething."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_master_solar_hearth"
+          "value": "coppermine:quarry/made_master_solar_hearth",
+          "title": "Take a finished Master Solar Hearth from a Project Table"
         }
       ],
       "facts": [
@@ -567,10 +605,12 @@
       "x": -2,
       "y": -8,
       "optional": true,
+      "glance": {"benefit": "It gives the heat of four panels in the space of one."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_concentrated_solar_panel"
+          "value": "coppermine:quarry/made_concentrated_solar_panel",
+          "title": "Take a finished Concentrated Solar Panel from a Project Table"
         }
       ],
       "facts": [
@@ -592,10 +632,12 @@
       "x": 0,
       "y": -8,
       "optional": true,
+      "glance": {"benefit": "One panel keeps a receiver at Kindled in full sun."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_radiant_solar_panel"
+          "value": "coppermine:quarry/made_radiant_solar_panel",
+          "title": "Take a finished Radiant Solar Panel from a Project Table"
         }
       ],
       "facts": [
@@ -617,10 +659,12 @@
       "x": 2,
       "y": -8,
       "optional": true,
+      "glance": {"benefit": "One panel keeps two receivers at Seething in full sun."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_master_solar_panel"
+          "value": "coppermine:quarry/made_master_solar_panel",
+          "title": "Take a finished Master Solar Panel from a Project Table"
         }
       ],
       "facts": [
@@ -642,10 +686,12 @@
       "x": 0,
       "y": -4,
       "optional": true,
+      "glance": {"benefit": "It stores as much heat as five cells and charges five times as fast."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_reinforced_thermal_cell"
+          "value": "coppermine:quarry/made_reinforced_thermal_cell",
+          "title": "Take a finished Reinforced Thermal Cell from a Project Table"
         }
       ],
       "facts": [
@@ -667,10 +713,12 @@
       "x": 2,
       "y": -4,
       "optional": true,
+      "glance": {"benefit": "It stores as much heat as five Reinforced cells."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_industrial_thermal_cell"
+          "value": "coppermine:quarry/made_industrial_thermal_cell",
+          "title": "Take a finished Industrial Thermal Cell from a Project Table"
         }
       ],
       "facts": [
@@ -692,10 +740,12 @@
       "x": 4,
       "y": -4,
       "optional": true,
+      "glance": {"benefit": "One block carries a foundry through the night."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_master_thermal_cell"
+          "value": "coppermine:quarry/made_master_thermal_cell",
+          "title": "Take a finished Master Thermal Cell from a Project Table"
         }
       ],
       "facts": [
@@ -717,10 +767,12 @@
       "x": -2,
       "y": 3,
       "optional": true,
+      "glance": {"benefit": "It is the main part of the Advanced Refinery."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_refinery_works"
+          "value": "coppermine:quarry/made_refinery_works",
+          "title": "Take a finished Twin-source Refinery Works from a Project Table"
         }
       ],
       "facts": [
@@ -747,10 +799,12 @@
       "x": -10,
       "y": 0,
       "optional": true,
+      "glance": {"benefit": "It catches quartz, andesite and iron from stone rinsed in flowing water."},
       "tasks": [
         {
           "type": "item",
-          "value": "coppermine:fiber_mesh"
+          "value": "coppermine:fiber_mesh",
+          "title": "Craft a Fiber Mesh"
         }
       ]
     },
@@ -769,10 +823,12 @@
         "quarryworks.fiber_mesh"
       ],
       "optional": true,
+      "glance": {"benefit": "It adds Tin Fines and Coal Dust to everything the Fiber Mesh finds."},
       "tasks": [
         {
           "type": "item",
-          "value": "coppermine:iron_mesh"
+          "value": "coppermine:iron_mesh",
+          "title": "Craft an Iron Mesh"
         }
       ]
     },
@@ -791,10 +847,12 @@
         "quarryworks.iron_mesh"
       ],
       "optional": true,
+      "glance": {"benefit": "It adds Luminous Grit and a chance of Gold Fines."},
       "tasks": [
         {
           "type": "item",
-          "value": "coppermine:copper_mesh"
+          "value": "coppermine:copper_mesh",
+          "title": "Craft a Copper Mesh"
         }
       ]
     },
@@ -813,10 +871,12 @@
         "quarryworks.copper_mesh"
       ],
       "optional": true,
+      "glance": {"benefit": "It adds Lapis Concentrate and a chance of amethyst."},
       "tasks": [
         {
           "type": "item",
-          "value": "coppermine:brass_mesh"
+          "value": "coppermine:brass_mesh",
+          "title": "Craft a Brass Mesh"
         }
       ]
     },
@@ -834,10 +894,12 @@
         "quarryworks.brass_mesh"
       ],
       "optional": true,
+      "glance": {"benefit": "It finds Gold Fines on every roll."},
       "tasks": [
         {
           "type": "item",
-          "value": "coppermine:gold_mesh"
+          "value": "coppermine:gold_mesh",
+          "title": "Craft a Gold Mesh"
         }
       ]
     },
@@ -856,10 +918,12 @@
         "quarryworks.gold_mesh"
       ],
       "optional": true,
+      "glance": {"benefit": "It finds amethyst on every roll, and gravel can give a Uranium Fleck."},
       "tasks": [
         {
           "type": "item",
-          "value": "coppermine:diamond_mesh"
+          "value": "coppermine:diamond_mesh",
+          "title": "Craft a Diamond Mesh"
         }
       ]
     },
@@ -880,10 +944,12 @@
         "quarryworks.diamond_mesh"
       ],
       "optional": true,
+      "glance": {"benefit": "Gravel can slowly make more netherite without another trip to the Nether."},
       "tasks": [
         {
           "type": "item",
-          "value": "coppermine:netherite_mesh"
+          "value": "coppermine:netherite_mesh",
+          "title": "Craft a Netherite Mesh"
         }
       ]
     }

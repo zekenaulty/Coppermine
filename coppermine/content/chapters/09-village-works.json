@@ -12,9 +12,11 @@
       "x": 0,
       "y": 0,
       "optional": true,
+      "glance": {"benefit": "Village jobs pay supplies and build your standing there."},
       "tasks": [
         {
-          "type": "checkmark"
+          "type": "checkmark",
+          "title": "Ask a villager by a meeting bell for work, then tick this card"
         }
       ],
       "text": [
@@ -29,10 +31,12 @@
       "x": 2,
       "y": 0,
       "optional": true,
+      "glance": {"benefit": "One board lists every job, what it pays and what still locks it."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:village/noticeboard"
+          "value": "coppermine:village/noticeboard",
+          "title": "Read a Village Noticeboard near a meeting bell"
         }
       ],
       "facts": [
@@ -54,10 +58,12 @@
       "requires": [
         "village_works.letter"
       ],
+      "glance": {"gains": ["Supplies, XP, trade marks and local reputation when a resident accepts the work."], "benefit": "A first job that earns standing in the village."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:village/walk"
+          "value": "coppermine:village/walk",
+          "title": "Build a village’s lit path and have it inspected"
         }
       ],
       "facts": [
@@ -79,10 +85,12 @@
       "requires": [
         "village_works.letter"
       ],
+      "glance": {"gains": ["Supplies, XP, trade marks and local reputation when a resident accepts the work."], "benefit": "The village gets a covered meeting place, and you earn standing."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:village/canopy"
+          "value": "coppermine:village/canopy",
+          "title": "Raise a village’s meeting canopy and have it inspected"
         }
       ],
       "facts": [
@@ -104,10 +112,12 @@
       "requires": [
         "village_works.letter"
       ],
+      "glance": {"gains": ["Supplies, XP, trade marks and local reputation when a resident accepts the work."], "benefit": "It also opens Flax Seeds and pots on the Supply Shelf."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:village/garden"
+          "value": "coppermine:village/garden",
+          "title": "Grow a village’s crop beds and have them inspected"
         }
       ],
       "facts": [
@@ -129,10 +139,12 @@
       "requires": [
         "village_works.letter"
       ],
+      "glance": {"gains": ["Supplies, XP, trade marks and local reputation when a resident accepts the work."], "benefit": "The depot is a larger job for a village that already trusts you."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:village/depot"
+          "value": "coppermine:village/depot",
+          "title": "Build a village’s receiving depot and have it inspected"
         }
       ],
       "facts": [
