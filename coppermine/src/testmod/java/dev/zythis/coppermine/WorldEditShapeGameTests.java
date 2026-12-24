@@ -799,7 +799,7 @@ public class WorldEditShapeGameTests {
     /** #397: an arch is a band under a half ellipse with a clear opening, repeated along its direction. */
     @GameTest(template = "test_room", timeoutTicks = 40)
     public static void anArchIsABandOverAClearOpening(GameTestHelper h) {
-        int[][] sizes = {{4, 5, 1}, {6, 4, 2}, {3, 8, 1}, {5, 6, 3}, {7, 3, 1}, {1, 1, 1}};
+        int[][] sizes = {{4, 5, 1}, {6, 4, 2}, {3, 8, 1}, {5, 6, 3}, {7, 3, 1}, {1, 1, 1}, {9, 14, 4}, {14, 6, 4}, {2, 9, 6}};
         for (var size : sizes) {
             int radius = size[0], height = size[1], thickness = size[2];
             var name = radius + " by " + height + " arch, " + thickness + " thick";
@@ -824,6 +824,12 @@ public class WorldEditShapeGameTests {
         }
         h.assertTrue(WorldEditShapeOps.archCells(3, 3, 1, Integer.MAX_VALUE, Direction.EAST).size()
             == WorldEditShapeOps.archCells(3, 3, 1, 3, Direction.EAST).size(), "a very thick arch is not a filled half ellipse");
+        // Near the largest configurable limit, a thick arch still takes a moment rather than stalling the server.
+        long start = System.nanoTime();
+        int wide = WorldEditShapeOps.archCells(200_000, 3, 1, Integer.MAX_VALUE, Direction.EAST).size();
+        int tall = WorldEditShapeOps.archCells(1000, 1500, 1, 700, Direction.EAST).size();
+        h.assertTrue(wide > 800_000 && tall > 1_000_000 && System.nanoTime() - start < 10_000_000_000L,
+            "a huge arch is wrong or too slow: " + wide + " and " + tall + " cells");
         h.assertTrue(WorldEditShapeOps.archCells(3, 3, 1, 1, Direction.UP).isEmpty(), "an arch ran straight up");
         h.succeed();
     }

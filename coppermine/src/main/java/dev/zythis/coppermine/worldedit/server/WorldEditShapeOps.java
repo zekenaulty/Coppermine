@@ -551,13 +551,18 @@ public final class WorldEditShapeOps {
         if (radius <= 0 || height <= 0 || depth <= 0 || thickness <= 0 || direction.getAxis() == Direction.Axis.Y) {
             return cells;
         }
-        int band = (int) Math.min(thickness, (long) radius + height); // no cell is deeper than this
+        // tops[x] is how many cells the half ellipse is tall x blocks from the middle, and 0 beyond the radius.
+        int[] tops = new int[radius + 2];
+        int top = height;
+        for (int x = 0; x <= radius; x++) {
+            while (top > 0 && !inRoundedEllipse(x, top - 1, radius, height - 1)) {
+                top--;
+            }
+            tops[x] = top;
+        }
         Direction across = direction.getClockWise();
-        for (int y = 0; y < height; y++) {
-            for (int x = -radius; x <= radius; x++) {
-                if (!inArchBand(x, y, radius, height, band)) {
-                    continue;
-                }
+        for (int x = -radius; x <= radius; x++) {
+            for (int y = archBandFloor(tops, Math.abs(x), thickness); y < tops[Math.abs(x)]; y++) {
                 for (int step = 0; step < depth; step++) {
                     cells.add(new BlockPos(
                             across.getStepX() * x + direction.getStepX() * step,
@@ -569,19 +574,18 @@ public final class WorldEditShapeOps {
         return cells;
     }
 
-    /** Whether {@code (x, y)} of the arch's face is within {@code thickness} sideways or upward steps of the air outside it. */
-    private static boolean inArchBand(int x, int y, int radius, int height, int thickness) {
-        if (!inRoundedEllipse(x, y, radius, height - 1)) {
-            return false;
+    /**
+     * The lowest height {@code x} blocks from the middle that is within {@code thickness} sideways or upward steps of
+     * the air outside the arch. The half ellipse only falls away from the middle, so the nearest air is outward or up:
+     * going {@code side} blocks outward leaves {@code thickness - side} to climb past the top there. Looking further out
+     * than the arch is tall here can't beat climbing straight up.
+     */
+    private static int archBandFloor(int[] tops, int x, int thickness) {
+        int nearest = tops[x];
+        for (int side = 1; side <= thickness && side < nearest; side++) {
+            nearest = Math.min(nearest, side + (x + side < tops.length ? tops[x + side] : 0));
         }
-        // The half ellipse is convex and symmetric, so the nearest air is outward or up.
-        int outward = Math.abs(x);
-        for (int side = 0; side <= thickness; side++) {
-            if (!inRoundedEllipse(outward + side, y + thickness - side, radius, height - 1)) {
-                return true;
-            }
-        }
-        return false;
+        return Math.max(0, nearest - Math.min(thickness, nearest));
     }
 
     /** A torus centered on {@code center}, its hole along {@code axis} (#397). See {@link #torusCells}. */
