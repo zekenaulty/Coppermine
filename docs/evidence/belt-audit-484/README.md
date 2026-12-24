@@ -54,6 +54,8 @@ Existing scenarios on the same build: `belt_store_all` and `project_find_memory`
 
 ## Ways a carry can end
 
+Since #542, closing the screen returns the carried stack to the belt ([newer run](../belt-return-542/README.md)). This table shows the build before it.
+
 Recorded by `belt_carry.py` on `b2a900e4`'s code, on the Workbench and on the lower Belt tab of Engines (`carry.json`). Each row starts with 64 dirt in the belt. All but the wheel rows then pick up the 64 before the action. All 18 rows end with 64.
 
 | Action | Result |
