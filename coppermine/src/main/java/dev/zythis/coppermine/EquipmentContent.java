@@ -108,7 +108,10 @@ public final class EquipmentContent {
         }
         @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flag){
             EquipmentProgress.tooltip(stack,lines);
-            if(harness)lines.add(Component.literal("Equip in Back or an empty chest slot. G engages; V changes speed; X descends.").withStyle(ChatFormatting.GRAY));
+            if(harness)lines.add(Component.literal("Equip in Back or an empty chest slot. ")
+                    .append(Component.keybind("key.coppermine.harness_engage")).append(" engages; ")
+                    .append(Component.keybind("key.coppermine.harness_gear")).append(" changes speed; ")
+                    .append(Component.keybind("key.coppermine.harness_down")).append(" descends.").withStyle(ChatFormatting.GRAY));
         }
     }
     public static final class BatteryItem extends Item {

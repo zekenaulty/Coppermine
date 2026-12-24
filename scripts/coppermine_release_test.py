@@ -196,9 +196,15 @@ class CoppermineReleaseTests(unittest.TestCase):
             "key.jei.showUses": "key.keyboard.u",
             "key.invtweaks_sort_either.desc": "key.mouse.middle",
             "key.coppermine.sort_hovered": "key.keyboard.unknown",
+            "key.curios.open.desc": "key.keyboard.g",
+            "key.coppermine.harness_engage": "key.keyboard.h",
         }
         for name, binding in expected.items():
             self.assertEqual(keys.get(name), binding, name)
+
+        # These shipped defaults replace the ones in code, so a clash has to be fixed here too (#535).
+        curios = {binding for name, binding in keys.items() if name.startswith("key.curios.")} - {"key.keyboard.unknown"}
+        self.assertEqual([name for name, binding in keys.items() if name.startswith("key.coppermine.") and binding in curios], [])
 
         jm_ingame = {
             name: binding for name, binding in keys.items()

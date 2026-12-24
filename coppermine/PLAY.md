@@ -185,7 +185,7 @@ For a first project, place coal above a stick and choose **Pin grid**. Put spare
 
 The **+** button in JEI can lay out an unpinned recipe using supplies from the drawer and your backpack. The four small buttons beside the grid also work at a vanilla crafting table. **Spread** distributes stacks into empty cells. **Balance** evens matching stacks across the cells they already occupy, keeping the recipe shape. **Rotate** turns a loose pattern clockwise. **Empty** returns ingredients to the station drawer or, at a vanilla table, to your inventory. Anything that won't fit stays on the grid. A pinned pattern can be emptied and refilled.
 
-Two shortcuts move single ingredients to and from the grid. Hold **Shift** over a slot to see which apply there.
+Two shortcuts move single ingredients to and from the grid. Hold **Shift** over a slot to see which apply there. The keys below are the defaults. Change them in Controls, under Coppermine Equipment: **Crafting grid** for Alt, and **Belt storage** for Ctrl (Cmd on macOS).
 
 | Gesture | From | Result |
 |---|---|---|
