@@ -41,7 +41,7 @@ An Ender Cog joins shafts at a 1:1 ratio. Connect a powered shaft to one cog and
 
 Use an **Omni Tool** on a conduit, in any mode. The port screen opens on the face under the crosshair. Aim at an arm to pick that side. Aiming at the core picks the face you are looking at.
 
-**Crouch-use an arm** with the Omni Tool to close that face. The arm disappears and the face stops carrying everything, including heat. If two conduits meet there, both ends close together. To reopen the connection, use the Omni Tool normally, select the closed face, and click **Closed**. You can also use a Create Wrench without crouching on the corresponding side of the hub.
+**Crouch-use an arm** with the Omni Tool to close that face. The arm disappears and the face stops carrying everything, including heat. If two conduits meet there, both ends close together. To reopen the connection, use the Omni Tool normally, select the closed face, and click **Open**. You can also use a Create Wrench without crouching on the corresponding side of the hub.
 
 **Crouch-use the central hub** with the Omni Tool or Create Wrench to switch the connected network between copper and clear casing. Aiming at an arm keeps the face-control gesture. You can also change the casing with the **Copper / Clear** control at the top of the port screen.
 

@@ -130,7 +130,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         clear=button(274,GHOST_Y,18,ConduitMenu.CLEAR,ConduitIcons.Icon.CLEAR);
         paletteInfo=addRenderableWidget(new InfoBadge(leftPos+8,topPos+161,53,47,ConduitIcons.Icon.HELP,"Samples","Copy only"));
         heatInfo=addRenderableWidget(new InfoBadge(leftPos+240,topPos+161,52,27,ConduitIcons.Icon.HEAT,"Heat","Shared"));
-        shaft=button(240,191,52,ConduitMenu.SHAFT,null);
+        shaft=button(237,191,57,ConduitMenu.SHAFT,null);
         refresh();
     }
 

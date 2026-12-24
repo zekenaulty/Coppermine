@@ -18,7 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mcbotty  # noqa: E402
 import ui  # noqa: E402
-from belt_reach import BASE, T, click, command, fit, inventory_key, press, shown, station, use, wear  # noqa: E402
+from belt_reach import (AIM, BASE, T, click, command, fit, inventory_key, press, shown,  # noqa: E402
+                        station, use, wear)
 from project_find_memory import close  # noqa: E402
 
 
@@ -71,8 +72,7 @@ def main():
     if "conduit" in parts:
         close(session)
         command(session, "clear @s", f"setblock {T} minecraft:air", f"setblock {T} coppermine:copperline_conduit",
-                "setblock 0 -60 4 minecraft:barrel", "item replace entity @s hotbar.0 with coppermine:omni_tool",
-                "tp @s 0.5 -60 1.5 0 40")
+                "setblock 0 -60 4 minecraft:barrel", "item replace entity @s hotbar.0 with coppermine:omni_tool", AIM)
         session.act("hand", "key", "key.hotbar.1", "click")
         time.sleep(0.3)
         use(session)
@@ -99,8 +99,8 @@ def main():
         session.act("hand", "key", "key.hotbar.1", "click")
         time.sleep(0.3)
         use(session)
-        command(session, "clear @s", "tp @e[type=coppermine:companion_golem,limit=1,sort=nearest] 0.5 -60 3.2",
-                f"setblock {T} minecraft:air", "tp @s 0.5 -60 1.5 0 20")
+        command(session, "clear @s", f"setblock {T} minecraft:air", AIM,
+                "tp @e[type=coppermine:companion_golem,limit=1,sort=nearest] 0.5 -60 3.5")
         use(session)
         rows["companion screen"] = {"screen": session.screen_class(), "pass": session.screen_class().endswith("CompanionScreen")}
         if rows["companion screen"]["pass"]:
