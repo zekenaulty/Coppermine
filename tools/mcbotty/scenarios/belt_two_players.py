@@ -5,7 +5,8 @@ python scenarios/belt_two_players.py --alpha runs/qa-client-alpha --bravo runs/q
 Needs a flat-world server from `coppermine_client.py prepare-server` and two clients prepared with their own --user and
 --port, all launched from one digest. It joins both players, makes them operators and fits a Barrel Drawer to a table.
 Every round clears both players, puts known dirt in place from the server, opens the table for both and has them act
-together. A round passes when the server's own count of both players, the table and the ground equals what was put in,
+together. A round passes when the items ended where the case should put them (either player may win a race), the
+server's own count of both players, the table and the ground equals what was put in,
 and each client's screen shows the table's and its own bag's server count, before and after closing and reopening.
   sync       Alpha stores 64; Bravo, who touches nothing, sees them
   take       both Shift-click the only stack
@@ -37,6 +38,16 @@ from project_find_memory import close  # noqa: E402
 T = "0 -60 3"
 STAND = {"Alpha": "0.5 -60 1.5 0 29.2", "Bravo": "0.5 -60 5.5 180 29.2"}
 CASES = ("sync", "take", "carry", "halves", "store", "cross", "rapid", "leave")
+
+# Where each case should leave the dirt: Alpha, Bravo, table. Either player may win where the first two can swap.
+ENDS = {"sync": [(0, 0, 64)], "take": [(64, 0, 0), (0, 64, 0)], "carry": [(64, 0, 0), (0, 64, 0)],
+        "halves": [(32, 16, 16), (16, 32, 16)], "store": [(0, 0, 128)], "cross": [(0, 64, 64)],
+        "rapid": [(n * 64, 256 - n * 64, 0) for n in range(5)], "leave": [(64, 0, 0), (0, 64, 0)]}
+
+
+def ended(case, count):
+    """Whether the server's count is one the case's clicks lead to, so a click that missed can't pass."""
+    return count["ground"] == 0 and (count["Alpha"], count["Bravo"], count["table"]) in ENDS[case]
 
 
 class Run:
@@ -168,7 +179,7 @@ def round_of(run, case, frames):
             s.frame(f"{case}", 0)
     row = {"case": case, "start": start, "opened": opened, "after": run.server()}
     row["shown"] = run.views()
-    ok = sum(row["after"].values()) == start
+    ok = ended(case, row["after"]) and sum(row["after"].values()) == start
     if case in ("carry", "halves", "leave"):  # the server counts the carried stack; the client's bag does not
         ok &= all(v["table"] == row["after"]["table"] and v["bag"] == 0 for v in row["shown"].values())
     else:
@@ -182,7 +193,7 @@ def round_of(run, case, frames):
     time.sleep(0.5)
     run.both(run.open)
     row["closed"], row["reopened"] = run.server(), run.views()
-    ok &= sum(row["closed"].values()) == start and run.agree(row["closed"], row["reopened"])
+    ok &= ended(case, row["closed"]) and sum(row["closed"].values()) == start and run.agree(row["closed"], row["reopened"])
     row["pass"] = ok
     return row
 

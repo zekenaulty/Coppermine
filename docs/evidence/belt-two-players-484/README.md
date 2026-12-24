@@ -4,7 +4,7 @@ Two clients (Alpha and Bravo) and a dedicated server, all from commit `2342598f`
 
 ## One drawer, two players at once: 40 of 40
 
-`belt_two_players.py` had both players act on one Project Table together, five rounds per case. The server's own count of both players, the table and the ground had to equal what was put in. Both screens had to agree with it, then again after closing and reopening. `rounds.json` has every round.
+`belt_two_players.py` had both players act on one Project Table together, five rounds per case. The items had to end where the case should put them, and the server's own count of both players, the table and the ground had to equal what was put in. Both screens had to agree with it, then again after closing and reopening. `rounds.json` has every round.
 
 | Case | What happened |
 | --- | --- |
@@ -18,6 +18,8 @@ Two clients (Alpha and Bravo) and a dedicated server, all from commit `2342598f`
 | Both click it, then lose the connection | The carried 64 is in that player's bag after rejoining |
 
 In `halves.webp`, the stack in the second row is the one each player is carrying.
+
+The check on where items end was added after the runs. All 40 recorded rounds pass it, and an untouched start fails it in every case.
 
 The cases where a stack is carried were run twice. The first run didn't compare the table's count on screen while a stack was carried, so `rounds.json` holds the second.
 
