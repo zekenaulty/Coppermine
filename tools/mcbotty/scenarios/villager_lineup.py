@@ -137,6 +137,20 @@ BLOCK_ROWS = [
                 (0, 2, 0, "sunflower[half=upper]")]), (14, "grass_block", [(0, 1, 0, "lilac[half=lower]"),
                 (0, 2, 0, "lilac[half=upper]")]), (16, "grass_block", [(0, 1, 0, "rose_bush[half=lower]"),
                 (0, 2, 0, "rose_bush[half=upper]")])]),
+    # hanging and climbing cut-outs whose words asked for thin growth (#504): each hangs from a block above it
+    ("hanging", [(0, "air", [(0, 3, 0, "stone"), (0, 2, 0, "cave_vines_plant[berries=false]"),
+                             (0, 1, 0, "cave_vines[berries=true]")]),
+                 (2, "air", [(0, 3, 0, "stone"), (0, 2, 0, "cave_vines_plant[berries=true]"),
+                             (0, 1, 0, "cave_vines[berries=false]")]),
+                 (4, "air", [(0, 3, 0, "netherrack"), (0, 2, 0, "weeping_vines_plant"), (0, 1, 0, "weeping_vines")]),
+                 (6, "warped_nylium", [(0, 1, 0, "twisting_vines_plant"), (0, 2, 0, "twisting_vines")]),
+                 (8, "air", [(0, 3, 0, "rooted_dirt"), (0, 2, 0, "hanging_roots")]),
+                 (10, "air", [(0, 0, -1, "stone"), (0, 1, -1, "stone"), (0, 0, 0, "vine[north=true]"),
+                              (0, 1, 0, "vine[north=true]")]),
+                 (12, "air", [(0, 3, 0, "stone"), (0, 2, 0, "spore_blossom")]),
+                 (14, "air", [(0, 3, 0, "mangrove_leaves[persistent=true]"),
+                              (0, 2, 0, "mangrove_propagule[hanging=true,age=4]")]),
+                 (16, "sand", [(0, 1, 0, "dead_bush")])]),
 ]
 STAGES = {"family": (FAMILY_X0, FAMILY), "mobs": (MOBS_X0, MOBS), "blocks": (BLOCKS_X0, BLOCK_ROWS)}
 
