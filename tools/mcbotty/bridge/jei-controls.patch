@@ -1,0 +1,155 @@
+diff --git a/src/main/java/io/github/campione01/mineclientbridge/BridgeServer.java b/src/main/java/io/github/campione01/mineclientbridge/BridgeServer.java
+index c9087b6..026c747 100644
+--- a/src/main/java/io/github/campione01/mineclientbridge/BridgeServer.java
++++ b/src/main/java/io/github/campione01/mineclientbridge/BridgeServer.java
+@@ -823,6 +823,7 @@ public final class BridgeServer {
+         obj.addProperty("children_returned", childLimit);
+         obj.addProperty("children_truncated", totalChildren > childLimit);
+         obj.add("children", children);
++        JeiControls.describe(screen, obj);
+ 
+         if (screen instanceof AbstractContainerScreen<?> containerScreen) {
+             AbstractContainerMenu menu = containerScreen.getMenu();
+diff --git a/src/main/java/io/github/campione01/mineclientbridge/JeiControls.java b/src/main/java/io/github/campione01/mineclientbridge/JeiControls.java
+new file mode 100644
+index 0000000..3629a7d
+--- /dev/null
++++ b/src/main/java/io/github/campione01/mineclientbridge/JeiControls.java
+@@ -0,0 +1,137 @@
++package io.github.campione01.mineclientbridge;
++
++import com.google.gson.JsonArray;
++import com.google.gson.JsonObject;
++import java.lang.reflect.Field;
++import java.lang.reflect.Method;
++import java.util.List;
++import net.minecraft.client.gui.screens.Screen;
++import net.minecraft.client.renderer.Rect2i;
++import net.minecraft.core.registries.BuiltInRegistries;
++import net.minecraft.network.chat.Component;
++import net.minecraft.world.item.ItemStack;
++import net.minecraft.world.item.crafting.RecipeHolder;
++
++/**
++ * Reports the controls of JEI's recipe screen, which draws its own buttons and adds no widgets to the screen. Read only:
++ * it looks at JEI's fields and getters and never presses, transfers or changes anything. JEI is not a dependency, so all
++ * of this is reflection, and a JEI version that differs shows up as an error in the report instead of a failure.
++ */
++final class JeiControls {
++    private static final String RECIPES = "mezz.jei.gui.recipes.RecipesGui";
++    private static final int MAX_RECIPES = 32;
++
++    private JeiControls() {
++    }
++
++    static void describe(Screen screen, JsonObject obj) {
++        if (!screen.getClass().getName().equals(RECIPES)) {
++            return;
++        }
++        JsonObject jei = new JsonObject();
++        JsonArray controls = new JsonArray();
++        jei.add("controls", controls);
++        obj.add("jei", jei);
++        try {
++            Object parent = field(screen, "parentScreen");
++            jei.addProperty("parent_screen", parent == null ? "" : parent.getClass().getName());
++            jei.addProperty("page", (int) call(screen, "getPageIndex"));
++            jei.addProperty("pages", (int) call(screen, "getPageCount"));
++            for (String[] role : new String[][] {{"nextPage", "next_page"}, {"previousPage", "previous_page"},
++                    {"nextRecipeCategory", "next_category"}, {"previousRecipeCategory", "previous_category"}}) {
++                controls.add(control(role[1], field(screen, role[0])));
++            }
++            Object layouts = field(screen, "layouts");
++            List<?> recipes = (List<?>) field(layouts, "recipeLayoutsWithButtons");
++            Object viewport = field(layouts, "viewport");
++            jei.addProperty("recipes_total", recipes.size());
++            for (Object recipe : recipes.subList(0, Math.min(recipes.size(), MAX_RECIPES))) {
++                describeRecipe(recipe, viewport, controls);
++            }
++        } catch (ReflectiveOperationException | RuntimeException e) {
++            jei.addProperty("error", e.toString());
++        }
++    }
++
++    private static void describeRecipe(Object entry, Object viewport, JsonArray controls)
++            throws ReflectiveOperationException {
++        Object layout = call(entry, "getRecipeLayout");
++        Object recipe = call(layout, "getRecipe");
++        JsonObject context = new JsonObject();
++        if (recipe instanceof RecipeHolder<?> holder) {
++            context.addProperty("recipe", holder.id().toString());
++        } else {
++            List<?> ids = (List<?>) call(layout, "getSourceRecipeIds");
++            context.addProperty("recipe", ids.isEmpty() ? "" : ids.get(0).toString());
++        }
++        Object type = call(call(layout, "getRecipeCategory"), "getRecipeType");
++        context.addProperty("category", call(type, "getUid").toString());
++        JsonArray outputs = new JsonArray();
++        for (Object slot : (List<?>) call(call(layout, "getRecipeSlotsView"), "getSlotViews")) {
++            if (call(slot, "getRole").toString().equals("OUTPUT")) {
++                ((java.util.Optional<?>) call(slot, "getDisplayedItemStack")).ifPresent(stack ->
++                        outputs.add(BuiltInRegistries.ITEM.getKey(((ItemStack) stack).getItem()).toString()));
++            }
++        }
++        context.add("outputs", outputs);
++        Rect2i area = (Rect2i) call(layout, "getRect");
++        context.add("bounds", bounds(area.getX(), area.getY(), area.getWidth(), area.getHeight()));
++
++        Object transfer = field(entry, "transferButton");
++        for (Object button : (List<?>) field(entry, "buttons")) {
++            boolean transfers = field(button, "controller") == transfer;
++            JsonObject control = control(transfers ? "transfer" : "recipe_button", button);
++            control.add("context", context);
++            // The viewport is null while the list fits without scrolling. A recipe scrolled out of the list keeps its buttons but shows and takes no clicks on them.
++            int x = control.get("x").getAsInt() + control.get("width").getAsInt() / 2;
++            int y = control.get("y").getAsInt() + control.get("height").getAsInt() / 2;
++            if (viewport != null && !(boolean) viewport.getClass().getMethod("contains", double.class, double.class)
++                    .invoke(viewport, (double) x, (double) y)) {
++                control.addProperty("visible", false);
++            }
++            if (transfers) {
++                Object error = call(transfer, "getRecipeTransferError");
++                control.addProperty("error", error == null ? "" : call(error, "getType").toString());
++                JsonArray why = new JsonArray();
++                if (error != null) {
++                    for (Object line : (List<?>) call(error, "getTooltip")) {
++                        why.add(((Component) line).getString());
++                    }
++                }
++                control.add("error_text", why);
++            }
++            controls.add(control);
++        }
++    }
++
++    private static JsonObject control(String role, Object button) throws ReflectiveOperationException {
++        JsonObject obj = bounds((int) call(button, "getX"), (int) call(button, "getY"),
++                (int) call(button, "getWidth"), (int) call(button, "getHeight"));
++        obj.addProperty("role", role);
++        obj.addProperty("visible", (boolean) call(button, "isVisible"));
++        obj.addProperty("active", (boolean) call(button, "isActive"));
++        return obj;
++    }
++
++    private static JsonObject bounds(int x, int y, int width, int height) {
++        JsonObject obj = new JsonObject();
++        obj.addProperty("x", x);
++        obj.addProperty("y", y);
++        obj.addProperty("width", width);
++        obj.addProperty("height", height);
++        return obj;
++    }
++
++    private static Object field(Object owner, String name) throws ReflectiveOperationException {
++        Field field = owner.getClass().getDeclaredField(name);
++        field.setAccessible(true);
++        return field.get(owner);
++    }
++
++    /** Calls a public getter through whichever public type declares it, since JEI's own classes may not be public. */
++    private static Object call(Object owner, String name) throws ReflectiveOperationException {
++        Method method = owner.getClass().getMethod(name);
++        method.setAccessible(true);
++        return method.invoke(owner);
++    }
++}

@@ -1,0 +1,15 @@
+[
+ {"step": "look up", "cmd": "settle", "tick": 5195},
+ {"step": "look up", "cmd": "raw-key", "request": {"action": "click", "key": "key.keyboard.u"}, "tick": 5200},
+ {"step": "split-shift", "cmd": "mouse", "request": {"action": "move", "button": 0, "x": 390.5, "y": 264.5}, "tick": 5232, "screen": "mezz.jei.gui.recipes.RecipesGui", "screen_hold": {"drag_events": 0, "ended": "released", "held_button": -1}},
+ {"step": "split-shift", "cmd": "settle", "tick": 5243},
+ {"step": "J-split-shift-hover", "cmd": "frame", "image": "J-split-shift-hover.png", "tick": 5260},
+ {"step": "split-shift", "cmd": "raw-key", "request": {"action": "down", "key": "key.keyboard.left.shift"}, "tick": 5274},
+ {"step": "split-shift", "cmd": "mouse", "request": {"action": "move", "button": 0, "x": 390.5, "y": 264.5}, "tick": 5298, "screen": "mezz.jei.gui.recipes.RecipesGui", "screen_hold": {"drag_events": 0, "ended": "released", "held_button": -1}},
+ {"step": "split-shift", "cmd": "settle", "tick": 5307},
+ {"step": "split-shift", "cmd": "mouse", "request": {"action": "hold", "button": 0, "x": 390.5, "y": 264.5}, "tick": 5325, "screen": "mezz.jei.gui.recipes.RecipesGui", "screen_hold": {"drag_events": 0, "ended": "", "held_button": 0}},
+ {"step": "split-shift", "cmd": "settle", "tick": 5339},
+ {"step": "split-shift", "cmd": "mouse", "request": {"action": "up", "button": 0, "x": 390.5, "y": 264.5}, "tick": 5352, "screen": "mezz.jei.gui.recipes.RecipesGui", "screen_hold": {"drag_events": 0, "ended": "released", "held_button": -1}},
+ {"step": "split-shift", "cmd": "raw-key", "request": {"action": "up", "key": "key.keyboard.left.shift"}, "tick": 5359},
+ {"step": "split-shift", "cmd": "mouse", "request": {"action": "move", "button": 0, "x": 4.0, "y": 340.0}, "tick": 5381, "screen": "dev.zythis.coppermine.client.ProjectTableScreen", "screen_hold": {"drag_events": 0, "ended": "released", "held_button": -1}}
+]

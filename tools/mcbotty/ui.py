@@ -89,6 +89,24 @@ class Session:
             raise SystemExit("this bridge can't hold a button on a screen; build it with bridge/screen-hold.patch")
         return hold
 
+    def press(self, step, x, y, button=0):
+        """Click through Minecraft's own mouse handling: arrive, press, release a tick later.
+
+        mouse click calls the screen directly, which skips the events other mods listen for, JEI's among them. Use this
+        wherever a mod draws its own buttons. The screen may close on the release, or already on the press.
+        """
+        self.held()
+        self.act(step, "mouse", "move", "--x", x, "--y", y)
+        self.act(step, "settle", 2)
+        try:
+            self.act(step, "mouse", "hold", "--x", x, "--y", y, "--button", button)
+            self.act(step, "settle", 1)
+        except BaseException:
+            self.act(step, "release-all")
+            raise
+        if self.held()["held_button"] == button:
+            self.act(step, "mouse", "up", "--x", x, "--y", y, "--button", button)
+
     def drag(self, step, points, button=0, moves=4, ticks=1, at=None):
         """Drag on the open screen: press at the first point, move through the others, release at the last.
 

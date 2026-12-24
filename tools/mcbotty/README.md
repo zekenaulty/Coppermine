@@ -20,6 +20,7 @@ The first run was a blind before/after test of #454. McBotty identified the fixe
 |---|---|
 | `mcbotty.py` | The bridge CLI. It knows only a game folder and an evidence folder. |
 | `ui.py` | Scripted-run helpers: find widgets by label, cycle buttons, create a world. |
+| `jei.py` | Finds and clicks JEI's own buttons by role and recipe. |
 | `framediff.py` | Pixel diffs between frames. |
 | `blind.py` | Random labels with a sealed mapping. |
 | `rcon.py` | A loopback RCON client for scenarios that read or set up the server's side. |
@@ -34,13 +35,13 @@ The first run was a blind before/after test of #454. McBotty identified the fixe
 ## Set up the bridge once
 Build MineClient Bridge from reviewed source, pinned at commit `d825eb5` (mod 1.1.8), outside this checkout. Use its own Gradle with JDK 21, and pass the resulting `mineclient-bridge-neoforge-1.21.1-1.1.8.jar` to `prepare`. Don't use prebuilt jars from elsewhere. The source review is on #401.
 
-Dragging needs our small patch on top of that commit (#553). In the bridge's own folder, run this before building, and pass `mineclient-bridge-neoforge-1.21.1-1.1.8+drag1.jar` instead:
+Dragging, clicking JEI's buttons and other real presses need our two small patches on top of that commit (#553, #555). In the bridge's own folder, run this before building, and pass `mineclient-bridge-neoforge-1.21.1-1.1.8+drag1.jar` instead:
 
 ```
-git apply <checkout>/tools/mcbotty/bridge/screen-hold.patch
+git apply <checkout>/tools/mcbotty/bridge/screen-hold.patch <checkout>/tools/mcbotty/bridge/jei-controls.patch
 ```
 
-Everything else works the same with or without it. Without it, `Session.drag` stops and names the patch.
+`screen-hold.patch` holds a mouse button through Minecraft's own input. `jei-controls.patch` reports JEI's buttons and changes nothing. Everything else works the same with or without them. A helper that needs a missing patch stops and names it.
 
 ## A run
 From the checkout root, using the pilot names as an example:
@@ -152,6 +153,17 @@ python tools/mcbotty/scenarios/two_players.py --alpha runs/qa-client-alpha --bra
 
 The press goes through Minecraft's `MouseHandler` (`mouse hold`), which then makes the drag events itself. Nothing sets a slot or a scrollbar. The bridge also lets go when the screen changes, on `release-all`, and after 30 seconds without a mouse request. `status` shows all this under `mouse.screen_hold`. `scenarios/belt_drag.py` is the worked example.
 
+### Clicking what a mod draws itself
+`Session.press(step, x, y)` clicks through Minecraft's own mouse handling, a real press and release. Use it wherever `mouse click` reports success and nothing happens: that call goes straight to the screen, past the events mods such as JEI listen for.
+
+JEI also adds no widgets to its recipe screen, so `widgets` lists nothing there. `jei.py` finds its buttons by role and recipe:
+
+- `jei.press(session, step, "transfer", recipe="minecraft:oak_stairs")` clicks that recipe's +. Add `shift=True` for as many as fit, and `hover="NAME"` for a frame with the mouse on it.
+- `jei.find(session, role, recipe=, output=, category=)` says whether the button is `enabled`, `disabled`, `absent` or `ambiguous`, with its bounds and, for a disabled +, JEI's reason.
+- `press` clicks only a single enabled match. Otherwise it saves a frame and the matches, and raises `NoControl`.
+
+`scenarios/belt_jei.py` is the worked example.
+
 Useful CLI commands while writing a scenario:
 - `widgets` lists the open screen's buttons with their positions.
 - `state` gives the player, the crosshair target and the world tick.
@@ -166,7 +178,7 @@ Each action is appended to `actions.jsonl` in the evidence folder.
 - **No world snapshots yet.** A run starts from a fresh world. Restoring saved test worlds belongs to #446.
 - **Possible gaps in screen coverage.** Screens without widget labels may need positions from `widgets`. Text the bridge does not expose has to be read from frames.
 - **Held keys and modifiers.** The bridge reads keys from its own virtual key table, so `raw-key KEY down` and `up` hold a key the way `Screen.hasControlDown()` and JEI's key modifiers see it. Keys posted to the window by the operating system are ignored while input isolation is on.
-- **JEI's own widgets.** JEI acts on mouse release and reads the cursor from the mouse handler, so a `mouse click` does not switch its tabs: use its keys, such as Shift+Page Down for the next category. `text` does not reach JEI's search box, and `mouse scroll` does not scroll its information text. Read long text from the lang file.
+- **JEI's own widgets.** A `mouse click` never reaches JEI, so it doesn't press JEI's buttons or tabs. Use `Session.press` and `jei.py`, above, or JEI's keys, such as Shift+Page Down for the next category. `text` does not reach JEI's search box, and `mouse scroll` does not scroll its information text. Read long text from the lang file.
 - **R over a slot belongs to JEI.** Until #519, R over a slot in a container screen was Coppermine's Sort hovered key. A client whose `options.txt` predates #519 may still bind it there. Prepare the client again, or run `server_profile_jei.py --phase unbind` while it's stopped.
 
 ## Where it could go

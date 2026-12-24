@@ -33,4 +33,4 @@ Four pages of supplies, each with different blocks. The thumb was dragged down o
 - **The screen closing under a drag:** the button comes up, all ten items are kept, and clicks work after reopening.
 
 ## Not covered
-Dragging on the lower **Belt** tab, whose cells the bridge can't read. Double-click and drag together. Two players, or real latency. JEI's buttons are #555.
+Dragging on the lower **Belt** tab, whose cells the bridge can't read. Double-click and drag together. Two players, or real latency. JEI's buttons were [checked later](../belt-jei-555/README.md).
