@@ -261,8 +261,9 @@ public final class StationPlayerInventoryGameTests {
                 var b=new ProjectTableGameTests.Bench(h);var belt=belt(b.p,1);var bag=b.p.getInventory();String at=surface+", "+ending;
                 if(surface.equals("belt workbench"))
                     h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),b.p)==1,"fixture table did not fit");
-                for(int i=0;i<26;i++)stock(b.p,belt,i,ProjectTableGameTests.marked(Items.BOOK,"Group "+i,1));
-                stock(b.p,belt,26,new ItemStack(Items.DIAMOND,40));
+                // A fitted table adds a page, so fill every cell this belt really has.
+                stock(b.p,belt,0,new ItemStack(Items.DIAMOND,40));int cells=BeltContent.pages(BeltContent.read(belt))*27;
+                for(int i=1;i<cells;i++)stock(b.p,belt,i,ProjectTableGameTests.marked(Items.BOOK,"Group "+i,1));
                 AbstractContainerMenu m=switch(surface){
                     case "supplies"->new BeltMenu(21,bag,BeltContent.identify(belt),null,null);
                     case "lower tab"->b.open(b.p);
