@@ -113,6 +113,7 @@ Other scenarios:
 - `scenarios/diamond_filter_hint.py` (#399) frames the Fired Carbon Pellet's tooltip, its JEI pages (Smelting, Bulk Blasting, Information) and the quest card "A stone the quarry never found". It completes the card's prerequisite first. All three should end with the Diamond output-filter hint.
 - `scenarios/fuel_reserve_jade.py` (#379) frames a 1× Compressed Charcoal's tooltip with its fuel line, and a Compressed Block of Iron's tooltip without one. It also frames Jade's panel on a furnace lit by the charcoal block, which shows its reserve, and on one lit by plain charcoal, which shows none. It reads each furnace's saved reserve with `/data get`.
 - `scenarios/connected_shaders.py` (#520, #521) sets Create's windows, casings and turning cogs in front of fixed cameras, by day and night and with a middle block removed. Run it with `--build` once, then again after changing mods, packs or shaders. Evidence: `docs/evidence/connected-shaders-520-521`.
+- `scenarios/wilds_search_times.py` (#300) founds a Wilds home through the Hub gate on a fresh dedicated server, then runs `/coppermine rtp home preview` as often as `--previews` asks. It reads each search's result, refusals and per-phase times from the server log into `times.json`. Set `reserveSize = 0` for fresh searches, or use `--reserve-wait` to time a prepared clearing. Evidence: `docs/evidence/wilds-search-300`.
 
 ## In a cloud container
 McBotty also runs without a display or a graphics card (#520, #521):

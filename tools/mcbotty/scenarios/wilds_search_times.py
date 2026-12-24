@@ -85,6 +85,8 @@ def main():
     if args.reserve_wait:
         add(finished(args.log, started, ("reserve",), args.reserve_wait))
     server.command(f"gamemode survival {player}")
+    # A preview can take five minutes beside the home at night; a death cancels the search.
+    server.command(f"effect give {player} minecraft:resistance infinite 4 true")
     server.command(f"execute in minecraft:overworld run tp {player} {HUB_SPAWN}")
     time.sleep(3)
     server.command(f"item replace entity {player} weapon.mainhand with minecraft:air")

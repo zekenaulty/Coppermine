@@ -82,3 +82,5 @@ Check an entry against current source before relying on it. A bridge or mod upda
 
   Never commit those rewrites.
   - *Found in:* every McBotty launch since #462.
+- **A server stopped while chunks are generating may never exit.** Its thread loops in `ChunkMap.processUnloads` after "Saving worlds". Wait about 20 seconds after a Wilds search or a long teleport before `stop`, and give any wait for the exit a limit.
+  - *Found in:* #300, once in about a dozen stops.
