@@ -130,8 +130,8 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     }
     @Override protected ItemStack productionTarget(){return target;}
     @Override protected List<ItemStack> paidOutputs(){return products;}
-    public String status(){return mobility.away()?mobility.status():state;}
-    @Override public String reportAction(){return mobility.away()?mobility.status():state;}
+    public String status(){return mobility.away()?mobility.status():beltStatus(state);}
+    @Override public String reportAction(){return status();}
     @Override protected String reportOrder(){
         var product=committed&&!products.isEmpty()?products.getFirst():target;
         if(committed&&committedDiscipline==GolemSkills.Discipline.TOOLMAKING&&!product.isEmpty())

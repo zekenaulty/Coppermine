@@ -264,7 +264,7 @@ public final class AssemblyGolemScreen extends StationScreen<AssemblyGolemMenu> 
         } else if (st!=AssemblyGolemEntity.Status.MISSING_STEP&&holder != null && menu.totalSteps() > 0 && menu.completedSteps() > 0) {
             statusLine = "Step " + menu.completedSteps() + "/" + menu.totalSteps() + " · " + statusLine;
         }
-        g.drawString(font, font.plainSubstrByWidth(statusLine, W - 20), 10, 48, statusColor, false);
+        StationUi.line(g, font, Component.literal(statusLine), 10, 48, W - 20, statusColor); // the hover report has it in full
 
         // Requirements header & live stock rows
         g.drawString(font, StationUi.text("requirements","Requirements · stock / batch"), 10, 65, 0xff363d33, false);

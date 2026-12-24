@@ -43,6 +43,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         return docks!=null&&docks.worker(dockSlot)==this&&docks.valid(player);
     }
     private int displayedRpm;
+    private boolean displayedJob;
     public final float workRpm(){return docks!=null?docks.rpm:beltMounted()?displayedRpm:getSpeed();}
     @Override public void setChanged(){if(docks!=null)docks.changed();else if(!beltMounted())super.setChanged();}
     @Override public void sendData(){if(!beltMounted())super.sendData();}
@@ -66,6 +67,11 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         return hasPersonalOrder()&&!(personalProduction().policy()==ProductionPolicy.CRAFT_COUNT
                 &&remainingCrafts==0&&!productionTarget().isEmpty());
     }
+    private static final String BELT_STOPPED="Start the belt and check Engines";
+    /** Docked workers only tick while the belt turns, so a stopped belt leaves their last status behind (#551). */
+    protected final String beltStatus(String current){
+        return beltMounted()&&workRpm()==0&&(hasPersonalOrder()||stationJob!=null||displayedJob||dispatchPaid())?BELT_STOPPED:current;
+    }
     String dispatchAvailability() {
         if(mobility.away())return mobility.status();
         if(dispatchPaid() || stationJob!=null)return "Working";
@@ -76,7 +82,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         if(reservedForPersonalOrder())return "Personal order";
         if(isPausedByRedstone())return "Redstone paused";
         if(isOverStressed())return "Overstressed";
-        if(workRpm()==0)return beltMounted()?"Start the belt and check Engines":"No shaft power";
+        if(workRpm()==0)return beltMounted()?BELT_STOPPED:"No shaft power";
         if(this instanceof ProcessGolemEntity process && process.mixer() && Math.abs(workRpm())<32)return "Mixer needs 32 RPM";
         return "Ready";
     }
@@ -880,7 +886,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     @Override
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         if(!beltMounted())super.write(tag, registries, clientPacket);
-        else if(clientPacket)tag.putInt("BeltRPM",Math.round(workRpm()));
+        else if(clientPacket){tag.putInt("BeltRPM",Math.round(workRpm()));tag.putBoolean("BeltJob",stationJob!=null);}
         if (customName != null) tag.putString("CustomName", Component.Serializer.toJson(customName, registries));
         if (paintColor != null) tag.putString("GolemPaint", paintColor.getSerializedName());
         if (!clientPacket) {
@@ -937,7 +943,7 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     @Override
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         if(!beltMounted())super.read(tag, registries, clientPacket);
-        else if(clientPacket)displayedRpm=tag.getInt("BeltRPM");
+        else if(clientPacket){displayedRpm=tag.getInt("BeltRPM");displayedJob=tag.getBoolean("BeltJob");}
         waitStarted = tag.contains("WaitStarted") ? tag.getLong("WaitStarted") : -1;
         waitReason = tag.getString("WaitReason");
         customName = tag.contains("CustomName", 8) ? parseCustomNameSafe(tag.getString("CustomName"), registries) : null;
