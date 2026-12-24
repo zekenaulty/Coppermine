@@ -54,7 +54,12 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     private static final int[] SORT_ACTIONS={1,ProjectTableMenu.SORT_BY_NAME,ProjectTableMenu.SORT_BY_COUNT};
     private double wheelRest;
     private long lastWheel, lastPageRequest;
-    private int requestedPage = -1;
+    private boolean expectingPage;
+    /**
+     * How long the last requested page shows before the screen follows the server again. It outlasts a slow round trip,
+     * so quick turns there and back don't flicker as each is confirmed, and a turn the server refused is dropped.
+     */
+    private static final long PAGE_WAIT_MS = 2000;
 
     public ProjectTableScreen(ProjectTableMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -262,14 +267,14 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     }
     private int targetPage() {
         if(filtering())return filteredPage;
-        if(requestedPage==menu.page()||Util.getMillis()-lastPageRequest>600)requestedPage=-1;
-        return requestedPage<0?menu.page():requestedPage;
+        if(expectingPage&&Util.getMillis()-lastPageRequest>PAGE_WAIT_MS){expectingPage=false;menu.expectPage(-1);}
+        return menu.page();
     }
     private void requestPage(int page){
         if(!menu.getCarried().isEmpty()||page<0||page>=viewPages()||page==targetPage())return;
         if(filtering()){filteredPage=page;applyView();return;}
-        requestedPage=page;lastPageRequest=Util.getMillis();
         sendAction(ProjectTableMenu.SELECT_DRAWER_PAGE+page);
+        expectingPage=true;lastPageRequest=Util.getMillis();menu.expectPage(page);
     }
     /** The workbench's request button (#165), where a JEI drag picks a target; null while requests are unavailable. */
     public net.minecraft.client.renderer.Rect2i requestArea(){
