@@ -1,0 +1,287 @@
+{
+ "belt": {
+  "button": {
+   "x": 384,
+   "y": 130,
+   "width": 13,
+   "height": 13
+  },
+  "recipes_with_a_button": [
+   "minecraft:stick",
+   "minecraft:stick_from_bamboo_item"
+  ],
+  "after": {
+   "screen": "ProjectTableScreen",
+   "page": 2,
+   "grid": {
+    "2": 1,
+    "5": 1
+   },
+   "belt": 18,
+   "bag": 0
+  },
+  "reopened": {
+   "screen": "ProjectTableScreen",
+   "page": 2,
+   "grid": {
+    "2": 1,
+    "5": 1
+   },
+   "belt": 18,
+   "bag": 0
+  },
+  "want_grid": {
+   "2": 1,
+   "5": 1
+  },
+  "want_left": {
+   "belt": 18,
+   "bag": 0
+  },
+  "pass": true
+ },
+ "split": {
+  "button": {
+   "x": 384,
+   "y": 258,
+   "width": 13,
+   "height": 13
+  },
+  "recipes_with_a_button": [
+   "minecraft:crafting_table",
+   "minecraft:oak_button",
+   "minecraft:oak_stairs",
+   "minecraft:chest"
+  ],
+  "after": {
+   "screen": "ProjectTableScreen",
+   "page": 1,
+   "grid": {
+    "1": 1,
+    "4": 1,
+    "5": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1
+   },
+   "belt": 0,
+   "bag": 6
+  },
+  "reopened": {
+   "screen": "ProjectTableScreen",
+   "page": 1,
+   "grid": {
+    "1": 1,
+    "4": 1,
+    "5": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1
+   },
+   "belt": 0,
+   "bag": 6
+  },
+  "want_grid": {
+   "1": 1,
+   "4": 1,
+   "5": 1,
+   "7": 1,
+   "8": 1,
+   "9": 1
+  },
+  "want_left": {
+   "belt": 0,
+   "bag": 6
+  },
+  "pass": true
+ },
+ "belt-shift": {
+  "button": {
+   "x": 384,
+   "y": 130,
+   "width": 13,
+   "height": 13
+  },
+  "recipes_with_a_button": [
+   "minecraft:stick",
+   "minecraft:stick_from_bamboo_item"
+  ],
+  "after": {
+   "screen": "ProjectTableScreen",
+   "page": 2,
+   "grid": {
+    "2": 10,
+    "5": 10
+   },
+   "belt": 0,
+   "bag": 0
+  },
+  "reopened": {
+   "screen": "ProjectTableScreen",
+   "page": 2,
+   "grid": {
+    "2": 10,
+    "5": 10
+   },
+   "belt": 0,
+   "bag": 0
+  },
+  "want_grid": {
+   "2": 10,
+   "5": 10
+  },
+  "want_left": {
+   "belt": 0,
+   "bag": 0
+  },
+  "pass": true
+ },
+ "split-shift": {
+  "button": {
+   "x": 384,
+   "y": 258,
+   "width": 13,
+   "height": 13
+  },
+  "recipes_with_a_button": [
+   "minecraft:crafting_table",
+   "minecraft:oak_button",
+   "minecraft:oak_stairs",
+   "minecraft:chest"
+  ],
+  "after": {
+   "screen": "ProjectTableScreen",
+   "page": 1,
+   "grid": {
+    "1": 2,
+    "4": 2,
+    "5": 2,
+    "7": 2,
+    "8": 2,
+    "9": 2
+   },
+   "belt": 0,
+   "bag": 0
+  },
+  "reopened": {
+   "screen": "ProjectTableScreen",
+   "page": 1,
+   "grid": {
+    "1": 2,
+    "4": 2,
+    "5": 2,
+    "7": 2,
+    "8": 2,
+    "9": 2
+   },
+   "belt": 0,
+   "bag": 0
+  },
+  "want_grid": {
+   "1": 2,
+   "4": 2,
+   "5": 2,
+   "7": 2,
+   "8": 2,
+   "9": 2
+  },
+  "want_left": {
+   "belt": 0,
+   "bag": 0
+  },
+  "pass": true
+ },
+ "short": {
+  "state": "disabled",
+  "why": [
+   "Move Items",
+   "Missing Items"
+  ],
+  "pass": true,
+  "still_in_jei": true,
+  "after": {
+   "screen": "ProjectTableScreen",
+   "page": 1,
+   "grid": {},
+   "belt": 2,
+   "bag": 3
+  }
+ },
+ "vague": {
+  "refused": "J-vague: transfer {} is ambiguous, see J-vague.png",
+  "unknown_recipe": "absent",
+  "after": {
+   "screen": "ProjectTableScreen",
+   "page": 1,
+   "grid": {},
+   "belt": 4,
+   "bag": 8
+  },
+  "pass": true
+ },
+ "pinned": {
+  "state": "disabled",
+  "why": [
+   "Move Items",
+   "Unpin the current pattern to lay out a different recipe."
+  ],
+  "pass": true,
+  "still_in_jei": true,
+  "after": {
+   "screen": "ProjectTableScreen",
+   "page": 1,
+   "grid": {
+    "1": 1,
+    "4": 1,
+    "5": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1
+   },
+   "belt": 0,
+   "bag": 6
+  },
+  "any_enabled": false
+ },
+ "engines": {
+  "slots": [
+   7,
+   8,
+   9
+  ],
+  "screen": "dev.zythis.coppermine.client.AdvancedWorksClient$PlantScreen",
+  "jei_open": true,
+  "parent": "dev.zythis.coppermine.client.AdvancedWorksClient$PlantScreen",
+  "transfers": [
+   [
+    "create:oak_window",
+    false,
+    false,
+    "INTERNAL",
+    []
+   ],
+   [
+    "minecraft:light_blue_bed",
+    false,
+    false,
+    "INTERNAL",
+    []
+   ],
+   [
+    "minecraft:magenta_bed",
+    false,
+    false,
+    "INTERNAL",
+    []
+   ],
+   [
+    "minecraft:chiseled_bookshelf",
+    false,
+    false,
+    "INTERNAL",
+    []
+   ]
+  ],
+  "pass": true
+ }
+}

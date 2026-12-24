@@ -179,7 +179,7 @@ python3 tools/mcbotty/scenarios/belt_gestures.py --game-dir runs/qa-client-NAME 
 
 Scrollbar clicks, the wheel, the filter panel and resizing the window were [checked later](../belt-panels-484/README.md). So was [networked play with two players](../belt-two-players-484/README.md), without real latency, and [dragging](../belt-drag-553/README.md).
 
-- **JEI's + button and its other own buttons:** McBotty can't press them.
+- **JEI's + button:** [checked later](../belt-jei-555/README.md). It works from the Workbench. Engines has no crafting grid, so there is no + there.
 - **GUI scale 3 and other window sizes:** the scripts expect scale 2, so scale 3 was only looked at.
 - **Pages behind the golem pages:** **Order**, **Pots** and **Buffer** were not opened. The golem pages, Equipment's two views and the companion's page were [checked later](../golem-pages-551/README.md).
 - **Magnet belt with a table or refinery on the gestures check:** the gesture run leaves the magnet out, because it picks dropped items back up.

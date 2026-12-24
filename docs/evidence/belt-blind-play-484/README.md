@@ -66,7 +66,7 @@ Each was seen once unless a count is given. Severity is this tester's opinion.
 
 ## Not covered
 
-- **Pressing JEI's + button:** McBotty can't click JEI's own buttons. A person has to try it.
+- **Pressing JEI's + button:** McBotty couldn't click JEI's own buttons then. [Checked later](../belt-jei-555/README.md): it works.
 - **A dedicated server:** needs an accepted `eula.txt`. All timing and conservation results are single player.
 - **Screens not used in depth:** Orders, Craft grid, Equipment, Components and Channels were only opened. One Press Golem order was run. The companion was deployed and opened, not put to work; the belt's own Companion entry was never seen.
 - Conflicts with other mods' keys. No Controls entry was seen for the Alt-click crafting gesture.
