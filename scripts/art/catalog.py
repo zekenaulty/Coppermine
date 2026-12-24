@@ -246,6 +246,27 @@ def production(plans, out, art, sources):
     return summary
 
 
+def alternate_plan(out, art, spec_path=None):
+    """The paint plan for the weighted alternatives in alternates.json: each paints its texture's guide again with
+    the texture's present painting as style anchor and its own variant words, saved under its own name. Returns the
+    number of jobs, or 0 (and writes nothing) when alternates.json is absent."""
+    spec_path = Path(spec_path or copper_canvas.ALTERNATES)
+    if not spec_path.is_file():
+        return 0
+    jobs = []
+    for texture, entry in json.loads(spec_path.read_text(encoding="utf-8")).items():
+        if texture.startswith("_"):
+            continue
+        base = next(e for e in art.entries(texture) if e["target"] == texture)
+        jobs += [dict(base, variant=alt["variant"], save_as=alt["name"], anchors=[texture], individual=True)
+                 for alt in entry["alternates"]]
+    about = ("Weighted alternatives from alternates.json (#504 pilot), written by catalog.py --paint: each paints the "
+             "texture's guide again with its present painting as style anchor and its own words, saved under its own name.")
+    Path(out).mkdir(parents=True, exist_ok=True)
+    (Path(out) / "alternates.json").write_text(json.dumps({"about": about, "jobs": jobs}, indent=1) + "\n", encoding="utf-8")
+    return len(jobs)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", default="art-and-assets/copper-canvas/plans/full")
@@ -260,6 +281,7 @@ def main():
         for name, (alone, sheet, missing) in summary.items():
             print(f"{name:18s} individual {alone:4d}  on sheets {sheet:4d} ({-(-sheet // 9)} requests)  "
                   f"undescribed {missing}")
+        print(f"{'alternates':18s} individual {alternate_plan(args.paint, art):4d}")
         return
     found = catalogue(copper_canvas.Sources())
     names = write_plans(found, args.out)

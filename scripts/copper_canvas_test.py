@@ -618,5 +618,35 @@ class PlanTest(unittest.TestCase):
         self.assertEqual(smaller.tags["targets"], ["a:item/cog", "a:item/gear"])
 
 
+class AlternatesTest(unittest.TestCase):
+    def test_match_mean_brings_an_alternative_to_the_original_brightness(self):
+        from PIL import Image
+        bright = Image.new("RGBA", (4, 4), (132, 120, 110, 255))
+        original = Image.new("RGBA", (4, 4), (110, 120, 132, 255))
+        self.assertEqual(copper_canvas.match_mean(bright, original).getpixel((1, 1)), (110, 120, 132, 255))
+
+    def test_a_single_model_variant_becomes_a_weighted_choice_with_copied_models(self):
+        state = {"variants": {"": {"model": "minecraft:block/stone_bricks"}}}
+        models = {"minecraft:block/stone_bricks": {"parent": "minecraft:block/cube_all",
+                                                    "textures": {"all": "minecraft:block/stone_bricks"}}}
+        new, made = copper_canvas.alternate_states(state, models, "minecraft:block/stone_bricks",
+                                                   [("minecraft:block/stone_bricks_alt1", 3), ("minecraft:block/stone_bricks_alt2", 2)], 6)
+        self.assertEqual(new["variants"][""], [{"model": "minecraft:block/stone_bricks", "weight": 6},
+                                               {"model": "minecraft:block/stone_bricks_alt1", "weight": 3},
+                                               {"model": "minecraft:block/stone_bricks_alt2", "weight": 2}])
+        self.assertEqual(made["minecraft:block/stone_bricks_alt2"],
+                         {"parent": "minecraft:block/cube_all", "textures": {"all": "minecraft:block/stone_bricks_alt2"}})
+
+    def test_rotations_are_kept_and_other_models_and_weighted_states_are_left(self):
+        state = {"variants": {"axis=x": {"model": "block/log", "x": 90, "y": 90}, "axis=y": {"model": "block/other"},
+                              "axis=z": [{"model": "block/log"}, {"model": "block/log", "y": 180}]}}
+        models = {"minecraft:block/log": {"textures": {"side": "block/log"}}, "minecraft:block/other": {"textures": {"all": "block/x"}}}
+        new, made = copper_canvas.alternate_states(state, models, "minecraft:block/log", [("minecraft:block/log_b", 1)], 4)
+        self.assertEqual(new["variants"]["axis=x"][1], {"model": "minecraft:block/log_b", "x": 90, "y": 90, "weight": 1})
+        self.assertEqual(new["variants"]["axis=y"], {"model": "block/other"})
+        self.assertEqual(new["variants"]["axis=z"], state["variants"]["axis=z"])
+        self.assertEqual(list(made), ["minecraft:block/log_b"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,15 @@
+{
+  "_about": "Weighted alternative paintings of one texture, picked per block by the game (#504 pilot, Lumina's follow-up). The pack writes each painted alternative, a copy of each model that names the texture with the alternative in its place, and the block's blockstate as a weighted choice. 'weight' is the original painting's share; each alternative names its master and its share. 'variant' is added to the alternative's request as its own words; the original painting goes along as the style anchor, so courses, mortar, palette and brightness stay its own.",
+  "minecraft:block/stone_bricks": {
+    "block": "minecraft:stone_bricks",
+    "weight": 6,
+    "alternates": [
+      {"name": "minecraft:block/stone_bricks_alt1", "weight": 3,
+       "variant": "the same block painted again for variety on large walls. Keep the brick courses and mortar joints exactly where the guide and the anchor painting have them, and the same palette and brightness. Arrange the small stones inside each brick differently from the anchor painting, so neighbouring blocks don't repeat the same pebbles."},
+      {"name": "minecraft:block/stone_bricks_alt2", "weight": 2,
+       "variant": "the same block painted again for variety on large walls. Keep the brick courses and mortar joints exactly where the guide and the anchor painting have them, and the same overall palette and brightness. Arrange the small stones inside each brick differently, and give one or two bricks a faintly warmer or bluer mineral tone, kept subtle."},
+      {"name": "minecraft:block/stone_bricks_alt3", "weight": 1,
+       "variant": "the same block painted again for variety on large walls. Keep the brick courses and mortar joints exactly where the guide and the anchor painting have them, and the same palette and brightness. Arrange the small stones inside each brick differently, and soften two or three brick corners with light edge wear. No cracks, moss or damage: this is ordinary stone brick, not the cracked or mossy block."}
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+ "about": "Weighted alternatives from alternates.json (#504 pilot), written by catalog.py --paint: each paints the texture's guide again with its present painting as style anchor and its own words, saved under its own name.",
+ "jobs": [
+  {
+   "target": "minecraft:block/stone_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/stone_bricks",
+   "variant": "the same block painted again for variety on large walls. Keep the brick courses and mortar joints exactly where the guide and the anchor painting have them, and the same palette and brightness. Arrange the small stones inside each brick differently from the anchor painting, so neighbouring blocks don't repeat the same pebbles.",
+   "save_as": "minecraft:block/stone_bricks_alt1",
+   "anchors": [
+    "minecraft:block/stone_bricks"
+   ],
+   "individual": true
+  },
+  {
+   "target": "minecraft:block/stone_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/stone_bricks",
+   "variant": "the same block painted again for variety on large walls. Keep the brick courses and mortar joints exactly where the guide and the anchor painting have them, and the same overall palette and brightness. Arrange the small stones inside each brick differently, and give one or two bricks a faintly warmer or bluer mineral tone, kept subtle.",
+   "save_as": "minecraft:block/stone_bricks_alt2",
+   "anchors": [
+    "minecraft:block/stone_bricks"
+   ],
+   "individual": true
+  },
+  {
+   "target": "minecraft:block/stone_bricks",
+   "kind": "guided",
+   "object": "minecraft:block/stone_bricks",
+   "variant": "the same block painted again for variety on large walls. Keep the brick courses and mortar joints exactly where the guide and the anchor painting have them, and the same palette and brightness. Arrange the small stones inside each brick differently, and soften two or three brick corners with light edge wear. No cracks, moss or damage: this is ordinary stone brick, not the cracked or mossy block.",
+   "save_as": "minecraft:block/stone_bricks_alt3",
+   "anchors": [
+    "minecraft:block/stone_bricks"
+   ],
+   "individual": true
+  }
+ ]
+}

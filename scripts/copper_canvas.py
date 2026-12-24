@@ -361,6 +361,8 @@ def build(entry, library, sources, words, art=None):
         parts += [text for _, _, _, text in (art or Art(ART)).rules(entry["object"], entry["target"])]
     else:
         parts.append("Subject: " + entry["brief"])
+    if entry.get("variant"):  # an alternative painting of the same texture, for weighted models (alternates.json)
+        parts.append("Alternative: " + entry["variant"])
     size = {"door": "1024x1536", "panorama": "1536x1024"}.get(kind, "1024x1024")
     job = canvas.Job(prompt=" ".join(parts), quality=entry.get("quality", "high"), images=images, size=size,
                      tags={"target": target, "kind": kind})
@@ -760,7 +762,8 @@ def keep(done, job, plan_name, library, sources, words, art, verb, out=None):
     """Save a unit's finished masters with the record of what painted them; with out, into that folder (one
     sub-folder per sheet or single request) instead of the library's masters, so trials never replace a master."""
     for master, record, resource, entry in done:
-        record.update(job=job.name(), origin=sources.origin(resource) if sources.has(resource) else None,
+        resource = entry.get("save_as", resource)  # an alternative painting keeps its own master beside the texture's
+        record.update(job=job.name(), origin=sources.origin(entry["target"]) if sources.has(entry["target"]) else None,
                       plan=plan_name, style=words["style_id"], object=entry.get("object"), target=entry["target"],
                       prompt_sha256=sha(job.prompt.encode("utf-8")), resource=resource,
                       rules=recorded_rules(entry, words, art, on_sheet="cell" in record))
@@ -934,14 +937,126 @@ def painting(resource, library, sources, recolored, depth=0):
     return image, dict(found[1], alpha=target.getchannel("A").getextrema()[0] < 255)
 
 
+ALTERNATES = ART / "alternates.json"
+
+
+def _ref(name):
+    return name if ":" in name else "minecraft:" + name
+
+
+def alternate_states(state, models, texture, alternates, weight):
+    """A blockstate whose variants pick among a texture's painting and its alternatives by weight (#504 pilot).
+
+    STATE is the game's blockstate, MODELS the game's model JSON by model name for every model it names, TEXTURE
+    the texture the alternatives replace, ALTERNATES [(texture name, weight)], WEIGHT the original's. A variant
+    whose model names TEXTURE becomes a weighted list keeping its rotation; each alternative gets a copy of that
+    model naming the alternative instead. Returns (state, {model name: model JSON}); multipart states are left as
+    they are."""
+    new_models = {}
+
+    def swap(entry):
+        model = _ref(entry.get("model", ""))
+        found = models.get(model) or {}
+        if texture not in {_ref(v) for v in (found.get("textures") or {}).values() if isinstance(v, str) and not v.startswith("#")}:
+            return entry
+        choices = [dict(entry, weight=weight)]
+        for alt, alt_weight in alternates:
+            suffix = alt.split("/")[-1][len(texture.split("/")[-1]) + 1:] or alt.split("/")[-1]
+            name = f"{model}_{suffix}"  # stone_bricks + stone_bricks_alt1 -> model block/stone_bricks_alt1
+            new_models[name] = dict(found, textures={k: (alt if isinstance(v, str) and _ref(v) == texture else v)
+                                                     for k, v in found["textures"].items()})
+            choices.append(dict(entry, model=name, weight=alt_weight))
+        return choices
+
+    if "variants" not in state:
+        return state, {}
+    variants = {}
+    for key, value in state["variants"].items():
+        if isinstance(value, dict):
+            variants[key] = swap(value)
+        else:
+            variants[key] = value  # already weighted by the game: left as it is
+    return dict(state, variants=variants), new_models
+
+
+def match_mean(image, like):
+    """IMAGE with each colour channel scaled so its mean over opaque pixels is LIKE's: an alternative painting that
+    came back a little brighter or bluer would show as lighter blocks scattered through a wall."""
+    image, like = image.convert("RGBA"), like.convert("RGBA")
+    bands = []
+    alpha = image.getchannel("A")
+    for n in range(3):
+        mine = sum(v * c for v, c in enumerate(image.getchannel(n).histogram(alpha)))
+        theirs = sum(v * c for v, c in enumerate(like.getchannel(n).histogram(like.getchannel("A"))))
+        count_mine = max(1, sum(image.getchannel(n).histogram(alpha)))
+        count_theirs = max(1, sum(like.getchannel(n).histogram(like.getchannel("A"))))
+        gain = (theirs / count_theirs) / max(1e-6, mine / count_mine)
+        bands.append(image.getchannel(n).point(lambda v, g=gain: min(255, round(v * g))))
+    return Image.merge("RGBA", bands + [alpha])
+
+
+def write_alternates(out, size, library, sources, path=ALTERNATES):
+    """Write each painted alternative texture, its models and the weighted blockstate. Returns the count of
+    alternative textures written and the names alternates.json gives (painted or not)."""
+    path = Path(path)
+    if not path.is_file():
+        return 0, set()
+    spec = json.loads(path.read_text(encoding="utf-8"))
+    written, names = 0, set()
+    for texture, entry in spec.items():
+        if texture.startswith("_"):
+            continue
+        names |= {alt["name"] for alt in entry["alternates"]}
+        painted = [alt for alt in entry["alternates"] if library.master_path(alt["name"]).is_file()]
+        if not painted:
+            continue
+        source = sources.image(texture)
+        width = source.width * size // 16
+        found = painting(texture, library, sources, {})
+        original = edition(found[0], found[1], width, source) if found else None
+        for alt in painted:
+            master = library.master_path(alt["name"])
+            record = json.loads(master.with_suffix(".json").read_text(encoding="utf-8"))
+            image = edition(Image.open(master), record, width, source)
+            if original is not None:  # same palette and brightness as the painting it stands beside on a wall
+                image = match_mean(image, original)
+            target = out / Sources.entry(alt["name"])
+            target.parent.mkdir(parents=True, exist_ok=True)
+            image.save(target)
+            written += 1
+        namespace, block = entry["block"].split(":", 1)
+        state = json.loads(sources.raw(f"assets/{namespace}/blockstates/{block}.json"))
+        models = {}
+        for value in (state.get("variants") or {}).values():
+            for item in value if isinstance(value, list) else [value]:
+                model = _ref(item["model"])
+                ns, rest = model.split(":", 1)
+                models[model] = json.loads(sources.raw(f"assets/{ns}/models/{rest}.json"))
+        state, new_models = alternate_states(state, models, texture, [(a["name"], a["weight"]) for a in painted],
+                                             entry.get("weight", 1))
+        for model, data in new_models.items():
+            ns, rest = model.split(":", 1)
+            target = out / f"assets/{ns}/models/{rest}.json"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        target = out / f"assets/{namespace}/blockstates/{block}.json"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(state, indent=2), encoding="utf-8")
+    return written, names
+
+
 def pack(args):
     library, sources = canvas.Library(), Sources()
     out = Path(args.out)
     written = 0
     skipped = []
     variants = {} if getattr(args, "no_variants", False) else variant_bases(library, sources)
+    alternates, alternate_names = (0, set()) if getattr(args, "no_alternates", False) or args.only else \
+        write_alternates(out, args.size, library, sources)
     for record, path in masters(library, args.only):
         resource = record["resource"]
+        if resource in alternate_names:
+            continue  # written with its weighted blockstate above
         if not sources.has(resource) or animated(resource, sources):
             # Only textures the game draws, and only still ones: an animated texture keeps the game's own frames.
             skipped.append(resource)
@@ -1005,6 +1120,7 @@ def pack(args):
                                                 indent=2), encoding="utf-8")
     print(f"{written} textures at {args.size} px in {out}" + (f" ({composed} item frames composed)" if composed else "")
           + (f" ({len(variants)} variants share their family's painting)" if variants else "")
+          + (f" ({alternates} weighted alternatives)" if alternates else "")
           + (f"; left to the game: {', '.join(skipped)}" if skipped else ""))
     return 0
 
@@ -1119,6 +1235,7 @@ def main(argv=None):
     p.add_argument("--only", nargs="+")
     p.add_argument("--name", default="pilot")
     p.add_argument("--no-variants", action="store_true", help="paint each near-identical variant from its own master")
+    p.add_argument("--no-alternates", action="store_true", help="leave out the weighted alternatives of alternates.json")
     p = sub.add_parser("review")
     p.add_argument("out")
     p.add_argument("--only", nargs="+")
