@@ -32,6 +32,7 @@ public final class WorldEditHelpCommands {
                 "Direct or under /we shape: /we sphere, /we ellipsoid, /we cyl|cylinder, /we cone, /we pyramid",
                 "Flags: --hollow [thickness] and --at <x y z> in either order",
                 "/we frustum <pat> <radius> <topRadius> <height>, /we torus <pat> <radius> <tubeRadius> [x|y|z] (same flags)",
+                "/we dome <pat> <radius> or <rx> <rz> <height>, /we helix <pat> <radius> <pitch> <height> [cw|ccw] (same flags)",
                 "/we arch <pat> <radius> <height> <depth> [dir] [--thickness <t>] [--at <x y z>]",
                 "/we shape line <pat> <len> [dir] [--thickness <t>] [--at <x y z>]",
                 "/we line <pat> [--thickness <t>] (cuboid diagonal or poly/convex polyline)",
@@ -74,7 +75,7 @@ public final class WorldEditHelpCommands {
         source.sendSuccess(() -> Component.literal(
                 "WorldEdit topics: " + String.join(", ", TOPICS.keySet()) + " (use /we help <topic>)."), false);
         source.sendSuccess(() -> Component.literal(
-                "Common: /we cyl, /we cone, /we pyramid, /we frustum, /we arch, /we torus, /we sphere, /we walls, /we line, /we curve, "
+                "Common: /we cyl, /we cone, /we pyramid, /we frustum, /we arch, /we torus, /we dome, /we helix, /we sphere, /we walls, /we line, /we curve, "
                         + "/we fill, /we drain, /we smooth, /we copy, /we cut, /we paste, /we undo."), false);
         return 1;
     }

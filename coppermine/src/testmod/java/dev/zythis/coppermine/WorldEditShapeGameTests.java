@@ -924,4 +924,132 @@ public class WorldEditShapeGameTests {
         h.assertTrue(solid(h, base, from, to).isEmpty(), "an unauthorized shape placed blocks");
         h.succeed();
     }
+
+    /** #397: a dome is the upper half of an ellipsoid; hollow is a closed roof surface with the base open. */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void aDomeIsHalfAnEllipsoidOpenBelow(GameTestHelper h) {
+        int[][] sizes = {{5, 5, 6}, {7, 4, 5}, {6, 6, 3}, {3, 5, 10}, {1, 1, 2}, {4, 4, 1}};
+        for (var size : sizes) {
+            int rx = size[0], rz = size[1], height = size[2];
+            var name = rx + " by " + rz + " by " + height + " dome";
+            var listed = WorldEditShapeOps.domeCells(rx, rz, height, 0);
+            var solid = new HashSet<>(listed);
+            h.assertTrue(solid.size() == listed.size(), "the " + name + " lists a cell twice");
+            for (int x = -rx - 1; x <= rx + 1; x++) for (int y = -1; y <= height; y++) for (int z = -rz - 1; z <= rz + 1; z++) {
+                double off = Math.pow(x / (rx + 0.5), 2) + Math.pow(y / (height - 0.5), 2) + Math.pow(z / (rz + 0.5), 2);
+                if (Math.abs(off - 1) < 1e-9) continue; // exactly on the edge: floating point can't say
+                h.assertTrue(solid.contains(new BlockPos(x, y, z)) == (y >= 0 && off < 1), "the " + name + " is wrong at " + x + "," + y + "," + z);
+            }
+            for (int x = -rx; x <= rx; x++) for (int z = -rz; z <= rz; z++)
+                h.assertTrue(solid.contains(new BlockPos(x, 0, z)) == inEllipse(x, z, rx, rz), "the " + name + "'s base doesn't fit a cylinder at " + x + "," + z);
+            h.assertTrue(solid.contains(new BlockPos(0, height - 1, 0)), "the " + name + " is short of its height");
+            var shell1 = new HashSet<>(WorldEditShapeOps.domeCells(rx, rz, height, 1));
+            for (int thickness = 1; thickness < Math.min(height, Math.min(rx, rz)); thickness++)
+                verifyRoofDepth(h, name, rx, rz, height, thickness, solid, shell1, new HashSet<>(WorldEditShapeOps.domeCells(rx, rz, height, thickness)));
+            h.assertTrue(new HashSet<>(WorldEditShapeOps.domeCells(rx, rz, height, Integer.MAX_VALUE)).equals(solid), "a very thick " + name + " is not solid");
+        }
+        h.assertTrue(WorldEditShapeOps.domeCells(3, 3, 0, 0).isEmpty(), "a dome without height placed blocks");
+        h.succeed();
+    }
+
+    /** #397: a helix climbs one pitch a turn from due east, either way round, as steps a player can walk. */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void aHelixClimbsOnePitchEachTurn(GameTestHelper h) {
+        int[][] sizes = {{5, 6, 14, 2}, {5, 6, 14, 0}, {3, 4, 9, 1}, {8, 5, 5, 3}, {4, 7, 3, 4}, {2, 1, 3, 1}};
+        for (var size : sizes) {
+            int radius = size[0], pitch = size[1], height = size[2], width = size[3];
+            boolean well = width > 0 && width < radius;
+            var name = radius + " radius, " + pitch + " pitch, " + height + " high, " + width + " wide helix";
+            var listed = WorldEditShapeOps.helixCells(radius, pitch, height, false, width);
+            var cells = new HashSet<>(listed);
+            h.assertTrue(cells.size() == listed.size(), "the " + name + " lists a cell twice");
+            for (int x = -radius - 1; x <= radius + 1; x++) for (int z = -radius - 1; z <= radius + 1; z++) {
+                boolean column = inEllipse(x, z, radius, radius) && !(well && inEllipse(x, z, radius - width, radius - width));
+                double climbed = (Math.toDegrees(Math.atan2(z, x)) + 360) % 360 / 360 * pitch;
+                boolean edge = Math.abs(climbed - Math.rint(climbed)) < 1e-9; // floating point can't say which step
+                for (int y = -1; y <= height; y++) {
+                    boolean expected = column && y >= 0 && y < height
+                        && (x == 0 && z == 0 || Math.floorMod(y, pitch) == (int) (edge ? Math.rint(climbed) % pitch : climbed));
+                    h.assertTrue(cells.contains(new BlockPos(x, y, z)) == expected, "the " + name + " is wrong at " + x + "," + y + "," + z);
+                }
+            }
+            h.assertTrue(cells.contains(new BlockPos(radius, 0, 0)), "the " + name + " doesn't start due east");
+            var mirrored = new HashSet<BlockPos>();
+            for (var cell : cells) mirrored.add(new BlockPos(cell.getX(), cell.getY(), -cell.getZ()));
+            h.assertTrue(new HashSet<>(WorldEditShapeOps.helixCells(radius, pitch, height, true, width)).equals(mirrored),
+                "the counterclockwise " + name + " is not its mirror image");
+        }
+        // Due south is a quarter turn clockwise from due east.
+        var quarters = WorldEditShapeOps.helixCells(5, 4, 4, false, 1);
+        h.assertTrue(quarters.contains(new BlockPos(0, 1, 5)) && quarters.contains(new BlockPos(-5, 2, 0)) && quarters.contains(new BlockPos(0, 3, -5))
+            && WorldEditShapeOps.helixCells(5, 4, 4, true, 1).contains(new BlockPos(0, 1, -5)), "the quarter turns are off a step");
+        // Every step of a ramp two wide is one block up or down from the next.
+        var ramp = new HashSet<>(WorldEditShapeOps.helixCells(5, 6, 14, false, 2));
+        var walked = new HashSet<>(Set.of(new BlockPos(5, 0, 0)));
+        var queue = new ArrayDeque<BlockPos>(walked);
+        while (!queue.isEmpty()) {
+            var at = queue.poll();
+            for (var d : Direction.Plane.HORIZONTAL) for (int up = -1; up <= 1; up++) {
+                var next = at.relative(d).above(up);
+                if (ramp.contains(next) && walked.add(next)) queue.add(next);
+            }
+        }
+        h.assertTrue(walked.equals(ramp), "part of the ramp can't be walked to");
+        h.assertTrue(WorldEditShapeOps.helixCells(3, 0, 5, false, 0).isEmpty(), "a helix without a pitch placed blocks");
+        h.assertTrue(WorldEditShapeOps.helixCells(3, Integer.MAX_VALUE, 2, false, 1).contains(new BlockPos(3, 0, 0)), "a huge pitch lost the first step");
+        h.succeed();
+    }
+
+    /** #397: dome and helix build their geometry direct and under shape, take their flags in either order, and undo. */
+    @GameTest(template = "works_lot", timeoutTicks = 60)
+    public static void domeAndHelixCommandsBuildTheGeometryAndUndo(GameTestHelper h) throws Exception {
+        var p = editor(h, "DomeMaker");
+        var base = new BlockPos(12, 6, 12);
+        var from = new BlockPos(5, 1, 5);
+        var to = new BlockPos(19, 12, 19);
+        clear(h, from, to);
+        var at = " --at " + xyz(h.absolutePos(base));
+        var built = new java.util.LinkedHashMap<String, List<BlockPos>>();
+        built.put("we dome stone 5" + at, WorldEditShapeOps.domeCells(5, 5, 6, 0));
+        built.put("we shape dome stone 4 --hollow" + at, WorldEditShapeOps.domeCells(4, 4, 5, 1));
+        built.put("we dome stone 6 4 5" + at + " --hollow 2", WorldEditShapeOps.domeCells(6, 4, 5, 2));
+        built.put("we helix stone 4 5 6" + at, WorldEditShapeOps.helixCells(4, 5, 6, false, 0));
+        built.put("we shape helix stone 5 4 6 ccw --hollow 2" + at, WorldEditShapeOps.helixCells(5, 4, 6, true, 2));
+        built.put("we helix stone 3 3 6 cw" + at + " --hollow", WorldEditShapeOps.helixCells(3, 3, 6, false, 1));
+        for (var entry : built.entrySet()) {
+            h.assertTrue(run(p, entry.getKey()) == 1, "/" + entry.getKey() + " failed");
+            h.assertTrue(solid(h, base, from, to).equals(new HashSet<>(entry.getValue())), "/" + entry.getKey() + " differs from its geometry");
+            h.assertTrue(run(p, "worldedit undo") == 1 && solid(h, base, from, to).isEmpty(), "undo left part of /" + entry.getKey());
+        }
+        h.succeed();
+    }
+
+    /** #397: dome and helix refuse oversized and overflowing sizes, and players without the wand. */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void domeAndHelixRespectLimitsAndWandAccess(GameTestHelper h) throws Exception {
+        var p = editor(h, "DomeLimits");
+        var from = new BlockPos(0, 1, 0);
+        var to = new BlockPos(7, 5, 7);
+        clear(h, from, to);
+        var base = new BlockPos(3, 1, 3);
+        var at = " --at " + xyz(h.absolutePos(base));
+        int max = Integer.MAX_VALUE;
+        for (var command : List.of("dome stone 500", "dome stone " + max, "dome stone 500 500 500", "dome stone " + max + " " + max + " " + max,
+                "helix stone 500 4 500", "helix stone " + max + " " + max + " " + max + " ccw"))
+            h.assertTrue(run(p, "we " + command + at) == 0, "/we " + command + " was allowed");
+        h.assertTrue(solid(h, base, from, to).isEmpty(), "a refused shape placed blocks");
+
+        var noWand = CopperlineGameTests.actor(h.getLevel(), new GameProfile(UUID.randomUUID(), "NoWandDome"));
+        for (var command : List.of("dome stone 2", "helix stone 2 3 3")) {
+            boolean rejected = false;
+            try {
+                run(noWand, "we " + command + at);
+            } catch (CommandSyntaxException expected) {
+                rejected = true;
+            }
+            h.assertTrue(rejected, "a player without a WorldEdit Wand ran /we " + command);
+        }
+        h.assertTrue(solid(h, base, from, to).isEmpty(), "an unauthorized shape placed blocks");
+        h.succeed();
+    }
 }

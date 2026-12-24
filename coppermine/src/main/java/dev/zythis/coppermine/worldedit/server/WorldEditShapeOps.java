@@ -645,6 +645,89 @@ public final class WorldEditShapeOps {
         return left <= 0 || left * left <= 64L * radius * radius * flat;
     }
 
+    /** A dome standing on its base, centered on {@code baseCenter} (#397). See {@link #domeCells}. */
+    public static EditOperation dome(
+            ServerLevel level,
+            BlockPos baseCenter,
+            int rx,
+            int rz,
+            int height,
+            BlockPattern pattern,
+            RandomSource random,
+            int shellThickness) {
+        return applyCells(level, baseCenter, domeCells(rx, rz, height, shellThickness), pattern, random);
+    }
+
+    /**
+     * The cells of a dome as offsets from its base center, base layer first (#397): the upper half of the ellipsoid of
+     * radii {@code rx}, {@code height - 1} and {@code rz} ({@link #inRoundedEllipsoid}), {@code height} layers with the
+     * base. A height of {@code radius + 1} is a half sphere. Hollow is the roof surface of a cone
+     * ({@link #coneCells(int, int, int, int)}): closed above and around whatever the slope, with the base open.
+     */
+    public static List<BlockPos> domeCells(int rx, int rz, int height, int shellThickness) {
+        return roofShellCells(rx, rz, height, shellThickness, false,
+                (x, y, z) -> y >= 0 && y < height && inRoundedEllipsoid(x, y, z, rx, height - 1, rz));
+    }
+
+    /** A spiral ramp standing on {@code baseCenter} (#397). See {@link #helixCells}. */
+    public static EditOperation helix(
+            ServerLevel level,
+            BlockPos baseCenter,
+            int radius,
+            int pitch,
+            int height,
+            boolean counterclockwise,
+            BlockPattern pattern,
+            RandomSource random,
+            int width) {
+        return applyCells(level, baseCenter, helixCells(radius, pitch, height, counterclockwise, width), pattern, random);
+    }
+
+    /**
+     * The cells of a spiral ramp as offsets from its base center, base layer first (#397). Within the circle of
+     * {@code radius}, every column has one block per turn. The ramp starts at the bottom due east and climbs
+     * {@code pitch} blocks in each full turn, clockwise as seen from above unless {@code counterclockwise}, up to
+     * {@code height} layers.
+     *
+     * <p>{@code width <= 0} fills the steps in to the center, around a center post for the full height. A positive
+     * width keeps only the outer {@code width} blocks, measured as a hollow cylinder's wall, and leaves a well.
+     */
+    public static List<BlockPos> helixCells(int radius, int pitch, int height, boolean counterclockwise, int width) {
+        List<BlockPos> cells = new ArrayList<>();
+        if (radius <= 0 || pitch <= 0 || height <= 0) {
+            return cells;
+        }
+        int well = width > 0 && radius > width ? radius - width : -1;
+        for (int z = -radius; z <= radius; z++) {
+            for (int x = -radius; x <= radius; x++) {
+                if (!inRoundedEllipse(x, z, radius, radius) || inRoundedEllipse(x, z, well, well)) {
+                    continue;
+                }
+                if (x == 0 && z == 0) {
+                    for (int y = 0; y < height; y++) {
+                        cells.add(new BlockPos(0, y, 0));
+                    }
+                    continue;
+                }
+                for (long y = helixStep(x, z, pitch, counterclockwise); y < height; y += pitch) {
+                    cells.add(new BlockPos(x, (int) y, z));
+                }
+            }
+        }
+        cells.sort(java.util.Comparator.comparingInt(BlockPos::getY));
+        return cells;
+    }
+
+    /** How high the first turn has climbed at {@code (x, z)}: 0 due east, up to {@code pitch - 1}. South is +Z, so the angle from +X toward +Z is clockwise from above. */
+    static int helixStep(int x, int z, int pitch, boolean counterclockwise) {
+        double turn = Math.atan2(counterclockwise ? -z : z, x) / (2 * Math.PI);
+        if (turn < 0) {
+            turn += 1;
+        }
+        // The nudge keeps exact quarters, such as due south, from rounding down a step.
+        return Math.min(pitch - 1, (int) (turn * pitch + 1.0e-6));
+    }
+
     private static final long MIN_HORIZONTAL = -30_000_000L;
     private static final long MAX_HORIZONTAL = 29_999_999L;
 

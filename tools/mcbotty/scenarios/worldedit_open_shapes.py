@@ -43,7 +43,7 @@ VIEWS = {"chimney": (-52, 8, 20, 180, 8), "cooling": (-32, 10, 24, 180, 5), "coo
          "cut-tube": (63, 4, 9, 135, 18)}
 
 
-def run(session, world):
+def run(session, world, shapes=SHAPES, extra=EXTRA, views=VIEWS):
     if world:
         session.create_world("397")
     report = {}
@@ -52,21 +52,21 @@ def run(session, world):
         time.sleep(0.2)
     session.act("setup", "command", f"tp @s 0.5 {Y + 1} 0.5 180 0")
     time.sleep(3)
-    for command in SHAPES:
+    for command in shapes:
         mark = session.chat_mark()
         session.act("shape", "command", command)
         time.sleep(0.8)
         report[command] = session.chat_since(mark)
-    for command in EXTRA:
+    for command in extra:
         session.act("extra", "command", command)
     session.act("setup", "command", "gamemode spectator")
     session.act("setup", "raw-key", "key.keyboard.f1", "click")
-    for name, (x, up, z, yaw, pitch) in VIEWS.items():
+    for name, (x, up, z, yaw, pitch) in views.items():
         session.act(name, "command", f"tp @s {x + 0.5} {Y + up} {z + 0.5} {yaw} {pitch}")
         session.frame(name, 20)
     session.act("undo", "command", "gamemode creative")
     report["undo"] = []
-    for _ in SHAPES:
+    for _ in shapes:
         mark = session.chat_mark()
         session.act("undo", "command", "we undo")
         time.sleep(0.8)
