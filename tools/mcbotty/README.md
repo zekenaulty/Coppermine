@@ -34,6 +34,14 @@ The first run was a blind before/after test of #454. McBotty identified the fixe
 ## Set up the bridge once
 Build MineClient Bridge from reviewed source, pinned at commit `d825eb5` (mod 1.1.8), outside this checkout. Use its own Gradle with JDK 21, and pass the resulting `mineclient-bridge-neoforge-1.21.1-1.1.8.jar` to `prepare`. Don't use prebuilt jars from elsewhere. The source review is on #401.
 
+Dragging needs our small patch on top of that commit (#553). In the bridge's own folder, run this before building, and pass `mineclient-bridge-neoforge-1.21.1-1.1.8+drag1.jar` instead:
+
+```
+git apply <checkout>/tools/mcbotty/bridge/screen-hold.patch
+```
+
+Everything else works the same with or without it. Without it, `Session.drag` stops and names the patch.
+
 ## A run
 From the checkout root, using the pilot names as an example:
 
@@ -134,6 +142,16 @@ python tools/mcbotty/scenarios/two_players.py --alpha runs/qa-client-alpha --bra
 - **Restarts.** A scenario can stop the server through RCON, or with a function that stops it a set number of ticks after something else, and launch it again. The clients see a disconnect screen, and `join_server` brings them back.
 - **A server that hangs while stopping.** Once in two-player run 2, a stop that came half a second after a player teleported into fresh terrain spun in "Saving worlds" for good (see `docs/evidence/two-players-263-387`). `two_players.py` waits three minutes after a stop. If the server still answers, it records who the server still lists and a thread dump (`jstack`, from `PATH` or `JAVA_HOME`), and ends the process. That process is found by holding both the folder's game port and its RCON port on loopback (`rcon.server_process`). Players were saved before the hang; chunks since the last autosave are lost.
 
+### Dragging
+`ui.Session.drag(step, points, button=0, at=None)` drags on the open screen:
+
+- It presses at the first point, moves through the rest with the button held, a few game ticks per leg, and releases at the last. Points are screen coordinates, as `widgets` reports them, at any GUI scale.
+- `at(index, hold)` runs at each point before the release, for frames and checks.
+- It returns the drag events the screen was sent. If there were none, or the screen closed under the drag, it raises `NoDrag`.
+- If `at` raises, the button is let go first. That is still a release: Minecraft finishes the drag over the cells already passed.
+
+The press goes through Minecraft's `MouseHandler` (`mouse hold`), which then makes the drag events itself. Nothing sets a slot or a scrollbar. The bridge also lets go when the screen changes, on `release-all`, and after 30 seconds without a mouse request. `status` shows all this under `mouse.screen_hold`. `scenarios/belt_drag.py` is the worked example.
+
 Useful CLI commands while writing a scenario:
 - `widgets` lists the open screen's buttons with their positions.
 - `state` gives the player, the crosshair target and the world tick.
@@ -143,7 +161,7 @@ Each action is appended to `actions.jsonl` in the evidence folder.
 
 ## Known limits
 - **Window size is set at launch.** The window opens at 854×480 (GUI 427×240 at scale 2) unless `launch --window` asks for another size, and nothing in the bridge changes it. `belt_panels.py` resizes it through X11 on Linux. Compare frames only between runs at the same size.
-- **No dragging inside a screen.** `mouse down`, `move` and `up` press and release, but the screen gets no drag events, and the bridge has no drag action. A stack is not spread over cells and a scrollbar thumb does not follow, yet every call reports success.
+- **`mouse down`, `move`, `up` is not a drag.** The bridge calls the screen's press and release itself, so Minecraft never knows a button is down: a stack is not spread over cells and a scrollbar thumb does not follow, yet every call reports success. Use `Session.drag`, below.
 - **Ports.** The template's bridge port is 38121. A second client needs `prepare --port`, or the two collide.
 - **No world snapshots yet.** A run starts from a fresh world. Restoring saved test worlds belongs to #446.
 - **Possible gaps in screen coverage.** Screens without widget labels may need positions from `widgets`. Text the bridge does not expose has to be read from frames.
