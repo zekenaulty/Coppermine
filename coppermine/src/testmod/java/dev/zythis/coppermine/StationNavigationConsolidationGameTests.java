@@ -54,6 +54,23 @@ public final class StationNavigationConsolidationGameTests {
         var old=p.containerMenu;packet(h,p,destination.action());view(h,p,destination,expected);
         if(old!=p.containerMenu)h.assertTrue(!old.clickMenuButton(p,destination.action()),"Closed station menu navigated again");
     }
+    /** The Station tab reopens the last task, and falls back when this station lacks it (#546). */
+    @GameTest(template="test_room")
+    public static void stationTabReopensTheLastTaskWhereItExists(GameTestHelper h){
+        var viewer=h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL); // Not a ServerPlayer, so it reads the synced mirror.
+        var state=new StationNavigationState(null,viewer,()->null,()->ItemStack.EMPTY,()->WORKBENCH,destination->false);
+        state.data().set(0,mask(WORKBENCH,RESERVES,REFINE,SMELT,FLUIDS,ENGINES,EQUIPMENT,CHANNELS));
+        h.assertTrue(!state.known()&&state.current()==WORKBENCH,"An unsynced view would be remembered as a Workbench visit");
+        for(var top:List.of(RESERVES,FLUIDS,ENGINES,PRODUCTION)){
+            state.data().set(1,top.ordinal());
+            for(var last:List.of(WORKBENCH,REFINE,SMELT,EQUIPMENT,CHANNELS))
+                h.assertTrue(state.known()&&state.task(last)==last,top+" did not lead back to "+last);
+            var fallback=top==FLUIDS||top==ENGINES?REFINE:WORKBENCH;
+            h.assertTrue(state.task(null)==fallback&&state.task(GOLEMS)==fallback,top+" has the wrong default task");
+        }
+        state.data().set(0,mask(WORKBENCH,RESERVES,FLUIDS));state.data().set(1,FLUIDS.ordinal());
+        h.assertTrue(state.task(SMELT)==WORKBENCH,"A station without a refinery led to one");h.succeed();
+    }
     private static ItemStack belt(){
         var b=new ItemStack(BeltContent.BELT.get());BeltContent.identify(b);
         var data=BeltContent.read(b);data.putInt("Pages",1);BeltContent.write(b,data);return b;

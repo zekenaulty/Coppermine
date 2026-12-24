@@ -31,7 +31,8 @@ public final class StationNavigation {
     private final boolean compact;
     private int y,height,rows,headerX,portraitBottom,portraitSize;
     private int lastY=-1,lastPitch=-1;
-    private Destination refineryTask=REFINE;
+    /** Every view is a new screen, so the last task used outlives them all (#546). */
+    private static Destination lastTask;
     private boolean expanded;
     private int lastMask=-1;
     private Destination lastView;
@@ -49,8 +50,7 @@ public final class StationNavigation {
         var screen=Minecraft.getInstance().screen;
         compact=top<18||screen!=null&&screen.width<346&&top<69;
         station=StationUi.button(StationUi.text("capabilities","Station"),b->{
-            if((state.current()==FLUIDS||state.current()==ENGINES)&&state.available(refineryTask))send.accept(refineryTask.action());
-            else if(TOP.contains(state.current()))send.accept(WORKBENCH.action());
+            if(TOP.contains(state.current()))send.accept(state.task(lastTask).action());
             else {expanded=false;sync();}
         }).bounds(x,top,52,16).tooltip(Tooltip.create(Component.literal("Station · show workshop tasks"))).build();
         add.accept(station);
@@ -81,7 +81,7 @@ public final class StationNavigation {
     public void sync(){
         int mask=state.availableMask();var current=state.current();boolean enabled=mayNavigate.getAsBoolean();
         if(lastView!=current)expanded=EXTRA.contains(current);
-        if(current==REFINE||current==SMELT)refineryTask=current;
+        if(state.known()&&!TOP.contains(current))lastTask=current;
         if(lastMask==mask&&lastView==current&&lastEnabled==enabled&&lastExpanded==expanded)return;
         lastMask=mask;lastView=current;lastEnabled=enabled;lastExpanded=expanded;
         boolean inside=!TOP.contains(current);
