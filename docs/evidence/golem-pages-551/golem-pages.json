@@ -1,0 +1,62 @@
+{
+ "A artisan_golem": {
+  "screen": "ArtisanGolemScreen",
+  "overlaps": [],
+  "back": "BeltDockScreen",
+  "pass": true
+ },
+ "A mechanical_assembly_golem": {
+  "screen": "AssemblyGolemScreen",
+  "overlaps": [],
+  "back": "BeltDockScreen",
+  "pass": true
+ },
+ "A gardener_golem": {
+  "screen": "GardenerGolemScreen",
+  "overlaps": [],
+  "back": "BeltDockScreen",
+  "pass": true
+ },
+ "B artisan_golem": {
+  "screen": "ArtisanGolemScreen",
+  "overlaps": [],
+  "back": "BeltDockScreen",
+  "pass": true
+ },
+ "B mechanical_assembly_golem": {
+  "screen": "AssemblyGolemScreen",
+  "overlaps": [],
+  "back": "BeltDockScreen",
+  "pass": true
+ },
+ "B gardener_golem": {
+  "screen": "GardenerGolemScreen",
+  "overlaps": [],
+  "back": "BeltDockScreen",
+  "pass": true
+ },
+ "start": {
+  "pass": true
+ },
+ "C artisan_golem": {
+  "screen": "ArtisanGolemScreen",
+  "overlaps": [],
+  "back": "BeltDockScreen",
+  "pass": true
+ },
+ "C mechanical_assembly_golem": {
+  "screen": "AssemblyGolemScreen",
+  "overlaps": [],
+  "back": "BeltDockScreen",
+  "pass": true
+ },
+ "C gardener_golem": {
+  "screen": "GardenerGolemScreen",
+  "overlaps": [],
+  "back": "BeltDockScreen",
+  "pass": true
+ },
+ "stop": {
+  "pass": true
+ }
+}
