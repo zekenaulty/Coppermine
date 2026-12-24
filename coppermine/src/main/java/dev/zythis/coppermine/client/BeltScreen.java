@@ -264,7 +264,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         if(menu.hasRefinery())return label("reservoirs","Water %s / Lava %s mB",menu.water(),menu.lava());
         if(menu.editingFilters())return label("filter_hint", "Sample: set · Right-click: clear");
         if(menu.pages()==0)return label("drawer_hint", "Fit a Barrel Drawer.");
-        return label("storage_hint", "Left: stack · Right: one");
+        return label("storage_hint", "Left: stack · Right: half");
     }
 
     @Override protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {

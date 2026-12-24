@@ -1337,7 +1337,7 @@
   "gui.coppermine.belt.filter_hint": "Sample: set · Right-click: clear",
   "gui.coppermine.belt.drawer_hint": "Fit a Barrel Drawer.",
   "gui.coppermine.belt.drawer_location": "Use a Project Table's Equipment view.",
-  "gui.coppermine.belt.storage_hint": "Left: stack · Right: one",
+  "gui.coppermine.belt.storage_hint": "Left: stack · Right: half",
   "gui.coppermine.belt.collection_filters": "Collection filters",
   "gui.coppermine.omni.maintenance_help": "Choose repair materials and protect your XP with a floor and a finite budget.",
   "gui.coppermine.omni.equip_belt_help": "Wear a Work Belt in your belt slot or offhand first.",
