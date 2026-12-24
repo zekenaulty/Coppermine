@@ -62,6 +62,9 @@ public final class WorldEditShapeCommands {
         shape.then(buildColumnShape("cylinder", WorldEditShapeCommands::cylinder));
         shape.then(buildColumnShape("cone", WorldEditShapeCommands::cone));
         shape.then(buildPyramid());
+        shape.then(buildFrustum());
+        shape.then(buildArch());
+        shape.then(buildTorus());
         shape.then(buildLine());
         shape.then(buildCurve());
         root.then(shape);
@@ -73,6 +76,9 @@ public final class WorldEditShapeCommands {
         root.then(buildColumnShape("cylinder", WorldEditShapeCommands::cylinder));
         root.then(buildColumnShape("cone", WorldEditShapeCommands::cone));
         root.then(buildPyramid());
+        root.then(buildFrustum());
+        root.then(buildArch());
+        root.then(buildTorus());
         root.then(buildSelectionLine());
         root.then(buildCurve());
         return root;
@@ -215,6 +221,58 @@ public final class WorldEditShapeCommands {
         pattern.then(rx);
         cmd.then(pattern);
         return cmd;
+    }
+
+    /** {@code frustum <pattern> <radius> <topRadius> <height>}, then {@code --hollow [thickness]} and {@code --at <pos>}. */
+    private static LiteralArgumentBuilder<CommandSourceStack> buildFrustum() {
+        RequiredArgumentBuilder<CommandSourceStack, Integer> height =
+                Commands.argument("height", IntegerArgumentType.integer(1));
+        attachShellAndAt(height, (context, shellThickness, override) -> frustum(
+                context.getSource(),
+                TokenStringArgumentType.getString(context, "pattern"),
+                IntegerArgumentType.getInteger(context, "radius"),
+                IntegerArgumentType.getInteger(context, "topRadius"),
+                IntegerArgumentType.getInteger(context, "height"),
+                shellThickness,
+                override));
+        return Commands.literal("frustum")
+                .then(Commands.argument("pattern", TokenStringArgumentType.token())
+                        .then(Commands.argument("radius", IntegerArgumentType.integer(1))
+                                .then(Commands.argument("topRadius", IntegerArgumentType.integer(0)).then(height))));
+    }
+
+    /** {@code arch <pattern> <radius> <height> <depth> [dir]}, then {@code --thickness <t>} and {@code --at <pos>}. */
+    private static LiteralArgumentBuilder<CommandSourceStack> buildArch() {
+        RequiredArgumentBuilder<CommandSourceStack, Integer> depth =
+                Commands.argument("depth", IntegerArgumentType.integer(1));
+        attachThicknessAndAt(depth, (context, thickness, override) -> arch(context, null, thickness, override));
+        RequiredArgumentBuilder<CommandSourceStack, String> dir =
+                Commands.argument("dir", StringArgumentType.word())
+                        .suggests((context, builder) ->
+                                SharedSuggestionProvider.suggest(List.of("north", "south", "east", "west"), builder));
+        attachThicknessAndAt(dir, (context, thickness, override) ->
+                arch(context, StringArgumentType.getString(context, "dir"), thickness, override));
+        depth.then(dir);
+        return Commands.literal("arch")
+                .then(Commands.argument("pattern", TokenStringArgumentType.token())
+                        .then(Commands.argument("radius", IntegerArgumentType.integer(1))
+                                .then(Commands.argument("height", IntegerArgumentType.integer(1)).then(depth))));
+    }
+
+    /** {@code torus <pattern> <radius> <tubeRadius> [x|y|z]}, then {@code --hollow [thickness]} and {@code --at <pos>}. */
+    private static LiteralArgumentBuilder<CommandSourceStack> buildTorus() {
+        RequiredArgumentBuilder<CommandSourceStack, Integer> tube =
+                Commands.argument("tubeRadius", IntegerArgumentType.integer(1));
+        attachShellAndAt(tube, (context, shellThickness, override) ->
+                torus(context, Direction.Axis.Y, shellThickness, override));
+        for (Direction.Axis axis : Direction.Axis.values()) {
+            LiteralArgumentBuilder<CommandSourceStack> along = Commands.literal(axis.getName());
+            attachShellAndAt(along, (context, shellThickness, override) -> torus(context, axis, shellThickness, override));
+            tube.then(along);
+        }
+        return Commands.literal("torus")
+                .then(Commands.argument("pattern", TokenStringArgumentType.token())
+                        .then(Commands.argument("radius", IntegerArgumentType.integer(1)).then(tube)));
     }
 
     private static <T extends ArgumentBuilder<CommandSourceStack, T>> void attachThicknessAndAt(
@@ -518,6 +576,111 @@ public final class WorldEditShapeCommands {
         long changed = operation.size();
         WorldEditCommandUtil.recordEdit(player, operation);
         source.sendSuccess(() -> Component.literal("Pyramid set " + changed + " blocks."), false);
+        return changed > 0 ? 1 : 0;
+    }
+
+    private static int frustum(
+            CommandSourceStack source,
+            String patternText,
+            int radius,
+            int topRadius,
+            int height,
+            int shellThickness,
+            BlockPos override) throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        BlockPattern pattern = WorldEditCommandUtil.parsePatternOrWarn(source, patternText);
+        if (pattern == null) {
+            return 0;
+        }
+        BlockPos base = WorldEditCommandUtil.resolveTargetPos(player, override);
+        long reach = Math.max(radius, topRadius);
+        if (!WorldEditLimits.allow(source, boundingVolume(2 * reach + 1, height, 2 * reach + 1), "The frustum")) {
+            return 0;
+        }
+        if (!requireLoadedBox(source,
+                base.getX() - reach, base.getY(), base.getZ() - reach,
+                base.getX() + reach, (long) base.getY() + height - 1L, base.getZ() + reach)) {
+            return 0;
+        }
+        return finish(player, source, "Frustum", WorldEditShapeOps.frustum(
+                source.getLevel(), base, radius, topRadius, height, pattern, source.getLevel().getRandom(), shellThickness));
+    }
+
+    private static int arch(
+            CommandContext<CommandSourceStack> context, String dirText, int thickness, BlockPos override)
+            throws CommandSyntaxException {
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayerOrException();
+        BlockPattern pattern = WorldEditCommandUtil.parsePatternOrWarn(
+                source, TokenStringArgumentType.getString(context, "pattern"));
+        if (pattern == null) {
+            return 0;
+        }
+        int radius = IntegerArgumentType.getInteger(context, "radius");
+        int height = IntegerArgumentType.getInteger(context, "height");
+        int depth = IntegerArgumentType.getInteger(context, "depth");
+        Direction direction = WorldEditCommandUtil.parseDirectionOrWarn(source, dirText, player.getDirection());
+        if (direction == null) {
+            return 0;
+        }
+        if (direction.getAxis() == Direction.Axis.Y) {
+            source.sendFailure(Component.literal("An arch runs north, south, east or west."));
+            return 0;
+        }
+        BlockPos base = WorldEditCommandUtil.resolveTargetPos(player, override);
+        if (!WorldEditLimits.allow(source, boundingVolume(2L * radius + 1, height, depth), "The arch")) {
+            return 0;
+        }
+        long endX = base.getX() + direction.getStepX() * (depth - 1L);
+        long endZ = base.getZ() + direction.getStepZ() * (depth - 1L);
+        long sideX = direction.getAxis() == Direction.Axis.Z ? radius : 0;
+        long sideZ = direction.getAxis() == Direction.Axis.X ? radius : 0;
+        if (!requireLoadedBox(source,
+                Math.min(base.getX(), endX) - sideX, base.getY(), Math.min(base.getZ(), endZ) - sideZ,
+                Math.max(base.getX(), endX) + sideX, (long) base.getY() + height - 1L,
+                Math.max(base.getZ(), endZ) + sideZ)) {
+            return 0;
+        }
+        return finish(player, source, "Arch", WorldEditShapeOps.arch(
+                source.getLevel(), base, radius, height, depth, thickness, direction, pattern, source.getLevel().getRandom()));
+    }
+
+    private static int torus(
+            CommandContext<CommandSourceStack> context, Direction.Axis axis, int shellThickness, BlockPos override)
+            throws CommandSyntaxException {
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayerOrException();
+        BlockPattern pattern = WorldEditCommandUtil.parsePatternOrWarn(
+                source, TokenStringArgumentType.getString(context, "pattern"));
+        if (pattern == null) {
+            return 0;
+        }
+        int radius = IntegerArgumentType.getInteger(context, "radius");
+        int tubeRadius = IntegerArgumentType.getInteger(context, "tubeRadius");
+        BlockPos center = WorldEditCommandUtil.resolveTargetPos(player, override);
+        long reach = (long) radius + tubeRadius;
+        long side = 2 * reach + 1;
+        long tube = 2L * tubeRadius + 1;
+        if (!WorldEditLimits.allow(source, boundingVolume(side, tube, side), "The torus")) {
+            return 0;
+        }
+        long dx = axis == Direction.Axis.X ? tubeRadius : reach;
+        long dy = axis == Direction.Axis.Y ? tubeRadius : reach;
+        long dz = axis == Direction.Axis.Z ? tubeRadius : reach;
+        if (!requireLoadedBox(source,
+                center.getX() - dx, center.getY() - dy, center.getZ() - dz,
+                center.getX() + dx, center.getY() + dy, center.getZ() + dz)) {
+            return 0;
+        }
+        return finish(player, source, "Torus", WorldEditShapeOps.torus(
+                source.getLevel(), center, radius, tubeRadius, axis, pattern, source.getLevel().getRandom(), shellThickness));
+    }
+
+    /** Records an edit for undo and tells the player its size. */
+    private static int finish(ServerPlayer player, CommandSourceStack source, String shape, EditOperation operation) {
+        long changed = operation.size();
+        WorldEditCommandUtil.recordEdit(player, operation);
+        source.sendSuccess(() -> Component.literal(shape + " set " + changed + " blocks."), false);
         return changed > 0 ? 1 : 0;
     }
 

@@ -726,4 +726,196 @@ public class WorldEditShapeGameTests {
         h.assertTrue(solid(h, center, low, high).isEmpty(), "undo left part of the thick tower");
         h.succeed();
     }
+
+    /** The cells of a solid within {@code steps} moves of a cell that isn't in it, moving only to heights 0 to height - 1. */
+    private static Set<BlockPos> peel(Set<BlockPos> solid, int steps, int height) {
+        var out = new HashSet<BlockPos>();
+        for (var cell : solid) {
+            search:
+            for (int dy = -steps; dy <= steps; dy++) {
+                int y = cell.getY() + dy, left = steps - Math.abs(dy);
+                if (y < 0 || y >= height) continue;
+                for (int dx = -left; dx <= left; dx++) for (int dz = -(left - Math.abs(dx)); dz <= left - Math.abs(dx); dz++)
+                    if (!solid.contains(cell.offset(dx, dy, dz))) { out.add(cell); break search; }
+            }
+        }
+        return out;
+    }
+
+    /** Whether air at {@code from} reaches a cell {@code limit} or more away from the origin without crossing {@code wall}. */
+    private static boolean leaks(Set<BlockPos> wall, BlockPos from, int minY, int maxY, int limit) {
+        var seen = new HashSet<BlockPos>(Set.of(from));
+        var queue = new ArrayDeque<BlockPos>(seen);
+        while (!queue.isEmpty()) {
+            var at = queue.poll();
+            if (Math.abs(at.getX()) >= limit || Math.abs(at.getZ()) >= limit) return true;
+            for (var d : Direction.values()) {
+                var next = at.relative(d);
+                if (next.getY() >= minY && next.getY() <= maxY && !wall.contains(next) && seen.add(next)) queue.add(next);
+            }
+        }
+        return false;
+    }
+
+    /** #397: a frustum is a stack of cylinder layers between its two radii, either way up; hollow is a wall open at both ends. */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void aFrustumTapersBetweenItsRadiiAndItsWallIsOpenAtBothEnds(GameTestHelper h) {
+        int[][] sizes = {{6, 3, 7}, {3, 6, 7}, {8, 2, 3}, {2, 8, 3}, {5, 5, 4}, {4, 0, 5}, {1, 4, 2}, {3, 1, 1}};
+        for (var size : sizes) {
+            int radius = size[0], top = size[1], height = size[2], reach = Math.max(radius, top);
+            var name = radius + " to " + top + " by " + height + " frustum";
+            var listed = WorldEditShapeOps.frustumCells(radius, top, height, 0);
+            var solid = new HashSet<>(listed);
+            h.assertTrue(solid.size() == listed.size(), "the " + name + " lists a cell twice");
+            int last = -1;
+            for (int y = 0; y < height; y++) {
+                int layer = WorldEditShapeOps.frustumLayerRadius(radius, top, y, height);
+                h.assertTrue(last < 0 || (top >= radius ? layer >= last : layer <= last), "the " + name + " doesn't taper evenly at layer " + y);
+                last = layer;
+                for (int x = -reach - 1; x <= reach + 1; x++) for (int z = -reach - 1; z <= reach + 1; z++)
+                    h.assertTrue(solid.contains(new BlockPos(x, y, z)) == inEllipse(x, z, layer, layer),
+                        "layer " + y + " of the " + name + " is not a cylinder layer of radius " + layer + " at " + x + "," + z);
+            }
+            h.assertTrue(WorldEditShapeOps.frustumLayerRadius(radius, top, 0, height) == Math.max(radius, height == 1 ? reach : 0),
+                "the " + name + " has the wrong base");
+            h.assertTrue(height == 1 || last == top, "the " + name + " has the wrong top");
+            for (int thickness = 1; thickness <= 3; thickness++) {
+                var wall = new HashSet<>(WorldEditShapeOps.frustumCells(radius, top, height, thickness));
+                h.assertTrue(wall.equals(peel(solid, thickness, height)),
+                    "the " + name + "'s wall is not every cell within " + thickness + " steps of the air around it");
+            }
+            var wall = new HashSet<>(WorldEditShapeOps.frustumCells(radius, top, height, 1));
+            if (Math.min(radius, top) > 1) {
+                h.assertTrue(!wall.contains(BlockPos.ZERO) && !wall.contains(new BlockPos(0, height - 1, 0)), "the hollow " + name + " is closed at an end");
+                h.assertTrue(!leaks(wall, BlockPos.ZERO, 0, height - 1, reach + 1), "the hollow " + name + " leaks through its side");
+            }
+            h.assertTrue(new HashSet<>(WorldEditShapeOps.frustumCells(radius, top, height, Integer.MAX_VALUE)).equals(solid),
+                "a very thick " + name + " is not solid");
+        }
+        h.assertTrue(WorldEditShapeOps.frustumCells(3, 2, 0, 0).isEmpty(), "a frustum without height placed blocks");
+        h.succeed();
+    }
+
+    /** #397: an arch is a band under a half ellipse with a clear opening, repeated along its direction. */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void anArchIsABandOverAClearOpening(GameTestHelper h) {
+        int[][] sizes = {{4, 5, 1}, {6, 4, 2}, {3, 8, 1}, {5, 6, 3}, {7, 3, 1}, {1, 1, 1}};
+        for (var size : sizes) {
+            int radius = size[0], height = size[1], thickness = size[2];
+            var name = radius + " by " + height + " arch, " + thickness + " thick";
+            // Seen looking north: x runs across, and the outline is mirrored below ground so that the ground isn't an edge.
+            var outline = new HashSet<BlockPos>();
+            for (int x = -radius; x <= radius; x++) for (int y = 1 - height; y < height; y++)
+                if (inEllipse(x, y, radius, height - 1)) outline.add(new BlockPos(x, 0, y));
+            var face = new HashSet<BlockPos>();
+            for (var cell : peel(outline, thickness, 1)) if (cell.getZ() >= 0) face.add(new BlockPos(cell.getX(), cell.getZ(), 0));
+            var one = new HashSet<>(WorldEditShapeOps.archCells(radius, height, 1, thickness, Direction.NORTH));
+            h.assertTrue(one.equals(face), "the face of the " + name + " is wrong: " + one);
+            h.assertTrue(one.contains(new BlockPos(radius, 0, 0)) && one.contains(new BlockPos(-radius, 0, 0))
+                && one.contains(new BlockPos(0, height - 1, 0)), "the " + name + " doesn't span its size");
+            if (thickness < radius && thickness < height) h.assertTrue(!one.contains(BlockPos.ZERO), "the " + name + " blocks its opening");
+            for (var direction : Direction.Plane.HORIZONTAL) {
+                var expected = new HashSet<BlockPos>();
+                for (int step = 0; step < 3; step++) for (var cell : face)
+                    expected.add(BlockPos.ZERO.relative(direction, step).relative(direction.getClockWise(), cell.getX()).above(cell.getY()));
+                var cells = WorldEditShapeOps.archCells(radius, height, 3, thickness, direction);
+                h.assertTrue(cells.size() == expected.size() && new HashSet<>(cells).equals(expected), "the " + name + " is wrong heading " + direction);
+            }
+        }
+        h.assertTrue(WorldEditShapeOps.archCells(3, 3, 1, Integer.MAX_VALUE, Direction.EAST).size()
+            == WorldEditShapeOps.archCells(3, 3, 1, 3, Direction.EAST).size(), "a very thick arch is not a filled half ellipse");
+        h.assertTrue(WorldEditShapeOps.archCells(3, 3, 1, 1, Direction.UP).isEmpty(), "an arch ran straight up");
+        h.succeed();
+    }
+
+    /** #397: a torus is every block near enough to its circle, on any axis; hollow keeps a closed tube. */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void aTorusIsARoundTubeOnEveryAxis(GameTestHelper h) {
+        int[][] sizes = {{4, 1}, {6, 2}, {8, 3}, {3, 3}, {2, 3}, {5, 0}};
+        for (var size : sizes) {
+            int radius = size[0], tube = size[1], reach = radius + tube;
+            var name = radius + " and " + tube + " torus";
+            var listed = WorldEditShapeOps.torusCells(radius, tube, Direction.Axis.Y, 0);
+            var solid = new HashSet<>(listed);
+            h.assertTrue(solid.size() == listed.size(), "the " + name + " lists a cell twice");
+            for (int x = -reach - 1; x <= reach + 1; x++) for (int y = -tube - 1; y <= tube + 1; y++) for (int z = -reach - 1; z <= reach + 1; z++) {
+                double off = Math.hypot(Math.hypot(x, z) - radius, y);
+                if (Math.abs(off - tube - 0.5) < 1e-9) continue; // exactly on the edge: floating point can't say
+                h.assertTrue(solid.contains(new BlockPos(x, y, z)) == off < tube + 0.5, "the " + name + " is wrong at " + x + "," + y + "," + z);
+            }
+            h.assertTrue(solid.contains(new BlockPos(reach, 0, 0)) && solid.contains(new BlockPos(0, 0, -reach)), "the " + name + " is short of its reach");
+            if (radius > tube + 1) h.assertTrue(!solid.contains(BlockPos.ZERO), "the " + name + " has no hole");
+            var upright = new HashSet<BlockPos>();
+            for (var cell : solid) upright.add(new BlockPos(cell.getX(), cell.getZ(), cell.getY()));
+            h.assertTrue(new HashSet<>(WorldEditShapeOps.torusCells(radius, tube, Direction.Axis.Z, 0)).equals(upright), "the " + name + " is wrong around Z");
+            upright.clear();
+            for (var cell : solid) upright.add(new BlockPos(cell.getY(), cell.getZ(), cell.getX()));
+            h.assertTrue(new HashSet<>(WorldEditShapeOps.torusCells(radius, tube, Direction.Axis.X, 0)).equals(upright), "the " + name + " is wrong around X");
+            for (int thickness = 1; thickness <= tube + 1; thickness++) {
+                var shell = new HashSet<>(WorldEditShapeOps.torusCells(radius, tube, Direction.Axis.Y, thickness));
+                h.assertTrue(solid.containsAll(shell) && shell.equals(solid) == (thickness >= tube), "the " + name + "'s tube is wrong at thickness " + thickness);
+                if (thickness < tube) h.assertTrue(!shell.contains(new BlockPos(radius, 0, 0))
+                    && !leaks(shell, new BlockPos(radius, 0, 0), -reach, reach, reach + 1), "the hollow " + name + " leaks at thickness " + thickness);
+            }
+        }
+        h.succeed();
+    }
+
+    /** #397: frustum, arch and torus build their geometry direct and under shape, take their flags in either order, and undo. */
+    @GameTest(template = "works_lot", timeoutTicks = 60)
+    public static void frustumArchAndTorusCommandsBuildTheGeometryAndUndo(GameTestHelper h) throws Exception {
+        var p = editor(h, "ArchMaker");
+        var base = new BlockPos(12, 6, 12);
+        var from = new BlockPos(5, 1, 5);
+        var to = new BlockPos(19, 12, 19);
+        clear(h, from, to);
+        var at = " --at " + xyz(h.absolutePos(base));
+        var facing = p.getDirection();
+        var built = new java.util.LinkedHashMap<String, List<BlockPos>>();
+        built.put("we frustum stone 4 2 5" + at, WorldEditShapeOps.frustumCells(4, 2, 5, 0));
+        built.put("we shape frustum stone 2 5 4 --hollow" + at, WorldEditShapeOps.frustumCells(2, 5, 4, 1));
+        built.put("worldedit frustum stone 5 3 4" + at + " --hollow 2", WorldEditShapeOps.frustumCells(5, 3, 4, 2));
+        built.put("we arch stone 4 5 3" + at, WorldEditShapeOps.archCells(4, 5, 3, 1, facing));
+        built.put("we shape arch stone 4 5 3 east --thickness 2" + at, WorldEditShapeOps.archCells(4, 5, 3, 2, Direction.EAST));
+        built.put("we arch stone 5 4 2 north" + at + " --thickness 2", WorldEditShapeOps.archCells(5, 4, 2, 2, Direction.NORTH));
+        built.put("we torus stone 4 2" + at, WorldEditShapeOps.torusCells(4, 2, Direction.Axis.Y, 0));
+        built.put("we shape torus stone 4 1 x" + at, WorldEditShapeOps.torusCells(4, 1, Direction.Axis.X, 0));
+        built.put("we torus stone 3 2 z --hollow" + at, WorldEditShapeOps.torusCells(3, 2, Direction.Axis.Z, 1));
+        for (var entry : built.entrySet()) {
+            h.assertTrue(run(p, entry.getKey()) == 1, "/" + entry.getKey() + " failed");
+            h.assertTrue(solid(h, base, from, to).equals(new HashSet<>(entry.getValue())), "/" + entry.getKey() + " differs from its geometry");
+            h.assertTrue(run(p, "worldedit undo") == 1 && solid(h, base, from, to).isEmpty(), "undo left part of /" + entry.getKey());
+        }
+        h.succeed();
+    }
+
+    /** #397: frustum, arch and torus refuse oversized and overflowing sizes, a vertical arch, and players without the wand. */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void frustumArchAndTorusRespectLimitsAndWandAccess(GameTestHelper h) throws Exception {
+        var p = editor(h, "ArchLimits");
+        var from = new BlockPos(0, 1, 0);
+        var to = new BlockPos(7, 5, 7);
+        clear(h, from, to);
+        var base = new BlockPos(3, 1, 3);
+        var at = " --at " + xyz(h.absolutePos(base));
+        int max = Integer.MAX_VALUE;
+        for (var command : List.of("frustum stone 500 1 500", "frustum stone 1 500 500", "frustum stone " + max + " " + max + " " + max,
+                "arch stone 500 500 500", "arch stone " + max + " " + max + " " + max + " north", "arch stone 2 3 1 up",
+                "torus stone 500 200", "torus stone " + max + " " + max + " x"))
+            h.assertTrue(run(p, "we " + command + at) == 0, "/we " + command + " was allowed");
+        h.assertTrue(solid(h, base, from, to).isEmpty(), "a refused shape placed blocks");
+
+        var noWand = CopperlineGameTests.actor(h.getLevel(), new GameProfile(UUID.randomUUID(), "NoWandArch"));
+        for (var command : List.of("frustum stone 2 1 2", "arch stone 2 2 1", "torus stone 2 1")) {
+            boolean rejected = false;
+            try {
+                run(noWand, "we " + command + at);
+            } catch (CommandSyntaxException expected) {
+                rejected = true;
+            }
+            h.assertTrue(rejected, "a player without a WorldEdit Wand ran /we " + command);
+        }
+        h.assertTrue(solid(h, base, from, to).isEmpty(), "an unauthorized shape placed blocks");
+        h.succeed();
+    }
 }
