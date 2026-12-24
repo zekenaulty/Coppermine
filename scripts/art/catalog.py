@@ -191,6 +191,9 @@ INDIVIDUAL_FAMILIES = {"architecture.planks", "architecture.masonry", "architect
                        "terrain.rock", "terrain.soil", "terrain.loose"}
 INDIVIDUAL_KINDS = {"door", "layout", "overlay", "panorama", "face"}
 SHEET_LAYOUT = {"grid": "3x3", "canvas": "2048x2048"}
+# Cut-out sprites seen in the world, painted on a transparent ground and cut to their own outline (#504: wheat
+# showed its painted ground as a blur inside the game's blocky cut-out).
+SPRITE_FAMILIES = ("flora.plants",)
 
 
 def model_drawn(sources):
@@ -244,7 +247,12 @@ def production(plans, out, art, sources):
                     covered = sum((f[1][2] - f[1][0]) * (f[1][3] - f[1][1]) for f in faces) / (source.width * source.height)
                     if faces and len(faces) <= FACESHEET_FACES and covered < FACESHEET_COVER:
                         entry["facesheet"] = True
+                if entry["kind"] == "silhouette" and record["family"] in SPRITE_FAMILIES:
+                    entry["sprite"] = True
+                # A sprite is asked for alone: on a sheet with a transparent ground the model composed its own sheet
+                # and moved the subjects off their cells (the wheat pilot, #504).
                 if (record["family"] in INDIVIDUAL_FAMILIES or entry["kind"] in INDIVIDUAL_KINDS or entry.get("individual")
+                        or entry.get("sprite")
                         or entry.get("regions") or entry.get("boxes") or entry.get("anchors")
                         or source.width != source.height):
                     alone.append(entry)

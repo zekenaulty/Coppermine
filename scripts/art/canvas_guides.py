@@ -115,6 +115,38 @@ def split_door(painted):
     return top, bottom
 
 
+def sprite_alpha(painted, source, size=None, reach=2.0):
+    """A sprite painted on a transparent ground, cut to its own painted outline (#504: plants painted on a glowing
+    dark ground showed that ground as a blur inside the game's blocky cut-out). The painting's alpha is kept where
+    the game's shape, grown by REACH of its texels, allows it: a stray far from the shape goes, while a leaf drawn a
+    little wider than the game's stays whole (a tight bound chopped leaves into fragments)."""
+    painted = painted.convert("RGBA")
+    if size:
+        painted = painted.resize((size, size), Image.LANCZOS)
+    frame = source.crop((0, 0, source.width, source.width)) if source.height > source.width else source
+    shape = frame.convert("RGBA").getchannel("A").point(lambda v: 255 if v >= 128 else 0)
+    shape = shape.resize(painted.size, Image.NEAREST)
+    grow = int(round(reach * painted.width / frame.width))
+    if grow > 0:
+        shape = shape.filter(ImageFilter.MaxFilter(2 * grow + 1))
+    alpha = np.minimum(np.asarray(painted.getchannel("A")), np.asarray(shape))
+    out = painted.copy()
+    out.putalpha(Image.fromarray(alpha.astype(np.uint8)))
+    return out
+
+
+def sprite_edition(image, size, sharpen=True):
+    """A sprite master at an edition size: resized with its alpha (premultiplied, so the clear ground's colour
+    never bleeds into the edges), then cut at half alpha as the game's cut-out layer does."""
+    small = image.convert("RGBA").convert("RGBa").resize((size, size), Image.LANCZOS, reducing_gap=3.0).convert("RGBA")
+    rgb, alpha = small.convert("RGB"), small.getchannel("A")
+    if sharpen and size <= 128:
+        rgb = rgb.filter(ImageFilter.UnsharpMask(radius=0.8 if size <= 32 else 1.0, percent=70, threshold=1))
+    out = rgb.convert("RGBA")
+    out.putalpha(alpha.point(lambda v: 255 if v >= 128 else 0))
+    return out
+
+
 def apply_alpha(image, source, size=None):
     """Put the source's own alpha on a painted image, scaled to size with nearest neighbour (texel-exact)."""
     size = size or image.size[0]
@@ -137,17 +169,19 @@ def overlay(base, painted, border=0.16, feather=0.04):
     return Image.composite(painted, base.convert("RGB"), mask)
 
 
-def neutral(image, source=None):
+def neutral(image, source=None, mask=None):
     """Grey version of a painting for a texture the game tints. With the game's own texture, its mean and spread
-    of grey are matched, so the tinted result is as bright as the game expects."""
+    of grey are matched, so the tinted result is as bright as the game expects. MASK (bool, the image's size)
+    limits what is measured in the painting: a sprite's own subject, not the clear space around it."""
     grey = np.asarray(image.convert("L"), dtype=np.float64)
+    measured = grey[mask] if mask is not None and mask.any() else grey
     mean, spread = 150.0, 45.0
     if source is not None:
         rgba = np.asarray(source.convert("RGBA"), dtype=np.float64)
         solid = rgba[..., 3] >= 128
         values = rgba[..., :3].mean(axis=-1)[solid] if solid.any() else rgba[..., :3].mean(axis=-1).ravel()
         mean, spread = float(values.mean()), float(max(values.std(), 8.0))
-    matched = (grey - grey.mean()) / max(grey.std(), 1.0) * spread + mean
+    matched = (grey - measured.mean()) / max(measured.std(), 1.0) * spread + mean
     return Image.fromarray(np.clip(matched + .5, 0, 255).astype(np.uint8)).convert("RGB")
 
 
@@ -175,7 +209,7 @@ def _rgb(lab):
     return np.clip(c * 255, 0, 255)
 
 
-def calibrate(image, source, strength=0.6):
+def calibrate(image, source, strength=0.6, mask=None):
     """Pull a painting's average colour, lightness and contrast part of the way toward the game's own texture, so a
     material keeps the colour players know it by and the pack stays even in value. Only statistics of the source
     are used, never its pixels."""
@@ -186,7 +220,7 @@ def calibrate(image, source, strength=0.6):
     target = _lab(rgba[..., :3][solid] if solid.any() else rgba[..., :3].reshape(-1, 3))
     lab = _lab(np.asarray(image.convert("RGB"), dtype=np.float64))
     # Measure the painting only where the game shows it, so a magenta backdrop never counts.
-    kept = np.asarray(source.getchannel("A").resize(image.size, Image.NEAREST)) >= 128
+    kept = mask if mask is not None else np.asarray(source.getchannel("A").resize(image.size, Image.NEAREST)) >= 128
     painted = lab[kept] if kept.any() else lab.reshape(-1, 3)
     mean, spread = painted.mean(axis=0), painted[..., 0].std()
     goal, goal_spread = target.mean(axis=0), max(target[..., 0].std(), 4.0)
@@ -466,7 +500,7 @@ def checks(master, source):
         src = np.asarray(source.convert("RGBA").resize((w, h), Image.NEAREST)).astype(np.float64)
         drawn, light = src[..., 3] >= 128, src[..., :3].max(axis=-1) >= 60
     total = max(int(drawn.sum()), 1)
-    dark = drawn & light & (rgba[..., :3].max(axis=-1) < 28)
+    dark = drawn & light & (rgba[..., :3].max(axis=-1) < 28) & (rgba[..., 3] >= 128)  # a sprite's clear space is no paint
     found = {"dark_intrusion": round(float(dark.sum()) / total, 4),
              "magenta": round(float((spill_mask(rgba) & drawn).sum()) / total, 4)}
     if source is not None and 8 <= min(source.size) and max(source.size) <= 64:

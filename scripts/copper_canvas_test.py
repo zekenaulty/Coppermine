@@ -480,6 +480,55 @@ class PlanTest(unittest.TestCase):
         self.assertEqual(cog.convert("RGB").getpixel((240, 400)), (200, 60, 40))
         self.assertLess(done[1][0].size[0], 480)  # the tile lost a band to its seam
 
+    def test_sprite_sheets_ask_for_a_transparent_ground_and_keep_their_own_outline(self):
+        entries = [dict(e, sprite=True) for e in self.sheet_entries() if e["kind"] == "silhouette"]
+        plain, plain_info = copper_canvas.build_sheet("s1", [dict(e, sprite=False) for e in entries], self.library,
+                                                      self.sources, self.words)
+        job, info = copper_canvas.build_sheet("s1", entries, self.library, self.sources, self.words)
+        self.assertEqual(job.params()["background"], "transparent")
+        self.assertNotIn("background", plain.params())
+        self.assertIn(copper_canvas.SPRITE, job.prompt)
+        self.assertNotEqual(info[0][2], plain_info[0][2])  # a sprite cell is a different painting
+        _, finisher = copper_canvas.prepare("s1", entries, self.library, self.sources, self.words, None)
+        sheet = Image.new("RGBA", (1536, 1024), (0, 0, 0, 0))
+        box = copper_canvas.cell_box(0)
+        sheet.paste((200, 60, 40, 255), (box[0] + 200, box[1] + 100, box[0] + 260, box[1] + 400))  # a thin stalk
+        cog, record, _, _ = finisher(canvas.png(sheet))[0]
+        self.assertTrue(record["sprite"])
+        alpha = np.asarray(cog.getchannel("A"))
+        self.assertEqual(alpha[250, 230], 255)  # the stalk
+        self.assertEqual(alpha[250, 100], 0)    # clear ground stays clear, whatever the game's shape covers there
+        small = copper_canvas.edition(cog, record, 32, self.sources.image("a:item/cog"))
+        self.assertEqual(set(np.unique(np.asarray(small.getchannel("A")))) - {0, 255}, set())
+
+    def test_a_sprite_alone_asks_for_one_subject_on_a_clear_ground(self):
+        self.sources.images["a:block/wheat"] = texture(alpha=True, seed=7)
+        entry = {"target": "a:block/wheat", "kind": "silhouette", "brief": "wheat", "sprite": True}
+        job, _, _ = copper_canvas.build(entry, self.library, self.sources, self.words)
+        self.assertEqual(job.params()["background"], "transparent")
+        self.assertIn(copper_canvas.SPRITE_ONE, job.prompt)
+        plain, _, _ = copper_canvas.build(dict(entry, sprite=False), self.library, self.sources, self.words)
+        self.assertNotIn("background", plain.params())
+        self.assertNotEqual(job.name(), plain.name())
+
+    def test_sprite_outline_stays_near_the_games_shape(self):
+        source = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        source.paste((90, 160, 60, 255), (6, 0, 10, 16))  # a stem down the middle
+        painted = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+        painted.paste((80, 150, 50, 255), (60, 0, 100, 160))
+        painted.paste((80, 150, 50, 255), (0, 0, 20, 20))  # a stray blot far from the stem
+        alpha = np.asarray(guides.sprite_alpha(painted, source).getchannel("A"))
+        self.assertEqual(alpha[80, 80], 255)
+        self.assertEqual(alpha[10, 10], 0)
+
+    def test_sprite_editions_take_no_colour_from_the_clear_ground(self):
+        image = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+        image.paste((240, 220, 120, 255), (96, 0, 160, 256))
+        small = np.asarray(guides.sprite_edition(image, 16, sharpen=False))
+        solid = small[..., 3] == 255
+        drift = np.abs(small[..., :3][solid].astype(int) - [240, 220, 120]).max()
+        self.assertLess(drift, 16)  # no dark fringe from the transparent black
+
     def test_a_recolour_can_vary_another_recolour(self):
         self.sources.images.update({"a:block/andesite_cut": texture(seed=1), "a:block/asurine_cut": texture(seed=1),
                                     "a:block/asurine_cut_more": texture(seed=1)})

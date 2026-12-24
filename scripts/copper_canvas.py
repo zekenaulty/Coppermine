@@ -370,13 +370,24 @@ def build(entry, library, sources, words, art=None):
         parts.append("Subject: " + entry["brief"])
     if entry.get("variant"):  # an alternative painting of the same texture, for weighted models (alternates.json)
         parts.append("Alternative: " + entry["variant"])
+    if entry.get("sprite"):
+        parts += [SPRITE, SPRITE_ONE]
     size = {"door": "1024x1536", "panorama": "1536x1024"}.get(kind, "1024x1024")
     job = canvas.Job(prompt=" ".join(parts), quality=entry.get("quality", "high"), images=images, size=size,
-                     tags={"target": target, "kind": kind})
+                     tags={"target": target, "kind": kind}, background="transparent" if entry.get("sprite") else "")
     return job, source, tint
 
 
 SHEET = {"grid": "3x2", "canvas": "1536x1024", "margin": 1 / 32}
+# Cut-out sprites (plants and crops) are asked for on a transparent ground and keep their own painted outline.
+SPRITE = ("The finished image has a transparent background: everything Image 1 shows as magenta (the margins, and "
+          "the space around and inside each shape) is left fully transparent, with no ground, glow, shadow, halo or "
+          "colour of any kind. Only the subjects themselves are opaque, with crisp edges. Each subject still fills its "
+          "grey shape nearly edge to edge: its stems, blades, leaves and petals are as broad and as many as the shape "
+          "shows, never a few thin wisps inside it.")
+# A sprite asked for alone painted its whole description: every growth stage in a row, and the harvested item beside.
+SPRITE_ONE = ("Image 1 holds one shape: paint one subject exactly over it, at its size and in its place, and nothing "
+              "else: never several copies, a row of growth stages, or a harvested item or icon beside it.")
 
 
 def sheet_layout(entry=None):
@@ -456,10 +467,12 @@ def build_sheet(name, entries, library, sources, words, art=None):
         cells.append(f"Cell {n + 1} (row {row + 1}, column {column + 1}): {body}")
         shared_here = [t for layer, _, _, t in (art.rules(entry["object"], target) if entry.get("object") else [])
                        if layer in ("material", "family")]
-        info.append((source, tint, sha({"body": body, "shared": shared_here, "guide": sha(canvas.png(piece)),
-                                        "common": words["common"], "sheet": words["sheet"]["text"],
-                                        "reference": words.get("reference_image"),
-                                        "quality": entry.get("quality", "high")}), reference_sha))
+        hashed = {"body": body, "shared": shared_here, "guide": sha(canvas.png(piece)), "common": words["common"],
+                  "sheet": words["sheet"]["text"], "reference": words.get("reference_image"),
+                  "quality": entry.get("quality", "high")}
+        if entry.get("sprite"):  # only when set, so every other cell keeps its hash
+            hashed["sprite"] = SPRITE
+        info.append((source, tint, sha(hashed), reference_sha))
     parts = [words["common"], words["sheet"]["text"].format(count=len(entries), columns=layout["columns"],
                                                              rows=layout["rows"])]
     images = [(f"sheet guide {name}", canvas.png(guide))]
@@ -471,8 +484,12 @@ def build_sheet(name, entries, library, sources, words, art=None):
     parts += cells
     if len(entries) < capacity:
         parts.append(words["sheet"]["empty"])
+    sprite = entries[0].get("sprite", False)  # a sheet holds one family and kind, so its cells agree
+    if sprite:
+        parts.append(SPRITE)
     job = canvas.Job(prompt=" ".join(parts), quality=entries[0].get("quality", "high"), images=images,
-                     size=layout["size"], tags={"sheet": name, "targets": [e["target"] for e in entries]})
+                     size=layout["size"], tags={"sheet": name, "targets": [e["target"] for e in entries]},
+                     background="transparent" if sprite else "")
     return job, info
 
 
@@ -480,7 +497,7 @@ def finish_sheet(name, entries, raw, info, library, sources):
     """Cut a painted sheet into its cells and finish each as its own kind. Returns (master, record, resource,
     entry) per cell; masters keep the cell's painted size (480 by default, less after a tile's seam). Each record
     keeps the canvas size the model returned and the cell's crop, before any resizing."""
-    painted = Image.open(io.BytesIO(raw)).convert("RGB")
+    painted = Image.open(io.BytesIO(raw)).convert("RGBA" if entries[0].get("sprite") else "RGB")
     layout = sheet_layout(entries[0])
     returned = list(painted.size)
     if painted.size != (layout["width"], layout["height"]):
@@ -583,7 +600,7 @@ def painted_units(name, entries, library, sources, words, art):
     for painted, cells in by_job.items():
         def finisher(raw, cells=cells):
             done = []
-            image = Image.open(io.BytesIO(raw)).convert("RGB")
+            image = Image.open(io.BytesIO(raw)).convert("RGBA" if cells[0][0].get("sprite") else "RGB")
             for entry, old in cells:
                 source = sources.image(entry["target"])
                 keep_cell = {k: old[k] for k in ("sheet", "cell", "cell_sha256", "reference_sha256", "grid", "canvas",
@@ -609,7 +626,7 @@ def painted_units(name, entries, library, sources, words, art):
 def finish(entry, raw, source, tint, library, sources):
     """Turn a response into masters. Returns (resource, master, record) for each texture the job paints."""
     kind = entry["kind"]
-    painted = Image.open(io.BytesIO(raw)).convert("RGB")
+    painted = Image.open(io.BytesIO(raw)).convert("RGBA" if entry.get("sprite") else "RGB")
     if kind == "panorama":
         wrapped = guides.wrap_horizontally(painted)
         record = {"kind": kind, "wrap": False, "tint": False, "alpha": False, "calibrate": 0.0, "anchors":
@@ -669,8 +686,13 @@ def finish_one(entry, painted, source, tint, library=None, size=1024):
     # own art keeps the painted colour.
     strength = entry.get("calibrate", 0.6 if entry["target"].startswith(("minecraft:", "create:")) else 0.0)
     alpha = source is not None and source.getchannel("A").getextrema()[0] < 255
-    if alpha:
+    sprite = bool(entry.get("sprite")) and alpha and painted.mode == "RGBA"
+    if sprite:
+        master = guides.sprite_alpha(painted, source, size)
+    elif alpha:
         master = guides.apply_alpha(master, source, size)
+    elif master.mode == "RGBA":  # asked for as a sprite, but the game's texture is solid
+        master = master.convert("RGB")
     found = guides.checks(master, source)
     solid_spill = (not alpha and found["magenta"] > 0 and source is not None
                    and not guides.spill_mask(np.asarray(source.convert("RGBA"))).any())
@@ -683,9 +705,16 @@ def finish_one(entry, painted, source, tint, library=None, size=1024):
             master = master.convert("RGB")
     if tint or strength:
         rgb = master.convert("RGB")
-        rgb = guides.neutral(rgb, source) if tint else guides.calibrate(rgb, source, strength)
-        master = guides.apply_alpha(rgb, source, size) if alpha else rgb
+        own = np.asarray(master.getchannel("A")) >= 128 if sprite else None  # measure the subject, not clear space
+        rgb = guides.neutral(rgb, source, own) if tint else guides.calibrate(rgb, source, strength, own)
+        if sprite:
+            rgb.putalpha(master.getchannel("A"))
+            master = rgb
+        else:
+            master = guides.apply_alpha(rgb, source, size) if alpha else rgb
     record = {"kind": kind, "wrap": kind in WRAP, "tint": tint, "alpha": alpha, "calibrate": strength, "checks": found}
+    if sprite:
+        record["sprite"] = True
     if kind not in WRAP and entry.get("wrap") == "x":
         record["wrap"] = "x"
     if found["dark_intrusion"] > 0.02 or found["magenta"] > 0.02:
@@ -998,6 +1027,8 @@ def identical(one, other):
 
 def edition(image, record, size, source):
     """One master at one size. Sizes up to 128 get a light sharpening so forms read at game distance."""
+    if record.get("sprite") and image.mode == "RGBA":  # cut to its own painted outline
+        return guides.sprite_edition(image, size)
     rgb = canvas.shrink(image.convert("RGB"), size, wrap=record["wrap"])
     if size <= 128:
         rgb = rgb.filter(ImageFilter.UnsharpMask(radius=0.8 if size <= 32 else 1.0, percent=70, threshold=1))
@@ -1022,6 +1053,9 @@ def painting(resource, library, sources, recolored, depth=0):
     target = sources.image(resource)
     # An entity's colour variant (beds, shulker boxes) dyes only what the game's variant changes.
     image = guides.recolor(found[0], sources.image(base), target, masked=entity_uv.is_entity(resource))
+    if found[1].get("sprite") and found[0].mode == "RGBA":  # a sprite's variant keeps its painted outline
+        image = image.convert("RGB").resize(found[0].size)
+        image.putalpha(found[0].getchannel("A"))
     if depth == 0 and entity_uv.is_entity(resource):
         image = dark_faces(image, resource, sources)
     return image, dict(found[1], alpha=target.getchannel("A").getextrema()[0] < 255)

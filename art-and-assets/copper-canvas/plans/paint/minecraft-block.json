@@ -1,5 +1,5 @@
 {
- "about": "Paint plan for minecraft-block (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-block.json and the descriptions: 344 individual, 552 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "about": "Paint plan for minecraft-block (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-block.json and the descriptions: 517 individual, 379 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
  "undescribed": [],
  "jobs": [
   {
@@ -14,12 +14,24 @@
    "object": "minecraft:block/acacia_door"
   },
   {
+   "target": "minecraft:block/acacia_sapling",
+   "kind": "silhouette",
+   "object": "minecraft:block/acacia_sapling",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/acacia_trapdoor",
    "kind": "guided",
    "object": "minecraft:block/acacia_trapdoor",
    "layout": {
     "name": "planks"
    }
+  },
+  {
+   "target": "minecraft:block/allium",
+   "kind": "silhouette",
+   "object": "minecraft:block/allium",
+   "sprite": true
   },
   {
    "target": "minecraft:block/amethyst_block",
@@ -45,6 +57,66 @@
    "target": "minecraft:block/andesite",
    "kind": "tile",
    "object": "minecraft:block/andesite"
+  },
+  {
+   "target": "minecraft:block/attached_melon_stem",
+   "kind": "silhouette",
+   "object": "minecraft:block/attached_melon_stem",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/attached_pumpkin_stem",
+   "kind": "silhouette",
+   "object": "minecraft:block/attached_pumpkin_stem",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/azalea_plant",
+   "kind": "silhouette",
+   "object": "minecraft:block/azalea",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/azalea_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/azalea",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/azalea_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/azalea",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/azure_bluet",
+   "kind": "silhouette",
+   "object": "minecraft:block/azure_bluet",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/bamboo_large_leaves",
+   "kind": "silhouette",
+   "object": "minecraft:block/bamboo",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/bamboo_small_leaves",
+   "kind": "silhouette",
+   "object": "minecraft:block/bamboo",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/bamboo_stalk",
+   "kind": "silhouette",
+   "object": "minecraft:block/bamboo",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:item/bamboo",
+   "kind": "silhouette",
+   "object": "minecraft:block/bamboo",
+   "sprite": true
   },
   {
    "target": "minecraft:block/bamboo_door_top",
@@ -90,6 +162,18 @@
    "layout": {
     "name": "planks"
    }
+  },
+  {
+   "target": "minecraft:block/bamboo_singleleaf",
+   "kind": "silhouette",
+   "object": "minecraft:block/bamboo_singleleaf",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/bamboo_stage0",
+   "kind": "silhouette",
+   "object": "minecraft:block/bamboo_stage0",
+   "sprite": true
   },
   {
    "target": "minecraft:block/bamboo_trapdoor",
@@ -144,6 +228,54 @@
    }
   },
   {
+   "target": "minecraft:block/beetroots_stage0",
+   "kind": "silhouette",
+   "object": "minecraft:block/beetroots",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/beetroots_stage1",
+   "kind": "silhouette",
+   "object": "minecraft:block/beetroots",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/beetroots_stage2",
+   "kind": "silhouette",
+   "object": "minecraft:block/beetroots",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/beetroots_stage3",
+   "kind": "silhouette",
+   "object": "minecraft:block/beetroots",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/big_dripleaf_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/big_dripleaf",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/big_dripleaf_stem",
+   "kind": "silhouette",
+   "object": "minecraft:block/big_dripleaf",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/big_dripleaf_tip",
+   "kind": "silhouette",
+   "object": "minecraft:block/big_dripleaf",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/big_dripleaf_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/big_dripleaf",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/birch_door_top",
    "kind": "door",
    "object": "minecraft:block/birch_door",
@@ -163,6 +295,12 @@
    "target": "minecraft:block/birch_log_top",
    "kind": "guided",
    "object": "minecraft:block/birch_log"
+  },
+  {
+   "target": "minecraft:block/birch_sapling",
+   "kind": "silhouette",
+   "object": "minecraft:block/birch_sapling",
+   "sprite": true
   },
   {
    "target": "minecraft:block/birch_trapdoor",
@@ -213,6 +351,12 @@
    "object": "minecraft:block/blue_ice"
   },
   {
+   "target": "minecraft:block/blue_orchid",
+   "kind": "silhouette",
+   "object": "minecraft:block/blue_orchid",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/bone_block_side",
    "kind": "tile",
    "object": "minecraft:block/bone_block"
@@ -221,6 +365,18 @@
    "target": "minecraft:block/bone_block_top",
    "kind": "tile",
    "object": "minecraft:block/bone_block"
+  },
+  {
+   "target": "minecraft:block/brain_coral",
+   "kind": "silhouette",
+   "object": "minecraft:block/brain_coral",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/brain_coral_fan",
+   "kind": "silhouette",
+   "object": "minecraft:block/brain_coral_fan",
+   "sprite": true
   },
   {
    "target": "minecraft:block/bricks",
@@ -238,9 +394,45 @@
    "object": "minecraft:block/brown_glazed_terracotta"
   },
   {
+   "target": "minecraft:block/brown_mushroom",
+   "kind": "silhouette",
+   "object": "minecraft:block/brown_mushroom",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/bubble_coral",
+   "kind": "silhouette",
+   "object": "minecraft:block/bubble_coral",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/bubble_coral_fan",
+   "kind": "silhouette",
+   "object": "minecraft:block/bubble_coral_fan",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/budding_amethyst",
    "kind": "guided",
    "object": "minecraft:block/budding_amethyst"
+  },
+  {
+   "target": "minecraft:block/cactus_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/cactus",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/cactus_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/cactus",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/cactus_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/cactus",
+   "sprite": true
   },
   {
    "target": "minecraft:block/calcite",
@@ -280,6 +472,54 @@
    }
   },
   {
+   "target": "minecraft:block/carrots_stage0",
+   "kind": "silhouette",
+   "object": "minecraft:block/carrots",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/carrots_stage1",
+   "kind": "silhouette",
+   "object": "minecraft:block/carrots",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/carrots_stage2",
+   "kind": "silhouette",
+   "object": "minecraft:block/carrots",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/carrots_stage3",
+   "kind": "silhouette",
+   "object": "minecraft:block/carrots",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/cave_vines",
+   "kind": "silhouette",
+   "object": "minecraft:block/cave_vines",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/cave_vines_lit",
+   "kind": "silhouette",
+   "object": "minecraft:block/cave_vines",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/cave_vines_plant",
+   "kind": "silhouette",
+   "object": "minecraft:block/cave_vines_plant",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/cave_vines_plant_lit",
+   "kind": "silhouette",
+   "object": "minecraft:block/cave_vines_plant",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/cherry_door_top",
    "kind": "door",
    "object": "minecraft:block/cherry_door",
@@ -299,6 +539,12 @@
    "target": "minecraft:block/cherry_log_top",
    "kind": "guided",
    "object": "minecraft:block/cherry_log"
+  },
+  {
+   "target": "minecraft:block/cherry_sapling",
+   "kind": "silhouette",
+   "object": "minecraft:block/cherry_sapling",
+   "sprite": true
   },
   {
    "target": "minecraft:block/cherry_trapdoor",
@@ -428,6 +674,30 @@
    "object": "minecraft:block/cobblestone"
   },
   {
+   "target": "minecraft:block/cobweb",
+   "kind": "silhouette",
+   "object": "minecraft:block/cobweb",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/cocoa_stage0",
+   "kind": "silhouette",
+   "object": "minecraft:block/cocoa",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/cocoa_stage1",
+   "kind": "silhouette",
+   "object": "minecraft:block/cocoa",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/cocoa_stage2",
+   "kind": "silhouette",
+   "object": "minecraft:block/cocoa",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/composter_bottom",
    "kind": "guided",
    "object": "minecraft:block/composter",
@@ -486,6 +756,12 @@
    "object": "minecraft:block/copper_ore"
   },
   {
+   "target": "minecraft:block/cornflower",
+   "kind": "silhouette",
+   "object": "minecraft:block/cornflower",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/cracked_deepslate_bricks",
    "kind": "guided",
    "object": "minecraft:block/cracked_deepslate_bricks"
@@ -522,6 +798,12 @@
    "object": "minecraft:block/crimson_door"
   },
   {
+   "target": "minecraft:block/crimson_fungus",
+   "kind": "silhouette",
+   "object": "minecraft:block/crimson_fungus",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/crimson_nylium",
    "kind": "tile",
    "object": "minecraft:block/crimson_nylium"
@@ -531,6 +813,18 @@
    "kind": "guided",
    "object": "minecraft:block/crimson_nylium",
    "wrap": "x"
+  },
+  {
+   "target": "minecraft:block/crimson_roots",
+   "kind": "silhouette",
+   "object": "minecraft:block/crimson_roots",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/crimson_roots_pot",
+   "kind": "silhouette",
+   "object": "minecraft:block/crimson_roots_pot",
+   "sprite": true
   },
   {
    "target": "minecraft:block/crimson_stem",
@@ -573,6 +867,12 @@
    "object": "minecraft:block/cyan_glazed_terracotta"
   },
   {
+   "target": "minecraft:block/dandelion",
+   "kind": "silhouette",
+   "object": "minecraft:block/dandelion",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/dark_oak_door_top",
    "kind": "door",
    "object": "minecraft:block/dark_oak_door",
@@ -594,6 +894,12 @@
    "object": "minecraft:block/dark_oak_log"
   },
   {
+   "target": "minecraft:block/dark_oak_sapling",
+   "kind": "silhouette",
+   "object": "minecraft:block/dark_oak_sapling",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/dark_oak_trapdoor",
    "kind": "layout",
    "object": "minecraft:block/dark_oak_trapdoor",
@@ -607,9 +913,75 @@
    "object": "minecraft:block/dark_prismarine"
   },
   {
+   "target": "minecraft:block/dead_brain_coral",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_brain_coral",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/dead_brain_coral_fan",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_brain_coral_fan",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/dead_bubble_coral",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_bubble_coral",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/dead_bubble_coral_fan",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_bubble_coral_fan",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/dead_bush",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_bush",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/dead_fire_coral",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_fire_coral",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/dead_fire_coral_fan",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_fire_coral_fan",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/dead_horn_coral",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_horn_coral",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/dead_horn_coral_fan",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_horn_coral_fan",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/dead_tube_coral",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_tube_coral",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/dead_tube_coral_block",
    "kind": "tile",
    "object": "minecraft:block/dead_tube_coral_block"
+  },
+  {
+   "target": "minecraft:block/dead_tube_coral_fan",
+   "kind": "silhouette",
+   "object": "minecraft:block/dead_tube_coral_fan",
+   "sprite": true
   },
   {
    "target": "minecraft:block/debug",
@@ -762,6 +1134,24 @@
    "object": "minecraft:block/farmland"
   },
   {
+   "target": "minecraft:block/fern",
+   "kind": "silhouette",
+   "object": "minecraft:block/fern",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/fire_coral",
+   "kind": "silhouette",
+   "object": "minecraft:block/fire_coral",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/fire_coral_fan",
+   "kind": "silhouette",
+   "object": "minecraft:block/fire_coral_fan",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/furnace_front",
    "kind": "guided",
    "object": "minecraft:block/furnace"
@@ -845,6 +1235,24 @@
    "object": "minecraft:block/green_glazed_terracotta"
   },
   {
+   "target": "minecraft:block/hanging_roots",
+   "kind": "silhouette",
+   "object": "minecraft:block/hanging_roots",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/horn_coral",
+   "kind": "silhouette",
+   "object": "minecraft:block/horn_coral",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/horn_coral_fan",
+   "kind": "silhouette",
+   "object": "minecraft:block/horn_coral_fan",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/ice",
    "kind": "tile",
    "object": "minecraft:block/ice"
@@ -876,6 +1284,12 @@
    "object": "minecraft:block/jungle_log"
   },
   {
+   "target": "minecraft:block/jungle_sapling",
+   "kind": "silhouette",
+   "object": "minecraft:block/jungle_sapling",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/jungle_trapdoor",
    "kind": "guided",
    "object": "minecraft:block/jungle_trapdoor",
@@ -886,7 +1300,14 @@
   {
    "target": "minecraft:block/kelp",
    "kind": "silhouette",
-   "object": "minecraft:block/kelp"
+   "object": "minecraft:block/kelp",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:item/kelp",
+   "kind": "silhouette",
+   "object": "minecraft:block/kelp",
+   "sprite": true
   },
   {
    "target": "minecraft:block/ladder",
@@ -917,6 +1338,18 @@
    "object": "minecraft:block/large_amethyst_bud"
   },
   {
+   "target": "minecraft:block/large_fern_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/large_fern",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/large_fern_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/large_fern",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/light_blue_concrete_powder",
    "kind": "tile",
    "object": "minecraft:block/light_blue_concrete_powder"
@@ -935,6 +1368,30 @@
    "target": "minecraft:block/light_gray_glazed_terracotta",
    "kind": "guided",
    "object": "minecraft:block/light_gray_glazed_terracotta"
+  },
+  {
+   "target": "minecraft:block/lilac_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/lilac",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/lilac_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/lilac",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/lily_of_the_valley",
+   "kind": "silhouette",
+   "object": "minecraft:block/lily_of_the_valley",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/lily_pad",
+   "kind": "silhouette",
+   "object": "minecraft:block/lily_pad",
+   "sprite": true
   },
   {
    "target": "minecraft:block/lime_concrete_powder",
@@ -988,6 +1445,24 @@
    "object": "minecraft:block/mangrove_log"
   },
   {
+   "target": "minecraft:block/mangrove_propagule",
+   "kind": "silhouette",
+   "object": "minecraft:block/mangrove_propagule",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/mangrove_propagule_hanging",
+   "kind": "silhouette",
+   "object": "minecraft:block/mangrove_propagule",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:item/mangrove_propagule",
+   "kind": "silhouette",
+   "object": "minecraft:block/mangrove_propagule",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/mangrove_roots_side",
    "kind": "guided",
    "object": "minecraft:block/mangrove_roots"
@@ -1001,6 +1476,12 @@
    "target": "minecraft:block/mangrove_trapdoor",
    "kind": "guided",
    "object": "minecraft:block/mangrove_trapdoor"
+  },
+  {
+   "target": "minecraft:block/melon_stem",
+   "kind": "silhouette",
+   "object": "minecraft:block/melon_stem",
+   "sprite": true
   },
   {
    "target": "minecraft:block/moss_block",
@@ -1070,6 +1551,42 @@
    "object": "minecraft:block/nether_quartz_ore"
   },
   {
+   "target": "minecraft:block/nether_sprouts",
+   "kind": "silhouette",
+   "object": "minecraft:block/nether_sprouts",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:item/nether_sprouts",
+   "kind": "silhouette",
+   "object": "minecraft:block/nether_sprouts",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/nether_wart_stage0",
+   "kind": "silhouette",
+   "object": "minecraft:block/nether_wart",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/nether_wart_stage1",
+   "kind": "silhouette",
+   "object": "minecraft:block/nether_wart",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/nether_wart_stage2",
+   "kind": "silhouette",
+   "object": "minecraft:block/nether_wart",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:item/nether_wart",
+   "kind": "silhouette",
+   "object": "minecraft:block/nether_wart",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/netherrack",
    "kind": "tile",
    "object": "minecraft:block/netherrack"
@@ -1121,6 +1638,12 @@
    }
   },
   {
+   "target": "minecraft:block/oak_sapling",
+   "kind": "silhouette",
+   "object": "minecraft:block/oak_sapling",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/oak_trapdoor",
    "kind": "guided",
    "object": "minecraft:block/oak_trapdoor",
@@ -1144,6 +1667,18 @@
    "object": "minecraft:block/orange_glazed_terracotta"
   },
   {
+   "target": "minecraft:block/orange_tulip",
+   "kind": "silhouette",
+   "object": "minecraft:block/orange_tulip",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/oxeye_daisy",
+   "kind": "silhouette",
+   "object": "minecraft:block/oxeye_daisy",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/packed_ice",
    "kind": "tile",
    "object": "minecraft:block/packed_ice"
@@ -1154,6 +1689,18 @@
    "object": "minecraft:block/packed_mud"
   },
   {
+   "target": "minecraft:block/peony_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/peony",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/peony_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/peony",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/pink_concrete_powder",
    "kind": "tile",
    "object": "minecraft:block/pink_concrete_powder"
@@ -1162,6 +1709,90 @@
    "target": "minecraft:block/pink_glazed_terracotta",
    "kind": "guided",
    "object": "minecraft:block/pink_glazed_terracotta"
+  },
+  {
+   "target": "minecraft:block/pink_petals",
+   "kind": "silhouette",
+   "object": "minecraft:block/pink_petals",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/pink_petals_stem",
+   "kind": "silhouette",
+   "object": "minecraft:block/pink_petals",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:item/pink_petals",
+   "kind": "silhouette",
+   "object": "minecraft:block/pink_petals",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/pink_tulip",
+   "kind": "silhouette",
+   "object": "minecraft:block/pink_tulip",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_bottom_stage_1",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_bottom_stage_2",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_bottom_stage_3",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_bottom_stage_4",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_top_stage_3",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_top_stage_4",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:item/pitcher_plant",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_plant",
+   "sprite": true
   },
   {
    "target": "minecraft:block/podzol_side",
@@ -1276,6 +1907,72 @@
    "object": "minecraft:block/polished_tuff"
   },
   {
+   "target": "minecraft:block/poppy",
+   "kind": "silhouette",
+   "object": "minecraft:block/poppy",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/potatoes_stage0",
+   "kind": "silhouette",
+   "object": "minecraft:block/potatoes",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/potatoes_stage1",
+   "kind": "silhouette",
+   "object": "minecraft:block/potatoes",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/potatoes_stage2",
+   "kind": "silhouette",
+   "object": "minecraft:block/potatoes",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/potatoes_stage3",
+   "kind": "silhouette",
+   "object": "minecraft:block/potatoes",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/potted_azalea_bush_plant",
+   "kind": "silhouette",
+   "object": "minecraft:block/potted_azalea_bush",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/potted_azalea_bush_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/potted_azalea_bush",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/potted_azalea_bush_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/potted_azalea_bush",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/potted_flowering_azalea_bush_plant",
+   "kind": "silhouette",
+   "object": "minecraft:block/potted_flowering_azalea_bush",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/potted_flowering_azalea_bush_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/potted_flowering_azalea_bush",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/potted_flowering_azalea_bush_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/potted_flowering_azalea_bush",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/powder_snow",
    "kind": "tile",
    "object": "minecraft:block/powder_snow"
@@ -1294,6 +1991,12 @@
    "target": "minecraft:block/pumpkin_top",
    "kind": "guided",
    "object": "minecraft:block/pumpkin"
+  },
+  {
+   "target": "minecraft:block/pumpkin_stem",
+   "kind": "silhouette",
+   "object": "minecraft:block/pumpkin_stem",
+   "sprite": true
   },
   {
    "target": "minecraft:block/purple_concrete_powder",
@@ -1376,6 +2079,12 @@
    "object": "minecraft:block/red_glazed_terracotta"
   },
   {
+   "target": "minecraft:block/red_mushroom",
+   "kind": "silhouette",
+   "object": "minecraft:block/red_mushroom",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/red_nether_bricks",
    "kind": "guided",
    "object": "minecraft:block/red_nether_bricks"
@@ -1399,6 +2108,12 @@
    "target": "minecraft:block/red_sandstone_top",
    "kind": "guided",
    "object": "minecraft:block/red_sandstone"
+  },
+  {
+   "target": "minecraft:block/red_tulip",
+   "kind": "silhouette",
+   "object": "minecraft:block/red_tulip",
+   "sprite": true
   },
   {
    "target": "minecraft:block/redstone_ore",
@@ -1429,6 +2144,18 @@
    "target": "minecraft:block/rooted_dirt",
    "kind": "tile",
    "object": "minecraft:block/rooted_dirt"
+  },
+  {
+   "target": "minecraft:block/rose_bush_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/rose_bush",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/rose_bush_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/rose_bush",
+   "sprite": true
   },
   {
    "target": "minecraft:block/sand",
@@ -1520,14 +2247,69 @@
    "object": "minecraft:block/sculk_shrieker"
   },
   {
+   "target": "minecraft:block/sea_pickle",
+   "kind": "silhouette",
+   "object": "minecraft:block/sea_pickle",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:item/sea_pickle",
+   "kind": "silhouette",
+   "object": "minecraft:block/sea_pickle",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/seagrass",
    "kind": "silhouette",
-   "object": "minecraft:block/seagrass"
+   "object": "minecraft:block/seagrass",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:item/seagrass",
+   "kind": "silhouette",
+   "object": "minecraft:block/seagrass",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/short_grass",
+   "kind": "silhouette",
+   "object": "minecraft:block/short_grass",
+   "sprite": true
   },
   {
    "target": "minecraft:block/slime_block",
    "kind": "tile",
    "object": "minecraft:block/slime_block"
+  },
+  {
+   "target": "minecraft:block/small_amethyst_bud",
+   "kind": "silhouette",
+   "object": "minecraft:block/small_amethyst_bud",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/small_dripleaf_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/small_dripleaf",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/small_dripleaf_stem_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/small_dripleaf",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/small_dripleaf_stem_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/small_dripleaf",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/small_dripleaf_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/small_dripleaf",
+   "sprite": true
   },
   {
    "target": "minecraft:block/smoker_front_on",
@@ -1580,6 +2362,18 @@
    "object": "minecraft:block/soul_soil"
   },
   {
+   "target": "minecraft:block/spore_blossom",
+   "kind": "silhouette",
+   "object": "minecraft:block/spore_blossom",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/spore_blossom_base",
+   "kind": "silhouette",
+   "object": "minecraft:block/spore_blossom",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/spruce_door_top",
    "kind": "door",
    "object": "minecraft:block/spruce_door",
@@ -1589,6 +2383,12 @@
    "target": "minecraft:item/spruce_door",
    "kind": "silhouette",
    "object": "minecraft:block/spruce_door"
+  },
+  {
+   "target": "minecraft:block/spruce_sapling",
+   "kind": "silhouette",
+   "object": "minecraft:block/spruce_sapling",
+   "sprite": true
   },
   {
    "target": "minecraft:block/spruce_trapdoor",
@@ -1704,6 +2504,42 @@
    "object": "minecraft:block/stripped_warped_stem"
   },
   {
+   "target": "minecraft:block/sugar_cane",
+   "kind": "silhouette",
+   "object": "minecraft:block/sugar_cane",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:item/sugar_cane",
+   "kind": "silhouette",
+   "object": "minecraft:block/sugar_cane",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/sunflower_back",
+   "kind": "silhouette",
+   "object": "minecraft:block/sunflower",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/sunflower_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/sunflower",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/sunflower_front",
+   "kind": "silhouette",
+   "object": "minecraft:block/sunflower",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/sunflower_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/sunflower",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/suspicious_gravel_0",
    "kind": "tile",
    "object": "minecraft:block/suspicious_gravel"
@@ -1744,6 +2580,42 @@
    "object": "minecraft:block/suspicious_sand"
   },
   {
+   "target": "minecraft:block/sweet_berry_bush_stage0",
+   "kind": "silhouette",
+   "object": "minecraft:block/sweet_berry_bush",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/sweet_berry_bush_stage1",
+   "kind": "silhouette",
+   "object": "minecraft:block/sweet_berry_bush",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/sweet_berry_bush_stage2",
+   "kind": "silhouette",
+   "object": "minecraft:block/sweet_berry_bush",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/sweet_berry_bush_stage3",
+   "kind": "silhouette",
+   "object": "minecraft:block/sweet_berry_bush",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/tall_grass_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/tall_grass",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/tall_grass_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/tall_grass",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/target_side",
    "kind": "guided",
    "object": "minecraft:block/target"
@@ -1774,6 +2646,36 @@
    "object": "minecraft:block/tnt"
   },
   {
+   "target": "minecraft:block/torchflower",
+   "kind": "silhouette",
+   "object": "minecraft:block/torchflower",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/torchflower_crop_stage0",
+   "kind": "silhouette",
+   "object": "minecraft:block/torchflower_crop",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/torchflower_crop_stage1",
+   "kind": "silhouette",
+   "object": "minecraft:block/torchflower_crop",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/tube_coral",
+   "kind": "silhouette",
+   "object": "minecraft:block/tube_coral",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/tube_coral_fan",
+   "kind": "silhouette",
+   "object": "minecraft:block/tube_coral_fan",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/tuff",
    "kind": "tile",
    "object": "minecraft:block/tuff"
@@ -1782,6 +2684,48 @@
    "target": "minecraft:block/tuff_bricks",
    "kind": "guided",
    "object": "minecraft:block/tuff_bricks"
+  },
+  {
+   "target": "minecraft:block/turtle_egg",
+   "kind": "silhouette",
+   "object": "minecraft:block/turtle_egg",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/turtle_egg_slightly_cracked",
+   "kind": "silhouette",
+   "object": "minecraft:block/turtle_egg",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/turtle_egg_very_cracked",
+   "kind": "silhouette",
+   "object": "minecraft:block/turtle_egg",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:item/turtle_egg",
+   "kind": "silhouette",
+   "object": "minecraft:block/turtle_egg",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/twisting_vines",
+   "kind": "silhouette",
+   "object": "minecraft:block/twisting_vines",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/twisting_vines_plant",
+   "kind": "silhouette",
+   "object": "minecraft:block/twisting_vines",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/vine",
+   "kind": "silhouette",
+   "object": "minecraft:block/vine",
+   "sprite": true
   },
   {
    "target": "minecraft:block/warped_door_top",
@@ -1795,6 +2739,12 @@
    "object": "minecraft:block/warped_door"
   },
   {
+   "target": "minecraft:block/warped_fungus",
+   "kind": "silhouette",
+   "object": "minecraft:block/warped_fungus",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/warped_nylium",
    "kind": "tile",
    "object": "minecraft:block/warped_nylium"
@@ -1804,6 +2754,18 @@
    "kind": "guided",
    "object": "minecraft:block/warped_nylium",
    "wrap": "x"
+  },
+  {
+   "target": "minecraft:block/warped_roots",
+   "kind": "silhouette",
+   "object": "minecraft:block/warped_roots",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/warped_roots_pot",
+   "kind": "silhouette",
+   "object": "minecraft:block/warped_roots_pot",
+   "sprite": true
   },
   {
    "target": "minecraft:block/warped_stem",
@@ -1821,6 +2783,72 @@
    "object": "minecraft:block/warped_trapdoor"
   },
   {
+   "target": "minecraft:block/weeping_vines",
+   "kind": "silhouette",
+   "object": "minecraft:block/weeping_vines",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/weeping_vines_plant",
+   "kind": "silhouette",
+   "object": "minecraft:block/weeping_vines",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/wheat_stage0",
+   "kind": "silhouette",
+   "object": "minecraft:block/wheat",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/wheat_stage1",
+   "kind": "silhouette",
+   "object": "minecraft:block/wheat",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/wheat_stage2",
+   "kind": "silhouette",
+   "object": "minecraft:block/wheat",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/wheat_stage3",
+   "kind": "silhouette",
+   "object": "minecraft:block/wheat",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/wheat_stage4",
+   "kind": "silhouette",
+   "object": "minecraft:block/wheat",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/wheat_stage5",
+   "kind": "silhouette",
+   "object": "minecraft:block/wheat",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/wheat_stage6",
+   "kind": "silhouette",
+   "object": "minecraft:block/wheat",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/wheat_stage7",
+   "kind": "silhouette",
+   "object": "minecraft:block/wheat",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:item/wheat",
+   "kind": "silhouette",
+   "object": "minecraft:block/wheat",
+   "sprite": true
+  },
+  {
    "target": "minecraft:block/white_concrete_powder",
    "kind": "tile",
    "object": "minecraft:block/white_concrete_powder"
@@ -1834,6 +2862,18 @@
    "target": "minecraft:block/white_terracotta",
    "kind": "guided",
    "object": "minecraft:block/white_terracotta"
+  },
+  {
+   "target": "minecraft:block/white_tulip",
+   "kind": "silhouette",
+   "object": "minecraft:block/white_tulip",
+   "sprite": true
+  },
+  {
+   "target": "minecraft:block/wither_rose",
+   "kind": "silhouette",
+   "object": "minecraft:block/wither_rose",
+   "sprite": true
   },
   {
    "target": "minecraft:block/yellow_concrete_powder",
@@ -4010,1390 +5050,6 @@
    "kind": "tile",
    "object": "minecraft:block/spruce_leaves",
    "sheet": "minecraft-block-flora.leaves-tile-002",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/acacia_sapling",
-   "kind": "silhouette",
-   "object": "minecraft:block/acacia_sapling",
-   "sheet": "minecraft-block-flora.plants-silhouette-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/allium",
-   "kind": "silhouette",
-   "object": "minecraft:block/allium",
-   "sheet": "minecraft-block-flora.plants-silhouette-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/attached_melon_stem",
-   "kind": "silhouette",
-   "object": "minecraft:block/attached_melon_stem",
-   "sheet": "minecraft-block-flora.plants-silhouette-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/attached_pumpkin_stem",
-   "kind": "silhouette",
-   "object": "minecraft:block/attached_pumpkin_stem",
-   "sheet": "minecraft-block-flora.plants-silhouette-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/azalea_plant",
-   "kind": "silhouette",
-   "object": "minecraft:block/azalea",
-   "sheet": "minecraft-block-flora.plants-silhouette-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/azalea_side",
-   "kind": "silhouette",
-   "object": "minecraft:block/azalea",
-   "sheet": "minecraft-block-flora.plants-silhouette-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/azalea_top",
-   "kind": "silhouette",
-   "object": "minecraft:block/azalea",
-   "sheet": "minecraft-block-flora.plants-silhouette-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/azure_bluet",
-   "kind": "silhouette",
-   "object": "minecraft:block/azure_bluet",
-   "sheet": "minecraft-block-flora.plants-silhouette-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/bamboo_large_leaves",
-   "kind": "silhouette",
-   "object": "minecraft:block/bamboo",
-   "sheet": "minecraft-block-flora.plants-silhouette-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/bamboo_singleleaf",
-   "kind": "silhouette",
-   "object": "minecraft:block/bamboo_singleleaf",
-   "sheet": "minecraft-block-flora.plants-silhouette-002",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/bamboo_small_leaves",
-   "kind": "silhouette",
-   "object": "minecraft:block/bamboo",
-   "sheet": "minecraft-block-flora.plants-silhouette-002",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/bamboo_stage0",
-   "kind": "silhouette",
-   "object": "minecraft:block/bamboo_stage0",
-   "sheet": "minecraft-block-flora.plants-silhouette-002",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/bamboo_stalk",
-   "kind": "silhouette",
-   "object": "minecraft:block/bamboo",
-   "sheet": "minecraft-block-flora.plants-silhouette-002",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/beetroots_stage0",
-   "kind": "silhouette",
-   "object": "minecraft:block/beetroots",
-   "sheet": "minecraft-block-flora.plants-silhouette-002",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/beetroots_stage1",
-   "kind": "silhouette",
-   "object": "minecraft:block/beetroots",
-   "sheet": "minecraft-block-flora.plants-silhouette-002",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/beetroots_stage2",
-   "kind": "silhouette",
-   "object": "minecraft:block/beetroots",
-   "sheet": "minecraft-block-flora.plants-silhouette-002",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/beetroots_stage3",
-   "kind": "silhouette",
-   "object": "minecraft:block/beetroots",
-   "sheet": "minecraft-block-flora.plants-silhouette-002",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/big_dripleaf_side",
-   "kind": "silhouette",
-   "object": "minecraft:block/big_dripleaf",
-   "sheet": "minecraft-block-flora.plants-silhouette-002",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/big_dripleaf_stem",
-   "kind": "silhouette",
-   "object": "minecraft:block/big_dripleaf",
-   "sheet": "minecraft-block-flora.plants-silhouette-003",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/big_dripleaf_tip",
-   "kind": "silhouette",
-   "object": "minecraft:block/big_dripleaf",
-   "sheet": "minecraft-block-flora.plants-silhouette-003",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/big_dripleaf_top",
-   "kind": "silhouette",
-   "object": "minecraft:block/big_dripleaf",
-   "sheet": "minecraft-block-flora.plants-silhouette-003",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/birch_sapling",
-   "kind": "silhouette",
-   "object": "minecraft:block/birch_sapling",
-   "sheet": "minecraft-block-flora.plants-silhouette-003",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/blue_orchid",
-   "kind": "silhouette",
-   "object": "minecraft:block/blue_orchid",
-   "sheet": "minecraft-block-flora.plants-silhouette-003",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/brain_coral",
-   "kind": "silhouette",
-   "object": "minecraft:block/brain_coral",
-   "sheet": "minecraft-block-flora.plants-silhouette-003",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/brain_coral_fan",
-   "kind": "silhouette",
-   "object": "minecraft:block/brain_coral_fan",
-   "sheet": "minecraft-block-flora.plants-silhouette-003",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/brown_mushroom",
-   "kind": "silhouette",
-   "object": "minecraft:block/brown_mushroom",
-   "sheet": "minecraft-block-flora.plants-silhouette-003",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/bubble_coral",
-   "kind": "silhouette",
-   "object": "minecraft:block/bubble_coral",
-   "sheet": "minecraft-block-flora.plants-silhouette-003",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/bubble_coral_fan",
-   "kind": "silhouette",
-   "object": "minecraft:block/bubble_coral_fan",
-   "sheet": "minecraft-block-flora.plants-silhouette-004",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/cactus_bottom",
-   "kind": "silhouette",
-   "object": "minecraft:block/cactus",
-   "sheet": "minecraft-block-flora.plants-silhouette-004",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/cactus_side",
-   "kind": "silhouette",
-   "object": "minecraft:block/cactus",
-   "sheet": "minecraft-block-flora.plants-silhouette-004",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/cactus_top",
-   "kind": "silhouette",
-   "object": "minecraft:block/cactus",
-   "sheet": "minecraft-block-flora.plants-silhouette-004",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/carrots_stage0",
-   "kind": "silhouette",
-   "object": "minecraft:block/carrots",
-   "sheet": "minecraft-block-flora.plants-silhouette-004",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/carrots_stage1",
-   "kind": "silhouette",
-   "object": "minecraft:block/carrots",
-   "sheet": "minecraft-block-flora.plants-silhouette-004",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/carrots_stage2",
-   "kind": "silhouette",
-   "object": "minecraft:block/carrots",
-   "sheet": "minecraft-block-flora.plants-silhouette-004",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/carrots_stage3",
-   "kind": "silhouette",
-   "object": "minecraft:block/carrots",
-   "sheet": "minecraft-block-flora.plants-silhouette-004",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/cave_vines",
-   "kind": "silhouette",
-   "object": "minecraft:block/cave_vines",
-   "sheet": "minecraft-block-flora.plants-silhouette-004",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/cave_vines_lit",
-   "kind": "silhouette",
-   "object": "minecraft:block/cave_vines",
-   "sheet": "minecraft-block-flora.plants-silhouette-005",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/cave_vines_plant",
-   "kind": "silhouette",
-   "object": "minecraft:block/cave_vines_plant",
-   "sheet": "minecraft-block-flora.plants-silhouette-005",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/cave_vines_plant_lit",
-   "kind": "silhouette",
-   "object": "minecraft:block/cave_vines_plant",
-   "sheet": "minecraft-block-flora.plants-silhouette-005",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/cherry_sapling",
-   "kind": "silhouette",
-   "object": "minecraft:block/cherry_sapling",
-   "sheet": "minecraft-block-flora.plants-silhouette-005",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/cobweb",
-   "kind": "silhouette",
-   "object": "minecraft:block/cobweb",
-   "sheet": "minecraft-block-flora.plants-silhouette-005",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/cocoa_stage0",
-   "kind": "silhouette",
-   "object": "minecraft:block/cocoa",
-   "sheet": "minecraft-block-flora.plants-silhouette-005",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/cocoa_stage1",
-   "kind": "silhouette",
-   "object": "minecraft:block/cocoa",
-   "sheet": "minecraft-block-flora.plants-silhouette-005",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/cocoa_stage2",
-   "kind": "silhouette",
-   "object": "minecraft:block/cocoa",
-   "sheet": "minecraft-block-flora.plants-silhouette-005",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/cornflower",
-   "kind": "silhouette",
-   "object": "minecraft:block/cornflower",
-   "sheet": "minecraft-block-flora.plants-silhouette-005",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/crimson_fungus",
-   "kind": "silhouette",
-   "object": "minecraft:block/crimson_fungus",
-   "sheet": "minecraft-block-flora.plants-silhouette-006",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/crimson_roots",
-   "kind": "silhouette",
-   "object": "minecraft:block/crimson_roots",
-   "sheet": "minecraft-block-flora.plants-silhouette-006",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/crimson_roots_pot",
-   "kind": "silhouette",
-   "object": "minecraft:block/crimson_roots_pot",
-   "sheet": "minecraft-block-flora.plants-silhouette-006",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/dandelion",
-   "kind": "silhouette",
-   "object": "minecraft:block/dandelion",
-   "sheet": "minecraft-block-flora.plants-silhouette-006",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/dark_oak_sapling",
-   "kind": "silhouette",
-   "object": "minecraft:block/dark_oak_sapling",
-   "sheet": "minecraft-block-flora.plants-silhouette-006",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/dead_brain_coral",
-   "kind": "silhouette",
-   "object": "minecraft:block/dead_brain_coral",
-   "sheet": "minecraft-block-flora.plants-silhouette-006",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/dead_brain_coral_fan",
-   "kind": "silhouette",
-   "object": "minecraft:block/dead_brain_coral_fan",
-   "sheet": "minecraft-block-flora.plants-silhouette-006",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/dead_bubble_coral",
-   "kind": "silhouette",
-   "object": "minecraft:block/dead_bubble_coral",
-   "sheet": "minecraft-block-flora.plants-silhouette-006",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/dead_bubble_coral_fan",
-   "kind": "silhouette",
-   "object": "minecraft:block/dead_bubble_coral_fan",
-   "sheet": "minecraft-block-flora.plants-silhouette-006",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/dead_bush",
-   "kind": "silhouette",
-   "object": "minecraft:block/dead_bush",
-   "sheet": "minecraft-block-flora.plants-silhouette-007",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/dead_fire_coral",
-   "kind": "silhouette",
-   "object": "minecraft:block/dead_fire_coral",
-   "sheet": "minecraft-block-flora.plants-silhouette-007",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/dead_fire_coral_fan",
-   "kind": "silhouette",
-   "object": "minecraft:block/dead_fire_coral_fan",
-   "sheet": "minecraft-block-flora.plants-silhouette-007",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/dead_horn_coral",
-   "kind": "silhouette",
-   "object": "minecraft:block/dead_horn_coral",
-   "sheet": "minecraft-block-flora.plants-silhouette-007",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/dead_horn_coral_fan",
-   "kind": "silhouette",
-   "object": "minecraft:block/dead_horn_coral_fan",
-   "sheet": "minecraft-block-flora.plants-silhouette-007",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/dead_tube_coral",
-   "kind": "silhouette",
-   "object": "minecraft:block/dead_tube_coral",
-   "sheet": "minecraft-block-flora.plants-silhouette-007",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/dead_tube_coral_fan",
-   "kind": "silhouette",
-   "object": "minecraft:block/dead_tube_coral_fan",
-   "sheet": "minecraft-block-flora.plants-silhouette-007",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/fern",
-   "kind": "silhouette",
-   "object": "minecraft:block/fern",
-   "sheet": "minecraft-block-flora.plants-silhouette-007",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/fire_coral",
-   "kind": "silhouette",
-   "object": "minecraft:block/fire_coral",
-   "sheet": "minecraft-block-flora.plants-silhouette-007",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/fire_coral_fan",
-   "kind": "silhouette",
-   "object": "minecraft:block/fire_coral_fan",
-   "sheet": "minecraft-block-flora.plants-silhouette-008",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/hanging_roots",
-   "kind": "silhouette",
-   "object": "minecraft:block/hanging_roots",
-   "sheet": "minecraft-block-flora.plants-silhouette-008",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/horn_coral",
-   "kind": "silhouette",
-   "object": "minecraft:block/horn_coral",
-   "sheet": "minecraft-block-flora.plants-silhouette-008",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/horn_coral_fan",
-   "kind": "silhouette",
-   "object": "minecraft:block/horn_coral_fan",
-   "sheet": "minecraft-block-flora.plants-silhouette-008",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/jungle_sapling",
-   "kind": "silhouette",
-   "object": "minecraft:block/jungle_sapling",
-   "sheet": "minecraft-block-flora.plants-silhouette-008",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/large_fern_bottom",
-   "kind": "silhouette",
-   "object": "minecraft:block/large_fern",
-   "sheet": "minecraft-block-flora.plants-silhouette-008",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/large_fern_top",
-   "kind": "silhouette",
-   "object": "minecraft:block/large_fern",
-   "sheet": "minecraft-block-flora.plants-silhouette-008",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/lilac_bottom",
-   "kind": "silhouette",
-   "object": "minecraft:block/lilac",
-   "sheet": "minecraft-block-flora.plants-silhouette-008",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/lilac_top",
-   "kind": "silhouette",
-   "object": "minecraft:block/lilac",
-   "sheet": "minecraft-block-flora.plants-silhouette-008",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/lily_of_the_valley",
-   "kind": "silhouette",
-   "object": "minecraft:block/lily_of_the_valley",
-   "sheet": "minecraft-block-flora.plants-silhouette-009",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/lily_pad",
-   "kind": "silhouette",
-   "object": "minecraft:block/lily_pad",
-   "sheet": "minecraft-block-flora.plants-silhouette-009",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/mangrove_propagule",
-   "kind": "silhouette",
-   "object": "minecraft:block/mangrove_propagule",
-   "sheet": "minecraft-block-flora.plants-silhouette-009",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/mangrove_propagule_hanging",
-   "kind": "silhouette",
-   "object": "minecraft:block/mangrove_propagule",
-   "sheet": "minecraft-block-flora.plants-silhouette-009",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/melon_stem",
-   "kind": "silhouette",
-   "object": "minecraft:block/melon_stem",
-   "sheet": "minecraft-block-flora.plants-silhouette-009",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/nether_sprouts",
-   "kind": "silhouette",
-   "object": "minecraft:block/nether_sprouts",
-   "sheet": "minecraft-block-flora.plants-silhouette-009",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/nether_wart_stage0",
-   "kind": "silhouette",
-   "object": "minecraft:block/nether_wart",
-   "sheet": "minecraft-block-flora.plants-silhouette-009",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/nether_wart_stage1",
-   "kind": "silhouette",
-   "object": "minecraft:block/nether_wart",
-   "sheet": "minecraft-block-flora.plants-silhouette-009",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/nether_wart_stage2",
-   "kind": "silhouette",
-   "object": "minecraft:block/nether_wart",
-   "sheet": "minecraft-block-flora.plants-silhouette-009",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/oak_sapling",
-   "kind": "silhouette",
-   "object": "minecraft:block/oak_sapling",
-   "sheet": "minecraft-block-flora.plants-silhouette-010",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/orange_tulip",
-   "kind": "silhouette",
-   "object": "minecraft:block/orange_tulip",
-   "sheet": "minecraft-block-flora.plants-silhouette-010",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/oxeye_daisy",
-   "kind": "silhouette",
-   "object": "minecraft:block/oxeye_daisy",
-   "sheet": "minecraft-block-flora.plants-silhouette-010",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/peony_bottom",
-   "kind": "silhouette",
-   "object": "minecraft:block/peony",
-   "sheet": "minecraft-block-flora.plants-silhouette-010",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/peony_top",
-   "kind": "silhouette",
-   "object": "minecraft:block/peony",
-   "sheet": "minecraft-block-flora.plants-silhouette-010",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/pink_petals",
-   "kind": "silhouette",
-   "object": "minecraft:block/pink_petals",
-   "sheet": "minecraft-block-flora.plants-silhouette-010",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/pink_petals_stem",
-   "kind": "silhouette",
-   "object": "minecraft:block/pink_petals",
-   "sheet": "minecraft-block-flora.plants-silhouette-010",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/pink_tulip",
-   "kind": "silhouette",
-   "object": "minecraft:block/pink_tulip",
-   "sheet": "minecraft-block-flora.plants-silhouette-010",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/pitcher_crop_bottom",
-   "kind": "silhouette",
-   "object": "minecraft:block/pitcher_crop",
-   "sheet": "minecraft-block-flora.plants-silhouette-010",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/pitcher_crop_bottom_stage_1",
-   "kind": "silhouette",
-   "object": "minecraft:block/pitcher_crop",
-   "sheet": "minecraft-block-flora.plants-silhouette-011",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/pitcher_crop_bottom_stage_2",
-   "kind": "silhouette",
-   "object": "minecraft:block/pitcher_crop",
-   "sheet": "minecraft-block-flora.plants-silhouette-011",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/pitcher_crop_bottom_stage_3",
-   "kind": "silhouette",
-   "object": "minecraft:block/pitcher_crop",
-   "sheet": "minecraft-block-flora.plants-silhouette-011",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/pitcher_crop_bottom_stage_4",
-   "kind": "silhouette",
-   "object": "minecraft:block/pitcher_crop",
-   "sheet": "minecraft-block-flora.plants-silhouette-011",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/pitcher_crop_side",
-   "kind": "silhouette",
-   "object": "minecraft:block/pitcher_crop",
-   "sheet": "minecraft-block-flora.plants-silhouette-011",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/pitcher_crop_top",
-   "kind": "silhouette",
-   "object": "minecraft:block/pitcher_crop",
-   "sheet": "minecraft-block-flora.plants-silhouette-011",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/pitcher_crop_top_stage_3",
-   "kind": "silhouette",
-   "object": "minecraft:block/pitcher_crop",
-   "sheet": "minecraft-block-flora.plants-silhouette-011",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/pitcher_crop_top_stage_4",
-   "kind": "silhouette",
-   "object": "minecraft:block/pitcher_crop",
-   "sheet": "minecraft-block-flora.plants-silhouette-011",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/poppy",
-   "kind": "silhouette",
-   "object": "minecraft:block/poppy",
-   "sheet": "minecraft-block-flora.plants-silhouette-011",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/potatoes_stage0",
-   "kind": "silhouette",
-   "object": "minecraft:block/potatoes",
-   "sheet": "minecraft-block-flora.plants-silhouette-012",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/potatoes_stage1",
-   "kind": "silhouette",
-   "object": "minecraft:block/potatoes",
-   "sheet": "minecraft-block-flora.plants-silhouette-012",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/potatoes_stage2",
-   "kind": "silhouette",
-   "object": "minecraft:block/potatoes",
-   "sheet": "minecraft-block-flora.plants-silhouette-012",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/potatoes_stage3",
-   "kind": "silhouette",
-   "object": "minecraft:block/potatoes",
-   "sheet": "minecraft-block-flora.plants-silhouette-012",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/potted_azalea_bush_plant",
-   "kind": "silhouette",
-   "object": "minecraft:block/potted_azalea_bush",
-   "sheet": "minecraft-block-flora.plants-silhouette-012",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/potted_azalea_bush_side",
-   "kind": "silhouette",
-   "object": "minecraft:block/potted_azalea_bush",
-   "sheet": "minecraft-block-flora.plants-silhouette-012",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/potted_azalea_bush_top",
-   "kind": "silhouette",
-   "object": "minecraft:block/potted_azalea_bush",
-   "sheet": "minecraft-block-flora.plants-silhouette-012",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/potted_flowering_azalea_bush_plant",
-   "kind": "silhouette",
-   "object": "minecraft:block/potted_flowering_azalea_bush",
-   "sheet": "minecraft-block-flora.plants-silhouette-012",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/potted_flowering_azalea_bush_side",
-   "kind": "silhouette",
-   "object": "minecraft:block/potted_flowering_azalea_bush",
-   "sheet": "minecraft-block-flora.plants-silhouette-012",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/potted_flowering_azalea_bush_top",
-   "kind": "silhouette",
-   "object": "minecraft:block/potted_flowering_azalea_bush",
-   "sheet": "minecraft-block-flora.plants-silhouette-013",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/pumpkin_stem",
-   "kind": "silhouette",
-   "object": "minecraft:block/pumpkin_stem",
-   "sheet": "minecraft-block-flora.plants-silhouette-013",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/red_mushroom",
-   "kind": "silhouette",
-   "object": "minecraft:block/red_mushroom",
-   "sheet": "minecraft-block-flora.plants-silhouette-013",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/red_tulip",
-   "kind": "silhouette",
-   "object": "minecraft:block/red_tulip",
-   "sheet": "minecraft-block-flora.plants-silhouette-013",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/rose_bush_bottom",
-   "kind": "silhouette",
-   "object": "minecraft:block/rose_bush",
-   "sheet": "minecraft-block-flora.plants-silhouette-013",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/rose_bush_top",
-   "kind": "silhouette",
-   "object": "minecraft:block/rose_bush",
-   "sheet": "minecraft-block-flora.plants-silhouette-013",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/sea_pickle",
-   "kind": "silhouette",
-   "object": "minecraft:block/sea_pickle",
-   "sheet": "minecraft-block-flora.plants-silhouette-013",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/short_grass",
-   "kind": "silhouette",
-   "object": "minecraft:block/short_grass",
-   "sheet": "minecraft-block-flora.plants-silhouette-013",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/small_amethyst_bud",
-   "kind": "silhouette",
-   "object": "minecraft:block/small_amethyst_bud",
-   "sheet": "minecraft-block-flora.plants-silhouette-013",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/small_dripleaf_side",
-   "kind": "silhouette",
-   "object": "minecraft:block/small_dripleaf",
-   "sheet": "minecraft-block-flora.plants-silhouette-014",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/small_dripleaf_stem_bottom",
-   "kind": "silhouette",
-   "object": "minecraft:block/small_dripleaf",
-   "sheet": "minecraft-block-flora.plants-silhouette-014",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/small_dripleaf_stem_top",
-   "kind": "silhouette",
-   "object": "minecraft:block/small_dripleaf",
-   "sheet": "minecraft-block-flora.plants-silhouette-014",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/small_dripleaf_top",
-   "kind": "silhouette",
-   "object": "minecraft:block/small_dripleaf",
-   "sheet": "minecraft-block-flora.plants-silhouette-014",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/spore_blossom",
-   "kind": "silhouette",
-   "object": "minecraft:block/spore_blossom",
-   "sheet": "minecraft-block-flora.plants-silhouette-014",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/spore_blossom_base",
-   "kind": "silhouette",
-   "object": "minecraft:block/spore_blossom",
-   "sheet": "minecraft-block-flora.plants-silhouette-014",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/spruce_sapling",
-   "kind": "silhouette",
-   "object": "minecraft:block/spruce_sapling",
-   "sheet": "minecraft-block-flora.plants-silhouette-014",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/sugar_cane",
-   "kind": "silhouette",
-   "object": "minecraft:block/sugar_cane",
-   "sheet": "minecraft-block-flora.plants-silhouette-014",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/sunflower_back",
-   "kind": "silhouette",
-   "object": "minecraft:block/sunflower",
-   "sheet": "minecraft-block-flora.plants-silhouette-014",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/sunflower_bottom",
-   "kind": "silhouette",
-   "object": "minecraft:block/sunflower",
-   "sheet": "minecraft-block-flora.plants-silhouette-015",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/sunflower_front",
-   "kind": "silhouette",
-   "object": "minecraft:block/sunflower",
-   "sheet": "minecraft-block-flora.plants-silhouette-015",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/sunflower_top",
-   "kind": "silhouette",
-   "object": "minecraft:block/sunflower",
-   "sheet": "minecraft-block-flora.plants-silhouette-015",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/sweet_berry_bush_stage0",
-   "kind": "silhouette",
-   "object": "minecraft:block/sweet_berry_bush",
-   "sheet": "minecraft-block-flora.plants-silhouette-015",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/sweet_berry_bush_stage1",
-   "kind": "silhouette",
-   "object": "minecraft:block/sweet_berry_bush",
-   "sheet": "minecraft-block-flora.plants-silhouette-015",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/sweet_berry_bush_stage2",
-   "kind": "silhouette",
-   "object": "minecraft:block/sweet_berry_bush",
-   "sheet": "minecraft-block-flora.plants-silhouette-015",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/sweet_berry_bush_stage3",
-   "kind": "silhouette",
-   "object": "minecraft:block/sweet_berry_bush",
-   "sheet": "minecraft-block-flora.plants-silhouette-015",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/tall_grass_bottom",
-   "kind": "silhouette",
-   "object": "minecraft:block/tall_grass",
-   "sheet": "minecraft-block-flora.plants-silhouette-015",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/tall_grass_top",
-   "kind": "silhouette",
-   "object": "minecraft:block/tall_grass",
-   "sheet": "minecraft-block-flora.plants-silhouette-015",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/torchflower",
-   "kind": "silhouette",
-   "object": "minecraft:block/torchflower",
-   "sheet": "minecraft-block-flora.plants-silhouette-016",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/torchflower_crop_stage0",
-   "kind": "silhouette",
-   "object": "minecraft:block/torchflower_crop",
-   "sheet": "minecraft-block-flora.plants-silhouette-016",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/torchflower_crop_stage1",
-   "kind": "silhouette",
-   "object": "minecraft:block/torchflower_crop",
-   "sheet": "minecraft-block-flora.plants-silhouette-016",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/tube_coral",
-   "kind": "silhouette",
-   "object": "minecraft:block/tube_coral",
-   "sheet": "minecraft-block-flora.plants-silhouette-016",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/tube_coral_fan",
-   "kind": "silhouette",
-   "object": "minecraft:block/tube_coral_fan",
-   "sheet": "minecraft-block-flora.plants-silhouette-016",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/turtle_egg",
-   "kind": "silhouette",
-   "object": "minecraft:block/turtle_egg",
-   "sheet": "minecraft-block-flora.plants-silhouette-016",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/turtle_egg_slightly_cracked",
-   "kind": "silhouette",
-   "object": "minecraft:block/turtle_egg",
-   "sheet": "minecraft-block-flora.plants-silhouette-016",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/turtle_egg_very_cracked",
-   "kind": "silhouette",
-   "object": "minecraft:block/turtle_egg",
-   "sheet": "minecraft-block-flora.plants-silhouette-016",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/twisting_vines",
-   "kind": "silhouette",
-   "object": "minecraft:block/twisting_vines",
-   "sheet": "minecraft-block-flora.plants-silhouette-016",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/twisting_vines_plant",
-   "kind": "silhouette",
-   "object": "minecraft:block/twisting_vines",
-   "sheet": "minecraft-block-flora.plants-silhouette-017",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/vine",
-   "kind": "silhouette",
-   "object": "minecraft:block/vine",
-   "sheet": "minecraft-block-flora.plants-silhouette-017",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/warped_fungus",
-   "kind": "silhouette",
-   "object": "minecraft:block/warped_fungus",
-   "sheet": "minecraft-block-flora.plants-silhouette-017",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/warped_roots",
-   "kind": "silhouette",
-   "object": "minecraft:block/warped_roots",
-   "sheet": "minecraft-block-flora.plants-silhouette-017",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/warped_roots_pot",
-   "kind": "silhouette",
-   "object": "minecraft:block/warped_roots_pot",
-   "sheet": "minecraft-block-flora.plants-silhouette-017",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/weeping_vines",
-   "kind": "silhouette",
-   "object": "minecraft:block/weeping_vines",
-   "sheet": "minecraft-block-flora.plants-silhouette-017",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/weeping_vines_plant",
-   "kind": "silhouette",
-   "object": "minecraft:block/weeping_vines",
-   "sheet": "minecraft-block-flora.plants-silhouette-017",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/wheat_stage0",
-   "kind": "silhouette",
-   "object": "minecraft:block/wheat",
-   "sheet": "minecraft-block-flora.plants-silhouette-017",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/wheat_stage1",
-   "kind": "silhouette",
-   "object": "minecraft:block/wheat",
-   "sheet": "minecraft-block-flora.plants-silhouette-017",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/wheat_stage2",
-   "kind": "silhouette",
-   "object": "minecraft:block/wheat",
-   "sheet": "minecraft-block-flora.plants-silhouette-018",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/wheat_stage3",
-   "kind": "silhouette",
-   "object": "minecraft:block/wheat",
-   "sheet": "minecraft-block-flora.plants-silhouette-018",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/wheat_stage4",
-   "kind": "silhouette",
-   "object": "minecraft:block/wheat",
-   "sheet": "minecraft-block-flora.plants-silhouette-018",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/wheat_stage5",
-   "kind": "silhouette",
-   "object": "minecraft:block/wheat",
-   "sheet": "minecraft-block-flora.plants-silhouette-018",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/wheat_stage6",
-   "kind": "silhouette",
-   "object": "minecraft:block/wheat",
-   "sheet": "minecraft-block-flora.plants-silhouette-018",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/wheat_stage7",
-   "kind": "silhouette",
-   "object": "minecraft:block/wheat",
-   "sheet": "minecraft-block-flora.plants-silhouette-018",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/white_tulip",
-   "kind": "silhouette",
-   "object": "minecraft:block/white_tulip",
-   "sheet": "minecraft-block-flora.plants-silhouette-018",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:block/wither_rose",
-   "kind": "silhouette",
-   "object": "minecraft:block/wither_rose",
-   "sheet": "minecraft-block-flora.plants-silhouette-018",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:item/bamboo",
-   "kind": "silhouette",
-   "object": "minecraft:block/bamboo",
-   "sheet": "minecraft-block-flora.plants-silhouette-018",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:item/kelp",
-   "kind": "silhouette",
-   "object": "minecraft:block/kelp",
-   "sheet": "minecraft-block-flora.plants-silhouette-019",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:item/mangrove_propagule",
-   "kind": "silhouette",
-   "object": "minecraft:block/mangrove_propagule",
-   "sheet": "minecraft-block-flora.plants-silhouette-019",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:item/nether_sprouts",
-   "kind": "silhouette",
-   "object": "minecraft:block/nether_sprouts",
-   "sheet": "minecraft-block-flora.plants-silhouette-019",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:item/nether_wart",
-   "kind": "silhouette",
-   "object": "minecraft:block/nether_wart",
-   "sheet": "minecraft-block-flora.plants-silhouette-019",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:item/pink_petals",
-   "kind": "silhouette",
-   "object": "minecraft:block/pink_petals",
-   "sheet": "minecraft-block-flora.plants-silhouette-019",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:item/pitcher_plant",
-   "kind": "silhouette",
-   "object": "minecraft:block/pitcher_plant",
-   "sheet": "minecraft-block-flora.plants-silhouette-019",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:item/sea_pickle",
-   "kind": "silhouette",
-   "object": "minecraft:block/sea_pickle",
-   "sheet": "minecraft-block-flora.plants-silhouette-019",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:item/seagrass",
-   "kind": "silhouette",
-   "object": "minecraft:block/seagrass",
-   "sheet": "minecraft-block-flora.plants-silhouette-019",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:item/sugar_cane",
-   "kind": "silhouette",
-   "object": "minecraft:block/sugar_cane",
-   "sheet": "minecraft-block-flora.plants-silhouette-019",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:item/turtle_egg",
-   "kind": "silhouette",
-   "object": "minecraft:block/turtle_egg",
-   "sheet": "minecraft-block-flora.plants-silhouette-020",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:item/wheat",
-   "kind": "silhouette",
-   "object": "minecraft:block/wheat",
-   "sheet": "minecraft-block-flora.plants-silhouette-020",
    "grid": "3x3",
    "canvas": "2048x2048"
   },

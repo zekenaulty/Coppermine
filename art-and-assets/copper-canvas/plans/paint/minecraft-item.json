@@ -1,7 +1,13 @@
 {
- "about": "Paint plan for minecraft-item (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-item.json and the descriptions: 0 individual, 488 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "about": "Paint plan for minecraft-item (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-item.json and the descriptions: 1 individual, 487 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
  "undescribed": [],
  "jobs": [
+  {
+   "target": "minecraft:item/glow_berries",
+   "kind": "silhouette",
+   "object": "minecraft:item/glow_berries",
+   "sprite": true
+  },
   {
    "target": "minecraft:item/chest_minecart",
    "kind": "silhouette",
@@ -31,14 +37,6 @@
    "kind": "silhouette",
    "object": "minecraft:item/spawn_egg_overlay",
    "sheet": "minecraft-item-effects.overlay-silhouette-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "minecraft:item/glow_berries",
-   "kind": "silhouette",
-   "object": "minecraft:item/glow_berries",
-   "sheet": "minecraft-item-flora.plants-silhouette-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },

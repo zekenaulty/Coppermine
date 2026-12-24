@@ -69,9 +69,13 @@ class Job:
     images: list = field(default_factory=list)
     model: str = MODEL
     tags: dict = field(default_factory=dict)
+    background: str = ""  # "transparent" asks for a painting with its own alpha (cut-out sprites)
 
     def params(self):
-        return {"model": self.model, "prompt": self.prompt, "quality": self.quality, "size": self.size, "n": 1}
+        params = {"model": self.model, "prompt": self.prompt, "quality": self.quality, "size": self.size, "n": 1}
+        if self.background:  # only when set, so every earlier job keeps its name
+            params["background"] = self.background
+        return params
 
     def record(self):
         return {"params": self.params(), "images": [{"label": label, "sha256": digest(data)}

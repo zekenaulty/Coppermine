@@ -1,5 +1,5 @@
 {
- "about": "Paint plan for coppermine-block (#504 full pack), written by scripts/art/catalog.py --paint from coppermine-block.json and the descriptions: 7 individual, 180 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "about": "Paint plan for coppermine-block (#504 full pack), written by scripts/art/catalog.py --paint from coppermine-block.json and the descriptions: 11 individual, 176 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
  "undescribed": [],
  "jobs": [
   {
@@ -26,6 +26,30 @@
    "target": "coppermine:block/crucible_stone",
    "kind": "guided",
    "object": "coppermine:block/crucible_stone"
+  },
+  {
+   "target": "coppermine:block/flax_0",
+   "kind": "silhouette",
+   "object": "coppermine:block/flax",
+   "sprite": true
+  },
+  {
+   "target": "coppermine:block/flax_1",
+   "kind": "silhouette",
+   "object": "coppermine:block/flax",
+   "sprite": true
+  },
+  {
+   "target": "coppermine:block/flax_2",
+   "kind": "silhouette",
+   "object": "coppermine:block/flax",
+   "sprite": true
+  },
+  {
+   "target": "coppermine:block/flax_3",
+   "kind": "silhouette",
+   "object": "coppermine:block/flax",
+   "sprite": true
   },
   {
    "target": "coppermine:block/hydraulic_washing_chamber_front_active",
@@ -442,38 +466,6 @@
    "kind": "guided",
    "object": "coppermine:block/tin_block",
    "sheet": "coppermine-block-architecture.metal-guided-004",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "coppermine:block/flax_0",
-   "kind": "silhouette",
-   "object": "coppermine:block/flax",
-   "sheet": "coppermine-block-flora.plants-silhouette-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "coppermine:block/flax_1",
-   "kind": "silhouette",
-   "object": "coppermine:block/flax",
-   "sheet": "coppermine-block-flora.plants-silhouette-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "coppermine:block/flax_2",
-   "kind": "silhouette",
-   "object": "coppermine:block/flax",
-   "sheet": "coppermine-block-flora.plants-silhouette-001",
-   "grid": "3x3",
-   "canvas": "2048x2048"
-  },
-  {
-   "target": "coppermine:block/flax_3",
-   "kind": "silhouette",
-   "object": "coppermine:block/flax",
-   "sheet": "coppermine-block-flora.plants-silhouette-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },

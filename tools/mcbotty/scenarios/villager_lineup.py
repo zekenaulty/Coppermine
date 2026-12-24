@@ -112,6 +112,13 @@ BLOCK_ROWS = [
                (12, "summon minecraft:item_frame {x} {y1} {back} {{Facing:3b,Item:{{id:\"minecraft:diamond_sword\",count:1}}}}", []),
                (14, "summon minecraft:glow_item_frame {x} {y1} {back} {{Facing:3b,Item:{{id:\"minecraft:map\",count:1}}}}", []),
                (16, "summon minecraft:item_frame {x} {y1} {back} {{Facing:3b}}", [])]),
+    # cut-out sprites (#504 wheat blur class): crops, grass, flowers, berries and stems
+    ("plants", [(0, "farmland", [(0, 1, 0, "wheat[age=0]")]), (2, "farmland", [(0, 1, 0, "wheat[age=2]")]),
+                (4, "farmland", [(0, 1, 0, "wheat[age=5]")]), (6, "grass_block", [(0, 1, 0, "short_grass")]),
+                (8, "grass_block", [(0, 1, 0, "white_tulip")]), (10, "grass_block", [(0, 1, 0, "wither_rose")]),
+                (12, "grass_block", [(0, 1, 0, "sweet_berry_bush[age=3]")]),
+                (14, "farmland", [(0, 1, 0, "pumpkin_stem[age=7]")]),
+                (16, "farmland", [(0, 1, 0, "attached_pumpkin_stem[facing=west]"), (-1, 1, 0, "pumpkin")])]),
 ]
 STAGES = {"family": (FAMILY_X0, FAMILY), "mobs": (MOBS_X0, MOBS), "blocks": (BLOCKS_X0, BLOCK_ROWS)}
 
