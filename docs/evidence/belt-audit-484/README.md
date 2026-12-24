@@ -58,8 +58,8 @@ Recorded by `belt_carry.py` on `b2a900e4`'s code, on the Workbench and on the lo
 
 | Action | Result |
 | --- | --- |
-| Mouse wheel over the cell, with and without Shift, nothing carried | nothing moves |
-| Drag with the left button over three belt cells | goes back into one cell. Belt cells don't split a drag |
+| Mouse wheel over the cell, with and without Shift, nothing carried | all 64 are in the belt afterwards |
+| Drag with the left button over three belt cells | all 64 go back into the belt |
 | Drag with the right button | one item goes back, and the rest stays on the cursor |
 | Click outside the window, left or right | drops all 64, or one |
 | Move to another dimension | the stack goes to the bag |
@@ -121,7 +121,7 @@ Recorded by `belt_carry.py` on `b2a900e4`'s code, on the Workbench and on the lo
 | [#535](https://github.com/zekenaulty/Coppermine/issues/535) | 7, 17 |
 | [#536](https://github.com/zekenaulty/Coppermine/issues/536) | 2, 16, 18, 19 and the belt opened from the hand |
 
-#533, #534 and #535 are fixed. Finding 13 and the cut "From block" label were fixed under #484. Finding 10 waits for owner question 4.
+#533, #534 and #535 are fixed. Finding 13 and the cut "From block" label were fixed under #484 (`labels-fixed-scale2`, `labels-fixed-scale3`). Finding 10 waits for owner question 4.
 
 ### Reasons for refusals (#534)
 
