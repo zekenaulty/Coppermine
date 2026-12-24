@@ -3,7 +3,7 @@
 Notes from playing the Work Belt before reading its source, tests, guide or related issues. Nothing here has been checked against the code. A finding says what a player saw, not why.
 
 - **Build:** `91c562793eaaa1ffc5eef5bcc47d81395c698a5f`, play jar `b5fb55bf7244`. NeoForge 21.1.268.
-- **Client:** McBotty in a Linux cloud container, 1280x720, single player. GUI scale 2 and default keys, then GUI scale 3 with the belt storage key moved to Left Alt. Three sittings in one fresh Superflat world. Software renderer, so nothing here is about speed.
+- **Client:** McBotty in a Linux cloud container, 1280x720, single player. GUI scale 2 and default keys, then GUI scale 3 with the belt storage key moved to Left Alt. Four sittings in one fresh Superflat world. The fourth went back to scale 2. Software renderer, so nothing here is about speed.
 - **Not blind:** McBotty's README had already described the Ctrl+Shift storage gesture (#482) and the Project Table's Find (#390). Item names were looked up in the language file to `/give` them. The bridge's widget lists also show hidden buttons.
 - **Input:** scripted clicks aimed from screenshots. Hesitation is a tester's judgment, and some misses were the script's own aim; the notes say which. No clips were recorded.
 
@@ -29,10 +29,12 @@ Each was seen once unless a count is given. Severity is this tester's opinion.
 | 8 | **The inventory grid moves about 16 GUI pixels between Workbench and Engines.** It caused a wrong-row click. | `41b`, `34c` |
 | 9 | **Station forgets the Workbench.** Workbench, Engines, Station lands on Refine. | `41e` |
 | 10 | **"Bank on" turned the engines off.** Its label is the current state, while Start/Pause on Fluids is the action. The magnet button reads "Magnet 10m" on or off. | `51c`, `63b` |
-| 11 | **Item sides is drawn over Workbench buttons** at its left edge, at GUI scales 2 and 3, and "From block" is cut to "rom block". | `60f`, `72c` |
-| 12 | **A full belt refuses silently.** Neither the storage gesture nor + Belt says it is full. Refine shows "Overflow !", but Fluids still says "Reservoirs ready". | `61-full`, `63a`, `63d` |
+| 11 | **Item sides is drawn over Workbench buttons** at its left edge, at GUI scales 2 and 3, and "From block" is cut to "rom block". **The hidden buttons still work:** clicking the visible strip of Empty grid, from Item sides, moved a log from the crafting grid to the drawer. | `60f`, `72c`, `82a`, `83a`, `84a` |
+| 12 | **A full belt refuses silently.** Neither the storage gesture nor + Belt says it is full. Refine shows "Overflow !", but Fluids still says "Reservoirs ready". A golem order said "Ready", then sat on "Checking..." until cells were freed; only the Golems page said "Output full". | `61-full`, `63a`, `63d`, `93a`, `93c`, `94a` |
 | 13 | **GUI scale 3 hides meaning.** The top tabs shrink to S R F E P, and "Lv 1" runs into "1%" and reads "Lv 11%". | `70a` |
 | 14 | **Running production moves your items.** Refinery output took cells just emptied, so stored items came back on page 3. | `58b`, `59c` |
+| 15 | **The Production tab stays grey while its page is in use elsewhere.** With a golem fitted, Workbench's "Supplies" title becomes a Request button that opens the Production page. The tab is grey again on leaving, on the belt and at a placed refinery with a golem beside it. Its tooltip gives no reason. | `85p`, `91a`, `91b`, `93d` |
+| 16 | **A golem's own page has no Belt switch**, and neither does the companion's. The Golems list and the Request page do. | `87d`, `91c`, `94a` |
 
 ## Smaller notes
 
@@ -52,9 +54,10 @@ Each was seen once unless a count is given. Severity is this tester's opinion.
 - Fitting messages name the part. Install and Fill light up only when they can work.
 - The Inventory | Belt choice carries between tabs.
 - Escape with a carried stack puts it in the bag when there is room.
-- Rapid transfers: 106 unpaced clicks in 17 seconds while the refinery ran. The nine stacks being moved all ended complete at 8 each (`58a`, `59a`, `59c`). In two of the six rounds only 8 slots came out for 9 clicks. That could be a lost click or production changing the cells; it was not investigated.
-- The belt, tanks, engines and bag survived two restarts.
-- Moving the belt storage key works: the old gesture stops storing, the new one stores, the tooltip names the new key, and Controls lists it (`72b`, `74a`, `74b`).
+- Rapid transfers: 106 unpaced clicks in 17 seconds while the refinery ran. The nine stacks being moved all ended complete at 8 each (`58a`, `59a`, `59c`). In two of the six rounds only 8 slots came out for 9 clicks. A repeat with production paused explains it: a stored stack fills the first empty cell, so the row's last cell was empty and the ninth click had nothing to take. In that repeat, 103 clicks lost none (`85-1`).
+- The belt, tanks, engines and bag survived three restarts.
+- Moving the belt storage key works: the old gesture stops storing, the new one stores, the tooltip names the new key, and Controls lists it (`72b`, `74a`, `74b`). Binding it to H inside Controls and pressing Reset there also worked, without a restart (`81a`, `81-newh`).
+- The Request page shows the steps and what is in stock before you order (`93a`). The iron sheet arrived once the belt had room (`95b`).
 - Smelt's "Turn on the bank in Engines" names the exact fix (`51d`).
 
 ## For the owner to judge
@@ -65,8 +68,8 @@ Each was seen once unless a count is given. Severity is this tester's opinion.
 
 - **Pressing JEI's + button:** McBotty can't click JEI's own buttons. A person has to try it.
 - **A dedicated server:** needs an accepted `eula.txt`. All timing and conservation results are single player.
-- **Screens not used in depth:** Production stayed greyed out and Companion was not seen. Golems, Orders, Craft grid, Equipment, Components and Channels were only opened.
-- Rebinding inside the Controls screen (the key was changed in `options.txt`), resetting it, and conflicts with other mods' keys. No Controls entry was seen for the Alt-click crafting gesture.
+- **Screens not used in depth:** Orders, Craft grid, Equipment, Components and Channels were only opened. One Press Golem order was run. The companion was deployed and opened, not put to work; the belt's own Companion entry was never seen.
+- Conflicts with other mods' keys. No Controls entry was seen for the Alt-click crafting gesture.
 - Fuels other than lava, and clips.
 - All of the second pass, including whether any finding is already known or intended.
 
@@ -155,3 +158,20 @@ Bracketed names are frames. Only the ones cited above are kept in this folder.
 - N72 [72a, 74a] CORRECTS N23: hovering a bag item says "Hold Shift for shortcuts", and Shift lists every gesture, naming the remapped key. I had not hovered a bag item before. The help is good; it needs finding.
 - N73 [74b] Controls > Key Binds lists "Belt storage (hold with Shift, then click)" with Reset. Searching "belt" finds only that. No entry seen for the Alt-click crafting-grid gesture. With storage on Alt, both gestures share Alt.
 - N74 [72c] Item sides at scale 3 has the same show-through and "rom block".
+
+**Fourth sitting:** GUI scale 2 again, same world
+
+- N75 [80b, 81a] In Controls, bound Belt storage to H. Saved at once. Alt+Shift-click then only moved sand hotbar -> bag; H+Shift-click stored it. Tooltip said "H+Shift-click" [81-newh]. Reset put Left Control back and Ctrl+Shift-click stored again.
+- N76 [82a-82e] Put one log in the placed refinery's grid, opened Item sides, clicked the arrow I could see at the left edge. It hit "To block" instead and turned that on. Two tooltips drew on top of each other when hovering the edge.
+- N77 [83a, 84a] One pixel strip further left: tooltip "Return grid ingredients to the drawer". Clicked. Back on Workbench the grid was empty and the log was in the drawer.
+- N78 [85-0 to 85z] Rapid test, production paused: 9 out, then 8, 8, 8, 8, 8. The frame before each round shows the ninth cell empty. No lost clicks.
+- N79 [85p] Production tooltip: "Manage stock targets and orders for this station's crew."
+- N80 [87b, 88e] Press Golem fitted in the belt, engines on, belt started: golem "Ready", Production still grey.
+- N81 [88a] `<` and `>` on the golem page did nothing with no output chosen.
+- N82 [89a, 90a] Press Golem placed beside the refinery names it as its workshop. The refinery's Production tab is still grey.
+- N83 [91a, 91b] "Supplies" is now "Request"; it opens Production.
+- N84 [92a, 92d] Picking up copper greyed every tab and Request's own buttons. Clicking the round slot with it chose copper: "No attached golem can ru..." (cut off).
+- N85 [93a-94b] Iron sheet: "Ready", ordered, "Checking..." for 8 s and more. Golems: "Output full - fit a drawer..." (cut off). Orders: "Iron Sheet 1 left".
+- N86 [95a, 95b] Took three stacks out of the belt; the order finished within 4 s and the sheet was in the belt.
+- N87 [95e] Took the golem out: Request went back to "Supplies". So the fitted golem, not the companion, brings the button.
+- N88 [91c] Companion page: no Belt switch.
