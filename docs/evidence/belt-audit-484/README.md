@@ -98,6 +98,17 @@ Existing scenarios on the same build: `belt_store_all` and `project_find_memory`
 - **14, production output uses cells you empty:** normal for counted storage.
 - **Find survives closing the table:** #390 asked for it.
 
+## Follow-ups
+
+| Issue | Findings |
+| --- | --- |
+| [#533](https://github.com/zekenaulty/Coppermine/issues/533) | 11 |
+| [#534](https://github.com/zekenaulty/Coppermine/issues/534) | 1, 3, 5, 12, 12b, 15 |
+| [#535](https://github.com/zekenaulty/Coppermine/issues/535) | 7, 17 |
+| [#536](https://github.com/zekenaulty/Coppermine/issues/536) | 2, 16, 18, 19 and the belt opened from the hand |
+
+Finding 13 has no issue yet, because its cause isn't traced. Finding 10 waits for owner question 4.
+
 ## Owner questions
 
 1. Should Escape put a carried belt stack back in its belt cell before dropping it?
