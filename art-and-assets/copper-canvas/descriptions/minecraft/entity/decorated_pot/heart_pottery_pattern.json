@@ -5,9 +5,9 @@
   "materials": [
     "fired_clay"
   ],
-  "identity": "A decorated pot pattern overlay that paints a simple heart emblem on the pot's side. It is a flat decorative motif with transparent empty space around the symbol, meant to sit only on the pot body and not alter the pot's shape.",
+  "identity": "The heart pattern of a decorated pot: one whole terracotta side panel with the heart motif pressed into the clay. The panel is solid clay edge to edge, never a motif on its own.",
   "art_direction": {
-    "composition": "A centered heart mark built from broad blocky pixels, slightly squat and symmetrical, with no border or extra ornament. The design reads as a single painted emblem on transparent ground.",
+    "composition": "Warm terracotta clay fills the whole face edge to edge, with the lighter clay bands along its top and bottom edges as on the plain pot side, and the heart motif sits in the middle, pressed into the clay in darker maroon-brown.",
     "palette": "Muted terracotta browns and dusty reddish clay tones, with a darker heart core and lighter clay accents at the edges. Keep the contrast soft and earthy, like pigment fired into the pot surface.",
     "details": "The heart should feel hand-painted and slightly softened by the clay, with chunky angular facets rather than clean vector curves. Leave all surrounding pixels empty so the emblem floats crisply on the decorated pot overlay.",
     "character": "Warm, handmade, and ceremonial, like a small token of affection stamped into baked clay.",
@@ -27,7 +27,7 @@
   "faces": {
     "minecraft:entity/decorated_pot/heart_pottery_pattern": {
       "part": "heart emblem",
-      "direction": "A blocky, symmetrical heart painted in dark maroon clay tones, with softer reddish-brown outer pixels and transparent space around it. The sprite shows only the motif itself, not the pot body, and the rest stays empty."
+      "direction": "The whole pot side panel, painted edge to edge in fired terracotta: lighter clay bands along the top and bottom, the heart motif pressed into the clay in the middle in darker maroon-brown. No part of the panel is empty, black, dark or glowing."
     }
   },
   "shared": [],

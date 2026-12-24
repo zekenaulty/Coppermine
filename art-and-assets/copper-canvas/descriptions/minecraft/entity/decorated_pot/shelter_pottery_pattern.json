@@ -5,9 +5,9 @@
   "materials": [
     "fired_clay"
   ],
-  "identity": "Decorated pot shelter pottery pattern overlay: a single shield-like emblem with a raised central stem and broad upper crossbar, centered on the pot side and framed by open empty pixels outside the motif.",
+  "identity": "The shelter pattern of a decorated pot: one whole terracotta side panel with the shelter motif pressed into the clay. The panel is solid clay edge to edge, never a motif on its own.",
   "art_direction": {
-    "composition": "Paint the overlay as a compact pottery motif with a darker central shelter mark and a warmer rim-toned surround, leaving all non-motif pixels empty so the base pot shows through.",
+    "composition": "Warm terracotta clay fills the whole face edge to edge, with the lighter clay bands along its top and bottom edges as on the plain pot side, and the shelter motif sits in the middle, pressed into the clay in darker maroon-brown.",
     "palette": "Muted terracotta browns with darker umber shading and a few lighter clay accents along the outer blocks.",
     "details": "Keep the emblem angular and symmetrical enough to read at a glance, with the top bar wider than the stem and the lower point tapering cleanly into the pot surface.",
     "character": "Dry, utilitarian and protective, like a hand-pressed badge burned into clay rather than a decorative flourish.",
@@ -25,7 +25,7 @@
   "faces": {
     "minecraft:entity/decorated_pot/shelter_pottery_pattern": {
       "part": "pottery pattern overlay",
-      "direction": "A transparent overlay showing the shelter emblem as a dark central stem with a broad, blocky upper crossbar and a narrow lower taper, painted as a pottery motif rather than a whole object."
+      "direction": "The whole pot side panel, painted edge to edge in fired terracotta: lighter clay bands along the top and bottom, the shelter motif pressed into the clay in the middle in darker maroon-brown. No part of the panel is empty, black, dark or glowing."
     }
   },
   "shared": [],

@@ -88,7 +88,7 @@ BLOCK_ROWS = [
     ("storage", [(0, "coppermine:copper_chest[facing=south]", []), (2, "coppermine:iron_chest[facing=south]", []),
                  (4, "coppermine:gold_chest[facing=south]", []), (6, "coppermine:diamond_chest[facing=south]", []),
                  (8, "coppermine:netherite_chest[facing=south]", []), (10, "bell[attachment=floor,facing=south]", []),
-                 (12, "conduit", []), (14, "decorated_pot[facing=south]" + POTS, []),
+                 (12, "conduit[waterlogged=false]", []), (14, "decorated_pot[facing=south]" + POTS, []),
                  (16, "decorated_pot[facing=north]" + POTS, [])]),
     ("beds", [(0, "red_bed[facing=north,part=foot]", [(0, 0, -1, "red_bed[facing=north,part=head]")]),
               (2, "white_bed[facing=north,part=foot]", [(0, 0, -1, "white_bed[facing=north,part=head]")]),
@@ -103,6 +103,15 @@ BLOCK_ROWS = [
                (12, "oak_hanging_sign[rotation=0]", [(0, 1, 0, "stone")]),
                (14, "warped_hanging_sign[rotation=0]", [(0, 1, 0, "stone")]),
                (16, "mangrove_hanging_sign[rotation=0]", [(0, 1, 0, "stone")])]),
+    # the owner's remarks of Dec 24: pumpkin stems, crop and dripstone cut-outs, item frame backings
+    ("decor", [(0, "pumpkin", []), (2, "carved_pumpkin[facing=south]", []), (4, "jack_o_lantern[facing=south]", []),
+               (6, "farmland", [(0, 1, 0, "wheat[age=7]")]), (8, "farmland", [(0, 1, 0, "wheat[age=3]")]),
+               (10, "pointed_dripstone[vertical_direction=up,thickness=base]",
+                [(0, 1, 0, "pointed_dripstone[vertical_direction=up,thickness=middle]"),
+                 (0, 2, 0, "pointed_dripstone[vertical_direction=up,thickness=tip]")]),
+               (12, "summon minecraft:item_frame {x} {y1} {back} {{Facing:3b,Item:{{id:\"minecraft:diamond_sword\",count:1}}}}", []),
+               (14, "summon minecraft:glow_item_frame {x} {y1} {back} {{Facing:3b,Item:{{id:\"minecraft:map\",count:1}}}}", []),
+               (16, "summon minecraft:item_frame {x} {y1} {back} {{Facing:3b}}", [])]),
 ]
 STAGES = {"family": (FAMILY_X0, FAMILY), "mobs": (MOBS_X0, MOBS), "blocks": (BLOCKS_X0, BLOCK_ROWS)}
 
@@ -151,6 +160,9 @@ def build_stage(stage):
         for slot, figure in enumerate(figures):
             if stage == "blocks":
                 dx, state, extras = figure
+                if state.startswith("summon "):  # a hanging entity on the row's back wall (an item frame)
+                    commands.append(state.format(x=x0 + 2 + dx, y1=GROUND + 2, back=z - 1))
+                    continue
                 commands.append(place(state, x0 + 2 + dx, GROUND + 1, z))
                 commands += [place(extra, x0 + 2 + dx + ex, GROUND + 1 + ey, z + ez) for ex, ey, ez, extra in extras]
             else:

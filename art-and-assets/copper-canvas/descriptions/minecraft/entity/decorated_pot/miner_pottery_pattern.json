@@ -5,9 +5,9 @@
   "materials": [
     "fired_clay"
   ],
-  "identity": "A miner-themed decorated pot pattern layer, centered on a simple pickaxe-like emblem with a broad head, narrow stem, and small side accents. It is an overlay for one pot face and must stay vertically centered, compact, and symmetrical enough to read as a mining mark.",
+  "identity": "The miner pattern of a decorated pot: one whole terracotta side panel with the miner motif pressed into the clay. The panel is solid clay edge to edge, never a motif on its own.",
   "art_direction": {
-    "composition": "A single compact miner emblem floats on the pot panel, built from blocky clay-toned shapes with a darker central shaft and heavier upper form. The motif should feel stamped or inlaid rather than painted as scenery, with empty pixels around it left clear by the layer.",
+    "composition": "Warm terracotta clay fills the whole face edge to edge, with the lighter clay bands along its top and bottom edges as on the plain pot side, and the miner motif sits in the middle, pressed into the clay in darker maroon-brown.",
     "palette": "Muted terracotta, dusty cinnamon, and deeper umber shadows, with slightly warmer tan accents at the top and lower edge. Keep the colours earthy and baked, with modest contrast so the symbol reads clearly against the pot body.",
     "details": "Use chunky angular facets and dark contour strokes to define the emblem, with the upper mass broader than the stem and small side nubs set off to either side. Keep the design flat and ornamental, with no extra tools, handles, text, or background fill beyond the pattern itself.",
     "character": "A practical, workshop-made mark with the feel of a hand-pressed mining insignia. It should read sturdy, worn, and utilitarian rather than decorative or luxurious.",
@@ -27,7 +27,7 @@
   "faces": {
     "minecraft:entity/decorated_pot/miner_pottery_pattern": {
       "part": "miner emblem overlay",
-      "direction": "A centered clay-toned miner mark with a broad upper shape, a narrow vertical stem, and small side accents, painted as a flat decorative pattern on the pot face. Only the emblem is visible; the rest of the square stays empty and transparent."
+      "direction": "The whole pot side panel, painted edge to edge in fired terracotta: lighter clay bands along the top and bottom, the miner motif pressed into the clay in the middle in darker maroon-brown. No part of the panel is empty, black, dark or glowing."
     }
   },
   "shared": [],

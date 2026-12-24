@@ -1,5 +1,5 @@
 {
- "about": "Paint plan for minecraft-entity (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-entity.json and the descriptions: 117 individual, 0 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "about": "Paint plan for minecraft-entity (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-entity.json and the descriptions: 113 individual, 0 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
  "undescribed": [],
  "twins": {
   "minecraft:entity/villager/profession_level/diamond": "minecraft:entity/zombie_villager/profession_level/diamond",
@@ -358,111 +358,6 @@
    ]
   },
   {
-   "target": "minecraft:entity/chest/trapped",
-   "kind": "guided",
-   "object": "minecraft:entity/chest/trapped",
-   "boxes": [
-    [
-     "lid",
-     0,
-     0,
-     14,
-     5,
-     14
-    ],
-    [
-     "lock",
-     0,
-     0,
-     2,
-     4,
-     1
-    ],
-    [
-     "bottom",
-     0,
-     19,
-     14,
-     10,
-     14
-    ]
-   ],
-   "model": "ChestRenderer.createSingleBodyLayer",
-   "anchors": [
-    "minecraft:entity/chest/normal"
-   ]
-  },
-  {
-   "target": "minecraft:entity/chest/trapped_left",
-   "kind": "guided",
-   "object": "minecraft:entity/chest/trapped_left",
-   "boxes": [
-    [
-     "lid",
-     0,
-     0,
-     15,
-     5,
-     14
-    ],
-    [
-     "lock",
-     0,
-     0,
-     1,
-     4,
-     1
-    ],
-    [
-     "bottom",
-     0,
-     19,
-     15,
-     10,
-     14
-    ]
-   ],
-   "model": "ChestRenderer.createDoubleBodyLeftLayer",
-   "anchors": [
-    "minecraft:entity/chest/trapped"
-   ]
-  },
-  {
-   "target": "minecraft:entity/chest/trapped_right",
-   "kind": "guided",
-   "object": "minecraft:entity/chest/trapped_right",
-   "boxes": [
-    [
-     "lid",
-     0,
-     0,
-     15,
-     5,
-     14
-    ],
-    [
-     "lock",
-     0,
-     0,
-     1,
-     4,
-     1
-    ],
-    [
-     "bottom",
-     0,
-     19,
-     15,
-     10,
-     14
-    ]
-   ],
-   "model": "ChestRenderer.createDoubleBodyRightLayer",
-   "anchors": [
-    "minecraft:entity/chest/trapped"
-   ]
-  },
-  {
    "target": "minecraft:entity/chicken",
    "kind": "guided",
    "object": "minecraft:entity/chicken",
@@ -786,8 +681,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/archer_pottery_pattern",
@@ -806,8 +700,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/arms_up_pottery_pattern",
@@ -826,8 +719,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/blade_pottery_pattern",
@@ -846,8 +738,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/brewer_pottery_pattern",
@@ -866,8 +757,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/burn_pottery_pattern",
@@ -886,8 +776,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/danger_pottery_pattern",
@@ -906,8 +795,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/decorated_pot_base",
@@ -958,8 +846,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_base"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/explorer_pottery_pattern",
@@ -978,8 +865,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/flow_pottery_pattern",
@@ -998,8 +884,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/friend_pottery_pattern",
@@ -1018,8 +903,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/guster_pottery_pattern",
@@ -1038,8 +922,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/heart_pottery_pattern",
@@ -1058,8 +941,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/heartbreak_pottery_pattern",
@@ -1078,8 +960,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/howl_pottery_pattern",
@@ -1098,28 +979,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
-  },
-  {
-   "target": "minecraft:entity/decorated_pot/miner_pottery_pattern",
-   "kind": "guided",
-   "object": "minecraft:entity/decorated_pot/miner_pottery_pattern",
-   "boxes": [
-    [
-     "back + front + left + right",
-     1,
-     0,
-     14,
-     16,
-     0
-    ]
-   ],
-   "model": "DecoratedPotRenderer.createSidesLayer",
-   "anchors": [
-    "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/mourner_pottery_pattern",
@@ -1138,8 +998,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/plenty_pottery_pattern",
@@ -1158,8 +1017,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/prize_pottery_pattern",
@@ -1178,8 +1036,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/scrape_pottery_pattern",
@@ -1198,8 +1055,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/sheaf_pottery_pattern",
@@ -1218,8 +1074,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/shelter_pottery_pattern",
@@ -1238,8 +1093,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/skull_pottery_pattern",
@@ -1258,8 +1112,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/decorated_pot/snort_pottery_pattern",
@@ -1278,8 +1131,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "minecraft:entity/pig/pig",
@@ -4110,6 +3962,21 @@
    "from": "minecraft:entity/bed/white"
   },
   {
+   "target": "minecraft:entity/chest/trapped",
+   "kind": "recolor",
+   "from": "minecraft:entity/chest/normal"
+  },
+  {
+   "target": "minecraft:entity/chest/trapped_left",
+   "kind": "recolor",
+   "from": "minecraft:entity/chest/normal_left"
+  },
+  {
+   "target": "minecraft:entity/chest/trapped_right",
+   "kind": "recolor",
+   "from": "minecraft:entity/chest/normal_right"
+  },
+  {
    "target": "minecraft:entity/shulker/shulker",
    "kind": "recolor",
    "from": "minecraft:entity/shulker/shulker_white"
@@ -4288,6 +4155,11 @@
    "target": "minecraft:entity/signs/warped",
    "kind": "recolor",
    "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/miner_pottery_pattern",
+   "kind": "derive",
+   "from": "minecraft:entity/decorated_pot/shelter_pottery_pattern"
   }
  ]
 }

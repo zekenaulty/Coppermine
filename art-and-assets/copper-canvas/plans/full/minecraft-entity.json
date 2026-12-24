@@ -32,15 +32,6 @@
    "object": "minecraft:entity/chest/normal_right"
   },
   {
-   "object": "minecraft:entity/chest/trapped"
-  },
-  {
-   "object": "minecraft:entity/chest/trapped_left"
-  },
-  {
-   "object": "minecraft:entity/chest/trapped_right"
-  },
-  {
    "object": "minecraft:entity/chicken"
   },
   {
@@ -114,9 +105,6 @@
   },
   {
    "object": "minecraft:entity/decorated_pot/howl_pottery_pattern"
-  },
-  {
-   "object": "minecraft:entity/decorated_pot/miner_pottery_pattern"
   },
   {
    "object": "minecraft:entity/decorated_pot/mourner_pottery_pattern"
@@ -443,6 +431,21 @@
    "from": "minecraft:entity/bed/white"
   },
   {
+   "target": "minecraft:entity/chest/trapped",
+   "kind": "recolor",
+   "from": "minecraft:entity/chest/normal"
+  },
+  {
+   "target": "minecraft:entity/chest/trapped_left",
+   "kind": "recolor",
+   "from": "minecraft:entity/chest/normal_left"
+  },
+  {
+   "target": "minecraft:entity/chest/trapped_right",
+   "kind": "recolor",
+   "from": "minecraft:entity/chest/normal_right"
+  },
+  {
    "target": "minecraft:entity/shulker/shulker",
    "kind": "recolor",
    "from": "minecraft:entity/shulker/shulker_white"
@@ -621,6 +624,11 @@
    "target": "minecraft:entity/signs/warped",
    "kind": "recolor",
    "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/miner_pottery_pattern",
+   "kind": "derive",
+   "from": "minecraft:entity/decorated_pot/shelter_pottery_pattern"
   }
  ]
 }

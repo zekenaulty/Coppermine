@@ -1011,7 +1011,10 @@ def painting(resource, library, sources, recolored, depth=0):
     own painting may itself be a recolour (Create's asurine bricks from andesite's). None when nothing is painted."""
     master = library.master_path(resource)
     if master.is_file():
-        return Image.open(master), json.loads(master.with_suffix(".json").read_text(encoding="utf-8"))
+        image = Image.open(master)
+        if depth == 0 and entity_uv.is_entity(resource):
+            image = dark_faces(image, resource, sources)
+        return image, json.loads(master.with_suffix(".json").read_text(encoding="utf-8"))
     base = recolored.get(resource)
     found = painting(base, library, sources, recolored, depth + 1) if base and depth < 4 else None
     if found is None:
@@ -1019,7 +1022,24 @@ def painting(resource, library, sources, recolored, depth=0):
     target = sources.image(resource)
     # An entity's colour variant (beds, shulker boxes) dyes only what the game's variant changes.
     image = guides.recolor(found[0], sources.image(base), target, masked=entity_uv.is_entity(resource))
+    if depth == 0 and entity_uv.is_entity(resource):
+        image = dark_faces(image, resource, sources)
     return image, dict(found[1], alpha=target.getchannel("A").getextrema()[0] < 255)
+
+
+_RIGS = []
+
+
+def dark_faces(image, resource, sources):
+    """An entity painting with the faces the game paints near-black kept dark (see guides.keep_dark_faces)."""
+    if not _RIGS:
+        _RIGS.append(entity_uv.load())
+    source = sources.image(resource).convert("RGBA")
+    extras = entity_uv.plan_extras(resource, source, _RIGS[0])
+    if not extras or not extras.get("boxes"):
+        return image
+    rects = [r for _, u, v, w, h, d in extras["boxes"] for _, *r in guides.box_faces(u, v, w, h, d)]
+    return guides.keep_dark_faces(image, source, rects)
 
 
 ALTERNATES = ART / "alternates.json"

@@ -272,6 +272,17 @@ EXACT_BASES = {"lootr:chest": "minecraft:entity/chest/normal", "lootr:chest_open
                "lootr:entity/loot_pot": "minecraft:entity/decorated_pot/decorated_pot_base"}
 
 
+# Textures anchored only to match another's paint (a double chest's half, a pot's pattern on its plain side, Lootr's
+# chests): drawn on their own, not as a layer over the anchor. The describer must not call them layers.
+MATCH_ONLY = ("entity/chest/", "entity/decorated_pot/", "entity/conduit/", "lootr:")
+
+
+def matches_only(texture):
+    """Whether TEXTURE's anchor is a style match only, not a skin it is drawn over."""
+    return texture.startswith("lootr:") or texture.split(":", 1)[-1].startswith(MATCH_ONLY) and \
+        not texture.split(":", 1)[-1].startswith("entity/chest/storage/")
+
+
 def is_entity(texture):
     """Whether a vanilla entity or block-entity model draws TEXTURE (an entity/ texture, or one in DRAWN_AS)."""
     return ":entity/" in texture or texture in DRAWN_AS

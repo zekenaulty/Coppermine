@@ -861,5 +861,28 @@ class ZipTest(unittest.TestCase):
             self.assertFalse((Path(folder) / "out" / "Test.zip.partial").exists())
 
 
+class EntityPaintTest(unittest.TestCase):
+    def test_dark_face_stays_dark_and_others_keep_their_paint(self):
+        source = Image.new("RGBA", (8, 4), (150, 110, 60, 255))
+        source.paste((10, 10, 10, 255), (4, 0, 8, 4))  # the game's black floor face
+        painting = Image.new("RGBA", (32, 16), (170, 130, 70, 255))
+        out = np.asarray(guides.keep_dark_faces(painting, source, [(0, 0, 4, 4), (4, 0, 8, 4)]), float)
+        self.assertLess(out[:, 16:, :3].mean(), 20)  # darkened to the game's dark
+        self.assertEqual(out[:, :16, :3].mean(), np.asarray(painting, float)[:, :16, :3].mean())  # untouched
+
+    def test_face_painted_dark_already_is_kept(self):
+        source = Image.new("RGBA", (4, 4), (20, 20, 20, 255))
+        painting = Image.new("RGBA", (16, 16), (30, 28, 40, 255))  # an enderman painted dark: its own darks stay
+        self.assertIs(guides.keep_dark_faces(painting, source, [(0, 0, 4, 4)]), painting)
+
+    def test_dye_covers_only_texels_both_textures_show(self):
+        base = Image.new("RGBA", (10, 10), (230, 230, 230, 255))
+        target = Image.new("RGBA", (10, 10), (170, 40, 40, 255))
+        target.paste((0, 0, 0, 0), (0, 0, 10, 2))  # cut out in the dyed variant only
+        region = guides.dyed_region(base, target)
+        self.assertFalse(region[:2].any())
+        self.assertTrue(region[2:].all())
+
+
 if __name__ == "__main__":
     unittest.main()

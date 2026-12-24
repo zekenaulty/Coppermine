@@ -159,8 +159,7 @@
    "model": "DecoratedPotRenderer.createSidesLayer",
    "anchors": [
     "minecraft:entity/decorated_pot/decorated_pot_side"
-   ],
-   "facesheet": true
+   ]
   },
   {
    "target": "lootr:entity/loot_pot",

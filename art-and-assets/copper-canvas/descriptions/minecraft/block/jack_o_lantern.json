@@ -6,7 +6,7 @@
     "organic",
     "fired_clay"
   ],
-  "identity": "A carved pumpkin lamp with a bright jack-o'-lantern face cut into one side and a plain pumpkin body elsewhere. The object reads as a squat cube with vertical ribbing and a top stem cap, with the lit face centered and the other shared pumpkin textures remaining uncarved.",
+  "identity": "A jack o'lantern's face side: a flat cut of the ribbed orange rind with a jack-o'-lantern face cut into it, glowing from within. The stem belongs to the top face, never to this side.",
   "art_direction": {
     "composition": "Keep the pumpkin’s blocky, ribbed silhouette and the face opening exactly where it is, with the carved features centered on one side and the top cap separate. Paint the body as a warm autumn shell, while the face glows from within in a clean, readable cutout.",
     "palette": "Amber orange, pumpkin gold, and deep caramel shadows with a hot yellow inner glow; small accents of brown at the stem and lower recesses.",
@@ -28,7 +28,10 @@
   "faces": {
     "minecraft:block/jack_o_lantern": {
       "part": "carved face side",
-      "direction": "A warm orange pumpkin panel with three cut openings forming the classic jack-o'-lantern face, the interior glowing bright yellow-gold and the cut edges outlined by darker caramel shadows."
+      "direction": "A warm orange pumpkin panel with three cut openings forming the classic jack-o'-lantern face, the interior glowing bright yellow-gold and the cut edges outlined by darker caramel shadows. The face is a flat cut of the rind, as if the pumpkin went on above and below it: the ribs run straight off the top and bottom edges. No stem, crown, top or outline of a whole pumpkin anywhere on it.",
+      "avoid": [
+        "A stem, stalk, crown or the top of a pumpkin on this side face: the stem is drawn only on the top face"
+      ]
     }
   },
   "shared": [

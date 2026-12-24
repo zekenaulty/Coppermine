@@ -5,9 +5,9 @@
   "materials": [
     "fired_clay"
   ],
-  "identity": "A decorated pot burn-pattern overlay: a simple central burnt emblem with a few small edge accents, designed to sit on one pot side without changing the pot’s shape. The rest of the texture is transparent so only the pattern prints onto the base pot.",
+  "identity": "The burn pattern of a decorated pot: one whole terracotta side panel with the burn motif pressed into the clay. The panel is solid clay edge to edge, never a motif on its own.",
   "art_direction": {
-    "composition": "A compact, centered burn mark motif with broad open spacing, reading as a stamped pottery decoration rather than a full image. It should feel hand-fired and slightly uneven, with the darkest burn concentrated in the middle.",
+    "composition": "Warm terracotta clay fills the whole face edge to edge, with the lighter clay bands along its top and bottom edges as on the plain pot side, and the burn motif sits in the middle, pressed into the clay in darker maroon-brown.",
     "palette": "Warm terracotta and muted brick reds, with deeper umber-brown for the charred core and a few lighter clay-orange accents near the edges.",
     "details": "The design is an abstract burnt sigil-like form, blocky and angular, with soft-edged shading and no fine linework. Keep the silhouette bold and readable, with the pattern occupying only the central field and leaving transparency around it.",
     "character": "Weathered, kiln-burned, and earthy, like a pot that has taken on smoke and heat marks during firing.",
@@ -27,7 +27,7 @@
   "faces": {
     "minecraft:entity/decorated_pot/burn_pottery_pattern": {
       "part": "pot side pattern",
-      "direction": "A centered burnt motif with a darker charred core, surrounded by warm terracotta and brick-red fields, plus a few lighter clay accents near the edges. The rest is transparent, so it only paints the side decoration and does not show a vessel outline or opening."
+      "direction": "The whole pot side panel, painted edge to edge in fired terracotta: lighter clay bands along the top and bottom, the burn motif pressed into the clay in the middle in darker maroon-brown. No part of the panel is empty, black, dark or glowing."
     }
   },
   "shared": [],

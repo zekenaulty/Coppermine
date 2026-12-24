@@ -5,9 +5,9 @@
   "materials": [
     "fired_clay"
   ],
-  "identity": "Decorated pot pattern overlay with a centered broken-heart emblem. It sits as a single side decal on the pot's body and must stay vertically centred, with the empty background around it left transparent.",
+  "identity": "The heartbreak pattern of a decorated pot: one whole terracotta side panel with the heartbreak motif pressed into the clay. The panel is solid clay edge to edge, never a motif on its own.",
   "art_direction": {
-    "composition": "A compact, symmetrical emblem made from a dark central notch and two rounded upper lobes, trimmed by small angled breaks that make the heart look split apart. The mark is framed by a soft rectangular patch of warmer clay tones, so it reads like painted inlay rather than a cutout.",
+    "composition": "Warm terracotta clay fills the whole face edge to edge, with the lighter clay bands along its top and bottom edges as on the plain pot side, and the heartbreak motif sits in the middle, pressed into the clay in darker maroon-brown.",
     "palette": "Muted terracotta browns with deeper auburn shadow shapes and a few lighter clay highlights. Keep the contrast restrained and earthy, with the symbol emerging from the midtones rather than using bright colour.",
     "details": "The sprite shows only the pattern itself: a worn, painterly heartbreak motif with no pot body, rim, or extra ornament. Its edges are softly faceted and slightly roughened, as if brushed onto fired clay and rubbed by use.",
     "character": "Quiet, sorrowful, and handmade, with the emblem feeling like a cracked sigil pressed into warm pottery. It should read clearly at a glance but remain understated and weathered.",
@@ -26,7 +26,7 @@
   "faces": {
     "minecraft:entity/decorated_pot/heartbreak_pottery_pattern": {
       "part": "pattern decal",
-      "direction": "A centred broken-heart emblem in deep reddish brown with two upper lobes, a dark inner cleft, and small angular breaks at the sides, all floating on a warm clay-toned patch with transparent empty space around it."
+      "direction": "The whole pot side panel, painted edge to edge in fired terracotta: lighter clay bands along the top and bottom, the heartbreak motif pressed into the clay in the middle in darker maroon-brown. No part of the panel is empty, black, dark or glowing."
     }
   },
   "shared": [],

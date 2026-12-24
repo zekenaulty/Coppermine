@@ -5,9 +5,9 @@
   "materials": [
     "fired_clay"
   ],
-  "identity": "Decorated pot prize pattern overlay: a single front-facing pottery motif with a central vertical trophy-like mark, flanked by two eye-shaped curls and capped by a broad arch. It leaves the pot itself to the base texture and only paints the inserted pattern on the pot's side.",
+  "identity": "The prize pattern of a decorated pot: one whole terracotta side panel with the prize motif pressed into the clay. The panel is solid clay edge to edge, never a motif on its own.",
   "art_direction": {
-    "composition": "A compact symmetrical emblem set inside a rectangular paint area, with a bold upper arch, darker side curls, and a narrow central stem that drops toward the lower edge. The motif reads as a carved or stamped prize sign rather than a full object depiction.",
+    "composition": "Warm terracotta clay fills the whole face edge to edge, with the lighter clay bands along its top and bottom edges as on the plain pot side, and the prize motif sits in the middle, pressed into the clay in darker maroon-brown.",
     "palette": "Warm terracotta, deep brick brown, and muted clay-red shadows with a few lighter clay highlights.",
     "details": "Keep the pattern crisp, centered, and slightly worn at the edges, with the darkest strokes defining the curls and the lower notch. The rest of the texture must stay transparent so only the overlay art appears.",
     "character": "Ceremonial and prize-like, with a handcrafted pottery feel and a restrained, emblematic look.",
@@ -28,7 +28,7 @@
   "faces": {
     "minecraft:entity/decorated_pot/prize_pottery_pattern": {
       "part": "pot side pattern",
-      "direction": "A centered terracotta emblem with a rounded upper arch, darker side loops, and a short vertical stem descending from the middle, all painted as an overlay and surrounded by transparency."
+      "direction": "The whole pot side panel, painted edge to edge in fired terracotta: lighter clay bands along the top and bottom, the prize motif pressed into the clay in the middle in darker maroon-brown. No part of the panel is empty, black, dark or glowing."
     }
   },
   "shared": [],

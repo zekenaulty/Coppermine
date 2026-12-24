@@ -6,7 +6,7 @@
     "organic",
     "fired_clay"
   ],
-  "identity": "A carved pumpkin block with a jack-o'-lantern face on one side and plain pumpkin skin on the other faces, standing as a simple cube. The face has two eye cutouts and a jagged mouth opening; the top is a stemmed pumpkin crown.",
+  "identity": "A carved pumpkin block's face side: a flat cut of the ribbed orange rind with two eye cutouts and a jagged mouth carved into it. The stem belongs to the top face, never to this side.",
   "art_direction": {
     "composition": "Paint it as a chunky orange pumpkin with broad faceted planes and a carved mask cut into one face. Keep the cube silhouette crisp, with the face reading clearly from a distance and the other sides staying smooth and uncarved.",
     "palette": "Warm pumpkin orange with deeper burnt-orange shadows, dark brown cutouts, and a small yellow-green stem accent. Use gentle tonal shifts rather than heavy patterning.",
@@ -28,7 +28,10 @@
   "faces": {
     "minecraft:block/carved_pumpkin": {
       "part": "carved face",
-      "direction": "A front-facing pumpkin surface with two dark eye cutouts near the upper half and a wide jagged mouth opening below, all carved into the orange rind."
+      "direction": "A front-facing pumpkin surface with two dark eye cutouts near the upper half and a wide jagged mouth opening below, all carved into the orange rind. The face is a flat cut of the rind, as if the pumpkin went on above and below it: the ribs run straight off the top and bottom edges. No stem, crown, top or outline of a whole pumpkin anywhere on it.",
+      "avoid": [
+        "A stem, stalk, crown or the top of a pumpkin on this side face: the stem is drawn only on the top face"
+      ]
     }
   },
   "shared": [

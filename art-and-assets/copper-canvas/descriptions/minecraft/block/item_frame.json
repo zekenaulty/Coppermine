@@ -3,23 +3,21 @@
   "name": "Item Frame",
   "family": "architecture.furnishing",
   "materials": [
-    "honey_oak",
-    "leather"
+    "leather",
+    "honey_oak"
   ],
-  "identity": "A thin square item frame with a shallow wooden backing and a centered hanging loop, meant to hold a displayed item on a wall. The block sprite shows the full front-facing frame ring, while the inventory icon shows the frame as a little square plaque with its hanging shape and the diagonal item-slot opening implied by the object inside.",
+  "identity": "An item frame. Its block texture is only the frame's backing: the smooth leather-brown board an item rests against (in the game its border is birch sticks drawn from another texture). Its inventory icon is the whole little frame: a wooden square border around that leather backing, with a tiny hanger on top.",
   "art_direction": {
-    "composition": "Keep the frame as a flat square ring with a slightly recessed center and a tiny hanger at the top edge. Give the wood a hand-worked, carved look and let the inner opening read clearly as a shallow socket rather than a solid panel.",
-    "palette": "Warm honey oak with deeper brown recesses, a little muted tan on worn edges, and a darker brown inner cavity. The silhouette should stay compact and readable, with soft contrast and a handcrafted Victorian-plate feel.",
-    "details": "Paint the ring with narrow board-like sides and subtly darker joints at the corners, suggesting a strapped wooden mount. The center should stay open and darker, with the hook and inner bevels emphasized by small ink shadows rather than heavy outlines.",
-    "character": "A tidy, practical display frame with a crafted workshop feel, sturdy but small and unobtrusive. It should look like a carefully finished wooden object rather than a decorative picture frame.",
-    "wear": "Add slight polish on the outer edges and corners where hands would touch, with darker wear tucked into the inner recess.",
-    "structure": "Keep the hanging loop tiny and centered at the top, and preserve the frame’s thin, even border around the square opening."
+    "composition": "The block texture is one smooth, even backing filling the square edge to edge, a little lighter toward the middle as in the game's texture, with no frame, border, cells or repeat. The icon is a front-on frame plaque: a narrow wooden border around a darker leather centre and a tiny hanger.",
+    "palette": "Warm leather browns for the backing, softly lighter in the middle and low in contrast; warm wood for the icon's border.",
+    "details": "The backing has only faint leather grain and a few soft scuffs, never honeycomb, hexagons, cells, planks or a pattern. The icon's border has narrow board-like sides with darker corner joints.",
+    "character": "A plain, practical display frame: a calm leather backing behind whatever item it shows.",
+    "wear": "Barely any on the backing, a slight soft sheen in the middle; light polish on the icon's outer edges.",
+    "structure": "The backing is flat and even across the whole square, its lighter middle fading smoothly into a darker rim. The icon keeps a thin even border, an open centre and a tiny centred hanger."
   },
   "preserve": [
-    "Square frame ring with a hollow center and a small top hanger.",
-    "Front-facing, flat orientation with no added hardware or extra openings.",
-    "Readable inner socket/open space used to hold an item.",
-    "Compact silhouette with the frame centered and evenly bordered."
+    "The block texture is a smooth backing with a softly lighter middle, no frame or pattern.",
+    "The icon is a front-facing square frame with a thin even border, an open centre and a small top hanger."
   ],
   "avoid": [
     "Do not add extra straps, clasps, screws, or side fittings not present in the original.",
@@ -28,8 +26,8 @@
   ],
   "faces": {
     "minecraft:block/item_frame": {
-      "part": "square frame body",
-      "direction": "A flat wooden ring fills the atlas tile as a centered square border with a darker recessed middle, the top edge carrying a tiny hanging loop. The wood reads as warm brown planks with softened corners and a shallow inner opening, not as a full picture surface."
+      "part": "frame backing",
+      "direction": "The item frame's backing: a smooth leather-brown surface edge to edge, softly lighter in the middle and a little darker toward the rim, with faint grain only. No frame, border, honeycomb, hexagons, cells or pattern."
     },
     "minecraft:item/item_frame": {
       "part": "inventory icon frame",

@@ -5,9 +5,9 @@
   "materials": [
     "fired_clay"
   ],
-  "identity": "A decorated pot side overlay showing the Arms Up pottery pattern: a single central figure made from angular brown strokes on a transparent background. It is a pattern layer only, meant to sit over the pot's base side texture.",
+  "identity": "The arms up pattern of a decorated pot: one whole terracotta side panel with the arms up motif pressed into the clay. The panel is solid clay edge to edge, never a motif on its own.",
   "art_direction": {
-    "composition": "A compact vertical emblem centered on the tile, built from blocky dark-brown brush shapes with the upper form spread wide and the lower form narrowing into a short stem. The rest of the square stays empty so the pot's base texture can show through around it.",
+    "composition": "Warm terracotta clay fills the whole face edge to edge, with the lighter clay bands along its top and bottom edges as on the plain pot side, and the arms up motif sits in the middle, pressed into the clay in darker maroon-brown.",
     "palette": "Muted terracotta brown with deeper cocoa-brown shadow shapes and a few warmer clay notes near the top and lower edges.",
     "details": "The mark reads as two raised arms framing a central torso-like stroke, simplified into a sturdy pot-painting motif rather than a literal figure. Keep the silhouette crisp, centered, and slightly rough-edged as if brushed onto fired clay.",
     "character": "Ancient, ceremonial, and hand-painted, like a symbolic sign pressed into a humble clay vessel.",
@@ -27,7 +27,7 @@
   "faces": {
     "minecraft:entity/decorated_pot/arms_up_pottery_pattern": {
       "part": "pot side pattern",
-      "direction": "A centered pottery emblem in dark brown strokes, with a broad upper shape like raised arms and a shorter narrowing lower stroke; only the painted motif is present, and everything else is transparent."
+      "direction": "The whole pot side panel, painted edge to edge in fired terracotta: lighter clay bands along the top and bottom, the arms up motif pressed into the clay in the middle in darker maroon-brown. No part of the panel is empty, black, dark or glowing."
     }
   },
   "shared": [],

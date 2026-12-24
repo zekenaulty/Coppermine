@@ -240,7 +240,9 @@ def production(plans, out, art, sources):
                         # the texture is painted whole as a guided face, keeping only its anchors.
                         extras = {k: v for k, v in extras.items() if k != "boxes"}
                     entry = dict(entry, kind="guided", **(extras or {}))
-                    if extras and extras.get("boxes") and len(facesheet.faces(extras["boxes"], source)) <= FACESHEET_FACES:
+                    faces = facesheet.faces(extras["boxes"], source) if extras and extras.get("boxes") else []
+                    covered = sum((f[1][2] - f[1][0]) * (f[1][3] - f[1][1]) for f in faces) / (source.width * source.height)
+                    if faces and len(faces) <= FACESHEET_FACES and covered < FACESHEET_COVER:
                         entry["facesheet"] = True
                 if (record["family"] in INDIVIDUAL_FAMILIES or entry["kind"] in INDIVIDUAL_KINDS or entry.get("individual")
                         or entry.get("regions") or entry.get("boxes") or entry.get("anchors")
@@ -272,6 +274,9 @@ def production(plans, out, art, sources):
 # gives its few pixels about three times the room. Layers that wrap the body (robes, aprons, whole skins) stay in place,
 # where the model sees how a garment runs from face to face: the #504 A/B lost a desert sash's front on the sheet.
 FACESHEET_FACES = 2
+# ... and only while those faces cover less than this share of the texture: a face that fills its texture (a pottery
+# pattern) is painted in place, since on the sheet's dark ground its own background came back black.
+FACESHEET_COVER = 0.5
 ENTITY_SCOPE = ("entity/villager/", "entity/zombie_villager/", "entity/wandering_trader",
                 # the common mobs (#504, Dec 23); creeper_armor, the charged creeper's scrolling energy, stays the game's
                 "entity/cow/", "entity/pig/", "entity/sheep/", "entity/chicken", "entity/zombie/", "entity/skeleton/",
@@ -288,7 +293,19 @@ ENTITY_SKIP = ("entity/conduit/break_particle", "entity/conduit/wind")
 # oak): only the base is painted. Beds and shulker boxes recolour only what the dye changes (guides.recolor masked).
 ENTITY_RECOLOR = ("minecraft:entity/bed/#", "minecraft:entity/shulker/shulker_#", "minecraft:entity/signs/#",
                   "minecraft:entity/signs/hanging/#")
-ENTITY_RECOLOR_EXTRA = {"minecraft:entity/shulker/shulker": "minecraft:entity/shulker/shulker_white"}
+# The trapped chest is the plain chest with a red trim (14 to 28 texels differ): a dye of it, so the two match and the
+# latch stays the plain chest's (painted on its own, the trapped chest's latch came out black).
+ENTITY_RECOLOR_EXTRA = {"minecraft:entity/shulker/shulker": "minecraft:entity/shulker/shulker_white",
+                        "minecraft:entity/chest/trapped": "minecraft:entity/chest/normal",
+                        "minecraft:entity/chest/trapped_left": "minecraft:entity/chest/normal_left",
+                        "minecraft:entity/chest/trapped_right": "minecraft:entity/chest/normal_right"}
+
+
+# Rebuilt texel by texel from another painting with the same palette (guides.derive) instead of painted: the miner
+# pottery pattern came back six times as a lone pickaxe on black, whatever its words or anchor; every pattern shares
+# one palette, and the shelter's arch on a stem is nearly its shape.
+ENTITY_DERIVE = {"minecraft:entity/decorated_pot/miner_pottery_pattern":
+                 "minecraft:entity/decorated_pot/shelter_pottery_pattern"}
 
 
 def entity_plans(sources, out, scope=ENTITY_SCOPE):
@@ -315,8 +332,10 @@ def entity_plans(sources, out, scope=ENTITY_SCOPE):
                 if base != texture and base in names:
                     recolors[texture] = base
         recolors.update({t: b for t, b in ENTITY_RECOLOR_EXTRA.items() if t in names and b in names})
-        jobs[:] = [job for job in jobs if job["object"] not in recolors]
+        derives = {t: b for t, b in ENTITY_DERIVE.items() if t in names and b in names}
+        jobs[:] = [job for job in jobs if job["object"] not in recolors and job["object"] not in derives]
         jobs += [{"target": t, "kind": "recolor", "from": b} for t, b in sorted(recolors.items())]
+        jobs += [{"target": t, "kind": "derive", "from": b} for t, b in sorted(derives.items())]
     for namespace, jobs in sorted(found.items()):
         about = (f"Entity textures of {namespace} in the #504 entity phase so far ({', '.join(s.rstrip('.') for s in scope)}), written by "
                  "scripts/art/catalog.py --entities. Each is painted from its description with the face legend of the "

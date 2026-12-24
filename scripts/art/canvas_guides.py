@@ -216,7 +216,10 @@ def dyed_region(base, target, tolerance=6, least=0.05):
     if a.shape != b.shape:
         return None
     shown = (a[..., 3] > 0) | (b[..., 3] > 0)
-    changed = (np.abs(a - b).max(axis=2) > tolerance) & shown  # colour left under clear texels is no change
+    # Only texels both textures show can be dyed: colour under clear texels is no change, and a texel one shows and
+    # the other hides is the cut-out's business (a darker painted margin there threw the dye's measure off).
+    both = (a[..., 3] >= 128) & (b[..., 3] >= 128)
+    changed = (np.abs(a - b).max(axis=2) > tolerance) & both
     kept = (shown & ~changed).sum()
     return changed if changed.any() and kept >= least * max(1, shown.sum()) else None
 
@@ -236,14 +239,22 @@ def recolor(master, base, target, keep=0.3, masked=False):
     # The painting's own colour is measured where it shows: a sign or a bed is half clear canvas, and whatever colour
     # lies under the clear part is not the painting's.
     seen = np.asarray(master.convert("RGBA"))[..., 3] > 0 if master.mode in ("RGBA", "LA", "P") else None
+    # ... and where the game's base texture is solid, the texels its statistics come from (a painting may run on past
+    # the game's cut-out, and a darker margin there left the solid part lighter than the goal).
+    solid = np.asarray(base.convert("RGBA"))[..., 3] >= 128
+    if not solid.all():
+        on_master = np.asarray(Image.fromarray((solid * 255).astype(np.uint8)).resize(master.size, Image.NEAREST)) > 127
+        seen = on_master if seen is None else seen & on_master
     if seen is not None and not seen.any():
         seen = None
     inside = None
     if region is not None:
         grid = Image.fromarray((region * 255).astype(np.uint8)).resize(master.size, Image.NEAREST)
         soft = grid.filter(ImageFilter.GaussianBlur(max(1.0, master.width / region.shape[1] / 6)))
-        inside = np.asarray(soft, dtype=np.float64)[..., None] / 255.0
         hard = np.asarray(grid) > 127
+        # Dyed texels are dyed through; the soft edge falls outside them (a bed's narrow dyed strips are mostly
+        # edge, and a feather inside them left them half white).
+        inside = np.maximum(np.asarray(soft, dtype=np.float64), hard * 255.0)[..., None] / 255.0
         if seen is not None and (hard & seen).any():
             hard = hard & seen
         own = lab[hard].mean(axis=0) if hard.any() else lab.reshape(-1, 3).mean(axis=0)
@@ -314,6 +325,35 @@ def derive(master, base, derived, size):
 
 FACE_COLOURS = {"front": (214, 92, 72), "back": (72, 110, 196), "left": (92, 170, 96), "right": (200, 170, 60),
                 "top": (170, 110, 190), "bottom": (90, 170, 180)}
+
+
+def keep_dark_faces(image, source, rects, dark=40, lighter=2.0):
+    """Darken the faces the game paints near-black (a chest's floor, the inside of a lid) wherever the painting made
+    them light: the model reads a black square as a blank to fill, and an open chest then showed a latch on its floor.
+    Each texel of such a face is darkened to the game texel's lightness, never lightened, so the painting's grain
+    stays under the game's dark. RECTS are face rectangles in SOURCE texels; other faces are untouched."""
+    src = np.asarray(source.convert("RGBA"), float)
+    out = np.asarray(image.convert("RGBA"), float).copy()
+    sx, sy = image.width / source.width, image.height / source.height
+    luma = lambda px: px[..., 0] * 0.299 + px[..., 1] * 0.587 + px[..., 2] * 0.114
+    changed = False
+    for x0, y0, x1, y1 in rects:
+        game = src[y0:y1, x0:x1]
+        solid = game[..., 3] >= 128
+        if game.size == 0 or solid.mean() < 0.9 or luma(game[solid]).mean() >= dark:
+            continue
+        X0, Y0, X1, Y1 = round(x0 * sx), round(y0 * sy), round(x1 * sx), round(y1 * sy)
+        face = out[Y0:Y1, X0:X1]
+        if luma(face).mean() < lighter * luma(game[solid]).mean():
+            continue  # painted dark already (an enderman, a black cat): the painting's own darks stay
+        block = np.asarray(Image.fromarray(face.clip(0, 255).astype(np.uint8)).resize((x1 - x0, y1 - y0), Image.BOX), float)
+        factor = np.clip(luma(game) / np.maximum(luma(block), 1.0), 0.0, 1.0)
+        factor = np.asarray(Image.fromarray((factor * 255).astype(np.uint8)).resize((X1 - X0, Y1 - Y0), Image.NEAREST), float) / 255
+        face[..., :3] *= factor[..., None]
+        changed = True
+    if not changed:
+        return image
+    return Image.fromarray(out.clip(0, 255).astype(np.uint8), "RGBA").convert(image.mode)
 
 
 def box_faces(u, v, w, h, d):

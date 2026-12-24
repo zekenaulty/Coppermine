@@ -6,9 +6,9 @@
     "organic",
     "fired_clay"
   ],
-  "identity": "A pumpkin block: the whole block is one pumpkin, its ribbed orange rind on the four sides and the crown with the stem stub on top. Not carved.",
+  "identity": "A pumpkin block: the whole block is one pumpkin. Its four sides are flat cuts of the ribbed orange rind and its top face is the crown seen from directly above. Not carved.",
   "art_direction": {
-    "composition": "Paint the block as a chunky organic gourd with broad vertical ribs on the sides and a flatter, softly mottled crown on top. Keep the silhouette simple and cubic, with the texture doing the work of the form.",
+    "composition": "Each face is painted flat, as the cube shows it: the sides are ribbed rind running edge to edge, the top a crown seen straight down.",
     "palette": "Warm pumpkin orange with darker amber-brown grooves, a few golden highlights, and a muted yellow-green stem note on the top face. Use strong but limited value steps so the ribs read clearly at game distance.",
     "details": "The side sprite should read as three broad rib columns with darker seams and a slightly darker base, all aligned vertically. The top sprite should keep a centered stem patch with irregular orange lobes radiating around it, without adding extra features or carving marks.",
     "character": "Fresh, stout, and harvest-bright, with a hand-painted comic warmth rather than a glossy fruit finish. Give it a sturdy, slightly weathered surface so it feels like a cultivated field gourd.",
@@ -31,18 +31,20 @@
   "faces": {
     "minecraft:block/pumpkin_side": {
       "part": "rinded body",
-      "direction": "A vertical rind surface with broad orange rib bands, darker brown-orange grooves between them, and slightly deeper shading near the bottom edge.",
+      "direction": "Broad orange rib bands running from the top edge to the bottom edge, darker brown-orange grooves between them, slightly deeper shading near the bottom. The face is a flat cut of the rind, as if the pumpkin went on above and below it: the ribs run straight off the top and bottom edges. No stem, crown, top or outline of a whole pumpkin anywhere on it.",
       "kind": "guided",
       "avoid": [
-        "Several pumpkins, stems or leaves on the side: the face is one pumpkin's ribbed rind, ribs running top to bottom"
+        "Several pumpkins, stems or leaves on the side: the face is one pumpkin's ribbed rind, ribs running top to bottom",
+        "A stem, stalk, crown or the top of a pumpkin on this side face: the stem is drawn only on the top face"
       ]
     },
     "minecraft:block/pumpkin_top": {
       "part": "top crown",
-      "direction": "A flat top face with a small central stem patch in muted yellow-green and uneven orange lobes radiating outward around it, all softly mottled like a cut-free gourd crown.",
+      "direction": "The crown seen from directly above, filling the square: a small muted yellow-green stem stub in the centre and uneven orange lobes radiating from it out to all four edges and corners, softly mottled. No side view: no ribs running down, no rounded outline of a pumpkin.",
       "kind": "guided",
       "avoid": [
-        "A row or pile of pumpkins: the face is one pumpkin's crown seen from above, one stem stub in the centre"
+        "A row or pile of pumpkins: the face is one pumpkin's crown seen from above, one stem stub in the centre",
+        "A pumpkin seen from the side or at an angle, or its crown above a band of side ribs"
       ]
     }
   },

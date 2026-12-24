@@ -73,7 +73,9 @@ picture of the whole object.
 arm) unfolded into its six faces in Minecraft's box layout (u, v, width, height, depth in pixels). Its face direction \
 says what the skin shows on each part as the creature is seen. When it also lists layer_over, it is a layer drawn over \
 that base skin (clothes, a profession's gear, a rank badge): describe only the pieces this layer paints, never the \
-base's body, and say the rest stays empty. Every part in model_boxes is painted by this texture (its painted_share \
+base's body, and say the rest stays empty. When it lists painted_to_match instead, it is NOT a layer: it is drawn on \
+its own (a pottery pattern is a whole clay panel, a chest's half is a whole half chest) and only shares the paint \
+of that texture; describe all of it, edge to edge, and never call it an overlay or say any of it stays empty. Every part in model_boxes is painted by this texture (its painted_share \
 and colours say how much and in what colours), so none of them is ever empty. Its face direction names every part \
 in model_boxes and what each one \
 shows (a hat AND a robe, never only the first), and creature_parts gives one entry for each of them saying what \
@@ -119,7 +121,8 @@ def facts(sources, texture):
             found["model_boxes"] = [dict(part_colours(image, (u, v, w, h, d)), part=name, box_uv_whd=[u, v, w, h, d])
                                     for name, u, v, w, h, d in extras["boxes"]]
             if extras.get("anchors"):
-                found["layer_over"] = extras["anchors"][0]
+                # a trim drawn over a skin is a layer; a pattern or a chest's half only matches its anchor's paint
+                found["painted_to_match" if entity_uv.matches_only(texture) else "layer_over"] = extras["anchors"][0]
     regions = sources.regions(texture) if hasattr(sources, "regions") else []
     if regions:
         # The model's own map of the atlas: element names and the faces each rectangle is drawn on.

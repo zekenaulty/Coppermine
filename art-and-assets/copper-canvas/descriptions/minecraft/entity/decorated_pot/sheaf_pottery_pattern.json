@@ -5,9 +5,9 @@
   "materials": [
     "fired_clay"
   ],
-  "identity": "A decorated pot side overlay showing a simple sheaf motif, centered vertically on the pot band. It is a single flat pattern layer that sits on the pot’s side only and leaves the rest transparent.",
+  "identity": "The sheaf pattern of a decorated pot: one whole terracotta side panel with the sheaf motif pressed into the clay. The panel is solid clay edge to edge, never a motif on its own.",
   "art_direction": {
-    "composition": "A compact vertical emblem of bundled stems, reduced to blocky strokes and a tapered lower tie shape. Keep it centered and upright within the side pattern area, with the pot body showing through everywhere else.",
+    "composition": "Warm terracotta clay fills the whole face edge to edge, with the lighter clay bands along its top and bottom edges as on the plain pot side, and the sheaf motif sits in the middle, pressed into the clay in darker maroon-brown.",
     "palette": "Muted terracotta, umber, and deep brown, with a slightly lighter clay band near the top and bottom edges. The mark should read as a darker earthy silhouette against the pot’s warm clay.",
     "details": "The sprite shows one narrow sheaf-like figure with a thicker top cluster, a slimmer middle, and a small tied base, all built from simple angular strokes. It should feel hand-painted and rustic, with soft edge variation but no extra symbols, borders, or text.",
     "character": "Plain, rural, and utilitarian, like a farm emblem pressed into clay. The shape should feel humble and weathered rather than decorative or ornate.",
@@ -29,7 +29,7 @@
   "faces": {
     "minecraft:entity/decorated_pot/sheaf_pottery_pattern": {
       "part": "pot side pattern",
-      "direction": "A single centered sheaf emblem in dark earthy clay tones, with a thicker upper bundle, a narrow middle stem, and a small tied lower mark; everything outside the motif stays transparent."
+      "direction": "The whole pot side panel, painted edge to edge in fired terracotta: lighter clay bands along the top and bottom, the sheaf motif pressed into the clay in the middle in darker maroon-brown. No part of the panel is empty, black, dark or glowing."
     }
   },
   "shared": [],
