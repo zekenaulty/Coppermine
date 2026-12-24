@@ -48,7 +48,9 @@ public record StationNotice(int menuId, Kind kind) implements CustomPacketPayloa
     static void send(Player player, Kind kind) {
         if (!(player instanceof ServerPlayer server)) return;
         if (sink != null) sink.accept(server, kind);
-        PacketDistributor.sendToPlayer(server, new StationNotice(server.containerMenu.containerId, kind));
+        // Players without a live connection, such as those in GameTests, have nowhere to show it.
+        if (server.connection != null && server.connection.getConnection().channel() != null)
+            PacketDistributor.sendToPlayer(server, new StationNotice(server.containerMenu.containerId, kind));
     }
 
     /** Explain whatever part of a stack a belt left behind. Nothing left needs no explanation. */
