@@ -112,7 +112,7 @@ public final class BeltGolemGameTests {
         var worked=new boolean[1];
         h.startSequence().thenExecuteFor(5,()->BeltWorkshop.tick(work.player())).thenExecute(()->{
             h.assertTrue(waiting.getAsBoolean(),"no wait without ingredients: "+golem.reportAction());
-            put(work.table(),"minecraft:iron_ingot",1);put(work.table(),"create:cogwheel",1);
+            put(work.table(),"create:iron_sheet",1);put(work.table(),"create:cogwheel",1);
         }).thenExecuteFor(40,()->{
             BeltWorkshop.tick(work.player());
             if(!golem.reportAction().startsWith("Step "))return;
