@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "pack_format": 34,
+    "description": "Plain glass joins into one pane. Needs Fusion."
+  },
+  "fusion": { "minimum_version": "1.3.0" }
+}

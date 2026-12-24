@@ -72,6 +72,7 @@ class CoppermineReleaseTests(unittest.TestCase):
         overrides = source / "overrides/config"
         overrides.mkdir(parents=True)
         (overrides / "defaults.toml").write_text("enabled=true")
+        (source / "mods.lock.json").write_text(json.dumps({"mods": self.mods}), encoding="utf-8")
         jar = self.runtime()
         version = self.base["version"]
         self.assertEqual(jar.name, f"coppermine-{version}.jar")
@@ -94,6 +95,34 @@ class CoppermineReleaseTests(unittest.TestCase):
             (overrides.parent / "mods/previous.jar").write_bytes(b"old")
             with self.assertRaisesRegex(ValueError, "overrides/mods"):
                 guidance.build(self.base, self.mods)
+
+    def test_renderers_stay_off_servers_and_shader_packs_are_launcher_files(self):
+        client = {m["id"]: m for m in self.mods if m.get("side") == "client"}
+        self.assertEqual(set(client), {"sodium", "iris", "colorwheel", "fusion"})
+        self.assertFalse(set(client) & {m["id"] for m in guidance.server_mods(self.mods)})
+        # Iris 1.8.14-beta.1 is published against exactly this Sodium.
+        self.assertEqual((client["iris"]["version"], client["sodium"]["version"]),
+                         ("1.8.14-beta.1+mc1.21.1", "0.8.13+mc1.21.1"))
+        shaders = guidance.shader_packs()
+        self.assertEqual([s["id"] for s in shaders], ["complementary-reimagined", "makeup-ultra-fast"])
+        overrides = self.game / "overrides"
+        # Complementary's license allows a modpack to reference its CurseForge file, not to carry the ZIP.
+        self.assertFalse((overrides / "shaderpacks").exists())
+        self.runtime()
+        with patch.object(guidance, "ROOT", self.root), patch("subprocess.run"), \
+                contextlib.redirect_stdout(io.StringIO()):
+            guidance.build(self.base, self.mods)
+        with zipfile.ZipFile(self.root / "dist" / guidance.archive_name(self.base)) as archive:
+            files = json.loads(archive.read("manifest.json"))["files"]
+        self.assertEqual({(f["projectID"], f["fileID"]) for f in files},
+                         {(m["projectID"], m["fileID"]) for m in self.mods + shaders})
+        # Iris's own defaults, K and R, belong to the skill trees and the golem link.
+        keys = dict(line[4:].split(":", 1) for line in (overrides / "config/defaultoptions/keybindings.txt")
+                    .read_text(encoding="utf-8").splitlines() if ":" in line)
+        self.assertEqual({k: v for k, v in keys.items() if k.startswith("iris.")},
+                         {"iris.keybind.shaderPackSelection": "key.keyboard.o",
+                          "iris.keybind.toggleShaders": "key.keyboard.f8",
+                          "iris.keybind.reload": "key.keyboard.unknown"})
 
     def test_mixed_namespace_builds_are_rejected(self):
         for path in ("assets/mycraft/lang/en_us.json", "data/mycraft/recipe/furnace.json",
