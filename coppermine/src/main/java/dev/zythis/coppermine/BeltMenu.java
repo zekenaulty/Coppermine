@@ -304,7 +304,12 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
                 broadcastChanges();
                 return;
             }
-            if (carried.isEmpty()) { if (group >= 0) setCarried(button == 1 ? drawer.withdrawHalf(group) : drawer.withdraw(group, 64, false)); }
+            if (carried.isEmpty()) {
+                if (group >= 0) {
+                    setCarried(button == 1 ? drawer.withdrawHalf(group) : drawer.withdraw(group, 64, false));
+                    playerInventory.borrow(stack -> giveBack(belt, group, stack));
+                }
+            }
             else {
                 // As on the other belt screens, a right-click stores one and keeps the rest on the cursor (#536).
                 int offer = button == 1 ? 1 : carried.getCount();
@@ -369,6 +374,15 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
         return ItemStack.EMPTY;
     }
 
+    /** Belt stock left on the cursor returns only to the belt it came from, while this menu can still reach it (#542). */
+    private ItemStack giveBack(ItemStack source, int group, ItemStack stack) {
+        if (belt() != source || !BeltContent.canStore(owner, stack)) return stack;
+        var data = BeltContent.read(source);
+        var drawer = BeltContent.storage(data, owner.registryAccess());
+        var left = drawer.deposit(group, stack, false);
+        BeltContent.saveStorage(source, data, drawer, owner.registryAccess());
+        return left;
+    }
     private ItemStack deposit(CountedTableDrawer drawer, ItemStack stack) {
         return BeltContent.canStore(owner, stack) ? drawer.deposit(-1, stack, false) : stack;
     }

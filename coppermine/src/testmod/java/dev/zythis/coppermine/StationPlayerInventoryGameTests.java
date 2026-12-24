@@ -253,6 +253,49 @@ public final class StationPlayerInventoryGameTests {
         h.succeed();
     }
 
+    /** Closing a screen returns held belt stock to that belt and nothing else (#542). */
+    @GameTest(template="test_room",timeoutTicks=40)
+    public static void closingReturnsHeldBeltStockAndOnlyThatStock(GameTestHelper h) {
+        for(var surface:List.of("supplies","lower tab","belt workbench"))
+            for(var ending:List.of("bag full","merged","from the bag","belt gone","belt full")) {
+                var b=new ProjectTableGameTests.Bench(h);var belt=belt(b.p,1);var bag=b.p.getInventory();String at=surface+", "+ending;
+                if(surface.equals("belt workbench"))
+                    h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),b.p)==1,"fixture table did not fit");
+                for(int i=0;i<26;i++)stock(b.p,belt,i,ProjectTableGameTests.marked(Items.BOOK,"Group "+i,1));
+                stock(b.p,belt,26,new ItemStack(Items.DIAMOND,40));
+                AbstractContainerMenu m=switch(surface){
+                    case "supplies"->new BeltMenu(21,bag,BeltContent.identify(belt),null,null);
+                    case "lower tab"->b.open(b.p);
+                    default->new ProjectTableMenu(19,bag,BeltWorkshop.live(b.p,belt).table());
+                };
+                attach(b.p,m);if(surface.equals("lower tab"))choose(h,b.p,m,StationPlayerInventory.BELT);
+                int cell=m.slots.stream().filter(s->s.isActive()&&s.container!=bag&&s.getItem().is(Items.DIAMOND)).findFirst().orElseThrow().index;
+                int hotbar=m.slots.stream().filter(s->s.container==bag&&s.getContainerSlot()==0).findFirst().orElseThrow().index;
+                m.clicked(cell,0,ClickType.PICKUP,b.p);
+                h.assertTrue(m.getCarried().is(Items.DIAMOND)&&m.getCarried().getCount()==40&&count(b.p,belt,Items.DIAMOND)==0,at+": pickup failed");
+                int inBelt=0,inBag=40;
+                switch(ending){
+                    case "bag full"->{for(int i=0;i<36;i++)bag.setItem(i,new ItemStack(Items.COBBLESTONE,64));inBelt=40;inBag=0;}
+                    case "merged"->{m.setCarried(new ItemStack(Items.DIAMOND,50));inBelt=40;inBag=10;}
+                    case "from the bag"->{
+                        m.clicked(hotbar,0,ClickType.PICKUP,b.p);m.clicked(hotbar,0,ClickType.PICKUP,b.p);
+                        h.assertTrue(m.getCarried().getCount()==40,at+": the bag click failed");
+                    }
+                    case "belt gone"->wear(b.p,ItemStack.EMPTY);
+                    default->{
+                        bag.setItem(0,new ItemStack(Items.COAL));
+                        if(surface.equals("supplies"))m.clicked(hotbar,0,ClickType.QUICK_MOVE,b.p);
+                        else m.clicked(cell,0,ClickType.SWAP,b.p);
+                        h.assertTrue(count(b.p,belt,Items.COAL)==1&&m.getCarried().getCount()==40,at+": the last free cell was not taken");
+                    }
+                }
+                m.removed(b.p);
+                h.assertTrue(m.getCarried().isEmpty()&&count(b.p,belt,Items.DIAMOND)==inBelt&&bag.countItem(Items.DIAMOND)==inBag,
+                        at+": belt "+count(b.p,belt,Items.DIAMOND)+", bag "+bag.countItem(Items.DIAMOND)+", expected "+inBelt+" and "+inBag);
+            }
+        h.succeed();
+    }
+
     /** One right-click rule for every belt cell (#536): an empty cursor takes half a stack, a held stack stores one. */
     @GameTest(template="test_room",timeoutTicks=40)
     public static void rightClickMeansTheSameOnSuppliesAndTheLowerBeltTab(GameTestHelper h) {

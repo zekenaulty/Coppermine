@@ -675,7 +675,13 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
     private void drawerClick(Player p,DrawerSlot d,ClickType type,int button){
         if(!d.isActive()||!d.mayPickup(p))return;
         switch(type){
-            case PICKUP -> {if(button==0||button==1)setCarried(exchange(d,getCarried(),button));}
+            case PICKUP -> {
+                if(button!=0&&button!=1)return;
+                var before=getCarried();setCarried(exchange(d,before,button));
+                // A first pickup or a swap puts belt stock on the cursor. A placed drawer lends nothing (#542).
+                if(beltWorkshop()&&table!=null&&(before.isEmpty()||!ItemStack.isSameItemSameComponents(before,getCarried())))
+                    playerInventory.borrow(stack->stillValid(owner)?deposit(d.ordinal,stack):stack);
+            }
             case QUICK_MOVE -> {if(button==0||button==1)quickMoveStack(p,d.index);}
             case SWAP -> {if(button>=0&&button<9||button==40){var inv=p.getInventory();inv.setItem(button,exchange(d,inv.getItem(button),0));inv.setChanged();}}
             case THROW -> {if(getCarried().isEmpty()&&(button==0||button==1)){var take=draw(d.ordinal,button==0?1:d.getItem().getMaxStackSize());if(!take.isEmpty())p.drop(take,true);}}
