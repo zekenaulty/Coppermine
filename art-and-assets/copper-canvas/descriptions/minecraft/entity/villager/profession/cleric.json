@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/villager/profession/cleric",
+  "name": "Cleric",
+  "family": "creatures.folk",
+  "materials": [
+    "wool",
+    "leather"
+  ],
+  "identity": "Minecraft cleric villager profession layer: a two-part overlay with a tall hat and a long robe on the villager skin.",
+  "art_direction": {
+    "composition": "Paint the hat as a dark cleric cowl with a compact crown and a pointed lower drop, and paint the robe as a narrow front-and-back garment panel with the same restrained dark tone. Keep the layer isolated from the base villager body, with empty transparent space everywhere else.",
+    "palette": "Deep plum-brown cloth with muted violet shadows and a few warm brown accents, using a very dark local outline and small lighter worn edges.",
+    "details": "The hat reads as a simple clerical headpiece with a squared top and a short hanging band, while the robe is a long, straight vestment panel with subdued patterning and heavier shading near the hem. Use chunky folded planes and sparse highlights so it feels fabric-rich without becoming ornate.",
+    "character": "Reserved and monastic, with a slightly austere clockwork-fantasy mood rather than a historical religious costume.",
+    "readability": "Keep the silhouette crisp and immediately recognizable as the cleric profession layer, with the hat separated from the robe by transparent space.",
+    "surface": "Suggest soft wool-and-hide texture through matte shading and broken ink contours, not embroidery or metallic trim."
+  },
+  "preserve": [
+    "Keep only the overlay pieces this texture actually paints: the hat and the robe.",
+    "Maintain the original UV layout and the empty transparent areas around both pieces.",
+    "Do not add new straps, badges, windows, openings, or extra garment parts."
+  ],
+  "avoid": [
+    "Do not depict the base villager body in this texture.",
+    "Do not add symbols, writing, buttons, buckles, or jewelry not present in the sprite."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession/cleric": {
+      "part": "hat",
+      "direction": "The hat sprite shows a compact dark head covering with a squared upper mass and a short tapering lower band, painted as a single cloth piece with subtle fold shading and transparent space around it. By part: hat: Dark cloth headpiece with a simple folded crown and lowered edge, kept compact and upright; robe: Empty; this texture does not paint the robe on this box face."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b7369672ffd8ecbbe307b387d2b0e89760d7c0761d3293b23ef182fba8955d29",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "dc21cfc5113bbb9698a9f04aadbe44b1f1215a26932b2fa6f461050188dff4e2",
+      "identity": "2c1d70aa1cc973c307f108fef64e8dedb46afb365e2006a17cd6b7d9c6c82097",
+      "art_direction": "ee6d8835d5b4ac7101f857ef84c2cfa1db21785c672d15c13b3913299edf143f",
+      "preserve": "18cdde4168228c25d6e3a988d8c6e43fc7538420e1fe6ff3bf55ea25121b8a0b",
+      "avoid": "c7fe0427e6c7705cdf07a70f654d66b9598af3117c4f25fc0597dec7ce424c3f",
+      "faces": "bdcff1a7dca95fd041d0bb4c245f3a97114ff3f731664013c8bbd886e844fac8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

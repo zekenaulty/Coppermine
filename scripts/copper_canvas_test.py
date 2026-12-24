@@ -648,5 +648,29 @@ class AlternatesTest(unittest.TestCase):
         self.assertEqual(list(made), ["minecraft:block/log_b"])
 
 
+class MetadataTest(unittest.TestCase):
+    class FakeSources:
+        def __init__(self, meta):
+            self.meta = meta
+            self.index = {copper_canvas.Sources.entry(r, suffix=".png.mcmeta") for r in meta}
+
+        def read(self, resource, suffix=""):
+            return self.meta.get(resource)
+
+    def test_only_an_animation_section_is_animation_and_other_metadata_is_copied(self):
+        import tempfile
+        sources = self.FakeSources({"minecraft:entity/villager/profession/farmer": b'{"villager": {"hat": "full"}}',
+                                    "minecraft:block/magma": b'{"animation": {"frametime": 8}}'})
+        self.assertFalse(copper_canvas.animated("minecraft:entity/villager/profession/farmer", sources))
+        self.assertTrue(copper_canvas.animated("minecraft:block/magma", sources))
+        self.assertFalse(copper_canvas.animated("minecraft:block/stone", sources))
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)
+            self.assertTrue(copper_canvas.copy_meta("minecraft:entity/villager/profession/farmer", sources, out))
+            self.assertFalse(copper_canvas.copy_meta("minecraft:block/magma", sources, out))
+            written = out / "assets/minecraft/textures/entity/villager/profession/farmer.png.mcmeta"
+            self.assertEqual(written.read_bytes(), b'{"villager": {"hat": "full"}}')
+
+
 if __name__ == "__main__":
     unittest.main()

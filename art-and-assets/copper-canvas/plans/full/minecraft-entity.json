@@ -1,0 +1,170 @@
+{
+ "about": "Entity textures of minecraft in the #504 entity phase so far (entity/villager/, entity/zombie_villager/, entity/wandering_trader), written by scripts/art/catalog.py --entities. Each is painted from its description with the face legend of the game model that draws it (entity_uv.py).",
+ "jobs": [
+  {
+   "object": "minecraft:entity/villager/profession/armorer"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/butcher"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/cartographer"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/cleric"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/farmer"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/fisherman"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/fletcher"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/leatherworker"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/librarian"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/mason"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/nitwit"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/shepherd"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/toolsmith"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/weaponsmith"
+  },
+  {
+   "object": "minecraft:entity/villager/profession_level/diamond"
+  },
+  {
+   "object": "minecraft:entity/villager/profession_level/emerald"
+  },
+  {
+   "object": "minecraft:entity/villager/profession_level/gold"
+  },
+  {
+   "object": "minecraft:entity/villager/profession_level/iron"
+  },
+  {
+   "object": "minecraft:entity/villager/profession_level/stone"
+  },
+  {
+   "object": "minecraft:entity/villager/type/desert"
+  },
+  {
+   "object": "minecraft:entity/villager/type/jungle"
+  },
+  {
+   "object": "minecraft:entity/villager/type/plains"
+  },
+  {
+   "object": "minecraft:entity/villager/type/savanna"
+  },
+  {
+   "object": "minecraft:entity/villager/type/snow"
+  },
+  {
+   "object": "minecraft:entity/villager/type/swamp"
+  },
+  {
+   "object": "minecraft:entity/villager/type/taiga"
+  },
+  {
+   "object": "minecraft:entity/villager/villager"
+  },
+  {
+   "object": "minecraft:entity/wandering_trader"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/armorer"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/butcher"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/cartographer"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/cleric"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/farmer"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/fisherman"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/fletcher"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/leatherworker"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/librarian"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/mason"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/nitwit"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/shepherd"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/toolsmith"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/weaponsmith"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession_level/diamond"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession_level/emerald"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession_level/gold"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession_level/iron"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession_level/stone"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/type/desert"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/type/jungle"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/type/plains"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/type/savanna"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/type/snow"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/type/swamp"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/type/taiga"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/zombie_villager"
+  }
+ ]
+}

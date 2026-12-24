@@ -13,10 +13,12 @@ import net.minecraft.client.model.CreeperModel;
 import net.minecraft.client.model.VillagerModel;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MaterialDefinition;
 
 /** Sample the actual baked faces without starting Minecraft or touching a save. */
 public final class TextureProbe implements VertexConsumer {
     private final List<String> rows = new ArrayList<>();
+    private boolean strict = true;  // the pilot trace refuses UVs outside the texture; the all-layer trace records them
     private String key;
     private int vertex;
 
@@ -37,7 +39,7 @@ public final class TextureProbe implements VertexConsumer {
     public void addVertex(float x, float y, float z, int tint, float u, float v, int overlay, int light,
                           float nx, float ny, float nz) {
         // Preserve winding, repeated regions and fractional UVs, including mirrored parts.
-        if (!(0 <= u && u <= 1 && 0 <= v && v <= 1)) throw new IllegalStateException("Unexpected UV at " + key);
+        if (strict && !(0 <= u && u <= 1 && 0 <= v && v <= 1)) throw new IllegalStateException("Unexpected UV at " + key);
         rows.add(key + vertex / 4 + "," + vertex % 4 + "," + u + "," + v + ","
                 + x + "," + y + "," + z + "," + nx + "," + ny + "," + nz);
         vertex++;
@@ -51,7 +53,104 @@ public final class TextureProbe implements VertexConsumer {
     @Override public VertexConsumer setUv2(int u, int v) { throw new UnsupportedOperationException(); }
     @Override public VertexConsumer setNormal(float x, float y, float z) { throw new UnsupportedOperationException(); }
 
+    /** The texture size a layer's UVs are normalized by, read from its definition (Mojang names in this dev setup). */
+    private static int[] textureSize(LayerDefinition layer) {
+        try {
+            var field = LayerDefinition.class.getDeclaredField("material");
+            field.setAccessible(true);
+            var material = (MaterialDefinition) field.get(layer);
+            var x = MaterialDefinition.class.getDeclaredField("xTexSize");
+            var y = MaterialDefinition.class.getDeclaredField("yTexSize");
+            x.setAccessible(true);
+            y.setAccessible(true);
+            return new int[] {x.getInt(material), y.getInt(material)};
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Cannot read a layer's texture size", e);
+        }
+    }
+
+    /** Every vanilla model factory that needs no game state: each public static method in the client model and
+     *  renderer packages that returns a LayerDefinition and takes nothing, a CubeDeformation or a boolean. The rig is
+     *  Class.method(arguments). Factories that reach the registries (the Ender Dragon's renderer) need the full mod
+     *  loader and are reported as skipped, as are empty layers. Writes the faces CSV and a -sizes.csv beside it. */
+    private static void traceAll(String csv) throws IOException {
+        var probe = new TextureProbe();
+        probe.strict = false;  // fins and feet that reach past the texture edge are real; the reader clips them
+        var sizes = new ArrayList<String>();
+        var loader = TextureProbe.class.getClassLoader();
+        var names = new ArrayList<String>();
+        var source = CreeperModel.class.getProtectionDomain().getCodeSource().getLocation();
+        try (var jar = new java.util.jar.JarFile(Path.of(source.toURI()).toFile())) {
+            jar.stream().map(java.util.jar.JarEntry::getName)
+                    .filter(n -> n.endsWith(".class") && !n.contains("$")
+                            && (n.startsWith("net/minecraft/client/model/") || n.startsWith("net/minecraft/client/renderer/")))
+                    .forEach(n -> names.add(n.substring(0, n.length() - 6).replace('/', '.')));
+        } catch (java.net.URISyntaxException e) {
+            throw new IOException(e);
+        }
+        Collections.sort(names);
+        for (var name : names) {
+            Class<?> type;
+            try {
+                type = Class.forName(name, false, loader);
+            } catch (Throwable e) {
+                continue;
+            }
+            for (var method : type.getDeclaredMethods()) {
+                int mods = method.getModifiers();
+                var mesh = method.getReturnType() == net.minecraft.client.model.geom.builders.MeshDefinition.class;
+                if (!java.lang.reflect.Modifier.isStatic(mods) || !java.lang.reflect.Modifier.isPublic(mods)
+                        || !(mesh || method.getReturnType() == LayerDefinition.class)) continue;
+                var params = method.getParameterTypes();
+                List<Object[]> calls = new ArrayList<>();
+                if (params.length == 0) calls.add(new Object[0]);
+                else if (params.length == 1 && params[0] == CubeDeformation.class) calls.add(new Object[] {CubeDeformation.NONE});
+                else if (params.length == 1 && params[0] == boolean.class) {
+                    calls.add(new Object[] {false});
+                    calls.add(new Object[] {true});
+                } else if (params.length == 2 && params[0] == CubeDeformation.class && params[1] == float.class) {
+                    calls.add(new Object[] {CubeDeformation.NONE, 0.0F});
+                } else if (params.length == 2 && params[0] == CubeDeformation.class && params[1] == boolean.class) {
+                    calls.add(new Object[] {CubeDeformation.NONE, false});
+                    calls.add(new Object[] {CubeDeformation.NONE, true});
+                } else continue;
+                for (var arguments : calls) {
+                    var flag = java.util.Arrays.stream(arguments).filter(a -> a instanceof Boolean).findFirst();
+                    var rig = type.getSimpleName() + "." + method.getName() + flag.map(b -> "(" + b + ")").orElse("");
+                    int before = probe.rows.size();
+                    try {
+                        // A bare mesh has no texture size of its own: bake it at 64 x 64 and say so, so the reader
+                        // turns its UVs back into texels at 64 x 64 and checks them against the PNG.
+                        var result = method.invoke(null, arguments);
+                        var layer = mesh ? LayerDefinition.create((net.minecraft.client.model.geom.builders.MeshDefinition) result, 64, 64)
+                                : (LayerDefinition) result;
+                        var size = textureSize(layer);
+                        probe.trace(rig, layer);
+                        sizes.add(rig + "," + size[0] + "," + size[1] + "," + (mesh ? "assumed" : "declared"));
+                    } catch (Throwable e) {
+                        probe.rows.subList(before, probe.rows.size()).clear();
+                        var cause = e instanceof java.lang.reflect.InvocationTargetException t ? t.getCause() : e;
+                        System.out.println("skipped " + rig + ": " + cause);
+                    }
+                }
+            }
+        }
+        Collections.sort(probe.rows);
+        Collections.sort(sizes);
+        probe.rows.add(0, "Rig,Part,Cube,Face,Corner,U,V,X,Y,Z,NormalX,NormalY,NormalZ");
+        sizes.add(0, "Rig,Width,Height,Size");
+        var output = Path.of(csv).toAbsolutePath();
+        Files.createDirectories(output.getParent());
+        Files.writeString(output, String.join("\n", probe.rows) + "\n", StandardOpenOption.CREATE_NEW);
+        Files.writeString(Path.of(csv.replaceAll("\\.csv$", "") + "-sizes.csv").toAbsolutePath(),
+                String.join("\n", sizes) + "\n", StandardOpenOption.CREATE_NEW);
+    }
+
     public static void main(String[] args) throws IOException {
+        if (args.length > 1 && args[1].equals("all")) {
+            traceAll(args[0]);
+            return;
+        }
         var probe = new TextureProbe();
         // LayerDefinitions in 1.21.1 uses a 64x64 villager mesh and a 2-unit charged shell.
         probe.trace("villager", LayerDefinition.create(VillagerModel.createBodyModel(), 64, 64));

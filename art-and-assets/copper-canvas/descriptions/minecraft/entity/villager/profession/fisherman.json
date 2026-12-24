@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:entity/villager/profession/fisherman",
+  "name": "Fisherman",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "wool",
+    "leather"
+  ],
+  "identity": "A fisherman villager profession skin layer: a broad hat with a flat brim, a small head opening beneath it, a long robe, and two slim legs in the usual villager layout. The atlas is one overlay texture for the villager model, with separate painted regions for the head, hat, legs, robe, and hat rim.",
+  "art_direction": {
+    "composition": "Front-on unfolded character skin with flat painted regions for each model box, leaving empty space outside the parts. The hat and robe read as workwear accents over the underlying villager body, with the brim rendered as a separate thin strip.",
+    "palette": "Muted river-bank browns, straw tan, and weathered olive-brown with warm skin tones kept subdued. Use darker inked folds and a few brighter worn highlights on edges and seams, but keep the overall look earthy and practical.",
+    "details": "The hat is the dominant shape: a rounded crown above a wide, low brim, with a simple brown working finish. The robe is plain and vertical, and the legs are spare and uncluttered so the profession reads clearly at a glance.",
+    "character": "Practical, river-side, and a little rough-worn, like a villager who spends long hours near boats and nets. Keep the silhouette humble and functional rather than ornate.",
+    "hat_wear": "Give the brim a slightly weathered edge and the crown a dull, sun-faded center, with no extra badge or emblem.",
+    "robe_finish": "Paint the robe as a simple working garment with broad quiet planes and only a few crease shadows near the waist and hem.",
+    "layer_clarity": "Keep the overlay parts separate and readable, with the rest of the model left empty where this layer does not paint."
+  },
+  "preserve": [
+    "Villager profession overlay layout must stay aligned to the head, hat, robe, and legs boxes.",
+    "The wide hat brim must remain the key identifying feature.",
+    "No new openings, tools, straps, or ornaments beyond the original profession layer.",
+    "The texture is an alpha overlay, so untouched areas stay transparent."
+  ],
+  "avoid": [
+    "Do not turn the hat into a cap, hood, or helm.",
+    "Do not add fishing gear, hooks, fish, nets, or extra pouches unless they are already present in the sprite layout.",
+    "Do not fill the whole canvas; keep the non-painted areas transparent."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession/fisherman": {
+      "part": "head and hat overlay",
+      "direction": "The head region is mostly empty except for the profession’s hat and brim, which sit as a brown working hat over the villager head. The hat is blocky and modest, with a low crown and a separate brim strip, while the base head remains transparent in this layer. By part: head: only the profession overlay pieces that touch the head area, with the rest transparent; hat: the main hat crown in weathered brown tones; left leg + right leg: not painted here; leave transparent; robe: not painted here; leave transparent; hat rim: the separate flat brim strip wrapping the hat edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The underlying base villager body is not part of this texture layer, so its exact colours are inherited from the shared skin and not redrawn here."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "643b8f68beba1e49259c8fd3e64201774a3785defb7ccf66f33c1edff5f3fda7",
+    "suggested_materials": [
+      "straw"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "b3ba37bea67b8daf2bb9ae1affcde59632d5e2f77dfb11c1bf17b9e5f5a24a3b",
+      "identity": "bf5d9213b7b1ef811e2fd95332b47cf66885b5890df8fe46f7f7e6680f86cb20",
+      "art_direction": "7e04bd4f60daefa40c2565612b476217eb68b471b44409fcf48dfd4627e3095f",
+      "preserve": "9da1faa4cb0504811f5a3900d4aa0d4c4b6dcf00b3e8eb19123af9417b5b79c7",
+      "avoid": "d6075c8431a3747f6f69829ea75537475fa73fe3261705a50d6b41f3033eb6fd",
+      "faces": "7c313248453026f0a2efd4ba42753c8585250cf8b3f978de13805a627d070cd9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "63eec5ef89330b9b3bd00fd7a91b125153d79b87a9fe6efbcc18d3c2b7fa95f0"
+    }
+  }
+}

@@ -1,0 +1,388 @@
+{
+ "about": "Paint plan for minecraft-entity (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-entity.json and the descriptions: 8 individual, 0 on 3x3 sheets of 2048, 47 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "undescribed": [
+  "minecraft:entity/villager/profession/armorer",
+  "minecraft:entity/villager/profession/butcher",
+  "minecraft:entity/villager/profession/cartographer",
+  "minecraft:entity/villager/profession/fletcher",
+  "minecraft:entity/villager/profession/leatherworker",
+  "minecraft:entity/villager/profession/mason",
+  "minecraft:entity/villager/profession/nitwit",
+  "minecraft:entity/villager/profession/shepherd",
+  "minecraft:entity/villager/profession/toolsmith",
+  "minecraft:entity/villager/profession/weaponsmith",
+  "minecraft:entity/villager/profession_level/diamond",
+  "minecraft:entity/villager/profession_level/emerald",
+  "minecraft:entity/villager/profession_level/gold",
+  "minecraft:entity/villager/profession_level/stone",
+  "minecraft:entity/villager/type/jungle",
+  "minecraft:entity/villager/type/plains",
+  "minecraft:entity/villager/type/savanna",
+  "minecraft:entity/villager/type/swamp",
+  "minecraft:entity/villager/type/taiga",
+  "minecraft:entity/villager/villager",
+  "minecraft:entity/wandering_trader",
+  "minecraft:entity/zombie_villager/profession/armorer",
+  "minecraft:entity/zombie_villager/profession/butcher",
+  "minecraft:entity/zombie_villager/profession/cartographer",
+  "minecraft:entity/zombie_villager/profession/cleric",
+  "minecraft:entity/zombie_villager/profession/farmer",
+  "minecraft:entity/zombie_villager/profession/fisherman",
+  "minecraft:entity/zombie_villager/profession/fletcher",
+  "minecraft:entity/zombie_villager/profession/leatherworker",
+  "minecraft:entity/zombie_villager/profession/librarian",
+  "minecraft:entity/zombie_villager/profession/mason",
+  "minecraft:entity/zombie_villager/profession/nitwit",
+  "minecraft:entity/zombie_villager/profession/shepherd",
+  "minecraft:entity/zombie_villager/profession/toolsmith",
+  "minecraft:entity/zombie_villager/profession/weaponsmith",
+  "minecraft:entity/zombie_villager/profession_level/diamond",
+  "minecraft:entity/zombie_villager/profession_level/emerald",
+  "minecraft:entity/zombie_villager/profession_level/gold",
+  "minecraft:entity/zombie_villager/profession_level/iron",
+  "minecraft:entity/zombie_villager/profession_level/stone",
+  "minecraft:entity/zombie_villager/type/desert",
+  "minecraft:entity/zombie_villager/type/jungle",
+  "minecraft:entity/zombie_villager/type/plains",
+  "minecraft:entity/zombie_villager/type/savanna",
+  "minecraft:entity/zombie_villager/type/snow",
+  "minecraft:entity/zombie_villager/type/swamp",
+  "minecraft:entity/zombie_villager/type/taiga"
+ ],
+ "jobs": [
+  {
+   "target": "minecraft:entity/villager/profession/cleric",
+   "kind": "guided",
+   "object": "minecraft:entity/villager/profession/cleric",
+   "boxes": [
+    [
+     "hat",
+     32,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ]
+   ],
+   "model": "VillagerModel.createBodyModel",
+   "anchors": [
+    "minecraft:entity/villager/villager"
+   ]
+  },
+  {
+   "target": "minecraft:entity/villager/profession/farmer",
+   "kind": "guided",
+   "object": "minecraft:entity/villager/profession/farmer",
+   "boxes": [
+    [
+     "hat",
+     32,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ],
+    [
+     "hat rim",
+     30,
+     47,
+     16,
+     16,
+     1
+    ]
+   ],
+   "model": "VillagerModel.createBodyModel",
+   "anchors": [
+    "minecraft:entity/villager/villager"
+   ]
+  },
+  {
+   "target": "minecraft:entity/villager/profession/fisherman",
+   "kind": "guided",
+   "object": "minecraft:entity/villager/profession/fisherman",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "hat",
+     32,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "left leg + right leg",
+     0,
+     22,
+     4,
+     12,
+     4
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ],
+    [
+     "hat rim",
+     30,
+     47,
+     16,
+     16,
+     1
+    ]
+   ],
+   "model": "VillagerModel.createBodyModel",
+   "anchors": [
+    "minecraft:entity/villager/villager"
+   ]
+  },
+  {
+   "target": "minecraft:entity/villager/profession/librarian",
+   "kind": "guided",
+   "object": "minecraft:entity/villager/profession/librarian",
+   "boxes": [
+    [
+     "hat",
+     32,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ]
+   ],
+   "model": "VillagerModel.createBodyModel",
+   "anchors": [
+    "minecraft:entity/villager/villager"
+   ]
+  },
+  {
+   "target": "minecraft:entity/villager/profession_level/iron",
+   "kind": "guided",
+   "object": "minecraft:entity/villager/profession_level/iron",
+   "boxes": [
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ]
+   ],
+   "model": "VillagerModel.createBodyModel",
+   "anchors": [
+    "minecraft:entity/villager/villager"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/villager/type/desert",
+   "kind": "guided",
+   "object": "minecraft:entity/villager/type/desert",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "hat",
+     32,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "body",
+     16,
+     20,
+     8,
+     12,
+     6
+    ],
+    [
+     "left leg + right leg",
+     0,
+     22,
+     4,
+     12,
+     4
+    ],
+    [
+     "folded arms",
+     44,
+     22,
+     4,
+     8,
+     4
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ],
+    [
+     "folded hands",
+     40,
+     38,
+     8,
+     4,
+     4
+    ]
+   ],
+   "model": "VillagerModel.createBodyModel",
+   "anchors": [
+    "minecraft:entity/villager/villager"
+   ]
+  },
+  {
+   "target": "minecraft:entity/villager/type/snow",
+   "kind": "guided",
+   "object": "minecraft:entity/villager/type/snow",
+   "boxes": [
+    [
+     "hat",
+     32,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "body",
+     16,
+     20,
+     8,
+     12,
+     6
+    ],
+    [
+     "left leg + right leg",
+     0,
+     22,
+     4,
+     12,
+     4
+    ],
+    [
+     "folded arms",
+     44,
+     22,
+     4,
+     8,
+     4
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ],
+    [
+     "folded hands",
+     40,
+     38,
+     8,
+     4,
+     4
+    ]
+   ],
+   "model": "VillagerModel.createBodyModel",
+   "anchors": [
+    "minecraft:entity/villager/villager"
+   ]
+  },
+  {
+   "target": "minecraft:entity/zombie_villager/zombie_villager",
+   "kind": "guided",
+   "object": "minecraft:entity/zombie_villager/zombie_villager",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "nose",
+     24,
+     0,
+     2,
+     4,
+     2
+    ],
+    [
+     "body",
+     16,
+     20,
+     8,
+     12,
+     6
+    ],
+    [
+     "left leg + right leg",
+     0,
+     22,
+     4,
+     12,
+     4
+    ],
+    [
+     "left arm + right arm",
+     44,
+     22,
+     4,
+     12,
+     4
+    ]
+   ],
+   "model": "ZombieVillagerModel.createBodyLayer"
+  }
+ ]
+}

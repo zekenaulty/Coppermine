@@ -69,6 +69,14 @@ or an opening. Never write only "the side face" or "top face". part names the pi
 its element and the faces it is drawn on. Say in its face direction what each region is as a physical part (for \
 example "the hub's end grain", "the side of a tooth bar") and how it should be painted. Never describe it as a \
 picture of the whole object.
+- When a texture lists model_boxes, it is a creature's skin: each box is one part of the 3D model (head, robe, \
+arm) unfolded into its six faces in Minecraft's box layout (u, v, width, height, depth in pixels). Its face direction \
+says what the skin shows on each part as the creature is seen. When it also lists layer_over, it is a layer drawn over \
+that base skin (clothes, a profession's gear, a rank badge): describe only the pieces this layer paints, never the \
+base's body, and say the rest stays empty. Its face direction names every part in model_boxes and what each one \
+shows (a hat AND a robe, never only the first), and its parts list gives one entry for each of them saying what \
+that part shows; its part says which pieces they are. Choose materials only from what \
+the creature wears or is made of (cloth, leather, skin, flesh), never from blocks.
 - Put anything you are unsure of in uncertain.
 Keep every text field to one or two plain sentences."""
 
@@ -100,6 +108,14 @@ def facts(sources, texture):
     image = sources.image(texture)
     found = {"texture": texture, "size": list(image.size), "alpha": image.getchannel("A").getextrema()[0] < 255,
              "animated": sources.read(texture, ".mcmeta") is not None, "biome_tint": copper_canvas.grey(image)}
+    if ":entity/" in texture:
+        # An entity skin: the game model's parts, each unfolded into six faces in Minecraft's box layout.
+        from art import entity_uv
+        extras = entity_uv.plan_extras(texture, image.convert("RGBA"), entity_uv.load())
+        if extras:
+            found["model_boxes"] = [{"part": name, "box_uv_whd": [u, v, w, h, d]} for name, u, v, w, h, d in extras["boxes"]]
+            if extras.get("anchors"):
+                found["layer_over"] = extras["anchors"][0]
     regions = sources.regions(texture) if hasattr(sources, "regions") else []
     if regions:
         # The model's own map of the atlas: element names and the faces each rectangle is drawn on.
@@ -116,9 +132,18 @@ def picture(image, size=256):
     return canvas.png(backdrop.convert("RGB"))
 
 
-def schema(art, own):
+def schema(art, own, parts=None):
+    """The reply's JSON schema. PARTS, for a creature skin, lists its model's painted parts: each face then also
+    carries one 'shows' entry per part, so a layer's hat and robe are both described (#504)."""
     text = {"type": "string"}
     texts = {"type": "array", "items": text}
+    face = {"type": "object", "additionalProperties": False, "required": ["texture", "part", "direction"],
+            "properties": {"texture": {"type": "string", "enum": own}, "part": text, "direction": text}}
+    if parts:
+        face["required"].append("parts")
+        # One required field per part, so no painted part can be left undescribed.
+        face["properties"]["parts"] = {"type": "object", "additionalProperties": False, "required": list(parts),
+                                       "properties": {part: text for part in parts}}
     return {"type": "object", "additionalProperties": False,
             "required": ["identity", "family", "materials", "composition", "palette", "details", "character",
                          "extra_direction", "preserve", "avoid", "faces", "uncertain", "new_material_suggestions"],
@@ -130,9 +155,13 @@ def schema(art, own):
                     "type": "object", "additionalProperties": False, "required": ["aspect", "text"],
                     "properties": {"aspect": text, "text": text}}},
                 "preserve": texts, "avoid": texts, "uncertain": texts, "new_material_suggestions": texts,
-                "faces": {"type": "array", "items": {
-                    "type": "object", "additionalProperties": False, "required": ["texture", "part", "direction"],
-                    "properties": {"texture": {"type": "string", "enum": own}, "part": text, "direction": text}}}}}
+                "faces": {"type": "array", "items": face}}}
+
+
+def creature_parts(owned):
+    """The painted parts of a creature skin's model, in order, or None for a block or item."""
+    names = [box["part"] for facts_ in owned for box in facts_.get("model_boxes", [])]
+    return list(dict.fromkeys(names)) or None
 
 
 def gather(asset, sources, art, library, style_id):
@@ -168,7 +197,7 @@ def gather(asset, sources, art, library, style_id):
               + (f"\nMoving or separately drawn parts: {', '.join(partials)}" if partials else "")
               + f"\n\n{labels}")
     return {"inputs": inputs, "inputs_sha256": sha(inputs), "prompt": prompt, "images": images,
-            "schema": schema(art, own), "own": own, "shared": shared}
+            "schema": schema(art, own, creature_parts(inputs["owned"])), "own": own, "shared": shared}
 
 
 def call(model, prompt, images, schema_, key, timeout=(15, 300)):
@@ -203,7 +232,11 @@ def to_record(asset, out, request, art, model, style_id, name):
     faces = {}
     for texture in request["own"]:
         said = next((f for f in out["faces"] if f["texture"] == texture), {"part": "", "direction": ""})
-        faces[texture] = {"part": said["part"], "direction": said["direction"] or out["identity"]}
+        text = said["direction"] or out["identity"]
+        if said.get("parts"):  # a creature skin: what each painted part of the model shows, in the model's order
+            shown = "; ".join(f"{part}: {shows.strip().rstrip('.')}" for part, shows in said["parts"].items() if shows.strip())
+            text = f"{text.rstrip('.')}. By part: {shown}."
+        faces[texture] = {"part": said["part"], "direction": text}
     if family.get("kind") == "door":
         for texture in request["own"]:
             if texture.endswith("_top") and texture[:-4] + "_bottom" in faces:

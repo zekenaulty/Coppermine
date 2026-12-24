@@ -266,5 +266,19 @@ class DescriptionsTest(unittest.TestCase):
         self.assertIn("t:block/gate_top is owned by t:block/gate, t:block/loam", problems)
 
 
+class CreaturePartsTest(unittest.TestCase):
+    def test_a_creature_skin_must_describe_every_painted_part(self):
+        import art_descriptions
+        from art.descriptions import Art
+        art = Art(copper_canvas.ART)
+        owned = [{"texture": "minecraft:entity/villager/profession/cleric",
+                  "model_boxes": [{"part": "hat", "box_uv_whd": [32, 0, 8, 10, 8]}, {"part": "robe", "box_uv_whd": [0, 38, 8, 20, 6]}]}]
+        parts = art_descriptions.creature_parts(owned)
+        self.assertEqual(parts, ["hat", "robe"])
+        face = art_descriptions.schema(art, ["minecraft:entity/villager/profession/cleric"], parts)["properties"]["faces"]["items"]
+        self.assertEqual(face["properties"]["parts"]["required"], ["hat", "robe"])
+        self.assertIsNone(art_descriptions.creature_parts([{"texture": "minecraft:block/stone"}]))
+
+
 if __name__ == "__main__":
     unittest.main()

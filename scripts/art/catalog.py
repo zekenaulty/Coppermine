@@ -28,6 +28,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import copper_canvas  # noqa: E402
 from art_descriptions import faces_of  # noqa: E402
+from art import facesheet  # noqa: E402
 
 NAMESPACES = ("minecraft", "create", "coppermine")
 FOLDERS = ("block", "item")
@@ -209,6 +210,7 @@ def production(plans, out, art, sources):
     out.mkdir(parents=True, exist_ok=True)
     summary = {}
     drawn = model_drawn(sources)
+    rigs = None
     for path in sorted(Path(p) for p in plans):
         jobs = json.loads(path.read_text(encoding="utf-8"))["jobs"]
         alone, grouped, missing, carried = [], defaultdict(list), [], []
@@ -224,6 +226,15 @@ def production(plans, out, art, sources):
                 if entry["kind"] == "silhouette" and entry["target"] in drawn:
                     entry = dict(entry, kind="guided")  # a 3D model's texture sheet, not an inventory icon
                 source = sources.image(entry["target"])
+                if ":entity/" in entry["target"]:
+                    # An entity skin: its face legend comes from the game's traced model, and a layer (a villager's
+                    # biome clothes, profession, badge) takes its base skin's painting as style anchor.
+                    from art import entity_uv
+                    rigs = rigs if rigs is not None else entity_uv.load()
+                    extras = entity_uv.plan_extras(entry["target"], source.convert("RGBA"), rigs)
+                    entry = dict(entry, kind="guided", **(extras or {}))
+                    if extras and len(facesheet.faces(extras["boxes"], source)) <= FACESHEET_FACES:
+                        entry["facesheet"] = True
                 if (record["family"] in INDIVIDUAL_FAMILIES or entry["kind"] in INDIVIDUAL_KINDS or entry.get("individual")
                         or entry.get("regions") or entry.get("boxes") or entry.get("anchors")
                         or source.width != source.height):
@@ -244,6 +255,33 @@ def production(plans, out, art, sources):
                                                  "jobs": alone + sheets + carried}, indent=1) + "\n", encoding="utf-8")
         summary[path.stem] = (len(alone), len(sheets), len(missing))
     return summary
+
+
+# Entity textures with a full plan so far (#504, entity phase): villagers and their kin first.
+# A layer painting this few faces (a villager's level badge) is painted from a Skin Lab-style face-work sheet, which
+# gives its few pixels about three times the room. Layers that wrap the body (robes, aprons, whole skins) stay in place,
+# where the model sees how a garment runs from face to face: the #504 A/B lost a desert sash's front on the sheet.
+FACESHEET_FACES = 2
+ENTITY_SCOPE = ("entity/villager/", "entity/zombie_villager/", "entity/wandering_trader")
+
+
+def entity_plans(sources, out, scope=ENTITY_SCOPE):
+    """Write {namespace}-entity.json full plans: one object entry per entity texture in SCOPE (path prefixes under
+    textures/). Each texture is its own object: a skin, a clothing layer or a badge. Returns the plan names."""
+    found = defaultdict(list)
+    for name in sorted(sources.index):
+        if not name.endswith(".png") or "/textures/entity/" not in name:
+            continue
+        namespace, path = name[len("assets/"):-len(".png")].split("/textures/", 1)
+        if path.startswith(scope):
+            found[namespace].append({"object": f"{namespace}:{path}"})
+    for namespace, jobs in sorted(found.items()):
+        about = (f"Entity textures of {namespace} in the #504 entity phase so far ({', '.join(scope)}), written by "
+                 "scripts/art/catalog.py --entities. Each is painted from its description with the face legend of the "
+                 "game model that draws it (entity_uv.py).")
+        (Path(out) / f"{namespace}-entity.json").write_text(json.dumps({"about": about, "jobs": jobs}, indent=1) + "\n",
+                                                           encoding="utf-8")
+    return [f"{n}-entity" for n in sorted(found)]
 
 
 def alternate_plan(out, art, spec_path=None):
@@ -271,9 +309,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", default="art-and-assets/copper-canvas/plans/full")
     parser.add_argument("--report", help="CSV of every texture and what makes it")
+    parser.add_argument("--entities", action="store_true", help="instead: write the entity full plans for "
+                        "ENTITY_SCOPE into --out")
     parser.add_argument("--paint", metavar="DIR", help="instead: write paint plans to DIR from the catalogue plans in "
                         "--out and the descriptions (individual or on 3x3 sheets, by family)")
     args = parser.parse_args()
+    if args.entities:
+        print("wrote", ", ".join(entity_plans(copper_canvas.Sources(), args.out)))
+        return
     if args.paint:
         from art.descriptions import Art
         art = Art(copper_canvas.ART)

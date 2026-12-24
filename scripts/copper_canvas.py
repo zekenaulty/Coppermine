@@ -31,7 +31,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from art import canvas, canvas_guides as guides, tiling
+from art import canvas, canvas_guides as guides, facesheet, tiling
 from art.descriptions import Art, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -277,6 +277,8 @@ def profile_key(entry):
     """The technical profile a plan entry is painted with: its kind, or for a door the guide it uses."""
     if entry["kind"] == "door":
         return "door_" + entry.get("guide", "silhouette" if entry["target"].startswith("minecraft:") else "guided")
+    if entry.get("facesheet"):
+        return "facesheet"  # a guided entity skin painted from a Skin Lab-style face-work sheet
     return entry["kind"]
 
 
@@ -328,6 +330,11 @@ def build(entry, library, sources, words, art=None):
     elif kind == "overlay":
         base = Image.open(library.master_path(entry["base"])).convert("RGB")
         images.append((f"approved base {entry['base']}", canvas.png(base.resize((1024, 1024), Image.LANCZOS))))
+    elif kind == "guided" and entry.get("facesheet"):
+        faces = facesheet.faces(entry["boxes"], source)
+        images.append((f"face-work sheet of {target}", canvas.png(facesheet.sheet(faces, source))))
+        columns, rows, cell, count, cells = facesheet.describe(faces)
+        parts[1] = words["kinds"]["facesheet"].format(columns=columns, rows=rows, cell=cell, count=count, cells=cells)
     elif kind == "guided":
         images.append((f"layout of {target}", canvas.png(guides.enlarged(source))))
         if entry.get("boxes"):
@@ -617,6 +624,8 @@ def finish(entry, raw, source, tint, library, sources):
                 finish_one(dict(entry, kind="face", target=entry["bottom"]), bottom, sources.image(entry["bottom"]),
                            tint) + (entry["bottom"],)]
     else:
+        if entry.get("facesheet"):  # each face back into its UV rectangle, on magenta like an in-place guide
+            painted = facesheet.pack(painted, facesheet.faces(entry["boxes"], source), source)
         done = [finish_one(entry, painted, source, tint, library) + (entry["target"],)]
     for master, record, resource in done:
         record.update(kind=kind, anchors=entry.get("anchors", []), layout=layout_source(entry, resource, sources))
@@ -628,6 +637,8 @@ def layout_source(entry, resource, sources):
     kind = entry["kind"]
     if kind == "door":
         kind = entry.get("guide", "silhouette" if entry["target"].startswith("minecraft:") else "guided")
+    if kind == "guided" and entry.get("facesheet"):
+        return f"face-work sheet: faces of {resource} from {sources.origin(resource)}, packed back to their UVs"
     if kind == "guided":
         return f"traced: enlarged {resource} from {sources.origin(resource)}"
     if kind == "silhouette":
@@ -867,8 +878,26 @@ def refinish(args):
 
 
 def animated(resource, sources):
-    """Whether the game animates this texture: it has an .mcmeta beside it."""
-    return Sources.entry(resource, suffix=".png.mcmeta") in sources.index
+    """Whether the game animates this texture: its .mcmeta has an animation section. Other metadata (a villager
+    profession's hat rule, a GUI sprite's scaling, a blur flag) is no animation; pack copies it (copy_meta)."""
+    data = sources.read(resource, ".mcmeta") if Sources.entry(resource, suffix=".png.mcmeta") in sources.index else None
+    if data is None:
+        return False
+    try:
+        return "animation" in json.loads(data.decode("utf-8-sig"))
+    except ValueError:
+        return True  # unreadable metadata: leave the texture to the game rather than guess
+
+
+def copy_meta(resource, sources, out):
+    """Copy the game's non-animation .mcmeta beside a texture the pack replaces: the game reads a texture's
+    metadata only from the pack that supplies the PNG, so without it a librarian's hat would lose its rule."""
+    if Sources.entry(resource, suffix=".png.mcmeta") not in sources.index or animated(resource, sources):
+        return False
+    target = out / (Sources.entry(resource) + ".mcmeta")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(sources.read(resource, ".mcmeta"))
+    return True
 
 
 def masters(library, only=None):
@@ -1091,6 +1120,7 @@ def pack(args):
         target = out / Sources.entry(resource)
         target.parent.mkdir(parents=True, exist_ok=True)
         image.save(target)
+        copy_meta(resource, sources, out)
         written += 1
     recolored_path, derived_path = library.root / "recolored.json", library.root / "derived.json"
     recolored = json.loads(recolored_path.read_text(encoding="utf-8")) if recolored_path.is_file() else {}
@@ -1104,6 +1134,7 @@ def pack(args):
         target = out / Sources.entry(target_name)
         target.parent.mkdir(parents=True, exist_ok=True)
         image.save(target)
+        copy_meta(target_name, sources, out)
         written += 1
     for target_name, base_name in recolored.items():
         if (args.only and target_name not in args.only and base_name not in args.only) \
@@ -1117,6 +1148,7 @@ def pack(args):
         target = out / Sources.entry(target_name)
         target.parent.mkdir(parents=True, exist_ok=True)
         image.save(target)
+        copy_meta(target_name, sources, out)
         written += 1
     composed = 0
     for name, count in FRAME_SETS.items():
