@@ -6,8 +6,6 @@ on the Workbench or on the lower Belt tab of Engines, and passes when the bag, t
   escape      carry the 64 and press Escape: all 64 go back to the belt (#542)
   escape_full the same with a full bag
   wheel       scroll up and down over the cell, with and without Shift, nothing carried
-  spread      carry the 64, drag them with the left button over three belt cells
-  ones        the same with the right button
   outside     carry the 64, left-click outside the window
   outside_one the same with the right button
   nether      carry the 64 into another dimension
@@ -30,17 +28,7 @@ from belt_gestures import bag, drawer, raw, stock, surface  # noqa: E402
 from belt_reach import AIM, BASE, click, command, fit, inventory_key, station, wear  # noqa: E402
 from project_find_memory import close  # noqa: E402
 
-ROWS = ("escape", "escape_full", "wheel", "spread", "ones", "outside", "outside_one", "nether", "belt_gone", "die_keep", "die_drop")
-
-
-def drag(session, x, y, button):
-    extra = ["--button", button] if button else []
-    session.act("drag", "mouse", "down", "--x", x, "--y", y, *extra)
-    for step in (18, 36):
-        time.sleep(0.1)
-        session.act("drag", "mouse", "move", "--x", x + step, "--y", y)
-    time.sleep(0.1)
-    session.act("drag", "mouse", "up", "--x", x + 36, "--y", y, *extra)
+ROWS = ("escape", "escape_full", "wheel", "outside", "outside_one", "nether", "belt_gone", "die_keep", "die_drop")
 
 
 def respawn(session):
@@ -68,9 +56,7 @@ def make(session, row, x, y):
                 raw(session, "left.shift", "up")
         return
     click(session, x, y)
-    if row in ("spread", "ones"):
-        drag(session, x, y, 1 if row == "ones" else 0)
-    elif row in ("outside", "outside_one"):
+    if row in ("outside", "outside_one"):
         click(session, 100, 340, 1 if row == "outside_one" else 0)
     elif row == "escape_full":
         command(session, "give @s minecraft:cobblestone 2304")

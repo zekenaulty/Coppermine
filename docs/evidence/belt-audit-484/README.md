@@ -58,11 +58,11 @@ Since #542, closing the screen returns the carried stack to the belt ([newer run
 
 Recorded by `belt_carry.py` on `b2a900e4`'s code, on the Workbench and on the lower Belt tab of Engines (`carry.json`). Each row starts with 64 dirt in the belt. All but the wheel rows then pick up the 64 before the action. All 18 rows end with 64.
 
+**Correction:** this table used to say what dragging does. McBotty can't drag inside a screen, so `spread` and `ones` in `carry.json` were a press and a release, not drags. That leaves 14 rows that show what they claim.
+
 | Action | Result |
 | --- | --- |
 | Mouse wheel over the cell, with and without Shift, nothing carried | all 64 are in the belt afterwards |
-| Drag with the left button over three belt cells | all 64 go back into the belt |
-| Drag with the right button | one item goes back, and the rest stays on the cursor |
 | Click outside the window, left or right | drops all 64, or one |
 | Move to another dimension | the stack goes to the bag |
 | Take the worn belt away by command | the stack stays with the player |
@@ -177,10 +177,11 @@ python3 tools/mcbotty/scenarios/belt_gestures.py --game-dir runs/qa-client-NAME 
 
 ## Not tested
 
+Scrollbar clicks, the wheel, the filter panel and resizing the window were [checked later](../belt-panels-484/README.md).
+
 - **Networked play:** needs a server whose EULA the owner has accepted. So no second player and no real latency.
 - **JEI's + button and its other own buttons:** McBotty can't press them.
-- **Wheel and scrollbar paging:** no new check here. `PLAY.md` and `StationPageScrollGameTests` describe or cover paging.
-- **Interruptions with a carried stack:** resizing the window was not checked. `belt_carry.py` covers the others.
+- **Dragging:** McBotty can't drag inside a screen, so spreading a stack over belt cells and dragging the scrollbar's thumb need a person.
 - **GUI scale 3 and other window sizes:** the scripts expect scale 2, so scale 3 was only looked at.
-- **Screens not reached by script:** the companion's page, filter panels, Toolmaking's nested views, and artisan, assembly and gardener golem pages.
+- **Screens not reached by script:** the companion's page, Toolmaking's nested views, and artisan, assembly and gardener golem pages.
 - **Magnet belt with a table or refinery on the gestures check:** the gesture run leaves the magnet out, because it picks dropped items back up.

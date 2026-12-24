@@ -5,14 +5,14 @@ McBotty in a Linux cloud container, 1280x720, GUI scale 2, single player. `belt_
 | How the carry ends | Where the 64 are afterwards |
 | --- | --- |
 | Escape, bag empty or full | all in the belt |
-| Wheel, left drag or right drag, then Escape | all in the belt |
+| Wheel, then Escape | all in the belt |
 | Right-click outside | one dropped, 63 back in the belt |
 | Left-click outside | all dropped |
 | Another dimension | all in the bag |
 | Belt taken away by command | all in the bag |
 | Death, with keepInventory on or off | all dropped, as before |
 
-- **Builds:** all 11 Workbench rows ran on `2275ee65`. All 11 Engines rows, and three Workbench rows again, ran on `cfa36420`, which has the review fix. Later commits change only a test and these notes.
+- **Builds:** all Workbench rows ran on `2275ee65`. All Engines rows, and three Workbench rows again, ran on `cfa36420`, which has the review fix. Later commits change only a test and these notes.
 - **Frame:** `full-bag-before-escape.webp` shows 64 dirt held over its cell with a full hotbar.
 - **GameTest:** `closingReturnsHeldBeltStockAndOnlyThatStock` covers merged stacks, stacks from the bag, a full belt and a removed belt on three screens.
-- **Not checked:** networked play.
+- **Not checked:** networked play and dragging. McBotty can't drag inside a screen, so `spread` and `ones` in `carry.json` were a press and a release, and an earlier version of this page was wrong to call them drags.

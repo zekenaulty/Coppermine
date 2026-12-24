@@ -1,0 +1,71 @@
+{
+ "scroll start": {
+  "page": "first",
+  "pass": true
+ },
+ "scroll track down": {
+  "page": "second",
+  "pass": true
+ },
+ "scroll track up": {
+  "page": "first",
+  "pass": true
+ },
+ "scroll wheel down": {
+  "page": "second",
+  "pass": true
+ },
+ "scroll wheel up": {
+  "page": "first",
+  "pass": true
+ },
+ "scroll while carrying": {
+  "shown": 26,
+  "pass": true
+ },
+ "filter opens": {
+  "pass": true
+ },
+ "filter only building": {
+  "shown": 27,
+  "pass": true
+ },
+ "filter only, after reopening": {
+  "shown": 27,
+  "pass": true
+ },
+ "filter hide building": {
+  "shown": 7,
+  "pass": true
+ },
+ "filter Escape closes only the panel": {
+  "screen": "ProjectTableScreen",
+  "pass": true
+ },
+ "filter reset": {
+  "shown": 27,
+  "pass": true
+ },
+ "resize 1600x900": {
+  "window": [
+   1600,
+   900
+  ],
+  "screen": "ProjectTableScreen",
+  "left the belt": true,
+  "pass": true
+ },
+ "resize 1280x720": {
+  "window": [
+   1280,
+   720
+  ],
+  "screen": "ProjectTableScreen",
+  "left the belt": true,
+  "pass": true
+ },
+ "resize, then close": {
+  "bag": [],
+  "pass": true
+ }
+}
