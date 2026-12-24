@@ -59,7 +59,7 @@ Craft a Work Belt and equip it in Curios. Open the held Omni's **Shift + middle-
 
 The belt has linen hip pouches and a brass buckle on the player. A fitted Belt Magnet hangs from its side and changes from steel and red to brass and blue, then resonant violet and teal, as you upgrade it. The belt follows the Curios visibility toggle. The inventory and JEI icon use the linen pouch graphic; the separate Linen Field Bag has been retired, and existing bags convert safely when carried.
 
-Use the terminal to open the equipped belt. A belt held in hand can also open its own storage. Click with a stack to deposit, click a group with an empty cursor to withdraw at most a stack, or right-click to withdraw one. Shift-click transfers between the belt and your backpack. Hover a group to read its stored count.
+Use the terminal to open the equipped belt. A belt held in hand can also open its own storage. Click with a stack to deposit, click a group with an empty cursor to withdraw at most a stack, or right-click to withdraw half of one, rounded up. Shift-click transfers between the belt and your backpack. Hover a group to read its stored count.
 
 Any Omni-Tool you use automatically sends qualifying block drops to belt space without a Gathering treatment or chute. Every four eligible Mining or Harvest marks from the Omni-Tool earn one extra mark. Quest items, mineral pockets, hand-sifting minerals and other skill payouts also use equipped belt space before the backpack; those rewards need no tool link. See [collection, rewards, and Gathering fittings](belt-workshop.md).
 

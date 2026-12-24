@@ -436,7 +436,7 @@ public final class StationPlayerInventory {
             case PICKUP -> {
                 if(button!=0&&button!=1)return true;
                 var cursor=menu.getCarried();
-                if(cursor.isEmpty())menu.setCarried(drawer.withdraw(cell.ordinal,button==1?1:64,false));
+                if(cursor.isEmpty())menu.setCarried(button==1?drawer.withdrawHalf(cell.ordinal):drawer.withdraw(cell.ordinal,64,false));
                 else if(BeltContent.canStore(owner,cursor)){
                     int offer=button==1?1:cursor.getCount();var remainder=drawer.deposit(cell.ordinal,cursor.copyWithCount(offer),false);
                     menu.setCarried(cursor.copyWithCount(cursor.getCount()-offer+remainder.getCount()));

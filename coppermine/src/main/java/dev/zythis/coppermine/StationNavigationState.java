@@ -17,7 +17,7 @@ public final class StationNavigationState {
     private static final int ACTION_BASE=-128;
     public enum Destination {
         WORKBENCH("workbench","Workbench","Craft by hand, pin a recipe and manage this station's supplies."),
-        SUPPLIES("supplies","Supplies","Browse the belt's stored items. Left-click takes a stack; right-click takes one."),
+        SUPPLIES("supplies","Supplies","Browse the belt's stored items. Left-click takes a stack; right-click takes half."),
         BELT_SETTINGS("belt_controls","Belt","Adjust collection filters, nearby pickup and the fitted refinery's power and fluids."),
         COMPANION("companion","Companion","Open this companion's modes, fittings and separate cargo bay."),
         RESERVES("reserves","Reserves","Keep whole stacks available for the player while automated work uses the remaining supplies."),

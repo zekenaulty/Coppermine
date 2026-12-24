@@ -100,8 +100,8 @@ public final class StationPlayerInventoryGameTests {
         m.clicked(personal.beltSlot(0).index,0,ClickType.PICKUP,b.p);
         h.assertTrue(m.getCarried().isEmpty()&&count(b.p,belt,Items.IRON_INGOT)==74996,"a hidden earlier page accepted a delayed click");
         m.clicked(personal.beltSlot(27).index,1,ClickType.PICKUP,b.p);
-        h.assertTrue(m.getCarried().is(Items.DIAMOND)&&m.getCarried().getCount()==1&&count(b.p,belt,Items.DIAMOND)==90,
-                "right-click did not withdraw exactly one real item");
+        h.assertTrue(m.getCarried().is(Items.DIAMOND)&&m.getCarried().getCount()==32&&count(b.p,belt,Items.DIAMOND)==59,
+                "right-click did not withdraw half of one ordinary stack");
         h.assertTrue(!m.clickMenuButton(b.p,StationPlayerInventory.BELT_PREVIOUS)
                 &&!m.clickMenuButton(b.p,StationPlayerInventory.BELT_SORT_COUNT)&&personal.beltPage()==1,"paging or sorting changed storage under a cursor");
         m.clicked(personal.beltSlot(27).index,0,ClickType.PICKUP,b.p);
@@ -210,9 +210,9 @@ public final class StationPlayerInventoryGameTests {
         for(int view=AdvancedRefineryMenu.PLANT;view<=AdvancedRefineryMenu.ENGINE;view++) {
             choose(h,b.p,m,AdvancedRefineryMenu.OPEN_TAB+view);choose(h,b.p,m,StationPlayerInventory.BELT);
             m.clicked(personal.beltSlot(0).index,1,ClickType.PICKUP,b.p);
-            h.assertTrue(m.getCarried().is(Items.DIAMOND)&&m.getCarried().getCount()==1,"refinery mode "+view+" lost its embedded belt");
+            h.assertTrue(m.getCarried().is(Items.DIAMOND)&&m.getCarried().getCount()==32,"refinery mode "+view+" lost its embedded belt");
             choose(h,b.p,m,StationPlayerInventory.INVENTORY);
-            h.assertTrue(m.getCarried().getCount()==1,"personal tab was blocked or discarded the cursor in refinery mode "+view);
+            h.assertTrue(m.getCarried().getCount()==32,"personal tab was blocked or discarded the cursor in refinery mode "+view);
             choose(h,b.p,m,StationPlayerInventory.BELT);m.clicked(personal.beltSlot(0).index,0,ClickType.PICKUP,b.p);
             if(view!=AdvancedRefineryMenu.SMELT) {
                 m.clicked(AdvancedRefineryMenu.TRAY_OUT_FIRST,0,ClickType.QUICK_MOVE,b.p);
@@ -250,6 +250,33 @@ public final class StationPlayerInventoryGameTests {
         h.assertTrue(m.getCarried().isEmpty()&&b.p.getItemBySlot(EquipmentSlot.CHEST).is(Items.IRON_CHESTPLATE),"armor unavailable without belt");
         if(!ModList.get().isLoaded("curios"))h.assertTrue(personal.equipmentSlots().stream().filter(e->e.key().startsWith("curios:")).noneMatch(e->e.slot().isActive()),
                 "missing optional Curios exposed writable placeholder slots");
+        h.succeed();
+    }
+
+    /** One right-click rule for every belt cell (#536): an empty cursor takes half a stack, a held stack stores one. */
+    @GameTest(template="test_room",timeoutTicks=40)
+    public static void rightClickMeansTheSameOnSuppliesAndTheLowerBeltTab(GameTestHelper h) {
+        for(var surface:List.of("supplies","lower tab")) {
+            var b=new ProjectTableGameTests.Bench(h);var belt=belt(b.p,1);
+            stock(b.p,belt,0,new ItemStack(Items.DIAMOND,91));stock(b.p,belt,1,new ItemStack(Items.EMERALD,5));
+            stock(b.p,belt,2,new ItemStack(Items.COAL,1));stock(b.p,belt,3,new ItemStack(Items.ENDER_PEARL,20));
+            AbstractContainerMenu m;int first;
+            if(surface.equals("supplies")){m=new BeltMenu(21,b.p.getInventory(),BeltContent.identify(belt),null,null);attach(b.p,m);first=0;}
+            else{m=b.open(b.p);choose(h,b.p,m,StationPlayerInventory.BELT);first=helper(m).beltSlot(0).index;}
+            var items=List.of(Items.DIAMOND,Items.EMERALD,Items.COAL,Items.ENDER_PEARL);
+            int[] stored={91,5,1,20},half={32,3,1,8};
+            for(int i=0;i<4;i++) {
+                m.clicked(first+i,1,ClickType.PICKUP,b.p);
+                h.assertTrue(m.getCarried().is(items.get(i))&&m.getCarried().getCount()==half[i]
+                        &&count(b.p,belt,items.get(i))==stored[i]-half[i],surface+" right-click took the wrong share of "+items.get(i));
+                m.clicked(first+i,1,ClickType.PICKUP,b.p);
+                h.assertTrue(m.getCarried().getCount()==half[i]-1&&count(b.p,belt,items.get(i))==stored[i]-half[i]+1,
+                        surface+" right-click with a held stack did not store exactly one "+items.get(i));
+                if(!m.getCarried().isEmpty())m.clicked(first+i,0,ClickType.PICKUP,b.p);
+                h.assertTrue(m.getCarried().isEmpty()&&count(b.p,belt,items.get(i))==stored[i],surface+" lost or copied "+items.get(i));
+            }
+            m.removed(b.p);
+        }
         h.succeed();
     }
 

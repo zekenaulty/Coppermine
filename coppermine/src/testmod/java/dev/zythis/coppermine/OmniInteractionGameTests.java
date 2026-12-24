@@ -132,13 +132,13 @@ public final class OmniInteractionGameTests {
         var menu = (BeltMenu)player.containerMenu;
         menu.broadcastChanges();
         menu.clicked(0, 1, ClickType.PICKUP, player);
-        helper.assertTrue(menu.getCarried().is(Items.COPPER_INGOT) && menu.getCarried().getCount() == 1
-            && BeltContent.storage(BeltContent.read(belt), player.registryAccess()).typeCount(Items.COPPER_INGOT) == 17,
+        helper.assertTrue(menu.getCarried().is(Items.COPPER_INGOT) && menu.getCarried().getCount() == 9
+            && BeltContent.storage(BeltContent.read(belt), player.registryAccess()).typeCount(Items.COPPER_INGOT) == 9,
             "default belt access did not transact with the original equipped belt");
         player.setItemInHand(InteractionHand.MAIN_HAND, OmniToolGameTests.fresh());
         helper.assertTrue(!menu.stillValid(player), "a replacement Omni retained the old tool's belt access");
         menu.clicked(0, 1, ClickType.PICKUP, player);
-        helper.assertTrue(BeltContent.storage(BeltContent.read(belt), player.registryAccess()).typeCount(Items.COPPER_INGOT) == 17,
+        helper.assertTrue(BeltContent.storage(BeltContent.read(belt), player.registryAccess()).typeCount(Items.COPPER_INGOT) == 9,
             "stale belt menu withdrew another item");
         player.closeContainer();
         helper.succeed();
@@ -189,15 +189,15 @@ public final class OmniInteractionGameTests {
         menu.broadcastChanges();
         helper.assertTrue(menu.stillValid(player) && menu.count(0) == 48, "terminal did not open the original belt stock");
         menu.clicked(0, 1, ClickType.PICKUP, player);
-        helper.assertTrue(menu.getCarried().getCount() == 1 && BeltContent.storage(BeltContent.read(belt), player.registryAccess())
-            .exactCount(new ItemStack(Items.COPPER_INGOT)) == 47 && BeltContent.read(belt).getInt("FilterMode") == 2,
+        helper.assertTrue(menu.getCarried().getCount() == 24 && BeltContent.storage(BeltContent.read(belt), player.registryAccess())
+            .exactCount(new ItemStack(Items.COPPER_INGOT)) == 24 && BeltContent.read(belt).getInt("FilterMode") == 2,
             "terminal transfer changed a copy of the belt or discarded its filter");
         var replacement = OmniAttachments.install(OmniToolGameTests.fresh(), new ItemStack(BeltContent.TERMINAL.get()), player.registryAccess());
         player.setItemInHand(InteractionHand.MAIN_HAND, replacement);
         helper.assertTrue(!menu.stillValid(player), "another terminal-fitted tool kept the old menu authorized");
         menu.clicked(0, 1, ClickType.PICKUP, player);
         helper.assertTrue(BeltContent.storage(BeltContent.read(belt), player.registryAccess())
-            .exactCount(new ItemStack(Items.COPPER_INGOT)) == 47, "stale menu access withdrew another item");
+            .exactCount(new ItemStack(Items.COPPER_INGOT)) == 24, "stale menu access withdrew another item");
         helper.succeed();
     }
 

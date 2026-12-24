@@ -42,7 +42,7 @@ final class StationPlayerInventoryUi {
         ordinary = button("inventory", "Inventory", 0, 56, StationPlayerInventory.INVENTORY,
             "inventory_help", "Your carried inventory. Switch tabs without leaving this station.");
         belt = button("belt", "Belt", 57, 30, StationPlayerInventory.BELT,
-            "belt_help", "Your worn Work Belt storage. Station controls and the hotbar stay visible.");
+            "belt_help", "Your worn Work Belt storage. Left-click takes a stack and right-click takes half. Shift-click sends a stack to this station, not to your inventory.");
         previous = button("previous", "‹", 88, 12, StationPlayerInventory.BELT_PREVIOUS,
             "previous_help", "Previous belt page. You can also scroll over the belt slots.");
         next = button("next", "›", 121, 12, StationPlayerInventory.BELT_NEXT,
@@ -97,7 +97,7 @@ final class StationPlayerInventoryUi {
         if (shownBelt != inventory.hasBelt()) {
             shownBelt = inventory.hasBelt();
             var help = !shownBelt ? label("no_belt_help", "Wear a Work Belt to open its storage here.")
-                : label("belt_help", "Your worn Work Belt storage. Station controls and the hotbar stay visible.");
+                : label("belt_help", "Your worn Work Belt storage. Left-click takes a stack and right-click takes half. Shift-click sends a stack to this station, not to your inventory.");
             belt.setTooltip(Tooltip.create(help));
         }
         if (shownSort != ProjectTableScreen.sortMode() || shownBeltTab != showing) {
