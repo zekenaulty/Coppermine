@@ -29,7 +29,8 @@ screen or fitted workshop, this opens ordinary Minecraft inventory with that bel
 At an independent placed Project Table or refinery, the station stays open: its controls rebuild, the
 personal section switches to ordinary inventory, and unavailable belt controls disappear. The removed
 belt keeps its stored supplies, fittings and saved workshop state. You can place it in inventory or equip
-it again. Removing a worn host belt uses a normal pickup; its shift-transfer, drop and hotbar-swap guards
+it again. Click the worn belt while holding another belt to swap them. The old belt stays on the cursor
+(#544). Removing a worn host belt uses a normal pickup; its shift-transfer, drop and hotbar-swap guards
 remain, as do the protections for a host belt held in a hand.
 
 ## Carry a packed golem

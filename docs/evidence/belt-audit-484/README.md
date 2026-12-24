@@ -133,7 +133,7 @@ Recorded by `belt_carry.py` on `b2a900e4`'s code, on the Workbench and on the lo
 | --- | --- |
 | `N1-production.webp` | The grey Production tab names the part it needs |
 | `N2-carrying.webp` | A grey tab says to put the carried item down |
-| `N3-swap.webp`, `N4-open.webp` | Clicking the worn belt with another belt, and Shift-clicking it |
+| `N3-swap.webp`, `N4-open.webp` | Clicking the worn belt with another belt, and Shift-clicking it. The belts now swap ([#544](../belt-swap-544/README.md)) |
 | `N5-full.webp`, `N6-insert.webp` | Storing into a full belt with the storage key and with + Belt |
 | `N7-no-room.webp` | A request whose result has no room in the belt |
 | `N8-full-book.webp` | The Request page with a full order book. `Q2-after-order.webp` shows it before the fix |

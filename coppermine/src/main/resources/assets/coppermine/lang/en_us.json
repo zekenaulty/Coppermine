@@ -1657,7 +1657,6 @@
   "coppermine.ponder.power_gallery.header": "Transmission gallery",
   "gui.coppermine.notice.belt_full": "No room left in your belt for this.",
   "gui.coppermine.notice.not_storable": "This can't be stored in a belt.",
-  "gui.coppermine.notice.swap_belt": "Take off the worn belt with an empty cursor first, then put this one on.",
   "gui.coppermine.notice.cursor_full": "Put down what you're carrying before taking off the belt.",
   "gui.coppermine.notice.worn_open": "This belt is open. Click it with an empty cursor to take it off.",
   "gui.coppermine.notice.held_open": "This belt is open, so it stays here until you close it.",

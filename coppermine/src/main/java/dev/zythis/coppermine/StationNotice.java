@@ -16,7 +16,6 @@ public record StationNotice(int menuId, Kind kind) implements CustomPacketPayloa
     public enum Kind {
         BELT_FULL("belt_full", "No room left in your belt for this."),
         NOT_STORABLE("not_storable", "This can't be stored in a belt."),
-        SWAP_BELT("swap_belt", "Take off the worn belt with an empty cursor first, then put this one on."),
         CURSOR_FULL("cursor_full", "Put down what you're carrying before taking off the belt."),
         WORN_OPEN("worn_open", "This belt is open. Click it with an empty cursor to take it off."),
         HELD_OPEN("held_open", "This belt is open, so it stays here until you close it.");
