@@ -1,0 +1,186 @@
+{
+ "before": {
+  "0 ms": {
+   "ms": {
+    "pick up from the drawer": [44, 23, 25, 29, 23],
+    "put down in the drawer": [28, 29, 24, 32, 24],
+    "pick up from the player": [46, 22, 25, 55, 22],
+    "put down in the player's slot": [30, 46, 23, 25, 24],
+    "shift-click to the drawer": [29, 25, 27, 27, 25],
+    "shift-click to the player": [24, 29, 26, 27, 29],
+    "turn the drawer page": [63, 60, 76, 67, 65],
+    "Alt-click a log into the grid": [64, 64, 64, 72, 68],
+    "take the crafting result": [56, 61, 67, 67, 70]
+   },
+   "burst": {
+    "clicks": 72,
+    "seconds": 9.8,
+    "sand_fed_during": 30,
+    "before": {
+     "cobblestone": 50,
+     "wood": 176,
+     "sand": 256,
+     "raw": {
+      "cobblestone": 50,
+      "oak_log": 39,
+      "oak_planks": 20,
+      "sand": 256
+     }
+    },
+    "after": {
+     "cobblestone": 50,
+     "wood": 176,
+     "sand": 256,
+     "raw": {
+      "cobblestone": 50,
+      "oak_log": 29,
+      "oak_planks": 60,
+      "sand": 256
+     }
+    },
+    "differs": {},
+    "traced": 71,
+    "overlapping": 26,
+    "conserved": true,
+    "agrees": true
+   }
+  },
+  "200 ms": {
+   "ms": {
+    "pick up from the drawer": [24, 28, 28, 25, 29],
+    "put down in the drawer": [23, 25, 24, 31, 22],
+    "pick up from the player": [24, 25, 25, 21, 24],
+    "put down in the player's slot": [21, 36, 23, 25, 28],
+    "shift-click to the drawer": [32, 31, 25, 25, 24],
+    "shift-click to the player": [25, 31, 25, 21, 26],
+    "turn the drawer page": [253, 256, 233, 257, 257],
+    "Alt-click a log into the grid": [247, 254, 236, 269, 262],
+    "take the crafting result": [243, 263, 246, 269, 256]
+   },
+   "burst": {
+    "clicks": 72,
+    "seconds": 8.9,
+    "sand_fed_during": 1,
+    "before": {
+     "cobblestone": 50,
+     "wood": 176,
+     "sand": 256,
+     "raw": {
+      "cobblestone": 50,
+      "oak_log": 39,
+      "oak_planks": 20,
+      "sand": 256
+     }
+    },
+    "after": {
+     "cobblestone": 50,
+     "wood": 176,
+     "sand": 256,
+     "raw": {
+      "cobblestone": 50,
+      "oak_log": 29,
+      "oak_planks": 60,
+      "sand": 256
+     }
+    },
+    "differs": {},
+    "traced": 70,
+    "overlapping": 23,
+    "conserved": true,
+    "agrees": true
+   }
+  }
+ },
+ "after": {
+  "0 ms": {
+   "ms": {
+    "pick up from the drawer": [36, 27, 19, 22, 27],
+    "put down in the drawer": [31, 33, 19, 25, 20],
+    "pick up from the player": [28, 23, 22, 23, 38],
+    "put down in the player's slot": [22, 25, 19, 19, 33],
+    "shift-click to the drawer": [30, 26, 28, 21, 21],
+    "shift-click to the player": [29, 23, 18, 24, 18],
+    "turn the drawer page": [27, 22, 33, 20, 21],
+    "Alt-click a log into the grid": [72, 66, 58, 65, 62],
+    "take the crafting result": [68, 57, 64, 69, 51]
+   },
+   "burst": {
+    "clicks": 72,
+    "seconds": 8.8,
+    "sand_fed_during": 28,
+    "before": {
+     "cobblestone": 50,
+     "wood": 176,
+     "sand": 256,
+     "raw": {
+      "cobblestone": 50,
+      "oak_log": 39,
+      "oak_planks": 20,
+      "sand": 256
+     }
+    },
+    "after": {
+     "cobblestone": 50,
+     "wood": 176,
+     "sand": 256,
+     "raw": {
+      "cobblestone": 50,
+      "oak_log": 29,
+      "oak_planks": 60,
+      "sand": 256
+     }
+    },
+    "differs": {},
+    "traced": 75,
+    "overlapping": 26,
+    "conserved": true,
+    "agrees": true
+   }
+  },
+  "200 ms": {
+   "ms": {
+    "pick up from the drawer": [32, 19, 19, 21, 19],
+    "put down in the drawer": [27, 23, 22, 17, 19],
+    "pick up from the player": [24, 23, 21, 20, 22],
+    "put down in the player's slot": [25, 22, 20, 18, 21],
+    "shift-click to the drawer": [22, 22, 20, 23, 19],
+    "shift-click to the player": [25, 21, 21, 25, 20],
+    "turn the drawer page": [21, 18, 21, 19, 19],
+    "Alt-click a log into the grid": [257, 238, 244, 226, 226],
+    "take the crafting result": [225, 252, 234, 223, 248]
+   },
+   "burst": {
+    "clicks": 72,
+    "seconds": 8.7,
+    "sand_fed_during": 28,
+    "before": {
+     "cobblestone": 50,
+     "wood": 176,
+     "sand": 256,
+     "raw": {
+      "cobblestone": 50,
+      "oak_log": 39,
+      "oak_planks": 20,
+      "sand": 256
+     }
+    },
+    "after": {
+     "cobblestone": 50,
+     "wood": 176,
+     "sand": 256,
+     "raw": {
+      "cobblestone": 50,
+      "oak_log": 29,
+      "oak_planks": 60,
+      "sand": 256
+     }
+    },
+    "differs": {},
+    "traced": 68,
+    "overlapping": 16,
+    "conserved": true,
+    "agrees": true
+   }
+  }
+ }
+}

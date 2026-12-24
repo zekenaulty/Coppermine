@@ -47,6 +47,51 @@ public final class ProjectTableFindGameTests {
                 "Find page request moved stock or accepted a carried stack");
         h.succeed();
     }
+    /** #250: a page turn shows on the client at once, clicks on it land where they were aimed, and a refused one is dropped. */
+    @GameTest(template="test_room",timeoutTicks=40)
+    public static void aPageTurnShowsBeforeTheServerConfirmsIt(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);
+        b.table.installDrawer(false);
+        b.table.setItem(9,new ItemStack(Items.DIRT,8));
+        b.table.setItem(9+ProjectTableEntity.PAGE,new ItemStack(Items.IRON_INGOT,5));
+        var server=b.open(b.p);
+        var wire=new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(),b.p.registryAccess());
+        wire.writeBlockPos(b.table.getBlockPos());
+        var client=new ProjectTableMenu(server.containerId,b.p.getInventory(),wire);
+        server.setSynchronizer(new net.minecraft.world.inventory.ContainerSynchronizer(){
+            @Override public void sendInitialData(net.minecraft.world.inventory.AbstractContainerMenu m,net.minecraft.core.NonNullList<ItemStack> items,ItemStack carried,int[] data){
+                for(int i=0;i<data.length;i++)client.setData(i,(short)data[i]);
+            }
+            @Override public void sendSlotChange(net.minecraft.world.inventory.AbstractContainerMenu m,int slot,ItemStack stack){}
+            @Override public void sendCarriedChange(net.minecraft.world.inventory.AbstractContainerMenu m,ItemStack stack){}
+            @Override public void sendDataChange(net.minecraft.world.inventory.AbstractContainerMenu m,int field,int value){client.setData(field,(short)value);}
+        });
+        int near=ProjectTableMenu.drawerMenuSlot(0),far=ProjectTableMenu.drawerMenuSlot(ProjectTableEntity.PAGE);
+        h.assertTrue(client.pages()==2&&client.page()==0&&client.getSlot(near).isActive(),"the client menu did not open on the first page");
+
+        client.expectPage(1);
+        h.assertTrue(client.page()==1&&client.getSlot(far).isActive()&&!client.getSlot(near).isActive()&&server.page()==0,
+                "a page turn waited for the server");
+        h.assertTrue(server.clickMenuButton(b.p,ProjectTableMenu.SELECT_DRAWER_PAGE+1),"the server refused a plain page turn");
+        server.clicked(far,0,net.minecraft.world.inventory.ClickType.QUICK_MOVE,b.p);
+        h.assertTrue(b.p.getInventory().countItem(Items.IRON_INGOT)==5&&b.table.drawerCount(9)==8,"a click on the new page moved something else");
+        client.expectPage(-1);
+        h.assertTrue(client.page()==1&&server.page()==1,"the client did not follow the confirmed page");
+
+        // The server refuses a turn while it holds a stack on the cursor. The client then goes back to the server's page.
+        server.setCarried(new ItemStack(Items.STICK));
+        client.expectPage(0);
+        h.assertTrue(client.page()==0&&!server.clickMenuButton(b.p,ProjectTableMenu.SELECT_DRAWER_PAGE),"the server turned the page under a carried stack");
+        client.expectPage(-1);
+        h.assertTrue(client.page()==1&&client.getSlot(far).isActive(),"a refused page turn stuck");
+        client.expectPage(99);
+        h.assertTrue(client.page()==1,"a page beyond the drawer was shown");
+
+        server.setCarried(ItemStack.EMPTY);
+        server.expectPage(0);
+        h.assertTrue(server.page()==1,"the server followed a page the client only expects");
+        h.succeed();
+    }
     @GameTest(template="test_room",timeoutTicks=40)
     public static void filteredCellsAddressOnlyTheShownPhysicalGroups(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);

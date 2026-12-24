@@ -407,7 +407,14 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
         }
         return true;
     }
-    public int page() {return Math.clamp(selectedPage.get(),0,pages()-1);}
+    /**
+     * The drawer page shown. On the client a requested page shows at once (#250): every page's cells are already
+     * there, and their slot addresses don't depend on the page, so a click on it means the same to the server.
+     */
+    public int page() {return Math.clamp(expectedPage<0?selectedPage.get():expectedPage,0,pages()-1);}
+    /** Client only: the page just asked for, or -1 to follow the server. */
+    private int expectedPage=-1;
+    public void expectPage(int page){if(table==null)expectedPage=page;}
     public List<Slot> transferInventorySlots() {
         var result=new ArrayList<Slot>(drawerSlots()+END_PLAYER-PLAYER);
         for(int i=0;i<drawerSlots();i++) result.add(getSlot(drawerMenuSlot(i)));
