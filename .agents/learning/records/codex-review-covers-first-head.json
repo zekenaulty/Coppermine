@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "codex-review-covers-first-head",
+  "scope": "coppermine",
+  "kind": "technical",
+  "status": "candidate",
+  "title": "The Codex connector reviewed a pull request's first head, not the pushes after it",
+  "trigger": "codex review re-review push fix finding waiting merge automated reviewer chatgpt-codex-connector",
+  "guidance": "After fixing a Codex finding and pushing, don't hold the merge for a second review that may not come. Reply in the finding's thread with the fix commit, resolve the thread, and merge once CI passes on the new head. The review-state comment's commit_sha shows which head Codex actually reviewed.",
+  "evidence": [
+    {
+      "kind": "report",
+      "reference": "#517",
+      "note": "Codex reviewed 197f2a0d only; the merged head was 7891a4cf, two pushes later."
+    },
+    {
+      "kind": "report",
+      "reference": "#522",
+      "note": "Codex reviewed 3960767e only; nothing on 37c2f723 after more than twenty minutes."
+    }
+  ],
+  "recheck": "Compare the codex-review-state commit_sha with the PR head on a later PR. Ask the owner if a re-review should be requested before merging.",
+  "tags": [
+    "codex",
+    "review",
+    "pull-request",
+    "merge",
+    "ci"
+  ],
+  "recorded_on": "2026-12-24"
+}

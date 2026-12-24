@@ -14,7 +14,8 @@ python server_memory.py report --out DIR [--server-log FILE ...]
     lowest and highest post-GC values from the GC logs, and the same after mixed or full collections, which is the live
     set), peak and settled working set, the longest GC pause and total
     GC time, the lowest TPS read, and "Can't keep up" or OutOfMemoryError lines from the server logs given.
-Needs the JDK's jstat and jcmd, from PATH or JAVA_HOME. Windows only, for the working set.
+Needs the JDK's jstat and jcmd, from PATH or JAVA_HOME. The working set comes from Windows' process counters, or on
+Linux from /proc/PID/status (resident set and its peak).
 """
 import argparse
 import ctypes
@@ -51,8 +52,24 @@ class _Counters(ctypes.Structure):
                 ("PeakPagefileUsage", ctypes.c_size_t)]
 
 
+def resident_set(status):
+    """(resident set, peak resident set) in MB from the text of Linux's /proc/PID/status."""
+    sizes = {}
+    for line in status.splitlines():
+        key, _, value = line.partition(":")
+        if key in ("VmRSS", "VmHWM") and value.split():
+            sizes[key] = round(int(value.split()[0]) / 1024, 1)  # reported in kB
+    return sizes.get("VmRSS"), sizes.get("VmHWM")
+
+
 def working_set(pid):
-    """(working set, peak working set) in MB, or (None, None) once the process is gone."""
+    """(working set, peak working set) in MB, or (None, None) once the process is gone. On Linux these are the
+    resident set and its high-water mark."""
+    if os.name != "nt":
+        try:
+            return resident_set(Path(f"/proc/{pid}/status").read_text(encoding="utf-8"))
+        except OSError:
+            return None, None
     kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
     handle = kernel32.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
     if not handle:
