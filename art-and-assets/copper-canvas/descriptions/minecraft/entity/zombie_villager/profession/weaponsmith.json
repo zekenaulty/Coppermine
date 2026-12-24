@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:entity/zombie_villager/profession/weaponsmith",
+  "name": "Weaponsmith",
+  "family": "creatures.folk",
+  "materials": [
+    "leather",
+    "forged_iron",
+    "iron",
+    "skin"
+  ],
+  "identity": "Zombie villager weaponsmith profession overlay: a small head marking and a dark apron-like robe with tool accents, laid out as a wearable skin layer over the base zombie villager.",
+  "art_direction": {
+    "composition": "Flat character-skin layer with two painted parts: a compact head piece and a broad robe piece, both arranged in Minecraft unfolded-box layout. The robe carries the main clothing mass, while the head part only marks the upper head area.",
+    "palette": "Dark brown hide, near-black charcoal cloth, muted grey metal, and a few warm tan highlights; overall subdued and workmanlike with only small brighter metal notes.",
+    "details": "The robe reads like a smith’s work garment with a heavy dark front and a small pale tie or cuff accent near one side. The head piece is minimal and concentrated near the upper band, leaving most of the face layer empty aside from its tiny markings.",
+    "character": "Practical, gritty, and industrial, like a village armorer or smith who has spent all day near soot and tools.",
+    "layering": "Keep this as an overlayer only; all other pixels remain empty so the base zombie villager skin can show through where the layer does not paint.",
+    "surface_treatment": "Use confident dark contours and blocky shadow masses rather than fine clothing detail, with a few worn edges suggesting rough labor cloth."
+  },
+  "preserve": [
+    "This is the weaponsmith profession layer for a zombie villager.",
+    "The texture is a skin overlay with alpha transparency.",
+    "The head part and robe part must stay in their original unfolded positions and proportions.",
+    "The robe is the dominant painted area; the head marking is much smaller.",
+    "No new body parts, accessories, straps, tools, or openings may be added."
+  ],
+  "avoid": [
+    "Full-body redesign or a different profession silhouette.",
+    "Adding weapons, anvils, belts, pockets, goggles, or extra badges.",
+    "Filling the transparent background outside the painted layer."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/profession/weaponsmith": {
+      "part": "head piece",
+      "direction": "A small upper-head overlay band with dark brown skin-toned patches and a few muted highlights, concentrated near the top of the head layer and leaving most of the face area empty. By part: head: The head part is a tiny profession marking layer on the upper head, painted in dark brown and muted skin tones with only minimal detail; robe: The robe part is the smith’s heavy work garment, mostly dark cloth or leather with a worn, soot-dark look and a small light accent suggesting a tied edge or trim."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact intended smith insignia is not clearly legible in the source, so keep any tiny accent shapes understated rather than literal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c4dfbf4230b55bcd8d89e597d22b946ee0c96e18b1928c2be960cdfe151ac9f8",
+    "suggested_materials": [
+      "soot-dark cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "9e2996a5be5b01d9152da57d8a3283594445ab894e9e1bb87c2736850fca81bb",
+      "identity": "48098e3086fdef440d605521c52537615db88de4e30c7c190622f26e1d8b9747",
+      "art_direction": "2bc697393e59db1a06436e6ab984ec8414646f80417137a26f9170681f70e132",
+      "preserve": "cd2cc09d362c8e91d3e60c1a8f0005dab9d42e411405bea0d10a2257440d93db",
+      "avoid": "fb3503c6c0f839a5b424e73d34d4deef1b7d071edd3d75385812296af08eaeff",
+      "faces": "71db68a3524435c3598ba3474da74df1eceabfc68a8010a741ab60f19f1c5ac1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8057d5ad23371fe1c386761077243921c94ca65c559f54cadd7d62914c015d5b"
+    }
+  }
+}

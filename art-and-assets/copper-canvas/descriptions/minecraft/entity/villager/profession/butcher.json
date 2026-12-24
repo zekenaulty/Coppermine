@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/villager/profession/butcher",
+  "name": "Butcher",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "wool"
+  ],
+  "identity": "Butcher villager profession layer: a small red cap-like hat and a pale butcher’s apron/robe painted over the base villager skin.",
+  "art_direction": {
+    "composition": "Front-facing character overlay with two painted box parts: a compact headwear piece above and a longer torso garment below. The rest of the layer stays empty, letting the base villager show through.",
+    "palette": "Muted butcher reds for the hat, and pale white-grey cloth with soft cool shading for the robe, keeping the pack’s calm hand-painted look.",
+    "details": "The hat reads as a low, blocky cap with angular folds and darker seams, while the robe is a simple apron-like chest covering with a light body and a few grey accents near the hem and ties. Keep the painted areas crisp and isolated on the model layer, with empty magenta elsewhere in the atlas.",
+    "character": "Practical and workmanlike, with the butcher’s gear suggested by sturdy cloth and a warm, earthy cap rather than any decorative flourish.",
+    "layer_behavior": "Paint only the profession layer pieces: hat and robe. Leave every other pixel transparent.",
+    "surface_finish": "Use soft cloth shading with clear but restrained contouring, no hard pattern or repeated motif."
+  },
+  "preserve": [
+    "This is the butcher villager profession layer for a villager skin.",
+    "The texture is a layered overlay with two parts: hat above, robe on the torso.",
+    "The hat and robe must keep their current placement and overall silhouette on the villager model.",
+    "The layer contains transparency outside those painted parts."
+  ],
+  "avoid": [
+    "Do not add tools, straps, pockets, buttons, or extra clothing pieces not present in the overlay.",
+    "Do not paint the base villager body in this layer.",
+    "Do not turn the overlay into a full character skin or add background imagery."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession/butcher": {
+      "part": "hat",
+      "direction": "A compact red headwear piece with blocky folds and darker seam shading, sitting as a small cap on the upper portion of the overlay. By part: hat: Red butcher headwear, a simple cap-like piece with darker folded shading; robe: Pale butcher clothing layer, an apron-like robe with light fabric and grey accents."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact garment type under the robe is read as a butcher apron or robe-like tunic layer from the sprite layout."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f5b450f2f3497cbcd9dd24b0d9ed04c9d1994b4df6ca91a75b3aa9c9fd38911d",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "ce42275800ddcda28502188bfc80879d0e9df1e0283e4ed9b01486b38a843258",
+      "identity": "5d6e8f0771ea23dae4bc5e88a4eab507bd69a1fc29a47fe6cc9931a672ccc6ff",
+      "art_direction": "e8ad395a46262cf7da6ace9068a5b6dc2367a06151fba7c07bef9e2ba3fc70d9",
+      "preserve": "226559290718d8514250ae3b36c5dcbbc8fb42a3ac0f3000d8e9df452a5cb453",
+      "avoid": "c0993b6c76ef596357bd3c9c92cf74427685fa8a8dab43570b3566100fce5b82",
+      "faces": "c883c7f6c3b98424a345856f6b5504d78e9fa1933106bdccaa47789089128bb2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "98c7cbf9c065cfede5ca7cb1b9d567c04f918c4811512b49f55193b15cfa8c62"
+    }
+  }
+}

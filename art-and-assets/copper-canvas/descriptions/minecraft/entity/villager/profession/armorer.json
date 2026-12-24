@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:entity/villager/profession/armorer",
+  "name": "Armorer",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "leather",
+    "forged_iron",
+    "stone"
+  ],
+  "identity": "An armorer villager profession skin: a villager head with a dark metal cap, crossed folded arms, a heavy dark robe, and small gloved hands arranged in the standard unfolded villager layout.",
+  "art_direction": {
+    "composition": "Paint the villager as a compact front-on folk figure with the profession layer carrying the armourer theme: muted skin on the head, a dark iron cap, grey iron forearms, and a stout brown-black robe. Keep the unfolded box layout readable, with each part matching its own face and the overall silhouette staying broad-shouldered and workmanlike.",
+    "palette": "Deep umber, dark brown, muted reddish skin, cool iron grey, and a few restrained pale highlights on worn metal edges.",
+    "details": "Give the robe the look of thick workshop cloth or leather-apron fabric, weighted and practical rather than decorative. Let the hat read as a low iron cap with a few bright worn edges, and keep the folded hands compact and darker than the arms.",
+    "character": "Sturdy, seasoned, and utilitarian, like a master smith who spends all day near anvils and quenching baths.",
+    "shading": "Use bold but simple form shadows under the hat brim, beneath the crossed arms, and along the robe folds, with only small contact shadows where parts overlap.",
+    "metal_character": "Make the armorer gear feel forged and service-worn, with chipped silver-grey highlights on the cap and forearms rather than polished shine.",
+    "cloth_feel": "Keep the robe matte and heavy, with broad planes and slightly rough brown shading instead of fine embroidery or pattern."
+  },
+  "preserve": [
+    "Keep the villager head at the top with the profession hat above it.",
+    "Keep the folded arms crossed in front of the chest and the folded hands low in the center.",
+    "Keep the robe as the largest lower garment block, dark and bulky, with no added accessories or openings.",
+    "Preserve the standard villager skin layout and the clear separation between head, hat, arms, robe, and hands."
+  ],
+  "avoid": [
+    "Do not add tools, weapons, belts, pockets, buttons, straps, or armor plates that are not already implied by the skin.",
+    "Do not change the figure into a full helmeted knight or make the hat cover the whole head.",
+    "Do not introduce sleeves or hand shapes that would break the crossed-arm pose."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession/armorer": {
+      "part": "head",
+      "direction": "A villager head with warm reddish-brown skin tones and simple shaded facial planes, topped by the profession layer above it; the face remains readable and uncovered by extra gear. By part: head: The villager head is warm reddish-brown skin with simple painted facial structure and soft shading, plain beneath the profession gear; hat: The hat is a low dark iron cap with grey worn patches and a utilitarian forge-worker feel; folded arms: The folded arms are grey iron-toned sleeves or braced forearms, crossed tightly with blunt mechanical-looking shading; robe: The robe is a thick dark garment in brown-black tones, matte and heavy like smithing cloth or apron fabric; folded hands: The folded hands are compact dark hands at the center, painted in deep brown skin tones with only slight highlights.",
+      "facesheet": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7d2c5d30e92ffba849141ba3d1c9f2d5d94d8779e33a033dbba02292f554289f",
+    "suggested_materials": [
+      "dark cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "beff5f7f8961e8ea44aaba4e79383e84b51d36dffca7a7c1456450a43adfb676",
+      "identity": "a29104897e10382d84654ed954b1e75fb59bb67b34c185a28048c43803b0aa2e",
+      "art_direction": "e92552f4562da721936cf008125a2553f8eca7344afcc01f94bdc94733453da4",
+      "preserve": "1f44e098631d18df7f9e46bcf60bbb802c0688f2e4da221a56b427f7c1fad800",
+      "avoid": "7b3a5cda3c3f126073670bd3fa750365da70b8db169909da864423bb320ce82b",
+      "faces": "76f49394f6ae43a72430771646b554383d057fbdfdf7637242ad40c2ed32b4f6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

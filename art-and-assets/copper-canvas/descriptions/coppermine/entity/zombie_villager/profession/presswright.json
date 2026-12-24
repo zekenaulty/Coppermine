@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:entity/zombie_villager/profession/presswright",
+  "name": "Presswright",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "wool",
+    "leather"
+  ],
+  "identity": "Presswright villager profession overlay for a zombie villager skin: a flat hat band on the head area and a short robe/front garment panel below, both in the usual unfolded skin layout.",
+  "art_direction": {
+    "composition": "Keep the headwear as a compact, blocky cap with a simple horizontal trim and a darker crown, and keep the robe as a small apron-like chest panel with clear top-to-bottom garment shapes. Let the rest of the skin remain empty on this layer.",
+    "palette": "Muted workshop greens and soot-browns with a warm tan accent, using deep shadow shapes under the trim and a slightly brighter worn band on the robe.",
+    "details": "Make the hat read as a practical presswright cap rather than a tall hat, with a subdued industrial colour and clean edge blocks. Paint the robe as sturdy workwear with one or two simple straps or seam blocks, avoiding ornament and keeping the layer sparse.",
+    "character": "A utilitarian artisan badge: humble, sturdy, and slightly sooty, like clothing worn around heavy presses and shop machinery.",
+    "surface": "Use flat, hand-painted folds and a few bold shadow planes rather than many fine wrinkles.",
+    "wear": "Add subtle edge wear and softened corners where cloth would be handled often."
+  },
+  "preserve": [
+    "This is a profession overlay for a zombie villager skin, not a full character redraw.",
+    "The hat occupies the headwear area only, and the robe occupies the torso garment area only.",
+    "The layer must leave all other body pixels empty.",
+    "Keep the skin's unfolded box layout readable with each painted part aligned to its usual model region."
+  ],
+  "avoid": [
+    "Do not add tools, goggles, symbols, text, pockets, or extra accessories.",
+    "Do not invent new body parts, seams, or openings beyond the existing hat and robe regions.",
+    "Do not fill the empty skin areas of this overlay."
+  ],
+  "faces": {
+    "coppermine:entity/zombie_villager/profession/presswright": {
+      "part": "hat",
+      "direction": "A compact headwear cap with a dark green-grey crown and a lighter horizontal band, built from two simple stacked colour fields with a firm rectangular outline. By part: hat: The headwear is a practical presswright cap, low and boxy, painted in muted green-grey with a simple band around it; robe: The robe is a plain worker's garment panel in brown leather-cloth tones, with only minimal trim and seam accents."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source sprite is very minimal, so the exact silhouette of the robe detailing is not fully legible; keep it simple and compact."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "083015d48aff467180da3983c0e3e78088047fdb2390bcd5967f22796b92eaa0",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "b3ba37bea67b8daf2bb9ae1affcde59632d5e2f77dfb11c1bf17b9e5f5a24a3b",
+      "identity": "d634432e589528f8cfcef94f1aff3525a68ce6a8ea919dd0a369ea420f2ff609",
+      "art_direction": "b4628720c4d51195b75383c390cd3e8ec1b4e93a6cce2d6841f26b8b0867340d",
+      "preserve": "b9ecc4c38c4abdda8165748360f022bf46d54aeb078be91740d7e441ec5309d6",
+      "avoid": "ad72b5800a9b53f5937830bf6bbe66263ab377f45aa225fd73887c9afa145375",
+      "faces": "67e2cb91243e8261ad1c1f8d23d5b4f1258038ce602d10a45d0731acf9b348f9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ef57b163829bc71dbb6bdefc6b5ca7f6b67ef339b6a2aa30dfb6e83c8649f940"
+    }
+  }
+}

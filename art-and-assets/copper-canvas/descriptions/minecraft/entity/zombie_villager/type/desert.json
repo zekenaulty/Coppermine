@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/zombie_villager/type/desert",
+  "name": "Desert",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "wool",
+    "organic"
+  ],
+  "identity": "A desert zombie villager skin with a wrapped desert headcloth/hat, bare greenish-villager face beneath, tan tunic body, dark ragged legs, darker forearms, and a beige robe layer over the torso and limbs.",
+  "art_direction": {
+    "composition": "Front-facing creature skin unfolded into head, hat, body, arms, legs, and robe layer, with the desert headcloth framing the head and the clothing stacked in clear villager proportions. The base forms stay readable and blocky, with the robe layer only adding its own cloth shapes over the body.",
+    "palette": "Dusty desert tans, sun-baked ochres, faded beige cloth, deep brown-red wraps, and dull olive-green zombie skin in the recesses.",
+    "details": "Keep the hooded desert wrapping, the villager head shape, the long robe silhouette, and the asymmetry of clothing coverage. Use bold inked folds and shaded cloth planes, but preserve the simple readable undead villager profile and the blank-space layer separation.",
+    "character": "Dry, weatherworn, and slightly ceremonial, as if the desert cloth has been sun-faded and dust-stained for years.",
+    "shading": "Use chunky angular cloth shadows and soft face shading, with stronger darks where the hat overlaps the head and robe overlaps the limbs.",
+    "surface": "Let the fabrics read as coarse woven cloth with quiet grain, while the skin stays matte and slightly mottled rather than glossy."
+  },
+  "preserve": [
+    "Head proportions and villager facial placement.",
+    "Desert head covering on the head texture, not a helmet or hard hat.",
+    "Two-leg and two-arm silhouette exactly as a zombie villager skin uses them.",
+    "Robe layer only paints clothing pieces and leaves non-clothing pixels empty."
+  ],
+  "avoid": [
+    "Adding new ornaments, seams, badges, masks, weapons, or equipment.",
+    "Turning the cloth into armor, leather gear, or a different profession outfit.",
+    "Changing the skin into a full monster face or removing the villager structure."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/type/desert": {
+      "part": "head",
+      "direction": "The head box shows the villager face and skull wrapped in sun-faded desert cloth tones, with mottled zombie skin and tan shadowing on the visible sides and no extra accessories. By part: head: The head is the villager skull and face area, painted with sunbaked desert skin tones and muted zombie mottling under the cloth framing; hat: The hat is a wrapped desert headcloth, a reddish-brown cloth cap with folded edges and darker creases; body: The body is the torso garment, a tan villager tunic with warm beige cloth planes and simple fold shading; left leg + right leg: The legs are dark, worn trousers with near-black shadowed cloth and a few muted brown-green patches; left arm + right arm: The arms are long sleeves and forearms, darker olive-brown cloth with some tan wrap and skin-tone accents; robe: The robe is a beige outer layer, lightly painted and draped, with the rest left empty where no cloth appears."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite is low-detail and partly obscured, so exact seam placement on the hat and robe edges may need a final check against the UV layout."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a64fe26d9085c21cae43b05c42a5ce94408e10e8e16e009a40001f35e16a3bbc",
+    "suggested_materials": [
+      "mudcloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "a62c994e98745bf4e73b1f9ef16922c87ed46abbaa613fa0fd511f6306b4170d",
+      "identity": "1c9a18779f44757d527939c2517ade601422902ba7fa4fba6e6d095be3fbb706",
+      "art_direction": "7dc51c193369a3a1ed13431d9c91ad7c5a94f26208e9b34f21d41b93d6fdebe0",
+      "preserve": "f4b52055a03e6678f0bc0a8e9a7fe7f83199cc0c86bacda0d05b72edfe342214",
+      "avoid": "d54651771e5bd3696d53345761069fb35b11d6505268fe2b909a7ebd49152a9a",
+      "faces": "7b2073efb03d7b26ae5070b4dad8b5864d8edf5e3447e1916be8f4dad6a8b889",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e9f8b68288aa4a736d3e9ff7b3263f6034470449e88697d4ee96c843151ac057"
+    }
+  }
+}

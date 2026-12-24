@@ -211,9 +211,10 @@ def production(plans, out, art, sources):
     summary = {}
     drawn = model_drawn(sources)
     rigs = None
+    twins = copper_canvas.twins()
     for path in sorted(Path(p) for p in plans):
         jobs = json.loads(path.read_text(encoding="utf-8"))["jobs"]
-        alone, grouped, missing, carried = [], defaultdict(list), [], []
+        alone, grouped, missing, carried, twinned = [], defaultdict(list), [], [], []
         for job in jobs:
             if "object" not in job:
                 carried.append(job)
@@ -223,6 +224,9 @@ def production(plans, out, art, sources):
                 missing.append(job["object"])
                 continue
             for entry in art.entries(job["object"]):
+                if entry["target"] in twins:  # painted as its pixel-identical twin (twins.json)
+                    twinned.append(entry["target"])
+                    continue
                 if entry["kind"] == "silhouette" and entry["target"] in drawn:
                     entry = dict(entry, kind="guided")  # a 3D model's texture sheet, not an inventory icon
                 source = sources.image(entry["target"])
@@ -251,8 +255,11 @@ def production(plans, out, art, sources):
                  f"{path.name} and the descriptions: {len(alone)} individual, {len(sheets)} on 3x3 sheets of 2048, "
                  f"{len(missing)} objects not yet described. Rerun it after description changes; sheet cells whose "
                  f"words and guide are unchanged stay painted whatever sheet they move to.")
-        (out / path.name).write_text(json.dumps({"about": about, "undescribed": missing,
-                                                 "jobs": alone + sheets + carried}, indent=1) + "\n", encoding="utf-8")
+        listing = {"about": about, "undescribed": missing}
+        if twinned:
+            listing["twins"] = {target: twins[target] for target in sorted(twinned)}
+        (out / path.name).write_text(json.dumps(dict(listing, jobs=alone + sheets + carried), indent=1) + "\n",
+                                     encoding="utf-8")
         summary[path.stem] = (len(alone), len(sheets), len(missing))
     return summary
 

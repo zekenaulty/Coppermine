@@ -1,0 +1,62 @@
+{
+  "asset": "coppermine:entity/zombie_villager/profession/crusher",
+  "name": "Crusher",
+  "family": "creatures.folk",
+  "materials": [
+    "wool",
+    "leather",
+    "stone"
+  ],
+  "identity": "Zombie villager profession skin for the Crusher, with a compact crusher hat and a dark work robe layer over the base villager body.",
+  "art_direction": {
+    "composition": "Front-on unfolded character skin with a small square hat piece above and around the head and a separate robe layer for the torso, all painted as flat UV regions. The hat reads like a heavy miner's cap with a low band and central face opening, while the robe is a plain work garment with a small chest detail.",
+    "palette": "Muted quarry colours: dusty grey, warm tan, deep charcoal, and a restrained dull brass accent.",
+    "details": "Keep the hat squat and workmanlike, with the darker lower face area and small central opening preserved. Keep the robe simple and sober, with a dark body and only a tiny warm accent near the chest.",
+    "character": "Practical, rough-hewn, and utilitarian, like a village laborer outfitted for breaking stone rather than a ceremonial profession.",
+    "finish": "Use confident dark contouring and blocky shadow masses, but leave broad calm areas on the cloth for the pack's clean flat readability.",
+    "material_feel": "The hat should feel stiff and coarse, while the robe should read as thick felted cloth with a slightly worn utilitarian edge."
+  },
+  "preserve": [
+    "Two painted parts only: a hat layer above/around the head and a separate robe layer on the torso.",
+    "The hat must remain a squat, blocky headpiece with a darker lower band and a small front opening or face window area.",
+    "The robe must remain a simple front-facing work garment, dark overall, with its small warm accent in roughly the same chest area.",
+    "No extra accessories, tools, straps, ports, or markings beyond what is already present in the layer art."
+  ],
+  "avoid": [
+    "Adding visible hands, boots, belts, weapons, or extra profession props.",
+    "Turning the hat into a tall helm or the robe into armor plates.",
+    "Repeating patterns, logos, or ornate trim across the garment."
+  ],
+  "faces": {
+    "coppermine:entity/zombie_villager/profession/crusher": {
+      "part": "hat",
+      "direction": "A compact square cap with a tan upper band, a darker grey lower section, and a tiny central front opening or face window; the side edges are blunt and utilitarian rather than ornate. By part: hat: A crusher's work hat or cap, stiff and blocky, with a muted grey body and tan banding that suggests sturdy labor gear; robe: A heavy work robe, mostly dark charcoal cloth with a small brass-brown accent on the chest and no other decoration."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The hat's exact mineral-like trim reads as either stone or dull metal in the tiny sprite, so it is treated conservatively as a muted grey material accent.",
+    "The small warm accent on the robe may be a brass-like badge or stitching detail; its function is unclear from the sprite."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "68269f8f35869cf1da782e5d6dd7b86e036b6849684a8cb2354ae101613ce65d",
+    "suggested_materials": [
+      "linen"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "e24dfc1e87a6659b7055229c51f641e61cf64f3fe813583c7367f388180f235c",
+      "identity": "65a2ee407f4363c47adb48175ad37e4a673a1eedb871f9069a7cb6ced0954b0f",
+      "art_direction": "a4b4850c14d542768f12aeb0170174afdc50503a9213b45d554e81c99e7252fc",
+      "preserve": "5f10a2c20a03448a914f21121544a9e3b569f61ee06f4c6ae795da3314ffad74",
+      "avoid": "833ca5660c68002f4918135eac4b3dd007944fd679abc4edde69b58bc9b5aebc",
+      "faces": "ee1b03bef272a6750a5210661300058bad5cd1bb7551e202023105b778cdb101",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "94dd0281c64ef31923cc8bf30086dcecd272fdf6bceb92dd54bb92dc3c7596b6"
+    }
+  }
+}

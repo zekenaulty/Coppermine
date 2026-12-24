@@ -672,5 +672,85 @@ class MetadataTest(unittest.TestCase):
             self.assertEqual(written.read_bytes(), b'{"villager": {"hat": "full"}}')
 
 
+class PaintWavesTest(unittest.TestCase):
+    def test_a_texture_waits_for_an_anchor_painted_in_the_same_run(self):
+        import argparse, tempfile
+        events = []
+
+        class Job:
+            def __init__(self, target):
+                self.target, self.tags, self.images = target, {}, []
+
+            def name(self):
+                return self.target
+
+        class Library:
+            root = Path(".")
+
+            def spent(self):
+                return 0.0, 0
+
+            def raw(self, job):
+                return None
+
+            def paint(self, job):
+                events.append(("paint", job.target))
+                return b"png", True
+
+        def prepare(name, group, *rest, **options):
+            events.append(("prepare", group[0]["target"]))
+            return Job(group[0]["target"]), lambda raw: []
+
+        base = {"target": "minecraft:entity/villager/villager", "kind": "guided"}
+        layer = {"target": "minecraft:entity/villager/type/snow", "kind": "guided", "anchors": [base["target"]]}
+        with tempfile.TemporaryDirectory() as folder:
+            plan = Path(folder) / "plan.json"
+            plan.write_text('{"jobs": []}', encoding="utf-8")
+            args = argparse.Namespace(plan=str(plan), only=None, dry_run=False, max_requests=5, budget=100.0, workers=4, out=None)
+            with mock.patch.object(copper_canvas.canvas, "Library", Library), \
+                    mock.patch.object(copper_canvas, "Sources"), mock.patch.object(copper_canvas, "Art"), \
+                    mock.patch.object(copper_canvas, "style", return_value={}), \
+                    mock.patch.object(copper_canvas, "register_derived"), mock.patch.object(copper_canvas, "retire_rejected"), \
+                    mock.patch.object(copper_canvas, "selected", side_effect=lambda plan, only, art: plan), \
+                    mock.patch.object(copper_canvas, "units", return_value=[(None, [layer]), (None, [base])]), \
+                    mock.patch.object(copper_canvas, "paintable", return_value=True), \
+                    mock.patch.object(copper_canvas, "prepare", side_effect=prepare), \
+                    mock.patch.object(copper_canvas, "keep"):
+                self.assertEqual(copper_canvas.paint(args), 0)
+        # The layer is prepared again only after its anchor is painted, so its request carries the new painting.
+        self.assertEqual(events, [("prepare", layer["target"]), ("prepare", base["target"]), ("paint", base["target"]),
+                                  ("prepare", layer["target"]), ("paint", layer["target"])])
+
+
+class TwinsTest(unittest.TestCase):
+    def test_twins_skip_notes_and_need_identical_game_pixels(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "twins.json"
+            path.write_text('{"_about": "why", "minecraft:a": "minecraft:b"}', encoding="utf-8")
+            self.assertEqual(copper_canvas.twins(path), {"minecraft:a": "minecraft:b"})
+            self.assertEqual(copper_canvas.twins(Path(folder) / "missing.json"), {})
+        one = Image.new("RGBA", (4, 4), (10, 20, 30, 255))
+        self.assertTrue(copper_canvas.identical(one, one.copy()))
+        other = one.copy()
+        other.putpixel((1, 1), (10, 20, 31, 255))
+        self.assertFalse(copper_canvas.identical(one, other))
+        self.assertFalse(copper_canvas.identical(one, Image.new("RGBA", (8, 8))))
+
+
+class ZipTest(unittest.TestCase):
+    def test_a_pack_zips_with_its_metadata_at_the_root(self):
+        import zipfile
+        with tempfile.TemporaryDirectory() as folder:
+            pack = Path(folder) / "pack"
+            (pack / "assets/minecraft/textures/block").mkdir(parents=True)
+            (pack / "pack.mcmeta").write_text("{}", encoding="utf-8")
+            (pack / "assets/minecraft/textures/block/stone.png").write_bytes(b"png")
+            made = copper_canvas.zip_pack(pack, Path(folder) / "out" / "Test.zip")
+            with zipfile.ZipFile(made) as archive:
+                self.assertEqual(sorted(archive.namelist()), ["assets/minecraft/textures/block/stone.png", "pack.mcmeta"])
+            self.assertFalse((Path(folder) / "out" / "Test.zip.partial").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

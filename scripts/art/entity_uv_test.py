@@ -67,6 +67,13 @@ class FaceSheetTest(unittest.TestCase):
         for x, y, w, h in slots:
             self.assertTrue(0 <= x and x + w <= 1024 and 0 <= y and y + h <= 1024)
 
+    def test_faces_are_cropped_to_what_the_layer_paints_unless_alone(self):
+        badge = painted((64, 64), [(10, 12, 12, 15)])  # a 2x3 badge on the head's 8x10 front face: shown whole
+        self.assertEqual(facesheet.faces([("head", 0, 0, 8, 10, 8)], badge), [("head front", (8, 8, 16, 18))])
+        straps = painted((64, 64), [(10, 12, 12, 15), (0, 8, 8, 18), (17, 9, 19, 12)])  # three faces: cropped
+        self.assertEqual(facesheet.faces([("head", 0, 0, 8, 10, 8)], straps),
+                         [("head right", (0, 8, 8, 18)), ("head front", (10, 12, 12, 15)), ("head left", (17, 9, 19, 12))])
+
 
 if __name__ == "__main__":
     unittest.main()

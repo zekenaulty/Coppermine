@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:entity/villager/profession/shepherd",
+  "name": "Shepherd",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "wool",
+    "leather"
+  ],
+  "identity": "A villager profession skin for the shepherd: a brown hooded head covering with a wide hat rim and a pale robe layer over the villager body.",
+  "art_direction": {
+    "composition": "Front-on unfolded character skin with separate painted regions for the head, hooded hat, robe and hat rim. The silhouette stays villager-like and the layer_over only adds clothing pieces, leaving the rest of the base body empty.",
+    "palette": "Muted brown hide for the head and hat, with a soft cream robe and small darker brown accents. Keep the tones earthy and slightly warm, with gentle hand-painted shading and only modest contrast.",
+    "details": "The head area reads as a plain villager face/skin with brown tones, while the hat is a darker hooded cap and the robe is light woolly cloth. The hat rim is a broad brown band, and the robe has simple folded shapes rather than ornament or pattern.",
+    "character": "Quiet, practical shepherd clothing with a rustic handmade feel, more workwear than costume. The look should feel sturdy, calm and rural, with a soft wool-and-leather craft vocabulary.",
+    "paint_handling": "Use clear contour lines and a few bold shadow shapes, then soften the rest with layered midtones so the clothing reads cleanly at game scale.",
+    "cloth_feel": "Let the robe suggest thick wool or felt with matte, slightly fibrous colour variation, not glossy fabric.",
+    "hat_shape": "Keep the hooded hat compact and rounded, with the broad rim reading as a separate band around the head."
+  },
+  "preserve": [
+    "Villager profession skin layout with distinct head, hat, robe and hat rim regions.",
+    "Brown hooded shepherd hat and separate wide rim.",
+    "Pale robe layer over the torso and legs.",
+    "Front-facing, readable Minecraft skin proportions and no added accessories."
+  ],
+  "avoid": [
+    "Any extra tools, lamb imagery, buttons or trim that are not present in the sprite.",
+    "Changing the robe into patterned cloth or adding new openings or body parts.",
+    "Making the hat into a pointed cap or altering the villager silhouette."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession/shepherd": {
+      "part": "head",
+      "direction": "Unfolded head skin painted in warm brown hide tones, with the face and sides kept simple and the shading concentrated around the edges and folds beneath the hat. By part: head: The exposed villager head skin is warm brown and plain, with gentle shading rather than hard features; hat: The hat is a dark brown shepherd hood, leather-like and snug around the head; robe: The robe is a pale woolen outer garment, broad and simple with soft fold shading; hat rim: The hat rim is a wide brown band around the hat, sturdy and slightly worn."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact face details on the base villager skin are not fully visible in the provided sprite, so keep facial features minimal and faithful to the standard shepherd villager layout."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8006ae82635dace79731b9a776faec6d2d5da91d330d22e01b19e45cfcf9ed94",
+    "suggested_materials": [
+      "wool_felt"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "b3ba37bea67b8daf2bb9ae1affcde59632d5e2f77dfb11c1bf17b9e5f5a24a3b",
+      "identity": "df97a23fbd6a201e8c72deef8203a144222b192c414d52e6a0ae28821724bbb4",
+      "art_direction": "d7448591e701366964dd2dd34ce5245c6a404c567c4d6e982625c6c916e84422",
+      "preserve": "bf70db2794bfde9f7ad2cbaf5a8c2b933d700987248ea301e81c5e2d0999e055",
+      "avoid": "cc1562f90418af8d1fa3cad7c1ea1614498145a38a22acba4f40d8b7e44b3e0a",
+      "faces": "1cb38fd42a4ef5fc7d134a4418b4aa3f83b6995f29c8f39ede03c3d430ba61e8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9fd92459b11afffd909d4c22d4b37679f7967e8c6f1091bf94cbcf2c7358b7dd"
+    }
+  }
+}

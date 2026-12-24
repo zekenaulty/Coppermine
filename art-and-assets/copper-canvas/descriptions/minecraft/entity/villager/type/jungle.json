@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/villager/type/jungle",
+  "name": "Jungle",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "wool"
+  ],
+  "identity": "Jungle villager skin: a front-facing villager body with head, torso, arms, legs, and the outer robe layer preserved in the usual unfolded layout.",
+  "art_direction": {
+    "composition": "Paint the villager as a dark jungle-clad figure with a mostly deep brown body, brighter earthy accents, and a golden-yellow robe layer. Keep the unfolded skin layout readable, with each body part distinct and the robe pieces separated from the base body.",
+    "palette": "Use very dark brown and near-black local tones for the body, with warm brown and chestnut mids, and saffron-gold to ochre for the robe accents. Keep the overall look subdued and earthy, with a few brighter yellow notes on the clothing.",
+    "details": "The base skin reads as a dark, shadowed villager with earthy brown shading rather than bright skin tones, while the robe layer carries the jungle palette in gold and honeyed browns. Preserve the standard villager skin structure and the separate outer-clothing layer, with clean empty space where no part is painted.",
+    "character": "Quiet, practical, and woodland-tempered, like a villager dressed in worn jungle cloth dyed by sun and leaf litter.",
+    "shading": "Use compact comic-style shadow shapes on the cheeks, robe folds, and under the arms, with gentle hand-painted midtones on flatter planes.",
+    "cloth_feel": "Let the robe read as simple woven cloth with warm faded dye, not patterned fabric."
+  },
+  "preserve": [
+    "Standard villager skin layout with head, body, arms, legs, and separate outer robe layer.",
+    "Front-facing character read and correct placement of all painted regions within the unfolded UV.",
+    "Dark torso and limb coverage, with the robe occupying only its own layer pieces."
+  ],
+  "avoid": [
+    "Adding accessories, hats, belts, tools, or facial markings not present in the skin.",
+    "Turning the robe into a different outfit type or covering body parts outside the original UV regions."
+  ],
+  "faces": {
+    "minecraft:entity/villager/type/jungle": {
+      "part": "head sides and back",
+      "direction": "Dark brown head skin with earthy shading, mostly near-black and chestnut tones, and no extra ornaments or openings. By part: body: The torso is a dark, earthy villager body with near-black brown shading and a restrained hand-painted finish; left leg + right leg: Both legs are painted as dark, sturdy lower limbs with warm brown accents and subdued highlights; folded arms: The folded arms are marked by brighter golden cloth tones and darker brown shadows, making the crossed pose easy to read; robe: The robe is a separate jungle garment layer in saffron, ochre, and honeyed brown, with simple woven warmth and no extra pattern; folded hands: The folded hands are compact and dark brown, with deeper creases and a slightly lighter worn edge on the knuckles."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-game interpretation of the jungle villager’s robe accents is slightly ambiguous, so keep the clothing earthy and warm rather than overly specific."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "20f8cadf8e223f6a4152ecc5618a3adb1a44d358c6b2cec2fcf1878ac34f64ea",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "ce42275800ddcda28502188bfc80879d0e9df1e0283e4ed9b01486b38a843258",
+      "identity": "ef99854689cf56ea19268c68e1b8c559da6a6338849692fe3dd071366a310dd5",
+      "art_direction": "f0efa7e43687d9faf9687c023a57d175e022e72e69e903ba0f6c7276b3afd2d4",
+      "preserve": "38c84191e33efb059bf569c82ee05165889b04d486cb1c0667dae066e237cc36",
+      "avoid": "20ece84108573aef3c5b424f7c3a93f30d1ed3227b12bbf61ff160b1f8252cd1",
+      "faces": "5d959f6c25dec5a970fd1a3579f0519142e8654a3c7d290ebe87624d5c139ec8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f4e22b5fb2beadd03981f86d6aed7a51df88b3c6c43e93145e253058630689b0"
+    }
+  }
+}

@@ -275,8 +275,9 @@ class CreaturePartsTest(unittest.TestCase):
                   "model_boxes": [{"part": "hat", "box_uv_whd": [32, 0, 8, 10, 8]}, {"part": "robe", "box_uv_whd": [0, 38, 8, 20, 6]}]}]
         parts = art_descriptions.creature_parts(owned)
         self.assertEqual(parts, ["hat", "robe"])
-        face = art_descriptions.schema(art, ["minecraft:entity/villager/profession/cleric"], parts)["properties"]["faces"]["items"]
-        self.assertEqual(face["properties"]["parts"]["required"], ["hat", "robe"])
+        made = art_descriptions.schema(art, ["minecraft:entity/villager/profession/cleric"], parts)
+        self.assertEqual(made["properties"]["creature_parts"]["required"], ["hat", "robe"])
+        self.assertIn("creature_parts", made["required"])
         self.assertIsNone(art_descriptions.creature_parts([{"texture": "minecraft:block/stone"}]))
 
 

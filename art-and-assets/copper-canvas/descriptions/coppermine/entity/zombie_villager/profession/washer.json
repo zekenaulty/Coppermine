@@ -1,0 +1,62 @@
+{
+  "asset": "coppermine:entity/zombie_villager/profession/washer",
+  "name": "Washer",
+  "family": "creatures.folk",
+  "materials": [
+    "wool",
+    "leather"
+  ],
+  "identity": "A zombie villager washer profession skin overlay, with a simple work cap and a robe/apron layer on the torso. The overlay uses a very minimal layout with the hat occupying the upper head region and the robe covering the body layer, while the rest of the skin layer stays empty.",
+  "art_direction": {
+    "composition": "Keep the profession layer flat and economical, with broad calm colour fields and only a few crisp folds or seam accents. Use bold, graphic shading to suggest a practical washer’s garment rather than ornate clothing.",
+    "palette": "Deep blue-green cloth with slightly brighter blue highlights and a small accent of pale, cool trim. The tones should read utilitarian, washed-out and workmanlike against the underlying zombie villager skin.",
+    "details": "The hat is a plain rounded work cap with no emblem, and the robe is a simple sleeveless outer garment that reads as an apron-like professional layer. Keep the silhouette clean and unadorned, with no extra accessories or patterns beyond subtle folds and edge shading.",
+    "character": "Practical, modest, and slightly damp-looking, like a washer’s uniform worn for labor rather than ceremony.",
+    "shading": "Use two or three bold shadow shapes only, keeping the forms readable and graphic.",
+    "finish": "Let the cloth feel softly painted and matte, with tiny hand-rendered variation in the highlights.",
+    "trim": "If any edge accents are needed, keep them very restrained and cold-toned."
+  },
+  "preserve": [
+    "This is a profession overlay for a zombie villager washer.",
+    "The hat covers the upper head region only.",
+    "The robe covers the torso/outer body layer only.",
+    "No additional parts, badges, pockets, tools, or markings should be added.",
+    "The rest of the texture must remain empty transparency."
+  ],
+  "avoid": [
+    "Do not add logos, stitching patterns, stripes, or decorative embroidery.",
+    "Do not change the garment into a hood, helmet, or full outfit.",
+    "Do not paint the underlying zombie villager body on this layer."
+  ],
+  "faces": {
+    "coppermine:entity/zombie_villager/profession/washer": {
+      "part": "hat",
+      "direction": "A plain blue work cap laid out as a compact head overlay, mostly solid dark blue with a few small lighter accents for form and edge read. It is opaque and shows no openings or fire. By part: hat: A plain washer’s cap in dark blue cloth, with minimal shape cues and no ornament; robe: A utilitarian robe or apron layer in blue-green cloth, with sparse highlights and subtle fold shading only."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source sprite is extremely sparse, so exact seam placement and fold structure are not visible."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "43cfa85bc13b730d6f26f0f7ba39a95b21011e34d874d412feaaf8b213fbcda5",
+    "suggested_materials": [
+      "dye"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "dc21cfc5113bbb9698a9f04aadbe44b1f1215a26932b2fa6f461050188dff4e2",
+      "identity": "5e36b62e0de778bba37b063d81bc1b6a7ec7b26e34622a80d885b43bd79ab490",
+      "art_direction": "2dabdcbc7d0324a43e70119b5a78cd04330e2082ea552edbc8a9b078cdbcc151",
+      "preserve": "f8ff8795df8d2afd9699dbbbf7274982317647156bc1941df50c3458ea89e792",
+      "avoid": "cbc28b4b7584e89bd7e276606f46d894900da1f3d17213d3ca467496948d42ca",
+      "faces": "d5a021fe47048fdb55b5c0234108aad5d33d017519f5a921ac5a3d198797e968",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "48b7a2427879136cdde9a484b6f200cd590ad124aded8280af483a46fe2f307a"
+    }
+  }
+}

@@ -17,21 +17,28 @@ GUTTER = 0.12  # share of each cell left as dark gutter around its face
 BACKGROUND = (24, 27, 34)  # TileLab's work-sheet background: dark, never part of a face
 
 
+LONE = 2  # a sheet of this few faces shows each face whole
+
+
 def faces(boxes, source):
     """[(label, (x0, y0, x1, y1) texels)] for every face of BOXES with a painted pixel in SOURCE, in box order,
-    each rectangle once."""
+    each rectangle once. On a sheet of several faces each is cropped to the pixels the layer paints on it, so a strap
+    fills its cell instead of sitting in empty robe the model would paint as robe. A sheet of LONE faces or fewer
+    shows them whole: a badge's few pixels cropped to their own cell came back as a gem on black (#504), while the
+    whole robe face shows where the badge sits."""
     alpha = source.convert("RGBA").getchannel("A")
     found, seen = [], set()
     for part, u, v, w, h, d in boxes:
         for side, x0, y0, x1, y1 in box_faces(u, v, w, h, d):
             rect = (x0, y0, x1, y1)
-            if x1 <= x0 or y1 <= y0 or rect in seen:
-                continue
-            if x1 > source.width or y1 > source.height or alpha.crop(rect).getextrema()[1] == 0:
+            if x1 <= x0 or y1 <= y0 or rect in seen or x1 > source.width or y1 > source.height:
                 continue
             seen.add(rect)
-            found.append((f"{part} {side}", rect))
-    return found
+            painted = alpha.crop(rect).getbbox()
+            if painted:
+                found.append((f"{part} {side}", rect, (x0 + painted[0], y0 + painted[1], x0 + painted[2], y0 + painted[3])))
+    whole = len(found) <= LONE
+    return [(label, rect if whole else cropped) for label, rect, cropped in found]
 
 
 def layout(face_list, size=SIZE):

@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:entity/zombie_villager/type/taiga",
+  "name": "Taiga",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "wool",
+    "leather"
+  ],
+  "identity": "Zombie villager taiga variant skin for the villager head, body, arms, legs and robe layer. The layout must keep the hooded hat, long robe, arms and legs in the standard unfolded character-skin positions so the creature reads correctly in game.",
+  "art_direction": {
+    "composition": "Paint a compact undead villager in a taiga outfit with a dark, earthy body and a pale, ragged robe layer. Keep the silhouette blocky and readable, with the hat and robe as the main visual accents and the limbs strongly separated by tone.",
+    "palette": "Muted swamp-browns, soot black, bruise-charcoal and worn beige, with a few dull olive-grey notes for the hat. Use soft local contrast and restrained highlights rather than bright color.",
+    "details": "Give the face and body an aged, weathered village-cloth feeling, with rough shadow blocks and small worn edges. The robe layer should feel slightly threadbare and heavy, while the limbs stay darker and more decayed in tone.",
+    "character": "A grim, cold-climate undead villager: stoic, worn, and a little ragged, but still clearly a taiga-born villager at a glance.",
+    "hat": "Paint the hat as a low, simple taiga cap with muted olive-brown panels and darker shadowed seams; keep it compact and slightly drooped rather than decorative.",
+    "robe": "The robe layer should read as an outer garment draped over the torso and legs, with pale beige cloth broken by deeper brown folds and a few dark undershadows.",
+    "limbs": "Arms and legs should remain mostly dark and heavy-looking, with subtle mottling and worn banding instead of clean tailoring."
+  },
+  "preserve": [
+    "Standard zombie villager skin layout with separate head, body, arm and leg regions, plus the overlaid robe layer.",
+    "The taiga-specific hat shape and its placement on the head.",
+    "The robe covering the torso and parts of the limbs while leaving the rest of the skin readable.",
+    "Clear left/right limb separation and the original creature’s blocky proportions."
+  ],
+  "avoid": [
+    "Do not add new accessories, tools, belts, buttons or extra badges.",
+    "Do not turn the robe into a different outfit shape or hide the villager silhouette.",
+    "Do not introduce bright colors, ornate trim, or clean modern clothing."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/type/taiga": {
+      "part": "hat",
+      "direction": "A small taiga cap and hood-like head covering in olive-brown and muted tan blocks, with darker seams and a slightly shadowed underside; no opening or glass. By part: hat: A compact taiga head covering, shaped like a simple villager cap with muted olive-brown panels and dark seam shadows; body: The main torso of the zombie villager, painted as a dark, worn, undead cloth-covered chest and back with heavy shadowing; left leg + right leg: Both lower legs, very dark and weathered, with minimal mottling and strong separation between the two limbs; left arm + right arm: Both arms, narrow and worn-looking, in muted brown-green tones with rough shading and aged cloth-like softness; robe: The outer robe layer, pale beige and brown with deep folds, draped over the body and lower figure while the uncovered areas stay empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The small top-of-head details are very compressed, so keep them simple and low-contrast."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c4b5dbfb9463e156c4894d218f738cce9ed62ee75dd0ec7a91109eaedbefa238",
+    "suggested_materials": [
+      "linen"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "b3ba37bea67b8daf2bb9ae1affcde59632d5e2f77dfb11c1bf17b9e5f5a24a3b",
+      "identity": "72303d31e9d0cf09c33d1514e885a1ab63dfe4b9f2437fa7d5bd38c0f45bb985",
+      "art_direction": "02fc8370b6ab5c6f8ce0a2651dd1de1bf3b1e7a8953c8b85548e69de9fd741b0",
+      "preserve": "bcd6b656d018be4111051da418a757bf3be4e6d8602f3ed400926542aa8b34e9",
+      "avoid": "133a7aa90bcc470a9963976f6a7b50a1dfa0e0c40b11ed39cbb316e37a184340",
+      "faces": "fa413d77275e8caaab1cc1139b3fb6ad6deab9132d17485a646476e01ff22c9c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c5f29f773447dc0ea40c0b245daf6efa72a5ed513b54127edcc70f39fee6b6e7"
+    }
+  }
+}

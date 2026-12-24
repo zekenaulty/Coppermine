@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/villager/profession/nitwit",
+  "name": "Nitwit",
+  "family": "creatures.folk",
+  "materials": [
+    "wool",
+    "skin",
+    "organic"
+  ],
+  "identity": "Villager nitwit profession overlay: a simple sleeveless robe layer with the villager's folded arms and folded hands kept in their fixed skin positions. It reads as the nitwit outfit only, not the base body, with the robe wrapping the torso and the arm shapes crossing at the front.",
+  "art_direction": {
+    "composition": "Paint the overlay as a muted, plain villager garment with blocky folded-limb forms and broad empty spaces around them. Keep the torso cloth centered, the arm shapes tucked to the sides and front, and the small lower hand area separated below as the skin expects.",
+    "palette": "Use dull olive and mossy green cloth tones with darker leaf-green shadows and a little desaturated grey-green for the deepest folds. Keep the result earthy and low-contrast, with only a few slightly lighter worn planes.",
+    "details": "The robe should feel coarse and heavy, with simple seam edges, angular folds and a hand-painted flatness rather than any pattern. The folded arms and hands should be readable as compact villager limb blocks, shaded just enough to show overlap and the front-crossed pose.",
+    "character": "A plain-minded, harmless nitwit look: humble, shabby and a little awkward, but still neatly assembled for the villager's trade skin. The mood is soft and comic rather than expressive or detailed.",
+    "layer_behavior": "This texture is an overlayer only; leave the rest of the underlying villager body empty wherever the overlay does not paint.",
+    "silhouette": "Preserve the small robe mass on the torso and the distinct crossed-limb shapes exactly where the model places them."
+  },
+  "preserve": [
+    "The texture is a villager profession skin overlay for the nitwit.",
+    "The robe occupies the torso layer region and the arms/hands stay in their fixed unfolded positions.",
+    "Large magenta empty areas remain transparent outside the painted overlay shapes."
+  ],
+  "avoid": [
+    "Do not add a hood, belt, pockets or any other garment parts not shown by the skin layout.",
+    "Do not paint the base villager body; this texture only carries the nitwit overlay pieces.",
+    "Do not introduce symbols, tools, trim or extra markings."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession/nitwit": {
+      "part": "folded arms",
+      "direction": "A compact pair of crossed arm shapes painted in dull olive cloth tones, with darker inner folds and slightly lighter worn outer planes; the form sits as a narrow front-facing limb overlay with no extra accessories. By part: folded arms: The arm overlay is a simple crossed-arm garment shape, painted in dull green cloth tones with angular folds and darker overlap shading; robe: The robe is a plain sleeveless villager tunic, broad and muted, with soft blocky shading and no pattern or trim; folded hands: The hands are a small tucked cluster in darker green-grey tones, shown as the compact lower part of the crossed pose."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The overlay reads as a simple robe or tunic rather than a clearly tailored garment."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d2c5fb66e73c63d6abef7cc3f5d35b22f70c841a61abded6d6203f5d9f9c845d",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "dbd6d579a34f4ce3d26a336f76a216d4194ad3c3682b553a4cc0fd13a09f7f7e",
+      "identity": "814828dfc78871f1235a79fe8f4ca95baf9fcd29a3fa166815dbd9270e6c56c5",
+      "art_direction": "15f2af6d2647711dabd854608cf806e35f8052aeabc8f0ccf55e3fea2cd630c9",
+      "preserve": "31ea98c28573e2df51c3561ce6a4e81b20359a3de3a41ef3ce251698d2ee7cf6",
+      "avoid": "5e900a95f11da6ef67a9a5bab1f22fcbf3c9c23758e6063b87ba5c7aa98b3853",
+      "faces": "08e0aee67a177d2bda744e437eacac5191a04839ed92824129afa7d17d4f0650",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "61cdd0c914970616c0ca02f2da1201232446d02d201dc2914858ead61e414a84"
+    }
+  }
+}

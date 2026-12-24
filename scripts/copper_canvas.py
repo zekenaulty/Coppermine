@@ -802,51 +802,75 @@ def paint(args):
     retire_rejected(plan, library, art, dry_run=args.dry_run, plan_name=plan_name)
     spent, count = library.spent()
     print(f"Library {library.root}: {count} paid requests so far, about ${spent:.2f}")
-    todo = []
-    for name, group in units(selected(plan, args.only, art)):
-        group = [entry for entry in group if paintable(entry, library, sources)]
-        if not group:
-            continue
-        label = f"sheet {name}" if name else group[0]["target"]
-        job, finisher = prepare(name, group, library, sources, words, art, repaint=args.out is None)
-        if job is None:
-            print(f"current {label}: every cell is painted from its present words")
-            continue
-        saved = library.raw(job)
-        if saved is not None:
-            if args.dry_run:
-                print(f"saved {label} (job {job.name()[:12]})")
-            else:
-                keep(finisher(saved), job, plan_name, library, sources, words, art, "master", args.out)
-            continue
-        if args.dry_run:
-            what = f"{len(job.tags['targets'])} cells" if "sheet" in job.tags else group[0]["kind"]
-            print(f"would paint {label} ({what}, {len(job.images)} images, job {job.name()[:12]})")
-            continue
-        todo.append((label, job, finisher))
-    allowed = []
-    for label, job, finisher in todo:
-        if len(allowed) >= args.max_requests:
-            print(f"stop: --max-requests {args.max_requests} reached before {label}")
-            break
-        if spent + 0.07 * (len(allowed) + 1) > args.budget:
-            print(f"stop: --budget ${args.budget:.2f} would be passed before {label}")
-            break
-        allowed.append((label, job, finisher))
-    paid, failed = 0, []
-    # Requests wait on the network, so several run side by side; masters are saved here, one at a time.
-    with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-        futures = {pool.submit(library.paint, job): (label, job, finisher) for label, job, finisher in allowed}
-        for future in as_completed(futures):
-            label, job, finisher = futures[future]
-            try:
-                saved, new = future.result()
-                paid += new
-                keep(finisher(saved), job, plan_name, library, sources, words, art, "painted" if new else "master",
-                     args.out)
-            except Exception as exc:  # one failed request never stops the run; its job keeps a pending marker
+    # Waves: a texture whose style anchor is painted in this run waits for it, so its request shows the new painting
+    # (#504: villager clothes painted beside a new base skin were anchored on the old one).
+    remaining, paid, failed, sent = list(units(selected(plan, args.only, art))), 0, [], 0
+    while remaining:
+        prepared = []
+        for name, group in remaining:
+            group = [entry for entry in group if paintable(entry, library, sources)]
+            if not group:
+                continue
+            label = f"sheet {name}" if name else group[0]["target"]
+            job, finisher = prepare(name, group, library, sources, words, art, repaint=args.out is None)
+            if job is None:
+                print(f"current {label}: every cell is painted from its present words")
+                continue
+            saved = library.raw(job)
+            if saved is not None:
+                if args.dry_run:
+                    print(f"saved {label} (job {job.name()[:12]})")
+                else:
+                    keep(finisher(saved), job, plan_name, library, sources, words, art, "master", args.out)
+                continue
+            prepared.append((name, group, label, job, finisher))
+        painting = {entry["target"] for _, group, *_ in prepared for entry in group}
+        todo, waiting = [], []
+        for name, group, label, job, finisher in prepared:
+            anchors = sorted({a for e in group for a in e.get("anchors", [])} - {e["target"] for e in group})
+            if any(a in failed for a in anchors):
                 failed.append(label)
-                print(f"failed {label}: {type(exc).__name__}: {exc}")
+                print(f"failed {label}: its anchor {', '.join(a for a in anchors if a in failed)} failed in this run")
+                continue
+            if any(a in painting for a in anchors):
+                waiting.append((name, group))
+                if args.dry_run:
+                    print(f"would paint {label} after its anchor {', '.join(a for a in anchors if a in painting)}")
+                continue
+            if args.dry_run:
+                what = f"{len(job.tags['targets'])} cells" if "sheet" in job.tags else group[0]["kind"]
+                print(f"would paint {label} ({what}, {len(job.images)} images, job {job.name()[:12]})")
+                continue
+            todo.append((label, job, finisher))
+        if args.dry_run:
+            break
+        allowed = []
+        for label, job, finisher in todo:
+            if sent + len(allowed) >= args.max_requests:
+                print(f"stop: --max-requests {args.max_requests} reached before {label}")
+                waiting = []
+                break
+            if spent + 0.07 * (len(allowed) + 1) > args.budget:
+                print(f"stop: --budget ${args.budget:.2f} would be passed before {label}")
+                waiting = []
+                break
+            allowed.append((label, job, finisher))
+        sent += len(allowed)
+        # Requests wait on the network, so several run side by side; masters are saved here, one at a time.
+        with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+            futures = {pool.submit(library.paint, job): (label, job, finisher) for label, job, finisher in allowed}
+            for future in as_completed(futures):
+                label, job, finisher = futures[future]
+                try:
+                    saved, new = future.result()
+                    paid += new
+                    keep(finisher(saved), job, plan_name, library, sources, words, art, "painted" if new else "master",
+                         args.out)
+                except Exception as exc:  # one failed request never stops the run; its job keeps a pending marker
+                    failed.append(label)
+                    print(f"failed {label}: {type(exc).__name__}: {exc}")
+        spent, _ = library.spent()
+        remaining = waiting
     spent, count = library.spent()
     print(f"{paid} new paid request(s); library total {count}, about ${spent:.2f}"
           + (f"; failed: {', '.join(failed)}" if failed else ""))
@@ -941,6 +965,11 @@ def variant_bases(library, sources, frame_sets=FRAME_SETS):
     return found
 
 
+def identical(one, other):
+    """Whether two game textures have the same size and pixels."""
+    return one.size == other.size and one.convert("RGBA").tobytes() == other.convert("RGBA").tobytes()
+
+
 def edition(image, record, size, source):
     """One master at one size. Sizes up to 128 get a light sharpening so forms read at game distance."""
     rgb = canvas.shrink(image.convert("RGB"), size, wrap=record["wrap"])
@@ -967,6 +996,15 @@ def painting(resource, library, sources, recolored, depth=0):
 
 
 ALTERNATES = ART / "alternates.json"
+TWINS = ART / "twins.json"  # textures that use another texture's painting: their game pixels are identical
+
+
+def twins(path=TWINS):
+    """{texture: the texture whose painting it uses}, from twins.json. A twin is left out of paint plans; the pack
+    writes it from its partner's painting, but only while the two game textures stay pixel-identical."""
+    if not Path(path).is_file():
+        return {}
+    return {k: v for k, v in json.loads(Path(path).read_text(encoding="utf-8")).items() if not k.startswith("_")}
 
 
 def _ref(name):
@@ -1150,6 +1188,23 @@ def pack(args):
         image.save(target)
         copy_meta(target_name, sources, out)
         written += 1
+    for target_name, partner in twins().items():
+        if (args.only and target_name not in args.only and partner not in args.only) \
+                or library.master_path(target_name).is_file() or not sources.has(target_name):
+            continue  # a texture painted in its own right wins over its twin's painting
+        found = painting(partner, library, sources, recolored)
+        target_source = sources.image(target_name)
+        if found is None:
+            continue
+        if not identical(target_source, sources.image(partner)):
+            print(f"twin {target_name} no longer matches {partner} in the game's pixels; left to the game")
+            continue
+        image = edition(found[0], found[1], target_source.width * args.size // 16, target_source)
+        target = out / Sources.entry(target_name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        image.save(target)
+        copy_meta(target_name, sources, out)
+        written += 1
     composed = 0
     for name, count in FRAME_SETS.items():
         first = f"{name}_00"
@@ -1170,7 +1225,23 @@ def pack(args):
     print(f"{written} textures at {args.size} px in {out}" + (f" ({composed} item frames composed)" if composed else "")
           + (f" ({len(variants)} variants share their family's painting)" if variants else "")
           + (f"; left to the game: {', '.join(skipped)}" if skipped else ""))
+    if getattr(args, "zip", None):
+        print(f"zipped {zip_pack(out, args.zip)}")
     return 0
+
+
+def zip_pack(folder, target):
+    """The pack folder as a resource-pack ZIP (pack.mcmeta at its root), written beside TARGET and moved into place
+    only when complete, so a game watching the folder never reads half a file."""
+    folder, target = Path(folder), Path(target)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    partial = target.with_name(target.name + ".partial")
+    with zipfile.ZipFile(partial, "w", zipfile.ZIP_DEFLATED) as archive:
+        for path in sorted(folder.rglob("*")):
+            if path.is_file():
+                archive.write(path, path.relative_to(folder).as_posix())
+    partial.replace(target)
+    return target
 
 
 def review(args):
@@ -1285,6 +1356,7 @@ def main(argv=None):
     p.add_argument("--no-variants", action="store_true", help="paint each near-identical variant from its own master")
     p.add_argument("--alternates-addon", action="store_true", help="instead: write only the weighted alternatives of "
                    "alternates.json, with their models and blockstates, as an add-on pack to place above the main one")
+    p.add_argument("--zip", metavar="FILE", help="also write the finished pack as this resource-pack ZIP")
     p = sub.add_parser("review")
     p.add_argument("out")
     p.add_argument("--only", nargs="+")

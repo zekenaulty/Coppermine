@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/zombie_villager/profession/fisherman",
+  "name": "Fisherman",
+  "family": "creatures.folk",
+  "materials": [
+    "organic",
+    "leather",
+    "skin"
+  ],
+  "identity": "Zombie villager fisherman profession skin: a villager head with a brimmed fisherman hat, a long robe, and both legs, with the zombie-villager layer adding weathered, tattered clothing coverage over the base figure. The hat sits on the head, the robe wraps the torso and upper legs, and the lower legs remain separate vertical shapes in the usual villager skin layout.",
+  "art_direction": {
+    "composition": "Flat unfolded character skin with clear head, hat, robe, leg and hat-rim regions; strong dark contouring at overlaps, broad midtone planes, and compact shadow blocks for the folded clothing. The fisherman theme reads through worn brown clothing, a simple work cap, and a practical rough-handed palette.",
+    "palette": "Earthy browns and ochres with muted tan highlights, dark umber shadows, and a few lighter straw-gold notes on the hat rim and head. Keep the zombie-villager layer desaturated and worn, with the base skin peeking through in sallow green-brown tones rather than bright flesh.",
+    "details": "Paint the head as a squat villager face area with subdued facial planes and a tired, work-worn look, while the hat is a darker brown cap shape sitting above it. The robe should be a plain fisherman garment with coarse folds and heavier shadowing down the front, and the legs should be dark, simple, and slightly muddy in tone.",
+    "character": "A utilitarian dockside fisherman with a blunt, weathered, almost scavenged feel rather than a neat uniform. The whole skin should feel damp, worn, and practical, like someone who hauls nets in cold light.",
+    "finish": "Use soft painted gradients inside each part, but keep edges crisp and legible for the model wrap. Let the hat rim read as a separate lighter band against the darker cap.",
+    "zombie_layer": "The overlaid zombie-villager wear should look frayed and dulled, not gory; preserve the readable clothing silhouette while making the fabric feel aged and bitten at the edges."
+  },
+  "preserve": [
+    "Head at the top of the skin layout, hat above the head, robe occupying the torso and upper-body region, and two separate legs at the bottom.",
+    "The fisherman hat silhouette with a distinct brim/rim region.",
+    "No new equipment, no added pockets, straps, tools, or facial accessories beyond the shown clothing and head shapes."
+  ],
+  "avoid": [
+    "Bright saturated cloth colours or ornamental trim.",
+    "Adding fishing rods, nets, hooks, or other props to the skin.",
+    "Turning the robe into armor or a jacket with hard plates."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/profession/fisherman": {
+      "part": "head",
+      "direction": "A villager-style head area with sallow organic skin tones, simple facial planes, and muted work-worn shading. The face is plain and readable, with no extra gear or markings beyond the head itself. By part: head: The head is the villager's face and upper skull area, painted as sallow organic skin with muted, tired features and soft shading; hat: The hat is the fisherman cap, a dark brown cloth piece sitting above the head with a worn, practical shape; left leg + right leg: The legs are both lower garments painted in dark, work-worn tones, simple and separate with no added gear; robe: The robe is the main torso clothing, a long coarse garment with brown folds and heavier shadowing; hat rim: The hat rim is the lighter brim band around the hat, a separate cloth edge in tan-brown tones."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact facial expression is not fully visible from the tiny source, so keep the head expression subdued and generic rather than specific."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6c53db3cc9c060fe01f5592b832c1ae46736b918c3ad3f08d0849a721adc357b",
+    "suggested_materials": [
+      "muddy_cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "7586eb3b343d541af021c2c78e0ada3d4ea5490a5b7ff61be302dbff3373a0b7",
+      "identity": "49174e1d4227bb0083b2ac451e4eaed915b9c44a5fe9d53ccd80aa1436d17ad1",
+      "art_direction": "212b87b20df9c70d7a38f41d5762782e0352d904cb62208ee7370301c79c07d3",
+      "preserve": "54086562cf5418839099270da3883b134001cbf5ef4c9faf94c266bb0f1585f7",
+      "avoid": "0b2e55bf75aaf7db2cac24e3add649133984ecd2a861d35c5050de2b69a0b055",
+      "faces": "d8d0b0ac16b8b7e76cf4b2ffd7d470e032ca5f37464de9171c2d13c8dbe7a123",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e4f939258991a1ace68b477921dc479ff3c0eba447b6a2e5bd444cdfcabfecd7"
+    }
+  }
+}

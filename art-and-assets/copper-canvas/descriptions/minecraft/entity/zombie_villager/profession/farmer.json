@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/zombie_villager/profession/farmer",
+  "name": "Farmer",
+  "family": "creatures.folk",
+  "materials": [
+    "wool",
+    "stained_timber",
+    "leather"
+  ],
+  "identity": "A zombie villager farmer profession overlay: a straw-like brimmed hat and a small apron/robe accent on the villager skin, arranged as a flat wearable layer. The hat sits above the head and the wide rim wraps around it; the robe piece is a compact lower garment accent.",
+  "art_direction": {
+    "composition": "Paint the layer as simple worn farmer gear with broad golden straw shapes and a small dark-brown cloth accent, leaving the base villager skin untouched wherever this overlay is absent. Keep the hat’s crown and brim clearly separated, with the brim reading as a thin ring and the robe as a narrow hanging patch.",
+    "palette": "Warm straw gold, muted ochre, and earthy brown with a few darker seam shadows and slightly brighter worn highlights on the raised edges.",
+    "details": "Keep the sprite sparse and readable: most of the texture stays empty so only the outfit pieces appear, with soft hand-painted shading and a little darker weight where parts overlap. Give the hat a woven, weathered feel rather than a solid metal or cloth helmet.",
+    "character": "A humble, tired farm-worker look: practical, sun-bleached, and slightly ragged, fitting a zombie villager without making the gear look clean or new.",
+    "wear_and_age": "Use uneven wear, slightly frayed edges, and darker creases to suggest a long-used farm outfit.",
+    "shape_clarity": "Make the brim read as a clear circular band and keep the crown compact so the profession is legible at a glance."
+  },
+  "preserve": [
+    "The texture is a profession overlay for a zombie villager farmer, not a full-body skin.",
+    "The hat crown sits above the head and the brim wraps around it as a distinct ring.",
+    "The robe piece stays a small lower garment accent and does not invent new clothing parts.",
+    "Large areas remain empty where the overlay does not paint pixels."
+  ],
+  "avoid": [
+    "Do not add tools, crops, pockets, straps, buttons, or extra badges.",
+    "Do not turn the hat into metal, leather armor, or a full hood.",
+    "Do not fill the whole canvas; preserve the sparse overlay layout."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/profession/farmer": {
+      "part": "hat crown",
+      "direction": "A compact top piece of the farmer hat painted as woven golden straw, with mottled ochre highlights and darker inner shading. It is a rounded cap-like form with no added openings or fittings. By part: hat: Woven farmer hat in straw gold, weathered and sun-faded, with a compact crown and a broad brim; robe: Small worn cloth/apron accent in dark brown earth tones, kept minimal and understated; hat rim: The broad straw brim, slightly darker underneath and lighter on top, forming the hat’s recognizable ring."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The robe accent is very minimal in the source layout, so its exact silhouette is slightly ambiguous beyond being a small lower garment patch."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bda84218f3d92fc3ceda931bbdc6c2d6a9442adbd79b4e08d55c90a87316d352",
+    "suggested_materials": [
+      "straw"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "a46f548c2ca2654920d615a98615d916b3c0991c5c0de8c5f28861f25d985201",
+      "identity": "abde2e4adf23f70a742950018d8309dde86897567d7237ffa1e40ec24835f209",
+      "art_direction": "6867062a81fe050015b762629a9e485eec90950079062bfe0407822f79cb331d",
+      "preserve": "d3af2db559b298b539b8e7ed63a80dea1a3f12c46acdec97732908ae90a3fe23",
+      "avoid": "bb8f25243b754532bd8d5b4b83768b8f0112a7580a9ad6e0e6e6dc53b44b0cae",
+      "faces": "d082c73f80c1d05cb3a8dd20c2cd40b0384db21a234d4a84592736549a093e40",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f98f85b8d509fdc71f1e7f97f851fcab4124fa16e61d6ddc370ce9538a01d24b"
+    }
+  }
+}

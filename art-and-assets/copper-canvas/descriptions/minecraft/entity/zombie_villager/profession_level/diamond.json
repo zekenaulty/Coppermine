@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/zombie_villager/profession_level/diamond",
+  "name": "Diamond",
+  "family": "creatures.folk",
+  "materials": [
+    "wool"
+  ],
+  "identity": "Diamond profession overlay for a zombie villager: a tiny robe-layer skin texture that only paints the garment pieces on top of the base zombie villager model.",
+  "art_direction": {
+    "composition": "A minimal robe overlay with almost no coverage, leaving the underlying body texture empty everywhere except a small marked garment patch. Keep the painted area as a compact cloth emblem on the robe layer, not as a full outfit.",
+    "palette": "Use pale icy turquoise, seafoam blue-green, and a touch of frosty white, with soft hand-painted shading and a cool luminous feel. The rest of the layer stays transparent.",
+    "details": "The sprite is nearly entirely empty alpha, with one tiny robe marking placed low in the texture sheet. Paint it as a small cloth insignia or stitched accent on the robe layer, crisp and restrained, with no extra ornaments.",
+    "character": "Make it feel like a rare, enchanted profession garment: understated, clean, and coldly brilliant rather than decorative.",
+    "finish": "Keep the painted region compact and precise, with gentle shading and no texture noise outside the tiny garment patch.",
+    "transparency": "Everything not part of the robe layer must remain fully transparent."
+  },
+  "preserve": [
+    "This is a zombie villager profession overlay texture.",
+    "Only the robe layer is painted; the base body remains empty in this texture.",
+    "The usable paint is confined to a very small patch near the lower-left area of the atlas.",
+    "The texture has no additional markings, openings, parts, or full-coverage clothing shapes."
+  ],
+  "avoid": [
+    "Do not turn this into a full robe, apron, or tunic.",
+    "Do not add symbols, seams, trim, or accessories that are not present.",
+    "Do not fill the empty canvas or introduce a background."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/profession_level/diamond": {
+      "part": "robe layer accent",
+      "direction": "A tiny turquoise-and-ice robe patch with soft cool shading, occupying only a very small area of the overlay sheet while the rest remains transparent. By part: robe: A minimal profession robe overlay painted in pale aqua, cyan, and frosty white, reading as a tiny enchanted cloth accent with the rest of the robe layer empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is so sparse that the exact garment geometry is ambiguous; treat the marked area as a tiny robe accent rather than a readable full piece."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0c2a48ccb53d0fd343f83e6d6234ed913f4c0f510cde0baa80163161ebcc80f8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "21c9d9094df9f8022db1d1c379392f2e4429cc08024ba9761300e669d99469ba",
+      "art_direction": "b54ca22badf24398ef897fe67337a3567d4185ec4b8b74bf0705935b2d671b77",
+      "preserve": "8de7ec09800d7d787d7b8e628617aa90f771c50cd73e7c487c828e925772d5fe",
+      "avoid": "fa7318006d545d7f1ea71dc579b78c8d140749632dad4561c987ee2443d96a64",
+      "faces": "ecfbd7758a180c29e0358e0245a3ceb685721859fb20e8271b0211cc61ec707a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "03a1c24f759bf348aacf1f1411e8eb43ceaee9991ef25422647003ec04955b41"
+    }
+  }
+}
