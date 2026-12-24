@@ -23,6 +23,7 @@ The first run was a blind before/after test of #454. McBotty identified the fixe
 | `framediff.py` | Pixel diffs between frames. |
 | `blind.py` | Random labels with a sealed mapping. |
 | `rcon.py` | A loopback RCON client for scenarios that read or set up the server's side. |
+| `server_memory.py` | Samples a QA server's JVM during a run (heap, GC pauses, working set, TPS) and summarises it by phase. |
 | `coppermine_client.py` | The Coppermine glue: build revisions into play jars, and prepare and launch QA clients. |
 | `template/` | The QA client's starting `options.txt` and bridge config. |
 | `scenarios/` | Scripted checks, one file each. |

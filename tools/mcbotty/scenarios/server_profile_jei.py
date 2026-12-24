@@ -62,7 +62,7 @@ SORT_OPTION = "key_key.coppermine.sort_hovered:"
 def sort_binding(game_dir):
     options = Path(game_dir) / "options.txt"
     lines = options.read_text(encoding="utf-8").splitlines() if options.is_file() else []
-    return next((line[len(SORT_OPTION):] for line in lines if line.startswith(SORT_OPTION)), "default (R)")
+    return next((line[len(SORT_OPTION):] for line in lines if line.startswith(SORT_OPTION)), "default")
 
 
 def unbind(game_dir):
