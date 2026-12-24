@@ -357,9 +357,13 @@ public final class NearbyWildsHomes {
         for (var job : jobs(level.getServer())) if (job.level == level) {
             for (var candidate : job.active) {
                 // If the budget is exhausted, reject unproven terrain at the normal safety check.
-                if (job.snapshots >= FRESH_LIMIT || !candidate.captures(pos)) continue;
+                if (!candidate.captures(pos)) continue;
+                if (job.snapshots >= FRESH_LIMIT) { job.uncaptured++; continue; }
                 if (snapshot == null) snapshot = Snapshot.capture(chunk);
-                if (candidate.fresh.putIfAbsent(pos.toLong(), snapshot) == null) job.snapshots++;
+                if (candidate.fresh.putIfAbsent(pos.toLong(), snapshot) == null) {
+                    job.snapshots++;
+                    job.captured++;
+                }
             }
         }
     }
@@ -390,8 +394,9 @@ public final class NearbyWildsHomes {
             job.release();
             active.remove(job);
             if (job.outcome.equals("Error")) job.tell("Wilds search failed. Ask an operator to check the server log.");
-            LogUtils.getLogger().info("Wilds search finished: outcome={}, candidates={}, elapsedMs={}, rejections={}",
-                job.outcome, job.examined.size(), (System.nanoTime() - job.started) / 1_000_000, job.rejections);
+            LogUtils.getLogger().info("Wilds search finished: kind={}, outcome={}, candidates={}, elapsedMs={}, rejections={}, captured={}, uncaptured={}, phases={}",
+                job.kind(), job.outcome, job.examined.size(), (System.nanoTime() - job.started) / 1_000_000, job.rejections,
+                job.captured, job.uncaptured, job.timings);
             LogUtils.getLogger().debug("Wilds candidate outcomes: dimension={}, owner={}, coordinates={}",
                 job.level.dimension().location(), job.owner, job.candidateOutcomes);
         }
@@ -470,6 +475,18 @@ public final class NearbyWildsHomes {
         Phase(String label) { this.label = label; }
     }
 
+    /** Where one phase's time went, over every candidate that entered it. Candidates overlap, so sums can pass the elapsed time. */
+    static final class Timing {
+        /** Chunk loads that finished, and those given up on. */
+        int loaded, unfinished;
+        long loadNanos, checkNanos;
+
+        @Override public String toString() {
+            return "{loaded=" + loaded + ", unfinished=" + unfinished + ", loadMs=" + loadNanos / 1_000_000
+                + ", checkMs=" + checkNanos / 1_000_000 + "}";
+        }
+    }
+
     private record Snapshot(int minY, List<PalettedContainer<BlockState>> sections) {
         static Snapshot capture(LevelChunk chunk) {
             var sections = new ArrayList<PalettedContainer<BlockState>>();
@@ -505,7 +522,10 @@ public final class NearbyWildsHomes {
         int plots;
         final LinkedHashSet<Long> examined = new LinkedHashSet<>();
         final Map<String, Integer> rejections = new java.util.TreeMap<>();
+        final Map<Phase, Timing> timings = new java.util.EnumMap<>(Phase.class);
         final long started = System.nanoTime();
+        /** Fresh chunk copies taken, and those refused because the copy allowance was used up. */
+        int captured, uncaptured;
         int ticketBudget;
         int candidateIndex;
         int rejected;
@@ -538,6 +558,22 @@ public final class NearbyWildsHomes {
         }
 
         ServerPlayer player() { return playerId == null ? null : level.getServer().getPlayerList().getPlayer(playerId); }
+
+        String kind() { return reserve ? "reserve" : cloneOrigin == null ? "founding" : move ? "move" : "preview"; }
+
+        Timing timing(Phase phase) { return timings.computeIfAbsent(phase, ignored -> new Timing()); }
+
+        /** Runs the check, and counts its time and the wait for its chunks against the phase the candidate was in. */
+        boolean timed(Candidate slot, Predicate<Candidate> valid) {
+            var timing = timing(slot.phase);
+            slot.endLoad(true);
+            long start = System.nanoTime();
+            try {
+                return valid.test(slot);
+            } finally {
+                timing.checkNanos += System.nanoTime() - start;
+            }
+        }
 
         /** Give a warm destination exclusive first refusal before starting any new generation. */
         void openPrepared(Prepared entry) {
@@ -654,7 +690,7 @@ public final class NearbyWildsHomes {
                         if (slot.phase == Phase.RESERVE) returnPrepared();
                         slot.done = true;
                     }
-                } else if (slot.loaded() && valid.test(slot)) {
+                } else if (slot.loaded() && timed(slot, valid)) {
                     for (var other : active) if (other != slot) {
                         candidateOutcomes.put(other.candidate.toLong(), "Another candidate won");
                         other.release();
@@ -747,6 +783,8 @@ public final class NearbyWildsHomes {
             long deadline;
             long phaseStart;
             long settled;
+            /** Waiting for this phase's chunks. */
+            boolean loading;
             boolean done;
 
             Candidate(ChunkPos candidate) { this.candidate = candidate; }
@@ -764,7 +802,17 @@ public final class NearbyWildsHomes {
                 }
             }
 
+            void endLoad(boolean finished) {
+                if (!loading) return;
+                loading = false;
+                var timing = timing(phase);
+                timing.loadNanos += System.nanoTime() - phaseStart;
+                if (finished) timing.loaded++;
+                else timing.unfinished++;
+            }
+
             void requestChunks(Phase nextPhase, List<ChunkPos> chunks) {
+                endLoad(false);
                 var next = new LinkedHashSet<>(chunks);
                 var iterator = tickets.iterator();
                 while (iterator.hasNext()) {
@@ -778,6 +826,7 @@ public final class NearbyWildsHomes {
                 phase = nextPhase;
                 deadline = level.getGameTime() + PHASE_TICKS;
                 phaseStart = System.nanoTime();
+                loading = true;
                 settled = 0;
             }
 
@@ -999,6 +1048,7 @@ public final class NearbyWildsHomes {
             }
 
             void release() {
+                endLoad(false);
                 var shared = tickets(level.getServer());
                 for (var pos : tickets) shared.drop(level.dimension(), pos);
                 tickets.clear();
