@@ -29,7 +29,7 @@ The cases where a stack is carried were run twice. The first run didn't compare 
 
 ## Not covered
 - **Real latency.** Everything ran over loopback.
-- **Dragging** (#553) and **JEI's own buttons** (#555).
+- **Dragging with two players** ([one player's drags](../belt-drag-553/README.md) were checked later, #553) and **JEI's own buttons** (#555).
 - **Two players at a refinery, or with automation running.** Only a table with a Barrel Drawer was shared.
 - **Reaching another player's worn belt.** Not tried.
 - **Large counts on screen.** McBotty reads at most one stack per cell, so 128 and 256 were checked on the server only.

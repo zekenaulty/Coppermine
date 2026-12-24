@@ -14,4 +14,4 @@ McBotty on main `4d32e664` in a Linux cloud container, 1280x720, GUI scale 2, si
 | Then close the screen | the stack is back in the belt and the bag is empty |
 
 - **Lower Belt tab:** judged from the frames, because the bridge can't read its cells.
-- **Not checked:** dragging the thumb, because McBotty can't drag inside a screen. Also the Belt task's own filter panel, hiding a whole mod, other GUI scales and networked play.
+- **Not checked:** dragging the thumb, which was [checked later](../belt-drag-553/README.md). Also the Belt task's own filter panel, hiding a whole mod, other GUI scales and networked play.

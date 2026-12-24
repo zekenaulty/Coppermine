@@ -3,8 +3,8 @@
 python scenarios/belt_panels.py --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR
 Start it in belt_reach.py's world, on an X display bigger than 1280x720 with no window manager (Xvfb), DISPLAY set.
 A worn belt holds 27 colours of wool and concrete on its first page and seven other items on its second.
-  scroll  on the Workbench: click the track and turn the wheel over the bar. The page follows each time. The bridge can't
-          drag inside a screen, so the thumb is never dragged.
+  scroll  on the Workbench: click the track and turn the wheel over the bar. The page follows each time.
+          belt_drag.py drags the thumb.
           With an item on the cursor nothing turns. P-lower frames show the same bar on Engines' lower Belt tab, whose
           cells the bridge can't read
   filter  open Filters, choose Building: only, then hide, then any. Done keeps the choice, closing and reopening the

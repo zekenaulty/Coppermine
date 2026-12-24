@@ -122,8 +122,10 @@ class Session:
                 raise NoDrag(f"{step}: the button went up before the release ({self.held()['ended']})")
             self.act(step, "mouse", "up", "--x", points[-1][0], "--y", points[-1][1], "--button", button)
         except BaseException as error:
-            hold = self.held()
-            self.act(step, "release-all")
+            try:
+                hold = self.held()
+            finally:
+                self.act(step, "release-all")
             if isinstance(error, SystemExit) and not isinstance(error, NoDrag) and hold["ended"] not in ("", "released"):
                 raise NoDrag(f"{step}: the button went up before the release ({hold['ended']})") from error
             raise

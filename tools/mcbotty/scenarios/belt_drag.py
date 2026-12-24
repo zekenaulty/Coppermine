@@ -7,7 +7,8 @@ Session.drag: one press, movement with the button held over several ticks, one r
           cells, three empty supply cells, and two crafting cells with two supply cells. Each round starts clean. It
           checks every cell, the carried rest, and that all ten are still there after closing and reopening the screen
   cancel  a press and release without movement: no drag event, and Session.drag must refuse it. A drag stopped half way,
-          then ordinary clicks on the same screen. A drag whose screen closes under it
+          then ordinary clicks on the same screen. A press nobody releases, which the bridge ends after 30 seconds, then
+          ordinary clicks. A drag whose screen closes under it
   bar     a belt with its own blocks on each of four pages: the thumb goes down in steps, past the end, back up past
           the top, and is let go. The page must follow at each step and must ignore movement after the release
 Frames: D-*.png, taken while the button is held. drag-PARTS.json holds every row.
@@ -127,7 +128,7 @@ def control(session, rows):
     except ui.NoDrag:
         refused = True
     time.sleep(0.5)
-    held = session.status()["mouse"]["screen_hold"]
+    held = session.held()
     # An ordinary press and release still sets the whole stack down, as a click does.
     rows["control: press and release only"] = {"drag_events": held["drag_events"], "refused": refused, "cells": cells(session),
                                                "pass": refused and held["drag_events"] == 0 and cells(session) == {1: COUNT}}
@@ -149,7 +150,7 @@ def cancel(session, rows):
     except Stop:
         pass
     time.sleep(0.5)
-    hold = session.status()["mouse"]["screen_hold"]
+    hold = session.held()
     before = cells(session)
     rest = put_down(session, spare)  # the next ordinary click
     click(session, *slot_at(session, spare))
@@ -161,6 +162,18 @@ def cancel(session, rows):
                                         "one_by_right_click": one, "total": total,
                                         "pass": hold["held_button"] == -1 and before == {1: 1, 2: 1} and rest == 8 and one == 1 and total == COUNT}
     clean(session)
+    x, y = slot_at(session, 1)
+    session.act("timeout", "mouse", "hold", "--x", x, "--y", y)
+    deadline = time.monotonic() + 45
+    while session.held()["held_button"] != -1 and time.monotonic() < deadline:
+        time.sleep(1)
+    hold = session.held()
+    landed = cells(session)
+    click(session, x, y)
+    moved = put_down(session, spare)
+    rows["cancel: nobody lets go"] = {"ended": hold["ended"], "cells": landed, "moved_by_clicks": moved,
+                                      "pass": hold["ended"] == "timeout" and landed == {1: COUNT} and moved == COUNT}
+    clean(session)
     lost = ""
     try:
         session.drag("closing", [slot_at(session, i) for i in (1, 2, 3)],
@@ -168,7 +181,7 @@ def cancel(session, rows):
     except ui.NoDrag as error:
         lost = str(error)
     time.sleep(0.5)
-    hold = session.status()["mouse"]["screen_hold"]
+    hold = session.held()
     inventory_key(session)
     total = sum(cells(session).values())
     first = next(iter(cells(session)))
