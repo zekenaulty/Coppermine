@@ -257,7 +257,7 @@ public final class StationPlayerInventoryGameTests {
     @GameTest(template="test_room",timeoutTicks=40)
     public static void closingReturnsHeldBeltStockAndOnlyThatStock(GameTestHelper h) {
         for(var surface:List.of("supplies","lower tab","belt workbench"))
-            for(var ending:List.of("bag full","merged","from the bag","belt gone","belt full")) {
+            for(var ending:List.of("bag full","merged","put down and collected","from the bag","belt gone","belt full")) {
                 var b=new ProjectTableGameTests.Bench(h);var belt=belt(b.p,1);var bag=b.p.getInventory();String at=surface+", "+ending;
                 if(surface.equals("belt workbench"))
                     h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),b.p)==1,"fixture table did not fit");
@@ -277,6 +277,12 @@ public final class StationPlayerInventoryGameTests {
                 switch(ending){
                     case "bag full"->{for(int i=0;i<36;i++)bag.setItem(i,new ItemStack(Items.COBBLESTONE,64));inBelt=40;inBag=0;}
                     case "merged"->{m.setCarried(new ItemStack(Items.DIAMOND,50));inBelt=40;inBag=10;}
+                    case "put down and collected"->{
+                        bag.setItem(1,new ItemStack(Items.DIAMOND,5));
+                        m.clicked(hotbar,1,ClickType.PICKUP,b.p);m.clicked(hotbar+2,0,ClickType.PICKUP_ALL,b.p);
+                        h.assertTrue(m.getCarried().getCount()==45&&bag.countItem(Items.DIAMOND)==0,at+": the double-click did not collect");
+                        inBelt=39;inBag=6;
+                    }
                     case "from the bag"->{
                         m.clicked(hotbar,0,ClickType.PICKUP,b.p);m.clicked(hotbar,0,ClickType.PICKUP,b.p);
                         h.assertTrue(m.getCarried().getCount()==40,at+": the bag click failed");

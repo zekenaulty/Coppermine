@@ -442,6 +442,7 @@ public final class StationPlayerInventory {
 
     /** Called before the parent's native click handling, including number-key/offhand swaps from another slot. */
     public boolean clicked(int index,int button,ClickType type,Player player){
+        trimBorrowed(); // Vanilla shrinks and grows the cursor in place. See the last click's decrease before this one can hide it.
         if(index>=0&&(index>=menu.slots.size()||!menu.getSlot(index).isActive()))return true;
         if(index>=0&&type==ClickType.PICKUP&&(button==0||button==1)&&wornBelt(menu.getSlot(index))){
             var carried=menu.getCarried();

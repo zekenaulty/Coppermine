@@ -50,11 +50,12 @@ public abstract class StationInventoryMenu extends AbstractContainerMenu impleme
         countsHeld = false;
     }
 
-    /** Every refill of the cursor passes here, so the loan ends on whatever emptied or replaced it first (#542). */
+    /** Every refill of the cursor passes here, so the loan follows whatever emptied, shrank or replaced it (#542). */
     @Override public void setCarried(net.minecraft.world.item.ItemStack stack) {
         var panel = playerInventory();
         if (panel != null) panel.trimBorrowed();
         super.setCarried(stack);
+        if (panel != null) panel.trimBorrowed();
     }
 
     /** Belt stock still on the cursor goes home before vanilla hands the rest to the player (#542). */

@@ -3,6 +3,8 @@
 python scenarios/belt_carry.py --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR [SURFACE ...]
 Start it in belt_reach.py's world. Rows and counting follow belt_gestures.py: each starts with exactly 64 dirt in the belt,
 on the Workbench or on the lower Belt tab of Engines, and passes when the bag, the belt and anything dropped hold 64 again.
+  escape      carry the 64 and press Escape: all 64 go back to the belt (#542)
+  escape_full the same with a full bag
   wheel       scroll up and down over the cell, with and without Shift, nothing carried
   spread      carry the 64, drag them with the left button over three belt cells
   ones        the same with the right button
