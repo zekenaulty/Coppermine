@@ -1,4 +1,14 @@
 {
+  "fanworks.lava_trial": "fan_blast",
+  "fanworks.wash_trial": "fan_wash",
   "fieldwork.kiln": "kiln",
-  "hydraulics.gear_train": "gear_train"
+  "fieldwork.survey": "survey",
+  "hydraulics.gear_train": "gear_train",
+  "hydraulics.geared_line": "geared_line",
+  "hydraulics.heavy_line": "heavy_line",
+  "quarryworks.mill_trial": "quarry_mill",
+  "quarryworks.roll_trial": "quarry_rolls",
+  "quarryworks.solar_foundry": "solar_array",
+  "resonance.return_trip": "return_freight",
+  "toolmaking.golemwork": "golemwork"
 }

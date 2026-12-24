@@ -125,18 +125,61 @@ class Authoring(unittest.TestCase):
         with unittest.mock.patch.object(quests, "REWARDS", path):
             bundles = quests.compile_bundles(self.book, self.data)
         normal, desc = self.glance(bundles["normal"][0])
-        self.assertEqual(normal, ["Do: Reach the marker.", "Claim here, once per team: 2 × Chest.",
-                                  "Covers for this Integrated Kiln: 2 × Chest.",
+        self.assertEqual(normal, ["Do: Reach the marker.", "Rewards (once per team): 2\u00a0×\u00a0Chest.",
+                                  "Covers for this Integrated Kiln: 2\u00a0×\u00a0Chest.",
                                   "Still to supply: Furnace. JEI shows how each is made.",
                                   "Opens for you: Integrated Kiln at the Project Table.", "Why: One block."])
         # The story follows the glance, unchanged.
-        self.assertEqual(desc[len(normal):], ["", "Reach the marker."])
+        self.assertEqual(desc[len(normal):], ["", "", "Reach the marker."])
         expert, _ = self.glance(bundles["expert"][0])
         self.assertIn("Covers for this Integrated Kiln: Chest.", expert)
         self.assertIn("Still to supply: Furnace, Pressure Frame. JEI shows how each is made.", expert)
         self.assertIn("Not used by this recipe: Chest.", expert)
         easy, _ = self.glance(bundles["easy"][0])
         self.assertEqual(easy, normal)
+
+    def test_a_glance_without_rewards_adds_no_claim_line(self):
+        self.q["glance"] = {"benefit": "A place to start."}
+        lines, _ = self.glance(quests.compile_bundles(self.book, self.data)["normal"][0])
+        self.assertFalse([line for line in lines if line.startswith(("Claim", "Rewards"))])
+
+    def test_quantities_and_machine_tiers_read_as_one_name(self):
+        names = {}
+        self.assertEqual(quests.amounts({"minecraft:chest": 3, "create:crushing_wheel": 1}, names),
+                         "3\u00a0×\u00a0Chest, Crushing Wheel")
+        plans = ["mod:master_battery", "mod:reinforced_battery", "mod:heavy_mill", "mod:advanced_heavy_mill", "mod:advanced_lamp"]
+        self.assertEqual(quests.plan_names(plans, names),
+                         ["Battery (Reinforced, Master)", "Heavy Mill (also Advanced)", "Advanced Lamp"])
+
+    def test_automatic_gains_follow_the_games_own_milestones(self):
+        marks = quests.builder_marks()
+        self.assertGreater(len(marks), 40)
+        self.assertIsNone(quests.milestone_gain("coppermine:tools/graded", quests.RES))
+        self.assertEqual(quests.milestone_gain("coppermine:field/kiln", quests.RES),
+                         "16 builder marks, 10 XP and an engineering dividend, once per player.")
+        # An achievement that pays its own XP pays no milestone XP on top.
+        self.assertEqual(quests.milestone_gain("coppermine:quarry/roll_trial", quests.RES),
+                         "16 builder marks, 20 XP and an engineering dividend, once per player.")
+
+    def test_every_approved_card_has_a_summary_and_says_what_to_do(self):
+        for chapter in quests.approved(quests.CHAPTERS):
+            for q in chapter["quests"]:
+                with self.subTest(card=chapter["id"] + "." + q["id"]):
+                    g = q.get("glance", {})
+                    self.assertTrue(g.get("benefit"))
+                    self.assertTrue(g.get("info") or all(t.get("title") for t in q["tasks"]))
+                    self.assertFalse([t["title"] for t in q["tasks"] if t.get("title", "").endswith(".")])
+
+    def test_a_card_whose_achievement_pays_xp_says_so(self):
+        for chapter in quests.approved(quests.CHAPTERS):
+            for q in chapter["quests"]:
+                for t in q["tasks"]:
+                    path = quests.RES / "coppermine/advancement" / (t.get("value", "").split(":")[-1] + ".json")
+                    if t["type"] != "advancement" or not path.is_file():
+                        continue
+                    if xp := quests.load(path).get("rewards", {}).get("experience"):
+                        told = " ".join(q["glance"].get("gains", []) + [quests.milestone_gain(t["value"], quests.RES) or ""])
+                        self.assertIn(f"{xp} XP", told, q["id"])
 
     def test_a_glance_cannot_name_a_missing_plan_or_change_its_lesson_by_profile(self):
         self.plan("normal", ["C"], {"C": {"item": "minecraft:chest"}})

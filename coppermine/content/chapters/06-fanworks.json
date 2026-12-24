@@ -13,10 +13,12 @@
       "x": -2,
       "y": -1,
       "optional": true,
+      "glance": {"builds": "hydraulic_washing_chamber", "lesson": "fan_wash", "benefit": "Washed fines give twice the metal."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:fanworks/water_trial"
+          "value": "coppermine:fanworks/water_trial",
+          "title": "Use paper on a depot where a fan has washed metal fines"
         }
       ],
       "rewards": [
@@ -41,10 +43,12 @@
       "x": 1,
       "y": -1,
       "optional": true,
+      "glance": {"benefit": "One block does the washing of a whole fan stand."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:fanworks/made_chamber"
+          "value": "coppermine:fanworks/made_chamber",
+          "title": "Take a finished Hydraulic Washing Chamber from a Project Table"
         }
       ],
       "requires": [
@@ -68,10 +72,12 @@
       "x": -2,
       "y": 1,
       "optional": true,
+      "glance": {"builds": "thermal_exchanger", "lesson": "fan_blast", "benefit": "Lava and a fan smelt without using up coal."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:fanworks/lava_trial"
+          "value": "coppermine:fanworks/lava_trial",
+          "title": "Use paper on a depot where a fan has blasted sand into glass"
         }
       ],
       "rewards": [
@@ -95,10 +101,12 @@
       "x": 1,
       "y": 1,
       "optional": true,
+      "glance": {"benefit": "Your kiln can smelt from a bucket of lava instead of coal."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:fanworks/made_exchanger"
+          "value": "coppermine:fanworks/made_exchanger",
+          "title": "Take a finished Thermal Exchanger from a Project Table"
         }
       ],
       "requires": [

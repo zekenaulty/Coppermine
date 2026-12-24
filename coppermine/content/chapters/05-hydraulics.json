@@ -17,6 +17,7 @@
       "icon": "create:water_wheel",
       "x": -4,
       "y": 0,
+      "glance": {"benefit": "The two gauges show a drive’s speed and how much load it can carry."},
       "tasks": [
         {
           "type": "advancement",
@@ -89,6 +90,7 @@
         "Gearing leaves the same SU budget. If the line stops when you attach a machine, disconnect that load and check the gauge. Slow the machine’s branch or add wheel capacity.",
         "For a network that crosses chunks, keep its generators loaded while taking a reading. A passing gauge also records the turning wheels. On a server with a lower speed limit, use the last doubling at or below the cap."
       ],
+      "glance": {"lesson": "geared_line", "benefit": "A fast shaft runs machines sooner, and a water mill packs that drive into one block."},
       "tasks": [
         {
           "type": "advancement",
@@ -118,6 +120,7 @@
       "requires": [
         "hydraulics.geared_line"
       ],
+      "glance": {"benefit": "One block replaces four wheels and their gearing, at any speed you choose."},
       "tasks": [
         {
           "type": "advancement",
@@ -146,6 +149,7 @@
       "requires": [
         "hydraulics.first_turn"
       ],
+      "glance": {"lesson": "heavy_line", "benefit": "Large wheels carry twice the load of ordinary ones."},
       "tasks": [
         {
           "type": "advancement",
@@ -173,6 +177,7 @@
       "requires": [
         "hydraulics.heavy_line"
       ],
+      "glance": {"benefit": "It carries twice the load of a Compact Water Mill."},
       "tasks": [
         {
           "type": "advancement",
@@ -200,6 +205,7 @@
       "requires": [
         "hydraulics.geared_line"
       ],
+      "glance": {"benefit": "Your water mill can now drive real work wherever there is a channel."},
       "tasks": [
         {
           "type": "advancement",
@@ -220,10 +226,12 @@
       "x": 4,
       "y": -3,
       "optional": true,
+      "glance": {"benefit": "A sealed mill needs no stream, so it can go anywhere."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:hydraulics/advanced_compact_mill"
+          "value": "coppermine:hydraulics/advanced_compact_mill",
+          "title": "Take a finished Advanced Compact Water Mill from a Project Table"
         }
       ],
       "facts": [
@@ -245,10 +253,12 @@
       "x": 6.5,
       "y": -3,
       "optional": true,
+      "glance": {"benefit": "It gives four times the capacity of an Advanced mill in one block."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:hydraulics/industrial_compact_mill"
+          "value": "coppermine:hydraulics/industrial_compact_mill",
+          "title": "Take a finished Industrial Compact Water Mill from a Project Table"
         }
       ],
       "facts": [
@@ -270,10 +280,12 @@
       "x": 4,
       "y": 2.5,
       "optional": true,
+      "glance": {"benefit": "Two of these sealed mills run an Advanced Refinery at full speed."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:hydraulics/advanced_heavy_mill"
+          "value": "coppermine:hydraulics/advanced_heavy_mill",
+          "title": "Take a finished Advanced Heavy Water Mill from a Project Table"
         }
       ],
       "facts": [
@@ -295,10 +307,12 @@
       "x": 6.5,
       "y": 2.5,
       "optional": true,
+      "glance": {"benefit": "One block runs a refinery and four Assembly Golems at full speed."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:hydraulics/industrial_heavy_mill"
+          "value": "coppermine:hydraulics/industrial_heavy_mill",
+          "title": "Take a finished Industrial Heavy Water Mill from a Project Table"
         }
       ],
       "facts": [

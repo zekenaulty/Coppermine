@@ -18,6 +18,7 @@
       "icon": "coppermine:stone_hammer",
       "x": -3,
       "y": -2,
+      "glance": {"benefit": "Gravel and sand start your soil, and gravel later gives the first metal fines."},
       "tasks": [{"type": "item", "value": "minecraft:gravel", "count": 8, "title": "Collect 8 gravel"}]
     },
     {
@@ -32,6 +33,7 @@
       "x": -1,
       "y": -2,
       "requires": ["homestead.hammer"],
+      "glance": {"benefit": "Sand is half of the mix for soil, and it melts into glass."},
       "tasks": [{"type": "item", "value": "minecraft:sand", "count": 8, "title": "Collect 8 sand"}]
     },
     {
@@ -45,6 +47,7 @@
       "icon": "minecraft:composter",
       "x": 3,
       "y": -2,
+      "glance": {"benefit": "A composter turns spare greens into the bone meal that soil needs."},
       "tasks": [{"type": "item", "value": "minecraft:composter", "title": "Craft a composter"}]
     },
     {
@@ -59,6 +62,7 @@
       "x": 1,
       "y": -2,
       "requires": ["homestead.sand"],
+      "glance": {"benefit": "Dirt gives you room to plant, and fills your first pots."},
       "tasks": [{"type": "item", "value": "minecraft:dirt", "count": 24, "title": "Hold 24 dirt"}]
     },
     {
@@ -73,6 +77,7 @@
       "icon": "minecraft:wheat",
       "x": -3,
       "y": 0,
+      "glance": {"benefit": "Wheat feeds you and weaves your first Fiber Mesh."},
       "tasks": [{"type": "item", "value": "minecraft:wheat", "count": 16, "title": "Collect 16 wheat"}]
     },
     {
@@ -86,6 +91,7 @@
       "icon": "minecraft:sugar_cane",
       "x": -1,
       "y": 0,
+      "glance": {"benefit": "Cane makes the paper for maps, books and passenger rides."},
       "tasks": [{"type": "item", "value": "minecraft:sugar_cane", "count": 16, "title": "Collect 16 sugar cane"}]
     },
     {
@@ -101,6 +107,7 @@
       "icon": "minecraft:oak_sapling",
       "x": 1,
       "y": 0,
+      "glance": {"benefit": "A replanted grove keeps you in planks, sticks and charcoal."},
       "tasks": [{"type": "item", "value": "minecraft:oak_log", "count": 32, "title": "Collect 32 oak logs"}]
     },
     {
@@ -114,6 +121,7 @@
       "icon": "coppermine:spring",
       "x": 3,
       "y": 0,
+      "glance": {"benefit": "A Spring gives endless water wherever you place it."},
       "tasks": [{"type": "item", "value": "coppermine:spring", "count": 2, "title": "Hold 2 Springs"}]
     },
     {
@@ -128,6 +136,7 @@
       "icon": "coppermine:crop_pot",
       "x": 1,
       "y": 2,
+      "glance": {"benefit": "Pots grow crops and trees indoors, and a Gardener Golem is built from one of each."},
       "tasks": [
         {"type": "item", "value": "coppermine:crop_pot", "title": "Craft a Crop Pot"},
         {"type": "item", "value": "coppermine:tree_pot", "title": "Craft a Tree Pot"}
@@ -144,6 +153,7 @@
       "x": -3,
       "y": 2,
       "optional": true,
+      "glance": {"benefit": "A companion lost with its packed body can still be brought back."},
       "tasks": [{"type":"advancement","value":"coppermine:homestead/companion_lost","title":"A soulbound companion was lost"}]
     },
     {
@@ -158,6 +168,7 @@
       "y": 2,
       "optional": true,
       "requires": ["homestead.companion_bond"],
+      "glance": {"benefit": "Your companion returns with its workshop, supplies and fitted equipment."},
       "tasks": [{"type":"advancement","value":"coppermine:homestead/companion_reclaimed","title":"Reclaim one lost companion"}]
     },
     {
@@ -172,6 +183,7 @@
       "x": 3,
       "y": 2,
       "requires": ["homestead.pots"],
+      "glance": {"gains": ["Taking the finished Gardener yourself teaches golemwork."], "benefit": "A Gardener plants, harvests and composts for you while it has power."},
       "tasks": [{"type": "item", "value": "coppermine:gardener_golem", "title": "Fabricate a Gardener Golem"}]
     }
   ]
