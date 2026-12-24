@@ -3,13 +3,15 @@
 Notes from playing the Work Belt before reading its source, tests, guide or related issues. Nothing here has been checked against the code. A finding says what a player saw, not why.
 
 - **Build:** `91c562793eaaa1ffc5eef5bcc47d81395c698a5f`, play jar `b5fb55bf7244`. NeoForge 21.1.268.
-- **Client:** McBotty in a Linux cloud container, 1280x720, GUI scale 2, default key bindings, single player, fresh Superflat world. Software renderer, so nothing here is about speed.
+- **Client:** McBotty in a Linux cloud container, 1280x720, single player. GUI scale 2 and default keys, then GUI scale 3 with the belt storage key moved to Left Alt. Three sittings in one fresh Superflat world. Software renderer, so nothing here is about speed.
 - **Not blind:** McBotty's README had already described the Ctrl+Shift storage gesture (#482) and the Project Table's Find (#390). Item names were looked up in the language file to `/give` them. The bridge's widget lists also show hidden buttons.
 - **Input:** scripted clicks aimed from screenshots. Hesitation is a tester's judgment, and some misses were the script's own aim; the notes say which. No clips were recorded.
 
 ## The question: can I take a part from my belt without leaving the task?
 
 **Yes, on Engines and Fluids**, from the worn belt. Each has an Inventory | Belt switch under the machine. One engine came from the belt and one from the bag, and water and lava went into the tanks, without leaving either tab. A JEI recipe trip came back to the same tab, view and page. At the placed refinery the same switch shows the belt on Workbench and Fluids; no part was installed there.
+
+**Crafting a missing part does mean leaving.** From Engines, JEI's recipe page has no + button. From Workbench it does (`53c`, `54a`). A hand craft from belt stock worked.
 
 ## Findings, most disruptive first
 
@@ -20,12 +22,17 @@ Each was seen once unless a count is given. Severity is this tester's opinion.
 | 1 | **Belts don't swap, and nothing says why.** On the E screen, clicking either belt, Shift-click and a number key did nothing (6 inputs). At a placed refinery, a carried belt doesn't swap with the worn one either. The worn belt comes off there only with an empty cursor. | `20-swap`, `22a`, `24a`, `25a` |
 | 2 | **A placed station's Find says "No hits" for an item in the belt shown right below it.** The lower Belt view has no Find of its own, so a deep part means paging. | `46a` |
 | 3 | **Refusals name the wrong step.** With a Project Table already fitted, a skipped tier says "Fit a drawer or Project Table first" (4 times). "Fit a Toolmaking Module to this station" means the placed block, but a module used with a belt in the offhand goes to the belt, so the message repeats (4 times). | `14-ref-at-ref`, `17-refinery-fit` |
-| 4 | **One click means different things.** On the starter belt's E screen a plain click stores the stack. On the upgraded belt it picks the stack up, and Shift-click only moves it between bag and hotbar. | `22a`, `32b`, `41b` |
+| 4 | **One click means different things.** On the starter belt's E screen a plain click stores the stack. On the upgraded belt it picks the stack up. Shift-click moves between bag and hotbar there, and feeds the machine on Smelt. Holding Shift over a bag item lists the gestures clearly (`74a`), which softens this; I found that only in the third sitting. | `22a`, `32b`, `41b` |
 | 5 | **Tabs grey out while an item is carried, without a reason.** Their tooltips keep the ordinary description. | `44b` |
-| 6 | **With a full bag, Escape throws a carried belt stack on the ground**, although its belt cell is empty. The Resonant Magnet brought it back here. A belt without a magnet was not tried. | `43b`, `43c` |
+| 6 | **With a full bag, Escape throws a carried belt stack on the ground**, although its belt cell is empty. The Resonant Magnet brought it back. With the magnet switched off, a second try left the item on the ground. | `43b`, `43c` |
 | 7 | **G does two things.** It opens Curios and also tries to engage the Rotor Harness. Both default to G. | `25b` |
 | 8 | **The inventory grid moves about 16 GUI pixels between Workbench and Engines.** It caused a wrong-row click. | `41b`, `34c` |
 | 9 | **Station forgets the Workbench.** Workbench, Engines, Station lands on Refine. | `41e` |
+| 10 | **"Bank on" turned the engines off.** Its label is the current state, while Start/Pause on Fluids is the action. The magnet button reads "Magnet 10m" on or off. | `51c`, `63b` |
+| 11 | **Item sides is drawn over Workbench buttons** at its left edge, at GUI scales 2 and 3, and "From block" is cut to "rom block". | `60f`, `72c` |
+| 12 | **A full belt refuses silently.** Neither the storage gesture nor + Belt says it is full. Refine shows "Overflow !", but Fluids still says "Reservoirs ready". | `61-full`, `63a`, `63d` |
+| 13 | **GUI scale 3 hides meaning.** The top tabs shrink to S R F E P, and "Lv 1" runs into "1%" and reads "Lv 11%". | `70a` |
+| 14 | **Running production moves your items.** Refinery output took cells just emptied, so stored items came back on page 3. | `58b`, `59c` |
 
 ## Smaller notes
 
@@ -37,22 +44,30 @@ Each was seen once unless a count is given. Severity is this tester's opinion.
 - The magnet filter slots in Belt controls have no label (`47a`).
 - Refine's tray labels are dark on dark (`41e`). Item names in Reserves are cut short (`30c`).
 - "1 hits" (`41a`).
+- Components lists icons without names (`60a`). Channels cuts colour names, so two both read "Light ..." (`60b`).
+- Orders shows the hotbar only, with no bag or belt switch (`60d`).
 
 ## Worked well
 
 - Fitting messages name the part. Install and Fill light up only when they can work.
 - The Inventory | Belt choice carries between tabs.
 - Escape with a carried stack puts it in the bag when there is room.
+- Rapid transfers: 106 unpaced clicks in 17 seconds while the refinery ran. The nine stacks being moved all ended complete at 8 each (`58a`, `59a`, `59c`). In two of the six rounds only 8 slots came out for 9 clicks. That could be a lost click or production changing the cells; it was not investigated.
+- The belt, tanks, engines and bag survived two restarts.
+- Moving the belt storage key works: the old gesture stops storing, the new one stores, the tooltip names the new key, and Controls lists it (`72b`, `74a`, `74b`).
+- Smelt's "Turn on the bank in Engines" names the exact fix (`51d`).
 
 ## For the owner to judge
 
 - Find text survives closing the belt, so it can reopen showing one item out of about 55 (`41f`). Is that wanted?
 
-## Not tried
+## Not covered
 
-- Crafting the missing component, configuring fuel, and running the engines.
-- Item sides, Components, Channels, Orders, Kiln bay, Production and Companion. Golems, Smelt, Craft grid and Equipment were only opened.
-- A full belt, GUI scale 3, remapped keys, reconnecting, rapid transfers and a dedicated server. The server needs an accepted `eula.txt`.
+- **Pressing JEI's + button:** McBotty can't click JEI's own buttons. A person has to try it.
+- **A dedicated server:** needs an accepted `eula.txt`. All timing and conservation results are single player.
+- **Screens not used in depth:** Production stayed greyed out and Companion was not seen. Golems, Orders, Craft grid, Equipment, Components and Channels were only opened.
+- Rebinding inside the Controls screen (the key was changed in `options.txt`), resetting it, and conflicts with other mods' keys. No Controls entry was seen for the Alt-click crafting gesture.
+- Fuels other than lava, and clips.
 - All of the second pass, including whether any finding is already known or intended.
 
 ## Raw notes
@@ -106,3 +121,37 @@ Bracketed names are frames. Only the ones cited above are kept in this folder.
 - N44 [45b-c] Placed refinery: Inventory | Belt works on Workbench and Fluids too.
 - N45 [46a] Placed refinery Workbench, Belt view below, Find "blaze": "No hits", though the belt holds 4 blaze rods (41f).
 - N46 [47a-b] Belt controls: dark panel of yellow crosses, no caption. Worked out from "All items" / "Allow list" that these are the magnet's filter slots.
+
+**Second sitting** (same world after a client restart)
+
+- N47 [51a] After quitting and relaunching: belt, bag, tanks and engines all as left.
+- N48 [51b-c] Clicked "Bank on" to switch the engines on: it switched them OFF. The label is the current state. Fluids' Start/Pause label is the action. Same-looking buttons, opposite meaning.
+- N49 [51d] Smelt says "Turn on the bank in Engines": clear, named the tab to go to. Good.
+- N50 [52a] Second click on the button: engines drive at +128 RPM, Load 7,936 / 12,288 SU. Readable.
+- N51 [52b] Smelt: Shift-click fed the stack into Input (third meaning for Shift-click: bag<->hotbar on Workbench, machine here). 64 raw iron were done before my first frame, ~1 s. Note says "Inputs join the next kiln batch" even when idle.
+- N52 [53a-b] With the cursor in Find, U over an item did not open its uses. Clicking out of Find first is needed. Reasonable for typing, but there is no visible cue beyond the caret.
+- N53 [53c] From Engines the JEI page has only bookmark buttons, no "+". From Workbench [41c] the same kind of page has "+". So a missing part can be looked up from Engines but not crafted: Escape, Station, Workbench, look it up again.
+- N54 [53d] Once started, the refinery adds gravel to my belt by itself (8 -> 44). Expected from "Line: Gravel crush", but nothing on Fluids or Engines said output goes into the belt.
+- N55 [54a] JEI "+" is lit for recipes whose parts are only in the belt. BLOCKED BY TOOL: McBotty cannot press JEI's buttons (documented limit), so the actual transfer is untested.
+- N56 [56a-b] Hand craft from belt stock: Alt+right-click put one rod in the grid, took the powder. Pass. The Alt hint only shows at some times (seen on the Project Table tooltip, not on the refinery's).
+- N57 [58a-59c] RAPID: 6 rounds, 106 unpaced clicks in 17 s while the refinery ran. Nothing left behind in the bag. (Written as "every click registered" at first; two rounds gave 8 slots for 9 clicks, so that is not shown.) Outputs claimed the cells I had just emptied, so my items came back on page 3: clicking the same cell again would have taken raw metal instead.
+- N58 [60a] Components: a dark list with four icons and no names, counts or states. "Pick up or Shift-click a compon..." is cut off.
+- N59 [60b] Channels: colour names cut ("Mage...", "Light ..." twice, so light blue and light gray read the same); "Pause: block reds..." cut.
+- N60 [60c] Kiln bay had 2 raw items left from the refinery's own work. Clear enough.
+- N61 [60d] Orders: no bag and no Inventory | Belt switch, hotbar only. A white sort button sits on the last hotbar slot.
+- N62 [60e-f] Item sides exists only at the placed station (More). Buttons from the Workbench show through at its left edge, over the "E" and up-arrow tiles and "To block"; "From block" is cut to "rom block". Tile text is very faint.
+- N63 [61-full] BELT FULL (81 kinds): storing an 82nd kind leaves it in the bag with no message, no "belt full" and no count of used cells anywhere on the Workbench.
+- N64 [63a] BELT FULL: + Belt with a carried stack leaves it on the cursor, no message. The button still looks usable.
+- N65 [63b] Magnet switched off still reads "Magnet 10m"; only the green highlight goes. Another button whose text doesn't say its state.
+- N66 [63d] Refinery running into a full belt: Refine shows "Overflow !". Good flag, but only on Refine; Fluids said "Reservoirs ready" and Pause was lit as if all was well.
+- N67 [64z] Magnet OFF, bag full, belt item on cursor, Escape: on the ground, still there 3 s later. First try was void (a hotbar slot was free, the item went there). Confirms N42 without a magnet's rescue.
+
+**Third sitting:** relaunched at GUI scale 3, "Belt storage" key set to Left Alt in options.txt
+
+- N68 [70a] Scale 3: top tabs become single letters S R F E P. I only know what they mean because I saw scale 2.
+- N69 [70a] Scale 3: "Lv 1" and "1%" collide on the station picture and read "Lv 11%".
+- N70 [71a] Old gesture after the remap: Ctrl+Shift-click only moved dirt hotbar -> bag. Correct, no store.
+- N71 [72b] Alt+Shift-click stored it: belt dirt 8 -> 40. (First try clicked an empty slot, my mistake.)
+- N72 [72a, 74a] CORRECTS N23: hovering a bag item says "Hold Shift for shortcuts", and Shift lists every gesture, naming the remapped key. I had not hovered a bag item before. The help is good; it needs finding.
+- N73 [74b] Controls > Key Binds lists "Belt storage (hold with Shift, then click)" with Reset. Searching "belt" finds only that. No entry seen for the Alt-click crafting-grid gesture. With storage on Alt, both gestures share Alt.
+- N74 [72c] Item sides at scale 3 has the same show-through and "rom block".
