@@ -227,3 +227,24 @@ The first McBotty scene of Test 1 showed every grass field as a green zigzag, li
 Both now paint `alone`, with a keep line for the surface "seen from directly above … edge to edge, the same in every direction" and an avoid naming the zigzag. Farmland's rows stay: they are its furrows.
 
 **Check after a paint run:** compare the spread of row brightness with that of column brightness on each square block face. A top that is far more banded than its game texture has probably been painted from the side. Only a scene shows the zigzag; a single tile looks like an ordinary side.
+
+
+## 25. Cut-outs painted on a ground show it as a haze
+The owner saw wheat blurred in Test 3 (#504). Cut-out plants were painted on a ground and the edition cut the painting with the game's blocky 16 px shape, so the painted ground filled the shape between the stalks. A survey found 1809 of 1882 cut-out masters had lost the guide magenta that would have shown the problem.
+
+Plants (`flora.plants` silhouettes) are now **sprites**: asked for with the images API's transparent background, one request each, and cut to their own painted outline within the game's shape grown two texels (`guides.sprite_alpha`). Editions resize them with premultiplied alpha and cut at half, as the game's cut-out layer does (`guides.sprite_edition`). Lessons from the pilots and the full run:
+
+- **On a sheet** with a transparent ground the model composes its own sheet and moves subjects off their cells (bits from the row below, a missing tulip head). Sprites are painted alone.
+- **Alone, a crop described as growth stages** painted every stage in a row, with a harvested sheaf beside them. Sprite words now ask for one subject over its shape, with no growth row or item beside it.
+- **Not every plant texture is a sprite** (`catalog.sprite_shaped`). A texture any model maps in small pieces is a layout (cocoa pods, turtle eggs, small dripleaf, potted azalea, pink petals), and a shape that fills most of its box is a face (azalea and cactus sides, the sunflower's head, a lily pad). Painted as one free subject, these drew a whole plant somewhere in the frame. A growing stem's partial strips are full width, so stems stay sprites.
+- **Words that ask for thin, airy, sparse growth** paint hair-thin wisps that cover a third of the game's shape (flax, which lost its flowers, and the cobweb, whose words asked for "broken, uneven linework" and "no center ring" against the game's radial web). Their words now ask for stalks and threads as many and as broad as the shape shows, one game texel each.
+- **Requests run longer** (median 137 s against 85 s). Two workers lost a third of them to connection resets; one worker lost none.
+
+**Check after a sprite run:** measure each sprite's share of the game's opaque area, its loose fragments and its spill beyond the shape; look at the flagged ones beside the game's texture.
+
+## 26. Full blocks filed with items are painted as icons
+A family's kind applies to every face of its records. `items.food`, `items.goods` and `items.materials` paint `silhouette` (an icon filling the shape), so the full blocks filed there were painted as objects: the melon's side as a rounded fruit with darker edges, the sniffer egg's six faces each as a shaded ball, the cake's side with a cut sponge inside. Honey, redstone and wet sponge blocks happened to come out flat.
+
+Their block faces now carry `"kind": "guided"`, as the pumpkin's do, with flat-face words (case 21): each texture is one flat face that runs on into the next block, with no rounded outline or darker rim.
+
+**Check after a describe run:** list block textures whose family paints `silhouette` and whose game texture is mostly opaque.

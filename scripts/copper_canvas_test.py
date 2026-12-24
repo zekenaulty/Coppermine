@@ -540,6 +540,34 @@ class PlanTest(unittest.TestCase):
         self.assertTrue(record["wrap"])
         self.assertIsNone(copper_canvas.painting("a:block/nothing", self.library, self.sources, chain))
 
+    def test_only_a_cut_out_on_a_flat_card_is_painted_as_a_sprite(self):
+        from art import catalog
+        from PIL import Image
+
+        def shape(box):
+            image = Image.new("RGBA", (16, 16))
+            image.paste((90, 160, 60, 255), box)
+            return image
+
+        class Uses:
+            def __init__(self, found):
+                self.found = found
+
+            def uses(self, namespace):
+                return self.found
+
+        stalks = Image.new("RGBA", (16, 16))
+        for x in (2, 6, 10, 13):
+            stalks.paste((200, 170, 60, 255), (x, 3, x + 1, 16))
+        crop = Uses({"a:block/crop": [("part", "north", [0, 0, 16, 16])], "a:block/stem": [("part", "north", [0, 0, 16, 4])]})
+        self.assertTrue(catalog.sprite_shaped("a:block/crop", stalks, crop))
+        self.assertTrue(catalog.sprite_shaped("a:block/stem", stalks, crop))  # a growing stem shows a full-width strip
+        pod = Uses({"a:block/pod": [("part", "north", [0, 0, 4, 4]), ("part", "up", [11, 4, 15, 9])]})
+        self.assertFalse(catalog.sprite_shaped("a:block/pod", stalks, pod))  # a model's layout, mapped in pieces
+        self.assertFalse(catalog.sprite_shaped("a:block/head", shape((3, 3, 13, 13)), Uses({})))  # a solid face
+        self.assertFalse(catalog.sprite_shaped("a:block/clear", Image.new("RGBA", (16, 16)), Uses({})))
+        self.assertFalse(catalog.sprite_shaped(sorted(catalog.NOT_SPRITES)[0], stalks, Uses({})))
+
     def test_catalogue_reads_variant_words_from_names(self):
         from art import catalog
         self.assertEqual(catalog.variant("minecraft:block/light_blue_wool"), ("dye", "minecraft:block/#_wool", "light_blue"))

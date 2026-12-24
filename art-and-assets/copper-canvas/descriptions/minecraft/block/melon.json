@@ -7,7 +7,7 @@
   ],
   "identity": "A cut melon block: a square fruit with flat sides and a separate top face, both reading as juicy rind rather than carved parts. The side texture stays vertically banded, while the top texture becomes a mottled radial patchwork with no openings or hardware.",
   "art_direction": {
-    "composition": "Paint it as a chunky, ripe melon with broad faceted color blocks and comic-plate shadow shapes, keeping the blocky voxel rhythm visible. Use soft, juicy transitions between greens and yellow-greens so the fruit feels fresh and dense without adding seams or stickers.",
+    "composition": "Each texture is one flat face of a melon cube that runs on into the next melon block: the rind stripes go straight from edge to edge, with no rounded outline, no bulge, and no darker rim or corners. Broad faceted colour blocks keep the blocky voxel rhythm visible, fresh and dense, without seams or stickers.",
     "palette": "Lively lime, olive, and yellow-green with deeper green shadows and small warm highlights. Keep the overall value medium-bright and saturated, with only modest contrast.",
     "details": "On the side sprite, show tall irregular vertical stripes and blotches that suggest rind bands, with darker green lanes alternating against brighter yellow-green panels. On the top sprite, arrange the colour as a mottled checker of uneven patches and a faint circular spread, like the cut top surface of a melon seen straight on.",
     "character": "Fresh, plump, and garden-ripe, with a simple cheerful readability. The finish should feel moist and organic, but still graphic and clean for a voxel block.",
@@ -26,11 +26,13 @@
   "faces": {
     "minecraft:block/melon_side": {
       "part": "fruit side",
-      "direction": "A vertical rind field with irregular lime and olive bands, broken into chunky rectangular patches that read as stacked organic strips."
+      "direction": "A flat vertical rind field of irregular lime and olive bands running straight from the top edge to the bottom edge, broken into chunky rectangular patches, evenly lit across the whole face.",
+      "kind": "guided"
     },
     "minecraft:block/melon_top": {
       "part": "top cap",
-      "direction": "A flat top surface made of mottled green-yellow blocks in a loose radial scatter, like the rind seen across the crown of the fruit."
+      "direction": "A flat top surface of mottled green-yellow blocks in a loose radial scatter, like the rind across the crown of the fruit, reaching every edge with no stalk, star or ring in the middle.",
+      "kind": "guided"
     }
   },
   "shared": [],

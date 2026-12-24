@@ -119,6 +119,24 @@ BLOCK_ROWS = [
                 (12, "grass_block", [(0, 1, 0, "sweet_berry_bush[age=3]")]),
                 (14, "farmland", [(0, 1, 0, "pumpkin_stem[age=7]")]),
                 (16, "farmland", [(0, 1, 0, "attached_pumpkin_stem[facing=west]"), (-1, 1, 0, "pumpkin")])]),
+    ("flora", [(0, "grass_block", [(0, 1, 0, "oak_sapling")]), (2, "grass_block", [(0, 1, 0, "cherry_sapling")]),
+               (4, "grass_block", [(0, 1, 0, "dandelion")]), (6, "grass_block", [(0, 1, 0, "poppy")]),
+               (8, "grass_block", [(0, 1, 0, "fern")]),
+               (10, "grass_block", [(0, 1, 0, "tall_grass[half=lower]"), (0, 2, 0, "tall_grass[half=upper]")]),
+               (12, "podzol", [(0, 1, 0, "red_mushroom")]), (14, "podzol", [(0, 1, 0, "brown_mushroom")]),
+               (16, "sand", [(0, 1, 0, "sugar_cane"), (0, 2, 0, "sugar_cane")])]),
+    # the owner's remarks of Dec 24 morning: cobweb, flax flowers, melons; and full blocks painted as icons
+    ("garden", [(0, "stone", [(0, 1, 0, "cobweb")]), (2, "farmland", [(0, 1, 0, "coppermine:flax[age=1]")]),
+                (4, "farmland", [(0, 1, 0, "coppermine:flax[age=3]")]), (6, "farmland", [(0, 1, 0, "coppermine:flax[age=5]")]),
+                (8, "farmland", [(0, 1, 0, "coppermine:flax[age=7]")]),
+                (10, "melon", [(1, 0, 0, "melon")]),
+                (13, "farmland", [(0, 1, 0, "melon_stem[age=7]")]),
+                (15, "farmland", [(0, 1, 0, "attached_melon_stem[facing=east]"), (1, 1, 0, "melon")])]),
+    ("pantry", [(0, "cake", []), (2, "cake[bites=3]", []), (4, "sniffer_egg", []), (6, "sniffer_egg[hatch=2]", []),
+                (8, "honey_block", []), (10, "wet_sponge", []), (12, "grass_block", [(0, 1, 0, "sunflower[half=lower]"),
+                (0, 2, 0, "sunflower[half=upper]")]), (14, "grass_block", [(0, 1, 0, "lilac[half=lower]"),
+                (0, 2, 0, "lilac[half=upper]")]), (16, "grass_block", [(0, 1, 0, "rose_bush[half=lower]"),
+                (0, 2, 0, "rose_bush[half=upper]")])]),
 ]
 STAGES = {"family": (FAMILY_X0, FAMILY), "mobs": (MOBS_X0, MOBS), "blocks": (BLOCKS_X0, BLOCK_ROWS)}
 

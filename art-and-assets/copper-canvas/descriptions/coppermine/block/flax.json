@@ -6,41 +6,40 @@
     "organic",
     "foliage"
   ],
-  "identity": "A thin flax crop tuft with several narrow stems rising from the bottom edge and splitting into sparse side branches, kept upright and airy with lots of empty space around it. The four textures are growth stages of the same plant, from very short shoots to taller stems with more branching and bud color.",
+  "identity": "A flax crop: a clump of upright stalks rising from the bottom edge and filling the crop's shape, its four textures the growth stages from short green shoots to tall ripe golden stalks topped with seed bolls.",
   "art_direction": {
-    "composition": "Paint the plant as a cut-out sprite with a few angular stems and tiny leaf-like nodes clustered low and mid-height, leaving the rest transparent. Each stage should read as the same flax tuft becoming taller, denser, and more colored without changing its basic silhouette.",
-    "palette": "Fresh spring greens for the young stems, shifting to greener-yellow and then warm golden-brown in the mature stages, with soft muted shadows and bright tips. Keep the palette natural and lightly varied, never saturated or decorative.",
-    "details": "Use crisp pixel clusters for the stems and nodes, with simple branching and slight offset between left and right growth so the plant does not look symmetrical. The later stages can show small pale-blue or straw-toned highlights in the upper nodes to suggest flowering or ripening, but keep the plant delicate and open.",
-    "character": "Lean, field-grown, and lightly wind-touched, with a practical crop feel rather than a lush ornamental one.",
+    "composition": "Paint the stalks as many and as broad as the grey shape shows, each one game texel wide, filling the shape like a planted crop row seen from the side; each stage is the same crop taller and fuller.",
+    "palette": "Fresh greens for the young stages; the third stage keeps green stalks with small pale-blue flowers at the tips; the ripe stage turns warm golden-brown with round tan seed bolls.",
+    "details": "Crisp stalks with small narrow leaves along them and slight offsets left and right, so the clump is not symmetrical.",
+    "character": "A working field crop, sturdy and readable, never a few faint wisps.",
     "transparency": "Everything outside the plant must remain empty transparency; do not add soil, pot, or background.",
     "stage_progression": "Make each successive texture a clearly more developed version of the same flax plant, increasing height, branching, and warm ripening colour."
   },
   "preserve": [
-    "The object is a single flax plant sprite with transparent background.",
-    "The silhouette is narrow and vertical, with several thin stems and small offshoots.",
-    "No extra organs, tools, flowers, or ground elements should be introduced."
+    "A crop clump of upright stalks filling the game's shape at every stage.",
+    "Green young stages, blue flowers at stage three, golden ripe stalks with seed bolls at stage four."
   ],
   "avoid": [
-    "Do not turn it into a bush, crop row, or bundled sheaf.",
-    "Do not add visible roots, seeds, or a container.",
-    "Do not make the stems broad or leafy like a shrub."
+    "Do not turn it into a bush, a bundled sheaf or a single stem.",
+    "Do not add soil, roots or a container.",
+    "No hair-thin stalks or sparse wisps with empty space where the shape has stalks."
   ],
   "faces": {
     "coppermine:block/flax_0": {
-      "part": "The youngest flax stems and lower nodes, drawn as a sparse green tuft close to the bottom edge.",
-      "direction": "A few short green stalks rise from the base with tiny angular leaf nodes and wide empty space above; paint it as the simplest early growth stage."
+      "part": "the youngest flax shoots",
+      "direction": "Short green shoots in a low row along the bottom edge, as many and as broad as the shape shows."
     },
     "coppermine:block/flax_1": {
-      "part": "The next growth stage of the same tuft, with slightly taller stems and more branching on the left and right.",
-      "direction": "The sprite shows more green segments reaching upward and outward, still thin and open, with small node clusters near the lower middle."
+      "part": "young flax stalks",
+      "direction": "Taller green stalks with small narrow leaves, a fuller clump reaching about half way up."
     },
     "coppermine:block/flax_2": {
-      "part": "A more mature flax stem cluster with taller stalks and pale blue-tinted upper growth.",
-      "direction": "Several narrow stems extend higher, with more visible mid and upper nodes and a few cool bluish tips that read as developing flowers or ripening tops."
+      "part": "flowering flax",
+      "direction": "Tall green stalks with narrow leaves and small pale-blue five-petalled flowers at their tips, filling the shape."
     },
     "coppermine:block/flax_3": {
-      "part": "The most mature flax tuft, with the same stem structure but warm golden-brown upper growth.",
-      "direction": "Tall thin stems and offshoots carry amber and straw-colored tips, keeping the plant airy while showing the final ripening stage."
+      "part": "ripe flax",
+      "direction": "Tall golden-brown ripe stalks topped with clusters of round tan seed bolls, the fullest stage, filling the shape."
     }
   },
   "shared": [],

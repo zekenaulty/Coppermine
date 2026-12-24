@@ -6,27 +6,28 @@
     "wool",
     "glass"
   ],
-  "identity": "A loose cobweb webbing that fills the block as a single airy tangle, with no frame, hub, or container; the sprite is a cut-out mass of thin strands and empty gaps.",
+  "identity": "A cobweb: a flat net of white silk spun across the block, with threads radiating from the middle to the corners and edges and rings of thread crossing them, as the game's web shows; a cut-out with empty holes between the threads.",
   "art_direction": {
-    "composition": "Build the web as an irregular lattice of crossing threads, with the brightest strands drifting through the center and thin offshoots breaking toward the edges. Keep the silhouette soft and ragged so the empty holes read clearly against the transparent background.",
+    "composition": "Follow the grey shape thread for thread: every spoke and ring of the game's web is a thread here, unbroken from end to end and as thick as the shape's threads, so the web reads clearly in game. The holes between the threads stay empty.",
     "palette": "Pale chalk-white strands over cool grey-blue shadows, with a few slightly brighter highlights on exposed crossings and a faint translucent feel.",
-    "details": "Use broken, uneven linework to suggest delicate silk strands and small clustered knots where threads overlap. Leave plenty of open space between the strands so the web feels fragile and see-through.",
+    "details": "Soft white silk with faint cool-grey shading where threads cross, and a few small bright highlights at the crossings.",
     "character": "Fragile, light, and slightly untidy, like an abandoned corner web catching a little ambient light.",
-    "readability": "Make the strand network legible at a glance, with the densest crossings near the middle and thinner scatterings toward the corners.",
+    "readability": "The spokes and rings read at a glance, dense enough to fill the block like the game's web, never a faint scatter of hairs.",
     "edge_treatment": "Let several strands fade away into nothing at the cut-out edges rather than forming a hard border."
   },
   "preserve": [
-    "It must remain a single cobweb block sprite with transparent gaps throughout.",
-    "Keep the web occupying the full 16x16 area as an irregular tangle rather than a framed object or a circular nest."
+    "The radial web of the game's texture: spokes to the corners and edges, rings across them, open holes between.",
+    "Continuous threads as broad as the game's, filling the whole block."
   ],
   "avoid": [
-    "Do not add a center ring, wooden support, knots, dust clumps, or any attached creature parts.",
-    "Do not turn the web into a patterned cloth, net, or spider silhouette."
+    "Do not add a wooden support, dust clumps, a spider or any attached creature parts.",
+    "Do not turn the web into a patterned cloth, a net with square mesh, or a circular nest.",
+    "No broken, dashed or hair-thin threads."
   ],
   "faces": {
     "minecraft:block/cobweb": {
       "part": "whole web sprite",
-      "direction": "A full-frame lattice of pale web strands and empty holes, with thicker crossings scattered through the middle and lighter thread fragments toward the edges; it reads as a transparent, irregular cobweb with no solid backing or opening. "
+      "direction": "The whole web: white silk threads radiating from the middle to the corners and edges, crossed by rings, each thread continuous and as broad as the game's, with empty holes between."
     }
   },
   "shared": [],

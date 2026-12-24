@@ -194,6 +194,29 @@ SHEET_LAYOUT = {"grid": "3x3", "canvas": "2048x2048"}
 # Cut-out sprites seen in the world, painted on a transparent ground and cut to their own outline (#504: wheat
 # showed its painted ground as a blur inside the game's blocky cut-out).
 SPRITE_FAMILIES = ("flora.plants",)
+# A sprite is a cut-out drawn whole on a flat card (a cross, a crop, an icon). A texture a model maps in small pieces
+# (cocoa pods, turtle eggs, small dripleaf, potted azalea) is a layout, and a shape that nearly fills its box (the
+# azalea and cactus sides, the sunflower's head, a lily pad) is a face: painted as one free subject, both moved off
+# the game's shape in the full plant run.
+SPRITE_FILL = 0.8
+NOT_SPRITES = {
+    "minecraft:block/potted_azalea_bush_plant",  # the bush above its pot: as a sprite it painted its own pot
+    "minecraft:block/potted_flowering_azalea_bush_plant",
+}
+
+
+def sprite_shaped(target, source, sources):
+    """Whether TARGET, of family flora.plants and kind silhouette, paints as a sprite (see SPRITE_FILL)."""
+    if target in NOT_SPRITES:
+        return False
+    for _, _, uv in sources.uses(target.split(":", 1)[0]).get(target, []):
+        if abs(uv[2] - uv[0]) < 16 and abs(uv[3] - uv[1]) < 16:
+            return False
+    solid = np.asarray(source.convert("RGBA"))[: source.width, :, 3] >= 128
+    if not solid.any():
+        return False
+    ys, xs = np.nonzero(solid)
+    return solid.sum() / ((ys.max() - ys.min() + 1) * (xs.max() - xs.min() + 1)) < SPRITE_FILL
 
 
 def model_drawn(sources):
@@ -247,7 +270,8 @@ def production(plans, out, art, sources):
                     covered = sum((f[1][2] - f[1][0]) * (f[1][3] - f[1][1]) for f in faces) / (source.width * source.height)
                     if faces and len(faces) <= FACESHEET_FACES and covered < FACESHEET_COVER:
                         entry["facesheet"] = True
-                if entry["kind"] == "silhouette" and record["family"] in SPRITE_FAMILIES:
+                if (entry["kind"] == "silhouette" and record["family"] in SPRITE_FAMILIES
+                        and sprite_shaped(entry["target"], source, sources)):
                     entry["sprite"] = True
                 # A sprite is asked for alone: on a sheet with a transparent ground the model composed its own sheet
                 # and moved the subjects off their cells (the wheat pilot, #504).

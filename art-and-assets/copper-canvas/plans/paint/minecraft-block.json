@@ -1,5 +1,5 @@
 {
- "about": "Paint plan for minecraft-block (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-block.json and the descriptions: 517 individual, 379 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "about": "Paint plan for minecraft-block (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-block.json and the descriptions: 482 individual, 414 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
  "undescribed": [],
  "jobs": [
   {
@@ -77,18 +77,6 @@
    "sprite": true
   },
   {
-   "target": "minecraft:block/azalea_side",
-   "kind": "silhouette",
-   "object": "minecraft:block/azalea",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/azalea_top",
-   "kind": "silhouette",
-   "object": "minecraft:block/azalea",
-   "sprite": true
-  },
-  {
    "target": "minecraft:block/azure_bluet",
    "kind": "silhouette",
    "object": "minecraft:block/azure_bluet",
@@ -102,12 +90,6 @@
   },
   {
    "target": "minecraft:block/bamboo_small_leaves",
-   "kind": "silhouette",
-   "object": "minecraft:block/bamboo",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/bamboo_stalk",
    "kind": "silhouette",
    "object": "minecraft:block/bamboo",
    "sprite": true
@@ -252,12 +234,6 @@
    "sprite": true
   },
   {
-   "target": "minecraft:block/big_dripleaf_side",
-   "kind": "silhouette",
-   "object": "minecraft:block/big_dripleaf",
-   "sprite": true
-  },
-  {
    "target": "minecraft:block/big_dripleaf_stem",
    "kind": "silhouette",
    "object": "minecraft:block/big_dripleaf",
@@ -265,12 +241,6 @@
   },
   {
    "target": "minecraft:block/big_dripleaf_tip",
-   "kind": "silhouette",
-   "object": "minecraft:block/big_dripleaf",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/big_dripleaf_top",
    "kind": "silhouette",
    "object": "minecraft:block/big_dripleaf",
    "sprite": true
@@ -415,24 +385,6 @@
    "target": "minecraft:block/budding_amethyst",
    "kind": "guided",
    "object": "minecraft:block/budding_amethyst"
-  },
-  {
-   "target": "minecraft:block/cactus_bottom",
-   "kind": "silhouette",
-   "object": "minecraft:block/cactus",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/cactus_side",
-   "kind": "silhouette",
-   "object": "minecraft:block/cactus",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/cactus_top",
-   "kind": "silhouette",
-   "object": "minecraft:block/cactus",
-   "sprite": true
   },
   {
    "target": "minecraft:block/calcite",
@@ -677,24 +629,6 @@
    "target": "minecraft:block/cobweb",
    "kind": "silhouette",
    "object": "minecraft:block/cobweb",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/cocoa_stage0",
-   "kind": "silhouette",
-   "object": "minecraft:block/cocoa",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/cocoa_stage1",
-   "kind": "silhouette",
-   "object": "minecraft:block/cocoa",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/cocoa_stage2",
-   "kind": "silhouette",
-   "object": "minecraft:block/cocoa",
    "sprite": true
   },
   {
@@ -1388,12 +1322,6 @@
    "sprite": true
   },
   {
-   "target": "minecraft:block/lily_pad",
-   "kind": "silhouette",
-   "object": "minecraft:block/lily_pad",
-   "sprite": true
-  },
-  {
    "target": "minecraft:block/lime_concrete_powder",
    "kind": "tile",
    "object": "minecraft:block/lime_concrete_powder"
@@ -1443,18 +1371,6 @@
    "target": "minecraft:block/mangrove_log_top",
    "kind": "guided",
    "object": "minecraft:block/mangrove_log"
-  },
-  {
-   "target": "minecraft:block/mangrove_propagule",
-   "kind": "silhouette",
-   "object": "minecraft:block/mangrove_propagule",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/mangrove_propagule_hanging",
-   "kind": "silhouette",
-   "object": "minecraft:block/mangrove_propagule",
-   "sprite": true
   },
   {
    "target": "minecraft:item/mangrove_propagule",
@@ -1711,18 +1627,6 @@
    "object": "minecraft:block/pink_glazed_terracotta"
   },
   {
-   "target": "minecraft:block/pink_petals",
-   "kind": "silhouette",
-   "object": "minecraft:block/pink_petals",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/pink_petals_stem",
-   "kind": "silhouette",
-   "object": "minecraft:block/pink_petals",
-   "sprite": true
-  },
-  {
    "target": "minecraft:item/pink_petals",
    "kind": "silhouette",
    "object": "minecraft:block/pink_petals",
@@ -1732,12 +1636,6 @@
    "target": "minecraft:block/pink_tulip",
    "kind": "silhouette",
    "object": "minecraft:block/pink_tulip",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/pitcher_crop_bottom",
-   "kind": "silhouette",
-   "object": "minecraft:block/pitcher_crop",
    "sprite": true
   },
   {
@@ -1760,18 +1658,6 @@
   },
   {
    "target": "minecraft:block/pitcher_crop_bottom_stage_4",
-   "kind": "silhouette",
-   "object": "minecraft:block/pitcher_crop",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/pitcher_crop_side",
-   "kind": "silhouette",
-   "object": "minecraft:block/pitcher_crop",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/pitcher_crop_top",
    "kind": "silhouette",
    "object": "minecraft:block/pitcher_crop",
    "sprite": true
@@ -1934,42 +1820,6 @@
    "target": "minecraft:block/potatoes_stage3",
    "kind": "silhouette",
    "object": "minecraft:block/potatoes",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/potted_azalea_bush_plant",
-   "kind": "silhouette",
-   "object": "minecraft:block/potted_azalea_bush",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/potted_azalea_bush_side",
-   "kind": "silhouette",
-   "object": "minecraft:block/potted_azalea_bush",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/potted_azalea_bush_top",
-   "kind": "silhouette",
-   "object": "minecraft:block/potted_azalea_bush",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/potted_flowering_azalea_bush_plant",
-   "kind": "silhouette",
-   "object": "minecraft:block/potted_flowering_azalea_bush",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/potted_flowering_azalea_bush_side",
-   "kind": "silhouette",
-   "object": "minecraft:block/potted_flowering_azalea_bush",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/potted_flowering_azalea_bush_top",
-   "kind": "silhouette",
-   "object": "minecraft:block/potted_flowering_azalea_bush",
    "sprite": true
   },
   {
@@ -2247,12 +2097,6 @@
    "object": "minecraft:block/sculk_shrieker"
   },
   {
-   "target": "minecraft:block/sea_pickle",
-   "kind": "silhouette",
-   "object": "minecraft:block/sea_pickle",
-   "sprite": true
-  },
-  {
    "target": "minecraft:item/sea_pickle",
    "kind": "silhouette",
    "object": "minecraft:block/sea_pickle",
@@ -2288,25 +2132,7 @@
    "sprite": true
   },
   {
-   "target": "minecraft:block/small_dripleaf_side",
-   "kind": "silhouette",
-   "object": "minecraft:block/small_dripleaf",
-   "sprite": true
-  },
-  {
    "target": "minecraft:block/small_dripleaf_stem_bottom",
-   "kind": "silhouette",
-   "object": "minecraft:block/small_dripleaf",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/small_dripleaf_stem_top",
-   "kind": "silhouette",
-   "object": "minecraft:block/small_dripleaf",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/small_dripleaf_top",
    "kind": "silhouette",
    "object": "minecraft:block/small_dripleaf",
    "sprite": true
@@ -2363,12 +2189,6 @@
   },
   {
    "target": "minecraft:block/spore_blossom",
-   "kind": "silhouette",
-   "object": "minecraft:block/spore_blossom",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/spore_blossom_base",
    "kind": "silhouette",
    "object": "minecraft:block/spore_blossom",
    "sprite": true
@@ -2516,19 +2336,7 @@
    "sprite": true
   },
   {
-   "target": "minecraft:block/sunflower_back",
-   "kind": "silhouette",
-   "object": "minecraft:block/sunflower",
-   "sprite": true
-  },
-  {
    "target": "minecraft:block/sunflower_bottom",
-   "kind": "silhouette",
-   "object": "minecraft:block/sunflower",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/sunflower_front",
    "kind": "silhouette",
    "object": "minecraft:block/sunflower",
    "sprite": true
@@ -2684,24 +2492,6 @@
    "target": "minecraft:block/tuff_bricks",
    "kind": "guided",
    "object": "minecraft:block/tuff_bricks"
-  },
-  {
-   "target": "minecraft:block/turtle_egg",
-   "kind": "silhouette",
-   "object": "minecraft:block/turtle_egg",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/turtle_egg_slightly_cracked",
-   "kind": "silhouette",
-   "object": "minecraft:block/turtle_egg",
-   "sprite": true
-  },
-  {
-   "target": "minecraft:block/turtle_egg_very_cracked",
-   "kind": "silhouette",
-   "object": "minecraft:block/turtle_egg",
-   "sprite": true
   },
   {
    "target": "minecraft:item/turtle_egg",
@@ -5054,50 +4844,330 @@
    "canvas": "2048x2048"
   },
   {
-   "target": "minecraft:block/cake_bottom",
+   "target": "minecraft:block/azalea_side",
    "kind": "silhouette",
+   "object": "minecraft:block/azalea",
+   "sheet": "minecraft-block-flora.plants-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/azalea_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/azalea",
+   "sheet": "minecraft-block-flora.plants-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/bamboo_stalk",
+   "kind": "silhouette",
+   "object": "minecraft:block/bamboo",
+   "sheet": "minecraft-block-flora.plants-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/big_dripleaf_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/big_dripleaf",
+   "sheet": "minecraft-block-flora.plants-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/big_dripleaf_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/big_dripleaf",
+   "sheet": "minecraft-block-flora.plants-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cactus_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/cactus",
+   "sheet": "minecraft-block-flora.plants-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cactus_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/cactus",
+   "sheet": "minecraft-block-flora.plants-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cactus_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/cactus",
+   "sheet": "minecraft-block-flora.plants-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cocoa_stage0",
+   "kind": "silhouette",
+   "object": "minecraft:block/cocoa",
+   "sheet": "minecraft-block-flora.plants-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cocoa_stage1",
+   "kind": "silhouette",
+   "object": "minecraft:block/cocoa",
+   "sheet": "minecraft-block-flora.plants-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cocoa_stage2",
+   "kind": "silhouette",
+   "object": "minecraft:block/cocoa",
+   "sheet": "minecraft-block-flora.plants-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/lily_pad",
+   "kind": "silhouette",
+   "object": "minecraft:block/lily_pad",
+   "sheet": "minecraft-block-flora.plants-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/mangrove_propagule",
+   "kind": "silhouette",
+   "object": "minecraft:block/mangrove_propagule",
+   "sheet": "minecraft-block-flora.plants-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/mangrove_propagule_hanging",
+   "kind": "silhouette",
+   "object": "minecraft:block/mangrove_propagule",
+   "sheet": "minecraft-block-flora.plants-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/pink_petals",
+   "kind": "silhouette",
+   "object": "minecraft:block/pink_petals",
+   "sheet": "minecraft-block-flora.plants-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/pink_petals_stem",
+   "kind": "silhouette",
+   "object": "minecraft:block/pink_petals",
+   "sheet": "minecraft-block-flora.plants-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_bottom",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sheet": "minecraft-block-flora.plants-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sheet": "minecraft-block-flora.plants-silhouette-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/pitcher_crop_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/pitcher_crop",
+   "sheet": "minecraft-block-flora.plants-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/potted_azalea_bush_plant",
+   "kind": "silhouette",
+   "object": "minecraft:block/potted_azalea_bush",
+   "sheet": "minecraft-block-flora.plants-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/potted_azalea_bush_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/potted_azalea_bush",
+   "sheet": "minecraft-block-flora.plants-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/potted_azalea_bush_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/potted_azalea_bush",
+   "sheet": "minecraft-block-flora.plants-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/potted_flowering_azalea_bush_plant",
+   "kind": "silhouette",
+   "object": "minecraft:block/potted_flowering_azalea_bush",
+   "sheet": "minecraft-block-flora.plants-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/potted_flowering_azalea_bush_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/potted_flowering_azalea_bush",
+   "sheet": "minecraft-block-flora.plants-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/potted_flowering_azalea_bush_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/potted_flowering_azalea_bush",
+   "sheet": "minecraft-block-flora.plants-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sea_pickle",
+   "kind": "silhouette",
+   "object": "minecraft:block/sea_pickle",
+   "sheet": "minecraft-block-flora.plants-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/small_dripleaf_side",
+   "kind": "silhouette",
+   "object": "minecraft:block/small_dripleaf",
+   "sheet": "minecraft-block-flora.plants-silhouette-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/small_dripleaf_stem_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/small_dripleaf",
+   "sheet": "minecraft-block-flora.plants-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/small_dripleaf_top",
+   "kind": "silhouette",
+   "object": "minecraft:block/small_dripleaf",
+   "sheet": "minecraft-block-flora.plants-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/spore_blossom_base",
+   "kind": "silhouette",
+   "object": "minecraft:block/spore_blossom",
+   "sheet": "minecraft-block-flora.plants-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sunflower_back",
+   "kind": "silhouette",
+   "object": "minecraft:block/sunflower",
+   "sheet": "minecraft-block-flora.plants-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sunflower_front",
+   "kind": "silhouette",
+   "object": "minecraft:block/sunflower",
+   "sheet": "minecraft-block-flora.plants-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/turtle_egg",
+   "kind": "silhouette",
+   "object": "minecraft:block/turtle_egg",
+   "sheet": "minecraft-block-flora.plants-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/turtle_egg_slightly_cracked",
+   "kind": "silhouette",
+   "object": "minecraft:block/turtle_egg",
+   "sheet": "minecraft-block-flora.plants-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/turtle_egg_very_cracked",
+   "kind": "silhouette",
+   "object": "minecraft:block/turtle_egg",
+   "sheet": "minecraft-block-flora.plants-silhouette-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/cake_bottom",
+   "kind": "guided",
    "object": "minecraft:block/cake",
-   "sheet": "minecraft-block-items.food-silhouette-001",
+   "sheet": "minecraft-block-items.food-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/cake_inner",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/cake",
-   "sheet": "minecraft-block-items.food-silhouette-001",
+   "sheet": "minecraft-block-items.food-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/cake_side",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/cake",
-   "sheet": "minecraft-block-items.food-silhouette-001",
+   "sheet": "minecraft-block-items.food-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/cake_top",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/cake",
-   "sheet": "minecraft-block-items.food-silhouette-001",
+   "sheet": "minecraft-block-items.food-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/melon_side",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/melon",
-   "sheet": "minecraft-block-items.food-silhouette-001",
+   "sheet": "minecraft-block-items.food-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/melon_top",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/melon",
-   "sheet": "minecraft-block-items.food-silhouette-001",
+   "sheet": "minecraft-block-items.food-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5111,145 +5181,145 @@
   },
   {
    "target": "minecraft:block/sniffer_egg_not_cracked_bottom",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/sniffer_egg",
-   "sheet": "minecraft-block-items.goods-silhouette-001",
+   "sheet": "minecraft-block-items.goods-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/sniffer_egg_not_cracked_east",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/sniffer_egg",
-   "sheet": "minecraft-block-items.goods-silhouette-001",
+   "sheet": "minecraft-block-items.goods-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/sniffer_egg_not_cracked_north",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/sniffer_egg",
-   "sheet": "minecraft-block-items.goods-silhouette-001",
+   "sheet": "minecraft-block-items.goods-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/sniffer_egg_not_cracked_south",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/sniffer_egg",
-   "sheet": "minecraft-block-items.goods-silhouette-001",
+   "sheet": "minecraft-block-items.goods-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/sniffer_egg_not_cracked_top",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/sniffer_egg",
-   "sheet": "minecraft-block-items.goods-silhouette-001",
+   "sheet": "minecraft-block-items.goods-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/sniffer_egg_not_cracked_west",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/sniffer_egg",
-   "sheet": "minecraft-block-items.goods-silhouette-001",
+   "sheet": "minecraft-block-items.goods-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/sniffer_egg_slightly_cracked_bottom",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/sniffer_egg",
-   "sheet": "minecraft-block-items.goods-silhouette-001",
+   "sheet": "minecraft-block-items.goods-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/sniffer_egg_slightly_cracked_east",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/sniffer_egg",
-   "sheet": "minecraft-block-items.goods-silhouette-001",
+   "sheet": "minecraft-block-items.goods-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/sniffer_egg_slightly_cracked_north",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/sniffer_egg",
-   "sheet": "minecraft-block-items.goods-silhouette-001",
+   "sheet": "minecraft-block-items.goods-guided-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/sniffer_egg_slightly_cracked_south",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/sniffer_egg",
-   "sheet": "minecraft-block-items.goods-silhouette-002",
+   "sheet": "minecraft-block-items.goods-guided-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/sniffer_egg_slightly_cracked_top",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/sniffer_egg",
-   "sheet": "minecraft-block-items.goods-silhouette-002",
+   "sheet": "minecraft-block-items.goods-guided-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/sniffer_egg_slightly_cracked_west",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/sniffer_egg",
-   "sheet": "minecraft-block-items.goods-silhouette-002",
+   "sheet": "minecraft-block-items.goods-guided-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/sniffer_egg_very_cracked_bottom",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/sniffer_egg",
-   "sheet": "minecraft-block-items.goods-silhouette-002",
+   "sheet": "minecraft-block-items.goods-guided-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/sniffer_egg_very_cracked_east",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/sniffer_egg",
-   "sheet": "minecraft-block-items.goods-silhouette-002",
+   "sheet": "minecraft-block-items.goods-guided-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/sniffer_egg_very_cracked_north",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/sniffer_egg",
-   "sheet": "minecraft-block-items.goods-silhouette-002",
+   "sheet": "minecraft-block-items.goods-guided-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/sniffer_egg_very_cracked_south",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/sniffer_egg",
-   "sheet": "minecraft-block-items.goods-silhouette-002",
+   "sheet": "minecraft-block-items.goods-guided-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/sniffer_egg_very_cracked_top",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/sniffer_egg",
-   "sheet": "minecraft-block-items.goods-silhouette-002",
+   "sheet": "minecraft-block-items.goods-guided-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
   {
    "target": "minecraft:block/sniffer_egg_very_cracked_west",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/sniffer_egg",
-   "sheet": "minecraft-block-items.goods-silhouette-002",
+   "sheet": "minecraft-block-items.goods-guided-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5257,7 +5327,7 @@
    "target": "minecraft:item/bamboo_sign",
    "kind": "silhouette",
    "object": "minecraft:block/bamboo_sign",
-   "sheet": "minecraft-block-items.goods-silhouette-003",
+   "sheet": "minecraft-block-items.goods-silhouette-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5265,7 +5335,7 @@
    "target": "minecraft:item/barrier",
    "kind": "silhouette",
    "object": "minecraft:block/barrier",
-   "sheet": "minecraft-block-items.goods-silhouette-003",
+   "sheet": "minecraft-block-items.goods-silhouette-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5273,7 +5343,7 @@
    "target": "minecraft:item/birch_sign",
    "kind": "silhouette",
    "object": "minecraft:block/birch_sign",
-   "sheet": "minecraft-block-items.goods-silhouette-003",
+   "sheet": "minecraft-block-items.goods-silhouette-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5281,7 +5351,7 @@
    "target": "minecraft:item/dark_oak_hanging_sign",
    "kind": "silhouette",
    "object": "minecraft:block/dark_oak_hanging_sign",
-   "sheet": "minecraft-block-items.goods-silhouette-003",
+   "sheet": "minecraft-block-items.goods-silhouette-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5289,7 +5359,7 @@
    "target": "minecraft:item/dark_oak_sign",
    "kind": "silhouette",
    "object": "minecraft:block/dark_oak_sign",
-   "sheet": "minecraft-block-items.goods-silhouette-003",
+   "sheet": "minecraft-block-items.goods-silhouette-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5297,7 +5367,7 @@
    "target": "minecraft:item/oak_sign",
    "kind": "silhouette",
    "object": "minecraft:block/oak_sign",
-   "sheet": "minecraft-block-items.goods-silhouette-003",
+   "sheet": "minecraft-block-items.goods-silhouette-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5305,7 +5375,7 @@
    "target": "minecraft:item/sniffer_egg",
    "kind": "silhouette",
    "object": "minecraft:block/sniffer_egg",
-   "sheet": "minecraft-block-items.goods-silhouette-003",
+   "sheet": "minecraft-block-items.goods-silhouette-001",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
