@@ -3,6 +3,8 @@
 python scenarios/belt_carry.py --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR [SURFACE ...]
 Start it in belt_reach.py's world. Rows and counting follow belt_gestures.py: each starts with exactly 64 dirt in the belt,
 on the Workbench or on the lower Belt tab of Engines, and passes when the bag, the belt and anything dropped hold 64 again.
+  escape      carry the 64 and press Escape: all 64 go back to the belt (#542)
+  escape_full the same with a full bag
   wheel       scroll up and down over the cell, with and without Shift, nothing carried
   spread      carry the 64, drag them with the left button over three belt cells
   ones        the same with the right button
@@ -28,7 +30,7 @@ from belt_gestures import bag, drawer, raw, stock, surface  # noqa: E402
 from belt_reach import AIM, BASE, click, command, fit, inventory_key, station, wear  # noqa: E402
 from project_find_memory import close  # noqa: E402
 
-ROWS = ("wheel", "spread", "ones", "outside", "outside_one", "nether", "belt_gone", "die_keep", "die_drop")
+ROWS = ("escape", "escape_full", "wheel", "spread", "ones", "outside", "outside_one", "nether", "belt_gone", "die_keep", "die_drop")
 
 
 def drag(session, x, y, button):
@@ -70,6 +72,8 @@ def make(session, row, x, y):
         drag(session, x, y, 1 if row == "ones" else 0)
     elif row in ("outside", "outside_one"):
         click(session, 100, 340, 1 if row == "outside_one" else 0)
+    elif row == "escape_full":
+        command(session, "give @s minecraft:cobblestone 2304")
     elif row == "nether":
         command(session, "execute in minecraft:the_nether run tp @s 0.5 128 0.5")
         time.sleep(3)
@@ -106,6 +110,8 @@ def main():
             if row.startswith("die"):
                 respawn(session)
             close(session)
+            if row == "escape_full":
+                command(session, "clear @s minecraft:cobblestone")
             if row == "nether":
                 command(session, "execute at @s run tp @e[type=item,distance=..30] @s")
                 time.sleep(2.5)
@@ -121,6 +127,8 @@ def main():
                 inventory_key(session)
                 result["belt_after"] = drawer(session)
                 result["pass"] = result["bag_after"] + result["belt_after"] == 64
+                if row.startswith("escape"):  # closing returns the stack to its belt (#542)
+                    result["pass"] = result["belt_after"] == 64
             report[f"{name} {row}"] = result
             print(name, row, json.dumps(result), flush=True)
             out.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")

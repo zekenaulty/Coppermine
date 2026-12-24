@@ -12,6 +12,8 @@ The lower **Inventory / Belt** tabs and **Worn gear** card keep carried items, a
 
 Belt cells answer clicks the same way on every screen (#536). With an empty cursor, left-click takes a stack and right-click takes half of one, rounded up. With a stack on the cursor, right-click stores one. **Shift-click** sends a stack to the other storage you can see. From belt supplies shown above, that is your inventory. From the lower **Belt** tab, it is the station, because your inventory is hidden behind the tab. If the station can't use the item, nothing moves.
 
+Closing the screen returns belt items still on your cursor to the belt they came from (#542). Anything the belt has no room for goes to your inventory. Items you picked up anywhere else go to your inventory, as in Minecraft.
+
 Some screens have no lower Belt tab: a golem's own page, the companion's page, Orders, Production and Reserves. A belt opened from your hand also can't show its own supplies on Engines or Fluids, and the lower tab has no Find or filters. These are new features rather than faults, so they were left out of #536.
 
 Pick up a stack and click **+ Belt** beside the offhand slot. It searches every page, merges matching items first and leaves any excess on the cursor. The target is the open belt, or your worn belt at a placed station. If you open a held belt and select the lower **Belt** tab, the target switches to your worn belt.

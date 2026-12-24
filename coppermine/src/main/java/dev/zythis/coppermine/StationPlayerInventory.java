@@ -410,8 +410,39 @@ public final class StationPlayerInventory {
     }
     private int beltSlots(){return beltPages()*PAGE;}
 
+    /** Belt stock on the cursor: what it is, how much of the cursor it can be, and the way back into its belt (#542). */
+    private ItemStack borrowed=ItemStack.EMPTY;
+    private java.util.function.UnaryOperator<ItemStack> giveBack;
+    /** The cursor was just filled from a belt cell. The return deposits what it can and answers with the rest. */
+    void borrow(java.util.function.UnaryOperator<ItemStack> giveBack){
+        borrowed=menu.getCarried().copy();this.giveBack=borrowed.isEmpty()?null:giveBack;
+    }
+    /** Items merged in from elsewhere never count as belt stock, and an emptied or changed cursor ends the loan. */
+    void trimBorrowed(){
+        var cursor=menu.getCarried();
+        if(borrowed.isEmpty()||cursor.isEmpty()||!ItemStack.isSameItemSameComponents(cursor,borrowed)){borrowed=ItemStack.EMPTY;giveBack=null;}
+        else if(cursor.getCount()<borrowed.getCount())borrowed.setCount(cursor.getCount());
+    }
+    /** Closing the screen. Death and disconnection keep their native handling. */
+    void returnBorrowed(ServerPlayer player){
+        trimBorrowed();
+        if(giveBack!=null&&player==owner&&player.isAlive()&&!player.hasDisconnected()){
+            var cursor=menu.getCarried();int lent=borrowed.getCount();
+            var left=giveBack.apply(borrowed.copy());
+            menu.setCarried(cursor.copyWithCount(cursor.getCount()-lent+left.getCount()));
+        }
+        borrowed=ItemStack.EMPTY;giveBack=null;
+    }
+    private ItemStack giveBack(ItemStack belt,int ordinal,ItemStack stack){
+        if(BeltContent.worn(owner)!=belt||!BeltContent.canStore(owner,stack))return stack;
+        var data=BeltContent.read(belt);var drawer=BeltContent.storage(data,owner.registryAccess());
+        var left=drawer.deposit(ordinal,stack,false);
+        BeltContent.saveStorage(belt,data,drawer,owner.registryAccess());return left;
+    }
+
     /** Called before the parent's native click handling, including number-key/offhand swaps from another slot. */
     public boolean clicked(int index,int button,ClickType type,Player player){
+        trimBorrowed(); // Vanilla shrinks and grows the cursor in place. See the last click's decrease before this one can hide it.
         if(index>=0&&(index>=menu.slots.size()||!menu.getSlot(index).isActive()))return true;
         if(index>=0&&type==ClickType.PICKUP&&(button==0||button==1)&&wornBelt(menu.getSlot(index))){
             var carried=menu.getCarried();
@@ -436,7 +467,10 @@ public final class StationPlayerInventory {
             case PICKUP -> {
                 if(button!=0&&button!=1)return true;
                 var cursor=menu.getCarried();
-                if(cursor.isEmpty())menu.setCarried(button==1?drawer.withdrawHalf(cell.ordinal):drawer.withdraw(cell.ordinal,64,false));
+                if(cursor.isEmpty()){
+                    menu.setCarried(button==1?drawer.withdrawHalf(cell.ordinal):drawer.withdraw(cell.ordinal,64,false));
+                    borrow(stack->giveBack(belt,cell.ordinal,stack));
+                }
                 else if(BeltContent.canStore(owner,cursor)){
                     int offer=button==1?1:cursor.getCount();var remainder=drawer.deposit(cell.ordinal,cursor.copyWithCount(offer),false);
                     menu.setCarried(cursor.copyWithCount(cursor.getCount()-offer+remainder.getCount()));
