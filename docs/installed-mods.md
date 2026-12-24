@@ -40,8 +40,8 @@ Shaders are installed but off. Press **O** in a world to choose one, and **F8** 
 
 | Shader pack | Version | Choose it for |
 | --- | --- | --- |
-| [Complementary Reimagined](https://www.curseforge.com/minecraft/shaders/complementary-reimagined/files/10018745) | r5.10.1 | The recommended look. It supports Colorwheel |
-| [MakeUp – Ultra Fast](https://www.curseforge.com/minecraft/shaders/makeup-ultra-fast-shader/files/9878238) | 9.6b | A lighter option. It has no Colorwheel support, so large Create factories may run slower |
+| [Complementary Reimagined](https://www.curseforge.com/minecraft/shaders/complementary-reimagined/files/10018745) | r5.10.1 | The recommended look |
+| [MakeUp – Ultra Fast](https://www.curseforge.com/minecraft/shaders/makeup-ultra-fast-shader/files/9878238) | 9.6b | A lighter option |
 
 **Connected-Glass** is an optional resource pack under **Options → Resource Packs**. It joins plain glass into one pane. Create already connects its own windows and casings.
 

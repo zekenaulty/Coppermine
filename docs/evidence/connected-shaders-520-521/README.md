@@ -34,6 +34,7 @@ This Iris release names Sodium 0.8.13 as its required version on Modrinth. Newer
 The client was prepared fresh, so the mods, shader ZIPs, keys and glass pack all came from the lock and overrides. Only McBotty's bridge was added by hand. Colorwheel 1.3.3 joined the set.
 
 - **Complementary with Colorwheel keeps Flywheel running.** The fallback to `flywheel:off` is gone, and machines cast shadows (`colorwheel-machines`). With shaders off, `colorwheel:indirect` hands over to `flywheel:indirect`, as intended.
+- **MakeUp with Colorwheel** also keeps Flywheel running and the cogs turning (`makeup-colorwheel`). That client was started with MakeUp already selected, and loaded it.
 - **Connected-Glass** joins a 3 x 3 of plain glass into one pane, frames a missing block, and does the same under Complementary (`connected-glass`, `connected-glass-gap`, `connected-glass-complementary`).
 - **Keys:** K opens the skill trees (`skills-key`), F8 toggles shaders, O opens the shader menu. Iris's own defaults put the toggle on K and reload on R, the golem link's key.
 - **The export archive** passes `check_demo_export.py`'s staging checks. Its server boot was not run: this container has no accepted EULA file.
@@ -42,6 +43,4 @@ The client was prepared fresh, so the mods, shader ZIPs, keys and glass pack all
 
 - Frame rates and memory: a software renderer says nothing about a player's graphics card.
 - An import by the CurseForge app itself, which decides where the shader ZIPs land.
-- MakeUp with Colorwheel installed.
 - The #504 workshop and 64x artwork under shaders.
-- A restart with a shader pack already selected, in this second set.
