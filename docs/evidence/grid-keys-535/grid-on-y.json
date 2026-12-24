@@ -1,0 +1,101 @@
+{
+ "grid": "key.keyboard.y",
+ "store": "key.keyboard.left.control",
+ "fitting": [
+  "Coppermine  Fitted Project Table to your Work Belt.",
+  "Coppermine  Fitted Barrel Drawer to your Work Belt.",
+  "Coppermine  Fitted Belt Magnet to your Work Belt.",
+  "Coppermine  Fitted Toolmaking Module to your Work Belt.",
+  "Coppermine  Fitted Advanced Refinery to your Work Belt.",
+  "Coppermine  Fitted Advanced Compact Water Mill to your Work Belt."
+ ],
+ "before": {
+  "grid": {},
+  "bag": {
+   "37": [
+    "minecraft:oak_log",
+    16
+   ],
+   "38": [
+    "minecraft:cobblestone",
+    16
+   ]
+  },
+  "supplies": {}
+ },
+ "filled": {
+  "grid": {
+   "1": [
+    "minecraft:oak_log",
+    16
+   ]
+  },
+  "bag": {
+   "38": [
+    "minecraft:cobblestone",
+    16
+   ]
+  },
+  "supplies": {}
+ },
+ "one": {
+  "grid": {
+   "1": [
+    "minecraft:oak_log",
+    16
+   ],
+   "2": [
+    "minecraft:cobblestone",
+    1
+   ]
+  },
+  "bag": {
+   "38": [
+    "minecraft:cobblestone",
+    15
+   ]
+  },
+  "supplies": {}
+ },
+ "other": {
+  "grid": {
+   "2": [
+    "minecraft:cobblestone",
+    1
+   ]
+  },
+  "bag": {
+   "38": [
+    "minecraft:cobblestone",
+    15
+   ]
+  },
+  "supplies": {
+   "10": [
+    "minecraft:oak_log",
+    16
+   ]
+  }
+ },
+ "alt": {
+  "grid": {
+   "2": [
+    "minecraft:cobblestone",
+    1
+   ]
+  },
+  "bag": {},
+  "supplies": {
+   "10": [
+    "minecraft:oak_log",
+    16
+   ]
+  }
+ },
+ "steps": {
+  "fill": true,
+  "one": true,
+  "other": true,
+  "alt": true
+ }
+}
