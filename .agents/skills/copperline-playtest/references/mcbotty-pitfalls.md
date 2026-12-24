@@ -15,6 +15,10 @@ Check an entry against current source before relying on it. A bridge or mod upda
   - *Found in:* #500.
 - **Option rows can't be found by label.** Accessibility Settings' option rows aren't reported as widgets. Click them by position, then confirm the change in the client's `options.txt` (Show Subtitles is saved as `showSubtitles:true`). See `subtitles_on` in `tools/mcbotty/scenarios/wand_modes.py`.
   - *Found in:* #500.
+- **A cell shows the wrong count while a stack is carried.** The carried stack is drawn at the mouse, over the cell just clicked, and hides that cell's own number. Move the mouse to an empty cell before the frame.
+  - *Found in:* #484 (`belt_two_players.py`), where it looked like a stale count.
+- **`join_server` waits ten minutes.** A client already in the world counts as joined only with no screen open. Close its screen first.
+  - *Found in:* #484.
 
 ## JEI and Coppermine's keys
 

@@ -12,7 +12,8 @@ python coppermine_client.py packs NAME [PACK ...]
 python coppermine_client.py launch NAME DIGEST [--log FILE] [--offline] [--window WIDTHxHEIGHT] [--heap SIZE]
     Run that staged jar in runs/qa-client-NAME through runClient -PqaClient=NAME. Blocks until the client exits.
     --window sizes the game window (default 854x480). GUI scale N needs a window at least 320N x 240N, so scale 3
-    needs 960x720 or larger. --heap caps the client's Java heap, 4G unless given.
+    needs 960x720 or larger. --heap caps the client's Java heap, 4G unless given; 3584M
+    also ran a two-player session (#484).
 python coppermine_client.py prepare-server NAME --eula-file FILE [--port PORT] [--rcon-port PORT] [--level-type ID]
                                            [--seed SEED]
     Rebuild runs/qa-server-NAME: a loopback-only, offline-mode dedicated server with RCON on loopback for scenarios.
@@ -275,8 +276,8 @@ SERVER_HEAP = "2G"  # the owner's default for a one-player QA server; #389 measu
 
 
 def heap_size(text):
-    if text is not None and not re.fullmatch(r"[1-9][0-9]?G", text):
-        raise SystemExit("--heap takes a size in gigabytes, such as 3G")
+    if text is not None and not re.fullmatch(r"[1-9][0-9]?G|[1-9][0-9]{3,4}M", text):
+        raise SystemExit("--heap takes a size such as 3G or 3584M")
     return text
 
 
