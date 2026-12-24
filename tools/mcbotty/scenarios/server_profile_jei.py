@@ -10,15 +10,18 @@ Needs a server from `coppermine_client.py prepare-server NAME --level-type minec
   fresh   After the client process has been restarted: a fresh login on Expert.
   back    The client leaves, the console queues Normal and the server restarts. The client joins again; nothing of
           Expert may be left.
+  easy    The client leaves, the console queues Easy and the server restarts. The client joins again.
+  extreme The same, for Extreme.
   sheet   Builds crafting.webp and jei.webp from the frames (needs Pillow).
   unbind  Run while the client is stopped, before the first phase, on a client whose options.txt predates #519. Until
           then, Coppermine's "Sort hovered" key (#243) was R and took R over an inventory slot from JEI's Show Recipe.
           #519 unbound it by default. This unbinds it in the client's options.txt so R over a slot reaches JEI. The
           report records the binding.
-Each game phase reads /coppermine difficulty as the player. Over each Expert-only part it presses U, and over each
-product R, in the survival inventory, and frames the tooltip and JEI's first three categories. Then it crafts each
-product through the server with Normal's inputs and with Expert's, and reads the result slot the server fills. The
-shapeless recipes use the inventory's 2x2 grid; the Solar Heat Receiver uses a crafting table. Setup goes through RCON
+Each game phase reads /coppermine difficulty as the player. Over each part only the harder modes ask for it presses U,
+and over each product R, in the survival inventory, and frames the tooltip and JEI's first three categories. Then it
+crafts each product through the server with every mode's inputs, and reads the result slot the server fills: only the
+active mode's inputs may craft. Easy's Mechanical Pump is Normal's. Shapeless recipes of up to four items use the
+inventory's 2x2 grid; Extreme's five-item ones and the Solar Heat Receiver use a crafting table. Setup goes through RCON
 and is kept in server-commands.jsonl. The bridge can't read JEI's pages, so the frames are the record of what JEI
 shows; the report says whether each key opened JEI at all (an item with nothing to show leaves the inventory open).
 """
@@ -35,27 +38,38 @@ import coppermine_client  # noqa: E402
 import ui  # noqa: E402
 from two_players import Server, say  # noqa: E402
 
-SMALL = {  # shapeless, so the inventory's 2x2 grid will do
+MODES = ("easy", "normal", "expert", "extreme")
+SMALL = {  # shapeless: the inventory's 2x2 grid will do for up to four items
     "mill_gear_stage": ("coppermine:mill_gear_stage", {
+        "easy": ["create:cogwheel", "create:large_cogwheel"],
         "normal": ["create:cogwheel", "create:large_cogwheel", "create:shaft"],
-        "expert": ["create:cogwheel", "create:large_cogwheel", "create:shaft", "coppermine:mill_bushing"]}),
+        "expert": ["create:cogwheel", "create:large_cogwheel", "create:shaft", "coppermine:mill_bushing"],
+        "extreme": ["create:cogwheel", "create:large_cogwheel", "create:shaft", "coppermine:mill_bushing",
+                    "coppermine:mill_bushing"]}),
     "mechanical_pump": ("create:mechanical_pump", {
+        "easy": ["create:cogwheel", "create:fluid_pipe"],
         "normal": ["create:cogwheel", "create:fluid_pipe"],
-        "expert": ["create:cogwheel", "create:fluid_pipe", "coppermine:ceramic_seal"]}),
+        "expert": ["create:cogwheel", "create:fluid_pipe", "coppermine:ceramic_seal"],
+        "extreme": ["create:cogwheel", "create:fluid_pipe", "coppermine:ceramic_seal", "coppermine:mill_bushing",
+                    "coppermine:mill_bushing"]}),
 }
-RECEIVER = ("coppermine:solar_heat_receiver", {"normal": ["IGI", "SKS", "TST"], "expert": ["IGI", "BKR", "TST"]})
+RECEIVER = ("coppermine:solar_heat_receiver", {"easy": [" G ", "IK ", "OCO"], "normal": ["IGI", "SKS", "TST"],
+                                               "expert": ["IGI", "BKR", "TST"], "extreme": ["IGI", "FKR", "TST"]})
 KEY = {"I": "minecraft:iron_ingot", "G": "minecraft:glass", "S": "create:copper_sheet", "K": "minecraft:furnace",
-       "T": "minecraft:smooth_stone", "B": "coppermine:pressure_frame", "R": "coppermine:thermal_regulator"}
-# U over each part only Expert asks for, R over each product.
+       "T": "minecraft:smooth_stone", "B": "coppermine:pressure_frame", "R": "coppermine:thermal_regulator",
+       "F": "coppermine:frame_bank", "C": "minecraft:copper_ingot", "O": "minecraft:stone"}
+# U over each part only Expert or Extreme asks for, R over each product.
 JEI = [("mill_bushing", "coppermine:mill_bushing", "u"), ("mill_gear_stage", "coppermine:mill_gear_stage", "r"),
        ("ceramic_seal", "coppermine:ceramic_seal", "u"), ("mechanical_pump", "create:mechanical_pump", "r"),
-       ("pressure_frame", "coppermine:pressure_frame", "u"), ("thermal_regulator", "coppermine:thermal_regulator", "u"),
+       ("pressure_frame", "coppermine:pressure_frame", "u"), ("frame_bank", "coppermine:frame_bank", "u"),
+       ("thermal_regulator", "coppermine:thermal_regulator", "u"),
        ("solar_heat_receiver", "coppermine:solar_heat_receiver", "r")]
 PAGES = 3
 OVERWORLD = "execute in minecraft:overworld run "
 STAND, TABLE = "0.5 -60 1.5 0 29.2", "0 -60 3"  # standing there, the player faces the table
 W, H = 176, 166  # the survival inventory and the crafting table, in GUI pixels
-ACTIVE = {"normal": "normal", "expert": "expert", "fresh": "expert", "back": "normal"}
+ACTIVE = {"normal": "normal", "expert": "expert", "fresh": "expert", "back": "normal", "easy": "easy",
+          "extreme": "extreme"}
 GAME_PHASES = list(ACTIVE)
 SORT_OPTION = "key_key.coppermine.sort_hovered:"
 
@@ -179,23 +193,19 @@ def craft_small(session, server, player, phase, name, mode, entry):
     for index, item in enumerate(inputs):
         server.run("craft", f"item replace entity {player} inventory.{index} with {item} 1")
     time.sleep(0.8)
-    open_inventory(session, f"craft-{name}")
+    small = len(inputs) <= 4
+    if small:
+        open_inventory(session, f"craft-{name}")
+    else:
+        open_table(session, server, player)
     for index in range(len(inputs)):
-        click(session, name, 9 + index)  # the main inventory starts at 9 in the survival inventory
-        click(session, name, 1 + index)  # the 2x2 grid is 1-4
+        click(session, name, (9 if small else 10) + index)  # the main inventory starts at 9, or 10 in a crafting table
+        click(session, name, 1 + index)  # the grid starts at 1
     time.sleep(1.2)
     return finish(session, server, player, phase, name, mode, product, entry)
 
 
-def craft_receiver(session, server, player, phase, mode, entry):
-    product, patterns = RECEIVER
-    rows = patterns[mode]
-    counts = Counter(key for row in rows for key in row)
-    server.run("craft", f"clear {player}")
-    where = {}
-    for index, (key, count) in enumerate(sorted(counts.items())):
-        server.run("craft", f"item replace entity {player} inventory.{index} with {KEY[key]} {count}")
-        where[key] = 10 + index  # the main inventory starts at 10 in a crafting table
+def open_table(session, server, player):
     server.run("craft", OVERWORLD + f"setblock {TABLE} minecraft:crafting_table")
     server.run("craft", OVERWORLD + f"tp {player} {STAND}")
     time.sleep(1.2)
@@ -204,8 +214,22 @@ def craft_receiver(session, server, player, phase, mode, entry):
     time.sleep(1.5)
     if screen_name(session) != "CraftingScreen":
         raise SystemExit(f"using the table opened {screen_name(session) or 'nothing'}")
+
+
+def craft_receiver(session, server, player, phase, mode, entry):
+    product, patterns = RECEIVER
+    rows = patterns[mode]
+    counts = Counter(key for row in rows for key in row if key != " ")
+    server.run("craft", f"clear {player}")
+    where = {}
+    for index, (key, count) in enumerate(sorted(counts.items())):
+        server.run("craft", f"item replace entity {player} inventory.{index} with {KEY[key]} {count}")
+        where[key] = 10 + index  # the main inventory starts at 10 in a crafting table
+    open_table(session, server, player)
     for r, row in enumerate(rows):
         for c, key in enumerate(row):
+            if key == " ":
+                continue
             click(session, "table", where[key])  # pick up the stack
             click(session, "table", 1 + r * 3 + c, button=1)  # place one in the grid
             click(session, "table", where[key])  # put the rest back (an empty cursor changes nothing)
@@ -221,7 +245,8 @@ def finish(session, server, player, phase, name, mode, product, entry):
     close(session)
     time.sleep(0.8)
     held = found(server, player, product)
-    expected = mode == entry["mode"]
+    recipes = (SMALL.get(name) or RECEIVER)[1]
+    expected = recipes[mode] == recipes[entry["mode"]]
     entry["crafts"][f"{name}/{mode}"] = {"inputs": mode, "result_slot": result, "taken": held,
                                          "pass": (held == 1) if expected else (result is None and held == 0)}
 
@@ -235,9 +260,9 @@ def checks(session, server, player, phase, report):
                                   if line.startswith(("Industry", "After restart"))]
     jei(session, server, player, phase, entry)
     for name in SMALL:
-        for inputs in ("normal", "expert"):
+        for inputs in MODES:
             craft_small(session, server, player, phase, name, inputs, entry)
-    for inputs in ("normal", "expert"):
+    for inputs in MODES:
         craft_receiver(session, server, player, phase, inputs, entry)
     server.run("tidy", f"clear {player}")
     entry["pass"] = any(line.startswith(f"Industry • {mode} ") for line in entry["player_difficulty"]) \
@@ -264,7 +289,7 @@ def run(args):
     out = evidence / "report.json"
     report = json.loads(out.read_text(encoding="utf-8")) if out.is_file() else {}
     joined = {"sort_hovered": sort_binding(args.client)}
-    if args.phase in ("expert", "back"):
+    if args.phase in ("expert", "back", "easy", "extreme"):
         session.disconnect()
         joined["queued"] = server.run(args.phase, f"coppermine difficulty set {ACTIVE[args.phase]}")
         joined["hang"] = server.stop(args.phase)
@@ -294,7 +319,7 @@ def sheet(evidence):
             return Image.new("RGB", size, (40, 40, 40))
         return Image.open(path).convert("RGB").crop(box).resize(size)
 
-    crafts = [(n, m) for n in (*SMALL, "solar_heat_receiver") for m in ("normal", "expert")]
+    crafts = [(n, m) for n in (*SMALL, "solar_heat_receiver") for m in MODES]
     size = (264, 249)
     out = Image.new("RGB", (size[0] * len(crafts), (size[1] + 20) * len(phases)), (20, 20, 20))
     draw = ImageDraw.Draw(out)

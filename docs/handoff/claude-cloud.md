@@ -105,7 +105,7 @@ The owner set this environment up. A Claude session has already used it to run M
 - **The remote** is probably `origin`. The desktop checkout called it `dev-play`.
 - **Commands.** It's Linux:
   - `python3` instead of `py -3`;
-  - `./gradlew` instead of `gradlew.bat`;
+  - `./gradlew` instead of `gradlew.bat`. In a checkout older than #482's drawer-view evidence, use `sh gradlew`: the file wasn't executable, and `./gradlew` exits 126;
   - JDK 21 in `JAVA_HOME`.
 
   Files are LF, so none of the desktop session's CRLF handling applies.

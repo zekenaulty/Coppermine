@@ -1,0 +1,169 @@
+{
+ "named": {
+  "pass": true,
+  "kits_left": 1,
+  "before": {
+   "name": "'\"Named chest\"'\n",
+   "slots": {
+    "0": "{count: 1, Slot: 0b, components: {\"minecraft:enchantments\": {levels: {\"minecraft:sharpness\": 3}}, \"minecraft:damage\": 100, \"minecraft:custom_name\": '\"Keepsake\"'}, id: \"minecraft:diamond_sword\"}\n",
+    "20": "{count: 1, Slot: 20b, components: {\"minecraft:potion_contents\": {potion: \"minecraft:swiftness\"}}, id: \"minecraft:potion\"}\n",
+    "30": "{count: 64, Slot: 30b, id: \"minecraft:cobblestone\"}\n",
+    "44": "{count: 7, Slot: 44b, id: \"minecraft:diamond\"}\n"
+   }
+  },
+  "after": {
+   "name": "'\"Named chest\"'\n",
+   "slots": {
+    "0": "{count: 1, Slot: 0b, components: {\"minecraft:enchantments\": {levels: {\"minecraft:sharpness\": 3}}, \"minecraft:damage\": 100, \"minecraft:custom_name\": '\"Keepsake\"'}, id: \"minecraft:diamond_sword\"}\n",
+    "20": "{count: 1, Slot: 20b, components: {\"minecraft:potion_contents\": {potion: \"minecraft:swiftness\"}}, id: \"minecraft:potion\"}\n",
+    "30": "{count: 64, Slot: 30b, id: \"minecraft:cobblestone\"}\n",
+    "44": "{count: 7, Slot: 44b, id: \"minecraft:diamond\"}\n"
+   }
+  }
+ },
+ "wrong": {
+  "pass": true,
+  "kits_left": 2
+ },
+ "line": {
+  "pass": true,
+  "kits_left": 1,
+  "start": {
+   "source": 256,
+   "feed": 0,
+   "barrel": 0,
+   "drain": 0,
+   "sink": 0
+  },
+  "after_upgrade": {
+   "source": 250,
+   "feed": 1,
+   "barrel": 0,
+   "drain": 1,
+   "sink": 4
+  },
+  "eight_seconds_on": {
+   "source": 230,
+   "feed": 1,
+   "barrel": 0,
+   "drain": 1,
+   "sink": 24
+  }
+ },
+ "full": {
+  "pass": true,
+  "kits_left": 1,
+  "before": [
+   81,
+   5184
+  ],
+  "after": [
+   81,
+   5184
+  ]
+ },
+ "double": {
+  "pass": true,
+  "kits_left": 2
+ },
+ "idle": {
+  "pass": true,
+  "furnace": {
+   "burn": 0,
+   "units": 8,
+   "base": "minecraft:charcoal"
+  }
+ },
+ "hang": null,
+ "restart": {
+  "pass": true,
+  "before": {
+   "named": {
+    "name": "'\"Named chest\"'\n",
+    "slots": {
+     "0": "{count: 1, Slot: 0b, components: {\"minecraft:enchantments\": {levels: {\"minecraft:sharpness\": 3}}, \"minecraft:damage\": 100, \"minecraft:custom_name\": '\"Keepsake\"'}, id: \"minecraft:diamond_sword\"}\n",
+     "20": "{count: 1, Slot: 20b, components: {\"minecraft:potion_contents\": {potion: \"minecraft:swiftness\"}}, id: \"minecraft:potion\"}\n",
+     "30": "{count: 64, Slot: 30b, id: \"minecraft:cobblestone\"}\n",
+     "44": "{count: 7, Slot: 44b, id: \"minecraft:diamond\"}\n"
+    }
+   },
+   "full": [
+    81,
+    5184
+   ],
+   "double": 5,
+   "line_total": 256,
+   "idle": {
+    "burn": 0,
+    "units": 8,
+    "base": "minecraft:charcoal"
+   }
+  },
+  "after": {
+   "named": {
+    "name": "'\"Named chest\"'\n",
+    "slots": {
+     "0": "{count: 1, Slot: 0b, components: {\"minecraft:enchantments\": {levels: {\"minecraft:sharpness\": 3}}, \"minecraft:damage\": 100, \"minecraft:custom_name\": '\"Keepsake\"'}, id: \"minecraft:diamond_sword\"}\n",
+     "20": "{count: 1, Slot: 20b, components: {\"minecraft:potion_contents\": {potion: \"minecraft:swiftness\"}}, id: \"minecraft:potion\"}\n",
+     "30": "{count: 64, Slot: 30b, id: \"minecraft:cobblestone\"}\n",
+     "44": "{count: 7, Slot: 44b, id: \"minecraft:diamond\"}\n"
+    }
+   },
+   "full": [
+    81,
+    5184
+   ],
+   "double": 5,
+   "line_total": 256,
+   "idle": {
+    "burn": 0,
+    "units": 8,
+    "base": "minecraft:charcoal"
+   }
+  },
+  "burning_before": {
+   "burn": 1445,
+   "units": 7,
+   "base": "minecraft:charcoal"
+  },
+  "burning_after": {
+   "burn": 1151,
+   "units": 7,
+   "base": "minecraft:charcoal"
+  },
+  "burning_ticks_used": 294,
+  "screen": "TieredStorageScreen"
+ },
+ "resume": {
+  "pass": true,
+  "before": {
+   "burn": 0,
+   "units": 8,
+   "base": "minecraft:charcoal"
+  },
+  "after": {
+   "burn": 1361,
+   "units": 7,
+   "base": "minecraft:charcoal"
+  },
+  "stone": 2
+ },
+ "break": {
+  "pass": true,
+  "broken": true,
+  "picked_up": {
+   "minecraft:diamond_sword[minecraft:custom_name='\"Keepsake\"',minecraft:damage=100,minecraft:enchantments={levels:{'minecraft:sharpness':3}}]": 1,
+   "minecraft:potion[minecraft:potion_contents={potion:\"minecraft:swiftness\"}]": 1,
+   "minecraft:cobblestone": 64,
+   "minecraft:diamond": 7,
+   "coppermine:iron_chest": 1,
+   "minecraft:diamond_sword": 1
+  }
+ },
+ "return": {
+  "pass": true,
+  "units": 7,
+  "charcoal": 7
+ },
+ "pass": true
+}
