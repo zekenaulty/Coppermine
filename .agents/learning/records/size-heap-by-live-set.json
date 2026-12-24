@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "size-heap-by-live-set",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "title": "Size a JVM heap from the live set after mixed GCs, not from its peak",
+  "trigger": "heap memory Xmx size server client QA RAM GC peak working set out of memory",
+  "guidance": "G1 lets the young generation fill to the cap before it collects, so the heap's peak and the process working set follow -Xmx, not what the game needs. Measure the heap left after mixed or full collections, which is the live set, phase by phase, as tools/mcbotty/server_memory.py reports it. A one-player QA server kept 0.54-0.81 GB live at both 3G and 2G, with no full GCs, a longest pause of 29 ms at 2G and no lag, so the owner made 2G the QA server default. Two-player and terrain-heavy runs were not measured and still pass 3G.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/server-heap-389",
+      "revision": "c2d00790",
+      "note": "Per-phase summaries for both caps."
+    },
+    {
+      "kind": "user_instruction",
+      "reference": "#525",
+      "note": "Owner chose 2G as the default for launch-server after reviewing the measurement on #389."
+    }
+  ],
+  "recheck": "Measure again for two players, rtp or other terrain-heavy runs, or after a large mod or pack change.",
+  "tags": [
+    "memory",
+    "heap",
+    "gc",
+    "server",
+    "mcbotty",
+    "performance"
+  ],
+  "recorded_on": "2026-12-24"
+}

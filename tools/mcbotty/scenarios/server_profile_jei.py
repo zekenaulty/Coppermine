@@ -11,9 +11,10 @@ Needs a server from `coppermine_client.py prepare-server NAME --level-type minec
   back    The client leaves, the console queues Normal and the server restarts. The client joins again; nothing of
           Expert may be left.
   sheet   Builds crafting.webp and jei.webp from the frames (needs Pillow).
-  unbind  Run while the client is stopped, before the first phase. Over an inventory slot, R is Coppermine's "Sort
-          hovered" key (#243), which takes R from JEI's Show Recipe; JEI keeps R only over its own list. This unbinds
-          Sort hovered in the client's options.txt so R over a slot reaches JEI. The report records the binding.
+  unbind  Run while the client is stopped, before the first phase, on a client whose options.txt predates #519. Until
+          then, Coppermine's "Sort hovered" key (#243) was R and took R over an inventory slot from JEI's Show Recipe.
+          #519 unbound it by default. This unbinds it in the client's options.txt so R over a slot reaches JEI. The
+          report records the binding.
 Each game phase reads /coppermine difficulty as the player. Over each Expert-only part it presses U, and over each
 product R, in the survival inventory, and frames the tooltip and JEI's first three categories. Then it crafts each
 product through the server with Normal's inputs and with Expert's, and reads the result slot the server fills. The

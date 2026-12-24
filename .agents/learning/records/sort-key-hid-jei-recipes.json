@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "sort-key-hid-jei-recipes",
+  "scope": "coppermine",
+  "kind": "technical",
+  "status": "accepted",
+  "title": "A report of missing JEI recipes can be a key binding taking JEI's key",
+  "trigger": "JEI shows no recipes no uses R U key binding conflict keybind missing recipe dedicated server expert",
+  "guidance": "Before treating 'JEI shows nothing' as a recipe, profile or sync bug, press the same key over the same kind of slot in a real client and find out what took it. In #389 the Expert recipes were all present on the dedicated server. Coppermine's Sort hovered key was bound to R, sorted the inventory and cancelled the key over menu slots, so JEI's Show Recipe never ran. The owner unbound it by default and left sorting to middle-click, with no migration. Check the shipped bindings in the Default Options keybindings file and the release test that pins them.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/server-profile-jei-389",
+      "revision": "6499ccc0",
+      "note": "R over a slot showed no recipe until Sort hovered was unbound; then every profile showed only its own recipes."
+    },
+    {
+      "kind": "user_instruction",
+      "reference": "#519",
+      "note": "Owner: middle-click sorts, R belongs to JEI, make it the pack default without a migration."
+    }
+  ],
+  "recheck": "Read key_key.coppermine.sort_hovered in coppermine/overrides/config/defaultoptions/keybindings.txt and the bindings test in scripts/coppermine_release_test.py.",
+  "tags": [
+    "jei",
+    "keybinding",
+    "controls",
+    "sort",
+    "mcbotty",
+    "expert"
+  ],
+  "recorded_on": "2026-12-24"
+}

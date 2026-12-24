@@ -18,11 +18,11 @@ Check an entry against current source before relying on it. A bridge or mod upda
 
 ## JEI and Coppermine's keys
 
-- **R sorts a container instead of opening JEI.** Over any menu slot, R is Coppermine's sort key (`SortShortcut`). JEI only gets R and U while the cursor is over JEI's own item list. Hover there, then press the key. Ctrl+F focuses JEI's search, but the bridge can't type into it.
-  - *Found in:* #500, for #390.
-  - *Recheck:* `coppermine/src/main/java/dev/zythis/coppermine/client/SortShortcut.java`.
-- **JEI won't open from the survival inventory.** The survival inventory is the Work Belt screen, which keeps R for itself. Open JEI with R from the creative inventory, or hover JEI's list in a screen that shows it.
-  - *Found in:* #500, for #399.
+- **R over a slot sorts instead of opening JEI.** Until #519 (`6499ccc0`), Coppermine's Sort hovered key was bound to R. `SortShortcut` took R over a slot in every container screen except the creative inventory, the Work Belt screen included, so JEI only got R over its own item list. Sort hovered is now unbound by default: R and U over a slot reach JEI, and Inventory Tweaks' middle-click sorts.
+  - A client folder whose `options.txt` was written before #519 can still bind it to R. Prepare the folder again, or run `tools/mcbotty/scenarios/server_profile_jei.py --phase unbind` while the client is stopped.
+  - Ctrl+F focuses JEI's search, but the bridge can't type into it.
+  - *Found in:* #500, for #390 and #399. Fixed for #389.
+  - *Recheck:* `key_key.coppermine.sort_hovered` in `coppermine/overrides/config/defaultoptions/keybindings.txt`.
 - **Shift-click doesn't put an item in the belt workbench's drawer.** In the belt workbench, plain Shift-click moves stacks between hotbar and backpack (#132). Ctrl+Shift-click stores into the drawer.
   - *Found in:* #500, for #390.
 
@@ -42,6 +42,18 @@ Check an entry against current source before relying on it. A bridge or mod upda
 - **A difficulty change shows no effect.** `/coppermine difficulty set MODE` applies when the world is reopened. Save and quit, reopen, and read the mode back before checking anything.
   - *Found in:* #500, for #399.
 
+- **A long command does nothing from chat.** Chat stops at 256 characters, which a Work Belt's copied components easily pass. Write the command into a datapack function in the save and run the function, as `belt_store_cases.py` does.
+  - *Found in:* #517, for #482.
+- **`item replace` refuses the Work Belt.** The belt is worn in a Curios slot, not the chest slot. Use `curios replace belt 0 @s with <id>[components]`, with the components read from `data get`, and `with minecraft:air` to take it off.
+  - *Found in:* #517, for #482.
+- **A renamed stack can't be found by name.** The bridge reports items without their custom names. Track such a stack by its slot.
+  - *Found in:* #517, for #482.
+
+## Builds
+
+- **`coppermine_client.py build HEAD` built an older commit.** Once, a short name resolved to a stale HEAD in the build tree. Pass the full 40-character SHA, and check the digest in the build output.
+  - *Found in:* the #517 runs.
+
 ## Accounting in scenarios
 
 - **A Builder's Wand line uses fewer blocks than it placed.** Each placement adds to the Building reserve. A payout returns blocks, gives +1 XP and shows "Builder's reserve" on the action bar. Count the refund and the XP before calling a shortfall a bug.
@@ -54,6 +66,10 @@ Check an entry against current source before relying on it. A bridge or mod upda
   - *Found in:* #503.
 - **An rtp cooldown fires right after a restart.** A killed server rolls the world clock back to its last save, so a cooldown stamped later appears to be in the future. Stop the server cleanly through RCON where you can.
   - *Found in:* #503.
+- **`jcmd -l` can't tell this checkout's QA servers apart.** Every QA server started from one checkout launches with the same `serverRunProgramArgs.txt`. Read each process's `user.dir`, which is its server folder, from `jcmd PID VM.system_properties`, as `server_memory.py` does, or find the process that holds the folder's ports with `rcon.server_process`.
+  - *Found in:* #522, from Codex's review.
+- **`jcmd PID VM.log output=...` fails with a quote error.** On Windows, an absolute path with a drive colon is misparsed ("Output name has opening quote but is missing a terminating quote"). Give a plain file name, which lands in the JVM's working directory (the server folder), and copy it out from there.
+  - *Found in:* #522.
 - **`git status` lists quest files after a run.** A client launch re-stages the quest files with LF endings. Commit your own changes first, then restore:
 
   ```bash

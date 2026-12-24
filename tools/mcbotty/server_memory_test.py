@@ -57,6 +57,11 @@ class ServerMemoryProcessTest(unittest.TestCase):
         self.assertEqual(server_memory.working_dir("/srv/runs/qa-server-jei"), None)
         self.assertEqual(server_memory.working_dir("user.dir=/srv/runs/qa-server-jei\n"), "/srv/runs/qa-server-jei")
 
+    def test_the_linux_resident_set_is_read_from_proc_status(self):
+        status = "Name:\tjava\nVmPeak:\t 9000000 kB\nVmHWM:\t 2611200 kB\nVmRSS:\t 1966080 kB\nThreads:\t80\n"
+        self.assertEqual(server_memory.resident_set(status), (1920.0, 2550.0))
+        self.assertEqual(server_memory.resident_set("Name:\tjava\n"), (None, None))
+
     def test_folders_compare_after_normalising(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertTrue(server_memory.same_dir(Path(tmp) / "a" / ".." / "b", Path(tmp) / "b"))
