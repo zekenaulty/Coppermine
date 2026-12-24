@@ -6,7 +6,7 @@ and checks its screen, that no buttons overlap and that Golems leads back. The A
 the pages are opened again before and after the belt starts. Status lines are drawn, so read them in the frames.
 Frames: A-*.png (idle), B-*.png (product chosen, belt stopped), C-*.png (belt turning),
 D-assembly.png (working on a step) and E-assembly.png (belt stopped during a step),
-with D-hover.png and E-hover.png over the status line.
+with D-hover*.png and E-hover0.png over the status line.
 """
 import argparse
 import json
@@ -109,7 +109,9 @@ def main():
         clear = next(w for w in shown(session) if mcbotty.label_of(w) == "Clear")
         session.act("hover", "mouse", "move", "--x", clear["x"] - 100, "--y", clear["y"] + 26)  # the status line
         time.sleep(0.3)
-        session.act("hover", "frame", f"{letter}-hover", "--settle", 0)
+        for n in range(6 if letter == "D" else 1):  # a cut step name comes round within a few seconds
+            session.act("hover", "frame", f"{letter}-hover{n}", "--settle", 0)
+            time.sleep(0.7)
         press(session, "Golems")
         time.sleep(0.4)
     close(session)

@@ -101,6 +101,26 @@ public final class BeltGolemGameTests {
         }).thenSucceed();
     }
 
+    /** The waiting timer ends when a docked worker starts, as it does for a placed one (#551). */
+    @GameTest(template="test_room",timeoutTicks=80)
+    public static void dockedWorkerStopsWaitingOnceItWorks(GameTestHelper h){
+        var work=workshop(h);
+        h.assertTrue(work.docks.mount(-1,0,new ItemStack(GolemContent.ASSEMBLY_GOLEM_ITEM.get())),"dock refused");
+        var golem=(AssemblyGolemEntity)work.docks.worker(0);
+        h.assertTrue(golem.applyPlayerTargetSelection(work.player(),new ItemStack(Items.NAUTILUS_SHELL),null),"no assembly product");
+        java.util.function.BooleanSupplier waiting=()->golem.workReport().stream().anyMatch(l->l.getString().startsWith("Waiting "));
+        var worked=new boolean[1];
+        h.startSequence().thenExecuteFor(5,()->BeltWorkshop.tick(work.player())).thenExecute(()->{
+            h.assertTrue(waiting.getAsBoolean(),"no wait without ingredients: "+golem.reportAction());
+            put(work.table(),"minecraft:iron_ingot",1);put(work.table(),"create:cogwheel",1);
+        }).thenExecuteFor(40,()->{
+            BeltWorkshop.tick(work.player());
+            if(!golem.reportAction().startsWith("Step "))return;
+            worked[0]=true;
+            h.assertFalse(waiting.getAsBoolean(),"still waiting while working: "+golem.workReport());
+        }).thenExecute(()->h.assertTrue(worked[0],"never worked: "+golem.reportAction())).thenSucceed();
+    }
+
     @GameTest(template="test_room",timeoutTicks=40)
     public static void beltDocksRejectStaleControlsAndPreserveCursorAndIdentity(GameTestHelper h){
         var work=workshop(h);var p=work.player();var belt=work.belt();

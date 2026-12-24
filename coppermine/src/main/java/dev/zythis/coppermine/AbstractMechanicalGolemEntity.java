@@ -862,9 +862,9 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     }
 
     protected final void setActiveBlockState(boolean active) {
-        if(beltMounted())return;
         if (level == null || level.isClientSide || isRemoved()) return;
         if (active && waitStarted >= 0) waitingFor("");
+        if(beltMounted())return; // no block to light up
         BlockState s = getBlockState();
         if (s.hasProperty(AbstractMechanicalGolemBlock.ACTIVE)
                 && s.getValue(AbstractMechanicalGolemBlock.ACTIVE) != active) {
