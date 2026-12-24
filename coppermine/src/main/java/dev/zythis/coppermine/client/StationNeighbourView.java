@@ -44,8 +44,9 @@ final class StationNeighbourView {
     StationNeighbourView(int x, int y, Consumer<Button> add, ProjectTableMenu menu, MachineItemSidePanel<PortMode> panel,
                          ToIntFunction<PortMode> roleColour, IntConsumer send) {
         this.x = x; this.y = y; this.menu = menu; this.panel = panel; this.roleColour = roleColour;
-        toBlock = StationUi.button(text("to_block"), b -> toggle(send, TO)).bounds(x, y + 41, 52, 14).build();
-        fromBlock = StationUi.button(text("from_block"), b -> toggle(send, FROM)).bounds(x + 54, y + 41, 52, 14).build();
+        // "From block" needs the wider button to show its first letter.
+        toBlock = StationUi.button(text("to_block"), b -> toggle(send, TO)).bounds(x, y + 41, 46, 14).build();
+        fromBlock = StationUi.button(text("from_block"), b -> toggle(send, FROM)).bounds(x + 48, y + 41, 58, 14).build();
         explore = StationUi.button(text("explore"), b -> Minecraft.getInstance()
                 .pushGuiLayer(new StationExplorerScreen(menu, panel.selected().toWorld(menu.front()))))
                 .bounds(x + 108, y + 41, 52, 14).tooltip(Tooltip.create(text("explore_tip"))).build();

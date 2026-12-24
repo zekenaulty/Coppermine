@@ -52,6 +52,20 @@ Recorded by `belt_gestures.py`. After every gesture and closing the screen, the 
 
 Existing scenarios on the same build: `belt_store_all` and `project_find_memory` recorded what their descriptions expect, and `belt_store_views` passed 10 of 10. They cover storing with Ctrl+Shift, double-click, a carried stack, page 2, filtered views, Find through Item sides, JEI, reopening, right-click clearing and rejoining. `belt_store_binding` and `belt_store_cases` were not run again.
 
+## Ways a carry can end
+
+Recorded by `belt_carry.py` on `b2a900e4`'s code, on the Workbench and on the lower Belt tab of Engines (`carry.json`). Each row starts with 64 dirt in the belt. All but the wheel rows then pick up the 64 before the action. All 18 rows end with 64.
+
+| Action | Result |
+| --- | --- |
+| Mouse wheel over the cell, with and without Shift, nothing carried | all 64 are in the belt afterwards |
+| Drag with the left button over three belt cells | all 64 go back into the belt |
+| Drag with the right button | one item goes back, and the rest stays on the cursor |
+| Click outside the window, left or right | drops all 64, or one |
+| Move to another dimension | the stack goes to the bag |
+| Take the worn belt away by command | the stack stays with the player |
+| Die, with keepInventory on or off | the stack drops where the player died, as in Minecraft |
+
 ## Findings by priority
 
 ### Defects
@@ -61,7 +75,7 @@ Existing scenarios on the same build: `belt_store_all` and `project_find_memory`
 | 11 | On **Item sides**, the Workbench's Spread, Balance, Rotate and Empty buttons show through and still work. Reproduced by script: the click moved a log out of the grid (`sides-stray`) | `CraftingGridButtons.updatePlacement()` sets `visible` without checking `showingSides()`. `CraftingGridAction.apply` has no check on the server either | Changes a grid the player can't see. Nothing is lost |
 | 12b | After ordering, the **Request page says "Checking…" while the order book is full** (`Q2-after-order`). It needs no full belt, as the blind notes guessed | `WorkshopRequest.explain` returns no steps when the book is full. `WorkshopRequestScreen` reads "no steps" as "still checking" | Looks stuck. The real reason is in red below, cut short |
 | 3 | A **skipped upgrade tier** says "Fit a drawer or Project Table first" when both are fitted | `BeltContent.fit` has one message for every refusal | Sends players to a step they have done |
-| 13 | At GUI scale 3, "Lv 1" and "1%" touch and read "Lv 11%" | Not traced | Misread level |
+| 13 | At GUI scale 3, "Lv 1" and "1%" touch and read "Lv 11%" | `StationProgress.draw` never checked that both fit the smaller picture | Misread level. Fixed: the percent is left out when it would touch, and the bar and tooltip still show it |
 
 ### Controls that can't be rebound
 
@@ -107,7 +121,7 @@ Existing scenarios on the same build: `belt_store_all` and `project_find_memory`
 | [#535](https://github.com/zekenaulty/Coppermine/issues/535) | 7, 17 |
 | [#536](https://github.com/zekenaulty/Coppermine/issues/536) | 2, 16, 18, 19 and the belt opened from the hand |
 
-Finding 13 has no issue yet, because its cause isn't traced. Finding 10 waits for owner question 4.
+#533, #534 and #535 are fixed. Finding 13 and the cut "From block" label were fixed under #484 (`labels-fixed-scale2`, `labels-fixed-scale3`). Finding 10 waits for owner question 4.
 
 ### Reasons for refusals (#534)
 
@@ -134,7 +148,7 @@ Finding 13 has no issue yet, because its cause isn't traced. Finding 10 waits fo
 
 | Risk | Covered by | Gap |
 | --- | --- | --- |
-| Loss or duplication while moving belt stock | `StationPlayerInventoryGameTests`, `StationInventoryIntegrationGameTests`, `belt_gestures.py` | Gestures aren't checked on a server client |
+| Loss or duplication while moving belt stock | `StationPlayerInventoryGameTests`, `StationInventoryIntegrationGameTests`, `belt_gestures.py`, `belt_carry.py` | Gestures aren't checked on a server client |
 | Taking off, swapping or replacing the worn belt | `BeltCursorTransitionGameTests` | No message is expected or tested |
 | Which screen E opens | `BeltInventoryKeyGameTests`, `belt_reach.py` | None found |
 | Store gestures and rebinding | the four `belt_store_*` scenarios | Rebinding inside Controls was only checked by hand |
@@ -163,8 +177,8 @@ python3 tools/mcbotty/scenarios/belt_gestures.py --game-dir runs/qa-client-NAME 
 
 - **Networked play:** needs a server whose EULA the owner has accepted. So no second player and no real latency.
 - **JEI's + button and its other own buttons:** McBotty can't press them.
-- **Drag-splitting, wheel and scrollbar paging, outside clicks:** no new check here. `PLAY.md` and `StationPageScrollGameTests` describe or cover paging.
-- **Interruptions with a carried stack:** closing the screen was checked. Losing the belt, dying, changing dimension and resizing the window were not.
-- **GUI scale 3 and other window sizes:** only the blind pass saw scale 3.
+- **Wheel and scrollbar paging:** no new check here. `PLAY.md` and `StationPageScrollGameTests` describe or cover paging.
+- **Interruptions with a carried stack:** resizing the window was not checked. `belt_carry.py` covers the others.
+- **GUI scale 3 and other window sizes:** the scripts expect scale 2, so scale 3 was only looked at.
 - **Screens not reached by script:** the companion's page, filter panels, Toolmaking's nested views, and artisan, assembly and gardener golem pages.
 - **Magnet belt with a table or refinery on the gestures check:** the gesture run leaves the magnet out, because it picks dropped items back up.

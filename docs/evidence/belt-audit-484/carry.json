@@ -1,0 +1,88 @@
+{
+ "Workbench wheel": {
+  "bag_after": 0,
+  "belt_after": 64,
+  "pass": true
+ },
+ "Workbench spread": {
+  "bag_after": 0,
+  "belt_after": 64,
+  "pass": true
+ },
+ "Workbench ones": {
+  "bag_after": 63,
+  "belt_after": 1,
+  "pass": true
+ },
+ "Workbench outside": {
+  "bag_after": 64,
+  "belt_after": 0,
+  "pass": true
+ },
+ "Workbench outside_one": {
+  "bag_after": 64,
+  "belt_after": 0,
+  "pass": true
+ },
+ "Workbench nether": {
+  "bag_after": 64,
+  "belt_after": 0,
+  "pass": true
+ },
+ "Workbench belt_gone": {
+  "bag_after": 64,
+  "pass": true
+ },
+ "Engines wheel": {
+  "bag_after": 0,
+  "belt_after": 64,
+  "pass": true
+ },
+ "Engines spread": {
+  "bag_after": 0,
+  "belt_after": 64,
+  "pass": true
+ },
+ "Engines ones": {
+  "bag_after": 63,
+  "belt_after": 1,
+  "pass": true
+ },
+ "Engines outside": {
+  "bag_after": 64,
+  "belt_after": 0,
+  "pass": true
+ },
+ "Engines outside_one": {
+  "bag_after": 64,
+  "belt_after": 0,
+  "pass": true
+ },
+ "Engines nether": {
+  "bag_after": 64,
+  "belt_after": 0,
+  "pass": true
+ },
+ "Engines belt_gone": {
+  "bag_after": 64,
+  "pass": true
+ },
+ "Engines die_keep": {
+  "bag_after": 64,
+  "belt_after": 0,
+  "pass": true
+ },
+ "Workbench die_keep": {
+  "bag_after": 64,
+  "belt_after": 0,
+  "pass": true
+ },
+ "Workbench die_drop": {
+  "bag_after": 64,
+  "pass": true
+ },
+ "Engines die_drop": {
+  "bag_after": 64,
+  "pass": true
+ }
+}
