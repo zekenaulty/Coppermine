@@ -115,8 +115,8 @@ The owner set this environment up. A Claude session has already used it to run M
   - start Xvfb, and launch with `DISPLAY` and `LIBGL_ALWAYS_SOFTWARE=1`;
   - build MineClient Bridge from its pinned source, `d825eb5`;
   - judge the pictures, never the frame rates.
-- **Memory.** A client gets 4G and a QA server 2G unless `--heap` says otherwise. A two-player server passes 3G. Check `free -g` before adding a server beside a client.
-- **A QA server needs an accepted EULA.** `prepare-server --eula-file` copies the operator's accepted `eula.txt`; the desktop session copied the owner's own. A fresh container has none, so ask the owner for theirs. Never write `eula=true` yourself.
+- **Memory.** A client gets 4G and a QA server 2G unless `--heap` says otherwise. A two-player server passes 3G. In this 16 GB container, two clients at `--heap 3584M` and a 3G server leave a little under 3 GB free (#484). Check `free -g` before adding a server beside a client.
+- **A QA server needs an accepted EULA.** `prepare-server --eula-file` copies the operator's accepted `eula.txt`; the desktop session copied the owner's own. A fresh container has none, so ask the owner. On December 24 the owner accepted it in chat for this cloud session's disposable QA servers, and the file was written to record that. Without the owner's own words, never write `eula=true` yourself.
 - **Measuring a server.** `tools/mcbotty/server_memory.py` samples the server's JVM. Since this handoff's PR it reads the resident set from `/proc` on Linux as well.
 
 A one-player QA-server run, as the desktop session did it for #389:

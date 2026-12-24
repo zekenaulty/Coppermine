@@ -306,10 +306,11 @@ class TwoPlayers(unittest.TestCase):
         coppermine_client.prepare_server("pair", self.eula, self.root)
         with self.assertRaises(SystemExit):
             coppermine_client.launch_server("pair", "not-a-digest", root=self.root)
-        for bad in ("3", "3g", "0G", "100G"):
+        for bad in ("3", "3g", "0G", "100G", "512M", "3.5G"):
             with self.assertRaises(SystemExit):
                 coppermine_client.heap_size(bad)
         self.assertEqual(coppermine_client.heap_size("3G"), "3G")
+        self.assertEqual(coppermine_client.heap_size("3584M"), "3584M")
 
     def test_together_runs_steps_at_once_and_raises_after_all_finish(self):
         started, finished = [], []
