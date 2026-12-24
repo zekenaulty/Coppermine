@@ -67,16 +67,37 @@ def working_set(pid):
         kernel32.CloseHandle(handle)
 
 
-def server_pid(jcmd):
-    """The game JVM of this checkout's server run: NeoForge's dev launcher reading the server's run arguments."""
+def working_dir(properties):
+    """user.dir from `jcmd PID VM.system_properties`, whose values escape colons and backslashes."""
+    for line in properties.splitlines():
+        if line.startswith("user.dir="):
+            return re.sub(r"\\(.)", r"\1", line[len("user.dir="):].strip())
+    return None
+
+
+def same_dir(a, b):
+    return os.path.normcase(os.path.normpath(str(a))) == os.path.normcase(os.path.normpath(str(b)))
+
+
+def server_pid(jcmd, server_dir):
+    """The game JVM running server_dir: a NeoForge dev launch of this checkout's server run whose working directory, the
+    run's game directory, is server_dir. Every QA server from one checkout shares the run's argument file, so the
+    folder decides; more than one match is refused rather than guessed."""
     listing = subprocess.run([jcmd, "-l"], capture_output=True, text=True, timeout=30).stdout
     root = str(ROOT).lower().replace("/", "\\")
+    found = []
     for line in listing.splitlines():
         pid, _, rest = line.partition(" ")
         flat = rest.lower().replace("\\\\", "\\").replace("/", "\\")
         if "devlaunch" in flat and "serverrunprogramargs" in flat and root in flat:
-            return int(pid)
-    return None
+            properties = subprocess.run([jcmd, pid, "VM.system_properties"], capture_output=True, text=True,
+                                        timeout=30).stdout
+            folder = working_dir(properties)
+            if folder and same_dir(folder, Path(server_dir).resolve()):
+                found.append(int(pid))
+    if len(found) > 1:
+        raise SystemExit(f"more than one JVM runs {server_dir}: {found}")
+    return found[0] if found else None
 
 
 def jstat_gc(jstat, pid):
@@ -111,7 +132,7 @@ def sample(server_dir, out, interval, tps_every):
         while not (out / "stop").exists():
             started = time.monotonic()
             if pid is None or working_set(pid)[0] is None:
-                pid = server_pid(jcmd)
+                pid = server_pid(jcmd, server_dir)
             row = {"wall": now(), "pid": pid}
             if pid is not None:
                 if pid not in logged:

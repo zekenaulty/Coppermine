@@ -49,5 +49,19 @@ class ServerMemoryReportTest(unittest.TestCase):
         self.assertEqual(summary["peak_working_set_mb"], 1900.0)
 
 
+class ServerMemoryProcessTest(unittest.TestCase):
+    def test_the_working_directory_is_read_from_escaped_system_properties(self):
+        properties = ("#Sun Dec 24 00:00:00 UTC 2026\njava.version=21\n"
+                      "user.dir=C\\:\\\\work\\\\runs\\\\qa-server-jei\nuser.name=qa\n")
+        self.assertEqual(server_memory.working_dir(properties), "C:\\work\\runs\\qa-server-jei")
+        self.assertEqual(server_memory.working_dir("/srv/runs/qa-server-jei"), None)
+        self.assertEqual(server_memory.working_dir("user.dir=/srv/runs/qa-server-jei\n"), "/srv/runs/qa-server-jei")
+
+    def test_folders_compare_after_normalising(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertTrue(server_memory.same_dir(Path(tmp) / "a" / ".." / "b", Path(tmp) / "b"))
+            self.assertFalse(server_memory.same_dir(Path(tmp) / "qa-server-jei", Path(tmp) / "qa-server-pair"))
+
+
 if __name__ == "__main__":
     unittest.main()
