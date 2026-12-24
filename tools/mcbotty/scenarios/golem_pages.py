@@ -37,7 +37,8 @@ def pages(session, rows, letter, choose=False):
         click(session, opener["x"] + 4, opener["y"] + 4)
         time.sleep(0.6)
         if choose and "assembly" in golem:
-            click(session, *slot_at(session, holding(session, PRODUCT)[0]))
+            back = next(w for w in shown(session) if mcbotty.label_of(w) == "Golems")
+            click(session, back["x"] - 41, back["y"] + 84)  # the fifth hotbar slot, which holds the product
             time.sleep(0.6)
         frame(session, f"{letter}-{golem.split('_')[-2]}")
         seen, clash = session.screen_class().rsplit(".", 1)[-1], overlaps(shown(session))
@@ -55,6 +56,7 @@ def main():
     args = parser.parse_args()
     session = ui.Session(args.game_dir, args.evidence)
     rows = {}
+    close(session)
     station(session, "project_table")
     fit(session, {}, BASE)
     wear(session)

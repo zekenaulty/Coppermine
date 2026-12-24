@@ -90,6 +90,8 @@ public final class BeltGolemGameTests {
         h.assertTrue(assembly.applyPlayerTargetSelection(work.player(),new ItemStack(Items.NAUTILUS_SHELL),null),"no assembly product");
         h.assertTrue(gardener.status().equals(stopped)&&gardener.reportAction().equals(stopped)&&assembly.reportAction().equals(stopped),
             "stopped belt: "+gardener.status()+" / "+assembly.reportAction());
+        for(var worker:work.table().coordinator().workers(work.refinery()))
+            h.assertTrue(worker.status().indexOf(stopped)==worker.status().lastIndexOf(stopped),"crew list repeats itself: "+worker.status());
         h.startSequence().thenExecuteFor(20,()->BeltWorkshop.tick(work.player())).thenExecute(()->{
             h.assertTrue(gardener.workRpm()!=0&&!gardener.status().equals(stopped)&&!assembly.reportAction().equals(stopped),
                 "running belt: "+gardener.workRpm()+" RPM / "+gardener.status()+" / "+assembly.reportAction());

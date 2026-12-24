@@ -251,9 +251,12 @@ public final class AssemblyGolemScreen extends StationScreen<AssemblyGolemMenu> 
 
         // Status / step line
         var st = menu.status();
-        int statusColor = st == AssemblyGolemEntity.Status.WORKING ? 0xff1e6840 : 0xff7a4116;
+        // A docked worker keeps its working status when the belt stops, but nothing moves until it starts again (#551).
+        boolean working = st == AssemblyGolemEntity.Status.WORKING
+                && !(menu.golem() != null && menu.golem().beltMounted() && menu.golem().workRpm() == 0);
+        int statusColor = working ? 0xff1e6840 : 0xff7a4116;
         String statusLine = menu.golem()==null?st.label():menu.golem().reportAction();
-        if (st == AssemblyGolemEntity.Status.WORKING && holder != null) {
+        if (working && holder != null) {
             int seqLen = Math.max(1, holder.value().getSequence().size());
             int curStep = menu.completedSteps();
             int loopNum = (curStep / seqLen) + 1;

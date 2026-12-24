@@ -28,7 +28,7 @@ public final class ArtisanGolemScreen extends TransferDockScreen<ArtisanGolemMen
         initTransferDock();
         addRenderableWidget(StationUi.button(Component.literal("Order"),b->send(WorkerProductionMenu.OPEN)).bounds(leftPos+124,topPos+122,52,14).build());
         String[] names={"Clear","<",">"};
-        for(int i=0;i<3;i++){final int b=i;addRenderableWidget(StationUi.button(Component.literal(names[i]),w->send(b)).bounds(leftPos+40+30*i,topPos+26,28,16).build());}
+        for(int i=0;i<3;i++){final int b=i;addRenderableWidget(StationUi.button(Component.literal(names[i]),w->send(b)).bounds(leftPos+(i==0?38:72+28*(i-1)),topPos+26,i==0?32:26,16).build());}
         mode=addRenderableWidget(StationUi.button(Component.empty(),w->send(ArtisanGolemMenu.MODE)).bounds(leftPos+11,topPos+104,89,14).build());
         addRenderableWidget(StationUi.button(Component.translatable("gui.coppermine.artisan.buffer"),w->send(ArtisanGolemMenu.BUFFER)).bounds(leftPos+103,topPos+104,72,14).build());
     }
