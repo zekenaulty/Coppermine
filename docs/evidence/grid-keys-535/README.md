@@ -4,10 +4,10 @@
 
 | Build | Keys | Result |
 | --- | --- | --- |
-| `0d9cc6f9` | Belt storage and Crafting grid both on Left Alt | `both-on-alt.json`: fill, one and other passed |
-| `77284bdc` | Crafting grid on Y, Belt storage on its default | `grid-on-y.json`: the same three passed, and Alt-click no longer fills the grid |
+| A | Belt storage and Crafting grid both on Left Alt | `both-on-alt.json`: fill, one and other passed |
+| B | Crafting grid on Y, Belt storage on its default | `grid-on-y.json`: the same three passed, and Alt-click no longer fills the grid |
 
-The builds differ only in the binding's label, which was shortened because it ran into its button, and in a release test.
+Both are local builds of this change, made before it was rebased onto `2e855dd5`, so their commits aren't on GitHub. Build B has the merged code. The builds differ only in the binding's label, which was shortened because it ran into its button, and in a release test.
 
 | Frame | Shows |
 | --- | --- |
