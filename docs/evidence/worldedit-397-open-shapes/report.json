@@ -1,0 +1,47 @@
+{
+ "we frustum bricks 5 2 14 --hollow --at -52 100 0": [
+  "Frustum set 288 blocks."
+ ],
+ "we frustum white_concrete 9 5 14 --hollow --at -32 100 0": [
+  "Frustum set 592 blocks."
+ ],
+ "we frustum white_concrete 5 7 6 --hollow --at -32 114 0": [
+  "Frustum set 212 blocks."
+ ],
+ "we arch stone_bricks 8 7 5 north --thickness 2 --at -6 100 2": [
+  "Arch set 200 blocks."
+ ],
+ "we torus copper_block 7 1 z --at 16 108 0": [
+  "Torus set 336 blocks."
+ ],
+ "we torus orange_concrete 6 2 --at 36 102 0": [
+  "Torus set 756 blocks."
+ ],
+ "we torus light_blue_concrete 6 2 --at 54 102 0 --hollow": [
+  "Torus set 464 blocks."
+ ],
+ "undo": [
+  [
+   "Set own game mode to Creative Mode",
+   "Undid 1 edits (220 blocks)."
+  ],
+  [
+   "Undid 1 edits (756 blocks)."
+  ],
+  [
+   "Undid 1 edits (336 blocks)."
+  ],
+  [
+   "Undid 1 edits (200 blocks)."
+  ],
+  [
+   "Undid 1 edits (212 blocks)."
+  ],
+  [
+   "Undid 1 edits (592 blocks)."
+  ],
+  [
+   "Undid 1 edits (288 blocks)."
+  ]
+ ]
+}
