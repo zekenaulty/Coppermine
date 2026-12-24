@@ -92,14 +92,14 @@ public final class GardenerGolemEntity extends AbstractMechanicalGolemEntity {
 
     public GardenerGolemEntity(BlockPos p,BlockState s){super(GardenContent.GARDENER_ENTITY.get(),p,s);}
     @Override public String workerRole(){return "gardening";}
-    public String status(){return mobility.away()?mobility.status():state;}
+    public String status(){return mobility.away()?mobility.status():beltStatus(state);}
     @Override public String reportAction(){
         if(mobility.away())return mobility.status();
         for(int slot=0;slot<2;slot++){
             var tool=tools.getStackInSlot(slot);
-            if(OmniTool.broken(tool))return state+" · supply "+OmniTool.repairItem(tool).getDescription().getString()+" to mend "+tool.getHoverName().getString();
+            if(OmniTool.broken(tool))return beltStatus(state)+" · supply "+OmniTool.repairItem(tool).getDescription().getString()+" to mend "+tool.getHoverName().getString();
         }
-        return state;
+        return beltStatus(state);
     }
     @Override protected String reportOrder(){return "Tending nearby Crop and Tree Pots";}
     @Override protected float remainingActionWork(){return Math.max(0,ACTION_WORK-work);}

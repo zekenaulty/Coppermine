@@ -183,5 +183,5 @@ Scrollbar clicks, the wheel, the filter panel and resizing the window were [chec
 - **JEI's + button and its other own buttons:** McBotty can't press them.
 - **Dragging:** McBotty can't drag inside a screen, so spreading a stack over belt cells and dragging the scrollbar's thumb need a person.
 - **GUI scale 3 and other window sizes:** the scripts expect scale 2, so scale 3 was only looked at.
-- **Screens not reached by script:** the companion's page, Toolmaking's nested views, and artisan, assembly and gardener golem pages.
+- **Pages behind the golem pages:** **Order**, **Pots** and **Buffer** were not opened. The golem pages, Equipment's two views and the companion's page were [checked later](../golem-pages-551/README.md).
 - **Magnet belt with a table or refinery on the gestures check:** the gesture run leaves the magnet out, because it picks dropped items back up.

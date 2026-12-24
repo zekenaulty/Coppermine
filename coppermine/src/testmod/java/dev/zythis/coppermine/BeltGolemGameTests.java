@@ -74,6 +74,53 @@ public final class BeltGolemGameTests {
         }).thenSucceed();
     }
 
+    /** A stopped belt doesn't tick its workers, so their pages must not keep advice meant for a placed golem (#551). */
+    @GameTest(template="test_room",timeoutTicks=60)
+    public static void dockedWorkersExplainAStoppedBelt(GameTestHelper h){
+        var work=workshop(h);var stopped="Start the belt and check Engines";
+        for(var item:java.util.List.of(ArtisanGolemContent.ITEM.get(),GolemContent.ASSEMBLY_GOLEM_ITEM.get(),
+                GardenContent.GARDENER_ITEM.get(),ProcessGolemContent.PRESS_ITEM.get()))
+            h.assertTrue(work.docks.mount(-1,java.util.stream.IntStream.range(0,4).filter(i->work.docks.worker(i)==null)
+                    .findFirst().orElseThrow(),new ItemStack(item)),"dock refused "+item);
+        var artisan=(ArtisanGolemEntity)work.docks.worker(0);var assembly=(AssemblyGolemEntity)work.docks.worker(1);
+        var gardener=(GardenerGolemEntity)work.docks.worker(2);var press=(ProcessGolemEntity)work.docks.worker(3);
+        h.assertTrue(artisan.status().equals("Choose an output from JEI")&&press.status().equals("Choose an output from JEI")
+            &&assembly.reportAction().equals(AssemblyGolemEntity.Status.NO_TARGET.label()),"a worker with nothing chosen lost its hint: "
+            +artisan.status()+" / "+press.status()+" / "+assembly.reportAction());
+        h.assertTrue(assembly.applyPlayerTargetSelection(work.player(),new ItemStack(Items.NAUTILUS_SHELL),null),"no assembly product");
+        h.assertTrue(gardener.status().equals(stopped)&&gardener.reportAction().equals(stopped)&&assembly.reportAction().equals(stopped),
+            "stopped belt: "+gardener.status()+" / "+assembly.reportAction());
+        for(var worker:work.table().coordinator().workers(work.refinery()))
+            h.assertTrue(worker.status().indexOf(stopped)==worker.status().lastIndexOf(stopped),"crew list repeats itself: "+worker.status());
+        h.startSequence().thenExecuteFor(20,()->BeltWorkshop.tick(work.player())).thenExecute(()->{
+            h.assertTrue(gardener.workRpm()!=0&&!gardener.status().equals(stopped)&&!assembly.reportAction().equals(stopped),
+                "running belt: "+gardener.workRpm()+" RPM / "+gardener.status()+" / "+assembly.reportAction());
+            work.docks.rpm=0;
+            h.assertTrue(gardener.status().equals(stopped)&&assembly.reportAction().equals(stopped),
+                "stopped again: "+gardener.status()+" / "+assembly.reportAction());
+        }).thenSucceed();
+    }
+
+    /** The waiting timer ends when a docked worker starts, as it does for a placed one (#551). */
+    @GameTest(template="test_room",timeoutTicks=80)
+    public static void dockedWorkerStopsWaitingOnceItWorks(GameTestHelper h){
+        var work=workshop(h);
+        h.assertTrue(work.docks.mount(-1,0,new ItemStack(GolemContent.ASSEMBLY_GOLEM_ITEM.get())),"dock refused");
+        var golem=(AssemblyGolemEntity)work.docks.worker(0);
+        h.assertTrue(golem.applyPlayerTargetSelection(work.player(),new ItemStack(Items.NAUTILUS_SHELL),null),"no assembly product");
+        java.util.function.BooleanSupplier waiting=()->golem.workReport().stream().anyMatch(l->l.getString().startsWith("Waiting "));
+        var worked=new boolean[1];
+        h.startSequence().thenExecuteFor(5,()->BeltWorkshop.tick(work.player())).thenExecute(()->{
+            h.assertTrue(waiting.getAsBoolean(),"no wait without ingredients: "+golem.reportAction());
+            put(work.table(),"create:iron_sheet",1);put(work.table(),"create:cogwheel",1);
+        }).thenExecuteFor(40,()->{
+            BeltWorkshop.tick(work.player());
+            if(!golem.reportAction().startsWith("Step "))return;
+            worked[0]=true;
+            h.assertFalse(waiting.getAsBoolean(),"still waiting while working: "+golem.workReport());
+        }).thenExecute(()->h.assertTrue(worked[0],"never worked: "+golem.reportAction())).thenSucceed();
+    }
+
     @GameTest(template="test_room",timeoutTicks=40)
     public static void beltDocksRejectStaleControlsAndPreserveCursorAndIdentity(GameTestHelper h){
         var work=workshop(h);var p=work.player();var belt=work.belt();
