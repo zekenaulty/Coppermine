@@ -5,29 +5,29 @@
   "materials": [
     "foliage"
   ],
-  "identity": "A pumpkin stem in its attached state, a bent greenish stalk with the hooked tip pressed toward the pumpkin connection. The sprite reads as one thin stem silhouette with a small branching bend and a short lower shaft, tinted by biome.",
+  "identity": "The attached pumpkin stem: a stem that rises from the bottom and turns sharply sideways, running to the left edge where it joins the pumpkin. It is tinted by biome.",
   "art_direction": {
-    "composition": "Paint it as a single cut-out plant sprite with a narrow upright stalk, a leftward hook near the upper third, and a short lower stem dropping straight down. Keep the form compact and readable, with the attached bend clearly distinct from the ordinary stem version.",
+    "composition": "Paint one stem as broad as the shape shows, about two sprite pixels wide: an upright shaft from the bottom to about a third of the way down, then a sharp bend and a horizontal arm running left to the edge of the square.",
     "palette": "Muted pumpkin-vine greens with olive shadow shapes, a slightly yellowed highlight edge, and a darker mossy core in the shaded turns.",
-    "details": "Use chunky angular facets and small shadow blocks to suggest a crisp, living stem rather than a smooth rod. Keep the alpha cutout clean, with only the stalk itself visible and no added fruit, soil, or surrounding plant matter.",
+    "details": "Use chunky angular facets and small shadow blocks for a crisp, living stem. Keep the alpha cut-out clean, with only the stem itself visible.",
     "character": "A sturdy, slightly crooked vine joint, as if tension is pulling it toward the pumpkin it feeds. It should feel fresh, simple, and organic, with a subtle handcrafted Copper & Canvas charm.",
-    "lighting": "Keep the lighting even and flat, with one or two small contact-shadow shapes only where the stem bends back on itself.",
+    "lighting": "Keep the lighting even and flat, with one small contact shadow at the bend.",
     "tint": "Allow the biome tint to shift the greens gently, but preserve a clear darker core and lighter edge to keep the stem legible."
   },
   "preserve": [
-    "This is the attached pumpkin stem, not the free-standing stem.",
-    "Keep the thin, bent stalk silhouette and the short lower shaft.",
-    "Preserve the single-cutout sprite with transparent background and no extra parts."
+    "This is the attached pumpkin stem, not the free-standing stem",
+    "An upright shaft from the bottom and a horizontal arm running left to the edge, joined at a sharp bend",
+    "A single cut-out sprite with transparent background and no extra parts"
   ],
   "avoid": [
-    "Do not add a pumpkin, leaf, flower, tendril, or soil base.",
-    "Do not turn it into a thick vine, a branch, or a full crop plant.",
-    "Do not add markings, textures of wood bark, or any port-like opening."
+    "A pumpkin, leaf, flower, tendril, or soil base",
+    "A straight upright stalk without the sideways arm",
+    "Wood bark markings or any port-like opening"
   ],
   "faces": {
     "minecraft:block/attached_pumpkin_stem": {
       "part": "stem body",
-      "direction": "A narrow bent stalk with a small hooked branch near the upper portion and a short descending shaft below, all shown as one flat plant silhouette on transparent background."
+      "direction": "One stem rising from the bottom to about a third of the way down, then bending sharply and running left to the edge of the square, where it meets the fruit."
     }
   },
   "shared": [

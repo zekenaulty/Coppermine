@@ -6,34 +6,34 @@
     "foliage",
     "organic"
   ],
-  "identity": "A hanging cave vine sprite: thin dangling vine strands with a few small leaf clusters and one central hanging stem, shown as a cut-out plant against transparency. The unlit and lit versions keep the same silhouette and placement, with the lit one adding glowing fruit-like points on the hanging stems.",
+  "identity": "A hanging cave vine: a dense column of olive leaf clusters on two or three brown stems, hanging from the top and filling most of the square's width. The lit version is the same vine with glowing berries on it.",
   "art_direction": {
-    "composition": "Paint the vines as a sparse vertical tangle with broken, angular leaf blocks and two or three slim dangling strands, leaving plenty of empty space around the silhouette. Keep the form airy and irregular, so the eye reads a hanging cave plant at a glance.",
+    "composition": "Paint a full hanging column of chunky olive leaf clusters around brown stems, as broad and as leafy as the shape shows, covering it nearly edge to edge with only small gaps between the leaves.",
     "palette": "Muted olive and moss greens for the vine mass, with darker shadow greens in overlaps; the lit version adds small warm yellow-orange lights that sit inside the same plant forms.",
-    "details": "Use crisp cut-out edges and a few darker overlap strokes to separate leaves, stems and the central hanging run. The glow points should feel like tiny ripe bulbs tucked within the vine rather than a separate light source.",
+    "details": "Use crisp cut-out edges and darker overlap strokes to separate leaves and stems. The glow berries are round amber bulbs tucked among the leaves rather than a separate light source.",
     "character": "Quiet cave growth, slightly scruffy and organic, with a subtle harvested-or-not state hinted by the glowing fruit points.",
     "lighting": "For the lit texture, place the warm highlights only on the existing dangling nodes and keep the rest of the plant unchanged.",
-    "shape": "Preserve the thin hanging silhouette and scattered side leaves so it reads as a vine cluster, not a bush."
+    "silhouette": "Keep the broad leafy column: leaves and stems as wide as the shape shows, every stem at least one sprite pixel wide, never thin threads."
   },
   "preserve": [
-    "Thin vertical dangling vine shape with scattered leaf pads",
+    "A dense hanging column of leaf clusters on brown stems, as broad as the original",
     "Single sprite silhouette used for all sides of the block",
     "Lit version keeps the same layout as the unlit version",
-    "Small glowing fruit-like points on the lit texture only where the original shows them"
+    "Glowing berries on the lit texture only where the original shows them"
   ],
   "avoid": [
-    "Do not add flowers, roots, pots, or a full leafy canopy",
-    "Do not thicken the plant into a bushy mass or change it into a solid stalk",
-    "Do not introduce new openings, tools, or attached hardware"
+    "Flowers, roots, pots, or a canopy wider than the shape",
+    "Thin wiry strands, or scattered leaves with wide open space between them",
+    "New openings, tools, or attached hardware"
   ],
   "faces": {
     "minecraft:block/cave_vines": {
       "part": "main vine cluster",
-      "direction": "A sparse dangling plant silhouette made of olive-green leaf blocks and thin stems, with darker shadowed overlaps and lots of transparent background between strands."
+      "direction": "A dense hanging column of olive-green leaf clusters on brown stems, filling the shape, with darker shadowed overlaps."
     },
     "minecraft:block/cave_vines_lit": {
       "part": "main vine cluster with lit fruit",
-      "direction": "The same dangling olive-green vine silhouette, but with a few warm yellow-orange glowing nodes embedded on the hanging stems and leaves."
+      "direction": "The same leafy hanging column, with warm amber-orange glowing berries set among the leaves where the shape shows them."
     }
   },
   "shared": [],

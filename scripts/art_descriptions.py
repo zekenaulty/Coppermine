@@ -81,6 +81,10 @@ in model_boxes and what each one \
 shows (a hat AND a robe, never only the first), and creature_parts gives one entry for each of them saying what \
 that part shows; its part says which pieces they are. Choose materials only from what \
 the creature wears or is made of (cloth, leather, skin, flesh, hide, wool, feathers, bone, chitin), never from blocks.
+- A cut-out (a plant, vine, root, web or anything else drawn over empty pixels) is painted at sixty-four times the \
+sprite's size, and words such as thin, slender, airy, sparse, delicate or wispy come back as hair-fine threads covering \
+a fraction of the sprite. Describe its stems, strands, threads and leaves as broad and as many as the sprite draws \
+them, a stroke of one sprite pixel being a broad stroke, and say how much of the square they cover.
 - Put anything you are unsure of in uncertain.
 Keep every text field to one or two plain sentences."""
 

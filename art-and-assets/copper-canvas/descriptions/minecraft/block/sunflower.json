@@ -6,14 +6,14 @@
     "organic",
     "foliage"
   ],
-  "identity": "A tall sunflower plant with a single blossom and a thin green stem, shown as a cut-out sprite with transparent space around it. The front side carries the flower head, while the other textures show the stem and supporting leaf cluster in their fixed positions.",
+  "identity": "A tall sunflower plant with a single blossom and a green stem, shown as a cut-out sprite with transparent space around it. The front side carries the flower head, while the other textures show the stem and supporting leaf cluster in their fixed positions.",
   "art_direction": {
-    "composition": "Keep the plant slender and upright. The flower head is drawn on its own front and back textures; the top and bottom textures are only the stem and its leaves, sparse and vertical, with no blossom, bud or flower of any kind, so the block silhouette stays instantly readable in-game.",
+    "composition": "Keep the plant slender and upright. The flower head is drawn on its own front and back textures; the top and bottom textures are only the stem and its leaves, upright, with no blossom, bud or flower of any kind, so the block silhouette stays instantly readable in-game.",
     "palette": "Use bright spring greens for the stem and leaves, and a warm golden-yellow bloom with a small amber center. Keep the colours vivid but flatly lit, with gentle shading and no background fill.",
     "details": "Paint the blossom as a compact round disk of layered petals, with slightly blocky petals radiating from a deeper orange center. The stem should be narrow, segmented by a few darker joints, and the leaf shapes should be small, angular, and asymmetrical rather than lush.",
     "character": "Cheerful, sun-warmed, and lightly stylised, like a hardy garden flower adapted to a voxel clockwork world.",
     "material_rendering": "Treat the petals as soft organic planes with subtle tonal variation, while the stem and leaves use firmer darker contour lines and small shadow wedges at overlaps.",
-    "silhouette": "Preserve the tall, thin profile and the single-sided bloom so the plant reads clearly from all directions."
+    "silhouette": "Preserve the tall, upright profile and the single-sided bloom so the plant reads clearly from all directions."
   },
   "preserve": [
     "Single sunflower with one blossom and one main stem.",
@@ -23,25 +23,28 @@
   ],
   "avoid": [
     "Adding a second flower, buds, or any extra foliage mass.",
-    "Turning the blossom into a full circular rosette that hides the stem direction.",
     "Adding a vase, ground tuft, or other support not present in the original sprite."
   ],
   "faces": {
     "minecraft:block/sunflower_back": {
       "part": "back of the flower head",
-      "direction": "The back of the round flower head: a green disk of overlapping sepals and short leaf tips around a darker centre, filling the round shape, with no petals, stem or leaves beyond it."
+      "direction": "The back of the round flower head: a green disk of overlapping sepals and short leaf tips around a darker centre, filling the round shape, with no petals, stem or leaves beyond it.",
+      "alone": true
     },
     "minecraft:block/sunflower_bottom": {
       "part": "stem and lower leaf",
-      "direction": "A thin vertical green stem with one short side leaf jutting out and a darker lower tip, leaving large transparent margins around the plant shape."
+      "direction": "A green stem running the full height of the square with one leaf jutting out to the side and darker joints: no blossom, bud or flower head anywhere on it.",
+      "alone": true
     },
     "minecraft:block/sunflower_front": {
       "part": "flower head",
-      "direction": "A round yellow sunflower bloom with a warm amber center and layered petals, compact and centered slightly high in the sprite."
+      "direction": "The flower head seen face-on, filling the round shape edge to edge: a ring of golden-yellow petals around a large amber-brown seed disk, with no stem, leaves, sky or ground.",
+      "alone": true
     },
     "minecraft:block/sunflower_top": {
       "part": "upper stem and leaf",
-      "direction": "A narrow green stem segment with a small side leaf, drawn as a sparse vertical slice of the stalk: no blossom, bud or flower head on it."
+      "direction": "A green stem rising from the bottom with two small leaves jutting out to the sides, ending about a third of the way from the top as a cut stem: no blossom, bud or flower head anywhere on it.",
+      "alone": true
     }
   },
   "shared": [],

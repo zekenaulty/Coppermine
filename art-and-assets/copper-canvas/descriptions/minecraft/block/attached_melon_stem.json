@@ -5,28 +5,27 @@
   "materials": [
     "organic"
   ],
-  "identity": "The attached melon stem, the bent growth stage that clings to the melon side and points toward fruit readiness.",
+  "identity": "The attached melon stem: a stem that rises from the bottom and turns sharply sideways, running to the left edge where it joins the melon.",
   "art_direction": {
-    "composition": "A tiny cut-out stem sprite with a short hooked top, a thin vertical shaft, and a small side spur, kept readable as a single plant piece against empty space. The form should feel slightly thicker and more weighted at the joint where it attaches to the melon.",
+    "composition": "Paint one stem as broad as the shape shows, about two sprite pixels wide: an upright shaft from the bottom to about a third of the way down, then a sharp bend and a horizontal arm running left to the edge of the square.",
     "palette": "Muted plant greens with a yellow-olive cast, shaded into olive-brown at the older lower stem and brighter sap-green on newer sections.",
-    "details": "Keep the irregular crook at the top, the narrow central stalk, and the small offshoots that mark the attached stage. Use crisp pixel contours, a few darker internal shadows, and gentle lighter edges to suggest a living stem without adding leaf motifs or extra fruit marks.",
+    "details": "Keep the bend crisp, with a small knuckle at the joint and a few darker internal shadows, without leaf motifs or fruit marks.",
     "character": "A sturdy, expectant sprout with a hand-painted, slightly weathered look, as if the stem has swollen and stiffened in preparation for fruit.",
-    "readability": "Preserve the asymmetrical hooked silhouette so players can tell this is the attached stage at a glance.",
+    "readability": "Keep the upright shaft and the long sideways arm so players can tell this is the attached stage at a glance.",
     "shading": "Limit shading to a couple of compact shadow shapes and small highlight steps along the bends."
   },
   "preserve": [
-    "Single attached stem silhouette with a bent top and narrow shaft.",
-    "The small side spur and uneven growth-joint shapes that distinguish the attached stage.",
-    "Transparent background and cut-out sprite framing."
+    "An upright shaft from the bottom and a horizontal arm running left to the edge, joined at a sharp bend",
+    "Transparent background and cut-out sprite framing"
   ],
   "avoid": [
-    "Extra leaves, flowers, tendrils, fruit, or block-like hardware.",
-    "A straight reed-like pose or symmetrical plant icon."
+    "Extra leaves, flowers, tendrils, fruit, or block-like hardware",
+    "A straight upright stalk without the sideways arm"
   ],
   "faces": {
     "minecraft:block/attached_melon_stem": {
       "part": "entire stem sprite",
-      "direction": "A single cut-out plant stem with a hooked upper bend, a thin descending stalk, and a small lateral spur near the upper-middle, all laid out as one flat atlas region."
+      "direction": "One stem rising from the bottom to about a third of the way down, then bending sharply and running left to the edge of the square, where it meets the fruit."
     }
   },
   "shared": [

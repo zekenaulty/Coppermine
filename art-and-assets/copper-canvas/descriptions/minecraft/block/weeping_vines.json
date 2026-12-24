@@ -6,34 +6,34 @@
     "organic",
     "foliage"
   ],
-  "identity": "A hanging weeping vine strand made of a thin upper stem with several drooping offshoots below. The sprite reads as a vertical plant cut-out with open transparent space around the stems.",
+  "identity": "Weeping vines: dark red vine strands hanging from a ceiling. The tip texture holds two short broad strands hanging from the top edge; the plant texture holds two broad strands running the full height, with brighter red buds along them.",
   "art_direction": {
-    "composition": "Keep the form narrow and descending, with a main central strand and a few staggered side twigs that hang at different lengths. The silhouette should feel delicate and uneven, like a trailing creeper swaying downward from a ceiling edge.",
-    "palette": "Use deep vine reds and dark maroon shadows with a few brighter crimson accents, set against transparent empty space. Keep the colour mass concentrated in the stems so the negative space stays dominant and readable.",
-    "details": "Paint the stems as smooth organic lengths with small angular bends and tapered ends, and let each offshoot feel slightly different in thickness. Add only a little bright edge highlighting and darker inner shading where strands overlap.",
-    "character": "Slender, somber, and slightly twisted, with a damp cavern-plant mood rather than a lush leafy one.",
+    "composition": "Paint each strand as broad as the shape shows, two or three sprite pixels wide, hanging straight down with small bends and short budding offshoots.",
+    "palette": "Use deep vine reds and dark maroon shadows, with brighter crimson buds and a few orange specks.",
+    "details": "Paint the strands as fleshy organic stems with small angular bends and rounded tips, with brighter red buds where the shape shows them and darker inner shading where strands overlap.",
+    "character": "Somber and slightly twisted, with a damp cavern mood rather than a lush leafy one.",
     "readability": "Preserve the clear hanging shape and the staggered lengths so players can recognize the vine at a glance.",
-    "silhouette": "Keep the upper attachment area compact and the lower tips uneven, with no extra bulk or bulb-like growths."
+    "silhouette": "Keep the strands as broad and as many as the shape shows, never thin threads."
   },
   "preserve": [
-    "A vertical hanging plant with a thin upper connection and several downward-drooping strands.",
-    "Transparent cut-out background around the stems.",
-    "The distinction between the straighter main strand and the shorter side offshoots.",
-    "A simple, plant-like silhouette with no added pot, leaves, or flowers."
+    "Broad dark red strands hanging straight down, as wide and as many as the original",
+    "Transparent cut-out background around the strands",
+    "Short strands at the top of the tip texture; full-height strands on the plant texture",
+    "A simple plant-like silhouette with no added pot, leaves, or flowers"
   ],
   "avoid": [
-    "Leaves, blossoms, fruit, or thorns.",
-    "Thick trunk-like massing or a bushy canopy.",
-    "Any added supports, hooks, or wall hardware."
+    "Leaves, blossoms, fruit, or thorns",
+    "Hair-like strands narrower than the original",
+    "Any added supports, hooks, or wall hardware"
   ],
   "faces": {
     "minecraft:block/weeping_vines": {
       "part": "main hanging strand",
-      "direction": "A narrow downward vine made of dark red stems with a few short drooping branches, leaving most of the square empty around it."
+      "direction": "Two short broad dark red strands hanging from the top edge, ending in rounded tips in the upper part of the square."
     },
     "minecraft:block/weeping_vines_plant": {
       "part": "upper plant strands",
-      "direction": "Several separate vine lengths crossing and hanging through the square, with darker maroon stems and a few brighter red accents on the bends and tips."
+      "direction": "Two broad dark red strands running the full height of the square with small bends, brighter red buds along them and a few orange specks."
     }
   },
   "shared": [],

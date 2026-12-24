@@ -109,7 +109,7 @@ This is the whole workflow for one block, from the list of its textures to the b
    python scripts/copper_canvas.py paint art-and-assets/copper-canvas/plans/PLAN.json --only create:block/mechanical_press_top --max-requests 1
    ```
 
-   A finished response is saved, and the same job is never paid for twice. A changed brief, anchor or style text is a new job; the earlier master moves to `history/`.
+   A finished response is saved, and the same job is never paid for twice. A changed brief, anchor or style text is a new job; the earlier master moves to `history/`. A master already finished from its saved request is left alone, and saving the same painting again files nothing in `history/`. To re-apply a changed finish, use `finish PLAN` (step 7).
 
 5. **Review it.** `review` draws each master alone and repeated 2 × 2 at 64 px. Repeating textures also print a seam report as they are painted.
 

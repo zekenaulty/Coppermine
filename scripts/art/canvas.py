@@ -257,6 +257,9 @@ class Library:
         record = dict(record, resource=resource, size=list(image.size), sha256=digest(data),
                       saved=time.strftime("%Y-%m-%dT%H:%M:%S"))
         previous = target.with_suffix(".json")
+        if target.exists() and target.read_bytes() == data:
+            previous.write_bytes(encode(record))  # the same painting again: only its record changes, nothing to file
+            return target
         if target.exists():
             # Keep every earlier master beside the new one; nothing approved is ever overwritten silently.
             history = self.root / "history" / target.relative_to(self.root / "masters").parent

@@ -5,9 +5,9 @@
   "materials": [
     "organic"
   ],
-  "identity": "A thin kelp frond: a single narrow, upward-rising seaweed blade with a gently stepped silhouette and a small offshoot near the upper half. The block texture is one repeating 16x16 segment tiled along the plant's length, while the item icon shows one curled kelp sprig in the same profile.",
+  "identity": "A kelp frond: a broad seaweed blade with a stepped outline and a small offshoot near its upper half. The block texture is one repeating 16x16 segment tiled along the plant's length, while the item icon shows one broad kelp blade lying diagonally.",
   "art_direction": {
-    "composition": "Keep the frond slender and vertical, with the tile reading as a continuous midrib-and-blade segment that can stack cleanly when repeated. The item icon should stay a compact curled silhouette with the same pointed tip and small side nub.",
+    "composition": "Keep the frond vertical and as broad as the shape shows, with the tile reading as a continuous midrib-and-blade segment that can stack cleanly when repeated. The item icon is one broad blade lying diagonally across the square, as wide as its shape, with the same pointed tip and small side nub.",
     "palette": "Use layered ocean greens from deep olive shadow through moss and bright fresh green, with a few darker seam accents and no extra colours beyond subtle natural variation.",
     "details": "Paint the kelp as a simple cut-out plant with blocky stepped edges, a thicker lower stem, and a narrower pointed top. Keep the animation-friendly surface readable as organic leaf tissue with soft tonal shifts rather than hard vein lines.",
     "character": "Fresh underwater vegetation, slightly supple and buoyant, with a simple utilitarian shape and gentle asymmetry.",
@@ -15,9 +15,9 @@
     "surface_treatment": "Use soft hand-painted patches and quiet shadow blocks to suggest thickness along the center without making it look woody or fibrous."
   },
   "preserve": [
-    "Single kelp frond silhouette with a narrow vertical form.",
+    "A single kelp blade as broad as the original",
     "Block texture must tile as a repeated plant segment without changing the plant's identity.",
-    "Item icon must remain one clear kelp sprig with a curled, diagonal presentation.",
+    "Item icon must remain one broad kelp blade lying diagonally.",
     "Small side nub/branch and pointed top end stay in place."
   ],
   "avoid": [
@@ -29,11 +29,11 @@
   "faces": {
     "minecraft:block/kelp": {
       "part": "repeating plant segment",
-      "direction": "A tall 16x16 kelp section with a dark lower edge, a greener central blade, and a stepped upper outline that suggests the frond continuing upward. The sprite reads as one narrow seaweed strip with subtle layered shading and no separate container or base."
+      "direction": "A tall 16x16 kelp section with a dark lower edge, a greener central blade, and a stepped upper outline that suggests the frond continuing upward, as broad as the shape shows."
     },
     "minecraft:item/kelp": {
       "part": "inventory sprig",
-      "direction": "A single curled kelp blade angled diagonally, thicker and darker at the lower end and tapering to a pointed tip. The silhouette keeps a small side protrusion and a compact, fresh underwater-green body with no extra props."
+      "direction": "One broad kelp blade lying diagonally across the square, as wide as its shape, thicker and darker at the lower end and tapering to a pointed tip, with a small side nub and no extra props."
     }
   },
   "shared": [],

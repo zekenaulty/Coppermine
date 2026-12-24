@@ -1,4 +1,5 @@
 """Offline tests for Copper & Canvas (#504). No API key, network or Minecraft install needed."""
+import argparse
 import contextlib
 import io
 import json
@@ -233,6 +234,42 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual(len(history), 1)
         self.assertEqual(Image.open(history[0]).getpixel((0, 0)), (255, 0, 0))
 
+
+    def test_saving_the_same_painting_again_files_nothing_in_history(self):
+        self.library.save_master("minecraft:block/stone", Image.new("RGB", (8, 8), "red"), {"kind": "tile", "job": "a"})
+        self.library.save_master("minecraft:block/stone", Image.new("RGB", (8, 8), "red"), {"kind": "tile", "job": "b"})
+        self.assertFalse((self.root / "history").exists())
+        record = json.loads(self.library.master_path("minecraft:block/stone").with_suffix(".json").read_text())
+        self.assertEqual(record["job"], "b")
+
+    def test_paint_leaves_a_master_already_finished_from_its_saved_request(self):
+        class Job:
+            def __init__(self, target):
+                self.target, self.tags, self.images = target, {}, []
+
+            def name(self):
+                return "job-" + self.target
+
+        library = self.library
+        library.raw = lambda job: b"saved"
+        library.save_master("a:block/done", Image.new("RGB", (4, 4)), {"kind": "tile", "job": "job-a:block/done"})
+        library.save_master("a:block/old", Image.new("RGB", (4, 4)), {"kind": "tile", "job": "an earlier request"})
+        units = [(None, [{"target": "a:block/done", "kind": "tile"}]), (None, [{"target": "a:block/old", "kind": "tile"}])]
+        plan = self.root / "plan.json"
+        plan.write_text('{"jobs": []}', encoding="utf-8")
+        args = argparse.Namespace(plan=str(plan), only=None, dry_run=False, max_requests=5, budget=100.0, workers=1, out=None)
+        with mock.patch.object(copper_canvas.canvas, "Library", return_value=library), \
+                mock.patch.object(copper_canvas, "Sources"), mock.patch.object(copper_canvas, "Art"), \
+                mock.patch.object(copper_canvas, "style", return_value={}), \
+                mock.patch.object(copper_canvas, "register_derived"), mock.patch.object(copper_canvas, "retire_rejected"), \
+                mock.patch.object(copper_canvas, "selected", side_effect=lambda plan, only, art: plan), \
+                mock.patch.object(copper_canvas, "units", return_value=units), \
+                mock.patch.object(copper_canvas, "paintable", return_value=True), \
+                mock.patch.object(copper_canvas, "prepare", side_effect=lambda name, group, *a, **k: (Job(group[0]["target"]), lambda raw: [])), \
+                mock.patch.object(copper_canvas, "keep") as keep, contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(copper_canvas.paint(args), 0)
+        # Only the master finished from another request is finished again from the saved one.
+        self.assertEqual([call.args[1].target for call in keep.call_args_list], ["a:block/old"])
 
     def test_saves_within_one_second_keep_every_earlier_master(self):
         with mock.patch("time.strftime", return_value="20261223-120000"):
@@ -520,6 +557,22 @@ class PlanTest(unittest.TestCase):
         alpha = np.asarray(guides.sprite_alpha(painted, source).getchannel("A"))
         self.assertEqual(alpha[80, 80], 255)
         self.assertEqual(alpha[10, 10], 0)
+
+    def test_a_sprite_thinner_than_the_games_shape_is_reported(self):
+        source = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        source.paste((90, 160, 60, 255), (5, 0, 11, 16))  # a broad stalk, six texels wide
+        broad = Image.new("RGBA", (1024, 1024), (0, 0, 0, 0))
+        broad.paste((80, 150, 50, 255), (320, 0, 704, 1024))
+        thread = Image.new("RGBA", (1024, 1024), (0, 0, 0, 0))
+        thread.paste((80, 150, 50, 255), (500, 0, 524, 1024))  # a thread down the stalk's middle
+        self.assertGreater(guides.sprite_cover(broad, source), 0.9)
+        self.assertLess(guides.sprite_cover(thread, source), copper_canvas.SPRITE_THIN)
+        entry = {"target": "a:block/stalk", "kind": "silhouette", "sprite": True}
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            _, record = copper_canvas.finish_one(entry, thread, source, False)
+        self.assertLess(record["checks"]["cover"], copper_canvas.SPRITE_THIN)
+        self.assertIn("thinner than the game's", out.getvalue())
 
     def test_sprite_editions_take_no_colour_from_the_clear_ground(self):
         image = Image.new("RGBA", (256, 256), (0, 0, 0, 0))

@@ -5,19 +5,19 @@
   "materials": [
     "foliage"
   ],
-  "identity": "A sparse hanging vine sheet made of scattered vertical strands and broken leaf tufts, with transparent gaps between clusters so the block reads as an open drape rather than a solid mass. The single atlas texture is used on the north and south faces only, and the silhouette must stay irregular and airy.",
+  "identity": "A wall vine: a mesh of branching vine strands with leaf clusters covering the whole square, with holes between the strands. The single texture is used on the north and south faces only.",
   "art_direction": {
-    "composition": "Paint it as a repeating scatter of slim vine strips and small leaf pads, alternating dense little clusters with empty cutout space. Keep the overall coverage light and uneven, with no central emblem or continuous border.",
+    "composition": "Paint a mesh of branching strands, each one or two sprite pixels wide, with small leaf clusters at the joins, covering the square edge to edge with holes only where the shape shows them. No central emblem or border.",
     "palette": "Use muted jungle greens and yellow-green highlights over darker mossy shadows, with slight biome-tint readiness so the same sprite can shift greener or browner in world use.",
-    "details": "Let the forms break into blocky, angular leaf fragments and dangling strand segments, with a few thicker knots where strands overlap. Keep the clear transparent holes large enough that the vine still reads as a lace-like overlay.",
-    "character": "Wild, slightly untamed growth with a hand-painted, comic-book crispness—thin, lively, and irregular rather than lush or full.",
-    "alpha_and_spacing": "Preserve the open cutout gaps between clusters; the sprite should feel perforated and lightweight, not like a full wall of leaves.",
+    "details": "Let the forms break into blocky leaf clusters and strand segments, with thicker knots where strands join.",
+    "character": "Wild, slightly untamed growth with a hand-painted, comic-book crispness.",
+    "alpha_and_spacing": "Keep the holes between strands as the shape shows them: a mesh over the whole square, not a wall of leaves.",
     "texture_rhythm": "Vary the leaf cluster sizes so the pattern feels natural, with no obvious repeating motif or border band."
   },
   "preserve": [
-    "A single vine texture mapped to both north and south faces.",
-    "Sparse, broken coverage with transparent holes throughout.",
-    "Irregular hanging strands and leaf clusters rather than a solid panel."
+    "A single vine texture mapped to both north and south faces",
+    "A mesh of strands covering the whole square, with holes between them",
+    "Irregular strands and leaf clusters rather than a solid panel"
   ],
   "avoid": [
     "Solid foliage coverage that hides the transparency.",
@@ -27,7 +27,7 @@
   "faces": {
     "minecraft:block/vine": {
       "part": "vine sheet",
-      "direction": "A scattered mesh of thin hanging strands and small leaf tufts, with many transparent gaps and no hard frame; the sprite is mostly open space broken by clustered green patches."
+      "direction": "A mesh of branching vine strands with small leaf clusters covering the whole square, with holes between the strands and no frame."
     }
   },
   "shared": [],

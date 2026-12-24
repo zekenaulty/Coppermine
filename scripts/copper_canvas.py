@@ -385,6 +385,8 @@ SPRITE = ("The finished image has a transparent background: everything Image 1 s
           "colour of any kind. Only the subjects themselves are opaque, with crisp edges. Each subject still fills its "
           "grey shape nearly edge to edge: its stems, blades, leaves and petals are as broad and as many as the shape "
           "shows, never a few thin wisps inside it.")
+# A sprite covering less of the game's shape than this was painted thinner than the game draws it (guides.sprite_cover).
+SPRITE_THIN = 0.45
 # A sprite asked for alone painted its whole description: every growth stage in a row, and the harvested item beside.
 SPRITE_ONE = ("Image 1 holds one shape: paint one subject exactly over it, at its size and in its place, and nothing "
               "else: never several copies, a row of growth stages, or a harvested item or icon beside it.")
@@ -712,9 +714,14 @@ def finish_one(entry, painted, source, tint, library=None, size=1024):
             master = rgb
         else:
             master = guides.apply_alpha(rgb, source, size) if alpha else rgb
+    if sprite:
+        found["cover"] = round(guides.sprite_cover(master, source), 3)
     record = {"kind": kind, "wrap": kind in WRAP, "tint": tint, "alpha": alpha, "calibrate": strength, "checks": found}
     if sprite:
         record["sprite"] = True
+        if found["cover"] < SPRITE_THIN:
+            print(f"check {entry['target']}: the sprite covers {found['cover']:.0%} of the game's shape; its stems or "
+                  f"strands are thinner than the game's, so look for words asking for thin, airy or sparse growth")
     if kind not in WRAP and entry.get("wrap") == "x":
         record["wrap"] = "x"
     if found["dark_intrusion"] > 0.02 or found["magenta"] > 0.02:
@@ -822,6 +829,17 @@ def keep(done, job, plan_name, library, sources, words, art, verb, out=None):
         print(f"{verb} {resource} -> {path.name}{note}")
 
 
+def finished(library, group, job):
+    """Whether every texture of a unit already has a master finished from this very request. Paint leaves such a
+    unit alone; the finish command re-applies finishing. Re-finishing some 900 unchanged masters took three hours
+    a run and filed a copy of each in history (#504)."""
+    for entry in group:
+        path = library.master_path(entry.get("save_as", entry["target"])).with_suffix(".json")
+        if not path.is_file() or json.loads(path.read_text(encoding="utf-8")).get("job") != job.name():
+            return False
+    return True
+
+
 def paint(args):
     library, sources, art = canvas.Library(), Sources(), Art(ART)
     plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
@@ -835,6 +853,7 @@ def paint(args):
     # Waves: a texture whose style anchor is painted in this run waits for it, so its request shows the new painting
     # (#504: villager clothes painted beside a new base skin were anchored on the old one).
     remaining, paid, failed, sent = list(units(selected(plan, args.only, art))), 0, [], 0
+    unchanged = []
 
     def anchors_of(group):
         return {a for e in group for a in e.get("anchors", [])} - {e["target"] for e in group}
@@ -856,6 +875,9 @@ def paint(args):
                     print(f"current {label}: every cell is painted from its present words")
                     continue
                 saved = library.raw(job)
+                if saved is not None and finished(library, group, job):
+                    unchanged.append(label)
+                    continue
                 if saved is not None:
                     if args.dry_run:
                         print(f"saved {label} (job {job.name()[:12]})")
@@ -926,6 +948,9 @@ def paint(args):
                     print(f"failed {label}: {type(exc).__name__}: {exc}")
         spent, _ = library.spent()
         remaining = waiting
+    if unchanged:
+        print(f"{len(unchanged)} unit(s) already finished from their saved requests were left alone; "
+              f"the finish command re-applies finishing")
     spent, count = library.spent()
     print(f"{paid} new paid request(s); library total {count}, about ${spent:.2f}"
           + (f"; failed: {', '.join(failed)}" if failed else ""))

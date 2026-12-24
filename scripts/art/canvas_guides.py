@@ -147,6 +147,18 @@ def sprite_edition(image, size, sharpen=True):
     return out
 
 
+def sprite_cover(master, source):
+    """How much of the game's cut-out a sprite master covers in an edition at four times the game's size, as a share
+    of the game's own opaque area. Plants painted from words asking for thin, airy or sparse growth came back as
+    threads covering a sixth to a third of the game's shape (#504: cave, weeping and twisting vines, hanging roots);
+    a well-painted plant covers about two thirds or more."""
+    frame = source.crop((0, 0, source.width, source.width)) if source.height > source.width else source
+    size = frame.width * 4
+    painted = np.asarray(sprite_edition(master, size, sharpen=False).getchannel("A")) == 255
+    game = np.asarray(frame.convert("RGBA").getchannel("A").resize((size, size), Image.NEAREST)) >= 128
+    return float(painted.sum() / max(game.sum(), 1))
+
+
 def apply_alpha(image, source, size=None):
     """Put the source's own alpha on a painted image, scaled to size with nearest neighbour (texel-exact)."""
     size = size or image.size[0]
