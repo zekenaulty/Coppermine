@@ -48,11 +48,11 @@ def held(session, keys, at, button=0):
 
 
 def look(session):
-    """What the grid (1-9) and the bag (37-72) hold, and where."""
+    """What the grid (1-9), the shown supplies page (10-36) and the bag (37-72) hold, and where."""
     slots = {s["menu_index"]: s["item"] for s in session.screen()["slots"] if s.get("active") and not s["item"]["empty"]}
     return {"grid": {i: [s["id"], s["count"]] for i, s in slots.items() if 1 <= i <= 9},
             "bag": {i: [s["id"], s["count"]] for i, s in slots.items() if 37 <= i <= 72},
-            "supplies": {i: [s["id"], s["count"]] for i, s in slots.items() if i > 72 and s["id"] in (LOG, STONE)}}
+            "supplies": {i: [s["id"], s["count"]] for i, s in slots.items() if 9 < i < 37 or i > 72 and s["id"] in (LOG, STONE)}}
 
 
 def total(state, item):
