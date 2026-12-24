@@ -9,7 +9,7 @@ This document is the maintained integration reference for **Create: Coppermine 0
 - **Issue & research origin**: [#393](https://github.com/zekenaulty/Coppermine/issues/393), transferring the [original research report](https://github.com/zekenaulty/Coppermine/issues/393#issuecomment-7951964644) (originally audited and probed on `35e413dd`).
 - **Owner clarification**: [#393 comment 7952830303](https://github.com/zekenaulty/Coppermine/issues/393#issuecomment-7952830303) (retain existing dependencies, document integration points, add maintenance rule).
 - **Audited `main` revision**: `84795d0a57ec44e25f33356a6c459a7036d130b4` (`84795d0`, immediately after PR #403 merged; updated on branch `antigravity/394-journeymap` off `4d15b9b` to add JourneyMap `1.21.1-6.0.11`).
-- **Locked sources**: [pack.lock.json](../pack.lock.json), [coppermine/pack.json](../coppermine/pack.json), [coppermine/mods.lock.json](../coppermine/mods.lock.json) (18 external JARs plus 7 embedded JarInJar libraries).
+- **Locked sources**: [pack.lock.json](../pack.lock.json), [coppermine/pack.json](../coppermine/pack.json), [coppermine/mods.lock.json](../coppermine/mods.lock.json) (22 external JARs, 4 of them client only, plus 7 embedded JarInJar libraries and 2 shader packs).
 
 ### Deltas reconciled since `35e413dd`
 
@@ -33,11 +33,12 @@ This document is the maintained integration reference for **Create: Coppermine 0
   - `gradle/guidance.gradle` unpacks Create's JarInJar APIs (`unpackCopperlineCompileApis`), puts `create`, `ftbchunks`, `ftblibrary`, `ftbteams`, `invtweaks`, `jade`, `jei`, and `curios` on main `compileOnly`, adds `ftbquests`, `architectury`, and `ftbultimine` only under `-PcopperTests`, supports `-PcopperNoCurios` on `runtimeOnly`, and stages `coppermine/overrides/config/defaultoptions/`, `coppermine/overrides/config/invtweaks-client.toml`, `coppermine/overrides/config/ftbchunks-client.snbt` (client-only initial defaults), and `coppermine/overrides/journeymap/server/6.0/journeymap.server.global.config` (initial server defaults; refreshed for `gameTestServer`).
   - `scripts/guidance.py` (`verify_runtime`) requires the `create` dependency in the built JAR metadata.
   - `scripts/check_demo_export.py` verifies `config/ftbquests/quests/`, `config/invtweaks-client.toml`, `config/ftbchunks-client.snbt`, `config/defaultoptions/{keybindings,options}.txt`, and `journeymap/server/6.0/journeymap.server.global.config` in the exported pack archive.
+- **Client-only files (#520, #521)**: `"side": "client"` in the lock keeps a mod out of the `server` and `gameTestServer` runs and out of the servers `check_demo_export.py` and `skyblock_trial.py` build. The client run gets those JARs in its `mods/` folder, because Sodium's JAR does not unpack itself from the classpath. `shaderpacks` in the lock become CurseForge references in the export manifest, never packaged files: Complementary's license forbids carrying the ZIP.
 - **Networking**: All `RegisterPayloadHandlersEvent` registries in `coppermine/src/main/java`, in **17** files, use pure NeoForge payloads (`BeltContent.java`, `BuildersWandContent.java` (crouch-scroll mode, #222), `ChopperContent.java`, `CompanionMenu.java`, `ConduitContent.java`, `CoordinatorContent.java`, `FlightHarness.java`, `FlintlockContent.java`, `GardenContent.java`, `GolemContent.java`, `IndustrialProfile.java`, `OmniAttachments.java`, `PrecisionContent.java`, `ProjectTableContent.java`, `SurveyContent.java`, `TieredStorageContent.java`, and `worldedit/common/network/WorldEditNetwork.java`). Zero Architectury, FTB, or JEI networking dependencies.
 
 ## Dependency Integration Matrix
 
-All 18 locked JARs from `coppermine/mods.lock.json`, plus 7 embedded JarInJar libraries:
+All 22 locked JARs from `coppermine/mods.lock.json`, plus 7 embedded JarInJar libraries (the client renderers' own Fabric API and shader-parsing libraries are not listed):
 
 | Mod / Library | Pinned Version | Purpose | Relationship | Status by Side (Declared / Effective) | Key Integration Points |
 | --- | --- | --- | --- | --- | --- |
@@ -63,6 +64,10 @@ All 18 locked JARs from `coppermine/mods.lock.json`, plus 7 embedded JarInJar li
 | `balm` | `21.0.68` | Shared library for Default Options | Transitive of `defaultoptions` | Optional `BOTH` | 0 references |
 | `kuma_api` | `21.0.8+1.21` | Input bindings for Balm | Embedded (JarInJar in `balm`) | Optional `BOTH` (with Balm) | 0 references |
 | `journeymap` | `1.21.1-6.0.11` | Player navigation, waypoints & underground cave map (#394) | Direct | Optional over wire (`CommonNetwork` `PayloadRegistrar.optional()`); shipped `BOTH` in curated pack | 0 imports in `src/main`; reflection verification in `JourneyMapIntegrationGameTests.java`; test-only `JourneyMapGameTestMixin` (`coppermine.gametest.mixins.json`); 2 mod-internal mixin configs (`journeymap.mixins.json`, `journeymap.neoforge.mixins.json`); overrides `coppermine/overrides/journeymap/server/6.0/journeymap.server.global.config`, `coppermine/overrides/config/ftbchunks-client.snbt`, and `coppermine/overrides/config/defaultoptions/keybindings.txt` |
+| `sodium` | `0.8.13+mc1.21.1` | Chunk rendering; required by Iris (#521) | Direct (client renderer) | `CLIENT` (`"side": "client"` in the lock) | 0 code references. Iris 1.8.14-beta.1 is published against exactly 0.8.13; move the two together |
+| `iris` | `1.8.14-beta.1+mc1.21.1` | Shader packs (#521) | Direct (client renderer) | `CLIENT` | 0 code references. `config/defaultoptions/keybindings.txt` moves its K and R defaults, which are the skill trees and the golem link |
+| `colorwheel` | `1.3.3+mc1.21.1` | Flywheel under Iris shaders (#521) | Direct (client renderer) | `CLIENT` | 0 code references. Without it Flywheel turns off under shaders. A shader pack must support it: Complementary does, MakeUp does not |
+| `fusion` | `1.3.18.1` | Connected textures from resource packs (#520) | Direct (client renderer) | `CLIENT` | 0 code references. Used by `coppermine/overrides/resourcepacks/Connected-Glass`, which is off by default |
 | `commonnetworking` | `1.0.21-1.21.1` | Optional-channel networking for JourneyMap | Embedded (JarInJar in `journeymap`) | Shipped `BOTH` (via JourneyMap) | Registers optional NeoForge payloads (`PayloadRegistrar.optional()`); checked by `JourneyMapIntegrationGameTests.java` |
 | `journeymap_api` | `2.0.0-1.21.1` | JourneyMap public API | Embedded (JarInJar in `journeymap`) | Shipped `BOTH` (via JourneyMap) | 0 direct Coppermine references |
 | `pngj` | `2.1.0` | PNG image I/O for JourneyMap tiles | Embedded (JarInJar in `journeymap`) | Shipped `BOTH` (via JourneyMap) | 0 direct Coppermine references |

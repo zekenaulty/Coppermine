@@ -23,7 +23,7 @@ for those checks.
 | Everyday launcher | [Play Coppermine.cmd](../../Play%20Coppermine.cmd) | Launches NeoForge with a fixed copy of the release JAR. The direct development profile reads mutable build outputs. Check for an active client first. |
 | Local client | `runs/coppermine-client/` | Check the active instance before using `saves/`. Use a new world when switching to 0.41.0. |
 | Dedicated development server | `runs/coppermine-server/` | Check `level-name` in the active `server.properties`. [Set industrial difficulty](../industrial-difficulty.md#fresh-dedicated-server-or-reset) on that save before first login. |
-| Launcher import | `dist/create-coppermine-0.41.0.zip` | The manifest references 18 external files. Overrides include `coppermine-0.41.0.jar` and the generated quest book. |
+| Launcher import | `dist/create-coppermine-0.41.0.zip` | The manifest references 22 mod files and two shader packs. Overrides include `coppermine-0.41.0.jar` and the generated quest book. |
 
 **0.41.0 requires fresh worlds.** Stop both sides and back up any installation you need to keep, including its entire save directory. The game uses only the new Coppermine directories. Leave earlier saves, server configs and overrides with the old build. To roll back, return to that original installation. **`-PcopperTests runClient` shares the normal client directory.** Use a separate instance for client reproductions.
 

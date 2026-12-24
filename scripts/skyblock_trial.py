@@ -26,10 +26,12 @@ GENERATOR = {"biome":"minecraft:plains","features":False,"lakes":False,
 
 
 def stage(pack, run):
-    pinned = json.loads((ROOT/"coppermine/mods.lock.json").read_text())["mods"]
+    lock = json.loads((ROOT/"coppermine/mods.lock.json").read_text())
+    # A server runs without the client's renderers and shader packs (#521).
+    pinned = [r for r in lock["mods"] if r.get("side")!="client"]
     with zipfile.ZipFile(pack) as z:
         m=json.loads(z.read("manifest.json"))
-        assert {(r["projectID"],r["fileID"]) for r in m["files"]}=={(r["projectID"],r["fileID"]) for r in pinned}
+        assert {(r["projectID"],r["fileID"]) for r in m["files"]}=={(r["projectID"],r["fileID"]) for r in lock["mods"]+lock["shaderpacks"]}
         for n in z.namelist():
             if not n.startswith("overrides/") or n.endswith("/"):continue
             rel=PurePosixPath(n).relative_to("overrides")

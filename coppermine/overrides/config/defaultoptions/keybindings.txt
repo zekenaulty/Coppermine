@@ -167,3 +167,6 @@ key_key.journeymap.fullscreen.south:key.keyboard.down
 key_key.journeymap.fullscreen.east:key.keyboard.right
 key_key.journeymap.fullscreen.west:key.keyboard.left
 key_key.journeymap.fullscreen.disable_buttons:key.keyboard.unknown
+key_iris.keybind.shaderPackSelection:key.keyboard.o
+key_iris.keybind.toggleShaders:key.keyboard.f8
+key_iris.keybind.reload:key.keyboard.unknown

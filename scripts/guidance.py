@@ -57,6 +57,16 @@ def lock_data(profile=GAME):
     return base, read_json(PROFILES[profile] / "mods.lock.json")["mods"]
 
 
+def shader_packs(profile=GAME):
+    """Shader ZIPs the launcher puts in shaderpacks/. They are never mods, and never repackaged (#521)."""
+    return read_json(PROFILES[canonical_profile(profile)] / "mods.lock.json").get("shaderpacks", [])
+
+
+def server_mods(mods):
+    """The locked mods a dedicated server needs, without the client's renderers."""
+    return [mod for mod in mods if mod.get("side") != "client"]
+
+
 def digest(path):
     with path.open("rb") as handle:
         return hashlib.file_digest(handle, "sha256").hexdigest()
@@ -125,7 +135,8 @@ def verify(base, mods, directory, strict=False):
             raise ValueError(f"SHA-256 mismatch: {path}")
         with zipfile.ZipFile(path) as jar:
             documents = list(declared_mods(jar))
-        owning = [doc for doc in documents if any(m["modId"] == mod["id"] for m in doc["mods"])]
+        # Sodium's distribution wraps its own mod jar, so one ID may appear twice, but only at one version.
+        owning = {m["version"] for doc in documents for m in doc["mods"] if m["modId"] == mod["id"]}
         if len(owning) != 1:
             raise ValueError(f"Expected exactly one declared {mod['id']} in {path}")
         for doc in documents:
@@ -162,9 +173,10 @@ def verify(base, mods, directory, strict=False):
         print(f"Verified {mod['id']} {mod['version']}{suffix}")
 
 
-def sync(base, mods, directory, strict=False, legacy_cache=None):
+def fetch(files, directory, legacy_cache=None):
+    """Bring every pinned file into a folder, downloading only what is missing or changed."""
     directory.mkdir(parents=True, exist_ok=True)
-    for mod in mods:
+    for mod in files:
         path = directory / mod["filename"]
         if path.is_file() and digest(path) == mod["sha256"]:
             continue
@@ -186,6 +198,10 @@ def sync(base, mods, directory, strict=False, legacy_cache=None):
             if digest(pending) != mod["sha256"]:
                 raise ValueError(f"SHA-256 mismatch for {mod['filename']}")
             pending.replace(path)
+
+
+def sync(base, mods, directory, strict=False, legacy_cache=None):
+    fetch(mods, directory, legacy_cache)
     verify(base, mods, directory, strict)
 
 
@@ -225,7 +241,7 @@ def build(base, mods, profile=GAME):
         "name": base["name"] if profile == GAME else base["name"] + " Guidance", "version": base["version"],
         "author": "Coppermine",
         "files": [{"projectID": m["projectID"], "fileID": m["fileID"], "required": True}
-                  for m in mods],
+                  for m in mods + shader_packs(profile)],
         "overrides": "overrides",
     }
     entries = {"manifest.json": (json.dumps(manifest, indent=2) + "\n").encode()}
@@ -278,6 +294,8 @@ def main():
     if args.command == "sync":
         prior = cache / "demo" if profile == GAME and args.mods_dir is None else None
         sync(base, mods, directory, strict=args.mods_dir is not None, legacy_cache=prior)
+        if args.mods_dir is None:
+            fetch(shader_packs(profile), directory / "shaderpacks")
     else:
         verify(base, mods, directory, strict=args.mods_dir is not None)
 

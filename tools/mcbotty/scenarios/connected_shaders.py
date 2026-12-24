@@ -11,7 +11,7 @@ The scene, on a Superflat floor at y -61, the cameras looking south (+z):
   casings   one block and a 3 x 3 each of copper, andesite and brass casing
   machines  a creative motor turning a shaft, a cogwheel and a large cogwheel
 
-Shots: windows, windows-angled, casings, machines and machines-later (noon; the pair shows the machines turning),
+Shots: windows, glass, windows-angled, casings, machines and machines-later (noon; the pair shows the machines turning),
 gap (the 3 x 3 window and copper casing with their middle blocks removed, then put back), night.
 """
 import argparse
@@ -48,7 +48,8 @@ def scene():
 
 
 # Name, camera (x, y, z, yaw, pitch), time of day.
-SHOTS = [("windows", (-1.5, -58, 4.4, 0, -2), 6000), ("windows-angled", (-9, -57, 4.6, -60, 5), 6000),
+SHOTS = [("windows", (-1.5, -58, 4.4, 0, -2), 6000), ("glass", (8.5, -59.3, 4.4, 0, 0), 6000),
+         ("windows-angled", (-9, -57, 4.6, -60, 5), 6000),
          ("casings", (0.5, -57.5, -4.5, 0, 12), 6000), ("machines", (13.5, -57, 0, 0, 20), 6000),
          ("machines-later", (13.5, -57, 0, 0, 20), 6000), ("night", (0.5, -57, -6, 0, 8), 18000)]
 

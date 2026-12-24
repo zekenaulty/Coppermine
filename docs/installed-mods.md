@@ -1,6 +1,6 @@
 # Mods in Create: Coppermine 0.41.0
 
-Minecraft Java 1.21.1 with NeoForge 21.1.268. The [download lock](../coppermine/mods.lock.json) records 18 external files, including the required Create dependency. This project builds Coppermine. Create bundles Flywheel and Ponder. Balm bundles KumaAPI. JourneyMap bundles Common Networking, JourneyMap API and PNGJ.
+Minecraft Java 1.21.1 with NeoForge 21.1.268. The [download lock](../coppermine/mods.lock.json) records 22 external mod files, including the required Create dependency, and two shader packs. This project builds Coppermine. Create bundles Flywheel and Ponder. Balm bundles KumaAPI. JourneyMap bundles Common Networking, JourneyMap API and PNGJ.
 
 | Mod | Version | What it provides |
 | --- | --- | --- |
@@ -23,12 +23,29 @@ Minecraft Java 1.21.1 with NeoForge 21.1.268. The [download lock](../coppermine/
 | Architectury API | 13.0.12 | Shared mod API |
 | MezzConfig | 0.7.1 | Configuration support for JEI |
 | [JourneyMap](https://www.curseforge.com/minecraft/mc-mods/journeymap/files/10140858) | 1.21.1-6.0.11 | Player navigation, waypoints and underground cave mapping alongside FTB Chunks |
+| [Sodium](https://www.curseforge.com/minecraft/mc-mods/sodium/files/8756580) | 0.8.13 | Faster rendering, client only. Iris needs this version |
+| [Iris](https://www.curseforge.com/minecraft/mc-mods/irisshaders/files/8242804) | 1.8.14-beta.1 | Shader pack support, client only |
+| [Colorwheel](https://www.curseforge.com/minecraft/mc-mods/colorwheel/files/10058304) | 1.3.3 | Keeps Create’s fast machine rendering on under supported shaders, client only |
+| [Fusion](https://www.curseforge.com/minecraft/mc-mods/fusion-connected-textures/files/10557525) | 1.3.18.1 | Connected textures for resource packs, client only |
 | KumaAPI | 21.0.8 | Input bindings bundled with Balm |
 | Flywheel | 1.0.6 | Rendering support bundled with Create |
 | Ponder | 1.0.82+mc1.21.1 | Create’s interactive in-game demonstrations |
 | Common Networking | 1.0.21-1.21.1 | Optional-channel networking bundled with JourneyMap |
 | JourneyMap API | 2.0.0-1.21.1 | Public API bundled with JourneyMap |
 | PNGJ | 2.1.0 | PNG image handling bundled with JourneyMap |
+
+## Shaders and connected glass
+
+Shaders are installed but off. Press **O** in a world to choose one, and **F8** to turn it off or on again.
+
+| Shader pack | Version | Choose it for |
+| --- | --- | --- |
+| [Complementary Reimagined](https://www.curseforge.com/minecraft/shaders/complementary-reimagined/files/10018745) | r5.10.1 | The recommended look. It supports Colorwheel |
+| [MakeUp – Ultra Fast](https://www.curseforge.com/minecraft/shaders/makeup-ultra-fast-shader/files/9878238) | 9.6b | A lighter option. It has no Colorwheel support, so large Create factories may run slower |
+
+**Connected-Glass** is an optional resource pack under **Options → Resource Packs**. It joins plain glass into one pane. Create already connects its own windows and casings.
+
+A dedicated server needs none of the client-only files.
 
 Ender IO, Powah and the Thermal mods remain outside this release. The kiln’s side configuration is part of Coppermine.
 

@@ -87,6 +87,12 @@ Other scenarios:
 - `scenarios/fuel_reserve_jade.py` (#379) frames a 1× Compressed Charcoal's tooltip with its fuel line, and a Compressed Block of Iron's tooltip without one. It also frames Jade's panel on a furnace lit by the charcoal block, which shows its reserve, and on one lit by plain charcoal, which shows none. It reads each furnace's saved reserve with `/data get`.
 - `scenarios/connected_shaders.py` (#520, #521) sets Create's windows, casings and turning cogs in front of fixed cameras, by day and night and with a middle block removed. Run it with `--build` once, then again after changing mods, packs or shaders. Evidence: `docs/evidence/connected-shaders-520-521`.
 
+## In a cloud container
+McBotty also runs without a display or a graphics card (#520, #521):
+- **Display:** start `Xvfb :77 -screen 0 1280x720x24 +extension GLX`, then launch with `DISPLAY=:77 LIBGL_ALWAYS_SOFTWARE=1`. One client reaches the title screen in about a minute on four cores.
+- **Bridge build:** if Maven Central answers 429 to a shared cloud address, build the same pinned source with this checkout's ModDevGradle and NeoForge versions, and add `https://maven.neoforged.net/releases` as an unfiltered repository.
+- **Limits:** the renderer is Mesa's llvmpipe at OpenGL 4.5. Judge pictures there, never frame rates.
+
 ## Two players
 Multiplayer checks need two clients and a server. Singleplayer's Open to LAN doesn't work here: the integrated server checks each joining player with Mojang's session server, and the development clients have no real account. So the two clients meet on a local dedicated server instead: offline mode, loopback only, started from the same staged jar by `runServer`. Nothing extra is downloaded.
 
