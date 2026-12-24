@@ -57,6 +57,8 @@ Other scenarios:
 
 - `scenarios/storage_finishes.py --world` (#426) makes a Superflat world, places every chest and barrel look in a row, and saves a frame per look, the hotbar items and a labelled `grid.png`.
 - `scenarios/click_latency.py` (#250) joins a QA server through a relay that adds delay, times each Project Table action, and checks that rapid clicks lose nothing. Evidence: `docs/evidence/click-latency-250`.
+- `scenarios/exported_pack_modes.py` (#389) runs `server_profile_jei.py`'s phases on a server unpacked from the exported pack. Evidence: `docs/evidence/server-exported-pack-389`.
+- `scenarios/wand_protection.py` (#222) runs the Builder's Wand into another team's FTB claim and into spawn protection. Evidence: `docs/evidence/wand-protection-222`.
 - `scenarios/worldedit_round_shapes.py` (#397) builds discs, a sphere, an ellipsoid, two cones and the round tower from `docs/worldedit.md` at y 100, then saves top-down, eye-level and tower frames. It clears its own space first, so it can run again in the same world.
 - `scenarios/worldedit_open_shapes.py` (#397) does the same for the frustum, arch and torus: a chimney, the cooling tower, bridge and gate from `docs/worldedit.md`, and a hollow ring cut open. Then it undoes them all. Evidence: `docs/evidence/worldedit-397-open-shapes`.
 - `scenarios/worldedit_dome_helix.py` (#397) does it for the dome and helix, with the domed tower from `docs/worldedit.md` cut open. Evidence: `docs/evidence/worldedit-397-dome-helix`.

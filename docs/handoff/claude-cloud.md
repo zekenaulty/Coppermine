@@ -136,31 +136,21 @@ Stop only what you started: `close` the client through `mcbotty.py`, and send `s
 
 ## Where the work stands
 
-As of `f428aaab`, the desktop session has no open PRs and no unmerged branches.
+As of `0794fe58` (December 24), the cloud session that took over from the desktop session has finished the QA-server batch and the five WorldEdit shapes. Each issue's newest comment has the evidence.
 
-### Next, in this order
+### Done since the handoff, waiting on the owner's check
 
-1. **#389: Expert on a dedicated server.**
-   - **Done:** Normal and Expert, a restart, a fresh login and the switch back, all checked in JEI and at the crafting grid ([evidence](../evidence/server-profile-jei-389/README.md)). The R key now goes to JEI (#519). The QA server's heap is measured and defaults to 2G (#522, #525).
-   - **Left:**
-     - Easy and Extreme from a live client. Extend `server_profile_jei.py` with their phases; each mode's recipes are under `coppermine/src/main/resources/data/coppermine/industrial_profiles/<mode>/`.
-     - A server built from an exported pack.
-     - The owner's check.
-2. **The rest of the QA-server batch.** These are the dedicated-server lines left on the desktop session's list. Read each issue's acceptance first: some may already be met.
-   - **#400:** the wrench preview against placement on a server. `wrench_preview.py` needs a server join and an operator first. The owner already approved the preview and controls.
-   - **#392:** storage upgrades across a server restart. The owner check passed.
-   - **#379:** restarts and companion stock. The owner check passed.
-   - **#250:** networked inventory clicks. The owner said responsiveness has improved, but asked for no full networked retest.
-3. **#482: belt storage gestures.**
-   - **Done:** the gesture, its binding and the visual cases (#508, #514, #517).
-   - **Left:**
-     - filtered views;
-     - page boundaries;
-     - networked resync;
-     - the owner's check.
-4. **#275: CI flakes.** When one appears, fix its family in the same way: hold chunks with `Scope.hold` or `TestChunkHolds`, and wait for entities to be ready. Then post the fix on #275.
-5. **#397: the five optional shapes.** This is an owner priority ([December 23](https://github.com/zekenaulty/Coppermine/issues/397#issuecomment-7994870773)): frustum, arch and torus first, then dome and helix. No one had claimed them when this was written. Antigravity did the pyramids (#471) and the revolve (#501), and Claude did the cone and clipboard slices. Check the thread for a claim, then post your own before you start.
-6. **#484: a blind audit of the Work Belt UI.** It asks for a tester who hasn't read the belt's code or docs. If you haven't, you may qualify. Read #484 before anything about the belt.
+- **#389:** all four modes and the switch back, on the dev server and on a server built from the exported pack.
+- **#392, #379 and #400:** the dedicated-server checks. #379's companion-made stock wasn't covered.
+- **#482:** filtered views, page boundaries and networked resync.
+- **#397:** frustum, arch, torus, dome and helix (#528, #529).
+- **#250:** clicks timed with added delay. Project Table page turns no longer wait for the server (#530). Alt-click and the crafting result still do.
+- **#222:** the Builder's Wand against claims and spawn protection. Its preview still outlines spots that protection will refuse.
+
+### Next
+
+1. **#275: CI flakes.** When one appears, fix its family in the same way: hold chunks with `Scope.hold` or `TestChunkHolds`, and wait for entities to be ready. Then post the fix on #275.
+2. **#484: a blind audit of the Work Belt UI.** It asks for a tester who hasn't read the belt's code or docs. If you haven't, you may qualify. Read #484 before anything about the belt. The cloud session has read belt code, so it doesn't.
 
 ### Waiting on the owner
 
