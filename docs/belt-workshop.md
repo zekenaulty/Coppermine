@@ -18,7 +18,7 @@ Some screens have no lower Belt tab: a golem's own page, the companion's page, O
 
 Pick up a stack and click **+ Belt** beside the offhand slot. It searches every page, merges matching items first and leaves any excess on the cursor. The target is the open belt, or your worn belt at a placed station. If you open a held belt and select the lower **Belt** tab, the target switches to your worn belt.
 
-The top tabs are **Station**, **Reserves**, **Fluids**, **Engines** and **Production**. In short windows, hover over the initials **S R F E P** for the full names. Unavailable features stay dimmed. Inside Station, the left column shows the fitted controls in order — **Workbench** (or **Supplies** on a base belt), **Belt**, **Refine**, **Smelt**, **Craft grid** and **Golems**. **More** opens Equipment, Item sides or Companion where available. **Belt** controls the magnet and portable refinery.
+The top tabs are **Station**, **Reserves**, **Fluids**, **Engines** and **Production**. In short windows, hover over the initials **S R F E P** for the full names. Unavailable features stay dimmed. From the other four tabs, **Station** reopens the task you last used (#546). Inside Station, the left column shows the fitted controls in order — **Workbench** (or **Supplies** on a base belt), **Belt**, **Refine**, **Smelt**, **Craft grid** and **Golems**. **More** opens Equipment, Item sides or Companion where available. **Belt** controls the magnet and portable refinery.
 
 See the [full belt tabs](evidence/station-tabs/belt.png) and [compact workbench](evidence/station-tabs/workbench-compact.png) in Minecraft.
 
